@@ -1,7 +1,9 @@
 @Component
 export struct LaunchAdvertView {
+  // TODO 知识点: 点击进入首页回调
   enterClicked?: () => void
   build() {
+    // TODO 知识点: 此处应用根据自己需要，展现广告页，如轮播视图、视频或一张图片。
     Stack() {
       Swiper() {
         Image($r('app.media.launch_image1'))
@@ -30,7 +32,12 @@ export struct LaunchAdvertView {
       .width('100%')
       .height('100%')
 
-      Button('进入首页')
+      Text($r('app.string.launch_advert_title'))
+        .width('100%')
+        .textAlign(TextAlign.Center)
+        .margin({top:30})
+
+      Button($r('app.string.enter_main'))
         .backgroundColor('#888888')
         .margin({top: 50,right: 20})
         .onClick(() => {
