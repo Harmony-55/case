@@ -1,0 +1,24 @@
+{
+  "string": [
+    {
+      "name": "page_show",
+      "value": "page from package"
+    },
+    {
+      "name": "add_huawei",
+      "value": "文字变化1次,并加入一个新元素华为"
+    },
+    {
+      "name": "to_huawei",
+      "value": "最后一项图片变为华为，名字变为最后一项的名字"
+    },
+    {
+      "name": "special_ticket",
+      "value": "特价机票"
+    },
+    {
+      "name": "more",
+      "value": "更多"
+    }
+  ]
+}

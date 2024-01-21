@@ -26,7 +26,8 @@
    |   |   |---log                             // 公共能力层-日志打印
    |---feature
    |   |---functionalscenes                    // 基础特性层-功能场景列表 
-   |   |---eventpropagation                    // 基础特性层-阻塞事件冒泡方案   
+   |   |---eventpropagation                    // 基础特性层-阻塞事件冒泡方案
+   |   |---dividelogicandpages                 // 基础特性层-通过状态变量将逻辑和页面隔离    
    |---libs
    |---product 
    |   |---entry                               // 产品定制层-应用入口

@@ -1,0 +1,12 @@
+{
+  "color": [
+    {
+      "name": "shadow_color",
+      "value": "#E55E5E"
+    },
+    {
+      "name": "text_color",
+      "value": "#2b3141"
+    }
+  ]
+}
