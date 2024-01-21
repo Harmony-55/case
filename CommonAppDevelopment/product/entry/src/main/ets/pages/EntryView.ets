@@ -15,16 +15,24 @@
 
 import { FunctionalScenes, ListData } from '@ohos/functionalscenes';
 import { EventPropagation } from '@ohos/event-propagation';
+import { MainPage } from '@ohos/DivideLogicAndPages/Index';
 
 @Entry
 @Component
 struct EntryView {
   // TODO:需求：路由栈信息，待后续封装路由管理HAR
-  @State listData: ListData[] = [{
+  @State listData: ListData[] = [
+    {
     imageSrc: $r('app.media.propagation'),
     name: '阻塞事件冒泡',
     path: 'eventTransmissionSolution'
-  }];
+    },
+    {
+      imageSrc: $r('app.media.propagation'),
+      name: '隔离逻辑和页面',
+      path: 'DivideLogicAndPages'
+    },
+  ];
   // Navigation路由栈,控制页面跳转
   @Provide('pageStack') pageStack: NavPathStack = new NavPathStack();
 
@@ -35,6 +43,9 @@ struct EntryView {
       if (name === 'eventTransmissionSolution') {
         // 阻塞事件冒泡模块
         EventPropagation()
+      }
+      else if (name === 'DivideLogicAndPages') {
+        MainPage()
       }
     }
     .hideTitleBar(true)

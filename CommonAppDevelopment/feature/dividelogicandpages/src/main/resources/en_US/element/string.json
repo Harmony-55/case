@@ -1,0 +1,24 @@
+{
+  "string": [
+    {
+      "name": "page_show",
+      "value": "page from package"
+    },
+    {
+      "name": "add_huawei",
+      "value": "更新第一个模型的第一项的名字，并加入一个新品"
+    },
+    {
+      "name": "to_huawei",
+      "value": "更新第一项图片和最后一项名字"
+    },
+    {
+      "name": "special_ticket",
+      "value": "特价机票"
+    },
+    {
+      "name": "more",
+      "value": "更多"
+    }
+  ]
+}

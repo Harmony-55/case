@@ -27,6 +27,8 @@
     // 应用首页列表子组件，需要进入应用时加载
     "@ohos/functionalscenes": "file:../../feature/functionalscenes",
     // 阻塞事件冒泡方案
-    "@ohos/event-propagation": "file:../../feature/eventpropagation"
+    "@ohos/event-propagation": "file:../../feature/eventpropagation",
+
+    "@ohos/dividelogicandpages": "file:../../feature/dividelogicandpages"
   }
 }
