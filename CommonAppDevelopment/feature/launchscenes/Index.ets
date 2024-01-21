@@ -1,2 +1,2 @@
-export { LaunchAppView } from './src/main/ets/LaunchAppView';
-export { LaunchAdvertView } from './src/main/ets/LaunchAdvertView';
+export { LaunchAppView } from './src/main/ets/view/LaunchAppView';
+export { LaunchAdvertView } from './src/main/ets/view/LaunchAdvertView';

@@ -7,39 +7,39 @@ export struct LaunchAdvertView {
     Stack() {
       Swiper() {
         Image($r('app.media.launch_image1'))
-          .width('100%')
-          .height('100%')
+          .width($r('app.string.full_size'))
+          .height($r('app.string.full_size'))
           .objectFit(ImageFit.Fill)
 
         Image($r('app.media.launch_image2'))
-          .width('100%')
-          .height('100%')
+          .width($r('app.string.full_size'))
+          .height($r('app.string.full_size'))
           .objectFit(ImageFit.Fill)
 
         Image($r('app.media.launch_image3'))
-          .width('100%')
-          .height('100%')
+          .width($r('app.string.full_size'))
+          .height($r('app.string.full_size'))
           .objectFit(ImageFit.Fill)
 
         Image($r('app.media.launch_image4'))
-          .width('100%')
-          .height('100%')
+          .width($r('app.string.full_size'))
+          .height($r('app.string.full_size'))
           .objectFit(ImageFit.Fill)
       }
       .autoPlay(true)
       .loop(false)
       .indicator(true)
-      .width('100%')
-      .height('100%')
+      .width($r('app.string.full_size'))
+      .height($r('app.string.full_size'))
 
       Text($r('app.string.launch_advert_title'))
-        .width('100%')
+        .width($r('app.string.full_size'))
         .textAlign(TextAlign.Center)
-        .margin({top:30})
+        .margin({top:$r('app.integer.launch_title_top_space')})
 
       Button($r('app.string.enter_main'))
-        .backgroundColor('#888888')
-        .margin({top: 50,right: 20})
+        .backgroundColor($r('app.color.enter_button_background_color'))
+        .margin({top: $r('app.integer.launch_enter_button_top_space'),right: $r('app.integer.launch_enter_button_right_space')})
         .onClick(() => {
           if (this.enterClicked) {
             this.enterClicked()
@@ -47,7 +47,7 @@ export struct LaunchAdvertView {
         })
     }
     .align(Alignment.TopEnd)
-    .width('100%')
-    .height('100%')
+    .width($r('app.string.full_size'))
+    .height($r('app.string.full_size'))
   }
 }

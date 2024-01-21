@@ -1,0 +1,16 @@
+{
+  "color": [
+    {
+      "name": "enter_button_background_color",
+      "value": "#888888"
+    },
+    {
+      "name": "launch_background_color",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "launch_text_color",
+      "value": "#000000"
+    }
+  ]
+}

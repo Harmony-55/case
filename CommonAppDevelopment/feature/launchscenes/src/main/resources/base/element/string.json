@@ -19,6 +19,10 @@
     {
       "name": "enter_main",
       "value": "进入首页"
+    },
+    {
+      "name": "full_size",
+      "value": "100%"
     }
   ]
 }
