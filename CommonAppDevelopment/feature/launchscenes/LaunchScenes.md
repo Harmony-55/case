@@ -1,9 +1,6 @@
 
 # 应用启动页场景开发范例
 
-## 场景星级
-1颗星 
-
 ### 效果预览图
 
 ![](../../screenshots/device/LaunchScenes.gif)

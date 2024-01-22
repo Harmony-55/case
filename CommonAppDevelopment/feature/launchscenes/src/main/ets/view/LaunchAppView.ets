@@ -1,9 +1,11 @@
 @Component
 export struct LaunchAppView {
+  columnSpace: number = 40
+
   build() {
-    // TODO 知识点: 展示应用启动页，logo + 简介
+    // 展示应用启动页，logo + 简介
     Stack() {
-      Column({space: 40}) {
+      Column({ space: this.columnSpace }) {
         Image($r('app.media.launch_logo'))
           .width($r('app.integer.launch_logo_size'))
           .height($r('app.integer.launch_logo_size'))
@@ -19,7 +21,7 @@ export struct LaunchAppView {
       .height($r('app.string.full_size'))
 
       Text($r('app.string.launch_title'))
-        .margin({top:$r('app.integer.launch_title_top_space')})
+        .margin({ top: $r('app.integer.launch_title_top_space') })
     }
     .align(Alignment.Top)
     .width($r('app.string.full_size'))
