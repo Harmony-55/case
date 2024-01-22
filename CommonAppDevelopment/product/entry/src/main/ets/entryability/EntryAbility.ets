@@ -36,7 +36,7 @@ export default class EntryAbility extends UIAbility {
     logger.info(TAG, '%{public}s', 'Ability onWindowStageCreate');
 
     // 加载应用入口页面
-    windowStage.loadContent('pages/EntryView', (err, data) => {
+    windowStage.loadContent('pages/LaunchPage', (err, data) => {
       if (err.code) {
         logger.info(TAG, 'Failed to load the content. Cause:', JSON.stringify(err));
         return;
