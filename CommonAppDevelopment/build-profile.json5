@@ -71,6 +71,10 @@
     {
       "name": "imageviewer",
       "srcPath": "./feature/imageviewer"
+    },
+    {
+      "name": "pageJumpTransferFunction",
+      "srcPath": "./feature/pageJumpTransferFunction"
     }
   ]
 }
