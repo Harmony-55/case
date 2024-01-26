@@ -8,19 +8,45 @@
 
 ![](../../screenshots/device/EventPropagation.gif)
 
-**场景1**
-
-enabled的值为false时，点击Button按钮，会导致父组件的点击事件触发。这时需要对Button组件包裹一层容器组件，并设置[hitTestBehavior](https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/reference/arkui-ts/ts-universal-attributes-hit-test-behavior.md/)属性，
-属性值设置为HitTestMode.Block，可阻止事件的冒泡。具体代码可参考[EventPropagation.ets](./src/main/ets/view/EventPropagation.ets)。
-
-**场景2**
-
-触摸事件中，当子组件触发触摸事件的时候，父组件如果设置触摸事件的话，也会触发。这时需要在onTouch函数中执行event.stopPropagation()
-可阻止冒泡。具体代码可参考[EventPropagation.ets](./src/main/ets/view/EventPropagation.ets)
-
 **使用说明**：
 
 1. 开启使能开关点击事件中点击子组件，不能触发本身和父组件的点击事件。
 2. 触摸事件中触摸子组件，能够触发子组件的触摸事件，不会触发父组件的触摸事件。
 3. 关闭使能开关，点击事件中点击子组件，不触发子组件点击事件，但能够触发父组件点击事件。
 4. 触摸事件中触摸子组件，触发子组件的触摸事件和父组件的触摸事件。
+
+### 实现思路
+
+**场景1：enabled的值为false时，点击Button按钮，会导致父组件的点击事件触发**
+
+对Button组件包裹一层容器组件，并设置[hitTestBehavior](https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/reference/arkui-ts/ts-universal-attributes-hit-test-behavior.md/)属性，
+属性值设置为HitTestMode.Block，可阻止事件的冒泡。具体代码可参考[EventPropagation.ets](./src/main/ets/view/EventPropagation.ets)。
+
+**场景2：触摸事件中，当子组件触发触摸事件的时候，父组件如果设置触摸事件的话，也会触发**
+
+在onTouch函数中执行event.stopPropagation()可阻止冒泡。具体代码可参考[EventPropagation.ets](./src/main/ets/view/EventPropagation.ets)
+
+### 高性能知识点
+
+不涉及。
+
+### 模块依赖
+
+不涉及。
+
+### 工程结构&模块类型
+
+```
+eventpropagation                                // 阻塞冒泡模块
+|---view
+|   |---EventPropagationView.ets                // 视图层-阻塞冒泡特性页面
+```
+
+### 参考资料
+
+[触摸测试控制(hitTestBehavior)](https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/reference/arkui-ts/ts-universal-attributes-hit-test-behavior.md/)
+
+[触摸事件(onTouch)](https://docs.openharmony.cn/pages/v3.2/zh-cn/application-dev/reference/arkui-ts/ts-universal-events-touch.md/)
+
+
+
