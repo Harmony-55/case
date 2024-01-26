@@ -8,9 +8,15 @@
 
 ![](../../screenshots/device/CustomTabBar.gif)
 
+**使用说明**：
+
+1. 依次点击tabBar页面，除了社区图标之外，其它图标往上移动一小段距离。
+
+### 实现思路
+
 **场景1：TabBar中间页面实现有一圈圆弧外轮廓**
 
-可以将Image组件外层包裹一层容器组件，通过设置borderRadius以及margin的top值实现圆弧外轮廓效果。
+将Image组件外层包裹一层容器组件，通过设置borderRadius以及margin的top值实现圆弧外轮廓效果。
 这里borderRadius的值设置为容器组件宽度的一半，margin的top值根据开发者的ux效果设置合适的值即可。
 具体代码可参考[TabView.ets](./src/main/ets/view/TabView.ets)
 
@@ -23,6 +29,28 @@ offset属性可以控制组件的横向和纵向偏移量； animation在组件�
 渡效果。 点击TabBar页签，改变offset的属性值，自动触发animation属性动画。
 具体代码可参考[TabView.ets](./src/main/ets/view/TabView.ets)
 
-**使用说明**：
+### 高性能知识点
 
-1. 依次点击tabBar页面，除了社区图标之外，其它图标往上移动一小段距离。
+不涉及。
+
+### 模块依赖
+
+不涉及。
+
+### 工程结构&模块类型
+
+```
+customtabbar                                    // 自定义TabBar模块
+|---model
+|   |---DataType.ets                            // 模型层-Tabbar数据类型
+|   |---TabBarData.ets                          // 数据模型层-TabBar数据
+|---view
+|   |---TabView.ets                             // 视图层-自定义TabBar页面
+```
+
+### 参考资料
+[属性动画(animation)](https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/reference/arkui-ts/ts-animatorproperty.md/)
+
+[Tab组件](https://gitee.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/arkui-ts/ts-container-tabs.md#tabs)
+
+
