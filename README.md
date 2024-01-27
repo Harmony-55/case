@@ -64,18 +64,26 @@
 
 本示例使用WaterFlow+LazyForeEach实现了瀑布流场景。具体方案可以参考[详细说明文档](./CommonAppDevelopment/feature/functionalscenes/README.md)。
 
+<img src="./CommonAppDevelopment/screenshots/device/FunctionalScenes.gif" width="200">
+
 #### 阻塞事件冒泡方案
 
 事件冒泡是指触发子组件事件的时候，事件会传递到父组件，这样会导致父组件的事件也会触发。阻塞事件冒泡的方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/eventpropagation/README.md)。
+
+<img src="./CommonAppDevelopment/screenshots/device/EventPropagation.gif" width="200">
 
 #### 自定义TabBar页签方案
 
 TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不一样的TabBar样式，Tab组件自带的TabBar属性对于部分效果无法满足，如页签中间显示一圈圆弧外轮廓等，
 因此我们需要去自己定义一个TabBar页签来满足开发的需要。自定义TabBar页签的方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/customtabbar/README.md)。
 
+<img src="./CommonAppDevelopment/screenshots/device/CustomTabBar.gif" width="200">
+
 #### 二级联动实现方案
 
 二级联动是指一个列表（一级列表）的选择结果，来更新另一个列表（二级列表）的选项。二级联动的方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/secondarylinkage/README.md)。
+
+<img src="./CommonAppDevelopment/screenshots/device/SecondaryLinkage.gif" width="200">
 
 #### 列表编辑实现方案
 
@@ -85,21 +93,29 @@ TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不�
 
 MpChart是一个包含各种类型图表的图表库，方便开发者快速实现图表UI。使用MpChart可以实现柱状图UI效果，具体方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/barchart/README.md)。
 
+<img src="./CommonAppDevelopment/screenshots/device/BarChart.gif" width="200">
+
 #### 读取Rawfile中文件部分内容方案
 
 使用native从rawfile中文件读取部分内容。具体方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/nativerawfile/README.md)。
+
+<img src="./CommonAppDevelopment/screenshots/device/RawFile.gif" width="200">
 
 #### 地址交换动画方案
 
 在出行类订票软件中，一般都有此动画效果，点击交换后，起点和终点互换。地址交换动画的方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/addressexchange/README.md)。
 
+<img src="./CommonAppDevelopment/screenshots/device/AddressExchange.gif" width="200">
+
 #### 图片预览方案
 
 本模块基于Image组件实现了简单的图片预览功能，支持双指捏合等效果。图片预览方案可参考[详细说明文档](./CommonAppDevelopment/feature/imageviewer/README.md)。
 
+<img src="./CommonAppDevelopment/screenshots/device/ImageViewer.gif" width="200">
+
 #### 应用广告页实现方案
 
-在大部分应用软件中，都需要开屏展示广告内容，用户任意时刻可点击跳转进入首页。应用广告页实现方案可以参考此[详细说明文档](./feature/launchscenes/README.md)。
+在大部分应用软件中，都需要开屏展示广告内容，用户任意时刻可点击跳转进入首页。应用广告页实现方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/launchscenes/README.md)。
 
 ### 公共能力层
 
