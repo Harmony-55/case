@@ -1,0 +1,17 @@
+{
+  "string": [
+    {
+      "name": "page_button",
+      "value": "AKI跨线程调用JS函数(点击加10)"
+    },
+    {
+      "name": "common_button_width",
+      "value": "80%"
+    },
+    {
+      "name": "common_size",
+      "value": "100%"
+    }
+
+  ]
+}

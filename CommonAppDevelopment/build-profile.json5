@@ -75,6 +75,14 @@
     {
       "name": "handletabs",
       "srcPath": "./feature/handletabs"
+    },
+    {
+      "name": "launchscenes",
+      "srcPath": "./feature/launchscenes"
+    },
+    {
+      "name": "akithreadscalljs",
+      "srcPath": "./feature/akithreadscalljs"
     }
   ]
 }
