@@ -79,6 +79,10 @@
     {
       "name": "launchscenes",
       "srcPath": "./feature/launchscenes"
+    },
+    {
+      "name": "akithreadscalljs",
+      "srcPath": "./feature/akithreadscalljs"
     }
   ]
 }

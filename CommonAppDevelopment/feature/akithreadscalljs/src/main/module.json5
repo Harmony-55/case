@@ -1,0 +1,10 @@
+{
+  "module": {
+    "name": "akithreadscalljs",
+    "type": "har",
+    "deviceTypes": [
+      "default",
+      "tablet"
+    ]
+  }
+}
