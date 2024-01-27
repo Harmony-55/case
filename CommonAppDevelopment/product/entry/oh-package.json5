@@ -27,7 +27,7 @@
     "@ohos/imageviewer": "file:../../feature/imageviewer",
     // 列表编辑实现方案
     "@ohos/pendingitems": "file:../../feature/pendingitems",
-    // Navigation页面跳转获取function方案
-    "@ohos/PageJumpViewDemo": "file:../../feature/pageJumpTransferFunction"
+    // Navigation页面跳转对象传递方案
+    "@ohos/NavigationParameterTransferView": "file:../../feature/navigationparametertransfer"
   }
 }

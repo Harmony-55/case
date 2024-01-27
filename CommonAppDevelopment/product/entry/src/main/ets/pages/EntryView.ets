@@ -21,22 +21,24 @@ import { BarChartPage } from '@ohos/barchart';
 import { AddressExchangeView } from '@ohos/addressexchange';
 import { ToDoList } from '@ohos/pendingitems';
 import { ImageViewerView } from '@ohos/imageviewer';
-import { PageJumpViewDemo } from '@ohos/PageJumpViewDemo';
+import { NavigationParameterTransferView, UserBookingInfo } from '@ohos/NavigationParameterTransferView';
 
 @Entry
 @Component
 struct EntryView {
+  private userBooking: UserBookingInfo = new UserBookingInfo('张山','332212199507270611','7F');
+  @State strUserBooking :string = JSON.stringify(this.userBooking);
   // TODO:需求：路由栈信息，待后续封装路由管理HAR
   @State listData: ListData[] = [
     new ListData($r("app.media.bar_chart"), 'MpChat柱状图', 'barChartSolution'),
-    new ListData($r("app.media.address_exchange"), '地址交换动画', 'addressExchange', 95),
+    new ListData($r("app.media.address_exchange"), '地址交换动画', 'addressExchange'),
     new ListData($r("app.media.tab_bar"), '自定义TabBar页签', 'customTabBar'),
     new ListData($r("app.media.secondary_linkage"), '列表二级联动', 'secondarylinkage'),
     new ListData($r("app.media.raw_file"), '读取RawFile文件部分内容', 'readRawFile'),
     new ListData($r("app.media.event_propagation"), '阻塞事件冒泡', 'eventTransmissionSolution'),
     new ListData($r("app.media.image_viewer"), '图片缩放功能实现', 'imageViewer'),
     new ListData($r("app.media.todo_list"), '列表编辑', 'pendingitems'),
-    new ListData($r("app.media.pageJump"), 'Navigation页面跳转获取function', 'navigationPageJump')
+    new ListData($r("app.media.pageJump"), 'Navigation页面跳转对象传递方案', 'navigationPageJump', this.strUserBooking)
   ];
   // Navigation路由栈,控制页面跳转
   @Provide('pageStack') pageStack: NavPathStack = new NavPathStack();
@@ -68,7 +70,7 @@ struct EntryView {
       } else if (name === 'pendingitems') {
         ToDoList()
       } else if (name === 'navigationPageJump') {
-        PageJumpViewDemo()
+        NavigationParameterTransferView()
       }
     }
     .hideTitleBar(true)
