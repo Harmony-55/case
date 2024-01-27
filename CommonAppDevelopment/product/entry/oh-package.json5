@@ -19,7 +19,7 @@
     "@ohos/custom-tabbar": "file:../../feature/customtabbar",
     // 二级联动方案
     "@ohos/secondarylinkage": "file:../../feature/secondarylinkage",
-    // MpChart图表实现案例
+    // 柱状图方案
     "@ohos/barchart": "file:../../feature/barchart",
     // 地址交换方案
     "@ohos/addressexchange": "file:../../feature/addressexchange",
@@ -27,6 +27,8 @@
     "@ohos/imageviewer": "file:../../feature/imageviewer",
     // 列表编辑实现方案
     "@ohos/pendingitems": "file:../../feature/pendingitems",
+    // Navigation页面跳转对象传递方案
+    "@ohos/NavigationParameterTransferView": "file:../../feature/navigationparametertransfer",
     // GBK转码UTF-8方案
     "@ohos/gbktranscoding": 'file:../../feature/gbktranscoding',
     // 自定义增删tab页签
