@@ -111,3 +111,9 @@ export struct AddressExchangeView {
     .margin($r('app.string.ohos_id_card_margin_start'))
   }
 }
+
+// 导出接口，供其他模块使用。
+@Builder
+export function createDynamicsImportView(): void {
+  AddressExchangeView();
+}
