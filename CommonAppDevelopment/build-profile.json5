@@ -103,6 +103,10 @@
     {
       "name": "variablewatch",
       "srcPath": "./feature/variablewatch"
+    },
+    {
+      "name": "nativesavepictosandbox",
+      "srcPath": "./feature/nativesavepictosandbox"
     }
   ]
 }
