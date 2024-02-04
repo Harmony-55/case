@@ -77,8 +77,7 @@
    ```c++   
    target_link_directories(nativesavepictosandbox PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/../../../libs/${OHOS_ARCH}/)
    target_link_libraries(nativesavepictosandbox PUBLIC libace_napi.z.so libzstd.so libnghttp2.so libcurl.so libhilog_ndk.z.so librawfile.z.so)
-   ```
-   
+   ```   
 4. 在前端通过调用Native中的saveImageOfInternet接口获取沙箱地址并将沙箱地址转换为url地址绑定到Image组件显示。传入的参数为js的资源对象、rawfile中的图片名、获取应用的文件路径。
 
    ```typescript
