@@ -13,6 +13,13 @@
  * limitations under the License.
  */
 
+/**
+ * 本例实现了对输入框样式的自定义。
+ * 许多应用都有自定义输入框样式的需求，如某些支持语音输入的应用，通常希望输入框后面能够有语音图标，
+ * 这里通过在TextInput组件前后添加Image组件实现了对输入框样式的自定义
+ * 同时对TextInput与其父组件设置相同的背景色以使得整体更加协调
+ */
+
 @Component
 struct CustomInputBox {
   controller: TextInputController = new TextInputController();
