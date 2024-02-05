@@ -47,7 +47,7 @@ export struct FunctionDialog {
       Button($r('app.string.button_info'))
         .onClick(() => {
           LocalDataManager.unLogin(this.context, () => {
-            this.controller.close()
+            this.controller.close();
           })
         })
     }

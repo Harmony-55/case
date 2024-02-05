@@ -13,4 +13,4 @@
  * limitations under the License.
  */
 
-export { Login } from './src/main/ets/pages/MainView'
+export { LoginPage } from './src/main/ets/pages/MainView'

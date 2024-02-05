@@ -37,95 +37,90 @@ export struct LoginDialog {
 
   // 登录页面弹窗
   build() {
-    Stack({ alignContent: Alignment.TopStart }) {
-      Column({ space: SpaceTen }) {
-        Row() {
-          Row({ space: SpaceTen }) {
-            Image($r('app.media.batman'))
-              .width($r('app.integer.user_image_height'))
-              .height($r('app.integer.user_image_height'))
-            Column({ space: SpaceTen }) {
-              Text($r('app.string.welcome_back'))
-                .fontWeight(FontWeight.Bold)
-                .fontSize($r('app.integer.font_size_mid'))
-                .fontColor(Color.Black)
+    Column({ space: SpaceTen }) {
+      Row() {
+        Row({ space: SpaceTen }) {
+          Image($r('app.media.batman'))
+            .width($r('app.integer.user_image_height'))
+            .height($r('app.integer.user_image_height'))
+          Column({ space: SpaceTen }) {
+            Text($r('app.string.welcome_back'))
+              .fontWeight(FontWeight.Bold)
+              .fontSize($r('app.integer.font_size_mid'))
+              .fontColor(Color.Black)
 
-              Text($r('app.string.more_wonderful_after_login'))
-                .fontColor($r('app.color.grey_3'))
-            }
-            .alignItems(HorizontalAlign.Start)
+            Text($r('app.string.more_wonderful_after_login'))
+              .fontColor($r('app.color.grey_3'))
           }
-          .alignItems(VerticalAlign.Center)
+          .alignItems(HorizontalAlign.Start)
         }
-        .width($r('app.string.size_full'))
-
-        Row() {
-          Text(this.userNumber)
-            .fontColor($r('app.color.grey_3'))
-            .fontWeight(FontWeight.Bold)
-            .padding({ left: $r('app.integer.padding_default') })
-        }
-        .height($r('app.integer.user_image_height'))
-        .width($r('app.string.size_full'))
-        .borderRadius($r('app.integer.border_radius'))
-        .backgroundColor($r('app.color.grey_e'))
-
-        Text($r('app.string.verify_server_tip'))
-          .fontColor($r('app.color.grey_6'))
-          .width($r('app.string.size_full'))
-          .textAlign(TextAlign.Start)
-
-        Row() {
-          Checkbox({ name: 'checkbox1' })
-            .select(this.isConfirmed)
-            .onChange((value: boolean) => {
-              this.isConfirmed = value
-            })
-          Text() {
-            Span($r('app.string.read_and_agree'))
-              .fontColor($r('app.color.grey_9'))
-            Span($r('app.string.server_proxy_rule_detail'))
-              .fontColor(Color.Orange)
-          }
-          .flexShrink(1) // flexShrink设置后，如果超出父组件，会被压缩
-        }
-        .width($r('app.string.size_full'))
         .alignItems(VerticalAlign.Center)
-        // 点击一键登录之后回到主页面
-        Button($r('app.string.phone_start_login'))
-          .fontColor(Color.White)
-          .borderRadius($r('app.integer.border_radius'))
-          .type(ButtonType.Normal)
-          .backgroundColor($r('app.color.grey_2'))
-          .onClick(() => {
-            if (this.isConfirmed) {
-              this.controller.close();
-              this.confirm();
-            } else {
-              // 调用Toast显示请先阅读并同意协议提示
-              promptAction.showToast({ message: $r('app.string.please_read_and_agree') });
-            }
-          })
-          .width($r('app.string.size_full'))
-          .height($r('app.integer.height_fifty'))
-        Row() {
-          Text($r('app.string.other_way_login'))
-            .fontColor($r('app.color.grey_7'))
-            .backgroundColor($r('app.color.transparent_7'))
-          Blank() // 在容器主轴方向上自动填充容器空余部分
-
-          Text($r('app.string.login_problems'))
-            .fontColor($r('app.color.grey_7'))
-            .backgroundColor($r('app.color.transparent_7'))
-        }
-        .width($r('app.string.size_full'))
       }
       .width($r('app.string.size_full'))
-      .height($r('app.string.size_full'))
-      .backgroundColor(Color.White)
-      .justifyContent(FlexAlign.Center)
-      .padding($r('app.integer.padding_default'))
+
+      Row() {
+        Text(this.userNumber)
+          .fontColor($r('app.color.grey_3'))
+          .fontWeight(FontWeight.Bold)
+          .padding({ left: $r('app.integer.padding_default') })
+      }
+      .height($r('app.integer.user_image_height'))
+      .width($r('app.string.size_full'))
+      .borderRadius($r('app.integer.border_radius'))
+      .backgroundColor($r('app.color.grey_e'))
+
+      Text($r('app.string.verify_server_tip'))
+        .fontColor($r('app.color.grey_6'))
+        .width($r('app.string.size_full'))
+        .textAlign(TextAlign.Start)
+
+      Row() {
+        Checkbox({ name: 'checkbox1' })
+          .select(this.isConfirmed)
+          .onChange((value: boolean) => {
+            this.isConfirmed = value
+          })
+        Text() {
+          Span($r('app.string.read_and_agree'))
+            .fontColor($r('app.color.grey_9'))
+          Span($r('app.string.server_proxy_rule_detail'))
+            .fontColor(Color.Orange)
+        }
+        .flexShrink(1) // flexShrink设置后，如果超出父组件，会被压缩
+      }
+      .width($r('app.string.size_full'))
+      .alignItems(VerticalAlign.Center)
+      // 点击一键登录之后回到主页面
+      Button($r('app.string.phone_start_login'))
+        .fontColor(Color.White)
+        .borderRadius($r('app.integer.border_radius'))
+        .type(ButtonType.Normal)
+        .backgroundColor($r('app.color.grey_2'))
+        .onClick(() => {
+          if (this.isConfirmed) {
+            this.controller.close();
+            this.confirm();
+          } else {
+            // 调用Toast显示请先阅读并同意协议提示
+            promptAction.showToast({ message: $r('app.string.please_read_and_agree') });
+          }
+        })
+        .width($r('app.string.size_full'))
+        .height($r('app.integer.height_fifty'))
+      Row() {
+        Text($r('app.string.other_way_login'))
+          .fontColor($r('app.color.grey_7'))
+          .backgroundColor($r('app.color.transparent_7'))
+        Blank() // 在容器主轴方向上自动填充容器空余部分
+        Text($r('app.string.login_problems'))
+          .fontColor($r('app.color.grey_7'))
+          .backgroundColor($r('app.color.transparent_7'))
+      }
+      .width($r('app.string.size_full'))
     }
-    .size({ width: $r('app.string.size_full'), height: $r('app.string.size_half') })
+    .width($r('app.string.size_full'))
+    .backgroundColor(Color.White)
+    .justifyContent(FlexAlign.Center)
+    .padding($r('app.integer.padding_default'))
   }
 }

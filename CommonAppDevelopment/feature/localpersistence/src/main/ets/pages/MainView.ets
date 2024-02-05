@@ -27,9 +27,11 @@ import promptAction from '@ohos.promptAction';
 
 // 间距
 const RowSpace = 15;
+// 间距
+const ColumnSpace = 16;
 
 @Component
-export struct Login {
+export struct LoginPage {
   // 全局保存的登录信息
   @StorageLink(userModelKey) userData: LoginUserModel = new LoginUserModel();
   // 当前context
@@ -67,35 +69,34 @@ export struct Login {
   }
 
   build() {
-    Stack({ alignContent: Alignment.TopStart }) {
-      Column() {
-        Text($r('app.string.welcome_back'))
-        Row({ space: RowSpace }) {
-          Image($r('app.media.avatar')).width($r('app.integer.user_image_height'))
-          Text(this.userData.userId > 0 ? this.userData.userName : $r('app.string.login_state_true'))
-        }
-        .width($r('app.string.size_full'))
-        .height($r('app.integer.row_height'))
-        .padding($r('app.integer.padding_default'))
-        .justifyContent(FlexAlign.Center)
-
-        // 点击Button进入功能页面
-        Button($r('app.string.go_other_page'))
-          .onClick(() => {
-            if (this.userData.userId > 0) {
-              this.functionDialogController.open()
-            } else {
-              this.dialogController.open()
-            }
-          })
+    Column({space: ColumnSpace}) {
+      Text($r('app.string.welcome_back'))
+      Row({ space: RowSpace }) {
+        Image($r('app.media.avatar'))
+          .width($r('app.integer.user_image_height'))
+          .height($r('app.integer.user_image_height'))
+        Text(this.userData.userId > 0 ? this.userData.userName : $r('app.string.login_state_true'))
       }
       .width($r('app.string.size_full'))
-      .height($r('app.string.size_full'))
-      .backgroundColor(Color.White)
-      .justifyContent(FlexAlign.Center)
+      .height($r('app.integer.row_height'))
       .padding($r('app.integer.padding_default'))
+      .justifyContent(FlexAlign.Center)
+
+      // 点击Button进入功能页面
+      Button($r('app.string.go_other_page'))
+        .onClick(() => {
+          if (this.userData.userId > 0) {
+            this.functionDialogController.open();
+          } else {
+            this.dialogController.open();
+          }
+        })
     }
-    .size({ width: $r('app.string.size_full'), height: $r('app.string.size_full') })
+    .width($r('app.string.size_full'))
+    .height($r('app.string.size_full'))
+    .backgroundColor(Color.White)
+    .justifyContent(FlexAlign.Center)
+    .padding($r('app.integer.padding_default'))
   }
 }
 
