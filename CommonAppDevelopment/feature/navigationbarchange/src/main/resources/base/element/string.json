@@ -54,12 +54,13 @@
     },
     {
       "name": "text_welcome",
-      "value": "欢迎 ！！！"
+      "value": "Hi~欢迎来到航班管家"
     },
     {
       "name": "text_new_user_registration",
-      "value": "新用户享特别大礼包！"
+      "value": "新用户注册享特别好礼"
     },
+    ,
     {
       "name": "text_load",
       "value": "登录/注册"
