@@ -50,6 +50,7 @@
    |   |---slidetohideanddisplace      // 滑动页面信息隐藏与组件位移效果案例
    |   |---variablewatch               // 多层嵌套类对象监听案例
    |   |---verifycode                  // 验证码布局
+   |   |---localpersistence           // 基础特性层-本地持久化登录信息方案
    |---libs
    |---product 
    |   |---entry                       // 产品定制层-应用入口
@@ -215,7 +216,11 @@ AKI提供了极简语法糖使用方式，一行代码完成JS与C/C++的无障�
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/verify_code.gif" width="200">
 
+#### 本地持久化登录信息案例
 
+本地持久化登录信息，是应用开发中必不可少的部分。本地持久化登录信息案例可以参考[详细说明文档](./CommonAppDevelopment/feature/localpersistence/README.md)。
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/local_persistence.gif" width="200">
 ### 公共能力层
 
 公共功能层用于存放公共基础能力，集中了例如公共UI组件、数据管理、外部交互以及工具库等的共享功能。应用与元服务都可以共享和调用这些公共能力。
