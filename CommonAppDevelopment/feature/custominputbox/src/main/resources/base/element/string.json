@@ -1,0 +1,20 @@
+{
+  "string": [
+    {
+      "name": "page_show",
+      "value": "page from package"
+    },
+    {
+      "name": "full_size",
+      "value": "100%"
+    },
+    {
+      "name": "input_box_placeholder",
+      "value": "说两句"
+    },
+    {
+      "name": "input_box_width",
+      "value": "80%"
+    }
+  ]
+}
