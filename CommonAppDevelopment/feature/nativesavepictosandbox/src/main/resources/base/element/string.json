@@ -1,0 +1,68 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "module description"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "description"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "label"
+    },
+    {
+      "name": "sandBox_font_size_20",
+      "value": "20"
+    },
+    {
+      "name": "sandBox_font_size_14",
+      "value": "14"
+    },
+    {
+      "name": "sandBox_margin",
+      "value": "10"
+    },
+    {
+      "name": "sandBox_radius",
+      "value": "10"
+    },
+    {
+      "name": "sandBox_borderRadius",
+      "value": "12"
+    },
+    {
+      "name": "sandBox_margin12",
+      "value": "12"
+    },
+    {
+      "name": "sandBox_padding",
+      "value": "12"
+    },
+    {
+      "name": "txt_Internet_sandBox_path",
+      "value": "网络图片沙箱路径:"
+    },
+    {
+      "name": "txt_Rawfile_sandBox_path",
+      "value": "Rawfile图片沙箱路径:"
+    },
+    {
+      "name": "tbn_RawFilePicture",
+      "value": "保存Rawfile图片到沙箱“"
+    },
+    {
+      "name": "tbn_InternetPicture",
+      "value": "保存网络图片到沙箱“"
+    },
+    {
+      "name": "native_sandbox_title",
+      "value": "Native保存图片到应用沙箱"
+    },
+    {
+      "name": "native_sandbox_description",
+      "value": "本示例主要介绍Native如何将网络上的图片及Rawfile中的图片保存到应用沙箱中。进入本场景页面时，前端调用native侧的saveImageOfInternet接口，将网络上的图片保存到应用沙箱中并将该图片的沙箱路径返回到前端显示；同时调用native侧的saveImageOfRawfile接口，将Rawfile中特定的一张图片保存到应用沙箱中并将该图片的沙箱路径返回到前端显示。"
+    }
+  ]
+}
