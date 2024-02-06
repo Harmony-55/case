@@ -14,6 +14,7 @@
  */
 
 import promptAction from '@ohos.promptAction';
+import { loginUserName } from './LoginUserModel';
 
 // 间距
 const SpaceTen = 10;
@@ -31,16 +32,18 @@ export struct LoginDialog {
   // 确定登录回调方法
   confirm: () => void = () => {};
   // 用户名
-  userNumber: string = '18888888888';
+  userNumber: string = loginUserName;
   // 判断是否同意协议
   isConfirmed: boolean = false;
+  // checkBox的key值
+  checkBoxKeyName: string = 'checkbox1';
 
   // 登录页面弹窗
   build() {
     Column({ space: SpaceTen }) {
       Row() {
         Row({ space: SpaceTen }) {
-          Image($r('app.media.batman'))
+          Image($r('app.media.avatar'))
             .width($r('app.integer.user_image_height'))
             .height($r('app.integer.user_image_height'))
           Column({ space: SpaceTen }) {
@@ -75,7 +78,7 @@ export struct LoginDialog {
         .textAlign(TextAlign.Start)
 
       Row() {
-        Checkbox({ name: 'checkbox1' })
+        Checkbox({ name: this.checkBoxKeyName })
           .select(this.isConfirmed)
           .onChange((value: boolean) => {
             this.isConfirmed = value

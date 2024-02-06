@@ -47,7 +47,7 @@ export class LocalDataManager {
       })
     }).catch((err: Error) => {
       callback(temUserData);
-      logger.info(TAG, 'Failed to get preferences. code = ' + err.name + ', message = '+ err.message);
+      logger.error(TAG, 'Failed to get preferences. code = ' + err.name + ', message = '+ err.message);
     })
   }
 
@@ -70,7 +70,7 @@ export class LocalDataManager {
         })
       })
     }).catch((err: Error) => {
-      logger.info(TAG, 'Failed to get preferences. code =' + err.name + ', message = '+ err.message);
+      logger.error(TAG, 'Failed to get preferences. code =' + err.name + ', message = '+ err.message);
     })
   }
 
@@ -94,7 +94,7 @@ export class LocalDataManager {
         })
       })
     }).catch((err: Error) => {
-      logger.info(TAG, 'Failed to get preferences. code =' + err.name + ', message = '+ err.message);
+      logger.error(TAG, 'Failed to get preferences. code =' + err.name + ', message = '+ err.message);
     })
   }
 }

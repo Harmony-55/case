@@ -15,7 +15,7 @@
 
 import { LoginDialog } from './LoginPage';
 import { LocalDataManager } from './LocalDataManager';
-import { LoginUserModel, userModelKey } from './LoginUserModel';
+import { loginUserId, LoginUserModel, loginUserName, userModelKey } from './LoginUserModel';
 import { FunctionDialog } from './FunctionPage';
 import promptAction from '@ohos.promptAction';
 
@@ -55,7 +55,7 @@ export struct LoginPage {
 
   // 点击确定登录的回调方法
   onConfirm() {
-    let temUserData = new LoginUserModel(1, '18888888888');
+    let temUserData = new LoginUserModel(loginUserId, loginUserName);
     LocalDataManager.setLoginUserModel(this.context, temUserData, () => {
       promptAction.showToast({ message: $r('app.string.login_success') });
     })
@@ -69,7 +69,7 @@ export struct LoginPage {
   }
 
   build() {
-    Column({space: ColumnSpace}) {
+    Column({ space: ColumnSpace }) {
       Text($r('app.string.welcome_back'))
       Row({ space: RowSpace }) {
         Image($r('app.media.avatar'))
@@ -79,7 +79,6 @@ export struct LoginPage {
       }
       .width($r('app.string.size_full'))
       .height($r('app.integer.row_height'))
-      .padding($r('app.integer.padding_default'))
       .justifyContent(FlexAlign.Center)
 
       // 点击Button进入功能页面

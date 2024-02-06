@@ -41,6 +41,7 @@ export struct FunctionDialog {
         Text($r('app.string.user_data'))
         Text(this.userData.userName)
       }
+      .justifyContent(FlexAlign.Center)
       .width($r('app.string.size_full'))
 
       // 点击之后退出登录，且返回主页面

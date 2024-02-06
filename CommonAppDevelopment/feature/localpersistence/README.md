@@ -41,14 +41,11 @@ static setLoginUserModel(context: Context, userData: LoginUserModel, callback: (
   // 获取Preferences实例
   let promise = data_preferences.getPreferences(context, userPreferenceKey);
   promise.then((object) => {
-    // TODO 知识点：将数据写入缓存的Preferences实例中
     let setPromise = object.put(userModelKey, JSON.stringify(userData));
     setPromise.then(() => {
       logger.info(TAG, 'success to putting value');
-      // TODO 知识点：可通过flush将Preferences实例持久化
       let flushPromise = object.flush();
       flushPromise.then(() => {
-        // TODO 知识点：使用AppStorage设置全局登录用户信息
         AppStorage.setOrCreate<LoginUserModel>(userModelKey, userData);
         callback();
         logger.info(TAG,'Succeeded in flushing');

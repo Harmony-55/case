@@ -26,6 +26,10 @@ export class LoginUserModel {
   }
 }
 
+// 登录的账号名
+export const loginUserName = '188****8888';
+// 登录的账号id
+export const loginUserId = 1;
 // data_preferences中用户信息key值
 export const userModelKey = 'loginUserModel';
 // data_preferences中preferences的key值
