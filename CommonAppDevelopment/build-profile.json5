@@ -140,6 +140,10 @@
     {
       "name": "swipersmoothvariation",
       "srcPath": "./feature/swipersmoothvariation"
+    },
+    {
+      "name": "nativesavepictosandbox",
+      "srcPath": "./feature/nativesavepictosandbox"
     }
   ]
 }
