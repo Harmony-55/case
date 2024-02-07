@@ -14,6 +14,7 @@
  */
 import { TopTabContent } from '../model/DataModel'
 import { VideoSwiper } from './VideoSwiper';
+import { DynamicsRouter, RouterNameConstants } from '@ohos/dynamicsRouter/Index';
 
 /**
  * 实现步骤：
@@ -78,4 +79,17 @@ export struct ShortVideo {
     .hideTitleBar(true)
     .backgroundColor($r('app.color.background_color'))
   }
+}
+
+// 创建WrappedBuilder对象，动态路由跳转时构建页面
+@Builder
+export function getShortVideo(): void {
+  ShortVideo();
+}
+
+// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
+let builderName = RouterNameConstants.ROUTER_NAME_SHORT_VIDEO;
+if(!DynamicsRouter.getBuilder(builderName)){
+  let builder: WrappedBuilder<[object]> = wrapBuilder(getShortVideo);
+  DynamicsRouter.registerBuilder(builderName, builder);
 }
