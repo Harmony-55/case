@@ -141,6 +141,10 @@
       "srcPath": "./feature/swipersmoothvariation"
     },
     {
+      "name": "nativesavepictosandbox",
+      "srcPath": "./feature/nativesavepictosandbox"
+    },
+    {
       "name": "swipercomponent",
       "srcPath": "./feature/swipercomponent"
     },
