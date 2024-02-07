@@ -37,6 +37,10 @@
       "value": 140
     },
     {
+      "name": "sandBox_image_height180",
+      "value": 180
+    },
+    {
       "name": "sandBox_font_size_14",
       "value": 14
     }

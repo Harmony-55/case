@@ -14,8 +14,8 @@
  */
 
 /** 实现步骤
- * 1. 在aboutToAppear中调用native侧saveImageOfRawfile接口，将返回的沙箱路径转换为Uri路径后绑定到Image组件
- * 2. 在aboutToAppear中调用native侧saveImageOfInternet接口，将返回的沙箱路径转换为Uri路径后绑定到Image组件
+ * 1. 调用native侧saveImageOfInternet接口，将返回的沙箱路径转换为Uri路径后绑定到Image组件
+ * 2. 调用native侧saveImageOfRawfile接口，将返回的沙箱路径转换为Uri路径后绑定到Image组件
  */
 
 import fileUri from "@ohos.file.fileuri";
@@ -78,8 +78,8 @@ export struct NativePictureToSandboxView {
               .backgroundColor('0000FF')
               .alignSelf(ItemAlign.Start)
           }
-          .justifyContent(FlexAlign.Center)
           .width('70%')
+          .height($r('app.integer.sandBox_image_height180'))
         }
       }
       .backgroundColor('#FFFFFF')
@@ -87,7 +87,7 @@ export struct NativePictureToSandboxView {
       .borderRadius($r('app.integer.common_radius'))
       .padding($r('app.integer.sandBox_padding12'))
       .margin($r('app.integer.sandBox_margin12'))
-      .width('95%')
+      .width('100%')
       // 保存Rawfile图片到沙箱
       Column() {
         Row() {
@@ -126,8 +126,8 @@ export struct NativePictureToSandboxView {
               .backgroundColor('0000FF')
               .alignSelf(ItemAlign.Start)
           }
-          .justifyContent(FlexAlign.Center)
           .width('70%')
+          .height($r('app.integer.sandBox_image_height180'))
         }
       }
       .backgroundColor('#FFFFFF')
@@ -135,8 +135,8 @@ export struct NativePictureToSandboxView {
       .borderRadius($r('app.string.sandBox_radius'))
       .padding($r('app.string.sandBox_padding'))
       .margin($r('app.string.sandBox_margin12'))
-      .width('95%')
-    }
+      .width('100%')
+    }.padding($r('app.string.ohos_id_card_padding_start'))
     .height('100%')
   }
 }

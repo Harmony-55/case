@@ -38,6 +38,7 @@ import { VerifyCodeView } from '@ohos/verifycode';
 import { NativeProgressNotify } from '@ohos/nativeprogressnotify';
 import { VibrateEffectView } from '@ohos/vibrateeffect';
 import { SwiperSmoothVariation } from '@ohos/swipersmoothvariation';
+import { NativePictureToSandboxView } from '@ohos/nativesavepictosandbox';
 
 
 @Entry
@@ -70,7 +71,8 @@ struct EntryView {
     new ListData($r("app.media.verify_code"), '验证码布局案例', 'verifyCode', 3, true, '25%', 'UI布局'),
     new ListData($r('app.media.native_progress_notify'), '在Native侧实现进度通知功能', 'nativeProgressNotify', 2, false, '25%', 'Native'),
     new ListData($r('app.media.vibrate_effect'), '使用弹簧曲线实现抖动动画及手机振动效果案例', 'vibrateEffect', 1, false, '25%', '动效'),
-    new ListData($r("app.media.swiper_smooth_variation"), 'Swiper高度可变化效果实现', 'swiperSmoothVariation', 2, false, '25%', '动效')
+    new ListData($r("app.media.swiper_smooth_variation"), 'Swiper高度可变化效果实现', 'swiperSmoothVariation', 2, false, '25%', '动效'),
+    new ListData($r('app.media.native_image2sandbox'), 'native保存图片到沙箱', 'nativesavepictosandbox', 2, false, '25%', 'Native')
   ];
   // Navigation路由栈,控制页面跳转
   @Provide('pageStack') pageStack: NavPathStack = new NavPathStack();
@@ -147,6 +149,8 @@ struct EntryView {
       } else if (name === 'swiperSmoothVariation') {
         // Swiper高度可变化效果实现
         SwiperSmoothVariation()
+      } else if (name === 'nativesavepictosandbox') {
+        NativePictureToSandboxView();
       }
     }
     .hideTitleBar(true)
