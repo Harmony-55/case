@@ -21,7 +21,9 @@
   "author": "",
   "license": "Apache-2.0",
   "dependencies": {
-    "libnativerawfile.so": "file:./src/main/cpp/types/libnativerawfile",
+    // 预加载so
+    "libpreloadso.so": "file:./src/main/cpp/types/libpreloadso",
+    "libnativerawfileapi.so": "file:./src/main/cpp/types/libnativerawfileapi",
     // 公共特性模块
     "@ohos/base": "file:../../common/utils"
   }
