@@ -50,7 +50,8 @@
           "@ohos/navigationbarchange",
           "@ohos/mediafullscreen",
           "@ohos/citysearch",
-          "@ohos/waterripples"
+          "@ohos/waterripples",
+          "@ohos/foldablescreencases"
         ]
       }
     }
