@@ -55,7 +55,8 @@ struct EntryView {
     new ListData($r("app.media.swiper_smooth_variation"), 'Swiper高度可变化效果实现', RouterNameConstants.ROUTER_NAME_SWIPER_SMOOTH_VARIATION, 2, false, '25%', RouterPathConstants.ROUTER_PATH_SWIPER_SMOOTH_VARIATION, '动效'),
     new ListData($r("app.media.navigation_bar_change"), '状态栏显隐变化', RouterNameConstants.ROUTER_NAME_NAVIGATION_BAR_CHANGE, 2, false, '25%', RouterPathConstants.ROUTER_PATH_NAVIGATION_BAR_CHANGE, '动效'),
     new ListData($r("app.media.media_fullscreen"), '视频全屏切换', RouterNameConstants.ROUTER_NAME_MEDIA_FULL_SCREEN, 2, false, '25%', RouterPathConstants.ROUTER_PATH_MEDIA_FULL_SCREEN, 'UI布局'),
-    new ListData($r("app.media.city_search"), '选择城市', RouterNameConstants.ROUTER_NAME_CITY_SEARCH, 2, false, '25%', RouterPathConstants.ROUTER_PATH_CITY_SEARCH, 'UI布局')
+    new ListData($r("app.media.city_search"), '选择城市', RouterNameConstants.ROUTER_NAME_CITY_SEARCH, 2, false, '25%', RouterPathConstants.ROUTER_PATH_CITY_SEARCH, 'UI布局'),
+    new ListData($r("app.media.water_ripples"), '听歌识曲水波纹案例', RouterNameConstants.ROUTER_NAME_WATER_RIPPLES, 1, false, '25%', RouterPathConstants.ROUTER_PATH_WATER_RIPPLES, '动效')
   ];
 
   aboutToAppear(): void {
