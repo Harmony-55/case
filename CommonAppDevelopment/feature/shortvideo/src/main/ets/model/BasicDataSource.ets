@@ -18,10 +18,10 @@
  * IDataSource处理数据监听的基本实现
  */
 export abstract class BasicDataSource implements IDataSource {
-  private listeners: DataChangeListener[] = []
+  private listeners: DataChangeListener[] = [];
 
   // 获取数组长度
-  public abstract totalCount(): number
+  public abstract totalCount(): number;
 
   // 获取指定索引数据
   public getData(index: number): void {
@@ -37,7 +37,7 @@ export abstract class BasicDataSource implements IDataSource {
 
   // 为对应的LazyForEach组件在数据源处去除listener监听
   unregisterDataChangeListener(listener: DataChangeListener): void {
-    const pos = this.listeners.indexOf(listener)
+    const pos = this.listeners.indexOf(listener);
     if (pos >= 0) {
       this.listeners.splice(pos, 1);
     }

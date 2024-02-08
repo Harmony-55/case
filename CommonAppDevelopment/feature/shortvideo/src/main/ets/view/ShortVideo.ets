@@ -24,9 +24,9 @@ import { DynamicsRouter, RouterNameConstants } from '@ohos/dynamicsRouter/Index'
 
 @Component
 export struct ShortVideo {
-  @State currentIndex: number = 1 // 当前tab下表
-  scroller: Scroller = new Scroller() // scroller控制器初始化
-  private topTabListData: TopTabContent = new TopTabContent() // 初始化顶部tab数据
+  @State currentIndex: number = 1; // 当前tab下表
+  scroller: Scroller = new Scroller(); // scroller控制器初始化
+  private topTabListData: TopTabContent = new TopTabContent(); // 初始化顶部tab数据
 
   build() {
     NavDestination() {
@@ -40,6 +40,11 @@ export struct ShortVideo {
             .width($r('app.integer.search_icon_width'))
             .height($r('app.integer.search_icon_height'))
           List({ scroller: this.scroller }) {
+            /*
+             *性能知识点：列表中数据较多且不确定的情况下，使用LazyForEach进行数据循环渲染。
+             *当组件滑出可视区域外时，框架会进行组件销毁回收以降低内存占用。
+             *文档参考链接：https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V2/arkts-rendering-control-lazyforeach-0000001524417213-V2
+             */
             LazyForEach(this.topTabListData, (item: string, index) => {
               ListItem() {
                 Column() {

@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-import { Side } from './Side'
-import { Namenew } from './Side'
+import { Side } from './Side';
+import { Namenew } from './Side';
 import { BasicDataSource } from '../model/BasicDataSource';
 import { VideoData } from '../model/DataModel';
 
@@ -22,12 +22,12 @@ let videoIndex: number = 0;
 
 @Component
 export struct VideoSwiper {
-  private swiperController: SwiperController = new SwiperController()
-  controller: VideoController = new VideoController()
-  @State playBoo: boolean = true // 是否为播放状态
-  @State ind: number = 0
-  @State videoUpdata: number = 0
-  private data: VideoNew = new VideoNew()
+  private swiperController: SwiperController = new SwiperController();
+  controller: VideoController = new VideoController();
+  @State playBoo: boolean = true; // 是否为播放状态
+  @State ind: number = 0;
+  @State videoUpdata: number = 0;
+  private data: VideoNew = new VideoNew();
   videoData: Array<VideoData> = [
     {
       video: $r('app.media.video1'),
@@ -37,9 +37,9 @@ export struct VideoSwiper {
       controller: this.controller,
       auto: true,
       head: $r('app.media.photo33'),
-      upCount: '1234',
-      leavCount: '2234',
-      collectCount: '3234',
+      likeCount: '1234',
+      commentCount: '2234',
+      favoriteCount : '3234',
       shareCount: '4234',
       mus: '猫长藓要多晒太阳',
       play: true,
@@ -55,9 +55,9 @@ export struct VideoSwiper {
       controller: this.controller,
       auto: true,
       head: $r('app.media.photo35'),
-      upCount: '7890',
-      leavCount: '8890',
-      collectCount: '9990',
+      likeCount: '7890',
+      commentCount: '8890',
+      favoriteCount : '9990',
       shareCount: '9991',
       mus: '栈桥海鸥',
       play: true,
@@ -73,9 +73,9 @@ export struct VideoSwiper {
       controller: this.controller,
       auto: true,
       head: $r('app.media.photo37'),
-      upCount: '4567',
-      leavCount: '5567',
-      collectCount: '6667',
+      likeCount: '4567',
+      commentCount: '5567',
+      favoriteCount : '6667',
       shareCount: '7667',
       mus: '社恐',
       play: true,
@@ -86,19 +86,19 @@ export struct VideoSwiper {
   ]
 
   onPageShow() {
-    this.data.getData(this.ind).controller.start()
+    this.data.getData(this.ind).controller.start();
   }
 
   onPageHide() {
-    this.data.getData(this.ind).controller.pause()
+    this.data.getData(this.ind).controller.pause();
   }
 
   aboutToAppear() {
     if (videoIndex) {
-      this.ind = videoIndex
+      this.ind = videoIndex;
     }
     for (let i = 0; i < this.videoData.length; i++) {
-      this.data.pushData(this.videoData[i])
+      this.data.pushData(this.videoData[i]);
     }
   }
 
@@ -120,24 +120,24 @@ export struct VideoSwiper {
                   .autoPlay(item.auto)
                   .controls(false) // 控制视频播放的控制栏是否显示
                   .onPrepared((e) => {
-                    item.controller.start()
+                    item.controller.start();
                   })
                   .onStart(() => {
-                    item.play = true
-                    this.playBoo = this.data.getData(this.ind).play
+                    item.play = true;
+                    this.playBoo = this.data.getData(this.ind).play;
                   })
                   .onPause(() => {
-                    item.play = false
-                    this.playBoo = this.data.getData(this.ind).play
+                    item.play = false;
+                    this.playBoo = this.data.getData(this.ind).play;
                   })
                   .onUpdate((e) => {
-                    this.videoUpdata = e.time
+                    this.videoUpdata = e.time;
                   })
                   .onClick(() => {
                     if (item.play) {
-                      item.controller.pause()
+                      item.controller.pause();
                     } else {
-                      item.controller.start()
+                      item.controller.start();
                     }
                   })
                   .onVisibleAreaChange([0.0, 1.0], (isVisisble: boolean, currentRatio: number) => {
@@ -147,9 +147,9 @@ export struct VideoSwiper {
                   })
                 Side({
                   head: item.head,
-                  upCount: item.upCount,
-                  leavCount: item.leavCount,
-                  collectCount: item.collectCount,
+                  likeCount: item.likeCount,
+                  commentCount: item.commentCount,
+                  favoriteCount : item.favoriteCount ,
                   shareCount: item.shareCount,
                   idx: item.idx
                 })
@@ -212,9 +212,9 @@ export struct VideoSwiper {
             if (!this.playBoo) {
               Image($r('app.media.pau')).height($r('app.integer.play_icon_size')).width($r('app.integer.play_icon_size'))
                 .onClick(() => {
-                  item.controller.start()
-                  item.play = true
-                  this.playBoo = true
+                  item.controller.start();
+                  item.play = true;
+                  this.playBoo = true;
                 })
             }
           }.width('100%').height('100%').padding($r('app.integer.stack_padding'))
@@ -233,9 +233,9 @@ export struct VideoSwiper {
       .itemSpace(0)
       .curve(Curve.Linear)
       .onChange((index) => {
-        this.ind = index
-        this.playBoo = true
-        videoIndex = index
+        this.ind = index;
+        this.playBoo = true;
+        videoIndex = index;
       })
     }
     .width('100%')
@@ -244,27 +244,27 @@ export struct VideoSwiper {
 }
 
 class VideoNew extends BasicDataSource {
-  videoNew: Array<VideoData> = []
+  videoNew: Array<VideoData> = [];
 
   // // 获取数组长度
   public totalCount(): number {
-    return this.videoNew.length
+    return this.videoNew.length;
   }
 
   // 获取指定索引数据
   public getData(index: number): VideoData {
-    return this.videoNew[index]
+    return this.videoNew[index];
   }
 
   // 改变单个数据
   public addData(index: number, data: VideoData): void {
-    this.videoNew.splice(index, 0, data)
-    this.notifyDataAdd(index)
+    this.videoNew.splice(index, 0, data);
+    this.notifyDataAdd(index);
   }
 
   // 添加数据
   public pushData(data: VideoData): void {
-    this.videoNew.push(data)
-    this.notifyDataAdd(this.videoNew.length - 1)
+    this.videoNew.push(data);
+    this.notifyDataAdd(this.videoNew.length - 1);
   }
 }

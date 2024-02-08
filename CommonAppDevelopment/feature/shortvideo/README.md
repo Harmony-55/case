@@ -11,7 +11,7 @@
 **使用说明**
 
 1. 上下滑动可以切换视频。
-2. 点击屏幕暂定视频，再次点击继续播放。
+2. 点击屏幕暂停视频，再次点击继续播放。
 
 ### 实现思路
 
@@ -36,7 +36,7 @@
 2. 在Swiper组件中使用Video组件承载视频。源码参考[VideoSwiper.ets](./src/main/ets/view/VideoSwiper.ets)。
 
    ```typescript
-   // Vedio组件
+   // Video组件
     Video({
       src: item.video,
       controller: item.controller
@@ -73,5 +73,7 @@
 
 ### 参考资料
 [Swiper](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-container-swiper-0000001774121298)
+
 [Video](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-media-components-video-0000001821000921)
+
 [LazyForEach详细用法](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-rendering-control-lazyforeach-0000001820879609)

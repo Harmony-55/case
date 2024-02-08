@@ -15,15 +15,15 @@
 
 @Component
 export struct Side {
-  @State head: Resource = $r('app.media.app_icon') // 头像
-  @State upCount: string = '' // 点赞数量
-  @State leavCount: string = '' // 评论数量
-  @State collectCount: string = '' // 收藏数量
-  @State shareCount: string = '' // 分享数量
-  @State flag: boolean = true // 是否关注
-  @State flag1: boolean = true // 是否点赞
-  @State flag2: boolean = true // 是否收藏
-  @State idx: number = 0 // 用户下标
+  @State head: Resource = $r('app.media.app_icon'); // 头像
+  @State likeCount: string = ''; // 点赞数量
+  @State commentCount: string = ''; // 评论数量
+  @State favoriteCount : string = ''; // 收藏数量
+  @State shareCount: string = ''; // 分享数量
+  @State isFocus: boolean = true; // 是否关注
+  @State isLike: boolean = true; // 是否点赞
+  @State isFavorite: boolean = true; // 是否收藏
+  @State idx: number = 0; // 用户下标
 
   build() {
     Column() {
@@ -36,7 +36,7 @@ export struct Side {
             width: 1,
             color: Color.White
           })
-        if (this.flag) {
+        if (this.isFocus) {
           Image($r('app.media.img'))
             .width($r('app.integer.concern_size'))
             .height($r('app.integer.concern_size'))
@@ -45,11 +45,11 @@ export struct Side {
             .transition({})
             .onClick(() => {
               animateTo({ duration: 200, curve: Curve.EaseInOut }, () => {
-                this.flag = !this.flag
+                this.isFocus = !this.isFocus;
               })
             })
         }
-        if (!this.flag) {
+        if (!this.isFocus) {
           Image($r('app.media.follow1'))
             .width($r('app.integer.concern_size'))
             .height($r('app.integer.concern_size'))
@@ -58,49 +58,49 @@ export struct Side {
             .transition({})
             .onClick(() => {
               animateTo({ duration: 200, curve: Curve.EaseInOut }, () => {
-                this.flag = !this.flag
+                this.isFocus = !this.isFocus;
               })
             })
         }
       }.width('100%').height($r('app.integer.avatar_height')).padding({ bottom: $r('app.integer.avatar_padding_bottom') })
 
       Column() {
-        if (this.flag1) {
+        if (this.isLike) {
           Image($r('app.media.fabulous'))
             .height($r('app.integer.fabulous_height'))
             .width($r('app.integer.fabulous_width'))
             .objectFit(ImageFit.ScaleDown)
             .transition({})
             .onClick(() => {
-              let upCountNum = Number(this.upCount);
-              upCountNum++;
-              this.upCount = '' + upCountNum;
+              let likeCountNum = Number(this.likeCount);
+              likeCountNum++;
+              this.likeCount = '' + likeCountNum;
               animateTo({ duration: 200, curve: Curve.EaseInOut }, () => {
-                this.flag1 = !this.flag1
+                this.isLike = !this.isLike;
               })
             })
             .margin({bottom: $r('app.integer.fabulous_margin_bottom')})
-          Text(this.upCount)
+          Text(this.likeCount)
             .fontSize($r('app.integer.fabulous_font_size'))
             .fontColor(Color.White)
             .opacity($r('app.float.fabulous_opacity'))
         }
-        if (!this.flag1) {
+        if (!this.isLike) {
           Image($r('app.media.fabulo'))
             .height($r('app.integer.fabulous_height'))
             .width($r('app.integer.fabulous_width'))
             .objectFit(ImageFit.ScaleDown)
             .transition({})
             .onClick(() => {
-              let upCountNum = Number(this.upCount);
-              upCountNum--;
-              this.upCount = '' + upCountNum;
+              let likeCountNum = Number(this.likeCount);
+              likeCountNum--;
+              this.likeCount = '' + likeCountNum;
               animateTo({ duration: 200, curve: Curve.EaseInOut }, () => {
-                this.flag1 = !this.flag1
+                this.isLike = !this.isLike;
               })
             })
             .margin({bottom: $r('app.integer.fabulous_margin_bottom')})
-          Text(this.upCount)
+          Text(this.likeCount)
             .fontSize($r('app.integer.fabulous_font_size'))
             .fontColor(Color.White)
             .opacity($r('app.float.fabulous_opacity'))
@@ -114,7 +114,7 @@ export struct Side {
           .width($r('app.integer.fabulous_width'))
           .objectFit(ImageFit.ScaleDown)
           .margin({bottom: $r('app.integer.fabulous_margin_bottom')})
-        Text(this.leavCount)
+        Text(this.commentCount)
           .fontSize($r('app.integer.fabulous_font_size'))
           .fontColor(Color.White)
           .opacity($r('app.float.fabulous_opacity'))
@@ -122,40 +122,40 @@ export struct Side {
       .height($r('app.integer.all_fabulous_height'))
 
       Column() {
-        if (this.flag2) {
+        if (this.isFavorite) {
           Image($r('app.media.ic_public_highlightsed_white'))
             .height($r('app.integer.fabulous_height'))
             .width($r('app.integer.fabulous_width'))
             .transition({})
             .onClick(() => {
-              let collectCountNum = Number(this.collectCount);
-              collectCountNum++;
-              this.collectCount = '' + collectCountNum;
+              let favoriteCountNum = Number(this.favoriteCount);
+              favoriteCountNum++;
+              this.favoriteCount  = '' + favoriteCountNum;
               animateTo({ duration: 200, curve: Curve.EaseInOut }, () => {
-                this.flag2 = !this.flag2
+                this.isFavorite = !this.isFavorite;
               })
             })
             .margin({bottom: $r('app.integer.fabulous_margin_bottom')})
-          Text(this.collectCount)
+          Text(this.favoriteCount )
             .fontSize($r('app.integer.fabulous_font_size'))
             .fontColor(Color.White)
             .opacity($r('app.float.fabulous_opacity'))
         }
-        if (!this.flag2) {
+        if (!this.isFavorite) {
           Image($r('app.media.ic_public_highlightsed_yellow'))
             .height($r('app.integer.fabulous_height'))
             .width($r('app.integer.fabulous_width'))
             .transition({})
             .onClick(() => {
-              let collectCountNum = Number(this.collectCount);
-              collectCountNum--;
-              this.collectCount = '' + collectCountNum;
+              let favoriteCountNum = Number(this.favoriteCount );
+              favoriteCountNum--;
+              this.favoriteCount  = '' + favoriteCountNum;
               animateTo({ duration: 200, curve: Curve.EaseInOut }, () => {
-                this.flag2 = !this.flag2
+                this.isFavorite = !this.isFavorite;
               })
             })
             .margin({bottom: $r('app.integer.fabulous_margin_bottom')})
-          Text(this.collectCount)
+          Text(this.favoriteCount )
             .fontSize($r('app.integer.fabulous_font_size'))
             .fontColor(Color.White)
             .opacity($r('app.float.fabulous_opacity'))
