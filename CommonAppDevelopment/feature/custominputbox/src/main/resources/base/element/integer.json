@@ -1,0 +1,32 @@
+{
+  "integer": [
+    {
+      "name": "input_box_image_size",
+      "value": 35
+    },
+    {
+      "name": "input_box_height",
+      "value": 50
+    },
+    {
+      "name": "input_box_placeholder_font_size",
+      "value": 14
+    },
+    {
+      "name": "input_box_font_size",
+      "value": 15
+    },
+    {
+      "name": "input_box_border_radius",
+      "value": 12
+    },
+    {
+      "name": "page_padding",
+      "value": 12
+    },
+    {
+      "name": "input_box_padding",
+      "value": 10
+    }
+  ]
+}
