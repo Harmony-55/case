@@ -54,6 +54,7 @@
    |   |---customcalendarpickerdialog  // 基础特性层-自定义日历选择器
    |   |---navigationbarchange         // 基础特性层-状态栏显隐变化案例
    |   |---customview                  // 基础特性层-自定义视图实现Tab效果
+   |   |---waterripples                // 基础特性层-听歌识曲水波纹特效案例
    |---libs
    |---product 
    |   |---entry                       // 产品定制层-应用入口
@@ -235,7 +236,7 @@ AKI提供了极简语法糖使用方式，一行代码完成JS与C/C++的无障�
 
 本示例介绍使用Scroll组件的滚动事件 **onScroll** 实现状态栏显隐变化。该场景多用于各种软件的首页、我的等页面中。状态栏显隐变化的方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/navigationbarchange/README.md)。
 
-<img src="./CommonAppDevelopment/screenshots/device/NavigationBarChange.gif" width="200">
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/navigation_bar_change.gif" width="200">
 
 #### 自定义视图实现Tab效果
 
@@ -243,13 +244,19 @@ AKI提供了极简语法糖使用方式，一行代码完成JS与C/C++的无障�
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_view.gif" width="200">
 
+#### 听歌识曲水波纹特效案例
+
+本示例介绍水波纹的特效。该场景多用于各种软件的按钮。听歌识曲水波纹特效案例可以参考此[详细说明文档](./CommonAppDevelopment/feature/waterripples/README.md)。
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/water_ripples.gif" width="200">
+
 ### 公共能力层
 
 公共功能层用于存放公共基础能力，集中了例如公共UI组件、数据管理、外部交互以及工具库等的共享功能。应用与元服务都可以共享和调用这些公共能力。
 
 公共能力层为上层的基础特性层和产品定制层提供稳定可靠的功能支持，确保整个应用/元服务的稳定性和可维护性。
 
-应用通用开发范例App公共能力层包含以下模块：[**日志打印**](./CommonAppDevelopment/common/utils/src/main/ets/log/Logger.ets)
+应用通用开发范例App公共能力层包含以下模块：[**日志打印**](./CommonAppDevelopment/common/utils/src/main/ets/log/Logger.ets)、[**功能介绍布局**](./CommonAppDevelopment/common/utils/src/main/ets/component/FunctionDescription.ets)
 
 ## 配套平台
 
