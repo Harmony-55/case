@@ -175,6 +175,10 @@
     {
       "name": "foldablescreencases",
       "srcPath": "./feature/foldablescreencases"
+    },
+    {
+      "name": "shortvideo",
+      "srcPath": "./feature/shortvideo",
     }
   ]
 }
