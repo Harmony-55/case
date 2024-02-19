@@ -14,25 +14,27 @@
  */
 
 import { Side } from './Side';
-import { Namenew } from './Side';
+import { VideoDes } from './Side';
 import { BasicDataSource } from '../model/BasicDataSource';
 import { VideoData } from '../model/DataModel';
 
+// 视频下标
 let videoIndex: number = 0;
 
+// 视频划动组件
 @Component
 export struct VideoSwiper {
   private swiperController: SwiperController = new SwiperController();
   controller: VideoController = new VideoController();
   @State playBoo: boolean = true; // 是否为播放状态
-  @State ind: number = 0;
-  @State videoUpdata: number = 0;
+  @State index: number = 0; // 当前视频下标
+  @State videoPress: number = 0; // 视频播放进度
   private data: VideoNew = new VideoNew();
   videoData: Array<VideoData> = [
     {
       video: $r('app.media.video1'),
       name: '@北大是只猫',
-      des: '欢迎来到霍格莫德村',
+      description: '欢迎来到霍格莫德村',
       time: '2024-1-3 14:52',
       controller: this.controller,
       auto: true,
@@ -41,16 +43,15 @@ export struct VideoSwiper {
       commentCount: '2234',
       favoriteCount : '3234',
       shareCount: '4234',
-      mus: '猫长藓要多晒太阳',
+      hotspot: '猫长藓要多晒太阳',
       play: true,
-      start: true,
-      idx: 0,
+      index: 0,
       duration: 3
     },
     {
       video: $r('app.media.video2'),
       name: '@谭 雪',
-      des: '#栈桥',
+      description: '#栈桥',
       time: '2024-1-2 10:52',
       controller: this.controller,
       auto: true,
@@ -59,16 +60,15 @@ export struct VideoSwiper {
       commentCount: '8890',
       favoriteCount : '9990',
       shareCount: '9991',
-      mus: '栈桥海鸥',
+      hotspot: '栈桥海鸥',
       play: true,
-      start: true,
-      idx: 1,
+      index: 1,
       duration: 3
     },
     {
       video: $r('app.media.video3'),
       name: '@刘格格',
-      des: '生活不止眼前的苟且，还有诗和远方',
+      description: '生活不止眼前的苟且，还有诗和远方',
       time: '2024-1-2 16:03',
       controller: this.controller,
       auto: true,
@@ -77,25 +77,27 @@ export struct VideoSwiper {
       commentCount: '5567',
       favoriteCount : '6667',
       shareCount: '7667',
-      mus: '社恐',
+      hotspot: '社恐',
       play: true,
-      start: true,
-      idx: 2,
+      index: 2,
       duration: 3
     }
   ]
 
+  // 页面展示的时候，视频开始播放
   onPageShow() {
-    this.data.getData(this.ind).controller.start();
+    this.data.getData(this.index).controller.start();
   }
 
+  // 页面隐藏时，视频停止播放
   onPageHide() {
-    this.data.getData(this.ind).controller.pause();
+    this.data.getData(this.index).controller.pause();
   }
 
+  // 视频数据初始化
   aboutToAppear() {
     if (videoIndex) {
-      this.ind = videoIndex;
+      this.index = videoIndex;
     }
     for (let i = 0; i < this.videoData.length; i++) {
       this.data.pushData(this.videoData[i]);
@@ -104,34 +106,39 @@ export struct VideoSwiper {
 
   build() {
     Column() {
-      Swiper(this.swiperController) {
+      Swiper(this.swiperController) { // 使用Swiper组件实现滑动轮播显示的能力
+        /*
+         *性能知识点：列表中数据较多且不确定的情况下，使用LazyForEach进行数据循环渲染。
+         *当组件滑出可视区域外时，框架会进行组件销毁回收以降低内存占用。
+         *文档参考链接：https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V2/arkts-rendering-control-lazyforeach-0000001524417213-V2
+         */
         LazyForEach(this.data, (item: VideoData, index: number) => {
-          Stack({ alignContent: Alignment.Center }) {
-            Stack({ alignContent: Alignment.BottomStart }) {
-              Stack({ alignContent: Alignment.BottomEnd }) {
-                Video({
+          Stack({ alignContent: Alignment.Center }) {  // 点击屏幕时，显示暂停图标
+            Stack({ alignContent: Alignment.BottomStart }) { // 展示视频信息
+              Stack({ alignContent: Alignment.BottomEnd }) { // 视频播放组件
+                Video({ // 使用Video组件实现播放视频并控制其播放状态
                   src: item.video,
                   controller: item.controller
                 })
                   .width('100%')
                   .height('100%')
-                  .objectFit(ImageFit.Contain)
+                  .objectFit(ImageFit.Contain) // 保持宽高比进行缩小或者放大，使得图片完全显示在显示边界内
                   .loop(true)
                   .autoPlay(item.auto)
                   .controls(false) // 控制视频播放的控制栏是否显示
-                  .onPrepared((e) => {
+                  .onPrepared((e) => { // 准备事件回调
                     item.controller.start();
                   })
                   .onStart(() => {
                     item.play = true;
-                    this.playBoo = this.data.getData(this.ind).play;
+                    this.playBoo = this.data.getData(this.index).play;
                   })
                   .onPause(() => {
                     item.play = false;
-                    this.playBoo = this.data.getData(this.ind).play;
+                    this.playBoo = this.data.getData(this.index).play;
                   })
                   .onUpdate((e) => {
-                    this.videoUpdata = e.time;
+                    this.videoPress = e.time;
                   })
                   .onClick(() => {
                     if (item.play) {
@@ -140,7 +147,9 @@ export struct VideoSwiper {
                       item.controller.start();
                     }
                   })
+                  // 组件可见区域变化事件
                   .onVisibleAreaChange([0.0, 1.0], (isVisisble: boolean, currentRatio: number) => {
+                    // 通过设置ratios为[0.0, 1.0]，实现当组件完全显示或完全消失在屏幕中时触发回调
                     if (isVisisble && currentRatio >= 1.0) {
                       item.controller.start()
                     }
@@ -151,13 +160,12 @@ export struct VideoSwiper {
                   commentCount: item.commentCount,
                   favoriteCount : item.favoriteCount ,
                   shareCount: item.shareCount,
-                  idx: item.idx
+                  index: item.index
                 })
-
               }.width('100%').height('100%').padding($r('app.integer.stack_padding'))
 
-              Namenew({ nam: item.name, new: item.des, mus: item.mus, time: item.time })
-                .margin({bottom:$r('app.integer.namenew_margin_bottom')})
+              VideoDes({ name: item.name, description: item.description, hotspot: item.hotspot, time: item.time })
+                .margin({bottom:$r('app.integer.video_des_margin_bottom')})
               Row() {
                 Row() {
                   Image($r('app.media.ic_public_upgrade_filled'))
@@ -166,10 +174,10 @@ export struct VideoSwiper {
                   Text($r('app.string.upgrade_hot'))
                     .fontSize($r('app.integer.upgrade_text_font_size'))
                     .fontColor($r('app.color.up_color'))
-                  Text(' · ' + item.mus)
+                  Text(' · ' + item.hotspot)
                     .fontSize($r('app.integer.mus_font_size'))
                     .maxLines(1)
-                    .width(item.mus.length * 12)
+                    .width(item.hotspot.length * 12)
                     .fontColor(Color.White)
                     .height($r('app.integer.mus_height'))
                     .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -200,7 +208,7 @@ export struct VideoSwiper {
               .padding({ left: $r('app.integer.upgrade_padding'), right: $r('app.integer.upgrade_padding') })
               .justifyContent(FlexAlign.Start)
 
-              Progress({ value: this.videoUpdata, style: ProgressStyle.Linear, total: item.duration })
+              Progress({ value: this.videoPress, style: ProgressStyle.Linear, total: item.duration }) // 视频进度条
                 .width('100%')
                 .color(Color.White)
                 .height($r('app.integer.progress_height'))
@@ -218,22 +226,21 @@ export struct VideoSwiper {
                 })
             }
           }.width('100%').height('100%').padding($r('app.integer.stack_padding'))
-
         }, (item: VideoData) => JSON.stringify(item))
       }
-      .index(videoIndex)
+      .index(videoIndex) // 设置当前在容器中显示的子组件的索引值
       .width('100%')
       .height('100%')
       .autoPlay(false)
       .indicator(false)
       .loop(true)
-      .duration(200)
+      .duration(200) // 子组件切换的动画时长
       .cachedCount(0)
       .vertical(true)
       .itemSpace(0)
       .curve(Curve.Linear)
       .onChange((index) => {
-        this.ind = index;
+        this.index = index;
         this.playBoo = true;
         videoIndex = index;
       })

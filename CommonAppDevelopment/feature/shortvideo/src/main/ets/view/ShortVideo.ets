@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { TopTabContent } from '../model/DataModel'
+import { TopTabContent } from '../model/DataModel';
 import { VideoSwiper } from './VideoSwiper';
 import { DynamicsRouter, RouterNameConstants } from '@ohos/dynamicsRouter/Index';
 
@@ -24,7 +24,7 @@ import { DynamicsRouter, RouterNameConstants } from '@ohos/dynamicsRouter/Index'
 
 @Component
 export struct ShortVideo {
-  @State currentIndex: number = 1; // 当前tab下表
+  @State currentIndex: number = 1; // 当前tab下标
   scroller: Scroller = new Scroller(); // scroller控制器初始化
   private topTabListData: TopTabContent = new TopTabContent(); // 初始化顶部tab数据
 

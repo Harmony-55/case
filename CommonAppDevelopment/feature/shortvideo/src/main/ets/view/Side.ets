@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 
+// 展示视频播放界面右侧用户头像、视频评论数量、收藏数量、分享数量、作者是否被用户关注等信息
 @Component
 export struct Side {
   @State head: Resource = $r('app.media.app_icon'); // 头像
@@ -23,7 +24,7 @@ export struct Side {
   @State isFocus: boolean = true; // 是否关注
   @State isLike: boolean = true; // 是否点赞
   @State isFavorite: boolean = true; // 是否收藏
-  @State idx: number = 0; // 用户下标
+  @State index: number = 0; // 用户下标
 
   build() {
     Column() {
@@ -42,7 +43,6 @@ export struct Side {
             .height($r('app.integer.concern_size'))
             .borderRadius($r('app.integer.concern_border_radius'))
             .margin({ bottom: $r('app.integer.concern_margin_bottom') })
-            .transition({})
             .onClick(() => {
               animateTo({ duration: 200, curve: Curve.EaseInOut }, () => {
                 this.isFocus = !this.isFocus;
@@ -182,22 +182,23 @@ export struct Side {
   }
 }
 
+// 展示视频相关信息，比如视频作者的昵称、视频文案、搭配的音乐以及发布时间
 @Component
-export struct Namenew {
-  @State nam: string = '' // 昵称
-  @State new: string = '' // 文案
-  @State mus: string = '' // 音乐
-  @State time: string = '' // 发布时间
+export struct VideoDes {
+  @State name: string = ''; // 昵称
+  @State description: string = ''; // 文案
+  @State hotspot: string = ''; // 音乐
+  @State time: string = ''; // 发布时间
 
   build() {
     Column() {
-      Text(this.nam)
+      Text(this.name)
         .fontSize($r('app.integer.name_font_size'))
         .fontWeight(FontWeight.Bold)
         .fontColor(Color.White)
         .margin({ bottom: $r('app.integer.name_margin_bottom') })
 
-      Text(this.new)
+      Text(this.description)
         .fontSize($r('app.integer.new_font_size'))
         .fontColor(Color.White)
         .width('70%')

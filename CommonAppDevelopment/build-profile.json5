@@ -1,6 +1,20 @@
 {
   "app": {
-    "signingConfigs": [],
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\lishibo\\.ohos\\config\\default_CommonAppDevelopment_1W9hM4Zh1OHtNSsC2jMHDh8-oSW59zOgfKfG5t2AIMU=.cer",
+          "storePassword": "0000001BA30636E55DCD3588E6A21AF1CBB79AE789FD9147523769B4AB86B17B27D97E537F84C7DAD1563C",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001B34B1DF693CC57FAD25F053F18CA0D450E9975B203A0C475F08DE306A8C8634FADFD64FE2F54F7F",
+          "profile": "C:\\Users\\lishibo\\.ohos\\config\\default_CommonAppDevelopment_1W9hM4Zh1OHtNSsC2jMHDh8-oSW59zOgfKfG5t2AIMU=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\lishibo\\.ohos\\config\\default_CommonAppDevelopment_1W9hM4Zh1OHtNSsC2jMHDh8-oSW59zOgfKfG5t2AIMU=.p12"
+        }
+      }
+    ],
     "products": [
       {
         "name": "default",
@@ -155,6 +169,10 @@
     {
       "name": "navigationbarchange",
       "srcPath": "./feature/navigationbarchange",
+    },
+    {
+      "name": "shortvideo",
+      "srcPath": "./feature/shortvideo",
     }
   ]
 }

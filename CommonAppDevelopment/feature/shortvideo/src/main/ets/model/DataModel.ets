@@ -13,13 +13,13 @@
  * limitations under the License.
  */
 
-import { BasicDataSource } from '../model/BasicDataSource';
+import { BasicDataSource } from './BasicDataSource';
 
 // 视频数据结构
 export interface VideoData {
   video: Resource | string;
   name: string;
-  des: string;
+  description: string;
   time: string;
   controller: VideoController;
   auto: boolean;
@@ -28,10 +28,9 @@ export interface VideoData {
   commentCount: string;
   favoriteCount : string;
   shareCount: string
-  mus: string;
+  hotspot: string;
   play: boolean;
-  start: boolean;
-  idx: number;
+  index: number;
   duration: number;
 }
 
