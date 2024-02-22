@@ -51,4 +51,5 @@ export class RouterInfo {
   static readonly CUSTOM_VIEW: string[] = ['@ohos/customview', './src/main/ets/view/CustomView.ets'];
   static readonly DECOMPRESS_FILE: string[] = ['@ohos/decompressfile', './src/main/ets/view/MainPage.ets'];
   static readonly DRAG_EXCHANGE: string[] = ['@ohos/dragandexchange', './src/main/ets/pages/Launcher.ets'];
+  static readonly WEB_PULL_CAMERA: string[] = ['@ohos/webpullcamera','./src/main/ets/components/mainpage/MainPage'];
 }

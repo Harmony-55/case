@@ -3,9 +3,8 @@
     "name": "verifycode",
     "type": "har",
     "deviceTypes": [
-      "phone",
-      "tablet",
-      "2in1"
-    ],
+      "default",
+      "tablet"
+    ]
   }
 }

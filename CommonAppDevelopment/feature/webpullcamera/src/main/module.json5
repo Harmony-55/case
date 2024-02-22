@@ -1,0 +1,10 @@
+{
+  "module": {
+    "name": "webpullcamera",
+    "type": "har",
+    "deviceTypes": [
+      "default",
+      "tablet"
+    ]
+  }
+}
