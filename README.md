@@ -64,6 +64,8 @@
    |   |---swipercomponent             // 多层级轮播图案例
    |   |---swipersmoothvariation       // Swiper高度可变化效果案例
    |   |---decompressfile              // Worker子线程中解压文件案例
+   |   |---shortvideo                  // 短视频切换实现案例
+   |   |---mpchart                     // MpChart运动健康场景实践案例
    |---libs
    |---product 
    |   |---entry                       // 产品定制层-应用入口
@@ -306,6 +308,18 @@ AKI提供了极简语法糖使用方式，一行代码完成JS与C/C++的无障�
 本示例介绍在Worker子线程使用@ohos.zlib提供的zlib.decompressfile接口对沙箱目录中的压缩文件进行解压操作，解压成功后将解压路径返回主线程，获取解压文件列表。[详细说明文档](./CommonAppDevelopment/feature/decompressfile/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/decompress_file.gif" width="200">
+
+#### 短视频切换实现案例
+
+短视频切换在应用开发中是一种常见场景，上下滑动可以切换视频，十分方便。本模块基于Swiper组件和Video组件实现短视频切换功能。[详细说明文档](./CommonAppDevelopment/feature/shortvideo/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/short_video.gif" width="200">
+
+#### MpChart运动健康场景实践案例
+
+MpChart是一个包含各种类型图表的图表库，主要用于业务数据汇总，例如销售数据走势图，股价走势图等场景中使用，方便开发者快速实现图表UI，MpChart主要包括线形图、柱状图、饼状图、蜡烛图、气泡图、雷达图、瀑布图等自定义图表库。 本示例介绍了MpChart图表组件的使用方法。 该组件多用于可视化等场景。[详细说明文档](./CommonAppDevelopment/feature/barchart/src/main/ets/health/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/mp_charts.gif" width="200">
 
 ### 公共能力层
 
