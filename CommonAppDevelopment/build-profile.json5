@@ -219,6 +219,10 @@
     {
       "name": "votingcomponent",
       "srcPath": "./feature/votingcomponent"
+    },
+    {
+      "name": "customsafekeyboard",
+      "srcPath": "./feature/customsafekeyboard"
     }
   ]
 }

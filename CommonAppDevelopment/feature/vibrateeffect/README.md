@@ -38,7 +38,7 @@
       logger.error(`An unexpected error occurred. Code: ${e.code}, message: ${e.message}`);
     }
   }
-  ```
+```
 2. 创建一个函数startAnimation()使用animateTo显示动画实现提示文本的抖动动画。源码参考[VibrateEffect.ets](./src/main/ets/VibrateEffect.ets)
 ```ts
   startAnimation() {
