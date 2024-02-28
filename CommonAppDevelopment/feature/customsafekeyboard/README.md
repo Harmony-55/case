@@ -6,7 +6,7 @@
 
 ### 效果图预览
 
-<img src="../../product/entry/src/main/resources/base/media/custom_safe_keyboard.gif" style="zoom:30%;" />
+<img src="../../product/entry/src/main/resources/base/media/custom_safe_keyboard.gif" />
 
 ### 实现思路
 
