@@ -1,0 +1,61 @@
+{
+  "integer": [
+    {
+      "name": "first_indicator_width",
+      "value": 250
+    },
+    {
+      "name": "first_indicator_height",
+      "value": 150
+    },
+    {
+      "name": "sort_order_width",
+      "value": 30
+    },
+    {
+      "name": "sort_order_height",
+      "value": 30
+    },
+    {
+      "name": "access_font_size",
+      "value": 14
+    },
+    {
+      "name": "access_width",
+      "value": 100
+    },
+    {
+      "name": "border_radius",
+      "value": 10
+    },
+    {
+      "name": "builder_size",
+      "value": 25
+    },
+    {
+      "name": "search_height",
+      "value": 40
+    },
+    {
+      "name": "swiper_width",
+      "value": 330
+    },
+    {
+      "name": "swiper_height",
+      "value": 150
+    },
+    {
+      "name": "mid_font_size",
+      "value": 12
+    },
+    {
+      "name": "tab_bar_width",
+      "value": 360
+    },
+    {
+      "name": "tab_bar_height",
+      "value": 56
+    }
+
+  ]
+}
