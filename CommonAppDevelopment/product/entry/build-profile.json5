@@ -64,7 +64,15 @@
           "@ohos/shortvideo",
           "@ohos/digitalscrollanimation",
           "@ohos/lottieview",
+<<<<<<< HEAD
           "@ohos/votingcomponent"
+=======
+          "@ohos/votingcomponent",
+          "@ohos/webgetcameraimage",
+          "@ohos/sidebaranimation",
+          "@ohos/imagecompression",
+          "@ohos/imageenableanalyzer"
+>>>>>>> 5f9e5b1efe8a45b308b92f27eb6f0436e12847bc
         ]
       }
     }
