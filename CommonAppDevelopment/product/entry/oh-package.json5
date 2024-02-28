@@ -100,6 +100,9 @@
     // Lottie
     "@ohos/lottieview": "file:../../feature/lottieview",
     // 投票组件
+<<<<<<< HEAD
+    "@ohos/votingcomponent": "file:../../feature/votingcomponent"
+=======
     "@ohos/votingcomponent": "file:../../feature/votingcomponent",
     // WebView拉起原生相机案例
     "@ohos/webgetcameraimage": "file:../../feature/webgetcameraimage",
@@ -109,5 +112,6 @@
     "@ohos/imagecompression": "file:../../feature/imagecompression",
     // 图片拖拽AI抠图案例
     "@ohos/imageenableanalyzer": "file:../../feature/imageenableanalyzer"
+>>>>>>> 5f9e5b1efe8a45b308b92f27eb6f0436e12847bc
   }
 }

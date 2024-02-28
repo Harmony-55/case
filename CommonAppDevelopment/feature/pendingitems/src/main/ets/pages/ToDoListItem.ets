@@ -12,7 +12,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { STYLE_CONFIG } from '../model/ConstData';
 
 import { ToDo } from '../model/ToDo';
 
@@ -29,22 +28,22 @@ export struct ToDoListItem {
 
   build() {
     Flex({ justifyContent: FlexAlign.SpaceBetween, alignItems: ItemAlign.Center }) {
-      Row({ space: STYLE_CONFIG.ICON_GUTTER }) {
+      Row({ space: 4 }) {
         Circle()
-          .width(STYLE_CONFIG.MENU_IMAGE_SIZE)
-          .aspectRatio(1)
+          .width(24)
+          .height(24)
           .fill(Color.White)
-          .borderWidth(STYLE_CONFIG.BORDER_WIDTH)
-          .borderRadius(STYLE_CONFIG.MENU_IMAGE_SIZE)
-          .borderColor($r('app.color.borderColor'))
-          .margin({ right: $r('sys.float.ohos_id_dialog_margin_end') })
+          .borderWidth(3)
+          .borderRadius(30)
+          .borderColor('#ffdcdfdf')
+          .margin({ right: 10 })
 
         Text(`${this.toDoItem.name}`)
           .maxLines(1)
-          .fontSize($r('sys.float.ohos_id_text_size_headline7'))
+          .fontSize(24)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
       }
-      .padding({ left: $r('sys.float.ohos_id_default_padding_start') })
+      .padding({ left: 12 })
 
       if (this.isEditMode) {
         Checkbox()
@@ -60,19 +59,19 @@ export struct ToDoListItem {
               }
             }
           })
-          .width(STYLE_CONFIG.MENU_IMAGE_SIZE)
-          .aspectRatio(1)
+          .width(24)
+          .height(24)
       }
     }
     .width('100%')
-    .height(STYLE_CONFIG.TODO_ITEM_HEIGHT)
+    .height(80)
     .padding({
-      left: $r('sys.float.ohos_id_default_padding_start'),
-      right: $r('sys.float.ohos_id_default_padding_end'),
-      top: STYLE_CONFIG.TODO_ITEM_PADDING_VERTICAL,
-      bottom: STYLE_CONFIG.TODO_ITEM_PADDING_VERTICAL
+      left: 16,
+      right: 12,
+      top: 4,
+      bottom: 4
     })
-    .borderRadius($r('sys.float.ohos_id_corner_radius_default_xl'))
+    .borderRadius(24)
     .linearGradient({
       direction: GradientDirection.Right,
       colors: this.hasBeenSelected() ? [[0xffcdae, 0.0], [0xFfece2, 1.0]] : [[0xffffff, 0.0], [0xffffff, 1.0]]

@@ -17,7 +17,7 @@
 @Component
 export struct ImageListView {
   // 图片列表
-  @Prop selectedImages: ResourceStr[] = [];
+  selectedImages: ResourceStr[] = [];
 
   build() {
     List({ space: 10 }) {
