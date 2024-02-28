@@ -1,3 +1,18 @@
+/*
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 import { EKeyType, EKeyboardType, IKeyAttribute } from '../modal/Constants';
 
 @Component
@@ -42,10 +57,10 @@ export struct CustomKeyboard {
             this.controller.stopEditing();
           })
       }
-      .width('100%')
+      .width($r("app.string.one_hundred_percent"))
       .justifyContent(FlexAlign.End)
     }
-    .width('100%')
+    .width($r("app.string.one_hundred_percent"))
     .margin({ top: $r("app.integer.title_margin_top"), bottom: $r("app.integer.title_margin_bottom") })
   }
 
@@ -58,7 +73,7 @@ export struct CustomKeyboard {
           GridItem() {
             this.myGridItem(item)
           }
-          .width('100%')
+          .width($r("app.string.one_hundred_percent"))
           .height(this.itemHeight)
           .rowStart(item?.position?.[0])
           .columnEnd(item?.position?.[1])
@@ -67,7 +82,7 @@ export struct CustomKeyboard {
           .backgroundColor(item.backgroundColor)
           .borderRadius($r("app.integer.key_border_radius"))
           .onClick(() => {
-            this?.onKeyboardEvent?.(item);
+            this.onKeyboardEvent?.(item);
             if (item.type === EKeyType.CAPSLOCK && typeof item.label === 'object') {
               if (this.curKeyboardType === EKeyboardType.LOWERCASE) {
                 item.label = $r("app.media.capslock_white")
@@ -84,10 +99,10 @@ export struct CustomKeyboard {
       .rowsTemplate("1fr 1fr 1fr 1fr") // Grid高度均分成4份
       .rowsGap(this.rowSpace) // 设置行间距
       .columnsGap(this.columnSpace) // 设置列间距
-      .width('100%')
+      .width($r("app.string.one_hundred_percent"))
       .height(this.itemHeight * this.rowCount + this.rowSpace * (this.rowCount - 1))
     }
-    .width('100%')
+    .width($r("app.string.one_hundred_percent"))
     .padding({ left: this.columnSpace, right: this.columnSpace })
     .backgroundColor(Color.Black)
   }

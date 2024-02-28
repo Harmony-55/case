@@ -2,17 +2,17 @@
 
 ### 介绍
 
-本示例介绍如何使用TextInput组件实现自定义安全键盘场景，主要包括TextInput.customKeyboard绑定自定义键盘、自定义键盘布局和状态更新等知识点。
+金融类应用在密码输入时，一般会使用自定义安全键盘。本示例介绍如何使用TextInput组件实现自定义安全键盘场景，主要包括TextInput.customKeyboard绑定自定义键盘、自定义键盘布局和状态更新等知识点。
 
 ### 效果图预览
 
-<img src="../../product/entry/src/main/resources/base/media/custom_safe_keyboard.gif" style="zoom:50%;" />
+<img src="../../product/entry/src/main/resources/base/media/custom_safe_keyboard.gif" style="zoom:30%;" />
 
 ### 实现思路
 
-#### 1. 使用TextInput的[customKeyboard](https://gitee.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md#%E7%A4%BA%E4%BE%8B3)的属性方法来设置自定义键盘
+#### 1. 使用TextInput的[customKeyboard](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-textinput-0000001774121266)的属性方法来设置自定义键盘
 
-当设置自定义键盘时，输入框激活后不会打开系统输入法，而是加载应用指定的自定义组件，针对系统键盘的enterKeyType属性设置将无效。自定义键盘采用覆盖原始界面的方式呈现，不会对应用原始界面产生压缩或者上提。默认在输入控件失去焦点时，关闭自定义键盘，开发者也可以通过[TextInputController](https://gitee.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md#textinputcontroller8).[stopEditing](https://gitee.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md#stopediting10)方法控制键盘关闭。
+当设置自定义键盘时，输入框激活后不会打开系统输入法，而是加载应用指定的自定义组件，针对系统键盘的enterKeyType属性设置将无效。自定义键盘采用覆盖原始界面的方式呈现，不会对应用原始界面产生压缩或者上提。默认在输入控件失去焦点时，关闭自定义键盘，开发者也可以通过[TextInputController](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-textinput-0000001774121266#ZH-CN_TOPIC_0000001774121266__textinputcontroller8).[stopEditing](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-textinput-0000001774121266#ZH-CN_TOPIC_0000001774121266__stopediting10)方法控制键盘关闭。
 
 #### 2. 自定义键盘布局
 
@@ -69,48 +69,48 @@ export interface IKeyAttribute {
 
 ```typescript
 Column() {
-      this.titleBar();
+  this.titleBar();
 
-      Grid() {
-        ForEach(this.items, (item: IKeyAttribute) => {
-          GridItem() {
-            this.myGridItem(item)
-          }
-          .width('100%')
-          .height(this.itemHeight)
-          .rowStart(item?.position?.[0])
-          .columnEnd(item?.position?.[1])
-          .columnStart(item?.position?.[2])
-          .columnEnd(item?.position?.[3])
-          .backgroundColor(item.backgroundColor)
-          .borderRadius($r("app.integer.key_border_radius"))
-          .onClick(() => {
-            ....
-          })
-        }, (item: IKeyAttribute, index: number) => JSON.stringify(item) + index)
+  Grid() {
+    ForEach(this.items, (item: IKeyAttribute) => {
+      GridItem() {
+        this.myGridItem(item)
       }
-      .margin({ bottom: $r("app.integer.key_board_marin_bottom") })
-      .columnsTemplate(this.curKeyboardType === EKeyboardType.NUMERIC ? "1fr 1fr 1fr" :
-        "1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr")
-      .rowsTemplate("1fr 1fr 1fr 1fr") // Grid高度均分成4份
-      .rowsGap(this.rowSpace) // 设置行间距
-      .columnsGap(this.columnSpace) // 设置列间距
       .width('100%')
-      .height(this.itemHeight * this.rowCount + this.rowSpace * (this.rowCount - 1))
-    }
-    .width('100%')
-    .padding({ left: this.columnSpace, right: this.columnSpace })
-    .backgroundColor(Color.Black)
+      .height(this.itemHeight)
+      .rowStart(item?.position?.[0])
+      .columnEnd(item?.position?.[1])
+      .columnStart(item?.position?.[2])
+      .columnEnd(item?.position?.[3])
+      .backgroundColor(item.backgroundColor)
+      .borderRadius($r("app.integer.key_border_radius"))
+      .onClick(() => {
+            ....
+      })
+    }, (item: IKeyAttribute, index: number) => JSON.stringify(item) + index)
+  }
+  .margin({ bottom: $r("app.integer.key_board_marin_bottom") })
+  .columnsTemplate(this.curKeyboardType === EKeyboardType.NUMERIC ? "1fr 1fr 1fr" :
+    "1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr")
+  .rowsTemplate("1fr 1fr 1fr 1fr") // Grid高度均分成4份
+  .rowsGap(this.rowSpace) // 设置行间距
+  .columnsGap(this.columnSpace) // 设置列间距
+  .width('100%')
+  .height(this.itemHeight * this.rowCount + this.rowSpace * (this.rowCount - 1))
+}
+.width('100%')
+.padding({ left: this.columnSpace, right: this.columnSpace })
+.backgroundColor(Color.Black)
+}
 ```
 
 #### 3. 状态更新
 
-主要是子组件自定义键盘的按键事件如何传递到父组件，可以在父组件定义好键盘按键事件响应函数onKeyboardEvent，传递给子组件，然后子组件按键时调用父组件传递过来的onKeyboardEvent即可。需要注意的是，在子组件中，必须定义inputValue为@Link类型，这样能保证父子组件数据双向更新。
+主要是子组件自定义键盘的按键事件如何传递到父组件，可以在父组件定义好键盘按键事件响应函数onKeyboardEvent，传递给子组件，然后子组件按键时调用父组件传递过来的onKeyboardEvent即可。需要注意的是，在子组件中，必须定义inputValue且使用@Link装饰器，这样能保证子组件调用时onKeyboardEvent时inputValue不为空，父子组件数据双向更新。
 
 ```typescript
-@Entry
 @Component
-struct Index {
+export struct CustomSafeKeyboardView {
   @State inputValue: string = '';
   @State items: IKeyAttribute[] = numericKeyData;
   @State curKeyboardType: EKeyboardType = EKeyboardType.NUMERIC;
@@ -122,35 +122,34 @@ struct Index {
    */
   onKeyboardEvent(item: IKeyAttribute) {
     switch (item.type) {
-    // 输入类型，更新输入内容
+      // 输入类型，更新输入内容
       case EKeyType.INPUT:
         this.inputValue += item.value;
         break;
-    // 删除一个已输入的末尾字符
+      // 删除一个已输入的末尾字符
       case EKeyType.DELETE:
         this.inputValue = this.inputValue.slice(0, -1);
         break;
-    // 切换数字字符键盘
+      // 切换数字字符键盘
       case EKeyType.NUMERIC:
         if (this.curKeyboardType !== EKeyboardType.NUMERIC) {
           this.curKeyboardType = EKeyboardType.NUMERIC;
           this.items = numericKeyData;
         }
         break;
-    // 切换大小写
+      // 切换大小写
       case EKeyType.CAPSLOCK:
         if (this.curKeyboardType === EKeyboardType.LOWERCASE) {
           // 切换大写字母键盘
           this.curKeyboardType = EKeyboardType.UPPERCASE;
           this.items = upperCaseKeyData;
-
         } else {
           // 切换小写字母键盘
           this.curKeyboardType = EKeyboardType.LOWERCASE;
           this.items = lowerCaseKeyData;
         }
         break;
-    // 切换特殊字符键盘
+      // 切换特殊字符键盘
       case EKeyType.SPECIAL:
         if (this.curKeyboardType !== EKeyboardType.SPECIAL) {
           this.curKeyboardType = EKeyboardType.SPECIAL;
@@ -162,7 +161,9 @@ struct Index {
     }
   }
 
-  // 自定义键盘组件Builder
+  /**
+   * 自定义键盘组件Builder
+   */
   @Builder
   CustomKeyboardBuilder() {
     CustomKeyboard({
@@ -176,17 +177,43 @@ struct Index {
 
   build() {
     Column() {
+      Row()
+        .height($r("app.integer.row_height"))
 
-      TextInput({ text: this.inputValue, placeholder: '请输入密码', controller: this.controller })// 绑定自定义键盘
+      Image($r("app.media.avatar"))
+        .width($r("app.integer.avatar_weight"))
+        .height($r("app.integer.avatar_height"))
+        .objectFit(ImageFit.Fill)
+
+      Text($r("app.string.account_name"))
+        .fontSize($r("app.integer.text_font_size"))
+        .margin({ top: $r("app.integer.common_margin_padding") })
+
+      TextInput({
+        text: this.inputValue,
+        placeholder: $r("app.string.placeholder"),
+        controller: this.controller
+      })// 绑定自定义键盘
         .type(InputType.Password)
-        .customKeyboard(this.CustomKeyboardBuilder()) // 绑定自定义安全键盘
+        .customKeyboard(this.CustomKeyboardBuilder())// 绑定自定义安全键盘
         .height($r("app.integer.text_input_height"))
         .border(null)
         .margin({ top: $r("app.integer.common_margin_padding") })
 
+      Button($r("app.string.login_button_label"))
+        .type(ButtonType.Capsule)
+        .fontSize($r("app.integer.login_button_font_size"))
+        .width($r("app.integer.login_button_width"))
+        .height($r("app.integer.login_button_height"))
+        .margin({ top: $r("app.integer.login_button_margin") })
+        .backgroundColor(Color.Pink)
+        .onClick(() => {
+          this.controller.stopEditing();
+        })
+
     }
-    .width('100%')
-    .height('100%')
+    .width($r("app.string.one_hundred_percent"))
+    .height($r("app.string.one_hundred_percent"))
     .padding($r("app.integer.common_margin_padding"))
   }
 }
@@ -199,22 +226,21 @@ struct Index {
 ### 工程结构&模块类型
 
    ```
-   customsafekeyboard      // har类型
-   |---components  // 自定义组件
-   |   ---CustomKeyboard.ets
-   |---modal   // 模型层
-   |   ---Constants  // 定义常量数据
-   |---view  //视图层-场景列表页面
-   |   ---CustomSafeKeyboardView.ets
+   customsafekeyboard              // har类型
+   |---components                  // 自定义组件
+   |   ---CustomKeyboard.ets  
+   |---modal                       // 模型层
+   |   ---Constants                // 定义常量数据
+   |---CustomSafeKeyboardView.ets  // 主页面
    ```
 
 ### 模块依赖
-
-本实例依赖common模块来实现[日志](../../common/utils/src/main/ets/log/Logger.ets)的打印、[资源](../../common/utils/src/main/resources/base/element)的调用
+1. 本实例依赖common模块来实现[日志](../../common/utils/src/main/ets/log/Logger.ets)的打印
+2. 本实例依赖路由管理模块
 
 ### 参考资料
 
-[TextInput](https://gitee.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md#%E7%A4%BA%E4%BE%8B3)
+[TextInput](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-textinput-0000001774121266)
 
 
 

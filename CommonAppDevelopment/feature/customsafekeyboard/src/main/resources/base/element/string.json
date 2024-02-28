@@ -27,6 +27,14 @@
     {
       "name": "login_button_label",
       "value": "登录"
+    },
+    {
+      "name": "placeholder",
+      "value": "请输入密码"
+    },
+    {
+      "name": "one_hundred_percent",
+      "value": "100%"
     }
   ]
 }

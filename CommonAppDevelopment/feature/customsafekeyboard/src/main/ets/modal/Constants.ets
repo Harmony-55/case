@@ -1,3 +1,18 @@
+/*
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 /**
  * 键盘类型枚举
  */
@@ -32,7 +47,10 @@ export interface IKeyAttribute {
   position?: [number, number, number, number];
 }
 
-// 数字键盘数据，真实业务场景网络请求下发的数据
+
+/**
+ * 数字键盘数据，真实业务场景网络请求下发的数据
+ */
 export const numericKeyData: IKeyAttribute[] = [
   {
     label: '1',
@@ -142,7 +160,9 @@ export const numericKeyData: IKeyAttribute[] = [
   },
 ]
 
-// 小写字母键盘数据，真实业务场景网络请求下发的数据
+/**
+ * 小写字母键盘数据，真实业务场景网络请求下发的数据
+ */
 export const lowerCaseKeyData: IKeyAttribute[] = [
   {
     label: 'q',
@@ -422,7 +442,9 @@ export const lowerCaseKeyData: IKeyAttribute[] = [
 
 ];
 
-// 大写字母键盘数据，真实业务场景网络请求下发的数据
+/**
+ * 大写字母键盘数据，真实业务场景网络请求下发的数据
+ */
 export const upperCaseKeyData: IKeyAttribute[] = [
   {
     label: 'Q',
@@ -701,7 +723,10 @@ export const upperCaseKeyData: IKeyAttribute[] = [
   }
 ];
 
-// 特殊字符键盘数据，真实业务场景网络请求下发的数据
+
+/**
+ * 特殊字符键盘数据，真实业务场景网络请求下发的数据
+ */
 export const specialKeyData: IKeyAttribute[] = [
   {
     label: '!',
