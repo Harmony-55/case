@@ -172,7 +172,7 @@ export struct SwiperComponent {
         })
       }
       .margin({ top: 12 })
-    }
+    }.margin({top:68})
     .width('100%')
   }
 }
