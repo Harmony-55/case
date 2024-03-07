@@ -16,27 +16,26 @@
 import { DynamicsRouter } from '@ohos/dynamicsRouter';
 import { SceneModuleInfo } from './model/SceneModuleInfo';
 import { WaterFlowDataSource } from './model/WaterFlowDataSource';
-import { TabDataModel, TAB_DATA, TabDataSource } from './model/TabsData';
+import { TabDataModel, TAB_DATA } from './model/TabsData';
 
 /**
  * 主页瀑布流列表
  */
 @Component
 export struct FunctionalScenes {
-  @Link @Watch('dataChange') listData: SceneModuleInfo[];
+  @State currentIndex: number = 0;
+  @State animationDuration: number = 300;
+  @State indicatorLeftMargin: number = 0;
+  @State indicatorWidth: number = 0;
+  private tabsWidth: number = 0;
+  @Link listData: SceneModuleInfo[];
   @Consume('pageStack') pageStack: NavPathStack;
   dataSource: WaterFlowDataSource = new WaterFlowDataSource(this.listData);
   @State tabsIndex: number = 0;
-  @State isMask: boolean = true
+  @State isMask: boolean = true;
   scroller: Scroller = new Scroller();
   tabsController: TabsController = new TabsController();
-  tabDataSource: TabDataSource = new TabDataSource();
   waterFlowScroller: Scroller = new Scroller();
-
-  // 监听数据变化
-  dataChange() {
-    this.filterData(this.tabsIndex)
-  }
 
   /**
    * 筛选数据逻辑，触发更新列表信息，用于切换tabs和搜索
@@ -49,26 +48,15 @@ export struct FunctionalScenes {
     if (index !== 0) {
       for (let i = 0; i < this.listData.length; i++) {
         // 判断类别
-        if (this.listData[i].category === TAB_DATA[this.tabsIndex].navData) {
+        if (this.listData[i].category === TAB_DATA[index].navData) {
           newListData.push(this.listData[i]);
         }
       }
-      // 更新数据控制器数据
-      this.dataSource.modifyAllData(newListData);
-      // 通知数据控制器重新加载数据
-      this.dataSource.reload();
+      this.dataSource = new WaterFlowDataSource(newListData);
+      return this.dataSource;
     } else {
-      // 更新数据控制器数据
-      this.dataSource.modifyAllData(this.listData);
-      // 通知数据控制器重新加载数据
-      this.dataSource.reload();
-    }
-  }
-
-  aboutToAppear(): void {
-    // 主页tabContent初始化数据
-    for (let index = 0; index < TAB_DATA.length; index++) {
-      this.tabDataSource.pushData(TAB_DATA[index]);
+      this.dataSource = new WaterFlowDataSource(this.listData);
+      return this.dataSource;
     }
   }
 
@@ -127,46 +115,38 @@ export struct FunctionalScenes {
 
   @Builder
   tabBuilder(index: number, name: string | undefined) {
-    Row() {
+    Column() {
       Text(name)
-        .fontSize($r('app.string.ohos_id_text_size_body1'))
+        .id(index.toString())
+        .fontSize(16)
         .fontColor(Color.Black)
-        .opacity(this.tabsIndex === index ? 1 : 0.8)
-        .fontWeight(this.tabsIndex == index ? 600 : 400)
+        .fontWeight(this.currentIndex === index ? 600 : 400)
         .height('100%')
-        .border(this.tabsIndex === index ? {
-          width: { left: 0, right: 0, top: 0, bottom: $r('app.string.main_page_tab_text_underline') },
-          color: { bottom: Color.Black },
-          style: BorderStyle.Solid
-        } :
-          {
-            width: 0
-          })
+        .onAreaChange((oldValue: Area, newValue: Area) => {
+          if (this.currentIndex === index && (this.indicatorLeftMargin === 0 || this.indicatorWidth === 0)) {
+            if (newValue.position.x != undefined) {
+              let positionX = Number.parseFloat(newValue.position.x.toString());
+              this.indicatorLeftMargin = Number.isNaN(positionX) ? 0 : positionX;
+            }
+            let width = Number.parseFloat(newValue.width.toString());
+            this.indicatorWidth = Number.isNaN(width) ? 0 : width;
+          }
+        })
     }
-    .justifyContent(FlexAlign.Center)
-    .width('100%')
-    .backgroundColor(Color.White)
-    .height('100%')
-    .align(Alignment.Center)
     .onClick(() => {
-      this.tabsIndex = index;
-      this.tabsController.changeIndex(index);
-      this.filterData(index);
+      this.currentIndex = index;
     })
+    .backgroundColor(Color.White)
+    .width('100%')
   }
 
-  /**
-   * 主页通过瀑布流和LazyForeach加载
-   * WaterFlow+LazyForEach详细用法可参考性能范例：
-   * https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/performance/waterflow_optimization.md/
-   */
   build() {
-    Column() {
-      Tabs({ controller: this.tabsController }) {
-        LazyForEach(this.tabDataSource, (tabItem: TabDataModel) => {
+    Stack({ alignContent: Alignment.TopStart }) {
+      Tabs({ barPosition: BarPosition.Start }) {
+        ForEach(TAB_DATA, (tabItem: TabDataModel, index: number) => {
           TabContent() {
             WaterFlow({ scroller: this.waterFlowScroller }) {
-              LazyForEach(this.dataSource, (waterFlowItem: SceneModuleInfo) => {
+              LazyForEach(this.filterData(index), (waterFlowItem: SceneModuleInfo) => {
                 FlowItem() {
                   this.methodPoints(waterFlowItem)
                 }
@@ -183,22 +163,98 @@ export struct FunctionalScenes {
             .width('100%')
           }
           .tabBar(this.tabBuilder(tabItem.id, tabItem.navData))
-        })
+        }, (tabItem: TabDataModel) => JSON.stringify(tabItem))
       }
-      .margin({ top: $r('app.string.main_page_padding2') })
-      .padding({
-        left: $r('app.string.main_page_padding2'),
-        right: $r('app.string.main_page_padding2')
+      .onAreaChange((oldValue: Area, newValue: Area) => {
+        let width = Number.parseFloat(newValue.width.toString());
+        this.tabsWidth = Number.isNaN(width) ? 0 : width;
       })
       .barWidth('100%')
       .barHeight('6%')
       .onChange((index: number) => {
-        this.tabsIndex = index;
-        this.filterData(index);
+        this.currentIndex = index; // 监听索引index的变化，实现页签内容的切换。
       })
+      .onAnimationStart((index: number, targetIndex: number, event: TabsAnimationEvent) => {
+        // 切换动画开始时触发该回调。下划线跟着页面一起滑动，同时宽度渐变。
+        this.currentIndex = targetIndex;
+        let targetIndexInfo = this.getTextInfo(targetIndex);
+        this.startAnimateTo(this.animationDuration, targetIndexInfo.left, targetIndexInfo.width);
+      })
+      .onAnimationEnd((index: number, event: TabsAnimationEvent) => {
+        // 切换动画结束时触发该回调。下划线动画停止。
+        let currentIndicatorInfo = this.getCurrentIndicatorInfo(index, event);
+        this.startAnimateTo(0, currentIndicatorInfo.left, currentIndicatorInfo.width);
+      })
+      .onGestureSwipe((index: number, event: TabsAnimationEvent) => {
+        // 在页面跟手滑动过程中，逐帧触发该回调。
+        let currentIndicatorInfo = this.getCurrentIndicatorInfo(index, event);
+        this.currentIndex = currentIndicatorInfo.index;
+        this.indicatorLeftMargin = currentIndicatorInfo.left;
+        this.indicatorWidth = currentIndicatorInfo.width;
+      })
+
+      Column()
+        .height(2)
+        .width(this.indicatorWidth)
+        .margin({ left: this.indicatorLeftMargin, top: 44 })
+        .backgroundColor(Color.Black)
+    }.width('100%')
+  }
+
+  /**
+   * 根据id值获取text组件相关信息
+   * @param index 索引值
+   */
+  private getTextInfo(index: number): Record<string, number> {
+    let strJson = getInspectorByKey(index.toString());// 获取指定id的组件的所有属性，不包括子组件信息。
+    try {
+      let obj: Record<string, string> = JSON.parse(strJson);
+      let rectInfo: number[][] = JSON.parse('[' + obj.$rect + ']');
+      return { 'left': px2vp(rectInfo[0][0]), 'width': px2vp(rectInfo[1][0] - rectInfo[0][0]) };
+    } catch (error) {
+      return { 'left': 0, 'width': 0 };
     }
-    .height('100%')
-    .backgroundColor("#F1F1F1")
+  }
+
+  /**
+   * 获取当前滑动条相关信息
+   * @param index 索引值
+   * @param event 动画相关信息
+   */
+  private getCurrentIndicatorInfo(index: number, event: TabsAnimationEvent): Record<string, number> {
+    let nextIndex = index;
+    if (index > 0 && event.currentOffset > 0) {
+      nextIndex--;
+    } else if (index < 3 && event.currentOffset < 0) {
+      nextIndex++;
+    }
+    let indexInfo = this.getTextInfo(index);
+    let nextIndexInfo = this.getTextInfo(nextIndex);
+    let swipeRatio = Math.abs(event.currentOffset / this.tabsWidth);
+    let currentIndex = swipeRatio > 0.5 ? nextIndex : index; // 页面滑动超过一半，tabBar切换到下一页。
+    let currentLeft = indexInfo.left + (nextIndexInfo.left - indexInfo.left) * swipeRatio;
+    let currentWidth = indexInfo.width + (nextIndexInfo.width - indexInfo.width) * swipeRatio;
+    return { 'index': currentIndex, 'left': currentLeft, 'width': currentWidth };
+  }
+
+  /**
+   * 使用显式动画实现滑动效果
+   * @param duration 时长
+   * @param leftMargin 偏移量
+   * @param width 长度
+   */
+  private startAnimateTo(duration: number, leftMargin: number, width: number) {
+    animateTo({
+      duration: duration, // 动画时长
+      curve: Curve.Linear, // 动画曲线
+      iterations: 1, // 播放次数
+      playMode: PlayMode.Normal, // 动画模式
+      onFinish: () => {
+        console.info('play end')
+      }
+    }, () => {
+      this.indicatorLeftMargin = leftMargin;
+      this.indicatorWidth = width;
+    })
   }
 }
-
