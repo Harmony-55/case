@@ -13,4 +13,4 @@
  * limitations under the License.
  */
 
-export { LogCallBack }    from "./src/main/ets/model/logCallBack";
+export { HiLogMonitorManagement } from "./src/main/ets/model/HiLogMonitorManagement";
