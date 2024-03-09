@@ -6,7 +6,7 @@
 
 ### 效果预览图
 
-<img width="60%" height="60%" src="../../product/entry/src/main/resources/base/media/database_upgrade.gif"/>
+![](../../product/entry/src/main/resources/base/media/database_upgrade.gif)
 
 **使用说明**
 1. 加载完成后有版本升级以及版本恢复两种按钮
