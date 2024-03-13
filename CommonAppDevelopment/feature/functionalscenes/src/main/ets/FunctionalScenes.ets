@@ -56,7 +56,6 @@ export struct FunctionalScenes {
     }
   }
 
-
   aboutToAppear(): void {
     // 主页tabContent初始化数据
     for (let index = 0; index < TAB_DATA.length; index++) {
@@ -177,7 +176,8 @@ export struct FunctionalScenes {
           .backgroundColor("#F1F1F1")
           .tabBar(
             SubTabBarStyle.of(tabItem.navData)
-              .indicator({color:Color.Black})
+              .indicator({ color: Color.Black })
+              .labelStyle({ font: { size: 14 } })
           )
         })
       }
