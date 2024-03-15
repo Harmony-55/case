@@ -85,4 +85,10 @@ export class RouterInfo {
   static readonly DATABASE_UPGRADE: RouterInfo = new RouterInfo('@ohos/databaseupgrade', 'DatabaseUpgrade');
   static readonly TRANSITION_ANIMATION: RouterInfo = new RouterInfo('@ohos/transitionanimation', 'TransitionAnimation');
   static readonly TRANSITION_ANIMATION_SUB_Detail: RouterInfo = new RouterInfo('@ohos/transitionanimation', 'SubDetailPage');
+  static readonly DYNAMIC_ATTRIBUTES: RouterInfo = new RouterInfo('@ohos/dynamicattributes', 'ShoppingCart');
+  static readonly DYNAMIC_ATTRIBUTES_DETAILS: RouterInfo = new RouterInfo('@ohos/dynamicattributes', 'Details');
+  static readonly ETS_WRAPPER: RouterInfo = new RouterInfo('@ohos/etswrapper', 'MockNativeCallPickerView');
+  static readonly INDICATOR_BELOW_SWIPER: RouterInfo = new RouterInfo('@ohos/indicatorbelowswiper', 'IndicatorBelowSwiper');
+  static readonly MULTIPLE_FILES_DOWNLOAD: RouterInfo = new RouterInfo('@ohos/multiplefilesdownload', 'multiplefilesdownload');
+  static readonly NATIVE_EMBED: RouterInfo = new RouterInfo('@ohos/nativeembed', 'NativeEmbedView');
 }

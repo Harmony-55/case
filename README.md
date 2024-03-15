@@ -78,6 +78,12 @@
    |   |---listitemoverflow            // 元素超出List区域
    |   |---multiplefilesdownload       // 多文件下载监听案例
    |   |---searchcomponent             // 搜索页一镜到底案例
+   |   |---transitionanimation         // 一镜到底“页面转场”动画案例
+   |   |---dynamicattributes           // 跨文件样式复用和组件复用
+   |   |---etswrapper                  // NAPI封装ArkTS接口案例
+   |   |---indicatorbelowswiper        // swiper指示器导航点位于swiper下方
+   |   |---multiplefilesdownload       // 多文件下载监听案例
+   |   |---nativeembed                 // ArkWeb同层渲染
    |---libs
    |---product 
    |   |---entry                       // 产品定制层-应用入口
@@ -404,6 +410,42 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
 本示例介绍使用bindContentCover、transition、animateTo实现一镜到底转场动画，常用于首页搜索框点击进入搜索页场景。[详细说明文档](./CommonAppDevelopment/feature/searchcomponent/README_transition.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/search_trasition.gif" width="200">
+
+#### 一镜到底“页面转场”动画
+
+本方案做的是页面点击卡片跳转到详情预览的转场动画效果。[详细说明文档](./CommonAppDevelopment/feature/transitionanimation/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/transition_animation.gif" width="200">
+
+#### 跨文件样式复用和组件复用
+
+本示例主要介绍了跨文件样式复用和组件复用的场景。在应用开发中，我们通常需要使用相同功能和样式的ArkUI组件，例如购物页面中会使用相同样式的Button按钮、Text显示文字，我们常用的方法是抽取公共样式或者封装成一个自定义组件到公共组件库中以减少冗余代码。[详细说明文档](./CommonAppDevelopment/feature/dynamicattributes/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/dynamic_attributes.gif" width="200">
+
+#### NAPI封装ArkTS接口案例
+
+部分应用的主要开发语言为C/C++，但是HarmonyOS的部分接口仅以ArkTS的形式暴露，因此需要将ArkTS的接口封装为Native接口。本例以DocumentViewPicker的Select方法为例，提供了Napi封装ArkTSAPI的通用方法.[详细说明文档](./CommonAppDevelopment/feature/etswrapper/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/ets_wrapper.gif" width="200">
+
+#### swiper指示器导航点位于swiper下方
+
+本示例介绍通过分割swiper区域，实现指示器导航点位于swiper下方的效果。[详细说明文档](./CommonAppDevelopment/feature/indicatorbelowswiper/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/indicator_below_swiper.gif" width="200">
+
+#### 多文件下载监听案例
+
+本示例介绍通过分割swiper区域，实现指示器导航点位于swiper下方的效果。[详细说明文档](./CommonAppDevelopment/feature/multiplefilesdownload/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/multiple_files_download.gif" width="200">
+
+#### ArkWeb同层渲染
+
+该方案展示了ArkWeb同层渲染：将系统原生组件直接渲染到前端H5页面上，原生组件不仅可以提供H5组件无法实现的一些功能，还能提升用户体验的流畅度[详细说明文档](./CommonAppDevelopment/feature/nativeembed/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/native_embed.gif" width="200">
 
 ### 公共能力层
 

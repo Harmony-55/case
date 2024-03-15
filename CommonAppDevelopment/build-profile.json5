@@ -291,6 +291,26 @@
     {
       "name": "transitionanimation",
       "srcPath": "./feature/transitionanimation"
+    },
+    {
+      "name": "dynamicattributes",
+      "srcPath": "./feature/dynamicattributes"
+    },
+    {
+      "name": "etswrapper",
+      "srcPath": "./feature/etswrapper"
+    },
+    {
+      "name": "indicatorbelowswiper",
+      "srcPath": "./feature/indicatorbelowswiper"
+    },
+    {
+      "name": "multiplefilesdownload",
+      "srcPath": "./feature/multiplefilesdownload"
+    },
+    {
+      "name": "nativeembed",
+      "srcPath": "./feature/nativeembed"
     }
   ]
 }

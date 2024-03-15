@@ -136,6 +136,16 @@
     // 数据库版本升级
     "@ohos/databaseupgrade": "file:../../feature/databaseupgrade",
     // 一镜到底“页面转场”动画案例
-    "@ohos/transitionanimation": "file:../../feature/transitionanimation"
+    "@ohos/transitionanimation": "file:../../feature/transitionanimation",
+    // 跨文件样式复用和组件复用案例
+    "@ohos/dynamicattributes": "file:../../feature/dynamicattributes",
+    // NAPI封装ArkTS接口案例
+    "@ohos/etswrapper": "file:../../feature/etswrapper",
+    // swiper指示器导航点位于swiper下方
+    "@ohos/indicatorbelowswiper": "file:../../feature/indicatorbelowswiper",
+    // 多文件下载监听案例
+    "@ohos/multiplefilesdownload": "file:../../feature/multiplefilesdownload",
+    // ArkWeb同层渲染
+    "@ohos/nativeembed": "file:../../feature/nativeembed"
   }
 }

@@ -83,7 +83,12 @@
           "@ohos/customsafekeyboard",
           "@ohos/databaseupgrade",
           "@ohos/listitemoverflow",
-          "@ohos/transitionanimation"
+          "@ohos/transitionanimation",
+          "@ohos/dynamicattributes",
+          "@ohos/etswrapper",
+          "@ohos/indicatorbelowswiper",
+          "@ohos/multiplefilesdownload",
+          "@ohos/nativeembed"
         ]
       }
     }
