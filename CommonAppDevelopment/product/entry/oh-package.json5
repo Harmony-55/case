@@ -139,5 +139,7 @@
     "@ohos/transitionanimation": "file:../../feature/transitionanimation",
     // 图片九宫格布局案例
     "@ohos/imagegridlayout": "file:../../feature/imagegridlayout",
+    // 图片防盗链
+    "@ohos/imagetheft": "file:../../feature/imagetheft"
   }
 }
