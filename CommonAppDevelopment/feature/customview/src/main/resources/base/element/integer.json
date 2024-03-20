@@ -47,6 +47,10 @@
     {
       "name": "borderRadius_value",
       "value": 3
+    },
+    {
+      "name": "bottom_value",
+      "value": 10
     }
   ]
 }

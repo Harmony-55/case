@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 
+import { FunctionDescription } from '@ohos/base';
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
 
 /**
@@ -36,6 +37,12 @@ export struct CustomView
 
   build() {
     Column() {
+      // 场景描述
+      FunctionDescription({
+        title: $r('app.string.custom_view_title'),
+        content: $r('app.string.custom_view_description')
+      })
+        .margin({bottom: $r('app.integer.bottom_value')})
       // 页签实现
       DiscoverTopView({currentIndex: this.currentIndex, transitionX: this.transitionX,
                        wantGoIndex: this.wantGoIndex, scroller: this.scroller, titleArray: this.titleArray})
@@ -44,8 +51,8 @@ export struct CustomView
                        wantGoIndex: this.wantGoIndex, scroller: this.scroller, titleArray: this.titleArray})
     }
     .width($r('app.string.one_hundred_percent'))
-    .height($r('app.integer.width_and_height_one_hundred'))
-    .backgroundColor(Color.White)
+    .height($r('app.string.one_hundred_percent'))
+    .justifyContent(FlexAlign.Center)
   }
 }
 
@@ -141,7 +148,7 @@ struct DiscoverTopView {
 
       Row()
         .width($r('app.integer.width_and_height_twenty'))
-        .height($r('app.string.one_hundred_percent'))
+        .height($r('app.integer.width_and_height_six'))
         .borderRadius($r('app.integer.borderRadius_value'))
         .backgroundColor($r('app.color.color_bar'))
         .position({x: this.transitionX, y: $r('app.integer.positionY')})
