@@ -29,68 +29,6 @@ export struct FunctionalScenes {
   @State tabsIndex: number = 0;
   tabsController: TabsController = new TabsController();
 
-  /**
-   * 瀑布流列表项组件布局
-   *
-   * @param listData 组件列表信息
-   */
-  @Builder
-  methodPoints(listData: SceneModuleInfo) {
-    Column() {
-      Image(listData.imageSrc)
-        .borderRadius($r('app.string.main_page_list_borderRadius'))
-        .objectFit(ImageFit.Contain)
-        .width('100%')
-      Text(listData.name)
-        .padding({ left: $r('app.string.main_page_padding6'), right: $r('app.string.main_page_padding6') })
-        .width('100%')
-        .fontColor(Color.Black)
-        .textAlign(Array.from(listData.name).length > 13 ? TextAlign.Start : TextAlign.Center)
-        .maxLines(2)
-        .fontSize($r('app.string.ohos_id_text_size_body1'))
-        .margin({ top: $r('app.string.main_page_margin1'), bottom: $r('app.string.main_page_margin1') })
-      Row() {
-        Text($r('app.string.difficulty'))
-          .padding({ left: $r('app.string.main_page_padding1') })
-          .fontColor('#B7B9B8')
-          .textAlign(TextAlign.Start)
-          .maxLines(1)
-          .height($r('app.string.main_page_text_height'))
-          .fontSize($r('app.string.main_page_text_font_size'))
-        Rating({
-          rating: listData.ratingNumber,
-          indicator: true
-        })
-          .stars(5)
-      }
-      .width('100%')
-      .justifyContent(FlexAlign.End)
-    }
-    .linearGradient({
-      angle: 180,
-      colors: [['#CCDFFF', 0], ['#F3F4F7', 1]]
-    })
-    .shadow(ShadowStyle.OUTER_DEFAULT_XS)
-    .width('49%')
-    .borderRadius($r('app.string.main_page_list_borderRadius'))
-    .margin({ top: $r('app.string.item_gap_half'), bottom: $r('app.string.item_gap_half') })
-    .backgroundColor(Color.White)
-    .onClick(() => {
-      DynamicsRouter.pop();
-      // 点击瀑布流Item时，根据点击的模块信息，将页面放入路由栈
-      DynamicsRouter.push(listData.routerInfo, listData.param);
-      // 帮助功能：发送当前案例的名称
-      let moduleName: string = listData.routerInfo.moduleName;
-      let split: string[] = moduleName.split('/');
-      moduleName = split[split.length-1];
-      emitter.emit("topModule", {
-        data: {
-          moduleName: moduleName
-        }
-      })
-    })
-  }
-
   @Builder
   tabBuilder(index: number, name: string | undefined) {
     Row() {
@@ -133,12 +71,7 @@ export struct FunctionalScenes {
             WaterFlow() {
               LazyForEach(this.dataSource, (waterFlowItem: SceneModuleInfo) => {
                 FlowItem() {
-                  if (tabItem.navData === '全部') {
-                    this.methodPoints(waterFlowItem)
-                  }
-                  if (tabItem.navData === waterFlowItem.category) {
-                    this.methodPoints(waterFlowItem)
-                  }
+                  methodPoints({ listData: waterFlowItem })
                 }
               }, (waterFlowItem: SceneModuleInfo) => JSON.stringify(waterFlowItem))
             }
@@ -173,6 +106,81 @@ export struct FunctionalScenes {
     }
     .height('100%')
     .backgroundColor("#F1F1F1")
+  }
+}
+
+/**
+ * 瀑布流列表项组件布局
+ *
+ * @param listData 组件列表信息
+ */
+@Reusable
+@Component
+struct methodPoints {
+  @State listData: SceneModuleInfo | undefined = undefined
+
+  aboutToReuse(params: Record<string, SceneModuleInfo>): void {
+    this.listData = params.listData as SceneModuleInfo
+  }
+
+  build() {
+    if (this.listData !== undefined) {
+      Column() {
+        Image(this.listData.imageSrc)
+          .borderRadius($r('app.string.main_page_list_borderRadius'))
+          .objectFit(ImageFit.Contain)
+          .width('100%')
+        Text(this.listData.name)
+          .padding({ left: $r('app.string.main_page_padding6'), right: $r('app.string.main_page_padding6') })
+          .width('100%')
+          .fontColor(Color.Black)
+          .textAlign(Array.from(this.listData.name).length > 13 ? TextAlign.Start : TextAlign.Center)
+          .maxLines(2)
+          .fontSize($r('app.string.ohos_id_text_size_body1'))
+          .margin({ top: $r('app.string.main_page_margin1'), bottom: $r('app.string.main_page_margin1') })
+        Row() {
+          Text($r('app.string.difficulty'))
+            .padding({ left: $r('app.string.main_page_padding1') })
+            .fontColor('#B7B9B8')
+            .textAlign(TextAlign.Start)
+            .maxLines(1)
+            .height($r('app.string.main_page_text_height'))
+            .fontSize($r('app.string.main_page_text_font_size'))
+          Rating({
+            rating: this.listData.ratingNumber,
+            indicator: true
+          })
+            .stars(5)
+        }
+        .width('100%')
+        .justifyContent(FlexAlign.End)
+      }
+      .linearGradient({
+        angle: 180,
+        colors: [['#CCDFFF', 0], ['#F3F4F7', 1]]
+      })
+      .shadow(ShadowStyle.OUTER_DEFAULT_XS)
+      .width('49%')
+      .borderRadius($r('app.string.main_page_list_borderRadius'))
+      .margin({ top: $r('app.string.item_gap_half'), bottom: $r('app.string.item_gap_half') })
+      .backgroundColor(Color.White)
+      .onClick(() => {
+        DynamicsRouter.pop();
+        if (this.listData !== undefined) {
+          // 点击瀑布流Item时，根据点击的模块信息，将页面放入路由栈
+          DynamicsRouter.push(this.listData.routerInfo, this.listData.param);
+          // 帮助功能：发送当前案例的名称
+          let moduleName: string = this.listData.routerInfo.moduleName;
+          let split: string[] = moduleName.split('/');
+          moduleName = split[split.length-1];
+          emitter.emit("topModule", {
+            data: {
+              moduleName: moduleName
+            }
+          })
+        }
+      })
+    }
   }
 }
 
