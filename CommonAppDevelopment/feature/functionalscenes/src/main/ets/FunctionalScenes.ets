@@ -91,6 +91,18 @@ export struct FunctionalScenes {
     })
   }
 
+  getWaterFlowDisplayStatus(index: number): boolean {
+    if (index === this.tabsIndex - 1) {
+      return true
+    } else if (index === this.tabsIndex) {
+      return true
+    } else if (index === this.tabsIndex + 1) {
+      return true
+    } else {
+      return false
+    }
+  }
+
   @Builder
   tabBuilder(index: number, name: string | undefined) {
     Row() {
@@ -132,12 +144,14 @@ export struct FunctionalScenes {
           TabContent() {
             WaterFlow() {
               LazyForEach(this.dataSource, (waterFlowItem: SceneModuleInfo) => {
-                FlowItem() {
-                  if (tabItem.navData === '全部') {
-                    this.methodPoints(waterFlowItem)
-                  }
-                  if (tabItem.navData === waterFlowItem.category) {
-                    this.methodPoints(waterFlowItem)
+                if (this.getWaterFlowDisplayStatus(tabItem.id)) {
+                  FlowItem() {
+                    if (tabItem.navData === '全部') {
+                      this.methodPoints(waterFlowItem)
+                    }
+                    if (tabItem.navData === waterFlowItem.category) {
+                      this.methodPoints(waterFlowItem)
+                    }
                   }
                 }
               }, (waterFlowItem: SceneModuleInfo) => JSON.stringify(waterFlowItem))
@@ -147,7 +161,7 @@ export struct FunctionalScenes {
               scrollForward: NestedScrollMode.PARENT_FIRST,
               scrollBackward: NestedScrollMode.SELF_FIRST
             })
-            .cachedCount(6)
+            .cachedCount(1)
             .columnsTemplate('1fr 1fr')
             .columnsGap($r('app.string.main_page_water_flow_gap'))
             .width('100%')
