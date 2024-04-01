@@ -37,6 +37,9 @@ export struct SwiperComponent {
 
   aboutToAppear(): void {
     this.currentIndex = this.halfCount;
+    this.swiperInterval = setInterval(() => {
+      this.startAnimation(true, this.manualSlidingDuration);
+    }, this.automaticSwitchTime);
   }
 
   /**
@@ -144,6 +147,7 @@ export struct SwiperComponent {
         })
       }
       .onVisibleAreaChange([0.0, 1.0], (isVisible: boolean, currentRatio: number) => {
+        clearInterval(this.swiperInterval);
         if (isVisible && currentRatio >= 1.0) {
           this.swiperInterval = setInterval(() => {
             this.startAnimation(true, this.manualSlidingDuration);
@@ -151,7 +155,7 @@ export struct SwiperComponent {
         }
 
         if (!isVisible && currentRatio <= 0.0) {
-          clearInterval(this.swiperInterval)
+          clearInterval(this.swiperInterval);
         }
       })
       .height($r('app.string.main_page_swiper_height'))
@@ -159,10 +163,13 @@ export struct SwiperComponent {
       .gesture(
         PanGesture({ direction: PanDirection.Horizontal })
           .onActionStart((event: GestureEvent) => {
+            clearInterval(this.swiperInterval);
             this.startAnimation(event.offsetX < 0, this.automaticSlidingDuration);
           })
           .onActionEnd(() => {
-            clearInterval(this.swiperInterval)
+            this.swiperInterval = setInterval(() => {
+              this.startAnimation(true, this.manualSlidingDuration);
+            }, this.automaticSwitchTime);
           })
       )
       .alignContent(Alignment.Center)
