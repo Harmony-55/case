@@ -330,6 +330,30 @@ build() {
 
 应该删除冗余的布局嵌套，例如build最外层的无用容器嵌套、无用的Stack或Column嵌套等，减少布局层数。
 
+#### 删除无用的Stack/Column/Row嵌套
+
+例如可能会在Row容器包含一个同样也是Row容器的子级。这种嵌套实际是多余的，并且会给布局层次结构造成不必要的开销。示例代码如下：
+
+```typescript
+// 反例
+Row() {
+  Row() {
+    Text()
+    Text()
+  }
+  Text()
+}
+
+// 正例
+Row() {
+  Text()
+  Text()
+  Text()
+}
+```
+#### 删除build函数中最外层无用容器嵌套
+
+在开发过程中，布局的实现往往嵌套使用大量的自定义组件，build中冗余的最外层无用容器会大大增强嵌套层级，应该删除。
 
 反例代码如下：
 ```typescript
@@ -366,58 +390,6 @@ struct ComponentA {
 struct ComponentB {
   build() {
     Text('');
-  }
-}
-```
-
-#### 删除无用的Stack/Column/Row嵌套
-
-例如可能会在Row容器包含一个同样也是Row容器的子级。这种嵌套实际是多余的，并且会给布局层次结构造成不必要的开销。示例代码如下：
-
-```typescript
-// 反例
-Row() {
-  Row() {
-    Text()
-    Text()
-  }
-  Text()
-}
-
-// 正例
-Row() {
-  Text()
-  Text()
-  Text()
-}
-```
-#### 删除build函数中最外层无用容器嵌套
-
-在开发过程中，布局的实现往往嵌套使用大量的自定义组件，build中冗余的最外层无用容器会大大增强嵌套层级，应该删除。
-
-示例代码如下：
-```typescript
-// 反例
-@Component
-struct MyComponent {
-  build() {
-    Stack() {
-	  Row() {
-      Text()
-      Text()
-	  }
-	}
-  }
-}
-
-// 正例
-@Component
-struct MyComponent {
-  build() {
-    Row {
-      Text()
-      Text()
-    }
   }
 }
 ```
