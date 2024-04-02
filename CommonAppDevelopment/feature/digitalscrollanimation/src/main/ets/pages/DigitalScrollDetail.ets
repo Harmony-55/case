@@ -44,7 +44,7 @@ export struct DigitalScrollDetail {
    * 更新当前显示数据
    */
   refreshData() {
-    let tempArr: number[] = [];
+    const tempArr: number[] = [];
     for (let i = 0; i < DATA_CONFIG.NUMBER_LEN; i++) {
       tempArr.push(Math.floor(Math.random() * 10)); // 向数组添加随机数
     }
@@ -59,10 +59,9 @@ export struct DigitalScrollDetail {
           this.preData = this.currentData; // 动画执行结束后，更新上一次数据值
           this.isRefresh = false; // 刷新完毕
         }
-      },
-        () => {
+      }, () => {
           this.scrollYList[index] = -item * STYLE_CONFIG.ITEM_HEIGHT; // 更新每个数字Y轴偏移量
-        })
+      })
     })
   }
 
