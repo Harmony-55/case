@@ -541,7 +541,7 @@ aboutToAppear() {
 
 build() {
   Column() {
-    Column() {
+    Stack() {
       if(this.isVisible) {
         Text()
       }
