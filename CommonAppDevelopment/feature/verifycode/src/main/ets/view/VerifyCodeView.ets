@@ -64,7 +64,7 @@ struct VerifyCodeComponentWithoutCursor {
    */
   listen() {
     this.inputController.on("insertText", (text: string) => {
-      if (this.codeText.length >= this.verifyCodeLength) {
+      if (this.codeText.length >= this.verifyCodeLength || isNaN(Number(text))) {
         return;
       }
       this.codeText += text;
