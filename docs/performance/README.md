@@ -138,7 +138,7 @@ preload() {
 
 问题：页面布局复杂度较高，导致跳转该页面的响应时延较高。
 
-可以使用条件渲染（详细介绍可参考文章：[合理选择条件渲染和显隐控制](proper-choice-between-if-and-visibility.md)的方式，添加页面的简单骨架图作为默认展示页面，等数据加载完成后再显示最终的复杂布局，加快点击响应速度。
+可以使用条件渲染（详细介绍可参考文章：[合理选择条件渲染和显隐控制](proper-choice-between-if-and-visibility.md)）的方式，添加页面的简单骨架图作为默认展示页面，等数据加载完成后再显示最终的复杂布局，加快点击响应速度。
 
 示例代码如下：
 
@@ -148,40 +148,17 @@ import businessComponent from "./businessComponent"
 
 @State isInitialized: boolean = false
 
-aboutToAppear() {
-  ...
-  // 从网络获取页面数据
-  requestByTaskPool();
-}
-
 build() {
-  // 当数据未就位时展示骨架图，提升用户体验，减少页面渲染时间
+  // 当数据未就位时展示骨架图，提升点击响应速度，减少页面渲染时间
   if(!this.isInitialized) {
+    // 网络数据未获取前使用骨架图
     skeletonComponent();
   } else {
+    // 数据获取后再刷新显示内容
     businessComponent();
   }
 }
 
-@Concurrent
-getInfoFromHttp(): string[] {
-  // 从网络加载数据
-  return http.request();
-}
-
-requestByTaskPool(): void {
-  // 创建任务项
-  let task: taskpool.Task = new taskpool.Task(this.getInfoFromHttp);
-  try {
-	// 执行网络加载函数
-	taskpool.execute(task, taskpool.Priority.HIGH).then((res: string[]) => {
-    // 设置状态变量改变页面展示
-    this.isInitialized = true;
-	})
-  } catch (err) {
-	 logger.error(TAG, "failed, " + (err as BusinessError).toString());
-  }
-}
 ```
 
 ### 使用缓存提升启动速度和滑动帧率
