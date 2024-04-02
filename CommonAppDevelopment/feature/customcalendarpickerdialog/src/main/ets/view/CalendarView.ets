@@ -14,10 +14,10 @@
  */
 
 import { CustomCalendarPickerDialog } from './CustomCalendarPickerDialog';
-import { promptDialog } from './CustomCalendarPickerDialog';
-import { DateModel } from '../components/DateModel'
+import { DateModel } from '../components/DateModel';
 import { getRealTimeDate } from '../components/GetDate';
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
+import promptAction from '@ohos.promptAction';
 
 /**
  * 自定义日历选择器
@@ -53,13 +53,6 @@ export struct CalendarView {
       cancel: this.onCancel
     }),
     alignment: DialogAlignment.Bottom, // 自定义弹窗底端对齐
-    customStyle: true // 弹窗样式自定义
-  })
-
-  // TODO: 知识点：通过CustomDialogController类显示自定义弹窗
-  promptDialogController: CustomDialogController = new CustomDialogController({
-    builder: promptDialog(),
-    alignment: DialogAlignment.Center, // 自定义弹窗居中
     customStyle: true // 弹窗样式自定义
   })
 
@@ -102,8 +95,10 @@ export struct CalendarView {
         .type(ButtonType.Normal)
         .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
         .onClick(() => {
-          // 点击检查车票按钮后打开提示弹窗
-          this.promptDialogController.open()
+          // 点击检查车票按钮后显示提示文本框
+          promptAction.showToast({
+            message: $r('app.string.button_text')
+          });
         })
     }
     .backgroundColor($r('app.color.ohos_id_color_background'))
