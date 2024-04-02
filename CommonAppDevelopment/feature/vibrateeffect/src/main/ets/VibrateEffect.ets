@@ -14,6 +14,7 @@
  */
 
 import vibrator from '@ohos.vibrator';
+import promptAction from '@ohos.promptAction';
 import { BusinessError } from '@ohos.base';
 import { logger } from '@ohos/base';
 import { UIContext } from '@ohos.arkui.UIContext';
@@ -126,15 +127,30 @@ export struct VibrateEffectView {
                 Span($r('app.string.services_and_policies'))
                   .fontColor($r('app.color.ohos_id_color_palette8'))
                   .fontSize($r('app.string.ohos_id_text_size_body3'))
+                  .onClick(() => {
+                    promptAction.showToast({
+                      message: $r('app.string.prompt_text')
+                    });
+                  })
                 Span($r('app.string.and'))
                   .fontColor($r('app.color.ohos_id_color_text_secondary'))
                   .fontSize($r('app.string.ohos_id_text_size_body3'))
                 Span($r('app.string.service_agreement'))
                   .fontColor($r('app.color.ohos_id_color_palette8'))
                   .fontSize($r('app.string.ohos_id_text_size_body3'))
+                  .onClick(() => {
+                    promptAction.showToast({
+                      message: $r('app.string.prompt_text')
+                    });
+                  })
                 Span($r('app.string.privacy_policy'))
                   .fontColor($r('app.color.ohos_id_color_palette8'))
                   .fontSize($r('app.string.ohos_id_text_size_body3'))
+                  .onClick(() => {
+                    promptAction.showToast({
+                      message: $r('app.string.prompt_text')
+                    });
+                  })
               }
               .flexShrink(CONFIGURATION.FLEX_SHRINK)
             }
@@ -193,6 +209,10 @@ export struct VibrateEffectView {
               if (!this.confirm) {
                 this.startVibrate();
                 this.startAnimation();
+              } else {
+                promptAction.showToast({
+                  message: $r('app.string.login_text')
+                });
               }
             })
 
@@ -200,6 +220,11 @@ export struct VibrateEffectView {
             .fontColor($r('app.color.ohos_id_color_palette8'))
             .fontSize($r('app.string.ohos_id_text_size_body2'))
             .backgroundColor($r('app.color.ohos_id_color_background'))
+            .onClick(() => {
+              promptAction.showToast({
+                message: $r('app.string.prompt_text')
+              });
+            })
         }
         .width($r('app.string.full_size'))
       }

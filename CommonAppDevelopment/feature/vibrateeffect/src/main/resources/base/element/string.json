@@ -43,6 +43,14 @@
     {
       "name": "reason",
       "value": "get vibrate permission"
+    },
+    {
+      "name": "login_text",
+      "value": "登录成功，仅演示"
+    },
+    {
+      "name": "prompt_text",
+      "value": "仅演示，可自行实现业务功能"
     }
   ]
 }
