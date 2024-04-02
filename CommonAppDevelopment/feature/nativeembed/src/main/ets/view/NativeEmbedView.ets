@@ -35,20 +35,20 @@ const MARGIN_VERTICAL = 8;
  * 组件显示宽和高参数
  */
 declare class Params {
-  width : number
-  height : number
+  width: number
+  height: number
 }
 
 /**
  * nodeController参数
  */
 declare class NodeControllerParams {
-  surfaceId : string
-  type : string
-  renderType : NodeRenderType
-  embedId : string
-  width : number
-  height : number
+  surfaceId: string
+  type: string
+  renderType: NodeRenderType
+  embedId: string
+  width: number
+  height: number
 }
 
 /**
@@ -56,14 +56,14 @@ declare class NodeControllerParams {
  */
 class SearchNodeController extends NodeController {
   private rootNode: BuilderNode<[Params]> | undefined | null = null;
-  private embedId : string = "";
-  private surfaceId : string = "";
-  private renderType :NodeRenderType = NodeRenderType.RENDER_TYPE_DISPLAY;
-  private componentWidth : number = 0;
-  private componentHeight : number = 0;
-  private componentType : string = "";
+  private embedId: string = "";
+  private surfaceId: string = "";
+  private renderType: NodeRenderType = NodeRenderType.RENDER_TYPE_DISPLAY;
+  private componentWidth: number = 0;
+  private componentHeight: number = 0;
+  private componentType: string = "";
 
-  setRenderOption(params : NodeControllerParams): void {
+  setRenderOption(params: NodeControllerParams): void {
     this.surfaceId = params.surfaceId;
     this.renderType = params.renderType;
     this.embedId = params.embedId;
@@ -71,47 +71,53 @@ class SearchNodeController extends NodeController {
     this.componentHeight = params.height;
     this.componentType = params.type;
   }
+
   /**
    * 在对应NodeContainer创建的时候调用、或者通过rebuild方法调用刷新
    */
-  makeNode(uiContext: UIContext): FrameNode | null{
-    this.rootNode = new BuilderNode(uiContext, { surfaceId: this.surfaceId, type: this.renderType});
+  makeNode(uiContext: UIContext): FrameNode | null {
+    this.rootNode = new BuilderNode(uiContext, { surfaceId: this.surfaceId, type: this.renderType });
     if (this.componentType === 'native/component') {
       // 创建组件树
-      // Todo: 知识点：wrapBuilde封装全局@Builder
-      this.rootNode.build(wrapBuilder(searchBuilder), { width : this.componentWidth, height : this.componentHeight});
+      // TODO: 知识点: wrapBuilde封装全局@Builder
+      this.rootNode.build(wrapBuilder(searchBuilder), { width: this.componentWidth, height: this.componentHeight });
     }
     // 返回FrameNode节点
     return this.rootNode.getFrameNode();
   }
+
   /**
    * 设置BuilderNode节点
    */
-  setBuilderNode(rootNode: BuilderNode<Params[]> | null): void{
+  setBuilderNode(rootNode: BuilderNode<Params[]> | null): void {
     this.rootNode = rootNode;
   }
+
   /**
    * 获取BuilderNode节点
    */
-  getBuilderNode(): BuilderNode<[Params]> | undefined | null{
+  getBuilderNode(): BuilderNode<[Params]> | undefined | null {
     return this.rootNode;
   }
+
   /**
    * 更新BuilderNode节点
    */
   updateNode(arg: Object): void {
     this.rootNode?.update(arg);
   }
+
   /**
    * 获取EmbedId
    */
-  getEmbedId() : string {
+  getEmbedId(): string {
     return this.embedId;
   }
+
   /**
    * 将触摸事件派发到rootNode创建出的FrameNode上
    */
-  postEvent(event: TouchEvent | undefined) : boolean {
+  postEvent(event: TouchEvent | undefined): boolean {
     return this.rootNode?.postTouchEvent(event) as boolean;
   }
 }
@@ -125,14 +131,17 @@ struct SearchComponent {
   build() {
     Column() {
       Column({ space: MARGIN_VERTICAL }) {
-        Text($r('app.string.headline')).fontSize($r('app.string.ohos_id_text_size_body1'))
-        Text($r('app.string.illustrate')).fontSize($r('app.string.ohos_id_text_size_body1'))
+        Text($r('app.string.headline'))
+          .fontSize($r('app.string.ohos_id_text_size_body1'))
+        Text($r('app.string.illustrate'))
+          .fontSize($r('app.string.ohos_id_text_size_body1'))
       }
       .backgroundColor($r('app.color.ohos_id_color_background'))
       .width($r('app.string.full_percent'))
       .padding($r('app.string.ohos_id_card_margin_start'))
-      .margin({bottom: MARGIN_VERTICAL})
+      .margin({ bottom: MARGIN_VERTICAL })
       .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
+
       // 原生Text组件
       Text($r('app.string.mall')).fontSize($r('app.string.ohos_id_text_size_body1'))
       // 原生Search组件
@@ -147,10 +156,13 @@ struct SearchComponent {
         ForEach(PRODUCT_DATA, (item: ProductDataModel, index: number) => {
           GridItem() {
             Column({ space: MARGIN_VERTICAL }) {
-              Image(item.uri).width($r('app.integer.image_size'))
+              Image(item.uri)
+                .width($r('app.integer.image_size'))
               Row({ space: MARGIN_VERTICAL }) {
-                Text(item.title).fontSize($r('app.string.ohos_id_text_size_body3'))
-                Text(item.price).fontSize($r('app.string.ohos_id_text_size_body3'))
+                Text(item.title)
+                  .fontSize($r('app.string.ohos_id_text_size_body3'))
+                Text(item.price)
+                  .fontSize($r('app.string.ohos_id_text_size_body3'))
               }
             }
             .backgroundColor($r('app.color.ohos_id_color_background'))
@@ -162,10 +174,10 @@ struct SearchComponent {
           }
         })
       }
-      .columnsTemplate('1fr 1fr') // 2列
-      .rowsTemplate('1fr 1fr ') // 2行
-      .rowsGap($r('app.string.ohos_id_elements_margin_vertical_m')) // 行间距
-      .columnsGap($r('app.string.ohos_id_elements_margin_vertical_m')) // 列间距
+      .columnsTemplate('1fr 1fr')
+      .rowsTemplate('1fr 1fr')
+      .rowsGap($r('app.string.ohos_id_elements_margin_vertical_m'))
+      .columnsGap($r('app.string.ohos_id_elements_margin_vertical_m'))
       .width($r('app.string.full_percent'))
       .height($r('app.string.half_percent'))
       .backgroundColor($r('app.color.ohos_id_color_sub_background'))
@@ -188,53 +200,63 @@ export struct WebViewDemo {
   @State componentIdArr: Array<string> = []; // 存放componentId的数组
   private nodeControllerMap: Map<string, SearchNodeController> = new Map(); // map对象，key为componentId，value为SearchNodeController
 
-  build(){
-    Column() {
-      Stack() {
-        // 性能知识点：此处componentId项确定且数量较少，使用了ForEach，在数据量多的情况下，推荐使用LazyForeEach。[LazyForeEach](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-rendering-control-lazyforeach-0000001820879609)
-        ForEach(this.componentIdArr, (componentId: string) => {
-          NodeContainer(this.nodeControllerMap.get(componentId));
-        }, (embedId: string) => embedId)
-        // web组件加载本地test.html页面
-        Web({ src: $rawfile("view.html"), controller: this.browserTabController })
-          .backgroundColor($r('app.color.ohos_id_color_sub_background'))
-          // 不允许执行缩放
-          .zoomAccess(false)
-          // Todo: 知识点：通过enableNativeEmbedMode（）配置同层渲染开关
-          .enableNativeEmbedMode(true)
-          // Todo: 知识点：通过onNativeEmbedLifecycleChange获取embed标签的生命周期变化数据
-          .onNativeEmbedLifecycleChange((embed) => {
-            // 获取web侧embed元素的id
-            const componentId = embed.info?.id?.toString() as string
-            if (embed.status === NativeEmbedStatus.CREATE) {
-              // 创建节点控制器，设置参数并rebuild
-              let nodeController = new SearchNodeController();
-              // 外接纹理与WebView同层渲染
-              nodeController.setRenderOption({surfaceId : embed.surfaceId as string, type : embed.info?.type as string, renderType : NodeRenderType.RENDER_TYPE_TEXTURE, embedId : embed.embedId as string, width : px2vp(embed.info?.width), height : px2vp(embed.info?.height)});
-              nodeController.rebuild();
-              // 根据web传入的embed的id属性作为key，将nodeController存入map
-              this.nodeControllerMap.set(componentId, nodeController);
-              // 将web传入的embed的id属性存入@State状态数组变量中，用于动态创建nodeContainer节点容器，需要将push动作放在set之后
-              this.componentIdArr.push(componentId);
-            } else if (embed.status === NativeEmbedStatus.UPDATE) {
-              let nodeController = this.nodeControllerMap.get(componentId);
-              nodeController?.updateNode({text: 'update', width: px2vp(embed.info?.width), height: px2vp(embed.info?.height)} as ESObject);
-              nodeController?.rebuild();
-            } else {
-              let nodeController = this.nodeControllerMap.get(componentId);
-              nodeController?.setBuilderNode(null);
-              nodeController?.rebuild();
+  build() {
+    Stack() {
+      // 性能知识点：此处componentId项确定且数量较少，使用了ForEach，在数据量多的情况下，推荐使用LazyForeEach。[LazyForeEach](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-rendering-control-lazyforeach-0000001820879609)
+      ForEach(this.componentIdArr, (componentId: string) => {
+        NodeContainer(this.nodeControllerMap.get(componentId));
+      }, (embedId: string) => embedId)
+      // web组件加载本地view.html页面
+      Web({ src: $rawfile("view.html"), controller: this.browserTabController })
+        // 不允许执行缩放
+        .backgroundColor($r('app.color.ohos_id_color_sub_background'))
+        .zoomAccess(false)
+        // TODO: 知识点: 通过enableNativeEmbedMode()配置同层渲染开关
+        .enableNativeEmbedMode(true)
+        // TODO: 知识点: 通过onNativeEmbedLifecycleChange获取embed标签的生命周期变化数据
+        .onNativeEmbedLifecycleChange((embed) => {
+          // 获取web侧embed元素的id
+          const componentId = embed.info?.id?.toString() as string
+          if (embed.status === NativeEmbedStatus.CREATE) {
+            // 创建节点控制器，设置参数并rebuild
+            let nodeController = new SearchNodeController();
+            // 外接纹理与WebView同层渲染
+            nodeController.setRenderOption({
+              surfaceId: embed.surfaceId as string,
+              type: embed.info?.type as string,
+              renderType: NodeRenderType.RENDER_TYPE_TEXTURE,
+              embedId: embed.embedId as string,
+              width: px2vp(embed.info?.width),
+              height: px2vp(embed.info?.height)
+            });
+            nodeController.rebuild();
+            // 根据web传入的embed的id属性作为key，将nodeController存入map
+            this.nodeControllerMap.set(componentId, nodeController);
+            // 将web传入的embed的id属性存入@State状态数组变量中，用于动态创建nodeContainer节点容器，需要将push动作放在set之后
+            this.componentIdArr.push(componentId);
+          } else if (embed.status === NativeEmbedStatus.UPDATE) {
+            let nodeController = this.nodeControllerMap.get(componentId);
+            nodeController?.updateNode({
+              text: 'update',
+              width: px2vp(embed.info?.width),
+              height: px2vp(embed.info?.height)
+            } as ESObject);
+            nodeController?.rebuild();
+          } else {
+            let nodeController = this.nodeControllerMap.get(componentId);
+            nodeController?.setBuilderNode(null);
+            nodeController?.rebuild();
+          }
+        })
+        // 获取同层渲染组件触摸事件信息
+        .onNativeEmbedGestureEvent((touch) => {
+          this.componentIdArr.forEach((componentId: string) => {
+            let nodeController = this.nodeControllerMap.get(componentId);
+            if (nodeController?.getEmbedId() === touch.embedId) {
+              nodeController?.postEvent(touch.touchEvent);
             }
-          })// 获取同层渲染组件触摸事件信息
-          .onNativeEmbedGestureEvent((touch) => {
-            this.componentIdArr.forEach((componentId: string) => {
-              let nodeController = this.nodeControllerMap.get(componentId);
-              if (nodeController?.getEmbedId() === touch.embedId) {
-                nodeController?.postEvent(touch.touchEvent);
-              }
-            })
           })
-      }
+        })
     }
   }
 }

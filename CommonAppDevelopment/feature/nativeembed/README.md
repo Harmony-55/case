@@ -2,7 +2,7 @@
 
 ### 介绍
 
-该方案展示了ArkWeb[同层渲染](https://developer.huawei.com/consumer/cn/doc/harmonyos-faqs/faqs-arkweb-kit-0000001816292321#section8632329115714)：将系统原生组件直接渲染到前端H5页面上，原生组件不仅可以提供H5组件无法实现的一些功能，还能提升用户体验的流畅度
+该方案展示了ArkWeb[同层渲染](https://developer.huawei.com/consumer/cn/doc/harmonyos-faqs/faqs-arkweb-kit-0000001816292321#section8632329115714)：将系统原生组件直接渲染到前端H5页面上，原生组件不仅可以提供H5组件无法实现的一些功能，还能提升用户体验的流畅度。
 
 ### 效果图预览
 
@@ -18,16 +18,16 @@
     ```ts
    "ohos.permission.INTERNET"
     ```
-2. 创建控制器管理绑定的NodeContainer组件。
+2. 创建控制器管理绑定的NodeController。
    ```ts
    class SearchNodeController extends NodeController {
      private rootNode: BuilderNode<[Params]> | undefined | null = null;
-     private embedId : string = "";
-     private surfaceId : string = "";
-     private renderType :NodeRenderType = NodeRenderType.RENDER_componentTypeDISPLAY;
-     private componentWidth : number = 0;
-     private componentHeight : number = 0;
-     private componentType : string = "";
+     private embedId: string = "";
+     private surfaceId: string = "";
+     private renderType: NodeRenderType = NodeRenderType.RENDER_componentTypeDISPLAY;
+     private componentWidth: number = 0;
+     private componentHeight: number = 0;
+     private componentType: string = "";
 
      setRenderOption(params : NodeControllerParams): void {
        this.surfaceId = params.surfaceId;
@@ -40,11 +40,10 @@
      /**
       * 在对应NodeContainer创建的时候调用、或者通过rebuild方法调用刷新
       */
-     makeNode(uiContext: UIContext): FrameNode | null{
+     makeNode(uiContext: UIContext): FrameNode | null {
        this.rootNode = new BuilderNode(uiContext, { surfaceId: this.surfaceId, type: this.renderType});
        if (this.componentType === 'native/component') {
-         this.rootNode.build(wrapBuilder(searchBuilder), { width : this.componentWidth, height : this.componentHeight});
-       } else {
+         this.rootNode.build(wrapBuilder(searchBuilder), { width: this.componentWidth, height: this.componentHeight});
        }
        // 返回FrameNode节点
        return this.rootNode.getFrameNode();
@@ -52,13 +51,13 @@
      /**
       * 设置BuilderNode节点
       */
-     setBuilderNode(rootNode: BuilderNode<Params[]> | null): void{
+     setBuilderNode(rootNode: BuilderNode<Params[]> | null): void {
        this.rootNode = rootNode;
      }
      /**
       * 获取BuilderNode节点
       */
-     getBuilderNode(): BuilderNode<[Params]> | undefined | null{
+     getBuilderNode(): BuilderNode<[Params]> | undefined | null {
        return this.rootNode;
      }
      /**
@@ -114,10 +113,10 @@
            }
          })
        }
-       .columnsTemplate('1fr 1fr') // 2列
-       .rowsTemplate('1fr 1fr ') // 2行
-       .rowsGap($r('app.string.ohos_id_elements_margin_vertical_m')) // 行间距
-       .columnsGap($r('app.string.ohos_id_elements_margin_vertical_m')) // 列间距
+       .columnsTemplate('1fr 1fr')
+       .rowsTemplate('1fr 1fr')
+       .rowsGap($r('app.string.ohos_id_elements_margin_vertical_m'))
+       .columnsGap($r('app.string.ohos_id_elements_margin_vertical_m'))
       }
     }
    }
@@ -140,14 +139,14 @@
          ForEach(this.componentIdArr, (componentId: string) => {
            NodeContainer(this.nodeControllerMap.get(componentId));
          }, (embedId: string) => embedId)
-         // web组件加载本地test.html页面
+         // web组件加载本地view.html页面
          Web({ src: $rawfile("view.html"), controller: this.browserTabController })
            .backgroundColor($r('app.color.ohos_id_color_sub_background'))
            // 不允许执行缩放
            .zoomAccess(false)
-           // Todo: 知识点：通过enableNativeEmbedMode（）配置同层渲染开关
+           // TODO: 知识点: 通过enableNativeEmbedMode()配置同层渲染开关
            .enableNativeEmbedMode(true)
-           // Todo: 知识点：通过onNativeEmbedLifecycleChange获取embed标签的生命周期变化数据
+           // TODO: 知识点: 通过onNativeEmbedLifecycleChange获取embed标签的生命周期变化数据
            .onNativeEmbedLifecycleChange((embed) => {
              // 获取web侧embed元素的id
              const componentId = embed.info?.id?.toString() as string
@@ -155,7 +154,14 @@
                // 创建节点控制器，设置参数并rebuild
                let nodeController = new SearchNodeController();
                // 外接纹理与WebView同层渲染
-               nodeController.setRenderOption({surfaceId : embed.surfaceId as string, type : embed.info?.type as string, renderType : NodeRenderType.RENDER_componentTypeTEXTURE, embedId : embed.embedId as string, width : px2vp(embed.info?.width), height : px2vp(embed.info?.height)});
+               nodeController.setRenderOption({ 
+                 surfaceId: embed.surfaceId as string,
+                 type: embed.info?.type as string,
+                 renderType: NodeRenderType.RENDER_TYPE_TEXTURE,
+                 embedId: embed.embedId as string,
+                 width: px2vp(embed.info?.width),
+                 height: px2vp(embed.info?.height)
+               });
                nodeController.rebuild();
                // 根据web传入的embed的id属性作为key，将nodeController存入map
                this.nodeControllerMap.set(componentId, nodeController);
@@ -163,14 +169,19 @@
                this.componentIdArr.push(componentId);
              } else if (embed.status === NativeEmbedStatus.UPDATE) {
                let nodeController = this.nodeControllerMap.get(componentId);
-               nodeController?.updateNode({text: 'update', width: px2vp(embed.info?.width), height: px2vp(embed.info?.height)} as ESObject);
+               nodeController?.updateNode({
+                 text: 'update',
+                 width: px2vp(embed.info?.width),
+                 height: px2vp(embed.info?.height)
+               } as ESObject);
                nodeController?.rebuild();
              } else {
                let nodeController = this.nodeControllerMap.get(componentId);
                nodeController?.setBuilderNode(null);
                nodeController?.rebuild();
              }
-           })// 获取同层渲染组件触摸事件信息
+           })
+           // 获取同层渲染组件触摸事件信息
            .onNativeEmbedGestureEvent((touch) => {
              this.componentIdArr.forEach((componentId: string) => {
                let nodeController = this.nodeControllerMap.get(componentId);
