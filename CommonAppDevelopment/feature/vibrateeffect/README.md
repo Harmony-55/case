@@ -2,7 +2,7 @@
 
 ### 介绍
 
-本示例介绍使用vibrator.startVibration方法实现手机振动效果，用animateTo显示动画实现点击后的抖动动画。
+本示例介绍使用vibrator.startVibration方法实现手机振动效果，用keyframeAnimateTo关键帧动画实现点击后的抖动动画。
 
 ### 效果图预览
 
@@ -39,7 +39,7 @@
     }
   }
   ```
-2. 创建一个函数startAnimation()使用animateTo显示动画实现提示文本的抖动动画。源码参考[VibrateEffect.ets](./src/main/ets/VibrateEffect.ets)
+2. 创建一个函数startAnimation()使用keyframeAnimateTo关键帧动画实现提示文本的抖动动画。源码参考[VibrateEffect.ets](./src/main/ets/VibrateEffect.ets)
 ```ts
   startAnimation() {
     if (!this.uiContext) {
@@ -84,7 +84,7 @@
 
 ### 参考资料
 
-[显式动画](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V2/ts-explicit-animation-0000001478341181-V2)
+[关键帧动画](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-keyframeanimateto-0000001821000969)
 
 [@ohos.vibrator (振动)](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V2/js-apis-vibrator-0000001451155026-V2#ZH-CN_TOPIC_0000001574248809__vibrateeffect9)
 

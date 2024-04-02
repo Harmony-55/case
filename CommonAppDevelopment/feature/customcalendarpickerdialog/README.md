@@ -65,43 +65,37 @@ List({initialIndex: this.initialIndex}) {
     // 设置ListItemGroup头部组件，显示年份和月份
     ListItemGroup({ header: this.itemHead(monthItem.month) }) {
       ListItem() {
-        Stack() {
-          Text(monthItem.num.toString())
-            .fontSize($r('app.integer.month_text'))
-            .fontColor($r('app.color.ohos_id_color_palette_aux8'))
-            .opacity(MONTH_OPACITY)
-          Grid() {
-            // TODO: 高性能知识点: 此处日期固定，使用了ForEach，其他列表数量较多的场景，推荐使用LazyForEach+组件复用+缓存列表项实现
-            ForEach(monthItem.days, (day: number) => {
-              GridItem() {
-                Text(day.toString())
-                  .fontSize($r('app.string.ohos_id_text_size_headline'))
-                  .fontColor(day < this.currentDay && monthItem.num ===
-                  this.currentMonth ? $r('app.color.ohos_id_color_text_secondary') : $r('app.color.ohos_id_color_text_primary'))
+        Grid() {
+          // TODO: 高性能知识点: 此处日期固定，使用了ForEach，其他列表数量较多的场景，推荐使用LazyForEach+组件复用+缓存列表项实现
+          ForEach(monthItem.days, (day: number) => {
+            GridItem() {
+              Text(day.toString())
+                .fontSize($r('app.string.ohos_id_text_size_headline'))
+                .fontColor(day < this.currentDay && monthItem.num ===
+                this.currentMonth ? $r('app.color.ohos_id_color_text_secondary') : $r('app.color.ohos_id_color_text_primary'))
+            }
+            .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
+            .backgroundColor(day === this.dateModel.day && monthItem.num ===
+            this.dateModel.month ? $r('app.color.ohos_id_color_palette9') : $r('app.color.ohos_id_color_background'))
+            .opacity(day === 0 ? 0 : 1) // 将日期数组中为0的都设置为不显示，即不显示上个月和下个月的内容
+            // 点击选定的日期后，关闭日历弹窗，显示日期改变为选择的日期
+            .onClick(() => {
+              if (day >= this.currentDay || monthItem.num > this.currentMonth) {
+                let weekIndex = monthItem.days.indexOf(day) % WEEK_NUMBER; // 将当前日转换成星期显示
+                this.dateModel.day = day;
+                this.dateModel.week = weekIndex;
+                this.dateModel.month = monthItem.num;
+                DataManager.setDate(getContext(this), this.dateModel, () => {});
+                this.controller.close(); // 关闭自定义弹窗
               }
-              .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
-              .backgroundColor(day === this.dateModel.day && monthItem.num ===
-              this.dateModel.month ? $r('app.color.ohos_id_color_palette9') : $r('app.color.ohos_id_color_background'))
-              .opacity(day === 0 ? 0 : 1) // 将日期数组中为0的都设置为不显示，即不显示上个月和下个月的内容
-              // 点击选定的日期后，关闭日历弹窗，显示日期改变为选择的日期
-              .onClick(() => {
-                if (day >= this.currentDay || monthItem.num > this.currentMonth) {
-                  let weekIndex = monthItem.days.indexOf(day) % WEEK_NUMBER; // 将当前日转换成星期显示
-                  this.dateModel.day = day;
-                  this.dateModel.week = weekIndex;
-                  this.dateModel.month = monthItem.num;
-                  DataManager.setDate(getContext(this), this.dateModel, () => {});
-                  this.controller.close(); // 关闭自定义弹窗
-                }
-              })
             })
-          }
-          .backgroundColor($r('app.color.ohos_id_color_background'))
-          .columnsTemplate('1fr 1fr 1fr 1fr 1fr 1fr 1fr')
-          // 当前月显示的数组元素个数大于35则显示6行，否则显示5行
-          .rowsTemplate(monthItem.days.length > MONTH_NUMBER ? '1fr 1fr 1fr 1fr 1fr 1fr' : '1fr 1fr 1fr 1fr 1fr')
-          .height(monthItem.days.length > MONTH_NUMBER ? GRID_HEIGHT_L : GRID_HEIGHT_M)
+          })
         }
+        .backgroundColor($r('app.color.ohos_id_color_background'))
+        .columnsTemplate('1fr 1fr 1fr 1fr 1fr 1fr 1fr')
+        // 当前月显示的数组元素个数大于35则显示6行，否则显示5行
+        .rowsTemplate(monthItem.days.length > MONTH_NUMBER ? '1fr 1fr 1fr 1fr 1fr 1fr' : '1fr 1fr 1fr 1fr 1fr')
+        .height(monthItem.days.length > MONTH_NUMBER ? GRID_HEIGHT_L : GRID_HEIGHT_M)
       }
     }
   })

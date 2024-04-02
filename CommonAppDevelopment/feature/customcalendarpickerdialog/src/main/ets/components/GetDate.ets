@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { DateModel } from './DateModel'
+import { DateModel } from './DateModel';
 
 const SATURDAY = 6; // 日历表上周六对应的序列号，从周日开始算起，取值0~6
 /*
