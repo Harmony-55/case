@@ -60,7 +60,7 @@ export struct DigitalScrollDetail {
           this.isRefresh = false; // 刷新完毕
         }
       }, () => {
-          this.scrollYList[index] = -item * STYLE_CONFIG.ITEM_HEIGHT; // 更新每个数字Y轴偏移量
+          this.scrollYList[index] = - item * STYLE_CONFIG.ITEM_HEIGHT; // 更新每个数字Y轴偏移量
       })
     })
   }
