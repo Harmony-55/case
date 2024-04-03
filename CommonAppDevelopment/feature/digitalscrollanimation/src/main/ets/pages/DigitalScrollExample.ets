@@ -29,20 +29,20 @@ export struct DigitalScrollExample {
       Refresh({ refreshing: $$this.isRefresh }) {
         this.scrollArea()
       }
-        .onRefreshing( () => {
-          setTimeout( () => {
-            this.isRefresh = false; // 刷新完成
-          }, 1000)
-        })
+      .onRefreshing(() => {
+        setTimeout(() => {
+          this.isRefresh = false; // 刷新完成
+        }, 1000)
+      })
     }
-      .padding({
-        top: STYLE_CONFIG.PADDING_TOP
-      })
-      .width($r('app.string.max_size'))
-      .height($r('app.string.max_size'))
-      .linearGradient({
-        colors: [[$r('app.color.backgroundColor'), 0.0], [$r('sys.color.ohos_id_color_background'), 0.3]]
-      })
+    .padding({
+      top: STYLE_CONFIG.PADDING_TOP
+    })
+    .width($r('app.string.max_size'))
+    .height($r('app.string.max_size'))
+    .linearGradient({
+      colors: [[$r('app.color.backgroundColor'), 0.0], [$r('sys.color.ohos_id_color_background'), 0.3]]
+    })
   }
 
   @Builder
@@ -68,17 +68,18 @@ export struct DigitalScrollExample {
             .fontColor($r('sys.color.ohos_id_color_text_secondary'))
             .fontWeight(FontWeight.Bold)
         }
-          .width($r('app.string.max_size'))
-          .justifyContent(FlexAlign.Center)
+        .width($r('app.string.max_size'))
+        .justifyContent(FlexAlign.Center)
       }
     }
-      .scrollBar(BarState.Off) // 设置滚动调状态不可见
-      .height($r('app.string.max_size'))
+    .scrollBar(BarState.Off) // 设置滚动调状态不可见
+    .height($r('app.string.max_size'))
   }
 }
 
 // 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder export function getDigitalScrollDetail(): void {
+@Builder
+export function getDigitalScrollDetail(): void {
   DigitalScrollExample();
 }
 
