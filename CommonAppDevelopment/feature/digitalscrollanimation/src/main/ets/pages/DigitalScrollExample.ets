@@ -56,22 +56,20 @@ export struct DigitalScrollExample {
       }
 
       ListItem() {
-        Column() {
-          Row({ space: STYLE_CONFIG.TEXT_MARGIN }) {
-            Text($r('app.string.today'))
-              .fontColor($r('sys.color.ohos_id_color_text_secondary'))
-              .fontWeight(FontWeight.Bold)
+        Row({ space: STYLE_CONFIG.TEXT_MARGIN }) {
+          Text($r('app.string.today'))
+            .fontColor($r('sys.color.ohos_id_color_text_secondary'))
+            .fontWeight(FontWeight.Bold)
 
-            // 数字滚动组件
-            DigitalScrollDetail({ isRefresh: this.isRefresh })
+          // 数字滚动组件
+          DigitalScrollDetail({ isRefresh: this.isRefresh })
 
-            Text($r('app.string.getTicket'))
-              .fontColor($r('sys.color.ohos_id_color_text_secondary'))
-              .fontWeight(FontWeight.Bold)
-          }
-          .width($r('app.string.max_size'))
-          .justifyContent(FlexAlign.Center)
+          Text($r('app.string.getTicket'))
+            .fontColor($r('sys.color.ohos_id_color_text_secondary'))
+            .fontWeight(FontWeight.Bold)
         }
+        .width($r('app.string.max_size'))
+        .justifyContent(FlexAlign.Center)
       }
     }
     .scrollBar(BarState.Off) // 设置滚动调状态不可见
