@@ -1218,18 +1218,20 @@ build() {
 
 学会合理使用工具进行问题分析和定位，提升问题解决效率。
 
+### 学会使用IDE的Profier工具定位问题
+
+通过使用Profier工具，定位应用开发过程中的各种性能问题，详细的使用方法可以参考下列文章：[性能分析工具CPU Profiler](application-performance-analysis.md)、[页面布局检查器ArkUI Inspector](arkUI-inspector.md)、[内存分析器Allocation Profiler](profiler-allocation.md)、 [帧率分析工具 Frame Profiler](profiler-frame.md)、 [启动分析工具Launch Profiler](profiler-launch.md)、[内存快照Snapshot Profiler](profiler-snapshot.md)、[耗时分析器Time Profiler](profiler-time.md)。
+
 ### 使用[SmartPerf-Host](performance-optimization-using-smartperf-host.md)分析应用性能
 SmartPerf-Host是一款深入挖掘数据、细粒度展示数据的性能功耗调优工具，可采集CPU调度、频点、进程线程时间片、堆内存、帧率等数据，采集的数据通过泳道图清晰地呈现给开发者，同时通过GUI以可视化的方式进行分析。工具当前为开发者提供了五个分析模板，分别是帧率分析、CPU/线程调度分析、应用启动分析、TaskPool分析、动效分析。
-
-### 使用[耗时分析器Time Profiler](profiler-time.md)分析应用耗时
-
-该工具为OpenHarmony应用开发者提供性能采样分析手段，可在不插桩情况下获取调用栈上各层函数的执行时间，并展示在时间轴上。
-
-开发者可通过该工具查看TS/JS代码及NAPI代码执行过程中的时序及耗时情况，进而发现热点函数及性能瓶颈，进行应用层性能优化。
 
 ### 使用[状态变量组件定位工具](state_variable_dfx_pratice.md)分析状态变量关联信息
 
 开发者可以使用状态变量组件定位工具获取状态管理相关信息，例如自定义组件拥有的状态变量、状态变量的同步对象和关联组件等，了解状态变量影响UI的范围，写出高性能应用代码。
+
+### 使用[常用trace使用指导](common-trace-using-instructions.md)协助定位性能问题
+
+本文旨在介绍OpenHarmony中常用的Trace，解释它们的含义和用途，并阐述如何通过这些Trace来识别潜在的性能问题。同时，我们还将详细介绍Trace的工作原理，帮助读者更好地理解这些Trace及如何实现性能数据的采集和分析。通过本文的阅读，读者将对OpenHarmony中的Trace有一个深入的了解，为应用程序性能优化提供有力支持。
 
 ## 性能文章总览
 - [性能优化概览](performance-overview.md)
