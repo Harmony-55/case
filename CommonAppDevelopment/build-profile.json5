@@ -1,6 +1,19 @@
 {
   "app": {
-    "signingConfigs": [],
+    "signingConfigs": [
+      {
+        "name": "default",
+        "material": {
+          "certpath": "C:/Users/Administrator/.ohos/config/openharmony/default_CommonAppDevelopment_2I2StukDLyTx9kbO5sAHQam8ZNFmctXIQiS_R1sdFJs=.cer",
+          "storePassword": "0000001BA9806371CEEFE99E7EE5D8D152EB3AD26A8D5BF7CC3C77A881643007B0A7D0981BC5ECF29BAA56",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001B602120939EBBB398B0113178F8E8151B4870B9B7650C25DF0F55C5A61E194AD82913AB8998983E",
+          "profile": "C:/Users/Administrator/.ohos/config/openharmony/default_CommonAppDevelopment_2I2StukDLyTx9kbO5sAHQam8ZNFmctXIQiS_R1sdFJs=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:/Users/Administrator/.ohos/config/openharmony/default_CommonAppDevelopment_2I2StukDLyTx9kbO5sAHQam8ZNFmctXIQiS_R1sdFJs=.p12"
+        }
+      }
+    ],
     "products": [
       {
         "name": "default",
@@ -10,11 +23,11 @@
         "runtimeOS": "HarmonyOS"
       },
       {
-        "name": "vip",
-        // 定义vip版本的包名
-        "bundleName": "com.vip.com",
-        // 定义vip版本的签名文件信息
-        "signingConfig": "vip",
+        "name": "tablet_product",
+        // 定义tablet版本的包名
+        "bundleName": "com.north.commonappdevelopmenttablet",
+        // 定义tablet版本的签名文件信息
+        "signingConfig": "default",
         "compileSdkVersion": '4.1.0(11)',
         "compatibleSdkVersion": '4.1.0(11)',
         "runtimeOS": "HarmonyOS"
@@ -44,10 +57,10 @@
         },
         {
           // 将vip target 打包到vip版本的APP中
-          "name": "vip",
+          "name": "tablet_target",
           // 设置该target适用于vip版本的APP
           "applyToProducts": [
-            "vip"
+            "tablet_product"
           ]
         }
       ]
@@ -359,6 +372,38 @@
     {
       "name": "cardswiperanimation",
       "srcPath": "./feature/cardswiperanimation"
+    },
+    {
+      "name": "effectKit",
+      "srcPath": "./feature/effectKit"
+    },
+    {
+      "name": "fontdynamicregistration",
+      "srcPath": "./feature/fontdynamicregistration"
+    },
+    {
+      "name": "customscan",
+      "srcPath": "./feature/customscan"
+    },
+    {
+      "name": "imagedepthcopy",
+      "srcPath": "./feature/imagedepthcopy"
+    },
+    {
+      "name": "pageflip",
+      "srcPath": "./feature/pageflip"
+    },
+    {
+      "name": "videocache",
+      "srcPath": "./feature/videocache"
+    },
+    {
+      "name": "iconmaincolor",
+      "srcPath": "./feature/iconmaincolor"
+    },
+    {
+      "name": "direct",
+      "srcPath": "./feature/highlightguide"
     },
     {
       "name": "wordrecognition",
