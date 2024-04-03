@@ -75,19 +75,17 @@ export struct DigitalScrollDetail {
         }
 
         Column() {
-          Column() {
-            ForEach(this.dataItem, (subItem: number) => {
-              Text(subItem.toString())
-                .fontColor(Color.Orange)
-                .fontWeight(FontWeight.Bold)
-                .height($r('app.string.max_size'))
-                .textAlign(TextAlign.Center)
-            })
-          }
-          .translate({ x: 0, y: this.scrollYList[index] })
+          ForEach(this.dataItem, (subItem: number) => {
+            Text(subItem.toString())
+              .fontColor(Color.Orange)
+              .fontWeight(FontWeight.Bold)
+              .height($r('app.string.max_size'))
+              .textAlign(TextAlign.Center)
+              .translate({ x: 0, y: this.scrollYList[index] })
+          })
         }
-        .height(STYLE_CONFIG.ITEM_HEIGHT)
-        .clip(true) // 裁剪超出容器的视图
+          .height(STYLE_CONFIG.ITEM_HEIGHT)
+          .clip(true) // 裁剪超出容器的视图
       })
     }
   }
