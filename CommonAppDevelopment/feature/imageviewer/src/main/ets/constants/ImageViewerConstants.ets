@@ -14,8 +14,8 @@
  */
 
 export class ImageViewerConstants {
-  static readonly FULL_SIZE: string = '100%';
-  static readonly HALF_SIZE: string = '50%';
   // 缩放动画的持续时间
-  static readonly SCALE_DURATION: number = 200;
+  static readonly ANIMATE_DURATION: number = 300;
+  // swiper中缓存图片的数量
+  static readonly SWIPER_CACHE_COUNT: number = 2;
 }

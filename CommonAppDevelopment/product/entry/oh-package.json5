@@ -160,6 +160,24 @@
     // 图片防盗链
     "@ohos/imagetheft": "file:../../feature/imagetheft",
     // 自定义Swiper卡片预览效果实现
-    "@ohos/cardswiperanimation": "file:../../feature/cardswiperanimation"
+    "@ohos/cardswiperanimation": "file:../../feature/cardswiperanimation",
+    // 动态注册字体案例
+    "@ohos/fontdynamicregistration": "file:../../feature/fontdynamicregistration",
+    // 折叠屏扫描二维码方案
+    "@ohos/customscan": "file:../../feature/customscan",
+    // PixelMap深拷贝案例
+    "@ohos/imagedepthcopy": "file:../../feature/imagedepthcopy",
+    // 阅读翻页方式案例
+    "@ohos/pageflip": "file:../../feature/pageflip",
+    // 边缓存边播放案例
+    "@ohos/videocache": "file:../../feature/videocache",
+    // 根据icon自适应背景颜色
+    "@ohos/iconmaincolor": "file:../../feature/iconmaincolor",
+    // 使用colorPicker实现背景跟随主题颜色转换
+    "@ohos/effectKit": "file:../../feature/effectKit",
+    // 应用新功能引导实现案例
+    "@ohos/highlightguide": "file:../../feature/highlightguide",
+    // 文字识别案例
+    "@ohos/wordrecognition": "file:../../feature/wordrecognition"
   }
 }

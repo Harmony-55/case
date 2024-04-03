@@ -95,7 +95,16 @@
           "@ohos/sideslipintercept",
           "@ohos/webpdfviewer",
           "@ohos/imagetheft",
-          "@ohos/cardswiperanimation"
+          "@ohos/cardswiperanimation",
+          "@ohos/fontdynamicregistration",
+          "@ohos/customscan",
+          "@ohos/imagedepthcopy",
+          "@ohos/pageflip",
+          "@ohos/videocache",
+          "@ohos/iconmaincolor",
+          "@ohos/effectKit",
+          "@ohos/highlightguide",
+          "@ohos/wordrecognition"
         ]
       }
     }
@@ -108,17 +117,17 @@
     // TODO: 知识点：配置target为vip会员版本的打包规则
     {
       // 会员版target名称。
-      "name": "vip",
+      "name": "tablet_target",
       "runtimeOS": "HarmonyOS",
       "config": {
         "deviceType": [  // 定义vip支持的设备类型为phone，支持的设备类型必须在config.json或module.json5中已经定义。
-          "phone"
+          "tablet"
         ]
       },
       "source": {
         // 定义stage模型中vip版本target的pages源码文件，可根据需求选择区别于默认版本的源码文件。
         "pages": [
-          "pages/EntryView"
+          "pages/TabletEntryView"
         ]
       },
       "resource": {
