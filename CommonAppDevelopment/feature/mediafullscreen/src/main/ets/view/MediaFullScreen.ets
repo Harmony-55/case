@@ -14,9 +14,9 @@
  */
 
 import window from '@ohos.window';
-import { BusinessError } from '@ohos.base';
 import { FlowItemContentsData, FlowItemContent, JsonObject } from '../model/BasicDataSource';
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { XVideo } from './XComponentVideo';
 
 // window.setWindowSystemBarEnable方法的预设值，设置窗口全屏模式时状态栏和导航栏是否显示
 const WINDOW_SYSTEM_BAR: Array<'status' | 'navigation'> = ['navigation', 'status'];
@@ -26,42 +26,57 @@ const ASPECT_RATIO: number = 1.77777778; //元素宽高比
 
 /**
  * 实现步骤：
- * 1. 在Video组件内调用onFullScreenChange方法，实现媒体全屏效果。
+ * 1. 在XVideo组件内调用changeOrientation方法，实现媒体全屏效果。
  * 2. 调用@ohos.window的getLastWindow方法获取当前应用内最上层的子窗口，若无应用子窗口，则返回应用主窗口。
  * 3. 利用获取到的窗口对象，调用setWindowSystemBarEnable方法设置窗口是否显示导航栏和状态栏。
  * 4. 调用窗口对象的setPreferredOrientation方法设置窗口旋转方向和重力感应。
+ * 5. 调用窗口对象的setWindowLayoutFullScreen方法实现沉浸式布局。
  */
 
 @Component
 export struct MediaFullScreen {
   @State cachedCountNumber: number = 6; // 懒加载缓存数
   @State contentData: FlowItemContentsData = new FlowItemContentsData(); // 瀑布流内容
+  @State selectedVideo: string = ''; // 选择的视频名称
+  @State videoLocation: Area = { // 视频在屏幕中的位置信息
+    width: 0,
+    height: 0,
+    position: { x: 0, y: 0 },
+    globalPosition: { x: 0, y: 0 }
+  };
 
   async aboutToAppear() {
+    // 获取JSON中的列表数据
     const jsonObj: JsonObject = new JsonObject(JSON_URI);
     const array = await jsonObj.getFlowItemContentObj();
     this.contentData.pushData(array);
   }
 
   async aboutToDisappear() {
+    // 销毁组件时恢复window方向
     const currentWindow = await window.getLastWindow(getContext(this));
     currentWindow.setWindowSystemBarEnable(WINDOW_SYSTEM_BAR);
   }
 
   build() {
     Column() {
+      XVideo({ fileName: this.selectedVideo, videoLocation: this.videoLocation }) // 引入自定义视频组件
       WaterFlow() {
         // 性能知识点: LazyForEach 懒加载优化，详情请见 https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/performance/lazyforeach_optimization.md/
         LazyForEach(this.contentData, (moment: FlowItemContent) => {
           FlowItem() {
-            ReusableComponent({ moment })
+            ReusableComponent({
+              moment,
+              selectedVideo: this.selectedVideo,
+              videoLocation: this.videoLocation
+            })
           }
           .width($r('app.string.video_width'))
         }, (moment: FlowItemContent) => moment.id)
       }
       .columnsTemplate('1fr 1fr')
-      .columnsGap($r('app.integer.friendMomentsPage_row_padding_left'))
-      .rowsGap($r('app.integer.friendMomentsPage_row_padding_left'))
+      .columnsGap($r('app.integer.main_page_row_padding_left'))
+      .rowsGap($r('app.integer.main_page_row_padding_left'))
       .cachedCount(this.cachedCountNumber) // 懒加载缓存配置
       .width($r('app.string.layout_100'))
       .height($r('app.string.layout_100'))
@@ -77,100 +92,59 @@ export struct MediaFullScreen {
 @Component
 struct ReusableComponent {
   @Prop moment: FlowItemContent;
-  @State isFullScreen: boolean = false; // 判断当前是否为全屏状态
-  controller: VideoController = new VideoController();
-
-  windowChange(isFullScreen: boolean) {
-    if (isFullScreen) {
-      this.isFullScreen = false;
-      this.controller.stop();
-      window.getLastWindow(getContext(), (err: BusinessError, data) => {
-        const errCode = err.code;
-        if (errCode) {
-          return;
-        }
-        // TODO:知识点： 设置窗口是否显示导航栏和状态栏
-        data.setWindowSystemBarEnable(WINDOW_SYSTEM_BAR);
-        data.setPreferredOrientation(window.Orientation.UNSPECIFIED);
-      })
-    } else {
-      this.isFullScreen = true;
-      window.getLastWindow(getContext(), (err: BusinessError, data) => {
-        const errCode = err.code;
-        if (errCode) {
-          return;
-        }
-        data.setWindowSystemBarEnable([]);
-        // TODO:知识点：设置窗口旋转方向和重力感应：AUTO_ROTATION_LANDSCAPE，表示传感器自动横向旋转模式。
-        data.setPreferredOrientation(window.Orientation.AUTO_ROTATION_LANDSCAPE);
-      })
-    }
-  }
+  @Link selectedVideo: string;
+  @Link videoLocation: Area;
 
   build() {
     Column() {
       Stack({ alignContent: Alignment.Center }) {
-        Video({
-          src: $rawfile(this.moment.media),
-          previewUri: $r(`app.media.${this.moment.mediaPreview}`),
-          controller: this.controller
-        })
-          .borderRadius({ topLeft: 10, topRight: 10 })
-          .alignSelf(ItemAlign.Center)
-          .controls(this.isFullScreen)
+        Image($r(`app.media.${this.moment.mediaPreview}`))
           .width('100%')
           .aspectRatio(ASPECT_RATIO)
-          .layoutWeight(LAYOUT_WEIGHT)
-          .objectFit(ImageFit.Contain)
-          .onFullscreenChange(() => {
-            // 全屏切换
-            this.windowChange(this.isFullScreen);
-          })
-
         Image($r('app.media.play'))
-          .visibility(this.isFullScreen ? Visibility.None : Visibility.Visible)
-          .width($r('app.integer.friendMomentsPage_icon_play_width'))
-          .height($r('app.integer.friendMomentsPage_icon_play_height'))
+          .width($r('app.integer.main_page_icon_play_width'))
+          .height($r('app.integer.main_page_icon_play_height'))
       }
-      .onClick(() => {
-        if (this.isFullScreen) {
+      .onClick((event?: ClickEvent) => {
+        if (this.selectedVideo !== '') {
           return;
-        };
-        // 设置媒体全屏
-        this.controller.requestFullscreen(true);
-        this.controller.start();
+        }
+        this.selectedVideo = this.moment.media; // 将选中视频名称赋值给@Link selectedVideo，以便传到XVideo组件内
+        if (event) {
+          this.videoLocation = event.target.area; // 将选中视频位置信息赋值给@Link videoLocation，以便传到XVideo组件内
+        }
       })
 
       Text(this.moment.text)
-        .lineHeight($r('app.integer.friendMomentsPage_useName_line_height'))
+        .lineHeight($r('app.integer.main_page_useName_line_height'))
         .fontFamily($r('app.string.harmony_hei_ti'))
         .fontWeight(FontWeight.Medium)
-        .fontSize($r('app.integer.friendMomentsPage_userText_fontSize'))
+        .fontSize($r('app.integer.main_page_userText_fontSize'))
         .fontColor($r('app.color.title_font_color'))
-        .padding($r('app.integer.friendMomentsPage_row_padding_left'))
+        .padding($r('app.integer.main_page_row_padding_left'))
       Row() {
         Image($r(`app.media.${this.moment.user.userImage}`))
           .autoResize(false)
-          .width($r('app.integer.friendMomentsPage_user_image_width'))
-          .height($r('app.integer.friendMomentsPage_user_image_height'))
-          .borderRadius($r('app.integer.friendMomentsPage_user_image_border_radius'))
+          .width($r('app.integer.main_page_user_image_width'))
+          .height($r('app.integer.main_page_user_image_height'))
+          .borderRadius($r('app.integer.main_page_user_image_border_radius'))
         Text(this.moment.user.userName)
-          .fontSize($r('app.integer.friendMomentsPage_useName_fontSize'))
+          .fontSize($r('app.integer.main_page_useName_fontSize'))
           .fontColor($r('app.color.title_font_color'))
-          .lineHeight($r('app.integer.friendMomentsPage_userText_line_height'))
+          .lineHeight($r('app.integer.main_page_userText_line_height'))
           .fontFamily($r('app.string.harmony_hei_ti'))
-          .margin({ left: $r('app.integer.friendMomentsPage_user_col_margin_left') })
+          .margin({ left: $r('app.integer.main_page_user_col_margin_left') })
           .layoutWeight(LAYOUT_WEIGHT)
       }
       .padding({
-        left: $r('app.integer.friendMomentsPage_row_padding_left'),
-        right: $r('app.integer.friendMomentsPage_row_padding_right'),
-        top: $r('app.integer.friendMomentsPage_row_padding_top'),
-        bottom: $r('app.integer.friendMomentsPage_row_padding_bottom')
+        left: $r('app.integer.main_page_row_padding_left'),
+        right: $r('app.integer.main_page_row_padding_right'),
+        top: $r('app.integer.main_page_row_padding_top'),
+        bottom: $r('app.integer.main_page_row_padding_bottom')
       })
     }
     .shadow({ radius: $r('app.integer.stack_shadow_radius'), color: Color.Gray })
-    .border({ radius: $r('app.integer.friendMomentsPage_row_padding_left') })
+    .border({ radius: $r('app.integer.main_page_row_padding_left') })
     .backgroundColor(Color.White)
     .alignItems(HorizontalAlign.Start)
   }
@@ -183,4 +157,4 @@ export function getMediaFullScreen(): void {
 }
 
 // 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.MEDIA_FULL_SCREEN,wrapBuilder(getMediaFullScreen));
+DynamicsRouter.registerRouterPage(RouterInfo.MEDIA_FULL_SCREEN, wrapBuilder(getMediaFullScreen));
