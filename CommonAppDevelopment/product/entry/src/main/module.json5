@@ -22,7 +22,9 @@
     "mainElement": "EntryAbility",
     "deviceTypes": [
       "default",
-      "tablet"
+      "tablet",
+      // 定义支持phone设备
+      "phone"
     ],
     "deliveryWithInstall": true,
     "installationFree": false,

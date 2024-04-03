@@ -8,6 +8,16 @@
         "compileSdkVersion": '4.1.0(11)',
         "compatibleSdkVersion": '4.1.0(11)',
         "runtimeOS": "HarmonyOS"
+      },
+      {
+        "name": "vip",
+        // 定义vip版本的包名
+        "bundleName": "com.vip.com",
+        // 定义vip版本的签名文件信息
+        "signingConfig": "vip",
+        "compileSdkVersion": '4.1.0(11)',
+        "compatibleSdkVersion": '4.1.0(11)',
+        "runtimeOS": "HarmonyOS"
       }
     ],
     "buildModeSet": [
@@ -23,11 +33,21 @@
     {
       "name": "entry",
       "srcPath": "./product/entry",
+      // TODO: 知识点：设置不同版本target的打包规则
       "targets": [
         {
+          // 将default target 打包到default版本的APP中
           "name": "default",
           "applyToProducts": [
             "default"
+          ]
+        },
+        {
+          // 将vip target 打包到vip版本的APP中
+          "name": "vip",
+          // 设置该target适用于vip版本的APP
+          "applyToProducts": [
+            "vip"
           ]
         }
       ]
@@ -339,6 +359,10 @@
     {
       "name": "cardswiperanimation",
       "srcPath": "./feature/cardswiperanimation"
+    },
+    {
+      "name": "wordrecognition",
+      "srcPath": "./feature/wordrecognition"
     }
   ]
 }
