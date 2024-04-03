@@ -7,6 +7,10 @@
     {
       "name": "friends_page_search_border_color",
       "value": "#33182431"
+    },
+    {
+      "name": "white_color",
+      "value": "#FFFFFF"
     }
   ]
 }
