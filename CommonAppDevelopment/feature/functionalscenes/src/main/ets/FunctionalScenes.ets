@@ -177,15 +177,6 @@ struct methodPoints {
       if (this.listData !== undefined) {
         // 点击瀑布流Item时，根据点击的模块信息，将页面放入路由栈
         DynamicsRouter.push(this.listData.routerInfo, this.listData.param);
-        // 帮助功能：发送当前案例的名称
-        let moduleName: string = this.listData.routerInfo.moduleName;
-        const split: string[] = moduleName.split('/');
-        moduleName = split[split.length-1];
-        emitter.emit("topModule", {
-          data: {
-            moduleName: moduleName
-          }
-        })
       }
     })
   }
