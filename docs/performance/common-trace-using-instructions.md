@@ -48,7 +48,7 @@ OpenHarmony的DFX子系统提供了为应用框架以及系统底座核心模块
 
 图形图像子系统中的Render Service，是负责界面内容绘制的部件，处理由各个应用提交的统一渲染任务，将不同应用渲染的图层进行合并、送显。在收到每个Vsync周期信号时，首先处理应用提交的指令，包括应用渲染树节点的新增、删除、修改，然后进行动画计算和遮挡计算，以上是为了对统一渲染树进行更新。接下来开始对渲染树执行绘制，首先预处理每个节点，计算绝对位置和脏区信息，然后针对脏区进行绘制，优先使用硬件合成器进行绘制，当遇到无法合成绘制的，交由GPU执行重绘，绘制的所有结果都将存入屏幕缓冲区，最后将绘制结果提交送显、上屏展示。
 
-当Vysnc信号刷新时，如图3所示。
+当Vsync信号刷新时，如图3所示。
 
 **图3 RS侧渲染Trace泳道图**
 
@@ -108,7 +108,7 @@ OpenHarmony的DFX子系统提供了为应用框架以及系统底座核心模块
 ## Trace实践
 
 以下示例采用`LazyForEach`的方式遍历列表，并借助[SmartPerf-Host调试工具](https://docs.openharmony.cn/pages/v4.1/zh-cn/device-dev/device-test/smartperf-host.md)追踪代码执行流程。
-在[代码示例](https://gitee.com/openharmony/applications_app_samples/tree/master/code/Performance/PerformanceLibrary/feature/trace)中，使用一个List容器组件，通过懒加载方式来创建出120个IconView自定义组件。在IconView组件中，使用了Flex容器组件包含Image和Text子组件，形成了图文混合列表。
+在代码示例中，使用一个List容器组件，通过懒加载方式来创建出120个IconView自定义组件。在IconView组件中，使用了Flex容器组件包含Image和Text子组件，形成了图文混合列表。
 
 ```ts
 // src/main/ets/pages/LazyForEachPage.ets

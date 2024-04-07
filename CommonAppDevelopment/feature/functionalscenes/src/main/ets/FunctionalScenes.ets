@@ -82,7 +82,7 @@ export struct FunctionalScenes {
               scrollForward: NestedScrollMode.PARENT_FIRST,
               scrollBackward: NestedScrollMode.SELF_FIRST
             })
-            .cachedCount(6)
+            .cachedCount(1)
             .columnsTemplate('1fr 1fr')
             .columnsGap($r('app.string.main_page_water_flow_gap'))
             .width('100%')
@@ -177,15 +177,6 @@ struct methodPoints {
       if (this.listData !== undefined) {
         // 点击瀑布流Item时，根据点击的模块信息，将页面放入路由栈
         DynamicsRouter.push(this.listData.routerInfo, this.listData.param);
-        // 帮助功能：发送当前案例的名称
-        let moduleName: string = this.listData.routerInfo.moduleName;
-        const split: string[] = moduleName.split('/');
-        moduleName = split[split.length-1];
-        emitter.emit("topModule", {
-          data: {
-            moduleName: moduleName
-          }
-        })
       }
     })
   }

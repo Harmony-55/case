@@ -347,6 +347,38 @@
     {
       "name": "voicerecordynamiceffect",
       "srcPath": "./feature/voicerecordynamiceffect"
+    },
+    { 
+      "name": "fontdynamicregistration",
+      "srcPath": "./feature/fontdynamicregistration"
+    },
+    {
+      "name": "customscan",
+      "srcPath": "./feature/customscan"
+    },
+    {
+      "name": "imagedepthcopy",
+      "srcPath": "./feature/imagedepthcopy"
+    },
+    {
+      "name": "pageflip",
+      "srcPath": "./feature/pageflip"
+    },
+    {
+      "name": "videocache",
+      "srcPath": "./feature/videocache"
+    },
+    {
+      "name": "iconmaincolor",
+      "srcPath": "./feature/iconmaincolor"
+    },
+    {
+      "name": "direct",
+      "srcPath": "./feature/highlightguide"
+    },
+    {
+      "name": "wordrecognition",
+      "srcPath": "./feature/wordrecognition"
     }
   ]
 }
