@@ -26,13 +26,13 @@ export class RouterInfo {
   static readonly HOME_PAGE: RouterInfo = new RouterInfo('@ohos/entry', 'EntryView');
   static readonly ADDRESS_EXCHANGE: RouterInfo = new RouterInfo('@ohos/addressexchange', 'AddressExchangeView');
   static readonly BAR_CHAT: RouterInfo = new RouterInfo('@ohos/barchart', 'BarChart');
-  static readonly CUSTOM_TAB_BAR: RouterInfo = new RouterInfo('@ohos/custom-tabbar', 'TabView');
+  static readonly CUSTOM_TAB_BAR: RouterInfo = new RouterInfo('@ohos/customtabbar', 'TabView');
   static readonly SECONDARY_LINKAGE: RouterInfo = new RouterInfo('@ohos/secondarylinkage', 'SecondaryLinkExample');
   static readonly READ_RAW_FILE: RouterInfo = new RouterInfo('@ohos/nativerawfile', 'MainPage');
-  static readonly EVENT_TRANSMISSION_SOLUTION: RouterInfo = new RouterInfo('@ohos/event-propagation', 'EventPropagation');
+  static readonly EVENT_TRANSMISSION_SOLUTION: RouterInfo = new RouterInfo('@ohos/eventpropagation', 'EventPropagation');
   static readonly IMAGE_VIEWER: RouterInfo = new RouterInfo('@ohos/imageviewer', 'ImageViewerView');
   static readonly PENDING_ITEMS: RouterInfo = new RouterInfo('@ohos/pendingitems', 'ToDoList');
-  static readonly HANDLE_TABS: RouterInfo = new RouterInfo('@ohos/handtabs', 'HandleTabs');
+  static readonly HANDLE_TABS: RouterInfo = new RouterInfo('@ohos/handletabs', 'HandleTabs');
   static readonly MODAL_WINDOW: RouterInfo = new RouterInfo('@ohos/modalwindow', 'ModalWindow');
   static readonly SLIDE_TO_HIDE_AND_DISPLACE: RouterInfo = new RouterInfo('@ohos/slidetohideanddisplace', 'SlideToHideAndDisplace');
   static readonly NAVIGATION_PARAMETER_TRANSFER: RouterInfo = new RouterInfo('@ohos/navigationparametertransfer', 'NavigationParameterTransferView');
@@ -98,4 +98,13 @@ export class RouterInfo {
   static readonly WEB_PDF_VIEWER: RouterInfo = new RouterInfo('@ohos/webpdfviewer', 'WebPDFViewer');
   static readonly IMAGE_THEFT: RouterInfo = new RouterInfo('@ohos/imagetheft', 'ImageTheft');
   static readonly CARD_SWIPER: RouterInfo = new RouterInfo('@ohos/cardswiperanimation', 'CardSwiperAnimation');
+  static readonly FONT_DYNAMIC_REGISTRATION: RouterInfo = new RouterInfo('@ohos/fontdynamicregistration', 'FontDynamicRegistration');
+  static readonly CUSTOM_SCAN: RouterInfo = new RouterInfo('@ohos/customscan', 'CustomScanPage');
+  static readonly IMAGE_DEPTH_COPY: RouterInfo = new RouterInfo('@ohos/imagedepthcopy', 'ImageDepthCopy');
+  static readonly PAGE_FLIP: RouterInfo = new RouterInfo('@ohos/pageflip', 'PageFlip');
+  static readonly VIDEO_CACHE: RouterInfo = new RouterInfo('@ohos/videocache', 'VideoCacheView');
+  static readonly ICON_MAIN_COLOR: RouterInfo = new RouterInfo('@ohos/iconmaincolor', 'MainPage');
+  static readonly EFFECT_KIT: RouterInfo = new RouterInfo('@ohos/effectKit', 'MainPage');
+  static readonly HIGH_LIGHT_GUIDE: RouterInfo = new RouterInfo('@ohos/highlightguide', 'Index');
+  static readonly WORD_RECOGNITION: RouterInfo = new RouterInfo('@ohos/wordrecognition', 'WordRecognition');
 }
