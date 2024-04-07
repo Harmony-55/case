@@ -1,0 +1,24 @@
+{
+  "color": [
+    {
+      "name": "music_icon",
+      "value": "#abababaa"
+    },
+    {
+      "name": "start_window_background",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "color_message",
+      "value": "#ab8bf58b"
+    },
+    {
+      "name": "color_all",
+      "value": "#ABF6F6F4"
+    },
+    {
+      "name": "color_row",
+      "value": "#abe9e9e6"
+    }
+  ]
+}
