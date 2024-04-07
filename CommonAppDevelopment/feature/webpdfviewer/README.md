@@ -40,11 +40,25 @@ Web({ src: REMOTE_URL, controller: this.controller })
  })
  .domStorageAccess(true) // 设置是否开启文档对象模型存储接口（DOM Storage API）权限，默认未开启。
 ```
+3. 网络PDF加载可以在[EntryAbility.ets](../../product/entry/src/main/ets/entryability/EntryAbility.ets)使用预连接[prepareForPageLoad](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V4/js-apis-webview-0000001813416660-V4#ZH-CN_TOPIC_0000001813416660__prepareforpageload10)，在[WebPDFViewer.ets](src/main/ets/view/WebPDFViewer.ets)中预加载[prefetchPage](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V4/js-apis-webview-0000001813416660-V4#ZH-CN_TOPIC_0000001813416660__prefetchpage10)接口来优化网络PDF加载的性能。
+```javascript
+
+// 通过WebviewController可以控制Web组件各种行为。一个WebviewController对象只能控制一个Web组件，且必须在Web组件和WebviewController绑定后，才能调用WebviewController上的方法（静态方法除外）。
+webview.WebviewController.initializeWebEngine();
+// 启动预连接，连接地址为即将打开的网址。
+webview.WebviewController.prepareForPageLoad(REMOTE_URL, true, 1);
+
+// 在远程PDF将要加载的页面之前调用，提前下载页面所需的资源，但不会执行网页JavaScript代码或呈现网页，以加快加载速度。
+.onPageEnd(() => { 
+  // 开启在线PDF预加载
+  this.controller.prefetchPage(REMOTE_URL);
+})
+```
 **注：** 其中domStorageAccess 方法用于控制Web中对文档对象模型存储（DOM Storage API）的启用状态，若将其设置为 false，可能会影响到PDF文件在Web中的预览功能，因此需要将其设为 true 以确保PDF文件能够正常预览。
 
 ### 高性能知识点
 
-**不涉及**
+本示例使用了[prepareForPageLoad](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V4/js-apis-webview-0000001813416660-V4#ZH-CN_TOPIC_0000001813416660__prepareforpageload10)预连接url，在加载url之前调用此API，对url只进行dns解析，socket建链操作，并不获取主资源子资源。还用到了[prefetchPage](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V4/js-apis-webview-0000001813416660-V4#ZH-CN_TOPIC_0000001813416660__prefetchpage10)在预测到将要加载的页面之前调用，提前下载页面所需的资源，包括主资源子资源，但不会执行网页JavaScript代码或呈现网页，以加快加载速度。
 
 ### 工程结构&模块类型
 

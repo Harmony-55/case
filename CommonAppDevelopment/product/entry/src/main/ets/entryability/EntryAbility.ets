@@ -26,6 +26,7 @@ import { BusinessError } from '@ohos.base';
 import { KeyboardAvoidMode } from '@ohos.arkui.UIContext';
 // 日期数据持久化数据模块
 import { DataManager, DateModel } from '@ohos/customcalendarpickerdialog';
+import webview from '@ohos.web.webview';
 
 // Napi封装ETS代码
 import {
@@ -42,6 +43,8 @@ import { preloadSOByTaskPool } from '@ohos/nativerawfile';
 const TAG = 'EntryAbility'
 // 资源异常枚举
 const RESOURCE_CONTROL: number = 7;
+// 网络PDF文件路径，其中“#toolbar=0”屏蔽Web组件的工具栏
+const REMOTE_URL: string = 'https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/webpdfviewer/src/main/resources/rawfile/sample.pdf#toolbar=0';
 
 registryDocumentViewPickerFn(); // napi封装ets
 
@@ -66,6 +69,11 @@ export default class EntryAbility extends UIAbility {
     // 全局设置为浅色模式
     let applicationContext = this.context.getApplicationContext();
     applicationContext.setColorMode(ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT);
+
+    // 通过WebviewController可以控制Web组件各种行为。一个WebviewController对象只能控制一个Web组件，且必须在Web组件和WebviewController绑定后，才能调用WebviewController上的方法（静态方法除外）。
+    webview.WebviewController.initializeWebEngine();
+    // 启动预连接，连接地址为即将打开的网址。
+    webview.WebviewController.prepareForPageLoad(REMOTE_URL, true, 1);
   }
 
   onDestroy(): void {
