@@ -345,6 +345,10 @@
       "srcPath": "./feature/effectKit"
     },
     {
+      "name": "voicerecordynamiceffect",
+      "srcPath": "./feature/voicerecordynamiceffect"
+    },
+    { 
       "name": "fontdynamicregistration",
       "srcPath": "./feature/fontdynamicregistration"
     },

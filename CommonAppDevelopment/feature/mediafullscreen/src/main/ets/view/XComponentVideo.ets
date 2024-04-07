@@ -1,7 +1,22 @@
+/*
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 import media from '@ohos.multimedia.media';
 import audio from '@ohos.multimedia.audio';
 import window from '@ohos.window';
-import Logger from '../util/Logger';
+import { logger } from '@ohos/base';
 import { getTimeString } from '../util/TimeTools';
 import resourceManager from '@ohos.resourceManager';
 
@@ -15,8 +30,8 @@ const WINDOW_SYSTEM_BAR: Array<'status' | 'navigation'> = ['navigation', 'status
 const ASPECT_RATIO: number = 1.77777778; // 元素宽高比
 const LAYOUT_WEIGHT: number = 1; // 自动分配剩余空间
 const VIDEO_Z_INDEX: number = 100; // 组件zIndex
-const ANIMATE_DURATION:number = 400; // 动画持续时间
-const TIMEOUT_DURATION:number = 200; // 计时器时间
+const ANIMATE_DURATION: number = 400; // 动画持续时间
+const TIMEOUT_DURATION: number = 200; // 计时器时间
 const SPEED_POPUP_LIST_SPACE: number = 20;
 
 
@@ -41,7 +56,7 @@ class AVPlayerConstants {
 }
 
 @Component
-export struct XVideo {
+export struct XVideoComponent {
   @State currentTime: number = 0; // 视频当前时间
   @State totalDuration: number = 0; // 视频总时长
   @State @Watch('onChangePlay') isPlaying: boolean = false; // 是否播放状态
@@ -73,7 +88,7 @@ export struct XVideo {
     });
     // 设置播放状态
     this.setCompleteCallback(() => {
-      Logger.info('completed state called')
+      logger.info('completed state called')
       this.isPlaying = !this.isPlaying
     });
     // 时间上报函数
@@ -88,7 +103,7 @@ export struct XVideo {
   }
 
   // 初始化AVPlayer
-  async Init(): Promise<void> {
+  async init(): Promise<void> {
     await this.release();
     const context = getContext(this);
     // 获取fdSrc用于注册AVPlayer
@@ -108,7 +123,7 @@ export struct XVideo {
   // 创建或注销AVPlayer
   createOrFinish(): void {
     if (this.fileName !== '') {
-      this.Init();
+      this.init();
     } else {
       this.getStop();
       this.release();
@@ -144,7 +159,7 @@ export struct XVideo {
 
   // TODO 知识点：XComponent和AVPlayer通过surfaceId绑定
   setSurfaceID(): void {
-    Logger.info('play video: surfaceID is:' + this.surfaceID);
+    logger.info('play video: surfaceID is:' + this.surfaceID);
     this.avPlayer.surfaceId = this.surfaceID;
   }
 
@@ -168,59 +183,59 @@ export struct XVideo {
   async setSourceInfo(): Promise<void> {
     // 时间上报函数
     this.avPlayer.on('timeUpdate', (time: number) => {
-      Logger.info('timeUpdate called: time is :' + time);
-      Logger.info('timeUpdate called: currentTime is :' + this.avPlayer.currentTime);
+      logger.info('timeUpdate called: time is :' + time);
+      logger.info('timeUpdate called: currentTime is :' + this.avPlayer.currentTime);
       this.callbackTimeUpdate(time);
     });
     // 音量变化回调函数
     this.avPlayer.on('volumeChange', (vol: number) => {
-      Logger.info('volumeChange success,and new volume is :' + vol);
+      logger.info('volumeChange success,and new volume is :' + vol);
     });
     // 视频播放结束触发回调
     this.avPlayer.on('endOfStream', () => {
-      Logger.info('endOfStream success');
+      logger.info('endOfStream success');
     });
     // seek操作回调函数
     this.avPlayer.on('seekDone', (seekDoneTime: number) => {
-      Logger.info('seekDone success,and seek time is:' + seekDoneTime);
+      logger.info('seekDone success,and seek time is:' + seekDoneTime);
     });
     // 视频总时长上报函数
     this.avPlayer.on('durationUpdate', (duration: number) => {
-      Logger.info('durationUpdate success,and durationUpdate is:' + duration);
+      logger.info('durationUpdate success,and durationUpdate is:' + duration);
     });
     // 设置倍速播放回调函数
     this.avPlayer.on('speedDone', (speed: number) => {
-      Logger.info('speedDone success,and speed value is:' + speed);
+      logger.info('speedDone success,and speed value is:' + speed);
     });
     // bitrate设置成功回调函数
     this.avPlayer.on('bitrateDone', (bitrate: number) => {
-      Logger.info('bitrateDone success,and bitrate value is:' + bitrate);
+      logger.info('bitrateDone success,and bitrate value is:' + bitrate);
     });
     // 缓冲上报回调函数
     this.avPlayer.on('bufferingUpdate', (infoType: media.BufferingInfoType, value: number) => {
-      Logger.info('bufferingUpdate success,and infoType value is:' + infoType + ', value is :' + value);
+      logger.info('bufferingUpdate success,and infoType value is:' + infoType + ', value is :' + value);
     });
     // 首帧上报回调函数
     this.avPlayer.on('startRenderFrame', () => {
-      Logger.info('startRenderFrame success 1');
+      logger.info('startRenderFrame success 1');
     });
     // 视频宽高上报回调函数
     this.avPlayer.on('videoSizeChange', (width: number, height: number) => {
-      Logger.info('videoSizeChange success,and width is:' + width + ', height is :' + height);
+      logger.info('videoSizeChange success,and width is:' + width + ', height is :' + height);
     });
     // 焦点上报回调函数
     this.avPlayer.on('audioInterrupt', (info: audio.InterruptEvent) => {
       // 触发焦点上报后调用暂停接口暂停播放
-      Logger.info('audioInterrupt success,and InterruptEvent info is:' + JSON.stringify(info));
+      logger.info('audioInterrupt success,and InterruptEvent info is:' + JSON.stringify(info));
     });
     // HLS上报所有支持的比特率
     this.avPlayer.on('availableBitrates', (bitrates: number[]) => {
-      Logger.info('availableBitrates success,and availableBitrates length is:' + bitrates.length);
+      logger.info('availableBitrates success,and availableBitrates length is:' + bitrates.length);
       this.callbackBitrateUpdate(bitrates);
     });
     // 设置错误监听
     this.avPlayer.on('error', (error) => {
-      Logger.error('error happened,message is :' + error.message);
+      logger.error('error happened,message is :' + error.message);
       this.callbackErrorUpdate('Error ' + error.code + ' - ' + error.message);
     });
   }
@@ -228,19 +243,19 @@ export struct XVideo {
   // 状态机上报回调函数
   async setStateChangeCallback(): Promise<void> {
     this.avPlayer.on('stateChange', async (state: string, reason: media.StateChangeReason) => {
-      Logger.info('stateChange callback function is triggered,state is:' + state + ',reason is :' + reason);
+      logger.info('stateChange callback function is triggered,state is:' + state + ',reason is :' + reason);
       switch (state) {
         case 'idle':
           this.release();
-          Logger.info('state idle called');
+          logger.info('state idle called');
           break;
         case 'initialized':
-          Logger.info('state initialized called');
+          logger.info('state initialized called');
           this.setSurfaceID();
           this.avPlayer.prepare();
           break;
         case 'prepared':
-          Logger.info('state prepared called');
+          logger.info('state prepared called');
           this.isPlaying = true;
           this.totalDuration = this.avPlayer.duration;
           this.getPlay();
@@ -255,26 +270,26 @@ export struct XVideo {
           });
           break;
         case 'playing':
-          Logger.info('state playing called');
+          logger.info('state playing called');
           break;
         case 'paused':
-          Logger.info('state paused called');
+          logger.info('state paused called');
           break;
         case 'completed':
-          Logger.info('state completed called');
+          logger.info('state completed called');
           this.callbackComplete();
           break;
         case 'stopped':
-          Logger.info('state stopped called');
+          logger.info('state stopped called');
           break;
         case 'released':
-          Logger.info('state released called');
+          logger.info('state released called');
           break;
         case 'error':
-          Logger.info('state error called');
+          logger.info('state error called');
           break;
         default:
-          Logger.info('unkown state :' + state);
+          logger.info('unkown state :' + state);
           break;
       }
     })
@@ -367,7 +382,10 @@ export struct XVideo {
             this.surfaceID = this.xComponentController.getXComponentSurfaceId();
           })
       }
-      .borderRadius(this.isFullScreen ? 0 : { topLeft: $r('app.integer.video_border_radius'), topRight: $r('app.integer.video_border_radius') })
+      .borderRadius(this.isFullScreen ? 0 : {
+        topLeft: $r('app.integer.video_border_radius'),
+        topRight: $r('app.integer.video_border_radius')
+      })
       .justifyContent(FlexAlign.Center)
       .width($r('app.string.layout_100'))
       .height($r('app.string.layout_100'))
@@ -391,7 +409,12 @@ export struct XVideo {
           Image(this.isPlaying ? $r('app.media.icon_play') : $r('app.media.icon_pause'))
             .width($r('app.integer.video_icon_play_width'))
             .height($r('app.integer.video_icon_play_height'))
-            .margin({ top: 0, bottom: 0, left: $r('app.integer.video_icon_play_margin'), right: $r('app.integer.video_icon_play_margin') })
+            .margin({
+              top: 0,
+              bottom: 0,
+              left: $r('app.integer.video_icon_play_margin'),
+              right: $r('app.integer.video_icon_play_margin')
+            })
             .onClick(() => {
               this.isPlaying = !this.isPlaying
             })
@@ -427,7 +450,12 @@ export struct XVideo {
           Image($r('app.media.icon_large'))
             .width($r('app.integer.icon_large_width'))
             .height($r('app.integer.icon_large_height'))
-            .margin({ top: 0, bottom: 0, left: $r('app.integer.icon_large_margin'), right: $r('app.integer.icon_large_margin') })
+            .margin({
+              top: 0,
+              bottom: 0,
+              left: $r('app.integer.icon_large_margin'),
+              right: $r('app.integer.icon_large_margin')
+            })
             .opacity(0.6)
             .onClick(() => {
               this.isLandscape = !this.isLandscape;

@@ -16,7 +16,7 @@
 import window from '@ohos.window';
 import { FlowItemContentsData, FlowItemContent, JsonObject } from '../model/BasicDataSource';
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
-import { XVideo } from './XComponentVideo';
+import { XVideoComponent } from './XComponentVideo';
 
 // window.setWindowSystemBarEnable方法的预设值，设置窗口全屏模式时状态栏和导航栏是否显示
 const WINDOW_SYSTEM_BAR: Array<'status' | 'navigation'> = ['navigation', 'status'];
@@ -26,7 +26,7 @@ const ASPECT_RATIO: number = 1.77777778; //元素宽高比
 
 /**
  * 实现步骤：
- * 1. 在XVideo组件内调用changeOrientation方法，实现媒体全屏效果。
+ * 1. 在自定义组件XVideoComponent内调用changeOrientation方法，实现媒体全屏效果。
  * 2. 调用@ohos.window的getLastWindow方法获取当前应用内最上层的子窗口，若无应用子窗口，则返回应用主窗口。
  * 3. 利用获取到的窗口对象，调用setWindowSystemBarEnable方法设置窗口是否显示导航栏和状态栏。
  * 4. 调用窗口对象的setPreferredOrientation方法设置窗口旋转方向和重力感应。
@@ -38,7 +38,8 @@ export struct MediaFullScreen {
   @State cachedCountNumber: number = 6; // 懒加载缓存数
   @State contentData: FlowItemContentsData = new FlowItemContentsData(); // 瀑布流内容
   @State selectedVideo: string = ''; // 选择的视频名称
-  @State videoLocation: Area = { // 视频在屏幕中的位置信息
+  @State videoLocation: Area = {
+    // 视频在屏幕中的位置信息
     width: 0,
     height: 0,
     position: { x: 0, y: 0 },
@@ -60,7 +61,8 @@ export struct MediaFullScreen {
 
   build() {
     Column() {
-      XVideo({ fileName: this.selectedVideo, videoLocation: this.videoLocation }) // 引入自定义视频组件
+      // 引入自定义视频组件
+      XVideoComponent({ fileName: this.selectedVideo, videoLocation: this.videoLocation })
       WaterFlow() {
         // 性能知识点: LazyForEach 懒加载优化，详情请见 https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/performance/lazyforeach_optimization.md/
         LazyForEach(this.contentData, (moment: FlowItemContent) => {
@@ -109,9 +111,9 @@ struct ReusableComponent {
         if (this.selectedVideo !== '') {
           return;
         }
-        this.selectedVideo = this.moment.media; // 将选中视频名称赋值给@Link selectedVideo，以便传到XVideo组件内
+        this.selectedVideo = this.moment.media; // 将选中视频名称赋值给@Link selectedVideo，以便传到自定义组件XVideoComponent内
         if (event) {
-          this.videoLocation = event.target.area; // 将选中视频位置信息赋值给@Link videoLocation，以便传到XVideo组件内
+          this.videoLocation = event.target.area; // 将选中视频位置信息赋值给@Link videoLocation，以便传到自定义组件XVideoComponent内
         }
       })
 
