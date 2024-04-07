@@ -184,33 +184,38 @@ export struct SearchComponent {
         .margin({ top: $r('app.string.search_history_text_padding_margin1') })
 
         //搜索历史内容区
-        Flex({ wrap: FlexWrap.Wrap }) {
-          // 首次进入页面就需要全部加载不需要使用LazyForeach懒加载
-          ForEach(this.searchHistoryData, (item: SceneModuleInfo) => {
-            Column() {
-              Text(item.name)
-                .fontSize($r('app.string.search_history_font_size3'))
-                .backgroundColor($r('app.string.search_list_text_color'))
-                .padding($r('app.string.search_history_text_padding_margin3'))
-                .borderRadius($r('app.string.main_page_top_borderRadius'))
-            }
-            .margin({ top: $r('app.string.search_history_text_padding_margin4') })
-            .padding({ right: $r('app.string.search_history_text_padding_margin2') })
-            .onClick(() => {
-              // 点击历史记录直接跳转到指定范例
-              this.onItemClicked();
-              // 调用动态路由相关方法实现页面跳转
-              DynamicsRouter.push(item.routerInfo, item.param);
-              // 点击的项提到历史记录的最前面
-              this.searchHistoryData.map((historyItem, index) => {
-                if (historyItem === item) {
-                  this.searchHistoryData.unshift(this.searchHistoryData.splice(index, 1)[0])
-                }
+        Scroll() {
+          Flex({ wrap: FlexWrap.Wrap }) {
+            // 首次进入页面就需要全部加载不需要使用LazyForeach懒加载
+            ForEach(this.searchHistoryData, (item: SceneModuleInfo) => {
+              Column() {
+                Text(item.name)
+                  .fontSize($r('app.string.search_history_font_size3'))
+                  .backgroundColor($r('app.string.search_list_text_color'))
+                  .padding($r('app.string.search_history_text_padding_margin3'))
+                  .borderRadius($r('app.string.main_page_top_borderRadius'))
+              }
+              .margin({ top: $r('app.string.search_history_text_padding_margin4') })
+              .padding({ right: $r('app.string.search_history_text_padding_margin2') })
+              .onClick(() => {
+                // 点击历史记录直接跳转到指定范例
+                this.onItemClicked();
+                // 调用动态路由相关方法实现页面跳转
+                DynamicsRouter.push(item.routerInfo, item.param);
+                // 点击的项提到历史记录的最前面
+                this.searchHistoryData.map((historyItem, index) => {
+                  if (historyItem === item) {
+                    this.searchHistoryData.unshift(this.searchHistoryData.splice(index, 1)[0])
+                  }
+                })
               })
             })
-          })
+          }
+
+          .margin({ top: $r('app.string.search_history_text_padding_margin3') })
         }
-        .margin({ top: $r('app.string.search_history_text_padding_margin3') })
+        .width('100%')
+        .height('90%')
       }
       .visibility(this.searchHistoryData.length === 0 || this.searchContext.length !== 0 || this.searchNewListData.length !== 0 ? Visibility.None : Visibility.Visible) // 没有搜索历史时隐藏
       .alignItems(HorizontalAlign.Start)
