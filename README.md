@@ -165,6 +165,8 @@
 
 本案例集成在应用entry模块中，使用Web预渲染实现了对各个案例的功能介绍。具体细节见[详细说明文档](./CommonAppDevelopment/product/entry/README.md#使用web预渲染实现功能介绍)
 
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/helper.gif" width="200">
+
 #### 全屏登录页面案例
 
 本例介绍各种应用登录页面。在主页面点击跳转到全屏登录页后，显示全屏模态页面，全屏模态页面从下方滑出并覆盖整个屏幕，模态页面内容自定义，此处分为默认一键登录方式和其他登录方式。[详细说明文档](./CommonAppDevelopment/feature/modalwindow/README.md)。
