@@ -30,14 +30,14 @@ List({ initialIndex: 0, space: STYLE_CONFIG.LIST_ITEM_GUTTER }) {
 属性，使得单个ListItem可以进行左右滑动，并显示自定义的UIBuilder。
 ```javascript
 @Builder
-ItemEnd(item: ToDo) {
+itemEnd(item: ToDo) {
    ...
 }
 
 ListItem(){
     ...
 }
-.swipeAction({ end: this.ItemEnd(toDoItem), edgeEffect: SwipeEdgeEffect.Spring }) // 设置item左滑显示视图
+.swipeAction({ end: this.itemEnd(toDoItem), edgeEffect: SwipeEdgeEffect.Spring }) // 设置item左滑显示视图
 ```
 属性。
 3. 新增/删除列表项，更新数组变量toDoData，并同时更新List组件UI(MVVM)，具体可参考代码文件[ToDoList](src/main/ets/pages/ToDoList.ets)。
