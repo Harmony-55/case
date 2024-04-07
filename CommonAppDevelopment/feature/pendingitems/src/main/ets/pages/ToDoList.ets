@@ -54,7 +54,7 @@ export struct ToDoList {
 
   // item左滑显示工具栏
   @Builder
-  ItemEnd(item: ToDo) {
+  itemEnd(item: ToDo) {
     Row({ space: STYLE_CONFIG.ICON_GUTTER }) {
       Image($r('app.media.ic_public_settings_filled')).ImageStyle()
         .onClick(() => {
@@ -119,7 +119,7 @@ export struct ToDoList {
             })
           }
           // TODO：知识点：3.设置ListItem的swipeAction属性，左滑时，显示自定义UI视图
-          .swipeAction({ end: this.ItemEnd(toDoItem), edgeEffect: SwipeEdgeEffect.Spring })
+          .swipeAction({ end: this.itemEnd(toDoItem), edgeEffect: SwipeEdgeEffect.Spring })
         }, (toDoItem: ToDo, index: number) => toDoItem.key)
 
         // 已完成列表项
@@ -137,7 +137,7 @@ export struct ToDoList {
               toDoData: $toDoData
             })
           }
-          .swipeAction({ end: this.ItemEnd(toDoItem), edgeEffect: SwipeEdgeEffect.Spring })
+          .swipeAction({ end: this.itemEnd(toDoItem), edgeEffect: SwipeEdgeEffect.Spring })
         }, (toDoItem: ToDo, index: number) => toDoItem.key)
       }
       .layoutWeight(1)
