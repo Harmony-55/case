@@ -180,11 +180,16 @@ Navigation的路由切换的方式有两种：
 
 为了便于大家在使用本案例集时能够更详细的了解各个案例，本案例基于Web预渲染实现了案例介绍功能，即应用右下角的问号icon。
 
+## 效果图预览
+
+<img src="./src/main/resources/base/media/helper.gif" width="200">
+
 **使用说明**
 
 1. 因为直接加载的线上README，因此本功能需联网使用
 1. 点击icon，即会弹出对应案例的README
 1. 按钮可拖动
+1. 返回或下拉bindSheet上面的dragBar可隐藏帮助页
 
 **案例适配说明**
 
