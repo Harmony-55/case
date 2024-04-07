@@ -1,22 +1,23 @@
 <p align="center">
-  <h1 align="center">Navigation开发 页面切换场景范例</h1>
+  <h1 align="center">Navigation开发页面切换场景范例</h1>
 </p>
 
 ## 简介
 
-在应用开发时，我们常常遇到，需要在应用内多页面跳转场景时中使用`Navigation`导航组件做统一的页面跳转管理，它提供了一系列属性方法来设置页面的标题栏、工具栏以及菜单栏的各种展示样式。除此之外还拥有动态加载，navPathStack路由跳转。
+在应用开发中存在大量应用内多页面跳转场景，使用`Navigation`导航组件做统一的页面跳转管理，`Navigation`组件提供一系列属性方法来设置页面的标题栏、工具栏以及菜单栏的展示样式。还支持动态加载，navPathStack路由跳转等能力。
 
-本文就以Navigation页面切换范例为例，来展开讲解Navigation以上的技术点，帮助开发者快速学习。
+本文就以Navigation页面切换为例，展开讲解Navigation以上的技术点，帮助开发者快速学习。
 
 ## 场景概述
 
-ArkUI中，应用内导航组件Navigation一般作为Page页面的根容器， Navigation组件主要包含主页和内容页。    
-主页内容区默认首页显示导航内容(Navigation的子组件) 或非首页显示(NavDestination的子组件)，首页和非首页通过路由进行切换。  
-Navigation的路由切换的方式有两种，本次示例主要介绍NavPathStack的使用。
+导航组件`Navigation`一般作为Page页面的根容器，Navigation组件可以作为首页和内容页的容器。首页显示Navigation的子组件，内容页显示NavDestination的子组件，主页和内容页通过路由进行切换。  
+Navigation的路由切换的方式有两种：
 * 在API Version 9上，首页导航内容需要配合NavRouter组件实现页面路由。
 * 从API Version 10开始，首页推荐使用NavPathStack配合NavDestination属性进行页面路由。
 
-应用内导航组件Navigation还可以通过mode属性实现多设备适配，具体请参考[MULTIDEVICE_ADAPTATION.md](../../doc/MULTIDEVICE_ADAPTATION.md)
+本次示例主要介绍NavPathStack的使用。
+
+导航组件Navigation还可以通过mode属性实现多设备适配，具体请参考[MULTIDEVICE_ADAPTATION.md](../../doc/MULTIDEVICE_ADAPTATION.md)
 
 > 通过本篇文章的学习，你将学会：    
 1.如何使用**NavPathStack路由转场**  
@@ -30,32 +31,32 @@ Navigation的路由切换的方式有两种，本次示例主要介绍NavPathSta
 | Navigation | 模块内页面切换  | 通过组件级路由统一路由管理     | 向右折叠转场效果 |
 
 ## 使用NavPathStack路由转场
-* NavPathStack有两种路由切换方法，一种是pushPath，如主页---->设置页面，通过使用this.pageStack.pushPath({ name: url })进行跳转，另外一种是pushPathByName，如主页---->详情页面，通过使用this.pageStack.pushPathByName(name, item)进行跳转，其中item为需要传递的参数。
+* NavPathStack有两种路由切换方法，一种是pushPath，如首页---->设置页面，通过使用this.pageStack.pushPath({ name: url })进行跳转；另外一种是pushPathByName，如首页---->详情页面，通过使用this.pageStack.pushPathByName(name, item)进行跳转，其中item为需要传递的参数。
 
-    * NavPathStack支持pop、move、clear方法的使用；pop方法的作用是弹出路由栈栈顶元素，如首页进入商品详情页面，在详情页面使用this.pageStack.pop()方法返回到首页，clear方法的作用是清除栈中所有页面，
-      如首页跳转到详情页面，详情页面再进入直播页面，在直播页面通过使用this.pageStack.clear()直接返回到首页。除此之外，还有popTo(回退路由栈到第一个名为name的NavDestination页面)、
-      popToIndex(回退路由栈到index指定的NavDestination页面)、moveToTop(将第一个名为name的NavDestination页面移到栈顶)、moveIndexToTop(将index指定的NavDestination页面移到栈顶)方法,
-      由于本示例暂时没有合适的按钮去承载这些功能，所以本示例未体现。
+* NavPathStack支持pop、move、clear方法的使用；pop方法的作用是弹出路由栈栈顶元素，如首页进入商品详情页面，在详情页面使用this.pageStack.pop()方法返回到首页，clear方法的作用是清除栈中所有页面，
+  如首页跳转到详情页面，详情页面再进入直播页面，在直播页面通过使用this.pageStack.clear()直接返回到首页。除此之外，还有popTo(回退路由栈到第一个名为name的NavDestination页面)、
+  popToIndex(回退路由栈到index指定的NavDestination页面)、moveToTop(将第一个名为name的NavDestination页面移到栈顶)、moveIndexToTop(将index指定的NavDestination页面移到栈顶)方法,
+  由于本示例暂时没有合适的按钮去承载这些功能，所以本示例未体现。
 
-    * 路由栈信息,如下所示
-        ```
-        获取栈中所有NavDestination页面的名称：this.pageInfos.getAllPathName()
-        获取index指定的NavDestination页面的参数信息：this.pageInfos.getParamByIndex(1)
-        获取全部名为name的NavDestination页面的参数信息：this.pageInfos.getParamByName('pageTwo')
-        获取全部名为name的NavDestination页面的位置索引：this.pageInfos.getIndexByName('pageOne')
-        获取栈大小：this.pageInfos.size()
-        ```
+* 路由栈信息,如下所示：
+    ```
+    获取栈中所有NavDestination页面的名称：this.pageInfos.getAllPathName()
+    获取index指定的NavDestination页面的参数信息：this.pageInfos.getParamByIndex(1)
+    获取全部名为name的NavDestination页面的参数信息：this.pageInfos.getParamByName('pageTwo')
+    获取全部名为name的NavDestination页面的位置索引：this.pageInfos.getIndexByName('pageOne')
+    获取栈大小：this.pageInfos.size()
+    ```
 
 ### 实现思路
 
-> 以Navigation组件为基础，通过[路由管理](../../feature/routermodule/README.md)实现页面之间的跳转。
+以Navigation组件为基础，通过[路由管理](../../feature/routermodule/README.md)实现页面之间的跳转。
 
 ### 开发步骤
 
 **Navigation中使用路由跳转页面**
 
 1. 在onClick事件中，调用路由管理中的push方法。源码参考[FunctionalScenes.ets](../../feature/functionalscenes/src/main/ets/FunctionalScenes.ets)
-  
+
     ```ts
     Column()
       .onClick(() => {
@@ -76,7 +77,7 @@ Navigation的路由切换的方式有两种，本次示例主要介绍NavPathSta
       }
     }
     ```
-   
+
 **新模块中配置路由管理**
 
 1. 添加需要加载的子模块的依赖，详细代码请参考[oh-package.json](../../product/entry/oh-package.json5)。
@@ -154,7 +155,7 @@ Navigation的路由切换的方式有两种，本次示例主要介绍NavPathSta
       }
     }
     ```
-   
+
 7. 在子模块中添加动态创建组件的方法，并注册到路由管理中，详细代码可参考[EventPropagation.ets](../../feature/eventpropagation/src/main/ets/view/EventPropagation.ets)。
 
     ```ts
@@ -172,3 +173,166 @@ Navigation的路由切换的方式有两种，本次示例主要介绍NavPathSta
 [1] [桔子购物sample · OpenHarmony - Gitee.com](https://gitee.com/openharmony/applications_app_samples/tree/master/code/Solutions/Shopping/OrangeShopping)
 
 [2] [路由管理](../../feature/routermodule/README.md)
+
+# 使用Web预渲染实现功能介绍
+
+## 介绍
+
+为了便于大家在使用本案例集时能够更详细的了解各个案例，本案例基于Web预渲染实现了案例介绍功能，即应用右下角的问号icon。
+
+## 效果图预览
+
+<img src="./src/main/resources/base/media/helper.gif" width="200">
+
+**使用说明**
+
+1. 因为直接加载的线上README，因此本功能需联网使用
+1. 点击icon，即会弹出对应案例的README
+1. 按钮可拖动
+1. 返回或下拉bindSheet上面的dragBar可隐藏帮助页
+
+**案例适配说明**
+
+为确保案例正确显示其README，请确保entry模块的依赖中`@ohos/xxx`中的`xxx`与案例目录名相同
+
+## 实现思路
+
+1. 使用Stack承载Navigation，从而使得icon能够在应用的各个案例（NavDestination承载）上显示。源码见[EntryView.ets](./src/main/ets/pages/EntryView.ets)
+    ```typescript
+    Stack() {
+      Navigation(this.pageStack) {
+      //...
+      }
+      // 帮助功能：在每个案例的右下角添加“帮助”功能
+      HelperView({ helperUrl: this.helperUrl, helperIconOffset: this.helperIconOffset })
+    }
+    ```
+1. 使用BindSheet+WebView加载仓上各模块README。源码见[HelperView.ets](./src/main/ets/view/HelperView.ets)
+    ```typescript
+    build() {
+      Image($r("app.media.help"))
+        .bindSheet($$this.isShowReadMe, this.buildReadMeSheet(), {
+          //...
+      })
+    }
+    
+    @Builder
+    buildReadMeSheet(): void {
+      //...
+    }
+    ```
+1. 使用webview预渲染提升用户体验，复用webview实例减少资源占用。源码见[NWebUtils.ets](./src/main/ets/common/utils/NWebUtils.ets)
+    ```typescript
+    @Builder
+    function WebBuilder(data: Data) {
+      Web({ src: data.url, controller: data.controller })
+        .onPageBegin(() => {
+          data.controller.onActive();
+        })
+    }
+    
+    const wrap: WrappedBuilder<Data[]> = wrapBuilder<Data[]>(WebBuilder);
+    
+    export class NWebNodeController extends NodeController {
+      private rootNode: BuilderNode<Data[]> | null = null;
+    
+      makeNode(uiContext: UIContext): FrameNode | null {
+        if (this.rootNode) {
+          return this.rootNode.getFrameNode();
+        }
+        return null; // 返回null控制动态组件脱离绑定节点
+      }
+    
+      initWeb(url: string, uiContext: UIContext, controller: WebviewController) {
+        if (this.rootNode) {
+          return;
+        }
+        this.rootNode = new BuilderNode(uiContext);
+        this.rootNode.build(wrap, { url: url, controller: controller });
+      }
+    }
+    
+    interface CurrentNode {
+      url: string | null;
+      webController: webview.WebviewController | null;
+      nWebController: NWebNodeController | null;
+    }
+    
+    /**
+     * 复用webview
+     */
+    function loadUrl(url: string): void {
+      if (currentNode.webController) {
+        currentNode.url = url;
+        currentNode.webController.loadUrl(url);
+      }
+    }
+    
+    const currentNode: CurrentNode = { url: null, nWebController: null, webController: null };
+            
+    /**
+     * 创建web实例，如果已经存在web实例，复用
+     * @param url
+     * @param uiContext
+     */
+    export function createNWeb(url: string, uiContext: UIContext): void {
+      if (currentNode.webController && currentNode.nWebController && currentNode.url !== url) {
+        loadUrl(url);
+        return;
+      }
+      clearHelperWeb();
+      let baseNode = new NWebNodeController();
+      let controller = new webview.WebviewController();
+      // 初始化自定义web组件
+      baseNode.initWeb(url, uiContext, controller);
+      currentNode.url = url;
+      currentNode.webController = controller;
+      currentNode.nWebController = baseNode;
+    }
+    
+    /**
+     * 获取NodeController
+     */
+    export function getNWeb(url: string, uiContext: UIContext): NWebNodeController | null {
+      if (currentNode.url != url) {
+        loadUrl(url);
+      }
+      return currentNode.nWebController;
+    }
+    
+    /**
+     * 停止页面加载：当url频繁切换时使用
+     */
+    export function stopWebLoad(): void {
+      if (currentNode.url && currentNode.webController) {
+        currentNode.webController.stop();
+      }
+    }
+    ```
+1. 监听NavDestination和Navigation的相应事件，及时切换url。源码见[EntryView.ets](./src/main/ets/pages/EntryView.ets)
+```typescript
+NavDestination() {
+  DynamicsRouter.getBuilder(name).builder(param);
+}
+.onFocus(() => {
+  // onFocus在部分组件不会被触发
+  this.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE.replace("{placeholder}", name.split('/')[1]);
+})
+.onReady(() => {
+  // onReady在首次进入Destination时不会被触发
+  this.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE.replace("{placeholder}", name.split('/')[1]);
+})
+
+Navigation(this.pageStack)
+  .onFocus(() => {
+    // 窗口失焦后，会默认聚焦在Navgation上，因此这里通过变量控制
+    if (!this.isInNavDest) {
+      this.helperUrl = HelperConstants.HELPER_URL_HOME;
+    }
+  })
+```
+
+## 参考资料
+
+1. [web预渲染](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/web-develop-optimization-0000001860236525)
+2. [bindSheet](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-universal-attributes-sheet-transition-0000001820880845#ZH-CN_TOPIC_0000001820880845__bindsheet)
