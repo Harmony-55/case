@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import web_webview from '@ohos.web.webview';
+import webview from '@ohos.web.webview';
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
 
 /**
@@ -30,79 +30,47 @@ const REMOTE_URL: string = 'https://gitee.com/harmonyos-cases/cases/raw/master/C
 
 @Component
 export struct WebPDFViewer {
-  @State localProgressValue: number = 0; // 设置加载本地进度，进度条初始值为0
-  @State isHiddenLocalProgress: Boolean = true; // 记录加载本地进度条显隐，进入页面默认加载
-  @State remoteProgressValue: number = 0; // 设置加载网络进度，进度条初始值为0
-  @State isHiddenRemoteProgress: Boolean = true; // 记录加载网络进度条显隐，进入页面默认加载
   @State tabsIndex: number = 0; // tabs组件选中的初始位置
-  controller: web_webview.WebviewController = new web_webview.WebviewController();
-  tabsController: TabsController = new TabsController();
+  @State fontColor: ResourceColor = $r('app.color.web_font_color') //未选中字体颜色
+  @State selectedFontColor: ResourceColor = $r('app.color.web_selected_font_color') //选中字体的颜色
+  private tabsController: TabsController = new TabsController();
+
+  @Builder
+  TabBuilder(index: number, name: ResourceStr) {
+    Column() {
+      Text(name)
+        .fontColor(this.tabsIndex === index ? this.selectedFontColor : this.fontColor)
+        .fontSize(18)
+        .margin({ top: 12, bottom: 12 })
+      Divider()
+        .strokeWidth(3)
+        .width('70%')
+        .color($r('app.color.web_progress_line_color'))
+        .opacity(this.tabsIndex === index ? 1 : 0)
+    }.width('100%')
+  }
 
   build() {
     Column() {
       Tabs({ controller: this.tabsController }) {
         // 预览本地PDF文件
         TabContent() {
-          Column() {
-            if (this.isHiddenLocalProgress) {
-              Progress({ value: START_VALUE, total: TOTAL_VALUE, type: ProgressType.Linear })
-                .width($r('app.string.progress_width'))
-                .height($r('app.integer.progress_height'))
-                .value(this.localProgressValue)
-                .color(Color.Green)
-            }
-            // TODO：需求：可以对Web的下载、打印等按钮点击事件处理。
-            // TODO: 知识点：加载本地PDF文件，通过resource协议加载本地资源文件。
-            Web({ src: RESOURCE_URL, controller: this.controller })
-              .onProgressChange((event) => {
-                if (event) {
-                  this.localProgressValue = event.newProgress;
-                  if (this.localProgressValue >= TOTAL_VALUE) {
-                    this.isHiddenLocalProgress = false;
-                  }
-                }
-              })
-              .domStorageAccess(true) // 设置是否开启文档对象模型存储接口（DOM Storage API）权限，默认未开启。
-          }
+          LocalPDFViewer()
         }
         .width($r('app.string.tab_content_width'))
         .backgroundColor(Color.White)
         .tabBar(
-          SubTabBarStyle.of($r('app.string.tab_index_one_title'))
-            .indicator({ color: $r('app.color.ohos_id_color_emphasize') })
+          this.TabBuilder(0, $r('app.string.tab_index_one_title'))
         )
 
         // 预览网络PDF文件
         TabContent() {
-          Column() {
-            if (this.isHiddenRemoteProgress) {
-              Progress({ value: START_VALUE, total: TOTAL_VALUE, type: ProgressType.Linear })
-                .width($r('app.string.progress_width'))
-                .height($r('app.integer.progress_height'))
-                .value(this.remoteProgressValue)
-                .color(Color.Green)
-            }
-            // TODO: 知识点：加载网络PDF文件，可以直接访问网络地址的方式。
-            Web({
-              src: REMOTE_URL,
-              controller: this.controller
-            })
-              .onProgressChange((event) => {
-                if (event) {
-                  this.remoteProgressValue = event.newProgress;
-                  if (this.remoteProgressValue >= TOTAL_VALUE) {
-                    this.isHiddenRemoteProgress = false;
-                  }
-                }
-              })
-              .domStorageAccess(true) // 设置是否开启文档对象模型存储接口（DOM Storage API）权限，默认未开启。
-          }
+          RemotePDFViewer()
         }
         .width($r('app.string.tab_content_width'))
         .backgroundColor(Color.White)
         .tabBar(
-          SubTabBarStyle.of($r('app.string.tab_index_two_title'))
-            .indicator({ color: $r('app.color.ohos_id_color_emphasize') })
+          this.TabBuilder(1, $r('app.string.tab_index_two_title'))
         )
       }
       .barBackgroundColor(Color.White)
@@ -111,6 +79,84 @@ export struct WebPDFViewer {
       .onChange((index: number) => {
         this.tabsIndex = index;
       })
+    }
+  }
+}
+
+@Component
+struct LocalPDFViewer {
+  @State localProgressValue: number = 0; // 设置加载本地进度，进度条初始值为0
+  @State isHiddenLocalProgress: Boolean = true; // 记录加载本地进度条显隐，进入页面默认加载
+  controller: webview.WebviewController = new webview.WebviewController();
+
+  build() {
+    Column() {
+      Stack() {
+        if (this.isHiddenLocalProgress) {
+          Progress({ value: START_VALUE, total: TOTAL_VALUE, type: ProgressType.Linear })
+            .width($r('app.string.progress_width'))
+            .height($r('app.integer.progress_height'))
+            .value(this.localProgressValue)
+            .color(Color.Green)
+        }
+      }
+
+      // TODO：需求：可以对Web的下载、打印等按钮点击事件处理。
+      // TODO: 知识点：加载本地PDF文件，通过resource协议加载本地资源文件。
+      Web({
+        src: RESOURCE_URL,
+        controller: this.controller
+      })
+        // TODO: 知识点：在远程PDF将要加载的页面之前调用，提前下载页面所需的资源，但不会执行网页JavaScript代码或呈现网页，以加快加载速度。
+        .onPageEnd(() => {
+          // 开启在线PDF预加载
+          this.controller.prefetchPage(REMOTE_URL);
+        })
+        .onProgressChange((event) => {
+          if (event) {
+            this.localProgressValue = event.newProgress;
+            if (this.localProgressValue >= TOTAL_VALUE) {
+              this.isHiddenLocalProgress = false;
+            }
+          }
+        })
+        .domStorageAccess(true) // 设置是否开启文档对象模型存储接口（DOM Storage API）权限，默认未开启。
+    }
+  }
+}
+
+@Component
+struct RemotePDFViewer {
+  @State remoteProgressValue: number = 0; // 设置加载网络进度，进度条初始值为0
+  @State isHiddenRemoteProgress: Boolean = true; // 记录加载网络进度条显隐，进入页面默认加载
+  controller: webview.WebviewController = new webview.WebviewController();
+
+  build() {
+    Column() {
+      Stack() {
+        if (this.isHiddenRemoteProgress) {
+          Progress({ value: START_VALUE, total: TOTAL_VALUE, type: ProgressType.Linear })
+            .width($r('app.string.progress_width'))
+            .height($r('app.integer.progress_height'))
+            .value(this.remoteProgressValue)
+            .color(Color.Green)
+        }
+      }
+
+      // TODO: 知识点：加载网络PDF文件，可以直接访问网络地址的方式。
+      Web({
+        src: REMOTE_URL,
+        controller: this.controller
+      })
+        .onProgressChange((event) => {
+          if (event) {
+            this.remoteProgressValue = event.newProgress;
+            if (this.remoteProgressValue >= TOTAL_VALUE) {
+              this.isHiddenRemoteProgress = false;
+            }
+          }
+        })
+        .domStorageAccess(true) // 设置是否开启文档对象模型存储接口（DOM Storage API）权限，默认未开启。
     }
   }
 }
