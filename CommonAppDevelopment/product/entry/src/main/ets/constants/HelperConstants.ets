@@ -15,5 +15,6 @@
 
 export class HelperConstants {
   static readonly HELPER_URL_PROTOTYPE: string = "https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/{placeholder}/README.md";
+  static readonly HELPER_URL_HOME: string = "https://gitee.com/harmonyos-cases/cases/blob/master/README.md";
   static readonly ANIMATION_DURATION: number = 300;
 }
