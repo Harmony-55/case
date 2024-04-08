@@ -15,6 +15,7 @@
 import { CommodityText, BarModifier, TextType, ImageModifier, ButtonModifier } from '../common/AttributeModifier';
 import { BarType, BottomBar, CommonText } from '../common/CommonText';
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { promptAction } from '@kit.ArkUI';
 
 const COLUMN_SPACE = 20; // column间隙
 const TEXT_SIZE = 15; // 自定义组件中text大小
@@ -35,6 +36,9 @@ export struct Details {
         // 商品图片
         Image($r('app.media.icon'))
           .attributeModifier(this.imageModifier)
+          .onClick(() => {
+            promptAction.showToast({ message: $r('app.string.only_show') });
+          })
 
         // 商品详情区
         Row() {
@@ -59,6 +63,9 @@ export struct Details {
               Button($r('app.string.coupon_collection'))
                 .height($r('app.float.float_15'))
                 .backgroundColor($r('app.color.red'))
+                .onClick(() => {
+                  promptAction.showToast({ message: $r('app.string.only_show') });
+                })
             }
             .justifyContent(FlexAlign.SpaceBetween)
             .width($r('app.string.max_size'))
