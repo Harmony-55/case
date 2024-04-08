@@ -22,11 +22,13 @@
 // TODO: 知识点: 引入pinyin4js三方库
 import { pinyin4js } from '@ohos/pinyin4js';
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsRouter/Index';
+import promptAction from '@ohos.promptAction';
 
 const LAYOUT_WEIGHT: number = 1; // 自动分配剩余空间
 const LIST_SPACE: number = 16;
 const PINYIN_ARRAY: number = 0; // 拼音列表项在数组中的位置
 const STROKE_WIDTH: number = 1;
+const MAX_LINE: number = 1; // text显示的最大行数
 
 // 列表结构对象
 @Observed
@@ -60,22 +62,18 @@ export struct ChineseToPinyin {
 
   build() {
     Column() {
-      Row() {
-        Text($r('app.string.title_content'))
-          .fontSize($r('app.integer.title_font_size'))
-          .fontColor($r('app.color.title_font_color'))
-          .fontWeight(FontWeight.Bold)
-          .width($r('app.string.title_width'))
-          .height($r('app.integer.title_text_height'))
-          .lineHeight($r('app.integer.title_line_height'))
-          .textAlign(TextAlign.Center)
-      }
-      .height($r('app.integer.title_height'))
-      .width($r('app.string.title_width'))
-      .justifyContent(FlexAlign.Center)
-      .alignItems(VerticalAlign.Center)
+      Text($r('app.string.title_content'))
+        .fontSize($r('app.integer.title_font_size'))
+        .fontColor($r('app.color.title_font_color'))
+        .fontWeight(FontWeight.Bold)
+        .width($r('app.string.title_width'))
+        .lineHeight($r('app.integer.title_line_height'))
+        .textAlign(TextAlign.Center)
+        .height($r('app.integer.title_height'))
 
-      List({ space: LIST_SPACE }) {
+      List({
+        space: LIST_SPACE
+      }) {
         ListItem() {
           Row() {
             Text($r('app.string.name_title'))
@@ -84,12 +82,14 @@ export struct ChineseToPinyin {
               .fontSize($r('app.integer.list_title_size'))
               .layoutWeight(LAYOUT_WEIGHT)
               .lineHeight($r('app.integer.list_line_height'))
-            TextInput({ text: this.userName })
+            TextInput({
+              text: this.userName
+            })
               .textAlign(TextAlign.End)
               .backgroundColor($r('app.color.text_input_background'))
               .fontSize($r('app.integer.list_content_size'))
               .layoutWeight(LAYOUT_WEIGHT)
-              .padding({ right: $r('app.integer.text_input_margin_right') })
+              .selectionMenuHidden(true)
               .onChange((value: string) => {
                 /** TODO: 知识点: 使用convertToPinyinString方法将汉字转换成拼音字母。
                  其中参数1为待转数据，参数2为拼音间隔字符，参数3设置是否带声调符号。
@@ -133,6 +133,9 @@ export struct ChineseToPinyin {
       Button($r('app.string.button_content'))
         .width($r('app.string.button_width'))
         .margin({ top: $r('app.integer.button_margin_top') })
+        .onClick(()=>{
+          promptAction.showToast({ message: $r('app.string.only_show') });
+        })
     }
     .backgroundColor($r('app.color.body_background'))
     .height($r('app.string.body_height'))
@@ -148,7 +151,9 @@ export struct ForEachItem {
 
   build() {
     Row() {
-      List({ space: LIST_SPACE }) {
+      List({
+        space: LIST_SPACE
+      }) {
         // TODO: 性能知识点：使用ForEach组件循环渲染数据
         ForEach(this.dataGroup, (item: ListConstruction) => {
           ListItem() {
@@ -180,13 +185,17 @@ export struct UserItemView {
       Text(this.text.title)
         .fontSize($r('app.integer.list_title_size'))
         .fontColor($r('app.color.list_title_color'))
-        .layoutWeight(LAYOUT_WEIGHT)
+        .width($r('app.integer.setting_title_width'))
         .lineHeight($r('app.integer.list_line_height'))
       Text(this.text.content)
         .fontSize($r('app.integer.list_content_size'))
-        .fontColor($r('app.color.list_content_color'))
         .layoutWeight(LAYOUT_WEIGHT)
+        .fontColor($r('app.color.list_content_color'))
         .lineHeight($r('app.integer.list_line_height'))
+        .textOverflow({
+          overflow: TextOverflow.MARQUEE
+        })
+        .maxLines(MAX_LINE)
         .textAlign(TextAlign.End)
     }
     .width($r('app.string.list_width'))

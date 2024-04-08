@@ -17,8 +17,16 @@
       "value": "出发日期"
     },
     {
-      "name": "weekWidth",
+      "name": "button_text",
+      "value": "仅演示，可自行实现业务功能"
+    },
+    {
+      "name": "week_width",
       "value": "14.3%"
+    },
+    {
+      "name": "calendar_height",
+      "value": "90%"
     }
   ]
 }

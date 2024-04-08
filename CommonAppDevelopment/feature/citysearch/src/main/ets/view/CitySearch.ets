@@ -18,7 +18,7 @@ import { SearchView } from '../view/SearchView';
 import { CityView } from '../view/CityView';
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 
-const searchButtonText = '搜索';
+const SEARCH_BUTTON_TEXT = '搜索';
 
 /**
  * 实现步骤：
@@ -46,10 +46,10 @@ export struct CitySearch {
     Column() {
       // 搜索框
       Search({ value: this.changeValue, placeholder: this.placeholder, controller: this.controller })
-        .searchButton(searchButtonText)
+        .searchButton(SEARCH_BUTTON_TEXT)
         .width('100%')
         .height($r('app.integer.search_height'))
-        .margin({ top: $r('app.integer.search_margin_top') })
+        .margin({ top: $r('app.integer.search_margin_top'), left: $r('app.integer.search_margin_left') })
         .backgroundColor($r('app.color.search_bgc'))
         .placeholderColor(Color.Grey)
         .placeholderFont({ size: $r('app.integer.placeholderFont_size'), weight: 400 })
@@ -74,29 +74,34 @@ export struct CitySearch {
             this.isSearchState = false;
             // 清空数据
             this.searchList.splice(0, this.searchList.length);
+          } else {
+            this.changeValue = value;
+            // 搜索
+            this.searchCityList(value);
+            this.isSearchState = true;
           }
         })
 
       // 城市列表组件
-      CityView({ isSearchState: $isSearchState })
-        .margin({top:$r('app.integer.list_margin_top')})
+      CityView({ isSearchState: $isSearchState, changeValue:$changeValue })
+        .margin({ top: $r('app.integer.list_margin_top') })
 
       // 搜索组件，将数据传递到搜索列表
-      SearchView({ searchList: $searchList, isSearchState: $isSearchState })
+      SearchView({ searchList: $searchList, isSearchState: $isSearchState, changeValue:$changeValue })
         .width("100%")
         .layoutWeight(1)
     }
     .width('100%')
+    .height('100%')
     .padding({ left: $r('app.integer.padding_left'), right: $r('app.integer.padding_right') })
     .backgroundColor($r('app.color.bgc'))
     .justifyContent(FlexAlign.Center)
     .alignItems(HorizontalAlign.Start)
-    .height('100%')
   }
 
   // 搜索城市展示逻辑
   searchCityList(value: string) {
-    let cityNames: string[] = [];
+    const cityNames: string[] = [];
     ALL_CITY2.forEach(item => {
       if (item.name === value) {
         item.city.forEach(city => {
@@ -124,4 +129,4 @@ export function getCitySearch(): void {
 }
 
 // 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.CITY_SEARCH,wrapBuilder(getCitySearch));
+DynamicsRouter.registerRouterPage(RouterInfo.CITY_SEARCH, wrapBuilder(getCitySearch));

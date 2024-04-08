@@ -13,56 +13,61 @@
  * limitations under the License.
  */
 
-import { ImageViewerConstants } from '../constants/ImageViewerConstants';
-import { CommonImageDetailModel } from '../model/CommonImageDetailModel';
-import { ImageScaleModel } from '../model/ImageScaleModel';
-import { ImageContentView } from './ImageContentView';
-import window from '@ohos.window';
-import { BusinessError } from '@ohos.base';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 
-@Preview
+/**
+ * 思路：
+ * 1. 使用matrix实现图片的缩放
+ * 2. 使用offset实现组件的偏移
+ * 3. 提前计算图片属性以便对组件属性进行设置
+ * 4. Image.objectFile使用Cover以便图片能够超出其父组件显示（而不撑大父组件）——供增强需求：多张图片切换使用
+ */
+
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { common } from '@kit.AbilityKit';
+import { ImageViewerConstants } from '../constants/ImageViewerConstants';
+import { CommonLazyDataSourceModel } from '../model/CommonLazyDataSourceModel';
+import { ImageItemView } from './ImageItemView';
+import fs from '@ohos.file.fs';
+
 @Component
 export struct ImageViewerView {
-  @State currentIndex: number = 0;
-  @State windowHeight: number = 0;
-  @State windowWidth: number = 0;
-  @State scaleInfo: ImageScaleModel = new ImageScaleModel(1, 1);
-  image: Resource = $r("app.media.test1")
-  controller: SwiperController = new SwiperController();
+  @State isEnableSwipe: boolean = true;
+  @Provide bgc: Color = Color.White;
+  imageDataSource: CommonLazyDataSourceModel<string> = new CommonLazyDataSourceModel();
+  context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
+  swipeController: SwiperController = new SwiperController();
 
-  aboutToAppear() {
-    window.getLastWindow(getContext(this), (err: BusinessError, data: window.Window) => {
-      let rect: window.Rect = data.getWindowProperties().windowRect;
-      this.windowWidth = px2vp(rect.width);
-      this.windowHeight = px2vp(rect.height);
-      data.on("windowSizeChange", (data: window.Size) => {
-        this.windowWidth = px2vp(data.width);
-        this.windowHeight = px2vp(data.height);
-      })
-    })
+  /**
+   * 初始化数据源
+   */
+  aboutToAppear(): void {
+    const resourceDir: string = this.context.resourceDir;
+    const files: string[] = fs.listFileSync(resourceDir);
+    for (let f of files) {
+      this.imageDataSource.pushData(resourceDir + '/' + f);
+    }
   }
 
   build() {
-    NavDestination() {
-      Stack() { // 如果需要放其他组件，可以使用Stack，让其他组件显示在图片的上方
-        Column() {
-          ImageContentView({
-            imageScale: this.scaleInfo,
-            image: this.image,
-            swiperController: this.controller
-          })
-        }
-        .alignItems(HorizontalAlign.Center)
-        .justifyContent(FlexAlign.Center)
-        .width(ImageViewerConstants.FULL_SIZE)
-        .height(ImageViewerConstants.FULL_SIZE)
-      }
+    Swiper(this.swipeController) {
+      // TODO：性能知识点：懒加载
+      LazyForEach(this.imageDataSource, (item: string, index: number) => {
+        ImageItemView({ imageUri: item, isEnableSwipe: this.isEnableSwipe })
+          .width($r("app.string.image_item_width"))
+          .height($r("app.string.image_item_height"))
+      })
     }
-    .hideTitleBar(true)
-    .expandSafeArea([SafeAreaType.SYSTEM, SafeAreaType.CUTOUT], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
-    .height(ImageViewerConstants.FULL_SIZE)
-    .width(ImageViewerConstants.FULL_SIZE)
+    .onClick(() => {
+      this.bgc = this.bgc === Color.White ? Color.Black : Color.White;
+    })
+    .width($r("app.string.full_size"))
+    .height($r("app.string.full_size"))
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
+    .autoPlay(false)
+    .disableSwipe(!this.isEnableSwipe)
+    .loop(false)
+    .indicator(false)
+    .cachedCount(ImageViewerConstants.SWIPER_CACHE_COUNT)
   }
 }
 
@@ -73,4 +78,4 @@ export function getImageViewerView(): void {
 }
 
 // 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.IMAGE_VIEWER,wrapBuilder(getImageViewerView));
+DynamicsRouter.registerRouterPage(RouterInfo.IMAGE_VIEWER, wrapBuilder(getImageViewerView));

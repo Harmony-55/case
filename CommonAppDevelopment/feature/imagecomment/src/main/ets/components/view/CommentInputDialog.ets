@@ -79,7 +79,7 @@ export struct CommentInputDialog {
               return;
             }
             // 拉起相机进行拍照
-            let image: string = await cameraCapture(getContext(this) as common.UIAbilityContext);
+            const image: string = await cameraCapture(getContext(this) as common.UIAbilityContext);
             if (image !== "") {
               this.selectedImages.push(image);
             }
@@ -119,7 +119,7 @@ export struct CommentInputDialog {
       .height($r('app.integer.relative_container_input_height'))
 
       if (this.selectedImages.length > 0) {
-        ImageListView({ selectedImages: this.selectedImages })
+        ImageListView({ selectedImages: this.selectedImages, imageEnableDelete: true })
       }
     }
     .padding($r('app.integer.column_input_padding'))

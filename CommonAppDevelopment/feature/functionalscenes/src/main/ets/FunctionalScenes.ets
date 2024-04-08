@@ -13,117 +13,21 @@
  * limitations under the License.
  */
 
-import { DynamicsRouter } from '@ohos/dynamicsRouter';
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsRouter';
 import { SceneModuleInfo } from './model/SceneModuleInfo';
 import { WaterFlowDataSource } from './model/WaterFlowDataSource';
-import { TabDataModel, TAB_DATA, TabDataSource } from './model/TabsData';
+import { TAB_DATA, TabDataModel } from './model/TabsData';
+import { emitter } from '@kit.BasicServicesKit';
 
 /**
  * 主页瀑布流列表
  */
 @Component
 export struct FunctionalScenes {
-  @Link @Watch('dataChange') listData: SceneModuleInfo[];
-  @Consume('pageStack') pageStack: NavPathStack;
+  @Link listData: SceneModuleInfo[];
   dataSource: WaterFlowDataSource = new WaterFlowDataSource(this.listData);
   @State tabsIndex: number = 0;
-  @State isMask: boolean = true
-  scroller: Scroller = new Scroller();
   tabsController: TabsController = new TabsController();
-  tabDataSource: TabDataSource = new TabDataSource();
-  waterFlowScroller: Scroller = new Scroller();
-
-  // 监听数据变化
-  dataChange() {
-    this.filterData(this.tabsIndex)
-  }
-
-  /**
-   * 筛选数据逻辑，触发更新列表信息，用于切换tabs和搜索
-   *
-   * @param index 当前的列表索引
-   */
-  filterData(index: number) {
-    let newListData: SceneModuleInfo[] = []; // 用于接收筛选到的数据
-    // index为0时分类为全部，全部类别情况下不需要筛选
-    if (index !== 0) {
-      for (let i = 0; i < this.listData.length; i++) {
-        // 判断类别
-        if (this.listData[i].category === TAB_DATA[this.tabsIndex].navData) {
-          newListData.push(this.listData[i]);
-        }
-      }
-      // 更新数据控制器数据
-      this.dataSource.modifyAllData(newListData);
-      // 通知数据控制器重新加载数据
-      this.dataSource.reload();
-    } else {
-      // 更新数据控制器数据
-      this.dataSource.modifyAllData(this.listData);
-      // 通知数据控制器重新加载数据
-      this.dataSource.reload();
-    }
-  }
-
-  aboutToAppear(): void {
-    // 主页tabContent初始化数据
-    for (let index = 0; index < TAB_DATA.length; index++) {
-      this.tabDataSource.pushData(TAB_DATA[index]);
-    }
-  }
-
-  /**
-   * 瀑布流列表项组件布局
-   *
-   * @param listData 组件列表信息
-   */
-  @Builder
-  methodPoints(listData: SceneModuleInfo) {
-    Column() {
-      Image(listData.imageSrc)
-        .borderRadius($r('app.string.main_page_list_borderRadius'))
-        .objectFit(ImageFit.Contain)
-        .width('100%')
-      Text(listData.name)
-        .padding({ left: $r('app.string.main_page_padding1') })
-        .width('100%')
-        .fontColor(Color.Black)
-        .textAlign(TextAlign.Center)
-        .maxLines(1)
-        .height($r('app.string.main_page_text_height'))
-        .fontSize($r('app.string.ohos_id_text_size_body1'))
-        .margin({ top: $r('app.string.main_page_margin1'), bottom: $r('app.string.main_page_margin1') })
-      Row() {
-        Text($r('app.string.difficulty'))
-          .padding({ left: $r('app.string.main_page_padding1') })
-          .fontColor('#B7B9B8')
-          .textAlign(TextAlign.Start)
-          .maxLines(1)
-          .height($r('app.string.main_page_text_height'))
-          .fontSize($r('app.string.main_page_text_font_size'))
-        Rating({
-          rating: listData.ratingNumber,
-          indicator: true
-        })
-          .stars(5)
-      }
-      .width('100%')
-      .justifyContent(FlexAlign.End)
-    }
-    .linearGradient({
-      angle: 180,
-      colors: [['#CCDFFF', 0], ['#F3F4F7', 1]]
-    })
-    .shadow(ShadowStyle.OUTER_DEFAULT_XS)
-    .width('49%')
-    .borderRadius($r('app.string.main_page_list_borderRadius'))
-    .margin({ top: $r('app.string.item_gap_half'), bottom: $r('app.string.item_gap_half') })
-    .backgroundColor(Color.White)
-    .onClick(() => {
-      // 点击瀑布流Item时，根据点击的模块信息，将页面放入路由栈
-      DynamicsRouter.push(listData.routerInfo, listData.param);
-    })
-  }
 
   @Builder
   tabBuilder(index: number, name: string | undefined) {
@@ -132,7 +36,7 @@ export struct FunctionalScenes {
         .fontSize($r('app.string.ohos_id_text_size_body1'))
         .fontColor(Color.Black)
         .opacity(this.tabsIndex === index ? 1 : 0.8)
-        .fontWeight(this.tabsIndex == index ? 600 : 400)
+        .fontWeight(this.tabsIndex === index ? 600 : 400)
         .height('100%')
         .border(this.tabsIndex === index ? {
           width: { left: 0, right: 0, top: 0, bottom: $r('app.string.main_page_tab_text_underline') },
@@ -151,7 +55,6 @@ export struct FunctionalScenes {
     .onClick(() => {
       this.tabsIndex = index;
       this.tabsController.changeIndex(index);
-      this.filterData(index);
     })
   }
 
@@ -163,12 +66,14 @@ export struct FunctionalScenes {
   build() {
     Column() {
       Tabs({ controller: this.tabsController }) {
-        LazyForEach(this.tabDataSource, (tabItem: TabDataModel) => {
+        ForEach(TAB_DATA, (tabItem: TabDataModel) => {
           TabContent() {
-            WaterFlow({ scroller: this.waterFlowScroller }) {
+            WaterFlow() {
               LazyForEach(this.dataSource, (waterFlowItem: SceneModuleInfo) => {
                 FlowItem() {
-                  this.methodPoints(waterFlowItem)
+                  if (tabItem.navData === '全部' || tabItem.navData === waterFlowItem.category) {
+                    methodPoints({ listData: waterFlowItem })
+                  }
                 }
               }, (waterFlowItem: SceneModuleInfo) => JSON.stringify(waterFlowItem))
             }
@@ -177,28 +82,103 @@ export struct FunctionalScenes {
               scrollForward: NestedScrollMode.PARENT_FIRST,
               scrollBackward: NestedScrollMode.SELF_FIRST
             })
-            .cachedCount(6)
+            .cachedCount(1)
             .columnsTemplate('1fr 1fr')
             .columnsGap($r('app.string.main_page_water_flow_gap'))
             .width('100%')
           }
-          .tabBar(this.tabBuilder(tabItem.id, tabItem.navData))
+          .backgroundColor("#F1F1F1")
+          .tabBar(
+            SubTabBarStyle.of(tabItem.navData)
+              .indicator({ color: Color.Black })
+              .labelStyle({ font: { size: 14 } })
+          )
         })
       }
+      .barBackgroundColor(Color.White)
       .margin({ top: $r('app.string.main_page_padding2') })
       .padding({
         left: $r('app.string.main_page_padding2'),
         right: $r('app.string.main_page_padding2')
       })
       .barWidth('100%')
-      .barHeight('6%')
       .onChange((index: number) => {
         this.tabsIndex = index;
-        this.filterData(index);
       })
     }
     .height('100%')
     .backgroundColor("#F1F1F1")
+  }
+}
+
+/**
+ * 瀑布流列表项组件布局
+ *
+ * @param listData 组件列表信息
+ */
+// TODO:知识点：
+// 1.@Reusable标识自定义组件具备可复用的能力，它可以被添加到任意的自定义组件上。
+// 2.复用自定义组件时避免一切可能改变自定义组件的组件树结构和可能使可复用组件中产生重新布局的操作以将组件复用的性能提升到最高。
+@Reusable
+@Component
+struct methodPoints {
+  @State listData: SceneModuleInfo = new SceneModuleInfo($r("app.media.address_exchange"), '地址交换动画', new RouterInfo('@ohos/addressexchange', 'AddressExchangeView'), '动效')
+
+  /**
+   * 组件的生命周期回调，在可复用组件从复用缓存中加入到组件树之前调用
+   * @param params：组件更新时所需参数
+   */
+  aboutToReuse(params: Record<string, SceneModuleInfo>): void {
+    this.listData = params.listData as SceneModuleInfo
+  }
+
+  build() {
+    Column() {
+      Image(this.listData.imageSrc)
+        .borderRadius($r('app.string.main_page_list_borderRadius'))
+        .objectFit(ImageFit.Contain)
+        .width('100%')
+      Text(this.listData.name)
+        .padding({ left: $r('app.string.main_page_padding6'), right: $r('app.string.main_page_padding6') })
+        .width('100%')
+        .fontColor(Color.Black)
+        .textAlign(TextAlign.Start)
+        .maxLines(2)
+        .fontSize($r('app.string.ohos_id_text_size_body1'))
+        .margin({ top: $r('app.string.main_page_margin1'), bottom: $r('app.string.main_page_margin1') })
+      Row() {
+        Text($r('app.string.difficulty'))
+          .padding({ left: $r('app.string.main_page_padding1') })
+          .fontColor('#B7B9B8')
+          .textAlign(TextAlign.Start)
+          .maxLines(1)
+          .height($r('app.string.main_page_text_height'))
+          .fontSize($r('app.string.main_page_text_font_size'))
+        Rating({
+          rating: this.listData.ratingNumber,
+          indicator: true
+        })
+          .stars(5)
+      }
+      .width('100%')
+      .justifyContent(FlexAlign.End)
+    }
+    .linearGradient({
+      angle: 180,
+      colors: [['#CCDFFF', 0], ['#F3F4F7', 1]]
+    })
+    .shadow(ShadowStyle.OUTER_DEFAULT_XS)
+    .width('49%')
+    .borderRadius($r('app.string.main_page_list_borderRadius'))
+    .margin({ top: $r('app.string.item_gap_half'), bottom: $r('app.string.item_gap_half') })
+    .backgroundColor(Color.White)
+    .onClick(() => {
+      DynamicsRouter.pop();
+      if (this.listData !== undefined) {
+        // 点击瀑布流Item时，根据点击的模块信息，将页面放入路由栈
+        DynamicsRouter.push(this.listData.routerInfo, this.listData.param);
+      }
+    })
   }
 }
 
