@@ -1,64 +1,144 @@
 {
   "integer": [
     {
-      "name": "friendMomentsPage_row_padding_left",
+      "name": "main_page_row_padding_left",
       "value": 10
     },
     {
-      "name": "friendMomentsPage_row_padding_right",
+      "name": "main_page_row_padding_right",
       "value": 16
     },
     {
-      "name": "friendMomentsPage_icon_play_width",
+      "name": "main_page_icon_play_width",
       "value": 40
     },
     {
-      "name": "friendMomentsPage_icon_play_height",
+      "name": "main_page_icon_play_height",
       "value": 40
     },
     {
-      "name": "friendMomentsPage_useName_line_height",
-      "value": 22
+      "name": "video_icon_play_width",
+      "value": 24
     },
     {
-      "name": "friendMomentsPage_userText_fontSize",
-      "value": 14
+      "name": "video_icon_play_height",
+      "value": 24
     },
     {
-      "name": "friendMomentsPage_user_image_width",
-      "value": 20
-    },
-    {
-      "name": "friendMomentsPage_user_image_height",
-      "value": 20
-    },
-    {
-      "name": "friendMomentsPage_user_image_border_radius",
+      "name": "video_icon_play_margin",
       "value": 10
     },
     {
-      "name": "friendMomentsPage_useName_fontSize",
+      "name": "main_page_useName_line_height",
+      "value": 22
+    },
+    {
+      "name": "main_page_userText_fontSize",
       "value": 14
     },
     {
-      "name": "friendMomentsPage_userText_line_height",
+      "name": "main_page_user_image_width",
+      "value": 20
+    },
+    {
+      "name": "main_page_user_image_height",
+      "value": 20
+    },
+    {
+      "name": "main_page_user_image_border_radius",
+      "value": 10
+    },
+    {
+      "name": "main_page_useName_fontSize",
+      "value": 14
+    },
+    {
+      "name": "main_page_userText_line_height",
       "value": 19
     },
     {
-      "name": "friendMomentsPage_user_col_margin_left",
+      "name": "main_page_user_col_margin_left",
       "value": 8
     },
     {
-      "name": "friendMomentsPage_row_padding_top",
+      "name": "main_page_row_padding_top",
       "value": 2
     },
     {
-      "name": "friendMomentsPage_row_padding_bottom",
+      "name": "main_page_row_padding_bottom",
       "value": 10
     },
     {
       "name": "stack_shadow_radius",
       "value": 3
+    },
+    {
+      "name": "video_name_font_size",
+      "value": 24
+    },
+    {
+      "name": "video_name_padding",
+      "value": 10
+    },
+    {
+      "name": "current_time_font_size",
+      "value": 16
+    },
+    {
+      "name": "speed_popup_list_space",
+      "value": 20
+    },
+    {
+      "name": "speed_popup_text_font",
+      "value": 15
+    },
+    {
+      "name": "speed_popup_row_padding",
+      "value": 10
+    },
+    {
+      "name": "speed_popup_row_height",
+      "value": 20
+    },
+    {
+      "name": "speed_popup_list_width",
+      "value": 80
+    },
+    {
+      "name": "speed_popup_list_padding",
+      "value": 10
+    },
+    {
+      "name": "speed_icon_font_size",
+      "value": 18
+    },
+    {
+      "name": "speed_icon_margin",
+      "value": 15
+    },
+    {
+      "name": "icon_large_width",
+      "value": 24
+    },
+    {
+      "name": "icon_large_height",
+      "value": 24
+    },
+    {
+      "name": "icon_large_margin",
+      "value": 10
+    },
+    {
+      "name": "duration_font_size",
+      "value": 16
+    },
+    {
+      "name": "duration_row_height",
+      "value": 25
+    },
+    {
+      "name": "video_border_radius",
+      "value": 10
     }
   ]
 }
