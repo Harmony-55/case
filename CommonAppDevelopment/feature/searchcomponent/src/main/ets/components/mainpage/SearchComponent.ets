@@ -14,6 +14,7 @@
  */
 import { DynamicsRouter } from '@ohos/dynamicsRouter/Index';
 import { SceneModuleInfo } from '@ohos/functionalscenes';
+import { promptAction, ShowDialogSuccessResponse } from '@kit.ArkUI';
 import curves from '@ohos.curves';
 import window from '@ohos.window';
 import common from '@ohos.app.ability.common';
@@ -121,7 +122,6 @@ export struct SearchComponent {
   private onItemClicked(): void {
     this.geometryId = 'search';
     animateTo({
-      // 构造插值器弹簧曲线对象，生成一条从0到1的动画曲线
       curve: Curve.Ease,
       duration: 20,
       onFinish: () => {
@@ -176,8 +176,26 @@ export struct SearchComponent {
           Image($r('app.media.ic_public_delete'))
             .width($r('app.string.search_history_delete_size'))
             .onClick(() => {
-              // 清空历史记录
-              this.searchHistoryData = [];
+              // 清空历史记录-确认弹框
+              promptAction.showDialog({
+                message: $r('app.string.search_delete_title'),
+                alignment: DialogAlignment.Center,
+                buttons: [
+                  {
+                  text: $r('app.string.delete_back'),
+                  color: $r('app.string.button_text_color')
+                  },
+                  {
+                    text: $r('app.string.delete_ok'),
+                    color: $r('app.string.button_text_color')
+                  }
+                ]
+              }).then((data: ShowDialogSuccessResponse) => {
+                // 点击删除
+                if (data.index === 1) {
+                  this.searchHistoryData = [];
+                }
+              })
             })
         }.height($r('app.string.search_history_delete_size'))
         .width('100%')
