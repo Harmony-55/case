@@ -17,12 +17,24 @@ import AbilityConstant from '@ohos.app.ability.AbilityConstant';
 import UIAbility from '@ohos.app.ability.UIAbility';
 import Want from '@ohos.app.ability.Want';
 import window from '@ohos.window';
+import ConfigurationConstant from '@ohos.app.ability.ConfigurationConstant';
 // 基础公共工具类base，主要包括日志打印和主页列表数据类型以及控制器
 import { logger } from '@ohos/base';
 import { Configuration } from '@ohos.app.ability.Configuration';
 import display from '@ohos.display';
 import { BusinessError } from '@ohos.base';
+import { KeyboardAvoidMode } from '@ohos.arkui.UIContext';
+// 日期数据持久化数据模块
+import { DataManager, DateModel } from '@ohos/customcalendarpickerdialog';
 
+// Napi封装ETS代码
+import {
+  registryDocumentViewPickerFn,
+  generateAbilityID,
+  addUIContext,
+  setTopAbilityID,
+  removeUIContext
+} from '@ohos/etswrapper';
 // 引用异常处理模块
 import { eventSubscription } from '@ohos/applicationexception';
 import { preloadSOByTaskPool } from '@ohos/nativerawfile';
@@ -33,11 +45,17 @@ const TAG = 'EntryAbility'
 // 资源异常枚举
 const RESOURCE_CONTROL: number = 7;
 
+registryDocumentViewPickerFn(); // napi封装ets
+
 export default class EntryAbility extends UIAbility {
+  // napi封装ets
+  abilityID: string = generateAbilityID();
+
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
     logger.info(TAG, '%{public}s', 'Ability onCreate');
     // TODO：需求：待系统查杀类型需求开发，补充查杀系统枚举类型
-    if (launchParam.lastExitReason === RESOURCE_CONTROL) {}
+    if (launchParam.lastExitReason === RESOURCE_CONTROL) {
+    }
     // 绑定上下文信息
     AppStorage.setOrCreate('context', this.context);
     // 事件订阅(获取上次异常退出信息)
@@ -67,8 +85,10 @@ export default class EntryAbility extends UIAbility {
         logger.info(TAG, 'Failed to load the content. Cause:', JSON.stringify(err));
         return;
       }
+      addUIContext(this.abilityID, windowStage); // napi封装ets
       logger.info(TAG, 'Succeeded in loading the content. Data:', JSON.stringify(data));
     });
+    setTopAbilityID(this.abilityID, windowStage); // napi封装ets
 
     let windowClass: window.Window | undefined = undefined;
     window.getLastWindow(this.context, (err: BusinessError, data) => {
@@ -110,18 +130,24 @@ export default class EntryAbility extends UIAbility {
       console.error('Succeeded to obtain the default display object. Code: ' + JSON.stringify(displayClass));
       // 存储当前窗口高度
       AppStorage.setOrCreate('screenHeight', screenHeight);
+
+      // TODO: 知识点：设置监听键盘变化，控制虚拟键盘抬起时页面的避让模式
+      windowClass.getUIContext().setKeyboardAvoidMode(KeyboardAvoidMode.RESIZE);
     });
 
     // 获取当前的颜色模式并保存
     AppStorage.setOrCreate('currentColorMode', this.context.config.colorMode);
     // 保存windowStage供fitfordarkmode的har包中FitForDarkPage.ets中setStatusBar方法修改状态栏颜色。
     AppStorage.setOrCreate('windowStage', windowStage);
+
+    // 获取Preferences实例
+    this.getPreferencesData();
   }
 
   onWindowStageDestroy(): void {
     // Main window is destroyed, release UI related resources
     logger.info(TAG, '%{public}s', 'Ability onWindowStageDestroy');
-
+    removeUIContext(this.abilityID); // napi封装ets
     // 移除当前windowStage实例缓存
     AppStorage.delete('windowStage');
   }
@@ -142,5 +168,13 @@ export default class EntryAbility extends UIAbility {
     // 获取最新的变更颜色并更新到AppStorage
     AppStorage.setOrCreate('currentColorMode', config.colorMode);
     logger.info(`onConfigurationUpdate, config: ${JSON.stringify(config)}`);
+  }
+
+  // 获取Preferences实例
+  getPreferencesData() {
+    DataManager.getDate(this.context, (dateModel: DateModel) => {
+      // TODO: 知识点：应用级变量的状态管理
+      AppStorage.setOrCreate<DateModel>('selectedDate', dateModel);
+    })
   }
 }

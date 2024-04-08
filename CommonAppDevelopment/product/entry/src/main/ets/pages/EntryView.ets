@@ -17,6 +17,11 @@ import { SearchComponent } from '@ohos/searchcomponent';
 import { DynamicsRouter } from '@ohos/dynamicsRouter/Index';
 import { FunctionalScenes, SceneModuleInfo } from '@ohos/functionalscenes';
 import { waterFlowData } from '../data/WaterFlowData';
+import { PanPositionModel } from '../model/PanPositionModel';
+import { HelperConstants } from '../constants/HelperConstants';
+import { HelperView } from '../view/HelperView';
+import { RouterInfo } from '@ohos/dynamicsRouter/Index';
+import { clearHelperWeb, createNWeb } from '../common/utils/NWebUtils';
 
 @Entry
 @Component
@@ -25,12 +30,21 @@ struct EntryView {
   @Provide('pageStack') pageStack: NavPathStack = new NavPathStack();
   // TODO:需求：路由栈信息，待后续封装路由管理HAR
   @State listData: SceneModuleInfo[] = waterFlowData;
+  @Provide('fullScreenSize') fullScreenSize: string = '50%';
+  // 帮助功能
+  @State helperUrl: string = HelperConstants.HELPER_URL_HOME;
+  @State helperIconOffset: PanPositionModel = new PanPositionModel();
 
   aboutToAppear(): void {
     // 注册动态router
     DynamicsRouter.createNavPathStack(this.pageStack);
     // 存储初始数据用于搜索筛选
     AppStorage.setOrCreate('listData', this.listData)
+    createNWeb(this.helperUrl, this.getUIContext());
+  }
+
+  aboutToDisappear(): void {
+    clearHelperWeb();
   }
 
   @Builder
@@ -39,11 +53,22 @@ struct EntryView {
       // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
       DynamicsRouter.getBuilder(name).builder(param);
     }
+    // 按需将NavDestinationMode配置为DIALOG类型，此时背景默认透明
+    .mode(name === RouterInfo.MULTI_MODAL_TRANSITION.moduleName + "/" + RouterInfo.MULTI_MODAL_TRANSITION.pageName ?
+    NavDestinationMode.DIALOG : NavDestinationMode.STANDARD)
     .hideTitleBar(true)
+    .onFocus(() => {
+      // onFocus在部分组件不会被触发
+      this.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE.replace("{placeholder}", name.split('/')[1]);
+    })
+    .onReady(() => {
+      // onReady在首次进入Destination时不会被触发
+      this.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE.replace("{placeholder}", name.split('/')[1]);
+    })
   }
 
   build() {
-    Column() {
+    Stack() {
       Navigation(this.pageStack) {
         Scroll() {
           Column() {
@@ -59,12 +84,21 @@ struct EntryView {
         .height('100%')
         .scrollBar(BarState.Off)
         .scrollable(ScrollDirection.Vertical)
+        .onFocus(() => {
+          // 窗口失焦后，会默认聚焦在Navgation上，因此这里通过变量控制
+          this.helperUrl = HelperConstants.HELPER_URL_HOME;
+        })
       }
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
+      .navBarWidth(this.fullScreenSize)
       .navDestination(this.pageMap)
-      .mode(NavigationMode.Stack)
+      .mode(NavigationMode.Auto)
+
+      // 帮助功能：在每个案例的右下角添加“帮助”功能
+      HelperView({ helperUrl: this.helperUrl, helperIconOffset: this.helperIconOffset })
     }
+    .alignContent(Alignment.BottomEnd)
     .height('100%')
     .backgroundColor($r('app.color.main_background_color'))
   }

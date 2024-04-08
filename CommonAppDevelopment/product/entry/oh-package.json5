@@ -12,11 +12,11 @@
     // 应用首页列表子组件，需要进入应用时加载
     "@ohos/functionalscenes": "file:../../feature/functionalscenes",
     // 阻塞事件冒泡方案
-    "@ohos/event-propagation": "file:../../feature/eventpropagation",
+    "@ohos/eventpropagation": "file:../../feature/eventpropagation",
     // 读取RawFile中文件的一部分
     "@ohos/nativerawfile": "file:../../feature/nativerawfile",
     // 自定义tabBar
-    "@ohos/custom-tabbar": "file:../../feature/customtabbar",
+    "@ohos/customtabbar": "file:../../feature/customtabbar",
     // 二级联动方案
     "@ohos/secondarylinkage": "file:../../feature/secondarylinkage",
     // MpChart图表实现案例
@@ -30,7 +30,7 @@
     // GBK转码UTF-8方案
     "@ohos/gbktranscoding": 'file:../../feature/gbktranscoding',
     // 自定义增删tab页签
-    "@ohos/handtabs": "file:../../feature/handletabs",
+    "@ohos/handletabs": "file:../../feature/handletabs",
     // 各种登录页面方案
     "@ohos/modalwindow": "file:../../feature/modalwindow",
     // 滑动页面改变顶部个人信息栏显示效果方案
@@ -110,7 +110,7 @@
     // 图片拖拽AI抠图案例
     "@ohos/imageenableanalyzer": "file:../../feature/imageenableanalyzer",
     // 汉字转拼音案例
-    "@ohos/chinesetopinyin": "file:../../feature/ChineseToPinyin",
+    "@ohos/chinesetopinyin": "file:../../feature/chinesetopinyin",
     // 底部抽屉滑动效果案例
     "@ohos/bottomdrawerslidecase": "file:../../feature/bottomdrawerslidecase",
     // 标题下拉缩放案例
@@ -118,6 +118,66 @@
     // 长列表滑动到指定列表项动效实现案例
     "@ohos/listslidetohistory": "file:../../feature/listslidetohistory",
     // 页面加载效果实现案例
-    "@ohos/pageloading": "file:../../feature/pageloading"
+    "@ohos/pageloading": "file:../../feature/pageloading",
+    // 监听HiLog日志实现测试用例验证
+    "@ohos/hilogmonitormanagement": "file:../../feature/hilogmonitormanagement",
+    // 大文件拷贝案例
+    "@ohos/bigfilecopy": "file:../../feature/bigfilecopy",
+    // 适配挖孔屏案例
+    "@ohos/diggingholescreen": "file:../../feature/diggingholescreen",
+    // 左右拖动切换图片效果案例
+    "@ohos/dragtoswitchpictures": "file:../../feature/dragtoswitchpictures",
+    // 元素超出List区域
+    "@ohos/listitemoverflow": "file:../../feature/listitemoverflow",
+    // 页面间共享组件实例的案例
+    "@ohos/componentinstancesharedinpages": "file:../../feature/componentinstancesharedinpages",
+    // 自定义安全键盘案例
+    "@ohos/customsafekeyboard": "file:../../feature/customsafekeyboard",
+    // 数据库版本升级
+    "@ohos/databaseupgrade": "file:../../feature/databaseupgrade",
+    // 一镜到底“页面转场”动画案例
+    "@ohos/transitionanimation": "file:../../feature/transitionanimation",
+    // 图片九宫格布局案例
+    "@ohos/imagegridlayout": "file:../../feature/imagegridlayout",
+    // 跨文件样式复用和组件复用
+    "@ohos/dynamicattributes": "file:../../feature/dynamicattributes",
+    // NAPI封装ArkTS接口案例
+    "@ohos/etswrapper": "file:../../feature/etswrapper",
+    // 手写绘制及保存图片
+    "@ohos/handwritingtoimage": "file:../../feature/handwritingtoimage",
+    // swiper指示器导航点位于swiper下方
+    "@ohos/indicatorbelowswiper": "file:../../feature/indicatorbelowswiper",
+    // 多模态页面转场动效实现案例
+    "@ohos/multimodaltransion": "file:../../feature/multimodaltransion",
+    // 多文件下载监听案例
+    "@ohos/multiplefilesdownload": "file:../../feature/multiplefilesdownload",
+    // ArkWeb同层渲染
+    "@ohos/nativeembed": "file:../../feature/nativeembed",
+    // 侧滑返回事件拦截案例
+    "@ohos/sideslipintercept": "file:../../feature/sideslipintercept",
+    // Web组件预览PDF文件实现案例
+    "@ohos/webpdfviewer": "file:../../feature/webpdfviewer",
+    // 图片防盗链
+    "@ohos/imagetheft": "file:../../feature/imagetheft",
+    // 自定义Swiper卡片预览效果实现
+    "@ohos/cardswiperanimation": "file:../../feature/cardswiperanimation",
+    // 动态注册字体案例
+    "@ohos/fontdynamicregistration": "file:../../feature/fontdynamicregistration",
+    // 折叠屏扫描二维码方案
+    "@ohos/customscan": "file:../../feature/customscan",
+    // PixelMap深拷贝案例
+    "@ohos/imagedepthcopy": "file:../../feature/imagedepthcopy",
+    // 阅读翻页方式案例
+    "@ohos/pageflip": "file:../../feature/pageflip",
+    // 边缓存边播放案例
+    "@ohos/videocache": "file:../../feature/videocache",
+    // 根据icon自适应背景颜色
+    "@ohos/iconmaincolor": "file:../../feature/iconmaincolor",
+    // 使用colorPicker实现背景跟随主题颜色转换
+    "@ohos/effectKit": "file:../../feature/effectKit",
+    // 应用新功能引导实现案例
+    "@ohos/highlightguide": "file:../../feature/highlightguide",
+    // 文字识别案例
+    "@ohos/wordrecognition": "file:../../feature/wordrecognition"
   }
 }

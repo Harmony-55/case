@@ -19,7 +19,8 @@ import batteryInfo from '@ohos.batteryInfo';
 import common from '@ohos.app.ability.common';
 import window from '@ohos.window';
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
-import { logger } from '@ohos/base';
+import { logger, FunctionDescription } from '@ohos/base';
+import prompt from '@system.prompt';
 
 class TextMargin {
   left: number = 0; // 状态栏左偏移量
@@ -127,12 +128,18 @@ export struct DiggingHoleScreen {
   }
 
   build() {
-    Column() {
-      Stack() {
-        Image($r('app.media.2048game'))
-          .objectFit(ImageFit.Cover)
-          .width('100%')
-          .height('100%')
+    Stack() {
+      Image($r('app.media.2048game'))
+        .objectFit(ImageFit.Fill)
+        .width('100%')
+        .height('100%')
+        .onClick(() => {
+          prompt.showToast({
+            message: '该功能暂未开发',
+            duration: 2000
+          })
+        })
+      Column() {
         Flex({ direction: FlexDirection.Row, justifyContent: FlexAlign.SpaceBetween }) {
           Text(this.currentTime)// 时间
             .fontSize($r('app.integer.title_font_size'))
@@ -154,11 +161,18 @@ export struct DiggingHoleScreen {
             }) // 获取的偏移量单位为px需要进行转换
         }
         .width('100%')
+
+        FunctionDescription({
+          title: $r('app.string.introduction_title'),
+          content: $r('app.string.introduction_content')
+        })
+          .width('90%')
       }
-      .alignContent(Alignment.TopStart)
+      .width('100%')
     }
     .width('100%')
     .height('100%')
+    .alignContent(Alignment.TopStart)
   }
 }
 
@@ -169,4 +183,4 @@ export function getDiggingHoleScreen(): void {
 }
 
 // 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.DIGGING_HOLE_SCREEN,wrapBuilder(getDiggingHoleScreen));
+DynamicsRouter.registerRouterPage(RouterInfo.DIGGING_HOLE_SCREEN, wrapBuilder(getDiggingHoleScreen));

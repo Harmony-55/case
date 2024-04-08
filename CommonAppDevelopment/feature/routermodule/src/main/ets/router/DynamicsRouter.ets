@@ -42,10 +42,10 @@ export class DynamicsRouter {
 
   // 通过名称获取builder
   public static getBuilder(builderName: string): WrappedBuilder<[object]> {
-    let builder = DynamicsRouter.builderMap.get(builderName);
+    const builder = DynamicsRouter.builderMap.get(builderName);
     if (!builder) {
-      let msg = "not found builder";
-      logger.info(msg + builderName);
+      const MSG = "not found builder";
+      logger.info(MSG + builderName);
     }
     return builder as WrappedBuilder<[object]>;
   }
@@ -72,13 +72,19 @@ export class DynamicsRouter {
   public static async push(routerInfo: RouterInfo, param?: string): Promise<void> {
     const pageName: string = routerInfo.pageName;
     const moduleName: string = routerInfo.moduleName;
+    const FullScreenArray: string[] = ['@ohos/foldablescreencases'];
     // 动态加载模块是否成功
     let isImportSucceed: boolean = false;
+    // 模块是否需要转场动画
+    let isNeedFullScreen: boolean = true;
     // TODO：知识点：通过动态import的方式引入模块，在需要进入页面时才加载模块，可以减少主页面的初始化时间及占用的内存
     await import(moduleName).then((result: ESObject) => {
       // 动态加载模块成功时，通过模块中的harInit接口加载页面
       result.harInit(pageName);
       isImportSucceed = true;
+      if (FullScreenArray.includes(moduleName)) {
+        isNeedFullScreen = false;
+      }
     }, (error: ESObject) => {
       // 动态加载模块失败时，打印错误日志
       logger.error(LOGGER_TAG, error);
@@ -87,10 +93,10 @@ export class DynamicsRouter {
       // 使用moduleName和pageName生成builderName，通过pushPath加载页面
       const builderName: string = moduleName + "/" + pageName;
       // 查找到对应的路由栈进行跳转
-      DynamicsRouter.getNavPathStack().pushPath({ name: builderName, param: param });
+      DynamicsRouter.getNavPathStack().pushPath({ name: builderName, param: param }, isNeedFullScreen);
       // 自定义栈也加入指定页面
       DynamicsRouter.routerStack.push(routerInfo);
-      let referrerModel: RouterInfo = DynamicsRouter.routerStack[DynamicsRouter.routerStack.length - 2];
+      const referrerModel: RouterInfo = DynamicsRouter.routerStack[DynamicsRouter.routerStack.length - 2];
       DynamicsRouter.referrer[0] = referrerModel.moduleName;
       DynamicsRouter.referrer[1] = referrerModel.pageName;
       logger.info(`From DynamicsRouter.routerStack push preview module name is + ${DynamicsRouter.referrer[0]}, path is ${DynamicsRouter.referrer[1]}`);
@@ -100,7 +106,7 @@ export class DynamicsRouter {
   // 通过获取页面栈并pop
   public static pop(): void {
     // pop前记录的来源页为当前栈顶
-    let referrerModel: RouterInfo = DynamicsRouter.routerStack[DynamicsRouter.routerStack.length - 1];
+    const referrerModel: RouterInfo = DynamicsRouter.routerStack[DynamicsRouter.routerStack.length - 1];
     DynamicsRouter.referrer[0] = referrerModel.moduleName;
     DynamicsRouter.referrer[1] = referrerModel.pageName;
     logger.info(`From DynamicsRouter.routerStack pop preview module name is + ${DynamicsRouter.referrer[0]}, path is ${DynamicsRouter.referrer[1]}`);
@@ -125,8 +131,8 @@ export class DynamicsRouter {
    * @param pageName 页面名，需要动态加载的页面名称
    * @param wrapBuilder wrapBuilder对象
    */
-  public static registerRouterPage(routerInfo: RouterInfo, wrapBuilder: WrappedBuilder<[object]>) {
-    let builderName: string = routerInfo.moduleName + "/" + routerInfo.pageName;
+  public static registerRouterPage(routerInfo: RouterInfo, wrapBuilder: WrappedBuilder<[object]>): void {
+    const builderName: string = routerInfo.moduleName + "/" + routerInfo.pageName;
     if (!DynamicsRouter.getBuilder(builderName)) {
       DynamicsRouter.registerBuilder(builderName, wrapBuilder);
     }

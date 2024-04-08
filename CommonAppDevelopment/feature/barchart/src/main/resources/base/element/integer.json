@@ -71,6 +71,10 @@
     {
       "name": "border_width_1",
       "value": 1
+    },
+    {
+      "name": "margin_right_25",
+      "value": 25
     }
   ]
 }

@@ -14,6 +14,8 @@
  */
 import { RouterInfo } from '@ohos/dynamicsrouter/Index';
 
+export { DataManager } from './src/main/ets/components/DataManager';
+export { DateModel } from './src/main/ets/components/DateModel';
 export { CalendarView } from './src/main/ets/view/CalendarView';
 
 // 动态import时需要调用的接口，接口名请使用harInit，用于动态加载页面
