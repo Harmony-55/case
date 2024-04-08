@@ -76,10 +76,10 @@ export struct SaveNetWorkPictures {
    */
   transcodePixelMap(data: http.HttpResponse) {
     if (ResponseCode.ResponseCode.OK === data.responseCode) {
-      let imageData: ArrayBuffer = data.result as ArrayBuffer;
+      const imageData: ArrayBuffer = data.result as ArrayBuffer;
       // 通过ArrayBuffer创建图片源实例。
-      let imageSource: image.ImageSource = image.createImageSource(imageData);
-      let options: image.InitializationOptions = {
+      const imageSource: image.ImageSource = image.createImageSource(imageData);
+      const options: image.InitializationOptions = {
         'alphaType': 0, // 透明度
         'editable': false, // 是否可编辑
         'pixelFormat': 3, // 像素格式
@@ -100,10 +100,10 @@ export struct SaveNetWorkPictures {
    * @returns
    */
   async saveImage(buffer: ArrayBuffer | string): Promise<void> {
-    let context = getContext(this) as common.UIAbilityContext; // 获取getPhotoAccessHelper需要的context
-    let helper = photoAccessHelper.getPhotoAccessHelper(context); // 获取相册管理模块的实例
-    let uri = await helper.createAsset(photoAccessHelper.PhotoType.IMAGE, 'jpg'); // 指定待创建的文件类型、后缀和创建选项，创建图片或视频资源
-    let file = await fs.open(uri, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+    const context = getContext(this) as common.UIAbilityContext; // 获取getPhotoAccessHelper需要的context
+    const helper = photoAccessHelper.getPhotoAccessHelper(context); // 获取相册管理模块的实例
+    const uri = await helper.createAsset(photoAccessHelper.PhotoType.IMAGE, 'jpg'); // 指定待创建的文件类型、后缀和创建选项，创建图片或视频资源
+    const file = await fs.open(uri, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
     await fs.write(file.fd, buffer);
     await fs.close(file.fd);
   }
@@ -115,13 +115,12 @@ export struct SaveNetWorkPictures {
    */
   async pickerSave(buffer: ArrayBuffer | string): Promise<void> {
     const photoSaveOptions = new picker.PhotoSaveOptions(); // 创建文件管理器保存选项实例
-    photoSaveOptions.newFileNames = ['PhotoViewPicker ' + new Date().getTime() + '.jpg'];// 保存文件名（可选）
+    photoSaveOptions.newFileNames = ['PhotoViewPicker ' + new Date().getTime() + '.jpg']; // 保存文件名（可选）
     const photoViewPicker = new picker.PhotoViewPicker;
     photoViewPicker.save(photoSaveOptions)
       .then(async (photoSvaeResult) => {
-        console.info('PhotoViewPicker.save successfully,photoSvaeResult uri:' + JSON.stringify(photoSvaeResult));
-        let uri = photoSvaeResult[0];
-        let file = await fs.open(uri, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+        const uri = photoSvaeResult[0];
+        const file = await fs.open(uri, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
         await fs.write(file.fd, buffer);
         await fs.close(file.fd);
         promptAction.showToast({
@@ -132,8 +131,8 @@ export struct SaveNetWorkPictures {
   }
 
   async aboutToAppear(): Promise<void> {
-    let context = getContext(this) as common.UIAbilityContext;
-    let atManager = abilityAccessCtrl.createAtManager();
+    const context = getContext(this) as common.UIAbilityContext;
+    const atManager = abilityAccessCtrl.createAtManager();
     await atManager.requestPermissionsFromUser(context, PERMISSIONS);
     this.getPicture();
   }
@@ -181,5 +180,3 @@ export struct SaveNetWorkPictures {
     .margin($r('app.string.ohos_id_card_margin_start'))
   }
 }
-
-;
