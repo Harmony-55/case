@@ -181,5 +181,7 @@
     "@ohos/wordrecognition": "file:../../feature/wordrecognition",
     // 模拟时钟案例
     "@ohos/analogclock": "file:../../feature/analogclock",
+    // 文字识别案例
+    "@ohos/xcomponentvsync": "file:../../feature/xcomponentvsync",
   }
 }

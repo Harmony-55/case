@@ -47,6 +47,7 @@ export class RouterInfo {
   static readonly PAGE_TURNING_ANIMATION: RouterInfo = new RouterInfo('@ohos/pageturninganimation', 'PageTurningAnimation');
   static readonly VERIFY_CODE: RouterInfo = new RouterInfo('@ohos/verifycode', 'VerifyCodeView');
   static readonly NATIVE_PROGRESS_NOTIFY: RouterInfo = new RouterInfo('@ohos/nativeprogressnotify', 'NativeProgressNotify');
+  static readonly XCOMPONENT_VSYNC: RouterInfo = new RouterInfo('@ohos/xcomponentvsync', 'XcomponentVsync');
   static readonly VIBRATE_EFFECT: RouterInfo = new RouterInfo('@ohos/vibrateeffect', 'VibrateEffect');
   static readonly SWIPER_SMOOTH_VARIATION: RouterInfo = new RouterInfo('@ohos/swipersmoothvariation', 'MainPage');
   static readonly NAVIGATION_BAR_CHANGE: RouterInfo = new RouterInfo('@ohos/navigationbarchange', 'NavigationBarChange');
