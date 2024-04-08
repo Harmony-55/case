@@ -174,7 +174,7 @@ export struct SwiperComponent {
 
       Row({ space: 10 }) {
         ForEach(this.swiperData, (item: SwiperData, index: number) => {
-          Circle({ width: 8, height: 8 })
+          Ellipse(index !== this.currentIndex ? { width: 8, height: 8 } : { width: 10, height: 8 })
             .fill(index !== this.currentIndex ? Color.Black : Color.Red)
             .fillOpacity(0.6)
         })
