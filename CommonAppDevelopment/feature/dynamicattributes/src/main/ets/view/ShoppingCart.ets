@@ -143,7 +143,8 @@ export struct ShoppingCart {
         barModifier: new BarModifier(),
         buttonName: $r('app.string.settlement')
       })
-    }.height('100%')
+    }
+    .height('100%')
   }
 }
 
