@@ -189,7 +189,7 @@ Navigation的路由切换的方式有两种：
 1. 因为直接加载的线上README，因此本功能需联网使用
 1. 点击icon，即会弹出对应案例的README
 1. 按钮可拖动
-1. 返回或下拉bindSheet上面的dragBar可隐藏帮助页
+1. 返回或下拉bindSheet上方的dragBar可隐藏帮助页
 
 **案例适配说明**
 
@@ -204,7 +204,7 @@ Navigation的路由切换的方式有两种：
       //...
       }
       // 帮助功能：在每个案例的右下角添加“帮助”功能
-      HelperView({ helperUrl: this.helperUrl, helperIconOffset: this.helperIconOffset })
+      HelperView()
     }
     ```
 1. 使用BindSheet+WebView加载仓上各模块README。源码见[HelperView.ets](./src/main/ets/view/HelperView.ets)
@@ -309,28 +309,18 @@ Navigation的路由切换的方式有两种：
       }
     }
     ```
-1. 监听NavDestination和Navigation的相应事件，及时切换url。源码见[EntryView.ets](./src/main/ets/pages/EntryView.ets)
-```typescript
-NavDestination() {
-  DynamicsRouter.getBuilder(name).builder(param);
-}
-.onFocus(() => {
-  // onFocus在部分组件不会被触发
-  this.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE.replace("{placeholder}", name.split('/')[1]);
-})
-.onReady(() => {
-  // onReady在首次进入Destination时不会被触发
-  this.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE.replace("{placeholder}", name.split('/')[1]);
-})
-
-Navigation(this.pageStack)
-  .onFocus(() => {
-    // 窗口失焦后，会默认聚焦在Navgation上，因此这里通过变量控制
-    if (!this.isInNavDest) {
-      this.helperUrl = HelperConstants.HELPER_URL_HOME;
+1. 监听NavPathStack的变更，及时切换url。源码见[EntryView.ets](./src/main/ets/pages/EntryView.ets)
+    ```typescript
+    onPageStackChange(): void {
+      if (!this.pageStack.size()) {
+        this.helperUrl = HelperConstants.HELPER_URL_HOME;
+      } else {
+        const size: number = this.pageStack.size();
+        let moduleName: string = this.pageStack.getAllPathName()[size-1].split('/')[1];
+        this.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE.replace("{placeholder}", moduleName);
+      }
     }
-  })
-```
+    ```
 
 ## 参考资料
 
