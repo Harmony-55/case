@@ -24,6 +24,7 @@ import fs from '@ohos.file.fs';
 import common from '@ohos.app.ability.common';
 import abilityAccessCtrl, { Permissions } from '@ohos.abilityAccessCtrl';
 import { CommonConstants as Const } from '../common/CommonConstants';
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 
 // 音频录制
 export class AudioRecorderDemo {
@@ -503,3 +504,11 @@ export struct GestureGroupExample {
     .height($r('app.string.height_full'))
   }
 }
+
+@Builder
+export function getVariableWatchView(): void {
+  GestureGroupExample();
+}
+
+// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
+DynamicsRouter.registerRouterPage(RouterInfo.VOICE_RECORDYNAMIC_EFFECT, wrapBuilder(getVariableWatchView));
