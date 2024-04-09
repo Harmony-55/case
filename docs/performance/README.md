@@ -1170,10 +1170,10 @@ Trace会比较消耗系统性能，建议在Release版本删除Debug日志打印
 @Component
 struct ComponentA {
   aboutToAppear {
-    hilog.debug(0xFF00, "testTag", "ComponentA_aboutToAppear_start");
+    hilog.debug(0xFF00, "testTag" + "ComponentA_aboutToAppear_start");
     // 业务代码
     ...
-    hilog.debug(0xFF00, "testTag", "ComponentA_aboutToAppear_end");
+    hilog.debug(0xFF00, "testTag" + ComponentA_aboutToAppear_end");
   }
 }
 ```
