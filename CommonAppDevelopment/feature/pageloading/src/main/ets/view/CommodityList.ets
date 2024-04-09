@@ -62,92 +62,7 @@ export struct CommodityList {
       List() {
         LazyForEach(this.commodityData, (item: CommodityDataModel) => {
           ListItem() {
-            // TODO: 知识点：相对布局组件，用于复杂场景中元素对齐的布局，容器内子组件区分水平方向，垂直方向子组件可以将容器或者其他子组件设为锚点。
-            RelativeContainer() {
-              Image(item.uri)
-                .width($r('app.integer.commodity_image_width'))
-                .aspectRatio(IMAGE_ASPECT_RATIO)
-                .objectFit(ImageFit.Contain)
-                .padding({
-                  top: $r('app.integer.commodity_image_padding_top'),
-                  bottom: $r('app.integer.commodity_image_padding_bottom')
-                })
-                .alignRules({
-                  top: { anchor: "__container__", align: VerticalAlign.Top },
-                  left: { anchor: "__container__", align: HorizontalAlign.Start }
-                })
-                .id('image')
-
-              Text(item.insurance)
-                .fontSize($r('app.integer.commodity_insurance_font_size'))
-                .fontColor($r('app.color.goods_insurance_text_color'))
-                .borderColor($r('app.color.goods_insurance_border_color'))
-                .borderWidth($r('app.integer.commodity_insurance_border_width'))
-                .borderRadius($r('app.integer.commodity_insurance_border_radius'))
-                .padding({
-                  left: $r('app.integer.commodity_insurance_padding_left'),
-                  right: $r('app.integer.commodity_insurance_padding_right'),
-                  top: $r('app.integer.commodity_insurance_padding_top'),
-                  bottom: $r('app.integer.commodity_insurance_padding_bottom')
-                })
-                .margin({ right: $r('app.integer.commodity_insurance_margin_right') })
-                .alignRules({
-                  right: { anchor: "__container__", align: HorizontalAlign.End },
-                  center: { anchor: "__container__", align: VerticalAlign.Center }
-                })
-                .id('insurance')
-
-              Row() {
-                Image($r('app.media.views'))
-                  .width($r('app.integer.views_image_width'))
-                  .aspectRatio(IMAGE_ASPECT_RATIO)
-                  .objectFit(ImageFit.Contain)
-
-                Text(item.views)
-                  .fontSize($r('app.integer.views_font'))
-                  .margin({ left: $r('app.integer.views_margin_left') })
-                  .fontColor(Color.Black)
-              }
-              .height($r('app.integer.views_height'))
-              .width($r('app.integer.views_width'))
-              .margin({ top: $r('app.integer.views_margin_top') })
-              .justifyContent(FlexAlign.End)
-              .alignRules({
-                middle: { anchor: "insurance", align: HorizontalAlign.Center },
-                top: { anchor: "insurance", align: VerticalAlign.Bottom }
-              })
-              .id('views')
-
-              Column() {
-                Text(item.title)
-                  .fontSize($r('app.integer.commodity_title_text_font_size'))
-                  .fontWeight(FontWeight.Bold)
-                  .fontColor(Color.Black)
-                  .width('100%')
-
-                Text(item.price)
-                  .fontSize($r('app.integer.commodity_price_text_font_size'))
-                  .fontWeight(FontWeight.Bold)
-                  .offset({ x: OFFSET })// 因为￥是中文字符，上面的是中文字符，占的宽度不一样，所以需要对齐，添加offset
-                  .fontColor($r('app.color.goods_price_text_color'))
-                  .margin({ top: $r('app.integer.commodity_price_margin_top') })
-                  .width('100%')
-              }
-              .justifyContent(FlexAlign.Start)
-              .alignRules({
-                left: { anchor: "image", align: HorizontalAlign.End },
-                right: { anchor: "insurance", align: HorizontalAlign.Start },
-                center: { anchor: "image", align: VerticalAlign.Center }
-              })
-              .id('column')
-              .onClick(()=>{
-                promptAction.showToast({ message: $r('app.string.commodity_other_function')});
-              })
-            }
-            .height($r('app.integer.commodity_list_item_height'))
-            .borderRadius($r('app.integer.commodity_border_radius'))
-            .width('100%')
-            .backgroundColor(Color.White)
+            ItemView({ item: item })
           }
           .padding({
             left: $r('app.integer.commodity_list_item_padding'),
@@ -164,5 +79,99 @@ export struct CommodityList {
       angle: ANGLE,
       colors: [[0xFFFFFF, 0.0], [0xdddddd, 1.0]]
     })
+  }
+}
+
+@Component
+struct ItemView {
+  @Prop item: CommodityDataModel;
+
+  build() {
+    // TODO: 知识点：相对布局组件，用于复杂场景中元素对齐的布局，容器内子组件区分水平方向，垂直方向子组件可以将容器或者其他子组件设为锚点。
+    RelativeContainer() {
+      Image(this.item.uri)
+        .width($r('app.integer.commodity_image_width'))
+        .aspectRatio(IMAGE_ASPECT_RATIO)
+        .objectFit(ImageFit.Contain)
+        .padding({
+          top: $r('app.integer.commodity_image_padding_top'),
+          bottom: $r('app.integer.commodity_image_padding_bottom')
+        })
+        .alignRules({
+          top: { anchor: "__container__", align: VerticalAlign.Top },
+          left: { anchor: "__container__", align: HorizontalAlign.Start }
+        })
+        .id('image')
+
+      Text(this.item.insurance)
+        .fontSize($r('app.integer.commodity_insurance_font_size'))
+        .fontColor($r('app.color.goods_insurance_text_color'))
+        .borderColor($r('app.color.goods_insurance_border_color'))
+        .borderWidth($r('app.integer.commodity_insurance_border_width'))
+        .borderRadius($r('app.integer.commodity_insurance_border_radius'))
+        .padding({
+          left: $r('app.integer.commodity_insurance_padding_left'),
+          right: $r('app.integer.commodity_insurance_padding_right'),
+          top: $r('app.integer.commodity_insurance_padding_top'),
+          bottom: $r('app.integer.commodity_insurance_padding_bottom')
+        })
+        .margin({ right: $r('app.integer.commodity_insurance_margin_right') })
+        .alignRules({
+          right: { anchor: "__container__", align: HorizontalAlign.End },
+          center: { anchor: "__container__", align: VerticalAlign.Center }
+        })
+        .id('insurance')
+
+      Row() {
+        Image($r('app.media.views'))
+          .width($r('app.integer.views_image_width'))
+          .aspectRatio(IMAGE_ASPECT_RATIO)
+          .objectFit(ImageFit.Contain)
+
+        Text(this.item.views)
+          .fontSize($r('app.integer.views_font'))
+          .margin({ left: $r('app.integer.views_margin_left') })
+          .fontColor(Color.Black)
+      }
+      .height($r('app.integer.views_height'))
+      .width($r('app.integer.views_width'))
+      .margin({ top: $r('app.integer.views_margin_top') })
+      .justifyContent(FlexAlign.End)
+      .alignRules({
+        middle: { anchor: "insurance", align: HorizontalAlign.Center },
+        top: { anchor: "insurance", align: VerticalAlign.Bottom }
+      })
+      .id('views')
+
+      Column() {
+        Text(this.item.title)
+          .fontSize($r('app.integer.commodity_title_text_font_size'))
+          .fontWeight(FontWeight.Bold)
+          .fontColor(Color.Black)
+          .width('100%')
+
+        Text(this.item.price)
+          .fontSize($r('app.integer.commodity_price_text_font_size'))
+          .fontWeight(FontWeight.Bold)
+          .offset({ x: OFFSET })// 因为￥是中文字符，上面的是中文字符，占的宽度不一样，所以需要对齐，添加offset
+          .fontColor($r('app.color.goods_price_text_color'))
+          .margin({ top: $r('app.integer.commodity_price_margin_top') })
+          .width('100%')
+      }
+      .justifyContent(FlexAlign.Start)
+      .alignRules({
+        left: { anchor: "image", align: HorizontalAlign.End },
+        right: { anchor: "insurance", align: HorizontalAlign.Start },
+        center: { anchor: "image", align: VerticalAlign.Center }
+      })
+      .id('column')
+      .onClick(() => {
+        promptAction.showToast({ message: $r('app.string.commodity_other_function') });
+      })
+    }
+    .height($r('app.integer.commodity_list_item_height'))
+    .borderRadius($r('app.integer.commodity_border_radius'))
+    .width('100%')
+    .backgroundColor(Color.White)
   }
 }
