@@ -107,6 +107,7 @@
           "@ohos/highlightguide",
           "@ohos/wordrecognition",
           "@ohos/analogclock",
+          "@ohos/webcustompressmenu"
         ]
       }
     }

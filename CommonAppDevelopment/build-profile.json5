@@ -403,5 +403,9 @@
       "name": "xcomponentvsync",
       "srcPath": "./feature/xcomponentvsync"
     },
+    {
+      "name": "webcustompressmenu",
+      "srcPath": "./feature/webcustompressmenu"
+    }
   ]
 }
