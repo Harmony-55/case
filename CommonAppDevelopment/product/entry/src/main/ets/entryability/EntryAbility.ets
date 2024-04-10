@@ -40,7 +40,7 @@ import {
 import { eventSubscription } from '@ohos/applicationexception';
 import { preloadSOByTaskPool } from '@ohos/nativerawfile';
 import { GlobalContext } from '@ohos/danmakuflamemaster';
-import { ConfigurationConstant } from '@kit.AbilityKit';
+
 
 const TAG = 'EntryAbility'
 // 资源异常枚举
@@ -55,7 +55,7 @@ export default class EntryAbility extends UIAbility {
   abilityID: string = generateAbilityID();
 
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
-    logger.info(TAG, '%{public}s', 'Ability onCreate');
+    logger.info(TAG, '%{public}s', 'Ability onCreate');git 
     // TODO：需求：待系统查杀类型需求开发，补充查杀系统枚举类型
     if (launchParam.lastExitReason === RESOURCE_CONTROL) {
     }
