@@ -18,6 +18,8 @@ import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsRouter/Index';
 import { FunctionalScenes, SceneModuleInfo } from '@ohos/functionalscenes';
 import { waterFlowData } from '../data/WaterFlowData';
 import { HelperView } from '../view/HelperView';
+import { window } from '@kit.ArkUI';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 @Entry
 @Component
@@ -27,12 +29,18 @@ struct EntryView {
   // TODO:需求：路由栈信息，待后续封装路由管理HAR
   @State listData: SceneModuleInfo[] = waterFlowData;
   @Provide('fullScreenSize') fullScreenSize: string = '50%';
+  @State windowWidth: number = 0;
+  private deviceSize: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
 
   aboutToAppear(): void {
     // 注册动态router
     DynamicsRouter.createNavPathStack(this.pageStack);
     // 存储初始数据用于搜索筛选
     AppStorage.setOrCreate('listData', this.listData)
+    window.getLastWindow(getContext(this), (err: BusinessError, data: window.Window) => {
+      const rect: window.Rect = data.getWindowProperties().windowRect;
+      this.windowWidth = px2vp(rect.width);
+    })
   }
 
   @Builder
@@ -69,7 +77,7 @@ struct EntryView {
       .hideTitleBar(true)
       .navBarWidth(this.fullScreenSize)
       .navDestination(this.pageMap)
-      .mode(NavigationMode.Auto)
+      .mode(this.windowWidth >= this.deviceSize ? NavigationMode.Split : NavigationMode.Stack) // 视频全屏案例横屏时如使用NavigationMode.Auto，会采用Split模式显示，使用窗口宽度来判断则不会出现此问题。
 
       // 帮助功能：在每个案例的右下角添加“帮助”功能
       HelperView()
