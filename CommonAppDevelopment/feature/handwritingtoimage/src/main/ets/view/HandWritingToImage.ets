@@ -16,12 +16,11 @@
 import componentSnapshot from '@ohos.arkui.componentSnapshot';
 import { image } from '@kit.ImageKit';
 import fs from '@ohos.file.fs';
-import { FunctionDescription, logger } from '@ohos/base';
+import { logger } from '@ohos/base';
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
 import { MyRenderNode, MyNodeController } from '../model/RenderNodeModel';
 
 const TAG = 'HandWritingToImageView';
-const MAX_LINES: number = 1; // Text最大行数设置为1
 const LAYOUT_WEIGHT: number = 1; // 属性layoutWeight设置为1，自动分配剩余空间
 const NODE_CONTAINER_ID = 'root'; // 组件NodeContainer的id
 
@@ -41,9 +40,9 @@ const NODE_CONTAINER_ID = 'root'; // 组件NodeContainer的id
 @Component
 export struct HandWritingToImageView {
   @State filePath: string = ''; // 保存图片后的文件路径
+  @State nodeCount: number = 0; // 已挂载到根节点的子节点数量
   private myNodeController: MyNodeController = new MyNodeController();
   private currentNode: MyRenderNode | null = null; // 当前正在绘制的节点
-  private nodeCount: number = 0; // 已挂载到根节点的子节点数量
 
   build() {
     Column() {
@@ -95,6 +94,7 @@ export struct HandWritingToImageView {
             })
           })
           .width('40%')
+          .enabled(this.nodeCount > 0 ? true : false) // 不存在绘制时禁用按钮
         Button($r('app.string.hand_writing_packing'), { buttonStyle: ButtonStyleMode.NORMAL })
           .onClick(async () => {
             componentSnapshot.get(NODE_CONTAINER_ID, async (error: Error, pixelMap: image.PixelMap) => {
@@ -106,6 +106,7 @@ export struct HandWritingToImageView {
             })
           })
           .width('40%')
+          .enabled(this.nodeCount > 0 ? true : false) // 不存在绘制时禁用按钮
       }
       .width('100%')
       .justifyContent(FlexAlign.SpaceAround)
@@ -117,9 +118,6 @@ export struct HandWritingToImageView {
           Row() {
             Text($r('app.string.hand_writing_image_save_path'))
             Text(this.filePath)
-              .wordBreak(WordBreak.BREAK_ALL)
-              .textOverflow({ overflow: TextOverflow.Ellipsis })
-              .maxLines(MAX_LINES)
               .layoutWeight(LAYOUT_WEIGHT)
           }
           .width('100%')

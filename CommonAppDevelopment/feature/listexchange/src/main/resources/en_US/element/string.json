@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "deduction_sort",
+      "value": "deduction sort"
+    },
+    {
+      "name": "custom_sort",
+      "value": "custom sort"
+    },
+    {
+      "name": "operation_text",
+      "value": "operation text"
+    }
+  ]
+}

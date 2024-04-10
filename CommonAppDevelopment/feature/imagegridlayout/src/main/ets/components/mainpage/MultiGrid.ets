@@ -12,6 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import { promptAction } from '@kit.ArkUI';
 
 // 常量定义
 const COLUMNS_0 = 0;
@@ -85,6 +86,9 @@ export struct MultiGrid {
               right: (idx + 1) % this.col === 0 ? 0 : this.imageSpacing
             }
           )
+          .onClick(() => {
+            promptAction.showToast({ message: $r('app.string.image_toast') });
+          })
       })
     }
     .width(this.flexWidth)

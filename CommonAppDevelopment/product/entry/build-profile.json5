@@ -44,6 +44,7 @@
           "@ohos/pulltorefreshnews",
           "@ohos/verifycode",
           "@ohos/nativeprogressnotify",
+          "@ohos/xcomponentvsync",
           "@ohos/vibrateeffect",
           "@ohos/swipersmoothvariation",
           "@ohos/applicationexception",
@@ -96,6 +97,16 @@
           "@ohos/webpdfviewer",
           "@ohos/imagetheft",
           "@ohos/cardswiperanimation",
+          "@ohos/fontdynamicregistration",
+          "@ohos/customscan",
+          "@ohos/imagedepthcopy",
+          "@ohos/pageflip",
+          "@ohos/videocache",
+          "@ohos/iconmaincolor",
+          "@ohos/effectKit",
+          "@ohos/highlightguide",
+          "@ohos/wordrecognition",
+          "@ohos/analogclock",
           "@ohos/webcustompressmenu"
         ]
       }

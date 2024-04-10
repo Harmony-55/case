@@ -52,8 +52,7 @@ export struct OtherWaysToLogin {
           .size({ width: $r('app.integer.arrow_right_height'), height: $r('app.integer.arrow_right_height') })
           .margin($r('app.integer.margin_default'))
         TextInput({ placeholder: $r('app.string.input_phone_number') })
-          .type(InputType.PhoneNumber)// 电话号码输入模式
-          .style(TextInputStyle.Inline)
+          .inputFilter('[0-9]')// 正则表达式，输入的是数字0-9则允许显示，不是则被过滤
           .backgroundColor(Color.Transparent)
           .caretColor(Color.Grey)
           .width($r('app.string.size_full'))

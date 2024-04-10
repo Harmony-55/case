@@ -21,12 +21,28 @@
       "value": "搜索历史"
     },
     {
+      "name": "search_delete_title",
+      "value": "确认删除全部历史记录"
+    },
+    {
+      "name": "delete_back",
+      "value": "取消"
+    },
+    {
+      "name": "delete_ok",
+      "value": "确认"
+    },
+    {
       "name": "search_history_font_size1",
       "value": "12"
     },
     {
       "name": "search_history_font_size2",
       "value": "16"
+    },
+    {
+      "name": "search_history_font_size3",
+      "value": "14"
     },
     {
       "name": "search_history_text_padding_margin1",
@@ -49,6 +65,14 @@
       "value": "16"
     },
     {
+      "name": "search_history_delete_size",
+      "value": "20"
+    },
+    {
+      "name": "search_height",
+      "value": "40"
+    },
+    {
       "name": "search_background_color",
       "value": "#E7E9E8"
     },
@@ -59,6 +83,10 @@
     {
       "name": "search_list_text_color",
       "value": "#F5F6F8"
+    },
+    {
+      "name": "button_text_color",
+      "value": "#0000FF"
     }
   ]
 }
