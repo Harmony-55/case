@@ -46,8 +46,8 @@ struct iconView1 {
     .justifyContent(FlexAlign.Center)
     .backgroundColor(Color.White)
     .borderRadius($r('app.integer.icon_view_border_radius'))
-    .onClick(()=>{
-      promptAction.showToast({ message: $r('app.string.component_stack_other_function')});
+    .onClick(() => {
+      promptAction.showToast({ message: $r('app.string.component_stack_other_function') });
     })
   }
 }
@@ -75,8 +75,8 @@ struct iconView2 {
     .justifyContent(FlexAlign.Center)
     .backgroundColor(Color.White)
     .borderRadius($r('app.integer.icon_view_border_radius'))
-    .onClick(()=>{
-      promptAction.showToast({ message: $r('app.string.component_stack_other_function')});
+    .onClick(() => {
+      promptAction.showToast({ message: $r('app.string.component_stack_other_function') });
     })
   }
 }
@@ -102,8 +102,8 @@ struct iconView3 {
     .width('100%')
     .height($r('app.integer.icon_view_height3'))
     .justifyContent(FlexAlign.Center)
-    .onClick(()=>{
-      promptAction.showToast({ message: $r('app.string.component_stack_other_function')});
+    .onClick(() => {
+      promptAction.showToast({ message: $r('app.string.component_stack_other_function') });
     })
   }
 }
