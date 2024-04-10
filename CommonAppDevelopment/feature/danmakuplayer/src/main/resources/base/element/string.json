@@ -1,0 +1,65 @@
+{
+  "string": [
+    {
+      "name": "page_show",
+      "value": "page from package"
+    },
+    {
+      "name": "video_url",
+      "value": "https://assets.mixkit.co/videos/preview/mixkit-white-sand-beach-background-1564-large.mp4"
+    },
+    {
+      "name": "screen_height_vertical",
+      "value": "30%"
+    },
+    {
+      "name": "screen_height_horizontal",
+      "value": "100%"
+    },
+    {
+      "name": "video_title_fontsize",
+      "value": "10vp"
+    },
+    {
+      "name": "empty_width",
+      "value": "33.33%"
+    },
+    {
+      "name": "slider_length_horizontal",
+      "value": "88%"
+    },
+    {
+      "name": "slider_length_vertical",
+      "value": "75%"
+    },
+    {
+      "name": "total_time_fontsize",
+      "value": "35px"
+    },
+    {
+      "name": "send_danmaku_width",
+      "value": "60%"
+    },
+    {
+      "name": "send_danmaku_border_radius",
+      "value": "20px"
+    },
+    {
+      "name": "send_danmaku_fontsize",
+      "value": "40px"
+    },
+    {
+      "name": "send_danmaku_margin",
+      "value": "10px"
+    },
+    {
+      "name": "toggle_width",
+      "value": "80px"
+    },
+    {
+      "name": "toggle_height",
+      "value": "60px"
+    }
+
+  ]
+}
