@@ -42,7 +42,7 @@ export struct ModalWindow {
         .borderRadius($r('app.integer.border_radius'))
          /**
          * ButtonType为Normal时，按钮圆角通过通用属性borderRadius设置。不同ButtonType下borderRadius属性是否生效，详见：
-         * https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-button-0000001774121226#ZH-CN_TOPIC_0000001774121226__buttontype枚举说明
+         * https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-basic-components-button-0000001815086854-V5#ZH-CN_TOPIC_0000001815086854__buttontype枚举说明
          */
         .type(ButtonType.Normal)
         .backgroundColor($r('app.color.grey_2'))

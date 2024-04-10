@@ -9,8 +9,16 @@
       "value": "100%"
     },
     {
+      "name": "video_height",
+      "value": "100%"
+    },
+    {
       "name": "harmony_hei_ti",
       "value": "HarmonyHeiTi"
+    },
+    {
+      "name": "harmony_hei_ti_medium",
+      "value": "HarmonyHeiTi-Medium"
     }
   ]
 }

@@ -1,0 +1,88 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "module description"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "description"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "label"
+    },
+    {
+      "name": "page_show",
+      "value": "page from package"
+    },
+    {
+      "name": "name_mp3",
+      "value": "'01.mp3'"
+    },
+    {
+      "name": "width_full",
+      "value": "100%"
+    },
+    {
+      "name": "height_full",
+      "value": "100%"
+    },
+    {
+      "name": "top_fig",
+      "value": "上划取消"
+    },
+    {
+      "name": "button",
+      "value": "按住说话"
+    },
+    {
+      "name": "width_half",
+      "value": "50%"
+    },
+    {
+      "name": "app_name",
+      "value": "需要权限"
+    },
+    {
+      "name": "width_nine",
+      "value": "90%"
+    },
+    {
+      "name": "friend",
+      "value": "群聊"
+    },
+    {
+      "name": "color_stack",
+      "value": "#b92b2b2b"
+    },
+    {
+      "name": "send_message",
+      "value": "松开发送"
+    },
+    {
+      "name": "talk_info",
+      "value": "你在干嘛"
+    },
+    {
+      "name": "talk_message",
+      "value": "？？？"
+    },
+    {
+      "name": "talk_message_one",
+      "value": "好多人一起"
+    },
+    {
+      "name": "talk_message_two",
+      "value": "有时间吗"
+    },
+    {
+      "name": "talk_message_thr",
+      "value": "去哪里玩"
+    },
+    {
+      "name": "talk_message_four",
+      "value": "自驾周边游"
+    }
+  ]
+}

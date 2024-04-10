@@ -77,6 +77,10 @@
       "value": "结算"
     },
     {
+      "name": "only_show",
+      "value": "此样式仅为案例展示"
+    },
+    {
       "name": "text_proportion",
       "value": "40%"
     },
@@ -87,6 +91,10 @@
     {
       "name": "max_size",
       "value": "100%"
+    },
+    {
+      "name": "list_height",
+      "value": "calc(100% - 50vp)"
     }
   ]
 }
