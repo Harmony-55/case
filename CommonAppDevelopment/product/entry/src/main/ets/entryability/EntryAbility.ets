@@ -28,13 +28,14 @@ import { eventSubscription } from '@ohos/applicationexception';
 import { preloadSOByTaskPool } from '@ohos/nativerawfile';
 import { GlobalContext } from '@ohos/danmakuflamemaster';
 
+
 const TAG = 'EntryAbility'
 // 资源异常枚举
 const RESOURCE_CONTROL: number = 7;
 
 export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
-    logger.info(TAG, '%{public}s', 'Ability onCreate');
+    logger.info(TAG, '%{public}s', 'Ability onCreate');git 
     // TODO：需求：待系统查杀类型需求开发，补充查杀系统枚举类型
     if (launchParam.lastExitReason === RESOURCE_CONTROL) {}
     // 绑定上下文信息
@@ -47,9 +48,6 @@ export default class EntryAbility extends UIAbility {
      */
     preloadSOByTaskPool();
     GlobalContext.getContext().setValue("path", this.context.filesDir);
-    // 全局设置为浅色模式
-    let applicationContext = this.context.getApplicationContext();
-    applicationContext.setColorMode(ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT);
   }
 
   onDestroy(): void {
