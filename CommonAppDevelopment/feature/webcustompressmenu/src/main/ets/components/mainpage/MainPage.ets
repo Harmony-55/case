@@ -19,6 +19,7 @@ import { common, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { logger } from '@ohos/base/Index';
 import webview from '@ohos.web.webview';
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 
 /**
  * 实现思路：
@@ -205,3 +206,12 @@ export struct WebCustomPressMenu {
     .height($r('app.string.full_size'))
   }
 }
+
+// 创建WrappedBuilder对象，动态路由跳转时构建页面
+@Builder
+export function getEventPropagation(): void {
+  WebCustomPressMenu();
+}
+
+// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
+DynamicsRouter.registerRouterPage(RouterInfo.WEB_CUSTOM_MENU,wrapBuilder(getEventPropagation));
