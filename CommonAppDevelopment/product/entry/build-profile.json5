@@ -44,6 +44,7 @@
           "@ohos/pulltorefreshnews",
           "@ohos/verifycode",
           "@ohos/nativeprogressnotify",
+          "@ohos/xcomponentvsync",
           "@ohos/vibrateeffect",
           "@ohos/swipersmoothvariation",
           "@ohos/applicationexception",
