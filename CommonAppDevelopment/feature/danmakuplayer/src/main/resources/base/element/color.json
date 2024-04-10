@@ -1,0 +1,40 @@
+{
+  "color": [
+    {
+      "name": "time_color",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "title_color",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "bottom_controls_color",
+      "value": "#99000000"
+    },
+    {
+      "name": "start_window_background",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "color_add_danmaku",
+      "value": "#808080"
+    },
+    {
+      "name": "color_add_text_danmaku",
+      "value": "#ffffff"
+    },
+    {
+      "name": "color_show_danmaku",
+      "value": "#ffffff"
+    },
+    {
+      "name": "toggle_color",
+      "value": "#007DFF"
+    },
+    {
+      "name": "switchPoint_color",
+      "value": "#FFFFFF"
+    }
+  ]
+}

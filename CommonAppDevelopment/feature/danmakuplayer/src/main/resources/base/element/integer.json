@@ -1,0 +1,200 @@
+{
+  "integer": [
+    {
+      "name": "max_volume_value",
+      "value": 20
+    },
+    {
+      "name": "current_brightness",
+      "value": 10
+    },
+    {
+      "name": "second",
+      "value": 3
+    },
+    {
+      "name": "process_maxvalue",
+      "value": 100
+    },
+    {
+      "name": "danmaku_padding",
+      "value": 5
+    },
+    {
+      "name": "time_range",
+      "value": 1200
+    },
+    {
+      "name": "new_danmaku_fontsize",
+      "value": 20
+    },
+    {
+      "name": "back_icon_width",
+      "value": 15
+    },
+    {
+      "name": "back_icon_height",
+      "value": 20
+    },
+    {
+      "name": "back_icon_margin_top",
+      "value": 10
+    },
+    {
+      "name": "back_icon_margin_left",
+      "value": 15
+    },
+    {
+      "name": "title_margin_top",
+      "value": 10
+    },
+    {
+      "name": "title_margin_left",
+      "value": 5
+    },
+    {
+      "name": "top_title_padding",
+      "value": 10
+    },
+    {
+      "name": "play_icon_width",
+      "value": 30
+    },
+    {
+      "name": "lock_icon_width",
+      "value": 20
+    },
+    {
+      "name":"lock_margin",
+      "value": 15
+    },
+    {
+      "name": "time_margin",
+      "value": 10
+    },
+    {
+      "name": "total_time_right_margin",
+      "value": 10
+    },
+    {
+      "name": "enlarge_icon_width",
+      "value": 15
+    },
+    {
+      "name": "enlarge_icon_margin",
+      "value": 15
+    },
+    {
+      "name": "volume_icon_width",
+      "value": 30
+    },
+    {
+      "name": "volume_icon_height",
+      "value": 30
+    },
+    {
+      "name": "brightness_text_width",
+      "value": 80
+    },
+    {
+      "name": "brightness_UI_width",
+      "value": 80
+    },
+    {
+      "name": "max_brightness",
+      "value": 255
+    },
+    {
+      "name": "min_brightness",
+      "value": 5
+    },
+    {
+      "name": "seek_progress_margin_top",
+      "value": 10
+    },
+    {
+      "name": "progress_total",
+      "value": 100
+    },
+    {
+      "name": "progress_stroke_width",
+      "value": 5
+    },
+    {
+      "name": "seek_padding_Left",
+      "value": 10
+    },
+    {
+      "name": "seek_padding_right",
+      "value": 10
+    },
+    {
+      "name":"seek_margin_top",
+      "value": 10
+    },
+    {
+      "name": "seek_margin_bottom",
+      "value": 10
+    },
+    {
+      "name": "seek_progress_width",
+      "value": 200
+    },
+    {
+      "name": "height_difference",
+      "value": 50
+    },
+    {
+      "name": "max_danmaku_lines",
+      "value": 5
+    },
+    {
+      "name": "danmaku_style_example",
+      "value": 3
+    },
+    {
+      "name":"danmaku_margin",
+      "value": 40
+    },
+    {
+      "name": "screen_width_standard",
+      "value": 1000
+    },
+    {
+      "name": "completion_time",
+      "value": 10
+    },
+    {
+      "name": "ms_unit",
+      "value": 1000
+    },
+    {
+      "name": "second_unit",
+      "value": 60
+    },
+    {
+      "name": "minute_unit",
+      "value": 60
+    },
+    {
+      "name":"second_in_hour",
+      "value": 3600
+    },
+    {
+      "name": "time_multiple",
+      "value": 100
+    },
+    {
+      "name": "percent",
+      "value": 100
+    },
+    {
+      "name": "count_backwards",
+      "value": 3
+    },
+    {
+      "name": "interval_time",
+      "value": 1000
+    }
+  ]
+}
