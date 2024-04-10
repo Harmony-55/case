@@ -343,6 +343,10 @@
     {
       "name": "effectKit",
       "srcPath": "./feature/effectKit"
+    },
+    {
+      "name": "webcustompressmenu",
+      "srcPath": "./feature/webcustompressmenu"
     }
   ]
 }
