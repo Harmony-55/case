@@ -104,4 +104,5 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r("app.media.high_light_guide"), '应用新功能引导实现案例', RouterInfo.HIGH_LIGHT_GUIDE, '其他'),
   new SceneModuleInfo($r('app.media.word_recognition'), '文字识别案例', RouterInfo.WORD_RECOGNITION, '其他'),
   new SceneModuleInfo($r("app.media.canvas_clock"), '模拟时钟案例', RouterInfo.ANALOG_CLOCK, 'UI布局'),
+  new SceneModuleInfo($r("app.media.web_custom_menu"), 'Web长按自定义菜单', RouterInfo.WEB_CUSTOM_MENU, '其他', 2),
 ]

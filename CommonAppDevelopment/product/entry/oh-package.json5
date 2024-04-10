@@ -183,5 +183,7 @@
     "@ohos/analogclock": "file:../../feature/analogclock",
     // 文字识别案例
     "@ohos/xcomponentvsync": "file:../../feature/xcomponentvsync",
+    // Web 长按自定义菜单
+    "@ohos/webcustompressmenu": "file:../../feature/webcustompressmenu",
   }
 }
