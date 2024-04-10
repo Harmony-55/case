@@ -1361,6 +1361,7 @@ SmartPerf-Host是一款深入挖掘数据、细粒度展示数据的性能功耗
     - [合理使用多线程共享内存](thread_memory_shared.md)
     - [Grid高性能开发指导](grid_optimization.md)
     - [状态管理优秀实践](arkts-state-management-best-practices.md)
+    - [合理处理高负载组件的渲染](reasonably-dispose-highly-loaded-component-render.md)
   - 提升应用启动和响应速度
     - [提升应用冷启动速度](improve-application-cold-start-speed.md)
     - [提升应用响应速度](improve-application-response.md)
