@@ -18,6 +18,8 @@ import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsRouter/Index';
 import { FunctionalScenes, SceneModuleInfo } from '@ohos/functionalscenes';
 import { waterFlowData } from '../data/WaterFlowData';
 import { HelperView } from '../view/HelperView';
+import { window } from '@kit.ArkUI';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 @Entry
 @Component
@@ -27,12 +29,17 @@ struct EntryView {
   // TODO:需求：路由栈信息，待后续封装路由管理HAR
   @State listData: SceneModuleInfo[] = waterFlowData;
   @Provide('fullScreenSize') fullScreenSize: string = '50%';
+  @State windowWidth: number = 0;
 
   aboutToAppear(): void {
     // 注册动态router
     DynamicsRouter.createNavPathStack(this.pageStack);
     // 存储初始数据用于搜索筛选
     AppStorage.setOrCreate('listData', this.listData)
+    window.getLastWindow(getContext(this), (err: BusinessError, data: window.Window) => {
+      const rect: window.Rect = data.getWindowProperties().windowRect;
+      this.windowWidth = px2vp(rect.width);
+    })
   }
 
   @Builder
@@ -69,7 +76,7 @@ struct EntryView {
       .hideTitleBar(true)
       .navBarWidth(this.fullScreenSize)
       .navDestination(this.pageMap)
-      .mode(NavigationMode.Auto)
+      .mode(this.windowWidth >= 600 ? NavigationMode.Split : NavigationMode.Stack)
 
       // 帮助功能：在每个案例的右下角添加“帮助”功能
       HelperView()
