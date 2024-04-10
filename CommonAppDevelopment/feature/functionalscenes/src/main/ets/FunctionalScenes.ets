@@ -17,7 +17,8 @@ import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsRouter';
 import { SceneModuleInfo } from './model/SceneModuleInfo';
 import { WaterFlowDataSource } from './model/WaterFlowDataSource';
 import { TAB_DATA, TabDataModel } from './model/TabsData';
-import { emitter } from '@kit.BasicServicesKit';
+import { BusinessError, emitter } from '@kit.BasicServicesKit';
+import { window } from '@kit.ArkUI';
 
 /**
  * 主页瀑布流列表
@@ -123,6 +124,14 @@ export struct FunctionalScenes {
 @Component
 struct methodPoints {
   @State listData: SceneModuleInfo = new SceneModuleInfo($r("app.media.address_exchange"), '地址交换动画', new RouterInfo('@ohos/addressexchange', 'AddressExchangeView'), '动效')
+  @State windowWidth: number = 0;
+
+  aboutToAppear(): void {
+    window.getLastWindow(getContext(this), (err: BusinessError, data: window.Window) => {
+      const rect: window.Rect = data.getWindowProperties().windowRect;
+      this.windowWidth = px2vp(rect.width);
+    })
+  }
 
   /**
    * 组件的生命周期回调，在可复用组件从复用缓存中加入到组件树之前调用
@@ -173,7 +182,9 @@ struct methodPoints {
     .margin({ top: $r('app.string.item_gap_half'), bottom: $r('app.string.item_gap_half') })
     .backgroundColor(Color.White)
     .onClick(() => {
-      DynamicsRouter.pop();
+      if (this.windowWidth >= 600) {
+        DynamicsRouter.pop();
+      }
       if (this.listData !== undefined) {
         // 点击瀑布流Item时，根据点击的模块信息，将页面放入路由栈
         DynamicsRouter.push(this.listData.routerInfo, this.listData.param);
