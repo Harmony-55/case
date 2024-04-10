@@ -44,6 +44,7 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.page_turning_animation'), '翻页动效', RouterInfo.PAGE_TURNING_ANIMATION, '动效', 3),
   new SceneModuleInfo($r('app.media.verify_code'), '验证码布局案例', RouterInfo.VERIFY_CODE, 'UI布局', 3),
   new SceneModuleInfo($r('app.media.native_progress_notify'), '在Native侧实现进度通知功能', RouterInfo.NATIVE_PROGRESS_NOTIFY, 'Native'),
+  new SceneModuleInfo($r('app.media.xcomponent_vsync'), 'xcomponent + vsync 自定义动画', RouterInfo.XCOMPONENT_VSYNC, 'Native', 4),
   new SceneModuleInfo($r('app.media.vibrate_effect'), '使用弹簧曲线实现抖动动画及手机振动效果案例', RouterInfo.VIBRATE_EFFECT, '动效', 1),
   new SceneModuleInfo($r('app.media.swiper_smooth_variation'), 'Swiper高度可变化效果实现', RouterInfo.SWIPER_SMOOTH_VARIATION, '动效'),
   new SceneModuleInfo($r('app.media.navigation_bar_change'), '状态栏显隐变化', RouterInfo.NAVIGATION_BAR_CHANGE, '动效'),
