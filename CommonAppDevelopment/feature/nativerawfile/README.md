@@ -217,6 +217,6 @@
 
 ### 参考资料
 
-[@ohos.taskpool（启动任务池）](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-taskpool-0000001774280766)
+[@ohos.taskpool（启动任务池）](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-taskpool-0000001860295901)
 
 [Rawfile](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/rawfile-0000001770391656)
