@@ -348,7 +348,7 @@
       "name": "voicerecordynamiceffect",
       "srcPath": "./feature/voicerecordynamiceffect"
     },
-    { 
+    {
       "name": "fontdynamicregistration",
       "srcPath": "./feature/fontdynamicregistration"
     },
@@ -379,6 +379,10 @@
     {
       "name": "wordrecognition",
       "srcPath": "./feature/wordrecognition"
+    },
+    {
+      "name": "analogclock",
+      "srcPath": "./feature/analogclock"
     }
   ]
 }
