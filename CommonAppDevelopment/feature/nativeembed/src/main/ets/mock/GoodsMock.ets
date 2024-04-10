@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { ProductDataModel } from '../model/GoodsModel'
+import { ProductDataModel } from '../model/GoodsModel';
 
 // 商品列表数据源
 export const PRODUCT_DATA: Array<ProductDataModel> = [
@@ -21,4 +21,6 @@ export const PRODUCT_DATA: Array<ProductDataModel> = [
   new ProductDataModel(1, $r('app.media.product001'), $r('app.string.product_title001'), $r('app.string.product_price001')),
   new ProductDataModel(2, $r('app.media.product002'), $r('app.string.product_title002'), $r('app.string.product_price002')),
   new ProductDataModel(3, $r('app.media.product003'), $r('app.string.product_title003'), $r('app.string.product_price003')),
+  new ProductDataModel(4, $r('app.media.product004'), $r('app.string.product_title004'), $r('app.string.product_price004')),
+  new ProductDataModel(5, $r('app.media.product005'), $r('app.string.product_title005'), $r('app.string.product_price005')),
 ];
