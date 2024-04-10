@@ -78,4 +78,4 @@ Stack() {
 
 ### 参考资料
 
-[显式动画](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-explicit-animation-0000001774121350)
+[显式动画](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-explicit-animation-0000001861966629-V5)

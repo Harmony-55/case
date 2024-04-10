@@ -35,9 +35,9 @@ export struct NavigationParameterTransferView {
   @Consume('pageStack') pageStack: NavPathStack;
 
   getParams() {
-    let bookingString: string = this.pageStack.getParamByName(RouterInfo.NAVIGATION_PARAMETER_TRANSFER.moduleName + '/' + RouterInfo.NAVIGATION_PARAMETER_TRANSFER.pageName)[0] as string;
+    const bookingString: string = this.pageStack.getParamByName(RouterInfo.NAVIGATION_PARAMETER_TRANSFER.moduleName + '/' + RouterInfo.NAVIGATION_PARAMETER_TRANSFER.pageName)[0] as string;
     // 转化成普通对象
-    let userBookingTmp: UserBookingInfo = JSON.parse(bookingString);
+    const userBookingTmp: UserBookingInfo = JSON.parse(bookingString);
     // TODO：知识点：通过调用第三方插件class-transformer的plainToClass方法转换成类对象, 不进行转换直接使用userBookingTmp调用getUserInfo方法会造成crash
     this.userBooking = plainToClass(UserBookingInfo, userBookingTmp);
     this.userName = this.userBooking.userName;
@@ -59,15 +59,15 @@ export struct NavigationParameterTransferView {
 
       Column() {
         Row() {
-          Text($r('app.string.user_name'))
+          Text($r('app.string.navigationparametertransferview_user_name'))
             .fontSize($r('app.string.navigation_font_size_20'))
-            .width('30%')
+            .width('35%')
             .textAlign(TextAlign.End)
             .fontWeight(FontWeight.Normal)
             .margin($r('app.string.navigation_margin'))
             .align(Alignment.End)
           Text(this.userName)
-            .width('60%')
+            .width('55%')
             .margin($r('app.string.navigation_margin'))
             .fontSize($r('app.string.navigation_font_size_14'))
         }
@@ -75,13 +75,13 @@ export struct NavigationParameterTransferView {
         Row() {
           Text($r('app.string.user_id'))
             .fontSize($r('app.string.navigation_font_size_20'))
-            .width('30%')
+            .width('35%')
             .fontWeight(FontWeight.Normal)
             .margin($r('app.string.navigation_margin'))
             .textAlign(TextAlign.End)
             .align(Alignment.End)
           Text(this.userID)
-            .width('60%')
+            .width('55%')
             .margin($r('app.string.navigation_margin'))
             .fontSize($r('app.string.navigation_font_size_14'))
         }
@@ -89,13 +89,13 @@ export struct NavigationParameterTransferView {
         Row() {
           Text($r('app.string.user_seatNo'))
             .fontSize($r('app.string.navigation_font_size_20'))
-            .width('30%')
+            .width('35%')
             .fontWeight(FontWeight.Normal)
             .margin($r('app.string.navigation_margin'))
             .textAlign(TextAlign.End)
             .align(Alignment.End)
           Text(this.seatNo)
-            .width('60%')
+            .width('55%')
             .margin($r('app.string.navigation_margin'))
             .fontSize($r('app.string.navigation_font_size_14'))
         }

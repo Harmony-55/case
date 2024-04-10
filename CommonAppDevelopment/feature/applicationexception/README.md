@@ -2,7 +2,7 @@
 
 ### 介绍
 
-本示例介绍了通过应用事件打点[hiAppEvent](https://developer.harmonyos.com/cn/docs/documentation/doc-references-V3/js-apis-hiviewdfx-hiappevent-0000001478341401-V3)获取上一次应用异常信息的方法，主要分为应用崩溃、应用卡死以及系统查杀三种。
+本示例介绍了通过应用事件打点[hiAppEvent](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V1/js-apis-hiviewdfx-hiappevent-0000001580345558-V1)获取上一次应用异常信息的方法，主要分为应用崩溃、应用卡死以及系统查杀三种。
 
 ### 效果图预览
 
@@ -10,8 +10,8 @@
 
 **使用说明**：
 
-1. 点击构建应用崩溃事件，3s之后应用退出，然后打开应用进入应用异常页面，隔一段时间后，显示上次异常退出信息。
-2. 点击构建应用卡死事件，需手动推出，然后打开应用进入应用异常页面，隔一段时间后，显示上次异常退出信息。
+1. 点击构建应用崩溃事件，3s之后应用退出，然后打开应用进入应用异常页面，隔1min左右后，显示上次异常退出信息。
+2. 点击构建应用卡死事件，需手动退出，然后打开应用进入应用异常页面，隔1min左右后，显示上次异常退出信息。
 
 ### 实现思路
 
@@ -21,7 +21,7 @@
     switch (index) {
       case 0:
       // 在按钮点击函数中构造一个APP_CRASH场景，触发应用崩溃事件
-        let result: object = JSON.parse('');
+        const result: object = JSON.parse('');
         break;
       case 1:
       // 在按钮点击函数中构造一个APP_FREEZE场景，触发应用卡死事件,500ms之后执行无限循环
@@ -120,9 +120,10 @@ struct FaultArea {
         }, (item: string) => item)
       } else {
         ListItem() {
+          // 根据被点击事件的下标响应指定的信息
           Text(this.eventIndex === 0 ? $r('app.string.crash_event_message') :
             (this.eventIndex === 1 ? $r('app.string.freeze_event_message') :
-              (this.eventIndex === 2 ? $r('app.string.system_kill_event_message') :
+              (this.faultSign ? $r('app.string.data_delay_toast') :
               $r('app.string.no_message'))))
         }
       }
@@ -135,8 +136,8 @@ struct FaultArea {
   }
 }
 ```
-4. 以上代码中有引用懒加载数据类和持久化存储类，源码可参考[DataSource.ets](./src/main/ets/view/ApplicationException.ets)和
-   [PreferencesManager.ets](./src/main/ets/view/ApplicationException.ets)。
+4. 以上代码中有引用懒加载数据类和持久化存储类，源码可参考[DataSource.ets](./src/main/ets/model/DataSource.ets)和
+   [PreferencesManager.ets](./src/main/ets/model/PreferencesManager.ets)。
 ```
 // DataSource.ets
 export class FaultDataSource extends BasicDataSource {
@@ -172,7 +173,7 @@ export class FaultDataSource extends BasicDataSource {
    * 存储数据异常信息
    * @param faultMessage 异常信息集合
    */
-  public static putFaultMessage(faultMessage: Array<string>) {
+  public static putFaultMessage(faultMessage: Array<string>): void {
     logger.info(`putMessage start`);
     try {
       // TODO：知识点：通过 dataPreferencesManager.put方法存储数据
@@ -185,8 +186,8 @@ export class FaultDataSource extends BasicDataSource {
         dataPreferencesManager.flush();
       })
     } catch (err) {
-      let code = (err as BusinessError).code;
-      let message = (err as BusinessError).message;
+      const code = (err as BusinessError).code;
+      const message = (err as BusinessError).message;
       logger.error("Failed to put value of 'catch err'. code =" + err.code + ", message =" + err.message);
     }
   }
@@ -195,20 +196,20 @@ export class FaultDataSource extends BasicDataSource {
    * 获取数据异常信息
    * @param faultMessage 异常信息集合
    */
-  public static getFaultMessage(faultDataSource:FaultDataSource) {
+  public static getFaultMessage(faultDataSource: FaultDataSource):void {
     logger.info(`getFaultMessage start`);
     try {
       // TODO：知识点：通过dataPreferencesManager.get方法获取异常信息数据
-      let promise = dataPreferencesManager.get('faultMessage', []);
+      const promise = dataPreferencesManager.get('faultMessage', []);
       promise.then(async (data: dataPreferences.ValueType) => {
         if (typeof data === 'string') {
-          let faultData: Array<string> = JSON.parse(data);
+          const faultData: Array<string> = JSON.parse(data);
           // 将异常数据添加到懒加载数据源中
           faultData.forEach((item: string) => {
             faultDataSource.pushData(item);
           })
           // 双向数据绑定懒加载数据源长度，更新数据源长度
-          AppStorage.setOrCreate('faultDataSourceLength',faultDataSource.totalCount())
+          AppStorage.setOrCreate('faultDataSourceLength', faultDataSource.totalCount())
           logger.info('Succeeded in getting value of faultMessage.');
         }
       })
@@ -220,7 +221,7 @@ export class FaultDataSource extends BasicDataSource {
 
 ### 高性能知识点
 
-本示例使用了[LazyForEach](https://developer.harmonyos.com/cn/docs/documentation/doc-guides-V3/arkts-rendering-control-lazyforeach-0000001524417213-V3)进行数据懒加载，将叠加获取到的应用异常信息进行渲染。
+本示例使用了[LazyForEach](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V4/arkts-rendering-control-lazyforeach-0000001820879609-V4?catalogVersion=V4)进行数据懒加载，将叠加获取到的应用异常信息进行渲染。
 
 ### 工程结构&模块类型
 
@@ -240,7 +241,8 @@ aplicationexception                             // har类型
 
 ### 参考资料
 
-[应用事件打点HiAppEvent](https://developer.harmonyos.com/cn/docs/documentation/doc-references-V3/js-apis-hiviewdfx-hiappevent-0000001478341401-V3)
-[数据懒加载LazyForEach](https://developer.harmonyos.com/cn/docs/documentation/doc-guides-V3/arkts-rendering-control-lazyforeach-0000001524417213-V3)
+[应用事件打点HiAppEvent](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V1/js-apis-hiviewdfx-hiappevent-0000001580345558-V1)
+
+[数据懒加载LazyForEach](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V4/arkts-rendering-control-lazyforeach-0000001820879609-V4?catalogVersion=V4)
 
 

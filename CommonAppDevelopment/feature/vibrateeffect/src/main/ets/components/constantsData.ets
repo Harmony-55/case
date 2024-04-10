@@ -8,26 +8,22 @@
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either expreIndexss or implied.
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
 
 export const CONFIGURATION: Record<string, number> = {
   'VIBRATION_TIME': 600,
-  'ANIMATION_TIME': 300,
+  'ANIMATION_TIME': 100,
   'MARGIN_VERTICAL': 16,
   'FLEX_SHRINK': 1,
-  'POPUP_POSITION_X': 7,
+  'POPUP_POSITION_X': 8,
   'POPUP_POSITION_Y': 1,
-  'MARK_POSITION_X': 3,
+  'MARK_POSITION_X': 4,
   'MARK_POSITION_Y': 9,
   'POSITION_ZERO': 0,
   'OPACITY_VALUE': 0.8,
   'PLAYBACK_COUNT': 2,
-  'TRANSLATE_OFFSET_X': 2,
-  'VELOCITY_VALUE': 100,
-  'MASS_VALUE': 1,
-  'STIFFNESS_VALUE': 80,
-  'DAMPING_VALUE': 10
+  'TRANSLATE_OFFSET_X': 5,
 }

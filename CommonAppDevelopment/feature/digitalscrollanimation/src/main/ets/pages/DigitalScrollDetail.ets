@@ -29,20 +29,22 @@ export struct DigitalScrollDetail {
   @State scrollYList: number[] = []; // 数字Y轴滚动位移集合
   private currentData: number[] = new Array(DATA_CONFIG.NUMBER_LEN).fill(0); // 当前数据值
   private preData: number[] = new Array(DATA_CONFIG.NUMBER_LEN).fill(0); // 上一次数据值
-  @Link @Watch('onDataRefresh') isRefresh: boolean; // 是否刷新
+  @Prop @Watch('onDataRefresh') isRefresh: boolean; // 是否刷新
 
   /**
    * 监听到刷新状态变化，执行回调
    */
   onDataRefresh() {
-    this.refreshData();
+    if (this.isRefresh === false) {
+      this.refreshData();
+    }
   }
 
   /**
    * 更新当前显示数据
    */
   refreshData() {
-    let tempArr: number[] = [];
+    const tempArr: number[] = [];
     for (let i = 0; i < DATA_CONFIG.NUMBER_LEN; i++) {
       tempArr.push(Math.floor(Math.random() * 10)); // 向数组添加随机数
     }
@@ -57,10 +59,9 @@ export struct DigitalScrollDetail {
           this.preData = this.currentData; // 动画执行结束后，更新上一次数据值
           this.isRefresh = false; // 刷新完毕
         }
-      },
-        () => {
-          this.scrollYList[index] = -item * STYLE_CONFIG.ITEM_HEIGHT; // 更新每个数字Y轴偏移量
-        })
+      }, () => {
+        this.scrollYList[index] = -item * STYLE_CONFIG.ITEM_HEIGHT; // 更新每个数字Y轴偏移量
+      })
     })
   }
 
@@ -74,16 +75,14 @@ export struct DigitalScrollDetail {
         }
 
         Column() {
-          Column() {
-            ForEach(this.dataItem, (subItem: number) => {
-              Text(subItem.toString())
-                .fontColor(Color.Orange)
-                .fontWeight(FontWeight.Bold)
-                .height($r('app.string.max_size'))
-                .textAlign(TextAlign.Center)
-            })
-          }
-          .translate({ x: 0, y: this.scrollYList[index] })
+          ForEach(this.dataItem, (subItem: number) => {
+            Text(subItem.toString())
+              .fontColor(Color.Orange)
+              .fontWeight(FontWeight.Bold)
+              .height($r('app.string.max_size'))
+              .textAlign(TextAlign.Center)
+              .translate({ x: 0, y: this.scrollYList[index] })
+          })
         }
         .height(STYLE_CONFIG.ITEM_HEIGHT)
         .clip(true) // 裁剪超出容器的视图

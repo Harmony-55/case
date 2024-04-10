@@ -6,19 +6,19 @@
 
 ### 效果图预览
 
-<img src="./src/main/resources/base/media/search_component.gif" width="200">
+<img src="../../product/entry/src/main/resources/base/media/search_component.gif" width="200">
 
 **使用说明**
 
 1. 点击首页搜索框跳转到搜索页面
 2. 在搜索页面输入框中输入搜索的内容，下方列表自动根据搜索的内容进行筛选渲染
 3. 点击筛选后的列表跳转到相应的页面
-4. 跳转后会保存搜索历史，搜索历史退出应用已经存在不会销毁
+4. 跳转后会保存搜索历史，搜索历史使用持久化存储处理退出应用再次进入依旧存在
 5. 点击搜索历史可以跳转到相应页面
 
 ### 实现思路
 
-1. 通过include方法判读是否存在符合条件的数据。源码参考[SearchPage.ets](./src/main/ets/components/mainpage/SearchPage.ets)
+1. 通过include方法判读是否存在符合条件的数据。源码参考[SearchPage.ets](./src/main/ets/components/mainpage/SearchComponent.ets)
 ```ts
   searchFunc(value: string) {
     let newListData: ListData[] = [];
@@ -33,7 +33,7 @@
     this.listData = newListData
   }
   ```
-2通过PersistentStorage进行持久化数据存储。源码参考[SearchPage.ets](./src/main/ets/components/mainpage/SearchPage.ets)
+2通过PersistentStorage进行持久化数据存储。源码参考[SearchPage.ets](./src/main/ets/components/mainpage/SearchComponent.ets)
 ```ts
   PersistentStorage.persistProp('searchHistoryData', [])
   @StorageLink('searchHistoryData') searchHistoryData: ListData[] = []
@@ -64,7 +64,7 @@
      // 更新搜索历史数据
      this.searchHistoryData.push(item);
      // 调用动态路由相关方法实现页面跳转
-     buildRouterModel(item.path, item.routerName, item.param);
+     DynamicsRouter.push(item.routerInfo, item.param);
      })
   ```
 

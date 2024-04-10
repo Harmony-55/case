@@ -17,12 +17,25 @@ import AbilityConstant from '@ohos.app.ability.AbilityConstant';
 import UIAbility from '@ohos.app.ability.UIAbility';
 import Want from '@ohos.app.ability.Want';
 import window from '@ohos.window';
+import ConfigurationConstant from '@ohos.app.ability.ConfigurationConstant';
 // 基础公共工具类base，主要包括日志打印和主页列表数据类型以及控制器
 import { logger } from '@ohos/base';
 import { Configuration } from '@ohos.app.ability.Configuration';
 import display from '@ohos.display';
 import { BusinessError } from '@ohos.base';
+import { KeyboardAvoidMode } from '@ohos.arkui.UIContext';
+// 日期数据持久化数据模块
+import { DataManager, DateModel } from '@ohos/customcalendarpickerdialog';
+import webview from '@ohos.web.webview';
 
+// Napi封装ETS代码
+import {
+  registryDocumentViewPickerFn,
+  generateAbilityID,
+  addUIContext,
+  setTopAbilityID,
+  removeUIContext
+} from '@ohos/etswrapper';
 // 引用异常处理模块
 import { eventSubscription } from '@ohos/applicationexception';
 import { preloadSOByTaskPool } from '@ohos/nativerawfile';
@@ -32,12 +45,20 @@ import { GlobalContext } from '@ohos/danmakuflamemaster';
 const TAG = 'EntryAbility'
 // 资源异常枚举
 const RESOURCE_CONTROL: number = 7;
+// 网络PDF文件路径，其中“#toolbar=0”屏蔽Web组件的工具栏
+const REMOTE_URL: string = 'https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/webpdfviewer/src/main/resources/rawfile/sample.pdf#toolbar=0';
+
+registryDocumentViewPickerFn(); // napi封装ets
 
 export default class EntryAbility extends UIAbility {
+  // napi封装ets
+  abilityID: string = generateAbilityID();
+
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
     logger.info(TAG, '%{public}s', 'Ability onCreate');git 
     // TODO：需求：待系统查杀类型需求开发，补充查杀系统枚举类型
-    if (launchParam.lastExitReason === RESOURCE_CONTROL) {}
+    if (launchParam.lastExitReason === RESOURCE_CONTROL) {
+    }
     // 绑定上下文信息
     AppStorage.setOrCreate('context', this.context);
     // 事件订阅(获取上次异常退出信息)
@@ -48,6 +69,14 @@ export default class EntryAbility extends UIAbility {
      */
     preloadSOByTaskPool();
     GlobalContext.getContext().setValue("path", this.context.filesDir);
+    // 全局设置为浅色模式
+    let applicationContext = this.context.getApplicationContext();
+    applicationContext.setColorMode(ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT);
+
+    // 通过WebviewController可以控制Web组件各种行为。一个WebviewController对象只能控制一个Web组件，且必须在Web组件和WebviewController绑定后，才能调用WebviewController上的方法（静态方法除外）。
+    webview.WebviewController.initializeWebEngine();
+    // 启动预连接，连接地址为即将打开的网址。
+    webview.WebviewController.prepareForPageLoad(REMOTE_URL, true, 1);
   }
 
   onDestroy(): void {
@@ -64,8 +93,10 @@ export default class EntryAbility extends UIAbility {
         logger.info(TAG, 'Failed to load the content. Cause:', JSON.stringify(err));
         return;
       }
+      addUIContext(this.abilityID, windowStage); // napi封装ets
       logger.info(TAG, 'Succeeded in loading the content. Data:', JSON.stringify(data));
     });
+    setTopAbilityID(this.abilityID, windowStage); // napi封装ets
 
     let windowClass: window.Window | undefined = undefined;
     window.getLastWindow(this.context, (err: BusinessError, data) => {
@@ -107,18 +138,24 @@ export default class EntryAbility extends UIAbility {
       console.error('Succeeded to obtain the default display object. Code: ' + JSON.stringify(displayClass));
       // 存储当前窗口高度
       AppStorage.setOrCreate('screenHeight', screenHeight);
+
+      // TODO: 知识点：设置监听键盘变化，控制虚拟键盘抬起时页面的避让模式
+      windowClass.getUIContext().setKeyboardAvoidMode(KeyboardAvoidMode.RESIZE);
     });
 
     // 获取当前的颜色模式并保存
     AppStorage.setOrCreate('currentColorMode', this.context.config.colorMode);
     // 保存windowStage供fitfordarkmode的har包中FitForDarkPage.ets中setStatusBar方法修改状态栏颜色。
     AppStorage.setOrCreate('windowStage', windowStage);
+
+    // 获取Preferences实例
+    this.getPreferencesData();
   }
 
   onWindowStageDestroy(): void {
     // Main window is destroyed, release UI related resources
     logger.info(TAG, '%{public}s', 'Ability onWindowStageDestroy');
-
+    removeUIContext(this.abilityID); // napi封装ets
     // 移除当前windowStage实例缓存
     AppStorage.delete('windowStage');
   }
@@ -139,5 +176,13 @@ export default class EntryAbility extends UIAbility {
     // 获取最新的变更颜色并更新到AppStorage
     AppStorage.setOrCreate('currentColorMode', config.colorMode);
     logger.info(`onConfigurationUpdate, config: ${JSON.stringify(config)}`);
+  }
+
+  // 获取Preferences实例
+  getPreferencesData() {
+    DataManager.getDate(this.context, (dateModel: DateModel) => {
+      // TODO: 知识点：应用级变量的状态管理
+      AppStorage.setOrCreate<DateModel>('selectedDate', dateModel);
+    })
   }
 }

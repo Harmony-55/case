@@ -89,7 +89,7 @@
       "srcPath": "./feature/slidetohideanddisplace"
     },
     {
-      "name": "NavigationParameterTransferView",
+      "name": "navigationparametertransfer",
       "srcPath": "./feature/navigationparametertransfer"
     },
     {
@@ -233,7 +233,7 @@
       "srcPath": "./feature/imagecompression"
     },
     {
-      "name": "imagedrag",
+      "name": "imageenableanalyzer",
       "srcPath": "./feature/imageenableanalyzer"
     },
     {
@@ -249,12 +249,140 @@
       "srcPath": "./feature/expandtitle"
     },
     {
+      "name": "componentinstancesharedinpages",
+      "srcPath": "./feature/componentinstancesharedinpages"
+    },
+    {
       "name": "listslidetohistory",
       "srcPath": "./feature/listslidetohistory"
     },
     {
       "name": "pageloading",
       "srcPath": "./feature/pageloading"
+    },
+    {
+      "name": "hilogmonitormanagement",
+      "srcPath": "./feature/hilogmonitormanagement"
+    },
+    {
+      "name": "bigfilecopy",
+      "srcPath": "./feature/bigfilecopy"
+    },
+    {
+      "name": "diggingholescreen",
+      "srcPath": "./feature/diggingholescreen"
+    },
+    {
+      "name": "dragtoswitchpictures",
+      "srcPath": "./feature/dragtoswitchpictures"
+    },
+    {
+      "name": "listitemoverflow",
+      "srcPath": "./feature/listitemoverflow"
+    },
+    {
+      "name": "customsafekeyboard",
+      "srcPath": "./feature/customsafekeyboard"
+    },
+    {
+      "name": "databaseupgrade",
+      "srcPath": "./feature/databaseupgrade"
+    },
+    {
+      "name": "transitionanimation",
+      "srcPath": "./feature/transitionanimation"
+    },
+    {
+      "name": "imagegridlayout",
+      "srcPath": "./feature/imagegridlayout"
+    },
+    {
+      "name": "dynamicattributes",
+      "srcPath": "./feature/dynamicattributes"
+    },
+    {
+      "name": "etswrapper",
+      "srcPath": "./feature/etswrapper"
+    },
+    {
+      "name": "handwritingtoimage",
+      "srcPath": "./feature/handwritingtoimage"
+    },
+    {
+      "name": "indicatorbelowswiper",
+      "srcPath": "./feature/indicatorbelowswiper"
+    },
+    {
+      "name": "multimodaltransion",
+      "srcPath": "./feature/multimodaltransion"
+    },
+    {
+      "name": "multiplefilesdownload",
+      "srcPath": "./feature/multiplefilesdownload"
+    },
+    {
+      "name": "nativeembed",
+      "srcPath": "./feature/nativeembed"
+    },
+    {
+      "name": "sideslipintercept",
+      "srcPath": "./feature/sideslipintercept"
+    },
+    {
+      "name": "webpdfviewer",
+      "srcPath": "./feature/webpdfviewer"
+    },
+    {
+      "name": "imagetheft",
+      "srcPath": "./feature/imagetheft"
+    },
+    {
+      "name": "cardswiperanimation",
+      "srcPath": "./feature/cardswiperanimation"
+    },
+    {
+      "name": "effectKit",
+      "srcPath": "./feature/effectKit"
+    },
+    {
+      "name": "voicerecordynamiceffect",
+      "srcPath": "./feature/voicerecordynamiceffect"
+    },
+    {
+      "name": "fontdynamicregistration",
+      "srcPath": "./feature/fontdynamicregistration"
+    },
+    {
+      "name": "customscan",
+      "srcPath": "./feature/customscan"
+    },
+    {
+      "name": "imagedepthcopy",
+      "srcPath": "./feature/imagedepthcopy"
+    },
+    {
+      "name": "pageflip",
+      "srcPath": "./feature/pageflip"
+    },
+    {
+      "name": "videocache",
+      "srcPath": "./feature/videocache"
+    },
+    {
+      "name": "iconmaincolor",
+      "srcPath": "./feature/iconmaincolor"
+    },
+    {
+      "name": "direct",
+      "srcPath": "./feature/highlightguide"
+    },
+    {
+      "name": "wordrecognition",
+      "srcPath": "./feature/wordrecognition"
+    },
+    {
+      "name": "analogclock",
+      "srcPath": "./feature/analogclock"
     }
   ]
 }

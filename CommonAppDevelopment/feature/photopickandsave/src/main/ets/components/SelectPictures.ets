@@ -37,13 +37,13 @@ export struct SelectPictures {
     // TODO：知识点：创建图库选择器实例，调用photoViewPicker.select()接口拉起图库界面进行文件选择，文件选择成功后，返回photoSelectResult结果集。
     const photoViewPicker = new picker.PhotoViewPicker();
     photoViewPicker.select(photoSelectOptions)
-      .then((photoSelectResult) => { // select返回的uri权限是只读权限，需要将uri写入全局变量@State中即可进行读取文件数据操作。
+      .then((photoSelectResult) => {
+        // select返回的uri权限是只读权限，需要将uri写入全局变量@State中即可进行读取文件数据操作。
         this.uris = photoSelectResult.photoUris;
         this.photoCount = this.uris.length;
-      })
-      .catch((err: BusinessError) => {
-        console.log('Invoke photoViewPicker.select failed, code is ${err.code},message is ${err.message}');
-      })
+      }).catch((err:BusinessError)=>{
+      return;
+    })
   }
 
   build() {

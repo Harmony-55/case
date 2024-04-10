@@ -33,16 +33,13 @@ export struct SwiperComponent {
   private manualSlidingDuration: number = 800;
   private automaticSlidingDuration: number = 300;
   private automaticSwitchTime: number = 5000;
+  @State swiperInterval: number = 0
 
   aboutToAppear(): void {
     this.currentIndex = this.halfCount;
-    setInterval(() => {
+    this.swiperInterval = setInterval(() => {
       this.startAnimation(true, this.manualSlidingDuration);
-    }, this.automaticSwitchTime)
-  }
-
-  aboutToDisappear(): void {
-    clearInterval()
+    }, this.automaticSwitchTime);
   }
 
   /**
@@ -51,12 +48,12 @@ export struct SwiperComponent {
    * @returns
    */
   getImgCoefficients(index: number): number {
-    let coefficient: number = this.currentIndex - index; // 计算图片左右位置
-    let tempCoefficient: number = Math.abs(coefficient);
+    const coefficient: number = this.currentIndex - index; // 计算图片左右位置
+    const tempCoefficient: number = Math.abs(coefficient);
     if (tempCoefficient <= this.halfCount) {
       return coefficient;
     }
-    let dataLength: number = this.swiperData.length;
+    const dataLength: number = this.swiperData.length;
     let tempOffset: number = dataLength - tempCoefficient; // 判断图片位于左右层级位置
     if (tempOffset <= this.halfCount) {
       if (coefficient > 0) {
@@ -73,8 +70,8 @@ export struct SwiperComponent {
    * @returns
    */
   getOffSetX(index: number): number {
-    let offsetIndex: number = this.getImgCoefficients(index);
-    let tempOffset: number = Math.abs(offsetIndex);
+    const offsetIndex: number = this.getImgCoefficients(index);
+    const tempOffset: number = Math.abs(offsetIndex);
     let offsetX: number = 0;
     if (tempOffset === 1) {
       // 根据图片层级系数来决定左右偏移量
@@ -88,8 +85,8 @@ export struct SwiperComponent {
     animateTo({
       duration: duration,
     }, () => {
-      let dataLength: number = this.swiperData.length;
-      let tempIndex: number = isLeft ? this.currentIndex + 1 : this.currentIndex - 1 + dataLength;
+      const dataLength: number = this.swiperData.length;
+      const tempIndex: number = isLeft ? this.currentIndex + 1 : this.currentIndex - 1 + dataLength;
       this.currentIndex = tempIndex % dataLength;
     })
   }
@@ -149,12 +146,30 @@ export struct SwiperComponent {
           })
         })
       }
+      .onVisibleAreaChange([0.0, 1.0], (isVisible: boolean, currentRatio: number) => {
+        clearInterval(this.swiperInterval);
+        if (isVisible && currentRatio >= 1.0) {
+          this.swiperInterval = setInterval(() => {
+            this.startAnimation(true, this.manualSlidingDuration);
+          }, this.automaticSwitchTime)
+        }
+
+        if (!isVisible && currentRatio <= 0.0) {
+          clearInterval(this.swiperInterval);
+        }
+      })
       .height($r('app.string.main_page_swiper_height'))
       .width('100%')
       .gesture(
         PanGesture({ direction: PanDirection.Horizontal })
           .onActionStart((event: GestureEvent) => {
+            clearInterval(this.swiperInterval);
             this.startAnimation(event.offsetX < 0, this.automaticSlidingDuration);
+          })
+          .onActionEnd(() => {
+            this.swiperInterval = setInterval(() => {
+              this.startAnimation(true, this.manualSlidingDuration);
+            }, this.automaticSwitchTime);
           })
       )
       .alignContent(Alignment.Center)

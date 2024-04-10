@@ -18,29 +18,31 @@ export struct SearchView {
   private scroller: Scroller = new Scroller(); // List组件里可以绑定的可滚动组件的控制器
   @Link searchList: string[];
   @Link isSearchState: boolean;
+  @Link changeValue: string;
 
   build() {
     Stack({ alignContent: Alignment.TopEnd }) {
-      Column() {
-        List({ space: 14, initialIndex: 0, scroller: this.scroller }) {
-          ForEach(this.searchList, (index: string) => {
-            ListItem() {
-              Column() {
-                Text(index)
-                  .height(30)
-                  .fontSize(14)
-              }
-            }
-          })
-        }
-        .layoutWeight(1)
-        .edgeEffect(EdgeEffect.None)
-        .divider({ strokeWidth: $r('app.integer.divider_strokeWidth'), color: $r('app.color.divider_color'),
-          startMargin: $r('app.integer.divider_start'), endMargin: $r('app.integer.divider_end') })
-        .listDirection(Axis.Vertical)
-        .sticky(StickyStyle.Header)
+      List({ space: 14, initialIndex: 0, scroller: this.scroller }) {
+        ForEach(this.searchList, (item: string) => {
+          ListItem() {
+            Column() {
+              Text(item)
+                .height(30)
+                .fontSize(14)
+            }.onClick(()=>{
+              this.changeValue= item;
+            })
+          }
+        })
       }
-      .alignItems(HorizontalAlign.Start)
+      .layoutWeight(1)
+      .edgeEffect(EdgeEffect.None)
+      .divider({
+        strokeWidth: $r('app.integer.divider_strokeWidth'), color: $r('app.color.divider_color'),
+        startMargin: $r('app.integer.divider_start'), endMargin: $r('app.integer.divider_end')
+      })
+      .listDirection(Axis.Vertical)
+      .sticky(StickyStyle.Header)
     }
     .width("100%")
     .height("100%")
