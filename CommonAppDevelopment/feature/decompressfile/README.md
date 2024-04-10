@@ -2,8 +2,8 @@
 
 ### 介绍
 
-本示例介绍在[Worker](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-worker-0000001774121110)
-子线程使用[@ohos.zlib](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-zlib-0000001774281346)
+本示例介绍在[Worker](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-worker-0000001860176065)
+子线程使用[@ohos.zlib](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-zlib-0000001860176561)
 提供的zlib.decompressfile接口对沙箱目录中的压缩文件进行解压操作，解压成功后将解压路径返回主线程，获取解压文件列表。
 
 ### 效果图预览
@@ -82,7 +82,7 @@ fs.access(outFileDir).then((res: boolean) => {
 ### 高性能知识点
 
 1. 本示例使用了LazyForEach进行数据懒加载，List布局时会根据可视区域按需创建ListItem组件，并在ListItem滑出可视区域外时销毁以降低内存占用。参考文章[正确使用LazyForEach优化](https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/performance/lazyforeach_optimization.md/)
-2. 本示例使用在Work子线程中使用zlib.decompressFile解压文件，避免阻塞主线程的运行。参考文章[多线程能力场景化示例实践](https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/performance/multi_thread_capability.md/)。
+2. 本示例使用在Work子线程中使用zlib.decompressFile解压文件，避免阻塞主线程的运行。参考文章[多线程能力场景化示例实践](https://gitee.com/harmonyos-cases/cases/blob/master/docs/performance/multi_thread_capability.md)。
 
 ### 工程结构&模块类型
 
@@ -103,8 +103,8 @@ fs.access(outFileDir).then((res: boolean) => {
 
 ### 参考资料
 
-[@ohos.worker(启动一个Worker)](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-worker-0000001774121110)
+[@ohos.worker(启动一个Worker)](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-worker-0000001860176065)
 
-[@ohos.zlib(Zip模块)](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-zlib-0000001774281346)
+[@ohos.zlib(Zip模块)](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-zlib-0000001860176561)
 
 [@ohos.file.fs(文件管理)](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-file-fs-0000001820881405)
