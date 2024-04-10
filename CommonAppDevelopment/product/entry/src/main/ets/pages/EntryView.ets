@@ -58,20 +58,23 @@ struct EntryView {
   build() {
     Stack() {
       Navigation(this.pageStack) {
-        Scroll() {
-          Column() {
-            // 首页搜索组件
-            SearchComponent()
-            // 首页轮播图组件
-            SwiperComponent()
-            // 首页列表组件
-            FunctionalScenes({ listData: this.listData })
+        // 使用规避手段增加外层嵌套，待系统问题修复后去除
+        Column() {
+          Scroll() {
+            Column() {
+              // 首页搜索组件
+              SearchComponent()
+              // 首页轮播图组件
+              SwiperComponent()
+              // 首页列表组件
+              FunctionalScenes({ listData: this.listData })
+            }
           }
+          .width('100%')
+          .height('100%')
+          .scrollBar(BarState.Off)
+          .scrollable(ScrollDirection.Vertical)
         }
-        .width('100%')
-        .height('100%')
-        .scrollBar(BarState.Off)
-        .scrollable(ScrollDirection.Vertical)
       }
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
