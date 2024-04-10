@@ -107,4 +107,5 @@ export class RouterInfo {
   static readonly EFFECT_KIT: RouterInfo = new RouterInfo('@ohos/effectKit', 'MainPage');
   static readonly HIGH_LIGHT_GUIDE: RouterInfo = new RouterInfo('@ohos/highlightguide', 'Index');
   static readonly WORD_RECOGNITION: RouterInfo = new RouterInfo('@ohos/wordrecognition', 'WordRecognition');
+  static readonly ANALOG_CLOCK: RouterInfo = new RouterInfo('@ohos/analogclock', 'AnalogClock');
 }
