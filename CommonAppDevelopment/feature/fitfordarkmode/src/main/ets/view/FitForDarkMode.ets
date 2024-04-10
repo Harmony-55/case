@@ -12,11 +12,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { GoodsList } from './GoodsList'
+import { GoodsList } from './GoodsList';
 import ConfigurationConstant from '@ohos.app.ability.ConfigurationConstant';
 import window from '@ohos.window';
 import { logger, FunctionDescription } from '@ohos/base';
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { promptAction } from '@kit.ArkUI';
 
 /**
  * 实现步骤：
@@ -50,14 +51,14 @@ export struct FitForDarkMode {
 
   // 在自定义组件生命周期aboutToAppear中，根据当前颜色模式刷新banner状态变量，切换不同的图片。
   aboutToAppear(): void {
-    let applicationContext = getContext(this).getApplicationContext();
+    const applicationContext = getContext(this).getApplicationContext();
     applicationContext.setColorMode(ConfigurationConstant.ColorMode.COLOR_MODE_NOT_SET);
     this.banner = setBanner(this.currentMode);
   }
 
   // 在自定义组件生命周期aboutToDisappear中，重置导航栏的背景色避免影响其它页面的导航栏为红色。
   aboutToDisappear(): void {
-    let applicationContext = getContext(this).getApplicationContext();
+    const applicationContext = getContext(this).getApplicationContext();
     applicationContext.setColorMode(ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT);
     setStatusBar(ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT);
   }
@@ -78,6 +79,9 @@ export struct FitForDarkMode {
           Image($r('app.media.scan'))
             .width($r('app.integer.image_width'))
             .aspectRatio(IMAGE_ASPECT_RATIO)
+            .onClick(() => {
+              promptAction.showToast({ message: $r('app.string.mode_other_function') });
+            })
         }
         .width('100%')
         .height($r('app.integer.flex_height'))
@@ -98,6 +102,9 @@ export struct FitForDarkMode {
         .height($r('app.integer.row_height'))
         .backgroundColor($r('app.color.search_bg_color'))
         .borderRadius($r('app.integer.row_border_radius'))
+        .onClick(() => {
+          promptAction.showToast({ message: $r('app.string.mode_other_function') });
+        })
 
       }
       .padding({ left: $r('app.integer.column_padding'), right: $r('app.integer.column_padding') })
@@ -154,29 +161,25 @@ export struct FitForDarkMode {
  * 根据不同的颜色模式来设置banner图和statusBar的背景色
  */
 function setBanner(currentMode: number): ResourceStr {
-  let banner: ResourceStr = '';
   if (currentMode === ConfigurationConstant.ColorMode.COLOR_MODE_DARK) {
-    banner = $r("app.media.dark_mode_banner");
     // 在当前为深色模式中，确保界面美观且颜色统一，设置导航栏的背景色。
     setStatusBar(ConfigurationConstant.ColorMode.COLOR_MODE_DARK);
+    return $r("app.media.dark_mode_banner");
   } else {
-    banner = $r("app.media.light_mode_banner");
     // 在当前为浅色模式中，确保界面美观且颜色统一，设置导航栏的背景色。
     setStatusBar(ConfigurationConstant.ColorMode.COLOR_MODE_NOT_SET);
+    return $r("app.media.light_mode_banner");
   }
-  return banner;
 }
 
 async function setStatusBar(currentMode: number) {
   // 1.获取应用主窗口。
-  let windowClass: window.Window;
-  let windowStage: window.WindowStage = AppStorage.get('windowStage') as window.WindowStage;
+  const windowStage: window.WindowStage = AppStorage.get('windowStage') as window.WindowStage;
   windowStage.getMainWindow((err, data) => {
     if (err.code) {
       logger.error('Failed to obtain the main window. Cause: ' + JSON.stringify(err));
       return;
     }
-    windowClass = data;
     logger.info('Succeeded in obtaining the main window. Data: ' + JSON.stringify(data));
 
     let color = '';
@@ -188,12 +191,12 @@ async function setStatusBar(currentMode: number) {
     } else {
       color = '#FA5a3C';
     }
-    let sysBarProps: window.SystemBarProperties = {
+    const sysBarProps: window.SystemBarProperties = {
       statusBarColor: color  // 状态栏背景颜色
     };
 
     // TODO: 知识点：调用setWindowSystemBarProperties()设置状态栏及导航栏的颜色
-    windowClass.setWindowSystemBarProperties(sysBarProps, (err) => {
+    data.setWindowSystemBarProperties(sysBarProps, (err) => {
       if (err.code) {
         logger.error('Failed to set the system bar properties. Cause: ' + JSON.stringify(err));
         return;
