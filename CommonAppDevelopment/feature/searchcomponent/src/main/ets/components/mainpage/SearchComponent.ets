@@ -229,11 +229,9 @@ export struct SearchComponent {
               })
             })
           }
-
           .margin({ top: $r('app.string.search_history_text_padding_margin3') })
         }
         .width('100%')
-        .height('90%')
       }
       .visibility(this.searchHistoryData.length === 0 || this.searchContext.length !== 0 || this.searchNewListData.length !== 0 ? Visibility.None : Visibility.Visible) // 没有搜索历史时隐藏
       .alignItems(HorizontalAlign.Start)
