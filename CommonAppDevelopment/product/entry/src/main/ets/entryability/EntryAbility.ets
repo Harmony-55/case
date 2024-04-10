@@ -27,7 +27,6 @@ import { BusinessError } from '@ohos.base';
 import { eventSubscription } from '@ohos/applicationexception';
 import { preloadSOByTaskPool } from '@ohos/nativerawfile';
 import { GlobalContext } from '@ohos/danmakuflamemaster';
-import { ConfigurationConstant } from '@kit.AbilityKit';
 
 const TAG = 'EntryAbility'
 // 资源异常枚举
