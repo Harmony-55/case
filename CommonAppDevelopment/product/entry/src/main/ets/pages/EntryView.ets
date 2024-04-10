@@ -22,6 +22,8 @@ import { HelperConstants } from '../constants/HelperConstants';
 import { HelperView } from '../view/HelperView';
 import { RouterInfo } from '@ohos/dynamicsRouter/Index';
 import { clearHelperWeb, createNWeb } from '../common/utils/NWebUtils';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { window } from '@kit.ArkUI';
 
 @Entry
 @Component
@@ -34,6 +36,7 @@ struct EntryView {
   // 帮助功能
   @State helperUrl: string = HelperConstants.HELPER_URL_HOME;
   @State helperIconOffset: PanPositionModel = new PanPositionModel();
+  @State windowWidth: number = 0;
 
   aboutToAppear(): void {
     // 注册动态router
@@ -41,6 +44,10 @@ struct EntryView {
     // 存储初始数据用于搜索筛选
     AppStorage.setOrCreate('listData', this.listData)
     createNWeb(this.helperUrl, this.getUIContext());
+    window.getLastWindow(getContext(this), (err: BusinessError, data: window.Window) => {
+      const rect: window.Rect = data.getWindowProperties().windowRect;
+      this.windowWidth = px2vp(rect.width);
+    })
   }
 
   aboutToDisappear(): void {
@@ -59,10 +66,6 @@ struct EntryView {
     .hideTitleBar(true)
     .onFocus(() => {
       // onFocus在部分组件不会被触发
-      this.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE.replace("{placeholder}", name.split('/')[1]);
-    })
-    .onReady(() => {
-      // onReady在首次进入Destination时不会被触发
       this.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE.replace("{placeholder}", name.split('/')[1]);
     })
   }
@@ -93,7 +96,7 @@ struct EntryView {
       .hideTitleBar(true)
       .navBarWidth(this.fullScreenSize)
       .navDestination(this.pageMap)
-      .mode(NavigationMode.Auto)
+      .mode(this.windowWidth > 600 ? NavigationMode.Split : NavigationMode.Stack)
 
       // 帮助功能：在每个案例的右下角添加“帮助”功能
       HelperView({ helperUrl: this.helperUrl, helperIconOffset: this.helperIconOffset })
