@@ -1245,6 +1245,7 @@ SmartPerf-Host是一款深入挖掘数据、细粒度展示数据的性能功耗
   - 减少卡顿丢帧
     - [正确使用LazyForEach优化](lazyforeach_optimization.md)
     - [组件复用使用指导](component-recycle.md)
+    - [组件复用四板斧](component_recycle_case.md)
     - [WaterFlow高性能开发指导](waterflow_optimization.md)
     - [Swiper高性能开发指导](swiper_optimization.md)
     - [合理进行状态管理](proper_state_management.md)
