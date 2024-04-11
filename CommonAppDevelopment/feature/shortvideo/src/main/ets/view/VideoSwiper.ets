@@ -18,6 +18,7 @@ import { VideoDes } from './Side';
 import { BasicDataSource } from '../model/BasicDataSource';
 import { VideoData } from '../model/DataModel';
 import curves from '@ohos.curves';
+import { promptAction } from '@kit.ArkUI';
 
 // 视频下标
 let videoIndex: number = 0;
@@ -204,6 +205,10 @@ export struct VideoSwiper {
               .opacity($r('app.float.fabulous_opacity'))
               .padding({ left: $r('app.integer.upgrade_padding'), right: $r('app.integer.upgrade_padding') })
               .justifyContent(FlexAlign.Start)
+              .onClick(() => {
+                // 调用Toast显示提示：此样式仅为案例演示
+                promptAction.showToast({ message: $r('app.string.demo_toast_tips')});
+              })
 
             }.width('100%').height('100%').padding(0)
 

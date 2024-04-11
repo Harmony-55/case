@@ -27,7 +27,7 @@ const SEARCH_BUTTON_TEXT = '搜索';
  * 2. 当点击AlphabetIndexer的字母索引时，通过scrollToIndex触发list组件滑动并指定firstIndex，从而实现List列表与AlphabetIndexer组件
  * 首字母联动吸顶展示。
  * AlphabetIndexer参考文档：
- * https://docs.openharmony.cn/pages/v3.2/zh-cn/application-dev/reference/arkui-ts/ts-container-alphabet-indexer.md/
+ * https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V2/ts-container-alphabet-indexer-0000001427744828-V2
  */
 @Component
 export struct CitySearch {

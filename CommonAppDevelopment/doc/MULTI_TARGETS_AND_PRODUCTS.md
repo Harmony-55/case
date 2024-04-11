@@ -154,7 +154,7 @@ APP用于应用/服务上架发布，针对不同的应用场景，可以定制�
         // 定义tablet版本的包名
         "bundleName": "com.north.commonappdevelopmenttablet",
         // 定义tablet版本的签名文件信息
-        "signingConfig": "tablet_product",
+        "signingConfig": "tablet",
         "compileSdkVersion": '4.1.0(11)',
         "compatibleSdkVersion": '4.1.0(11)',
         "runtimeOS": "HarmonyOS"
@@ -165,7 +165,7 @@ APP用于应用/服务上架发布，针对不同的应用场景，可以定制�
 ```
 
 * 上述示例同时定义了tablet版本的bundleName为`com.north.commonappdevelopmenttablet`，针对每个定义的product，均可以定制不同的bundleName。如果product未定义bundleName，则采用工程默认的bundleName。
-* 注意：若需要修改bundleName，需要同时修改[app.json5](../AppScope/app.json5)文件中的bundleName项。示例如下:
+* 注意：本案例已实现根据product自动更换bundleName，若需要手动修改bundleName，需要同时修改[entry/hvigorfile.ts](../product/entry/hvigorfile.ts)文件。也可选择手动修改[app.json5](../AppScope/app.json5)示例如下:
 
 ```json5
 {

@@ -12,16 +12,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { SwiperComponent } from '@ohos/swipercomponent';
-import { SearchComponent } from '@ohos/searchcomponent';
-import { DynamicsRouter } from '@ohos/dynamicsRouter/Index';
-import { FunctionalScenes, SceneModuleInfo } from '@ohos/functionalscenes';
+import { SwiperComponent } from '@ohos/swipercomponent/Index';
+import { SearchComponent } from '@ohos/searchcomponent/Index';
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsRouter/Index';
+import { FunctionalScenes, SceneModuleInfo } from '@ohos/functionalscenes/Index';
 import { waterFlowData } from '../data/WaterFlowData';
-import { emitter } from '@kit.BasicServicesKit';
-import { PanPositionModel } from '../model/PanPositionModel';
-import { HelperConstants } from '../constants/HelperConstants';
 import { HelperView } from '../view/HelperView';
-import { RouterInfo } from '@ohos/dynamicsRouter/Index';
+import { window } from '@kit.ArkUI';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 @Entry
 @Component
@@ -31,25 +29,18 @@ struct EntryView {
   // TODO:需求：路由栈信息，待后续封装路由管理HAR
   @State listData: SceneModuleInfo[] = waterFlowData;
   @Provide('fullScreenSize') fullScreenSize: string = '50%';
-  // 帮助功能
-  @State helperUrl: string = "";
-  @State helperIconOffset: PanPositionModel = new PanPositionModel();
+  @State windowWidth: number = 0;
+  private deviceSize: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
 
   aboutToAppear(): void {
-    //  帮助功能：监听当前的案例
-    emitter.on("topModule", (data: emitter.EventData) => {
-      let moduleName: string = data["data"]!["moduleName"];
-      if (moduleName) {
-        this.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE.replace("{placeholder}", data["data"]!["moduleName"]);
-        this.helperIconOffset.reset();
-      } else {
-        this.helperUrl = moduleName;
-      }
-    })
     // 注册动态router
     DynamicsRouter.createNavPathStack(this.pageStack);
     // 存储初始数据用于搜索筛选
     AppStorage.setOrCreate('listData', this.listData)
+    window.getLastWindow(getContext(this), (err: BusinessError, data: window.Window) => {
+      const rect: window.Rect = data.getWindowProperties().windowRect;
+      this.windowWidth = px2vp(rect.width);
+    })
   }
 
   @Builder
@@ -67,34 +58,32 @@ struct EntryView {
   build() {
     Stack() {
       Navigation(this.pageStack) {
-        Scroll() {
-          Column() {
-            // 首页搜索组件
-            SearchComponent()
-            // 首页轮播图组件
-            SwiperComponent()
-            // 首页列表组件
-            FunctionalScenes({ listData: this.listData })
+        // 使用规避手段增加外层嵌套，待系统问题修复后去除
+        Column() {
+          Scroll() {
+            Column() {
+              // 首页搜索组件
+              SearchComponent()
+              // 首页轮播图组件
+              SwiperComponent()
+              // 首页列表组件
+              FunctionalScenes({ listData: this.listData })
+            }
           }
+          .width('100%')
+          .height('100%')
+          .scrollBar(BarState.Off)
+          .scrollable(ScrollDirection.Vertical)
         }
-        .onFocus(() => { // 当回到主页的时候隐藏帮助icon
-          this.helperUrl = "";
-        })
-        .width('100%')
-        .height('100%')
-        .scrollBar(BarState.Off)
-        .scrollable(ScrollDirection.Vertical)
       }
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
       .navBarWidth(this.fullScreenSize)
       .navDestination(this.pageMap)
-      .mode(NavigationMode.Auto)
+      .mode(this.windowWidth >= this.deviceSize ? NavigationMode.Split : NavigationMode.Stack) // 视频全屏案例横屏时如使用NavigationMode.Auto，会采用Split模式显示，使用窗口宽度来判断则不会出现此问题。
 
       // 帮助功能：在每个案例的右下角添加“帮助”功能
-      if (this.helperUrl) {
-        HelperView({ helperUrl: this.helperUrl, helperIconOffset: this.helperIconOffset })
-      }
+      HelperView()
     }
     .alignContent(Alignment.BottomEnd)
     .height('100%')

@@ -1,19 +1,21 @@
+/*
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 {
   "app": {
-    "signingConfigs": [
-      {
-        "name": "default",
-        "material": {
-          "certpath": "C:/Users/Administrator/.ohos/config/openharmony/default_CommonAppDevelopment_2I2StukDLyTx9kbO5sAHQam8ZNFmctXIQiS_R1sdFJs=.cer",
-          "storePassword": "0000001BA9806371CEEFE99E7EE5D8D152EB3AD26A8D5BF7CC3C77A881643007B0A7D0981BC5ECF29BAA56",
-          "keyAlias": "debugKey",
-          "keyPassword": "0000001B602120939EBBB398B0113178F8E8151B4870B9B7650C25DF0F55C5A61E194AD82913AB8998983E",
-          "profile": "C:/Users/Administrator/.ohos/config/openharmony/default_CommonAppDevelopment_2I2StukDLyTx9kbO5sAHQam8ZNFmctXIQiS_R1sdFJs=.p7b",
-          "signAlg": "SHA256withECDSA",
-          "storeFile": "C:/Users/Administrator/.ohos/config/openharmony/default_CommonAppDevelopment_2I2StukDLyTx9kbO5sAHQam8ZNFmctXIQiS_R1sdFJs=.p12"
-        }
-      }
-    ],
+    "signingConfigs": [],
     "products": [
       {
         "name": "default",
@@ -27,7 +29,7 @@
         // 定义tablet版本的包名
         "bundleName": "com.north.commonappdevelopmenttablet",
         // 定义tablet版本的签名文件信息
-        "signingConfig": "default",
+        "signingConfig": "tablet",
         "compileSdkVersion": '4.1.0(11)',
         "compatibleSdkVersion": '4.1.0(11)',
         "runtimeOS": "HarmonyOS"
@@ -56,9 +58,9 @@
           ]
         },
         {
-          // 将vip target 打包到vip版本的APP中
+          // 将tablet target 打包到平板版本的APP中
           "name": "tablet_target",
-          // 设置该target适用于vip版本的APP
+          // 设置该target适用于平板版本的APP
           "applyToProducts": [
             "tablet_product"
           ]
@@ -203,7 +205,7 @@
     },
     {
       "name": "waterripples",
-      "srcPath": "./feature/waterripples",
+      "srcPath": "./feature/waterripples"
     },
     {
       "name": "foldablescreencases",
@@ -378,6 +380,10 @@
       "srcPath": "./feature/effectKit"
     },
     {
+      "name": "voicerecordynamiceffect",
+      "srcPath": "./feature/voicerecordynamiceffect"
+    },
+    {
       "name": "fontdynamicregistration",
       "srcPath": "./feature/fontdynamicregistration"
     },
@@ -408,6 +414,18 @@
     {
       "name": "wordrecognition",
       "srcPath": "./feature/wordrecognition"
+    },
+    {
+      "name": "analogclock",
+      "srcPath": "./feature/analogclock"
+    },
+    {
+      "name": "xcomponentvsync",
+      "srcPath": "./feature/xcomponentvsync"
+    },
+    {
+      "name": "webcustompressmenu",
+      "srcPath": "./feature/webcustompressmenu"
     }
   ]
 }
