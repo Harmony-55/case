@@ -30,11 +30,11 @@ const SPACE_THIRTY = 30;
  * 子组件中被@Link装饰的变量与其父组件中@State装饰的对应数据源建立双向数据绑定，详见：
  * https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-link-0000001820999565
  * 半模态转场详见：
- * https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-universal-attributes-sheet-transition-0000001820880845
+ * https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-modal-transition-0000001774120166#ZH-CN_TOPIC_0000001811157734
  * NavDestinationMode配置：
- * https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-navdestination-0000001774280918#ZH-CN_TOPIC_0000001774280918__navdestinationmode
+ * https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-navdestination-0000001815767788
  * 组件内转场transition:
- * https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-transition-animation-component-0000001774121354
+ * https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-enter-exit-transition-0000001820879809
  */
 @Component
 export struct HalfModalWindow {
