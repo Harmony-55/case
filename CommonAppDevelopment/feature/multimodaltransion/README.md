@@ -2,9 +2,9 @@
 
 ### 介绍
 
-本示例介绍多模态页面转场动效实现：通过[半模态转场](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-universal-attributes-sheet-transition-0000001820880845)实现半模态登录界面，
+本示例介绍多模态页面转场动效实现：通过[半模态转场](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-modal-transition-0000001774120166#ZH-CN_TOPIC_0000001811157734)实现半模态登录界面，
 通过配置NavDestinationMode类型为DIALOG，实现半模态的背景为透明，再与
-[全屏模态](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-universal-attributes-modal-transition-0000001821000821)和组件转场结合实现多模态组合登录场景，其中手机验证码登录与账号密码登录都为组件，
+[全屏模态](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-modal-transition-0000001774120166#ZH-CN_TOPIC_0000001811157734)和组件转场结合实现多模态组合登录场景，其中手机验证码登录与账号密码登录都为组件，
 通过TransitionEffect.asymmetric()和TransitionEffect.move()实现组件间转场达到近似页面转场的效果。
 
 ### 效果图预览
@@ -111,7 +111,7 @@ build() {
 
 ### 高性能知识点
 
-[容器限制条件渲染组件的刷新范围](https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/performance/proper-choice-between-if-and-visibility.md/#%E6%9D%A1%E4%BB%B6%E6%B8%B2%E6%9F%93%E5%92%8C%E5%AE%B9%E5%99%A8%E9%99%90%E5%88%B6)
+[容器限制条件渲染组件的刷新范围](https://gitee.com/harmonyos-cases/cases/blob/master/docs/performance/proper-choice-between-if-and-visibility.md)
 
 ### 工程结构&模块类型
 
@@ -131,7 +131,7 @@ build() {
 
 ### 参考资料
 
-[半模态转场](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-universal-attributes-sheet-transition-0000001820880845)  
-[全屏模态](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-universal-attributes-modal-transition-0000001821000821)  
-[NavDestinationMode](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-navdestination-0000001774280918#ZH-CN_TOPIC_0000001774280918__navdestinationmode)
-[组件内转场transition](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-transition-animation-component-0000001774121354)
+[半模态转场](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-modal-transition-0000001774120166#ZH-CN_TOPIC_0000001811157734)  
+[全屏模态](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-modal-transition-0000001774120166#ZH-CN_TOPIC_0000001811157734)  
+[NavDestinationMode](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-navdestination-0000001815767788)
+[组件内转场transition](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-enter-exit-transition-0000001820879809)

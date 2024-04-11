@@ -65,7 +65,7 @@ export struct CaptchaLogin {
   build() {
     /* 性能知识点：由于需要针对反复切换条件渲染的控制分支，但切换项仅涉及页面中少部分组件的场景，因此推荐容器限制条件渲染组件的刷新范围。
      * 参考合理选择条件渲染和显隐控制文章：
-     * https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/performance/proper-choice-between-if-and-visibility.md/
+     * https://gitee.com/harmonyos-cases/cases/blob/master/docs/performance/proper-choice-between-if-and-visibility.md
      */
     Stack({ alignContent: Alignment.TopStart }) {
       // 登录方式有两种，验证码登录和账户，需要在一个模态窗口中切换，使用if进行条件渲染

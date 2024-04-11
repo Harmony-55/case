@@ -2,7 +2,7 @@
 
 ### 介绍
 
-本示例介绍城市选择场景的使用：通过[AlphabetIndexer](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-container-alphabet-indexer-0000001820880865)实现首字母快速定位城市的索引条导航。
+本示例介绍城市选择场景的使用：通过[AlphabetIndexer](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V2/ts-container-alphabet-indexer-0000001427744828-V2)实现首字母快速定位城市的索引条导航。
 
 ### 效果图预览
 
@@ -71,4 +71,4 @@ List({ space: 14, initialIndex: 0, scroller: this.scroller }) {
 
 ### 参考资料
 
-[AlphabetIndexer参考文档](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-container-alphabet-indexer-0000001820880865)
+[AlphabetIndexer参考文档](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V2/ts-container-alphabet-indexer-0000001427744828-V2)
