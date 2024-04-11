@@ -1142,7 +1142,7 @@ Trace会比较消耗系统性能，建议在Release版本删除Trace打印。
 ```typescript
 @Component
 struct ComponentA {
-  aboutToAppear {
+  aboutToAppear() {
     hitrace.startTrace("HITRACE_TAG_APP", 1001);
     // 业务代码
     ...
@@ -1154,7 +1154,7 @@ struct ComponentA {
 ```typescript
 @Component
 struct ComponentA {
-  aboutToAppear {
+  aboutToAppear() {
     // 业务代码
     ...
   }
@@ -1169,11 +1169,12 @@ Trace会比较消耗系统性能，建议在Release版本删除Debug日志打印
 ```typescript
 @Component
 struct ComponentA {
-  aboutToAppear {
-    hilog.debug(0xFF00, "testTag" + "ComponentA_aboutToAppear_start");
+  @State info: string = 'info';
+  aboutToAppear() {
+    hilog.debug(0xFF00, "testTag", "ComponentA_aboutToAppear_start" + this.info);
     // 业务代码
     ...
-    hilog.debug(0xFF00, "testTag" + ComponentA_aboutToAppear_end");
+    hilog.debug(0xFF00, "testTag", "ComponentA_aboutToAppear_end" + this.info);
   }
 }
 ```
@@ -1181,7 +1182,8 @@ struct ComponentA {
 ```typescript
 @Component
 struct ComponentA {
-  aboutToAppear {
+  @State info: string = 'info';
+  aboutToAppear() {
     // 业务代码
     ...
   }
