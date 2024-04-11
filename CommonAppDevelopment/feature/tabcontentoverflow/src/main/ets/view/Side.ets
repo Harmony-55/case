@@ -14,6 +14,7 @@
  */
 import { CONFIGURATION, STRINGCONFIGURATION } from '../common/Constants';
 import { promptAction } from '@kit.ArkUI';
+import { Utils } from '../common/Utils';
 
 // 展示视频播放界面右侧用户头像、视频评论数量、收藏数量、分享数量、作者是否被用户关注等信息
 @Component
@@ -25,6 +26,7 @@ export struct Side {
   @State isFocus: boolean = false; // 是否关注
   @State isLike: boolean = false; // 是否点赞
   @State isFavorite: boolean = false; // 是否收藏
+  private utils = new Utils();
 
   // 点击点赞按钮的回调函数
   private changeLikeCount() {
@@ -33,7 +35,7 @@ export struct Side {
     } else {
       this.likeCount--;
     }
-    animateTo({ duration: CONFIGURATION.TABCONTENTOVERFLOWDURATION, curve: Curve.EaseInOut }, () => {
+    animateTo({ duration: CONFIGURATION.TABCONTENT_OVERFLOW_DURATION, curve: Curve.EaseInOut }, () => {
       this.isLike = !this.isLike;
     })
   }
@@ -45,17 +47,9 @@ export struct Side {
     } else {
       this.favoriteCount--;
     }
-    animateTo({ duration: CONFIGURATION.TABCONTENTOVERFLOWDURATION, curve: Curve.EaseInOut }, () => {
+    animateTo({ duration: CONFIGURATION.TABCONTENT_OVERFLOW_DURATION, curve: Curve.EaseInOut }, () => {
       this.isFavorite = !this.isFavorite;
     })
-  }
-
-  // 点击未开发功能按钮弹出提示函数
-  private showPromptAction() {
-    promptAction.showToast({
-      message: $r('app.string.tabcontentoverflow_toast_message'),
-      duration: CONFIGURATION.TABCONTENTOVERFLOWDURATION
-    });
   }
 
   /**
@@ -67,19 +61,19 @@ export struct Side {
       Image(this.head)
         .width($r('app.integer.tabcontentoverflow_head_image_width'))
         .height($r('app.integer.tabcontentoverflow_head_image_height'))
-        .borderRadius(CONFIGURATION.TABCONTENTOVERFLOWHEADIMAGEBORDERRADIUS)
+        .borderRadius(CONFIGURATION.TABCONTENT_OVERFLOW_HEADIMAGE_BORDER_RADIUS)
         .border({
           width: $r('app.integer.tabcontentoverflow_head_image_border_width'),
           color: Color.White
         })
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWHEADIMAGE)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_HEAD_IMAGE)
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: VerticalAlign.Top },
-          left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.Start },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: VerticalAlign.Top },
+          left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.Start },
         })
-        .margin({ left: CONFIGURATION.TABCONTENTOVERFLOWHEADIMAGEMARGINLEFT })
+        .margin({ left: CONFIGURATION.TABCONTENT_OVERFLOW_HEADIMAGE_MARGIN_LEFT })
         .onClick(() => {
-          this.showPromptAction();
+          this.utils.showPromptAction();
         })
       Image(this.isFocus ? $r("app.media.tabcontentoverflow_follow") : $r('app.media.tabcontentoverflow_foucs_add'))
         .width($r('app.integer.tabcontentoverflow_focus_image_width'))
@@ -90,14 +84,14 @@ export struct Side {
           left: $r('app.integer.tabcontentoverflow_focus_image_margin')
         })
         .onClick(() => {
-          animateTo({ duration: CONFIGURATION.TABCONTENTOVERFLOWDURATION, curve: Curve.EaseInOut }, () => {
+          animateTo({ duration: CONFIGURATION.TABCONTENT_OVERFLOW_DURATION, curve: Curve.EaseInOut }, () => {
             this.isFocus = !this.isFocus;
           })
         })
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWFOCUSIMAGE)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_FOCUS_IMAGE)
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWHEADIMAGE, align: VerticalAlign.Bottom },
-          left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWHEADIMAGE, align: HorizontalAlign.Center },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_HEAD_IMAGE, align: VerticalAlign.Bottom },
+          left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_HEAD_IMAGE, align: HorizontalAlign.Center },
         })
       Image(this.isLike ? $r('app.media.tabcontentoverflow_fabulo') : $r('app.media.tabcontentoverflow_fabulous'))
         .width($r('app.integer.tabcontentoverflow_like_image_width'))
@@ -106,49 +100,49 @@ export struct Side {
         .onClick(() => {
           this.changeLikeCount();
         })
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWLIKEIMAGE)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_LIKE_IMAGE)
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWFOCUSIMAGE, align: VerticalAlign.Bottom },
-          left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.Start },
-          right: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.End },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_FOCUS_IMAGE, align: VerticalAlign.Bottom },
+          left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.Start },
+          right: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.End },
         })
         .margin({ top: $r('app.integer.tabcontentoverflow_like_image_margin_top') })
       Text(this.likeCount.toString())
         .fontSize($r('app.integer.tabcontentoverflow_like_text_font_size'))
         .fontColor(Color.White)
-        .opacity(CONFIGURATION.TABCONTENTOVERFLOWTEXTOPACITY)
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWLIKETEXT)
+        .opacity(CONFIGURATION.TABCONTENT_OVERFLOW_TEXT_OPACITY)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_LIKE_TEXT)
         .textAlign(TextAlign.Center)
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWLIKEIMAGE, align: VerticalAlign.Bottom },
-          left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.Start },
-          right: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.End },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_LIKE_IMAGE, align: VerticalAlign.Bottom },
+          left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.Start },
+          right: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.End },
         })
         .margin({ top: $r('app.integer.tabcontentoverflow_like_text_margin_top') })
       Image($r('app.media.tabcontentoverflow_comment'))
         .width($r('app.integer.tabcontentoverflow_like_image_width'))
         .height($r('app.integer.tabcontentoverflow_like_image_height'))
         .objectFit(ImageFit.ScaleDown)
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWCOMMENTIMAGE)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_COMMENT_IMAGE)
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWLIKETEXT, align: VerticalAlign.Bottom },
-          left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.Start },
-          right: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.End },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_LIKE_TEXT, align: VerticalAlign.Bottom },
+          left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.Start },
+          right: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.End },
         })
         .margin({ top: $r('app.integer.tabcontentoverflow_like_image_margin_top') })
         .onClick(() => {
-          this.showPromptAction();
+          this.utils.showPromptAction();
         })
       Text(this.commentCount.toString())
         .fontSize($r('app.integer.tabcontentoverflow_like_text_font_size'))
         .fontColor(Color.White)
-        .opacity(CONFIGURATION.TABCONTENTOVERFLOWTEXTOPACITY)
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWCOMMENTTEXT)
+        .opacity(CONFIGURATION.TABCONTENT_OVERFLOW_TEXT_OPACITY)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_COMMENT_TEXT)
         .textAlign(TextAlign.Center)
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCOMMENTIMAGE, align: VerticalAlign.Bottom },
-          left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.Start },
-          right: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.End },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_COMMENT_IMAGE, align: VerticalAlign.Bottom },
+          left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.Start },
+          right: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.End },
         })
         .margin({ top: $r('app.integer.tabcontentoverflow_like_text_margin_top') })
       Image(this.isFavorite ? $r('app.media.tabcontentoverflow_highlightsed_yellow') : $r('app.media.tabcontentoverflow_highlightsed_white'))
@@ -157,49 +151,49 @@ export struct Side {
         .onClick(() => {
           this.changeFavoriteCount();
         })
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWFAVORITEIMAGE)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_FAVORITE_IMAGE)
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCOMMENTTEXT, align: VerticalAlign.Bottom },
-          left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.Start },
-          right: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.End },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_COMMENT_TEXT, align: VerticalAlign.Bottom },
+          left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.Start },
+          right: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.End },
         })
         .margin({ top: $r('app.integer.tabcontentoverflow_like_image_margin_top') })
       Text(this.favoriteCount.toString())
         .fontSize($r('app.integer.tabcontentoverflow_like_text_font_size'))
         .fontColor(Color.White)
-        .opacity(CONFIGURATION.TABCONTENTOVERFLOWTEXTOPACITY)
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWFAVORITETEXT)
+        .opacity(CONFIGURATION.TABCONTENT_OVERFLOW_TEXT_OPACITY)
+        .id(STRINGCONFIGURATION.TABCONTEN_TOVERFLOW_FAVORITE_TEXT)
         .textAlign(TextAlign.Center)
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWFAVORITEIMAGE, align: VerticalAlign.Bottom },
-          left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.Start },
-          right: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.End },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_FAVORITE_IMAGE, align: VerticalAlign.Bottom },
+          left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.Start },
+          right: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.End },
         })
         .margin({ top: $r('app.integer.tabcontentoverflow_like_text_margin_top') })
       Image($r('app.media.tabcontentoverflow_share'))
         .width($r('app.integer.tabcontentoverflow_like_image_width'))
         .height($r('app.integer.tabcontentoverflow_like_image_height'))
         .objectFit(ImageFit.ScaleDown)
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWSHAREIMAGE)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_SHARE_IMAGE)
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWFAVORITETEXT, align: VerticalAlign.Bottom },
-          left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.Start },
-          right: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.End },
+          top: { anchor: STRINGCONFIGURATION.TABCONTEN_TOVERFLOW_FAVORITE_TEXT, align: VerticalAlign.Bottom },
+          left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.Start },
+          right: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.End },
         })
         .margin({ top: $r('app.integer.tabcontentoverflow_like_image_margin_top') })
         .onClick(() => {
-          this.showPromptAction();
+          this.utils.showPromptAction();
         })
       Text($r('app.string.tabcontentoverflow_share'))
         .fontSize($r('app.integer.tabcontentoverflow_like_text_font_size'))
         .fontColor(Color.White)
-        .opacity(CONFIGURATION.TABCONTENTOVERFLOWTEXTOPACITY)
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWSHARETEXT)
+        .opacity(CONFIGURATION.TABCONTENT_OVERFLOW_TEXT_OPACITY)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_SHARE_TEXT)
         .textAlign(TextAlign.Center)
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWSHAREIMAGE, align: VerticalAlign.Bottom },
-          left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.Start },
-          right: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.End },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_SHARE_IMAGE, align: VerticalAlign.Bottom },
+          left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.Start },
+          right: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.End },
         })
         .margin({ top: $r('app.integer.tabcontentoverflow_like_text_margin_top') })
     }
@@ -211,16 +205,16 @@ export struct Side {
 // 展示视频相关信息，比如视频作者的昵称、视频文案、搭配的音乐以及发布时间
 @Component
 export struct VideoDes {
-  @State name: string = '@北大是只猫'; // 昵称
-  @State description: string = '今天天气是阴天。'; // 文案
-  @State hotspot: string = ' · 猫长藓要多晒太阳'; // 上升热点
-  @State time: string = '2024-1-3 14:52'; // 发布时间
+  @State name: string = STRINGCONFIGURATION.TABCONTENT_OVERFLOW_VIDEO_DES_NAME; // 昵称
+  @State description: string = STRINGCONFIGURATION.TABCONTENT_OVERFLOW_VIDEO_DES_DESCRIPTION; // 文案
+  @State hotspot: string = STRINGCONFIGURATION.TABCONTENT_OVERFLOW_VIDEO_DES_HOTSPOT; // 上升热点
+  @State time: string = STRINGCONFIGURATION.TABCONTENT_OVERFLOW_VIDEO_DES_TIME; // 发布时间
 
   // 点击未开发功能按钮弹出提示函数
   private showPromptAction() {
     promptAction.showToast({
       message: $r('app.string.tabcontentoverflow_toast_message'),
-      duration: CONFIGURATION.TABCONTENTOVERFLOWDURATION
+      duration: CONFIGURATION.TABCONTENT_OVERFLOW_DURATION
     });
   }
 
@@ -230,43 +224,43 @@ export struct VideoDes {
         .fontSize($r('app.integer.tabcontentoverflow_name_text_font_size'))
         .fontWeight(FontWeight.Bold)
         .fontColor(Color.White)
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWNAMETEXT)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_NAME_TEXT)
         .padding({ left: $r('app.integer.tabcontentoverflow_name_text_margin_left') })
       Text(this.description)
         .fontSize($r('app.integer.tabcontentoverflow_des_text_font_size'))
         .fontColor(Color.White)
-        .maxLines(CONFIGURATION.TABCONTENTOVERFLOWMAXLINE)
+        .maxLines(CONFIGURATION.TABCONTENT_OVERFLOW_MAXLINE)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWDESCRIPTIONTEXT)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_DESCRIPTION_TEXT)
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWNAMETEXT, align: VerticalAlign.Bottom },
-          left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWNAMETEXT, align: HorizontalAlign.Start },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_NAME_TEXT, align: VerticalAlign.Bottom },
+          left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_NAME_TEXT, align: HorizontalAlign.Start },
         })
         .margin({ top: $r('app.integer.tabcontentoverflow_des_text_margin_top') })
         .padding({ left: $r('app.integer.tabcontentoverflow_des_text_padding_left') })
       Text(this.time)
         .fontSize($r('app.integer.tabcontentoverflow_time_text_font_size'))
         .fontColor($r('app.color.tabcontentoverflow_time_text_font_color'))
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWTIMETEXT)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_TIME_TEXT)
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWDESCRIPTIONTEXT, align: VerticalAlign.Bottom },
-          left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWDESCRIPTIONTEXT, align: HorizontalAlign.Start },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_DESCRIPTION_TEXT, align: VerticalAlign.Bottom },
+          left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_DESCRIPTION_TEXT, align: HorizontalAlign.Start },
         })
         .padding({ left: $r('app.integer.tabcontentoverflow_des_text_padding_left') })
       Text()
         .width($r('app.string.tabcontentoverflow_full_size'))
         .height($r('app.integer.tabcontentoverflow_upgrade_height'))
         .backgroundColor($r('app.color.tabcontentoverflow_gray_background_color'))
-        .opacity(CONFIGURATION.TABCONTENTOVERFLOWOPACITY)
+        .opacity(CONFIGURATION.TABCONTENT_OVERFLOW_OPACITY)
         .padding({
           left: $r('app.integer.tabcontentoverflow_upgrade_padding'),
           right: $r('app.integer.tabcontentoverflow_upgrade_padding')
         })
         .margin({ top: $r('app.integer.tabcontentoverflow_gray_background_margin_top') })
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWGRAYBACKGROUND)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_GRAY_BACKGROUND)
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWTIMETEXT, align: VerticalAlign.Bottom },
-          left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWTIMETEXT, align: HorizontalAlign.Start },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_TIME_TEXT, align: VerticalAlign.Bottom },
+          left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_TIME_TEXT, align: HorizontalAlign.Start },
         })
         .onClick(() => {
           this.showPromptAction();
@@ -274,10 +268,10 @@ export struct VideoDes {
       Image($r('app.media.tabcontentoverflow_upgrade_filled'))
         .height($r('app.integer.tabcontentoverflow_upgrade_icon_size'))
         .width($r('app.integer.tabcontentoverflow_upgrade_icon_size'))
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWHOTIMAGE)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_HOT_IMAGE)
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWGRAYBACKGROUND, align: VerticalAlign.Top },
-          left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWGRAYBACKGROUND, align: HorizontalAlign.Start },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_GRAY_BACKGROUND, align: VerticalAlign.Top },
+          left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_GRAY_BACKGROUND, align: HorizontalAlign.Start },
         })
         .margin({
           top: $r('app.integer.tabcontentoverflow_upgrade_filled_margin_top'),
@@ -289,10 +283,10 @@ export struct VideoDes {
       Text($r('app.string.tabcontentoverflow_upgrade_hot'))
         .fontSize($r('app.integer.tabcontentoverflow_upgrade_text_font_size'))
         .fontColor($r('app.color.tabcontentoverflow_up_color'))
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWHOTTEXT)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_HOT_TEXT)
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWHOTIMAGE, align: VerticalAlign.Top },
-          left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWHOTIMAGE, align: HorizontalAlign.End },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_HOT_IMAGE, align: VerticalAlign.Top },
+          left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_HOT_IMAGE, align: HorizontalAlign.End },
         })
         .onClick(() => {
           this.showPromptAction();
@@ -301,11 +295,11 @@ export struct VideoDes {
         .fontSize($r('app.integer.tabcontentoverflow_mus_font_size'))
         .fontColor(Color.White)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWHOTSPOT)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_HOT_SPOT)
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWHOTTEXT, align: VerticalAlign.Top },
-          bottom: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWHOTTEXT, align: VerticalAlign.Bottom },
-          left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWHOTTEXT, align: HorizontalAlign.End },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_HOT_TEXT, align: VerticalAlign.Top },
+          bottom: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_HOT_TEXT, align: VerticalAlign.Bottom },
+          left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_HOT_TEXT, align: HorizontalAlign.End },
         })
         .onClick(() => {
           this.showPromptAction();
@@ -313,11 +307,11 @@ export struct VideoDes {
       Image($r("app.media.tabcontentoverflow_arrow_right"))
         .height($r('app.integer.tabcontentoverflow_upgrade_icon_size'))
         .width($r('app.integer.tabcontentoverflow_upgrade_icon_size'))
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWPEOPLENUMARROW)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_PEOPLE_NUMARROW)
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWHOTTEXT, align: VerticalAlign.Top },
-          bottom: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWHOTTEXT, align: VerticalAlign.Bottom },
-          right: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.End },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_HOT_TEXT, align: VerticalAlign.Top },
+          bottom: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_HOT_TEXT, align: VerticalAlign.Bottom },
+          right: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.End },
         })
         .margin({ right: $r('app.integer.tabcontentoverflow_arrow_right_margin_right') })
         .onClick(() => {
@@ -326,11 +320,11 @@ export struct VideoDes {
       Text($r('app.string.tabcontentoverflow_online_people'))
         .fontSize($r('app.integer.tabcontentoverflow_mus_font_size'))
         .fontColor(Color.White)
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWPEOPLENUM)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_PEOPLE_NUM)
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWPEOPLENUMARROW, align: VerticalAlign.Top },
-          bottom: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWPEOPLENUMARROW, align: VerticalAlign.Bottom },
-          right: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWPEOPLENUMARROW, align: HorizontalAlign.Start },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_PEOPLE_NUMARROW, align: VerticalAlign.Top },
+          bottom: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_PEOPLE_NUMARROW, align: VerticalAlign.Bottom },
+          right: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_PEOPLE_NUMARROW, align: HorizontalAlign.Start },
         })
         .onClick(() => {
           this.showPromptAction();
@@ -338,13 +332,13 @@ export struct VideoDes {
       Divider()
         .vertical(true)
         .color(Color.White)
-        .strokeWidth(CONFIGURATION.TABCONTENTOVERFLOWONE)
+        .strokeWidth(CONFIGURATION.TABCONTENT_OVERFLOW_ONE)
         .height($r('app.integer.tabcontentoverflow_upgrade_text_font_size'))
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWDIVIDER)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_DIVIDER)
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWPEOPLENUMARROW, align: VerticalAlign.Top },
-          bottom: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWPEOPLENUMARROW, align: VerticalAlign.Bottom },
-          right: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWPEOPLENUM, align: HorizontalAlign.Start },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_PEOPLE_NUMARROW, align: VerticalAlign.Top },
+          bottom: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_PEOPLE_NUMARROW, align: VerticalAlign.Bottom },
+          right: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_PEOPLE_NUM, align: HorizontalAlign.Start },
         })
         .margin({ right: $r('app.integer.tabcontentoverflow_divider_margin_right') })
         .onClick(() => {
@@ -358,96 +352,90 @@ export struct VideoDes {
 // 顶部视图
 @Component
 export struct TopView {
-  // 点击未开发功能按钮弹出提示函数
-  private showPromptAction() {
-    promptAction.showToast({
-      message: $r('app.string.tabcontentoverflow_toast_message'),
-      duration: CONFIGURATION.TABCONTENTOVERFLOWDURATION
-    });
-  }
+  private utils = new Utils();
 
   build() {
     RelativeContainer() {
       Image($r("app.media.tabcontentoverflow_search_icon"))
         .width($r('app.integer.tabcontentoverflow_search_icon_width'))
         .height($r('app.integer.tabcontentoverflow_search_icon_height'))
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWSEARCHIMAGE)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_SEARCH_IMAGE)
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: VerticalAlign.Top },
-          left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.Start },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: VerticalAlign.Top },
+          left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.Start },
         })
         .margin({
           top: $r('app.integer.tabcontentoverflow_search_image_margin'),
           left: $r('app.integer.tabcontentoverflow_search_image_margin')
         })
         .onClick(() => {
-          this.showPromptAction();
+          this.utils.showPromptAction();
         })
       Text($r('app.string.tabcontentoverflow_focus'))
         .fontColor($r('app.color.tabcontentoverflow_font_color'))
         .fontSize($r('app.integer.tabcontentoverflow_tab_font_size'))
         .width($r('app.string.tabcontentoverflow_focus_width'))
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWFOLLOWTEXT)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_FOLLOW_TEXT)
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWSEARCHIMAGE, align: VerticalAlign.Top },
-          left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWSEARCHIMAGE, align: HorizontalAlign.End },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_SEARCH_IMAGE, align: VerticalAlign.Top },
+          left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_SEARCH_IMAGE, align: HorizontalAlign.End },
         })
         .textAlign(TextAlign.Center)
         .margin({ left: $r('app.integer.tabcontentoverflow_search_image_margin') })
         .onClick(() => {
-          this.showPromptAction();
+          this.utils.showPromptAction();
         })
       Text($r('app.string.tabcontentoverflow_selected'))
         .fontColor(Color.White)
         .fontSize($r('app.integer.tabcontentoverflow_tab_font_size'))
         .width($r('app.string.tabcontentoverflow_focus_width'))
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWSELECTEDTEXT)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_SELECTED_TEXT)
         .textAlign(TextAlign.Center)
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWFOLLOWTEXT, align: VerticalAlign.Top },
-          left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWFOLLOWTEXT, align: HorizontalAlign.End },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_FOLLOW_TEXT, align: VerticalAlign.Top },
+          left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_FOLLOW_TEXT, align: HorizontalAlign.End },
         })
         .onClick(() => {
-          this.showPromptAction();
+          this.utils.showPromptAction();
         })
       Text($r('app.string.tabcontentoverflow_recommendation'))
         .fontColor($r('app.color.tabcontentoverflow_font_color'))
         .fontSize($r('app.integer.tabcontentoverflow_tab_font_size'))
         .width($r('app.string.tabcontentoverflow_focus_width'))
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWRECOMMENDATIONTEXT)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_RECOMMENDATION_TEXT)
         .textAlign(TextAlign.Center)
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWSELECTEDTEXT, align: VerticalAlign.Top },
-          left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWSELECTEDTEXT, align: HorizontalAlign.End },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_SELECTED_TEXT, align: VerticalAlign.Top },
+          left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_SELECTED_TEXT, align: HorizontalAlign.End },
         })
         .onClick(() => {
-          this.showPromptAction();
+          this.utils.showPromptAction();
         })
       Text($r('app.string.tabcontentoverflow_screeninghall'))
         .fontColor($r('app.color.tabcontentoverflow_font_color'))
         .fontSize($r('app.integer.tabcontentoverflow_tab_font_size'))
         .width($r('app.string.tabcontentoverflow_focus_width'))
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWSCREENINGHALLTEXT)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_SCREENINGHALL_TEXT)
         .textAlign(TextAlign.Center)
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWRECOMMENDATIONTEXT, align: VerticalAlign.Top },
-          left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWRECOMMENDATIONTEXT, align: HorizontalAlign.End },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_RECOMMENDATION_TEXT, align: VerticalAlign.Top },
+          left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_RECOMMENDATION_TEXT, align: HorizontalAlign.End },
         })
         .margin({ right: $r('app.integer.tabcontentoverflow_search_image_margin') })
         .onClick(() => {
-          this.showPromptAction();
+          this.utils.showPromptAction();
         })
       Divider()
         .width($r('app.integer.tabcontentoverflow_tab_divider_width'))
-        .strokeWidth(CONFIGURATION.TABCONTENTOVERFLOWTWO)
+        .strokeWidth(CONFIGURATION.TABCONTENT_OVERFLOW_TWO)
         .color(Color.White)
         .margin({
           top: $r('app.integer.tabcontentoverflow_divider_margin_top')
         })
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWTOPVIEWDIVIDER)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_TOPVIEW_DIVIDER)
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWSELECTEDTEXT, align: VerticalAlign.Bottom },
-          left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWSELECTEDTEXT, align: HorizontalAlign.Center },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_SELECTED_TEXT, align: VerticalAlign.Bottom },
+          left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_SELECTED_TEXT, align: HorizontalAlign.Center },
         })
         .margin({
           top: $r('app.integer.tabcontentoverflow_top_view_divider_margin_top'),
@@ -456,17 +444,17 @@ export struct TopView {
       Image($r("app.media.tabcontentoverflow_add"))
         .width($r('app.integer.tabcontentoverflow_search_icon_width'))
         .height($r('app.integer.tabcontentoverflow_search_icon_height'))
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWADDIMAGE)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_ADD_IMAGE)
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: VerticalAlign.Top },
-          right: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.End },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: VerticalAlign.Top },
+          right: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.End },
         })
         .margin({
           top: $r('app.integer.tabcontentoverflow_search_image_margin'),
           right: $r('app.integer.tabcontentoverflow_search_image_margin')
         })
         .onClick(() => {
-          this.showPromptAction();
+          this.utils.showPromptAction();
         })
     }
     .height($r('app.integer.tabcontentoverflow_top_view_relativecontainer_height'))
