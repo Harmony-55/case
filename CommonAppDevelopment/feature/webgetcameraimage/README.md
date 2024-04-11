@@ -14,7 +14,7 @@
 2. 完成拍照后，将图片在HTML的img标签中显示。
 
 ### 实现思路
-1. 添加Web组件，设置[onShowFileSelector](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-web-0000001774281246#ZH-CN_TOPIC_0000001774281246__onshowfileselector9)属性，接收HTML页面中input的点击事件。在onShowFileSelector中调用invokeCamera接口，拉起原生相机进行拍照，并通过callback回调方法获得照片的uri。然后将uri放在[FileSelectorResult](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-web-0000001774281246#ZH-CN_TOPIC_0000001774281246__fileselectorresult9)中，通过event参数返回给HTML页面。源码参考[MainPage.ets](./src/main/ets/components/mainpage/MainPage.ets)。
+1. 添加Web组件，设置[onShowFileSelector](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-web-0000001860247877#ZH-CN_TOPIC_0000001860247877__onshowfileselector9)属性，接收HTML页面中input的点击事件。在onShowFileSelector中调用invokeCamera接口，拉起原生相机进行拍照，并通过callback回调方法获得照片的uri。然后将uri放在[FileSelectorResult](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-web-0000001860247877#ZH-CN_TOPIC_0000001860247877__fileselectorresult9)中，通过event参数返回给HTML页面。源码参考[MainPage.ets](./src/main/ets/components/mainpage/MainPage.ets)。
 
 ```ts
 ...
@@ -90,4 +90,4 @@ invokeCamera(callback: (uri: string) => void) {
 
 ### 参考资料
 
-[Web组件](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-web-0000001774281246#ZH-CN_TOPIC_0000001774281246__onshowfileselector9)
+[Web组件](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-web-0000001860247877#ZH-CN_TOPIC_0000001860247877__onshowfileselector9)
