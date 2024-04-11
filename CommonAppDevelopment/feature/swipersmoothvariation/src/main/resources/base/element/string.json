@@ -47,6 +47,10 @@
     {
       "name": "two_fr",
       "value": "1fr 1fr"
+    },
+    {
+      "name": "message_custom_dialog",
+      "value": "仅演示,具体功能自行实现"
     }
   ]
 }
