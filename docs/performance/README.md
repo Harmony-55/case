@@ -1163,7 +1163,7 @@ struct ComponentA {
 
 #### 在Release版本中删除Debug日志
 
-Trace会比较消耗系统性能，建议在Release版本删除Debug日志打印。
+虽然在Release版本中不会打印debug级别日志，但是如果在日志的入参中进行了参数拼接，字符串拼接的逻辑还是会执行（详细介绍可参考文章: [避免开发过程中的冗余操作](avoiding-redundant-operations.md)），会有冗余开销，因此建议在Release版本删除Debug日志打印。
 
 反例代码如下：
 ```typescript
