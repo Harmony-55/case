@@ -19,19 +19,19 @@ import { display, window } from '@kit.ArkUI';
 import { ConfigurationConstant } from '@kit.AbilityKit';
 import { CONFIGURATION, STRINGCONFIGURATION } from '../common/Constants';
 import { Side, TopView, VideoDes } from '../view/Side';
+import { logger } from '@ohos/common';
 
 /**
- * tabContent内容外溢效果
+ * tabContent内容可以在tabBar上显示并响应滑动事件
  * 实现步骤：
- * 1.创建Tabs组件，将barHeight设置为0，这样可以自定义tabbar。
- * 2.将tabContent的height设置为calc(100% - 60vp)，zIndex设置为2，这样可以实现tabContent浮于自定义tabbar的上方。
- * 3.视频所属的tabContent，采用RelativeContainer布局，video的height设置为calc(100% - 60vp)。
- * 4.再创建一个位于video底部的RelativeContainer布局，height为60vp用于存放进度条。这样可实现tabContent内容外溢的效果，整个RelativeContainer也可响应手势滑动事件。
- * 5.再设置hitTestBehavior属性使被覆盖的自定义的tabbar可以响应点击事件。
+ * 1.创建Tabs组件，将barHeight设置为0，创建自定义tabBar。
+ * 2.将TabContent的内容分为上下两部分，上半部高度为100% - 60vp，存放video组件，下部分高度为60vp，存放进度条。
+ * 3.将Tabs组件的zIndex属性设置为2，tabContent的视图就可以堆叠在自定义tabBar之上。
+ * 4.再设置hitTestBehavior属性使被覆盖的自定义的tabBar可以响应点击事件。
  */
 @Component
 export struct TabContentOverFlow {
-  @State tabArray: string[] = ['首页', '视频', '商城', '我的'];
+  @State tabArray: string[] = ['app.string.tabcontentoverflow_homepage', 'app.string.tabcontentoverflow_video', 'app.string.tabcontentoverflow_mall', 'app.string.tabcontentoverflow_mine'];
   @State imageArray: string[] = ['app.media.tabcontentoverflow_homepage', 'app.media.tabcontentoverflow_video', 'app.media.tabcontentoverflow_mall', 'app.media.tabcontentoverflow_mine'];
   @State imageClickArray: string[] = ['app.media.tabcontentoverflow_homepage_filled', 'app.media.tabcontentoverflow_video_filled', 'app.media.tabcontentoverflow_mall_filled', 'app.media.tabcontentoverflow_mine_filled'];
   @State index: number = 1;
@@ -59,26 +59,24 @@ export struct TabContentOverFlow {
     setStatusBar(ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT);
   }
 
-  private AnimateTo() {
+  private dragAnimation() {
     animateTo({
-      duration: CONFIGURATION.TABCONTENTOVERFLOWTOASTDURATION,
+      duration: CONFIGURATION.TABCONTENT_OVERFLOW_TOAST_DURATION,
       curve: Curve.EaseOut,
-      onFinish: () => {
-      }
     }, () => {
       this.isTouch = true;
     });
   }
 
   @Builder
-  VideoTabContent() {
+  videoTabContent() {
     /**
      * TODO: 高性能知识点: 界面嵌套带来了渲染和计算的大量开销，造成性能的衰退。使用扁平化布局优化嵌套层级，建议采用相对布局RelativeContainer进行扁平化布局，有效减少容器的嵌套层级，减少组件的创建时间。
      * 优化布局性能:https://gitee.com/harmonyos-cases/cases/blob/master/docs/performance/reduce-view-nesting-levels.md#%E4%BC%98%E5%8C%96%E5%B8%83%E5%B1%80%E6%80%A7%E8%83%BD
      */
     RelativeContainer() {
       Video({
-        src: $r("app.media.tabcontentoverflow_play_video"),
+        src: $rawfile('tabcontentoverflow_play_video.MP4'),
         currentProgressRate: PlaybackSpeed.Speed_Forward_1_00_X,
         previewUri: $r('app.media.tabcontentoverflow_preview'),
         controller: this.videoController
@@ -88,27 +86,27 @@ export struct TabContentOverFlow {
         .objectFit(ImageFit.Cover)
         .autoPlay(false)
         .controls(false)
-        .onPrepared((e?: DurationObject) => {
-          if (e !== undefined) {
-            this.totalTime = e.duration;
+        .onPrepared((event) => {
+          if (event !== undefined) {
+            this.totalTime = event.duration;
           }
         })
         .onFinish(() => {
           this.isPlay = false;
         })
-        .onUpdate((e?: TimeObject) => {
-          if (e !== undefined) {
+        .onUpdate((event) => {
+          if (event !== undefined) {
             if (!this.isTouch) {
               // 当没有进行拖动进度条时，进度条根据播放进度进行变化。
-              this.offsetX = e.time / this.totalTime * (this.screenW - CONFIGURATION.TABCONTENTOVERFLOWINTERVALNUMBER);
+              this.offsetX = event.time / this.totalTime * (this.screenW - CONFIGURATION.TABCONTENT_OVERFLOW_INTERVAL_NUMBER);
               this.positionX = this.offsetX;
             }
           }
         })
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWVIDEO)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_VIDEO)
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: VerticalAlign.Top },
-          left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.Start }
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: VerticalAlign.Top },
+          left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.Start }
         })
         .onClick(() => {
           if (this.isPlay) {
@@ -124,12 +122,12 @@ export struct TabContentOverFlow {
         .width($r('app.integer.tabcontentoverflow_image_width'))
         .height($r('app.integer.tabcontentoverflow_image_height'))
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWVIDEO, align: VerticalAlign.Top },
-          bottom: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWVIDEO, align: VerticalAlign.Bottom },
-          left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.Start },
-          right: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.End },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_VIDEO, align: VerticalAlign.Top },
+          bottom: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_VIDEO, align: VerticalAlign.Bottom },
+          left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.Start },
+          right: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.End },
         })
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWIMAGE)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_IMAGE)
         .onClick(() => {
           if (this.isPlay) {
             this.isPlay = false;
@@ -143,39 +141,39 @@ export struct TabContentOverFlow {
       // 展示视频相关信息,拖动进度条时隐藏。
       VideoDes()
         .alignRules({
-          bottom: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWVIDEO, align: VerticalAlign.Bottom },
-          left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.Start },
+          bottom: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_VIDEO, align: VerticalAlign.Bottom },
+          left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.Start },
         })
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWVIDEODES)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_VIDEODES)
         .margin({ bottom: $r('app.integer.tabcontentoverflow_video_des_margin_bottom') })
         .visibility(this.isTouch ? Visibility.Hidden : Visibility.Visible)
       // 展示视频播放界面右侧用户头像、视频评论数量、收藏数量、分享数量、作者是否被用户关注等信息，拖动进度条时隐藏。
       Side()
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWVIDEO, align: VerticalAlign.Center },
-          right: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.End },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_VIDEO, align: VerticalAlign.Center },
+          right: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.End },
         })
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWSIDE)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_SIDE)
         .margin({ top: $r('app.integer.tabcontentoverflow_side_margin_top') })
         .visibility(this.isTouch ? Visibility.Hidden : Visibility.Visible)
       // 顶部视图
       TopView()
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWVIDEO, align: VerticalAlign.Top },
-          left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.Start },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_VIDEO, align: VerticalAlign.Top },
+          left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.Start },
         })
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWTOPVIEW)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_TOPVIEW)
       // 拖动进度条时展示现在播放哪个到具体的时间点
-      Text(STRINGCONFIGURATION.TABCONTENTOVERFLOWPLAYTIMETEXT + this.playTime)
+      Text(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_PLAYTIME_TEXT + this.playTime)
         .fontSize($r('app.integer.tabcontentoverflow_play_time_text_font_size'))
         .width($r('app.integer.tabcontentoverflow_play_time_text_width'))
         .height($r('app.integer.tabcontentoverflow_play_time_text_height'))
         .textAlign(TextAlign.End)
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWPLAYTIMETEXTID)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_PLAYTIME_TEXT_ID)
         .fontColor($r('app.color.tabcontentoverflow_play_time_text_color'))
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWVIDEO, align: VerticalAlign.Bottom },
-          left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.Center },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_VIDEO, align: VerticalAlign.Bottom },
+          left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.Center },
         })
         .visibility(this.isTouch ? Visibility.Visible : Visibility.Hidden)
         .margin({
@@ -183,29 +181,29 @@ export struct TabContentOverFlow {
           top: $r('app.integer.tabcontentoverflow_play_time_text_margin')
         })
       // 拖动进度条时展示视频总时长
-      Text(STRINGCONFIGURATION.TABCONTENTOVERFLOWTOTALTIMETEXT + this.totalTime)
+      Text(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_TOTALTIME_TEXT + this.totalTime)
         .fontSize($r('app.integer.tabcontentoverflow_play_time_text_font_size'))
         .width($r('app.integer.tabcontentoverflow_play_time_text_width'))
         .height($r('app.integer.tabcontentoverflow_play_time_text_height'))
         .textAlign(TextAlign.Start)
-        .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWTOTALTIMETEXTID)
+        .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_TOTALTIME_TEXT_ID)
         .fontColor($r('app.color.tabcontentoverflow_total_time_text_color'))
         .alignRules({
-          top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWPLAYTIMETEXTID, align: VerticalAlign.Top },
-          left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWPLAYTIMETEXTID, align: HorizontalAlign.End },
+          top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_PLAYTIME_TEXT_ID, align: VerticalAlign.Top },
+          left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_PLAYTIME_TEXT_ID, align: HorizontalAlign.End },
         })
         .visibility(this.isTouch ? Visibility.Visible : Visibility.Hidden)
       // TODO: 知识点：使用三个Text组件来模拟播放进度条，第一个text位置不变，宽度不变。第二个text根据this.offsetX来变换宽度。第三个text根据this.offsetX来translate该组件在x轴的位置。
       RelativeContainer() {
         Text()
-          .width(this.screenW - CONFIGURATION.TABCONTENTOVERFLOWINTERVALNUMBER)
+          .width(this.screenW - CONFIGURATION.TABCONTENT_OVERFLOW_INTERVAL_NUMBER)
           .height(this.isTouch ? $r('app.integer.tabcontentoverflow_text1_touch_height') : $r('app.integer.tabcontentoverflow_text1_height'))
           .borderRadius(this.isTouch ? $r('app.integer.tabcontentoverflow_text1_touch_border_radius') : $r('app.integer.tabcontentoverflow_text1_borderradius'))
           .backgroundColor($r('app.color.tabcontentoverflow_text1_background_color'))
           .translate({
-            y: this.isTouch ? CONFIGURATION.TABCONTENTOVERFLOWTEXTTOUCHTRANSLATE : CONFIGURATION.TABCONTENTOVERFLOWTEXTTRANSLATE
+            y: this.isTouch ? CONFIGURATION.TABCONTENT_OVERFLOW_TEXT_TOUCH_TRANSLATE : CONFIGURATION.TABCONTENT_OVERFLOW_TEXT_TRANSLATE
           })
-          .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWTEXTONEID)
+          .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_TEXTONE_ID)
           .margin({
             top: $r('app.integer.tabcontentoverflow_text1_margin_top'),
             left: $r('app.integer.tabcontentoverflow_text1_margin_left')
@@ -216,12 +214,12 @@ export struct TabContentOverFlow {
           .borderRadius(this.isTouch ? $r('app.integer.tabcontentoverflow_text1_touch_border_radius') : $r('app.integer.tabcontentoverflow_text1_borderradius'))
           .backgroundColor($r('app.color.tabcontentoverflow_text2_background_color'))
           .translate({
-            y: this.isTouch ? CONFIGURATION.TABCONTENTOVERFLOWTEXTTOUCHTRANSLATE : CONFIGURATION.TABCONTENTOVERFLOWTEXTTRANSLATE
+            y: this.isTouch ? CONFIGURATION.TABCONTENT_OVERFLOW_TEXT_TOUCH_TRANSLATE : CONFIGURATION.TABCONTENT_OVERFLOW_TEXT_TRANSLATE
           })
-          .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWTEXTTWOID)
+          .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_TEXTTWO_ID)
           .alignRules({
-            top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWTEXTONEID, align: VerticalAlign.Top },
-            left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWTEXTONEID, align: HorizontalAlign.Start },
+            top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_TEXTONE_ID, align: VerticalAlign.Top },
+            left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_TEXTONE_ID, align: HorizontalAlign.Start },
           })
         Text()
           .width($r('app.integer.tabcontentoverflow_text3_width'))
@@ -230,17 +228,20 @@ export struct TabContentOverFlow {
           .backgroundColor($r('app.color.tabcontentoverflow_text2_background_color'))
           .translate({ x: this.offsetX })
           .visibility(this.isTextButtonVisible ? Visibility.Visible : Visibility.None)
-          .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWTEXTTHREEID)
+          .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_TEXTTHREE_ID)
           .alignRules({
-            top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWTEXTONEID, align: VerticalAlign.Top },
-            left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWTEXTONEID, align: HorizontalAlign.Start },
+            top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_TEXTONE_ID, align: VerticalAlign.Top },
+            left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_TEXTONE_ID, align: HorizontalAlign.Start },
           })
-          .margin({ top: CONFIGURATION.TABCONTENTOVERFLOWTEXTTHREEMARGINTOP,left:CONFIGURATION.TABCONTENTOVERFLOWTEXTTHREEMARGINLEFT })
+          .margin({
+            top: CONFIGURATION.TABCONTENT_OVERFLOW_TEXT_THREE_MARGIN_TOP,
+            left: CONFIGURATION.TABCONTENT_OVERFLOW_TEXT_THREE_MARGIN_LEFT
+          })
       }
-      .id(STRINGCONFIGURATION.TABCONTENTOVERFLOWRELATIVECONTAINER)
+      .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_RELATIVE_CONTAINER)
       .alignRules({
-        top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWVIDEO, align: VerticalAlign.Bottom },
-        left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.Start },
+        top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_VIDEO, align: VerticalAlign.Bottom },
+        left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.Start },
       })
       .width(this.screenW)
       .height($r('app.integer.tabcontentoverflow_tabbar_height'))
@@ -248,28 +249,29 @@ export struct TabContentOverFlow {
       .gesture(
         PanGesture(this.panOption)
           .onActionStart(() => {
-            this.AnimateTo();
+            this.dragAnimation();
             this.isTextButtonVisible = false;
-          })/**
+          })
+          /**
            * TODO: 性能知识点: onActionUpdate是系统高频回调函数，避免在函数中进行冗余或耗时操作，例如应该减少或避免在函数打印日志，会有较大的性能损耗。
-           * 第四板斧：合理使用系统接口，避免冗余操作:https://gitee.com/harmonyos-cases/cases/blob/master/docs/performance/README.md#%E7%AC%AC%E5%9B%9B%E6%9D%BF%E6%96%A7%E5%90%88%E7%90%86%E4%BD%BF%E7%94%A8%E7%B3%BB%E7%BB%9F%E6%8E%A5%E5%8F%A3%E9%81%BF%E5%85%8D%E5%86%97%E4%BD%99%E6%93%8D%E4%BD%9C
+           * 合理使用系统接口，避免冗余操作:https://gitee.com/harmonyos-cases/cases/blob/master/docs/performance/README.md
            */
           .onActionUpdate((event: GestureEvent) => {
-            let playTime = Math.floor(this.offsetX / (this.screenW - CONFIGURATION.TABCONTENTOVERFLOWINTERVALNUMBER) * this.totalTime);
+            let playTime = Math.floor(this.offsetX / (this.screenW - CONFIGURATION.TABCONTENT_OVERFLOW_INTERVAL_NUMBER) * this.totalTime);
             this.offsetX = this.positionX + event.offsetX;
-            if (this.offsetX <= CONFIGURATION.TABCONTENTOVERFLOWZERO) {
-              this.offsetX = CONFIGURATION.TABCONTENTOVERFLOWZERO;
+            if (this.offsetX <= CONFIGURATION.TABCONTENT_OVERFLOW_ZERO) {
+              this.offsetX = CONFIGURATION.TABCONTENT_OVERFLOW_ZERO;
             }
-            if (this.offsetX >= this.screenW - CONFIGURATION.TABCONTENTOVERFLOWINTERVALNUMBER) {
-              this.offsetX = this.screenW - CONFIGURATION.TABCONTENTOVERFLOWINTERVALNUMBER;
+            if (this.offsetX >= this.screenW - CONFIGURATION.TABCONTENT_OVERFLOW_INTERVAL_NUMBER) {
+              this.offsetX = this.screenW - CONFIGURATION.TABCONTENT_OVERFLOW_INTERVAL_NUMBER;
             }
-            if (playTime >= CONFIGURATION.TABCONTENTOVERFLOWTEN) {
+            if (playTime >= CONFIGURATION.TABCONTENT_OVERFLOW_TEN) {
               this.playTime = playTime.toString();
             } else {
-              this.playTime = STRINGCONFIGURATION.TABCONTENTOVERFLOWTIMEZERO + playTime.toString();
+              this.playTime = STRINGCONFIGURATION.TABCONTENT_OVERFLOW_TIME_ZERO + playTime.toString();
             }
             // 拖动后通过this.videoController.setCurrentTime来精准定位视频现在播放位置。
-            this.videoController.setCurrentTime(this.offsetX / (this.screenW - CONFIGURATION.TABCONTENTOVERFLOWINTERVALNUMBER) * this.totalTime, SeekMode.Accurate);
+            this.videoController.setCurrentTime(this.offsetX / (this.screenW - CONFIGURATION.TABCONTENT_OVERFLOW_INTERVAL_NUMBER) * this.totalTime, SeekMode.Accurate);
           })
           .onActionEnd(() => {
             this.positionX = this.offsetX;
@@ -282,10 +284,10 @@ export struct TabContentOverFlow {
 
   build() {
     RelativeContainer() {
-      // TODO: 知识点：将barHeight设置为0，预留60vp给自定义tabbar，TabContent的高度则可以使用calc(100% - 60vp)获取。
+      // TODO: 知识点：将barHeight设置为0，预留60vp给自定义tabBar，TabContent的高度则可以使用calc(100% - 60vp)获取。
       Tabs({ index: this.index, controller: this.tabsController }) {
         TabContent() {
-          Text(STRINGCONFIGURATION.TABCONTENTOVERFLOWHOMEPAGE)
+          Text(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_HOMEPAGE)
             .fontSize($r('app.integer.tabcontentoverflow_tabcontent_text_fontsize'))
         }
         .align(Alignment.Center)
@@ -293,11 +295,11 @@ export struct TabContentOverFlow {
         .width($r('app.string.tabcontentoverflow_full_size'))
 
         TabContent() {
-          this.VideoTabContent();
+          this.videoTabContent();
         }
 
         TabContent() {
-          Text(STRINGCONFIGURATION.TABCONTENTOVERFLOWMALL)
+          Text(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_MALL)
             .fontSize($r('app.integer.tabcontentoverflow_tabcontent_text_fontsize'))
         }
         .align(Alignment.Center)
@@ -305,27 +307,27 @@ export struct TabContentOverFlow {
         .width($r('app.string.tabcontentoverflow_full_size'))
 
         TabContent() {
-          Text(STRINGCONFIGURATION.TABCONTENTOVERFLOWMINE)
+          Text(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_MINE)
             .fontSize($r('app.integer.tabcontentoverflow_tabcontent_text_fontsize'))
         }
         .align(Alignment.Center)
         .height($r('app.string.tabcontentoverflow_video_height'))
         .width($r('app.string.tabcontentoverflow_full_size'))
       }
-      // TODO: 知识点：将zIndex设置为2，TabContent将在tabbar之上，显示的效果就是TabContent外溢的部分在tabbar上。
-      .zIndex(CONFIGURATION.TABCONTENTOVERFLOWZINDEX)
+      // TODO: 知识点：将zIndex设置为2，TabContent将在tabBar之上，显示的效果就是TabContent外溢的部分在tabBar上。
+      .zIndex(CONFIGURATION.TABCONTENT_OVERFLOW_ZINDEX)
       .scrollable(false)
       .barHeight($r('app.integer.tabcontentoverflow_tabs_barheight'))
-      .animationDuration(CONFIGURATION.TABCONTENTOVERFLOWTABSDURATION)
+      .animationDuration(CONFIGURATION.TABCONTENT_OVERFLOW_TABS_DURATION)
       .onChange((index: number) => {
         this.index = index;
       })
       // TODO: 知识点：hitTestBehavior属性可以实现在复杂的多层级场景下，一些组件能够响应手势和事件，而一些组件不能响应手势和事件。HitTestMode.Transparent的效果为，自身响应触摸测试，不会阻塞兄弟节点的触摸测试。
       .hitTestBehavior(HitTestMode.Transparent)
-      .id('tabs')
+      .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_TABS)
       .alignRules({
-        top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: VerticalAlign.Top },
-        left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.Start },
+        top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: VerticalAlign.Top },
+        left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.Start },
       })
 
       // 页签
@@ -335,7 +337,7 @@ export struct TabContentOverFlow {
             Image(this.index === index ? $r(this.imageClickArray[index]) : $r(this.imageArray[index]))
               .width($r('app.integer.tabcontentoverflow_row_column_image_width'))
               .height($r('app.integer.tabcontentoverflow_row_column_image_height'))
-            Text(item)
+            Text($r(item))
               .fontSize($r('app.integer.tabcontentoverflow_row_column_text_font_size'))
               .fontColor(this.index === index ? $r('app.color.tabcontentoverflow_click_color') : $r('app.color.tabcontentoverflow_white'))
           }
@@ -357,40 +359,33 @@ export struct TabContentOverFlow {
       .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
       .backgroundColor($r('app.color.tabcontentoverflow_row_background'))
       .justifyContent(FlexAlign.SpaceAround)
-      .id('tabbar')
+      .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_TABBAR)
       .alignRules({
-        top: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: VerticalAlign.Bottom },
-        left: { anchor: STRINGCONFIGURATION.TABCONTENTOVERFLOWCONTAINER, align: HorizontalAlign.Start },
+        top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: VerticalAlign.Bottom },
+        left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.Start },
       })
     }
   }
 }
 
-interface DurationObject {
-  duration: number;
-}
-
-interface TimeObject {
-  time: number;
-}
-
 async function setStatusBar(currentMode: number): Promise<void> {
   // 获取应用主窗口。
   let windowClass: window.Window;
-  const windowStage: window.WindowStage = AppStorage.get(STRINGCONFIGURATION.TABCONTENTOVERFLOWWINDOWSTAGE) as window.WindowStage;
+  const windowStage: window.WindowStage = AppStorage.get(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_WINDOW_STAGE) as window.WindowStage;
   windowStage.getMainWindow((err, data) => {
     if (err.code) {
+      logger.error('Failed to get Main Window. Cause: ' + JSON.stringify(err));
       return;
     }
     windowClass = data;
     let statusBarColor = '';
     let statusBarContentColor = '';
     if (currentMode === ConfigurationConstant.ColorMode.COLOR_MODE_DARK) {
-      statusBarColor = STRINGCONFIGURATION.TABCONTENTOVERFLOWBLACK;
-      statusBarContentColor = STRINGCONFIGURATION.TABCONTENTOVERFLOWWHITE;
+      statusBarColor = STRINGCONFIGURATION.TABCONTENT_OVERFLOW_BLACK;
+      statusBarContentColor = STRINGCONFIGURATION.TABCONTENT_OVERFLOW_WHITE;
     } else {
-      statusBarColor = STRINGCONFIGURATION.TABCONTENTOVERFLOWWHITE;
-      statusBarContentColor = STRINGCONFIGURATION.TABCONTENTOVERFLOWBLACK;
+      statusBarColor = STRINGCONFIGURATION.TABCONTENT_OVERFLOW_WHITE;
+      statusBarContentColor = STRINGCONFIGURATION.TABCONTENT_OVERFLOW_BLACK;
     }
     const sysBarProps: window.SystemBarProperties = {
       statusBarColor: statusBarColor, // 状态栏背景颜色
@@ -400,6 +395,7 @@ async function setStatusBar(currentMode: number): Promise<void> {
     windowClass.setWindowSystemBarProperties(sysBarProps, (err: BusinessError) => {
       const errCode: number = err.code;
       if (errCode) {
+        logger.error('Failed to set the system bar properties. Cause: ' + JSON.stringify(err));
         return;
       }
     });
