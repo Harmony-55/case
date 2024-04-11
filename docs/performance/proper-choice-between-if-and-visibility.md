@@ -80,12 +80,10 @@ struct WorseUseIf {
       }).width('100%')
       Stack() {
         if (this.isVisible) {// 使用条件渲染切换，会频繁创建与销毁组件
-          Scroll() {
-            Column() {
-              ForEach(this.data, (item: number) => {
-                Image($r('app.media.icon')).width('25%').height('12.5%')
-              }, (item: number) => item.toString())
-            }
+          Column() {
+            ForEach(this.data, (item: number) => {
+              Image($r('app.media.icon')).width('25%').height('12.5%')
+            }, (item: number) => item.toString())
           }
         }
       }
@@ -116,15 +114,13 @@ struct BetterUseVisibility {
       Button("Switch visible and hidden").onClick(() => {
         this.isVisible = !(this.isVisible);
       }).width('100%')
-      Stack() {
-        Scroll() {
-          Column() {
-            ForEach(this.data, (item: number) => {
-              Image($r('app.media.icon')).width('25%').height('12.5%')
-            }, (item: number) => item.toString())
-          }
-        }.visibility(this.isVisible ? Visibility.Visible : Visibility.None)// 使用显隐控制切换，不会频繁创建与销毁组件
-      }
+      Scroll() {
+        Column() {
+          ForEach(this.data, (item: number) => {
+            Image($r('app.media.icon')).width('25%').height('12.5%')
+          }, (item: number) => item.toString())
+        }
+      }.visibility(this.isVisible ? Visibility.Visible : Visibility.None)// 使用显隐控制切换，不会频繁创建与销毁组件
     }
   }
 }

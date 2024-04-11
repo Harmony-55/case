@@ -15,7 +15,7 @@
 
 /**
  * 图标的数据类
-*/
+ */
 export class IconDataModel {
   id: number;
   span: number;
