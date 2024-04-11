@@ -74,6 +74,7 @@
      .scrollBar(BarState.Off)
      .margin({ left: $r('app.string.layout_10'), right: $r('app.string.layout_10') })
      .width($r('app.string.layout_90_percent'))
+     .height($r('app.string.layout_100_percent'))
      .onReachStart(() => { // TODO：知识点：通过onReachStart回调，更新列表是否位于顶部的状态更新，以控制仅在顶部时才触发标题下移放大动效
        this.atStart = true;
      })
