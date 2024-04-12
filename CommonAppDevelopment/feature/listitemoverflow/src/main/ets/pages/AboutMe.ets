@@ -29,14 +29,7 @@ import promptAction from '@ohos.promptAction';
 
 const ITEMOVERFLOW_LIST_SPACING = 20;
 
-@Extend(Image)
-function imageStyle() {
-  .width($r("app.integer.itemoverflow_icon_size"))
-  .height($r("app.integer.itemoverflow_icon_size"))
-  .margin($r("app.integer.itemoverflow_default_margin"))
-}
-
-@Extend(ListItem)
+@Extend(Row)
 function toastOnClick(msg: ResourceStr) {
   .clickEffect({ level: ClickEffectLevel.HEAVY })
   .onClick(() => {
@@ -44,190 +37,218 @@ function toastOnClick(msg: ResourceStr) {
   })
 }
 
+@Extend(Image)
+function imageStyle() {
+  .width($r("app.integer.itemoverflow_icon_size"))
+  .height($r("app.integer.itemoverflow_icon_size"))
+  .margin($r("app.integer.itemoverflow_default_margin"))
+}
+
 @Preview
 @Component
 export struct AboutMe {
   build() {
     // TODO 知识点：List占满整个窗口或者不可滚动的情况下，也可以可以在List外部使用Row占位
-    // Row().height($r("app.integer.itemoverflow_avatar_outer_padding_height")) // 占位组件
+    // Row().height($r("app.integer.itemoverflow_avatar_outer_padding_height")) // 方式二：占位组件
     List({ initialIndex: 0, space: ITEMOVERFLOW_LIST_SPACING }) {
       // TODO 知识点：在List内部使用ListItem占位，包住超出的区域
-      ListItem().height($r("app.integer.itemoverflow_avatar_padding_height")).selectable(false) // 占位组件
+      // 占位组件
+      ListItem().height($r("app.integer.itemoverflow_avatar_padding_height")).selectable(false)
+      // 用户信息
       ListItemGroup({ style: ListItemGroupStyle.CARD }) {
         ListItem({ style: ListItemStyle.CARD }) {
-          Row() {
-            // TODO 知识点：通过设置负的margin值，移动头像框位置，使其超出父组件范围
-            Image($r("app.media.io_user_portrait"))
-              .width($r("app.integer.itemoverflow_avatar_size"))
-              .height($r("app.integer.itemoverflow_avatar_size"))
-              .margin({
-                top: $r("app.integer.itemoverflow_avatar_top_margin"),
-                left: $r("app.integer.itemoverflow_default_margin")
-              })
-              .borderRadius($r("app.integer.itemoverflow_avatar_border_radius"))
-              .clip(true)
-            Text($r("app.string.listitem_overflow_nickname"))
-              .fontSize($r("sys.float.ohos_id_text_size_sub_title1"))
-              .margin($r("app.integer.itemoverflow_default_margin"))
-              .fontWeight(FontWeight.Bold)
-          }.width("100%")
+          this.userInfoItem(
+            $r("app.media.io_user_portrait"),
+            $r("app.string.listitem_overflow_nickname"),
+            $r("app.string.listitem_overflow_toast_no_edit")
+          )
         }.height($r("app.integer.itemoverflow_default_item_height"))
-        .toastOnClick($r("app.string.listitem_overflow_toast_no_edit"))
-
         ListItem({ style: ListItemStyle.CARD }) {
-          Text($r("app.string.listitem_overflow_signature"))
-            .width("100%")
-            .fontSize($r("sys.float.ohos_id_text_size_body2"))
-            .fontColor(Color.Grey)
-            .margin($r("app.integer.itemoverflow_default_margin"))
+          this.signItem(
+            $r("app.string.listitem_overflow_signature"),
+            $r("app.string.listitem_overflow_toast_no_edit")
+          )
         }.height($r("app.integer.itemoverflow_default_item_height"))
-        .toastOnClick($r("app.string.listitem_overflow_toast_no_edit"))
       }
       .divider({ strokeWidth: 1, color: $r('app.color.aboubtme_pageBcColor') })
-
+      // 功能列表
       ListItemGroup({ style: ListItemGroupStyle.CARD }) {
         ListItem({ style: ListItemStyle.CARD }) {
-          Row() {
-            Image($r("app.media.io_bank_cards")).imageStyle()
-            Text($r("app.string.listitem_overflow_purse"))
-              .fontSize($r("sys.float.ohos_id_text_size_body1"))
-              .margin($r("app.integer.itemoverflow_default_margin"))
-          }.width("100%")
-        }
-        .height($r("app.integer.itemoverflow_default_item_height"))
-        .toastOnClick($r("app.string.listitem_overflow_toast_no_card"))
-
+          this.featureItem(
+            $r("app.media.io_bank_cards"),
+            $r("app.string.listitem_overflow_purse"),
+            $r("app.string.listitem_overflow_toast_no_card")
+          )
+        }.height($r("app.integer.itemoverflow_default_item_height"))
         ListItem({ style: ListItemStyle.CARD }) {
-          Row() {
-            Image($r("app.media.io_gift_cards")).imageStyle()
-            Text($r("app.string.listitem_overflow_gift_cards"))
-              .fontSize($r("sys.float.ohos_id_text_size_body1"))
-              .margin($r("app.integer.itemoverflow_default_margin"))
-          }.width("100%")
-        }
-        .height($r("app.integer.itemoverflow_default_item_height"))
-        .toastOnClick($r("app.string.listitem_overflow_toast_no_gift_cards"))
-
+          this.featureItem(
+            $r("app.media.io_gift_cards"),
+            $r("app.string.listitem_overflow_gift_cards"),
+            $r("app.string.listitem_overflow_toast_no_gift_cards")
+          )
+        }.height($r("app.integer.itemoverflow_default_item_height"))
         ListItem({ style: ListItemStyle.CARD }) {
-          Row() {
-            Image($r("app.media.io_credit_card")).imageStyle()
-            Text($r("app.string.listitem_overflow_credit_card"))
-              .fontSize($r("sys.float.ohos_id_text_size_body1"))
-              .margin($r("app.integer.itemoverflow_default_margin"))
-          }.width("100%")
-        }
-        .height($r("app.integer.itemoverflow_default_item_height"))
-        .toastOnClick($r("app.string.listitem_overflow_toast_no_credit_card"))
-
+          this.featureItem(
+            $r("app.media.io_credit_card"),
+            $r("app.string.listitem_overflow_credit_card"),
+            $r("app.string.listitem_overflow_toast_no_credit_card")
+          )
+        }.height($r("app.integer.itemoverflow_default_item_height"))
         ListItem({ style: ListItemStyle.CARD }) {
-          Row() {
-            Image($r("app.media.io_payment")).imageStyle()
-            Text($r("app.string.listitem_overflow_payment"))
-              .fontSize($r("sys.float.ohos_id_text_size_body1"))
-              .margin($r("app.integer.itemoverflow_default_margin"))
-          }.width("100%")
-        }
-        .height($r("app.integer.itemoverflow_default_item_height"))
-        .toastOnClick($r("app.string.listitem_overflow_toast_no_payment"))
-
+          this.featureItem(
+            $r("app.media.io_payment"),
+            $r("app.string.listitem_overflow_payment"),
+            $r("app.string.listitem_overflow_toast_no_payment")
+          )
+        }.height($r("app.integer.itemoverflow_default_item_height"))
         ListItem({ style: ListItemStyle.CARD }) {
-          Row() {
-            Image($r("app.media.io_health")).imageStyle()
-            Text($r("app.string.listitem_overflow_health"))
-              .fontSize($r("sys.float.ohos_id_text_size_body1"))
-              .margin($r("app.integer.itemoverflow_default_margin"))
-          }.width("100%")
-        }
-        .height($r("app.integer.itemoverflow_default_item_height"))
-        .toastOnClick($r("app.string.listitem_overflow_toast_no_health"))
-
+          this.featureItem(
+            $r("app.media.io_health"),
+            $r("app.string.listitem_overflow_health"),
+            $r("app.string.listitem_overflow_toast_no_health")
+          )
+        }.height($r("app.integer.itemoverflow_default_item_height"))
         ListItem({ style: ListItemStyle.CARD }) {
-          Row() {
-            Image($r("app.media.io_travel")).imageStyle()
-            Text($r("app.string.listitem_overflow_travel"))
-              .fontSize($r("sys.float.ohos_id_text_size_body1"))
-              .margin($r("app.integer.itemoverflow_default_margin"))
-          }.width("100%")
-        }
-        .height($r("app.integer.itemoverflow_default_item_height"))
-        .toastOnClick($r("app.string.listitem_overflow_toast_no_travel"))
-
+          this.featureItem(
+            $r("app.media.io_travel"),
+            $r("app.string.listitem_overflow_travel"),
+            $r("app.string.listitem_overflow_toast_no_travel")
+          )
+        }.height($r("app.integer.itemoverflow_default_item_height"))
         ListItem({ style: ListItemStyle.CARD }) {
-          Row() {
-            Image($r("app.media.io_ticket")).imageStyle()
-            Text($r("app.string.listitem_overflow_ticket"))
-              .fontSize($r("sys.float.ohos_id_text_size_body1"))
-              .margin($r("app.integer.itemoverflow_default_margin"))
-          }.width("100%")
-        }
-        .height($r("app.integer.itemoverflow_default_item_height"))
-        .toastOnClick($r("app.string.listitem_overflow_toast_no_ticket"))
+          this.featureItem(
+            $r("app.media.io_ticket"),
+            $r("app.string.listitem_overflow_ticket"),
+            $r("app.string.listitem_overflow_toast_no_ticket")
+          )
+        }.height($r("app.integer.itemoverflow_default_item_height"))
       }
       .divider({
         strokeWidth: 1,
         color: $r('app.color.aboubtme_pageBcColor'),
         startMargin: $r("app.integer.itemoverflow_divide_start_margin")
       })
-
+      // 其他
       ListItemGroup({ style: ListItemGroupStyle.CARD }) {
         ListItem({ style: ListItemStyle.CARD }) {
-          Row() {
-            Image($r("app.media.io_highlightsed")).imageStyle()
-            Text($r("app.string.listitem_overflow_favorite"))
-              .fontSize($r("sys.float.ohos_id_text_size_body1"))
-              .margin($r("app.integer.itemoverflow_default_margin"))
-          }.width("100%")
+          this.featureItem(
+            $r("app.media.io_highlightsed"),
+            $r("app.string.listitem_overflow_favorite"),
+            $r("app.string.listitem_overflow_toast_no_favorite")
+          )
         }.height($r("app.integer.itemoverflow_default_item_height"))
-        .toastOnClick($r("app.string.listitem_overflow_toast_no_favorite"))
-
         ListItem({ style: ListItemStyle.CARD }) {
-          Row() {
-            Image($r("app.media.io_settings")).imageStyle()
-            Text($r("app.string.listitem_overflow_settings"))
-              .fontSize($r("sys.float.ohos_id_text_size_body1"))
-              .margin($r("app.integer.itemoverflow_default_margin"))
-          }.width("100%")
+          this.featureItem(
+            $r("app.media.io_settings"),
+            $r("app.string.listitem_overflow_settings"),
+            $r("app.string.listitem_overflow_toast_no_settings")
+          )
         }.height($r("app.integer.itemoverflow_default_item_height"))
-        .toastOnClick($r("app.string.listitem_overflow_toast_no_settings"))
-
         ListItem({ style: ListItemStyle.CARD }) {
-          Row() {
-            Image($r("app.media.io_about")).imageStyle()
-            Text($r("app.string.listitem_overflow_about"))
-              .fontSize($r("sys.float.ohos_id_text_size_body1"))
-              .margin($r("app.integer.itemoverflow_default_margin"))
-          }.width("100%")
+          this.featureItem(
+            $r("app.media.io_about"),
+            $r("app.string.listitem_overflow_about"),
+            $r("app.string.listitem_overflow_toast_about")
+          )
         }.height($r("app.integer.itemoverflow_default_item_height"))
-        .toastOnClick($r("app.string.listitem_overflow_toast_about"))
       }
       .divider({
         strokeWidth: 1,
         color: $r('app.color.aboubtme_pageBcColor'),
         startMargin: $r("app.integer.itemoverflow_divide_start_margin")
       })
-
+      // 页脚
       ListItem() {
-        Row() {
-          Text($r("app.string.listitem_overflow_logout"))
-            .fontSize($r("sys.float.ohos_id_text_size_body2"))
-            .fontColor(Color.Red)
-            .margin($r("app.integer.itemoverflow_default_margin"))
-            .onClick(() => {
-              DynamicsRouter.pop()
-            })
-        }.justifyContent(FlexAlign.Center).width('100%')
+        this.footerItem($r("app.string.listitem_overflow_logout"))
       }.height($r("app.integer.itemoverflow_default_item_height"))
     }
     .layoutWeight(1)
     .listDirection(Axis.Vertical)
     .edgeEffect(EdgeEffect.Spring)
     .backgroundColor($r('app.color.aboubtme_pageBcColor'))
-    .width('100%')
-    .height('100%')
+    .width($r('app.string.full_size'))
+    .height($r('app.string.full_size'))
 
     // TODO 知识点：由于List组件clip属性默认为true，若使用在List外占位的方式，需同时设置List的clip属性为false：
-    // 此时，List内组件将不再根据List进行形状裁剪，允许滚动时内部组件溢出List的布局范围
-    // .clip(false)
+    // .clip(false) // 方式二：List内组件将不再根据List进行形状裁剪，允许滚动时内部组件溢出List的布局范围
+  }
+
+  /**
+   * 用户信息组件。
+   * @param portrait 头像图片
+   * @param username 用户名
+   * @param prompt 点击后的提示语
+   */
+  @Builder userInfoItem(portrait: ResourceStr, username: ResourceStr, prompt: ResourceStr) {
+    Row() {
+      // TODO 知识点：通过设置负的margin值，移动头像框位置，使其超出父组件范围
+      Image(portrait)
+        .width($r("app.integer.itemoverflow_avatar_size"))
+        .height($r("app.integer.itemoverflow_avatar_size"))
+        .margin({
+          top: $r("app.integer.itemoverflow_avatar_top_margin"),
+          left: $r("app.integer.itemoverflow_default_margin")
+        })
+        .borderRadius($r("app.integer.itemoverflow_avatar_border_radius"))
+        .clip(true)
+      Text(username)
+        .fontSize($r("sys.float.ohos_id_text_size_sub_title1"))
+        .margin($r("app.integer.itemoverflow_default_margin"))
+        .fontWeight(FontWeight.Bold)
+    }
+    .width("100%")
+    .toastOnClick(prompt)
+  }
+
+  /**
+   * 个性签名组件。
+   * @param text 个性签名
+   * @param prompt 点击后的提示语
+   */
+  @Builder signItem(text: ResourceStr, prompt: ResourceStr) {
+    Text(text)
+      .width("100%")
+      .fontSize($r("sys.float.ohos_id_text_size_body2"))
+      .fontColor(Color.Grey)
+      .margin($r("app.integer.itemoverflow_default_margin"))
+      .width('100%')
+      .clickEffect({ level: ClickEffectLevel.HEAVY })
+      .onClick(() => {
+        promptAction.showToast({ message: prompt });
+      })
+  }
+
+  /**
+   * 功能组件。
+   * @param icon 图标
+   * @param text 标签
+   * @param prompt 点击后的提示语
+   */
+  @Builder featureItem(icon: ResourceStr, text: ResourceStr, prompt: ResourceStr) {
+    Row() {
+      Image(icon).imageStyle()
+      Text(text)
+        .fontSize($r("sys.float.ohos_id_text_size_body1"))
+        .margin($r("app.integer.itemoverflow_default_margin"))
+    }
+    .width("100%")
+    .toastOnClick(prompt)
+  }
+
+  /**
+   * 页脚组件
+   * @param text 标签
+   */
+  @Builder footerItem(text: ResourceStr) {
+    Text(text)
+      .fontSize($r("sys.float.ohos_id_text_size_body2"))
+      .fontColor(Color.Red)
+      .margin($r("app.integer.itemoverflow_default_margin"))
+      .onClick(() => {
+        DynamicsRouter.pop()
+      })
+      .width('100%')
+      .textAlign(TextAlign.Center)
   }
 }
 
