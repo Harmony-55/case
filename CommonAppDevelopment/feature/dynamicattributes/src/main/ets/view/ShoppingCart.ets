@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 import { MyDataSource } from '../common/LazyForEach';
-import { CommodityText, BarModifier, CheckboxModifier, TextType, ImageModifier, ButtonModifier } from '../common/AttributeModifier';
+import { CommodityText,BarModifier,CheckboxModifier,TextType,ImageModifier,ButtonModifier } from '../common/AttributeModifier';
 import { BottomBar, ImageText } from '../common/CommonText';
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 import { window } from '@kit.ArkUI';
@@ -28,16 +28,9 @@ import { window } from '@kit.ArkUI';
  * 2.使用方分别实现Image组件和Text组件的AttributeModifier接口实现类。
  * 3.使用方创建Image组件和Text组件的AttributeModifier接口实现类实例，并作为提供方自定义组件CustomImageText的入参传入。
  * */
-
 @Component
 export struct ShoppingCart {
   private data: MyDataSource = new MyDataSource();
-  // TODO：知识点：使用方创建提供方的AttributeModifier实现类实例
-  @State textOne: CommodityText = new CommodityText(TextType.TYPE_ONE, 15);
-  @State textTwo: CommodityText = new CommodityText(TextType.TYPE_TWO, 17);
-  @State textThree: CommodityText = new CommodityText(TextType.TYPE_Three, 15);
-  @State imageModifier: ImageModifier = new ImageModifier(100, 100);
-  @State checkboxModifier: CheckboxModifier = new CheckboxModifier();
 
   aboutToAppear() {
     for (let i = 1; i <= 20; i++) {
@@ -83,59 +76,12 @@ export struct ShoppingCart {
           // TODO：知识点：数据懒加载
           LazyForEach(this.data, (item: string) => {
             ListItem() {
-              Column() {
-                // 店铺信息
-                Row() {
-                  Checkbox()
-                    .attributeModifier(this.checkboxModifier)
-
-                  Row()
-                    .borderRadius($r('app.float.float_5'))
-                    .width($r('app.float.float_20'))
-                    .height($r('app.float.float_20'))
-                    .backgroundColor($r('app.color.iconColor'))
-                    .margin({ right: $r('app.float.float_5') })
-                  Text($r('app.string.store_name'))
-                    .attributeModifier(this.textOne)
-                    .fontColor($r('sys.color.ohos_id_counter_title_font_color'))
-                }
-                .width(($r('app.string.max_size')))
-                .height($r('app.float.float_20'))
-
-                // 商品信息
-                // TODO：知识点 AttributeModifier实例作为提供方自定义组件ImageText的入参传入。
-                ImageText({
-                  item: item,
-                  textOne: this.textOne,
-                  textTwo: this.textTwo,
-                  textThree: this.textThree,
-                  imageModifier: this.imageModifier,
-                  imageSrc: $r('app.media.icon'),
-                  checkboxModifier: this.checkboxModifier,
-                  textOneContent: $r('app.string.commodity_price'),
-                  textTwoContent: $r('app.string.commodity_name'),
-                  textThreeContent: $r('app.string.commodity_model')
-                })
-                  .onClick(() => {
-                    // 动态路由跳转
-                    DynamicsRouter.push(RouterInfo.DYNAMIC_ATTRIBUTES_DETAILS);
-                  })
-              }
-              .padding($r('app.float.float_15'))
-              .margin({
-                top: $r('app.float.float_5'),
-                bottom: $r('app.float.float_5'),
-                right: $r('app.float.float_10'),
-                left: $r('app.float.float_10')
-              })
-              .height($r('app.float.float_160'))
-              .backgroundColor($r('app.color.white'))
-              .borderRadius($r('app.float.float_20'))
+              ShoppingInfo({ item: item })
             }
           }, (item: string) => item)
         }
         .backgroundColor($r('sys.color.ohos_id_color_component_normal'))
-        .height($r('app.string.list_height') )
+        .height($r('app.string.list_height'))
       }
 
       BottomBar({
@@ -145,6 +91,68 @@ export struct ShoppingCart {
       })
     }
     .height('100%')
+  }
+}
+
+@Component
+struct ShoppingInfo {
+  // TODO：知识点：使用方创建提供方的AttributeModifier实现类实例
+  @Prop item: string
+  @State textOne: CommodityText = new CommodityText(TextType.TYPE_ONE, 15);
+  @State textTwo: CommodityText = new CommodityText(TextType.TYPE_TWO, 17);
+  @State textThree: CommodityText = new CommodityText(TextType.TYPE_Three, 15);
+  @State imageModifier: ImageModifier = new ImageModifier(100, 100);
+  @State checkboxModifier: CheckboxModifier = new CheckboxModifier();
+
+  build() {
+    Column() {
+      // 店铺信息
+      Row() {
+        Checkbox()
+          .attributeModifier(this.checkboxModifier)
+
+        Row()
+          .borderRadius($r('app.float.float_5'))
+          .width($r('app.float.float_20'))
+          .height($r('app.float.float_20'))
+          .backgroundColor($r('app.color.iconColor'))
+          .margin({ right: $r('app.float.float_5') })
+        Text($r('app.string.store_name'))
+          .attributeModifier(this.textOne)
+          .fontColor($r('sys.color.ohos_id_counter_title_font_color'))
+      }
+      .width(($r('app.string.max_size')))
+      .height($r('app.float.float_20'))
+
+      // 商品信息
+      // TODO：知识点 AttributeModifier实例作为提供方自定义组件ImageText的入参传入。
+      ImageText({
+        item: this.item,
+        textOne: this.textOne,
+        textTwo: this.textTwo,
+        textThree: this.textThree,
+        imageModifier: this.imageModifier,
+        imageSrc: $r('app.media.icon'),
+        checkboxModifier: this.checkboxModifier,
+        textOneContent: $r('app.string.commodity_price'),
+        textTwoContent: $r('app.string.commodity_name'),
+        textThreeContent: $r('app.string.commodity_model')
+      })
+        .onClick(() => {
+          // 动态路由跳转
+          DynamicsRouter.push(RouterInfo.DYNAMIC_ATTRIBUTES_DETAILS);
+        })
+    }
+    .padding($r('app.float.float_15'))
+    .margin({
+      top: $r('app.float.float_5'),
+      bottom: $r('app.float.float_5'),
+      right: $r('app.float.float_10'),
+      left: $r('app.float.float_10')
+    })
+    .height($r('app.float.float_160'))
+    .backgroundColor($r('app.color.white'))
+    .borderRadius($r('app.float.float_20'))
   }
 }
 
