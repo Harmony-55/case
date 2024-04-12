@@ -10,13 +10,13 @@ List组件clip属性默认为true，超出容器边缘的子组件会按照List�
 
 ### 效果图预览
 
-![](../../product/entry/src/main/resources/base/media/listitem_overflow.jpg)
+![](../../product/entry/src/main/resources/base/media/listitem_overflow.gif)
 
 **使用说明**：
 
 * 上下滑动屏幕，可以查看整个列表。
 
-### 实现步骤
+### 实现步骤（方式一）
 
 1. 通过设置负的margin值，移动组件位置，使其超出父组件范围。
 ```typescript
@@ -40,7 +40,7 @@ List() {
 }
 ```
 
-## 实现步骤（另一种方式）
+### 实现步骤（方式二）
 
 1. 通过设置负的margin值，移动组件位置，使其超出父组件范围。
 ```typescript
