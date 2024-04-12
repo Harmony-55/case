@@ -1,7 +1,7 @@
 {
   "integer": [
     {
-      "name": "positionY",
+      "name": "offsetY",
       "value": 30
     },
     {
