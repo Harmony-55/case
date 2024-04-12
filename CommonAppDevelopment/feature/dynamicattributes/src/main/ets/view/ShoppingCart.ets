@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 import { MyDataSource } from '../common/LazyForEach';
-import { CommodityText,BarModifier,CheckboxModifier,TextType,ImageModifier,ButtonModifier } from '../common/AttributeModifier';
+import { CommodityText, BarModifier, CheckboxModifier, TextType, ImageModifier, ButtonModifier } from '../common/AttributeModifier';
 import { BottomBar, ImageText } from '../common/CommonText';
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 import { window } from '@kit.ArkUI';
