@@ -39,7 +39,7 @@ export struct SecondaryLinkExample {
     // 构造数据
     for (let i = 0; i < TAG_LIST_LENGTH; i++) {
       this.tagLists.push(`类别${i + 1}`);
-      let tempData: Array<CustomDataType> = new Array(CONTENT_PER_TAG).fill({ desc: '内容数据', tag: `类别${i + 1}` });
+      const tempData: Array<CustomDataType> = new Array(CONTENT_PER_TAG).fill({ desc: '内容数据', tag: `类别${i + 1}` });
       this.records.push(i * CONTENT_PER_TAG);
       this.contentData.pushData(tempData);
     }
@@ -50,8 +50,8 @@ export struct SecondaryLinkExample {
    * 监听一级列表获焦索引变化
    */
   onIndexChange() {
-    let start = this.tagIndexPosition.start;
-    let end = this.tagIndexPosition.end;
+    const start = this.tagIndexPosition.start;
+    const end = this.tagIndexPosition.end;
     if ((this.currentTagIndex === end || this.currentTagIndex === end - 1)) {
       let leftScrollCount: number = this.currentTagIndex + 2;
       leftScrollCount = leftScrollCount >= this.tagLists.length - 1 ? this.tagLists.length - 1 : leftScrollCount;
@@ -123,7 +123,7 @@ export struct SecondaryLinkExample {
               .onClick(() => {
                 // TODO:知识点: 3.点击一级列表后，通过一级列表索引获取二级列表索引，分别操作不同的Scroller对象使列表滚动到指定位置
                 this.currentTagIndex = index;
-                let itemIndex = this.findItemIndex(index);
+                const itemIndex = this.findItemIndex(index);
                 this.scroller.scrollToIndex(itemIndex, true);
               })
             }
@@ -171,7 +171,8 @@ export struct SecondaryLinkExample {
                 .alignItems(HorizontalAlign.Start)
                 .justifyContent(FlexAlign.SpaceEvenly)
                 .height('100%')
-              }.backgroundColor($r('app.color.white'))
+              }
+              .backgroundColor($r('app.color.white'))
               .height(COMPONENT_STYLE.SUB_ITEM_HEIGHT)
             }
             .padding({
@@ -182,13 +183,16 @@ export struct SecondaryLinkExample {
 
           ListItem() {
             Column() {
-              Text($r('app.string.nomore')).fontColor($r('sys.color.ohos_fa_text_secondary'))
+              Text($r('app.string.nomore'))
+                .fontColor($r('sys.color.ohos_fa_text_secondary'))
               Row()
                 .width('100%')
                 .layoutWeight(1)
                 .constraintSize({ maxHeight: COMPONENT_STYLE.BOTTOM_TOAST_TEXT_MAX_HEIGHT })
             }
-          }.width('100%').margin({ top: $r('sys.float.ohos_id_card_margin_middle') })
+          }
+          .width('100%')
+          .margin({ top: $r('sys.float.ohos_id_card_margin_middle') })
         }
         .scrollBar(BarState.Off)
         .listDirection(Axis.Vertical) // 列表排列方向水平
@@ -208,13 +212,15 @@ export struct SecondaryLinkExample {
         // 性能知识点:onScrollIndex事件在列表滚动时频繁执行，在回调中需要尽量减少耗时和冗余操作，例如减少不必要的日志打印
         .onScrollIndex((start: number) => {
           // TODO:知识点: 4.滑动二级列表触发组件滚动事件后，返回列表可视区域的第一个item对应的索引值，当前通过二级列表索引获取一级列表索引，操作一级列表Scroller对象使列表滚动到指定位置
-          let currentClassIndex = this.findClassIndex(start);
+          const currentClassIndex = this.findClassIndex(start);
           if (currentClassIndex !== this.currentTagIndex && this.isClickTagList !== true) {
             this.currentTagIndex = currentClassIndex;
             this.classifyScroller.scrollToIndex(currentClassIndex, true);
           }
         })
-      }.width('100%').layoutWeight(1)
+      }
+      .width('100%')
+      .layoutWeight(1)
     }
   }
 }
