@@ -406,6 +406,22 @@
     {
       "name": "webcustompressmenu",
       "srcPath": "./feature/webcustompressmenu"
+    },
+    {
+      "name": "bottompanelslide",
+      "srcPath": "./feature/bottompanelslide"
+    },
+    {
+      "name": "danmakuplayer",
+      "srcPath": "./feature/danmakuplayer"
+    },
+    {
+      "name": "listexchange",
+      "srcPath": "./feature/listexchange"
+    },
+    {
+      "name": "tabcontentoverflow",
+      "srcPath": "./feature/tabcontentoverflow"
     }
   ]
 }
