@@ -182,7 +182,7 @@ export struct DecompressFileView {
 
       // 解压后的文件列表组件
       List() {
-        // 性能：使用LazyForEach加载文件列表，https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/performance/lazyforeach_optimization.md/
+        // 性能：使用LazyForEach加载文件列表，https://gitee.com/harmonyos-cases/cases/blob/master/docs/performance/lazyforeach_optimization.md
         LazyForEach(this.fileListData, (item: FileItem) => {
           ListItem() {
             FileListItem({ item: item })

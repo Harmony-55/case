@@ -15,6 +15,7 @@
 import { TopTabContent } from '../model/DataModel';
 import { VideoSwiper } from './VideoSwiper';
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { promptAction } from '@kit.ArkUI';
 
 /**
  * 实现步骤：
@@ -39,6 +40,10 @@ export struct ShortVideo {
         Image($r("app.media.search_icon"))
           .width($r('app.integer.search_icon_width'))
           .height($r('app.integer.search_icon_height'))
+          .onClick(() => {
+            // 调用Toast显示提示：此样式仅为案例演示
+            promptAction.showToast({ message: $r('app.string.demo_toast_tips')});
+          })
         List({ scroller: this.scroller }) {
           /*
            *性能知识点：列表中数据较多且不确定的情况下，使用LazyForEach进行数据循环渲染。
@@ -51,6 +56,10 @@ export struct ShortVideo {
                 Text(item)
                   .fontColor(this.currentIndex === index ? Color.White : $r('app.color.font_color'))
                   .fontSize($r('app.integer.tab_font_size'))
+                  .onClick(() => {
+                    // 调用Toast显示提示：此样式仅为案例演示
+                    promptAction.showToast({ message: $r('app.string.demo_toast_tips')});
+                  })
                 Divider()
                   .width(this.currentIndex === index ? $r('app.integer.tab_divider_width') : $r('app.integer.tab_divider_width_0'))
                   .strokeWidth(2)
@@ -71,6 +80,10 @@ export struct ShortVideo {
         Image($r("app.media.add1"))
           .width($r('app.integer.add_icon_width'))
           .height($r('app.integer.add_icon_width'))
+          .onClick(() => {
+            // 调用Toast显示提示：此样式仅为案例演示
+            promptAction.showToast({ message: $r('app.string.demo_toast_tips')})
+          })
       }
       .height($r('app.integer.tab_list_height'))
       .width('100%')

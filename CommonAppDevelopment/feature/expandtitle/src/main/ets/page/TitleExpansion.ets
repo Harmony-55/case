@@ -14,6 +14,7 @@
  */
 
 import { Callback } from '@kit.BasicServicesKit';
+import { promptAction } from '@kit.ArkUI';
 import { MemoDataSource } from '../model/DataSource';
 import { MemoInfo } from '../model/MemoInfo';
 import MemoItem from '../view/MemoItem';
@@ -39,6 +40,7 @@ export struct TitleExpansion {
   private downY: number = Constants.INIT_COORDINATE; // 按下时的y坐标
   private lastMoveY: number = Constants.INIT_COORDINATE; // 上一次移动结束时的坐标
   private throttleStatus: boolean = true; // 节流器状态
+  private toastDuration: number = 2000; // toast弹窗时长
 
   build() {
     Stack({ alignContent: Alignment.Bottom }) {
@@ -51,10 +53,22 @@ export struct TitleExpansion {
           Image($r("app.media.is_public_add"))
             .width($r('app.string.menu_pic_layout'))
             .height($r('app.string.menu_pic_layout'))
+            .onClick(() => {
+              promptAction.showToast({
+                message: $r("app.string.toast_hint_message"),
+                duration: this.toastDuration
+              });
+            })
           Image($r("app.media.ic_public_more"))
             .width($r('app.string.menu_pic_layout'))
             .height($r('app.string.menu_pic_layout'))
             .margin({ left: $r('app.string.layout_8') })
+            .onClick(() => {
+              promptAction.showToast({
+                message: $r("app.string.toast_hint_message"),
+                duration: this.toastDuration
+              });
+            })
         }
         .width($r('app.string.layout_100_percent'))
         .padding($r('app.string.layout_25'))
@@ -100,11 +114,18 @@ export struct TitleExpansion {
             ListItem() {
               MemoItem({ memoItem: item })
             }
+            .onClick(() => {
+              promptAction.showToast({
+                message: $r("app.string.toast_hint_message"),
+                duration: this.toastDuration
+              });
+            })
           }, (item: MemoInfo) => JSON.stringify(item))
         }
         .scrollBar(BarState.Off)
         .margin({ left: $r('app.string.layout_10'), right: $r('app.string.layout_10') })
         .width($r('app.string.layout_90_percent'))
+        .height($r('app.string.layout_100_percent'))
         .onReachStart(() => { // TODO：知识点：通过onReachStart回调，更新列表是否位于顶部的状态更新，以控制仅在顶部时才触发标题下移放大动效
           this.atStart = true;
         })
