@@ -66,6 +66,7 @@ export struct HandleTabs {
                 Column() {
                   Search().width('90%')
                   Grid() {
+                    // 性能知识点：此处列表项确定且数量较少，使用了ForEach，在列表项多的情况下，推荐使用LazyForeEach
                     ForEach(this.addressList, () => {
                       GridItem() {
                         Column({ space: STYLE_CONFIGURATION.CONTENT_GUTTER_S }) {
