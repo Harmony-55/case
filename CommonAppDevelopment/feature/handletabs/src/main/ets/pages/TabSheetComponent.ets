@@ -53,7 +53,7 @@ export struct TabSheets {
               Image($r('app.media.ic_public_cancel_filled'))
                 .width(STYLE_CONFIGURATION.BIG_ICON_SIZE)
                 .aspectRatio(1)
-                .padding(STYLE_CONFIGURATION.ICON_PADDING)
+                .padding(STYLE_CONFIGURATION.BIG_ICON_PADDING)
                 .onClick(() => {
                   // 关闭页签
                   if (this.tabArray.length > 1) {
@@ -96,7 +96,7 @@ export struct TabSheets {
       Image($r('app.media.ic_public_add_filled'))
         .width(STYLE_CONFIGURATION.BIG_ICON_SIZE)
         .aspectRatio(1)
-        .padding(STYLE_CONFIGURATION.ICON_PADDING)
+        .padding(STYLE_CONFIGURATION.BIG_ICON_PADDING)
         .onClick(() => {
           // 新增页签
           if (this.tabArray.length < MAX_SHEET_COUNT) {
