@@ -89,7 +89,7 @@ export default class WindowModel {
    * 获取主窗口顶部导航栏高度
    * @returns {callback((statusBarHeight: number) => void))}
    */
-  getStatusBarHeight(callback: ((statusBarHeight: number) => void)) {
+  getStatusBarHeight(callback: ((statusBarHeight: number) => void)): void {
     if (this.windowStage === undefined) {
       logger.error('windowStage is undefined.');
       return;
@@ -101,8 +101,8 @@ export default class WindowModel {
       }
       try {
         const type = window.AvoidAreaType.TYPE_SYSTEM;
-        let avoidArea = windowClass.getWindowAvoidArea(type);
-        let height = avoidArea.topRect.height;
+        const avoidArea = windowClass.getWindowAvoidArea(type);
+        const height = avoidArea.topRect.height;
         logger.info("Successful get statusHeight" + height);
         callback(height);
       }
@@ -117,7 +117,7 @@ export default class WindowModel {
    * 获取主窗口底部导航条高度
    * @returns {callback: ((bottomAvoidHeight: number) => void)}
    */
-  getBottomAvoidHeight(callback: ((bottomAvoidHeight: number) => void)) {
+  getBottomAvoidHeight(callback: ((bottomAvoidHeight: number) => void)): void {
     if (this.windowStage === undefined) {
       logger.error('windowStage is undefined.');
       return;
@@ -128,9 +128,9 @@ export default class WindowModel {
         return;
       }
       try {
-        let type = window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR;
-        let avoidArea = windowClass.getWindowAvoidArea(type);
-        let height = avoidArea.bottomRect.height;
+        const type = window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR;
+        const avoidArea = windowClass.getWindowAvoidArea(type);
+        const height = avoidArea.bottomRect.height;
         logger.info('Successful get bottomAvoidHeight ==' + height);
         callback(height);
       } catch (err) {
