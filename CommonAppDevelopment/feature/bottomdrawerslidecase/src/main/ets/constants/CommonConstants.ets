@@ -16,9 +16,8 @@
 export class CommonConstants {
   static readonly FULL_SIZE: string = '100%';
   static readonly HALF_SIZE: string = '50%';
-  // list标题高度
+  // list上部的标题高度
   static readonly LIST_HEADER_HEIGHT: number = 60;
   // 页面状态栏标题高度
-  static readonly  PAGE_HEADER_HEIGHT: number = 62;
-
+  static readonly PAGE_HEADER_HEIGHT: number = 62;
 }
