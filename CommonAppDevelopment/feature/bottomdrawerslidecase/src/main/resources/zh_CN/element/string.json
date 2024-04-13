@@ -71,6 +71,10 @@
     {
       "name": "set_out",
       "value": "你将从"
+    },
+    {
+      "name": "promption",
+      "value": "该功能暂未开发"
     }
   ]
 }
