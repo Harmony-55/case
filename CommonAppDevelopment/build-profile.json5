@@ -23,6 +23,16 @@
         "compileSdkVersion": '4.1.0(11)',
         "compatibleSdkVersion": '4.1.0(11)',
         "runtimeOS": "HarmonyOS"
+      },
+      {
+        "name": "tablet_product",
+        // 定义tablet版本的包名
+        "bundleName": "com.north.commonappdevelopmenttablet",
+        // 定义tablet版本的签名文件信息
+        "signingConfig": "tablet",
+        "compileSdkVersion": '4.1.0(11)',
+        "compatibleSdkVersion": '4.1.0(11)',
+        "runtimeOS": "HarmonyOS"
       }
     ],
     "buildModeSet": [
@@ -38,11 +48,21 @@
     {
       "name": "entry",
       "srcPath": "./product/entry",
+      // TODO: 知识点：设置不同版本target的打包规则
       "targets": [
         {
+          // 将default target 打包到default版本的APP中
           "name": "default",
           "applyToProducts": [
             "default"
+          ]
+        },
+        {
+          // 将tablet target 打包到平板版本的APP中
+          "name": "tablet_target",
+          // 设置该target适用于平板版本的APP
+          "applyToProducts": [
+            "tablet_product"
           ]
         }
       ]
