@@ -15,7 +15,7 @@
 
 import { STYLE_CONFIGURATION } from '../model/constantsData';
 
-const MAX_SHEET_COUNT = 6; // 最大页签数量
+const MAX_SHEET_COUNT = 5; // 最大页签数量
 const HIDE_CLOSE_SHEET_COUNT = 4; // 隐藏关闭按钮时页签数量
 
 @Component
