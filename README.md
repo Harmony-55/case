@@ -449,7 +449,7 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
 
 本示例介绍在List组件内实现子组件超出容器边缘的布局样式的实现方法。[详细说明文档](./CommonAppDevelopment/feature/listitemoverflow/README.md)
 
-<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/listitem_overflow.jpg" width="200">
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/listitem_overflow.gif" width="200">
 
 #### 多文件下载监听案例
 
@@ -503,7 +503,7 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
 
 该方案展示了ArkWeb同层渲染：将系统原生组件直接渲染到前端H5页面上，原生组件不仅可以提供H5组件无法实现的一些功能，还能提升用户体验的流畅度[详细说明文档](./CommonAppDevelopment/feature/nativeembed/README.md)
 
-<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/native_embed.gif" width="200">
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/native_embed.jpg" width="200">
 
 #### Web组件预览PDF文件实现案例
 
