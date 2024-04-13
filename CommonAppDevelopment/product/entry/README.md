@@ -197,7 +197,7 @@ Navigation的路由切换的方式有两种：
 
 ## 实现思路
 
-1. 使用Stack承载Navigation，从而使得icon能够在应用的各个案例（NavDestination承载）上显示。源码见[EntryView.ets](./src/main/ets/pages/EntryView.ets)
+1. 使用Stack承载Navigation，从而使得icon能够在应用的各个案例（NavDestination承载）上显示。源码见[EntryView.ets](src/main/ets/pages/EntryView.ets)
     ```typescript
     Stack() {
       Navigation(this.pageStack) {
@@ -309,7 +309,7 @@ Navigation的路由切换的方式有两种：
       }
     }
     ```
-1. 监听NavPathStack的变更，及时切换url。源码见[EntryView.ets](./src/main/ets/pages/EntryView.ets)
+1. 监听NavPathStack的变更，及时切换url。源码见[EntryView.ets](src/main/ets/pages/EntryView.ets)
     ```typescript
     onPageStackChange(): void {
       if (!this.pageStack.size()) {
