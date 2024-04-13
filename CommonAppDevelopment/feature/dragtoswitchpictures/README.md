@@ -163,14 +163,14 @@ Image($r('app.media.drag_button'))
 
 [LazyForEach：数据懒加载](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-rendering-control-lazyforeach-0000001820879609)
 
-[Tabs](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V2/ts-container-tabs-0000001478181433-V2)
+[Tabs](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-container-tabs-0000001815927636)
 
-[WaterFlow](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-container-waterflow-0000001774280974)
+[WaterFlow](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-container-waterflow-0000001815767844)
 
-[ZIndex](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-universal-attributes-z-order-0000001820880821)
+[ZIndex](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-universal-attributes-z-order-0000001862687545#ZH-CN_TOPIC_0000001862687545__zindex)
 
-[PanGesture](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V2/ts-basic-gestures-pangesture-0000001427744804-V2)
+[PanGesture](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-gestures-pangesture-0000001815767760)
 
-[clip](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-universal-attributes-sharp-clipping-0000001821000801)
+[clip](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-universal-attributes-sharp-clipping-0000001815927520#ZH-CN_TOPIC_0000001815927520__clip)
 
-[direction](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-universal-attributes-location-0000001774121170#ZH-CN_TOPIC_0000001774121170__direction)
+[direction](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-universal-attributes-location-0000001862607333#ZH-CN_TOPIC_0000001862607333__direction)

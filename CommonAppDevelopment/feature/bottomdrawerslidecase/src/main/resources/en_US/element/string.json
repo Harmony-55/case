@@ -71,6 +71,10 @@
     {
       "name": "set_out",
       "value": "set_out"
+    },
+    {
+      "name": "promption",
+      "value": "promption"
     }
   ]
 }

@@ -15,15 +15,27 @@
 import { PanPositionModel } from '../model/PanPositionModel';
 import { connection } from '@kit.NetworkKit';
 import { promptAction, window } from '@kit.ArkUI';
-import { createNWeb, getNWeb, stopWebLoad } from '../common/utils/NWebUtils';
+import { clearHelperWeb, createNWeb, getNWeb, stopWebLoad } from '../common/utils/NWebUtils';
 import { BusinessError } from '@kit.BasicServicesKit';
+import { HelperConstants } from '../constants/HelperConstants';
 
 @Component
 export struct HelperView {
   windowSize: window.Size = { width: 0, height: 0 };
   @State isShowReadMe: boolean = false;
-  @Link @Watch("onHelperUrlChange") helperUrl: string;
-  @Link helperIconOffset: PanPositionModel;
+  @Consume('pageStack') @Watch("onPageStackChange") pageStack: NavPathStack;
+  @State @Watch("onHelperUrlChange") helperUrl: string = HelperConstants.HELPER_URL_HOME;
+  @State helperIconOffset: PanPositionModel = new PanPositionModel();
+
+  onPageStackChange(): void {
+    if (!this.pageStack.size()) {
+      this.helperUrl = HelperConstants.HELPER_URL_HOME;
+    } else {
+      const size: number = this.pageStack.size();
+      let moduleName: string = this.pageStack.getAllPathName()[size-1].split('/')[1];
+      this.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE.replace("{placeholder}", moduleName);
+    }
+  }
 
   onHelperUrlChange(): void {
     stopWebLoad();
@@ -32,11 +44,16 @@ export struct HelperView {
   }
 
   aboutToAppear(): void {
+    createNWeb(this.helperUrl, this.getUIContext());
     window.getLastWindow(getContext(this), (err: BusinessError, data: window.Window) => {
       let rect: window.Rect = data.getWindowProperties().windowRect;
       this.windowSize.width = px2vp(rect.width);
       this.windowSize.height = px2vp(rect.height);
     })
+  }
+
+  aboutToDisappear(): void {
+    clearHelperWeb();
   }
 
   build() {

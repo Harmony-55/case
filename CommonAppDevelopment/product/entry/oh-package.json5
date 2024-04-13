@@ -178,6 +178,12 @@
     // 应用新功能引导实现案例
     "@ohos/highlightguide": "file:../../feature/highlightguide",
     // 文字识别案例
-    "@ohos/wordrecognition": "file:../../feature/wordrecognition"
+    "@ohos/wordrecognition": "file:../../feature/wordrecognition",
+    // 模拟时钟案例
+    "@ohos/analogclock": "file:../../feature/analogclock",
+    // 文字识别案例
+    "@ohos/xcomponentvsync": "file:../../feature/xcomponentvsync",
+    // Web 长按自定义菜单
+    "@ohos/webcustompressmenu": "file:../../feature/webcustompressmenu",
   }
 }

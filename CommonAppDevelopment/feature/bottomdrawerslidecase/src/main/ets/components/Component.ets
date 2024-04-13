@@ -69,7 +69,7 @@ export struct ImageMapView {
         .height($r('app.integer.number_1000'))
         .objectFit(ImageFit.Contain)
         .translate({ x: this.offsetX, y: this.offsetY })// 以组件左上角为坐标原点进行移动
-        .draggable(false)
+        .draggable(false) // 图片不可手势拖动，默认为true
 
     }
     .width('100%')

@@ -233,7 +233,7 @@ export class MyRenderNode extends RenderNode {
 
 ### 参考资料
 
-[@ohos.graphics.drawing (绘制模块)](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-graphics-drawing-0000001775981772)
+[@ohos.graphics.drawing (绘制模块)](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-graphics-drawing-0000001860295893)
 
 [NodeController](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-arkui-nodecontroller-0000001821000757)
 

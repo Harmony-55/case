@@ -29,6 +29,7 @@
 碰到此类问题，我们可以在生命周期aboutToAppear中，使用多线程并发（详细介绍可参考文章：[高效并发编程](efficient-concurrent-programming.md)、[多线程能力场景化示例实践](multi_thread_capability.md)）的方法执行第二个Tab页的网络数据访问解析、数据加载等耗时操作，既可以提前完成数据加载，也不会影响主线程UI绘制和渲染。
 
 使用TaskPool进行耗时操作的示例代码如下：
+
 ```typescript
 import taskpool from '@ohos.taskpool';
 
@@ -48,19 +49,21 @@ requestByTaskPool(): void {
   // 创建任务项
   let task: taskpool.Task = new taskpool.Task(this.getInfoFromHttp);
   try {
-	// 执行网络加载函数
-	taskpool.execute(task, taskpool.Priority.HIGH).then((res: string[]) => {
-	});
+    // 执行网络加载函数
+    taskpool.execute(task, taskpool.Priority.HIGH).then((res: string[]) => {
+    });
   } catch (err) {
-	 logger.error(TAG, "failed, " + (err as BusinessError).toString());
+     logger.error(TAG, "failed, " + (err as BusinessError).toString());
   }
 }
 ```
 
 其他多线程并发相关文章：
+
 * [利用native的方式实现跨线程调用](native-threads-call-js.md)
 
 相关案例：
+
 * [预加载so并读取RawFile文件](../../CommonAppDevelopment/feature/nativerawfile/README.md)
 * [Worker子线程中解压文件](../../CommonAppDevelopment/feature/decompressfile/README.md)
 
@@ -98,6 +101,7 @@ workoutResult(): string[] {
 当我们碰到Web页面加载慢的场景，我们可以使用Web组件的预连接、预加载、预渲染能力（详细介绍可参考文章：[Web组件开发性能提升指导](performance-web-import.md)），在应用空闲时间提前进行Web引擎初始化和页面加载，提升下一页面的启动和响应速度。
 
 示例代码如下：
+
 ```typescript
 import webview from '@ohos.web.webview';
 
@@ -109,7 +113,9 @@ preload() {
 }
 ...
 ```
+
 相关案例：
+
 * [Web组件的动态加载实现案例](https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/product/entry/src/main/ets/view/HelperView.ets)
 
 #### 使用cachedCount属性实现预加载
@@ -158,7 +164,6 @@ build() {
     businessComponent();
   }
 }
-
 ```
 
 ### 使用缓存提升启动速度和滑动帧率
@@ -235,6 +240,7 @@ struct ReusableChildComponent {
 具体原理是在首次绘制组件时，若组件被标记为启用renderGroup状态，将对组件及其子组件进行离屏绘制，将绘制结果合并保存到缓存中。此后当需要重新绘制相同组件时，就会优先使用缓存而不必重新绘制了，从而降低绘制负载，进而加快响应速度。
 
 示例代码如下：
+
 ```typescript
 // Index.ets
 
@@ -303,6 +309,7 @@ export struct IconItem {
 如果会频繁响应显示与隐藏的交互效果，建议使用切换Visibility.None和Visibility.Visible来控制元素显示与隐藏(详细介绍可参考文章: [合理选择条件渲染和显隐控制](proper-choice-between-if-and-visibility.md))，在组件无需展示的时候进行缓存，提高性能。
 
 示例代码如下：
+
 ```typescript
 @State isVisible: boolean = true;
 
@@ -351,11 +358,13 @@ Row() {
   Text()
 }
 ```
+
 #### 删除build函数中最外层无用容器嵌套
 
 在开发过程中，布局的实现往往嵌套使用大量的自定义组件，build中冗余的最外层无用容器会大大增强嵌套层级，应该删除。
 
 反例代码如下：
+
 ```typescript
 @Component
 struct ComponentA {
@@ -375,7 +384,9 @@ struct ComponentB {
   }
 }
 ```
+
 正例代码如下：
+
 ```typescript
 @Component
 struct ComponentA {
@@ -401,6 +412,7 @@ struct ComponentB {
 由于Flex本身带来的二次布局的影响，Flex的性能明显低于Column和Row容器，因此推荐使用Column/Row替代Flex构建线性布局(详细介绍可参考文章: [Flex布局性能提升使用指导](flex-development-performance-boost.md))。
 
 反例代码如下：
+
 ```typescript
 @Entry
 @Component
@@ -414,7 +426,9 @@ struct MyComponent {
   }
 }
 ```
+
 正例代码如下：
+
 ```typescript
 @Entry
 @Component
@@ -429,7 +443,6 @@ struct MyComponent {
 }
 ```
 
-
 #### 使用Flex、List、Grid、RelativeContainer、绝对布局和自定义布局等构建复杂布局
 
 复杂布局提供了场景化的能力(详细介绍可参考文章: [优化布局性能](reduce-view-nesting-levels.md))，解决一种或者多种布局场景：
@@ -439,14 +452,14 @@ struct MyComponent {
 * Grid/GridItem提供了宫格布局的能力，同时也支持懒加载和滑动能力；
 * RelativeContainer是一种相对布局，通过描述各个内容组件间相互关系来指导内容元素的布局过程，可从横纵两个方面进行布局描述，是一种二维布局算法；
 
-
 反例代码如下：
+
 ```typescript
 @Entry
 @Component
 struct AspectRatioExample12 {
     @State children: Number[] = Array.from(Array<number>(900), (v, k) => k);
-    
+
     build() {
       Scroll() {
       Grid() {
@@ -470,13 +483,15 @@ struct AspectRatioExample12 {
   }  
 }
 ```
+
 正例代码如下：
+
 ```typescript
 @Entry  
 @Component  
 struct AspectRatioExample11 {  
   @State children: Number[] = Array.from(Array<number>(900), (v, k) => k);  
-  
+
   build() {  
     Scroll() {  
       Grid() {  
@@ -507,8 +522,8 @@ struct AspectRatioExample11 {
 
 用条件渲染的方式控制组件的显示，在条件发生变化时会引起父组件的重新渲染。如果在同个父组件下存在复杂组件，在高频操作场景会产生性能问题。因此，对于该场景，我们应该用父容器组件包裹可能会频繁条件变化的组件
 
-
 反例代码如下：
+
 ```typescript
 @State isVisible: boolean;
 @State realData: Data[] = [];
@@ -529,7 +544,9 @@ build() {
   }
 }
 ```
+
 正例代码如下：
+
 ```typescript
 @State isVisible: boolean;
 @State realData: Data[] = [];
@@ -557,14 +574,14 @@ build() {
 
 @State+@Prop、@State+@Link、@State+@Observed+@ObjectLink三种方案的实现方式是逐级向下传递状态，当共享状态的组件间层级相差较大时，会出现状态层层传递的现象。对于没有使用该状态的中间组件而言，这是“额外的消耗”。因此，对于跨越多层的状态变量传递，使用@Provide+@Consume方案更为合理。
 
-
 反例代码如下：
+
 ```typescript
 // 父组件
 @Component
 struct componentParent{
   @State data: Data = {}
-  
+
   aboutToAppear() {
     // 获取子组件数据
     this.data = getData()
@@ -603,13 +620,15 @@ struct componentGrandSon{
   }
 }
 ```
+
 正例代码如下：
+
 ```typescript
 // 父组件
 @Component
 struct componentParent{
   @Provide('data') data: Data = {};
-  
+
   aboutToAppear() {
     // 获取子组件数据
     this.data = getData()
@@ -654,12 +673,13 @@ struct componentGrandSon{
 在父子组件关联的场景下，@Provide+@Consume开销要大于@State+@Prop/@Link，因此在该场景下推荐使用@State+@Prop/@Link的组合。
 
 反例代码如下：
+
 ```typescript
 // 父组件
 @Component
 struct componentParent{
   @Provide("data") data: Data = {};
-  
+
   aboutToAppear() {
     // 获取子组件数据
     this.data = getData();
@@ -687,12 +707,13 @@ struct componentSon{
 ```
 
 正例代码如下：
+
 ```typescript
 // 父组件
 @Component
 struct componentParent{
   @State data:Data = {};
-  
+
   aboutToAppear() {
     // 获取子组件数据
     this.data = getData();
@@ -726,6 +747,7 @@ struct componentSon{
 #### 控制状态变量关联组件数量
 
 反例代码如下：
+
 ```typescript
 @Observed
 class Translate {
@@ -776,7 +798,9 @@ struct Page {
   }
 }
 ```
+
 正例代码如下：
+
 ```typescript
 @Observed
 class Translate {
@@ -820,8 +844,8 @@ struct Page1 {
 
 应该控制对象级状态变量的成员变量关联的组件数量。开发者封装一个数据结构类用于进行状态变量关联时，应该避免过多的成员变量关联大量ArkUI组件，这种情况下，当这个大对象的一个成员变量更新时，会导致所有关联这个大对象的组件都同时进行刷新，造成不必要的性能损耗，从而影响帧率。
 
-
 反例代码如下：
+
 ```typescript
 @Observed
 class AnimationParams {
@@ -886,7 +910,9 @@ struct Page {
   }
 }
 ```
+
 正例代码如下：
+
 ```typescript
 @Observed
 class RotationAnimationParams {
@@ -979,26 +1005,30 @@ struct Page {
 避免不必要的创建和读取状态变量，减少性能损耗。
 
 #### 删除冗余的状态变量标记
+
 状态变量的管理有一定的开销，应在合理场景使用，普通的变量用状态变量标记可能会导致性能劣化
 
 反例代码如下：
+
 ```typescript
 @Component
 struct component {
   @State bgcolor: string | Color = '#ffffff';
   @State selectColor: string | Color = '#007DFF';
-  
+
   build() {
   }
 }
 ```
+
 正例代码如下：
+
 ```typescript
 @Component
 struct component {
   bgcolor: string | Color = '#ffffff';
   selectColor: string | Color = '#007DFF';
-  
+
   build() {
   }
 }
@@ -1009,6 +1039,7 @@ struct component {
 状态变量的读取耗时远大于普通变量的读取耗时，因此要避免重复读取状态变量，而是应该放在循环外面读取，例如在打印For/while循环中打印状态变量的日志信息
 
 反例代码如下：
+
 ```typescript
 @Component
 struct Page {
@@ -1028,6 +1059,7 @@ struct Page {
 ```
 
 正例代码如下：
+
 ```typescript
 @Component
 struct Page {
@@ -1078,19 +1110,31 @@ Scroll() {
 })
 
 // 正例
-Scroll() {
-  ForEach(this.arr, (item: number) => {
-    Text("ListItem" + item)
-    .width("100%")
-    .height("100%")
-  }, (item: number) => item.toString())
+@Component
+struct PositiveOfOnScroll {
+  private arr: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+  build() {
+    Scroll() {
+      List() {
+        ForEach(this.arr, (item: number) => {
+          ListItem() {
+            Text("TextItem" + item)
+          }
+          .width("100%")
+          .height(100)
+        }, (item: number) => item.toString())
+      }
+      .divider({ strokeWidth: 3, color: Color.Gray })
+    }
+    .width('100%')
+    .height('100%')
+    .onScroll(() => {
+      // 业务逻辑
+      // ...
+    })
+  }
 }
-.width('100%')
-.height('100%')
-.onScroll(() => {
-  // 业务逻辑
-  // ...
-})
 ```
 
 #### 避免在系统高频回调用打印日志
@@ -1099,35 +1143,59 @@ Scroll() {
 
 ```typescript
 // 反例
-Scroll() {
-  ForEach(this.arr, (item: number) => {
-    Text("ListItem" + item)
-    .width("100%")
-    .height("100%")
-  }, (item: number) => item.toString())
+@Component
+struct NegativeOfOnScroll {
+  private arr: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+  build() {
+    Scroll() {
+      List() {
+        ForEach(this.arr, (item: number) => {
+          ListItem() {
+            Text("TextItem" + item)
+          }
+          .width("100%")
+          .height(100)
+        }, (item: number) => item.toString())
+      }
+      .divider({ strokeWidth: 3, color: Color.Gray })
+    }
+    .width('100%')
+    .height('100%')
+    .onScroll(() => {
+      hilog.info(1002, 'Scroll', 'TextItem');
+      // 业务逻辑
+      // ...
+    })
+  }
 }
-.width('100%')
-.height('100%')
-.onScroll(() => {
-  hilog.info(1002, 'Scroll', 'ListItem');
-  // 业务逻辑
-  // ...
-})
 
 // 正例
-Scroll() {
-  ForEach(this.arr, (item: number) => {
-    Text("ListItem" + item)
-    .width("100%")
-    .height("100%")
-  }, (item: number) => item.toString())
+@Component
+struct PositiveOfOnScroll {
+  private arr: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+  build() {
+    Scroll() {
+      List() {
+        ForEach(this.arr, (item: number) => {
+          ListItem() {
+            Text("TextItem" + item)
+          }
+          .width("100%")
+          .height(100)
+        }, (item: number) => item.toString())
+      }
+      .divider({ strokeWidth: 3, color: Color.Gray })
+    }
+    .width('100%')
+    .height('100%')
+    .onScroll(() => {
+      // 业务逻辑
+      // ...
+    })
+  }
 }
-.width('100%')
-.height('100%')
-.onScroll(() => {
-  // 业务逻辑
-  // ...
-})
 ```
 
 ### 删除冗余Trace和日志打印
@@ -1139,51 +1207,74 @@ Trace和日志打印会比较消耗系统性能，因此我们应该避免冗余
 Trace会比较消耗系统性能，建议在Release版本删除Trace打印。
 
 反例代码如下：
+
 ```typescript
 @Component
-struct ComponentA {
-  aboutToAppear {
-    hitrace.startTrace("HITRACE_TAG_APP", 1001);
+struct NegativeOfTrace {
+  aboutToAppear(): void {
+    hitrace.startTrace("HITRACE_TAG_APP", 1003);
     // 业务代码
-    ...
-    hitrace.finishTrace("HITRACE_TAG_APP", 1001);
+    // ...
+    hitrace.finishTrace("HITRACE_TAG_APP", 1003);
+  }
+  build() {
+    // 业务代码
   }
 }
 ```
+
 正例代码如下：
+
 ```typescript
 @Component
-struct ComponentA {
-  aboutToAppear {
+struct PositiveOfTrace {
+  aboutToAppear(): void {
     // 业务代码
-    ...
+    // ...
+  }
+   build() {
+    // 业务代码
   }
 }
 ```
 
 #### 在Release版本中删除Debug日志
 
-Trace会比较消耗系统性能，建议在Release版本删除Debug日志打印。
+虽然在Release版本中不会打印debug级别日志，但是如果在日志的入参中进行了参数拼接，字符串拼接的逻辑还是会执行（详细介绍可参考文章: [避免开发过程中的冗余操作](avoiding-redundant-operations.md)），会有冗余开销，因此建议在Release版本删除Debug日志打印。
 
 反例代码如下：
+
 ```typescript
 @Component
-struct ComponentA {
-  aboutToAppear {
-    hilog.debug(0xFF00, "testTag", "ComponentA_aboutToAppear_start");
+struct NegativeOfDebug {
+  @State string1: string = 'a';
+  @State string2: string = 'b';
+
+  aboutToAppear(): void {
+    hilog.debug(1004, 'Debug', (this.string1 + this.string2));
     // 业务代码
-    ...
-    hilog.debug(0xFF00, "testTag", "ComponentA_aboutToAppear_end");
+    // ...
+  }
+
+  build() {
+    // 业务代码
+    // ...
   }
 }
 ```
+
 正例代码如下：
+
 ```typescript
 @Component
-struct ComponentA {
-  aboutToAppear {
+struct PositiveOfDebug {
+  aboutToAppear(): void {
     // 业务代码
-    ...
+    // ...
+  }
+  build() {
+    // 业务代码
+    // ...
   }
 }
 ```
@@ -1193,24 +1284,37 @@ struct ComponentA {
 冗余的系统回调监听，会额外消耗系统开销去做计算和函数回调消耗。比如设置了onAreaChange，就算回调中没有任何逻辑，系统也会在C++侧去计算该组件的大小和位置变化情况，并且把结果回调到TS侧，额外消耗了系统开销。
 
 反例代码如下：
+
 ```typescript
-build() {
-  Column() {
-    Text(this.value)
+@Component
+struct NegativeOfOnClick {
+  build() {
+    Button('Click', { type: ButtonType.Normal, stateEffect: true })
       .onClick(() => {
+        hitrace.startTrace("ButtonClick", 1004);
+        hilog.info(1004, 'Click', 'ButtonType.Normal')
+        hitrace.finishTrace("ButtonClick", 1004);
+        // 业务代码
+        // ...
       })
       .onAreaChange((oldValue: Area, newValue: Area) => {
-        console.info(`Ace: on area change`)
+        // 无任何代码
       })
-  }
+   }
 }
 ```
+
 正例代码如下：
+
 ```typescript
-build() {
-  Column() {
-    Text(this.value)
-  }
+@Component
+struct PositiveOfOnClick {
+  build() {
+    Button('Click', { type: ButtonType.Normal, stateEffect: true })
+      .onClick(() => {
+        // 业务代码
+        // ...
+    })
 }
 ```
 
@@ -1223,6 +1327,7 @@ build() {
 通过使用Profier工具，定位应用开发过程中的各种性能问题，详细的使用方法可以参考下列文章：[性能分析工具CPU Profiler](application-performance-analysis.md)、[页面布局检查器ArkUI Inspector](arkUI-inspector.md)、[内存分析器Allocation Profiler](profiler-allocation.md)、 [帧率分析工具 Frame Profiler](profiler-frame.md)、 [启动分析工具Launch Profiler](profiler-launch.md)、[内存快照Snapshot Profiler](profiler-snapshot.md)、[耗时分析器Time Profiler](profiler-time.md)。
 
 ### 使用[SmartPerf-Host](performance-optimization-using-smartperf-host.md)分析应用性能
+
 SmartPerf-Host是一款深入挖掘数据、细粒度展示数据的性能功耗调优工具，可采集CPU调度、频点、进程线程时间片、堆内存、帧率等数据，采集的数据通过泳道图清晰地呈现给开发者，同时通过GUI以可视化的方式进行分析。工具当前为开发者提供了五个分析模板，分别是帧率分析、CPU/线程调度分析、应用启动分析、TaskPool分析、动效分析。
 
 ### 使用[状态变量组件定位工具](state_variable_dfx_pratice.md)分析状态变量关联信息
@@ -1234,6 +1339,7 @@ SmartPerf-Host是一款深入挖掘数据、细粒度展示数据的性能功耗
 本文旨在介绍OpenHarmony中常用的Trace，解释它们的含义和用途，并阐述如何通过这些Trace来识别潜在的性能问题。同时，我们还将详细介绍Trace的工作原理，帮助读者更好地理解这些Trace及如何实现性能数据的采集和分析。通过本文的阅读，读者将对OpenHarmony中的Trace有一个深入的了解，为应用程序性能优化提供有力支持。
 
 ## 性能文章总览
+
 - [性能优化概览](performance-overview.md)
   - ArkTS高性能编程
     - [高性能编程规范](high-performance-programming.md)
@@ -1245,6 +1351,7 @@ SmartPerf-Host是一款深入挖掘数据、细粒度展示数据的性能功耗
   - 减少卡顿丢帧
     - [正确使用LazyForEach优化](lazyforeach_optimization.md)
     - [组件复用使用指导](component-recycle.md)
+    - [组件复用四板斧](component_recycle_case.md)
     - [WaterFlow高性能开发指导](waterflow_optimization.md)
     - [Swiper高性能开发指导](swiper_optimization.md)
     - [合理进行状态管理](proper_state_management.md)

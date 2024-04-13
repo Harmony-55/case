@@ -136,7 +136,7 @@ export struct VideoCacheView {
           .width($r('app.integer.video_cache_loading_image_size'))
           .height($r('app.integer.video_cache_loading_image_size'))
           .rotate({ angle: this.rotateAngle })// 视频未加载，显示加载动画，加载完成之后隐藏动画
-          .visibility(this.currentTime === 0 ? Visibility.Visible : Visibility.None)
+          .visibility(this.currentTime === 0 && this.isPlaying ? Visibility.Visible : Visibility.None)
       }
 
       Row() {
