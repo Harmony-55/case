@@ -19,13 +19,13 @@ import Want from '@ohos.app.ability.Want';
 import window from '@ohos.window';
 import ConfigurationConstant from '@ohos.app.ability.ConfigurationConstant';
 // 基础公共工具类base，主要包括日志打印和主页列表数据类型以及控制器
-import { logger } from '@ohos/base';
+import { logger } from '@ohos/base/Index';
 import { Configuration } from '@ohos.app.ability.Configuration';
 import display from '@ohos.display';
 import { BusinessError } from '@ohos.base';
 import { KeyboardAvoidMode } from '@ohos.arkui.UIContext';
 // 日期数据持久化数据模块
-import { DataManager, DateModel } from '@ohos/customcalendarpickerdialog';
+import { DataManager, DateModel } from '@ohos/customcalendarpickerdialog/Index';
 import webview from '@ohos.web.webview';
 
 // Napi封装ETS代码
@@ -35,10 +35,10 @@ import {
   addUIContext,
   setTopAbilityID,
   removeUIContext
-} from '@ohos/etswrapper';
+} from '@ohos/etswrapper/Index';
 // 引用异常处理模块
-import { eventSubscription } from '@ohos/applicationexception';
-import { preloadSOByTaskPool } from '@ohos/nativerawfile';
+import { eventSubscription } from '@ohos/applicationexception/Index';
+import { preloadSOByTaskPool } from '@ohos/nativerawfile/Index';
 import { GlobalContext } from '@ohos/danmakuflamemaster';
 
 const TAG = 'EntryAbility'
