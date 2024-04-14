@@ -1,0 +1,32 @@
+{
+  "string": [
+    {
+      "name": "page_show",
+      "value": "page from package"
+    },
+    {
+      "name": "expand_and_collapse_username",
+      "value": "大黄脸"
+    },
+    {
+      "name": "expand_and_collapse_user_detail",
+      "value": "人生如梦，一尊还酹江月"
+    },
+    {
+      "name": "expand_and_collapse_followed",
+      "value": "已关注"
+    },
+    {
+      "name": "expand_and_collapse_add_a_follow",
+      "value": "加关注"
+    },
+    {
+      "name": "expand_and_collapse_post_your_comments",
+      "value": "发表你的评论"
+    },
+    {
+      "name": "expand_and_collapse_share",
+      "value": "分享"
+    }
+  ]
+}

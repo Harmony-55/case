@@ -1,0 +1,44 @@
+{
+  "integer": [
+    {
+      "name": "expand_and_collapse_user_head_size",
+      "value": 42
+    },
+    {
+      "name": "expand_and_collapse_user_head_border",
+      "value": 21
+    },
+    {
+      "name": "expand_and_collapse_default_margin",
+      "value": 12
+    },
+    {
+      "name": "expand_and_collapse_default_padding",
+      "value": 12
+    },
+    {
+      "name": "expand_and_collapse_operation_button_size",
+      "value": 24
+    },
+    {
+      "name": "expand_and_collapse_operation_text_input_height",
+      "value": 36
+    },
+    {
+      "name": "expand_and_collapse_username_font_size",
+      "value": 18
+    },
+    {
+      "name": "expand_and_collapse_user_detail_font_size",
+      "value": 12
+    },
+    {
+      "name": "expand_and_collapse_follow_button_height",
+      "value": 32
+    },
+    {
+      "name": "expand_and_collapse_follow_button_width",
+      "value": 80
+    }
+  ]
+}
