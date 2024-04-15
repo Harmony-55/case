@@ -28,7 +28,7 @@ Row() {
   .alignContent(Alignment.TopStart)
 
   Column() {...}
-  .width($r('app.integer.drag_button_stack_width'))
+  .width($r('app.integer.dragtoswitchpictures_drag_button_stack_width'))
   .zIndex(CONFIGURATION.ZINDEX2) // z序设为2，为了使按钮图片浮在装修图片上。
 
   Stack() {...}
@@ -38,7 +38,7 @@ Row() {
   .alignContent(Alignment.TopEnd)
 }
 .justifyContent(FlexAlign.Center)
-.width($r('app.string.full_size'))
+.width($r('app.string.dragtoswitchpictures_full_size'))
 ```
 
 2. 将Image组件放在Row容器里，将Row容器的宽度设置为状态变量，再利用clip属性对于Row容器进行裁剪。
@@ -46,17 +46,17 @@ Row() {
 
 ```ts
 Row() {
-  Image($r('app.media.before_decoration'))
-    .width($r('app.integer.decoration_width'))// Image的width固定，Row的宽度变化，通过裁剪实现布局效果。
-    .height($r('app.integer.decoration_height'))
+  Image($r('app.media.dragtoswitchpictures_before_decoration'))
+    .width($r('app.integer.dragtoswitchpictures_decoration_width'))// Image的width固定，Row的宽度变化，通过裁剪实现布局效果。
+    .height($r('app.integer.dragtoswitchpictures_decoration_height'))
     .draggable(false) // 设置Image不能拖动，不然长按Image会被拖动。
   }
   .width(this.leftImageWidth) // 将左侧Row的width设置为leftImageWidth，这样左侧Row的width随leftImageWidth的变化而变化。
   .clip(true) // clip属性设置为true，裁剪超出Row宽度的图片。
   .zIndex(CONFIGURATION.ZINDEX1) // z序设为1，为了使水印浮在装修图片上。
   .borderRadius({
-    topLeft: $r('app.integer.borderradius'),
-    bottomLeft: $r('app.integer.borderradius')
+    topLeft: $r('app.integer.dragtoswitchpictures_borderradius'),
+    bottomLeft: $r('app.integer.dragtoswitchpictures_borderradius')
   }) // 将Row的左上角和左下角弧度设为10实现效果。
 ```
 
@@ -65,9 +65,9 @@ Row() {
 
 ```ts
 Row() {
- Image($r('app.media.after_decoration'))
-   .width($r('app.integer.decoration_width'))
-   .height($r('app.integer.decoration_height'))
+ Image($r('app.media.dragtoswitchpictures_after_decoration'))
+   .width($r('app.integer.dragtoswitchpictures_decoration_width'))
+   .height($r('app.integer.dragtoswitchpictures_decoration_height'))
    .draggable(false)
 }
 .width(this.rightImageWidth)
@@ -76,8 +76,8 @@ Row() {
 // TODO: 知识点：左边Row使用clip时从右边开始裁剪，加了Direction.Rtl后，元素从右到左布局，右边Row使用clip时从左边开始裁剪，这是实现滑动改变视图内容大小的关键。
 .direction(Direction.Rtl)
 .borderRadius({
- topRight: $r('app.integer.borderradius'),
- bottomRight: $r('app.integer.borderradius')
+ topRight: $r('app.integer.dragtoswitchpictures_borderradius'),
+ bottomRight: $r('app.integer.dragtoswitchpictures_borderradius')
 }) // 将Row的右上角和右下角弧度设为10实现效果。
 ```
 
@@ -85,9 +85,9 @@ Row() {
    源码参考[DragToSwitchPicturesView.ets](./src/main/ets/components/view/DragToSwitchPicturesView.ets)。
 
 ```ts
-Image($r('app.media.drag_button'))
-  .width($r('app.integer.drag_button_image_width'))
-  .height($r('app.integer.decoration_height'))
+Image($r('app.media.dragtoswitchpictures_drag_button'))
+  .width($r('app.integer.dragtoswitchpictures_drag_button_image_width'))
+  .height($r('app.integer.dragtoswitchpictures_decoration_height'))
   .draggable(false)
   .gesture( // TODO: 知识点：拖动手势事件设置一个手指，滑动的最小距离设置为1vp，实现滑动时按钮跟手动效。
     PanGesture({ fingers: CONFIGURATION.PANGESTURE_FINGERS, distance: CONFIGURATION.PANGESTURE_DISTANCE })
