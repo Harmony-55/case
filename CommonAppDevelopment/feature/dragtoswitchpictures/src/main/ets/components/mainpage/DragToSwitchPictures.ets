@@ -28,10 +28,10 @@ export struct DragToSwitchPictures {
         TabsWaterFlowView();
       }
       .justifyContent(FlexAlign.Center)
-      .backgroundColor($r('app.color.home_page_backgroundcolor'))
+      .backgroundColor($r('app.color.dragtoswitchpictures_home_page_backgroundcolor'))
     }
-    .width($r('app.string.full_size'))
-    .height($r('app.string.full_size'))
+    .width($r('app.string.dragtoswitchpictures_full_size'))
+    .height($r('app.string.dragtoswitchpictures_full_size'))
     .scrollBar(BarState.Off)
     .scrollable(ScrollDirection.Vertical)
     .zIndex(CONFIGURATION.ZINDEX1)
