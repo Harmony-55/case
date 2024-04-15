@@ -107,7 +107,11 @@
           "@ohos/highlightguide",
           "@ohos/wordrecognition",
           "@ohos/analogclock",
-          "@ohos/webcustompressmenu"
+          "@ohos/webcustompressmenu",
+          "@ohos/bottompanelslide",
+          "@ohos/danmakuplayer",
+          "@ohos/listexchange",
+          "@ohos/tabcontentoverflow"
         ]
       }
     }

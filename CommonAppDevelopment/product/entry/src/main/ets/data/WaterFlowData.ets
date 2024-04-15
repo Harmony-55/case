@@ -105,4 +105,8 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.word_recognition'), '文字识别案例', RouterInfo.WORD_RECOGNITION, '其他'),
   new SceneModuleInfo($r("app.media.canvas_clock"), '模拟时钟案例', RouterInfo.ANALOG_CLOCK, 'UI布局'),
   new SceneModuleInfo($r("app.media.web_custom_menu"), 'Web长按自定义菜单', RouterInfo.WEB_CUSTOM_MENU, '其他', 2),
+  new SceneModuleInfo($r("app.media.bottom_panel_slide"), '底部面板嵌套列表滑动案例', RouterInfo.BOTTOM_PANEL_SLIDE, 'UI布局', 3),
+  new SceneModuleInfo($r("app.media.danmaku_example"), '视频弹幕功能', RouterInfo.DANMAKU_PLAYER, '三方库', 3),
+  new SceneModuleInfo($r("app.media.list_exchange"), '列表项交换案例', RouterInfo.LIST_EXCHANGE, 'UI布局'),
+  new SceneModuleInfo($r("app.media.tabcontentoverflow"), 'tabContent内容可以在tabBar上显示并响应滑动事件案例', RouterInfo.TABCONTENT_OVERFLOW, 'UI布局', 3),
 ]

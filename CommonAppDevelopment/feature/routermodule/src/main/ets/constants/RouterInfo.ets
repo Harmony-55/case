@@ -110,4 +110,8 @@ export class RouterInfo {
   static readonly WORD_RECOGNITION: RouterInfo = new RouterInfo('@ohos/wordrecognition', 'WordRecognition');
   static readonly ANALOG_CLOCK: RouterInfo = new RouterInfo('@ohos/analogclock', 'AnalogClock');
   static readonly WEB_CUSTOM_MENU: RouterInfo = new RouterInfo('@ohos/webcustompressmenu', 'WebCustomPressMenu');
+  static readonly BOTTOM_PANEL_SLIDE: RouterInfo = new RouterInfo('@ohos/bottompanelslide', 'bottompanelslide');
+  static readonly DANMAKU_PLAYER: RouterInfo = new RouterInfo('@ohos/danmakuplayer', 'danmakuplayer');
+  static readonly LIST_EXCHANGE: RouterInfo = new RouterInfo('@ohos/listexchange', 'listexchange');
+  static readonly TABCONTENT_OVERFLOW: RouterInfo = new RouterInfo('@ohos/tabcontentoverflow', 'tabcontentoverflow');
 }
