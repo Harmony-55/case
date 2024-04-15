@@ -13,7 +13,7 @@
 1. 滑动二级列表侧控件，一级列表随之滚动。
 2. 点击一级列表，二级列表随之滚动。
 
-## 实现思路
+### 实现思路
 1. 构造懒加载数据源类型[MyDataSource](./src/main/ets/pages/DataType.ets)。
 2. 一二级列表分别绑定不同的Scroller对象，一级列表(tagLists)绑定classifyScroller对象，二级列表绑定scroller对象。
 ```javascript

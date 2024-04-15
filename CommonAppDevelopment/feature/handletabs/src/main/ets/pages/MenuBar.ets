@@ -33,6 +33,7 @@ export struct MenuBar {
   @Builder
   IconList(srcArray: Resource[]) {
     Row({ space: STYLE_CONFIGURATION.CONTENT_GUTTER_S }) {
+      // 性能知识点：此处为横向列表，列表项确定且数量较少，使用了ForEach，在列表项多的情况下，推荐使用LazyForeEach
       ForEach(srcArray, (item: Resource) => {
         Image(item)
           .width(STYLE_CONFIGURATION.ICON_SIZE)
