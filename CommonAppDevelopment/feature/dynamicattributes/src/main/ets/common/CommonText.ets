@@ -50,14 +50,17 @@ export struct BottomBar {
 
   build() {
     Row() {
-      if (this.barType === BarType.DETAILS) {
-        Button($r('app.string.add_cart'))
-          .attributeModifier(this.buttonModifier)
-          .margin({ right: $r('app.float.float_10') })
-          .onClick(() => {
-            promptAction.showToast({ message: $r('app.string.only_show') });
-          })
+      Column() {
+        if (this.barType === BarType.DETAILS) {
+          Button($r('app.string.add_cart'))
+            .attributeModifier(this.buttonModifier)
+            .margin({ right: $r('app.float.float_10') })
+            .onClick(() => {
+              promptAction.showToast({ message: $r('app.string.only_show') });
+            })
+        }
       }
+
       Button(this.buttonName)
         .attributeModifier(this.buttonModifier)
         .onClick(() => {

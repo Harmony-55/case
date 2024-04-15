@@ -34,7 +34,7 @@ Row() {
 
 如下图所示：
 
-<img src="src/main/resources/base/media/img_1.png" width="200px">
+<img src="src/main/resources/base/media/img_1.jpg" width="200px">
 
 2. 通过`Math.random()`生成随机数，并更新到`currentData`数组中。
 
@@ -66,11 +66,11 @@ this.currentData.forEach((item: number, index: number) => {
 
    如下图所示：
 
-   <img src="src/main/resources/base/media/img_2.png" width="200px">
+   <img src="src/main/resources/base/media/img_2.jpg" width="200px">
 
    4. 设置数字所在容器属性`.clip(true)`，将多余的数字裁剪。
    
-      <img src="src/main/resources/base/media/img_3.png" width="200px">
+      <img src="src/main/resources/base/media/img_3.jpg" width="200px">
 
 
 ### 高性能知识点
