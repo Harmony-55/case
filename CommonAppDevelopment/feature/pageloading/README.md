@@ -113,10 +113,10 @@ pageloading                                      // har类型
 
 ### 参考资料
 
-[Stack](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-container-stack-0000001774280970)
+[Stack](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-container-stack-0000001815767840)
 
-[LoadingProgress](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-loadingprogress-0000001774121238)
+[LoadingProgress](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-loadingprogress-0000001862607401)
 
-[RelativeContainer](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-container-relativecontainer-0000001820880933)
+[RelativeContainer](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-container-relativecontainer-0000001862687657)
 
 

@@ -66,10 +66,6 @@ export struct FitForDarkMode {
   build() {
     Column() {
       Column({ space: COLUM_SPACE }) {
-        FunctionDescription({
-          title: $r('app.string.warning_text_title'),
-          content: $r('app.string.warning_text')
-        }).margin({ top: $r('app.integer.column_padding') })
 
         Flex({ justifyContent: FlexAlign.SpaceBetween }) {
           Image($r('app.media.logo'))
@@ -85,6 +81,7 @@ export struct FitForDarkMode {
         }
         .width('100%')
         .height($r('app.integer.flex_height'))
+        .margin({ top: $r('app.integer.flex_margin_top') })
 
         Row() {
           Image($r('app.media.search'))
