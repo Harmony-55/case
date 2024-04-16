@@ -23,7 +23,7 @@ import settings from '@ohos.settings';
 import { BaseDanmaku, BaseDanmakuParser, Callback, DANMAKU_STYLE_STROKEN, DanmakuContext, DanmakuTimer, DanmakuView, IDanmakus, IDanmakuView, JSONSource, OnDanmakuClickListener, Proxy, SpannedCacheStuffer, SystemClock } from '@ohos/danmakuflamemaster';
 import { DanmakuParser } from './DanmakuParser';
 import { sourceData } from './DanmakuData';
-import { logger } from '../../../../../../common/utils/src/main/ets/log/Logger'
+import { logger } from '@ohos/common';
 
 
 let updateProgressTimer: number = 0;

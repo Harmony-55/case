@@ -33,7 +33,6 @@ function ImageStyle() {
   .margin(STYLE_CONFIG.IMAGE_MARGIN)
 }
 
-@Entry
 @Component
 export struct ToDoList {
   @State toDoData: ToDo[] = []; // 待办事项

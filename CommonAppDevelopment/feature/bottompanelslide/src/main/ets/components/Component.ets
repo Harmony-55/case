@@ -29,7 +29,7 @@ export struct ListItemView {
         .height($r('app.integer.number_90'))
         .backgroundColor($r('app.color.ohos_id_color_sub_background'))
         .borderRadius($r('app.integer.number_10'))
-        .id('image')
+        .id('image1')
         .alignRules({
           'top': { 'anchor': '__container__', 'align': VerticalAlign.Top },
           'left': { 'anchor': '__container__', 'align': HorizontalAlign.Start }
@@ -42,7 +42,7 @@ export struct ListItemView {
         .margin({ left: $r('app.integer.number_10') })
         .alignRules({
           'top': { 'anchor': '__container__', 'align': VerticalAlign.Top },
-          'left': { 'anchor': 'image', 'align': HorizontalAlign.End }
+          'left': { 'anchor': 'image1', 'align': HorizontalAlign.End }
         })
 
       Text(this.authorName)
@@ -52,7 +52,7 @@ export struct ListItemView {
         .margin({ left: $r('app.integer.number_10'), top: $r('app.integer.number_25') })
         .alignRules({
           'top': { 'anchor': 'videoName', 'align': VerticalAlign.Bottom },
-          'left': { 'anchor': 'image', 'align': HorizontalAlign.End }
+          'left': { 'anchor': 'image1', 'align': HorizontalAlign.End }
         })
 
       Column()
@@ -61,10 +61,10 @@ export struct ListItemView {
         .backgroundColor($r('app.color.ohos_id_color_sub_background'))
         .borderRadius($r('app.integer.number_5'))
         .margin({ top: $r('app.integer.number_5'), left: $r('app.integer.number_10') })
-        .id('column')
+        .id('column1')
         .alignRules({
           'top': { 'anchor': 'authorName', 'align': VerticalAlign.Bottom },
-          'left': { 'anchor': 'image', 'align': HorizontalAlign.End }
+          'left': { 'anchor': 'image1', 'align': HorizontalAlign.End }
         })
 
       Column()
@@ -76,7 +76,7 @@ export struct ListItemView {
         .id('column2')
         .alignRules({
           'top': { 'anchor': 'authorName', 'align': VerticalAlign.Bottom },
-          'left': { 'anchor': 'column', 'align': HorizontalAlign.End }
+          'left': { 'anchor': 'column1', 'align': HorizontalAlign.End }
         })
     }
     .padding({
