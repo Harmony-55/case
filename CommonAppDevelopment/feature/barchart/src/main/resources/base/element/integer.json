@@ -75,6 +75,10 @@
     {
       "name": "margin_right_25",
       "value": 25
+    },
+    {
+      "name": "common_radius_top",
+      "value": 8
     }
   ]
 }
