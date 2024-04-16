@@ -11,6 +11,10 @@
     {
       "name": "TestAbility_label",
       "value": "test label"
+    },
+    {
+      "name": "video_cache_title_name",
+      "value": "边缓存边播放案例"
     }
   ]
 }

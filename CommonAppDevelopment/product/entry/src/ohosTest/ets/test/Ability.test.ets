@@ -25,6 +25,17 @@ const BUNDLE: string = 'CommonAppDevelopment';
 const TAG: string = '[CommonAppDevelopment_Test]';
 const delegator: AbilityDelegatorRegistry.AbilityDelegator = AbilityDelegatorRegistry.getAbilityDelegator();
 
+/**
+ * Resource转化为string函数
+ * @param resource
+ * @returns string
+ */
+async function getResourceString(resource: Resource): Promise<string> {
+  let manage = delegator.getAppContext().resourceManager;
+  let text = await manage.getStringValue(resource);
+  return text;
+}
+
 export default function abilityTest() {
   describe('ActsAbilityTest', () => {
     // Defines a test suite. Two parameters are supported: test suite name and test suite function.
@@ -65,7 +76,35 @@ export default function abilityTest() {
       await driver.delayMs(3000);
       done();
     })
-
+    // 进入边缓存边播放范例主页面
+    it('CommonAppDevelopment_videCache_001', 1, async () => {
+      logger.info(TAG, `${BUNDLE}_videCache_001 begin`);
+      let driver: Driver = Driver.create();
+      await driver.delayMs(2000); // 延迟时间2000ms
+      let videoCacheBtn: Component = await driver.findComponent(ON.text(await getResourceString($r('app.string.video_cache_title_name'))));
+      await driver.delayMs(500); // 延迟时间500ms
+      await videoCacheBtn.click();
+      await driver.delayMs(500);
+    })
+    // 实现播放暂停以及重新播放功能
+    it('CommonAppDevelopment_videCache_002', 1, async () => {
+      logger.info(TAG, `${BUNDLE}_videCache_002 begin`);
+      let driver: Driver = Driver.create();
+      await driver.delayMs(1000);
+      // 点击暂停
+      let videoSwitch: Component = await driver.findComponent(ON.id('videoSwitch'));
+      await driver.delayMs(22000); // 延迟时间22000ms
+      await videoSwitch.click();
+      await driver.delayMs(500);
+      // 点击播放
+      await videoSwitch.click();
+      // 点击重置
+      await driver.delayMs(10000);
+      await videoSwitch.click();
+      // 返回页面
+      await driver.delayMs(500);
+      await driver.pressBack();
+    })
     /**
      * 注册日志回调，验证保存Rawfile图片到沙箱功能是否运行
      */
@@ -87,9 +126,9 @@ export default function abilityTest() {
       await driver.delayMs(500);
 
       // TODO: 知识点： 注册日志回调, 侦听保存Rawfile图片到沙箱功能
-      const logMonitor : string = "saveImageOfRawfile Begin";  // 要监听的日志内容
-      let isMonitorLogPrint : Boolean = false;                 // 监听的日志内容是否打印
-      let logCallback : string = "";                           // 回调返回的日志内容
+      const logMonitor: string = "saveImageOfRawfile Begin"; // 要监听的日志内容
+      let isMonitorLogPrint: Boolean = false; // 监听的日志内容是否打印
+      let logCallback: string = ""; // 回调返回的日志内容
       const hiLogMonitor: HiLogMonitorManagement = new HiLogMonitorManagement();
       hiLogMonitor.registerCallback(logMonitor, ((strLog: string) => {
         // 判断返回的日志内容是否包含侦听的日志内容
@@ -118,6 +157,5 @@ export default function abilityTest() {
       logger.info(TAG, `${BUNDLE}_nativesavepictosandbox_001 end`);
       done();
     })
-
   })
 }

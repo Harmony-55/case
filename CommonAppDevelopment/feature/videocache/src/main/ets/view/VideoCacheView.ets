@@ -142,6 +142,7 @@ export struct VideoCacheView {
       Row() {
         Image(this.isPlaying ? $r("app.media.video_cache_pause") : $r("app.media.video_cache_play"))
           .width($r('app.integer.video_cache_play_image_size'))
+          .id('videoSwitch')
           .onClick(() => {
             this.isPlaying = !this.isPlaying;
             if (this.isPlaying) {
