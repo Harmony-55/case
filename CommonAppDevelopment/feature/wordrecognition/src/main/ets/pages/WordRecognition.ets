@@ -32,15 +32,23 @@ const TYPES: TextDataDetectorType[] = [PHONE_NUMBER, URL, EMAIL]; // 允许识�
 @Preview
 @Component
 export struct WordRecognition {
+  // 键盘安全高度
+  @StorageLink('keyboardHeight') keyboardHeight: number = 0;
   // 滚动条组件
   private scroller: Scroller = new Scroller();
-  // TextArea组件的控制器
   private textDetailData = new TextDetailData();
-  controller: TextAreaController = new TextAreaController();
+  // TextArea组件的控制器
+  textAreaController: TextAreaController = new TextAreaController();
   // 输入的文本信息
   @State keyboardStr: string = '';
   // 发送的信息条数
   @State msgLength: number = 0;
+
+  aboutToAppear(): void {
+    // 设定预设信息内容
+    this.textDetailData.pushData(new MessageBase($r('app.string.text_content_one')));
+    this.textDetailData.pushData(new MessageBase($r('app.string.text_content_two')));
+  }
 
   build() {
     Column() {
@@ -96,12 +104,21 @@ export struct WordRecognition {
           .onChange((value: string) => {
             this.keyboardStr = value;
           })
+          .onEditChange((isEditing: boolean) => {
+            if (isEditing) {
+              this.scroller.scrollToIndex(this.msgLength - 1);
+            }
+          })
           .onSubmit(() => {
-            let msgBody = new MessageBase(this.keyboardStr);
-            this.textDetailData.pushData(msgBody);
-            this.msgLength = this.textDetailData.totalCount();
-            this.scroller.scrollToIndex(this.msgLength - 1);
-            this.keyboardStr = '';
+            if (this.keyboardStr) {
+              let msgBody = new MessageBase(this.keyboardStr);
+              this.textDetailData.pushData(msgBody);
+              this.msgLength = this.textDetailData.totalCount();
+              this.scroller.scrollToIndex(this.msgLength - 1);
+              this.keyboardStr = '';
+              // 退出编辑态
+              this.textAreaController.stopEditing();
+            }
           })
         Button($r('app.string.input_button'))
           .height($r('app.integer.input_height'))
@@ -114,12 +131,15 @@ export struct WordRecognition {
           .fontColor(Color.White)
           .backgroundColor(Color.Green)
           .onClick(() => {
-            let msgBody = new MessageBase(this.keyboardStr);
-            this.textDetailData.pushData(msgBody);
-            this.msgLength = this.textDetailData.totalCount();
-            this.scroller.scrollToIndex(this.msgLength - 1);
-            this.keyboardStr = '';
-            this.controller.stopEditing();
+            if (this.keyboardStr) {
+              let msgBody = new MessageBase(this.keyboardStr);
+              this.textDetailData.pushData(msgBody);
+              this.msgLength = this.textDetailData.totalCount();
+              this.scroller.scrollToIndex(this.msgLength - 1);
+              this.keyboardStr = '';
+              // 退出编辑态
+              this.textAreaController.stopEditing();
+            }
           })
       }
       .justifyContent(FlexAlign.SpaceBetween)
@@ -132,14 +152,10 @@ export struct WordRecognition {
       .width($r('app.string.layout_100'))
       .height($r('app.integer.outline_height'))
     }
+    .padding({ bottom: px2vp((this.keyboardHeight)) })
+    .expandSafeArea([SafeAreaType.KEYBOARD])
     .backgroundColor($r('app.color.message_body_background'))
     .height($r('app.string.layout_100'))
-  }
-
-  // 设定预设信息内容
-  aboutToAppear() {
-    this.textDetailData.pushData(new MessageBase($r('app.string.text_content_one')));
-    this.textDetailData.pushData(new MessageBase($r('app.string.text_content_two')));
   }
 }
 
