@@ -77,22 +77,43 @@ interface CurrentNode {
   url: string | null;
   webController: webview.WebviewController | null;
   nWebController: NWebNodeController | null;
+  lastNetAvailable: boolean;
+}
+
+/**
+ * 复用webview
+ */
+function loadUrl(url: string): void {
+  if (currentNode.webController) {
+    currentNode.url = url;
+    currentNode.webController.loadUrl(url);
+  }
 }
 
 // 当前的Node
-const currentNode: CurrentNode = { url: null, nWebController: null, webController: null };
+const currentNode: CurrentNode = { url: null, nWebController: null, webController: null, lastNetAvailable: true };
 
-function clear() {
+/**
+ * 销毁相关资源，避免内存泄漏
+ */
+export function clearHelperWeb() {
   currentNode.url = null;
   currentNode.webController = null;
   currentNode.nWebController = null;
 }
 
+/**
+ * 创建web实例，如果已经存在web实例，复用
+ * @param url
+ * @param uiContext
+ */
 export function createNWeb(url: string, uiContext: UIContext): void {
-  if (!connection.hasDefaultNetSync()) {
+  if (currentNode.webController && currentNode.nWebController && currentNode.url !== url || !currentNode.lastNetAvailable) {
+    loadUrl(url);
+    currentNode.lastNetAvailable = connection.hasDefaultNetSync();
     return;
   }
-  clear(); // 每次创建都先将旧的置空
+  clearHelperWeb();
   let baseNode = new NWebNodeController();
   let controller = new webview.WebviewController();
   // 初始化自定义web组件
@@ -100,14 +121,26 @@ export function createNWeb(url: string, uiContext: UIContext): void {
   currentNode.url = url;
   currentNode.webController = controller;
   currentNode.nWebController = baseNode;
+  currentNode.lastNetAvailable = connection.hasDefaultNetSync();
 }
 
 /**
  * 获取NodeController
  */
-export const getNWeb = (url: string, uiContext: UIContext): NWebNodeController | null => {
-  if (currentNode.url != url) {
-    createNWeb(url, uiContext);
+export function getNWeb(url: string): NWebNodeController | null {
+  if (currentNode.url != url || !currentNode.lastNetAvailable) {
+    loadUrl(url);
   }
+  currentNode.lastNetAvailable = connection.hasDefaultNetSync();
   return currentNode.nWebController;
 }
+
+/**
+ * 停止页面加载：当url频繁切换时使用
+ */
+export function stopWebLoad(): void {
+  if (currentNode.url && currentNode.webController) {
+    currentNode.webController.stop();
+  }
+}
+

@@ -1,0 +1,44 @@
+{
+  "string": [
+    {
+      "name": "full_size",
+      "value": "100%"
+    },
+    {
+      "name": "common_menu_item_height",
+      "value": "50"
+    },
+    {
+      "name": "copy_image",
+      "value": "复制图片"
+    },
+    {
+      "name": "cut",
+      "value": "剪切"
+    },
+    {
+      "name": "copy",
+      "value": "复制"
+    },
+    {
+      "name": "paste",
+      "value": "粘贴"
+    },
+    {
+      "name": "select_all",
+      "value": "全选"
+    },
+    {
+      "name": "open_link",
+      "value": "浏览器打开"
+    },
+    {
+      "name": "input_field",
+      "value": "输入框"
+    },
+    {
+      "name": "copy_link",
+      "value": "复制链接"
+    }
+  ]
+}

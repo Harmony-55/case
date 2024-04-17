@@ -75,6 +75,10 @@
     {
       "name": "memo_title",
       "value": "All notes"
+    },
+    {
+      "name": "toast_hint_message",
+      "value": "仅演示，可自行实现业务功能"
     }
   ]
 }

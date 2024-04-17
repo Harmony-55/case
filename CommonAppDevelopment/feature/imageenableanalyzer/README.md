@@ -2,7 +2,7 @@
 
 ### 介绍
 
-本示例介绍图片AI抠图案例的使用：通过[Image.enableAnalyzer(true)](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-image-0000001821000853#ZH-CN_TOPIC_0000001821000853)实现长按图片抠图并拖拽/复制到其他应用中。
+本示例介绍图片AI抠图案例的使用：通过[Image.enableAnalyzer(true)](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-image-0000001815927572)实现长按图片抠图并拖拽/复制到其他应用中。
 
 ### 效果图预览
 
@@ -74,4 +74,4 @@ build() {
 
 ### 参考资料
 
-[Image.enableAnalyzer()参考文档](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-image-0000001821000853#ZH-CN_TOPIC_0000001821000853)
+[Image.enableAnalyzer()参考文档](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-image-0000001815927572)

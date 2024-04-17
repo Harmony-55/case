@@ -17,7 +17,8 @@ import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsRouter';
 import { SceneModuleInfo } from './model/SceneModuleInfo';
 import { WaterFlowDataSource } from './model/WaterFlowDataSource';
 import { TAB_DATA, TabDataModel } from './model/TabsData';
-import { emitter } from '@kit.BasicServicesKit';
+import { BusinessError, emitter } from '@kit.BasicServicesKit';
+import { window } from '@kit.ArkUI';
 
 /**
  * 主页瀑布流列表
@@ -123,6 +124,15 @@ export struct FunctionalScenes {
 @Component
 struct methodPoints {
   @State listData: SceneModuleInfo = new SceneModuleInfo($r("app.media.address_exchange"), '地址交换动画', new RouterInfo('@ohos/addressexchange', 'AddressExchangeView'), '动效')
+  @State windowWidth: number = 0;
+  private deviceSize: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
+
+  aboutToAppear(): void {
+    window.getLastWindow(getContext(this), (err: BusinessError, data: window.Window) => {
+      const rect: window.Rect = data.getWindowProperties().windowRect;
+      this.windowWidth = px2vp(rect.width);
+    })
+  }
 
   /**
    * 组件的生命周期回调，在可复用组件从复用缓存中加入到组件树之前调用
@@ -173,19 +183,13 @@ struct methodPoints {
     .margin({ top: $r('app.string.item_gap_half'), bottom: $r('app.string.item_gap_half') })
     .backgroundColor(Color.White)
     .onClick(() => {
-      DynamicsRouter.pop();
+      // 平板采用点击切换案例，需要pop，手机则不需要，左滑时已pop。
+      if (this.windowWidth >= this.deviceSize) {
+        DynamicsRouter.pop();
+      }
       if (this.listData !== undefined) {
         // 点击瀑布流Item时，根据点击的模块信息，将页面放入路由栈
         DynamicsRouter.push(this.listData.routerInfo, this.listData.param);
-        // 帮助功能：发送当前案例的名称
-        let moduleName: string = this.listData.routerInfo.moduleName;
-        const split: string[] = moduleName.split('/');
-        moduleName = split[split.length-1];
-        emitter.emit("topModule", {
-          data: {
-            moduleName: moduleName
-          }
-        })
       }
     })
   }

@@ -178,6 +178,20 @@
     // 应用新功能引导实现案例
     "@ohos/highlightguide": "file:../../feature/highlightguide",
     // 文字识别案例
-    "@ohos/wordrecognition": "file:../../feature/wordrecognition"
+    "@ohos/wordrecognition": "file:../../feature/wordrecognition",
+    // 模拟时钟案例
+    "@ohos/analogclock": "file:../../feature/analogclock",
+    // 文字识别案例
+    "@ohos/xcomponentvsync": "file:../../feature/xcomponentvsync",
+    // Web 长按自定义菜单
+    "@ohos/webcustompressmenu": "file:../../feature/webcustompressmenu",
+    // 底部面板嵌套列表滑动案例
+    "@ohos/bottompanelslide": "file:../../feature/bottompanelslide",
+    // 视频弹幕功能
+    "@ohos/danmakuplayer": "file:../../feature/danmakuplayer",
+    // 列表项交换案例
+    "@ohos/listexchange": "file:../../feature/listexchange",
+    // tabContent内容可以在tabBar上显示并响应滑动事件案例
+    "@ohos/tabcontentoverflow": "file:../../feature/tabcontentoverflow"
   }
 }

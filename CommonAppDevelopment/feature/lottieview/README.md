@@ -96,6 +96,6 @@ lottieview                                         // har类型
 
 ### 参考资料
 
-[Lottie](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-drawing-customization-on-canvas-0000001820999777)
+[Lottie](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V2/ts-components-canvas-lottie-0000001427584904-V2)
 
 

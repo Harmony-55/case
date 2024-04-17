@@ -1,0 +1,20 @@
+{
+  "string": [
+    {
+      "name": "open",
+      "value": "open"
+    },
+    {
+      "name": "watch_later",
+      "value": "watchlater"
+    },
+    {
+      "name": "choose_file",
+      "value": "choose_file"
+    },
+    {
+      "name": "new_file",
+      "value": "newfile"
+    }
+  ]
+}

@@ -40,38 +40,38 @@ export struct TabsWaterFlowView {
   methodPoints(listData: WaterFlowModule) {
     Column() {
       Image(listData.imageSrc)
-        .borderRadius($r('app.integer.waterflow_image_borderradius'))
+        .borderRadius($r('app.integer.dragtoswitchpictures_waterflow_image_borderradius'))
         .objectFit(ImageFit.Contain)
-        .width($r('app.string.full_size'))
+        .width($r('app.string.dragtoswitchpictures_full_size'))
       Text(listData.name)
-        .width($r('app.string.90_size'))
+        .width($r('app.string.dragtoswitchpictures_90_size'))
         .fontColor(Color.Black)
         .textAlign(TextAlign.Start)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
         .maxLines(CONFIGURATION.WATERFLOW_TEXT_MAXLINES)
-        .fontSize($r('app.integer.tabbar_text_fontsize'))
-        .margin({ top: $r('app.integer.margin_length') })
+        .fontSize($r('app.integer.dragtoswitchpictures_tabbar_text_fontsize'))
+        .margin({ top: $r('app.integer.dragtoswitchpictures_margin_length') })
       Text(listData.area)
-        .width($r('app.string.90_size'))
+        .width($r('app.string.dragtoswitchpictures_90_size'))
         .textAlign(TextAlign.Start)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
-        .fontSize($r('app.integer.10s_fontsize'))
-        .margin({ top: $r('app.integer.swipercontentview_row_column_margin_length') })
+        .fontSize($r('app.integer.dragtoswitchpictures_10s_fontsize'))
+        .margin({ top: $r('app.integer.dragtoswitchpictures_swipercontentview_row_column_margin_length') })
       Blank()
-        .width($r('app.string.full_size'))
-        .height($r('app.integer.margin_length'))
+        .width($r('app.string.dragtoswitchpictures_full_size'))
+        .height($r('app.integer.dragtoswitchpictures_margin_length'))
     }
     .linearGradient({
       angle: CONFIGURATION.WATERFLOW_TABBAR_LINEARGRADIENT_ANGLE,
-      colors: [[$r('app.color.tabbar_lineargradient_color0'), CONFIGURATION.TABBAR_LINEARGRADIENT_COLOR_ZERO],
-        [$r('app.color.tabbar_lineargradient_color1'), CONFIGURATION.TABBAR_LINEARGRADIENT_COLOR_ONE]]
+      colors: [[$r('app.color.dragtoswitchpictures_tabbar_lineargradient_color0'), CONFIGURATION.TABBAR_LINEARGRADIENT_COLOR_ZERO],
+        [$r('app.color.dragtoswitchpictures_tabbar_lineargradient_color1'), CONFIGURATION.TABBAR_LINEARGRADIENT_COLOR_ONE]]
     })
     .shadow(ShadowStyle.OUTER_DEFAULT_XS)
-    .width($r('app.string.49_size'))
-    .borderRadius($r('app.integer.waterflow_image_borderradius'))
+    .width($r('app.string.dragtoswitchpictures_49_size'))
+    .borderRadius($r('app.integer.dragtoswitchpictures_waterflow_image_borderradius'))
     .margin({
-      top: $r('app.integer.waterflow_column_margin_length'),
-      bottom: $r('app.integer.waterflow_column_margin_length')
+      top: $r('app.integer.dragtoswitchpictures_waterflow_column_margin_length'),
+      bottom: $r('app.integer.dragtoswitchpictures_waterflow_column_margin_length')
     })
     .backgroundColor(Color.White)
     .onClick((event?: ClickEvent) => {
@@ -95,7 +95,7 @@ export struct TabsWaterFlowView {
         }
       }, (waterFlowItem: WaterFlowModule) => JSON.stringify(waterFlowItem))
     }
-    .margin({ top: $r('app.integer.margin_length') })
+    .margin({ top: $r('app.integer.dragtoswitchpictures_margin_length') })
     .nestedScroll({
       // WaterFlow嵌套滚动选项。设置向前向后两个方向上的嵌套滚动模式，实现与父组件的滚动联动。
       scrollForward: NestedScrollMode.PARENT_FIRST, // 可滚动组件往末尾端滚动时父组件先滚动，父组件滚动到边缘以后自身滚动。
@@ -107,18 +107,18 @@ export struct TabsWaterFlowView {
      */
     .cachedCount(CONFIGURATION.WATERFLOW_CACHEDCOUNT)
     .columnsTemplate('1fr 1fr')
-    .columnsGap($r('app.integer.waterflow_columnsgap'))
-    .width($r('app.string.full_size'))
+    .columnsGap($r('app.integer.dragtoswitchpictures_waterflow_columnsgap'))
+    .width($r('app.string.dragtoswitchpictures_full_size'))
   }
 
   @Builder
   tabBuilder(index: number, name: string | Resource) {
     Row() {
       Text(name)
-        .fontSize($r('app.integer.tabbar_text_fontsize'))
+        .fontSize($r('app.integer.dragtoswitchpictures_tabbar_text_fontsize'))
         .fontColor(Color.Black)
         .fontWeight(this.tabsIndex === index ? CONFIGURATION.TABBAR_TEXT_FONT_WEIGHT_SELECTED : CONFIGURATION.TABBAR_TEXT_FONT_WEIGHT)
-        .height($r('app.string.full_size'))
+        .height($r('app.string.dragtoswitchpictures_full_size'))
         .border(this.tabsIndex === index ? {
           width: {
             left: CONFIGURATION.TABBAR_TEXT_BORDER_WIDTH,
@@ -162,21 +162,21 @@ export struct TabsWaterFlowView {
             .labelStyle({ font: { size: $r('app.integer.dragtoswitchpictures_fontsize_14') } }))
         })
       }
-      .margin({ top: $r('app.integer.margin_length') })
+      .margin({ top: $r('app.integer.dragtoswitchpictures_margin_length') })
       .barBackgroundColor(Color.White)
       .padding({
-        left: $r('app.string.2_5_size'),
-        right: $r('app.string.2_5_size')
+        left: $r('app.string.dragtoswitchpictures_2_5_size'),
+        right: $r('app.string.dragtoswitchpictures_2_5_size')
       })
-      .barWidth($r('app.string.full_size'))
-      .barHeight($r('app.string.6_size'))
+      .barWidth($r('app.string.dragtoswitchpictures_full_size'))
+      .barHeight($r('app.string.dragtoswitchpictures_6_size'))
       .onChange((index: number) => {
         this.tabsIndex = index;
       })
     }
-    .height($r('app.string.full_size'))
+    .height($r('app.string.dragtoswitchpictures_full_size'))
     .justifyContent(FlexAlign.Center)
-    .backgroundColor($r('app.color.waterflow_column_backgroundcolor'))
+    .backgroundColor($r('app.color.dragtoswitchpictures_waterflow_column_backgroundcolor'))
   }
 }
 

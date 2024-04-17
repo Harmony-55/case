@@ -19,13 +19,14 @@ import Want from '@ohos.app.ability.Want';
 import window from '@ohos.window';
 import ConfigurationConstant from '@ohos.app.ability.ConfigurationConstant';
 // 基础公共工具类base，主要包括日志打印和主页列表数据类型以及控制器
-import { logger } from '@ohos/base';
+import { logger } from '@ohos/base/Index';
 import { Configuration } from '@ohos.app.ability.Configuration';
 import display from '@ohos.display';
 import { BusinessError } from '@ohos.base';
 import { KeyboardAvoidMode } from '@ohos.arkui.UIContext';
 // 日期数据持久化数据模块
-import { DataManager, DateModel } from '@ohos/customcalendarpickerdialog';
+import { DataManager, DateModel } from '@ohos/customcalendarpickerdialog/Index';
+import webview from '@ohos.web.webview';
 
 // Napi封装ETS代码
 import {
@@ -34,14 +35,17 @@ import {
   addUIContext,
   setTopAbilityID,
   removeUIContext
-} from '@ohos/etswrapper';
+} from '@ohos/etswrapper/Index';
 // 引用异常处理模块
-import { eventSubscription } from '@ohos/applicationexception';
-import { preloadSOByTaskPool } from '@ohos/nativerawfile';
+import { eventSubscription } from '@ohos/applicationexception/Index';
+import { preloadSOByTaskPool } from '@ohos/nativerawfile/Index';
+import { GlobalContext } from '@ohos/danmakuflamemaster';
 
 const TAG = 'EntryAbility'
 // 资源异常枚举
 const RESOURCE_CONTROL: number = 7;
+// 网络PDF文件路径，其中“#toolbar=0”屏蔽Web组件的工具栏
+const REMOTE_URL: string = 'https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/webpdfviewer/src/main/resources/rawfile/sample.pdf#toolbar=0';
 
 registryDocumentViewPickerFn(); // napi封装ets
 
@@ -63,9 +67,15 @@ export default class EntryAbility extends UIAbility {
      * 此处在Ability的onCreate周期函数中使用TaskPool子线程预加载so库，加载完成后在nativerawfile模块中使用。
      */
     preloadSOByTaskPool();
+    GlobalContext.getContext().setValue("path", this.context.filesDir);
     // 全局设置为浅色模式
     let applicationContext = this.context.getApplicationContext();
     applicationContext.setColorMode(ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT);
+
+    // 通过WebviewController可以控制Web组件各种行为。一个WebviewController对象只能控制一个Web组件，且必须在Web组件和WebviewController绑定后，才能调用WebviewController上的方法（静态方法除外）。
+    webview.WebviewController.initializeWebEngine();
+    // 启动预连接，连接地址为即将打开的网址。
+    webview.WebviewController.prepareForPageLoad(REMOTE_URL, true, 1);
   }
 
   onDestroy(): void {
@@ -128,8 +138,11 @@ export default class EntryAbility extends UIAbility {
       // 存储当前窗口高度
       AppStorage.setOrCreate('screenHeight', screenHeight);
 
-      // TODO: 知识点：设置监听键盘变化，控制虚拟键盘抬起时页面的避让模式
-      windowClass.getUIContext().setKeyboardAvoidMode(KeyboardAvoidMode.RESIZE);
+      // TODO: 知识点：设置监听键盘变化，控制虚拟键盘抬起时页面避让
+      let bottomAvoidArea = windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR).bottomRect.height;
+      windowClass.on('keyboardHeightChange',(data)=>{
+        AppStorage.setOrCreate('keyboardHeight',data - bottomAvoidArea);
+      })
     });
 
     // 获取当前的颜色模式并保存

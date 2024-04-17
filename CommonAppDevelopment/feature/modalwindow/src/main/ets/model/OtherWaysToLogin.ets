@@ -18,6 +18,8 @@ import promptAction from '@ohos.promptAction';
 const PHONE_NUMBER_LENGTH = 11;
 const SPACE_TWENTY = 20;
 const SPACE_TEN = 10;
+const COUNTDOWN_SECONDS = 30; // 倒计时总秒数
+const SEND_AGAIN_IN_SECONDS = "s后可再次发送";
 
 /**
  * 其他账号登录：主要提供短信验证码登录方式，以及其他三方应用登录方式
@@ -26,6 +28,12 @@ const SPACE_TEN = 10;
 export struct OtherWaysToLogin {
   // 发送验证码按钮的颜色
   @State buttonColor: ResourceColor = Color.Grey;
+  // 发送验证码按钮的内容
+  @State buttonContent: ResourceStr = $r('app.string.verify');
+  // 手机号是否可用
+  phoneNumberAvailable: boolean = false;
+  // 可发送验证码的倒计时秒数
+  countdownSeconds: number = 0;
   // 是否勾选阅读并同意服务协议及个人信息处理规则
   isAgree: boolean = false;
   loginIcons: Resource[] = [$r('app.media.app_logo1'), $r('app.media.app_logo2'), $r('app.media.app_logo3')]
@@ -52,8 +60,7 @@ export struct OtherWaysToLogin {
           .size({ width: $r('app.integer.arrow_right_height'), height: $r('app.integer.arrow_right_height') })
           .margin($r('app.integer.margin_default'))
         TextInput({ placeholder: $r('app.string.input_phone_number') })
-          .type(InputType.PhoneNumber)// 电话号码输入模式
-          .style(TextInputStyle.Inline)
+          .inputFilter('[0-9]')// 正则表达式，输入的是数字0-9则允许显示，不是则被过滤
           .backgroundColor(Color.Transparent)
           .caretColor(Color.Grey)
           .width($r('app.string.size_full'))
@@ -61,26 +68,45 @@ export struct OtherWaysToLogin {
             // 当输入字符数为11位时，发送验证码按钮变为蓝色，否则置灰
           .onChange((value: string) => {
             if (value.length === PHONE_NUMBER_LENGTH) {
+              this.phoneNumberAvailable = true;
               this.buttonColor = Color.Blue;
             } else {
+              this.phoneNumberAvailable = false;
               this.buttonColor = Color.Grey;
             }
           })
       }
 
-      Button($r('app.string.verify'))
+      Button(this.buttonContent)
         .type(ButtonType.Normal)
         .border({ radius: $r('app.integer.border_radius') })
         .width($r('app.string.size_full'))
         .backgroundColor(this.buttonColor)
         .onClick(() => {
+          if (this.countdownSeconds > 0) { // 处于可再次发送的读秒倒计时状态下，点击按钮不响应
+            return;
+          }
           // 输入输入字符数为11位，并同意服务协议及个人信息处理规则，才能发送验证码
-          if (this.buttonColor === Color.Grey) {
-            promptAction.showToast({ message: $r('app.string.message_right_phone_number') })
+          if (!this.phoneNumberAvailable) {
+            promptAction.showToast({ message: $r('app.string.message_right_phone_number') });
           } else if (!this.isAgree) {
-            promptAction.showToast({ message: $r('app.string.message_read_agreement') })
+            promptAction.showToast({ message: $r('app.string.message_read_agreement') });
           } else {
-            promptAction.showToast({ message: $r('app.string.message_verify_code_send') })
+            // 点击发送短信验证码按钮后，按钮置灰，开始读秒倒计时，按钮内容改变
+            promptAction.showToast({ message: $r('app.string.message_verify_code_send') });
+            this.buttonColor = Color.Grey;
+            this.countdownSeconds = COUNTDOWN_SECONDS;
+            const timerId = setInterval(() => {
+              this.countdownSeconds--;
+              if (this.countdownSeconds <= 0) {
+                // 计时结束，根据手机号位数是否正确，重置按钮状态
+                this.buttonContent = $r('app.string.verify');
+                clearInterval(timerId);
+                this.buttonColor = this.phoneNumberAvailable ? Color.Blue : Color.Grey;
+                return;
+              }
+              this.buttonContent = this.countdownSeconds + SEND_AGAIN_IN_SECONDS;
+            }, 1000)
           }
         })
 

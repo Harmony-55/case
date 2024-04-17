@@ -3,6 +3,38 @@
     {
       "name": "page_show",
       "value": "page from package"
+    },
+    {
+      "name": "share",
+      "value": "share"
+    },
+    {
+      "name": "upgrade_hot",
+      "value": "upgrade hot"
+    },
+    {
+      "name": "online_people",
+      "value": "98 millions people are watching"
+    },
+    {
+      "name": "focus",
+      "value": "focus"
+    },
+    {
+      "name": "featured",
+      "value": "featured"
+    },
+    {
+      "name": "recommend",
+      "value": "recommend"
+    },
+    {
+      "name": "movie_room",
+      "value": "movie room"
+    },
+    {
+      "name": "demo_toast_tips",
+      "value": "Only for demonstration, please implement it yourself according to business needs"
     }
   ]
 }

@@ -37,31 +37,31 @@ export struct DecorationComparisonView {
        */
       Stack() {
         Row() {
-          Image($r('app.media.before_decoration'))
-            .width($r('app.integer.decoration_width'))// Image的width固定，Row的宽度变化，通过裁剪实现布局效果。
-            .height($r('app.integer.decoration_height'))
+          Image($r("app.media.dragtoswitchpictures_before_decoration"))
+            .width($r('app.integer.dragtoswitchpictures_decoration_width'))// Image的width固定，Row的宽度变化，通过裁剪实现布局效果。
+            .height($r('app.integer.dragtoswitchpictures_decoration_height'))
             .draggable(false) // 设置Image不能拖动，不然长按Image会被拖动。
         }
         .width(this.leftImageWidth) // 将左侧Row的width设置为leftImageWidth，这样左侧Row的width随leftImageWidth的变化而变化。
         .zIndex(CONFIGURATION.ZINDEX1) // z序设为1，为了使水印浮在装修图片上。
-        .clip(true)  // clip属性设置为true，裁剪超出Row宽度的图片。
+        .clip(true) // clip属性设置为true，裁剪超出Row宽度的图片。
         .borderRadius({
-          topLeft: $r('app.integer.borderradius'),
-          bottomLeft: $r('app.integer.borderradius')
+          topLeft: $r('app.integer.dragtoswitchpictures_borderradius'),
+          bottomLeft: $r('app.integer.dragtoswitchpictures_borderradius')
         }) // 将Row的左上角和左下角弧度设为10实现效果。
 
 
-        Text($r('app.string.before_decoration'))
-          .width($r('app.integer.decoration_text_width'))
-          .height($r('app.integer.decoration_text_height'))
+        Text($r('app.string.dragtoswitchpictures_before_decoration'))
+          .width($r('app.integer.dragtoswitchpictures_decoration_text_width'))
+          .height($r('app.integer.dragtoswitchpictures_decoration_text_height'))
           .textAlign(TextAlign.Center)
-          .fontSize($r('app.integer.decoration_text_fontsize'))
-          .fontColor($r('app.color.before_text_fontcolor'))
-          .backgroundColor($r('app.color.before_text_backgroundcolor'))
-          .borderRadius($r('app.integer.decoration_text_borderradius'))
+          .fontSize($r('app.integer.dragtoswitchpictures_decoration_text_fontsize'))
+          .fontColor($r('app.color.dragtoswitchpictures_before_text_fontcolor'))
+          .backgroundColor($r('app.color.dragtoswitchpictures_before_text_backgroundcolor'))
+          .borderRadius($r('app.integer.dragtoswitchpictures_decoration_text_borderradius'))
           .margin({
-            top: $r('app.integer.margin_length'),
-            left: $r('app.integer.margin_length')
+            top: $r('app.integer.dragtoswitchpictures_margin_length'),
+            left: $r('app.integer.dragtoswitchpictures_margin_length')
           })
           .zIndex(CONFIGURATION.ZINDEX2) // z序设为2，为了使水印浮在装修图片上。
       }
@@ -72,16 +72,15 @@ export struct DecorationComparisonView {
       .alignContent(Alignment.TopStart)
 
       Column() {
-        Image($r('app.media.drag_button'))
-          .width($r('app.integer.drag_button_image_width'))
-          .height($r('app.integer.decoration_height'))
+        Image($r("app.media.dragtoswitchpictures_drag_button"))
+          .width($r('app.integer.dragtoswitchpictures_drag_button_image_width'))
+          .height($r('app.integer.dragtoswitchpictures_decoration_height'))
           .draggable(false)
-          .gesture( // TODO: 知识点：拖动手势事件设置一个手指，滑动的最小距离设置为1vp，实现滑动时按钮跟手动效。
+          .gesture(// TODO: 知识点：拖动手势事件设置一个手指，滑动的最小距离设置为1vp，实现滑动时按钮跟手动效。
             PanGesture({ fingers: CONFIGURATION.PANGESTURE_FINGERS, distance: CONFIGURATION.PANGESTURE_DISTANCE })
               .onActionStart(() => {
                 this.dragRefOffset = CONFIGURATION.INIT_VALUE; // 每次拖动开始时将图标拖动的距离初始化。
-              })
-                // TODO: 性能知识点: 该函数是系统高频回调函数，避免在函数中进行冗余或耗时操作，例如应该减少或避免在函数打印日志，会有较大的性能损耗。
+              })// TODO: 性能知识点: 该函数是系统高频回调函数，避免在函数中进行冗余或耗时操作，例如应该减少或避免在函数打印日志，会有较大的性能损耗。
               .onActionUpdate((event: GestureEvent) => {
                 // 通过监听GestureEvent事件，实时监听图标拖动距离
                 this.dragRefOffset = event.offsetX;
@@ -112,14 +111,14 @@ export struct DecorationComparisonView {
               })
           )
       }
-      .width($r('app.integer.drag_button_stack_width'))
+      .width($r('app.integer.dragtoswitchpictures_drag_button_stack_width'))
       .zIndex(CONFIGURATION.ZINDEX2) // z序设为2，为了使按钮图片浮在装修图片上。
 
       Stack() {
         Row() {
-          Image($r('app.media.after_decoration'))
-            .width($r('app.integer.decoration_width'))
-            .height($r('app.integer.decoration_height'))
+          Image($r("app.media.dragtoswitchpictures_after_decoration"))
+            .width($r('app.integer.dragtoswitchpictures_decoration_width'))
+            .height($r('app.integer.dragtoswitchpictures_decoration_height'))
             .draggable(false)
         }
         .width(this.rightImageWidth)
@@ -128,20 +127,23 @@ export struct DecorationComparisonView {
         // TODO: 知识点：左边Row使用clip时从右边开始裁剪，加了Direction.Rtl后，元素从右到左布局，右边Row使用clip时从左边开始裁剪，这是实现滑动改变视图内容大小的关键。
         .direction(Direction.Rtl)
         .borderRadius({
-          topRight: $r('app.integer.borderradius'),
-          bottomRight: $r('app.integer.borderradius')
+          topRight: $r('app.integer.dragtoswitchpictures_borderradius'),
+          bottomRight: $r('app.integer.dragtoswitchpictures_borderradius')
         }) // 将Row的右上角和右下角弧度设为10实现效果。
 
 
-        Text($r('app.string.after_decoration'))
-          .width($r('app.integer.decoration_text_width'))
-          .height($r('app.integer.decoration_text_height'))
+        Text($r('app.string.dragtoswitchpictures_after_decoration'))
+          .width($r('app.integer.dragtoswitchpictures_decoration_text_width'))
+          .height($r('app.integer.dragtoswitchpictures_decoration_text_height'))
           .textAlign(TextAlign.Center)
-          .fontSize($r('app.integer.decoration_text_fontsize'))
-          .fontColor($r('app.color.after_text_fontcolor'))
-          .backgroundColor($r('app.color.after_text_backgroundcolor'))
-          .borderRadius($r('app.integer.decoration_text_borderradius'))
-          .margin({ top: $r('app.integer.margin_length'), right: $r('app.integer.margin_length') })
+          .fontSize($r('app.integer.dragtoswitchpictures_decoration_text_fontsize'))
+          .fontColor($r('app.color.dragtoswitchpictures_after_text_fontcolor'))
+          .backgroundColor($r('app.color.dragtoswitchpictures_after_text_backgroundcolor'))
+          .borderRadius($r('app.integer.dragtoswitchpictures_decoration_text_borderradius'))
+          .margin({
+            top: $r('app.integer.dragtoswitchpictures_margin_length'),
+            right: $r('app.integer.dragtoswitchpictures_margin_length')
+          })
           .zIndex(CONFIGURATION.ZINDEX2) // z序设为2，为了使水印浮在装修图片上。
       }
       .zIndex(CONFIGURATION.ZINDEX1) // z序设为1，为了使按钮图片浮在装修图片上。
@@ -149,8 +151,8 @@ export struct DecorationComparisonView {
       .width(this.rightImageWidth)
       .alignContent(Alignment.TopEnd)
     }
-    .margin({top: $r('app.integer.margin_length')})
+    .margin({ top: $r('app.integer.dragtoswitchpictures_margin_length') })
     .justifyContent(FlexAlign.Center)
-    .width($r('app.string.full_size'))
+    .width($r('app.string.dragtoswitchpictures_full_size'))
   }
 }
