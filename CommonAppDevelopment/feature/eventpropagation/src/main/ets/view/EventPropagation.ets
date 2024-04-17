@@ -23,19 +23,19 @@ export struct EventPropagation {
   build() {
     Column() {
       // 场景描述组件
-      FunctionDescription({ title: $r('app.string.event_propagation'), content: $r('app.string.event_content') })
+      FunctionDescription({ title: $r('app.string.event_propagation'), content: $r('app.string.event_propagation_event_content') })
       Row() {
         // 阻塞事件冒泡使能开关
-        Text($r('app.string.control_enable_toggle'))
+        Text($r('app.string.event_propagation_control_enable_toggle'))
 
         Toggle({ type: ToggleType.Switch, isOn: this.isEnabled })
-          .selectedColor($r('app.color.toggle_selectedColor'))
-          .switchPointColor($r('app.color.toggle_switchpointColor'))
+          .selectedColor($r('app.color.event_propagation_toggle_selectedColor'))
+          .switchPointColor($r('app.color.event_propagation_toggle_switchpointColor'))
           .onChange((isOn: boolean) => {
             this.isEnabled = isOn;
           })
-      }.width($r('app.string.common_container_width'))
-      .height($r('app.integer.enable_toggle_module_height'))
+      }.width($r('app.string.event_propagation_common_container_width'))
+      .height($r('app.integer.event_propagation_enable_toggle_module_height'))
       .margin({ top: $r('app.string.ohos_id_elements_margin_vertical_l') })
       .justifyContent(FlexAlign.SpaceBetween)
 
@@ -66,15 +66,15 @@ struct ClickEvent {
 
   build() {
     Column() {
-      Text($r('app.string.click_event_title'))
-        .width($r('app.string.common_container_width'))
+      Text($r('app.string.event_propagation_click_event_title'))
+        .width($r('app.string.event_propagation_common_container_width'))
         .textAlign(TextAlign.Start)
       Column() {
-        Text($r('app.string.parent_component_text'))
+        Text($r('app.string.event_propagation_parent_component_text'))
           .margin($r('app.string.ohos_id_elements_margin_vertical_m'))
         // 父组件响应次数
         Row() {
-          Text($r('app.string.parent_component_response_times_text'))
+          Text($r('app.string.event_propagation_parent_component_response_times_text'))
           Text(`${this.parentCompResponseTimes}`)
         }
         .margin({
@@ -83,9 +83,9 @@ struct ClickEvent {
         })
 
         Column() {
-          Button($r('app.string.child_component_response'))
-            .width($r('app.integer.button_width_size'))
-            .height($r('app.integer.button_height_size'))
+          Button($r('app.string.event_propagation_child_component_response'))
+            .width($r('app.integer.event_propagation_button_width_size'))
+            .height($r('app.integer.event_propagation_button_height_size'))
             .borderRadius($r('sys.float.ohos_id_corner_radius_button'))
             .enabled(false)
             .onClick(() => {
@@ -97,8 +97,8 @@ struct ClickEvent {
          */
         .hitTestBehavior(this.isEnabled ? HitTestMode.Block : HitTestMode.Default)
       }
-      .width($r('app.string.common_container_width'))
-      .height($r('app.integer.button_click_event_area_height'))
+      .width($r('app.string.event_propagation_common_container_width'))
+      .height($r('app.integer.event_propagation_button_click_event_area_height'))
       .backgroundColor($r('app.color.ohos_id_color_sub_background'))
       .alignItems(HorizontalAlign.Center)
       .onClick(() => {
@@ -127,15 +127,15 @@ struct TouchEvent {
 
   build() {
     Column() {
-      Text($r('app.string.touch_event_title'))
-        .width($r('app.string.common_container_width'))
+      Text($r('app.string.event_propagation_touch_event_title'))
+        .width($r('app.string.event_propagation_common_container_width'))
         .textAlign(TextAlign.Start)
       Column() {
-        Text($r('app.string.parent_component_text_touch'))
+        Text($r('app.string.event_propagation_parent_component_text_touch'))
           .margin($r('app.string.ohos_id_elements_margin_vertical_m'))
         // 父组件响应次数
         Row() {
-          Text($r('app.string.parent_component_response_times_text'))
+          Text($r('app.string.event_propagation_parent_component_response_times_text'))
           Text(`${this.parentCompResponseTimes}`)
         }
         .margin({
@@ -145,13 +145,13 @@ struct TouchEvent {
 
         // 子组件响应次数
         Row() {
-          Text($r('app.string.child_component_response_times_text'))
+          Text($r('app.string.event_propagation_child_component_response_times_text'))
           Text(`${this.childCompResponseTimes}`)
         }.margin({ bottom: $r('app.string.ohos_id_elements_margin_vertical_m') })
 
-        Text($r('app.string.child_touch_component_response'))
-          .width($r('app.integer.button_width_size'))
-          .height($r('app.integer.button_height_size'))
+        Text($r('app.string.event_propagation_child_touch_component_response'))
+          .width($r('app.integer.event_propagation_button_width_size'))
+          .height($r('app.integer.event_propagation_button_height_size'))
           .borderRadius($r('sys.float.ohos_id_corner_radius_button'))
           .fontColor(Color.White)
           .textAlign(TextAlign.Center)
@@ -164,8 +164,8 @@ struct TouchEvent {
             this.childCompResponseTimes++;
           })
       }
-      .width($r('app.string.common_container_width'))
-      .height($r('app.integer.button_click_event_area_height'))
+      .width($r('app.string.event_propagation_common_container_width'))
+      .height($r('app.integer.event_propagation_button_click_event_area_height'))
       .margin({ top: $r('app.string.ohos_id_elements_margin_vertical_m') })
       .backgroundColor($r('app.color.ohos_id_color_sub_background'))
       .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
