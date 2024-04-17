@@ -7,12 +7,21 @@
 组件复用四板斧：
 
 * **第一板斧，减少组件复用的嵌套层级**，如果在复用的自定义组件中再嵌套自定义组件，会存在节点构造的开销，且需要在每个嵌套的子组件中的aboutToReuse方法中实现数据的刷新，造成耗时。
-
 * **第二板斧，优化状态管理，精准控制组件刷新范围**，在复用的场景下，需要控制状态变量的刷新范围，避免扩大刷新范围，降低组件复用的效率。
-
 * **第三板斧，复用组件嵌套结构会变更的场景，使用reuseId标记不同结构的组件构成**，如：使用if else结构来控制组件的创建，会造成组件树结构的大幅变动，降低组件复用的效率。需使用reuseId标记不同的组件结构，提升复用性能。
-
 * **第四板斧，不要使用函数/方法作为复用组件的入参**，复用时会触发组件的构造，如果函数入参中存在耗时操作，会影响复用性能。
+
+## 组件复用原理机制
+
+![组件复用机制图](./figures/component_recycle_case.png)
+
+1. 如上图①中，ListItem N-1滑出可视区域**即将销毁**时，如果标记了@Reusable，就会进入这个自定义组件**所在父组件**的复用缓存区。需注意**在自定义组件首次显示时，不会触发组件复用**。后续创建新组件节点时，会复用缓存区中的节点，节约组件重新创建的时间。尤其是该复用组件具有相同的布局结构，仅有某些数据差异时，通过组件复用可以提高列表页面的加载速度和响应速度。
+
+2. 如上图②中，**复用缓存池是一个Map套Array的数据结构，以reuseId为key**，具有相同reuseId的组件在同一个Array中。如未设置reuseId，则reuseId默认是自定义组件的名字。
+
+3. 如上图③中，发生复用行为时，会自动递归调用复用池中取出的自定义组件的aboutToReuse回调，应用可以在这个时候刷新数据。
+
+   
 
 ## 第一板斧，减少组件复用的嵌套层级
 
@@ -80,7 +89,7 @@ struct ComponentB {
 }
 ```
 
-上述的反例操作中，在复用的自定义组件中嵌套了新的自定义组件。ArkUI中使用自定义组件时，在build阶段将在在后端FrameNode树创建一个相应的CustomNode节点，在渲染阶段时也会创建对应的RenderNode节点。会造成组件复用下，CustomNode创建和和RenderNod渲染e的耗时。且嵌套的自定义组件ComponentB，也需要实现aboutToReuse来进行数据的刷新。
+上述反例的操作中，在复用的自定义组件中嵌套了新的自定义组件。ArkUI中使用自定义组件时，在build阶段将在在后端FrameNode树创建一个相应的CustomNode节点，在渲染阶段时也会创建对应的RenderNode节点。会造成组件复用下，CustomNode创建和和RenderNod渲染e的耗时。且嵌套的自定义组件ComponentB，也需要实现aboutToReuse来进行数据的刷新。
 
 正例：
 
@@ -143,11 +152,13 @@ function ChildComponentBuilder($$: Temp) {
 }
 ```
 
-上述的正例操作中，在复用的自定义组件中用@Builder来代替了自定义组件。避免了CustomNode节点创建和RenderNode渲染的耗时。
+上述正例的操作中，在复用的自定义组件中用@Builder来代替了自定义组件。避免了CustomNode节点创建和RenderNode渲染的耗时。
 
 ## 第二板斧，优化状态管理，精准控制组件刷新范围使用
 
-复用场景常用在高频的刷新场景，精准控制组件的刷新范围可以有效减少主线程渲染负载，提升滑动性能。如：使用attributeModifier精准控制组件属性的刷新，避免组件不必要的属性刷新。正反例如下：
+### 1.使用attributeModifier精准控制组件属性的刷新，避免组件不必要的属性刷新
+
+复用场景常用在高频的刷新场景，精准控制组件的刷新范围可以有效减少主线程渲染负载，提升滑动性能。正反例如下：
 
 反例：
 
@@ -204,7 +215,7 @@ export struct MyComponent {
 
 ```
 
-上述的反例操作中，通过aboutToReuse对fontSize状态变量更新，进而导致组件的全部属性进行刷新，造成不必要的耗时。可以考虑对需要更新的组件的属性，进行精准刷新，避免不必要的重绘和渲染。
+上述反例的操作中，通过aboutToReuse对fontSize状态变量更新，进而导致组件的全部属性进行刷新，造成不必要的耗时。可以考虑对需要更新的组件的属性，进行精准刷新，避免不必要的重绘和渲染。
 
 正例：
 
@@ -228,6 +239,10 @@ export class MyTextModifier implements AttributeModifier<TextAttribute> {
     instance.margin({ left: 10 })
     instance.fontWeight(30)
     instance.fontSize(10)
+    instance.alignRules({
+      'top': { 'anchor': '__container__', 'align': VerticalAlign.Top },
+      'left': { 'anchor': 'image', 'align': HorizontalAlign.End }
+    })
   }
 }
 
@@ -268,16 +283,6 @@ export struct MyComponent {
     RelativeContainer() {
         ...
       Text(this.videoDesc)
-        .textAlign(TextAlign.Center)
-        .fontStyle(FontStyle.Normal)
-        .fontColor(Color.Pink)
-        .id('videoName')
-        .margin({ left: 10 })
-        .fontWeight(30)
-        .alignRules({
-          'top': { 'anchor': '__container__', 'align': VerticalAlign.Top },
-          'left': { 'anchor': 'image', 'align': HorizontalAlign.End }
-        })
         // 采用attributeModifier来对需要更新的fontSize属性进行精准刷新，避免不必要的属性刷新。
         .attributeModifier(this.textModifier)
         ...
@@ -286,11 +291,80 @@ export struct MyComponent {
 }
 ```
 
-上述的正例操作中，通过attributeModifier属性来对text组件需要刷新的fontSize属性进行精准刷新，避免text其它不需要更改的属性的刷新。
+上述正例的操作中，通过attributeModifier属性来对text组件需要刷新的fontSize属性进行精准刷新，避免text其它不需要更改的属性的刷新。
+
+### 2.使用@Link/@ObjectLink替代@Prop减少深拷贝，提升组件创建速度
+
+在父子组件数据同步时，如果仅仅是需要父组件向子组件同步数据，不存在修改子组件的数据变化不同步给父组件的需求。建议使用@Link/@ObjectLink替代@Prop，@Prop在装饰变量时会进行深拷贝，在拷贝的过程中除了基本类型、Map、Set、Date、Array外，都会丢失类型。正反例如下：
+
+反例：
+
+```ts
+@Component
+struct ChildComponent {
+  @Prop message: string;
+
+  build() {
+    Column() {
+      Text(this.message)
+        .fontSize(50)
+        .fontWeight(FontWeight.Bold)
+    }
+  }
+}
+
+@Entry
+@Component
+struct FatherComponent {
+  @State message: string = 'Hello World';
+
+  build() {
+    Column() {
+      ChildComponent({ message: this.message })
+    }
+  }
+}
+```
+
+上述反例的操作中，父子组件之间的数据同步用了@Prop来进行，每个@Prop装饰的变量在初始化时都在本地拷贝了一份数据。会增加创建时间及内存的消耗，造成性能问题。
+
+正例：
+
+```ts
+@Component
+struct ChildComponent {
+  @Link message: string;
+
+  build() {
+    Column() {
+      Text(this.message)
+        .fontSize(50)
+        .fontWeight(FontWeight.Bold)
+    }
+  }
+}
+
+
+@Entry
+@Component
+struct FatherComponent {
+  @State message: string = 'Hello World';
+
+  build() {
+    Column() {
+      ChildComponent({ message: this.message })
+    }
+    .width('100%')
+    .height('100%')
+  }
+}
+```
+
+上述正例的操作中，父子组件之间的数据同步用了@Link来进行，子组件@Link包装类把当前this指针注册给父组件，会直接将父组件的数据同步给子组件，实现父子组件数据的双向同步，降低子组件创建时间和内存消耗。
 
 ## 第三板斧，复用组件嵌套结构会变更的场景，使用reuseId标记不同结构的组件构成
 
-在自定义组件复用的场景中，如果使用if/else条件语句来控制布局的结构，会导致在不同逻辑创建不同布局结构嵌套的组件，从而造成组件树结构的不同。此时我们应该使用reuseId来区分不同结构的组件，确保系统能够根据reuseId缓存各种结构的组件，提升复用性能。
+在自定义组件复用的场景中，如果使用if/else条件语句来控制布局的结构，会导致在不同逻辑创建不同布局结构嵌套的组件，从而造成组件树结构的不同。此时我们应该使用reuseId来区分不同结构的组件，确保系统能够根据reuseId缓存各种结构的组件，提升复用性能。正反例如下：
 
 反例：
 
@@ -298,6 +372,7 @@ export struct MyComponent {
 @Entry
 @Component
 struct ReuseID {
+  ...
   build() {
     Column() {
       List({ scroller: this.scroller }) {
@@ -343,6 +418,7 @@ struct ReuseID {
 @Reusable
 @Component
 struct PublicChatItem {
+  ...
   aboutToReuse(params: ESObject): void {
     this.chatInfo = params.chatInfo
   }
@@ -371,6 +447,7 @@ struct ChatItem {
 @Entry
 @Component
 struct ReuseID {
+  ...
   build() {
     Column() {
       List({ scroller: this.scroller }) {
@@ -400,6 +477,7 @@ struct ReuseID {
 @Reusable
 @Component
 struct InnerRecentChat {
+  ...
   aboutToReuse(params: ESObject): void {
     this.chatInfo = params.chatInfo
   }
@@ -461,7 +539,7 @@ class MtDataSource extends BasicDataSource{
 
 ## 第四板斧，避免使用函数/方法作为复用组件创建时的入参
 
-由于在组件复用的场景下，每次复用都需要重新创建组件关联的数据对象，导致重复执行入参中的函数来获取入参结果。如果函数中存在耗时操作，会严重影响性能。正反例如下所示：
+由于在组件复用的场景下，每次复用都需要重新创建组件关联的数据对象，导致重复执行入参中的函数来获取入参结果。如果函数中存在耗时操作，会严重影响性能。正反例如下：
 
 【反例】
 
@@ -528,7 +606,7 @@ struct Reuse {
 }
 ```
 
-上述反例操作中，复用的子组件参数sum是通过耗时函数生成。该函数在每次组件复用时都需要执行，会造成性能问题，甚至是列表滑动过程中的卡顿丢帧现象。
+上述反例的操作中，复用的子组件参数sum是通过耗时函数生成。该函数在每次组件复用时都需要执行，会造成性能问题，甚至是列表滑动过程中的卡顿丢帧现象。
 
 【正例】
 
@@ -599,4 +677,4 @@ struct Reuse {
 }
 ```
 
-上述正例操作中，通过耗时函数count生成的结果不变，可以将其放到页面初始渲染时执行一次，将结果赋值给this.sum。在复用组件的参数传递时，通过this.sum来进行。
+上述正例的操作中，通过耗时函数count生成的结果不变，可以将其放到页面初始渲染时执行一次，将结果赋值给this.sum。在复用组件的参数传递时，通过this.sum来进行。
