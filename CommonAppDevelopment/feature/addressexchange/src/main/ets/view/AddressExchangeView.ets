@@ -111,6 +111,12 @@ export struct AddressExchangeView {
           .height($r('app.integer.address_exchange_date_height'))
       }
       .width(this.rowWidth)
+      .onClick(() => {
+        promptAction.showToast({
+          message: $r('app.string.address_exchange_other_function'),
+          duration: this.toastDuration
+        });
+      })
 
       Button($r('app.string.address_exchange_search_ticket'))
         .fontColor(Color.White)
