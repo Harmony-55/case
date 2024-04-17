@@ -115,6 +115,10 @@
     {
       "name": "new_product_text",
       "value": "新品首发"
+    },
+    {
+      "name": "mode_other_function",
+      "value": "仅演示，可自行实现业务功能"
     }
   ]
 }

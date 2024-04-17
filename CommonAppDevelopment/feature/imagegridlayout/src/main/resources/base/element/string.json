@@ -15,6 +15,10 @@
     {
       "name": "image_set_size_4_flex_width",
       "value": "50%"
+    },
+    {
+      "name": "image_toast",
+      "value": "本图片仅展示，具体业务可自行实现"
     }
   ]
 }

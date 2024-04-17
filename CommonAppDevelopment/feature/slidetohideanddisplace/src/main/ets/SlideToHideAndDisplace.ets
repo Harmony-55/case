@@ -12,8 +12,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 
+import promptAction from '@ohos.promptAction';
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 import { IconAndDescription, Size } from './model/Util';
 
 const Y_OFFSET130 = 130;
@@ -28,6 +29,7 @@ const BORDER_RADIUS = 8;
 const CARD_WIDTH = 150;
 const CARD_HEIGHT = 200;
 const SETTING_WIDTH = 24;
+const HIT_TEST_BLOCK_THRESHOLD = 0.2;
 
 /**
  * 滑动页面改变顶部个人信息栏显示效果
@@ -86,6 +88,9 @@ export struct SlideToHideAndDisplace {
       Text(description)
         .margin({ top: $r('app.integer.margin_between_icon_and_description') })
     }
+    .onClick(() => {
+      promptAction.showToast({ message: description });
+    })
   }
 
   // 自定义构建函数。此处样式为：在Row组件中横向排列IconAndDescription
@@ -140,6 +145,9 @@ export struct SlideToHideAndDisplace {
       angle: 45, // 设置颜色渐变起始角度为顺时针方向45°
       colors: [[0x30fa908a, 0.0], [0x44aaaaa, 0.5], [0x30c2b1fa, 1.0]]
     })
+    .onClick(() => {
+      promptAction.showToast({ message: $r('app.string.member_services') });
+    })
   }
 
   // 橘子购物节会场
@@ -180,18 +188,33 @@ export struct SlideToHideAndDisplace {
     Column() {
       Row() {
         Text($r('app.string.back'))
+          .onClick(() => {
+            promptAction.showToast({ message: $r('app.string.back') });
+          })
         Text($r("app.string.user_name"))
           .margin({ left: $r('app.integer.margin_large') })
           .opacity(this.userNameOpacity) // userNameOpacity控制顶部用户名的透明度
         Blank()
         Text($r('app.string.settings'))
           .opacity(this.userNameOpacity) // 设置的文字透明度与顶部用户名相同
+          .onClick(() => {
+            // 当组件的不透明度大于阈值时，响应点击事件，显示文本提示框
+            if (this.userNameOpacity > HIT_TEST_BLOCK_THRESHOLD) {
+              promptAction.showToast({ message: $r('app.string.settings') });
+            }
+          })
         Text($r('app.string.customer_service'))
           .margin({
             left: $r('app.integer.margin_small'),
             right: $r('app.integer.margin_small')
           })
           .opacity(this.userNameOpacity) // 客服的文字透明度与顶部用户名相同
+          .onClick(() => {
+            // 当组件的不透明度大于阈值时，响应点击事件，显示文本提示框
+            if (this.userNameOpacity > HIT_TEST_BLOCK_THRESHOLD) {
+              promptAction.showToast({ message: $r('app.string.customer_service') });
+            }
+          })
       }
       .width($r('app.string.size_full'))
       .alignItems(VerticalAlign.Center)
@@ -210,6 +233,9 @@ export struct SlideToHideAndDisplace {
             .width($r('app.integer.button_width'))
             .fontColor(Color.White)
             .margin({ top: $r('app.integer.margin_between_icon_and_description') })
+            .onClick(() => {
+              promptAction.showToast({ message: $r('app.string.choose_identity') });
+            })
         }
         .alignItems(HorizontalAlign.Start)
         .opacity(this.userRowOpacity) // 控制Row组件的透明度
@@ -227,6 +253,8 @@ export struct SlideToHideAndDisplace {
       }
       .height($r('app.integer.height_one_hundred'))
       .width($r('app.string.size_full'))
+      // 当组件的不透明度小于阈值时，阻塞子节点和兄弟节点的触摸测试
+      .hitTestBehavior(this.userRowOpacity < HIT_TEST_BLOCK_THRESHOLD ? HitTestMode.Block : HitTestMode.Default)
 
       // Scroll组件中显示个人信息以外的内容
       Scroll(this.scroller) {
@@ -276,7 +304,7 @@ export struct SlideToHideAndDisplace {
     .padding($r('app.integer.margin_default'))
     .linearGradient({
       angle: 180, // 渐变方向为从上到下
-      colors: [[0xffffff, 0.0], [0xfff1f1, 0.2], [0xffdddd, 1.0]]
+      colors: [[0xffffff, 0.0], [0xfff1f1, 0.2], [0xffdddd, 0.8], [0xffffff, 1.0]] // 优化底部视觉效果
     })
   }
 }

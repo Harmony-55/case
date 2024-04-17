@@ -271,4 +271,4 @@
 
 ### 参考资料
 
-[**Image组件**](https://developer.harmonyos.com/cn/docs/documentation/doc-references-V2/ts-basic-components-image-0000001580026342-V2)
+[**Image组件**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-image-0000001815927572)

@@ -79,8 +79,8 @@ export struct ProductList {
           .height($r('app.integer.water_flow_column_height'))
           .backgroundColor(Color.White)
           .borderRadius($r('app.integer.water_flow_column_border_radius'))
-          .onClick(()=>{
-            promptAction.showToast({ message: $r('app.string.component_stack_other_function')});
+          .onClick(() => {
+            promptAction.showToast({ message: $r('app.string.component_stack_other_function') });
           });
         }
       }, (item: ProductDataModel) => item.id.toString())

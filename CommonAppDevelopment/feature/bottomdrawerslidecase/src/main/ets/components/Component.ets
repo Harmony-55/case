@@ -41,6 +41,7 @@ export struct SettingItemView {
   build() {
     Column() {
       Image($r('app.media.list_item'))
+        .draggable(false)
         .height($r('app.integer.other_itemheight'))
         .width('98%')
         .borderRadius($r('app.integer.number_10'))
@@ -64,12 +65,14 @@ export struct ImageMapView {
       // 背景地图图片
       Image($r('app.media.map'))
         .id("bg_img")
-        .height($r('app.integer.number_2000'))
-        .width($r('app.integer.number_2000'))
+        .width($r('app.integer.number_1000'))
+        .height($r('app.integer.number_1000'))
+        .objectFit(ImageFit.Contain)
         .translate({ x: this.offsetX, y: this.offsetY })// 以组件左上角为坐标原点进行移动
-        .draggable(false) // 单指操作拖动背景地图
+        .draggable(false) // 图片不可手势拖动，默认为true
 
-    }.width('100%')
+    }
+    .width('100%')
     .height('100%')
     .clip(true) // 地图图片超出页面区域时裁剪掉
     .gesture(
@@ -121,4 +124,5 @@ export struct StatusHead {
     })
   }
 }
+
 

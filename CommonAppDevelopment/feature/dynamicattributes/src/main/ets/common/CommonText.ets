@@ -12,6 +12,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import { promptAction } from '@kit.ArkUI';
+
 const COLUMN_SPACE = 10; // column间隙
 
 /**
@@ -48,13 +50,22 @@ export struct BottomBar {
 
   build() {
     Row() {
-      if (this.barType === BarType.DETAILS) {
-        Button($r('app.string.add_cart'))
-          .attributeModifier(this.buttonModifier)
-          .margin({ right: $r('app.float.float_10') })
+      Column() {
+        if (this.barType === BarType.DETAILS) {
+          Button($r('app.string.add_cart'))
+            .attributeModifier(this.buttonModifier)
+            .margin({ right: $r('app.float.float_10') })
+            .onClick(() => {
+              promptAction.showToast({ message: $r('app.string.only_show') });
+            })
+        }
       }
+
       Button(this.buttonName)
         .attributeModifier(this.buttonModifier)
+        .onClick(() => {
+          promptAction.showToast({ message: $r('app.string.only_show') });
+        })
     }
     .attributeModifier(this.barModifier)
   }

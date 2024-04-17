@@ -19,9 +19,11 @@ import util from '@ohos.util';
  * 表示待办事项类型。
  * @class
  */
+@Observed
 export class ToDo {
   key: string = util.generateRandomUUID(true); // 生成随机uuid
   name: string;
+  isFinished: boolean = false;
 
   /**
    * 创建一个新的待办事项实例。

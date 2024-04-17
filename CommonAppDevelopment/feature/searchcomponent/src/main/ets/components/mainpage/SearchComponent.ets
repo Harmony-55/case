@@ -14,6 +14,7 @@
  */
 import { DynamicsRouter } from '@ohos/dynamicsRouter/Index';
 import { SceneModuleInfo } from '@ohos/functionalscenes';
+import { promptAction, ShowDialogSuccessResponse } from '@kit.ArkUI';
 import curves from '@ohos.curves';
 import window from '@ohos.window';
 import common from '@ohos.app.ability.common';
@@ -100,7 +101,7 @@ export struct SearchComponent {
   }
 
   /**
-   * 1.搜索框退出搜索页面animateTo显式动画。
+   * 1.点击返回箭头，搜索框退出搜索页面animateTo显式动画。
    * 2.两个搜索框同时绑定同一个geometryId。
    */
   private onArrowClicked(): void {
@@ -108,6 +109,21 @@ export struct SearchComponent {
     animateTo({
       // 构造插值器弹簧曲线对象，生成一条从0到1的动画曲线
       curve: curves.interpolatingSpring(0, 1, 342, 38),
+      onFinish: () => {
+        this.geometryId = '';
+      }
+    }, () => {
+      this.searchNewListData = []
+      this.isSearchPageShow = false;
+    })
+  }
+
+  // 点击提示列表/历史记录进入范例页
+  private onItemClicked(): void {
+    this.geometryId = 'search';
+    animateTo({
+      curve: Curve.Ease,
+      duration: 20,
       onFinish: () => {
         this.geometryId = '';
       }
@@ -142,41 +158,82 @@ export struct SearchComponent {
           .borderRadius($r('app.string.main_page_top_borderRadius'))
           .geometryTransition(this.geometryId, { follow: true })
           .width(px2vp(this.screenWidth) - 64)
-          .height(50)
+          .height($r('app.string.search_height'))
           .margin({ left: 20 })
           .backgroundColor($r('app.string.search_background_color'))
           .borderRadius(8)
       }
       .alignSelf(ItemAlign.Start)
 
+      // 搜索历史
       Column() {
-        Text($r('app.string.search_history'))
-          .width('100%')
-          .textAlign(TextAlign.Start)
-          .fontSize($r('app.string.search_history_font_size1'))
-          .fontColor($r('app.string.search_history_text_color'))
-          .padding({ top: $r('app.string.search_history_text_padding_margin1') })
-          .visibility(this.searchHistoryData.length === 0 || this.searchContext.length !== 0 ? Visibility.None : Visibility.Visible) // 没有搜索历史时隐藏
-        Flex({ wrap: FlexWrap.Wrap }) {
-          // 首次进入页面就需要全部加载不需要使用LazyForeach懒加载
-          ForEach(this.searchHistoryData, (item: SceneModuleInfo) => {
-            Column() {
-              Text(item.name)
-                .fontSize($r('app.string.search_history_font_size2'))
-                .backgroundColor($r('app.string.search_list_text_color'))
-                .padding($r('app.string.search_history_text_padding_margin2'))
-                .borderRadius(4)
-            }
+        // 搜索历史标题区
+        Row() {
+          Text($r('app.string.search_history'))
+            .fontSize($r('app.string.search_history_font_size2'))
+            .fontWeight(FontWeight.Bold)
+          Blank()
+          Image($r('app.media.ic_public_delete'))
+            .width($r('app.string.search_history_delete_size'))
             .onClick(() => {
-              this.searchContext = item.name;
+              // 清空历史记录-确认弹框
+              promptAction.showDialog({
+                message: $r('app.string.search_delete_title'),
+                alignment: DialogAlignment.Center,
+                buttons: [
+                  {
+                  text: $r('app.string.delete_back'),
+                  color: $r('app.string.button_text_color')
+                  },
+                  {
+                    text: $r('app.string.delete_ok'),
+                    color: $r('app.string.button_text_color')
+                  }
+                ]
+              }).then((data: ShowDialogSuccessResponse) => {
+                // 点击删除
+                if (data.index === 1) {
+                  this.searchHistoryData = [];
+                }
+              })
             })
-            .margin({ top: $r('app.string.search_history_text_padding_margin4') })
-            .padding({ right: $r('app.string.search_history_text_padding_margin2') })
-          })
+        }.height($r('app.string.search_history_delete_size'))
+        .width('100%')
+        .margin({ top: $r('app.string.search_history_text_padding_margin1') })
+
+        //搜索历史内容区
+        Scroll() {
+          Flex({ wrap: FlexWrap.Wrap }) {
+            // 首次进入页面就需要全部加载不需要使用LazyForeach懒加载
+            ForEach(this.searchHistoryData, (item: SceneModuleInfo) => {
+              Column() {
+                Text(item.name)
+                  .fontSize($r('app.string.search_history_font_size3'))
+                  .backgroundColor($r('app.string.search_list_text_color'))
+                  .padding($r('app.string.search_history_text_padding_margin3'))
+                  .borderRadius($r('app.string.main_page_top_borderRadius'))
+              }
+              .margin({ top: $r('app.string.search_history_text_padding_margin4') })
+              .padding({ right: $r('app.string.search_history_text_padding_margin2') })
+              .onClick(() => {
+                // 点击历史记录直接跳转到指定范例
+                this.onItemClicked();
+                // 调用动态路由相关方法实现页面跳转
+                DynamicsRouter.push(item.routerInfo, item.param);
+                // 点击的项提到历史记录的最前面
+                this.searchHistoryData.map((historyItem, index) => {
+                  if (historyItem === item) {
+                    this.searchHistoryData.unshift(this.searchHistoryData.splice(index, 1)[0])
+                  }
+                })
+              })
+            })
+          }
+          .margin({ top: $r('app.string.search_history_text_padding_margin3') })
         }
-        .visibility(this.searchHistoryData.length === 0 || this.searchContext.length !== 0 ? Visibility.None : Visibility.Visible) // 没有搜索历史时隐藏
-        .margin({ top: $r('app.string.search_history_text_padding_margin3') })
+        .width('100%')
       }
+      .visibility(this.searchHistoryData.length === 0 || this.searchContext.length !== 0 || this.searchNewListData.length !== 0 ? Visibility.None : Visibility.Visible) // 没有搜索历史时隐藏
       .alignItems(HorizontalAlign.Start)
       // TODO：知识点：通过transition属性配置转场参数，在组件插入和删除时显示过渡动效。非对称对称转场，第一个为出现动效有150的延迟，第二个为消失动效
       .transition(TransitionEffect.asymmetric(
@@ -214,13 +271,21 @@ export struct SearchComponent {
           .margin({ top: $r('app.string.search_history_text_padding_margin1') })
           .onClick(() => {
             if (!this.searchHistoryData.includes(item)) {
-              // 更新搜索历史数据
-              this.searchHistoryData.push(item);
+              // 更新搜索历史数据,插入数组最前侧
+              this.searchHistoryData.unshift(item);
+            } else {
+              // 搜索点击的为已有历史记录内容，该记录提到最前
+              this.searchHistoryData.map((historyItem, index) => {
+                if (historyItem === item) {
+                  this.searchHistoryData.unshift(this.searchHistoryData.splice(index, 1)[0])
+                }
+              })
+
             }
-            this.onArrowClicked();
+            this.onItemClicked();
+
             // 调用动态路由相关方法实现页面跳转
             DynamicsRouter.push(item.routerInfo, item.param);
-            this.searchContext = ''
           })
         }, (item: SceneModuleInfo) => JSON.stringify(item))
       }
@@ -250,7 +315,7 @@ export struct SearchComponent {
         .enableKeyboardOnFocus(false)
         .backgroundColor('#E7E9E8')
         .width(px2vp(this.screenWidth) - 24)
-        .height(50)
+        .height($r('app.string.search_height'))
         .borderRadius($r('app.string.main_page_top_borderRadius'))
         .onClick(() => {
           this.onSearchClicked();
@@ -261,7 +326,7 @@ export struct SearchComponent {
           curve: curves.cubicBezierCurve(0.33, 0, 0.67, 1)// 搜索框转场过渡动画，cubicBezierCurve为三阶贝塞尔曲线动画
         }))
         .backgroundColor('#E7E9E8')
-        .borderRadius(8)
+        .borderRadius($r('app.string.main_page_top_borderRadius'))
     }
     .width('100%')
     .borderRadius($r('app.string.main_page_top_borderRadius'))

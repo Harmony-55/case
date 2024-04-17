@@ -15,6 +15,7 @@
 import { CommodityText, BarModifier, TextType, ImageModifier, ButtonModifier } from '../common/AttributeModifier';
 import { BarType, BottomBar, CommonText } from '../common/CommonText';
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { promptAction } from '@kit.ArkUI';
 
 const COLUMN_SPACE = 20; // column间隙
 const TEXT_SIZE = 15; // 自定义组件中text大小
@@ -23,10 +24,6 @@ const TEXT_SIZE = 15; // 自定义组件中text大小
 export struct Details {
   // TODO：知识点：实例化自定义的样式类
   @State rowModifier: BarModifier = new BarModifier();
-  @State textOne: CommodityText = new CommodityText(TextType.TYPE_ONE, 30);
-  @State textTwo: CommodityText = new CommodityText(TextType.TYPE_TWO, 20);
-  @State textThree: CommodityText = new CommodityText(TextType.TYPE_Three, 20);
-  @State textFour: CommodityText = new CommodityText(TextType.TYPE_FOUR, 15);
   @State imageModifier: ImageModifier = new ImageModifier($r('app.string.max_size'), $r('app.string.image_proportion'));
 
   build() {
@@ -35,51 +32,11 @@ export struct Details {
         // 商品图片
         Image($r('app.media.icon'))
           .attributeModifier(this.imageModifier)
-
+          .onClick(() => {
+            promptAction.showToast({ message: $r('app.string.only_show') });
+          })
         // 商品详情区
-        Row() {
-          Column({ space: COLUMN_SPACE }) {
-            Row() {
-              Text($r('app.string.commodity_price'))// 动态设置组件样式
-                .attributeModifier(this.textOne)
-                .width($r('app.float.float_100'))
-              Text($r('app.string.sold'))
-                .attributeModifier(this.textThree)
-                .fontSize($r('app.float.float_15'))
-                .width($r('app.float.float_60'))
-            }
-            .width($r('app.string.max_size'))
-            .justifyContent(FlexAlign.SpaceBetween)
-
-            Row() {
-              Text($r('app.string.full_reduction'))
-                .attributeModifier(this.textFour)
-                .fontColor($r('app.color.red'))
-
-              Button($r('app.string.coupon_collection'))
-                .height($r('app.float.float_15'))
-                .backgroundColor($r('app.color.red'))
-            }
-            .justifyContent(FlexAlign.SpaceBetween)
-            .width($r('app.string.max_size'))
-
-            Text($r('app.string.commodity_name'))
-              .attributeModifier(this.textTwo)
-
-            Text($r('app.string.commodity_model'))
-              .attributeModifier(this.textThree)
-
-            CommonText({ textFour: new CommodityText(TextType.TYPE_FOUR, TEXT_SIZE) })
-          }
-          .backgroundColor($r('app.color.white'))
-          .padding($r('app.float.float_10'))
-          .borderRadius($r('app.float.float_10'))
-          .height($r('app.string.max_size'))
-        }
-        .backgroundColor($r('sys.color.ohos_id_color_component_normal'))
-        .padding($r('app.float.float_10'))
-        .height($r('app.string.text_proportion'))
-        .width($r('app.string.max_size'))
+        ProductInfo()
       }
       .width($r('app.string.max_size'))
       .height($r('app.string.max_size'))
@@ -92,6 +49,63 @@ export struct Details {
         barType: BarType.DETAILS
       })
     }
+  }
+}
+
+@Component
+struct ProductInfo {
+  @State textOne: CommodityText = new CommodityText(TextType.TYPE_ONE, 30);
+  @State textTwo: CommodityText = new CommodityText(TextType.TYPE_TWO, 20);
+  @State textThree: CommodityText = new CommodityText(TextType.TYPE_Three, 20);
+  @State textFour: CommodityText = new CommodityText(TextType.TYPE_FOUR, 15);
+
+  build() {
+    Row() {
+      Column({ space: COLUMN_SPACE }) {
+        Row() {
+          Text($r('app.string.commodity_price'))// 动态设置组件样式
+            .attributeModifier(this.textOne)
+            .width($r('app.float.float_100'))
+          Text($r('app.string.sold'))
+            .attributeModifier(this.textThree)
+            .fontSize($r('app.float.float_15'))
+            .width($r('app.float.float_60'))
+        }
+        .width($r('app.string.max_size'))
+        .justifyContent(FlexAlign.SpaceBetween)
+
+        Row() {
+          Text($r('app.string.full_reduction'))
+            .attributeModifier(this.textFour)
+            .fontColor($r('app.color.red'))
+
+          Button($r('app.string.coupon_collection'))
+            .height($r('app.float.float_15'))
+            .backgroundColor($r('app.color.red'))
+            .onClick(() => {
+              promptAction.showToast({ message: $r('app.string.only_show') });
+            })
+        }
+        .justifyContent(FlexAlign.SpaceBetween)
+        .width($r('app.string.max_size'))
+
+        Text($r('app.string.commodity_name'))
+          .attributeModifier(this.textTwo)
+
+        Text($r('app.string.commodity_model'))
+          .attributeModifier(this.textThree)
+
+        CommonText({ textFour: new CommodityText(TextType.TYPE_FOUR, TEXT_SIZE) })
+      }
+      .backgroundColor($r('app.color.white'))
+      .padding($r('app.float.float_10'))
+      .borderRadius($r('app.float.float_10'))
+      .height($r('app.string.max_size'))
+    }
+    .backgroundColor($r('sys.color.ohos_id_color_component_normal'))
+    .padding($r('app.float.float_10'))
+    .height($r('app.string.text_proportion'))
+    .width($r('app.string.max_size'))
   }
 }
 

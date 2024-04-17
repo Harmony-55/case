@@ -31,6 +31,18 @@ interface GridItemInfo {
   prompt?: Resource
 };
 
+
+@CustomDialog
+struct CustomDialogExample{
+  controller: CustomDialogController;
+
+  build() {
+    Column() {
+      Text($r('app.string.message_custom_dialog'))
+    }
+    .justifyContent(FlexAlign.Start)
+  }
+}
 /**
  * 自定义组件
  * 功能：自定义一个图标+文字组合
@@ -67,7 +79,6 @@ struct ViewItem {
           .visibility(this.item.prompt !== undefined ? Visibility.Visible : Visibility.None)
       }
       .width(Const.FULL_PERCENT)
-
       Text(this.item.name)
         .margin({ top: $r('app.float.item_text_offset') })
         .fontSize($r('app.float.small_font_size'))
@@ -75,15 +86,21 @@ struct ViewItem {
   }
 }
 
+
+
 /**
  * 页面高度随着swiper高度平滑变化
  * 滑动swiper，页面高度随着swiper高度平滑变化
  * 效果：当不同swiper页面的高度发生变化时，下方页面的高度也会随着一起平滑的变化
  */
+
 @Component
 export struct SwiperSmoothVariation {
   // scroller控制器初始化
   private gridScroller: Scroller = new Scroller();
+  private dialog: CustomDialogController = new CustomDialogController({
+    builder: CustomDialogExample()
+  });
   // swiper的第一个页面数据
   private dataPageOne: GridItemInfo[] = [
     { name: $r('app.string.name_pageone'), image: $r('app.media.taxi') },
@@ -138,6 +155,9 @@ export struct SwiperSmoothVariation {
         ForEach(page, (item: GridItemInfo) => {
           GridItem() {
             ViewItem({ item: item })
+              .onClick(() => {
+                this.dialog.open();
+              })
           }
           .width(Const.FULL_PERCENT)
           .height(height)
@@ -159,7 +179,7 @@ export struct SwiperSmoothVariation {
           .width($r('app.float.scroll_width'))
       } else {
         Column()
-          .margin(height == Const.GRID_SINGLE_HEIGHT ?
+          .margin(height === Const.GRID_SINGLE_HEIGHT ?
             { top: Const.SWIPER_OFFSET + Const.GRID_SINGLE_HEIGHT + this.swiperDistance } :
             { top: Const.SWIPER_OFFSET + this.swiperDistance })
           .height($r('app.float.blank_height'))

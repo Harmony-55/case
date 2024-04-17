@@ -131,6 +131,6 @@ fitfordarkmode                                   // har类型
 
 ### 参考资料
 
-[设置深色模式](https://developer.harmonyos.com/cn/docs/documentation/doc-guides-V2/web-set-dark-mode-0000001630145893-V2)
+[设置深色模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/web-set-dark-mode-0000001774279942)
 
-[@ohos.app.ability.ConfigurationConstant (ConfigurationConstant)](https://developer.harmonyos.com/cn/docs/documentation/doc-references-V2/js-apis-app-ability-configurationconstant-0000001580185482-V2)
+[@ohos.app.ability.ConfigurationConstant (ConfigurationConstant)](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-app-ability-configurationconstant-0000001774280550)

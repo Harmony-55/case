@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "deduction_sort",
+      "value": "扣款排序"
+    },
+    {
+      "name": "custom_sort",
+      "value": "自定义排序"
+    },
+    {
+      "name": "operation_text",
+      "value": "长按拖动/左滑删除"
+    }
+  ]
+}
