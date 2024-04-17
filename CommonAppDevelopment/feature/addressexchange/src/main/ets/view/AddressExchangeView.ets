@@ -103,16 +103,16 @@ export struct AddressExchangeView {
       .height($r('app.integer.address_exchange_content_height'))
 
       Row({ space: this.columnSpace }) {
-        Text($r('app.string.address_date'))
+        Text($r('app.string.address_exchange_date'))
           .fontSize($r('app.string.ohos_id_text_size_headline'))
           .fontWeight(FontWeight.Medium)
           .height($r('app.integer.address_exchange_date_height'))
-        Text($r('app.string.address_week'))
+        Text($r('app.string.address_exchange_week'))
           .height($r('app.integer.address_exchange_date_height'))
       }
       .width(this.rowWidth)
 
-      Button($r('app.string.address_search_ticket'))
+      Button($r('app.string.address_exchange_search_ticket'))
         .fontColor(Color.White)
         .height($r('app.integer.address_exchange_button_height'))
         .width(this.rowWidth)
@@ -125,7 +125,7 @@ export struct AddressExchangeView {
     }
     .backgroundColor($r('app.color.ohos_id_color_sub_background'))
     .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
-    .width($r('app.string.content_size'))
+    .width($r('app.string.address_exchange_content_size'))
     .height($r('app.integer.address_exchange_total_height'))
     .margin($r('app.string.ohos_id_card_margin_start'))
   }
