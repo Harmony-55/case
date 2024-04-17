@@ -27,7 +27,7 @@ import { STYLE_CONFIG } from '../model/ConstData';
  */
 
 @Extend(Image)
-function ImageStyle() {
+function imageStyle() {
   .width(STYLE_CONFIG.IMAGE_SIZE)
   .aspectRatio(1)
   .margin(STYLE_CONFIG.IMAGE_MARGIN)
@@ -56,15 +56,15 @@ export struct ToDoList {
   @Builder
   itemEnd(item: ToDo) {
     Row({ space: STYLE_CONFIG.ICON_GUTTER }) {
-      Image($r('app.media.ic_public_settings_filled')).ImageStyle()
+      Image($r('app.media.ic_public_settings_filled')).imageStyle()
         .onClick(() => {
           promptAction.showToast({ message: $r('app.string.incomplete') });
         })
-      Image($r('app.media.ic_public_detail_filled')).ImageStyle()
+      Image($r('app.media.ic_public_detail_filled')).imageStyle()
         .onClick(() => {
           promptAction.showToast({ message: $r('app.string.incomplete') });
         })
-      Image($r('app.media.ic_public_delete_filled')).ImageStyle()
+      Image($r('app.media.ic_public_delete_filled')).imageStyle()
         .onClick(() => {
           this.deleteTodoItem(item);
         })
