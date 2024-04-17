@@ -15,6 +15,6 @@
 
 // Mock按钮文本数据
 export const BUTTON_TEXT: Array<Resource> = [
-  $r('app.string.crash_event'),
-  $r('app.string.freeze_event')
+  $r('app.string.application_exception_crash_event'),
+  $r('app.string.application_exception_freeze_event')
 ]

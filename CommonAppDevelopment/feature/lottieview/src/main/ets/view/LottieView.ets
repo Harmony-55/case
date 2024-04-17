@@ -31,8 +31,8 @@ export struct LottieView {
   build() {
     Column() {
       FunctionDescription({
-        title: $r('app.string.lottie_title'),
-        content: $r('app.string.lottie_content')
+        title: $r('app.string.lottie_view_lottie_title'),
+        content: $r('app.string.lottie_view_lottie_content')
       })
       // Lottie动画
       LottieAnimation()
@@ -40,7 +40,7 @@ export struct LottieView {
     .width('100%')
     .height('100%')
     .alignItems(HorizontalAlign.Center)
-    .backgroundImage($r('app.media.bg'))
+    .backgroundImage($r("app.media.lottie_view_bg"))
     // 扩展至所有非安全区域
     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
     .backgroundImageSize(ImageSize.Cover)
@@ -89,8 +89,8 @@ struct LottieAnimation {
     Stack({ alignContent: Alignment.TopStart }) {
       // 动画
       Canvas(this.politeChickyController)
-        .width($r('app.integer.canvas_size'))
-        .height($r('app.integer.canvas_size'))
+        .width($r('app.integer.lottie_view_canvas_size'))
+        .height($r('app.integer.lottie_view_canvas_size'))
         .backgroundColor($r('app.color.ohos_id_color_palette2'))
         .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
         .onReady(() => {
