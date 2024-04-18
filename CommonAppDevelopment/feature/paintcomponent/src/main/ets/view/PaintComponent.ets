@@ -137,11 +137,11 @@ export struct PaintComponent {
 
   build() {
     Column() {
-      Text($r("app.string.title_name"))
-        .fontSize($r("app.string.title_font_size"))
+      Text($r("app.string.paint_component_title_name"))
+        .fontSize($r("app.string.paint_component_title_font_size"))
         .textAlign(TextAlign.Center)
         .margin({
-          bottom: $r("app.integer.title_margin_bottom")
+          bottom: $r("app.integer.paint_component_title_margin_bottom")
         })
         .fontColor(Constants.COLOR_NORMAL)
       Stack() {
@@ -152,7 +152,7 @@ export struct PaintComponent {
         })
           .fill(Constants.COLOR_TRANSPARENT)
           .stroke(this.colorBackgroundFill)
-          .strokeWidth($r("app.integer.outer_circle_stroke_width"))
+          .strokeWidth($r("app.integer.paint_component_outer_circle_stroke_width"))
 
         // 进度展示
         Circle({
@@ -169,28 +169,28 @@ export struct PaintComponent {
           .fill(this.colorBackgroundFill)
           .antiAlias(true)
           .stroke(this.colorBackgroundFill)
-          .strokeWidth($r("app.integer.path_stroke_width"))
+          .strokeWidth($r("app.integer.paint_component_path_stroke_width"))
 
         // 进度百分比
         Row() {
-          Text($r("app.string.progress_percentage_symbol_name"))
+          Text($r("app.string.paint_component_progress_percentage_symbol_name"))
             .fontColor(Constants.COLOR_NORMAL)
-            .fontSize($r("app.integer.progress_percentage_symbol_font_size"))
+            .fontSize($r("app.integer.paint_component_progress_percentage_symbol_font_size"))
           Text(this.progressNum.toFixed(Constants.ZERO) + Constants.PERCENTAGE_STR)
-            .fontSize($r("app.integer.progress_percentage_font_size"))
+            .fontSize($r("app.integer.paint_component_progress_percentage_font_size"))
         }
 
       }
       .width(Constants.BIG_DIAMETER)
       .height(Constants.BIG_DIAMETER)
       .margin({
-        bottom: $r("app.integer.stack_margin_bottom")
+        bottom: $r("app.integer.paint_component_stack_margin_bottom")
       })
 
       Row() {
-        Button($r("app.string.increase_button_name"))
+        Button($r("app.string.paint_component_increase_button_name"))
           .type(ButtonType.Capsule)
-          .margin({ right: $r("app.integer.decrease_button_margin_right") })
+          .margin({ right: $r("app.integer.paint_component_decrease_button_margin_right") })
           .onClick(() => {
             if (this.progressNum >= Constants.FULL_PROGRESS || this.isRunning) {
               // 此为充电按钮，若进度达到100，或者正在进行进度变化，则按钮不生效，提前退出
@@ -209,7 +209,7 @@ export struct PaintComponent {
             }, Constants.PROGRESS_CHANGE_INTERVAL)
           })
 
-        Button($r("app.string.decrease_button_name"))
+        Button($r("app.string.paint_component_decrease_button_name"))
           .type(ButtonType.Capsule)
           .backgroundColor(Constants.COLOR_WARN)
           .onClick(() => {
@@ -231,8 +231,8 @@ export struct PaintComponent {
           })
       }
     }
-    .width($r("app.string.column_children_width"))
-    .height($r("app.string.column_parent_height"))
+    .width($r("app.string.paint_component_column_children_width"))
+    .height($r("app.string.paint_component_column_parent_height"))
     .justifyContent(FlexAlign.Center)
 
   }
