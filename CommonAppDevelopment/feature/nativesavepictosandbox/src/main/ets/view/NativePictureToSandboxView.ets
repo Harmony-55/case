@@ -40,19 +40,19 @@ export struct NativePictureToSandboxView {
       Row() {
         Column() {
           Image(this.internetSandBoxPath)
-            .width($r('app.integer.sandBox_image_width'))
-            .height($r('app.integer.sandBox_image_height'))
-            .margin($r('app.integer.sandBox_margin'))
+            .width($r('app.integer.nativesavepictosandbox_image_width'))
+            .height($r('app.integer.nativesavepictosandbox_image_height'))
+            .margin($r('app.integer.nativesavepictosandbox_margin'))
         }
         .width('30%')
         Column() {
-          Button($r('app.string.tbn_InternetPicture'))
+          Button($r('app.string.nativesavepictosandbox_tbn_InternetPicture'))
             .onClick(() => {
               // TODO：知识点：通过Native暴露的接口saveImageOfInternetCallback接口获取下载的网络图片保存在沙箱中的路径
               testNapi.saveImageOfInternetCallback(this.internetPicUrl, this.fileDir, this.internetSandBoxFileName, ((result: string) => {
                 if (result === undefined || result === '') {
                   AlertDialog.show({
-                    message: $r('app.string.internet_file_write_fail'),
+                    message: $r('app.string.nativesavepictosandbox_internet_file_write_fail'),
                     alignment: DialogAlignment.Center
                   });
                   this.internetSandBoxPath = '';
@@ -61,52 +61,52 @@ export struct NativePictureToSandboxView {
                   logger.info('[pic2sandbox]', `saveImageOfInternet sandboxPath is ` + result);
                 }
               }))
-            }).margin($r('app.integer.sandBox_margin'))
+            }).margin($r('app.integer.nativesavepictosandbox_margin'))
             .align(Alignment.Start)
             .alignSelf(ItemAlign.Start)
-          Text($r('app.string.txt_sandBox_path'))
+          Text($r('app.string.nativesavepictosandbox_sandBox_path'))
             .fontWeight(FontWeight.Normal)
-            .margin($r('app.integer.sandBox_margin'))
+            .margin($r('app.integer.nativesavepictosandbox_margin'))
             .alignSelf(ItemAlign.Start)
             .textAlign(TextAlign.Start)
             .align(Alignment.Start)
           Text(this.internetSandBoxPath)
             .align(Alignment.Start)
-            .margin($r('app.integer.sandBox_margin'))
-            .fontSize($r('app.integer.sandBox_font_size_14'))
+            .margin($r('app.integer.nativesavepictosandbox_margin'))
+            .fontSize($r('app.integer.nativesavepictosandbox_font_size_14'))
             .alignSelf(ItemAlign.Start)
         }
         .width('70%')
-        .height($r('app.integer.sandBox_image_height180'))
+        .height($r('app.integer.nativesavepictosandbox_image_height180'))
       }
       .border({
         width: 1,
-        color: $r('app.color.border_color'),
-        radius: $r('app.integer.common_radius'),
+        color: $r('app.color.nativesavepictosandbox_border_color'),
+        radius: $r('app.integer.nativesavepictosandbox_common_radius'),
         style: BorderStyle.Solid
       })
-      .borderRadius($r('app.integer.common_radius'))
-      .padding($r('app.integer.sandBox_padding12'))
-      .margin($r('app.integer.sandBox_margin12'))
+      .borderRadius($r('app.integer.nativesavepictosandbox_common_radius'))
+      .padding($r('app.integer.nativesavepictosandbox_padding12'))
+      .margin($r('app.integer.nativesavepictosandbox_margin12'))
       .width('100%')
       // 保存Rawfile图片到沙箱
       Row() {
         Column() {
           Image(this.rawfileSandBoxPath)
-            .width($r('app.integer.sandBox_image_width'))
-            .height($r('app.integer.sandBox_image_height'))
-            .margin($r('app.integer.sandBox_margin'))
+            .width($r('app.integer.nativesavepictosandbox_image_width'))
+            .height($r('app.integer.nativesavepictosandbox_image_height'))
+            .margin($r('app.integer.nativesavepictosandbox_margin'))
         }
 
         .width('30%')
         Column() {
-          Button($r('app.string.tbn_RawFilePicture'))
+          Button($r('app.string.nativesavepictosandbox_tbn_RawFilePicture'))
             .onClick(() => {
               // TODO：知识点：通过Native暴露的接口saveImageOfRawfileCallback接口获取rawfile中图片保存在沙箱中的路径
               testNapi.saveImageOfRawfileCallback(this.resMgr, this.rawfilePicPath, this.fileDir, ((result: string) => {
                 if (result === undefined || result === '') {
                   AlertDialog.show({
-                    message: $r('app.string.rawfile_write_fail'),
+                    message: $r('app.string.nativesavepictosandbox_rawfile_write_fail'),
                     alignment: DialogAlignment.Center
                   });
                   this.rawfileSandBoxPath = '';
@@ -115,33 +115,33 @@ export struct NativePictureToSandboxView {
                   logger.info('[pic2sandbox]', `saveImageOfRawfile sandboxPath is ` + result);
                 }
               }))
-            }).margin($r('app.integer.sandBox_margin'))
+            }).margin($r('app.integer.nativesavepictosandbox_margin'))
             .align(Alignment.Start)
             .alignSelf(ItemAlign.Start)
-          Text($r('app.string.txt_sandBox_path'))
+          Text($r('app.string.nativesavepictosandbox_sandBox_path'))
             .fontWeight(FontWeight.Normal)
-            .margin($r('app.integer.sandBox_margin'))
+            .margin($r('app.integer.nativesavepictosandbox_margin'))
             .alignSelf(ItemAlign.Start)
             .textAlign(TextAlign.Start)
             .align(Alignment.Start)
           Text(this.rawfileSandBoxPath)
             .align(Alignment.Start)
-            .margin($r('app.integer.sandBox_margin'))
-            .fontSize($r('app.integer.sandBox_font_size_14'))
+            .margin($r('app.integer.nativesavepictosandbox_margin'))
+            .fontSize($r('app.integer.nativesavepictosandbox_font_size_14'))
             .alignSelf(ItemAlign.Start)
         }
         .width('70%')
-        .height($r('app.integer.sandBox_image_height180'))
+        .height($r('app.integer.nativesavepictosandbox_image_height180'))
       }
       .border({
         width: 1,
-        color: $r('app.color.border_color'),
-        radius: $r('app.string.sandBox_radius'),
+        color: $r('app.color.nativesavepictosandbox_border_color'),
+        radius: $r('app.string.nativesavepictosandbox_radius'),
         style: BorderStyle.Solid
       })
-      .borderRadius($r('app.string.sandBox_radius'))
-      .padding($r('app.string.sandBox_padding'))
-      .margin($r('app.string.sandBox_margin12'))
+      .borderRadius($r('app.string.nativesavepictosandbox_radius'))
+      .padding($r('app.string.nativesavepictosandbox_padding'))
+      .margin($r('app.string.nativesavepictosandbox_margin12'))
       .width('100%')
     }.padding($r('app.string.ohos_id_card_padding_start'))
     .height('100%')

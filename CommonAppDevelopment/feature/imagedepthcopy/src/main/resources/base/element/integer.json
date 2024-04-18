@@ -1,19 +1,19 @@
 {
   "integer": [
     {
-      "name": "margin_12",
+      "name": "image_depthcopy_margin_12",
       "value": 12
     },
     {
-      "name": "margin_20",
+      "name": "image_depthcopy_margin_20",
       "value": 20
     },
     {
-      "name": "padding_12",
+      "name": "image_depthcopy_padding_12",
       "value": 12
     },
     {
-      "name": "padding_20",
+      "name": "image_depthcopy_padding_20",
       "value": 20
     }
   ]

@@ -55,11 +55,11 @@ export struct ImageDepthCopy {
           buttons: [
             {
               text: $r('app.string.image_depthcopy_confirm'),
-              color: $r('app.color.confirm')
+              color: $r('app.color.image_depthcopy_confirm')
             },
             {
               text: $r('app.string.image_depthcopy_cancel'),
-              color: $r('app.color.cancel')
+              color: $r('app.color.image_depthcopy_cancel')
             }
           ]
         }, async (err, data) => {
@@ -159,15 +159,15 @@ export struct ImageDepthCopy {
           ListItem() {
             Column() {
               Image(item.image)
-                .width($r('app.float.size_30'))
-                .height($r('app.float.size_30'))
-                .margin({ top: $r('app.float.size_5') })
+                .width($r('app.float.image_depthcopy_size_30'))
+                .height($r('app.float.image_depthcopy_size_30'))
+                .margin({ top: $r('app.float.image_depthcopy_size_5') })
               Text(item.text)
                 .fontColor(Color.White)
-                .fontSize($r('app.float.size_14'))
-                .margin({ top: $r('app.float.size_5'), bottom: $r('app.float.size_5') })
+                .fontSize($r('app.float.image_depthcopy_size_14'))
+                .margin({ top: $r('app.float.image_depthcopy_size_5'), bottom: $r('app.float.image_depthcopy_size_5') })
             }
-            .backgroundColor(this.cropIndex === index ? $r('app.color.edit_image_public_background') : $r('app.color.edit_image_crop_select'))
+            .backgroundColor(this.cropIndex === index ? $r('app.color.image_depthcopy_edit_image_public_background') : $r('app.color.image_depthcopy_edit_image_crop_select'))
             .justifyContent(FlexAlign.Center)
             .height('50%')
             .width('25%')
@@ -211,17 +211,17 @@ export struct ImageDepthCopy {
         // 保存功能
         Row({ space: this.columnSpace }) {
           Image($r('app.media.ic_public_save'))
-            .height($r('app.float.size_32'))
-            .width($r('app.float.size_32'))
+            .height($r('app.float.image_depthcopy_size_32'))
+            .width($r('app.float.image_depthcopy_size_32'))
             .id('Save')
             .onClick(() => {
               this.onSave();
             })
-        }.padding({ right: $r('app.float.size_10'), top: $r('app.float.size_10') })
+        }.padding({ right: $r('app.float.image_depthcopy_size_10'), top: $r('app.float.image_depthcopy_size_10') })
       }.backgroundColor(Color.Black)
       .width('100%')
-      .padding({ left: $r('app.float.size_14') })
-      .margin({ top: $r('app.float.size_20') });
+      .padding({ left: $r('app.float.image_depthcopy_size_14') })
+      .margin({ top: $r('app.float.image_depthcopy_size_20') });
       // 图片编辑部分
       Row() {
         Image(this.pixelMapDst).objectFit(ImageFit.None)
@@ -232,7 +232,7 @@ export struct ImageDepthCopy {
       // 裁剪选项
       this.getCropTool();
     }
-    .padding($r('app.integer.padding_12'))
+    .padding($r('app.integer.image_depthcopy_padding_12'))
   }
 }
 
