@@ -17,29 +17,35 @@
 1. 使用Circle组件绘制外层的圆环。 源码参考[PaintComponent.ets](src/main/ets/view/PaintComponent.ets)。
 
 ```typescript
-  // 外框圆环
-  Circle({ width: Constants.BIG_DIAMETER, height: Constants.BIG_DIAMETER })
-    .fill(Constants.COLOR_TRANSPARENT)
-    .stroke(this.colorBackgroundFill)
-    .strokeWidth($r("app.integer.outer_circle_stroke_width"))
+// 外框圆环
+Circle({
+  width: Constants.BIG_DIAMETER,
+  height: Constants.BIG_DIAMETER
+})
+  .fill(Constants.COLOR_TRANSPARENT)
+  .stroke(this.colorBackgroundFill)
+  .strokeWidth($r("app.integer.paint_component_outer_circle_stroke_width"))
 ```
 
 2. 绘制中间的进度的填充。中间的填充有两个状态：1、在进度100%时是填充颜色的圆形；2、在进度不足100%时，使用Path组件绘制闭合曲线实现。源码参考[PaintComponent.ets](src/main/ets/view/PaintComponent.ets)。
 
 ```typescript
-  // 进度展示
-  Circle({ width: Constants.DIAMETER, height: Constants.DIAMETER })
-    .fill(this.bgColor)
+// 进度展示
+Circle({
+  width: Constants.DIAMETER,
+  height: Constants.DIAMETER
+})
+  .fill(this.bgColor)
 
-  // TODO:知识点:使用Path组件绘制封闭曲线，实现水位线效果
-  Path()
-    .width(Constants.DIAMETER)
-    .height(Constants.DIAMETER)
-    .commands(this.pathCommands)
-    .fill(this.colorBackgroundFill)
-    .antiAlias(true)
-    .stroke(this.colorBackgroundFill)
-    .strokeWidth($r("app.integer.path_stroke_width"))
+// TODO:知识点:使用Path组件绘制封闭曲线，实现水位线效果
+Path()
+  .width(Constants.DIAMETER)
+  .height(Constants.DIAMETER)
+  .commands(this.pathCommands)
+  .fill(this.colorBackgroundFill)
+  .antiAlias(true)
+  .stroke(this.colorBackgroundFill)
+  .strokeWidth($r("app.integer.paint_component_path_stroke_width"))
 ```
 
 3. 计算封闭曲线。水位线的端点的纵坐标y与进度k的关系为：y=(1-k)*2r，而圆心坐标为(r,r)，以此确定水位线的坐标，然后拼接成绘制封闭曲线的commands。源码参考[PaintComponent.ets](src/main/ets/view/PaintComponent.ets)。
@@ -106,13 +112,13 @@
 4. 绘制最上层的百分比显示。源码参考[PaintComponent.ets](src/main/ets/view/PaintComponent.ets)。
 
 ```typescript
-  // 进度百分比
-  Row() {
-    Text($r("app.string.progress_percentage_symbol_name"))
-      .fontColor(Constants.COLOR_NORMAL)
-      .fontSize($r("app.integer.progress_percentage_symbol_font_size"))
-    Text(this.progressNum.toFixed(Constants.ZERO) + Constants.PERCENTAGE_STR)
-      .fontSize($r("app.integer.progress_percentage_font_size"))
+// 进度百分比
+Row() {
+  Text($r("app.string.paint_component_progress_percentage_symbol_name"))
+    .fontColor(Constants.COLOR_NORMAL)
+    .fontSize($r("app.integer.paint_component_progress_percentage_symbol_font_size"))
+  Text(this.progressNum.toFixed(Constants.ZERO) + Constants.PERCENTAGE_STR)
+    .fontSize($r("app.integer.paint_component_progress_percentage_font_size"))
 ```
 
 ### 高性能知识点

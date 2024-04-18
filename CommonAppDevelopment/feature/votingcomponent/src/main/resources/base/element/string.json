@@ -1,35 +1,35 @@
 {
   "string": [
     {
-      "name": "voting_theme_image_text",
+      "name": "voting_component_voting_theme_image_text",
       "value": "大家冬天喜欢早起还是晚起呀"
     },
     {
-      "name": "mid_text_left",
+      "name": "voting_component_mid_text_left",
       "value": "P"
     },
     {
-      "name": "mid_text_right",
+      "name": "voting_component_mid_text_right",
       "value": "K"
     },
     {
-      "name": "first_stack_width",
+      "name": "voting_component_first_stack_width",
       "value": "80%"
     },
     {
-      "name": "parent_column_height",
+      "name": "voting_component_parent_column_height",
       "value": "100%"
     },
     {
-      "name": "parent_column_width",
+      "name": "voting_component_parent_column_width",
       "value": "100%"
     },
     {
-      "name": "bottom_text_suffix",
+      "name": "voting_component_bottom_text_suffix",
       "value": "人参与"
     },
     {
-      "name": "mid_gap_mark_anchor",
+      "name": "voting_component_mid_gap_mark_anchor",
       "value": "50vp"
     }
   ]
