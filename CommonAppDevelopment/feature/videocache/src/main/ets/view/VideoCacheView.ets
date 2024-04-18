@@ -158,7 +158,7 @@ export struct VideoCacheView {
         Stack({ alignContent: Alignment.Center }) {
           Progress({ value: this.currentCachePercent, total: TOTAL, type: ProgressType.Linear })
             .width($r('app.string.video_cache_progress_width_size'))
-            .color($r('app.color.cache_progress_color'))
+            .color($r('app.color.video_cache_progress_color'))
             .backgroundColor(Color.White)
 
           Progress({

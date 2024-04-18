@@ -1,11 +1,11 @@
 {
   "integer": [
     {
-      "name": "icon_size",
+      "name": "list_exchange_icon_size",
       "value": 30
     },
     {
-      "name": "title_height",
+      "name": "list_exchange_title_height",
       "value": 50
     },
     {
@@ -13,7 +13,7 @@
       "value": 210
     },
     {
-      "name": "delete_icon_margin_right",
+      "name": "list_exchange_delete_icon_margin_right",
       "value": 12
     },
     {
