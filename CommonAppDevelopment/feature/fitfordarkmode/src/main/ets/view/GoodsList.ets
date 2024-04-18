@@ -36,12 +36,12 @@ export struct GoodsList {
       }, (item: ProductDataModel) => item.id.toString())
     }
     .padding({
-      left: $r('app.integer.grid_row_padding'),
-      right: $r('app.integer.grid_row_padding'),
-      top: $r('app.integer.grid_row_padding'),
-      bottom: $r('app.integer.grid_row_padding')
+      left: $r("app.integer.fit_for_dark_mode_grid_row_padding"),
+      right: $r("app.integer.fit_for_dark_mode_grid_row_padding"),
+      top: $r("app.integer.fit_for_dark_mode_grid_row_padding"),
+      bottom: $r("app.integer.fit_for_dark_mode_grid_row_padding")
     })
-    .backgroundColor($r("app.color.list_bg_color"))
+    .backgroundColor($r("app.color.fit_for_dark_mode_list_bg_color"))
   }
 }
 
@@ -56,45 +56,45 @@ struct ItemView {
         .width('70%')
         .aspectRatio(IMAGE_ASPECT_RATIO)
         .objectFit(ImageFit.Contain)
-        .margin({ bottom: $r('app.integer.goods_image_margin_bottom') })
+        .margin({ bottom: $r("app.integer.fit_for_dark_mode_goods_image_margin_bottom") })
 
       Column() {
         Text(this.item.title)
           .width('100%')
-          .fontSize($r('app.integer.goods_font'))
+          .fontSize($r("app.integer.fit_for_dark_mode_goods_font"))
           .fontColor($r('sys.color.ohos_id_color_foreground'))
         Flex({ justifyContent: FlexAlign.SpaceBetween }) {
           // TODO: 知识点：UI组件颜色属性是系统中的颜色（即分层参数颜色资源），深浅模式自动切换色值。
           // 用系统提供的分层参数颜色资源方式设置色值
           Text(this.item.price)
-            .fontSize($r('app.integer.goods_font'))
+            .fontSize($r("app.integer.fit_for_dark_mode_goods_font"))
             .offset({ x: OFFSET })// 因为￥是中文字符，上面的是中文字符，占的宽度不一样，所以需要对齐，添加offset
             .fontColor($r('sys.color.ohos_id_color_foreground'))
           Row() {
             // TODO: 知识点：SVG格式在resources目录下新增dark/element目录，创建深色模式color.json文件，设置深色模式图片fillColor颜色。（注意事项:颜色name必须相同）
             // SVG格式图片fillColor颜色资源ID方式设置（浅色模式色值为'#000000'、深色模式色值为'#FFFFFF'）
-            Image($r('app.media.view'))
-              .fillColor($r('app.color.view_fill_color'))
-              .width($r('app.integer.view_image_width'))
+            Image($r("app.media.fit_for_dark_mode_view"))
+              .fillColor($r("app.color.fit_for_dark_mode_view_fill_color"))
+              .width($r("app.integer.fit_for_dark_mode_view_image_width"))
               .aspectRatio(IMAGE_ASPECT_RATIO)
               .objectFit(ImageFit.Contain)
 
             Text(this.item.views)
-              .fontSize($r('app.integer.view_font'))
-              .margin({ left: $r('app.integer.view_margin_left') })
+              .fontSize($r("app.integer.fit_for_dark_mode_view_font"))
+              .margin({ left: $r("app.integer.fit_for_dark_mode_view_margin_left") })
               .fontColor($r('sys.color.ohos_id_color_foreground'))
           }.alignItems(VerticalAlign.Center)
-        }.margin({ top: $r('app.integer.flex_margin_top') })
+        }.margin({ top: $r("app.integer.fit_for_dark_mode_flex_margin_top") })
 
       }
-      .margin({ left: $r('app.integer.goods_column_padding_left') })
+      .margin({ left: $r("app.integer.fit_for_dark_mode_goods_column_padding_left") })
       .alignItems(HorizontalAlign.Start)
     }
     .onClick(() => {
-      promptAction.showToast({ message: $r('app.string.mode_other_function') });
+      promptAction.showToast({ message: $r("app.string.fit_for_dark_mode_mode_other_function") });
     })
-    .borderRadius($r('app.integer.goods_border_radius'))
-    .padding($r('app.integer.column_padding'))
-    .backgroundColor($r("app.color.product_bg_color"))
+    .borderRadius($r("app.integer.fit_for_dark_mode_goods_border_radius"))
+    .padding($r("app.integer.fit_for_dark_mode_column_padding"))
+    .backgroundColor($r("app.color.fit_for_dark_mode_product_bg_color"))
   }
 }

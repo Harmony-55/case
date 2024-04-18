@@ -32,20 +32,20 @@ struct iconView1 {
   build() {
     Column({ space: ICONVIEWSPACE }) {
       Image(this.icon)
-        .width($r('app.integer.icon_view_width'))
+        .width($r("app.integer.component_stack_icon_view_width"))
         .aspectRatio(ASPECT_RATIO)
         .objectFit(ImageFit.Contain)
 
       Text(this.title)
-        .fontSize($r('app.integer.icon_view_title_font_size'))
+        .fontSize($r("app.integer.component_stack_icon_view_title_font_size"))
         .fontColor(Color.Black)
         .textAlign(TextAlign.Center)
     }
     .width('100%')
-    .height($r('app.integer.icon_view_height'))
+    .height($r("app.integer.component_stack_icon_view_height"))
     .justifyContent(FlexAlign.Center)
     .backgroundColor(Color.White)
-    .borderRadius($r('app.integer.icon_view_border_radius'))
+    .borderRadius($r("app.integer.component_stack_icon_view_border_radius"))
     .onClick(() => {
       promptAction.showToast({ message: $r('app.string.component_stack_other_function') });
     })
@@ -61,20 +61,20 @@ struct iconView2 {
   build() {
     Row() {
       Text(this.title)
-        .fontSize($r('app.integer.icon_view_title_font_size2'))
+        .fontSize($r("app.integer.component_stack_icon_view_title_font_size2"))
         .fontColor(Color.Black)
 
       Image(this.icon)
-        .width($r('app.integer.icon_view_width2'))
+        .width($r("app.integer.component_stack_icon_view_width2"))
         .aspectRatio(ASPECT_RATIO)
         .objectFit(ImageFit.Contain)
-        .margin({ left: $r('app.integer.icon_view_image_margin_left') })
+        .margin({ left: $r("app.integer.component_stack_icon_view_image_margin_left") })
     }
     .width('100%')
-    .height($r('app.integer.icon_view_height2'))
+    .height($r("app.integer.component_stack_icon_view_height2"))
     .justifyContent(FlexAlign.Center)
     .backgroundColor(Color.White)
-    .borderRadius($r('app.integer.icon_view_border_radius'))
+    .borderRadius($r("app.integer.component_stack_icon_view_border_radius"))
     .onClick(() => {
       promptAction.showToast({ message: $r('app.string.component_stack_other_function') });
     })
@@ -90,17 +90,17 @@ struct iconView3 {
   build() {
     Column({ space: ICONVIEWSPACE }) {
       Image(this.icon)
-        .width($r('app.integer.icon_view_width'))
+        .width($r("app.integer.component_stack_icon_view_width"))
         .aspectRatio(ASPECT_RATIO)
         .objectFit(ImageFit.Contain)
 
       Text(this.title)
-        .fontSize($r('app.integer.icon_view_title_font_size'))
+        .fontSize($r("app.integer.component_stack_icon_view_title_font_size"))
         .fontColor(Color.Black)
         .textAlign(TextAlign.Center)
     }
     .width('100%')
-    .height($r('app.integer.icon_view_height3'))
+    .height($r("app.integer.component_stack_icon_view_height3"))
     .justifyContent(FlexAlign.Center)
     .onClick(() => {
       promptAction.showToast({ message: $r('app.string.component_stack_other_function') });
@@ -154,11 +154,11 @@ export struct IconList3 {
       ForEach(ICON_DATA1, (item: IconDataModel) => {
         ListItem() {
           iconView1({ icon: item.icon, title: item.title })
-            .width($r('app.integer.icon_view_height'))
+            .width($r("app.integer.component_stack_icon_view_height"))
         }
       }, (item: IconDataModel) => item.id.toString())
     }
-    .height($r('app.integer.icon_view_height'))
+    .height($r("app.integer.component_stack_icon_view_height"))
     .width('100%')
     .listDirection(Axis.Horizontal)
     .scrollBar(BarState.Off)
