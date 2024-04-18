@@ -104,8 +104,9 @@ export struct CitySearch {
     const cityNames: string[] = [];
     ALL_CITY2.forEach(item => {
       if (item.name === value) {
+        // 当搜索关键字，将相关城市信息展示。例如搜索"an"：展示"安庆"，"安阳"。
         item.city.forEach(city => {
-          cityNames.push(city); // 当搜索关键字，将相关城市信息展示。例如搜索"an"：展示"安庆"，"安阳"。
+          cityNames.push(city);
         })
       }
       this.searchList = cityNames;
@@ -113,8 +114,9 @@ export struct CitySearch {
     })
     CITY_DATA.forEach(item => {
       item.city.forEach(city => {
+        // 当搜索汉字，会进行模糊搜索，将相关城市信息展示。例如搜索"长"：展示"长沙"，"长春"。
         if (city.includes(value)) {
-          cityNames.push(city); // 当搜索汉字，会进行模糊搜索，将相关城市信息展示。例如搜索"长"：展示"长沙"，"长春"。
+          cityNames.push(city);
         }
       })
     })
