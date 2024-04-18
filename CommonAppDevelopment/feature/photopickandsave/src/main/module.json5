@@ -28,7 +28,7 @@
       },
       {
         "name": "ohos.permission.WRITE_MEDIA",
-        "reason": "$string:request_permissions_reason",
+        "reason": "$string:photopickandsave_request_permissions_reason",
         "usedScene": {
           "abilities": [
             "photopickandsave"
@@ -38,7 +38,7 @@
       },
       {
         "name": "ohos.permission.READ_MEDIA",
-        "reason": "$string:request_permissions_reason",
+        "reason": "$string:photopickandsave_request_permissions_reason",
         "usedScene": {
           "abilities": [
             "photopickandsave"

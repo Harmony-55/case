@@ -1,19 +1,19 @@
 {
   "string": [
     {
-      "name": "open",
+      "name": "bottompanelslide_open",
       "value": "open"
     },
     {
-      "name": "watch_later",
+      "name": "bottompanelslide_watch_later",
       "value": "watchlater"
     },
     {
-      "name": "choose_file",
+      "name": "bottompanelslide_choose_file",
       "value": "choose_file"
     },
     {
-      "name": "new_file",
+      "name": "bottompanelslide_new_file",
       "value": "newfile"
     }
   ]

@@ -49,11 +49,11 @@ export struct SelectPictures {
   build() {
     Column() {
       Column() {
-        Text($r('app.string.choice_photo'))
+        Text($r("app.string.photopickandsave_choice_photo"))
           .fontSize($r('app.string.ohos_id_text_size_headline'))
           .fontWeight(FontWeight.Medium)
           .margin({ bottom: $r('app.string.ohos_id_elements_margin_vertical_m') })
-        Text($r('app.string.upload_desc'))
+        Text($r("app.string.photopickandsave_upload_desc"))
       }
       .backgroundColor($r('app.color.ohos_id_color_sub_background'))
       .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
@@ -61,7 +61,7 @@ export struct SelectPictures {
       .margin($r('app.string.ohos_id_card_margin_start'))
 
       Column() {
-        Image(this.photoCount > 0 ? this.uris[0] : $r('app.media.add'))
+        Image(this.photoCount > 0 ? this.uris[0] : $r("app.media.photopickandsave_add"))
           .objectFit(this.photoCount > 0 ? ImageFit.Contain : ImageFit.None)
           .width('50%')
           .height('30%')
