@@ -143,7 +143,7 @@ export struct ChatWithExpression {
         strContent += EMOJI_MSG_SUFFIX_2;
         strContent += this.msgFontSize.toString();
         strContent += EMOJI_MSG_SUFFIX_3;
-        // 信息重新初始话为表情后面部分
+        // 信息重新初始化为表情后面部分
         strMessage = strMessage.substring(posPng + EMOJI_SUFFIX.length);
       } else {
         // 没匹配到.png，显示为文字
