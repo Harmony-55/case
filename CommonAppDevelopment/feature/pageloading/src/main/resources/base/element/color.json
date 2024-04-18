@@ -1,23 +1,23 @@
 {
   "color": [
     {
-      "name": "loading_progress_background",
+      "name": "page_loading_progress_background",
       "value": "#40000000"
     },
     {
-      "name": "banner_shadow_color",
+      "name": "page_loading_banner_shadow_color",
       "value": "#AAAAAA"
     },
     {
-      "name": "goods_price_text_color",
+      "name": "page_loading_goods_price_text_color",
       "value": "#E84026"
     },
     {
-      "name": "goods_insurance_text_color",
+      "name": "page_loading_goods_insurance_text_color",
       "value": "#ED6F21"
     },
     {
-      "name": "goods_insurance_border_color",
+      "name": "page_loading_goods_insurance_border_color",
       "value": "#ED6F21"
     }
   ]

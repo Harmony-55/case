@@ -68,48 +68,48 @@ export struct FitForDarkMode {
       Column({ space: COLUM_SPACE }) {
 
         Flex({ justifyContent: FlexAlign.SpaceBetween }) {
-          Image($r('app.media.logo'))
-            .width($r('app.integer.image_width'))
+          Image($r("app.media.fit_for_dark_mode_logo"))
+            .width($r("app.integer.fit_for_dark_mode_image_width"))
             .aspectRatio(IMAGE_ASPECT_RATIO)
 
-          Image($r('app.media.scan'))
-            .width($r('app.integer.image_width'))
+          Image($r("app.media.fit_for_dark_mode_scan"))
+            .width($r("app.integer.fit_for_dark_mode_image_width"))
             .aspectRatio(IMAGE_ASPECT_RATIO)
             .onClick(() => {
-              promptAction.showToast({ message: $r('app.string.mode_other_function') });
+              promptAction.showToast({ message: $r("app.string.fit_for_dark_mode_mode_other_function") });
             })
         }
         .width('100%')
-        .height($r('app.integer.flex_height'))
-        .margin({ top: $r('app.integer.flex_margin_top') })
+        .height($r("app.integer.fit_for_dark_mode_flex_height"))
+        .margin({ top: $r("app.integer.fit_for_dark_mode_flex_margin_top") })
 
         Row() {
-          Image($r('app.media.search'))
-            .width($r('app.integer.search_image_width'))
+          Image($r("app.media.fit_for_dark_mode_search"))
+            .width($r("app.integer.fit_for_dark_mode_search_image_width"))
             .aspectRatio(IMAGE_ASPECT_RATIO)
-            .margin({ left: $r('app.integer.search_image_margin_left') })
+            .margin({ left: $r("app.integer.fit_for_dark_mode_search_image_margin_left") })
           // TODO: 知识点：UI组件颜色属性是固定颜色值，深浅模式颜色不变。
           // 将Text直接设置成'#000000'固定色值
-          Text($r('app.string.search_text'))
+          Text($r("app.string.fit_for_dark_mode_search_text"))
             .opacity(OPACITY)
-            .fontColor($r('app.color.black_font_color'))
-            .margin({ left: $r('app.integer.text_margin_left') })
+            .fontColor($r("app.color.fit_for_dark_mode_black_font_color"))
+            .margin({ left: $r("app.integer.fit_for_dark_mode_text_margin_left") })
         }
         .width('100%')
-        .height($r('app.integer.row_height'))
-        .backgroundColor($r('app.color.search_bg_color'))
-        .borderRadius($r('app.integer.row_border_radius'))
+        .height($r("app.integer.fit_for_dark_mode_row_height"))
+        .backgroundColor($r("app.color.fit_for_dark_mode_search_bg_color"))
+        .borderRadius($r("app.integer.fit_for_dark_mode_row_border_radius"))
         .onClick(() => {
-          promptAction.showToast({ message: $r('app.string.mode_other_function') });
+          promptAction.showToast({ message: $r("app.string.fit_for_dark_mode_mode_other_function") });
         })
 
       }
-      .padding({ left: $r('app.integer.column_padding'), right: $r('app.integer.column_padding') })
+      .padding({ left: $r("app.integer.fit_for_dark_mode_column_padding"), right: $r("app.integer.fit_for_dark_mode_column_padding") })
       // TODO: 知识点：在resources目录下新增dark/element目录，创建深色模式color.json文件，设置深色模式UI组件颜色。（注意事项:颜色name必须相同）
       // 用资源ID方式设置Column背景色。（浅色模式色值为'#FA5A3C'、深色模式色值为'#000000'）
-      .backgroundColor($r('app.color.column_bg_color'))
+      .backgroundColor($r("app.color.fit_for_dark_mode_column_bg_color"))
       .width('100%')
-      .height($r('app.integer.column_height'))
+      .height($r("app.integer.fit_for_dark_mode_column_height"))
 
       Scroll() {
         Column() {
@@ -117,38 +117,38 @@ export struct FitForDarkMode {
             // TODO: 知识点：在深浅模式下，UI布局或逻辑存在差异，采用AbilityStage.onConfigurationUpdate监听实现
             Image(this.banner)
               .width("100%")
-              .height($r('app.integer.banner_height'))
-              .borderRadius($r('app.integer.banner_border_radius'))
+              .height($r("app.integer.fit_for_dark_mode_banner_height"))
+              .borderRadius($r("app.integer.fit_for_dark_mode_banner_border_radius"))
 
-            Text($r('app.string.new_product_text'))
-              .fontColor($r('app.color.white_font_color'))
-              .fontSize($r('app.integer.new_goods_font'))
+            Text($r("app.string.fit_for_dark_mode_new_product_text"))
+              .fontColor($r("app.color.fit_for_dark_mode_white_font_color"))
+              .fontSize($r("app.integer.fit_for_dark_mode_new_goods_font"))
               .fontWeight(FontWeight.Bold)
-              .height($r('app.integer.new_goods_height'))
+              .height($r("app.integer.fit_for_dark_mode_new_goods_height"))
               .width('100%')
               .textAlign(TextAlign.Center)
-              .padding({ top: $r('app.integer.new_goods_padding_top') })
+              .padding({ top: $r("app.integer.fit_for_dark_mode_ew_goods_padding_top") })
           }
-          .backgroundColor($r('app.color.column_bg_color'))
-          .padding({ left: $r('app.integer.column_padding'), right: $r('app.integer.column_padding') })
+          .backgroundColor($r("app.color.fit_for_dark_mode_column_bg_color"))
+          .padding({ left: $r("app.integer.fit_for_dark_mode_column_padding"), right: $r("app.integer.fit_for_dark_mode_column_padding") })
           .borderRadius({
-            bottomLeft: $r('app.integer.column_border_radius'),
-            bottomRight: $r('app.integer.column_border_radius')
+            bottomLeft: $r("app.integer.fit_for_dark_mode_column_border_radius"),
+            bottomRight: $r("app.integer.fit_for_dark_mode_column_border_radius")
           })
 
           // 引用产品列表组件
           GoodsList()
         }
       }
-      .backgroundColor($r("app.color.list_bg_color"))
-      .padding({ bottom: $r('app.integer.column_padding_bottom') })
+      .backgroundColor($r("app.color.fit_for_dark_mode_list_bg_color"))
+      .padding({ bottom: $r("app.integer.fit_for_dark_mode_column_padding_bottom") })
       .width('100%')
       .height('100%')
       .layoutWeight(LAYOUT_WEIGHT)
       .scrollBar(BarState.Off)
       .align(Alignment.Top)
     }
-    .backgroundColor($r('app.color.page_bg_color'))
+    .backgroundColor($r("app.color.fit_for_dark_mode_page_bg_color"))
     .width('100%')
     .height('100%')
   }
@@ -161,11 +161,11 @@ function setBanner(currentMode: number): ResourceStr {
   if (currentMode === ConfigurationConstant.ColorMode.COLOR_MODE_DARK) {
     // 在当前为深色模式中，确保界面美观且颜色统一，设置导航栏的背景色。
     setStatusBar(ConfigurationConstant.ColorMode.COLOR_MODE_DARK);
-    return $r("app.media.dark_mode_banner");
+    return $r("app.media.fit_for_dark_mode_dark_mode_banner");
   } else {
     // 在当前为浅色模式中，确保界面美观且颜色统一，设置导航栏的背景色。
     setStatusBar(ConfigurationConstant.ColorMode.COLOR_MODE_NOT_SET);
-    return $r("app.media.light_mode_banner");
+    return $r("app.media.fit_for_dark_mode_light_mode_banner");
   }
 }
 
