@@ -47,7 +47,7 @@
       strContent += strMessage.substring(0, pos);
       if (posPng !== -1) {
         expressionNum += 1;
-        // 获取表情热键
+        // 获取表情资源
         const imgRes: string = strMessage.substring(pos, posPng + EMOJI_SUFFIX.length);
 
         strContent += EMOJI_RES_PREFIX;
@@ -57,7 +57,7 @@
         strContent += EMOJI_MSG_SUFFIX_2;
         strContent += this.msgFontSize.toString();
         strContent += EMOJI_MSG_SUFFIX_3;
-        // 信息重新初始话为表情后面部分
+        // 信息重新初始化为表情后面部分
         strMessage = strMessage.substring(posPng + EMOJI_SUFFIX.length);
       } else {
         // 没匹配到.png
