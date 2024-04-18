@@ -41,7 +41,7 @@ export struct DecompressFileView {
   @State pathDir: string = ''; // 应用沙箱目录
   @State outFileDir: string = ''; // 解压后的文件所处的应用沙箱目录
   private rawfilePath: string = ''; // rawfile压缩文件的应用沙箱路径
-  private rawfileZipName: string = 'test.zip'; // 待解压的文件名
+  private rawfileZipName: string = 'decompress_file_test.zip'; // 待解压的文件名
   private context: Context = getContext(this);
   private fileListData: FileListDataSource = new FileListDataSource(); // 解压后的文件列表
 
@@ -121,45 +121,45 @@ export struct DecompressFileView {
     Column() {
       Row() {
         Column() {
-          Text($r('app.string.file_decompress'))
+          Text($r("app.string.decompress_file"))
             .fontColor($r('app.color.ohos_id_color_background'))
             .fontWeight(FontWeight.Bolder)
-            .fontSize($r('app.integer.title_fontsize'))
-          Text($r('app.string.sub_title'))
+            .fontSize($r("app.integer.decompress_file_title_fontsize"))
+          Text($r("app.string.decompress_file_sub_title"))
             .fontColor($r('app.color.ohos_id_color_background'))
         }
-        .width($r('app.integer.title_width'))
+        .width($r("app.integer.decompress_file_title_width"))
         .alignItems(HorizontalAlign.Start)
 
-        Image($r('app.media.ic_files_compress'))
-          .width($r('app.integer.top_bar_icon_width'))
-          .height($r('app.integer.top_bar_icon_width'))
+        Image($r("app.media.decompress_file_ic_files_compress"))
+          .width($r("app.integer.decompress_file_top_bar_icon_width"))
+          .height($r("app.integer.decompress_file_top_bar_icon_width"))
       }
       .width('100%')
-      .height($r('app.integer.top_bar_height'))
-      .padding($r('app.integer.top_bar_padding'))
+      .height($r("app.integer.decompress_file_top_bar_height"))
+      .padding($r("app.integer.decompress_file_top_bar_padding"))
       .justifyContent(FlexAlign.SpaceBetween)
       .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
       .linearGradient({
         direction: GradientDirection.Top, // 渐变方向
         repeating: true, // 渐变颜色是否重复
-        colors: [[$r('app.color.linear_gradient_start'), LINEAR_GRADIENT_START], [$r('app.color.linear_gradient_end'), LINEAR_GRADIENT_END]] // 数组末尾元素占比小于1时满足重复着色效果
+        colors: [[$r("app.color.decompress_file_linear_gradient_start"), LINEAR_GRADIENT_START], [$r('app.color.decompress_file_linear_gradient_end'), LINEAR_GRADIENT_END]] // 数组末尾元素占比小于1时满足重复着色效果
       })
 
       // 压缩文件组件
       Row() {
-        Image($r('app.media.ic_files_compress'))
-          .width($r('app.integer.file_icon_width'))
-          .height($r('app.integer.file_icon_width'))
+        Image($r("app.media.decompress_file_ic_files_compress"))
+          .width($r("app.integer.decompress_file_icon_width"))
+          .height($r("app.integer.decompress_file_icon_width"))
           .margin({ right: $r('app.string.ohos_id_card_margin_start') })
         Text(this.rawfileZipName)
           .fontSize($r('app.string.ohos_id_text_size_body1'))
           .layoutWeight(LAYOUT_WEIGHT)
-        Button($r('app.string.decompress'))
+        Button($r("app.string.decompress_file_decompress"))
           .fontWeight(FontWeight.Bold)
           .type(ButtonType.Normal)
-          .width($r('app.integer.decompress_button_width'))
-          .height($r('app.integer.decompress_button_height'))
+          .width($r("app.integer.decompress_file_button_width"))
+          .height($r("app.integer.decompress_file_button_height"))
           .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
           .onClick(() => {
             this.decompressFileByWorker(this.rawfileZipName);
@@ -170,13 +170,13 @@ export struct DecompressFileView {
 
       Divider()
 
-      Text($r('app.string.decompressed_files'))
+      Text($r("app.string.decompress_file_decompressed_files"))
         .textAlign(TextAlign.Start)
         .fontSize($r('app.string.ohos_id_text_size_headline'))
         .fontWeight(FontWeight.Bold)
         .width('100%')
         .padding($r('app.string.ohos_id_card_padding_start'))
-        .backgroundColor($r('app.color.decompress_result_background'))
+        .backgroundColor($r('app.color.decompress_file_result_background'))
 
       Divider()
 
@@ -192,10 +192,10 @@ export struct DecompressFileView {
       .cachedCount(CACHED_COUNT)
       .width('100%')
       .backgroundColor($r('app.color.ohos_id_color_background'))
-      .height($r('app.integer.decompress_list_height'))
+      .height($r("app.integer.decompress_file_list_height"))
       .layoutWeight(LAYOUT_WEIGHT)
       .divider({
-        strokeWidth: $r('app.integer.stroke_width'),
+        strokeWidth: $r("app.integer.decompress_file_stroke_width"),
         color: $r('app.color.ohos_id_color_sub_background'),
         startMargin: $r('app.string.ohos_id_card_margin_start'),
         endMargin: $r('app.string.ohos_id_card_margin_start')
@@ -223,9 +223,9 @@ struct FileListItem {
 
   build() {
     Row() {
-      Image($r('app.media.ic_files_documents'))
-        .width($r('app.integer.file_icon_width'))
-        .height($r('app.integer.file_icon_width'))
+      Image($r("app.media.decompress_file_ic_files_documents"))
+        .width($r("app.integer.decompress_file_icon_width"))
+        .height($r("app.integer.decompress_file_icon_width"))
         .margin({ right: $r('app.string.ohos_id_card_margin_start') })
       Text(this.item.fileName)
         .fontSize($r('app.string.ohos_id_text_size_body1'))
