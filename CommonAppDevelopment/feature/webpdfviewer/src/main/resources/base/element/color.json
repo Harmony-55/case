@@ -1,15 +1,15 @@
 {
   "color": [
     {
-      "name": "web_font_color",
+      "name": "web_pdf_viewer_font_color",
       "value": "#444444"
     },
     {
-      "name": "web_selected_font_color",
+      "name": "web_pdf_viewer_selected_font_color",
       "value": "#0A59F7"
     },
     {
-      "name": "web_progress_line_color",
+      "name": "web_pdf_viewer_progress_line_color",
       "value": "#0A59F7"
     }
   ]

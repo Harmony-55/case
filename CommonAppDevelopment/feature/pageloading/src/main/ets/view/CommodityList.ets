@@ -36,27 +36,27 @@ export struct CommodityList {
   build() {
     Column() {
       Column() {
-        Image($r('app.media.light_mode_banner'))
+        Image($r("app.media.page_loading_light_mode_banner"))
           .objectFit(ImageFit.Contain)
-          .borderRadius($r('app.integer.banner_border_radius'))
-          .margin({ top: $r('app.integer.banner_margin_top') })
+          .borderRadius($r("app.integer.page_loading_banner_border_radius"))
+          .margin({ top: $r("app.integer.page_loading_banner_margin_top") })
           .width('100%')
           .shadow({
-            radius: $r('app.integer.banner_shadow_border_radius'),
-            color: $r('app.color.banner_shadow_color'),
+            radius: $r("app.integer.page_loading_banner_shadow_border_radius"),
+            color: $r("app.color.page_loading_banner_shadow_color"),
             offsetX: OFFSETX,
             offsetY: OFFSETY
           })
 
-        Text($r('app.string.goods_title_text'))
+        Text($r("app.string.page_loading_goods_title_text"))
           .fontColor(Color.Black)
-          .fontSize($r('app.integer.commodity_font'))
+          .fontSize($r("app.integer.page_loading_commodity_font"))
           .fontWeight(FontWeight.Bold)
-          .height($r('app.integer.new_commodity_height'))
+          .height($r("app.integer.page_loading_new_commodity_height"))
           .width('100%')
           .textAlign(TextAlign.Center)
       }
-      .padding({ left: $r('app.integer.column_padding_left'), right: $r('app.integer.column_padding_right') })
+      .padding({ left: $r("app.integer.page_loading_column_padding_left"), right: $r("app.integer.page_loading_column_padding_right") })
       .backgroundColor(Color.White)
 
       List() {
@@ -65,10 +65,10 @@ export struct CommodityList {
             ItemView({ item: item })
           }
           .padding({
-            left: $r('app.integer.commodity_list_item_padding'),
-            right: $r('app.integer.commodity_list_item_padding')
+            left: $r("app.integer.page_loading_commodity_list_item_padding"),
+            right: $r("app.integer.page_loading_commodity_list_item_padding")
           })
-          .margin({ top: $r('app.integer.commodity_list_item_margin_top') })
+          .margin({ top: $r("app.integer.page_loading_commodity_list_item_margin_top") })
         }, (item: CommodityDataModel) => item.id.toString())
       }
       .width('100%')
@@ -90,12 +90,12 @@ struct ItemView {
     // TODO: 知识点：相对布局组件，用于复杂场景中元素对齐的布局，容器内子组件区分水平方向，垂直方向子组件可以将容器或者其他子组件设为锚点。
     RelativeContainer() {
       Image(this.item.uri)
-        .width($r('app.integer.commodity_image_width'))
+        .width($r("app.integer.page_loading_commodity_image_width"))
         .aspectRatio(IMAGE_ASPECT_RATIO)
         .objectFit(ImageFit.Contain)
         .padding({
-          top: $r('app.integer.commodity_image_padding_top'),
-          bottom: $r('app.integer.commodity_image_padding_bottom')
+          top: $r("app.integer.page_loading_commodity_image_padding_top"),
+          bottom: $r("app.integer.page_loading_commodity_image_padding_bottom")
         })
         .alignRules({
           top: { anchor: "__container__", align: VerticalAlign.Top },
@@ -104,18 +104,18 @@ struct ItemView {
         .id('image')
 
       Text(this.item.insurance)
-        .fontSize($r('app.integer.commodity_insurance_font_size'))
-        .fontColor($r('app.color.goods_insurance_text_color'))
-        .borderColor($r('app.color.goods_insurance_border_color'))
-        .borderWidth($r('app.integer.commodity_insurance_border_width'))
-        .borderRadius($r('app.integer.commodity_insurance_border_radius'))
+        .fontSize($r("app.integer.page_loading_commodity_insurance_font_size"))
+        .fontColor($r("app.color.page_loading_goods_insurance_text_color"))
+        .borderColor($r("app.color.page_loading_goods_insurance_border_color"))
+        .borderWidth($r("app.integer.page_loading_commodity_insurance_border_width"))
+        .borderRadius($r("app.integer.page_loading_commodity_insurance_border_radius"))
         .padding({
-          left: $r('app.integer.commodity_insurance_padding_left'),
-          right: $r('app.integer.commodity_insurance_padding_right'),
-          top: $r('app.integer.commodity_insurance_padding_top'),
-          bottom: $r('app.integer.commodity_insurance_padding_bottom')
+          left: $r("app.integer.page_loading_commodity_insurance_padding_left"),
+          right: $r("app.integer.page_loading_commodity_insurance_padding_right"),
+          top: $r("app.integer.page_loading_commodity_insurance_padding_top"),
+          bottom: $r("app.integer.page_loading_commodity_insurance_padding_bottom")
         })
-        .margin({ right: $r('app.integer.commodity_insurance_margin_right') })
+        .margin({ right: $r("app.integer.page_loading_commodity_insurance_margin_right") })
         .alignRules({
           right: { anchor: "__container__", align: HorizontalAlign.End },
           center: { anchor: "__container__", align: VerticalAlign.Center }
@@ -123,19 +123,19 @@ struct ItemView {
         .id('insurance')
 
       Row() {
-        Image($r('app.media.views'))
-          .width($r('app.integer.views_image_width'))
+        Image($r("app.media.page_loading_views"))
+          .width($r("app.integer.page_loading_views_image_width"))
           .aspectRatio(IMAGE_ASPECT_RATIO)
           .objectFit(ImageFit.Contain)
 
         Text(this.item.views)
-          .fontSize($r('app.integer.views_font'))
-          .margin({ left: $r('app.integer.views_margin_left') })
+          .fontSize($r("app.integer.page_loading_views_font"))
+          .margin({ left: $r("app.integer.page_loading_views_margin_left") })
           .fontColor(Color.Black)
       }
-      .height($r('app.integer.views_height'))
-      .width($r('app.integer.views_width'))
-      .margin({ top: $r('app.integer.views_margin_top') })
+      .height($r("app.integer.page_loading_views_height"))
+      .width($r("app.integer.page_loading_views_width"))
+      .margin({ top: $r("app.integer.page_loading_views_margin_top") })
       .justifyContent(FlexAlign.End)
       .alignRules({
         middle: { anchor: "insurance", align: HorizontalAlign.Center },
@@ -145,17 +145,17 @@ struct ItemView {
 
       Column() {
         Text(this.item.title)
-          .fontSize($r('app.integer.commodity_title_text_font_size'))
+          .fontSize($r("app.integer.page_loading_commodity_title_text_font_size"))
           .fontWeight(FontWeight.Bold)
           .fontColor(Color.Black)
           .width('100%')
 
         Text(this.item.price)
-          .fontSize($r('app.integer.commodity_price_text_font_size'))
+          .fontSize($r("app.integer.page_loading_commodity_price_text_font_size"))
           .fontWeight(FontWeight.Bold)
           .offset({ x: OFFSET })// 因为￥是中文字符，上面的是中文字符，占的宽度不一样，所以需要对齐，添加offset
-          .fontColor($r('app.color.goods_price_text_color'))
-          .margin({ top: $r('app.integer.commodity_price_margin_top') })
+          .fontColor($r("app.color.page_loading_goods_price_text_color"))
+          .margin({ top: $r("app.integer.page_loading_commodity_price_margin_top") })
           .width('100%')
       }
       .justifyContent(FlexAlign.Start)
@@ -166,11 +166,11 @@ struct ItemView {
       })
       .id('column')
       .onClick(() => {
-        promptAction.showToast({ message: $r('app.string.commodity_other_function') });
+        promptAction.showToast({ message: $r("app.string.page_loading_commodity_other_function") });
       })
     }
-    .height($r('app.integer.commodity_list_item_height'))
-    .borderRadius($r('app.integer.commodity_border_radius'))
+    .height($r("app.integer.page_loading_commodity_list_item_height"))
+    .borderRadius($r("app.integer.page_loading_commodity_border_radius"))
     .width('100%')
     .backgroundColor(Color.White)
   }
