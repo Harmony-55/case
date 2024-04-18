@@ -31,6 +31,10 @@
     {
       "name": "friends_pages_tips_content",
       "value": "使用Axios获取编码格式为GBK的数据，使用TextDecoder解码成UTF-8。"
+    },
+    {
+      "name": "only_show",
+      "value": "此样式仅为案例展示"
     }
   ]
 }

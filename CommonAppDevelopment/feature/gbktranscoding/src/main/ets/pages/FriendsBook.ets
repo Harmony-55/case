@@ -23,6 +23,7 @@ import axios, { AxiosResponse } from "@ohos/axios";
 import { BasicDataSource } from '../viewModel/BasicDataSource';
 import { FunctionDescription } from '@ohos/base';
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import promptAction from '@ohos.promptAction';
 
 const LIST_SPACE: number = 0; // 列表默认间隔
 const LAYOUT_WEIGHT: number = 1; // 自动分配剩余空间
@@ -74,6 +75,9 @@ export struct FriendsBook {
           })
           .borderRadius($r('app.integer.search_border_radius'))
           .id(ID_SEARCH)
+          .onClick(()=>{
+            promptAction.showToast({ message: $r('app.string.only_show') });
+          })
       }
       .alignItems(VerticalAlign.Center)
       .justifyContent(FlexAlign.Center)
