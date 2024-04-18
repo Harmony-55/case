@@ -27,10 +27,10 @@ export struct Launcher {
       GridSceneView() // 实现Grid拖拽场景
       ListSceneView() // 实现List拖拽场景
     }
-    .width($r('app.string.layout_100_percent'))
-    .height($r('app.string.layout_100_percent'))
+    .width($r("app.string.drag_and_exchange_layout_100_percent"))
+    .height($r("app.string.drag_and_exchange_layout_100_percent"))
     .justifyContent(FlexAlign.Center)
-    .backgroundImage($r('app.media.wallpaper_default'))
+    .backgroundImage($r('app.media.drag_and_exchange_wallpaper_default'))
     .backgroundImageSize(ImageSize.Cover)
   }
 }
