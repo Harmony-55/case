@@ -18,50 +18,50 @@
 
 ```typescript
 // 使用Column绘制出胶囊块
-Column()
-  // 设置左上和左下两个角为圆角
-  .borderRadius(
-    {
-      topLeft: $r("app.integer.fillet_radius"),
-      bottomLeft: $r("app.integer.fillet_radius"),
-      topRight: $r("app.integer.right_angle_radius"),
-      bottomRight: $r("app.integer.right_angle_radius")
-    }
-  )
+Column()// 设置左上和左下两个角为圆角
+  .borderRadius({
+    topLeft: $r("app.integer.voting_component_fillet_radius"),
+    bottomLeft: $r("app.integer.voting_component_fillet_radius"),
+    topRight: $r("app.integer.voting_component_right_angle_radius"),
+    bottomRight: $r("app.integer.voting_component_right_angle_radius")
+  })
   .backgroundColor(Constants.LEFT_COLOR)
-  .opacity(this.fillOpacity) // 动态变化透明度
-  .width(this.leftOptionWidth) // 选项宽度
-  .height($r("app.integer.option_background_height"))
+  .opacity(this.fillOpacity)// 动态变化透明度
+  .width(this.leftOptionWidth)// 选项宽度
+  .height($r("app.integer.voting_component_option_background_height"))
 ```
 
 2. 使用绘制组件中的Polygon实现胶囊块中间被分割的效果。中间的间隙有两个状态：1、未投票时是个宽度比较大的平行四边形，且有PK两字；2、投票后是个宽度很窄的平行四边形，且PK两字消失。源码参考[VotingComponent.ets](src/main/ets/view/VotingComponent.ets)。
 
 ```typescript
+Stack() {
   // TODO：知识点3：使用绘制组件Polygon投票组件中间的平行四边形空隙效果
   Polygon()
     .points(this.points)
     .fill(Color.White)
     .stroke(Color.White)
     .antiAlias(true)
-    .width($r("app.integer.polygon_width"))
-    .height($r("app.integer.polygon_height"))
-  // 点击前，空隙宽度稍微大一些，且其中有PK两字
-  if (!this.isClick) {
-    Text() {
-      Span($r("app.string.mid_text_left"))
-        .fontColor(Constants.LEFT_COLOR)
-      Span($r("app.string.mid_text_right"))
-        .fontColor(Constants.RIGHT_COLOR)
+    .width($r("app.integer.voting_component_polygon_width"))
+    .height($r("app.integer.voting_component_polygon_height"))
+  // 点击前，空隙宽度稍微大一些，且其中有PK二字
+  Stack() {
+    if (!this.isClick) {
+      Text() {
+        Span($r("app.string.voting_component_mid_text_left"))
+          .fontColor(Constants.LEFT_COLOR)
+        Span($r("app.string.voting_component_mid_text_right"))
+          .fontColor(Constants.RIGHT_COLOR)
+      }
+      .fontSize($r("app.integer.voting_component_mid_text_font_size"))
+      .fontStyle(FontStyle.Italic)
+      .fontWeight(Constants.MID_TEXT_FONT_WEIGHT)
+      .textAlign(TextAlign.Center)
     }
-    .fontSize($r("app.integer.mid_text_font_size"))
-    .fontStyle(FontStyle.Italic)
-    .fontWeight(Constants.MID_TEXT_FONT_WEIGHT)
-    .textAlign(TextAlign.Center)
   }
 }
 // TODO：知识点4：因为Polygon是以一个矩形框为基准来绘制的，因此会受到这个矩形框的影响，使用position以及markAnchor来偏移，以抵消前述影响
 .position({ x: this.leftOptionWidth })
-.markAnchor({ x: $r("app.string.mid_gap_mark_anchor") })
+.markAnchor({ x: $r("app.string.voting_component_mid_gap_mark_anchor") })
 ```
 
 3. 计算投票比例作为左右图形宽度，且定义动画效果。源码参考[VotingComponent.ets](src/main/ets/view/VotingComponent.ets)。
