@@ -27,34 +27,34 @@ export default struct MemoItem {
     Row() {
       Column({ space: Constants.MEMO_COL_SPACE }) {
         Text(this.memoItem.title)
-          .fontSize($r('app.float.font_size_normal'))
+          .fontSize($r("app.float.expanded_title_font_size_normal"))
           .memoTextExpand()
-          .fontColor($r('app.color.font_color_light_dark'))
+          .fontColor($r("app.color.expanded_title_font_color_light_dark"))
         Text(this.memoItem.content)
-          .fontSize($r('app.float.font_size_smaller'))
+          .fontSize($r("app.float.expanded_title_font_size_smaller"))
           .memoTextExpand()
-          .margin({ top: $r('app.string.layout_10'), bottom: $r('app.string.layout_10') })
-          .fontColor($r('app.color.font_color_light_dark'))
+          .margin({ top: $r('app.string.expanded_title_layout_10'), bottom: $r('app.string.expanded_title_layout_10') })
+          .fontColor($r("app.color.expanded_title_font_color_light_dark"))
         Text(this.memoItem.time)
-          .fontSize($r('app.float.font_size_smaller'))
+          .fontSize($r("app.float.expanded_title_font_size_smaller"))
           .memoTextExpand()
           .fontColor(Color.Grey)
       }
       .alignItems(HorizontalAlign.Start)
-      .width($r('app.string.layout_70_percent'))
+      .width($r("app.string.expanded_title_layout_70_percent"))
 
       Image($r(this.memoItem.imageSrc))
-        .width($r('app.string.layout_90'))
+        .width($r("app.string.expanded_title_layout_90"))
         .aspectRatio(Constants.MEMO_IMAGE_ASPECT_RATIO)
-        .borderRadius($r('app.string.layout_10'))
+        .borderRadius($r('app.string.expanded_title_layout_10'))
 
     }
-    .height($r('app.string.layout_110'))
-    .backgroundColor($r('app.color.list_item_normal_color'))
-    .width($r('app.string.layout_100_percent'))
+    .height($r("app.string.expanded_title_layout_110"))
+    .backgroundColor($r("app.color.expanded_title_list_item_normal_color"))
+    .width($r("app.string.expanded_title_layout_100_percent"))
     .justifyContent(FlexAlign.SpaceBetween)
-    .borderRadius($r('app.float.list_item_border_radius'))
-    .padding({ left: $r('app.float.list_item_padding'), right: $r('app.float.list_item_padding') })
+    .borderRadius($r("app.float.expanded_title_list_item_border_radius"))
+    .padding({ left: $r("app.float.expanded_title_list_item_padding"), right: $r("app.float.expanded_title_list_item_padding") })
   }
 }
 
