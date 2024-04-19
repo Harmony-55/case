@@ -72,44 +72,44 @@ export struct BottomPanelSlide {
         .edgeEffect(EdgeEffect.None)
         .cachedCount(7)
         .divider({
-          strokeWidth: $r('app.integer.number_2'),
+          strokeWidth: $r("app.integer.bottompanelslide_number_2"),
           color: $r('app.color.ohos_id_color_background'),
-          startMargin: $r('app.integer.number_20'),
-          endMargin: $r('app.integer.number_20')
+          startMargin: $r("app.integer.bottompanelslide_number_20"),
+          endMargin: $r("app.integer.bottompanelslide_number_20")
         }) // 每条数据之间的分界线
         .width(Constants.FULL_SIZE)
         .height(Constants.NINETY_PERCENT_SIZE)
 
         Row() {
-          Text($r('app.string.open'))
+          Text($r("app.string.bottompanelslide_open"))
             .fontColor('#004eff')
-            .fontSize($r('app.integer.number_15'))
+            .fontSize($r("app.integer.bottompanelslide_number_15"))
             .onClick(() => {
               this.isShown = !this.isShown
             })
         }
-        .margin({ right: $r('app.integer.number_40'), top: $r('app.integer.number_10') })
+        .margin({ right: $r("app.integer.bottompanelslide_number_40"), top: $r("app.integer.bottompanelslide_number_10") })
         .width(Constants.EIGHTY_PERCENT_SIZE)
         .justifyContent(FlexAlign.End)
-        .height($r('app.integer.number_15'))
+        .height($r("app.integer.bottompanelslide_number_15"))
       }
 
       Panel(this.isShown) { // 展示收藏夹
         Column() {
           Row() {
-            Text($r('app.string.watch_later'))
-              .fontSize($r('app.integer.number_15'))
-              .margin({ left: $r('app.integer.number_30') })
+            Text($r("app.string.bottompanelslide_watch_later"))
+              .fontSize($r("app.integer.bottompanelslide_number_15"))
+              .margin({ left: $r("app.integer.bottompanelslide_number_30") })
           }
-          .height($r('app.integer.number_50'))
-          .borderRadius($r('app.integer.number_10'))
+          .height($r("app.integer.bottompanelslide_number_50"))
+          .borderRadius($r("app.integer.bottompanelslide_number_10"))
           .width(Constants.NINETY_PERCENT_SIZE)
           .backgroundColor(Color.White)
-          .margin({ bottom: $r('app.integer.number_15') })
+          .margin({ bottom: $r("app.integer.bottompanelslide_number_15") })
 
           Row() {
-            Text($r('app.string.choose_file'))
-              .fontSize($r('app.integer.number_15'))
+            Text($r("app.string.bottompanelslide_choose_file"))
+              .fontSize($r("app.integer.bottompanelslide_number_15"))
               .fontColor(Color.Black)
               .onClick(() => {
                 promptAction.showToast({
@@ -118,8 +118,8 @@ export struct BottomPanelSlide {
                 })
               })
 
-            Text($r('app.string.new_file'))
-              .fontSize($r('app.integer.number_15'))
+            Text($r("app.string.bottompanelslide_new_file"))
+              .fontSize($r("app.integer.bottompanelslide_number_15"))
               .fontColor(Color.Black)
               .alignSelf(ItemAlign.Start)
               .onClick(() => {
@@ -129,7 +129,7 @@ export struct BottomPanelSlide {
                 })
               })
           }
-          .margin({ bottom: $r('app.integer.number_10') })
+          .margin({ bottom: $r("app.integer.bottompanelslide_number_10") })
           .width(Constants.NINETY_PERCENT_SIZE)
           .justifyContent(FlexAlign.SpaceBetween)
 
@@ -161,7 +161,7 @@ export struct BottomPanelSlide {
     }
     .width(Constants.FULL_SIZE)
     .height(Constants.FULL_SIZE)
-    .margin({ top: $r('app.integer.number_10') })
+    .margin({ top: $r("app.integer.bottompanelslide_number_10") })
     .backgroundColor(Color.White)
   }
 
