@@ -22,7 +22,6 @@ import { SwiperData } from '../model/SwiperData';
  */
 @Component
 export struct SwiperComponent {
-  @Consume('pageStack') pageStack: NavPathStack;
   @State currentIndex: number = 0;
   @State swiperData: SwiperData[] = [
     new SwiperData($r("app.media.mp_chart"), 'MpChart图表实现案例', RouterInfo.BAR_CHAT),
