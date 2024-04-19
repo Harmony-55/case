@@ -55,7 +55,7 @@ struct TripView {
 
   build() {
     Column() {
-      Text($r('app.string.my_trip'))
+      Text($r('app.string.marquee_my_trip'))
         .width('100%')
         .fontSize($r('app.string.ohos_id_text_size_headline'))
         .margin({ top: $r('app.string.ohos_id_elements_margin_vertical_l') })
@@ -139,7 +139,7 @@ struct TripMessage {
           .fontSize($r('sys.float.ohos_id_text_size_headline6'))
           .width(100)
           .textAlign(TextAlign.Start)
-        Text($r('app.string.plan_text'))
+        Text($r('app.string.marquee_plan_text'))
           .fontColor($r('app.color.ohos_id_color_emphasize'))
           .width(80)
           .height(24)
@@ -165,7 +165,7 @@ struct TripMessage {
       .justifyContent(FlexAlign.SpaceBetween)
 
       RelativeContainer() {
-        Text($r('app.string.ticket_entrance'))
+        Text($r('app.string.marquee_ticket_entrance'))
           .padding({
             right: 4
           })
@@ -191,7 +191,7 @@ struct TripMessage {
             }
           }.offset({ x: this.ticketCheckTextOffset })
         }
-        .width($r('app.string.scroll_width'))
+        .width($r('app.string.marquee_scroll_width'))
         .id('marquee')
         .alignRules({
           top: { anchor: '__container__', align: VerticalAlign.Top },
@@ -209,7 +209,7 @@ struct TripMessage {
         })
 
         Row() {
-          Text($r('app.string.vehicle_model'))
+          Text($r('app.string.marquee_vehicle_model'))
           Text(this.tripDataItem.vehicleModel)
         }
         .id('vehicleModel')
@@ -222,7 +222,7 @@ struct TripMessage {
       }
     }
     .width('100%')
-    .height($r('app.integer.trip_message_height'))
+    .height($r('app.integer.marquee_trip_message_height'))
     .padding($r('app.string.ohos_id_card_padding_start'))
     .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
     .margin({ top: $r('app.string.ohos_id_elements_margin_vertical_l') })

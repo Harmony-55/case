@@ -1,23 +1,23 @@
 {
   "color": [
     {
-      "name": "edit_image_public_background",
+      "name": "image_depthcopy_edit_image_public_background",
       "value": "#33FFFFFF"
     },
     {
-      "name": "edit_image_crop_select",
+      "name": "image_depthcopy_edit_image_crop_select",
       "value": "#19FFFFFF"
     },
     {
-      "name": "background_color",
+      "name": "image_depthcopy_background_color",
       "value": "#F0F0F0"
     },
     {
-      "name": "cancel",
+      "name": "image_depthcopy_cancel",
       "value": "#c71d23"
     },
     {
-      "name": "confirm",
+      "name": "image_depthcopy_confirm",
       "value": "#5bb8f7"
     }
   ]

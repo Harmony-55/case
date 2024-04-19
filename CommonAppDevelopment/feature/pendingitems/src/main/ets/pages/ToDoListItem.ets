@@ -30,7 +30,7 @@ export struct ToDoListItem {
     this.toDoItem.isFinished = true;
     if (this.toDoItem.isFinished) {
       animateTo({ duration: STYLE_CONFIG.ANIMATION_DURATION }, () => {
-        let tempData = this.toDoData.filter(item => item.key !== this.toDoItem.key);
+        const tempData = this.toDoData.filter(item => item.key !== this.toDoItem.key);
         this.toDoData = tempData;
         this.achieveData.push(this.toDoItem);
       })

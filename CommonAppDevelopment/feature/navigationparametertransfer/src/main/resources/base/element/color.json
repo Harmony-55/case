@@ -1,11 +1,11 @@
 {
   "color": [
     {
-      "name": "background_color",
+      "name": "navigation_parametertransfer_background_color",
       "value": "#DFDFDF"
     },
     {
-      "name": "border_color",
+      "name": "navigation_parametertransfer_border_color",
       "value": "#317AF7"
     }
   ]

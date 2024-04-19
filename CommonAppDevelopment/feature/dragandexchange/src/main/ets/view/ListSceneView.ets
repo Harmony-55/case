@@ -28,7 +28,7 @@ export struct ListSceneView {
 
   aboutToAppear() {
     for (let index = 0; index < ICON_NUM_IN_LIST; index++) {
-      this.appInfoList.push(new AppInfo($r(`app.media.ic_public_game${index + 1}`), `item${index + 1}`, true));
+      this.appInfoList.push(new AppInfo($r(`app.media.drag_and_exchange_ic_public_game${index + 1}`), `item${index + 1}`, true));
     }
   }
 
@@ -40,10 +40,10 @@ export struct ListSceneView {
 
   build() {
     Column() {
-      Text($r('app.string.list_drag_title'))
+      Text($r("app.string.drag_and_exchange_list_drag_title"))
         .fontColor(Color.White)
         .textAlign(TextAlign.Center)
-        .fontSize($r('app.string.opt_title_font_size'))
+        .fontSize($r("app.string.drag_and_exchange_opt_title_font_size"))
       Row() { // 仅靠List实现背景框，padding调整样式后，互换时可能错位
         List({ space: LIST_SPACE }) {
           // TODO: 性能知识点：图标一次性完全显示，且禁用滑动，无需懒加载。LazyForEach可以适用在动态添加数据的场景中，参考资料：
@@ -65,7 +65,7 @@ export struct ListSceneView {
           })
         }
         .scrollBar(BarState.Off)
-        .height($r('app.string.layout_70'))
+        .height($r("app.string.drag_and_exchange_layout_70"))
         .listDirection(Axis.Horizontal)
         .alignListItem(ListItemAlign.Center)
         .onDrop((event: DragEvent, extraParams: string) => { // TODO：知识点：在List层，通过onDrop实现拖拽结束后的回调行为
@@ -75,16 +75,16 @@ export struct ListSceneView {
         })
         .enableScrollInteraction(false) // 禁用滑动
         .alignListItem(ListItemAlign.Center)
-        .padding({top: $r('app.string.layout_10'), bottom: $r('app.string.layout_10'), left: $r('app.string.layout_15'), right: $r('app.string.layout_15')})
+        .padding({top: $r("app.string.drag_and_exchange_layout_10"), bottom: $r("app.string.drag_and_exchange_layout_10"), left: $r("app.string.drag_and_exchange_layout_15"), right: $r("app.string.drag_and_exchange_layout_15")})
       }
       .justifyContent(FlexAlign.Center)
-      .height($r('app.string.layout_70'))
-      .width($r('app.string.layout_90_percent'))
-      .borderRadius($r('app.string.layout_20'))
-      .opacity($r('app.string.background_opacity'))
-      .backgroundColor($r('app.color.background_color'))
+      .height($r("app.string.drag_and_exchange_layout_70"))
+      .width($r("app.string.drag_and_exchange_layout_90_percent"))
+      .borderRadius($r("app.string.drag_and_exchange_layout_20"))
+      .opacity($r("app.string.drag_and_exchange_background_opacity"))
+      .backgroundColor($r('app.color.drag_and_exchange_background_color'))
     }
-    .margin({top: $r('app.string.layout_20')})
+    .margin({top: $r("app.string.drag_and_exchange_layout_20")})
   }
 }
 
@@ -98,10 +98,10 @@ struct IconNoNameView {
   build() {
     Column() {
       Image(this.app.icon)
-        .width($r('app.string.icon_square_size'))
-        .height($r('app.string.icon_square_size'))
+        .width($r("app.string.drag_and_exchange_icon_square_size"))
+        .height($r("app.string.drag_and_exchange_icon_square_size"))
         .objectFit(ImageFit.Cover)
-        .borderRadius($r('app.string.layout_10'))
+        .borderRadius($r("app.string.drag_and_exchange_layout_10"))
         .draggable(false) // TODO：知识点：保持默认值true时，图片有默认拖拽效果，会影响List子组件拖拽动效，所以修改为false
     }.visibility(this.app.visible ? Visibility.Visible : Visibility.Hidden) // 消失时需要占位，所以使用显隐控制而非条件渲染。（条件渲染与显隐控制区别，参考资料：https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/performance/proper-choice-between-if-and-visibility.md/）
   }

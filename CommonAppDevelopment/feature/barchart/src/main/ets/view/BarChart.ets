@@ -395,7 +395,7 @@ export struct BarChartPage {
                   this.refresh();
                 }
               })
-          }.margin({ right: $r('app.integer.common_margin_left') })
+          }.margin({ top: $r('app.integer.common_radius_top'), right: $r('app.integer.common_margin_left') })
 
           Row() {
             Text('Bottom')
@@ -408,7 +408,7 @@ export struct BarChartPage {
                   this.refresh();
                 }
               })
-          }.margin({ right: $r('app.integer.common_margin_left') })
+          }.margin({ top: $r('app.integer.common_radius_top'), right: $r('app.integer.common_margin_left') })
 
           Row() {
             Text('Both Side')
@@ -421,7 +421,7 @@ export struct BarChartPage {
                   this.refresh();
                 }
               })
-          }.margin({ right: $r('app.integer.common_margin_left') })
+          }.margin({ top: $r('app.integer.common_radius_top'), right: $r('app.integer.common_margin_left') })
 
           Row() {
             Text('Top InSide')
@@ -434,8 +434,7 @@ export struct BarChartPage {
                   this.refresh();
                 }
               })
-
-          }.margin({ right: $r('app.integer.common_margin_left') })
+          }.margin({ top: $r('app.integer.common_radius_top'), right: $r('app.integer.common_margin_left') })
 
           Row() {
             Text('Bottom InSide')
@@ -448,7 +447,7 @@ export struct BarChartPage {
                   this.refresh();
                 }
               })
-          }
+          }.margin({ top: $r('app.integer.common_radius_top') })
         }.alignSelf(ItemAlign.Start)
 
         Row() {

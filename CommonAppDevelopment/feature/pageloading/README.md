@@ -61,7 +61,7 @@ RelativeContainer() {
   .id('insurance')
   // 浏览量
   Row() {
-    Image($r('app.media.views'))
+    Image($r('app.media.page_loading_views'))
       ...
     Text(item.views)
       ...
