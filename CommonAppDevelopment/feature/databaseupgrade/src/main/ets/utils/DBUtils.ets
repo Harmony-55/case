@@ -61,7 +61,8 @@ export class DBUtils {
       if (err) {
         logger.error('delete rdbStore failed');
       }
-    })
+      store = undefined;
+    });
   }
 
   /**
