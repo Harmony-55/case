@@ -6,7 +6,7 @@
 
 ### 效果图预览
 
-<img src="../../product/entry/src/main/resources/base/media/friends_book.jpeg" width="200">
+<img src="../../product/entry/src/main/resources/base/media/gbk_friends_book.jpeg" width="200">
 
 **使用说明**
 
