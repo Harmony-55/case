@@ -1,0 +1,52 @@
+{
+  "integer": [
+    {
+      "name": "text_input_place_holder_size",
+      "value": 18
+    },
+    {
+      "name": "text_input_size",
+      "value": 18
+    },
+    {
+      "name": "text_input_margin",
+      "value": 2
+    },
+    {
+      "name": "title_bar_button_margin",
+      "value": 8
+    },
+    {
+      "name": "title_bar_row_padding",
+      "value": 5
+    },
+    {
+      "name": "warning_icon_width",
+      "value": 60
+    },
+    {
+      "name": "warning_icon_height",
+      "value": 60
+    },
+    {
+      "name": "warning_text_size",
+      "value": 20
+    },
+    {
+      "name": "warning_text_margin",
+      "value": 10
+    },
+    {
+      "name": "warning_text_font",
+      "value": 14
+    },
+    {
+      "name": "warning_divider_height",
+      "value": 30
+    },
+    {
+      "name": "warning_dialog_padding",
+      "value": 20
+    }
+  ]
+}

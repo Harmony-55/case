@@ -1,0 +1,52 @@
+{
+  "string": [
+    {
+      "name": "request_permissions_reason",
+      "value": "user_grant"
+    },
+    {
+      "name": "Input_url",
+      "value": "InputUrl"
+    },
+    {
+      "name": "layout_100",
+      "value": "100%"
+    },
+    {
+      "name": "layout_33",
+      "value": "33%"
+    },
+    {
+      "name": "layout_40",
+      "value": "40%"
+    },
+    {
+      "name": "layout_80",
+      "value": "80%"
+    },
+    {
+      "name": "need_network",
+      "value": "此功能需联网使用"
+    },
+    {
+      "name": "input_url",
+      "value": "输入网址..."
+    },
+    {
+      "name": "keep_visit",
+      "value": "继续访问"
+    },
+    {
+      "name": "risky_content",
+      "value": "此网页疑似含有风险内容"
+    },
+    {
+      "name": "risky_url",
+      "value": "您访问的网页疑似含有不良/违规内容，请谨慎访问"
+    },
+    {
+      "name": "button_back",
+      "value": "返回"
+    }
+  ]
+}

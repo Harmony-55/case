@@ -1,0 +1,12 @@
+{
+  "color": [
+    {
+      "name": "progress_color",
+      "value": "#0000ff"
+    },
+    {
+      "name": "divider_color",
+      "value": "#c6c6c6"
+    }
+  ]
+}
