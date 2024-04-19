@@ -35,7 +35,7 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.navigationParameterTransfer'), 'Navigation页面跳转对象传递', RouterInfo.NAVIGATION_PARAMETER_TRANSFER, '其他', 1, strUserBooking),
   new SceneModuleInfo($r('app.media.aki_use_practice'), 'AKI使用实践', RouterInfo.AKI_USE_PRACTICE, '三方库'),
   new SceneModuleInfo($r('app.media.variable_watch'), '多层嵌套类监听', RouterInfo.VARIABLE_WATCH, '其他'),
-  new SceneModuleInfo($r('app.media.friends_book'), 'GBK文本格式解码', RouterInfo.GBK_TRANSCODING, '其他'),
+  new SceneModuleInfo($r("app.media.gbk_friends_book"), 'GBK文本格式解码', RouterInfo.GBK_TRANSCODING, '其他'),
   new SceneModuleInfo($r('app.media.photo_pick_and_save'), '图片选择和下载保存', RouterInfo.PHOTO_PICK_AND_SAVE, '其他', 1),
   new SceneModuleInfo($r('app.media.application_exception'), '异常处理', RouterInfo.FAULT, '其他'),
   new SceneModuleInfo($r('app.media.fit_for_dark_mode'), '深色模式', RouterInfo.DARK_MODE, 'UI布局'),
