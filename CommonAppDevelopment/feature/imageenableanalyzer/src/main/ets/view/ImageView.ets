@@ -29,7 +29,6 @@ import promptAction from '@ohos.promptAction';
 export struct ImageView {
   @State swiperIndex: number = 0;
   @State imagePixelMapList: Array<image.PixelMap> = []; // 定义转化过类型的图片数组
-  @Consume('pageStack') pageStack: NavPathStack;
   scroller: Scroller = new Scroller();
 
   aboutToAppear() {
@@ -103,7 +102,7 @@ export struct ImageView {
         .aspectRatio(1)
         .position({ x: 20, y: 20 })
         .onClick(() => {
-          this.pageStack.pop();
+          DynamicsRouter.pop();
         })
       Image($r('app.media.batman'))
         .width($r('app.integer.icon_width'))

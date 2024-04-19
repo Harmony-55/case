@@ -35,7 +35,6 @@ export struct SideslipIntercept {
   controller: TextAreaController = new TextAreaController();
   @State text: string = '';
   @Provide pageStackForComponentSharedPages: NavPathStack = new NavPathStack();
-  @Consume('pageStack') homePageStack: NavPathStack;
   @State context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
 
   aboutToAppear() {
@@ -90,7 +89,7 @@ export struct SideslipIntercept {
         // 点击不保存按钮
         if (data.index === 0) {
           // 返回到主页面
-          this.homePageStack.pop(true);
+          DynamicsRouter.pop();
         }
         // 点击保存按钮，保存编辑返回主界面
         if (data.index === 1) {
@@ -118,7 +117,7 @@ export struct SideslipIntercept {
             })
           })
           // 返回到主页面
-          this.homePageStack.pop(true);
+          DynamicsRouter.pop();
         }
       }).catch((err: object) => {
         return err
