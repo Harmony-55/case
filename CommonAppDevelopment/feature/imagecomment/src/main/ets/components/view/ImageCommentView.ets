@@ -40,6 +40,7 @@ export struct ImageCommentView {
   @State textInComment: string = "";
   // 评论中的图片列表
   @State imageInComment: string[] = [];
+  private scroller: ListScroller = new ListScroller();
   // 评论数量，用于刷新列表
   commentCount: number = 0;
   // 评论输入弹窗
@@ -73,6 +74,7 @@ export struct ImageCommentView {
   publishComment(): void {
     const comment: Comment = new Comment("Kevin", this.textInComment, $r('app.media.icon'), this.imageInComment, this.getCurrentDate());
     this.commentList.addDataFirst(comment);
+    this.scroller.scrollToIndex(0, true, ScrollAlign.START);
   }
 
   // 获取当前时间
@@ -82,63 +84,50 @@ export struct ImageCommentView {
   }
 
   build() {
-    RelativeContainer() {
-      Image($r('app.media.launch_advert'))
-        .height($r('app.string.percent_30'))
-        .alignRules({
-          top: { anchor: "__container__", align: VerticalAlign.Top },
-          left: { anchor: "__container__", align: HorizontalAlign.Start },
-          right: { anchor: "__container__", align: HorizontalAlign.End }
-        })
-        .id(ID_IMAGE)
-      Text($r('app.string.hot_comment'))
-        .height($r('app.integer.text_hot_comment_height'))
-        .width($r('app.string.percent_100'))
-        .padding({
-          left: $r('app.integer.text_hot_comment_padding_left')
-        })
-        .border({
-          width: {
-            bottom: $r('app.integer.text_hot_comment_border_width_bottom')
-          },
-          color: {
-            bottom: $r('app.color.color_divider')
-          }
-        })
-        .alignRules({
-          top: { anchor: ID_IMAGE, align: VerticalAlign.Bottom },
-          left: { anchor: "__container__", align: HorizontalAlign.Start },
-          right: { anchor: "__container__", align: HorizontalAlign.End }
-        })
-        .id(ID_TEXT_TITLE)
-
-      if (this.commentCount > 0) {
-        List() {
-          // TODO：知识点：使用LazyForEach加载评论列表，可以按需加载，解决一次性加载全部列表数据引起的卡顿问题，提高页面响应速度
-          LazyForEach(this.commentList, (comment: Comment) => {
-            ListItem() {
-              CommentView({ comment: comment })
+    Column() {
+      RelativeContainer() {
+        Image($r('app.media.launch_advert'))
+          .height($r('app.string.percent_30'))
+          .alignRules({
+            top: { anchor: "__container__", align: VerticalAlign.Top },
+            left: { anchor: "__container__", align: HorizontalAlign.Start },
+            right: { anchor: "__container__", align: HorizontalAlign.End }
+          })
+          .id(ID_IMAGE)
+        Text($r('app.string.hot_comment'))
+          .height($r('app.integer.text_hot_comment_height'))
+          .width($r('app.string.percent_100'))
+          .padding({
+            left: $r('app.integer.text_hot_comment_padding_left')
+          })
+          .border({
+            width: {
+              bottom: $r('app.integer.text_hot_comment_border_width_bottom')
+            },
+            color: {
+              bottom: $r('app.color.color_divider')
             }
-          }, (item: Comment) => JSON.stringify(item))
-        }
-        .scrollBar(BarState.Off)
-        .width($r('app.string.percent_100'))
-        .margin({
-          bottom: $r('app.integer.list_comment_margin_bottom')
-        })
-        .alignRules({
-          top: { anchor: ID_TEXT_TITLE, align: VerticalAlign.Bottom },
-          bottom: { anchor: "__container__", align: VerticalAlign.Bottom },
-          left: { anchor: "__container__", align: HorizontalAlign.Start },
-          right: { anchor: "__container__", align: HorizontalAlign.End }
-        })
-        .id(ID_LIST)
-      } else {
-        Text($r('app.string.no_comment'))
-          .textAlign(TextAlign.Center)
+          })
+          .alignRules({
+            top: { anchor: ID_IMAGE, align: VerticalAlign.Bottom },
+            left: { anchor: "__container__", align: HorizontalAlign.Start },
+            right: { anchor: "__container__", align: HorizontalAlign.End }
+          })
+          .id(ID_TEXT_TITLE)
+
+        if (this.commentCount > 0) {
+          List({ scroller: this.scroller }) {
+            // TODO：知识点：使用LazyForEach加载评论列表，可以按需加载，解决一次性加载全部列表数据引起的卡顿问题，提高页面响应速度
+            LazyForEach(this.commentList, (comment: Comment) => {
+              ListItem() {
+                CommentView({ comment: comment })
+              }
+            }, (item: Comment) => JSON.stringify(item))
+          }
+          .scrollBar(BarState.Off)
           .width($r('app.string.percent_100'))
           .margin({
-            bottom: $r('app.integer.text_no_comment_margin_bottom')
+            bottom: $r('app.integer.list_comment_margin_bottom')
           })
           .alignRules({
             top: { anchor: ID_TEXT_TITLE, align: VerticalAlign.Bottom },
@@ -146,51 +135,68 @@ export struct ImageCommentView {
             left: { anchor: "__container__", align: HorizontalAlign.Start },
             right: { anchor: "__container__", align: HorizontalAlign.End }
           })
-          .id(ID_TEXT_EMPTY)
-      }
-
-      Row() {
-        Text($r('app.string.text_input_hint'))
-          .borderRadius($r('app.integer.text_input_hint_border_radius'))
-          .height($r('app.integer.text_input_hint_height'))
-          .width($r('app.string.percent_95'))
-          .padding({
-            left: $r('app.integer.text_input_hint_padding_left')
-          })
-          .backgroundColor($r('app.color.color_comment_text_background'))
-          .onClick(() => {
-            if (this.dialogController !== null) {
-              // 打开评论输入弹窗
-              this.dialogController.open();
-            }
-          })
-          .border({
-            width: $r('app.integer.text_input_hint_border_width'),
-            color: $r('app.color.color_comment_text_border')
-          })
-      }
-      .alignItems(VerticalAlign.Center)
-      .justifyContent(FlexAlign.Center)
-      .height($r('app.integer.row_input_hint_height'))
-      .width($r('app.string.percent_100'))
-      .border({
-        width: {
-          top: $r('app.integer.row_input_hint_border_width_top')
-        },
-        color: {
-          top: $r('app.color.color_divider')
+          .id(ID_LIST)
+        } else {
+          Text($r('app.string.no_comment'))
+            .textAlign(TextAlign.Center)
+            .width($r('app.string.percent_100'))
+            .margin({
+              bottom: $r('app.integer.text_no_comment_margin_bottom')
+            })
+            .alignRules({
+              top: { anchor: ID_TEXT_TITLE, align: VerticalAlign.Bottom },
+              bottom: { anchor: "__container__", align: VerticalAlign.Bottom },
+              left: { anchor: "__container__", align: HorizontalAlign.Start },
+              right: { anchor: "__container__", align: HorizontalAlign.End }
+            })
+            .id(ID_TEXT_EMPTY)
         }
-      })
-      .alignRules({
-        bottom: { anchor: "__container__", align: VerticalAlign.Bottom },
-        left: { anchor: "__container__", align: HorizontalAlign.Start },
-        right: { anchor: "__container__", align: HorizontalAlign.End }
-      })
-      .id(ID_ROW_PUBLISH)
 
+        Row() {
+          Text($r('app.string.text_input_hint'))
+            .borderRadius($r('app.integer.text_input_hint_border_radius'))
+            .height($r('app.integer.text_input_hint_height'))
+            .width($r('app.string.percent_95'))
+            .padding({
+              left: $r('app.integer.text_input_hint_padding_left')
+            })
+            .backgroundColor($r('app.color.color_comment_text_background'))
+            .onClick(() => {
+              if (this.dialogController !== null) {
+                // 打开评论输入弹窗
+                this.dialogController.open();
+              }
+            })
+            .border({
+              width: $r('app.integer.text_input_hint_border_width'),
+              color: $r('app.color.color_comment_text_border')
+            })
+        }
+        .alignItems(VerticalAlign.Center)
+        .justifyContent(FlexAlign.Center)
+        .height($r('app.integer.row_input_hint_height'))
+        .width($r('app.string.percent_100'))
+        .border({
+          width: {
+            top: $r('app.integer.row_input_hint_border_width_top')
+          },
+          color: {
+            top: $r('app.color.color_divider')
+          }
+        })
+        .alignRules({
+          bottom: { anchor: "__container__", align: VerticalAlign.Bottom },
+          left: { anchor: "__container__", align: HorizontalAlign.Start },
+          right: { anchor: "__container__", align: HorizontalAlign.End }
+        })
+        .id(ID_ROW_PUBLISH)
+
+      }
+      .width($r('app.string.percent_100'))
+      .height($r('app.string.percent_100'))
     }
-    .width($r('app.string.percent_100'))
-    .height($r('app.string.percent_100'))
+    .width('100%')
+    .height('100%')
   }
 }
 
