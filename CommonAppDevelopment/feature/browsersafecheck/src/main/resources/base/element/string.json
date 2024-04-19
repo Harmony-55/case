@@ -1,0 +1,12 @@
+{
+  "string": [
+    {
+      "name": "request_permissions_reason",
+      "value": "user_grant"
+    },
+    {
+      "name": "Input_url",
+      "value": "InputUrl"
+    }
+  ]
+}
