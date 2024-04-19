@@ -12,6 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 
 import CommonConstants from '../common/constants/CommonConstants';
 import CustomScanViewModel from '../viewmodel/CustomScanViewModel';
@@ -24,8 +25,6 @@ import CustomScanViewModel from '../viewmodel/CustomScanViewModel';
   */
 @Component
 export default struct CustomScanCtrlComp {
-  // 主工程navgation路由栈
-  @Consume('pageStack') pageStack: NavPathStack;
   // 自定义扫码vm实例
   @State customScanVM: CustomScanViewModel = CustomScanViewModel.getInstance();
   // 扫码动画组件偏移量
@@ -65,7 +64,7 @@ export default struct CustomScanCtrlComp {
             height: CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE
           }))
           .onClick(() => {
-            this.pageStack.pop();
+            DynamicsRouter.pop();
           })
         // 自定义退出按钮
         Image($r('app.media.scan_picture'))
