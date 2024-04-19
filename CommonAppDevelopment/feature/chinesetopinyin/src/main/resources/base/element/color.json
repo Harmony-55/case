@@ -1,35 +1,35 @@
 {
   "color": [
     {
-      "name": "start_window_background",
+      "name": "pinyin_start_window_background",
       "value": "#FFFFFF"
     },
     {
-      "name": "title_font_color",
+      "name": "pinyin_title_font_color",
       "value": "#182431"
     },
     {
-      "name": "list_title_color",
+      "name": "pinyin_list_title_color",
       "value": "#99182431"
     },
     {
-      "name": "list_content_color",
+      "name": "pinyin_list_content_color",
       "value": "#99182431"
     },
     {
-      "name": "text_input_background",
+      "name": "pinyin_text_input_background",
       "value": "#FFFFFF"
     },
     {
-      "name": "list_background",
+      "name": "pinyin_list_background",
       "value": "#FFFFFF"
     },
     {
-      "name": "divider_color",
+      "name": "pinyin_divider_color",
       "value": "#0c000000"
     },
     {
-      "name": "body_background",
+      "name": "pinyin_body_background",
       "value": "#F1F3F5"
     }
   ]

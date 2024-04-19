@@ -1,123 +1,119 @@
 {
   "integer": [
     {
-      "name": "title_font_size",
+      "name": "recognition_title_font_size",
       "value": 18
     },
     {
-      "name": "title_text_height",
+      "name": "recognition_title_text_height",
       "value": 33
     },
     {
-      "name": "title_line_height",
+      "name": "recognition_title_line_height",
       "value": 33
     },
     {
-      "name": "title_margin",
+      "name": "recognition_title_margin",
       "value": 30
     },
     {
-      "name": "title_height",
+      "name": "recognition_title_height",
       "value": 56
     },
     {
-      "name": "list_padding_left",
+      "name": "recognition_list_padding_left",
       "value": 10
     },
     {
-      "name": "list_padding_right",
+      "name": "recognition_list_padding_right",
       "value": 10
     },
     {
-      "name": "list_padding_bottom",
+      "name": "recognition_list_padding_bottom",
       "value": 10
     },
     {
-      "name": "opt_layout_chat_view_voice_image_width",
+      "name": "recognition_voice_image_height",
       "value": 24
     },
     {
-      "name": "opt_layout_chat_view_voice_image_padding",
-      "value": 5
-    },
-    {
-      "name": "search_font_size",
+      "name": "recognition_search_font_size",
       "value": 16
     },
     {
-      "name": "input_height",
+      "name": "recognition_input_height",
       "value": 40
     },
     {
-      "name": "input_button_width",
+      "name": "recognition_input_button_width",
       "value": 80
     },
     {
-      "name": "input_border_radius",
+      "name": "recognition_input_border_radius",
       "value": 20
     },
     {
-      "name": "search_border_radius",
+      "name": "recognition_search_border_radius",
       "value": 20
     },
     {
-      "name": "outline_height",
+      "name": "recognition_outline_height",
       "value": 56
     },
     {
-      "name": "message_text_height",
+      "name": "recognition_message_text_height",
       "value": 22
     },
     {
-      "name": "message_inline_height",
+      "name": "recognition_message_inline_height",
       "value": 40
     },
     {
-      "name": "message_item_padding_left",
+      "name": "recognition_message_item_padding_left",
       "value": 13
     },
     {
-      "name": "message_item_padding_bottom",
+      "name": "recognition_message_item_padding_bottom",
       "value": 8
     },
     {
-      "name": "message_item_padding_right",
+      "name": "recognition_message_item_padding_right",
       "value": 13
     },
     {
-      "name": "message_item_padding_top",
+      "name": "recognition_message_item_padding_top",
       "value": 8
     },
     {
-      "name": "message_item_border",
+      "name": "recognition_message_item_border",
       "value": 24
     },
     {
-      "name": "message_item_border_top_right",
+      "name": "recognition_message_item_border_top_right",
       "value": 24
     },
     {
-      "name": "message_item_border_bottom_left",
+      "name": "recognition_message_item_border_bottom_left",
       "value": 24
     },
     {
-      "name": "message_item_border_bottom_right",
+      "name": "recognition_message_item_border_bottom_right",
       "value": 24
     },
     {
-      "name": "message_item_margin_left",
+      "name": "recognition_message_item_margin_left",
       "value": 8
     },
     {
-      "name": "message_item_margin_right",
+      "name": "recognition_message_item_margin_right",
       "value": 8
     },
     {
-      "name": "message_item_margin_top",
+      "name": "recognition_message_item_margin_top",
       "value": 12
     },
     {
-      "name": "message_item_padding",
+      "name": "recognition_message_item_padding",
       "value": 20
     }
   ]
