@@ -34,7 +34,8 @@ struct EntryView {
 
   aboutToAppear(): void {
     // 注册动态router
-    DynamicsRouter.createNavPathStack(this.pageStack);
+    DynamicsRouter.init();
+    DynamicsRouter.navPathStack = this.pageStack;
     // 存储初始数据用于搜索筛选
     AppStorage.setOrCreate('listData', this.listData)
     window.getLastWindow(getContext(this), (err: BusinessError, data: window.Window) => {
