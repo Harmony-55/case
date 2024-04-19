@@ -27,22 +27,22 @@ export struct CustomFormComponent {
       Row() {
         ForEach(Object.keys(this.res), (key: string) => {
           Text(key)
-            .fontSize($r('app.integer.table_font_size'))
-            .border({ width: $r('app.integer.table_border_width'), color: $r('app.color.table_border_color') })
+            .fontSize($r("app.integer.database_upgrade_table_font_size"))
+            .border({ width: $r("app.integer.database_upgrade_table_border_width"), color: $r("app.color.database_upgrade_table_border_color") })
             .textAlign(TextAlign.Center)
-            .height($r('app.integer.table_height'))
-            .width($r('app.string.table_width'))
+            .height($r("app.integer.database_upgrade_table_height"))
+            .width($r("app.string.database_upgrade_table_width"))
         })
-      }.backgroundColor($r('app.color.table_background_color'))
+      }.backgroundColor($r("app.color.database_upgrade_table_background_color"))
 
       Row() {
         ForEach(Object.keys(this.res), (key: string) => {
           Text(this.res[key]?.toString())
-            .fontSize($r('app.integer.table_font_size'))
-            .border({ width: $r('app.integer.table_border_width'), color: $r('app.color.table_border_color') })
+            .fontSize($r("app.integer.database_upgrade_table_font_size"))
+            .border({ width: $r("app.integer.database_upgrade_table_border_width"), color: $r("app.color.database_upgrade_table_border_color") })
             .textAlign(TextAlign.Center)
-            .height($r('app.integer.table_height'))
-            .width($r('app.string.table_width'))
+            .height($r("app.integer.database_upgrade_table_height"))
+            .width($r("app.string.database_upgrade_table_width"))
         })
       }
     }

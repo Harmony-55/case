@@ -27,20 +27,29 @@ const LAYOUT_WEIGHT: number = 1; // layoutWeight参数
 const PHONE_NUMBER: number = 0; // 识别电话号码的枚举数
 const URL: number = 1; // 识别链接的枚举数
 const EMAIL: number = 2; // 识别邮箱的枚举数
-const TYPES: TextDataDetectorType[] = [PHONE_NUMBER, URL, EMAIL]; // 允许识别的文本类型
+const ADDRESS: number = 3; // 识别地址的枚举数
+const TYPES: TextDataDetectorType[] = [PHONE_NUMBER, URL, EMAIL, ADDRESS]; // 允许识别的文本类型
 
 @Preview
 @Component
 export struct WordRecognition {
+  // 键盘安全高度
+  @StorageLink('keyboardHeight') keyboardHeight: number = 0;
   // 滚动条组件
   private scroller: Scroller = new Scroller();
-  // TextArea组件的控制器
   private textDetailData = new TextDetailData();
-  controller: TextAreaController = new TextAreaController();
+  // TextArea组件的控制器
+  textAreaController: TextAreaController = new TextAreaController();
   // 输入的文本信息
   @State keyboardStr: string = '';
   // 发送的信息条数
   @State msgLength: number = 0;
+
+  aboutToAppear(): void {
+    // 设定预设信息内容
+    this.textDetailData.pushData(new MessageBase($r('app.string.text_content_one')));
+    this.textDetailData.pushData(new MessageBase($r('app.string.text_content_two')));
+  }
 
   build() {
     Column() {
@@ -66,6 +75,10 @@ export struct WordRecognition {
           }
         })
       }
+      .onAreaChange(() => {
+        // 控制列表滚动条到底部
+        this.scroller.scrollEdge(Edge.Bottom)
+      })
       .listDirection(Axis.Vertical)
       .divider({
         strokeWidth: STROKE_WIDTH,
@@ -97,11 +110,14 @@ export struct WordRecognition {
             this.keyboardStr = value;
           })
           .onSubmit(() => {
-            let msgBody = new MessageBase(this.keyboardStr);
-            this.textDetailData.pushData(msgBody);
-            this.msgLength = this.textDetailData.totalCount();
-            this.scroller.scrollToIndex(this.msgLength - 1);
-            this.keyboardStr = '';
+            if (this.keyboardStr) {
+              let msgBody = new MessageBase(this.keyboardStr);
+              this.textDetailData.pushData(msgBody);
+              this.msgLength = this.textDetailData.totalCount();
+              this.keyboardStr = '';
+              // 退出编辑态
+              this.textAreaController.stopEditing();
+            }
           })
         Button($r('app.string.input_button'))
           .height($r('app.integer.input_height'))
@@ -114,12 +130,16 @@ export struct WordRecognition {
           .fontColor(Color.White)
           .backgroundColor(Color.Green)
           .onClick(() => {
-            let msgBody = new MessageBase(this.keyboardStr);
-            this.textDetailData.pushData(msgBody);
-            this.msgLength = this.textDetailData.totalCount();
-            this.scroller.scrollToIndex(this.msgLength - 1);
-            this.keyboardStr = '';
-            this.controller.stopEditing();
+            if (this.keyboardStr) {
+              let msgBody = new MessageBase(this.keyboardStr);
+              this.textDetailData.pushData(msgBody);
+              this.msgLength = this.textDetailData.totalCount();
+              // 控制列表滚动条到底部
+              this.scroller.scrollEdge(Edge.Bottom)
+              this.keyboardStr = '';
+              // 退出编辑态
+              this.textAreaController.stopEditing();
+            }
           })
       }
       .justifyContent(FlexAlign.SpaceBetween)
@@ -132,14 +152,12 @@ export struct WordRecognition {
       .width($r('app.string.layout_100'))
       .height($r('app.integer.outline_height'))
     }
+    // 通过获取的键盘高度设置底部高度
+    .padding({ bottom: px2vp((this.keyboardHeight)) })
+    // TODO: 知识点：开启键盘安全区域
+    .expandSafeArea([SafeAreaType.KEYBOARD])
     .backgroundColor($r('app.color.message_body_background'))
     .height($r('app.string.layout_100'))
-  }
-
-  // 设定预设信息内容
-  aboutToAppear() {
-    this.textDetailData.pushData(new MessageBase($r('app.string.text_content_one')));
-    this.textDetailData.pushData(new MessageBase($r('app.string.text_content_two')));
   }
 }
 
@@ -155,7 +173,7 @@ export struct MessageItemView {
   }
 
   build() {
-    // 聊天框
+    // 聊天列
     Row() {
       Text(this.msg.msgBody)
         .lineHeight($r('app.integer.message_text_height'))
