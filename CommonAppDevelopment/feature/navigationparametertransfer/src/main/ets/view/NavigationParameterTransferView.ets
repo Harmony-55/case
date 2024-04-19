@@ -21,7 +21,6 @@
  5.调用类对象的方法
  */
 import { UserBookingInfo } from '../components/UserBookingInfo'
-import { FunctionDescription } from '@ohos/base';
 // TODO: 导入第三方插件class-transformer
 import { plainToClass } from "class-transformer";
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsRouter/Index';
@@ -123,8 +122,8 @@ export struct NavigationParameterTransferView {
 // 创建WrappedBuilder对象，动态路由跳转时构建页面
 // 当需要接收通过navigation传递的数据时，需要给接口添加参数
 @Builder
-export function getNavigationParameterTransferView(): void {
-  NavigationParameterTransferView();
+export function getNavigationParameterTransferView(param: ESObject): void {
+  NavigationParameterTransferView(param);
 }
 
 // 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
