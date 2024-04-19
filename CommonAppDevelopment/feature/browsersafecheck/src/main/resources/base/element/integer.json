@@ -1,0 +1,64 @@
+{
+  "integer": [
+    {
+      "name": "browser_safe_check_text_input_place_holder_size",
+      "value": 18
+    },
+    {
+      "name": "browser_safe_check_text_input_size",
+      "value": 18
+    },
+    {
+      "name": "browser_safe_check_text_input_margin",
+      "value": 2
+    },
+    {
+      "name": "browser_safe_check_title_bar_button_margin",
+      "value": 8
+    },
+    {
+      "name": "browser_safe_check_title_bar_row_padding",
+      "value": 5
+    },
+    {
+      "name": "browser_safe_check_warning_icon_width",
+      "value": 60
+    },
+    {
+      "name": "browser_safe_check_warning_icon_height",
+      "value": 60
+    },
+    {
+      "name": "browser_safe_check_warning_text_size",
+      "value": 20
+    },
+    {
+      "name": "browser_safe_check_warning_text_margin",
+      "value": 10
+    },
+    {
+      "name": "browser_safe_check_warning_text_font",
+      "value": 14
+    },
+    {
+      "name": "browser_safe_check_warning_divider_height",
+      "value": 30
+    },
+    {
+      "name": "browser_safe_check_warning_dialog_padding",
+      "value": 20
+    },
+    {
+      "name": "browser_safe_check_button_width",
+      "value": 22
+    },
+    {
+      "name": "browser_safe_check_button_height",
+      "value": 22
+    },
+    {
+      "name": "browser_safe_check_button_radius",
+      "value": 4
+    }
+  ]
+}

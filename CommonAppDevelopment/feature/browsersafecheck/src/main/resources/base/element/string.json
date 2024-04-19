@@ -1,0 +1,52 @@
+{
+  "string": [
+    {
+      "name": "browser_safe_check_request_permissions_reason",
+      "value": "user_grant"
+    },
+    {
+      "name": "browser_safe_check_layout_100",
+      "value": "100%"
+    },
+    {
+      "name": "browser_safe_check_layout_33",
+      "value": "33%"
+    },
+    {
+      "name": "browser_safe_check_layout_40",
+      "value": "40%"
+    },
+    {
+      "name": "browser_safe_check_layout_50",
+      "value": "50%"
+    },
+    {
+      "name": "browser_safe_check_layout_80",
+      "value": "80%"
+    },
+    {
+      "name": "browser_safe_check_need_network",
+      "value": "此功能需联网使用"
+    },
+    {
+      "name": "browser_safe_check_input_url",
+      "value": "输入网址..."
+    },
+    {
+      "name": "browser_safe_check_keep_visit",
+      "value": "继续访问"
+    },
+    {
+      "name": "browser_safe_check_risky_content",
+      "value": "此网页疑似含有风险内容"
+    },
+    {
+      "name": "browser_safe_check_risky_url",
+      "value": "您访问的网页疑似含有不良/违规内容，请谨慎访问"
+    },
+    {
+      "name": "browser_safe_check_button_back",
+      "value": "返回"
+    }
+  ]
+}
