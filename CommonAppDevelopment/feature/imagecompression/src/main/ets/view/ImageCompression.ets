@@ -243,7 +243,7 @@ export struct ImageCompression {
       Row({ space: SPACE_TEN }) {
         Text($r('app.string.max_compression_image_size')).fontSize($r('app.integer.font_size_20'))
         TextInput()
-          .type(InputType.Number)
+          .type(InputType.NUMBER_DECIMAL) // 带小数点的数字输入模式。支持数字，小数点（只能存在一个小数点）。
           .fontSize($r('app.integer.font_size_20'))
           .width($r('app.string.text_input_width'))
           .onChange((value: string) => {
