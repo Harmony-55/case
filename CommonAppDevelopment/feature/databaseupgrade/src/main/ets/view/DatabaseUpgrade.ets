@@ -34,7 +34,7 @@ export struct DatabaseUpgrade {
   @State res: object = Constants.students[0];
   @State v1Res: object = Constants.students[0];
   @State v2Res: object = Constants.students[0];
-  @State versionNumber: number = 1;
+  @State versionNumber: number = Constants.V1;
   @State isUpdatedToV2: boolean = false;
   @State isUpdatedToV3: boolean = false;
   @State isRollback: boolean = false;
@@ -160,7 +160,6 @@ export struct DatabaseUpgrade {
               .fontWeight(Constants.NUMBER_500)
               .onClick(async () => {
                 this.isUpdatedToV3 = true;
-                this.v2Res = this.res;
                 await this.updateVersion(Constants.V3);
               })
           }.margin({ bottom: Constants.NUMBER_20 })
