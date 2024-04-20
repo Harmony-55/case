@@ -22,7 +22,7 @@
     },
     {
       "name": "mini_player_animation_song_name",
-      "value": "不知道"
+      "value": "爱从未离开"
     },
     {
       "name": "mini_player_animation_singer",
@@ -47,6 +47,42 @@
     {
       "name": "mini_player_animation_row_width",
       "value": "95%"
+    },
+    {
+      "name": "mini_player_animation_recommendation",
+      "value": "推荐"
+    },
+    {
+      "name": "mini_player_animation_recommendation_music_sheet",
+      "value": "歌单推荐"
+    },
+    {
+      "name": "mini_player_animation_recommendation_exclusive",
+      "value": "专属推荐"
+    },
+    {
+      "name": "mini_player_animation_music_column_height",
+      "value": "60%"
+    },
+    {
+      "name": "mini_player_animation_music_common_height",
+      "value": "7%"
+    },
+    {
+      "name": "mini_player_animation_common_width",
+      "value": "90%"
+    },
+    {
+      "name": "mini_player_animation_big_image_height",
+      "value": "25%"
+    },
+    {
+      "name": "mini_player_animation_music_column_more",
+      "value": "更多"
+    },
+    {
+      "name": "mini_player_animation_search",
+      "value": "猜你喜欢-周周"
     }
   ]
 }

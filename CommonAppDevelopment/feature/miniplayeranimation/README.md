@@ -194,7 +194,8 @@ if (this.animatorObject) {
 ### 高性能知识点
 
 - [onActionUpdate](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V4/ts-basic-gestures-pangesture-0000001815767760-V4?catalogVersion=V4)是系统高频回调函数，避免在函数中进行冗余或耗时操作。例如应该减少或避免在函数打印日志，会有较大的性能损耗。
-
+- [LazyForEach](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-rendering-control-lazyforeach-0000001820879609) 进行数据懒加载优化,以降低内存占用和渲染开销。
+- [@Reusable](https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/performance/component-recycle.md/)复用组件优化，提升应用性能。
 
 ### 工程结构&模块类型
 
@@ -220,3 +221,5 @@ if (this.animatorObject) {
 3. [拖动手势](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V4/ts-basic-gestures-pangesture-0000001815767760-V4?catalogVersion=V4)
 4. [显式动画](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-explicit-animation-0000001862687717)
 5. [动画模块](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-animator-0000001774280790)
+6. [懒加载](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-rendering-control-lazyforeach-0000001820879609)
+7. [组件复用](https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/performance/component-recycle.md/)
