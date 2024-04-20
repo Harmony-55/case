@@ -83,6 +83,58 @@
     {
       "name": "mini_player_animation_big_play_size",
       "value": "88"
+    },
+    {
+      "name": "mini_player_animation_recommendation_font_size",
+      "value": "25"
+    },
+    {
+      "name": "mini_player_animation_song_sheet_border_radius",
+      "value": "8"
+    },
+    {
+      "name": "mini_player_animation_song_sheet_size",
+      "value": "120"
+    },
+    {
+      "name": "mini_player_animation_music_column_font_size",
+      "value": "18"
+    },
+    {
+      "name": "mini_player_animation_music_more_font_size",
+      "value": "16"
+    },
+    {
+      "name": "mini_player_animation_music_column_opacity",
+      "value": "0.6"
+    },
+    {
+      "name": "mini_player_animation_grid_space",
+      "value": "10"
+    },
+    {
+      "name": "mini_player_animation_grid_height",
+      "value": "250"
+    },
+    {
+      "name": "mini_player_animation_border_radius",
+      "value": "24"
+    },
+    {
+      "name": "mini_player_animation_recommendation_height",
+      "value": "56"
+    },
+    {
+      "name": "mini_player_animation_padding_left",
+      "value": "20"
+    },
+    {
+      "name": "mini_player_animation_gradient_zero",
+      "value": "0.0"
+    },
+    {
+      "name": "mini_player_animation_gradient_one",
+      "value": "1.0"
     }
   ]
 }
