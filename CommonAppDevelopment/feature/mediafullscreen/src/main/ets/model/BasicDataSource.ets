@@ -110,7 +110,7 @@ class UserItem {
   constructor(id: string, name: string | Resource, image?: string | Resource) {
     this.userId = id;
     this.userName = name;
-    this.userImage = $r("app.media.profile_photo");
+    this.userImage = $r("app.media.media_full_screen_profile_photo");
     if (image != null) {
       this.userImage = image;
     };

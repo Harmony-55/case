@@ -1,15 +1,15 @@
 {
   "color": [
     {
-      "name": "title_font_color",
+      "name": "media_full_screen_title_font_color",
       "value": "#182431"
     },
     {
-      "name": "friends_page_search_border_color",
+      "name": "media_full_screen_search_border_color",
       "value": "#33182431"
     },
     {
-      "name": "white_color",
+      "name": "media_full_screen_white_color",
       "value": "#FFFFFF"
     }
   ]
