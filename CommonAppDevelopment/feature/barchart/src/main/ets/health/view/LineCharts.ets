@@ -78,19 +78,19 @@ export struct LineCharts {
       Column() {
         Text(this.customUiInfo.getFormattedValue())
           .fontColor(Color.White)
-          .fontSize($r('app.integer.font_size_12'))
+          .fontSize($r('app.integer.bar_chart_health_font_size_twelve'))
           .fontWeight(FontWeight.Bold)
         Text(`${this.customUiInfo.type === HEART_RATE ? HEART_RATES : STEP_NUMBER}： ${JSON.stringify(this.customUiInfo.data.getY())}`)
           .fontColor(Color.White)
-          .fontSize($r('app.integer.font_size_12'))
+          .fontSize($r('app.integer.bar_chart_health_font_size_twelve'))
       }
-      .padding($r('app.integer.padding_4'))
-      .borderRadius($r('app.integer.radius_6'))
+      .padding($r('app.integer.bar_chart_health_padding_four'))
+      .borderRadius($r('app.integer.bar_chart_health_radius_six'))
       .border({
-        width: $r('app.integer.border_width_1'),
+        width: $r('app.integer.bar_chart_health_border_width_one'),
         color: this.customUiInfo.type === HEART_RATE ? Color.Orange : Color.Blue
       })
-      .backgroundColor($r('app.color.bg_color'))
+      .backgroundColor($r('app.color.bar_chart_health_bg_color'))
       .width(this.customUiInfo.width)
       .height(this.customUiInfo.height)
       .margin({ left: this.customUiInfo.x, top: this.customUiInfo.y })
@@ -235,9 +235,9 @@ export struct LineCharts {
       // 自定义ui的位置信息
       customUiInfo: this.customUiInfo,
     })
-      .width($r('app.string.layout_100'))
-      .height($r('app.string.layout_40'))
-      .margin({ top: $r('app.integer.margin_5'), bottom: $r('app.integer.margin_20') })
+      .width($r('app.string.bar_chart_health_layout_full_size'))
+      .height($r('app.string.bar_chart_health_layout_forty'))
+      .margin({ top: $r('app.integer.bar_chart_health_margin_five'), bottom: $r('app.integer.bar_chart_health_margin_twenty') })
   }
 }
 

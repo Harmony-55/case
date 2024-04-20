@@ -165,9 +165,9 @@ export struct BarCharts {
 
   build() {
     BarChart({ model: this.model })
-      .width($r('app.string.layout_100'))
-      .height($r('app.string.layout_40'))
-      .margin({ bottom: $r('app.integer.margin_20') })
+      .width($r('app.string.bar_chart_health_layout_full_size'))
+      .height($r('app.string.bar_chart_health_layout_forty'))
+      .margin({ bottom: $r('app.integer.bar_chart_health_margin_twenty') })
   }
 }
 
