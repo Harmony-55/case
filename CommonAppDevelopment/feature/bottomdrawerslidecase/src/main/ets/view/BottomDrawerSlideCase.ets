@@ -141,7 +141,7 @@ export struct BottomDrawerSlideCase {
                 .width('100%')
                 .onClick(() => {
                   promptAction.showToast({
-                    message: $r("app.string.bottomdrawerslidecase_promption"),
+                    message: $r("app.string.bottomdrawerslidecase_promotion"),
                     duration: 2000
                   })
                 })

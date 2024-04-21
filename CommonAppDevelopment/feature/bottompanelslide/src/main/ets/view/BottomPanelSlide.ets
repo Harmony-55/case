@@ -40,7 +40,7 @@ export struct BottomPanelSlide {
 
   aboutToAppear(): void {
     // 构造视频列表数据
-    for (let index = 0; index < Constants.VEDIO_LIST_LENGTH; index++) {
+    for (let index = 0; index < Constants.VIDEO_LIST_LENGTH; index++) {
       let temp: PanelDataType = new PanelDataType(`收藏夹名称${index + 1}`, `${index + 1}个内容`)
       this.panelList.pushData(temp);
     }
