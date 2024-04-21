@@ -53,7 +53,7 @@ export struct SideBarAnimationView {
         .borderRadius($r("sys.float.ohos_id_corner_radius_default_m"))
 
       SideBarContentView({ isShowSideBar: this.isShowSideBar, deviceType: this.deviceType })
-        .width($r("app.string.full_size"))
+        .width($r("app.string.sidebaranimation_full_size"))
     }
     .divider(null)
     .sideBarPosition(SideBarPosition.End)
@@ -67,8 +67,8 @@ export struct SideBarAnimationView {
     .minSideBarWidth(this.deviceType === resourceManager.DeviceType.DEVICE_TYPE_PHONE ?
     SideBarAnimationViewConstants.SIDEBAR_WIDTH : null)
     .autoHide(SideBarAnimationViewConstants.SIDEBAR_IS_AUTO_HIDE)
-    .width($r("app.string.full_size"))
-    .height($r("app.string.full_size"))
+    .width($r("app.string.sidebaranimation_full_size"))
+    .height($r("app.string.sidebaranimation_full_size"))
     .padding($r('sys.float.ohos_id_card_margin_start'))
   }
 }
