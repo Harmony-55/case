@@ -41,7 +41,7 @@ export struct MusicPlayerCtrlComp {
   @Builder
   showTimeBuilder($$: ShowTimeBuilderParam) {
     Text($$.str)
-      .fontSize($r('app.integer.font_size_music_time'))
+      .fontSize($r('app.integer.foldable_screen_cases_font_size_music_time'))
       .fontColor(Color.White)
       .maxLines(CommonConstants.MUSIC_TIME_MAX_LINES)
       .textOverflow({ overflow: TextOverflow.Clip })
@@ -62,7 +62,7 @@ export struct MusicPlayerCtrlComp {
       $$.callback();
     })
     .backgroundColor($$.needBackground ? Color.Gray : '#00000000')
-    .padding($$.needBackground ? $r('app.integer.btn_ctrl_padding') : 0)
+    .padding($$.needBackground ? $r('app.integer.foldable_screen_cases_btn_ctrl_padding') : 0)
   }
 
   aboutToAppear(): void {
@@ -80,7 +80,7 @@ export struct MusicPlayerCtrlComp {
           style: SliderStyle.InSet
         })
           .selectedColor(Color.Gray)
-          .trackThickness($r('app.integer.music_progress_slider_trackthickness'))
+          .trackThickness($r('app.integer.foldable_screen_cases_music_progress_slider_trackthickness'))
           .onChange((value: number, mode: SliderChangeMode) => {
             if (!this.viewModel.musicModel) {
               return;
@@ -107,13 +107,13 @@ export struct MusicPlayerCtrlComp {
           })
         this.showTimeBuilder({ str: this.viewModel.totalTimeStr })
       }
-      .margin($r('app.integer.music_progress_margin'))
-      .width($r('app.string.music_ctrl_width'))
+      .margin($r('app.integer.foldable_screen_cases_music_progress_margin'))
+      .width($r('app.string.foldable_screen_cases_music_ctrl_width'))
 
       Flex({ justifyContent: FlexAlign.SpaceBetween, alignItems: ItemAlign.Center }) {
         // 播放模式切换按钮
         this.ctrlBtnBuilder({
-          imgSrc: $r('app.media.ic_public_order_play'),
+          imgSrc: $r('app.media.foldable_screen_cases_order_play'),
           btnSize: CommonConstants.MUSIC_PLAYER_CTRL_BTN_SIZE_COMMON,
           callback: () => {
             this.viewModel.showTodoToast();
@@ -122,7 +122,7 @@ export struct MusicPlayerCtrlComp {
         });
         // 切换到前一首歌曲按钮
         this.ctrlBtnBuilder({
-          imgSrc: $r('app.media.ic_public_play_last'),
+          imgSrc: $r('app.media.foldable_screen_cases_play_last'),
           btnSize: CommonConstants.MUSIC_PLAYER_CTRL_BTN_SIZE_COMMON,
           callback: () => {
             this.viewModel.showTodoToast();
@@ -132,7 +132,7 @@ export struct MusicPlayerCtrlComp {
         // 播放、暂停按钮
         this.ctrlBtnBuilder({
           imgSrc: this.viewModel.curPlayerState === CommonConstants.AVPLAYER_STATE_PLAYING ?
-          $r('app.media.ic_public_pause') : $r('app.media.ic_public_play'),
+          $r('app.media.foldable_screen_cases_pause') : $r('app.media.foldable_screen_cases_play'),
           btnSize: CommonConstants.MUSIC_PLAYER_CTRL_BTN_SIZE_BIG,
           callback: () => {
             if (this.viewModel.curPlayerState === CommonConstants.AVPLAYER_STATE_IDLE) {
@@ -147,7 +147,7 @@ export struct MusicPlayerCtrlComp {
         });
         // 切换到后一首歌曲按钮
         this.ctrlBtnBuilder({
-          imgSrc: $r('app.media.ic_public_play_next'),
+          imgSrc: $r('app.media.foldable_screen_cases_play_next'),
           btnSize: CommonConstants.MUSIC_PLAYER_CTRL_BTN_SIZE_COMMON,
           callback: () => {
             this.viewModel.showTodoToast();
@@ -156,7 +156,7 @@ export struct MusicPlayerCtrlComp {
         });
         // 其他功能菜单按钮
         this.ctrlBtnBuilder({
-          imgSrc: $r('app.media.ic_public_drawer'),
+          imgSrc: $r('app.media.foldable_screen_cases_drawer'),
           btnSize: CommonConstants.MUSIC_PLAYER_CTRL_BTN_SIZE_COMMON,
           callback: () => {
             this.viewModel.showTodoToast();
@@ -164,8 +164,11 @@ export struct MusicPlayerCtrlComp {
           }
         });
       }
-      .margin({ top: $r('app.integer.music_ctrl_margin_top'), bottom: $r('app.integer.music_ctrl_margin_bottom') })
-      .width($r('app.string.music_ctrl_width'))
+      .margin({
+        top: $r('app.integer.foldable_screen_cases_music_ctrl_margin_top'),
+        bottom: $r('app.integer.foldable_screen_cases_music_ctrl_margin_bottom')
+      })
+      .width($r('app.string.foldable_screen_cases_music_ctrl_width'))
     }
   }
 }

@@ -83,7 +83,7 @@ export struct MusicPlayerInfoComp {
 
   build() {
     Flex({ direction: this.curFlexDirection }) {
-      Image($r('app.media.ic_public_back'))
+      Image($r('app.media.foldable_screen_cases_back'))
         .width(CommonConstants.MUSIC_PLAYER_CTRL_BTN_SIZE_COMMON)
         .height(CommonConstants.MUSIC_PLAYER_CTRL_BTN_SIZE_COMMON)
         .onClick(() => {
@@ -96,14 +96,17 @@ export struct MusicPlayerInfoComp {
             this.fullScreenSize = '50%';
           })
         })
-        .position({ x: $r('app.integer.btn_back_position_x'), y: $r('app.integer.btn_back_position_y') })
+        .position({
+          x: $r('app.integer.foldable_screen_cases_btn_back_position_x'),
+          y: $r('app.integer.foldable_screen_cases_btn_back_position_y')
+        })
         .fillColor(Color.White)
       Column() {
         Text(this.musicModel.title)
-          .fontSize($r('app.integer.font_size_music_title'))
+          .fontSize($r('app.integer.foldable_screen_cases_font_size_music_title'))
           .fontColor(Color.White)
         Text(this.musicModel.singer)
-          .fontSize($r('app.integer.font_size_music_singer'))
+          .fontSize($r('app.integer.foldable_screen_cases_font_size_music_singer'))
           .fontColor(Color.White)
         Image(this.musicModel.cover)
           .width(this.curImgSize)
@@ -115,7 +118,7 @@ export struct MusicPlayerInfoComp {
       }
       .width('100%')
       .height('50%')
-      .margin({ top: $r('app.integer.music_info_margin_top') })
+      .margin({ top: $r('app.integer.foldable_screen_cases_music_info_margin_top') })
 
       /**
        * TODO：高性能知识点：歌词列表数据较多，不需要全部渲染上屏，采用LazyForEach，仅渲染可视区域的歌词
