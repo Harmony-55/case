@@ -348,12 +348,12 @@ export default class CustomScanViewModel {
 
       // 使用toast显示出扫码结果
       promptAction.showDialog({
-        title: $r('app.string.tips_scan_result_title'),
+        title: $r('app.string.custom_scan_tips_scan_result_title'),
         message: showMsg,
         buttons: [
           {
-            text: $r('app.string.text_btn_restart_scan'),
-            color: $r('app.string.color_black'),
+            text: $r('app.string.custom_scan_text_btn_restart_scan'),
+            color: $r('app.string.custom_scan_color_black'),
           },
         ],
         alignment: DialogAlignment.Bottom,
@@ -377,7 +377,7 @@ export default class CustomScanViewModel {
    */
   showPermissionDenied(): void {
     promptAction.showToast({
-      message: $r('app.string.tips_camera_permissions_denied'),
+      message: $r('app.string.custom_scan_tips_camera_permissions_denied'),
       duration: CommonConstants.TOAST_PERMISSIONS_DENIED
     });
   }
@@ -389,7 +389,7 @@ export default class CustomScanViewModel {
   openSysPicture(): void {
     // TODO：需求：打开系统相册
     promptAction.showToast({
-      message: $r('app.string.toast_sys_pic'),
+      message: $r('app.string.custom_scan_toast_sys_pic'),
       duration: CommonConstants.TOAST_PERMISSIONS_DENIED
     });
   }

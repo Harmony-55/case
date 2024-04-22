@@ -1,11 +1,11 @@
 {
   "string": [
     {
-      "name": "music_ctrl_width",
+      "name": "foldable_screen_cases_music_ctrl_width",
       "value": "90%"
     },
     {
-      "name": "toast_todo_show",
+      "name": "foldable_screen_cases_toast_todo_show",
       "value": "非案例功能，暂未开放"
     }
   ]

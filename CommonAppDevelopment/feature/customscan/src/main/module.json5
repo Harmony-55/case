@@ -9,7 +9,7 @@
     "requestPermissions": [
       {
         "name": "ohos.permission.CAMERA",
-        "reason": "$string:tips_camera_permissions_reason",
+        "reason": "$string:custom_scan_tips_camera_permissions_reason",
         "usedScene": {
           "abilities": [
             "EntryAbility"
