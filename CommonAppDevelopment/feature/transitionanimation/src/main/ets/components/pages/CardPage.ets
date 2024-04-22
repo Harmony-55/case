@@ -36,7 +36,7 @@ export struct CardPage {
     if (this.isCardExpand) {
       Row() {
         Column() {
-          Image($r('app.media.left'))
+          Image($r("app.media.transitionanimation_left"))
             .width('100%')
         }
         .width(20)
@@ -125,7 +125,7 @@ export struct CardPage {
         .padding({ left: 7, right: 7 })
         .width('100%')
 
-        Button($r('app.string.page_description'))
+        Button($r("app.string.transition_animation_page_description"))
           .onClick(() => {
             let path = RouterInfo.TRANSITION_ANIMATION_SUB_Detail.moduleName + '/' + RouterInfo.TRANSITION_ANIMATION_SUB_Detail.pageName;
             DynamicsRouter.navPathStack.pushPath({ name: path });

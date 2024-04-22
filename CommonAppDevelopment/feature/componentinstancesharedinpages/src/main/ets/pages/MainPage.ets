@@ -40,17 +40,17 @@ export struct MainPageComponent {
           .height(this.transParentInitHeight)
           // 模拟页面的内容区域
           Column() {
-            Image($r('app.media.MainPageGrid'))
+            Image($r("app.media.componentinstancesharedinpages_main_page_grid"))
               .margin({top:CommonConstants.titleTextMargin})
               .width('100%')
               .onClick(() => {
                 this.pageStackForComponentSharedPages.pushPathByName("TakeTaxiDetailPage", null, false);
               })
-            Image($r('app.media.MainPageAds'))
+            Image($r("app.media.componentinstancesharedinpages_main_page_ads"))
               .width('100%')
               .onClick(() => {
                 // 调用Toast显示提示:此样式仅为案例展示
-                promptAction.showToast({ message: $r('app.string.demo_toast_tips')});
+                promptAction.showToast({ message: $r("app.string.componentinstancesharedinpages_demo_toast_tips")});
               })
           }
           .borderRadius(MainPageCommonConstants.contentAreaRadius)

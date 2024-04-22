@@ -31,8 +31,8 @@ export struct CustomKeyboard {
   myGridItem(item: IKeyAttribute) {
     if (typeof item.label === 'object') {
       Image(item.label)
-        .width($r("app.integer.key_image_size"))
-        .height($r("app.integer.key_image_size"))
+        .width($r("app.integer.customsafekeyboard_key_image_size"))
+        .height($r("app.integer.customsafekeyboard_key_image_size"))
         .objectFit(ImageFit.Contain)
     } else {
       Text(item.label)
@@ -45,23 +45,23 @@ export struct CustomKeyboard {
   @Builder
   titleBar() {
     Stack() {
-      Text($r("app.string.keyboard_title"))
-        .fontSize($r("app.integer.keyboard_title_font_size"))
+      Text($r("app.string.customsafekeyboard_keyboard_title"))
+        .fontSize($r("app.integer.customsafekeyboard_keyboard_title_font_size"))
         .fontColor(Color.Grey)
 
       Row() {
-        Text($r("app.string.keyboard_submit"))
-          .fontSize($r("app.integer.keyboard_title_font_size"))
+        Text($r("app.string.customsafekeyboard_keyboard_submit"))
+          .fontSize($r("app.integer.customsafekeyboard_keyboard_title_font_size"))
           .fontColor(Color.Blue)
           .onClick(() => {
             this.controller.stopEditing();
           })
       }
-      .width($r("app.string.one_hundred_percent"))
+      .width($r("app.string.customsafekeyboard_one_hundred_percent"))
       .justifyContent(FlexAlign.End)
     }
-    .width($r("app.string.one_hundred_percent"))
-    .margin({ top: $r("app.integer.keyboard_title_margin_top"), bottom: $r("app.integer.keyboard_title_margin_bottom") })
+    .width($r("app.string.customsafekeyboard_one_hundred_percent"))
+    .margin({ top: $r("app.integer.customsafekeyboard_keyboard_title_margin_top"), bottom: $r("app.integer.customsafekeyboard_keyboard_title_margin_bottom") })
   }
 
   build() {
@@ -74,36 +74,36 @@ export struct CustomKeyboard {
           GridItem() {
             this.myGridItem(item)
           }
-          .width($r("app.string.one_hundred_percent"))
+          .width($r("app.string.customsafekeyboard_one_hundred_percent"))
           .height(this.itemHeight)
           .rowStart(item?.position?.[0])
           .columnEnd(item?.position?.[1])
           .columnStart(item?.position?.[2])
           .columnEnd(item?.position?.[3])
           .backgroundColor(item.backgroundColor)
-          .borderRadius($r("app.integer.keyboard_radius"))
+          .borderRadius($r("app.integer.customsafekeyboard_keyboard_radius"))
           .onClick(() => {
             this.onKeyboardEvent?.(item);
             if (item.type === EKeyType.CAPSLOCK && typeof item.label === 'object') {
               if (this.curKeyboardType === EKeyboardType.LOWERCASE) {
-                item.label = $r("app.media.capslock_white");
+                item.label = $r("app.media.customsafekeyboard_capslock_white");
               } else {
-                item.label = $r("app.media.capslock_black");
+                item.label = $r("app.media.customsafekeyboard_capslock_black");
               }
             }
           })
         }, (item: IKeyAttribute, index: number) => JSON.stringify(item) + index)
       }
-      .margin({ bottom: $r("app.integer.keyboard_marin_bottom") })
+      .margin({ bottom: $r("app.integer.customsafekeyboard_keyboard_marin_bottom") })
       .columnsTemplate(this.curKeyboardType === EKeyboardType.NUMERIC ? "1fr 1fr 1fr" :
         "1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr")
       .rowsTemplate("1fr 1fr 1fr 1fr") // Grid高度均分成4份
       .rowsGap(this.rowSpace) // 设置行间距
       .columnsGap(this.columnSpace) // 设置列间距
-      .width($r("app.string.one_hundred_percent"))
+      .width($r("app.string.customsafekeyboard_one_hundred_percent"))
       .height(this.itemHeight * this.rowCount + this.rowSpace * (this.rowCount - 1))
     }
-    .width($r("app.string.one_hundred_percent"))
+    .width($r("app.string.customsafekeyboard_one_hundred_percent"))
     .padding({ left: this.columnSpace, right: this.columnSpace })
     .backgroundColor(Color.Black)
   }
