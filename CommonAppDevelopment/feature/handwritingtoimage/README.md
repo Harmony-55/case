@@ -2,7 +2,7 @@
 
 ### 介绍
 
-本示例使用drawing库的Pen和Path结合NodeContainer组件实现手写绘制功能，并通过image库的packToFile和packing接口将手写板的绘制内容保存为图片。
+本示例使用drawing库的Pen和Path结合NodeContainer组件实现手写绘制功能。手写板上完成绘制后，通过调用image库的packToFile和packing接口将手写板的绘制内容保存为图片，并将图片文件保存在应用沙箱路径中。
 
 ### 效果图预览
 
@@ -11,7 +11,7 @@
 **使用说明**
 
 1. 在虚线区域手写绘制，点击撤销按钮撤销前一笔绘制，点击重置按钮清空绘制。 
-2. 点击packToFile保存图片按钮和packing保存图片按钮可以将绘制内容保存为图片写入文件，显示图片保存路径。
+2. 点击packToFile保存图片按钮和packing保存图片按钮可以将绘制内容保存为图片写入文件，显示图片的沙箱路径。
 
 ### 实现思路
 
@@ -175,7 +175,7 @@ export class MyRenderNode extends RenderNode {
   })
 ```
 
-8. 使用image库的packToFile()和packing()将获取的PixelMap对象保存为图片。源码参考[HandWritingToImage.ets](./src/main/ets/view/HandWritingToImage.ets)
+8. 使用image库的packToFile()和packing()将获取的PixelMap对象保存为图片，并将图片文件保存在应用沙箱路径中。源码参考[HandWritingToImage.ets](./src/main/ets/view/HandWritingToImage.ets)
   - ImagePacker.packToFile()可直接将PixelMap对象写入为图片。
 
 ```ts
