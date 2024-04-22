@@ -21,31 +21,31 @@ OhosVideoCache就可以一边下载音视频数据并保存在本地，一边读
 中的initPlayer方法创建一个音视频管理实例，并通过setAVPlayerCallback函数和cacheAndPlayVideo函数来实现视频状态的监听以及边缓存边播放功能。
 
 1. XComponent组件绘制视频播放窗口。源码参考[VideoCacheView.ets](./src/main/ets/view/VideoCacheView.ets)。
-```
- XComponent({
-   id: 'xcomponent',
-   type: 'surface',
-   controller: this.componentController
- })
-   .height(`${this.xComponentHeight}px`)
-   .width(`${this.xComponentWidth}px`)
-   .onLoad(() => {
-     // 设置XComponent持有Surface的宽度和高度
-     this.componentController.setXComponentSurfaceSize({
-       surfaceWidth: SURFACE_WIDTH,
-       surfaceHeight: SURFACE_HEIGHT
-     });
-     this.surfaceId = this.componentController.getXComponentSurfaceId();
-     // 创建音视频播放实例
-     AvPlayManager.getInstance()
-       .initPlayer(getContext(this) as common.UIAbilityContext, this.surfaceId, (avPlayer: media.AVPlayer) => {
-         avPlayer.on('timeUpdate', (time: number) => {
-           this.currentTime = time;
-         });
-         this.videoDuration = handleTime(avPlayer.duration);
-         this.total = avPlayer.duration;
-       })
-   })
+```typescript
+XComponent({
+  id: 'xcomponent',
+  type: 'surface',
+  controller: this.componentController
+})
+  .height(`${this.xComponentHeight}px`)
+  .width(`${this.xComponentWidth}px`)
+  .onLoad(() => {
+    // 设置XComponent持有Surface的宽度和高度
+    this.componentController.setXComponentSurfaceSize({
+      surfaceWidth: SURFACE_WIDTH,
+      surfaceHeight: SURFACE_HEIGHT
+    });
+    this.surfaceId = this.componentController.getXComponentSurfaceId();
+    // 创建音视频播放实例
+    AvPlayManager.getInstance()
+      .initPlayer(getContext(this) as common.UIAbilityContext, this.surfaceId, (avPlayer: media.AVPlayer) => {
+        avPlayer.on('timeUpdate', (time: number) => {
+          this.currentTime = time;
+        });
+        this.videoDuration = handleTime(avPlayer.duration);
+        this.total = avPlayer.duration;
+      })
+  })
 ```
 2. 初始化代理服务器，页面一进来需要使用setServer方法来初始化代理服务器，以便后续调用此服务器处理url。源码参考[GlobalProxyServer.ets](./src/main/ets/model/GlobalProxyServer.ets)
 ```
