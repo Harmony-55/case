@@ -49,13 +49,13 @@ export default struct CardComponent {
         .width(this.cardWith)
         .height(this.cardHeight)
         .objectFit(ImageFit.Cover)
-        .borderRadius($r('app.integer.photo_radius'))
+        .borderRadius($r('app.integer.card_swiper_photo_radius'))
         .shadow({
-          radius: $r('app.integer.card_shadow_radius'),
+          radius: $r('app.integer.card_swiper_card_shadow_radius'),
           type: ShadowType.COLOR,
           color: $r('app.color.card_shadow_color'),
-          offsetX: $r('app.integer.card_shadow_offsetx'),
-          offsetY: $r('app.integer.card_shadow_offsety')
+          offsetX: $r('app.integer.card_swiper_card_shadow_offsetx'),
+          offsetY: $r('app.integer.card_swiper_card_shadow_offsety')
         })
         // TODO 知识点：geometryTransition通过id参数绑定两个组件转场关系，实现一镜到底动画
         .geometryTransition(this.cardIndex.toString(), { follow: true })
@@ -98,13 +98,13 @@ export default struct CardComponent {
   @Builder photoShowBuilder(img: Resource, id: string) {
     Column() {
       Image(img)
-        .borderRadius($r('app.integer.photo_radius'))
+        .borderRadius($r('app.integer.card_swiper_photo_radius'))
         .geometryTransition(id, { follow: true })
-        .width($r('app.string.photo_preview_width'))
+        .width($r('app.string.card_swiper_photo_preview_width'))
         .transition(TransitionEffect.opacity(Constants.OPACITY))
     }
-    .width($r('app.string.full_size'))
-    .height($r('app.string.full_size'))
+    .width($r('app.string.card_swiper_full_size'))
+    .height($r('app.string.card_swiper_full_size'))
     .justifyContent(FlexAlign.Center)
     .onClick(() => {
       this.animateFunc();

@@ -1,51 +1,51 @@
 {
   "string": [
     {
-      "name": "full_size",
+      "name": "web_snap_full_size",
       "value": "100%"
     },
     {
-      "name": "page_title",
+      "name": "web_snap_page_title",
       "value": "Web组件长截图"
     },
     {
-      "name": "snapshot_button_title",
+      "name": "web_snap_snapshot_button_title",
       "value": "截图"
     },
     {
-      "name": "finish_load_prompt",
+      "name": "web_snap_finish_load_prompt",
       "value": "网页加载完成"
     },
     {
-      "name": "concat_image",
+      "name": "web_snap_concat_image",
       "value": "正在生成截图..."
     },
     {
-      "name": "saved_to_album",
+      "name": "web_snap_saved_to_album",
       "value": "已保存至相册。"
     },
     {
-      "name": "button_backgrounp_color",
+      "name": "web_snap_button_backgrounp_color",
       "value": "#00adadad"
     },
     {
-      "name": "window_bottom_backgrounp_color",
+      "name": "web_snap_window_bottom_backgrounp_color",
       "value": "#70adadad"
     },
     {
-      "name": "text_popup_backgroundcolor",
+      "name": "web_snap_text_popup_backgroundcolor",
       "value": "#bea3a3a3"
     },
     {
-      "name": "prompt_snapshotting",
+      "name": "web_snap_prompt_snapshotting",
       "value": "正在截图，请勿操作..."
     },
     {
-      "name": "popup_prompt_snapshotting",
+      "name": "web_snap_popup_prompt_snapshotting",
       "value": "正在截图，请稍等..."
     },
     {
-      "name": "cancel",
+      "name": "web_snap_cancel",
       "value": "取消"
     }
   ]
