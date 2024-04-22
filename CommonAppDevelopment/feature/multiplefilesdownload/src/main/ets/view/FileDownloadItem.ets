@@ -39,11 +39,13 @@ export struct FileDownloadItem {
   // 下载任务状态
   @State state: string = "";
   // 监听是否全部开始下载
-  @Prop @Watch('onDownLoadUpdated') isStartAllDownload: boolean = false;
+  @Link @Watch('onDownLoadUpdated') isStartAllDownload: boolean;
   // 下载任务对象初始化。用于下载失败和下载过程中暂停和重新启动下载。
   private downloadTask: request.agent.Task | undefined;
   // 待下载任务数量
   @Link downloadCount: number;
+  // 下载失败任务数量
+  @Link downloadFailCount: number;
   // 下载状态图标显隐控制。下载中显示图标，下载完成或者下载失败隐藏图标
   @State isShow: boolean = false;
   // 是否正在下载标志位
@@ -73,6 +75,11 @@ export struct FileDownloadItem {
   // 下载任务失败回调。任务下载失败一般是由于网络不好，底层重试也失败后进入该下载失败回调。如果网络没问题，建议重新下载再试。
   private failedCallback = (progress: request.agent.Progress) => {
     this.state = "下载失败";
+    // 当所有任务下载失败时，"全部暂停"状态重置为"全部开始"。
+    this.downloadFailCount++;
+    if (this.downloadFailCount === this.downloadCount) {
+      this.isStartAllDownload = false;
+    }
     if (this.downloadTask) {
       // show用于获取下载任务相关信息。
       request.agent.show(this.downloadTask.tid, (err: BusinessError, taskInfo: request.agent.TaskInfo) => {
@@ -146,12 +153,21 @@ export struct FileDownloadItem {
       if (this.state === "下载失败") {
         // 下载任务完成或者任务失败时，底层会自动销毁任务资源。所以如果需要重新下载，重新创建任务即可。这里只做了初始化task对象
         this.downloadTask = undefined;
+        // 隐藏下载状态图标
+        this.isShow = false;
+        // 重置下载任务状态
+        this.state = "";
       }
       // 下载
       this.startDownload();
     } else {
-      // 暂停下载
-      this.pauseDownload();
+      if (this.downloadFailCount > 0 && this.downloadFailCount === this.downloadCount) {
+        // 如果是任务全部下载失败，重置isStartAllDownload为false的情况，重置downloadFailCount
+        this.downloadFailCount = 0;
+      } else {
+        // 暂停下载
+        this.pauseDownload();
+      }
     }
   }
 

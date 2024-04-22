@@ -36,6 +36,7 @@
          downloadConfig: item, // 文件下载配置
          isStartAllDownload: this.isStartAllDownload, // 是否全部开始下载
          downloadCount: this.downloadCount // 待下载任务数量
+         downloadFailCount: this.downloadFailCount // 下载失败任务数量
        })
      }
    }, (item: request.agent.Config) => JSON.stringify(item))
