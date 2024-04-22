@@ -1,15 +1,15 @@
 {
   "string": [
     {
-      "name": "module_desc",
+      "name": "citysearch_module_desc",
       "value": "module description"
     },
     {
-      "name": "EntryAbility_desc",
+      "name": "citysearch_EntryAbility_desc",
       "value": "description"
     },
     {
-      "name": "address",
+      "name": "citysearch_address",
       "value": "address"
     }
   ]

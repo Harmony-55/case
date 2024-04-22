@@ -310,22 +310,22 @@ export struct BarChartPage {
       Column({ space: SPACE_FIVE }) {
         // TODO 知识点：为组件设置配置构建类。可通过在事件中使用this.model.notifyDataSetChanged()触发坐标轴数据更新。通过在事件中使用this.model.invalidate()触发绘制更新。
         BarChart({ model: this.model })
-          .width($r('app.string.common_bar_chart_width'))
-          .height($r('app.string.common_bar_chart_height'))
+          .width($r('app.string.barchart_common_bar_chart_width'))
+          .height($r('app.string.barchart_common_bar_chart_height'))
       }
-      .border({ width: 1, color: $r('app.color.border_color'), radius: 10, style: BorderStyle.Solid })
+      .border({ width: 1, color: $r('app.color.barchart_border_color'), radius: 10, style: BorderStyle.Solid })
       .backgroundColor(Color.White)
 
       Divider()
-        .width($r('app.string.common_divider'))
-        .padding({ top: $r('app.integer.common_padding_top') })
+        .width($r('app.string.barchart_common_divider'))
+        .padding({ top: $r('app.integer.barchart_common_padding_top') })
 
       Column({ space: SPACE_FIVE }) {
         Row() {
-          Text($r('app.string.control_data_type'))
-          Text($r('app.string.control_normal'))
+          Text($r('app.string.barchart_control_data_type'))
+          Text($r('app.string.barchart_control_normal'))
           Radio({ value: 'normal', group: 'dataType' })
-            .margin({ right: $r('app.integer.margin_right_25') })
+            .margin({ right: $r('app.integer.barchart_margin_right_25') })
             .checked(true)
             .onChange((isChecked: boolean) => {
               if (isChecked) {
@@ -339,9 +339,9 @@ export struct BarChartPage {
               }
             })
 
-          Text($r('app.string.control_gradient'))
+          Text($r('app.string.barchart_control_gradient'))
           Radio({ value: 'gradient', group: 'dataType' })
-            .margin({ right: $r('app.integer.margin_right_25') })
+            .margin({ right: $r('app.integer.barchart_margin_right_25') })
             .checked(false)
             .onChange((isChecked: boolean) => {
               if (isChecked) {
@@ -355,7 +355,7 @@ export struct BarChartPage {
               }
             })
 
-          Text($r('app.string.control_stack'))
+          Text($r('app.string.barchart_control_stack'))
           Radio({ value: 'stack', group: 'dataType' })
             .checked(false)
             .onChange((isChecked: boolean) => {
@@ -369,7 +369,7 @@ export struct BarChartPage {
         }.alignSelf(ItemAlign.Start)
 
         Row() {
-          Text($r('app.string.control_XAxis_is_display'))
+          Text($r('app.string.barchart_control_XAxis_is_display'))
           Checkbox({ name: 'isShowXAxis', group: 'xAxis' })
             .select(true)
             .onChange((isChecked: boolean) => {
@@ -381,7 +381,7 @@ export struct BarChartPage {
             })
         }.alignSelf(ItemAlign.Start)
 
-        Text($r('app.string.control_XAxis_location')).alignSelf(ItemAlign.Start)
+        Text($r('app.string.barchart_control_XAxis_location')).alignSelf(ItemAlign.Start)
 
         Flex({ wrap: FlexWrap.Wrap }) {
           Row() {
@@ -395,7 +395,7 @@ export struct BarChartPage {
                   this.refresh();
                 }
               })
-          }.margin({ top: $r('app.integer.common_radius_top'), right: $r('app.integer.common_margin_left') })
+          }.margin({ top: $r('app.integer.barchart_common_radius_top'), right: $r('app.integer.barchart_common_margin_left') })
 
           Row() {
             Text('Bottom')
@@ -408,7 +408,7 @@ export struct BarChartPage {
                   this.refresh();
                 }
               })
-          }.margin({ top: $r('app.integer.common_radius_top'), right: $r('app.integer.common_margin_left') })
+          }.margin({ top: $r('app.integer.barchart_common_radius_top'), right: $r('app.integer.barchart_common_margin_left') })
 
           Row() {
             Text('Both Side')
@@ -421,7 +421,7 @@ export struct BarChartPage {
                   this.refresh();
                 }
               })
-          }.margin({ top: $r('app.integer.common_radius_top'), right: $r('app.integer.common_margin_left') })
+          }.margin({ top: $r('app.integer.barchart_common_radius_top'), right: $r('app.integer.barchart_common_margin_left') })
 
           Row() {
             Text('Top InSide')
@@ -434,7 +434,7 @@ export struct BarChartPage {
                   this.refresh();
                 }
               })
-          }.margin({ top: $r('app.integer.common_radius_top'), right: $r('app.integer.common_margin_left') })
+          }.margin({ top: $r('app.integer.barchart_common_radius_top'), right: $r('app.integer.barchart_common_margin_left') })
 
           Row() {
             Text('Bottom InSide')
@@ -447,14 +447,14 @@ export struct BarChartPage {
                   this.refresh();
                 }
               })
-          }.margin({ top: $r('app.integer.common_radius_top') })
+          }.margin({ top: $r('app.integer.barchart_common_radius_top') })
         }.alignSelf(ItemAlign.Start)
 
         Row() {
-          Text($r('app.string.control_leftYAxis_is_display'))
-          Text($r('app.string.control_leftYAxis'))
+          Text($r('app.string.barchart_control_leftYAxis_is_display'))
+          Text($r('app.string.barchart_control_leftYAxis'))
           Checkbox({ name: 'leftYAxis', group: 'yAxis' })
-            .margin({ right: $r('app.integer.margin_right_25') })
+            .margin({ right: $r('app.integer.barchart_margin_right_25') })
             .select(true)
             .onChange((isChecked: boolean) => {
               if (this.leftAxis) {
@@ -464,7 +464,7 @@ export struct BarChartPage {
               }
             })
 
-          Text($r('app.string.control_rightYAxis'))
+          Text($r('app.string.barchart_control_rightYAxis'))
           Checkbox({ name: 'rightYAxis', group: 'yAxis' })
             .onChange((isChecked: boolean) => {
               if (this.rightAxis) {
@@ -476,10 +476,10 @@ export struct BarChartPage {
         }.alignSelf(ItemAlign.Start)
 
         Row() {
-          Text($r('app.string.control_leftYAxis_location'))
-          Text($r('app.string.control_outSideChart'))
+          Text($r('app.string.barchart_control_leftYAxis_location'))
+          Text($r('app.string.barchart_control_outSideChart'))
           Radio({ value: 'outSideChart', group: 'leftYAxisLabelPosition' })
-            .margin({ right: $r('app.integer.margin_right_25') })
+            .margin({ right: $r('app.integer.barchart_margin_right_25') })
             .checked(true)
             .enabled(this.isEnableLeftYAxis)
             .onChange((isChecked: boolean) => {
@@ -489,7 +489,7 @@ export struct BarChartPage {
               }
             })
 
-          Text($r('app.string.control_inSideChart'))
+          Text($r('app.string.barchart_control_inSideChart'))
           Radio({ value: 'inSideChart', group: 'leftYAxisLabelPosition' })
             .checked(false)
             .enabled(this.isEnableLeftYAxis)
@@ -502,10 +502,10 @@ export struct BarChartPage {
         }.alignSelf(ItemAlign.Start)
 
         Row() {
-          Text($r('app.string.control_right_YAxis_location'))
-          Text($r('app.string.control_right_outSideChart'))
+          Text($r('app.string.barchart_control_right_YAxis_location'))
+          Text($r('app.string.barchart_control_right_outSideChart'))
           Radio({ value: 'outSideChart', group: 'rightYAxisLabelPosition' })
-            .margin({ right: $r('app.integer.margin_right_25') })
+            .margin({ right: $r('app.integer.barchart_margin_right_25') })
             .checked(true)
             .enabled(this.isEnableRightYAxis)
             .onChange((isChecked: boolean) => {
@@ -515,7 +515,7 @@ export struct BarChartPage {
               }
             })
 
-          Text($r('app.string.control_left_outSideChart'))
+          Text($r('app.string.barchart_control_left_outSideChart'))
           Radio({ value: 'inSideChart', group: 'rightYAxisLabelPosition' })
             .checked(false)
             .enabled(this.isEnableRightYAxis)
@@ -528,7 +528,7 @@ export struct BarChartPage {
         }.alignSelf(ItemAlign.Start)
 
         Row() {
-          Text($r('app.string.control_is_show_limitline_behinddata'))
+          Text($r('app.string.barchart_control_is_show_limitline_behinddata'))
           Checkbox({ name: 'isShowLimitLineBehindData', group: 'isShowLimitLineBehindData' })
             .select(false)
             .enabled(this.isEnableLeftYAxis)
@@ -540,7 +540,7 @@ export struct BarChartPage {
             })
         }.alignSelf(ItemAlign.Start)
 
-        Text($r('app.string.control_leftYAxis_limitline_location')).alignSelf(ItemAlign.Start)
+        Text($r('app.string.barchart_control_leftYAxis_limitline_location')).alignSelf(ItemAlign.Start)
 
         Flex({ wrap: FlexWrap.Wrap }) {
           Row() {
@@ -560,7 +560,7 @@ export struct BarChartPage {
                   this.refresh();
                 }
               })
-          }.margin({ right: $r('app.integer.common_margin_left') })
+          }.margin({ right: $r('app.integer.barchart_common_margin_left') })
 
           Row() {
             Text('None')
@@ -573,7 +573,7 @@ export struct BarChartPage {
                   this.refresh();
                 }
               })
-          }.margin({ right: $r('app.integer.common_margin_left') })
+          }.margin({ right: $r('app.integer.barchart_common_margin_left') })
 
           Row() {
             Text('Upper')
@@ -589,7 +589,7 @@ export struct BarChartPage {
                   this.refresh();
                 }
               })
-          }.margin({ right: $r('app.integer.common_margin_left') })
+          }.margin({ right: $r('app.integer.barchart_common_margin_left') })
 
           Row() {
             Text('Lower')
@@ -609,7 +609,7 @@ export struct BarChartPage {
         }.alignSelf(ItemAlign.Start)
 
         Row() {
-          Text($r('app.string.control_is_draw_background'))
+          Text($r('app.string.barchart_control_is_draw_background'))
           Checkbox({ name: 'isDrawBackground', group: 'isDrawBackground' })
             .select(false)
             .onChange((isChecked: boolean) => {
@@ -622,7 +622,7 @@ export struct BarChartPage {
         }.alignSelf(ItemAlign.Start)
 
         Row() {
-          Text($r('app.string.control_is_show_markerview'))
+          Text($r('app.string.barchart_control_is_show_markerview'))
           Checkbox({ name: 'isShowMarkerView', group: 'isShowMarkerView' })
             .select(true)
             .onChange((isChecked: boolean) => {
@@ -635,13 +635,13 @@ export struct BarChartPage {
             })
         }.alignSelf(ItemAlign.Start)
       }
-      .border({ width: 1, color: $r('app.color.border_color'), radius: 10, style: BorderStyle.Solid })
+      .border({ width: 1, color: $r('app.color.barchart_border_color'), radius: 10, style: BorderStyle.Solid })
       .backgroundColor(Color.White)
-      .padding($r('app.integer.common_padding'))
+      .padding($r('app.integer.barchart_common_padding'))
     }
-    .height($r('app.string.common_column_height'))
-    .backgroundColor($r('app.color.background_color'))
-    .padding($r('app.integer.common_padding'))
+    .height($r('app.string.barchart_common_column_height'))
+    .backgroundColor($r('app.color.barchart_background_color'))
+    .padding($r('app.integer.barchart_common_padding'))
   }
 }
 
