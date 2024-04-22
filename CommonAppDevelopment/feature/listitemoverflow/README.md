@@ -20,7 +20,7 @@ List组件clip属性默认为true，超出容器边缘的子组件会按照List�
 
 1. 通过设置负的margin值，移动组件位置，使其超出父组件范围。
 ```typescript
-Image($r("app.media.io_user_portrait"))
+Image($r("app.media.listitem_overflow_io_user_portrait"))
   .width(80)
   .height(80)
   .margin({ top: -50, left: 15 })
@@ -31,7 +31,7 @@ Image($r("app.media.io_user_portrait"))
 List() {
   ListItem().height(40).selectable(false) // 占位组件
   ListItem() { // 需要超出范围的组件
-  Image($r("app.media.io_user_portrait"))
+  Image($r("app.media.listitem_overflow_io_user_portrait"))
     .width(80)
     .height(80)
     .margin({ top: -50, left: 15 })
@@ -44,7 +44,7 @@ List() {
 
 1. 通过设置负的margin值，移动组件位置，使其超出父组件范围。
 ```typescript
-Image($r("app.media.io_user_portrait"))
+Image($r("app.media.listitem_overflow_io_user_portrait"))
   .width(80)
   .height(80)
   .margin({ top: -50, left: 15 })
@@ -55,7 +55,7 @@ Image($r("app.media.io_user_portrait"))
 Row().height(60) // 占位组件
 List() {
   ListItem() { // 需要超出范围的组件
-  Image($r("app.media.io_user_portrait"))
+  Image($r("app.media.listitem_overflow_io_user_portrait"))
     .width(80)
     .height(80)
     .margin({ top: -50, left: 15 })

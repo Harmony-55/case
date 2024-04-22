@@ -1,10 +1,7 @@
 {
   "color": [
     {
-      "name": "white",
-      "value": "#FFFFFF"
-    },{
-      "name": "aboubtme_pageBcColor",
+      "name": "listitem_overflow_aboubtme_pageBcColor",
       "value": "#fff1f3f5"
     }
   ]
