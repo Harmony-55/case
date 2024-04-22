@@ -111,9 +111,17 @@ export struct DetailsPage {
 
   build() {
     Stack() {
-      // 全屏播放页背景图
-      Image($r('app.media.miniplayeranimation_bg_blurry'))
+      // 全屏播放页背景,浅蓝色到浅灰色渐变
+      Row()
+        .width($r('app.string.mini_player_animation_full_size'))
+        .height($r('app.string.mini_player_animation_full_size'))
+        .linearGradient({
+          direction: GradientDirection.Bottom, // 渐变方向
+          repeating: true, // 渐变颜色是否重复
+          colors: [[$r('app.color.mini_player_animation_light_blue_color'), $r('app.float.mini_player_animation_gradient_zero')], [$r('app.color.mini_player_animation_light_gray_color'), $r('app.float.mini_player_animation_gradient_one')]] // 0.0表示需要设置渐变色的容器的开始处，1.0表示容器的结尾处
+        })
         .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM]) // 通过expandSafeArea属性支持组件不改变布局情况下扩展其绘制区域至安全区外。本例中设置全屏播放页背景图占满整个屏幕。
+
       Column() {
         Row() {
           Image($r('app.media.miniplayeranimation_down_arrow'))
@@ -175,8 +183,8 @@ export struct DetailsPage {
       PanGesture(this.panOption)
         // TODO 知识点：本例中全屏播放页上下拖动的手势动画和Mini条收起动画实现方式类似。Mini条收起动画是在动画帧回调onframe中通过参数value获取动画进度，而拖动手势动画是在PanGesture拖动手势的onActionUpdate移动回调中，通过滑动偏移量event.offsetY，计算动画进度，然后根据动画进度实时改变自定义动画相关属性AnimationInfo的值来实现全屏播放页上下拖动的手势动画。
         .onActionUpdate((event?: GestureEvent) => {
-          /** 性能知识点: onActionUpdate是系统高频回调函数，
-           *  避免在函数中进行冗余或耗时操作。例如应该减少或避免在函数打印日志，会有较大的性能损耗。
+          /**
+           * 性能知识点: onActionUpdate是系统高频回调函数，避免在函数中进行冗余或耗时操作。例如应该减少或避免在函数打印日志，会有较大的性能损耗。
            */
           if (this.animationInfo.isAnimating) {
             // 如果正在Mini条展开收起的一镜到底动画过程中，不触发手势动画

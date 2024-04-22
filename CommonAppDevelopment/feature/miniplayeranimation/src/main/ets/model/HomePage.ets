@@ -37,6 +37,70 @@ const TAB_BAR_DATA: Array<TabBarInfo> = [
   new TabBarInfo($r('app.media.miniplayeranimation_user'), $r('app.media.miniplayeranimation_user_selected'), $r('app.string.mini_player_animation_user'))
 ];
 
+// 歌单数量，仅用于UX展示
+const SONG_SHEET: number = 14;
+// 设置GridItem的缓存数量，仅用于UX展示
+const GRID_ITEM_CACHED_COUNT: number = 2;
+
+// MyDataSource类实现IDataSource接口
+class MyDataSource implements IDataSource {
+  private dataArray: number[] = [];
+
+  public pushData(data: number): void {
+    this.dataArray.push(data);
+  }
+
+  // 数据源的数据总量
+  public totalCount(): number {
+    return this.dataArray.length;
+  }
+
+  // 返回指定索引位置的数据
+  public getData(index: number): number {
+    return this.dataArray[index];
+  }
+
+  registerDataChangeListener(listener: DataChangeListener): void {
+  }
+
+  unregisterDataChangeListener(listener: DataChangeListener): void {
+  }
+}
+
+// 性能知识点: @Reusable复用组件优化，详情请见 https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/performance/component-recycle.md/
+@Reusable
+@Component
+struct ReusableChildComponent {
+  @State item: number = 0;
+
+  /**
+   * aboutToReuse从复用缓存中加入到组件树之前调用，可在此处更新组件的状态变量以展示正确的内容。aboutToReuse参数类型已不支持any，这里使用
+   * Record指定明确的数据类型。Record用于构造一个对象类型，其属性键为Keys，属性值为Type。
+   */
+  aboutToReuse(params: Record<string, number>) {
+    this.item = params.item;
+  }
+
+  build() {
+    Column() {
+      Image($r('app.media.miniplayeranimation_song_sheet'))
+        .borderRadius($r('app.float.mini_player_animation_song_sheet_border_radius'))
+        .layoutWeight(Constants.LAYOUT_WEIGHT)
+      Text(`歌单${this.item}`)
+        .fontSize($r('app.float.mini_player_animation_singer_font_size'))
+        .textAlign(TextAlign.Center)
+    }
+    .width($r('app.float.mini_player_animation_song_sheet_size'))
+    .height($r('app.float.mini_player_animation_song_sheet_size'))
+    .onClick(() => {
+      AlertDialog.show({
+        message: $r('app.string.mini_player_animation_prompt_info'),
+        alignment: DialogAlignment.Center
+      });
+    })
+  }
+}
+
 // 首页
 @Component
 export struct HomePage {
@@ -47,6 +111,8 @@ export struct HomePage {
   @ObjectLink animationInfo: AnimationInfo;
   // 动画对象
   @Link animatorObject: AnimatorResult;
+  // 数据源
+  private data: MyDataSource = new MyDataSource();
 
   // 获取tabBar选中和未选中时的图片
   getTabBarImage(index: number): Resource {
@@ -54,6 +120,14 @@ export struct HomePage {
       return TAB_BAR_DATA[index].selectedImageUri;
     }
     return TAB_BAR_DATA[index].imageUri;
+  }
+
+  // 添加歌单数据
+  aboutToAppear() {
+    // 添加歌单，仅用于UX展示
+    for (let i = 1; i <= SONG_SHEET; i++) {
+      this.data.pushData(i);
+    }
   }
 
   // 自定义TabBar
@@ -86,7 +160,7 @@ export struct HomePage {
         .borderRadius(Constants.MINI_IMG_RADIUS)
         .opacity(this.animationInfo.miniImgOpacity)
         .margin({
-          left: Constants.MINI_IMG_MARGIN_LEFT,
+          left: Constants.MINI_IMG_MARGIN_LEFT + this.animationInfo.miniImgOffsetX + this.animationInfo.miniImgOffsetSize, // 歌曲封面缩放动画过程中，歌名和歌手信息位置同步偏移，效果更好
           right: $r('app.float.mini_player_animation_offset')
         })
       Column() {
@@ -95,7 +169,7 @@ export struct HomePage {
         Text($r('app.string.mini_player_animation_singer'))
           .fontSize($r('app.float.mini_player_animation_font_size'))
           .opacity($r('app.float.mini_player_animation_song_opacity'))
-      }
+      }.alignItems(HorizontalAlign.Start)
 
       Blank()
       Image($r('app.media.miniplayeranimation_pause'))
@@ -155,16 +229,109 @@ export struct HomePage {
     })
   }
 
+  // 自定义音乐专栏
+  @Builder
+  musicColumn(columnName: Resource) {
+    Row() {
+      Text(columnName)
+        .fontSize($r('app.float.mini_player_animation_music_column_font_size'))
+        .fontWeight(FontWeight.Bold)
+      Blank()
+      Text($r('app.string.mini_player_animation_music_column_more'))
+        .fontSize($r('app.float.mini_player_animation_music_more_font_size'))
+        .opacity($r('app.float.mini_player_animation_music_column_opacity'))
+        .onClick(() => {
+          AlertDialog.show({
+            message: $r('app.string.mini_player_animation_prompt_info'),
+            alignment: DialogAlignment.Center
+          });
+        })
+      Image($r('app.media.miniplayeranimation_arrow'))
+        .opacity($r('app.float.mini_player_animation_music_column_opacity'))
+        .height($r('app.string.mini_player_animation_music_column_height'))
+        .onClick(() => {
+          AlertDialog.show({
+            message: $r('app.string.mini_player_animation_prompt_info'),
+            alignment: DialogAlignment.Center
+          });
+        })
+    }
+    .height($r('app.string.mini_player_animation_music_common_height'))
+    .width($r('app.string.mini_player_animation_common_width'))
+
+    Grid() {
+      // 性能知识点: LazyForEach 懒加载优化，详情请见 https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/performance/lazyforeach_optimization.md/
+      LazyForEach(this.data, (item: number) => {
+        GridItem() {
+          // 使用可复用自定义组件
+          ReusableChildComponent({ item: item })
+        }
+      }, (item: string) => item)
+    }
+    .scrollBar(BarState.Off)
+    .cachedCount(GRID_ITEM_CACHED_COUNT) // 设置GridItem的缓存数量
+    .rowsTemplate('1fr 1fr')
+    .columnsGap($r('app.float.mini_player_animation_grid_space'))
+    .rowsGap($r('app.float.mini_player_animation_grid_space'))
+    .height($r('app.float.mini_player_animation_grid_height'))
+  }
+
+  // 自定义首页推荐
+  @Builder
+  recommendation() {
+    Scroll() {
+      Column() {
+        Search({ placeholder: $r('app.string.mini_player_animation_search') })
+          .width($r('app.string.mini_player_animation_common_width'))
+          .height($r('app.string.mini_player_animation_music_common_height'))
+          .backgroundColor(Color.White)
+          .focusable(false)
+          .onClick(() => {
+            AlertDialog.show({
+              message: $r('app.string.mini_player_animation_prompt_info'),
+              alignment: DialogAlignment.Center
+            });
+          })
+        Image($r('app.media.miniplayeranimation_big_img'))
+          .width($r('app.string.mini_player_animation_common_width'))
+          .height($r('app.string.mini_player_animation_big_image_height'))
+          .borderRadius($r('app.float.mini_player_animation_border_radius'))
+          .onClick(() => {
+            AlertDialog.show({
+              message: $r('app.string.mini_player_animation_prompt_info'),
+              alignment: DialogAlignment.Center
+            });
+          })
+        // 歌单推荐
+        this.musicColumn($r('app.string.mini_player_animation_recommendation_music_sheet'))
+        // 专属推荐
+        this.musicColumn($r('app.string.mini_player_animation_recommendation_exclusive'))
+      }.margin({ bottom: Constants.MINI_HEIGHT })
+    }
+    .scrollable(ScrollDirection.Vertical) // 滚动方向纵向
+  }
+
   build() {
     Column() {
       Tabs({ barPosition: BarPosition.End, index: this.currentIndex, controller: this.controller }) {
         TabContent() {
           Column() {
-            // 首页背景图
-            Image($r('app.media.miniplayeranimation_bg'))
-              .layoutWeight(Constants.LAYOUT_WEIGHT)
-              .width($r('app.string.mini_player_animation_full_size'))
-              .height($r('app.string.mini_player_animation_full_size'))
+            Row() {
+              Text($r('app.string.mini_player_animation_recommendation'))
+                .fontSize($r('app.float.mini_player_animation_recommendation_font_size'))
+                .fontWeight(FontWeight.Bold)
+              Blank()
+            }
+            .width($r('app.string.mini_player_animation_full_size'))
+            .height($r('app.float.mini_player_animation_recommendation_height'))
+            .padding({ left: $r('app.float.mini_player_animation_padding_left') })
+
+            // 由于Mini条是position定位，所以为了避免推荐页面滚动到最底部时内容被Mini条挡住，这里需要再套一层Column，同时recommendation里需要加上Mini条高度的底部内边距
+            Column() {
+              // 推荐页面内容
+              this.recommendation()
+            }.layoutWeight(Constants.LAYOUT_WEIGHT)
+
             // Mini条
             this.miniPlayer()
           }
@@ -199,5 +366,7 @@ export struct HomePage {
     }
     .width($r('app.string.mini_player_animation_full_size'))
     .height($r('app.string.mini_player_animation_full_size'))
+    .backgroundColor($r('app.color.mini_player_animation_home_page_color'))
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
   }
 }
