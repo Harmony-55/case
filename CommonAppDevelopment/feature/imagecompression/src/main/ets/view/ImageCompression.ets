@@ -155,12 +155,12 @@ async function packingImage(compressedImageData: ArrayBuffer, sourcePixelMap: im
  */
 async function saveImage(compressedImageData: ArrayBuffer): Promise<CompressedImageInfo> {
   const context: Context = getContext();
-  // 定义要保存的压缩图片uri。afterCompressiona.jpeg表示压缩后的图片。
-  const compressedImageUri: string = context.filesDir + '/' + 'afterCompressiona.jpeg';
+  // 定义要保存的压缩图片uri。image_compression_after.jpeg表示压缩后的图片。
+  const compressedImageUri: string = context.filesDir + '/' + 'image_compression_after.jpeg';
   try {
     const res = fs.accessSync(compressedImageUri);
     if (res) {
-      // 如果图片afterCompressiona.jpeg已存在，则删除
+      // 如果图片image_compression_after.jpeg已存在，则删除
       fs.unlinkSync(compressedImageUri);
     }
   } catch (err) {
@@ -193,7 +193,7 @@ export struct ImageCompression {
     const context: Context = getContext(this);
     const resourceMgr: resourceManager.ResourceManager = context.resourceManager;
     // 获取待压缩的图片
-    resourceMgr.getRawFileContent('beforeCompression.jpeg').then((fileData: Uint8Array) => {
+    resourceMgr.getRawFileContent('image_compression_before.jpeg').then((fileData: Uint8Array) => {
       // 获取图片的ArrayBuffer
       const buffer = fileData.buffer.slice(0);
       this.sourceImageByteLength = buffer.byteLength;
@@ -204,14 +204,14 @@ export struct ImageCompression {
   }
 
   /**
-   * 从rawfile中获取需要压缩的图片beforeCompression.jpeg，压缩
+   * 从rawfile中获取需要压缩的图片image_compression_before.jpeg，压缩
    */
   imageCompression(): void {
     // TODO 知识点：获取图片。从资源管理器获取要压缩的图片，创建ImageSource实例，设置解码参数DecodingOptions，使用createPixelMap获取PixelMap图片对象。
     // 获取resourceManager资源管理器
     const resourceMgr: resourceManager.ResourceManager = this.context.resourceManager;
     // 获取资源管理器后，再调用resourceMgr.getRawFileContent()获取资源文件的ArrayBuffer。
-    resourceMgr.getRawFileContent('beforeCompression.jpeg').then((fileData: Uint8Array) => {
+    resourceMgr.getRawFileContent('image_compression_before.jpeg').then((fileData: Uint8Array) => {
       // 获取图片的ArrayBuffer
       const buffer = fileData.buffer.slice(0);
       // 创建ImageSource实例
@@ -241,11 +241,11 @@ export struct ImageCompression {
   build() {
     Column({ space: SPACE_TEN }) {
       Row({ space: SPACE_TEN }) {
-        Text($r('app.string.max_compression_image_size')).fontSize($r('app.integer.font_size_20'))
+        Text($r('app.string.image_compression_max_compression_image_size')).fontSize($r('app.integer.image_compression_font_size'))
         TextInput()
           .type(InputType.NUMBER_DECIMAL) // 带小数点的数字输入模式。支持数字，小数点（只能存在一个小数点）。
-          .fontSize($r('app.integer.font_size_20'))
-          .width($r('app.string.text_input_width'))
+          .fontSize($r('app.integer.image_compression_font_size'))
+          .width($r('app.string.image_compression_text_input_width'))
           .onChange((value: string) => {
             this.maxCompressedImageSize = Number(value);
           })
@@ -254,7 +254,7 @@ export struct ImageCompression {
       Button($r('app.string.image_compression')).onClick(() => {
         if (this.maxCompressedImageSize === 0) {
           AlertDialog.show({
-            message: $r('app.string.prompt_enter_value_greater_than_0'),
+            message: $r('app.string.image_compression_prompt_enter_value_greater_than_zero'),
             alignment: DialogAlignment.Center
           });
           return;
@@ -262,12 +262,12 @@ export struct ImageCompression {
         if (this.maxCompressedImageSize * BYTE_CONVERSION > this.sourceImageByteLength) {
           if (this.sourceImageByteLength === 0) {
             AlertDialog.show({
-              message: $r('app.string.image_get_failed'),
+              message: $r('app.string.image_compression_image_get_failed'),
               alignment: DialogAlignment.Center
             });
           } else {
             AlertDialog.show({
-              message: $r('app.string.prompt_not_require_compression'),
+              message: $r('app.string.image_compression_prompt_not_require_compression'),
               alignment: DialogAlignment.Center
             });
           }
@@ -277,30 +277,30 @@ export struct ImageCompression {
         this.compressedImageSrc = '';
         // 从rawfile中获取图片，图片压缩
         this.imageCompression();
-      }).fontSize($r('app.integer.font_size_20')).width($r('app.string.button_width'))
+      }).fontSize($r('app.integer.image_compression_font_size')).width($r('app.string.image_compression_button_width'))
 
       Row() {
-        Text($r('app.string.image_size_before_compression'))
-          .fontSize($r('app.integer.font_size_20'))
+        Text($r('app.string.image_compression_image_size_before_compression'))
+          .fontSize($r('app.integer.image_compression_font_size'))
         Text(this.beforeCompressionSize)
-          .fontSize($r('app.integer.font_size_20'))
+          .fontSize($r('app.integer.image_compression_font_size'))
       }
 
-      Image($rawfile('beforeCompression.jpeg'))
-        .width($r('app.string.image_width'))
-        .height($r('app.string.image_height'))
+      Image($rawfile('image_compression_before.jpeg'))
+        .width($r('app.string.image_compression_image_width'))
+        .height($r('app.string.image_compression_image_height'))
 
       Row() {
-        Text($r('app.string.image_size_after_compression'))
-          .fontSize($r('app.integer.font_size_20'))
+        Text($r('app.string.image_compression_image_size_after_compression'))
+          .fontSize($r('app.integer.image_compression_font_size'))
         Text(this.afterCompressionSize)
-          .fontSize($r('app.integer.font_size_20'))
+          .fontSize($r('app.integer.image_compression_font_size'))
       }
 
       Image(this.compressedImageSrc)
-        .width($r('app.string.image_width'))
-        .height($r('app.string.image_height'))
-    }.alignItems(HorizontalAlign.Start).padding($r('app.integer.column_padding'))
+        .width($r('app.string.image_compression_image_width'))
+        .height($r('app.string.image_compression_image_height'))
+    }.alignItems(HorizontalAlign.Start).padding($r('app.integer.image_compression_column_padding'))
   }
 }
 

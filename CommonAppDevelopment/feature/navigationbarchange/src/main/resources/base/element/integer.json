@@ -1,83 +1,83 @@
 {
   "integer": [
     {
-      "name": "top_interval_minus_five",
+      "name": "navigationbarchange_top_interval_minus_five",
       "value": -5
     },
     {
-      "name": "top_interval_ten",
+      "name": "navigationbarchange_top_interval_ten",
       "value": 10
     },
     {
-      "name": "top_interval_twenty",
+      "name": "navigationbarchange_top_interval_twenty",
       "value": 20
     },
     {
-      "name": "top_interval_sixty",
+      "name": "navigationbarchange_top_interval_sixty",
       "value": 60
     },
     {
-      "name": "left_interval_value",
+      "name": "navigationbarchange_left_interval_value",
       "value": -10
     },
     {
-      "name": "right_interval_value",
+      "name": "navigationbarchange_right_interval_value",
       "value": -10
     },
     {
-      "name": "bottom_interval_minus_five",
+      "name": "navigationbarchange_bottom_interval_minus_five",
       "value": -5
     },
     {
-      "name": "bottom_interval_five",
+      "name": "navigationbarchange_bottom_interval_five",
       "value": 5
     },
     {
-      "name": "bottom_interval_minus_ten",
+      "name": "navigationbarchange_bottom_interval_minus_ten",
       "value": -10
     },
     {
-      "name": "font_size_fourteen",
+      "name": "navigationbarchange_font_size_fourteen",
       "value": 14
     },
     {
-      "name": "font_size_eighteen",
+      "name": "navigationbarchange_font_size_eighteen",
       "value": 18
     },
     {
-      "name": "font_size_twenty",
+      "name": "navigationbarchange_font_size_twenty",
       "value": 20
     },
     {
-      "name": "font_size_twenty_two",
+      "name": "navigationbarchange_font_size_twenty_two",
       "value": 22
     },
     {
-      "name": "width_and_height_thirty",
+      "name": "navigationbarchange_width_and_height_thirty",
       "value": 30
     },
     {
-      "name": "width_and_height_thirty_five",
+      "name": "navigationbarchange_width_and_height_thirty_five",
       "value": 35
     },
     {
-      "name": "width_and_height_forty",
+      "name": "navigationbarchange_width_and_height_forty",
       "value": 40
     },
     {
-      "name": "width_and_height_sixty",
+      "name": "navigationbarchange_width_and_height_sixty",
       "value": 60
     },
     {
-      "name": "width_and_height_one_hundred_and_thirty",
+      "name": "navigationbarchange_width_and_height_one_hundred_and_thirty",
       "value": 130
     },
     {
-      "name": "borderRadius_twelve",
+      "name": "navigationbarchange_borderRadius_twelve",
       "value": 12
     },
     {
-      "name": "positionY",
+      "name": "navigationbarchange_positionY",
       "value": 110
     }
   ]

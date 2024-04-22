@@ -138,7 +138,7 @@ export struct SecondaryLinkExample {
           Text(item.desc + index)
           Text(item.tag)
             .fontSize($r('sys.float.ohos_id_text_size_body2'))
-            .fontColor($r('app.color.contentTextFontColor'))
+            .fontColor($r('app.color.secondarylinkage_contentTextFontColor'))
           Text()
             .height(COMPONENT_STYLE.SUB_ITEM_TEXT_HEIGHT)
             .width(COMPONENT_STYLE.SUB_ITEM_TEXT_WIDTH_TITLE)
@@ -154,7 +154,7 @@ export struct SecondaryLinkExample {
         .justifyContent(FlexAlign.SpaceEvenly)
         .height('100%')
       }
-      .backgroundColor($r('app.color.white'))
+      .backgroundColor($r('app.color.secondarylinkage_white'))
       .height(COMPONENT_STYLE.SUB_ITEM_HEIGHT)
     }
     .padding({
@@ -170,7 +170,7 @@ export struct SecondaryLinkExample {
   contentListNoMoreBuilder() {
     ListItem() {
       Column() {
-        Text($r('app.string.nomore'))
+        Text($r('app.string.secondarylinkage_nomore'))
           .fontColor($r('sys.color.ohos_fa_text_secondary'))
         Row()
           .width('100%')
@@ -184,7 +184,7 @@ export struct SecondaryLinkExample {
 
   build() {
     Column() {
-      FunctionDescription({ title: $r('app.string.secondaryLink'), content: $r('app.string.secondaryLinkDesc') })
+      FunctionDescription({ title: $r('app.string.secondarylinkage_secondary_link'), content: $r('app.string.secondarylinkage_secondary_link_desc') })
 
       Row() {
         // TODO:知识点: 2.一级列表绑定Scroller对象
