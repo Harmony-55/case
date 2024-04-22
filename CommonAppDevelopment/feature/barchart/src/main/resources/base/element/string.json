@@ -1,139 +1,135 @@
 {
   "string": [
     {
-      "name": "barchart_page_show",
-      "value": "page from package"
-    },
-    {
-      "name": "barchart_common_bar_chart_width",
+      "name": "bar_chart_bar_chart_width",
       "value": "100%"
     },
     {
-      "name": "barchart_common_bar_chart_height",
+      "name": "bar_chart_bar_chart_height",
       "value": "30%"
     },
     {
-      "name": "barchart_common_column_height",
+      "name": "bar_chart_column_height",
       "value": "100%"
     },
     {
-      "name": "barchart_common_divider",
+      "name": "bar_chart_divider",
       "value": "1px"
     },
     {
-      "name": "barchart_control_data_type",
+      "name": "bar_chart_control_data_type",
       "value": "数据类型："
     },
     {
-      "name": "barchart_control_normal",
+      "name": "bar_chart_control_normal",
       "value": "普通"
     },
     {
-      "name": "barchart_control_gradient",
+      "name": "bar_chart_control_gradient",
       "value": "渐变"
     },
     {
-      "name": "barchart_control_stack",
+      "name": "bar_chart_control_stack",
       "value": "堆叠"
     },
     {
-      "name": "barchart_control_leftYAxis_is_display",
+      "name": "bar_chart_control_leftYAxis_is_display",
       "value": "Y轴是否显示："
     },
     {
-      "name": "barchart_control_leftYAxis",
+      "name": "bar_chart_control_leftYAxis",
       "value": "左Y轴"
     },
     {
-      "name": "barchart_control_rightYAxis",
+      "name": "bar_chart_control_rightYAxis",
       "value": "右Y轴"
     },
     {
-      "name": "barchart_control_leftYAxis_location",
+      "name": "bar_chart_control_leftYAxis_location",
       "value": "左Y轴位置："
     },
     {
-      "name": "barchart_control_outSideChart",
+      "name": "bar_chart_control_outSideChart",
       "value": "表外"
     },
     {
-      "name": "barchart_control_inSideChart",
+      "name": "bar_chart_control_inSideChart",
       "value": "表内"
     },
     {
-      "name": "barchart_control_right_YAxis_location",
+      "name": "bar_chart_control_right_YAxis_location",
       "value": "右Y轴位置："
     },
     {
-      "name": "barchart_control_right_outSideChart",
+      "name": "bar_chart_control_right_outSideChart",
       "value": "表外"
     },
     {
-      "name": "barchart_control_left_outSideChart",
+      "name": "bar_chart_control_left_outSideChart",
       "value": "表内"
     },
     {
-      "name": "barchart_control_XAxis_is_display",
+      "name": "bar_chart_control_XAxis_is_display",
       "value": "X轴是否显示："
     },
     {
-      "name": "barchart_control_XAxis_location",
+      "name": "bar_chart_control_XAxis_location",
       "value": "X轴位置："
     },
     {
-      "name": "barchart_control_is_draw_background",
+      "name": "bar_chart_control_is_draw_background",
       "value": "是否绘制背景色："
     },
     {
-      "name": "barchart_control_is_show_markerview",
+      "name": "bar_chart_control_is_show_markerview",
       "value": "是否设置MarkerView（点击柱子弹窗）："
     },
     {
-      "name": "barchart_control_is_show_limitline_behinddata",
+      "name": "bar_chart_control_is_show_limitline_behinddata",
       "value": "左Y轴LimitLine是否在数据后："
     },
     {
-      "name": "barchart_control_leftYAxis_limitline_location",
+      "name": "bar_chart_control_leftYAxis_limitline_location",
       "value": "左Y轴LimitLine位置："
     },
     {
-      "name": "barchart_fitness_record",
+      "name": "bar_chart_health_fitness_record",
       "value": "健身记录"
     },
     {
-      "name": "barchart_font_family",
+      "name": "bar_chart_health_font_family",
       "value": "HarmonyHeiTi"
     },
     {
-      "name": "barchart_fitness_date",
+      "name": "bar_chart_health_fitness_date",
       "value": "1/1 - 1/7"
     },
     {
-      "name": "barchart_fitness_rate",
+      "name": "bar_chart_health_fitness_rate",
       "value": "近7天：达标 71%"
     },
     {
-      "name": "barchart_layout_100",
+      "name": "bar_chart_health_layout_full_size",
       "value": "100%"
     },
     {
-      "name": "barchart_layout_40",
+      "name": "bar_chart_health_layout_forty",
       "value": "40%"
     },
     {
-      "name": "barchart_health_record",
+      "name": "bar_chart_health_record",
       "value": "健康数据"
     },
     {
-      "name": "barchart_health_date",
+      "name": "bar_chart_health_date",
       "value": "1/7"
     },
     {
-      "name": "barchart_heart_rate",
+      "name": "bar_chart_health_heart_rate",
       "value": "心率"
     },
     {
-      "name": "barchart_step_number",
+      "name": "bar_chart_health_step_number",
       "value": "步数"
     }
   ]

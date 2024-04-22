@@ -51,70 +51,70 @@ export struct NavigationBarChangeView {
     Stack() {
       Scroll(this.scroller) {
         Column({space: this.columnSpace}) {
-          Text($r('app.string.text_welcome'))
-            .fontSize($r('app.integer.font_size_twenty_two'))
-            .width($r('app.string.width_and_height_one_hundred_percent'))
+          Text($r('app.string.navigationbarchange_text_welcome'))
+            .fontSize($r('app.integer.navigationbarchange_font_size_twenty_two'))
+            .width($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
             .textAlign(TextAlign.Start)
-            .margin({top: $r('app.integer.top_interval_sixty')})
+            .margin({top: $r('app.integer.navigationbarchange_top_interval_sixty')})
 
-          Text($r('app.string.text_new_user_registration'))
-            .fontSize($r('app.integer.font_size_fourteen'))
-            .margin({top: $r('app.integer.top_interval_minus_five')})
-            .width($r('app.string.width_and_height_one_hundred_percent'))
+          Text($r('app.string.navigationbarchange_text_new_user_registration'))
+            .fontSize($r('app.integer.navigationbarchange_font_size_fourteen'))
+            .margin({top: $r('app.integer.navigationbarchange_top_interval_minus_five')})
+            .width($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
             .textAlign(TextAlign.Start)
 
-          Button($r('app.string.text_load'), { type: ButtonType.Capsule})
-            .margin({top: $r('app.integer.top_interval_twenty')})
-            .fontSize($r('app.integer.font_size_eighteen'))
-            .height($r('app.integer.width_and_height_forty'))
-            .width($r('app.integer.width_and_height_one_hundred_and_thirty'))
-            .position({y: $r('app.integer.positionY')})
+          Button($r('app.string.navigationbarchange_text_load'), { type: ButtonType.Capsule})
+            .margin({top: $r('app.integer.navigationbarchange_top_interval_twenty')})
+            .fontSize($r('app.integer.navigationbarchange_font_size_eighteen'))
+            .height($r('app.integer.navigationbarchange_width_and_height_forty'))
+            .width($r('app.integer.navigationbarchange_width_and_height_one_hundred_and_thirty'))
+            .position({y: $r('app.integer.navigationbarchange_positionY')})
 
           // "购物"功能区
-          Text($r('app.string.text_shopping'))
+          Text($r('app.string.navigationbarchange_text_shopping'))
             .fontColor(Color.Black)
-            .fontSize($r('app.integer.font_size_twenty'))
-            .margin({top: $r('app.integer.top_interval_sixty'), bottom: $r('app.integer.bottom_interval_minus_five')})
-            .width($r('app.string.width_and_height_one_hundred_percent'))
+            .fontSize($r('app.integer.navigationbarchange_font_size_twenty'))
+            .margin({top: $r('app.integer.navigationbarchange_top_interval_sixty'), bottom: $r('app.integer.navigationbarchange_bottom_interval_minus_five')})
+            .width($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
             .textAlign(TextAlign.Center)
 
-          Image($r('app.media.shopping'))
-            .width($r('app.string.width_and_height_one_hundred_percent'))
-            .height($r('app.string.width_and_height_twenty_five_percent'))
-            .borderRadius($r('app.integer.borderRadius_twelve'))
+          Image($r('app.media.navigationbarchange_shopping'))
+            .width($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
+            .height($r('app.string.navigationbarchange_width_and_height_twenty_five_percent'))
+            .borderRadius($r('app.integer.navigationbarchange_borderRadius_twelve'))
 
           // "娱乐"功能区
-          Text($r('app.string.text_happy'))
+          Text($r('app.string.navigationbarchange_text_happy'))
             .fontColor(Color.Black)
-            .fontSize($r('app.integer.font_size_twenty'))
-            .margin({top: $r('app.integer.top_interval_ten'), bottom: $r('app.integer.bottom_interval_minus_ten')})
-            .width($r('app.string.width_and_height_one_hundred_percent'))
+            .fontSize($r('app.integer.navigationbarchange_font_size_twenty'))
+            .margin({top: $r('app.integer.navigationbarchange_top_interval_ten'), bottom: $r('app.integer.navigationbarchange_bottom_interval_minus_ten')})
+            .width($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
             .textAlign(TextAlign.Center)
 
-          Image($r('app.media.happly'))
-            .width($r('app.string.width_and_height_one_hundred_percent'))
-            .height($r('app.string.width_and_height_twenty_five_percent'))
-            .borderRadius($r('app.integer.borderRadius_twelve'))
+          Image($r('app.media.navigationbarchange_happly'))
+            .width($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
+            .height($r('app.string.navigationbarchange_width_and_height_twenty_five_percent'))
+            .borderRadius($r('app.integer.navigationbarchange_borderRadius_twelve'))
 
           // "休闲"功能区
-          Text($r('app.string.text_relaxation'))
+          Text($r('app.string.navigationbarchange_text_relaxation'))
             .fontColor(Color.Black)
-            .fontSize($r('app.integer.font_size_twenty'))
-            .margin({top: $r('app.integer.top_interval_ten'), bottom: $r('app.integer.bottom_interval_minus_ten')})
-            .width($r('app.string.width_and_height_one_hundred_percent'))
+            .fontSize($r('app.integer.navigationbarchange_font_size_twenty'))
+            .margin({top: $r('app.integer.navigationbarchange_top_interval_ten'), bottom: $r('app.integer.navigationbarchange_bottom_interval_minus_ten')})
+            .width($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
             .textAlign(TextAlign.Center)
 
-          Image($r('app.media.relaxation'))
-            .width($r('app.string.width_and_height_one_hundred_percent'))
-            .height($r('app.string.width_and_height_twenty_five_percent'))
-            .borderRadius($r('app.integer.borderRadius_twelve'))
-            .margin({bottom: $r('app.integer.bottom_interval_five')})
+          Image($r('app.media.navigationbarchange_relaxation'))
+            .width($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
+            .height($r('app.string.navigationbarchange_width_and_height_twenty_five_percent'))
+            .borderRadius($r('app.integer.navigationbarchange_borderRadius_twelve'))
+            .margin({bottom: $r('app.integer.navigationbarchange_bottom_interval_five')})
 
         }
-        .width($r('app.string.width_and_height_ninety_two_percent'))
+        .width($r('app.string.navigationbarchange_width_and_height_ninety_two_percent'))
       }
-      .width($r('app.string.width_and_height_one_hundred_percent'))
-      .height($r('app.string.width_and_height_one_hundred_percent'))
+      .width($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
+      .height($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
       .scrollable(ScrollDirection.Vertical)
       .scrollBar(BarState.Off)
       .edgeEffect(EdgeEffect.None)
@@ -132,11 +132,11 @@ export struct NavigationBarChangeView {
       // 添加置顶状态栏
       Header({headOpacity: this.headOpacity, titleBackgroundColor: $r('app.color.ohos_id_color_background'), isTop: false});
       // 添加置顶状态栏
-      Header({headOpacity: this.opacityDefaultValue, titleBackgroundColor: $r('app.color.transparent_color'), isTop: true});
+      Header({headOpacity: this.opacityDefaultValue, titleBackgroundColor: $r('app.color.navigationbarchange_transparent_color'), isTop: true});
     }
-    .width($r('app.string.width_and_height_one_hundred_percent'))
-    .height($r('app.string.width_and_height_one_hundred_percent'))
-    .backgroundColor($r('app.color.mine_background'))
+    .width($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
+    .height($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
+    .backgroundColor($r('app.color.navigationbarchange_mine_background'))
     .alignContent(Alignment.Top)
   }
 }
@@ -161,43 +161,43 @@ struct  Header{
     Row() {
       Row({space: this.columnSpace}) {
         Button({ type: ButtonType.Normal}) {
-          Image($r('app.media.button_setting_configuration'))
-            .width($r('app.integer.width_and_height_thirty_five'))
-            .height($r('app.integer.width_and_height_thirty_five'))
+          Image($r('app.media.navigationbarchange_button_setting_configuration'))
+            .width($r('app.integer.navigationbarchange_width_and_height_thirty_five'))
+            .height($r('app.integer.navigationbarchange_width_and_height_thirty_five'))
         }
-        .backgroundColor($r('app.color.transparent_color'))
+        .backgroundColor($r('app.color.navigationbarchange_transparent_color'))
 
         Button({ type: ButtonType.Normal}) {
-          Image($r('app.media.button_scan'))
-            .width($r('app.integer.width_and_height_thirty'))
-            .height($r('app.integer.width_and_height_thirty'))
+          Image($r('app.media.navigationbarchange_button_scan'))
+            .width($r('app.integer.navigationbarchange_width_and_height_thirty'))
+            .height($r('app.integer.navigationbarchange_width_and_height_thirty'))
         }
-        .backgroundColor($r('app.color.transparent_color'))
+        .backgroundColor($r('app.color.navigationbarchange_transparent_color'))
       }
       .justifyContent(FlexAlign.Start)
-      .margin({left: $r('app.integer.left_interval_value')})
-      .width($r('app.string.width_and_height_thirty_percent'))
+      .margin({left: $r('app.integer.navigationbarchange_left_interval_value')})
+      .width($r('app.string.navigationbarchange_width_and_height_thirty_percent'))
 
-      Text($r('app.string.text_mine'))
+      Text($r('app.string.navigationbarchange_text_mine'))
         .fontColor(Color.Black)
-        .fontSize($r('app.integer.font_size_twenty_two'))
+        .fontSize($r('app.integer.navigationbarchange_font_size_twenty_two'))
         .opacity(this.isTop ? this.opacityTopValue : this.opacityUnTopValue)
 
       Row() {
         Button({ type: ButtonType.Normal}) {
-          Image($r('app.media.button_customer_service_line'))
-            .width($r('app.integer.width_and_height_thirty'))
-            .height($r('app.integer.width_and_height_thirty'))
+          Image($r('app.media.navigationbarchange_button_customer_service_line'))
+            .width($r('app.integer.navigationbarchange_width_and_height_thirty'))
+            .height($r('app.integer.navigationbarchange_width_and_height_thirty'))
         }
-        .backgroundColor($r('app.color.transparent_color'))
+        .backgroundColor($r('app.color.navigationbarchange_transparent_color'))
       }
       .justifyContent(FlexAlign.End)
-      .margin({right: $r('app.integer.right_interval_value')})
-      .width($r('app.string.width_and_height_thirty_percent'))
+      .margin({right: $r('app.integer.navigationbarchange_right_interval_value')})
+      .width($r('app.string.navigationbarchange_width_and_height_thirty_percent'))
     }
     .opacity(this.headOpacity)
-    .height($r('app.integer.width_and_height_sixty'))
-    .width($r('app.string.width_and_height_one_hundred_percent'))
+    .height($r('app.integer.navigationbarchange_width_and_height_sixty'))
+    .width($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
     .justifyContent(FlexAlign.SpaceAround)
     .backgroundColor(this.titleBackgroundColor)
   }

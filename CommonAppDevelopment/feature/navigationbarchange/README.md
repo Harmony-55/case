@@ -18,7 +18,7 @@
 Stack() {
   ...
   Header({headOpacity: this.headOpacity, titleBackgroundColor: $r('app.color.ohos_id_color_background'), isTop: false});
-  Header({headOpacity: this.opacityDefaultValue, titleBackgroundColor: $r('app.color.transparent_color'), isTop: true});
+  Header({headOpacity: this.opacityDefaultValue, titleBackgroundColor: $r('app.color.navigationbarchange_transparent_color'), isTop: true});
 }
 ```
 
@@ -28,8 +28,8 @@ Stack() {
 Scroll(this.scroller) {
   ...
 }
-.width($r('app.string.width_and_height_value12'))
-.height($r('app.string.width_and_height_value12'))
+.width($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
+.height($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
 .scrollable(ScrollDirection.Vertical)
 .scrollBar(BarState.Off)
 .edgeEffect(EdgeEffect.None)

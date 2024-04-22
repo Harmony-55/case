@@ -1,19 +1,19 @@
 {
   "color": [
     {
-      "name": "barchart_background_color",
+      "name": "bar_chart_background_color",
       "value": "#DFDFDF"
     },
     {
-      "name": "barchart_border_color",
+      "name": "bar_chart_border_color",
       "value": "#317AF7"
     },
     {
-      "name": "barchart_divider",
+      "name": "bar_chart_health_divider",
       "value": "#2c182431"
     },
     {
-      "name": "barchart_bg_color",
+      "name": "bar_chart_health_bg_color",
       "value": "#99000000"
     }
   ]
