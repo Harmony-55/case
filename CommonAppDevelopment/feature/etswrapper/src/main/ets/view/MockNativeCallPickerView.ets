@@ -39,7 +39,7 @@ import { emitter } from '@kit.BasicServicesKit';
 @Component
 export struct MockNativeCallPickerView {
   @State selectedContent: string = "";
-  @State clickedBtnTitle: Resource = $r("app.string.mock_btn_js_info")
+  @State clickedBtnTitle: Resource = $r("app.string.etswrapper_mock_btn_js_info")
 
   aboutToAppear(): void {
     // 注意：仅供UI展示使用
@@ -59,20 +59,20 @@ export struct MockNativeCallPickerView {
   build() {
     Column() {
       FunctionDescription({
-        title: $r("app.string.func_desc_title"),
-        content: $r("app.string.func_desc_content")
+        title: $r("app.string.etswrapper_func_desc_title"),
+        content: $r("app.string.etswrapper_func_desc_content")
       })
-      Button($r("app.string.mock_btn_js_info"))
+      Button($r("app.string.etswrapper_mock_btn_js_info"))
         .margin({ top: $r("sys.float.ohos_id_card_margin_start") })
         .onClick(() => {
           mockDocumentViewPickerSelectJSThread();
-          this.clickedBtnTitle = $r("app.string.mock_btn_js_info")
+          this.clickedBtnTitle = $r("app.string.etswrapper_mock_btn_js_info")
         })
-      Button($r("app.string.mock_btn_p_info"))
+      Button($r("app.string.etswrapper_mock_btn_p_info"))
         .margin({ top: $r("sys.float.ohos_id_card_margin_start") })
         .onClick(() => {
           mockDocumentViewPickerSelectPThread();
-          this.clickedBtnTitle = $r("app.string.mock_btn_p_info")
+          this.clickedBtnTitle = $r("app.string.etswrapper_mock_btn_p_info")
         })
       Stack() {
         if (this.selectedContent) {
@@ -83,18 +83,18 @@ export struct MockNativeCallPickerView {
               .wordBreak(WordBreak.BREAK_ALL)
               .border({ radius: $r("sys.float.ohos_id_corner_radius_default_m") })
               .backgroundColor($r("sys.color.ohos_id_color_sub_background"))
-              .width($r("app.string.full_size"))
+              .width($r("app.string.etswrapper_full_size"))
           }
           .alignItems(HorizontalAlign.Start)
           .margin({ top: $r("sys.float.ohos_id_card_margin_start") })
-          .width($r("app.string.full_size"))
+          .width($r("app.string.etswrapper_full_size"))
         }
       }
     }
     .padding($r("sys.float.ohos_id_card_margin_start"))
     .size({
-      width: $r("app.string.full_size"),
-      height: $r("app.string.full_size")
+      width: $r("app.string.etswrapper_full_size"),
+      height: $r("app.string.etswrapper_full_size")
     })
   }
 }
