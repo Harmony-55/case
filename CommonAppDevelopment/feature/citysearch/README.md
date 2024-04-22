@@ -24,14 +24,14 @@
 ```
 AlphabetIndexer({ arrayValue: TAB_VALUE, selected: this.stabIndex })
   .height('100%')
-  .selectedColor($r('app.color.alphabet_select_color')) // 选中项文本颜色
-  .popupColor($r('app.color.alphabet_pop_color')) // 弹出框文本颜色
-  .selectedBackgroundColor($r('app.color.alphabet_selected_bgc')) // 选中项背景颜色
-  .popupBackground($r('app.color.alphabet_pop_bgc')) // 弹出框背景颜色
-  .popupPosition({ x: $r('app.integer.pop_position_x'), y: $r('app.integer.pop_position_y') })
+  .selectedColor($r('app.color.citysearch_alphabet_select_color')) // 选中项文本颜色
+  .popupColor($r('app.color.citysearch_alphabet_pop_color')) // 弹出框文本颜色
+  .selectedBackgroundColor($r('app.color.citysearch_alphabet_selected_bgc')) // 选中项背景颜色
+  .popupBackground($r('app.color.citysearch_alphabet_pop_bgc')) // 弹出框背景颜色
+  .popupPosition({ x: $r('app.integer.citysearch_citysearch_pop_position_x'), y: $r('app.integer.citysearch_citysearch_pop_position_y') })
   .usingPopup(true) // 是否显示弹出框
-  .selectedFont({ size: $r('app.integer.select_font'), weight: FontWeight.Bolder }) // 选中项字体样式
-  .popupFont({ size: $r('app.integer.pop_font'), weight: FontWeight.Bolder }) // 弹出框内容的字体样式
+  .selectedFont({ size: $r('app.integer.citysearch_select_font'), weight: FontWeight.Bolder }) // 选中项字体样式
+  .popupFont({ size: $r('app.integer.citysearch_pop_font'), weight: FontWeight.Bolder }) // 弹出框内容的字体样式
   .alignStyle(IndexerAlign.Right) // 弹出框在索引条左侧弹出
   .onSelect((tabIndex: number) => {
     this.scroller.scrollToIndex(tabIndex);

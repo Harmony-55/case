@@ -1,31 +1,31 @@
 {
   "string": [
     {
-      "name": "departure",
+      "name": "customcalendarpickerdialog_departure",
       "value": "北京"
     },
     {
-      "name": "destination",
+      "name": "customcalendarpickerdialog_destination",
       "value": "上海"
     },
     {
-      "name": "check_ticket",
+      "name": "customcalendarpickerdialog_check_ticket",
       "value": "检查车票"
     },
     {
-      "name": "departure_date",
+      "name": "customcalendarpickerdialog_departure_date",
       "value": "出发日期"
     },
     {
-      "name": "button_text",
+      "name": "customcalendarpickerdialog_button_text",
       "value": "仅演示，可自行实现业务功能"
     },
     {
-      "name": "week_width",
+      "name": "customcalendarpickerdialog_week_width",
       "value": "14.3%"
     },
     {
-      "name": "calendar_height",
+      "name": "customcalendarpickerdialog_calendar_height",
       "value": "90%"
     }
   ]

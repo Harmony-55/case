@@ -29,25 +29,25 @@ export struct CityView {
   build() {
     Stack({ alignContent: Alignment.End }) {
       Column() {
-        Text($r('app.string.hotCity'))
-          .fontSize($r('app.integer.text_font'))
-          .fontColor($r('app.color.text_font_color'))
+        Text($r('app.string.citysearch_hotCity'))
+          .fontSize($r('app.integer.citysearch_text_font'))
+          .fontColor($r('app.color.citysearch_text_font_color'))
           .opacity(0.6)
-          .margin({ left: $r('app.integer.txt_margin_left'), bottom: $r('app.integer.row_margin_bottom') })
+          .margin({ left: $r('app.integer.citysearch_txt_margin_left'), bottom: $r('app.integer.citysearch_row_margin_bottom') })
 
         Flex({ justifyContent: FlexAlign.SpaceBetween, alignItems: ItemAlign.Center, wrap: FlexWrap.Wrap }) {
           ForEach(HOT_CITY, (item: string) => {
             // 这里规定每行占四个城市
             Text(`${item}`)
-              .margin({ bottom: $r('app.integer.text_margin_bottom'), left: $r('app.integer.text_margin_left2') })
+              .margin({ bottom: $r('app.integer.citysearch_text_margin_bottom'), left: $r('app.integer.citysearch_text_margin_left2') })
               .width('22%')
-              .height($r('app.integer.text_height'))
+              .height($r('app.integer.citysearch_text_height'))
               .textAlign(TextAlign.Center)
-              .fontSize($r('app.integer.text_font'))
+              .fontSize($r('app.integer.citysearch_text_font'))
               .maxLines(3)
-              .fontColor($r('app.color.text_font_color2'))
-              .backgroundColor($r('app.color.text_bgc'))
-              .borderRadius($r('app.integer.text_border_radius'))
+              .fontColor($r('app.color.citysearch_text_font_color2'))
+              .backgroundColor($r('app.color.citysearch_text_bgc'))
+              .borderRadius($r('app.integer.citysearch_text_border_radius'))
               .onClick(() => {
                 this.changeValue = item;
               })
@@ -60,18 +60,18 @@ export struct CityView {
             ListItem() {
               Column() {
                 Text(`${index.name}`)
-                  .height($r('app.integer.list_item_height'))
-                  .fontSize($r('app.integer.font_size'))
-                  .fontColor($r('app.color.text_font_color'))
+                  .height($r('app.integer.citysearch_list_item_height'))
+                  .fontSize($r('app.integer.citysearch_font_size'))
+                  .fontColor($r('app.color.citysearch_text_font_color'))
                   .width('100%')
                 ForEach(index.city, (item: string) => {
                   Text(item)
-                    .height($r('app.integer.list_item_height'))
-                    .fontSize($r('app.integer.text_font'))
+                    .height($r('app.integer.citysearch_list_item_height'))
+                    .fontSize($r('app.integer.citysearch_text_font'))
                     .width('100%')
                     .onClick(() => {
                       // 调用Toast显示提示:此样式仅为案例展示
-                      promptAction.showToast({ message: $r('app.string.only_show_ui') });
+                      promptAction.showToast({ message: $r('app.string.citysearch_only_show_ui') });
                     })
                 })
               }
@@ -79,12 +79,12 @@ export struct CityView {
           })
         }
         .width('100%')
-        .margin({ left: $r('app.integer.txt_margin_left'), bottom: $r('app.integer.txt_margin_bottom') })
+        .margin({ left: $r('app.integer.citysearch_txt_margin_left'), bottom: $r('app.integer.citysearch_txt_margin_bottom') })
         .layoutWeight(1)
         .edgeEffect(EdgeEffect.None)
         .divider({
-          strokeWidth: $r('app.integer.divider_strokeWidth'), color: $r('app.color.divider_color'),
-          startMargin: $r('app.integer.divider_start'), endMargin: $r('app.integer.divider_end')
+          strokeWidth: $r('app.integer.citysearch_divider_strokeWidth'), color: $r('app.color.citysearch_divider_color'),
+          startMargin: $r('app.integer.citysearch_divider_start'), endMargin: $r('app.integer.citysearch_divider_end')
         })
         .listDirection(Axis.Vertical)
         .scrollBar(BarState.Off)
@@ -101,14 +101,14 @@ export struct CityView {
        */
       AlphabetIndexer({ arrayValue: TAB_VALUE, selected: this.stabIndex })
         .height('100%')
-        .selectedColor($r('app.color.alphabet_select_color')) // 选中项文本颜色
-        .popupColor($r('app.color.alphabet_pop_color')) // 弹出框文本颜色
-        .selectedBackgroundColor($r('app.color.alphabet_selected_bgc')) // 选中项背景颜色
-        .popupBackground($r('app.color.alphabet_pop_bgc')) // 弹出框背景颜色
-        .popupPosition({ x: $r('app.integer.pop_position_x'), y: $r('app.integer.pop_position_y') })
+        .selectedColor($r('app.color.citysearch_alphabet_select_color')) // 选中项文本颜色
+        .popupColor($r('app.color.citysearch_alphabet_pop_color')) // 弹出框文本颜色
+        .selectedBackgroundColor($r('app.color.citysearch_alphabet_selected_bgc')) // 选中项背景颜色
+        .popupBackground($r('app.color.citysearch_alphabet_pop_bgc')) // 弹出框背景颜色
+        .popupPosition({ x: $r('app.integer.citysearch_pop_position_x'), y: $r('app.integer.citysearch_pop_position_y') })
         .usingPopup(true) // 是否显示弹出框
-        .selectedFont({ size: $r('app.integer.select_font'), weight: FontWeight.Bolder }) // 选中项字体样式
-        .popupFont({ size: $r('app.integer.pop_font'), weight: FontWeight.Bolder }) // 弹出框内容的字体样式
+        .selectedFont({ size: $r('app.integer.citysearch_select_font'), weight: FontWeight.Bolder }) // 选中项字体样式
+        .popupFont({ size: $r('app.integer.citysearch_pop_font'), weight: FontWeight.Bolder }) // 弹出框内容的字体样式
         .alignStyle(IndexerAlign.Right) // 弹出框在索引条左侧弹出
         .itemSize(20) // 每一项的尺寸大小
         .margin({ right: -8 })
@@ -118,13 +118,13 @@ export struct CityView {
     }
     .flexShrink(1)
     .flexGrow(1)
-    .padding({ bottom: $r('app.integer.padding_bottom') })
+    .padding({ bottom: $r('app.integer.citysearch_padding_bottom') })
     /* 性能知识点：由于需要通过搜索按钮频繁的控制自定义组件的显隐状态，因此推荐使用显隐控制替代条件渲染，
      * 参考合理选择条件渲染和显隐控制文章：
      * https://gitee.com/harmonyos-cases/cases/blob/master/docs/performance/proper-choice-between-if-and-visibility.md
      */
     .visibility(this.isSearchState ? Visibility.None : Visibility.Visible)
-    .margin({ top: $r('app.integer.margin_top') })
+    .margin({ top: $r('app.integer.citysearch_margin_top') })
 
   }
 }

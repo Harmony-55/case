@@ -43,7 +43,7 @@ export struct PageFlip {
 
   async setSystemBarVisible() {
     let windowClass = await window.getLastWindow(this.context)
-    //设置导航栏，状态栏不可见
+    //设置导航栏，状态栏可见
     await windowClass.setWindowSystemBarEnable(['status'])
   }
 
