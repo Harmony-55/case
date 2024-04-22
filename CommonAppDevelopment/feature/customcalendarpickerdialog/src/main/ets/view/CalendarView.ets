@@ -64,12 +64,12 @@ export struct CalendarView {
     Column({space: ELEMENTS_MARGIN_L}) {
       // 出发地和目的地显示
       Row() {
-        Text($r('app.string.departure'))
+        Text($r('app.string.customcalendarpickerdialog_departure'))
           .fontSize($r('app.string.ohos_id_text_size_headline'))
-        Image($r('app.media.train_transport_icon'))
-          .height($r('app.integer.train_image_size'))
-          .width($r('app.integer.train_image_size'))
-        Text($r('app.string.destination'))
+        Image($r("app.media.customcalendarpickerdialog_train_transport_icon"))
+          .height($r('app.integer.customcalendarpickerdialog_train_image_size'))
+          .width($r('app.integer.customcalendarpickerdialog_train_image_size'))
+        Text($r('app.string.customcalendarpickerdialog_destination'))
           .fontSize($r('app.string.ohos_id_text_size_headline'))
       }
       .justifyContent(FlexAlign.SpaceBetween)
@@ -88,21 +88,21 @@ export struct CalendarView {
         this.dialogController.open()
       })
       // 查询车票按钮显示
-      Button($r('app.string.check_ticket'))
+      Button($r('app.string.customcalendarpickerdialog_check_ticket'))
         .fontSize($r('app.string.ohos_id_text_size_headline'))
-        .height($r('app.integer.check_button_height'))
+        .height($r('app.integer.customcalendarpickerdialog_check_button_height'))
         .width('100%')
         .type(ButtonType.Normal)
         .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
         .onClick(() => {
           // 点击检查车票按钮后显示提示文本框
           promptAction.showToast({
-            message: $r('app.string.button_text')
+            message: $r('app.string.customcalendarpickerdialog_button_text')
           });
         })
     }
     .backgroundColor($r('app.color.ohos_id_color_background'))
-    .padding($r('app.integer.card_padding'))
+    .padding($r('app.integer.customcalendarpickerdialog_card_padding'))
     .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
   }
 

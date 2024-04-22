@@ -8,7 +8,7 @@ MpChart是一个包含各种类型图表的图表库，主要用于业务数据�
 
 ### 效果图预览
 
-<img src="../../resources/base/media/MpCharts.gif" width="300">
+<img src="../../../../../../product/entry/src/main/resources/base/media/mp_charts.gif" width="300">
 
 **使用说明**：
 

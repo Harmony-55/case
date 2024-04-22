@@ -27,33 +27,42 @@ const LAYOUT_WEIGHT: number = 1; // layoutWeight参数
 const PHONE_NUMBER: number = 0; // 识别电话号码的枚举数
 const URL: number = 1; // 识别链接的枚举数
 const EMAIL: number = 2; // 识别邮箱的枚举数
-const TYPES: TextDataDetectorType[] = [PHONE_NUMBER, URL, EMAIL]; // 允许识别的文本类型
+const ADDRESS: number = 3; // 识别地址的枚举数
+const TYPES: TextDataDetectorType[] = [PHONE_NUMBER, URL, EMAIL, ADDRESS]; // 允许识别的文本类型
 
 @Preview
 @Component
 export struct WordRecognition {
+  // 键盘安全高度
+  @StorageLink('keyboardHeight') keyboardHeight: number = 0;
   // 滚动条组件
   private scroller: Scroller = new Scroller();
-  // TextArea组件的控制器
   private textDetailData = new TextDetailData();
-  controller: TextAreaController = new TextAreaController();
+  // TextArea组件的控制器
+  textAreaController: TextAreaController = new TextAreaController();
   // 输入的文本信息
   @State keyboardStr: string = '';
   // 发送的信息条数
   @State msgLength: number = 0;
 
+  aboutToAppear(): void {
+    // 设定预设信息内容
+    this.textDetailData.pushData(new MessageBase($r('app.string.recognition_text_content_one')));
+    this.textDetailData.pushData(new MessageBase($r('app.string.recognition_text_content_two')));
+  }
+
   build() {
     Column() {
-      Text($r('app.string.word_title_content'))
-        .fontSize($r('app.integer.title_font_size'))
-        .fontColor($r('app.color.title_font_color'))
+      Text($r('app.string.word_recognition_title_content'))
+        .fontSize($r('app.integer.recognition_title_font_size'))
+        .fontColor($r('app.color.recognition_title_font_color'))
         .fontWeight(FontWeight.Bold)
-        .width($r('app.string.layout_100'))
-        .height($r('app.integer.title_height'))
-        .lineHeight($r('app.integer.title_line_height'))
+        .width($r('app.string.recognition_layout_100'))
+        .height($r('app.integer.recognition_title_height'))
+        .lineHeight($r('app.integer.recognition_title_line_height'))
         .textAlign(TextAlign.Start)
         .margin({
-          left: $r('app.integer.title_margin')
+          left: $r('app.integer.recognition_title_margin')
         })
       List({
         scroller: this.scroller,
@@ -66,80 +75,89 @@ export struct WordRecognition {
           }
         })
       }
+      .onAreaChange(() => {
+        // 控制列表滚动条到底部
+        this.scroller.scrollEdge(Edge.Bottom)
+      })
       .listDirection(Axis.Vertical)
       .divider({
         strokeWidth: STROKE_WIDTH,
-        color: $r('app.color.detail_divider')
+        color: $r('app.color.recognition_detail_divider')
       })
       .padding({
-        left: $r('app.integer.list_padding_left'),
-        right: $r('app.integer.list_padding_right'),
-        bottom: $r('app.integer.list_padding_bottom')
+        left: $r('app.integer.recognition_list_padding_left'),
+        right: $r('app.integer.recognition_list_padding_right'),
+        bottom: $r('app.integer.recognition_list_padding_bottom')
       })
-      .width($r('app.string.layout_100'))
+      .width($r('app.string.recognition_layout_100'))
       .layoutWeight(LAYOUT_WEIGHT)
 
       // 底部输入框
       Row() {
-        Image($r('app.media.chatting_mode_voice'))
-          .height($r('app.integer.opt_layout_chat_view_voice_image_width'))
+        Image($r("app.media.recognition_chatting_mode_voice"))
+          .height($r('app.integer.recognition_voice_image_height'))
           .margin({
-            left: $r('app.integer.search_font_size'),
-            right: $r('app.integer.search_font_size')
+            left: $r('app.integer.recognition_search_font_size'),
+            right: $r('app.integer.recognition_search_font_size')
           })
         TextInput({ placeholder: '', text: this.keyboardStr })
-          .height($r('app.integer.input_height'))
+          .height($r('app.integer.recognition_input_height'))
           .layoutWeight(LAYOUT_WEIGHT)
-          .borderRadius($r('app.integer.input_border_radius'))
-          .backgroundColor($r('app.string.input_background'))
+          .borderRadius($r('app.integer.recognition_input_border_radius'))
+          .backgroundColor($r('app.string.recognition_input_background'))
           .enterKeyType(EnterKeyType.Send)
           .onChange((value: string) => {
             this.keyboardStr = value;
           })
           .onSubmit(() => {
-            let msgBody = new MessageBase(this.keyboardStr);
-            this.textDetailData.pushData(msgBody);
-            this.msgLength = this.textDetailData.totalCount();
-            this.scroller.scrollToIndex(this.msgLength - 1);
-            this.keyboardStr = '';
+            if (this.keyboardStr) {
+              let msgBody = new MessageBase(this.keyboardStr);
+              this.textDetailData.pushData(msgBody);
+              this.msgLength = this.textDetailData.totalCount();
+              this.keyboardStr = '';
+              // 退出编辑态
+              this.textAreaController.stopEditing();
+            }
           })
-        Button($r('app.string.input_button'))
-          .height($r('app.integer.input_height'))
-          .borderRadius($r('app.integer.input_border_radius'))
-          .width($r('app.integer.input_button_width'))
+        Button($r('app.string.recognition_input_button'))
+          .height($r('app.integer.recognition_input_height'))
+          .borderRadius($r('app.integer.recognition_input_border_radius'))
+          .width($r('app.integer.recognition_input_button_width'))
           .margin({
-            left: $r('app.integer.search_font_size'),
-            right: $r('app.integer.search_font_size')
+            left: $r('app.integer.recognition_search_font_size'),
+            right: $r('app.integer.recognition_search_font_size')
           })
           .fontColor(Color.White)
           .backgroundColor(Color.Green)
           .onClick(() => {
-            let msgBody = new MessageBase(this.keyboardStr);
-            this.textDetailData.pushData(msgBody);
-            this.msgLength = this.textDetailData.totalCount();
-            this.scroller.scrollToIndex(this.msgLength - 1);
-            this.keyboardStr = '';
-            this.controller.stopEditing();
+            if (this.keyboardStr) {
+              let msgBody = new MessageBase(this.keyboardStr);
+              this.textDetailData.pushData(msgBody);
+              this.msgLength = this.textDetailData.totalCount();
+              // 控制列表滚动条到底部
+              this.scroller.scrollEdge(Edge.Bottom)
+              this.keyboardStr = '';
+              // 退出编辑态
+              this.textAreaController.stopEditing();
+            }
           })
       }
       .justifyContent(FlexAlign.SpaceBetween)
       .alignItems(VerticalAlign.Center)
       .borderRadius({
-        topLeft: $r('app.integer.search_border_radius'),
-        topRight: $r('app.integer.search_border_radius')
+        topLeft: $r('app.integer.recognition_search_border_radius'),
+        topRight: $r('app.integer.recognition_search_border_radius')
       })
       .backgroundColor(Color.White)
-      .width($r('app.string.layout_100'))
-      .height($r('app.integer.outline_height'))
+      .width($r('app.string.recognition_layout_100'))
+      .height($r('app.integer.recognition_outline_height'))
     }
-    .backgroundColor($r('app.color.message_body_background'))
-    .height($r('app.string.layout_100'))
-  }
-
-  // 设定预设信息内容
-  aboutToAppear() {
-    this.textDetailData.pushData(new MessageBase($r('app.string.text_content_one')));
-    this.textDetailData.pushData(new MessageBase($r('app.string.text_content_two')));
+    // 通过获取的键盘高度设置底部高度
+    .padding({ bottom: px2vp((this.keyboardHeight)) })
+    // TODO: 知识点：开启键盘安全区域
+    .expandSafeArea([SafeAreaType.KEYBOARD])
+    .backgroundColor($r('app.color.recognition_message_body_background'))
+    .height($r('app.string.recognition_layout_100'))
   }
 }
 
@@ -155,23 +173,23 @@ export struct MessageItemView {
   }
 
   build() {
-    // 聊天框
+    // 聊天列
     Row() {
       Text(this.msg.msgBody)
-        .lineHeight($r('app.integer.message_text_height'))
+        .lineHeight($r('app.integer.recognition_message_text_height'))
         .constraintSize({
-          minHeight: $r('app.integer.message_inline_height')
+          minHeight: $r('app.integer.recognition_message_inline_height')
         })
-        .fontSize($r('app.integer.search_font_size'))
-        .fontColor($r('app.color.top_bar_font_color'))
-        .backgroundColor($r('app.color.detail_item_message_background'))
+        .fontSize($r('app.integer.recognition_search_font_size'))
+        .fontColor($r('app.color.recognition_top_bar_font_color'))
+        .backgroundColor($r('app.color.recognition_detail_item_message_background'))
         .padding({
-          top: $r('app.integer.message_item_padding_top'),
-          left: $r('app.integer.message_item_padding_left'),
-          bottom: $r('app.integer.message_item_padding_bottom'),
-          right: $r('app.integer.message_item_padding_right')
+          top: $r('app.integer.recognition_message_item_padding_top'),
+          left: $r('app.integer.recognition_message_item_padding_left'),
+          bottom: $r('app.integer.recognition_message_item_padding_bottom'),
+          right: $r('app.integer.recognition_message_item_padding_right')
         })
-        .borderRadius($r('app.integer.message_item_border'))
+        .borderRadius($r('app.integer.recognition_message_item_border'))
         // TODO: 知识点：开启文本识别。设置enableDataDetector为true，打开文本识别功能。
         .enableDataDetector(true)
         // 设置dataDetectorConfig属性，传入TextDataDetectorType类型的数组，设定需要识别的文本类型。
@@ -182,14 +200,14 @@ export struct MessageItemView {
         .copyOption(CopyOptions.InApp)
     }
     .direction(Direction.Rtl)
-    .width($r('app.string.layout_100'))
+    .width($r('app.string.recognition_layout_100'))
     .alignItems(VerticalAlign.Top)
     .margin({
-      top: $r('app.integer.message_item_margin_top')
+      top: $r('app.integer.recognition_message_item_margin_top')
     })
     .padding({
-      left: $r('app.integer.message_item_padding'),
-      right: $r('app.integer.message_item_padding')
+      left: $r('app.integer.recognition_message_item_padding'),
+      right: $r('app.integer.recognition_message_item_padding')
     })
   }
 }

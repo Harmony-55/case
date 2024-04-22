@@ -20,7 +20,7 @@ export class Constants {
   static readonly FORTY_PERCENT_SIZE: string = '40%';
 
   // video的list长度
-  static readonly VEDIO_LIST_LENGTH = 20;
+  static readonly VIDEO_LIST_LENGTH = 20;
   // panel中嵌套的list长度
   static readonly PANEL_LIST_LENGTH = 30;
   //panel的最小高度

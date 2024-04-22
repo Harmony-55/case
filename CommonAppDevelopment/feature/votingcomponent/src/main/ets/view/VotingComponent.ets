@@ -75,15 +75,15 @@ export struct VotingComponent {
         direction: FlexDirection.Row,
         justifyContent: FlexAlign.Start
       }) {
-        Image($r("app.media.avatars"))// 投票举行者头像
-          .width($r("app.integer.voting_theme_image_width"))
-          .height($r("app.integer.voting_theme_image_height"))
+        Image($r("app.media.voting_component_avatars"))// 投票举行者头像
+          .width($r("app.integer.voting_component_voting_theme_image_width"))
+          .height($r("app.integer.voting_component_voting_theme_image_height"))
           .margin({
-            left: $r("app.integer.voting_theme_image_margin_left"),
-            right: $r("app.integer.voting_theme_image_margin_right")
+            left: $r("app.integer.voting_component_voting_theme_image_margin_left"),
+            right: $r("app.integer.voting_component_voting_theme_image_margin_right")
           })
-        Text($r("app.string.voting_theme_image_text"))// 投票主题内容
-          .fontSize($r("app.integer.voting_theme_image_text_font_size"))
+        Text($r("app.string.voting_component_voting_theme_image_text"))// 投票主题内容
+          .fontSize($r("app.integer.voting_component_voting_theme_image_text_font_size"))
       }
 
       // 投票动态UI
@@ -97,29 +97,29 @@ export struct VotingComponent {
             // 使用Column绘制出胶囊块
             Column()// 设置左上和左下两个角为圆角
               .borderRadius({
-                topLeft: $r("app.integer.fillet_radius"),
-                bottomLeft: $r("app.integer.fillet_radius"),
-                topRight: $r("app.integer.right_angle_radius"),
-                bottomRight: $r("app.integer.right_angle_radius")
+                topLeft: $r("app.integer.voting_component_fillet_radius"),
+                bottomLeft: $r("app.integer.voting_component_fillet_radius"),
+                topRight: $r("app.integer.voting_component_right_angle_radius"),
+                bottomRight: $r("app.integer.voting_component_right_angle_radius")
               })
               .backgroundColor(Constants.LEFT_COLOR)
               .opacity(this.fillOpacity)// 动态变化透明度
               .width(this.leftOptionWidth)// 选项宽度
-              .height($r("app.integer.option_background_height"))
+              .height($r("app.integer.voting_component_option_background_height"))
             // TODO：知识点2：使用if-else语句来控制点击前与点击后的显示不同
             Stack() {
               if (!this.isClick) {
                 Text(Constants.LEFT_OPTION)
                   .fontColor(Color.White)
-                  .margin({ right: $r("app.integer.text_center_margin") })
+                  .margin({ right: $r("app.integer.voting_component_text_center_margin") })
               } else {
                 Column() {
                   Text(this.leftOptionWidth)
                     .fontColor(Constants.LEFT_COLOR)
-                    .fontSize($r("app.integer.upper_text_font_size"))
+                    .fontSize($r("app.integer.voting_component_upper_text_font_size"))
                   Text(Constants.LEFT_OPTION)
                     .fontColor(Constants.LEFT_COLOR)
-                    .fontSize($r("app.integer.under_text_font_size"))
+                    .fontSize($r("app.integer.voting_component_under_text_font_size"))
                 }
               }
             }
@@ -136,28 +136,28 @@ export struct VotingComponent {
           Stack() {
             Column()
               .borderRadius({
-                topLeft: $r("app.integer.right_angle_radius"),
-                bottomLeft: $r("app.integer.right_angle_radius"),
-                topRight: $r("app.integer.fillet_radius"),
-                bottomRight: $r("app.integer.fillet_radius")
+                topLeft: $r("app.integer.voting_component_right_angle_radius"),
+                bottomLeft: $r("app.integer.voting_component_right_angle_radius"),
+                topRight: $r("app.integer.voting_component_fillet_radius"),
+                bottomRight: $r("app.integer.voting_component_fillet_radius")
               })
               .backgroundColor(Constants.RIGHT_COLOR)
               .opacity(this.fillOpacity)
               .width(this.rightOptionWidth)
-              .height($r("app.integer.option_background_height"))
+              .height($r("app.integer.voting_component_option_background_height"))
             Stack() {
               if (!this.isClick) {
                 Text(Constants.RIGHT_OPTION)
                   .fontColor(Color.White)
-                  .margin({ left: $r("app.integer.text_center_margin") })
+                  .margin({ left: $r("app.integer.voting_component_text_center_margin") })
               } else {
                 Column() {
                   Text(this.rightOptionWidth)
                     .fontColor(Constants.RIGHT_COLOR)
-                    .fontSize($r("app.integer.upper_text_font_size"))
+                    .fontSize($r("app.integer.voting_component_upper_text_font_size"))
                   Text(Constants.RIGHT_OPTION)
                     .fontColor(Constants.RIGHT_COLOR)
-                    .fontSize($r("app.integer.under_text_font_size"))
+                    .fontSize($r("app.integer.voting_component_under_text_font_size"))
                 }
               }
             }
@@ -178,18 +178,18 @@ export struct VotingComponent {
             .fill(Color.White)
             .stroke(Color.White)
             .antiAlias(true)
-            .width($r("app.integer.polygon_width"))
-            .height($r("app.integer.polygon_height"))
+            .width($r("app.integer.voting_component_polygon_width"))
+            .height($r("app.integer.voting_component_polygon_height"))
           // 点击前，空隙宽度稍微大一些，且其中有PK二字
           Stack() {
             if (!this.isClick) {
               Text() {
-                Span($r("app.string.mid_text_left"))
+                Span($r("app.string.voting_component_mid_text_left"))
                   .fontColor(Constants.LEFT_COLOR)
-                Span($r("app.string.mid_text_right"))
+                Span($r("app.string.voting_component_mid_text_right"))
                   .fontColor(Constants.RIGHT_COLOR)
               }
-              .fontSize($r("app.integer.mid_text_font_size"))
+              .fontSize($r("app.integer.voting_component_mid_text_font_size"))
               .fontStyle(FontStyle.Italic)
               .fontWeight(Constants.MID_TEXT_FONT_WEIGHT)
               .textAlign(TextAlign.Center)
@@ -198,25 +198,25 @@ export struct VotingComponent {
         }
         // TODO：知识点4：因为Polygon是以一个矩形框为基准来绘制的，因此会受到这个矩形框的影响，使用position以及markAnchor来偏移，以抵消前述影响
         .position({ x: this.leftOptionWidth })
-        .markAnchor({ x: $r("app.string.mid_gap_mark_anchor") })
-      }.width($r("app.string.first_stack_width"))
+        .markAnchor({ x: $r("app.string.voting_component_mid_gap_mark_anchor") })
+      }.width($r("app.string.voting_component_first_stack_width"))
 
       Flex({ direction: FlexDirection.Row, justifyContent: FlexAlign.SpaceBetween }) {
         // 提示
         Text(this.notice)
-          .fontSize($r("app.integer.bottom_text_font_size"))
-          .margin({ left: $r("app.integer.bottom_text_margin") })
+          .fontSize($r("app.integer.voting_component_bottom_text_font_size"))
+          .margin({ left: $r("app.integer.voting_component_bottom_text_margin") })
         Stack() {
           if (this.isClick) {
             Text(this.leftOptionChoose + this.rightOptionChoose + Constants.BOTTOM_TEXT_SUFFIX)
-              .fontSize($r("app.integer.bottom_text_font_size"))
-              .margin({ right: $r("app.integer.bottom_text_margin") })
+              .fontSize($r("app.integer.voting_component_bottom_text_font_size"))
+              .margin({ right: $r("app.integer.voting_component_bottom_text_margin") })
           }
         }
       }
     }
-    .height($r("app.string.parent_column_height"))
-    .width($r("app.string.parent_column_width"))
+    .height($r("app.string.voting_component_parent_column_height"))
+    .width($r("app.string.voting_component_parent_column_width"))
     .justifyContent(FlexAlign.Center)
   }
 }

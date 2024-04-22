@@ -18,8 +18,8 @@ import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsRouter/Index';
 import { FunctionalScenes, SceneModuleInfo } from '@ohos/functionalscenes/Index';
 import { waterFlowData } from '../data/WaterFlowData';
 import { HelperView } from '../view/HelperView';
-import { window } from '@kit.ArkUI';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { promptAction } from '@kit.ArkUI';
+import { display } from '@kit.ArkUI';
 
 @Entry
 @Component
@@ -29,18 +29,46 @@ struct EntryView {
   // TODO:需求：路由栈信息，待后续封装路由管理HAR
   @State listData: SceneModuleInfo[] = waterFlowData;
   @Provide('fullScreenSize') fullScreenSize: string = '50%';
-  @State windowWidth: number = 0;
-  private deviceSize: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
+  @State navigationMode: number = NavigationMode.Stack;
+  @State curFoldStatus: number = 0;
+  @State screenW: number = px2vp(display.getDefaultDisplaySync().width);
+  private readonly DEVICESIZE: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
+  private isSecondPressBack: boolean = false; // 在侧滑退出应用时，用于判断是否第二次滑动
+  private readonly EXIT_TOAST_DURATION: number = 1800; // 侧滑拦截toast提示时长
+  private readonly EXIT_PRESS_BACK_DURATION: number = 1000; // 两次侧滑事件间隔时长
 
   aboutToAppear(): void {
     // 注册动态router
-    DynamicsRouter.createNavPathStack(this.pageStack);
+    DynamicsRouter.init();
+    DynamicsRouter.navPathStack = this.pageStack;
     // 存储初始数据用于搜索筛选
     AppStorage.setOrCreate('listData', this.listData)
-    window.getLastWindow(getContext(this), (err: BusinessError, data: window.Window) => {
-      const rect: window.Rect = data.getWindowProperties().windowRect;
-      this.windowWidth = px2vp(rect.width);
-    })
+    if (display.isFoldable()) {
+      this.regDisplayListener();
+    } else {
+      if (this.screenW >= this.DEVICESIZE) {
+        this.navigationMode = NavigationMode.Split;
+      } else {
+        this.navigationMode = NavigationMode.Stack;
+      }
+    }
+  }
+
+  // 侧滑返回拦截功能：用于首页侧滑返回时，需在1秒内侧滑两次才能退出应用
+  onBackPress(): boolean {
+    if (this.isSecondPressBack) {
+      return false;
+    } else {
+      this.isSecondPressBack = true;
+      setTimeout(() => {
+        this.isSecondPressBack = false;
+      }, this.EXIT_PRESS_BACK_DURATION);
+      promptAction.showToast({
+        message: $r('app.string.app_exit_toast_msg'),
+        duration: this.EXIT_TOAST_DURATION
+      });
+      return true;
+    }
   }
 
   @Builder
@@ -53,6 +81,32 @@ struct EntryView {
     .mode(name === RouterInfo.MULTI_MODAL_TRANSITION.moduleName + "/" + RouterInfo.MULTI_MODAL_TRANSITION.pageName ?
     NavDestinationMode.DIALOG : NavDestinationMode.STANDARD)
     .hideTitleBar(true)
+  }
+
+  /**
+   * 注册屏幕状态监听
+   * @returns {void}
+   */
+  regDisplayListener(): void {
+    this.changeNavigationMode(display.getFoldStatus());
+    display.on('foldStatusChange', async (curFoldStatus: display.FoldStatus) => {
+      // 同一个状态重复触发不做处理
+      if (this.curFoldStatus === curFoldStatus) {
+        return;
+      }
+      // 缓存当前折叠状态
+      this.curFoldStatus = curFoldStatus;
+      this.changeNavigationMode(this.curFoldStatus);
+    })
+  }
+
+  // 更改NavigationMode
+  changeNavigationMode(status: number): void {
+    if (status === display.FoldStatus.FOLD_STATUS_FOLDED) {
+      this.navigationMode = NavigationMode.Stack;
+    } else {
+      this.navigationMode = NavigationMode.Split;
+    }
   }
 
   build() {
@@ -80,7 +134,7 @@ struct EntryView {
       .hideTitleBar(true)
       .navBarWidth(this.fullScreenSize)
       .navDestination(this.pageMap)
-      .mode(this.windowWidth >= this.deviceSize ? NavigationMode.Split : NavigationMode.Stack) // 视频全屏案例横屏时如使用NavigationMode.Auto，会采用Split模式显示，使用窗口宽度来判断则不会出现此问题。
+      .mode(this.navigationMode)
 
       // 帮助功能：在每个案例的右下角添加“帮助”功能
       HelperView()

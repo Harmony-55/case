@@ -50,7 +50,7 @@ http.createHttp()
     (error: BusinessError, data: http.HttpResponse) => {
       if (error) {
         promptAction.showToast({
-          message: $r('app.string.image_request_fail'),
+          message: $r("app.string.photopickandsave_image_request_fail"),
           duration: 2000
         })
         return
@@ -121,7 +121,7 @@ transcodePixelMap(data: http.HttpResponse) {
            await fs.write(file.fd, buffer);
            await fs.close(file.fd);
            promptAction.showToast({
-             message: $r('app.string.image_request_success'),
+             message: $r("app.string.photopickandsave_save_picture"),
              duration: 2000
            })
          })

@@ -39,7 +39,7 @@ export class ListItemModifier implements AttributeModifier<ListItemAttribute> {
    */
   applyNormalAttribute(instance: ListItemAttribute): void {
     if (this.hasShadow) {
-      instance.shadow({ radius: $r('app.integer.list_exchange_shadow_radius'), color: $r('app.color.box_shadow') });
+      instance.shadow({ radius: $r('app.integer.list_exchange_shadow_radius'), color: $r('app.color.list_exchange_box_shadow') });
       instance.zIndex(1);
       instance.opacity(0.5);
     } else {

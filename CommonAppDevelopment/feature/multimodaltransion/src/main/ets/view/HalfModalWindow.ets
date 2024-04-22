@@ -50,7 +50,6 @@ export struct HalfModalWindow {
   @State isPresentInLoginView: boolean = false;
   // 发送验证码按钮的透明度
   @State op: number = 0.5;
-  @Consume('pageStack') pageStack: NavPathStack;
   // 用于标识转场类型，从半模态跳转至手机验证码组件时为false，从账号密码组件跳转至手机验证码组件时为true
   @State isShowTransition: boolean = false;
 
@@ -194,7 +193,7 @@ export struct HalfModalWindow {
           showClose: true, // 是否显示关闭图标
           shouldDismiss: ((sheetDismiss: SheetDismiss) => { // 半模态页面交互式关闭回调函数
             sheetDismiss.dismiss();
-            this.pageStack.pop();
+            DynamicsRouter.pop();
           })
         })
 

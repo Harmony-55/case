@@ -52,15 +52,15 @@ export struct PullToRefreshNews {
 
   build() {
     Column() {
-        Text($r('app.string.news_page_title'))
-          .fontSize($r('app.integer.news_page_text_font_size'))
+        Text($r('app.string.pull_refresh_page_title'))
+          .fontSize($r('app.integer.pull_refresh_page_text_font_size'))
           .fontWeight(NEWS_PAGE_TEXT_FONT_WEIGHT)
           .textAlign(TextAlign.Start)
-          .lineHeight($r('app.integer.news_page_text_font_line_height'))
-          .padding({ left: $r('app.string.news_page_text_margin_left') })
-          .width($r('app.string.news_page_text_width'))
-          .height($r('app.string.news_page_text_height'))
-          .backgroundColor($r('app.color.listColor'))
+          .lineHeight($r('app.integer.pull_refresh_page_text_line_height'))
+          .padding({ left: $r('app.string.pull_refresh_page_text_margin_left') })
+          .width($r('app.string.pull_refresh_page_text_width'))
+          .height($r('app.string.pull_refresh_page_text_height'))
+          .backgroundColor($r('app.color.pull_refresh_listColor'))
 
       Column() {
         PullToRefresh({
@@ -113,9 +113,9 @@ export struct PullToRefreshNews {
           customRefresh: null
         })
       }
-      .backgroundColor($r('app.color.listColor'))
+      .backgroundColor($r('app.color.pull_refresh_listColor'))
     }
-    .height($r('app.string.news_page_height'))
+    .height($r('app.string.pull_refresh_page_height'))
   }
 
   // 必须使用@Builder修饰方法
@@ -133,13 +133,13 @@ export struct PullToRefreshNews {
             newsTime: item.newsTime
           })
         }
-        .backgroundColor($r('app.color.white'))
-        .margin({ bottom: $r('app.string.news_list_margin_bottom'), left: $r('app.string.news_list_item_margin_left') })
-        .borderRadius($r('app.integer.news_list_border_radius'))
+        .backgroundColor($r('app.color.pull_refresh_white'))
+        .margin({ bottom: $r('app.string.pull_refresh_list_margin_bottom'), left: $r('app.string.pull_refresh_list_item_margin_left') })
+        .borderRadius($r('app.integer.pull_refresh_list_border_radius'))
       }, (item: NewsData, index?: number) => JSON.stringify(item) + index);
     }
-    .width($r('app.string.news_List_width'))
-    .backgroundColor($r('app.color.listColor'))
+    .width($r('app.string.pull_refresh_List_width'))
+    .backgroundColor($r('app.color.pull_refresh_listColor'))
     // TODO: 知识点：必须设置列表为滑动到边缘无效果，否则无法触发pullToRefresh组件的上滑下拉方法。
     .edgeEffect(EdgeEffect.None)
   }
@@ -159,39 +159,39 @@ struct newsItem {
   build() {
     Column() {
       Row() {
-        Image($r('app.media.news'))
-          .width($r('app.string.news_title_image_width'))
-          .height($r('app.string.news_title_image_height'))
+        Image($r("app.media.pull_refresh_news"))
+          .width($r('app.string.pull_refresh_title_image_width'))
+          .height($r('app.string.pull_refresh_title_image_height'))
           .objectFit(ImageFit.Contain)
         Text(this.newsTitle)
-          .fontSize($r('app.integer.news_title_text_font_size'))
-          .fontColor($r('app.color.news_title_fontColor'))
-          .width($r('app.string.news_title_text_width'))
+          .fontSize($r('app.integer.pull_refresh_title_text_font_size'))
+          .fontColor($r('app.color.pull_refresh_title_fontColor'))
+          .width($r('app.string.pull_refresh_title_text_width'))
           .maxLines(NEWS_TITLE_MAX_LINES)
-          .margin({ left: $r('app.string.news_title_text_margin_left') })
+          .margin({ left: $r('app.string.pull_refresh_title_text_margin_left') })
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .fontWeight(NEWS_TITLE_TEXT_FONT_WEIGHT)
       }
       .alignItems(VerticalAlign.Center)
-      .height($r('app.string.news_title_row_height'))
-      .margin({ top: $r('app.string.news_title_row_margin_top'), left: $r('app.string.news_title_image_margin_left') })
+      .height($r('app.string.pull_refresh_title_row_height'))
+      .margin({ top: $r('app.string.pull_refresh_title_row_margin_top'), left: $r('app.string.pull_refresh_title_image_margin_left') })
 
       Text(this.newsContent)
-        .fontSize($r('app.integer.news_content_font_size'))
-        .lineHeight($r('app.integer.news_content_font_line_height'))
-        .fontColor($r('app.color.news_content_fontColor'))
-        .height($r('app.string.news_content_height'))
-        .width($r('app.string.news_content_width'))
+        .fontSize($r('app.integer.pull_refresh_content_font_size'))
+        .lineHeight($r('app.integer.pull_refresh_content_font_line_height'))
+        .fontColor($r('app.color.pull_refresh_content_fontColor'))
+        .height($r('app.string.pull_refresh_content_height'))
+        .width($r('app.string.pull_refresh_content_width'))
         .maxLines(NEWS_CONTENT_MAX_LINES)
-        .margin({ left: $r('app.string.news_content_margin_left'), top: $r('app.string.news_content_margin_top') })
+        .margin({ left: $r('app.string.pull_refresh_content_margin_left'), top: $r('app.string.pull_refresh_content_margin_top') })
         .textOverflow({ overflow: TextOverflow.Ellipsis })
       Text(this.newsTime)
-        .fontSize($r('app.integer.news_time_font_size'))
-        .fontColor($r('app.color.news_time_fontColor'))
-        .height($r('app.string.news_time_height'))
-        .width($r('app.string.news_time_width'))
+        .fontSize($r('app.integer.pull_refresh_time_font_size'))
+        .fontColor($r('app.color.pull_refresh_time_fontColor'))
+        .height($r('app.string.pull_refresh_time_height'))
+        .width($r('app.string.pull_refresh_time_width'))
         .maxLines(NEWS_TIME_MAX_LINES)
-        .margin({ left: $r('app.string.news_time_margin_left'), top: $r('app.string.news_time_margin_top') })
+        .margin({ left: $r('app.string.pull_refresh_time_margin_left'), top: $r('app.string.pull_refresh_time_margin_top') })
         .textOverflow({ overflow: TextOverflow.None })
     }
     .alignItems(HorizontalAlign.Start)

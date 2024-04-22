@@ -55,6 +55,7 @@ export struct BottomDrawerSlideCase {
   @State firstListItemHeight: number = 195; // 列表第一个item高度
   @State secondListItemHeight: number = this.bottomAvoidHeight + 150; // 列表第二个item高度
   @State itemNumber: number = 0; // 列表显示第一项
+  @State positionY: number = 0; // 列表的Y轴偏移量
 
   aboutToAppear(): void {
     // 初始化窗口管理model
@@ -118,42 +119,45 @@ export struct BottomDrawerSlideCase {
           ListItem() {
             Column() {
               Row() {
-                Text($r('app.string.set_out'))
-                  .fontSize($r('app.integer.number_15'))
-                Text($r('app.string.destination_new'))
-                  .fontSize($r('app.integer.number_15'))
+                Text($r("app.string.bottomdrawerslidecase_set_out"))
+                  .fontSize($r("app.integer.bottomdrawerslidecase_number_15"))
+                Text($r("app.string.bottomdrawerslidecase_destination_new"))
+                  .fontSize($r("app.integer.bottomdrawerslidecase_number_15"))
                   .fontColor(Color.Green)
-                Text($r('app.string.get_on_the_car'))
-                  .fontSize($r('app.integer.number_15'))
+                Text($r("app.string.bottomdrawerslidecase_get_on_the_car"))
+                  .fontSize($r("app.integer.bottomdrawerslidecase_number_15"))
               }
-              .margin({ left: $r('app.integer.number_10') })
-              .height($r('app.integer.height_50'))
+              .margin({ left: $r("app.integer.bottomdrawerslidecase_number_10") })
+              .height($r("app.integer.bottomdrawerslidecase_height_50"))
               .width('100%')
 
-              Text($r('app.string.please_destination'))
-                .padding({ left: $r('app.integer.number_10') })
-                .fontSize($r('app.integer.number_20'))
+              Text($r("app.string.bottomdrawerslidecase_please_destination"))
+                .padding({ left: $r("app.integer.bottomdrawerslidecase_number_10") })
+                .fontSize($r("app.integer.bottomdrawerslidecase_number_20"))
                 .fontWeight(2)
-                .height($r('app.integer.number_60'))
-                .backgroundColor($r('app.color.list_first_backgroundcolor'))
-                .borderRadius($r('app.integer.number_10'))
+                .height($r("app.integer.bottomdrawerslidecase_number_60"))
+                .backgroundColor($r("app.color.bottomdrawerslidecase_list_first_backgroundcolor"))
+                .borderRadius($r("app.integer.bottomdrawerslidecase_number_10"))
                 .width('100%')
                 .onClick(() => {
                   promptAction.showToast({
-                    message: $r('app.string.promption'),
+                    message: $r("app.string.bottomdrawerslidecase_promotion"),
                     duration: 2000
                   })
                 })
             }
             .height('80%')
             .width('90%')
-            .padding({ left: $r('app.integer.number_15'), right: $r('app.integer.number_15') })
+            .padding({
+              left: $r("app.integer.bottomdrawerslidecase_number_15"),
+              right: $r("app.integer.bottomdrawerslidecase_number_15")
+            })
             .justifyContent(FlexAlign.Center)
-            .borderRadius($r('app.integer.number_10'))
+            .borderRadius($r("app.integer.bottomdrawerslidecase_number_10"))
             .shadow({
-              radius: $r('app.integer.number_30'), // 阴影模糊半径
-              color: $r('app.color.list_first_backgroundcolor'),
-              offsetY: $r('app.integer.number_5') // Y轴偏移量
+              radius: $r("app.integer.bottomdrawerslidecase_number_30"), // 阴影模糊半径
+              color: $r("app.color.bottomdrawerslidecase_list_first_backgroundcolor"),
+              offsetY: $r("app.integer.bottomdrawerslidecase_number_5") // Y轴偏移量
             })
           }
           .borderRadius({ topLeft: 15, topRight: 15 })
@@ -173,7 +177,7 @@ export struct BottomDrawerSlideCase {
           }, (item: SettingItem) => item.id.toString())
         }
         .id('scrollPart')
-        .borderRadius($r('app.integer.number_10'))
+        .borderRadius($r("app.integer.bottomdrawerslidecase_number_10"))
         .scrollBar(BarState.Off) // 滚动条不显示
         .edgeEffect(EdgeEffect.None) // list滑动到顶部和底部效果
         .width(CommonConstants.FULL_SIZE)
@@ -183,13 +187,20 @@ export struct BottomDrawerSlideCase {
           'left': { 'anchor': '__container__', 'align': HorizontalAlign.Start },
           'right': { 'anchor': '__container__', 'align': HorizontalAlign.End },
         })
+        .onReachStart(() => {
+          this.itemNumber = 0;
+        })
         .onScrollIndex((start: number) => {
           this.itemNumber = start;
         })
         .backgroundColor(Color.White)
-        .margin({ left: $r('app.integer.height_10'), right: $r('app.integer.height_10') })
+        .margin({
+          left: $r("app.integer.bottomdrawerslidecase_height_10"),
+          right: $r("app.integer.bottomdrawerslidecase_height_10")
+        })
         .sticky(StickyStyle.None) // 列表吸顶效果
         .enableScrollInteraction(this.isScroll)
+        .offset({ y: this.positionY })
         .onTouch((event: TouchEvent) => {
           switch (event.type) {
           // 手指按下触摸屏幕
@@ -258,6 +269,7 @@ export struct BottomDrawerSlideCase {
                 }
                 // 分阶段滑动，当list高度位于顶部和第二个item之间时,滑动到第二个item
                 else if (this.listHeight >= this.firstListItemHeight + this.secondListItemHeight && this.listHeight <= maxHeight) {
+                  /*                  this.positionY = maxHeight - this.firstListItemHeight - this.secondListItemHeight - this.bottomAvoidHeight;*/
                   this.listHeight = this.firstListItemHeight + this.secondListItemHeight;
                   this.isShow = false;
                   this.isScroll = false;
@@ -265,6 +277,7 @@ export struct BottomDrawerSlideCase {
                 }
                 // 分阶段滑动，当list高度位于第一个item和第二个item之间时，滑动到第一个item
                 else if (this.listHeight <= this.firstListItemHeight + this.secondListItemHeight + this.bottomAvoidHeight || this.listHeight <= this.firstListItemHeight) {
+                  /*                  this.positionY = maxHeight - this.firstListItemHeight;*/
                   this.listHeight = this.firstListItemHeight;
                   this.isShow = false;
                   this.isScroll = false;
@@ -299,22 +312,22 @@ export struct BottomDrawerSlideCase {
     Column() {
       Row() {
         Text(text)
-          .fontSize($r('app.string.fontsize_15'))
-          .fontColor($r('app.color.list_header_text'))
+          .fontSize($r('app.string.bottomdrawerslidecase_fontsize_15'))
+          .fontColor($r("app.color.bottomdrawerslidecase_list_header_text"))
       }
       .shadow({
-        radius: $r('app.integer.number_10'), // 阴影模糊半径
-        color: $r('app.color.list_header_shadow'),
+        radius: $r("app.integer.bottomdrawerslidecase_number_10"), // 阴影模糊半径
+        color: $r("app.color.bottomdrawerslidecase_list_header_shadow"),
       })
-      .height($r('app.integer.height_50'))
+      .height($r("app.integer.bottomdrawerslidecase_height_50"))
       .width('40%')
-      .margin({ left: $r('app.integer.number_30') })
-      .backgroundColor($r('app.color.list_header_backgroundcolor'))
-      .borderRadius($r('app.integer.number_10'))
-      .padding({ left: $r('app.integer.number_15') })
+      .margin({ left: $r("app.integer.bottomdrawerslidecase_number_30") })
+      .backgroundColor($r("app.color.bottomdrawerslidecase_list_header_backgroundcolor"))
+      .borderRadius($r("app.integer.bottomdrawerslidecase_number_10"))
+      .padding({ left: $r("app.integer.bottomdrawerslidecase_number_15") })
 
       Blank()
-        .height($r('app.integer.number_10'))
+        .height($r("app.integer.bottomdrawerslidecase_number_10"))
         .backgroundColor(Color.Transparent)
     }
     .id('listHeader')
@@ -324,7 +337,7 @@ export struct BottomDrawerSlideCase {
       'right': { 'anchor': '__container', 'align': HorizontalAlign.End },
     })
     .height(CommonConstants.LIST_HEADER_HEIGHT)
-    .borderRadius($r('app.integer.number_10'))
+    .borderRadius($r("app.integer.bottomdrawerslidecase_number_10"))
   }
 }
 

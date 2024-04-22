@@ -1,7 +1,7 @@
 {
   "integer": [
     {
-      "name": "trip_message_height",
+      "name": "marquee_trip_message_height",
       "value": 160
     }
   ]

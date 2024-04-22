@@ -1,15 +1,15 @@
 {
   "color": [
     {
-      "name": "toggle_selectedColor",
+      "name": "event_propagation_toggle_selectedColor",
       "value": "#007DFF"
     },
     {
-      "name": "toggle_switchpointColor",
+      "name": "event_propagation_toggle_switchpointColor",
       "value": "#FFFFFF"
     },
     {
-      "name": "click_event_area_background_color",
+      "name": "event_propagation_click_event_area_background_color",
       "value": "#ffd2c8c8"
     }
   ]

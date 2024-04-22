@@ -1,7 +1,7 @@
 {
   "integer": [
     {
-      "name": "progress_stroke_width",
+      "name": "bigfilecopy_progress_stroke_width",
       "value": 15
     }
   ]

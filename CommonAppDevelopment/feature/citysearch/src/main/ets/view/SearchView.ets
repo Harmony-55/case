@@ -38,8 +38,8 @@ export struct SearchView {
       .layoutWeight(1)
       .edgeEffect(EdgeEffect.None)
       .divider({
-        strokeWidth: $r('app.integer.divider_strokeWidth'), color: $r('app.color.divider_color'),
-        startMargin: $r('app.integer.divider_start'), endMargin: $r('app.integer.divider_end')
+        strokeWidth: $r('app.integer.citysearch_divider_strokeWidth'), color: $r('app.color.citysearch_divider_color'),
+        startMargin: $r('app.integer.citysearch_divider_start'), endMargin: $r('app.integer.citysearch_divider_end')
       })
       .listDirection(Axis.Vertical)
       .sticky(StickyStyle.Header)

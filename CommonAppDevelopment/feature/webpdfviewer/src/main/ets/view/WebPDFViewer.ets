@@ -31,8 +31,8 @@ const REMOTE_URL: string = 'https://gitee.com/harmonyos-cases/cases/raw/master/C
 @Component
 export struct WebPDFViewer {
   @State tabsIndex: number = 0; // tabs组件选中的初始位置
-  @State fontColor: ResourceColor = $r('app.color.web_font_color') //未选中字体颜色
-  @State selectedFontColor: ResourceColor = $r('app.color.web_selected_font_color') //选中字体的颜色
+  @State fontColor: ResourceColor = $r("app.color.web_pdf_viewer_font_color") //未选中字体颜色
+  @State selectedFontColor: ResourceColor = $r("app.color.web_pdf_viewer_selected_font_color") //选中字体的颜色
   private tabsController: TabsController = new TabsController();
 
   @Builder
@@ -45,7 +45,7 @@ export struct WebPDFViewer {
       Divider()
         .strokeWidth(3)
         .width('70%')
-        .color($r('app.color.web_progress_line_color'))
+        .color($r("app.color.web_pdf_viewer_progress_line_color"))
         .opacity(this.tabsIndex === index ? 1 : 0)
     }.width('100%')
   }
@@ -57,24 +57,24 @@ export struct WebPDFViewer {
         TabContent() {
           LocalPDFViewer()
         }
-        .width($r('app.string.tab_content_width'))
+        .width($r("app.string.web_pdf_viewer_tab_content_width"))
         .backgroundColor(Color.White)
         .tabBar(
-          this.TabBuilder(0, $r('app.string.tab_index_one_title'))
+          this.TabBuilder(0, $r("app.string.web_pdf_viewer_tab_index_one_title"))
         )
 
         // 预览网络PDF文件
         TabContent() {
           RemotePDFViewer()
         }
-        .width($r('app.string.tab_content_width'))
+        .width($r("app.string.web_pdf_viewer_tab_content_width"))
         .backgroundColor(Color.White)
         .tabBar(
-          this.TabBuilder(1, $r('app.string.tab_index_two_title'))
+          this.TabBuilder(1, $r("app.string.web_pdf_viewer_tab_index_two_title"))
         )
       }
       .barBackgroundColor(Color.White)
-      .barWidth($r('app.string.bar_width'))
+      .barWidth($r("app.string.web_pdf_viewer_bar_width"))
       .scrollable(false)
       .onChange((index: number) => {
         this.tabsIndex = index;
@@ -94,8 +94,8 @@ struct LocalPDFViewer {
       Stack() {
         if (this.isHiddenLocalProgress) {
           Progress({ value: START_VALUE, total: TOTAL_VALUE, type: ProgressType.Linear })
-            .width($r('app.string.progress_width'))
-            .height($r('app.integer.progress_height'))
+            .width($r("app.string.web_pdf_viewer_progress_width"))
+            .height($r("app.integer.web_pdf_viewer_progress_height"))
             .value(this.localProgressValue)
             .color(Color.Green)
         }
@@ -136,8 +136,8 @@ struct RemotePDFViewer {
       Stack() {
         if (this.isHiddenRemoteProgress) {
           Progress({ value: START_VALUE, total: TOTAL_VALUE, type: ProgressType.Linear })
-            .width($r('app.string.progress_width'))
-            .height($r('app.integer.progress_height'))
+            .width($r("app.string.web_pdf_viewer_progress_width"))
+            .height($r("app.integer.web_pdf_viewer_progress_height"))
             .value(this.remoteProgressValue)
             .color(Color.Green)
         }

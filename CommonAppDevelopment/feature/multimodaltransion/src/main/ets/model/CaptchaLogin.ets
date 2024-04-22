@@ -14,6 +14,7 @@
  */
 
 import promptAction from '@ohos.promptAction';
+import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 import { AccountLogin } from './AccountLogin';
 
 const PHONE_NUMBER_LENGTH = 11; // 最大输入字符数
@@ -39,7 +40,6 @@ export struct CaptchaLogin {
   isConfirmed: boolean = false;
   // 用于标识转场类型，从半模态跳转至手机验证码组件时为false，从账号密码组件跳转至手机验证码组件时为true
   @Link isShowTransition: boolean;
-  @Consume('pageStack') pageStack: NavPathStack;
   // 1.1、定义验证码登录页的转场效果1：用于定义半模态转场到此组件的进场动效，与组件间后续切换的转场动效，进场时无动效，转场时从左边推出，
   private effect1: TransitionEffect =
     TransitionEffect.asymmetric(
@@ -59,7 +59,7 @@ export struct CaptchaLogin {
   }
 
   aboutToDisappear(): void {
-    this.pageStack.pop();
+    DynamicsRouter.pop();
   }
 
   build() {

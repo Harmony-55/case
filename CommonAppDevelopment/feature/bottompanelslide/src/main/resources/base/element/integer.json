@@ -1,68 +1,68 @@
 {
   "integer": [
     {
-      "name": "height_40",
+      "name": "bottompanelslide_height_40",
       "value": 40
     },
     {
-      "name": "number_2",
+      "name": "bottompanelslide_number_2",
       "value": 2
     },
     {
-      "name": "number_40",
+      "name": "bottompanelslide_number_40",
       "value": 40
     },
 
     {
-      "name": "number_50",
+      "name": "bottompanelslide_number_50",
       "value": 50
     },
     {
-      "name": "number_5",
+      "name": "bottompanelslide_number_5",
       "value": 5
     },
     {
-      "name": "number_10",
+      "name": "bottompanelslide_number_10",
       "value": 10
     },
     {
-      "name": "number_18",
+      "name": "bottompanelslide_number_18",
       "value": 18
     },
     {
-      "name": "number_25",
+      "name": "bottompanelslide_number_25",
       "value": 25
     },
     {
-      "name": "number_15",
+      "name": "bottompanelslide_number_15",
       "value": 15
     },
     {
-      "name": "number_60",
+      "name": "bottompanelslide_number_60",
       "value": 60
     },
     {
-      "name": "number_30",
+      "name": "bottompanelslide_number_30",
       "value": 30
     },
     {
-      "name": "number_20",
+      "name": "bottompanelslide_number_20",
       "value": 20
     },
     {
-      "name": "number_22",
+      "name": "bottompanelslide_number_22",
       "value": 22
     },
     {
-      "name": "number_90",
+      "name": "bottompanelslide_number_90",
       "value": 90
     },
     {
-      "name": "number_70",
+      "name": "bottompanelslide_number_70",
       "value": 70
     },
     {
-      "name": "number_100",
+      "name": "bottompanelslide_number_100",
       "value": 100
     }
   ]

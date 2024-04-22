@@ -139,7 +139,11 @@ export default class EntryAbility extends UIAbility {
       AppStorage.setOrCreate('screenHeight', screenHeight);
 
       // TODO: 知识点：设置监听键盘变化，控制虚拟键盘抬起时页面的避让模式
-      windowClass.getUIContext().setKeyboardAvoidMode(KeyboardAvoidMode.RESIZE);
+      let avoidArea = windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR)
+      let bottomRectHeight = avoidArea.bottomRect.height
+      windowClass.on('keyboardHeightChange',(data)=>{
+        AppStorage.setOrCreate('keyboardHeight',data - bottomRectHeight)
+      })
     });
 
     // 获取当前的颜色模式并保存
