@@ -109,4 +109,10 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r("app.media.danmaku_example"), '视频弹幕功能', RouterInfo.DANMAKU_PLAYER, '三方库', 3),
   new SceneModuleInfo($r("app.media.list_exchange"), '列表项交换案例', RouterInfo.LIST_EXCHANGE, 'UI布局'),
   new SceneModuleInfo($r("app.media.tabcontentoverflow"), 'tabContent内容可以在tabBar上显示并响应滑动事件案例', RouterInfo.TABCONTENT_OVERFLOW, 'UI布局', 3),
+  new SceneModuleInfo($r("app.media.chat_with_expression"), '表情聊天案例', RouterInfo.CHAT_WITH_EXPRESSION, '其他',3),
+  new SceneModuleInfo($r("app.media.float_window"), '悬浮窗拖拽和吸附动画', RouterInfo.FLOAT_WINDOW, '动效', 3),
+  new SceneModuleInfo($r("app.media.grid_exchange"), '网格元素交换案例', RouterInfo.GRID_EXCHANGE, '动效', 3),
+  new SceneModuleInfo($r("app.media.mini_player_animation"), '音乐播放转场一镜到底效果实现', RouterInfo.MINI_PLAYER_ANIMATION, '动效', 5),
+  new SceneModuleInfo($r("app.media.refresh_time_line"), 'timeline时间轴下拉刷新效果', RouterInfo.REFRESH_TIME_LINE, '动效', 3),
+  new SceneModuleInfo($r("app.media.web_snapshot"), 'Web页面长截图', RouterInfo.WEB_PAGE_SNAPSHOT, '其他', 3),
 ]
