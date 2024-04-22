@@ -134,6 +134,12 @@
    |   |---danmakuplayer                  // 视频弹幕功能
    |   |---listexchange                   // 列表项交换案例
    |   |---tabcontentoverflow             // tabContent内容可以在tabBar上显示并响应滑动事件案例
+   |   |---chatwithexpression             // 表情聊天案例
+   |   |---floatwindow                    // 悬浮窗拖拽和吸附动画
+   |   |---gridexchange                   // 网格元素交换案例
+   |   |---miniplayeranimation            // 音乐播放转场一镜到底效果实现
+   |   |---refreshtimeline                // timeline时间轴下拉刷新效果
+   |   |---webpagesnapshot                // Web页面长截图
    |---libs
    |---product 
    |   |---entry                          // 产品定制层-应用入口
@@ -158,6 +164,34 @@
 基础特性层为上层的产品定制层提供稳健且丰富的基础功能支持，包括UI组件、基础服务等。同时依赖于下层的公共能力层为其提供通用功能和服务。
 
 首页以[Navigation组件](./CommonAppDevelopment/product/entry/README.md)为基础，通过[路由管理](./CommonAppDevelopment/feature/routermodule/README.md)实现了页面或者模块间的跳转。
+
+#### 104.timeline时间轴下拉刷新效果（0422更新）
+
+本示例介绍使用PullToRefresh、List等组件、onAreaChange事件，实现时间轴下拉刷新效果。[详细说明文档](./CommonAppDevelopment/feature/refreshtimeline/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/refresh_time_line.gif" width="200">
+
+#### 103.定制HAP多目标构建产物（0419更新）
+
+本案例展示如何将工程打包成不同版本，并单独配置资源文件，实现定制多目标构建产物功能。[详细说明文档](./CommonAppDevelopment/doc/MULTI_TARGETS_AND_PRODUCTS.md)
+
+#### 102.表情聊天案例（0419更新）
+
+本示例主要介绍如何在聊天信息中加入表情图片。通过使用CustomDialog创建表情键盘对话框，使用RichEdit接收所选表情的热键字符串，在发送信息时将热键转换为图片后显示在Richtext的聊天信息框中。[详细说明文档](./CommonAppDevelopment/feature/chatwithexpression/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/chat_with_expression.gif" width="200">
+
+#### 101.Web页面长截图（0419更新）
+
+本案例实现了Web组件中网页长截图的方案。支持截图后展示大小浮窗预览、保存图片到相册、手势左滑关闭等功能。[详细说明文档](./CommonAppDevelopment/feature/webpagesnapshot/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/web_snapshot.gif" width="200">
+
+#### 100.音乐播放转场一镜到底效果实现（0419更新）
+
+音乐播放的Mini条播放栏在转场时的一镜到底动画是音乐播放器应用开发中常见的需求。本示例将介绍如何实现Mini条的一镜到底动画，如Mini条歌曲封面的缩放动画，Mini条的展开收起动画等。[详细说明文档](./CommonAppDevelopment/feature/miniplayeranimation/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/mini_player_animation.gif" width="200">
 
 #### 99.tabContent内容可以在tabBar上显示并响应滑动事件案例（0418更新）
 
