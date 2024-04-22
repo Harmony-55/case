@@ -38,10 +38,10 @@ export struct DigitalScrollExample {
     .padding({
       top: STYLE_CONFIG.PADDING_TOP
     })
-    .width($r('app.string.max_size'))
-    .height($r('app.string.max_size'))
+    .width($r('app.string.digital_scroll_animation_max_size'))
+    .height($r('app.string.digital_scroll_animation_max_size'))
     .linearGradient({
-      colors: [[$r('app.color.backgroundColor'), 0.0], [$r('sys.color.ohos_id_color_background'), 0.3]]
+      colors: [[$r('app.color.digital_scroll_animation_background_color'), 0.0], [$r('sys.color.ohos_id_color_background'), 0.3]]
     })
   }
 
@@ -49,31 +49,31 @@ export struct DigitalScrollExample {
   scrollArea() {
     List({ space: STYLE_CONFIG.ITEM_GUTTER, scroller: this.scroller }) {
       ListItem() {
-        Text($r('app.string.ticket'))
+        Text($r('app.string.digital_scroll_animation_ticket'))
           .fontSize($r('sys.float.ohos_id_text_size_headline8'))
-          .width($r('app.string.max_size'))
+          .width($r('app.string.digital_scroll_animation_max_size'))
           .textAlign(TextAlign.Center)
       }
 
       ListItem() {
         Row({ space: STYLE_CONFIG.TEXT_MARGIN }) {
-          Text($r('app.string.today'))
+          Text($r('app.string.digital_scroll_animation_today'))
             .fontColor($r('sys.color.ohos_id_color_text_secondary'))
             .fontWeight(FontWeight.Bold)
 
           // 数字滚动组件
           DigitalScrollDetail({ isRefresh: this.isRefresh })
 
-          Text($r('app.string.getTicket'))
+          Text($r('app.string.digital_scroll_animation_get_ticket'))
             .fontColor($r('sys.color.ohos_id_color_text_secondary'))
             .fontWeight(FontWeight.Bold)
         }
-        .width($r('app.string.max_size'))
+        .width($r('app.string.digital_scroll_animation_max_size'))
         .justifyContent(FlexAlign.Center)
       }
     }
     .scrollBar(BarState.Off) // 设置滚动调状态不可见
-    .height($r('app.string.max_size'))
+    .height($r('app.string.digital_scroll_animation_max_size'))
   }
 }
 
