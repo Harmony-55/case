@@ -10,7 +10,7 @@
     "requestPermissions":[
       {
         "name" : "ohos.permission.INTERNET",
-        "reason": "$string:reason",
+        "reason": "$string:nativeembed_reason",
         "usedScene": {
           "abilities": [
             "FormAbility"
