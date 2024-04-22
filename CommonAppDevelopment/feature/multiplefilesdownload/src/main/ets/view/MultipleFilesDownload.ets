@@ -67,13 +67,13 @@ export struct MultipleFilesDownload {
   @State downloadCount: number = 0;
   // 分段按钮，仅用于ux展示
   @State tabOptions: SegmentButtonOptions = SegmentButtonOptions.tab({
-    buttons: [{ text: $r('app.string.file_upload') }, { text: $r('app.string.download_list') }, {
-      text: $r('app.string.album_backup')
+    buttons: [{ text: $r('app.string.multiple_files_download_file_upload') }, { text: $r('app.string.multiple_files_download_list') }, {
+      text: $r('app.string.multiple_files_download_album_backup')
     }] as ItemRestriction<SegmentButtonTextItem>,
     backgroundBlurStyle: BlurStyle.BACKGROUND_THICK,
     selectedFontColor: Color.White,
-    selectedBackgroundColor: $r('app.color.selected_background_color'),
-    backgroundColor: $r('app.color.background_color')
+    selectedBackgroundColor: $r('app.color.multiple_files_download_selected_background_color'),
+    backgroundColor: $r('app.color.multiple_files_download_background_color')
   })
   // 监听SegmentButton组件selectedIndexes值变化，[1]表示设置默认选中项编号为'下载列表'项
   @State @Watch('onSelectedChange') tabSelectedIndexes: number[] = [1];
@@ -107,38 +107,38 @@ export struct MultipleFilesDownload {
 
   build() {
     Column() {
-      Text($r('app.string.transfer_list'))
-        .fontSize($r('app.integer.text_font_size_25'))
+      Text($r('app.string.multiple_files_download_transfer_list'))
+        .fontSize($r('app.integer.multiple_files_download_text_font_size_twenty_five'))
         .textAlign(TextAlign.Center)
         .fontWeight(FontWeight.Bold)
       SegmentButton({ options: this.tabOptions, selectedIndexes: $tabSelectedIndexes })
-        .margin({ top: $r('app.integer.margin_top_20'), bottom: $r('app.integer.margin_bottom_12') })
+        .margin({ top: $r('app.integer.multiple_files_download_margin_top_twenty'), bottom: $r('app.integer.multiple_files_download_margin_bottom_twelve') })
 
       Row() {
         Row() {
-          Text($r('app.string.download_queue')).fontSize($r('app.integer.text_font_size_20'))
-          Text(this.downloadCount.toString()).fontSize($r('app.integer.text_font_size_20'))
-        }.width($r('app.string.row_width_50'))
+          Text($r('app.string.multiple_files_download_queue')).fontSize($r('app.integer.multiple_files_download_text_font_size_twenty'))
+          Text(this.downloadCount.toString()).fontSize($r('app.integer.multiple_files_download_text_font_size_twenty'))
+        }.width($r('app.string.multiple_files_download_row_width'))
 
         Row() {
           // this.downloadCount > 0用于当存在未完成的下载任务时才可以暂停下载
           Text(this.isStartAllDownload && this.downloadCount > NO_TASK ? "全部暂停" : "全部开始")
-            .fontSize($r('app.integer.text_font_size_20'))
-            .fontColor($r('app.color.download_text_color'))
+            .fontSize($r('app.integer.multiple_files_download_text_font_size_twenty'))
+            .fontColor($r('app.color.multiple_files_download_text_color'))
             .textAlign(TextAlign.End)
-            .width($r('app.string.text_width_100'))
+            .width($r('app.string.multiple_files_download_row_text_width'))
             .onClick(() => {
               if (this.downloadCount === NO_TASK) {
-                AlertDialog.show({ message: $r('app.string.download_completed'), alignment: DialogAlignment.Center });
+                AlertDialog.show({ message: $r('app.string.multiple_files_download_completed'), alignment: DialogAlignment.Center });
                 return;
               }
               this.isStartAllDownload = !this.isStartAllDownload;
             })
-        }.width($r('app.string.row_width_50'))
+        }.width($r('app.string.multiple_files_download_row_width'))
       }
       .opacity(this.downloadPageOpacity)
       .enabled(this.isDownloadPageEnabled)
-      .width($r('app.string.row_width_100'))
+      .width($r('app.string.multiple_files_download_outer_row_width'))
 
       List() {
         /**
@@ -155,15 +155,15 @@ export struct MultipleFilesDownload {
               isStartAllDownload: this.isStartAllDownload, // 是否全部开始下载
               downloadCount: this.downloadCount // 待下载任务数量
             })
-          }.margin({ bottom: $r('app.integer.margin_bottom_18') })
+          }.margin({ bottom: $r('app.integer.multiple_files_download_margin_bottom_eighteen') })
         }, (item: request.agent.Config) => JSON.stringify(item))
       }
       .opacity(this.downloadPageOpacity)
       .enabled(this.isDownloadPageEnabled)
-      .width($r('app.string.list_width'))
-      .height($r('app.string.row_height'))
-      .margin({ top: $r('app.integer.margin_top_30') })
-    }.padding($r('app.integer.padding_15')).focusable(false) // 避免SegmentButton组件在Navigator路由页面中获焦显示多余的选中框
+      .width($r('app.string.multiple_files_download_list_width'))
+      .height($r('app.string.multiple_files_download_row_height'))
+      .margin({ top: $r('app.integer.multiple_files_download_margin_top_thirty') })
+    }.padding($r('app.integer.multiple_files_download_padding_fifteen')).focusable(false) // 避免SegmentButton组件在Navigator路由页面中获焦显示多余的选中框
   }
 }
 

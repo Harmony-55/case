@@ -1,11 +1,11 @@
 {
   "integer": [
     {
-      "name": "common_font_size",
+      "name": "page_turning_animation_font_size",
       "value": 80
     },
     {
-      "name": "common_border_radius",
+      "name": "page_turning_animation_border_radius",
       "value": 20
     }
   ]

@@ -19,7 +19,7 @@
    // 获取resourceManager资源管理器
    const resourceMgr: resourceManager.ResourceManager = this.context.resourceManager;
    // 获取资源管理器后，再调用resourceMgr.getRawFileContent()获取资源文件的ArrayBuffer。
-   resourceMgr.getRawFileContent('beforeCompression.jpeg').then((fileData: Uint8Array) => {
+   resourceMgr.getRawFileContent('image_compression_before.jpeg').then((fileData: Uint8Array) => {
      // 获取图片的ArrayBuffer
      const buffer = fileData.buffer.slice(0);
      // 创建ImageSource实例
@@ -86,12 +86,12 @@
 
    ```typescript
    let context: Context = getContext();
-   // 定义要保存的压缩图片uri。afterCompressiona.jpeg表示压缩后的图片。
-   let compressedImageUri: string = context.filesDir + '/' + 'afterCompressiona.jpeg';
+   // 定义要保存的压缩图片uri。image_compression_after.jpeg表示压缩后的图片。
+   let compressedImageUri: string = context.filesDir + '/' + 'image_compression_after.jpeg';
    try {
      let res = fs.accessSync(compressedImageUri);
      if (res) {
-       // 如果图片afterCompressiona.jpeg已存在，则删除
+       // 如果图片image_compression_after.jpeg已存在，则删除
        fs.unlinkSync(compressedImageUri);
      }
    } catch (err) {
