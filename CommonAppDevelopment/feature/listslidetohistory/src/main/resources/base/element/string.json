@@ -51,6 +51,10 @@
     {
       "name": "jump_text_one",
       "value": "这是第%d条消息："
+    },
+    {
+      "name": "list_slide_to_history_other_function",
+      "value": "仅演示，可自行实现业务功能"
     }
   ]
 }
