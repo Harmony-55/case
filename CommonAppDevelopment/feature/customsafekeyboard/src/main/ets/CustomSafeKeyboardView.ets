@@ -106,15 +106,15 @@ export struct CustomSafeKeyboardView {
 
   build() {
     Column() {
-      Image($r("app.media.avatar"))
-        .width($r("app.integer.avatar_weight"))
-        .height($r("app.integer.avatar_height"))
-        .margin({top: $r("app.integer.row_height")})
+      Image($r("app.media.customsafekeyboard_avatar"))
+        .width($r("app.integer.customsafekeyboard_avatar_weight"))
+        .height($r("app.integer.customsafekeyboard_avatar_height"))
+        .margin({top: $r("app.integer.customsafekeyboard_row_height")})
         .objectFit(ImageFit.Fill)
 
-      Text($r("app.string.account_name"))
-        .fontSize($r("app.integer.text_font_size"))
-        .margin({ top: $r("app.integer.common_margin_padding") })
+      Text($r("app.string.customsafekeyboard_account_name"))
+        .fontSize($r("app.integer.customsafekeyboard_text_font_size"))
+        .margin({ top: $r("app.integer.customsafekeyboard_common_margin_padding") })
 
       TextInput({
         text: this.inputValue,
@@ -123,24 +123,24 @@ export struct CustomSafeKeyboardView {
       })
         .type(InputType.Password)
         .customKeyboard(this.customKeyboardBuilder()) // TODO:知识点: 绑定自定义安全键盘
-        .height($r("app.integer.text_input_height"))
-        .margin({ top: $r("app.integer.common_margin_padding") })
+        .height($r("app.integer.customsafekeyboard_text_input_height"))
+        .margin({ top: $r("app.integer.customsafekeyboard_common_margin_padding") })
 
-      Button($r("app.string.login_button_label"))
+      Button($r("app.string.customsafekeyboard_login_button_label"))
         .type(ButtonType.Capsule)
-        .fontSize($r("app.integer.login_button_font_size"))
-        .width($r("app.integer.login_button_width"))
-        .height($r("app.integer.login_button_height"))
-        .margin({ top: $r("app.integer.login_button_margin") })
+        .fontSize($r("app.integer.customsafekeyboard_login_button_font_size"))
+        .width($r("app.integer.customsafekeyboard_login_button_width"))
+        .height($r("app.integer.customsafekeyboard_login_button_height"))
+        .margin({ top: $r("app.integer.customsafekeyboard_login_button_margin") })
         .backgroundColor(Color.Pink)
         .onClick(() => {
           this.controller.stopEditing();
         })
 
     }
-    .width($r("app.string.one_hundred_percent"))
-    .height($r("app.string.one_hundred_percent"))
-    .padding($r("app.integer.common_margin_padding"))
+    .width($r("app.string.customsafekeyboard_one_hundred_percent"))
+    .height($r("app.string.customsafekeyboard_one_hundred_percent"))
+    .padding($r("app.integer.customsafekeyboard_common_margin_padding"))
   }
 }
 

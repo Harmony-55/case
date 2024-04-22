@@ -1,27 +1,27 @@
 {
   "integer": [
     {
-      "name": "image_size",
+      "name": "nativeembed_image_size",
       "value": 100
     },
     {
-      "name": "search_icon_width",
+      "name": "nativeembed_search_icon_width",
       "value": 14
     },
     {
-      "name": "left_margin",
+      "name": "nativeembed_left_margin",
       "value": 14
     },
     {
-      "name": "search_row_height",
+      "name": "nativeembed_search_row_height",
       "value": 36
     },
     {
-      "name": "search_border_radius",
+      "name": "nativeembed_search_border_radius",
       "value": 18
     },
     {
-      "name": "row_margin",
+      "name": "nativeembed_row_margin",
       "value": 4
     }
   ]
