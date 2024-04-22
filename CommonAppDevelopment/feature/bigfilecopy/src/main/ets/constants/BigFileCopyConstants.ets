@@ -20,7 +20,5 @@ export class BigFileCopyConstants {
   static readonly COMPONENT_SIZE: number = 200;
   static readonly ANIMATION_DURATION: number = 300;
   static readonly SANDBOX_PREFIX: string = "file://";
-  static readonly TEST_FILE_NAME: string = "test.jpg";
-  static readonly MIMETYPE: string = "image/jpeg";
-  static readonly ACTION: string = "ohos.want.action.sendData";
+  static readonly TEST_FILE_NAME: string = "bigfilecopy_test.jpg";
 }

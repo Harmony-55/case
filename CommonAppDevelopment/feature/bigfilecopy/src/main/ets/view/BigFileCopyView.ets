@@ -46,23 +46,6 @@ export struct BigFileCopyView {
   @State isEnableSmooth: boolean = true;
   @State isPreview: boolean = false;
 
-  // TODO：知识点：测试文件用的是图片格式，在复制完之后调用图库打开以查看效果
-  previewImage(): void {
-    if (this.targetFilePath.length === 0 || !this.isCopyFinished) {
-      promptAction.showToast({ message: $r("app.string.prompt_msg") });
-      return;
-    }
-    const want: Want = {
-      flags: wantConstant.Flags.FLAG_AUTH_WRITE_URI_PERMISSION | wantConstant.Flags.FLAG_AUTH_READ_URI_PERMISSION,
-      action: BigFileCopyConstants.ACTION,
-      uri: fileUri.getUriFromPath(this.targetFilePath),
-      type: BigFileCopyConstants.MIMETYPE
-    };
-    this.context.startAbility(want).then(() => {
-      console.info("open file success");
-    })
-  }
-
   // TODO 文件复制较为耗时，可放在子线程进行
   copyFile2Sandbox() {
     this.isCopyFinished = false;
@@ -106,7 +89,7 @@ export struct BigFileCopyView {
             type: ProgressType.Eclipse
           })
             .size({ width: BigFileCopyConstants.COMPONENT_SIZE, height: BigFileCopyConstants.COMPONENT_SIZE })
-            .style({ strokeWidth: $r("app.integer.progress_stroke_width"), enableSmoothEffect: this.isEnableSmooth })
+            .style({ strokeWidth: $r("app.integer.bigfilecopy_progress_stroke_width"), enableSmoothEffect: this.isEnableSmooth })
         } else {
           // TODO：知识点：Image组件加载沙箱路径需要加前缀 file://
           Image(BigFileCopyConstants.SANDBOX_PREFIX + this.targetFilePath)
@@ -118,13 +101,13 @@ export struct BigFileCopyView {
 
       Text(`当前复制进度：${this.progress}%`)
         .margin({ top: $r("sys.float.ohos_id_elements_margin_vertical_m") })
-      Button($r("app.string.copy_button_msg"))
+      Button($r("app.string.bigfilecopy_copy_button_msg"))
         .customButtonStyle()
         .enabled(!this.isCopyFinished)
         .onClick(() => {
           this.copyFile2Sandbox();
         })
-      Button($r("app.string.reset_button_msg"))
+      Button($r("app.string.bigfilecopy_reset_button_msg"))
         .customButtonStyle()
         .enabled(this.isCopyFinished)
         .onClick(() => {
@@ -132,15 +115,15 @@ export struct BigFileCopyView {
           this.isCopyFinished = false;
           this.setIsPreview(false);
         })
-      Button($r("app.string.preview_button_msg"))
+      Button($r("app.string.bigfilecopy_preview_button_msg"))
         .customButtonStyle()
         .enabled(this.isCopyFinished)
         .onClick(() => {
           this.setIsPreview(true);
         })
     }
-    .width($r("app.string.full_size"))
-    .height($r("app.string.full_size"))
+    .width($r("app.string.bigfilecopy_full_size"))
+    .height($r("app.string.bigfilecopy_full_size"))
     .justifyContent(FlexAlign.Center)
   }
 }
