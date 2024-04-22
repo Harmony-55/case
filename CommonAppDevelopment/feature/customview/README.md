@@ -17,12 +17,12 @@
 ```ts
 Text(title)
   .textAlign(TextAlign.Center)
-  .height($r('app.integer.width_and_height_value4'))
+  .height($r('app.integer.custom_view_width_and_height_value4'))
   .width(this.titleLengthRadix3 * title.length)
   .fontColor(this.currentIndex == idx ?
-            (this.wantGoIndex == idx ? $r('app.color.background_color1'):$r('app.color.background_color2')):
-            (this.wantGoIndex == idx ? $r('app.color.background_color1'):$r('app.color.background_color2')))
-  .fontSize(this.currentIndex == idx ? $r('app.integer.font_size2') : $r('app.integer.font_size1'))
+            (this.wantGoIndex == idx ? $r('app.color.custom_view_background_color1'):$r('app.color.custom_view_background_color2')):
+            (this.wantGoIndex == idx ? $r('app.color.custom_view_background_color1'):$r('app.color.custom_view_background_color2')))
+  .fontSize(this.currentIndex == idx ? $r('app.integer.custom_view_font_size2') : $r('app.integer.custom_view_font_size1'))
   .fontWeight(this.currentIndex == idx ? FontWeight.Bold : FontWeight.Normal)
   .onClick(() => {
     if (this.currentIndex != idx) {
