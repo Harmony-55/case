@@ -34,7 +34,7 @@ export struct CitySearch {
   // 搜索值
   @State changeValue: string = '';
   // 占位
-  @State placeholder: string = getContext().resourceManager.getStringSync($r('app.string.placeholder'));
+  @State placeholder: string = getContext().resourceManager.getStringSync($r('app.string.citysearch_placeholder'));
   // 搜索控制器
   controller: SearchController = new SearchController();
   // 是否展示搜索结果列表
@@ -48,12 +48,12 @@ export struct CitySearch {
       Search({ value: this.changeValue, placeholder: this.placeholder, controller: this.controller })
         .searchButton(SEARCH_BUTTON_TEXT)
         .width('100%')
-        .height($r('app.integer.search_height'))
-        .margin({ top: $r('app.integer.search_margin_top'), left: $r('app.integer.search_margin_left') })
-        .backgroundColor($r('app.color.search_bgc'))
+        .height($r('app.integer.citysearch_search_height'))
+        .margin({ top: $r('app.integer.citysearch_search_margin_top'), left: $r('app.integer.citysearch_search_margin_left') })
+        .backgroundColor($r('app.color.citysearch_search_bgc'))
         .placeholderColor(Color.Grey)
-        .placeholderFont({ size: $r('app.integer.placeholderFont_size'), weight: 400 })
-        .textFont({ size: $r('app.integer.placeholderFont_size'), weight: 400 })
+        .placeholderFont({ size: $r('app.integer.citysearch_placeholderFont_size'), weight: 400 })
+        .textFont({ size: $r('app.integer.citysearch_placeholderFont_size'), weight: 400 })
         .onSubmit((value: string) => {
           // 如果没有输入数据，就使用占位符作为默认数据
           if (value.length === 0) {
@@ -84,7 +84,7 @@ export struct CitySearch {
 
       // 城市列表组件
       CityView({ isSearchState: $isSearchState, changeValue:$changeValue })
-        .margin({ top: $r('app.integer.list_margin_top') })
+        .margin({ top: $r('app.integer.citysearch_list_margin_top') })
 
       // 搜索组件，将数据传递到搜索列表
       SearchView({ searchList: $searchList, isSearchState: $isSearchState, changeValue:$changeValue })
@@ -93,8 +93,8 @@ export struct CitySearch {
     }
     .width('100%')
     .height('100%')
-    .padding({ left: $r('app.integer.padding_left'), right: $r('app.integer.padding_right') })
-    .backgroundColor($r('app.color.bgc'))
+    .padding({ left: $r('app.integer.citysearch_padding_left'), right: $r('app.integer.citysearch_padding_right') })
+    .backgroundColor($r('app.color.citysearch_bgc'))
     .justifyContent(FlexAlign.Center)
     .alignItems(HorizontalAlign.Start)
   }
