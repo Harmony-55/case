@@ -63,10 +63,10 @@ export struct TransitionAnimationPage {
           .width('100%')
         })
       }
-      .columnsTemplate(getContext().resourceManager.getStringSync($r('app.string.two_fr').id))
+      .columnsTemplate(getContext().resourceManager.getStringSync($r("app.string.transition_animation_two_fr").id))
       .columnsGap(8)
       .rowsGap(8)
-      .backgroundColor($r('app.color.water_flow_background_color'))
+      .backgroundColor($r("app.color.transition_animation_water_flow_background_color"))
       .width('100%')
       .height('100%')
       .padding(8)
