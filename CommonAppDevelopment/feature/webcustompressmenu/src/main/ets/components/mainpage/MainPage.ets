@@ -70,9 +70,9 @@ export struct WebCustomPressMenu {
     //以垂直列表形式显示的菜单。
     Menu() {
       // 如果元素存在图片
-      if (this.param?.existsImageContents()) {
+      if (this.param?.getMediaType() === ContextMenuMediaType.Image) {
         MenuItem({
-          content: $r('app.string.copy_image'),
+          content: $r('app.string.web_press_copy_image'),
         })
           .width(MENU_ITEM_WIDTH_LEVEL1)
           .height(MENU_ITEM_HEIGHT)
@@ -84,7 +84,7 @@ export struct WebCustomPressMenu {
       // 如果元素可剪切
       if (this.param?.getEditStateFlags() === ContextMenuEditStateFlags.CAN_CUT) {
         MenuItem({
-          content: $r('app.string.cut'),
+          content: $r('app.string.web_press_cut'),
         })
           .width(MENU_ITEM_WIDTH_LEVEL1)
           .height(MENU_ITEM_HEIGHT)
@@ -96,7 +96,7 @@ export struct WebCustomPressMenu {
       // 如果元素可拷贝
       if (this.param?.getEditStateFlags() === ContextMenuEditStateFlags.CAN_PASTE) {
         MenuItem({
-          content: $r('app.string.copy'),
+          content: $r('app.string.web_press_copy'),
         })
           .width(MENU_ITEM_WIDTH_LEVEL1)
           .height(MENU_ITEM_HEIGHT)
@@ -108,7 +108,7 @@ export struct WebCustomPressMenu {
       // 如果元素可粘贴
       if (this.param?.getEditStateFlags() === ContextMenuEditStateFlags.CAN_PASTE) {
         MenuItem({
-          content: $r('app.string.paste'),
+          content: $r('app.string.web_press_paste'),
         })
           .width(MENU_ITEM_WIDTH_LEVEL1)
           .height(MENU_ITEM_HEIGHT)
@@ -120,7 +120,7 @@ export struct WebCustomPressMenu {
       // 如果元素可全选
       if (this.param?.getEditStateFlags() === ContextMenuEditStateFlags.CAN_PASTE) {
         MenuItem({
-          content: $r('app.string.select_all'),
+          content: $r('app.string.web_press_select_all'),
         })
           .width(MENU_ITEM_WIDTH_LEVEL1)
           .height(MENU_ITEM_HEIGHT)
@@ -133,7 +133,7 @@ export struct WebCustomPressMenu {
       if (this.linkUrl) {
         // 浏览器打开链接
         MenuItem({
-          content: $r('app.string.open_link'),
+          content: $r('app.string.web_press_open_link'),
         })
           .width(MENU_ITEM_WIDTH_LEVEL2)
           .height(MENU_ITEM_HEIGHT)
@@ -153,7 +153,7 @@ export struct WebCustomPressMenu {
           })
         // 复制链接
         MenuItem({
-          content: $r('app.string.copy_link'),
+          content: $r('app.string.web_press_copy_link'),
         })
           .width(MENU_ITEM_WIDTH_LEVEL1)
           .height(MENU_ITEM_HEIGHT)
@@ -172,7 +172,7 @@ export struct WebCustomPressMenu {
       // 判断是否输入框
       if (this.inputType !== ContextMenuInputFieldType.None) {
         MenuItem({
-          content: $r('app.string.input_field'),
+          content: $r('app.string.web_press_input_field'),
         })
           .width(MENU_ITEM_WIDTH_LEVEL1)
           .height(MENU_ITEM_HEIGHT)
@@ -224,8 +224,8 @@ export struct WebCustomPressMenu {
             }
           })
     }
-    .width($r('app.string.full_size'))
-    .height($r('app.string.full_size'))
+    .width($r('app.string.web_press_full_size'))
+    .height($r('app.string.web_press_full_size'))
   }
 
   /**

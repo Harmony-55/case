@@ -115,10 +115,10 @@ export struct CardSwiperAnimation {
       .onAnimationStart((index, targetIndex) => {
         this.calculateOffset(targetIndex);
       })
-      .height($r('app.integer.swiper_height'))
+      .height($r('app.integer.card_swiper_swiper_height'))
     }
-    .width($r('app.string.full_size'))
-    .height($r('app.string.full_size'))
+    .width($r('app.string.card_swiper_full_size'))
+    .height($r('app.string.card_swiper_full_size'))
     .justifyContent(FlexAlign.Center)
   }
 
