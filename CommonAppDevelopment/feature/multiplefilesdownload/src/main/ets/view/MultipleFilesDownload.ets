@@ -65,6 +65,8 @@ export struct MultipleFilesDownload {
   @State isStartAllDownload: boolean = false;
   // 待下载任务数量
   @State downloadCount: number = 0;
+  // 下载失败任务数量。当所有任务下载失败时，"全部暂停"状态重置为"全部开始"。
+  @State downloadFailCount: number = 0;
   // 分段按钮，仅用于ux展示
   @State tabOptions: SegmentButtonOptions = SegmentButtonOptions.tab({
     buttons: [{ text: $r('app.string.file_upload') }, { text: $r('app.string.download_list') }, {
@@ -153,7 +155,8 @@ export struct MultipleFilesDownload {
             FileDownloadItem({
               downloadConfig: item, // 文件下载配置
               isStartAllDownload: this.isStartAllDownload, // 是否全部开始下载
-              downloadCount: this.downloadCount // 待下载任务数量
+              downloadCount: this.downloadCount, // 待下载任务数量
+              downloadFailCount: this.downloadFailCount // 下载失败任务数量
             })
           }.margin({ bottom: $r('app.integer.margin_bottom_18') })
         }, (item: request.agent.Config) => JSON.stringify(item))
