@@ -240,24 +240,24 @@ export struct FileDownloadItem {
 
   build() {
     RelativeContainer() {
-      Image($r('app.media.file'))
-        .height($r('app.integer.image_size_50'))
-        .width($r('app.integer.image_size_50'))
+      Image($r('app.media.multiple_files_download_file'))
+        .height($r('app.integer.multiple_files_download_image_size_fifty'))
+        .width($r('app.integer.multiple_files_download_image_size_fifty'))
         .id('fileImage')
 
       Text(this.fileName)
-        .fontSize($r('app.integer.text_font_size_14'))
-        .padding({ left: $r('app.integer.padding_20') })
+        .fontSize($r('app.integer.multiple_files_download_text_font_size_fourteen'))
+        .padding({ left: $r('app.integer.multiple_files_download_padding_twenty') })
         .alignRules({
           left: { anchor: 'fileImage', align: HorizontalAlign.End }
         })
         .id('fileName')
 
-      Image(this.downloading ? $r('app.media.start') : $r('app.media.stop'))
+      Image(this.downloading ? $r('app.media.multiple_files_download_start') : $r('app.media.multiple_files_download_stop'))
         .visibility(this.isShow ? Visibility.Visible : Visibility.Hidden)
-        .height($r('app.integer.image_size_25'))
-        .width($r('app.integer.image_size_25'))
-        .margin({ top: $r('app.integer.margin_top_7') })
+        .height($r('app.integer.multiple_files_download_image_size_twenty_five'))
+        .width($r('app.integer.multiple_files_download_image_size_twenty_five'))
+        .margin({ top: $r('app.integer.multiple_files_download_margin_top_seven') })
         .alignRules({
           right: { anchor: '__container__', align: HorizontalAlign.End }
         })
@@ -265,17 +265,17 @@ export struct FileDownloadItem {
         .onClick(() => {
           // 这里未做实际功能，仅做展示
           AlertDialog.show({
-            message: $r('app.string.function_only_display_purposes'),
+            message: $r('app.string.multiple_files_download_function_only_display_purposes'),
             alignment: DialogAlignment.Center
           });
         })
 
       Text(this.sCurrentDownloadSize + "/" + this.sFileSize)
-        .fontSize($r('app.integer.text_font_size_12'))
-        .width($r('app.string.text_width_40'))
-        .fontColor($r('app.color.donwnolad_text_font_color'))
-        .margin({ top: $r('app.integer.margin_top_7') })
-        .padding({ left: $r('app.integer.padding_20') })
+        .fontSize($r('app.integer.multiple_files_download_text_font_size_twelve'))
+        .width($r('app.string.multiple_files_download_text_width'))
+        .fontColor($r('app.color.multiple_files_download_text_font_color'))
+        .margin({ top: $r('app.integer.multiple_files_download_margin_top_seven') })
+        .padding({ left: $r('app.integer.multiple_files_download_padding_twenty') })
         .alignRules({
           top: { anchor: 'downloadImage', align: VerticalAlign.Center },
           left: { anchor: 'fileImage', align: HorizontalAlign.End }
@@ -283,9 +283,9 @@ export struct FileDownloadItem {
         .id('downloadVal')
 
       Text(this.state)
-        .fontSize($r('app.integer.text_font_size_12'))
-        .fontColor($r('app.color.donwnolad_text_font_color'))
-        .margin({ top: $r('app.integer.margin_top_7') })
+        .fontSize($r('app.integer.multiple_files_download_text_font_size_twelve'))
+        .fontColor($r('app.color.multiple_files_download_text_font_color'))
+        .margin({ top: $r('app.integer.multiple_files_download_margin_top_seven') })
         .alignRules({
           top: { anchor: 'downloadImage', align: VerticalAlign.Center },
           left: { anchor: 'downloadVal', align: HorizontalAlign.End },
@@ -298,11 +298,11 @@ export struct FileDownloadItem {
           top: { anchor: "fileImage", align: VerticalAlign.Bottom }
         })
         .value(this.nCurrentDownloadSize)
-        .height($r('app.integer.progress_height'))
-        .margin({ top: $r('app.integer.margin_top_5') })
+        .height($r('app.integer.multiple_files_download_progress_height'))
+        .margin({ top: $r('app.integer.multiple_files_download_margin_top_five') })
         .id("progress")
     }
-    .width($r('app.string.relative_container_width'))
-    .height($r('app.string.relative_container_height'))
+    .width($r('app.string.multiple_files_download_relative_container_width'))
+    .height($r('app.string.multiple_files_download_relative_container_height'))
   }
 }

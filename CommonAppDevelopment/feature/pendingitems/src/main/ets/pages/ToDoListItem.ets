@@ -43,7 +43,7 @@ export struct ToDoListItem {
         if (!this.isEdited) {
           Row() {
             if (this.toDoItem.isFinished) {
-              Image($r('app.media.ic_public_ok_filled'))
+              Image($r('app.media.pendingitems_ic_public_ok_filled'))
                 .width(STYLE_CONFIG.IMAGE_ICON_OK_SIZE)
                 .aspectRatio(1)
                 .borderRadius(STYLE_CONFIG.IMAGE_ICON_OK_SIZE)
@@ -84,23 +84,23 @@ export struct ToDoListItem {
         }
         Blank()
         if (this.isEdited) {
-          Image($r('app.media.ic_public_ok_filled'))
+          Image($r('app.media.pendingitems_ic_public_ok_filled'))
             .width(STYLE_CONFIG.MENU_IMAGE_SIZE)
             .aspectRatio(1)
             .onClick(() => {
               this.isEdited = false;
             })
         } else {
-          Text($r('app.string.edit'))
+          Text($r('app.string.pendingitems_edit'))
             .fontColor($r('sys.color.ohos_id_color_text_secondary'))
             .onClick(() => {
               this.isEdited = true;
             })
         }
       }
-      .width($r('app.string.max_size'))
+      .width($r('app.string.pendingitems_max_size'))
     }
-    .width($r('app.string.max_size'))
+    .width($r('app.string.pendingitems_max_size'))
     .height(STYLE_CONFIG.TODO_ITEM_HEIGHT)
     .padding({
       left: $r('sys.float.ohos_id_default_padding_start'),

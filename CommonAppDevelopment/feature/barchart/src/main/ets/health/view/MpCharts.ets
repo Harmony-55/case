@@ -42,78 +42,78 @@ export struct MpCharts {
         Column() {
           Row() {
             Row() {
-              Text($r('app.string.barchart_fitness_record'))
+              Text($r('app.string.bar_chart_health_fitness_record'))
                 .font({
-                  size: $r('app.integer.barchart_font_size_24'),
+                  size: $r('app.integer.bar_chart_health_font_size_twenty_four'),
                   weight: FontWeight.Bold,
-                  family: $r('app.string.barchart_font_family')
+                  family: $r('app.string.bar_chart_health_font_family')
                 })
 
-              Text($r('app.string.barchart_fitness_date'))
+              Text($r('app.string.bar_chart_health_fitness_date'))
                 .font({
-                  size: $r('app.integer.barchart_font_size_20'),
+                  size: $r('app.integer.bar_chart_health_font_size_twenty'),
                   weight: FontWeight.Bold,
-                  family: $r('app.string.barchart_font_family')
+                  family: $r('app.string.bar_chart_health_font_family')
                 })
                 .fontColor(Color.Gray)
-                .margin({ left: $r('app.integer.barchart_margin_10') })
+                .margin({ left: $r('app.integer.bar_chart_health_margin_ten') })
                 .alignSelf(ItemAlign.End)
             }
 
-            Text($r('app.string.barchart_fitness_rate'))
-              .font({ size: $r('app.integer.barchart_font_size_18'), family: $r('app.string.barchart_font_family') })
+            Text($r('app.string.bar_chart_health_fitness_rate'))
+              .font({ size: $r('app.integer.bar_chart_health_font_size_eighteen'), family: $r('app.string.bar_chart_health_font_family') })
               .alignSelf(ItemAlign.End)
 
           }
           .width('100%')
           .alignItems(VerticalAlign.Bottom)
           .justifyContent(FlexAlign.SpaceBetween)
-          .margin({ bottom: $r('app.integer.barchart_margin_20') })
+          .margin({ bottom: $r('app.integer.bar_chart_health_margin_twenty') })
 
           // 柱状图组件
           BarCharts()
         }
-        .width($r('app.string.barchart_layout_100'))
+        .width($r('app.string.bar_chart_health_layout_full_size'))
         .backgroundColor(Color.White)
-        .border({ radius: $r('app.integer.barchart_radius_20') })
-        .shadow({ radius: $r('app.integer.barchart_radius_10'), color: Color.Gray })
-        .padding($r('app.integer.barchart_padding_20'))
+        .border({ radius: $r('app.integer.bar_chart_health_radius_twenty') })
+        .shadow({ radius: $r('app.integer.bar_chart_health_radius_ten'), color: Color.Gray })
+        .padding($r('app.integer.bar_chart_health_padding_twenty'))
       }
-      .margin({ bottom: $r('app.integer.barchart_margin_20') })
+      .margin({ bottom: $r('app.integer.bar_chart_health_margin_twenty') })
 
       ListItem() {
         Column() {
           Row() {
-            Text($r('app.string.barchart_health_record'))
+            Text($r('app.string.bar_chart_health_record'))
               .font({
-                size: $r('app.integer.barchart_font_size_24'),
+                size: $r('app.integer.bar_chart_health_font_size_twenty_four'),
                 weight: FontWeight.Bold,
-                family: $r('app.string.barchart_font_family')
+                family: $r('app.string.bar_chart_health_font_family')
               })
 
-            Text($r('app.string.barchart_health_date'))
+            Text($r('app.string.bar_chart_health_date'))
               .font({
-                size: $r('app.integer.barchart_font_size_20'),
+                size: $r('app.integer.bar_chart_health_font_size_twenty'),
                 weight: FontWeight.Bold,
-                family: $r('app.string.barchart_font_family')
+                family: $r('app.string.bar_chart_health_font_family')
               })
               .fontColor(Color.Gray)
-              .margin({ left: $r('app.integer.barchart_margin_10') })
+              .margin({ left: $r('app.integer.bar_chart_health_margin_ten') })
               .alignSelf(ItemAlign.End)
           }
-          .width($r('app.string.barchart_layout_100'))
+          .width($r('app.string.bar_chart_health_layout_full_size'))
           .alignItems(VerticalAlign.Bottom)
-          .margin({ bottom: $r('app.integer.barchart_margin_20') })
+          .margin({ bottom: $r('app.integer.bar_chart_health_margin_twenty') })
 
           Divider()
-            .margin({ bottom: $r('app.integer.barchart_margin_20') })
-            .color($r('app.color.barchart_divider'))
+            .margin({ bottom: $r('app.integer.bar_chart_health_margin_twenty') })
+            .color($r('app.color.bar_chart_health_divider'))
 
-          Text($r('app.string.barchart_heart_rate'))
+          Text($r('app.string.bar_chart_health_heart_rate'))
             .font({
-              size: $r('app.integer.barchart_font_size_20'),
+              size: $r('app.integer.bar_chart_health_font_size_twenty'),
               weight: FontWeight.Bold,
-              family: $r('app.string.barchart_font_family')
+              family: $r('app.string.bar_chart_health_font_family')
             })
             .alignSelf(ItemAlign.Start)
           // 曲线图组件
@@ -123,11 +123,11 @@ export struct MpCharts {
             referenceData: HEART_RATE_REFERENCE_DATA
           })
 
-          Text($r('app.string.barchart_step_number'))
+          Text($r('app.string.bar_chart_health_step_number'))
             .font({
-              size: $r('app.integer.barchart_font_size_20'),
+              size: $r('app.integer.bar_chart_health_font_size_twenty'),
               weight: FontWeight.Bold,
-              family: $r('app.string.barchart_font_family')
+              family: $r('app.string.bar_chart_health_font_family')
             })
             .alignSelf(ItemAlign.Start)
           // 曲线图组件
@@ -137,17 +137,17 @@ export struct MpCharts {
             referenceData: STEP_NUMBER_REFERENCE_DATA
           })
         }
-        .width($r('app.string.barchart_layout_100'))
+        .width($r('app.string.bar_chart_health_layout_full_size'))
         .backgroundColor(Color.White)
-        .border({ radius: $r('app.integer.barchart_radius_20') })
-        .shadow({ radius: $r('app.integer.barchart_radius_10'), color: Color.Gray })
-        .padding($r('app.integer.barchart_padding_20'))
+        .border({ radius: $r('app.integer.bar_chart_health_radius_twenty') })
+        .shadow({ radius: $r('app.integer.bar_chart_health_radius_ten'), color: Color.Gray })
+        .padding($r('app.integer.bar_chart_health_padding_twenty'))
       }
     }
-    .height($r('app.string.barchart_layout_100'))
+    .height($r('app.string.bar_chart_health_layout_full_size'))
     .backgroundColor(Color.Gray)
-    .padding($r('app.integer.barchart_padding_10'))
-    .width($r('app.string.barchart_layout_100'))
+    .padding($r('app.integer.bar_chart_health_padding_ten'))
+    .width($r('app.string.bar_chart_health_layout_full_size'))
   }
 }
 
