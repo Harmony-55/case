@@ -87,7 +87,7 @@ export struct CustomCalendarPickerDialog {
     Text(text)
       .backgroundColor($r('app.color.ohos_id_color_sub_background'))
       .width('100%')
-      .height($r('app.integer.text_height'))
+      .height($r('app.integer.customcalendarpickerdialog_text_height'))
       .textAlign(TextAlign.Center)
   }
 
@@ -95,7 +95,7 @@ export struct CustomCalendarPickerDialog {
   build() {
     Column({space: ELEMENTS_MARGIN}) {
       // 显示'出发日期'
-      Text($r('app.string.departure_date'))
+      Text($r('app.string.customcalendarpickerdialog_departure_date'))
         .fontSize($r('app.string.ohos_id_text_size_headline'))
 
       // 显示周信息，从周日开始到周六
@@ -109,7 +109,7 @@ export struct CustomCalendarPickerDialog {
               .height($r('app.string.ohos_id_text_size_headline'))
               .fontColor(weekInformation === SUNDAY || weekInformation === SATURDAY ? $r('app.color.ohos_id_color_warning') : $r('app.color.ohos_id_color_text_primary'))
           }
-          .width($r('app.string.week_width'))
+          .width($r('app.string.customcalendarpickerdialog_week_width'))
         })
       }
       .width('100%')
@@ -163,7 +163,7 @@ export struct CustomCalendarPickerDialog {
           }
         })
       }
-      .height($r('app.string.calendar_height'))
+      .height($r('app.string.customcalendarpickerdialog_calendar_height'))
       .width('100%')
       .edgeEffect(EdgeEffect.None)
       .scrollBar(BarState.Off)
