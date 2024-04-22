@@ -121,10 +121,10 @@ struct FaultArea {
       } else {
         ListItem() {
           // 根据被点击事件的下标响应指定的信息
-          Text(this.eventIndex === 0 ? $r('app.string.crash_event_message') :
-            (this.eventIndex === 1 ? $r('app.string.freeze_event_message') :
-              (this.faultSign ? $r('app.string.data_delay_toast') :
-              $r('app.string.no_message'))))
+          Text(this.eventIndex === 0 ? $r('app.string.application_exception_crash_event_message') :
+            (this.eventIndex === 1 ? $r('app.string.application_exception_freeze_event_message') :
+              (this.faultSign ? $r('app.string.application_exception_data_delay_toast') :
+              $r('app.string.application_exception_no_message'))))
         }
       }
     }
