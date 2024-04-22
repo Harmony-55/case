@@ -37,14 +37,14 @@ struct BookPage {
   build() {
     // TODO: 知识点: 创建文本组件。创建时添加rotate属性，用来控制组件旋转。
     Text(`${this.pageNum}`)
-      .fontSize($r('app.integer.common_font_size'))
+      .fontSize($r('app.integer.page_turning_animation_font_size'))
       .fontColor(Color.White)
       .fontWeight(FontWeight.Bold)
       .textAlign(TextAlign.Center)
-      .backgroundColor($r('app.color.common_color_dark_blue'))
-      .width($r('app.string.common_text_width'))
-      .height($r('app.string.common_text_height'))
-      .borderRadius($r('app.integer.common_border_radius'))
+      .backgroundColor($r('app.color.page_turning_animation_color_dark_blue'))
+      .width($r('app.string.page_turning_animation_text_width'))
+      .height($r('app.string.page_turning_animation_text_height'))
+      .borderRadius($r('app.integer.page_turning_animation_border_radius'))
       .rotate({
         // 使用rotate属性控制旋转
         x: 0,
@@ -144,11 +144,11 @@ export struct PageTurningAnimation {
       }
 
       // 添加两个页面间的分隔线
-      Divider().strokeWidth(5).color(Color.White).height($r('app.string.divider_height')).vertical(true)
+      Divider().strokeWidth(5).color(Color.White).height($r('app.string.page_turning_animation_divider_height')).vertical(true)
     }
-    .width($r('app.string.common_stack_width'))
-    .height($r('app.string.common_stack_height'))
-    .backgroundColor($r('app.color.stack_background_color'))
+    .width($r('app.string.page_turning_animation_stack_width'))
+    .height($r('app.string.page_turning_animation_stack_height'))
+    .backgroundColor($r('app.color.page_turning_animation_stack_background_color'))
   }
 }
 
