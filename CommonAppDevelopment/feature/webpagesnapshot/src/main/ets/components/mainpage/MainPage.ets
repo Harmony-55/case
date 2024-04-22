@@ -91,31 +91,31 @@ export struct WebPageSnapshot {
     }) {
       // 标题Header栏
       Row() {
-        Text($r('app.string.page_title'))
-          .fontSize($r('app.string.ohos_id_text_size_headline'))
+        Text($r('app.string.web_snap_page_title'))
+          .fontSize($r('app.string.web_snap_ohos_id_text_size_headline'))
           .fontWeight(FontWeight.Medium)
-        Button($r('app.string.snapshot_button_title'))
+        Button($r('app.string.web_snap_snapshot_button_title'))
           .width(Constants.BUTTON_WIDTH)
           .onClick(() => {
             this.snapShot();
           })
       }
-      .width($r('app.string.full_size'))
+      .width($r('app.string.web_snap_full_size'))
       .justifyContent(FlexAlign.SpaceBetween)
 
       Stack() {
         // 截图过程的遮罩层，避免用户察觉屏幕快速滑动，提高用户体验
         Image(this.webMaskImage)
-          .width($r('app.string.full_size'))
-          .height($r('app.string.full_size'))
+          .width($r('app.string.web_snap_full_size'))
+          .height($r('app.string.web_snap_full_size'))
           .zIndex(this.webMaskImageZIndex)
 
         Web({
           src: this.webPageUrl,
           controller: this.webviewController
         })
-          .width($r('app.string.full_size'))
-          .height($r('app.string.full_size'))
+          .width($r('app.string.web_snap_full_size'))
+          .height($r('app.string.web_snap_full_size'))
           .id(Constants.WEB_ID)
           .onAreaChange((oldValue, newValue) => {
             // TODO: 高性能知识点: onAreaChange为高频回调，组件变动时每帧都会调用，避免冗余和耗时操作。
@@ -153,15 +153,15 @@ export struct WebPageSnapshot {
             logger.info(TAG, `Web page current position (x: ${event.xOffset}, y: ${event.yOffset})`);
           })
       }
-      .width($r('app.string.full_size'))
+      .width($r('app.string.web_snap_full_size'))
       .layoutWeight(1)
-      .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
+      .borderRadius($r('app.string.web_snap_ohos_id_corner_radius_default_m'))
       .bindContentCover($$this.isShowSnapPopup, this.screenShotPopup(), { modalTransition: ModalTransition.NONE })
     }
-    .margin($r('app.string.ohos_id_card_margin_start'))
-    .padding($r('app.string.ohos_id_card_padding_start'))
-    .width($r('app.string.full_size'))
-    .height($r('app.string.full_size'))
+    .margin($r('app.string.web_snap_ohos_id_card_margin_start'))
+    .padding($r('app.string.web_snap_ohos_id_card_padding_start'))
+    .width($r('app.string.web_snap_full_size'))
+    .height($r('app.string.web_snap_full_size'))
   }
 
   /**
@@ -229,7 +229,7 @@ export struct WebPageSnapshot {
     this.webMaskImageZIndex = Constants.MASK_TOP_LAYER;
     this.webviewController.scrollTo(0, 0);
     promptAction.showToast({
-      message: $r('app.string.prompt_snapshotting'),
+      message: $r('app.string.web_snap_prompt_snapshotting'),
       duration: Constants.PROMPT_SNAPSHOT_DURATION
     });
     this.setPopupCenter();
@@ -301,7 +301,7 @@ export struct WebPageSnapshot {
         imagePackerApi.packToFile(this.mergedImage, file.fd, packOpts).then(() => {
           logger.info(TAG, `Succeeded in packToFile`);
           promptAction.showToast({
-            message: $r('app.string.saved_to_album'),
+            message: $r('app.string.web_snap_saved_to_album'),
             duration: Constants.SAVED_TO_ALBUM_PROMPT_DURATION
           })
         }).catch((error: BusinessError) => {
@@ -349,16 +349,16 @@ export struct WebPageSnapshot {
         this.previewWindow();
       } else {
         // 提示截图中的弹窗
-        Text($r('app.string.popup_prompt_snapshotting'))
-          .backgroundColor($r('app.string.text_popup_backgroundcolor'))
+        Text($r('app.string.web_snap_popup_prompt_snapshotting'))
+          .backgroundColor($r('app.string.web_snap_text_popup_backgroundcolor'))
           .borderRadius(Constants.BORDER_RADIUS)
           .width(Constants.TEXT_POPUP_WIDTH)
           .height(Constants.TEXT_POPUP_HEIGHT)
           .padding(Constants.TEXT_POPUP_PADDING)
       }
     }
-    .width($r('app.string.full_size'))
-    .height(($r('app.string.full_size')))
+    .width($r('app.string.web_snap_full_size'))
+    .height(($r('app.string.web_snap_full_size')))
     .justifyContent(FlexAlign.Center)
     .onClick(() => {
       // 点击弹窗周围，缩小中间预览大窗到左下角
@@ -405,8 +405,8 @@ export struct WebPageSnapshot {
       }
       .borderRadius(Constants.BORDER_RADIUS)
     }
-    .width($r('app.string.full_size'))
-    .height($r('app.string.full_size'))
+    .width($r('app.string.web_snap_full_size'))
+    .height($r('app.string.web_snap_full_size'))
     .onScroll(() => {
       this.previewerScrollYOffset = this.previewerScroller.currentOffset().yOffset;
     })
@@ -425,11 +425,11 @@ export struct WebPageSnapshot {
         .onClick(async (event, result) => {
           this.saveSnapshot(result);
         })
-        .backgroundColor($r('app.string.button_backgrounp_color'))
+        .backgroundColor($r('app.string.web_snap_button_backgrounp_color'))
         .width(Constants.BUTTON_WIDTH)
 
-      Button($r('app.string.cancel'))
-        .backgroundColor($r('app.string.button_backgrounp_color'))
+      Button($r('app.string.web_snap_cancel'))
+        .backgroundColor($r('app.string.web_snap_button_backgrounp_color'))
         .width(Constants.BUTTON_WIDTH)
         .onClick(() => {
           // 恢复一切状态
@@ -443,7 +443,7 @@ export struct WebPageSnapshot {
       top: Constants.BUTTON_BAR_PADDING,
       bottom: Constants.BUTTON_BAR_PADDING
     })
-    .backgroundColor($r('app.string.window_bottom_backgrounp_color'))
+    .backgroundColor($r('app.string.web_snap_window_bottom_backgrounp_color'))
     .animation({
       duration: Constants.ANIMATE_DURATION,
       curve: Curve.Friction
