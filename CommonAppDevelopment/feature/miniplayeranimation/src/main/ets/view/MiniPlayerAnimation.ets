@@ -20,7 +20,7 @@ import Constants from '../model/Constants'; // 常量类
 import display from '@ohos.display'; // 屏幕属性模块。本例用于获取屏幕宽高信息。
 import window from '@ohos.window'; // 窗口模块。本例用于获取屏幕中顶部和底部非安全区域高度。
 import common from '@ohos.app.ability.common';
-import animator, { AnimatorOptions, AnimatorResult } from '@ohos.animator'; // 动画模块
+import animator, { AnimatorResult } from '@ohos.animator'; // 动画模块
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 
 /**
