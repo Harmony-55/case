@@ -48,17 +48,17 @@ export default struct CustomScanCtrlComp {
     Column() {
       Flex({ justifyContent: FlexAlign.SpaceBetween }) {
         // 自定义退出按钮
-        Image($r('app.media.scan_close'))
+        Image($r('app.media.custom_scan_close'))
           .width(CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE)
           .height(CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE)
           .fillColor(Color.White)
           .backgroundColor(Color.Gray)
           .alignSelf(ItemAlign.Start)
           .margin({
-            top: $r('app.integer.btn_scan_close_margin_top'),
-            left: $r('app.integer.btn_scan_close_margin_left')
+            top: $r('app.integer.custom_scan_btn_scan_close_margin_top'),
+            left: $r('app.integer.custom_scan_btn_scan_close_margin_left')
           })
-          .padding($r('app.integer.btn_scan_close_padding'))
+          .padding($r('app.integer.custom_scan_btn_scan_close_padding'))
           .clip(new Circle({
             width: CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE,
             height: CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE
@@ -67,17 +67,17 @@ export default struct CustomScanCtrlComp {
             DynamicsRouter.pop();
           })
         // 自定义退出按钮
-        Image($r('app.media.scan_picture'))
+        Image($r('app.media.custom_scan_picture'))
           .width(CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE)
           .height(CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE)
           .fillColor(Color.White)
           .backgroundColor(Color.Gray)
           .alignSelf(ItemAlign.Start)
           .margin({
-            top: $r('app.integer.btn_scan_close_margin_top'),
-            right: $r('app.integer.btn_scan_close_margin_left')
+            top: $r('app.integer.custom_scan_btn_scan_close_margin_top'),
+            right: $r('app.integer.custom_scan_btn_scan_close_margin_left')
           })
-          .padding($r('app.integer.btn_scan_close_padding'))
+          .padding($r('app.integer.custom_scan_btn_scan_close_padding'))
           .clip(new Circle({
             width: CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE,
             height: CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE
@@ -97,18 +97,18 @@ export default struct CustomScanCtrlComp {
           .opacity(this.dividerOpacity)
           .backgroundColor(Color.Blue)
       }
-      .width($r('app.string.scan_ani_width'))
-      .height($r('app.string.scan_ani_height'))
+      .width($r('app.string.custom_scan_scan_ani_width'))
+      .height($r('app.string.custom_scan_scan_ani_height'))
 
       // 扫描二维码文案
-      Text($r('app.string.text_put_code_to_scan'))
-        .height($r('app.string.text_scan_height'))
-        .fontSize($r('app.integer.text_scan_font_size'))
+      Text($r('app.string.custom_scan_text_put_code_to_scan'))
+        .height($r('app.string.custom_scan_text_scan_height'))
+        .fontSize($r('app.integer.custom_scan_text_scan_font_size'))
         .fontColor(Color.White)
-        .margin({ top: $r('app.integer.text_scan_margin_top') })
+        .margin({ top: $r('app.integer.custom_scan_text_scan_margin_top') })
 
       // 闪光灯按钮，启动相机流后才能使用
-      Image($r('app.media.scan_camera_light'))
+      Image($r('app.media.custom_scan_camera_light'))
         .width(CommonConstants.SCAN_CTRL_BTN_LIGHT_SIZE)
         .height(CommonConstants.SCAN_CTRL_BTN_LIGHT_SIZE)
         .fillColor(this.isCameraLightOpen ? Color.Yellow : Color.White)
