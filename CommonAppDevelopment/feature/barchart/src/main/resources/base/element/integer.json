@@ -1,83 +1,83 @@
 {
   "integer": [
     {
-      "name": "barchart_common_padding_top",
+      "name": "bar_chart_padding_top",
       "value": 5
     },
     {
-      "name": "barchart_common_margin_left",
+      "name": "bar_chart_margin_left",
       "value": 10
     },
     {
-      "name": "barchart_common_radius",
+      "name": "bar_chart_radius",
       "value": 10
     },
     {
-      "name": "barchart_common_padding",
+      "name": "bar_chart_padding",
       "value": 10
     },
     {
-      "name": "barchart_font_size_24",
+      "name": "bar_chart_health_font_size_twenty_four",
       "value": 24
     },
     {
-      "name": "barchart_font_size_20",
+      "name": "bar_chart_health_font_size_twenty",
       "value": 20
     },
     {
-      "name": "barchart_font_size_18",
+      "name": "bar_chart_health_font_size_eighteen",
       "value": 18
     },
     {
-      "name": "barchart_margin_5",
+      "name": "bar_chart_health_margin_five",
       "value": 5
     },
     {
-      "name": "barchart_margin_10",
+      "name": "bar_chart_health_margin_ten",
       "value": 10
     },
     {
-      "name": "barchart_margin_20",
+      "name": "bar_chart_health_margin_twenty",
       "value": 20
     },
     {
-      "name": "barchart_padding_4",
+      "name": "bar_chart_health_padding_four",
       "value": 4
     },
     {
-      "name": "barchart_padding_10",
+      "name": "bar_chart_health_padding_ten",
       "value": 10
     },
     {
-      "name": "barchart_padding_20",
+      "name": "bar_chart_health_padding_twenty",
       "value": 20
     },
     {
-      "name": "barchart_radius_20",
+      "name": "bar_chart_health_radius_twenty",
       "value": 20
     },
     {
-      "name": "barchart_radius_6",
+      "name": "bar_chart_health_radius_six",
       "value": 6
     },
     {
-      "name": "barchart_radius_10",
+      "name": "bar_chart_health_radius_ten",
       "value": 10
     },
     {
-      "name": "barchart_font_size_12",
+      "name": "bar_chart_health_font_size_twelve",
       "value": 12
     },
     {
-      "name": "barchart_border_width_1",
+      "name": "bar_chart_health_border_width_one",
       "value": 1
     },
     {
-      "name": "barchart_margin_right_25",
+      "name": "bar_chart_margin_right_twenty_five",
       "value": 25
     },
     {
-      "name": "barchart_common_radius_top",
+      "name": "bar_chart_radius_top",
       "value": 8
     }
   ]
