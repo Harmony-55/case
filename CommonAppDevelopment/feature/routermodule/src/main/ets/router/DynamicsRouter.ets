@@ -68,7 +68,7 @@ export class DynamicsRouter {
   }
 
   // 通过获取页面栈跳转到指定页面
-  public static async push(routerInfo: RouterInfo, param?: string, isAnimate?: boolean): Promise<void> {
+  public static async push(routerInfo: RouterInfo, param?: string, isAnimated?: boolean): Promise<void> {
     const pageName: string = routerInfo.pageName;
     const moduleName: string = routerInfo.moduleName;
     // 动态加载模块是否成功
@@ -91,7 +91,7 @@ export class DynamicsRouter {
       // 使用moduleName和pageName生成builderName，通过pushPath加载页面
       const builderName: string = moduleName + "/" + pageName;
       // 查找到对应的路由栈进行跳转
-      DynamicsRouter.getNavPathStack().pushPath({ name: builderName, param: param }, isAnimate);
+      DynamicsRouter.getNavPathStack().pushPath({ name: builderName, param: param }, isAnimated);
       // 自定义栈也加入指定页面
       DynamicsRouter.routerStack.push(routerInfo);
       const referrerModel: RouterInfo = DynamicsRouter.routerStack[DynamicsRouter.routerStack.length - 2];
