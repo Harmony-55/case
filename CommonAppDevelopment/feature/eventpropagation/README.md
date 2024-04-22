@@ -32,28 +32,28 @@ struct ClickEvent {
 
   build() {
     Column() {
-      Text($r('app.string.click_event_title'))
-        .fontSize($r('app.integer.describe_text_font_size'))
-        .width('100%')
-        .margin($r('app.integer.common_space_size'))
+      Text($r('app.string.event_propagation_click_event_title'))
+        .width($r('app.string.event_propagation_common_container_width'))
         .textAlign(TextAlign.Start)
       Column() {
-        Text($r('app.string.parent_component_text'))
-          .fontSize($r('app.integer.parent_component_text_font_size'))
-          .margin($r('app.integer.common_space_size'))
+        Text($r('app.string.event_propagation_parent_component_text'))
+          .margin($r('app.string.ohos_id_elements_margin_vertical_m'))
         // 父组件响应次数
         Row() {
-          Text($r('app.string.parent_component_response_times_text'))
-            .fontSize($r('app.integer.response_text_font_size'))
+          Text($r('app.string.event_propagation_parent_component_response_times_text'))
           Text(`${this.parentCompResponseTimes}`)
-            .fontSize($r('app.integer.response_text_font_size'))
-        }.margin({ top: $r('app.integer.common_space_size'), bottom: $r('app.integer.common_space_size') })
+        }
+        .margin({
+          top: $r('app.string.ohos_id_elements_margin_vertical_m'),
+          bottom: $r('app.string.ohos_id_elements_margin_vertical_m')
+        })
 
         Column() {
-          Button(this.isEnabled ? $r('app.string.child_component_no_response') : $r('app.string.child_component_response'))
+          Button($r('app.string.event_propagation_child_component_response'))
+            .width($r('app.integer.event_propagation_button_width_size'))
+            .height($r('app.integer.event_propagation_button_height_size'))
+            .borderRadius($r('sys.float.ohos_id_corner_radius_button'))
             .enabled(false)
-            .fontSize($r('app.integer.child_component_font_size'))
-            .height($r('app.integer.button_height_size'))
             .onClick(() => {
             })
         }
@@ -63,17 +63,20 @@ struct ClickEvent {
          */
         .hitTestBehavior(this.isEnabled ? HitTestMode.Block : HitTestMode.Default)
       }
-      .width($r('app.string.common_container_width'))
-      .height($r('app.integer.button_click_event_area_height'))
-      .backgroundColor($r('app.color.click_event_area_background_color'))
+      .width($r('app.string.event_propagation_common_container_width'))
+      .height($r('app.integer.event_propagation_button_click_event_area_height'))
+      .backgroundColor($r('app.color.ohos_id_color_sub_background'))
       .alignItems(HorizontalAlign.Center)
       .onClick(() => {
         // 冒泡事件发生时，该回调不会触发
         this.parentCompResponseTimes++;
       })
-    }
+      .margin({ top: $r('app.string.ohos_id_elements_margin_vertical_m') })
+      .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
+    }.margin({ top: $r('app.string.ohos_id_elements_margin_vertical_l') })
   }
 }
+
 ```
 
 **场景2：触摸事件中，当子组件触发触摸事件的时候，父组件如果设置触摸事件的话，也会触发**
@@ -91,54 +94,54 @@ struct TouchEvent {
 
   build() {
     Column() {
-      Text($r('app.string.touch_event_title'))
-        .fontSize($r('app.integer.describe_text_font_size'))
-        .width('100%')
-        .margin($r('app.integer.common_space_size'))
+      Text($r('app.string.event_propagation_touch_event_title'))
+        .width($r('app.string.event_propagation_common_container_width'))
         .textAlign(TextAlign.Start)
       Column() {
-        Text($r('app.string.parent_component_text_touch'))
-          .fontSize($r('app.integer.parent_component_text_font_size'))
-          .margin($r('app.integer.common_space_size'))
+        Text($r('app.string.event_propagation_parent_component_text_touch'))
+          .margin($r('app.string.ohos_id_elements_margin_vertical_m'))
         // 父组件响应次数
         Row() {
-          Text($r('app.string.parent_component_response_times_text'))
-            .fontSize($r('app.integer.response_text_font_size'))
+          Text($r('app.string.event_propagation_parent_component_response_times_text'))
           Text(`${this.parentCompResponseTimes}`)
-            .fontSize($r('app.integer.response_text_font_size'))
-        }.margin({ top: $r('app.integer.common_space_size'), bottom: $r('app.integer.common_space_size') })
+        }
+        .margin({
+          top: $r('app.string.ohos_id_elements_margin_vertical_m'),
+          bottom: $r('app.string.ohos_id_elements_margin_vertical_m')
+        })
 
         // 子组件响应次数
         Row() {
-          Text($r('app.string.child_component_response_times_text'))
-            .fontSize($r('app.integer.response_text_font_size'))
+          Text($r('app.string.event_propagation_child_component_response_times_text'))
           Text(`${this.childCompResponseTimes}`)
-            .fontSize($r('app.integer.response_text_font_size'))
-        }.margin({ bottom: $r('app.integer.common_space_size') })
+        }.margin({ bottom: $r('app.string.ohos_id_elements_margin_vertical_m') })
 
-
-        Text(this.isEnabled ? $r('app.string.child_touch_component_no_response') : $r('app.string.child_touch_component_response'))
-          .height($r('app.integer.button_height_size'))
+        Text($r('app.string.event_propagation_child_touch_component_response'))
+          .width($r('app.integer.event_propagation_button_width_size'))
+          .height($r('app.integer.event_propagation_button_height_size'))
+          .borderRadius($r('sys.float.ohos_id_corner_radius_button'))
+          .fontColor(Color.White)
           .textAlign(TextAlign.Center)
-          .backgroundColor(Color.White)
-          .padding($r('app.integer.common_space_size'))
+          .backgroundColor($r('sys.color.ohos_id_color_focused_bg'))
           .onTouch((event) => {
             if (this.isEnabled) {
-              event.stopPropagation(); // TODO：知识点：在onTouch事件里，通过调用event.stopPropagation()阻止事件冒泡(子组件向父组件透传Touch事件)
+              // TODO：知识点：在onTouch事件里，通过调用event.stopPropagation()阻止事件冒泡(子组件向父组件透传Touch事件)
+              event.stopPropagation();
             }
             this.childCompResponseTimes++;
           })
       }
-      .width($r('app.string.common_container_width'))
-      .height($r('app.integer.button_click_event_area_height'))
-      .backgroundColor($r('app.color.click_event_area_background_color'))
-      .margin($r('app.integer.common_space_size'))
+      .width($r('app.string.event_propagation_common_container_width'))
+      .height($r('app.integer.event_propagation_button_click_event_area_height'))
+      .margin({ top: $r('app.string.ohos_id_elements_margin_vertical_m') })
+      .backgroundColor($r('app.color.ohos_id_color_sub_background'))
+      .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
       .alignItems(HorizontalAlign.Center)
       .onTouch(() => {
         // 冒泡事件发生时，该回调不会触发
         this.parentCompResponseTimes++;
       })
-    }
+    }.margin({ top: $r('app.string.ohos_id_elements_margin_vertical_l') })
   }
 }
 ```

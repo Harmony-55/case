@@ -64,46 +64,55 @@
 }
 ```
 2. 绑定attributeModifier属性以及组合手势GestureGroup，attributeModifier属性的值为对应的自定义属性对象。源码参考[ListExchangeView.ets](./src/main/ets/view/ListExchangeView.ets)。
-```
- List() {
-   ForEach(this.appInfoList, (item: AppInfo) => {
-      ListItem() {
-        DeductionView({ app: item })
-      }
-      .zIndex(this.currentData === item ? 2 : 1)
-      .swipeAction({ end: this.deleteBuilder(item) })
-      .transition(TransitionEffect.OPACITY)
-      .attributeModifier(this.listExchangeCtrl.getModifier(item)) //动态设置组件的属性方法， 参数为属性修改器
-      .gesture(
-        // 以下组合手势为顺序识别，当长按手势事件未正常触发时，则不会出发拖动手势事件
-        GestureGroup(GestureMode.Sequence,
-          LongPressGesture()
-            .onAction((event: GestureEvent) => {
-              this.currentData = item;
-              this.isLongPress = true;
-              this.listExchangeCtrl.onLongPress(item);
-            }),
-          PanGesture()
-            .onActionUpdate((event: GestureEvent) => {
-              this.listExchangeCtrl.onMove(item, event.offsetY);
-            })
-            .onActionEnd((event: GestureEvent) => {
-              this.listExchangeCtrl.onDrop(item);
-            })
-        ).onCancel(() => {
-          if (!this.isLongPress) {
-            return;
-          }
-          this.listExchangeCtrl.onDrop(item);
-        })
-      )
-   }, (item: AppInfo) => JSON.stringify(item))
- }
- .divider({ strokeWidth: '1px', color: 0xeaf0ef })
- .scrollBar(BarState.Off)
- .padding({ left: 10, right: 10 })
- .backgroundColor(Color.White)
- .width('100%')
+```typescript
+// 列表区域
+List() {
+  ForEach(this.appInfoList, (item: ListInfo) => {
+    ListItem() {
+      DeductionView({ listItemInfo: item })
+    }
+    .zIndex(this.currentData === item ? 2 : 1) // 层级属性
+    .swipeAction({ end: this.deleteBuilder(item) }) // 用于设置ListItem的划出组件
+    .transition(TransitionEffect.OPACITY)
+    .attributeModifier(this.listExchangeCtrl.getModifier(item)) //动态设置组件的属性方法， 参数为属性修改器
+    .gesture(
+      // 以下组合手势为顺序识别，当长按手势事件未正常触发时，则不会出发拖动手势事件
+      GestureGroup(GestureMode.Sequence,
+        // 长按
+        LongPressGesture()
+          .onAction((event: GestureEvent) => {
+            this.currentData = item;
+            this.isLongPress = true;
+            this.listExchangeCtrl.onLongPress(item);
+          }),
+        // 拖动
+        PanGesture()
+          .onActionUpdate((event: GestureEvent) => {
+            this.listExchangeCtrl.onMove(item, event.offsetY);
+          })
+          .onActionEnd((event: GestureEvent) => {
+            this.listExchangeCtrl.onDrop(item);
+          })
+      ).onCancel(() => {
+        if (!this.isLongPress) {
+          return;
+        }
+        this.listExchangeCtrl.onDrop(item);
+      })
+    )
+  }, (item: ListInfo) => JSON.stringify(item))
+}
+.divider({ strokeWidth: '1px', color: 0xeaf0ef })
+.scrollBar(BarState.Off)
+.border({
+  radius: { 
+    bottomLeft: $r('app.string.ohos_id_corner_radius_default_l'),
+    bottomRight: $r('app.string.ohos_id_corner_radius_default_l')
+  }
+})
+.backgroundColor(Color.White)
+.width('100%')
+ 
 ```
 
 3. 长按列表项，通过LongPressGesture识别长按手势，执行onLongPress函数方法更改此列表项的scale、shadow、zIndex和opacity等属性，并通过animateTo来实现动画效果，源码参考[ListExchangeCtrl.ets](./src/main/ets/model/ListExchangeCtrl.ets)。
