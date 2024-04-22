@@ -68,14 +68,11 @@ export class DynamicsRouter {
   }
 
   // 通过获取页面栈跳转到指定页面
-  public static async push(routerInfo: RouterInfo, param?: string): Promise<void> {
+  public static async push(routerInfo: RouterInfo, param?: string, isAnimate?: boolean): Promise<void> {
     const pageName: string = routerInfo.pageName;
     const moduleName: string = routerInfo.moduleName;
-    const fullScreenArray: string[] = ['@ohos/foldablescreencases'];
     // 动态加载模块是否成功
     let isImportSucceed: boolean = false;
-    // 模块是否需要转场动画
-    let isNeedFullScreen: boolean = true;
     // entry模块不需要动态加载源码
     if (routerInfo.moduleName === RouterInfo.HOME_PAGE.moduleName) {
       isImportSucceed = true;
@@ -85,9 +82,6 @@ export class DynamicsRouter {
         // 动态加载模块成功时，通过模块中的harInit接口加载页面
         result.harInit(pageName);
         isImportSucceed = true;
-        if (fullScreenArray.includes(moduleName)) {
-          isNeedFullScreen = false;
-        }
       }, (error: ESObject) => {
         // 动态加载模块失败时，打印错误日志
         logger.error(LOGGER_TAG, error);
@@ -97,7 +91,7 @@ export class DynamicsRouter {
       // 使用moduleName和pageName生成builderName，通过pushPath加载页面
       const builderName: string = moduleName + "/" + pageName;
       // 查找到对应的路由栈进行跳转
-      DynamicsRouter.getNavPathStack().pushPath({ name: builderName, param: param }, isNeedFullScreen);
+      DynamicsRouter.getNavPathStack().pushPath({ name: builderName, param: param }, isAnimate);
       // 自定义栈也加入指定页面
       DynamicsRouter.routerStack.push(routerInfo);
       const referrerModel: RouterInfo = DynamicsRouter.routerStack[DynamicsRouter.routerStack.length - 2];
