@@ -33,7 +33,7 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
 
 3. 进入页面，通过Canvas的onReady函数加载动画，点击播放动画，动画执行播放，文本刷新。源码参考[LotieView.ets](./src/main/ets/view/LottieView.ets)
 
-```
+```typescript
   // 加载动画
   loadAnimation(autoplay: boolean) {
     if (this.animateItem !== null) {
@@ -51,13 +51,12 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
       initialSegment: [FRAME_START, FRAME_END]
     })
   }
-
   build() {
     Stack({ alignContent: Alignment.TopStart }) {
       // 动画
       Canvas(this.politeChickyController)
-        .width($r('app.integer.canvas_size'))
-        .height($r('app.integer.canvas_size'))
+        .width($r('app.integer.lottie_view_canvas_size'))
+        .height($r('app.integer.lottie_view_canvas_size'))
         .backgroundColor($r('app.color.ohos_id_color_palette2'))
         .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
         .onReady(() => {
