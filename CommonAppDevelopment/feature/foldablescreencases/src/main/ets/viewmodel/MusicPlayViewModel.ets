@@ -227,7 +227,7 @@ export class MusicPlayerViewModel {
    */
   showTodoToast(): void {
     promptAction.showToast({
-      message: $r('app.string.toast_todo_show')
+      message: $r('app.string.foldable_screen_cases_toast_todo_show')
     })
   }
 }
