@@ -18,16 +18,16 @@ import { STYLE_CONFIGURATION } from '../model/constantsData';
 @Component
 export struct MenuBar {
   private leftIconList: Resource[] = [
-    $r('app.media.ic_public_back'),
-    $r('app.media.ic_public_forward'),
-    $r('app.media.ic_public_refresh'),
-    $r('app.media.ic_public_home'),
+    $r('app.media.handle_tabs_ic_public_back'),
+    $r('app.media.handle_tabs_ic_public_forward'),
+    $r('app.media.handle_tabs_ic_public_refresh'),
+    $r('app.media.handle_tabs_ic_public_home'),
   ];
   private rightIconList: Resource[] = [
-    $r('app.media.ic_user_portrait'),
-    $r("app.media.ic_quick_reply"),
-    $r('app.media.ic_screenshot_arbitrarygraphics'),
-    $r('app.media.ic_public_drawer'),
+    $r('app.media.handle_tabs_ic_user_portrait'),
+    $r('app.media.handle_tabs_ic_quick_reply'),
+    $r('app.media.handle_tabs_ic_screenshot_arbitrarygraphics'),
+    $r('app.media.handle_tabs_ic_public_drawer'),
   ];
 
   @Builder

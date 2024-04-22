@@ -70,7 +70,7 @@ export struct DigitalScrollDetail {
       // 性能知识点：数据量小并且可确定的场景，使用ForEach进行循环渲染。
       ForEach(this.currentData, (item: number, index: number) => {
         if ((DATA_CONFIG.NUMBER_LEN - index) % DATA_CONFIG.MILLENNIAL_LEN === 0 && index !== 0) {
-          Text($r('app.string.comma'))
+          Text($r('app.string.digital_scroll_animation_comma'))
             .fontColor($r('sys.color.ohos_id_color_palette9'))
         }
 
@@ -79,7 +79,7 @@ export struct DigitalScrollDetail {
             Text(subItem.toString())
               .fontColor(Color.Orange)
               .fontWeight(FontWeight.Bold)
-              .height($r('app.string.max_size'))
+              .height($r('app.string.digital_scroll_animation_max_size'))
               .textAlign(TextAlign.Center)
               .translate({ x: 0, y: this.scrollYList[index] })
           })
