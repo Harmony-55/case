@@ -5,23 +5,23 @@
       "value": "page from package"
     },
     {
-      "name": "copy_button_msg",
+      "name": "bigfilecopy_copy_button_msg",
       "value": "Start Copy"
     },
     {
-      "name": "preview_button_msg",
+      "name": "bigfilecopy_preview_button_msg",
       "value": "Preview"
     },
     {
-      "name": "full_size",
+      "name": "bigfilecopy_full_size",
       "value": "100%"
     },
     {
-      "name": "reset_button_msg",
+      "name": "bigfilecopy_reset_button_msg",
       "value": "Reset"
     },
     {
-      "name": "prompt_msg",
+      "name": "bigfilecopy_prompt_msg",
       "value": "please copy file first"
     }
   ]
