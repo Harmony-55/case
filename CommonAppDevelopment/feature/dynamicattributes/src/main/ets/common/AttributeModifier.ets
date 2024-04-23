@@ -20,11 +20,11 @@ const LINEAR_ANGLE = 90; // button渐变角度
 */
 export class ButtonModifier implements AttributeModifier<ButtonAttribute> {
   applyNormalAttribute(instance: ButtonAttribute): void {
-    instance.height($r('app.float.float_30'));
-    instance.width($r('app.float.float_90'));
+    instance.height($r('app.float.dynamicattributes_float_30'));
+    instance.width($r('app.float.dynamicattributes_float_90'));
     instance.linearGradient({
       angle: LINEAR_ANGLE,
-      colors: [[$r('app.color.buttonColor'), 0.5], [$r('app.color.orange'), 1.0]]
+      colors: [[$r('app.color.dynamicattributes_buttonColor'), 0.5], [$r('app.color.dynamicattributes_orange'), 1.0]]
     });
   }
 }
@@ -44,25 +44,25 @@ export class CommodityText implements AttributeModifier<TextAttribute> {
   applyNormalAttribute(instance: TextAttribute): void {
     if (this.textType === TextType.TYPE_ONE) {
       instance.fontSize(this.textSize);
-      instance.fontColor($r('app.color.orange'));
+      instance.fontColor($r('app.color.dynamicattributes_orange'));
       instance.fontWeight(FontWeight.Bolder);
-      instance.width($r('app.string.max_size'));
+      instance.width($r('app.string.dynamicattributes_max_size'));
     } else if (this.textType === TextType.TYPE_TWO) {
       instance.fontSize(this.textSize);
       instance.fontWeight(FontWeight.Bold);
       instance.fontColor($r('sys.color.ohos_id_counter_title_font_color'));
-      instance.width($r('app.string.max_size'));
+      instance.width($r('app.string.dynamicattributes_max_size'));
     } else if (this.textType === TextType.TYPE_Three) {
       instance.fontColor(Color.Gray);
       instance.fontSize(this.textSize);
       instance.fontWeight(FontWeight.Normal);
-      instance.width($r('app.string.max_size'));
+      instance.width($r('app.string.dynamicattributes_max_size'));
     } else if (this.textType === TextType.TYPE_FOUR) {
       instance.fontSize(this.textSize);
-      instance.fontColor($r('app.color.orange'));
+      instance.fontColor($r('app.color.dynamicattributes_orange'));
       instance.textAlign(TextAlign.Center);
-      instance.border({ width: $r('app.float.float_1'), color: $r('app.color.orange'), style: BorderStyle.Solid });
-      instance.margin({ right: $r('app.float.float_10') });
+      instance.border({ width: $r('app.float.dynamicattributes_float_1'), color: $r('app.color.dynamicattributes_orange'), style: BorderStyle.Solid });
+      instance.margin({ right: $r('app.float.dynamicattributes_float_10') });
     }
   }
 }
@@ -82,7 +82,7 @@ export class ImageModifier implements AttributeModifier<ImageAttribute> {
   applyNormalAttribute(instance: ImageAttribute): void {
     instance.width(this.width);
     instance.height(this.height);
-    instance.borderRadius($r('app.float.float_10'));
+    instance.borderRadius($r('app.float.dynamicattributes_float_10'));
   }
 }
 
@@ -91,13 +91,13 @@ export class ImageModifier implements AttributeModifier<ImageAttribute> {
 */
 export class BarModifier implements AttributeModifier<RowAttribute> {
   applyNormalAttribute(instance: RowAttribute): void {
-    instance.height($r('app.float.float_60'));
-    instance.width($r('app.string.max_size'));
-    instance.padding($r('app.float.float_15'));
-    instance.backgroundColor($r('app.color.barColor'));
+    instance.height($r('app.float.dynamicattributes_float_60'));
+    instance.width($r('app.string.dynamicattributes_max_size'));
+    instance.padding($r('app.float.dynamicattributes_float_15'));
+    instance.backgroundColor($r('app.color.dynamicattributes_barColor'));
     instance.justifyContent(FlexAlign.End);
     instance.border({
-      width: { top: $r('app.float.float_1') },
+      width: { top: $r('app.float.dynamicattributes_float_1') },
       color: { top: $r('sys.color.ohos_id_color_component_normal') },
     });
   }
@@ -108,10 +108,10 @@ export class BarModifier implements AttributeModifier<RowAttribute> {
 */
 export class CheckboxModifier implements AttributeModifier<CheckboxAttribute> {
   applyNormalAttribute(instance: CheckboxAttribute): void {
-    instance.selectedColor($r('app.color.selectColor'));
-    instance.width($r('app.float.float_15'));
-    instance.height($r('app.float.float_15'));
-    instance.margin({ right: $r('app.float.float_10') });
+    instance.selectedColor($r('app.color.dynamicattributes_selectColor'));
+    instance.width($r('app.float.dynamicattributes_float_15'));
+    instance.height($r('app.float.dynamicattributes_float_15'));
+    instance.margin({ right: $r('app.float.dynamicattributes_float_10') });
   }
 }
 

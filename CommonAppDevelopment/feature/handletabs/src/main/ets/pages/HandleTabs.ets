@@ -48,12 +48,12 @@ export struct HandleTabs {
               Text()
                 .width(STYLE_CONFIGURATION.IMAGE_SIZE)
                 .aspectRatio(1)
-                .backgroundColor($r('app.color.handle_tabs_third_black'))
+                .backgroundColor($r('app.color.handletabs_handle_tabs_third_black'))
                 .borderRadius(STYLE_CONFIGURATION.IMAGE_RADIUS)
               Text()
                 .width(STYLE_CONFIGURATION.TEXT_WIDTH)
                 .height(STYLE_CONFIGURATION.TEXT_HEIGHT)
-                .backgroundColor($r('app.color.handle_tabs_third_black'))
+                .backgroundColor($r('app.color.handletabs_handle_tabs_third_black'))
             }
           }
         })
@@ -94,8 +94,8 @@ export struct HandleTabs {
             Column() {
               if (this.tabArray[index] === 0) {
                 FunctionDescription({
-                  title: $r('app.string.handle_tabs_handle_tabs'),
-                  content: $r('app.string.handle_tabs_handle_tabs_desc')
+                  title: $r('app.string.handletabs_handle_tabs_handle_tabs'),
+                  content: $r('app.string.handletabs_handle_tabs_handle_tabs_desc')
                 })
               } else {
                 this.tabContentBuilder()
