@@ -1,55 +1,55 @@
 {
   "color": [
     {
-      "name": "white",
+      "name": "imageenableanalyzer_white",
       "value": "#FFFFFF"
     },
     {
-      "name": "blank",
+      "name": "imageenableanalyzer_blank",
       "value": "#000000"
     },
     {
-      "name": "orange",
+      "name": "imageenableanalyzer_orange",
       "value": "#ff9e4a"
     },
     {
-      "name": "red",
+      "name": "imageenableanalyzer_red",
       "value": "#ed394b"
     },
     {
-      "name": "pink",
+      "name": "imageenableanalyzer_pink",
       "value": "#E92F4F"
     },
     {
-      "name": "gray",
+      "name": "imageenableanalyzer_gray",
       "value": "#808080"
     },
     {
-      "name": "divider",
+      "name": "imageenableanalyzer_divider",
       "value": "#F1F3F5"
     },
     {
-      "name": "bg",
+      "name": "imageenableanalyzer_bg",
       "value": "#424445"
     },
     {
-      "name": "border",
+      "name": "imageenableanalyzer_border",
       "value": "#33000000"
     },
     {
-      "name": "light_white",
+      "name": "imageenableanalyzer_light_white",
       "value": "#ffffff"
     },
     {
-      "name": "bg2",
+      "name": "imageenableanalyzer_bg2",
       "value": "#04929292"
     },
     {
-      "name": "bg3",
+      "name": "imageenableanalyzer_bg3",
       "value": "#55000000"
     },
     {
-      "name": "content_color",
+      "name": "imageenableanalyzer_content_color",
       "value": "#244371"
     }
   ]

@@ -70,46 +70,46 @@ export struct HalfModalWindow {
   @Builder
   halfModalLogin() { // 半模态窗口页面
     Column() {
-      Text($r('app.string.after_login_more_service'))
+      Text($r('app.string.multimodaltransion_after_login_more_service'))
         .fontColor(Color.Black)
         .fontSize(18)
         .padding({ top: 60 })
 
-      Text($r('app.string.user_phone_number'))
+      Text($r('app.string.multimodaltransion_user_phone_number'))
         .fontColor(Color.Black)
         .fontSize(30)
         .fontWeight(50)
         .padding({ top: 30, bottom: 10 })
 
-      Text($r('app.string.get_service'))
-        .fontColor($r('app.color.grey_9'))
+      Text($r('app.string.multimodaltransion_get_service'))
+        .fontColor($r('app.color.multimodaltransion_grey_9'))
         .fontSize(15)
         .padding({ bottom: 50 })
 
-      Button($r('app.string.phone_start_login'))
+      Button($r('app.string.multimodaltransion_phone_start_login'))
         .fontColor(Color.White)
         .type(ButtonType.Normal)
-        .backgroundColor($r('app.color.red'))
+        .backgroundColor($r('app.color.multimodaltransion_red'))
         .onClick(() => {
           if (this.isConfirmed) {
             // 调用Toast显示登录成功提示
-            promptAction.showToast({ message: $r('app.string.login_success') });
+            promptAction.showToast({ message: $r('app.string.multimodaltransion_login_success') });
           } else {
             // 调用Toast显示请先阅读并同意协议提示
-            promptAction.showToast({ message: $r('app.string.please_read_and_agree') });
+            promptAction.showToast({ message: $r('app.string.multimodaltransion_please_read_and_agree') });
           }
         })
         .width("90%")
-        .height($r('app.integer.height_fifty'))
+        .height($r('app.integer.multimodaltransion_height_fifty'))
         .margin({ left: 12, right: 12, bottom: 10 })
 
-      Button($r('app.string.captcha_login_text'))
+      Button($r('app.string.multimodaltransion_captcha_login_text'))
         .fontColor(Color.Black)
-        .borderRadius($r('app.integer.border_radius'))
+        .borderRadius($r('app.integer.multimodaltransion_border_radius'))
         .type(ButtonType.Normal)
-        .backgroundColor($r('app.color.btn_bgc'))
+        .backgroundColor($r('app.color.multimodaltransion_btn_bgc'))
         .border({
-          color: $r('app.color.half_modal_btn_bgc'),
+          color: $r('app.color.multimodaltransion_half_modal_btn_bgc'),
           width: 1
         })
         .onClick(() => {
@@ -120,36 +120,36 @@ export struct HalfModalWindow {
             this.isShowTransition = false;
           } else {
             // 调用Toast显示请先阅读并同意协议提示
-            promptAction.showToast({ message: $r('app.string.please_read_and_agree') });
+            promptAction.showToast({ message: $r('app.string.multimodaltransion_please_read_and_agree') });
           }
         })
         .width("90%")
-        .height($r('app.integer.height_fifty'))
+        .height($r('app.integer.multimodaltransion_height_fifty'))
         .margin({ bottom: 30 })
       Blank() // 在容器主轴方向上自动填充容器空余部分
       Row({ space: SPACE_THIRTY }) {
-        Image($r("app.media.app_logo1"))
-          .width($r('app.integer.other_ways_icon_height'))
-          .borderRadius($r('app.integer.other_ways_border_radius'))
+        Image($r("app.media.multimodaltransion_app_logo1"))
+          .width($r('app.integer.multimodaltransion_other_ways_icon_height'))
+          .borderRadius($r('app.integer.multimodaltransion_other_ways_border_radius'))
           .onClick(() => {
             // 调用Toast显示提示:此样式仅为案例展示
-            promptAction.showToast({ message: $r('app.string.only_show_ui') });
+            promptAction.showToast({ message: $r('app.string.multimodaltransion_only_show_ui') });
           })
 
-        Image($r("app.media.app_logo2"))
-          .width($r('app.integer.other_ways_icon_height'))
-          .borderRadius($r('app.integer.other_ways_border_radius'))
+        Image($r("app.media.multimodaltransion_app_logo2"))
+          .width($r('app.integer.multimodaltransion_other_ways_icon_height'))
+          .borderRadius($r('app.integer.multimodaltransion_other_ways_border_radius'))
           .onClick(() => {
             // 调用Toast显示提示:此样式仅为案例展示
-            promptAction.showToast({ message: $r('app.string.only_show_ui') });
+            promptAction.showToast({ message: $r('app.string.multimodaltransion_only_show_ui') });
           })
 
-        Image($r("app.media.app_logo3"))
-          .width($r('app.integer.other_ways_icon_height'))
-          .borderRadius($r('app.integer.other_ways_border_radius'))
+        Image($r("app.media.multimodaltransion_app_logo3"))
+          .width($r('app.integer.multimodaltransion_other_ways_icon_height'))
+          .borderRadius($r('app.integer.multimodaltransion_other_ways_border_radius'))
           .onClick(() => {
             // 调用Toast显示提示:此样式仅为案例展示
-            promptAction.showToast({ message: $r('app.string.only_show_ui') });
+            promptAction.showToast({ message: $r('app.string.multimodaltransion_only_show_ui') });
           })
       }.margin({ bottom: 20 })
 
@@ -161,18 +161,18 @@ export struct HalfModalWindow {
             this.isConfirmed = value;
           })
         Text() {
-          Span($r('app.string.read_and_agree'))
-            .fontColor($r('app.color.grey_9'))
-          Span($r('app.string.server_proxy_rule_detail'))
-            .fontColor($r('app.color.note_color'))
+          Span($r('app.string.multimodaltransion_read_and_agree'))
+            .fontColor($r('app.color.multimodaltransion_grey_9'))
+          Span($r('app.string.multimodaltransion_server_proxy_rule_detail'))
+            .fontColor($r('app.color.multimodaltransion_note_color'))
             .onClick(() => {
               // 调用Toast显示提示:此样式仅为案例展示
-              promptAction.showToast({ message: $r('app.string.only_show_ui') });
+              promptAction.showToast({ message: $r('app.string.multimodaltransion_only_show_ui') });
             })
         }.fontSize(14)
       }
       .margin({ left: 32 })
-      .width($r('app.string.size_full'))
+      .width($r('app.string.multimodaltransion_size_full'))
     }
   }
 
@@ -189,7 +189,7 @@ export struct HalfModalWindow {
           // Text绑定半模态转场
           height: this.sheetHeight, // 半模态高度
           dragBar: this.showDragBar, // 是否显示控制条
-          backgroundColor: $r('app.color.btn_bgc'),
+          backgroundColor: $r('app.color.multimodaltransion_btn_bgc'),
           showClose: true, // 是否显示关闭图标
           shouldDismiss: ((sheetDismiss: SheetDismiss) => { // 半模态页面交互式关闭回调函数
             sheetDismiss.dismiss();
@@ -206,8 +206,8 @@ export struct HalfModalWindow {
         .bindContentCover($$this.isPresentInLoginView, this.defaultLogin())
     }
     .justifyContent(FlexAlign.Center)
-    .size({ width: $r('app.string.size_full'), height: $r('app.string.size_full') })
-    .padding($r('app.integer.padding_default'))
+    .size({ width: $r('app.string.multimodaltransion_size_full'), height: $r('app.string.multimodaltransion_size_full') })
+    .padding($r('app.integer.multimodaltransion_padding_default'))
   }
 }
 
