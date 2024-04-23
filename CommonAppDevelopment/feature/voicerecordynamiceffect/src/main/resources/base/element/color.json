@@ -1,23 +1,15 @@
 {
   "color": [
     {
-      "name": "music_icon",
-      "value": "#abababaa"
-    },
-    {
-      "name": "start_window_background",
-      "value": "#FFFFFF"
-    },
-    {
-      "name": "color_message",
+      "name": "voice_record_dynamic_effect_color_message",
       "value": "#ab8bf58b"
     },
     {
-      "name": "color_all",
+      "name": "voice_record_dynamic_effect_color_all",
       "value": "#ABF6F6F4"
     },
     {
-      "name": "color_row",
+      "name": "voice_record_dynamic_effect_color_row",
       "value": "#abe9e9e6"
     }
   ]

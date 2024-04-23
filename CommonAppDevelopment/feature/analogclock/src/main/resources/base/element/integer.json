@@ -1,15 +1,11 @@
 {
   "integer": [
     {
-      "name": "canvas_aspectRadio",
-      "value": 1
-    },
-    {
-      "name": "font_size",
+      "name": "analog_clock_font_size",
       "value": 30
     },
     {
-      "name": "text_margin",
+      "name": "analog_clock_text_margin",
       "value": 50
     }
   ]
