@@ -29,14 +29,14 @@
    }, (moment: FriendMoment) => moment.id)
    }
    .cachedCount(this.cachedCountNumber)
-   .width($r('app.string.layout_100'))
-   .height($r('app.string.layout_100'))
+   .width($r('app.string.list_slide_to_history_layout_100'))
+   .height($r('app.string.list_slide_to_history_layout_100'))
    .listDirection(Axis.Vertical)
    .divider({
-      strokeWidth: $r('app.integer.friends_page_divider_width'),
-      color: $r('app.color.friends_page_divider_color'),
-      startMargin: $r('app.integer.list_history_list_divider_margin'),
-      endMargin: $r('app.integer.list_history_list_divider_margin')
+      strokeWidth: $r('app.integer.list_slide_to_history_divider_width'),
+      color: $r('app.color.list_slide_to_history_divider_color'),
+      startMargin: $r('app.integer.list_slide_to_history_list_divider_margin'),
+      endMargin: $r('app.integer.list_slide_to_history_list_divider_margin')
    })
    .onScrollIndex((first: number) => {
       this.firstIndex = first;

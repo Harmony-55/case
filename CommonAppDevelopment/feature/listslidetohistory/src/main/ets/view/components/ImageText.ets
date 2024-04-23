@@ -24,16 +24,16 @@ export struct ImageText {
   build() {
     Row() {
       Image(this.imageStr)
-        .height($r('app.integer.list_history_handler_icon_height'))
-        .width($r('app.integer.list_history_handler_icon_width'))
+        .height($r('app.integer.list_slide_to_history_handler_icon_height'))
+        .width($r('app.integer.list_slide_to_history_handler_icon_width'))
         .objectFit(ImageFit.Contain)
         .autoResize(false)
       Text(this.text)
-        .fontSize($r('app.integer.list_history_handler_text_font_size'))
-        .fontColor($r('app.color.title_font_color'))
-        .fontFamily($r('app.string.harmony_hei_ti'))
-        .opacity($r('app.float.opacity_zero_point_six'))
-        .margin({ left: $r('app.integer.layout_5') })
+        .fontSize($r('app.integer.list_slide_to_history_handler_text_font_size'))
+        .fontColor($r('app.color.list_slide_to_history_title_font_color'))
+        .fontFamily($r('app.string.list_slide_to_history_harmony_hei_ti'))
+        .opacity($r('app.float.list_slide_to_history_opacity'))
+        .margin({ left: $r('app.integer.list_slide_to_history_layout') })
     }
     .alignItems(VerticalAlign.Center)
   }

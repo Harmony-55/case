@@ -1,55 +1,55 @@
 {
   "string": [
     {
-      "name": "shared_desc",
+      "name": "list_slide_to_history_shared_desc",
       "value": "滑动列表到上次浏览历史记录"
     },
     {
-      "name": "near_message",
+      "name": "list_slide_to_history_near_message",
       "value": "附近的人"
     },
     {
-      "name": "harmony_hei_ti",
+      "name": "list_slide_to_history_harmony_hei_ti",
       "value": "HarmonyHeiTi"
     },
     {
-      "name": "friendMomentsPage_share",
+      "name": "list_slide_to_history_share",
       "value": "分享"
     },
     {
-      "name": "friendMomentsPage_thumbsup",
+      "name": "list_slide_to_history_thumbs_up",
       "value": "点赞"
     },
     {
-      "name": "friendMomentsPage_message",
+      "name": "list_slide_to_history_message",
       "value": "评论"
     },
     {
-      "name": "layout_100",
+      "name": "list_slide_to_history_layout_100",
       "value": "100%"
     },
     {
-      "name": "jump_to_history",
+      "name": "list_slide_to_history_jump_to_history",
       "value": "跳转到上次浏览历史"
     },
     {
-      "name": "jump_to_top",
+      "name": "list_slide_to_history_jump_to_top",
       "value": "跳转到顶部"
     },
     {
-      "name": "jump_position_x",
+      "name": "list_slide_to_history_jump_position_x",
       "value": "50%"
     },
     {
-      "name": "jump_position_y",
+      "name": "list_slide_to_history_jump_position_y",
       "value": "90%"
     },
     {
-      "name": "jump_markAnchor_x",
+      "name": "list_slide_to_history_jump_markAnchor_x",
       "value": "50%"
     },
     {
-      "name": "jump_text_one",
+      "name": "list_slide_to_history_jump_text_one",
       "value": "这是第%d条消息："
     },
     {

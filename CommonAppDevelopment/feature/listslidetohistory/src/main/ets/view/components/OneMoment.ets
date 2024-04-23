@@ -32,34 +32,34 @@ export struct OneMoment {
       Row() {
         Image($r(this.moment.avatar))
           .autoResize(false)
-          .width($r('app.integer.list_history_user_image_width'))
-          .height($r('app.integer.list_history_user_image_height'))
-          .borderRadius($r('app.integer.list_history_user_image_border_radius'))
+          .width($r('app.integer.list_slide_to_history_user_image_width'))
+          .height($r('app.integer.list_slide_to_history_user_image_height'))
+          .borderRadius($r('app.integer.list_slide_to_history_user_image_border_radius'))
         Column() {
           Text(this.moment.userName)
-            .fontSize($r('app.integer.list_history_useName_fontSize'))
-            .fontColor($r('app.color.title_font_color'))
-            .lineHeight($r('app.integer.list_history_useName_line_height'))
-            .fontFamily($r('app.string.harmony_hei_ti'))
+            .fontSize($r('app.integer.list_slide_to_history_useName_fontSize'))
+            .fontColor($r('app.color.list_slide_to_history_title_font_color'))
+            .lineHeight($r('app.integer.list_slide_to_history_useName_line_height'))
+            .fontFamily($r('app.string.list_slide_to_history_harmony_hei_ti'))
             .fontWeight(FontWeight.Medium)
           Text(this.moment.text)
-            .fontSize($r('app.integer.list_history_userText_fontSize'))
-            .fontColor($r('app.color.title_font_color'))
-            .lineHeight($r('app.integer.list_history_userText_line_height'))
-            .opacity($r('app.float.opacity_zero_point_six'))
-            .margin({ top: $r('app.integer.list_history_userText_margin_top') })
+            .fontSize($r('app.integer.list_slide_to_history_userText_fontSize'))
+            .fontColor($r('app.color.list_slide_to_history_title_font_color'))
+            .lineHeight($r('app.integer.list_slide_to_history_userText_line_height'))
+            .opacity($r('app.float.list_slide_to_history_opacity'))
+            .margin({ top: $r('app.integer.list_slide_to_history_userText_margin_top') })
         }
-        .margin({ left: $r('app.integer.list_history_user_col_margin_left') })
+        .margin({ left: $r('app.integer.list_slide_to_history_user_col_margin_left') })
         .layoutWeight(ListConstants.LAYOUT_WEIGHT)
         .alignItems(HorizontalAlign.Start)
       }
-      .width($r('app.string.layout_100'))
-      .constraintSize({ minHeight: $r('app.integer.list_history_oneMoment_height') })
+      .width($r('app.string.list_slide_to_history_layout_100'))
+      .constraintSize({ minHeight: $r('app.integer.list_slide_to_history_oneMoment_height') })
       .padding({
-        left: $r('app.integer.list_history_row_padding_left'),
-        right: $r('app.integer.list_history_row_padding_right'),
-        top: $r('app.integer.list_history_row_padding_top'),
-        bottom: $r('app.integer.list_history_row_padding_bottom')
+        left: $r('app.integer.list_slide_to_history_row_padding_left'),
+        right: $r('app.integer.list_slide_to_history_row_padding_right'),
+        top: $r('app.integer.list_slide_to_history_row_padding_top'),
+        bottom: $r('app.integer.list_slide_to_history_row_padding_bottom')
       })
 
       Stack() {
@@ -67,23 +67,23 @@ export struct OneMoment {
           Column() {
             Image($r(this.moment.image))
               .id('singleImage')
-              .width($r('app.integer.list_history_single_image_width'))
-              .height($r('app.integer.list_history_single_image_height'))
-              .borderRadius($r('app.integer.list_history_single_image_radius'))
+              .width($r('app.integer.list_slide_to_history_single_image_width'))
+              .height($r('app.integer.list_slide_to_history_single_image_height'))
+              .borderRadius($r('app.integer.list_slide_to_history_single_image_radius'))
           }
           .alignItems(HorizontalAlign.Start)
-          .width($r('app.string.layout_100'))
+          .width($r('app.string.list_slide_to_history_layout_100'))
           .padding({
-            left: $r('app.integer.list_history_image_group_padding_left'),
-            right: $r('app.integer.list_history_image_group_padding_right')
+            left: $r('app.integer.list_slide_to_history_image_group_padding_left'),
+            right: $r('app.integer.list_slide_to_history_image_group_padding_right')
           })
         }
       }
 
       Row() {
         ImageText({
-          imageStr: $r('app.media.ic_share'),
-          text: $r('app.string.friendMomentsPage_share')
+          imageStr: $r("app.media.list_slide_to_history_ic_share"),
+          text: $r('app.string.list_slide_to_history_share')
         })
           .onClick(() => {
             promptAction.showToast({
@@ -91,20 +91,20 @@ export struct OneMoment {
             });
           })
         ImageText({
-          imageStr: $r('app.media.ic_thumbsup'),
-          text: $r('app.string.friendMomentsPage_thumbsup')
+          imageStr: $r("app.media.list_slide_to_history_ic_thumbsup"),
+          text: $r('app.string.list_slide_to_history_thumbs_up')
         })
-          .margin({ left: $r('app.integer.list_history_thumbsup_margin_left') })
+          .margin({ left: $r('app.integer.list_slide_to_history_thumbsup_margin_left') })
           .onClick(() => {
             promptAction.showToast({
               message: $r('app.string.list_slide_to_history_other_function'),
             });
           })
         ImageText({
-          imageStr: $r('app.media.ic_message'),
-          text: $r('app.string.friendMomentsPage_message')
+          imageStr: $r("app.media.list_slide_to_history_ic_message"),
+          text: $r('app.string.list_slide_to_history_message')
         })
-          .margin({ left: $r('app.integer.list_history_message_margin_left') })
+          .margin({ left: $r('app.integer.list_slide_to_history_message_margin_left') })
           .onClick(() => {
             promptAction.showToast({
               message: $r('app.string.list_slide_to_history_other_function'),
@@ -112,16 +112,16 @@ export struct OneMoment {
           })
       }
       .justifyContent(FlexAlign.SpaceBetween)
-      .width($r('app.string.layout_100'))
+      .width($r('app.string.list_slide_to_history_layout_100'))
       .margin({
-        top: $r('app.integer.list_history_handler_margin_top'),
-        bottom: $r('app.integer.list_history_handler_margin_bottom')
+        top: $r('app.integer.list_slide_to_history_handler_margin_top'),
+        bottom: $r('app.integer.list_slide_to_history_handler_margin_bottom')
       })
       .padding({
-        left: $r('app.integer.list_history_handler_padding_left'),
-        right: $r('app.integer.list_history_handler_padding_right')
+        left: $r('app.integer.list_slide_to_history_handler_padding_left'),
+        right: $r('app.integer.list_slide_to_history_handler_padding_right')
       })
     }
-    .width($r('app.string.layout_100'))
+    .width($r('app.string.list_slide_to_history_layout_100'))
   }
 }
