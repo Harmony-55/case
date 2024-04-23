@@ -20,11 +20,8 @@
  */
 
 import { BigFileCopyConstants } from '../constants/BigFileCopyConstants';
-import { common, wantConstant } from '@kit.AbilityKit';
-import { promptAction } from '@kit.ArkUI';
-import { fileUri } from '@kit.CoreFileKit';
+import { common } from '@kit.AbilityKit';
 import { resourceManager } from '@kit.LocalizationKit';
-import Want from '@ohos.app.ability.Want';
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
 import fs from '@ohos.file.fs';
 
