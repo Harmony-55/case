@@ -1,71 +1,51 @@
 {
   "integer": [
     {
-      "name": "integer",
-      "value": 100
-    },
-    {
-      "name": "space_row",
-      "value": 5
-    },
-    {
-      "name": "font_size_text",
+      "name": "voice_record_dynamic_effect_font_size_text",
       "value": 18
     },
     {
-      "name": "height_text",
+      "name": "voice_record_dynamic_effect_height_text",
       "value": 50
     },
     {
-      "name": "height_image",
+      "name": "voice_record_dynamic_effect_height_image",
       "value": 24
     },
     {
-      "name": "width_image",
+      "name": "voice_record_dynamic_effect_width_image",
       "value": 24
     },
     {
-      "name": "radius_row",
+      "name": "voice_record_dynamic_effect_radius_row",
       "value": 24
     },
     {
-      "name": "margin_top",
+      "name": "voice_record_dynamic_effect_margin_top",
       "value": 12
     },
     {
-      "name": "padding",
-      "value": 90
-    },
-    {
-      "name": "margin",
-      "value": 20
-    },
-    {
-      "name": "radius_column",
+      "name": "voice_record_dynamic_effect_radius_column",
       "value": 8
     },
     {
-      "name": "margin_left",
+      "name": "voice_record_dynamic_effect_margin_left",
       "value": 10
     },
     {
-      "name": "height_row",
+      "name": "voice_record_dynamic_effect_height_row",
       "value": 40
     },
     {
-      "name": "padding_row",
+      "name": "voice_record_dynamic_effect_padding_row",
       "value": 20
     },
     {
-      "name": "padding_column",
-      "value": 10
-    },
-    {
-      "name": "height_button",
+      "name": "voice_record_dynamic_effect_height_button",
       "value": 30
     },
     {
-      "name": "width_button",
+      "name": "voice_record_dynamic_effect_width_button",
       "value": 250
     }
   ]

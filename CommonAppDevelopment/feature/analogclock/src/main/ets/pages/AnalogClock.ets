@@ -76,10 +76,10 @@ export struct AnalogClock {
 
   build() {
     Column() {
-      Text($r('app.string.canvas_title'))
-        .fontSize($r('app.integer.font_size'))
+      Text($r("app.string.analog_clock_canvas_title"))
+        .fontSize($r("app.integer.analog_clock_font_size"))
         .fontWeight(FontWeight.Bold)
-        .margin($r('app.integer.text_margin'))
+        .margin($r("app.integer.analog_clock_text_margin"))
       Canvas(this.renderContext)
         .width(this.canvasSize)
         .aspectRatio(CANVAS_ASPACTRADIO)
@@ -87,9 +87,9 @@ export struct AnalogClock {
           this.paintTask();
         })
       Text(this.time)
-        .fontSize($r('app.integer.font_size'))
+        .fontSize($r("app.integer.analog_clock_font_size"))
         .fontWeight(FontWeight.Bold)
-        .margin($r('app.integer.text_margin'))
+        .margin($r("app.integer.analog_clock_text_margin"))
     }
     .width('100%')
     .height('100%')
