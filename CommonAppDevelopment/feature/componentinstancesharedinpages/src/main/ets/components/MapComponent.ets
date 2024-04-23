@@ -29,7 +29,7 @@ export struct MapComponent {
 
   build() {
     Column() {
-      Image($r('app.media.MapPicture'))
+      Image($r("app.media.componentinstancesharedinpages_map_picture"))
         // 地图图片设置为页面3倍，减少拖拽后显示空白
         .width(MapCommonConstants.mapImageWidth)
         .height(MapCommonConstants.mapImageHeight)

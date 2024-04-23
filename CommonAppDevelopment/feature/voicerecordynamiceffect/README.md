@@ -20,7 +20,7 @@
 ```typescript
 build() {
   Column() {
-    Button($r('app.string.button')) 
+    Button($r('app.string.voice_record_dynamic_effect_button')) 
       .gesture(
         GestureGroup(GestureMode.Sequence,
           LongPressGesture()
@@ -77,7 +77,7 @@ startRecordingProcess()
   }, Const.COLUMN_HEIGHT);
 }
 
-Button($r('app.string.button'))
+Button($r('app.string.voice_record_dynamic_effect_button'))
   .gesture(
     GestureGroup(GestureMode.Sequence,
       LongPressGesture()
@@ -159,9 +159,9 @@ build()
 ```
 3. 使用AVplayer播放已录制的音频。
 ```typescript
-Image($r('app.media.icon'))
-  .width($r('app.integer.width_image'))
-  .height($r('app.integer.height_image'))
+Image($r('app.media.voice_record_dynamic_effect_icon'))
+  .width($r('app.integer.voice_record_dynamic_effect_width_image'))
+  .height($r('app.integer.voice_record_dynamic_effect_height_image'))
   .onClick( () => {
     this.AVplaer.avPlayerUrlDemo();
   } )

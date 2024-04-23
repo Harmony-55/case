@@ -456,6 +456,30 @@
     {
       "name": "tabcontentoverflow",
       "srcPath": "./feature/tabcontentoverflow"
+    },
+    {
+      "name": "chatwithexpression",
+      "srcPath": "./feature/chatwithexpression"
+    },
+    {
+      "name": "floatwindow",
+      "srcPath": "./feature/floatwindow"
+    },
+    {
+      "name": "gridexchange",
+      "srcPath": "./feature/gridexchange"
+    },
+    {
+      "name": "miniplayeranimation",
+      "srcPath": "./feature/miniplayeranimation"
+    },
+    {
+      "name": "refreshtimeline",
+      "srcPath": "./feature/refreshtimeline"
+    },
+    {
+      "name": "webpagesnapshot",
+      "srcPath": "./feature/webpagesnapshot"
     }
   ]
 }

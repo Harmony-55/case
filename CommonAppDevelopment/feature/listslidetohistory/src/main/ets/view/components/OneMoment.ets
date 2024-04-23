@@ -16,6 +16,7 @@
 import { FriendMoment } from '../../model/BasicDataSource';
 import { ImageText } from './ImageText';
 import { ListConstants } from '../../constants/ListConstants';
+import { promptAction } from '@kit.ArkUI';
 
 /**
  * 列表子组件
@@ -84,14 +85,31 @@ export struct OneMoment {
           imageStr: $r('app.media.ic_share'),
           text: $r('app.string.friendMomentsPage_share')
         })
+          .onClick(() => {
+            promptAction.showToast({
+              message: $r('app.string.list_slide_to_history_other_function'),
+            });
+          })
         ImageText({
           imageStr: $r('app.media.ic_thumbsup'),
           text: $r('app.string.friendMomentsPage_thumbsup')
-        }).margin({ left: $r('app.integer.list_history_thumbsup_margin_left') })
+        })
+          .margin({ left: $r('app.integer.list_history_thumbsup_margin_left') })
+          .onClick(() => {
+            promptAction.showToast({
+              message: $r('app.string.list_slide_to_history_other_function'),
+            });
+          })
         ImageText({
           imageStr: $r('app.media.ic_message'),
           text: $r('app.string.friendMomentsPage_message')
-        }).margin({ left: $r('app.integer.list_history_message_margin_left') })
+        })
+          .margin({ left: $r('app.integer.list_history_message_margin_left') })
+          .onClick(() => {
+            promptAction.showToast({
+              message: $r('app.string.list_slide_to_history_other_function'),
+            });
+          })
       }
       .justifyContent(FlexAlign.SpaceBetween)
       .width($r('app.string.layout_100'))
@@ -103,7 +121,6 @@ export struct OneMoment {
         left: $r('app.integer.list_history_handler_padding_left'),
         right: $r('app.integer.list_history_handler_padding_right')
       })
-
     }
     .width($r('app.string.layout_100'))
   }

@@ -2,7 +2,7 @@
   "module": {
     "name": "handletabs",
     "type": "har",
-    "description": "$string:shared_desc",
+    "description": "$string:handle_tabs_shared_desc",
     "deviceTypes": [
       "phone",
       "tablet",

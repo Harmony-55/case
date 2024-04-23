@@ -1,11 +1,11 @@
 {
   "string": [
     {
-      "name": "full_size",
+      "name": "card_swiper_full_size",
       "value": "100%"
     },
     {
-      "name": "photo_preview_width",
+      "name": "card_swiper_photo_preview_width",
       "value": "90%"
     }
   ]
