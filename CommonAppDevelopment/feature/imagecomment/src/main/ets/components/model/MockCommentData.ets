@@ -18,8 +18,8 @@ import { Comment, CommentData } from './CommentModel';
 // 模拟评论数据
 export function mockData(): CommentData {
   const commentList: CommentData = new CommentData();
-  commentList.pushData(new Comment('Cloud', "这里的风景很好", $r('app.media.app_logo1'), [$r('app.media.landscape5')], '02-07 13:25'));
-  commentList.pushData(new Comment('晨风', "下次还会再来！", $r('app.media.app_logo2'), [$r('app.media.launch_advert'),$r('app.media.arc_of_light')], '01-03 14:55'));
-  commentList.pushData(new Comment('来自星星', "风景这边独好", $r('app.media.app_logo3'), [$r('app.media.landscape1'),$r('app.media.landscape2'),$r('app.media.landscape3'),$r('app.media.landscape4')], '01-31 07:23'));
+  commentList.pushData(new Comment('Cloud', "这里的风景很好", $r("app.media.icon_comment_app_logo1"), [$r("app.media.icon_comment_landscape5")], '02-07 13:25'));
+  commentList.pushData(new Comment('晨风', "下次还会再来！", $r("app.media.icon_comment_app_logo2"), [$r("app.media.icon_comment_launch_advert"),$r("app.media.icon_comment_arc_of_light")], '01-03 14:55'));
+  commentList.pushData(new Comment('来自星星', "风景这边独好", $r("app.media.icon_comment_app_logo3"), [$r("app.media.icon_comment_landscape1"),$r("app.media.icon_comment_landscape2"),$r("app.media.icon_comment_landscape3"),$r("app.media.icon_comment_landscape4")], '01-31 07:23'));
   return commentList;
 }

@@ -69,11 +69,11 @@ export struct MainPage {
    * 添加模拟数据
    */
   mockData() {
-    const huaweiCloud: AppInfo = new AppInfo('ic_public_game2.png', '云空间', '云存储');
-    const huaweiEmail: AppInfo = new AppInfo('ic_public_game3.png', '邮箱', '邮箱管理');
-    const huaweiHealth: AppInfo = new AppInfo('ic_public_app3.png', '运动健康', '运动健康管家');
-    const huaweiLiving: AppInfo = new AppInfo('ic_public_app4.png', 'WifiLink', '智能家居');
-    const huaweiShop: AppInfo = new AppInfo('ic_public_game4.png', '商城', '官方电商平台');
+    const huaweiCloud: AppInfo = new AppInfo('icon_main_color_ic_public_game2.png', '云空间', '云存储');
+    const huaweiEmail: AppInfo = new AppInfo('icon_main_color_ic_public_game3.png', '邮箱', '邮箱管理');
+    const huaweiHealth: AppInfo = new AppInfo('icon_main_color_ic_public_app3.png', '运动健康', '运动健康管家');
+    const huaweiLiving: AppInfo = new AppInfo('icon_main_color_ic_public_app4.png', 'WifiLink', '智能家居');
+    const huaweiShop: AppInfo = new AppInfo('icon_main_color_ic_public_game4.png', '商城', '官方电商平台');
     this.arrayAppInfo.push(huaweiCloud, huaweiEmail, huaweiHealth, huaweiLiving, huaweiShop);
   }
 
@@ -85,10 +85,10 @@ export struct MainPage {
         }
       })
     }
-    .width($r('app.string.percent_100'))
-    .height($r('app.string.percent_100'))
+    .width($r('app.string.icon_main_color_percent_100'))
+    .height($r('app.string.icon_main_color_percent_100'))
     .padding({
-      top: $r('app.integer.column_padding_top')
+      top: $r('app.integer.icon_main_color_column_padding_top')
     })
   }
 }
@@ -101,32 +101,32 @@ struct IconItem {
     Row() {
       Image($rawfile(this.item.icon))
         .margin({
-          left: $r('app.integer.image_margin_left')
+          left: $r('app.integer.icon_main_color_image_margin_left')
         })
-        .height($r('app.integer.image_size_height'))
-        .width($r('app.integer.image_size_width'))
-        .borderRadius($r('app.integer.icon_image_border_radius'))
+        .height($r('app.integer.icon_main_color_image_size_height'))
+        .width($r('app.integer.icon_main_color_image_size_width'))
+        .borderRadius($r('app.integer.icon_main_color_icon_image_border_radius'))
       Column() {
         Text(this.item.name)
-          .fontSize($r('app.integer.text_name_font_size'))
+          .fontSize($r('app.integer.icon_main_color_text_name_font_size'))
           .fontWeight(FontWeight.Bold)
         Text(this.item.description)
-          .fontSize($r('app.integer.text_description_font_size'))
+          .fontSize($r('app.integer.icon_main_color_text_description_font_size'))
           .margin({
-            top: $r('app.integer.text_description_margin_top')
+            top: $r('app.integer.icon_main_color_text_description_margin_top')
           })
       }
       .alignItems(HorizontalAlign.Start)
-      .height($r('app.integer.icon_column_height'))
+      .height($r('app.integer.icon_main_color_icon_column_height'))
       .margin({
-        left: $r('app.integer.icon_column_margin_left')
+        left: $r('app.integer.icon_main_color_icon_column_margin_left')
       })
     }
     .padding({
-      left: $r('app.integer.icon_row_padding_left')
+      left: $r('app.integer.icon_main_color_icon_row_padding_left')
     })
-    .width($r('app.string.percent_100'))
-    .height($r('app.integer.icon_row_height'))
+    .width($r('app.string.icon_main_color_percent_100'))
+    .height($r('app.integer.icon_main_color_icon_row_height'))
     .alignItems(VerticalAlign.Center)
     .backgroundColor(this.item.backgroundColor === '' ? Color.White : this.item.backgroundColor)
   }

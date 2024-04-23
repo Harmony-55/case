@@ -25,7 +25,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 @Component
 struct EntryView {
   // Navigation路由栈,控制页面跳转
-  @Provide('pageStack') pageStack: NavPathStack = new NavPathStack();
+  @Provide('pageStack') pageStack: NavPathStack = DynamicsRouter.navPathStack;
   // TODO:需求：路由栈信息，待后续封装路由管理HAR
   @State listData: SceneModuleInfo[] = waterFlowData;
   @Provide('fullScreenSize') fullScreenSize: string = '50%';
@@ -38,7 +38,6 @@ struct EntryView {
   aboutToAppear(): void {
     // 注册动态router
     DynamicsRouter.init();
-    DynamicsRouter.navPathStack = this.pageStack;
     // 存储初始数据用于搜索筛选
     AppStorage.setOrCreate('listData', this.listData)
     window.getLastWindow(getContext(this), (err: BusinessError, data: window.Window) => {
