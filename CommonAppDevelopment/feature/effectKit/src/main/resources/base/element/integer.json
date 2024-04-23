@@ -1,31 +1,31 @@
 {
   "integer": [
     {
-      "name": "image_borderRadius",
+      "name": "effectKit_image_borderRadius",
       "value": 10
     },
     {
-      "name": "image_margin_top",
+      "name": "effectKit_image_margin_top",
       "value": 20
     },
     {
-      "name": "swiper_padding_left",
+      "name": "effectKit_swiper_padding_left",
       "value": 20
     },
     {
-      "name": "swiper_padding_right",
+      "name": "effectKit_swiper_padding_right",
       "value": 20
     },
     {
-      "name": "swiper_interval",
+      "name": "effectKit_swiper_interval",
       "value": 3500
     },
     {
-      "name": "swiper_duration",
+      "name": "effectKit_swiper_duration",
       "value": 500
     },
     {
-      "name": "swiper_itemSpace",
+      "name": "effectKit_swiper_itemSpace",
       "value": 10
     }
   ]

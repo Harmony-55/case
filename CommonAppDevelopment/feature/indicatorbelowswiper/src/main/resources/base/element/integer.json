@@ -1,15 +1,15 @@
 {
   "integer": [
     {
-      "name": "borderRadius_value",
+      "name": "indicatorbelowswiper_borderRadius_value",
       "value": 10
     },
     {
-      "name": "offset_value",
+      "name": "indicatorbelowswiper_offset_value",
       "value": 15
     },
     {
-      "name": "blank_space_height",
+      "name": "indicatorbelowswiper_blank_space_height",
       "value": 50
     }
   ]

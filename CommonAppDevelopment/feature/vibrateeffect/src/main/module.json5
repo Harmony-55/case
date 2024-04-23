@@ -10,7 +10,7 @@
     "requestPermissions":[
       {
         "name" : "ohos.permission.VIBRATE",
-        "reason": "$string:reason",
+        "reason": "$string:vibrateeffect_reason",
         "usedScene": {
           "abilities": [
             "FormAbility"

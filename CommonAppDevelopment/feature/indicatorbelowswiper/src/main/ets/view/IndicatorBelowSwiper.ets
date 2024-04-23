@@ -40,24 +40,24 @@ export struct IndicatorBelowSwiper {
           Column() {
             // TODO 知识点：将swiper区域分割成内容区和空白区
             Image(item)
-              .width($r('app.string.one_hundred_percent'))
-              .height($r('app.string.thirty_percent'))
-              .borderRadius($r('app.integer.borderRadius_value'))
+              .width($r('app.string.indicatorbelowswiper_one_hundred_percent'))
+              .height($r('app.string.indicatorbelowswiper_thirty_percent'))
+              .borderRadius($r('app.integer.indicatorbelowswiper_borderRadius_value'))
 
             Column()
-              .width($r('app.string.one_hundred_percent'))
-              .height($r('app.integer.blank_space_height'))
+              .width($r('app.string.indicatorbelowswiper_one_hundred_percent'))
+              .height($r('app.integer.indicatorbelowswiper_blank_space_height'))
           }
         })
       }
-      .width($r('app.string.ninety_five_percent'))
+      .width($r('app.string.indicatorbelowswiper_ninety_five_percent'))
       .loop(true)
       .autoPlay(true)
       // TODO 知识点：通过indicator属性，将导航点放置到空白区域，实现指示器导航点位于swiper下方的效果
-      .indicator(new DotIndicator().bottom($r('app.integer.offset_value')))
+      .indicator(new DotIndicator().bottom($r('app.integer.indicatorbelowswiper_offset_value')))
     }
-    .width($r('app.string.one_hundred_percent'))
-    .height($r('app.string.one_hundred_percent'))
+    .width($r('app.string.indicatorbelowswiper_one_hundred_percent'))
+    .height($r('app.string.indicatorbelowswiper_one_hundred_percent'))
     .justifyContent(FlexAlign.Center)
   }
 }

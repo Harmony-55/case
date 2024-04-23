@@ -1,35 +1,35 @@
 {
   "color": [
     {
-      "name": "white",
+      "name": "dynamicattributes_white",
       "value": "#FFFFFF"
     },
     {
-      "name": "red",
+      "name": "dynamicattributes_red",
       "value": "#FF0000"
     },
     {
-      "name": "orange",
+      "name": "dynamicattributes_orange",
       "value": "#FF4500"
     },
     {
-      "name": "buttonColor",
+      "name": "dynamicattributes_buttonColor",
       "value": "#EE7600"
     },
     {
-      "name": "iconColor",
+      "name": "dynamicattributes_iconColor",
       "value": "#B22222"
     },
     {
-      "name": "imageColor",
+      "name": "dynamicattributes_imageColor",
       "value": "#ccc"
     },
     {
-      "name": "selectColor",
+      "name": "dynamicattributes_selectColor",
       "value": "#FF8247"
     },
     {
-      "name": "barColor",
+      "name": "dynamicattributes_barColor",
       "value": "#F5F5F5"
     }
   ]

@@ -153,7 +153,7 @@ export struct HighLightGuide {
   @Builder
   firstIndicator() {
     Column() {
-      Text($r('app.string.new_show'))
+      Text($r('app.string.highlightguide_new_show'))
         .textAlign(TextAlign.Center)
         .fontColor(Color.White)
         .width('70%')
@@ -162,11 +162,11 @@ export struct HighLightGuide {
             this.controller.showPage(1);
           }
         })
-        .margin({ left: $r('app.integer.common_margin') })
+        .margin({ left: $r('app.integer.highlightguide_common_margin') })
       Image($r('app.media.ic_gallery_sort_order'))
-        .width($r('app.integer.sort_order_width'))
-        .height($r('app.integer.sort_order_width'))
-        .margin({ top: $r('app.integer.common_margin_top') })
+        .width($r('app.integer.highlightguide_sort_order_width'))
+        .height($r('app.integer.highlightguide_sort_order_width'))
+        .margin({ top: $r('app.integer.highlightguide_common_margin_top') })
         .onClick(() => {
           if (this.controller) {
             this.controller.showPage(1);
@@ -184,23 +184,23 @@ export struct HighLightGuide {
   @Builder
   secondIndicator() {
     Column() {
-      Text($r('app.string.custom_show'))
+      Text($r('app.string.highlightguide_custom_show'))
         .fontColor(Color.Black)
-        .backgroundColor($r('app.color.module_back_ground'))
+        .backgroundColor($r('app.color.highlightguide_module_back_ground'))
         .textAlign(TextAlign.Center)
-        .width($r('app.integer.first_indicator_width'))
-        .height($r('app.integer.first_indicator_height'))
-        .borderRadius($r('app.integer.border_radius'))
+        .width($r('app.integer.highlightguide_first_indicator_width'))
+        .height($r('app.integer.highlightguide_first_indicator_height'))
+        .borderRadius($r('app.integer.highlightguide_border_radius'))
 
-      Text($r('app.string.tips'))
+      Text($r('app.string.highlightguide_tips'))
         .fontColor(Color.White)
-        .margin($r('app.integer.common_margin'))
-      Button($r('app.string.access'))
+        .margin($r('app.integer.highlightguide_common_margin'))
+      Button($r('app.string.highlightguide_access'))
         .fontColor(Color.White)
-        .fontSize($r('app.integer.access_font_size'))
-        .backgroundColor($r('app.color.first_direct_background'))
+        .fontSize($r('app.integer.highlightguide_access_font_size'))
+        .backgroundColor($r('app.color.highlightguide_first_direct_background'))
         .border({ width: 1, color: Color.White })
-        .width($r('app.integer.high_light_button_width'))
+        .width($r('app.integer.highlightguide_high_light_button_width'))
         .onClick(() => {
           if (this.controller) {
             this.controller.showPage(2);
@@ -218,11 +218,11 @@ export struct HighLightGuide {
     Column()
       .onAppear(() => {
         promptAction.showDialog({
-          message: $r('app.string.show_prompt'),
+          message: $r('app.string.highlightguide_show_prompt'),
           buttons: [
             {
-              text: $r('app.string.agree'),
-              color: $r('app.color.toast_success_back_ground')
+              text: $r('app.string.highlightguide_agree'),
+              color: $r('app.color.highlightguide_toast_success_back_ground')
             }
           ],
         }).then(() => {

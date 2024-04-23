@@ -58,17 +58,17 @@ export struct ShoppingCart {
   build() {
     Stack({ alignContent: Alignment.Bottom }) {
       Column() {
-        Text($r('app.string.shopping_cart'))
-          .fontSize($r('app.float.float_20'))
+        Text($r('app.string.dynamicattributes_shopping_cart'))
+          .fontSize($r('app.float.dynamicattributes_float_20'))
           .fontWeight(FontWeight.Bold)
           .fontColor($r('sys.color.ohos_id_counter_title_font_color'))
-          .width($r('app.string.max_size'))
-          .height($r('app.float.float_50'))
-          .padding({ left: $r('app.float.float_20') })
+          .width($r('app.string.dynamicattributes_max_size'))
+          .height($r('app.float.dynamicattributes_float_50'))
+          .padding({ left: $r('app.float.dynamicattributes_float_20') })
           .backgroundColor($r('sys.color.ohos_id_color_component_normal'))
           .align(Alignment.Bottom)
           .border({
-            width: { top: $r('app.float.float_1') },
+            width: { top: $r('app.float.dynamicattributes_float_1') },
             color: { top: $r('sys.color.ohos_id_color_component_normal') },
           })
 
@@ -81,13 +81,13 @@ export struct ShoppingCart {
           }, (item: string) => item)
         }
         .backgroundColor($r('sys.color.ohos_id_color_component_normal'))
-        .height($r('app.string.list_height'))
+        .height($r('app.string.dynamicattributes_list_height'))
       }
 
       BottomBar({
         buttonModifier: new ButtonModifier(),
         barModifier: new BarModifier(),
-        buttonName: $r('app.string.settlement')
+        buttonName: $r('app.string.dynamicattributes_settlement')
       })
     }
     .height('100%')
@@ -112,17 +112,17 @@ struct ShoppingInfo {
           .attributeModifier(this.checkboxModifier)
 
         Row()
-          .borderRadius($r('app.float.float_5'))
-          .width($r('app.float.float_20'))
-          .height($r('app.float.float_20'))
-          .backgroundColor($r('app.color.iconColor'))
-          .margin({ right: $r('app.float.float_5') })
-        Text($r('app.string.store_name'))
+          .borderRadius($r('app.float.dynamicattributes_float_5'))
+          .width($r('app.float.dynamicattributes_float_20'))
+          .height($r('app.float.dynamicattributes_float_20'))
+          .backgroundColor($r('app.color.dynamicattributes_iconColor'))
+          .margin({ right: $r('app.float.dynamicattributes_float_5') })
+        Text($r('app.string.dynamicattributes_store_name'))
           .attributeModifier(this.textOne)
           .fontColor($r('sys.color.ohos_id_counter_title_font_color'))
       }
-      .width(($r('app.string.max_size')))
-      .height($r('app.float.float_20'))
+      .width(($r('app.string.dynamicattributes_max_size')))
+      .height($r('app.float.dynamicattributes_float_20'))
 
       // 商品信息
       // TODO：知识点 AttributeModifier实例作为提供方自定义组件ImageText的入参传入。
@@ -134,25 +134,25 @@ struct ShoppingInfo {
         imageModifier: this.imageModifier,
         imageSrc: $r('app.media.icon'),
         checkboxModifier: this.checkboxModifier,
-        textOneContent: $r('app.string.commodity_price'),
-        textTwoContent: $r('app.string.commodity_name'),
-        textThreeContent: $r('app.string.commodity_model')
+        textOneContent: $r('app.string.dynamicattributes_commodity_price'),
+        textTwoContent: $r('app.string.dynamicattributes_commodity_name'),
+        textThreeContent: $r('app.string.dynamicattributes_commodity_model')
       })
         .onClick(() => {
           // 动态路由跳转
           DynamicsRouter.push(RouterInfo.DYNAMIC_ATTRIBUTES_DETAILS);
         })
     }
-    .padding($r('app.float.float_15'))
+    .padding($r('app.float.dynamicattributes_float_15'))
     .margin({
-      top: $r('app.float.float_5'),
-      bottom: $r('app.float.float_5'),
-      right: $r('app.float.float_10'),
-      left: $r('app.float.float_10')
+      top: $r('app.float.dynamicattributes_float_5'),
+      bottom: $r('app.float.dynamicattributes_float_5'),
+      right: $r('app.float.dynamicattributes_float_10'),
+      left: $r('app.float.dynamicattributes_float_10')
     })
-    .height($r('app.float.float_160'))
-    .backgroundColor($r('app.color.white'))
-    .borderRadius($r('app.float.float_20'))
+    .height($r('app.float.dynamicattributes_float_160'))
+    .backgroundColor($r('app.color.dynamicattributes_white'))
+    .borderRadius($r('app.float.dynamicattributes_float_20'))
   }
 }
 
