@@ -43,6 +43,10 @@
     {
       "name": "image_compression_image_get_failed",
       "value": "图片获取失败"
+    },
+    {
+      "name": "image_compression_size_not_reached",
+      "value": "图片压缩后的大小未能达到指定压缩目标大小。请尝试修改代码中的图片缩小倍数（REDUCE_SCALE），以便进一步压缩图片大小。"
     }
   ]
 }
