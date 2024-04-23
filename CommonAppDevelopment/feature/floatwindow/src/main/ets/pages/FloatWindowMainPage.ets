@@ -286,7 +286,7 @@ struct FloatWindowView {
         .onClick(() => {
           this.videoController.requestFullscreen(true);
         })
-        .borderRadius($r('app.string.ohos_id_corner_radius_default_l'))
+        .borderRadius($r('app.integer.float_window_content_border_radius'))
       Text($r('app.string.float_window_live_text'))
         .width($r('app.string.float_window_full_size'))
         .fontSize($r('app.string.ohos_id_text_size_body1'))
@@ -294,8 +294,8 @@ struct FloatWindowView {
         .textAlign(TextAlign.Center)
         .backgroundColor($r('app.color.ohos_id_color_list_alert'))
         .borderRadius({
-          bottomLeft: $r('app.string.ohos_id_corner_radius_default_l'),
-          bottomRight: $r('app.string.ohos_id_corner_radius_default_l')
+          bottomLeft: $r('app.integer.float_window_content_border_radius'),
+          bottomRight: $r('app.integer.float_window_content_border_radius')
         })
     }
     .clip(true)
