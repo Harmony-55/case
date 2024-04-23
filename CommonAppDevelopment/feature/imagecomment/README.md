@@ -100,7 +100,7 @@ Button($r('app.string.publish'))
   })
 ...
 publishComment(): void {
-  let comment: Comment = new Comment("Kevin", this.textInComment, $r('app.media.icon'), this.imageInComment, this.getCurrentDate());
+  let comment: Comment = new Comment("Kevin", this.textInComment, $r('app.media.icon_comment_icon_main'), this.imageInComment, this.getCurrentDate());
   this.commentList.pushData(comment);
 }
 ```
