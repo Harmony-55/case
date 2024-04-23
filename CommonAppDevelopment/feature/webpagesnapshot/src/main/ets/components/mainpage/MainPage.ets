@@ -92,7 +92,7 @@ export struct WebPageSnapshot {
       // 标题Header栏
       Row() {
         Text($r('app.string.web_snap_page_title'))
-          .fontSize($r('app.string.web_snap_ohos_id_text_size_headline'))
+          .fontSize($r('app.string.ohos_id_text_size_headline'))
           .fontWeight(FontWeight.Medium)
         Button($r('app.string.web_snap_snapshot_button_title'))
           .width(Constants.BUTTON_WIDTH)
@@ -155,11 +155,11 @@ export struct WebPageSnapshot {
       }
       .width($r('app.string.web_snap_full_size'))
       .layoutWeight(1)
-      .borderRadius($r('app.string.web_snap_ohos_id_corner_radius_default_m'))
+      .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
       .bindContentCover($$this.isShowSnapPopup, this.screenShotPopup(), { modalTransition: ModalTransition.NONE })
     }
-    .margin($r('app.string.web_snap_ohos_id_card_margin_start'))
-    .padding($r('app.string.web_snap_ohos_id_card_padding_start'))
+    .margin($r('app.string.ohos_id_card_margin_start'))
+    .padding($r('app.string.ohos_id_card_padding_start'))
     .width($r('app.string.web_snap_full_size'))
     .height($r('app.string.web_snap_full_size'))
   }
