@@ -31,7 +31,7 @@ export struct NavigationParameterTransferView {
   @State userID: string = '';
   @State seatNo: string = "";
   private userBooking: UserBookingInfo = new UserBookingInfo('', '', '');
-  @Consume('pageStack') pageStack: NavPathStack;
+  pageStack: NavPathStack = DynamicsRouter.navPathStack;
 
   getParams() {
     const bookingString: string = this.pageStack.getParamByName(RouterInfo.NAVIGATION_PARAMETER_TRANSFER.moduleName + '/' + RouterInfo.NAVIGATION_PARAMETER_TRANSFER.pageName)[0] as string;

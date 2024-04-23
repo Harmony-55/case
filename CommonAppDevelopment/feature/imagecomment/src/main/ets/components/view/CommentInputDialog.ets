@@ -48,15 +48,15 @@ export struct CommentInputDialog {
     Column() {
       RelativeContainer() {
         TextInput()
-          .height($r('app.integer.text_input_height'))
+          .height($r('app.integer.image_comment_text_input_height'))
           .padding({
-            left: $r('app.integer.text_input_padding_left'),
-            right: $r('app.integer.text_input_padding_right'),
-            top: $r('app.integer.text_input_padding_top'),
-            bottom: $r('app.integer.text_input_padding_bottom')
+            left: $r('app.integer.image_comment_text_input_padding_left'),
+            right: $r('app.integer.image_comment_text_input_padding_right'),
+            top: $r('app.integer.image_comment_text_input_padding_top'),
+            bottom: $r('app.integer.image_comment_text_input_padding_bottom')
           })
           .margin({
-            right: $r('app.integer.text_input_margin_top')
+            right: $r('app.integer.image_comment_text_input_margin_top')
           })
           .onChange((textInComment: string) => {
             this.text = textInComment;
@@ -70,12 +70,12 @@ export struct CommentInputDialog {
             right: { anchor: ID_TEXT_PUSH, align: HorizontalAlign.Start }
           })
           .id(ID_TEXT_INPUT)
-        Image($r('app.media.camera'))
-          .height($r('app.integer.image_camera_height'))
-          .width($r('app.integer.image_camera_width'))
+        Image($r("app.media.icon_comment_camera"))
+          .height($r('app.integer.image_comment_image_camera_height'))
+          .width($r('app.integer.image_comment_image_camera_width'))
           .onClick(async () => {
             if (this.selectedImages.length >= MAX_SELECT_IMAGE) {
-              promptAction.showToast({ message: $r('app.string.most_select_image') });
+              promptAction.showToast({ message: $r('app.string.image_comment_most_select_image') });
               return;
             }
             // 拉起相机进行拍照
@@ -85,7 +85,7 @@ export struct CommentInputDialog {
             }
           })
           .margin({
-            right: $r('app.integer.image_camera_margin_top')
+            right: $r('app.integer.image_comment_image_camera_margin_top')
           })
           .alignRules({
             top: { anchor: ID_TEXT_INPUT, align: VerticalAlign.Top },
@@ -93,11 +93,11 @@ export struct CommentInputDialog {
             right: { anchor: ID_TEXT_INPUT, align: HorizontalAlign.End }
           })
           .id(ID_IMAGE_CAMERA)
-        Button($r('app.string.publish'))
-          .width($r('app.integer.button_publish_width'))
-          .height($r('app.integer.button_publish_height'))
-          .borderRadius($r('app.integer.button_publish_border_radius'))
-          .backgroundColor($r('app.color.button_publish_background'))
+        Button($r('app.string.image_comment_publish'))
+          .width($r('app.integer.image_comment_button_publish_width'))
+          .height($r('app.integer.image_comment_button_publish_height'))
+          .borderRadius($r('app.integer.image_comment_button_publish_border_radius'))
+          .backgroundColor($r('app.color.image_comment_button_publish_background'))
           .fontColor(Color.White)
           .onClick(() => {
             if (this.controller) {
@@ -116,16 +116,16 @@ export struct CommentInputDialog {
           })
           .id(ID_TEXT_PUSH)
       }
-      .height($r('app.integer.relative_container_input_height'))
+      .height($r('app.integer.image_comment_relative_container_input_height'))
 
       if (this.selectedImages.length > 0) {
         ImageListView({ selectedImages: this.selectedImages, imageEnableDelete: true })
       }
     }
-    .padding($r('app.integer.column_input_padding'))
+    .padding($r('app.integer.image_comment_column_input_padding'))
     .backgroundColor(Color.White)
     .offset({
-      y: $r('app.integer.column_input_dialog_offset_y')
+      y: $r('app.integer.image_comment_column_input_dialog_offset_y')
     }) // 添加y轴偏移量，否则弹窗和输入法间会有空白
   }
 }
