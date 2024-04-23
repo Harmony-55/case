@@ -1,87 +1,67 @@
 {
   "string": [
     {
-      "name": "module_desc",
-      "value": "module description"
-    },
-    {
-      "name": "EntryAbility_desc",
-      "value": "description"
-    },
-    {
-      "name": "EntryAbility_label",
-      "value": "label"
-    },
-    {
-      "name": "page_show",
-      "value": "page from package"
-    },
-    {
-      "name": "name_mp3",
-      "value": "'01.mp3'"
-    },
-    {
-      "name": "width_full",
+      "name": "voice_record_dynamic_effect_width_full",
       "value": "100%"
     },
     {
-      "name": "height_full",
+      "name": "voice_record_dynamic_effect_height_full",
       "value": "100%"
     },
     {
-      "name": "top_fig",
+      "name": "voice_record_dynamic_effect_top_fig",
       "value": "上划取消"
     },
     {
-      "name": "button",
+      "name": "voice_record_dynamic_effect_button",
       "value": "按住说话"
     },
     {
-      "name": "width_half",
+      "name": "voice_record_dynamic_effect_width_half",
       "value": "50%"
     },
     {
-      "name": "app_name",
+      "name": "voice_record_dynamic_effect_app_name",
       "value": "需要权限"
     },
     {
-      "name": "width_nine",
+      "name": "voice_record_dynamic_effect_width_nine",
       "value": "90%"
     },
     {
-      "name": "friend",
+      "name": "voice_record_dynamic_effect_friend",
       "value": "群聊"
     },
     {
-      "name": "color_stack",
+      "name": "voice_record_dynamic_effect_color_stack",
       "value": "#b92b2b2b"
     },
     {
-      "name": "send_message",
+      "name": "voice_record_dynamic_effect_send_message",
       "value": "松开发送"
     },
     {
-      "name": "talk_info",
+      "name": "voice_record_dynamic_effect_talk_info",
       "value": "你在干嘛"
     },
     {
-      "name": "talk_message",
+      "name": "voice_record_dynamic_effect_talk_message",
       "value": "？？？"
     },
     {
-      "name": "talk_message_one",
+      "name": "voice_record_dynamic_effect_talk_message_one",
       "value": "好多人一起"
     },
     {
-      "name": "talk_message_two",
+      "name": "voice_record_dynamic_effect_talk_message_two",
       "value": "有时间吗"
     },
     {
-      "name": "talk_message_thr",
+      "name": "voice_record_dynamic_effect_talk_message_thr",
       "value": "去哪里玩"
     },
     {
-      "name": "talk_message_four",
+      "name": "voice_record_dynamic_effect_talk_message_four",
       "value": "自驾周边游"
     }
   ]
