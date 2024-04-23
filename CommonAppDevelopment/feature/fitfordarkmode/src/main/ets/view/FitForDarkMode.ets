@@ -15,7 +15,7 @@
 import { GoodsList } from './GoodsList';
 import ConfigurationConstant from '@ohos.app.ability.ConfigurationConstant';
 import window from '@ohos.window';
-import { logger, FunctionDescription } from '@ohos/base';
+import { logger } from '@ohos/base';
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 import { promptAction } from '@kit.ArkUI';
 

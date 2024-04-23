@@ -26,7 +26,6 @@ import {
   Legend, // 图表Legend(图例)部件
   LimitLabelPosition, // 图表的LimitLine标签位置枚举类
   LimitLine, // 图表LimitLine
-  MarkerView, // 图表的Marker(标志气泡)部件
   XAxis, // 图表X轴部件
   XAxisPosition, // 图表X轴标签位置枚举类
   YAxis, // 图表Y轴部件

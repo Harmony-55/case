@@ -16,7 +16,6 @@ import { SideBarAnimationViewConstants } from '../constants/SideBarAnimationView
 import { promptAction } from '@kit.ArkUI';
 import { resourceManager } from '@kit.LocalizationKit';
 
-@Preview
 @Component
 export struct SideBarContentView {
   @Link isShowSideBar: boolean;

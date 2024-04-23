@@ -23,9 +23,6 @@ import { SideBarView } from './SideBarView';
 import { SideBarContentView } from './SideBarContentView';
 import { SideBarAnimationViewConstants } from '../constants/SideBarAnimationViewConstants';
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
-import deviceInfo from '@ohos.deviceInfo';
-import { KeyboardAvoidMode, window } from '@kit.ArkUI';
-import { BusinessError } from '@kit.BasicServicesKit';
 import { resourceManager } from '@kit.LocalizationKit';
 
 @Component

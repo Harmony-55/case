@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { CONFIGURATION, STRINGCONFIGURATION } from '../common/Constants';
+import { CONFIGURATION } from '../common/Constants';
 
 export class BasicDataSource implements IDataSource {
   private elements: string[] = [];
