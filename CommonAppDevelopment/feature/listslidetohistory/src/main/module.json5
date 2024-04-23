@@ -2,7 +2,7 @@
   "module": {
     "name": "listslidetohistory",
     "type": "har",
-    "description": "$string:shared_desc",
+    "description": "$string:list_slide_to_history_shared_desc",
     "deviceTypes": [
       "phone",
       "tablet",
