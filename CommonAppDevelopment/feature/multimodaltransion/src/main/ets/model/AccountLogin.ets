@@ -38,23 +38,23 @@ export struct AccountLogin {
 
   build() {
     Column({ space: SPACE_TEN }) {
-      Text($r('app.string.account_login_text'))
-        .fontSize($r('app.integer.font_size_middle'))
+      Text($r('app.string.multimodaltransion_account_login_text'))
+        .fontSize($r('app.integer.multimodaltransion_font_size_middle'))
         .fontWeight(70)
-        .width($r('app.string.size_eighty_percent'))
-      TextInput({ placeholder: $r('app.string.place_holder') })
+        .width($r('app.string.multimodaltransion_size_eighty_percent'))
+      TextInput({ placeholder: $r('app.string.multimodaltransion_place_holder') })
         .showUnderline(true)
         .type(InputType.Normal)
         .backgroundColor(Color.Transparent)
         .caretColor(Color.Grey)
-        .width($r('app.string.size_eighty_three_percent'))
+        .width($r('app.string.multimodaltransion_size_eighty_three_percent'))
         .margin({ top: 12 })
         .maxLength(PHONE_NUMBER_LENGTH) // 设置最大输入字符数
         .onChange((value: string) => {
           // 当用户有输入时，userIsblank为false
           this.userIsblank = value.length === 0;
         })
-      TextInput({ placeholder: $r('app.string.text_input_place_holder') })
+      TextInput({ placeholder: $r('app.string.multimodaltransion_text_input_place_holder') })
         .showUnderline(true) // 显示下划线
         .type(InputType.Password)
         .backgroundColor(Color.Transparent)
@@ -67,47 +67,47 @@ export struct AccountLogin {
           this.pwdIsblank = value.length === 0;
         })
       Row() {
-        Text($r('app.string.row_text'))
-          .fontSize($r('app.integer.row_text_font_size'))
-          .fontColor($r('app.color.note_color'))
-          .backgroundColor($r('app.color.transparent_7'))
+        Text($r('app.string.multimodaltransion_row_text'))
+          .fontSize($r('app.integer.multimodaltransion_row_text_font_size'))
+          .fontColor($r('app.color.multimodaltransion_note_color'))
+          .backgroundColor($r('app.color.multimodaltransion_transparent_7'))
           .onClick(() => {
             // 切换到验证码登录
             this.isDefaultLogin = true;
             this.isShowTransition = true;
           })
       }
-      .width($r('app.string.size_eighty_percent'))
-      .padding({ bottom: $r('app.integer.row_padding_bottom'), top: $r('app.integer.row_padding_top') })
+      .width($r('app.string.multimodaltransion_size_eighty_percent'))
+      .padding({ bottom: $r('app.integer.multimodaltransion_row_padding_bottom'), top: $r('app.integer.multimodaltransion_row_padding_top') })
 
-      Button($r('app.string.account_btn_text'))
+      Button($r('app.string.multimodaltransion_account_btn_text'))
         .type(ButtonType.Normal)
-        .border({ radius: $r('app.integer.border_radius') })
-        .width($r('app.string.size_eighty_percent'))
-        .backgroundColor($r('app.color.red'))
+        .border({ radius: $r('app.integer.multimodaltransion_border_radius') })
+        .width($r('app.string.multimodaltransion_size_eighty_percent'))
+        .backgroundColor($r('app.color.multimodaltransion_red'))
         .opacity(this.userIsblank || this.pwdIsblank ? 0.5 : 1)
         .onClick(() => {
           // 判断用户和账户输入后才能点击登录按钮
           if (this.userIsblank || this.pwdIsblank) {
-            promptAction.showToast({ message: $r('app.string.please_input_account_and_pwd') })
+            promptAction.showToast({ message: $r('app.string.multimodaltransion_please_input_account_and_pwd') })
           } else if (!this.isAgree) {
-            promptAction.showToast({ message: $r('app.string.please_read_and_agree') })
+            promptAction.showToast({ message: $r('app.string.multimodaltransion_please_read_and_agree') })
           } else {
-            promptAction.showToast({ message: $r('app.string.login_success') })
+            promptAction.showToast({ message: $r('app.string.multimodaltransion_login_success') })
           }
         })
       Row() {
         Checkbox({ name: 'agreement' })
           .select($$this.isAgree) // $$运算符为系统内置组件提供TS变量的引用，使得TS变量和系统内置组件的内部状态保持同步
-          .size({ width: $r('app.integer.check_box_size'), height: $r('app.integer.check_box_size') })
+          .size({ width: $r('app.integer.multimodaltransion_check_box_size'), height: $r('app.integer.multimodaltransion_check_box_size') })
         Text() {
-          Span($r('app.string.read_and_agree'))
-            .fontColor($r('app.color.grey_9'))
-          Span($r('app.string.server_proxy_rule_detail'))
-            .fontColor($r('app.color.note_color'))
+          Span($r('app.string.multimodaltransion_read_and_agree'))
+            .fontColor($r('app.color.multimodaltransion_grey_9'))
+          Span($r('app.string.multimodaltransion_server_proxy_rule_detail'))
+            .fontColor($r('app.color.multimodaltransion_note_color'))
             .onClick(() => {
               // 调用Toast显示提示:此样式仅为案例展示
-              promptAction.showToast({ message: $r('app.string.only_show_ui') });
+              promptAction.showToast({ message: $r('app.string.multimodaltransion_only_show_ui') });
             })
         }
         .fontSize(13)
@@ -116,10 +116,10 @@ export struct AccountLogin {
       .alignItems(VerticalAlign.Center)
       .width("83%")
     }
-    .width($r('app.string.size_full'))
-    .height($r('app.string.size_full'))
+    .width($r('app.string.multimodaltransion_size_full'))
+    .height($r('app.string.multimodaltransion_size_full'))
     .backgroundColor(Color.White)
     .justifyContent(FlexAlign.Start)
-    .padding({ top: $r('app.integer.padding_top_size') })
+    .padding({ top: $r('app.integer.multimodaltransion_padding_top_size') })
   }
 }

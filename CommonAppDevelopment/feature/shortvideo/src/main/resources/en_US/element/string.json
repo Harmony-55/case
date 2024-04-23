@@ -1,39 +1,39 @@
 {
   "string": [
     {
-      "name": "page_show",
+      "name": "shortvideo_page_show",
       "value": "page from package"
     },
     {
-      "name": "share",
+      "name": "shortvideo_share",
       "value": "share"
     },
     {
-      "name": "upgrade_hot",
+      "name": "shortvideo_upgrade_hot",
       "value": "upgrade hot"
     },
     {
-      "name": "online_people",
+      "name": "shortvideo_online_people",
       "value": "98 millions people are watching"
     },
     {
-      "name": "focus",
+      "name": "shortvideo_focus",
       "value": "focus"
     },
     {
-      "name": "featured",
+      "name": "shortvideo_featured",
       "value": "featured"
     },
     {
-      "name": "recommend",
+      "name": "shortvideo_recommend",
       "value": "recommend"
     },
     {
-      "name": "movie_room",
+      "name": "shortvideo_movie_room",
       "value": "movie room"
     },
     {
-      "name": "demo_toast_tips",
+      "name": "shortvideo_demo_toast_tips",
       "value": "Only for demonstration, please implement it yourself according to business needs"
     }
   ]

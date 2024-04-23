@@ -124,7 +124,5 @@ export struct CityView {
      * https://gitee.com/harmonyos-cases/cases/blob/master/docs/performance/proper-choice-between-if-and-visibility.md
      */
     .visibility(this.isSearchState ? Visibility.None : Visibility.Visible)
-    .margin({ top: $r('app.integer.citysearch_margin_top') })
-
   }
 }

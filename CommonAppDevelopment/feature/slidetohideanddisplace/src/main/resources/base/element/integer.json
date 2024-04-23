@@ -1,63 +1,63 @@
 {
   "integer": [
     {
-      "name": "icon_default_height",
+      "name": "slidetohideanddisplace_icon_default_height",
       "value": 32
     },
     {
-      "name": "margin_between_icon_and_description",
+      "name": "slidetohideanddisplace_margin_between_icon_and_description",
       "value": 5
     },
     {
-      "name": "margin_small",
+      "name": "slidetohideanddisplace_margin_small",
       "value": 10
     },
     {
-      "name": "margin_default",
+      "name": "slidetohideanddisplace_margin_default",
       "value": 12
     },
     {
-      "name": "margin_mid",
+      "name": "slidetohideanddisplace_margin_mid",
       "value": 20
     },
     {
-      "name": "margin_large",
+      "name": "slidetohideanddisplace_margin_large",
       "value": 30
     },
     {
-      "name": "padding_small",
+      "name": "slidetohideanddisplace_padding_small",
       "value": 10
     },
     {
-      "name": "border_radius",
+      "name": "slidetohideanddisplace_border_radius",
       "value": 8
     },
     {
-      "name": "button_height",
+      "name": "slidetohideanddisplace_button_height",
       "value": 20
     },
     {
-      "name": "button_width",
+      "name": "slidetohideanddisplace_button_width",
       "value": 80
     },
     {
-      "name": "icon_height_small",
+      "name": "slidetohideanddisplace_icon_height_small",
       "value": 24
     },
     {
-      "name": "grid_height",
+      "name": "slidetohideanddisplace_grid_height",
       "value": 460
     },
     {
-      "name": "height_one_hundred",
+      "name": "slidetohideanddisplace_height_one_hundred",
       "value": 100
     },
     {
-      "name": "font_size_mid",
+      "name": "slidetohideanddisplace_font_size_mid",
       "value": 20
     },
     {
-      "name": "height_eighty",
+      "name": "slidetohideanddisplace_height_eighty",
       "value": 80
     }
   ]

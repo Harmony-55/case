@@ -1,19 +1,19 @@
 {
   "color": [
     {
-      "name": "font_color",
+      "name": "shortvideo_font_color",
       "value": "#aaaaaa"
     },
     {
-      "name": "background_color",
+      "name": "shortvideo_background_color",
       "value": "#e8e8e8"
     },
     {
-      "name": "time_color",
+      "name": "shortvideo_time_color",
       "value": "#bbbbbb"
     },
     {
-      "name": "up_color",
+      "name": "shortvideo_up_color",
       "value": "#ff3300"
     }
   ]
