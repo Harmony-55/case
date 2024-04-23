@@ -111,7 +111,13 @@
           "@ohos/bottompanelslide",
           "@ohos/danmakuplayer",
           "@ohos/listexchange",
-          "@ohos/tabcontentoverflow"
+          "@ohos/tabcontentoverflow",
+          "@ohos/chatwithexpression",
+          "@ohos/floatwindow",
+          "@ohos/gridexchange",
+          "@ohos/miniplayeranimation",
+          "@ohos/refreshtimeline",
+          "@ohos/webpagesnapshot"
         ]
       }
     }

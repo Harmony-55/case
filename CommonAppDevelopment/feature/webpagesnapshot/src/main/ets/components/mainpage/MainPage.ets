@@ -21,6 +21,7 @@ import { componentSnapshot, display, promptAction } from '@kit.ArkUI';
 import { image } from '@kit.ImageKit';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
 import fs from '@ohos.file.fs';
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 
 /**
  * 实现思路：
@@ -513,3 +514,12 @@ export struct WebPageSnapshot {
     )
   }
 }
+
+// 创建WrappedBuilder对象，动态路由跳转时构建页面
+@Builder
+export function getWebPageSnapshot(): void {
+  WebPageSnapshot();
+}
+
+// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
+DynamicsRouter.registerRouterPage(RouterInfo.WEB_PAGE_SNAPSHOT, wrapBuilder(getWebPageSnapshot));
