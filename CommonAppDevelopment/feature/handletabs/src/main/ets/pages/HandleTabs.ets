@@ -33,6 +33,41 @@ export struct HandleTabs {
   private addressList: Array<number> = new Array(8).fill(0) // 快捷方式集合
   controller: TabsController = new TabsController(); // Tabs控制器
 
+  /**
+   * TabContent内容视图
+   */
+  @Builder
+  tabContentBuilder() {
+    Column() {
+      Search().width('90%')
+      Grid() {
+        // 性能知识点：此处列表项确定且数量较少，使用了ForEach，在列表项多的情况下，推荐使用LazyForeEach
+        ForEach(this.addressList, () => {
+          GridItem() {
+            Column({ space: STYLE_CONFIGURATION.CONTENT_GUTTER_S }) {
+              Text()
+                .width(STYLE_CONFIGURATION.IMAGE_SIZE)
+                .aspectRatio(1)
+                .backgroundColor($r('app.color.handle_tabs_third_black'))
+                .borderRadius(STYLE_CONFIGURATION.IMAGE_RADIUS)
+              Text()
+                .width(STYLE_CONFIGURATION.TEXT_WIDTH)
+                .height(STYLE_CONFIGURATION.TEXT_HEIGHT)
+                .backgroundColor($r('app.color.handle_tabs_third_black'))
+            }
+          }
+        })
+      }
+      .columnsTemplate('1fr 1fr 1fr 1fr')
+      .rowsGap(STYLE_CONFIGURATION.CONTENT_GUTTER_M)
+      .rowsTemplate('1fr 1fr')
+      .height(STYLE_CONFIGURATION.GRID_HEIGHT)
+      .margin({ top: STYLE_CONFIGURATION.GRID_MARGIN })
+    }
+    .height('100%')
+    .justifyContent(FlexAlign.Center)
+  }
+
   build() {
     Column() {
       /**
@@ -59,37 +94,11 @@ export struct HandleTabs {
             Column() {
               if (this.tabArray[index] === 0) {
                 FunctionDescription({
-                  title: $r('app.string.HandleTabs'),
-                  content: $r('app.string.HandleTabsDesc')
+                  title: $r('app.string.handle_tabs_handle_tabs'),
+                  content: $r('app.string.handle_tabs_handle_tabs_desc')
                 })
               } else {
-                Column() {
-                  Search().width('90%')
-                  Grid() {
-                    ForEach(this.addressList, () => {
-                      GridItem() {
-                        Column({ space: STYLE_CONFIGURATION.CONTENT_GUTTER_S }) {
-                          Text()
-                            .width(STYLE_CONFIGURATION.IMAGE_SIZE)
-                            .aspectRatio(1)
-                            .backgroundColor($r('app.color.third_black'))
-                            .borderRadius(STYLE_CONFIGURATION.IMAGE_RADIUS)
-                          Text()
-                            .width(STYLE_CONFIGURATION.TEXT_WIDTH)
-                            .height(STYLE_CONFIGURATION.TEXT_HEIGHT)
-                            .backgroundColor($r('app.color.third_black'))
-                        }
-                      }
-                    })
-                  }
-                  .columnsTemplate('1fr 1fr 1fr 1fr')
-                  .rowsGap(STYLE_CONFIGURATION.CONTENT_GUTTER_M)
-                  .rowsTemplate('1fr 1fr')
-                  .height(STYLE_CONFIGURATION.GRID_HEIGHT)
-                  .margin({ top: STYLE_CONFIGURATION.GRID_MARGIN })
-                }
-                .height('100%')
-                .justifyContent(FlexAlign.Center)
+                this.tabContentBuilder()
               }
             }
             .height('100%')

@@ -21,7 +21,6 @@
  5.调用类对象的方法
  */
 import { UserBookingInfo } from '../components/UserBookingInfo'
-import { FunctionDescription } from '@ohos/base';
 // TODO: 导入第三方插件class-transformer
 import { plainToClass } from "class-transformer";
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsRouter/Index';
@@ -51,72 +50,66 @@ export struct NavigationParameterTransferView {
 
   build() {
     Column() {
-      // 功能描述
-      FunctionDescription({
-        title: $r('app.string.navigation_transfer_title'),
-        content: $r('app.string.navigation_transfer_description')
-      })
-
       Column() {
         Row() {
-          Text($r('app.string.navigationparametertransferview_user_name'))
-            .fontSize($r('app.string.navigation_font_size_20'))
+          Text($r('app.string.navigation_parametertransfer_user_name'))
+            .fontSize($r('app.string.navigation_parametertransfer_font_size_20'))
             .width('35%')
             .textAlign(TextAlign.End)
             .fontWeight(FontWeight.Normal)
-            .margin($r('app.string.navigation_margin'))
+            .margin($r('app.string.navigation_parametertransfer_margin'))
             .align(Alignment.End)
           Text(this.userName)
             .width('55%')
-            .margin($r('app.string.navigation_margin'))
-            .fontSize($r('app.string.navigation_font_size_14'))
+            .margin($r('app.string.navigation_parametertransfer_margin'))
+            .fontSize($r('app.string.navigation_parametertransfer_font_size_14'))
         }
 
         Row() {
-          Text($r('app.string.user_id'))
-            .fontSize($r('app.string.navigation_font_size_20'))
+          Text($r('app.string.navigation_parametertransfer_user_id'))
+            .fontSize($r('app.string.navigation_parametertransfer_font_size_20'))
             .width('35%')
             .fontWeight(FontWeight.Normal)
-            .margin($r('app.string.navigation_margin'))
+            .margin($r('app.string.navigation_parametertransfer_margin'))
             .textAlign(TextAlign.End)
             .align(Alignment.End)
           Text(this.userID)
             .width('55%')
-            .margin($r('app.string.navigation_margin'))
-            .fontSize($r('app.string.navigation_font_size_14'))
+            .margin($r('app.string.navigation_parametertransfer_margin'))
+            .fontSize($r('app.string.navigation_parametertransfer_font_size_14'))
         }
 
         Row() {
-          Text($r('app.string.user_seatNo'))
-            .fontSize($r('app.string.navigation_font_size_20'))
+          Text($r('app.string.navigation_parametertransfer_user_seatNo'))
+            .fontSize($r('app.string.navigation_parametertransfer_font_size_20'))
             .width('35%')
             .fontWeight(FontWeight.Normal)
-            .margin($r('app.string.navigation_margin'))
+            .margin($r('app.string.navigation_parametertransfer_margin'))
             .textAlign(TextAlign.End)
             .align(Alignment.End)
           Text(this.seatNo)
             .width('55%')
-            .margin($r('app.string.navigation_margin'))
-            .fontSize($r('app.string.navigation_font_size_14'))
+            .margin($r('app.string.navigation_parametertransfer_margin'))
+            .fontSize($r('app.string.navigation_parametertransfer_font_size_14'))
         }
 
         Row() {
-          Button($r('app.string.btn_submit'))
+          Button($r('app.string.navigation_parametertransfer_btn_submit'))
             .onClick(() => {
               // 调用主页传过来的类对象的getUserInfo方法
               this.userBooking.getUserInfo();
-            }).margin($r('app.string.navigation_margin'))
-          Button($r('app.string.btn_back'))
+            }).margin($r('app.string.navigation_parametertransfer_margin'))
+          Button($r('app.string.navigation_parametertransfer_btn_back'))
             .onClick(() => {
               this.pageStack.pop();
-            }).margin($r('app.string.navigation_margin'))
+            }).margin($r('app.string.navigation_parametertransfer_margin'))
         }
       }
       .backgroundColor('#FFFFFF')
       .border({
         width: 1,
-        color: $r('app.color.border_color'),
-        radius: $r('app.string.navigation_radius'),
+        color: $r('app.color.navigation_parametertransfer_border_color'),
+        radius: $r('app.string.navigation_parametertransfer_radius'),
         style: BorderStyle.Solid
       })
       .width('100%')
@@ -130,7 +123,7 @@ export struct NavigationParameterTransferView {
 // 当需要接收通过navigation传递的数据时，需要给接口添加参数
 @Builder
 export function getNavigationParameterTransferView(param: ESObject): void {
-  NavigationParameterTransferView();
+  NavigationParameterTransferView(param);
 }
 
 // 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中

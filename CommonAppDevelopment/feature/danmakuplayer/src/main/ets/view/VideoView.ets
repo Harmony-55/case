@@ -14,7 +14,6 @@
  */
 
 import { BaseVideoPlayer, GlobalContext, OrientationUtil, StandardGSYVideoModel, } from '@ohos/gsyvideoplayer';
-import router from '@ohos.router';
 import Window from '@ohos.window';
 import display from '@ohos.display';
 import { DanmakuVideoPlayer } from '../model/DanmakuVideoPlayer';

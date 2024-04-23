@@ -22,28 +22,28 @@
    ```ts
    Column() {
      Row() {
-       Text(!this.isExpanded ? $r('app.string.memo_title') : '') // 展开前的标题
-         .fontSize($r('app.string.init_title_font_size'))
+       Text(!this.isExpanded ? $r('app.string.expanded_title_memo_title') : '') // 展开前的标题
+         .fontSize($r('app.string.expanded_title_init_title_font_size'))
        ......
      }
-     .width($r('app.string.layout_100_percent'))
-     .padding($r('app.string.layout_25'))
-     .margin({ top: $r('app.string.layout_10') })
+     .width($r('app.string.expanded_title_layout_100_percent'))
+     .padding($r('app.string.expanded_title_layout_25'))
+     .margin({ top: $r('app.string.expanded_title_layout_10') })
      .alignItems(VerticalAlign.Center)
      .translate(this.getMenuTranslateOptions())
      .animation({ duration: this.duration, curve: Curve.FastOutLinearIn })
    
      if (this.isExpanded) { // 展开后的标题
        Column() {
-         Text($r('app.string.memo_title'))
+         Text($r('app.string.expanded_title_memo_title'))
            .fontSize($r('app.string.expanded_title_font_size'))
-         Text($r('app.string.memo_counts'))
-           .fontSize($r('app.string.memo_counts_font_size'))
+         Text($r('app.string.expanded_title_memo_counts'))
+           .fontSize($r('app.string.expanded_title_memo_counts_font_size'))
            .fontColor(Color.Grey)
        }
-       .width($r('app.string.layout_100_percent'))
-       .padding({ left: $r('app.string.layout_25') })
-       .margin({ top: $r('app.string.layout_10') })
+       .width($r('app.string.expanded_title_layout_100_percent'))
+       .padding({ left: $r('app.string.expanded_title_layout_25') })
+       .margin({ top: $r('app.string.expanded_title_layout_10') })
        .alignItems(HorizontalAlign.Start)
        .translate(this.getTitleTranslateOptions())
        .scale(this.getTitleScaleOptions())
@@ -59,9 +59,9 @@
    Column() {
      List({ space: Constants.SEARCH_MEMO_SPACE }) {
        ListItem() {
-         Search({ placeholder: $r('app.string.search_placeholder') })
-           .width($r('app.string.layout_100_percent'))
-           .height($r('app.string.layout_8_percent'))
+         Search({ placeholder: $r('app.string.expanded_title_search_placeholder') })
+           .width($r('app.string.expanded_title_layout_100_percent'))
+           .height($r('app.string.expanded_title_layout_8_percent'))
            .backgroundColor(Color.White)
        }
    
@@ -72,13 +72,14 @@
        }, (item: MemoInfo) => JSON.stringify(item))
      }
      .scrollBar(BarState.Off)
-     .margin({ left: $r('app.string.layout_10'), right: $r('app.string.layout_10') })
-     .width($r('app.string.layout_90_percent'))
+     .margin({ left: $r('app.string.expanded_title_layout_10'), right: $r('app.string.expanded_title_layout_10') })
+     .width($r('app.string.expanded_title_layout_90_percent'))
+     .height($r('app.string.expanded_title_layout_100_percent'))
      .onReachStart(() => { // TODO：知识点：通过onReachStart回调，更新列表是否位于顶部的状态更新，以控制仅在顶部时才触发标题下移放大动效
        this.atStart = true;
      })
    }
-   .width($r('app.string.layout_100_percent'))
+   .width($r('app.string.expanded_title_layout_100_percent'))
    .height(this.heightValue) // 通过状态变量heightValue控制内容高度变化
    .animation({ duration: this.duration, curve: Curve.FastOutLinearIn })
    .onTouch((event: TouchEvent) => this.handleTouchEvent(event))
@@ -108,14 +109,14 @@
          const delta = event.touches[0].y - this.lastMoveY;
          this.offsetY = event.touches[0].y - this.downY;
          if (delta < 0) { // TODO：知识点：手势为上滑时
-           this.heightValue = $r('app.string.memo_area_height_before');
+           this.heightValue = $r('app.string.expanded_title_memo_area_height_before');
            this.isExpanded = false;
            this.atStart = false;
          }
          if (delta > 0 && this.atStart) { // TODO：知识点：手势为下滑，且列表内容位于顶部时
            // 性能知识点：手指滑动的时，直接使用animateTo，会创建大量的animateTo对象，可以通过节流器优化性能
            this.animateToThrottle(() => {
-             this.heightValue = $r('app.string.memo_area_height_after');
+             this.heightValue = $r('app.string.expanded_title_memo_area_height_after');
              this.isExpanded = true;
            }, 1000);
          }

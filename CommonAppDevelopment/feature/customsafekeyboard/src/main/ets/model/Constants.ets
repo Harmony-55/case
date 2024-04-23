@@ -151,7 +151,7 @@ export const numericKeyData: IKeyAttribute[] = [
     position: [3, 3, 1, 1],
   },
   {
-    label: $r("app.media.delete"),
+    label: $r("app.media.customsafekeyboard_delete"),
     fontSize: 16,
     fontColor: Color.White,
     type: EKeyType.DELETE,
@@ -336,7 +336,7 @@ export const lowerCaseKeyData: IKeyAttribute[] = [
     position: [1, 1, 17, 18],
   },
   {
-    label: $r("app.media.capslock_black"),
+    label: $r("app.media.customsafekeyboard_capslock_black"),
     fontSize: 16,
     fontColor: Color.White,
     type: EKeyType.CAPSLOCK,
@@ -408,7 +408,7 @@ export const lowerCaseKeyData: IKeyAttribute[] = [
     position: [2, 2, 15, 16],
   },
   {
-    label: $r("app.media.delete"),
+    label: $r("app.media.customsafekeyboard_delete"),
     fontSize: 16,
     fontColor: Color.White,
     type: EKeyType.DELETE,
@@ -619,7 +619,7 @@ export const upperCaseKeyData: IKeyAttribute[] = [
     position: [1, 1, 17, 18],
   },
   {
-    label: $r("app.media.capslock_white"),
+    label: $r("app.media.customsafekeyboard_capslock_white"),
     fontSize: 16,
     fontColor: Color.White,
     type: EKeyType.CAPSLOCK,
@@ -691,7 +691,7 @@ export const upperCaseKeyData: IKeyAttribute[] = [
     position: [2, 2, 15, 16],
   },
   {
-    label: $r("app.media.delete"),
+    label: $r("app.media.customsafekeyboard_delete"),
     fontSize: 16,
     fontColor: Color.White,
     type: EKeyType.DELETE,
@@ -985,7 +985,7 @@ export const specialKeyData: IKeyAttribute[] = [
   },
 
   {
-    label: $r("app.media.delete"),
+    label: $r("app.media.customsafekeyboard_delete"),
     fontSize: 16,
     fontColor: Color.White,
     type: EKeyType.DELETE,

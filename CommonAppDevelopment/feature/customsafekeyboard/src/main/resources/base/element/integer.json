@@ -1,71 +1,67 @@
 {
   "integer": [
     {
-      "name": "custom_safe_keyboard_integer_1",
-      "value": 100
-    },
-    {
-      "name": "custom_safe_keyboard_row_height",
+      "name": "customsafekeyboard_row_height",
       "value": 80
     },
     {
-      "name": "custom_safe_keyboard_avatar_height",
+      "name": "customsafekeyboard_avatar_height",
       "value": 80
     },
     {
-      "name": "custom_safe_keyboard_avatar_width",
+      "name": "customsafekeyboard_avatar_weight",
       "value": 80
     },
     {
-      "name": "custom_safe_keyboard_common_margin_padding",
+      "name": "customsafekeyboard_common_margin_padding",
       "value": 24
     },
     {
-      "name": "custom_safe_keyboard_text_font_size",
+      "name": "customsafekeyboard_text_font_size",
       "value": 32
     },
     {
-      "name": "custom_safe_keyboard_text_input_height",
+      "name": "customsafekeyboard_text_input_height",
       "value": 48
     },
     {
-      "name": "custom_safe_keyboard_login_button_font_size",
+      "name": "customsafekeyboard_login_button_font_size",
       "value": 20
     },
     {
-      "name": "custom_safe_keyboard_login_button_width",
+      "name": "customsafekeyboard_login_button_width",
       "value": 160
     },
     {
-      "name": "custom_safe_keyboard_login_button_height",
+      "name": "customsafekeyboard_login_button_height",
       "value": 48
     },
     {
-      "name": "custom_safe_keyboard_login_button_margin",
+      "name": "customsafekeyboard_login_button_margin",
       "value": 48
     },
     {
-      "name": "custom_safe_keyboard_key_image_size",
+      "name": "customsafekeyboard_key_image_size",
       "value": 24
     },
     {
-      "name": "custom_safe_keyboard_title_font_size",
+      "name": "customsafekeyboard_keyboard_title_font_size",
       "value": 20
     },
     {
-      "name": "custom_safe_keyboard_title_margin_top",
+      "name": "customsafekeyboard_keyboard_title_margin_top",
       "value": 12
     },
     {
-      "name": "custom_safe_keyboard_title_margin_bottom",
+      "name": "customsafekeyboard_keyboard_title_margin_bottom",
       "value": 10
     },
     {
-      "name": "custom_safe_keyboard_radius",
+      "name": "customsafekeyboard_keyboard_radius",
       "value": 4
     },
     {
-      "name": "custom_safe_keyboard__marin_bottom",
+      "name": "customsafekeyboard_keyboard_marin_bottom",
       "value": 20
     }
   ]

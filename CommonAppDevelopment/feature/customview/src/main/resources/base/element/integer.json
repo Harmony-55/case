@@ -1,51 +1,43 @@
 {
   "integer": [
     {
-      "name": "positionY",
+      "name": "custom_view_offsetY",
       "value": 30
     },
     {
-      "name": "font_size_fourteen",
+      "name": "custom_view_font_size_fourteen",
       "value": 14
     },
     {
-      "name": "font_size_eighteen",
+      "name": "custom_view_font_size_eighteen",
       "value": 18
     },
     {
-      "name": "font_size_twenty_five",
+      "name": "custom_view_font_size_twenty_five",
       "value": 25
     },
     {
-      "name": "width_and_height_six",
+      "name": "custom_view_width_and_height_six",
       "value": 6
     },
     {
-      "name": "width_and_height_twenty",
+      "name": "custom_view_width_and_height_twenty",
       "value": 20
     },
     {
-      "name": "width_and_height_thirty",
+      "name": "custom_view_width_and_height_thirty",
       "value": 30
     },
     {
-      "name": "width_and_height_forty",
+      "name": "custom_view_width_and_height_forty",
       "value": 40
     },
     {
-      "name": "width_and_height_fifty",
+      "name": "custom_view_width_and_height_fifty",
       "value": 50
     },
     {
-      "name": "width_and_height_sixty",
-      "value": 60
-    },
-    {
-      "name": "width_and_height_one_hundred",
-      "value": 100
-    },
-    {
-      "name": "borderRadius_value",
+      "name": "custom_view_borderRadius_value",
       "value": 3
     }
   ]

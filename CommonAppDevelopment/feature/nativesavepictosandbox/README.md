@@ -35,13 +35,13 @@
 4. 在前端通过调用Native中的saveImageOfInternetCallback接口获取沙箱地址并将沙箱地址转换为url地址绑定到Image组件显示。传入的参数为网络图片地址、应用的文件路径、沙箱中的文件名。
 
    ```typescript
-      Button($r('app.string.tbn_InternetPicture'))
+      Button($r('app.string.nativesavepictosandbox_tbn_InternetPicture'))
         .onClick(() => {
             // TODO：知识点：通过Native暴露的接口saveImageOfInternetCallback接口获取下载的网络图片保存在沙箱中的路径
             testNapi.saveImageOfInternetCallback(this.internetPicUrl, this.fileDir, this.internetSandBoxFileName, ((result: string) => {
               if (result === undefined || result === '') {
                 AlertDialog.show({
-                  message: $r('app.string.internet_file_write_fail'),
+                  message: $r('app.string.nativesavepictosandbox_internet_file_write_fail'),
                   alignment: DialogAlignment.Center
                 });
                 this.internetSandBoxPath = '';
@@ -95,13 +95,13 @@
 1. 在前端通过调用Native中的saveImageOfRawfileCallback接口获取沙箱地址并将沙箱地址转换为url地址绑定到Image组件显示。传入的参数为js的资源对象、rawfile中的图片名、应用的文件路径。
 
    ```typescript
-      Button($r('app.string.tbn_RawFilePicture'))
+      Button($r('app.string.nativesavepictosandbox_tbn_RawFilePicture'))
         .onClick(() => {
             // TODO：知识点：通过Native暴露的接口saveImageOfRawfileCallback接口获取rawfile中图片保存在沙箱中的路径
             testNapi.saveImageOfRawfileCallback(this.resMgr, this.rawfilePicPath, this.fileDir, ((result: string) => {
               if (result === undefined || result === '') {
                 AlertDialog.show({
-                  message: $r('app.string.rawfile_write_fail'),
+                  message: $r('app.string.nativesavepictosandbox_rawfile_write_fail'),
                   alignment: DialogAlignment.Center
                 });
                 this.rawfileSandBoxPath = '';

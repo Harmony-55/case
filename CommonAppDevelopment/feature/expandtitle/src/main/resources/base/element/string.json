@@ -5,47 +5,47 @@
       "value": "page from package"
     },
     {
-      "name": "layout_8",
+      "name": "expanded_title_layout_8",
       "value": "8"
     },
     {
-      "name": "layout_10",
+      "name": "expanded_title_layout_10",
       "value": "10"
     },
     {
-      "name": "layout_25",
+      "name": "expanded_title_layout_25",
       "value": "25"
     },
     {
-      "name": "layout_90",
+      "name": "expanded_title_layout_90",
       "value": "90"
     },
     {
-      "name": "layout_110",
+      "name": "expanded_title_layout_110",
       "value": "110"
     },
     {
-      "name": "layout_100_percent",
+      "name": "expanded_title_layout_100_percent",
       "value": "100%"
     },
     {
-      "name": "layout_90_percent",
+      "name": "expanded_title_layout_90_percent",
       "value": "90%"
     },
     {
-      "name": "layout_70_percent",
+      "name": "expanded_title_layout_70_percent",
       "value": "70%"
     },
     {
-      "name": "layout_8_percent",
+      "name": "expanded_title_layout_8_percent",
       "value": "8%"
     },
     {
-      "name": "menu_pic_layout",
+      "name": "expanded_title_menu_pic_layout",
       "value": "25"
     },
     {
-      "name": "init_title_font_size",
+      "name": "expanded_title_init_title_font_size",
       "value": "25"
     },
     {
@@ -53,28 +53,32 @@
       "value": "30"
     },
     {
-      "name": "memo_counts_font_size",
+      "name": "expanded_title_memo_counts_font_size",
       "value": "16"
     },
     {
-      "name": "memo_area_height_before",
+      "name": "expanded_title_memo_area_height_before",
       "value": "88%"
     },
     {
-      "name": "memo_area_height_after",
+      "name": "expanded_title_memo_area_height_after",
       "value": "75%"
     },
     {
-      "name": "search_placeholder",
+      "name": "expanded_title_search_placeholder",
       "value": "Type to search..."
     },
     {
-      "name": "memo_counts",
+      "name": "expanded_title_memo_counts",
       "value": "8 notes"
     },
     {
-      "name": "memo_title",
+      "name": "expanded_title_memo_title",
       "value": "All notes"
+    },
+    {
+      "name": "expanded_title_toast_hint_message",
+      "value": "仅演示，可自行实现业务功能"
     }
   ]
 }

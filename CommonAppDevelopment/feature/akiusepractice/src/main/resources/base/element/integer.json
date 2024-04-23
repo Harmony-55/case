@@ -1,19 +1,19 @@
 {
   "integer": [
     {
-      "name": "common_fontSize",
+      "name": "aki_use_practice_fontSize",
       "value": 50
     },
     {
-      "name": "common_margin",
+      "name": "aki_use_practice_margin",
       "value": 30
     },
     {
-      "name": "common_button_height",
+      "name": "aki_use_practice_button_height",
       "value": 60
     },
     {
-      "name": "common_button_fontSize",
+      "name": "aki_use_practice_button_fontSize",
       "value": 20
     }
   ]

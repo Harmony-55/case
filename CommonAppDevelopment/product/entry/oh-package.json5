@@ -185,5 +185,25 @@
     "@ohos/xcomponentvsync": "file:../../feature/xcomponentvsync",
     // Web 长按自定义菜单
     "@ohos/webcustompressmenu": "file:../../feature/webcustompressmenu",
+    // 底部面板嵌套列表滑动案例
+    "@ohos/bottompanelslide": "file:../../feature/bottompanelslide",
+    // 视频弹幕功能
+    "@ohos/danmakuplayer": "file:../../feature/danmakuplayer",
+    // 列表项交换案例
+    "@ohos/listexchange": "file:../../feature/listexchange",
+    // tabContent内容可以在tabBar上显示并响应滑动事件案例
+    "@ohos/tabcontentoverflow": "file:../../feature/tabcontentoverflow",
+    // 表情聊天案例
+    "@ohos/chatwithexpression": "file:../../feature/chatwithexpression",
+    // 悬浮窗拖拽和吸附动画
+    "@ohos/floatwindow": "file:../../feature/floatwindow",
+    // 网格元素交换案例
+    "@ohos/gridexchange": "file:../../feature/gridexchange",
+    // 音乐播放转场一镜到底效果实现
+    "@ohos/miniplayeranimation": "file:../../feature/miniplayeranimation",
+    // timeline时间轴下拉刷新效果
+    "@ohos/refreshtimeline": "file:../../feature/refreshtimeline",
+    // Web页面长截图
+    "@ohos/webpagesnapshot": "file:../../feature/webpagesnapshot"
   }
 }

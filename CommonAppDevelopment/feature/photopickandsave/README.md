@@ -10,11 +10,10 @@
 
 **使用说明**
 
-1. 从主页通用场景集里选择**图片选择和下载保存**进入首页。  
+1. 从主页通用场景集里选择**图片选择和下载保存**进入首页。
 2. 分两个场景
-- 点击“+”进入”访问手机相册图片预览并选择”场景示例。
-- 点击上部“下载”按钮进入”下载网络图片到手机相册”场景示例；点击下部“下载到指定路径”按钮进入”下载文件到指定用户目录”场景示例。
-
+- 点击“下载保存图片”文字，“下载网络图片到手机相册”场景示例。点击“下载”按钮，将图片保存到图库。点击“下载到指定路径”按钮，将图片保存到用户选择的指定路径，
+- 点击“选择图片”文字进入”访问手机相册图片预览并选择”场景示例。点击下部“+”选择图片并显示到页面中。
 ### 实现思路
 
 #### 场景1：访问手机相册图片预览并选择
@@ -51,7 +50,7 @@ http.createHttp()
     (error: BusinessError, data: http.HttpResponse) => {
       if (error) {
         promptAction.showToast({
-          message: $r('app.string.image_request_fail'),
+          message: $r("app.string.photopickandsave_image_request_fail"),
           duration: 2000
         })
         return
@@ -122,7 +121,7 @@ transcodePixelMap(data: http.HttpResponse) {
            await fs.write(file.fd, buffer);
            await fs.close(file.fd);
            promptAction.showToast({
-             message: $r('app.string.image_request_success'),
+             message: $r("app.string.photopickandsave_save_picture"),
              duration: 2000
            })
          })

@@ -43,9 +43,9 @@ export struct CustomView
       DiscoverTabView({currentIndex: this.currentIndex, transitionX: this.transitionX,
                        wantGoIndex: this.wantGoIndex, scroller: this.scroller, titleArray: this.titleArray})
     }
-    .width($r('app.string.one_hundred_percent'))
-    .height($r('app.integer.width_and_height_one_hundred'))
-    .backgroundColor(Color.White)
+    .width($r('app.string.custom_view_one_hundred_percent'))
+    .height($r('app.string.custom_view_one_hundred_percent'))
+    .justifyContent(FlexAlign.Center)
   }
 }
 
@@ -102,12 +102,12 @@ struct DiscoverTopView {
         ForEach(this.titleArray, (title: string, idx: number) => {
           Text(title)
             .textAlign(TextAlign.Center)
-            .height($r('app.integer.width_and_height_thirty'))
+            .height($r('app.integer.custom_view_width_and_height_thirty'))
             .width(this.titleLengthRadix * title.length)
             .fontColor(this.currentIndex === idx ?
-              (this.wantGoIndex === idx ? $r('app.color.font_selected_state'):$r('app.color.font_unselected_state')):
-              (this.wantGoIndex === idx ? $r('app.color.font_selected_state'):$r('app.color.font_unselected_state')))
-            .fontSize(this.currentIndex === idx ? $r('app.integer.font_size_eighteen') : $r('app.integer.font_size_fourteen'))
+              (this.wantGoIndex === idx ? $r('app.color.custom_view_font_selected_state'):$r('app.color.custom_view_font_unselected_state')):
+              (this.wantGoIndex === idx ? $r('app.color.custom_view_font_selected_state'):$r('app.color.custom_view_font_unselected_state')))
+            .fontSize(this.currentIndex === idx ? $r('app.integer.custom_view_font_size_eighteen') : $r('app.integer.custom_view_font_size_fourteen'))
             .fontWeight(this.currentIndex === idx ? FontWeight.Bold : FontWeight.Normal)
             .onClick(() => {
               // TODO 知识点：页签实现：记录点击index，index变化后，获取颜色条偏移量，刷新页签颜色、字体大小，实现效果
@@ -133,18 +133,18 @@ struct DiscoverTopView {
             })
         })
       }
-      .height($r('app.integer.width_and_height_thirty'))
-      .width($r('app.string.one_hundred_percent'))
+      .height($r('app.integer.custom_view_width_and_height_thirty'))
+      .width($r('app.string.custom_view_one_hundred_percent'))
 
       Row()
-        .width($r('app.integer.width_and_height_twenty'))
-        .height($r('app.string.one_hundred_percent'))
-        .borderRadius($r('app.integer.borderRadius_value'))
-        .backgroundColor($r('app.color.color_bar'))
-        .position({x: this.transitionX, y: $r('app.integer.positionY')})
+        .width($r('app.integer.custom_view_width_and_height_twenty'))
+        .height($r('app.integer.custom_view_width_and_height_six'))
+        .borderRadius($r('app.integer.custom_view_borderRadius_value'))
+        .backgroundColor($r('app.color.custom_view_color_bar'))
+        .position({x: this.transitionX, y: $r('app.integer.custom_view_offsetY')})
     }
-    .height($r('app.integer.width_and_height_forty'))
-    .width($r('app.string.ninety_two_percent'))
+    .height($r('app.integer.custom_view_width_and_height_forty'))
+    .width($r('app.string.custom_view_ninety_two_percent'))
   }
 }
 
@@ -223,9 +223,9 @@ struct DiscoverTabView {
       ForEach(this.titleArray, (item: string) => {
         ListItem() {
           Text(item)
-            .width($r('app.string.one_hundred_percent'))
-            .height($r('app.integer.width_and_height_fifty'))
-            .fontSize($r('app.integer.font_size_twenty_five'))
+            .width($r('app.string.custom_view_one_hundred_percent'))
+            .height($r('app.integer.custom_view_width_and_height_fifty'))
+            .fontSize($r('app.integer.custom_view_font_size_twenty_five'))
             .textAlign(TextAlign.Center)
         }
       })
@@ -255,9 +255,9 @@ struct DiscoverTabView {
           this.isStartAction = false;
         })
     )
-    .backgroundColor($r('app.color.theme_color'))
-    .width($r('app.string.one_hundred_percent'))
-    .height($r('app.integer.width_and_height_fifty'))
+    .backgroundColor($r('app.color.custom_view_theme_color'))
+    .width($r('app.string.custom_view_one_hundred_percent'))
+    .height($r('app.integer.custom_view_width_and_height_fifty'))
   }
 }
 

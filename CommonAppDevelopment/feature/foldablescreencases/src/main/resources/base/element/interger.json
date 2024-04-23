@@ -1,47 +1,47 @@
 {
   "integer": [
     {
-      "name": "font_size_music_title",
+      "name": "foldable_screen_cases_font_size_music_title",
       "value": 40
     },
     {
-      "name": "font_size_music_singer",
+      "name": "foldable_screen_cases_font_size_music_singer",
       "value": 16
     },
     {
-      "name": "font_size_music_time",
+      "name": "foldable_screen_cases_font_size_music_time",
       "value": 10
     },
     {
-      "name": "btn_ctrl_padding",
+      "name": "foldable_screen_cases_btn_ctrl_padding",
       "value": 10
     },
     {
-      "name": "btn_back_position_x",
+      "name": "foldable_screen_cases_btn_back_position_x",
       "value": 10
     },
     {
-      "name": "btn_back_position_y",
+      "name": "foldable_screen_cases_btn_back_position_y",
       "value": -40
     },
     {
-      "name": "music_progress_slider_trackthickness",
+      "name": "foldable_screen_cases_music_progress_slider_trackthickness",
       "value": 5
     },
     {
-      "name": "music_progress_margin",
+      "name": "foldable_screen_cases_music_progress_margin",
       "value": 10
     },
     {
-      "name": "music_ctrl_margin_top",
+      "name": "foldable_screen_cases_music_ctrl_margin_top",
       "value": 30
     },
     {
-      "name": "music_ctrl_margin_bottom",
+      "name": "foldable_screen_cases_music_ctrl_margin_bottom",
       "value": 40
     },
     {
-      "name": "music_info_margin_top",
+      "name": "foldable_screen_cases_music_info_margin_top",
       "value": 10
     }
   ]

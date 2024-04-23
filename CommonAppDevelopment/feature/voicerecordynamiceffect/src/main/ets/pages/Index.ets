@@ -246,7 +246,6 @@ struct ButtonWithWaterRipples {
   }
 }
 
-@Entry
 @Component
 export struct GestureGroupExample {
   @State columnX: number = Const.COLUMN_WIDTH; // Column宽度

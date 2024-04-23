@@ -36,6 +36,7 @@
          downloadConfig: item, // 文件下载配置
          isStartAllDownload: this.isStartAllDownload, // 是否全部开始下载
          downloadCount: this.downloadCount // 待下载任务数量
+         downloadFailCount: this.downloadFailCount // 下载失败任务数量
        })
      }
    }, (item: request.agent.Config) => JSON.stringify(item))
@@ -68,6 +69,12 @@
 ### 高性能知识点
 
 本示例中注册了progress下载进度更新监听，不建议在下载进度更新回调中加日志打印，以减少不必要的性能损耗。
+
+### FAQ
+
+1. 无网络时，点击”全部开始“，下载队列中的任务状态却显示”已暂停“。
+
+   答：request.agent.Config有一个参数retry默认是true，如果没有网络或者网络不满足时，会自动暂停waiting，所以在没网络的时候下载底层逻辑会走暂停回调，应用侧在暂停回调里设置了显示当前下载状态，所以无网络时，点击”全部开始“，下载队列中的任务状态显示”已暂停“。目前本例中已经把retry设置为false，没网络时，开启下载任务会直接走入失败回调，直接显示”下载失败“。
 
 ### 工程结构&模块类型
 

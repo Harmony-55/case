@@ -44,12 +44,12 @@ export struct TakeTaxiDetailPage {
   taxiContentBuilder() {
     // 页面的内容区域
     Column() {
-      Image($r('app.media.TaxiPageDetail'))
+      Image($r("app.media.componentinstancesharedinpages_taxi_page_detail"))
         .margin({top:CommonConstants.titleTextMargin})
         .width('100%')
         .onClick(() => {
           // 调用Toast显示提示:此样式仅为案例展示
-          promptAction.showToast({ message: $r('app.string.demo_toast_tips')});
+          promptAction.showToast({ message: $r("app.string.componentinstancesharedinpages_demo_toast_tips")});
         })
     }
     .width('100%')

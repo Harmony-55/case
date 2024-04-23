@@ -33,15 +33,15 @@ export struct SideBarView {
         ListItem() {
           Row() {
             Image(null)
-              .backgroundColor($r("app.color.help_color"))
-              .width($r("app.integer.sidebar_member_list_head_icon_size"))
-              .height($r("app.integer.sidebar_member_list_head_icon_size"))
-              .borderRadius($r("app.integer.sidebar_member_list_head_icon_radius"))
+              .backgroundColor($r("app.color.sidebaranimation_help_color"))
+              .width($r("app.integer.sidebaranimation_sidebar_member_list_head_icon_size"))
+              .height($r("app.integer.sidebaranimation_sidebar_member_list_head_icon_size"))
+              .borderRadius($r("app.integer.sidebaranimation_sidebar_member_list_head_icon_radius"))
             Row()
               .margin($r("sys.float.ohos_id_card_margin_start"))
-              .height($r("app.integer.sidebar_member_list_name_height"))
+              .height($r("app.integer.sidebaranimation_sidebar_member_list_name_height"))
               .width("100%")
-              .backgroundColor($r("app.color.help_color"))
+              .backgroundColor($r("app.color.sidebaranimation_help_color"))
           }
         }
       })
@@ -51,13 +51,13 @@ export struct SideBarView {
 
   build() {
     Column() {
-      FunctionDescription({ content: $r("app.string.sidebar_message") })
+      FunctionDescription({ content: $r("app.string.sidebaranimation_sidebar_message") })
       Divider()
         .padding($r("sys.float.ohos_id_card_margin_start"))
       this.buildList()
     }
     .backgroundColor($r("app.color.ohos_id_color_sub_background"))
-    .width($r("app.string.full_size"))
-    .height($r("app.string.full_size"))
+    .width($r("app.string.sidebaranimation_full_size"))
+    .height($r("app.string.sidebaranimation_full_size"))
   }
 }

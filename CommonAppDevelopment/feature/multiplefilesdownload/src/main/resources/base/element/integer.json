@@ -1,71 +1,71 @@
 {
   "integer": [
     {
-      "name": "image_size_50",
+      "name": "multiple_files_download_image_size_fifty",
       "value": 50
     },
     {
-      "name": "image_size_25",
+      "name": "multiple_files_download_image_size_twenty_five",
       "value": 25
     },
     {
-      "name": "text_font_size_14",
+      "name": "multiple_files_download_text_font_size_fourteen",
       "value": 14
     },
     {
-      "name": "text_font_size_12",
+      "name": "multiple_files_download_text_font_size_twelve",
       "value": 12
     },
     {
-      "name": "text_font_size_25",
+      "name": "multiple_files_download_text_font_size_twenty_five",
       "value": 25
     },
     {
-      "name": "text_font_size_20",
+      "name": "multiple_files_download_text_font_size_twenty",
       "value": 20
     },
     {
-      "name": "padding_20",
+      "name": "multiple_files_download_padding_twenty",
       "value": 20
     },
     {
-      "name": "padding_15",
+      "name": "multiple_files_download_padding_fifteen",
       "value": 15
     },
     {
-      "name": "margin_bottom_18",
+      "name": "multiple_files_download_margin_bottom_eighteen",
       "value": 18
     },
     {
-      "name": "margin_bottom_12",
+      "name": "multiple_files_download_margin_bottom_twelve",
       "value": 12
     },
     {
-      "name": "margin_top_20",
+      "name": "multiple_files_download_margin_top_twenty",
       "value": 20
     },
     {
-      "name": "margin_top_7",
+      "name": "multiple_files_download_margin_top_seven",
       "value": 7
     },
     {
-      "name": "margin_top_5",
+      "name": "multiple_files_download_margin_top_five",
       "value": 5
     },
     {
-      "name": "progress_height",
+      "name": "multiple_files_download_progress_height",
       "value": 5
     },
     {
-      "name": "border_width",
+      "name": "multiple_files_download_border_width",
       "value": 5
     },
     {
-      "name": "border_radius",
+      "name": "multiple_files_download_border_radius",
       "value": 10
     },
     {
-      "name": "margin_top_30",
+      "name": "multiple_files_download_margin_top_thirty",
       "value": 30
     }
   ]

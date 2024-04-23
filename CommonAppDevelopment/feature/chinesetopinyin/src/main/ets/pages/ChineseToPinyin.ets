@@ -46,48 +46,48 @@ class ListConstruction {
 
 @Component
 export struct ChineseToPinyin {
-  @State userName: string | Resource = $r('app.string.name_content');
+  @State userName: string | Resource = $r('app.string.pinyin_name_content');
   // 个人信息分组
   @State userGroup: ListConstruction[] = [
-    new ListConstruction($r('app.string.pinyin_id'), $r('app.string.name_pinyin_title'), $r('app.string.name_pinyin_content')),
-    new ListConstruction($r('app.string.sex_id'), $r('app.string.sex_title'), $r('app.string.sex_content'))
+    new ListConstruction($r('app.string.pinyin_id'), $r('app.string.pinyin_name_change_title'), $r('app.string.pinyin_name_change_content')),
+    new ListConstruction($r('app.string.pinyin_sex_id'), $r('app.string.pinyin_sex_title'), $r('app.string.pinyin_sex_content'))
   ];
   // 证件信息分组
   @State idGroup: ListConstruction[] = [
-    new ListConstruction($r('app.string.country_id'), $r('app.string.country_title'), $r('app.string.country_content')),
-    new ListConstruction($r('app.string.type_id'), $r('app.string.id_type_title'), $r('app.string.id_type_content')),
-    new ListConstruction($r('app.string.card_id'), $r('app.string.id_title'), $r('app.string.id_content')),
-    new ListConstruction($r('app.string.validity_id'), $r('app.string.id_validity_title'), $r('app.string.id_validity_content'))
+    new ListConstruction($r('app.string.pinyin_country_id'), $r('app.string.pinyin_country_title'), $r('app.string.pinyin_country_content')),
+    new ListConstruction($r('app.string.pinyin_type_id'), $r('app.string.pinyin_id_type_title'), $r('app.string.pinyin_id_type_content')),
+    new ListConstruction($r('app.string.pinyin_card_id'), $r('app.string.pinyin_id_title'), $r('app.string.pinyin_id_content')),
+    new ListConstruction($r('app.string.pinyin_validity_id'), $r('app.string.pinyin_id_validity_title'), $r('app.string.pinyin_id_validity_content'))
   ];
 
   build() {
     Column() {
-      Text($r('app.string.title_content'))
-        .fontSize($r('app.integer.title_font_size'))
-        .fontColor($r('app.color.title_font_color'))
+      Text($r('app.string.pinyin_title_content'))
+        .fontSize($r('app.integer.pinyin_title_font_size'))
+        .fontColor($r('app.color.pinyin_title_font_color'))
         .fontWeight(FontWeight.Bold)
-        .width($r('app.string.title_width'))
-        .lineHeight($r('app.integer.title_line_height'))
+        .width($r('app.string.pinyin_title_width'))
+        .lineHeight($r('app.integer.pinyin_title_line_height'))
         .textAlign(TextAlign.Center)
-        .height($r('app.integer.title_height'))
+        .height($r('app.integer.pinyin_title_height'))
 
       List({
         space: LIST_SPACE
       }) {
         ListItem() {
           Row() {
-            Text($r('app.string.name_title'))
-              .width($r('app.string.name_title_width'))
-              .fontColor($r('app.color.list_title_color'))
-              .fontSize($r('app.integer.list_title_size'))
+            Text($r('app.string.pinyin_name_title'))
+              .width($r('app.string.pinyin_name_title_width'))
+              .fontColor($r('app.color.pinyin_list_title_color'))
+              .fontSize($r('app.integer.pinyin_list_title_size'))
               .layoutWeight(LAYOUT_WEIGHT)
-              .lineHeight($r('app.integer.list_line_height'))
+              .lineHeight($r('app.integer.pinyin_list_line_height'))
             TextInput({
               text: this.userName
             })
               .textAlign(TextAlign.End)
-              .backgroundColor($r('app.color.text_input_background'))
-              .fontSize($r('app.integer.list_content_size'))
+              .backgroundColor($r('app.color.pinyin_text_input_background'))
+              .fontSize($r('app.integer.pinyin_list_content_size'))
               .layoutWeight(LAYOUT_WEIGHT)
               .selectionMenuHidden(true)
               .onChange((value: string) => {
@@ -98,9 +98,9 @@ export struct ChineseToPinyin {
                 this.userGroup[PINYIN_ARRAY].content = pinyin.toUpperCase();
               })
           }
-          .height($r('app.integer.pinyin_height'))
-          .borderRadius($r('app.integer.list_radius'))
-          .backgroundColor($r('app.color.list_background'))
+          .height($r('app.integer.pinyin_pinyin_height'))
+          .borderRadius($r('app.integer.pinyin_list_radius'))
+          .backgroundColor($r('app.color.pinyin_list_background'))
           .margin({
             left: $r('app.integer.pinyin_margin_left'),
             right: $r('app.integer.pinyin_margin_right')
@@ -115,31 +115,31 @@ export struct ChineseToPinyin {
           ForEachItem({ dataGroup: this.userGroup })
         }
         .margin({
-          left: $r('app.integer.list_item_margin_left'),
-          right: $r('app.integer.list_item_margin_right')
+          left: $r('app.integer.pinyin_list_item_margin_left'),
+          right: $r('app.integer.pinyin_list_item_margin_right')
         })
 
         ListItem() {
           ForEachItem({ dataGroup: this.idGroup })
         }
         .margin({
-          left: $r('app.integer.list_item_margin_left'),
-          right: $r('app.integer.list_item_margin_right')
+          left: $r('app.integer.pinyin_list_item_margin_left'),
+          right: $r('app.integer.pinyin_list_item_margin_right')
         })
       }
-      .width($r('app.string.list_width'))
-      .margin({ top: $r('app.integer.list_margin_top') })
+      .width($r('app.string.pinyin_list_width'))
+      .margin({ top: $r('app.integer.pinyin_list_margin_top') })
 
-      Button($r('app.string.button_content'))
-        .width($r('app.string.button_width'))
-        .margin({ top: $r('app.integer.button_margin_top') })
+      Button($r('app.string.pinyin_button_content'))
+        .width($r('app.string.pinyin_button_width'))
+        .margin({ top: $r('app.integer.pinyin_button_margin_top') })
         .onClick(()=>{
-          promptAction.showToast({ message: $r('app.string.only_show') });
+          promptAction.showToast({ message: $r('app.string.pinyin_only_show') });
         })
     }
-    .backgroundColor($r('app.color.body_background'))
-    .height($r('app.string.body_height'))
-    .width($r('app.string.body_width'))
+    .backgroundColor($r('app.color.pinyin_body_background'))
+    .height($r('app.string.pinyin_body_height'))
+    .width($r('app.string.pinyin_body_width'))
   }
 }
 
@@ -163,14 +163,14 @@ export struct ForEachItem {
       }
       .divider({
         strokeWidth: STROKE_WIDTH,
-        color: $r('app.color.divider_color'),
-        startMargin: $r('app.integer.divider_start_margin'),
-        endMargin: $r('app.integer.divider_end_margin')
+        color: $r('app.color.pinyin_divider_color'),
+        startMargin: $r('app.integer.pinyin_divider_start_margin'),
+        endMargin: $r('app.integer.pinyin_divider_end_margin')
       })
     }
     .alignItems(VerticalAlign.Center)
-    .backgroundColor($r('app.color.list_background'))
-    .borderRadius($r('app.integer.list_radius'))
+    .backgroundColor($r('app.color.pinyin_list_background'))
+    .borderRadius($r('app.integer.pinyin_list_radius'))
   }
 }
 
@@ -183,29 +183,29 @@ export struct UserItemView {
   build() {
     Row() {
       Text(this.text.title)
-        .fontSize($r('app.integer.list_title_size'))
-        .fontColor($r('app.color.list_title_color'))
-        .width($r('app.integer.setting_title_width'))
-        .lineHeight($r('app.integer.list_line_height'))
+        .fontSize($r('app.integer.pinyin_list_title_size'))
+        .fontColor($r('app.color.pinyin_list_title_color'))
+        .width($r('app.integer.pinyin_setting_title_width'))
+        .lineHeight($r('app.integer.pinyin_list_line_height'))
       Text(this.text.content)
-        .fontSize($r('app.integer.list_content_size'))
+        .fontSize($r('app.integer.pinyin_list_content_size'))
         .layoutWeight(LAYOUT_WEIGHT)
-        .fontColor($r('app.color.list_content_color'))
-        .lineHeight($r('app.integer.list_line_height'))
+        .fontColor($r('app.color.pinyin_list_content_color'))
+        .lineHeight($r('app.integer.pinyin_list_line_height'))
         .textOverflow({
           overflow: TextOverflow.MARQUEE
         })
         .maxLines(MAX_LINE)
         .textAlign(TextAlign.End)
     }
-    .width($r('app.string.list_width'))
-    .height($r('app.integer.setting_item_height'))
+    .width($r('app.string.pinyin_list_width'))
+    .height($r('app.integer.pinyin_setting_item_height'))
     .padding({
-      left: $r('app.integer.setting_item_padding_left'),
-      right: $r('app.integer.setting_item_padding_right')
+      left: $r('app.integer.pinyin_setting_item_padding_left'),
+      right: $r('app.integer.pinyin_setting_item_padding_right')
     })
     .alignItems(VerticalAlign.Center)
-    .width($r('app.string.list_width'))
+    .width($r('app.string.pinyin_list_width'))
     .alignSelf(ItemAlign.Center)
   }
 }

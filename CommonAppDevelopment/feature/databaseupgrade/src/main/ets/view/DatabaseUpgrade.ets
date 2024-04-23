@@ -34,7 +34,7 @@ export struct DatabaseUpgrade {
   @State res: object = Constants.students[0];
   @State v1Res: object = Constants.students[0];
   @State v2Res: object = Constants.students[0];
-  @State versionNumber: number = 1;
+  @State versionNumber: number = Constants.V1;
   @State isUpdatedToV2: boolean = false;
   @State isUpdatedToV3: boolean = false;
   @State isRollback: boolean = false;
@@ -90,7 +90,7 @@ export struct DatabaseUpgrade {
     Column() {
       // 功能描述
       FunctionDescription({
-        title: $r('app.string.case_title'),
+        title: $r("app.string.database_upgrade_case_title"),
         content: Constants.PRODUCTION
       })
       Column() {
@@ -101,15 +101,15 @@ export struct DatabaseUpgrade {
             if ((this.isUpdatedToV2 || this.isUpdatedToV3) && !(this.isUpdatedToV2 && this.isUpdatedToV3)) {
               CustomFormComponent({ res: this.v1Res, title: Constants.V1 })
               Row() {
-                Text($r('app.string.delete_class_name'))
+                Text($r("app.string.database_upgrade_delete_class_name"))
                   .fontSize(Constants.NUMBER_10)
-                Text($r('app.string.arrowhead_text'))
+                Text($r("app.string.database_upgrade_arrowhead_text"))
                   .fontSize(Constants.NUMBER_50)
                 if (!this.isUpdatedToV2 && this.isUpdatedToV3) {
-                  Text($r('app.string.add_teacher_first_name'))
+                  Text($r("app.string.database_upgrade_add_teacher_first_name"))
                     .fontSize(Constants.NUMBER_10)
                 } else {
-                  Text($r('app.string.add_teacher_name'))
+                  Text($r("app.string.database_upgrade_add_teacher_name"))
                     .fontSize(Constants.NUMBER_10)
                 }
               }
@@ -121,11 +121,11 @@ export struct DatabaseUpgrade {
             if (this.isUpdatedToV2 && this.isUpdatedToV3) {
               CustomFormComponent({ res: this.v2Res, title: Constants.V2 })
               Row() {
-                Text($r('app.string.rename_teacher_name'))
+                Text($r("app.string.database_upgrade_rename_teacher_name"))
                   .fontSize(Constants.NUMBER_10)
-                Text($r('app.string.arrowhead_text'))
+                Text($r("app.string.database_upgrade_arrowhead_text"))
                   .fontSize(Constants.NUMBER_50)
-                Text($r('app.string.to_teacher_first_name'))
+                Text($r("app.string.database_upgrade_to_teacher_first_name"))
                   .fontSize(Constants.NUMBER_10)
               }
             }
@@ -134,17 +134,17 @@ export struct DatabaseUpgrade {
           // 当前版本表
           CustomFormComponent({ res: this.res, title: this.versionNumber })
             .margin({ bottom: Constants.NUMBER_20 })
-        }.height($r('app.string.forty_percent'))
+        }.height($r("app.string.database_upgrade_forty_percent"))
 
         // 按钮模块
         Column() {
           // 版本升级按钮模块
-          Text($r('app.string.version_upgrade_text'))
+          Text($r("app.string.database_upgrade_version_upgrade_text"))
             .fontSize(Constants.NUMBER_12)
             .alignSelf(ItemAlign.Start)
             .margin({ bottom: Constants.NUMBER_12 })
           Flex({ justifyContent: FlexAlign.Start, direction: FlexDirection.Row }) {
-            Button($r('app.string.upgrade_to_v2_button_text'))
+            Button($r("app.string.database_upgrade_upgrade_to_v2_button_text"))
               .margin({ right: Constants.NUMBER_12 })
               .fontSize(Constants.NUMBER_12)
               .fontWeight(Constants.NUMBER_500)
@@ -153,24 +153,23 @@ export struct DatabaseUpgrade {
                 this.isUpdatedToV2 = true;
                 await this.updateVersion(Constants.V2);
               })
-            Button($r('app.string.upgrade_to_v3_button_text'))
+            Button($r("app.string.database_upgrade_upgrade_to_v3_button_text"))
               .enabled(this.versionNumber !== Constants.V3)
               .margin({ right: Constants.NUMBER_12 })
               .fontSize(Constants.NUMBER_12)
               .fontWeight(Constants.NUMBER_500)
               .onClick(async () => {
                 this.isUpdatedToV3 = true;
-                this.v2Res = this.res;
                 await this.updateVersion(Constants.V3);
               })
           }.margin({ bottom: Constants.NUMBER_20 })
 
-          Text($r('app.string.version_restore_text'))
+          Text($r("app.string.database_upgrade_version_restore_text"))
             .alignSelf(ItemAlign.Start)
             .fontSize(Constants.NUMBER_12)
             .margin({ bottom: Constants.NUMBER_12 })
           Flex({ justifyContent: FlexAlign.Start, direction: FlexDirection.Row }) {
-            Button($r('app.string.restore_to_v2'))
+            Button($r("app.string.database_upgrade_restore_to_v2"))
               .margin({ right: Constants.NUMBER_12 })
               .fontSize(Constants.NUMBER_12)
               .fontWeight(Constants.NUMBER_500)
@@ -179,7 +178,7 @@ export struct DatabaseUpgrade {
                 await this.restore(Constants.V2);
                 this.isUpdatedToV3 = false;
               })
-            Button($r('app.string.restore_to_v1'))
+            Button($r("app.string.database_upgrade_restore_to_v1"))
               .enabled(this.versionNumber !== Constants.V1)
               .margin({ right: Constants.NUMBER_12 })
               .fontSize(Constants.NUMBER_12)
@@ -194,12 +193,12 @@ export struct DatabaseUpgrade {
       }
       .border({
         width: Constants.NUMBER_1,
-        color: $r('app.color.border_color'),
+        color: $r("app.color.database_upgrade_border_color"),
         radius: Constants.NUMBER_10,
         style: BorderStyle.Solid
       })
       .margin({ top: Constants.NUMBER_20 })
-    }.width($r('app.string.ninety_percent'))
+    }.width($r("app.string.database_upgrade_ninety_percent"))
   }
 }
 

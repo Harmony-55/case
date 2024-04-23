@@ -1,35 +1,31 @@
 {
   "string": [
     {
-      "name": "page_show",
-      "value": "page from package"
-    },
-    {
-      "name": "home",
+      "name": "custom_tab_home",
       "value": "home"
     },
     {
-      "name": "news",
+      "name": "custom_tab_news",
       "value": "news"
     },
     {
-      "name": "community",
+      "name": "custom_tab_community",
       "value": "community"
     },
     {
-      "name": "shopping_cart",
+      "name": "custom_tab_shopping_cart",
       "value": "shopping_cart"
     },
     {
-      "name": "mine",
+      "name": "custom_tab_mine",
       "value": "mine"
     },
     {
-      "name": "full_size",
+      "name": "custom_tab_full_size",
       "value": "100%"
     },
     {
-      "name": "scene_description",
+      "name": "custom_tab_scene_description",
       "value": "There is a circular arc outline effect in the middle of the Tab tab. Clicking on the TabBar tab will change the icon display and have a short animation effect"
     }
   ]

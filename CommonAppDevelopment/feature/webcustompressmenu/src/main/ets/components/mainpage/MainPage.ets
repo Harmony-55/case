@@ -29,6 +29,13 @@ import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
  */
 
 const TAG = 'ContextMenu: ';
+// 弹窗宽度的不同尺寸
+const MENU_ITEM_WIDTH_LEVEL1: number = 100;
+const MENU_ITEM_WIDTH_LEVEL2: number = 120;
+const MENU_ITEM_HEIGHT: number = 50;
+// 手指的偏移量，防止手指挡住弹窗
+const FINGER_OFFSET_X: number = 20;
+const FINGER_OFFSET_Y: number = 20;
 
 @Component
 export struct WebCustomPressMenu {
@@ -43,6 +50,12 @@ export struct WebCustomPressMenu {
   @State linkUrl: string | undefined = undefined;
   // 是否打开弹窗的标志位
   @State showMenu: boolean = false;
+  // 长按时手指位置
+  private pressPosX: number = 0;
+  private pressPosY: number = 0;
+  // Web组件尺寸
+  private webWidth: number = 0;
+  private webHeight: number = 0;
 
   aboutToAppear() {
     // TODO: 高性能知识点: 提前初始化WebView内核
@@ -57,12 +70,12 @@ export struct WebCustomPressMenu {
     //以垂直列表形式显示的菜单。
     Menu() {
       // 如果元素存在图片
-      if (this.param?.existsImageContents()) {
+      if (this.param?.getMediaType() === ContextMenuMediaType.Image) {
         MenuItem({
-          content: $r('app.string.copy_image'),
+          content: $r('app.string.web_press_copy_image'),
         })
-          .width($r('app.string.common_menu_item_width'))
-          .height($r('app.string.common_menu_item_height'))
+          .width(MENU_ITEM_WIDTH_LEVEL1)
+          .height(MENU_ITEM_HEIGHT)
           .onClick(() => {
             this.result?.copyImage();
             this.showMenu = false;
@@ -71,10 +84,10 @@ export struct WebCustomPressMenu {
       // 如果元素可剪切
       if (this.param?.getEditStateFlags() === ContextMenuEditStateFlags.CAN_CUT) {
         MenuItem({
-          content: $r('app.string.cut'),
+          content: $r('app.string.web_press_cut'),
         })
-          .width($r('app.string.common_menu_item_width'))
-          .height($r('app.string.common_menu_item_height'))
+          .width(MENU_ITEM_WIDTH_LEVEL1)
+          .height(MENU_ITEM_HEIGHT)
           .onClick(() => {
             this.result?.cut();
             this.showMenu = false;
@@ -83,10 +96,10 @@ export struct WebCustomPressMenu {
       // 如果元素可拷贝
       if (this.param?.getEditStateFlags() === ContextMenuEditStateFlags.CAN_PASTE) {
         MenuItem({
-          content: $r('app.string.copy'),
+          content: $r('app.string.web_press_copy'),
         })
-          .width($r('app.string.common_menu_item_width'))
-          .height($r('app.string.common_menu_item_height'))
+          .width(MENU_ITEM_WIDTH_LEVEL1)
+          .height(MENU_ITEM_HEIGHT)
           .onClick(() => {
             this.result?.copy();
             this.showMenu = false;
@@ -95,10 +108,10 @@ export struct WebCustomPressMenu {
       // 如果元素可粘贴
       if (this.param?.getEditStateFlags() === ContextMenuEditStateFlags.CAN_PASTE) {
         MenuItem({
-          content: $r('app.string.paste'),
+          content: $r('app.string.web_press_paste'),
         })
-          .width($r('app.string.common_menu_item_width'))
-          .height($r('app.string.common_menu_item_height'))
+          .width(MENU_ITEM_WIDTH_LEVEL1)
+          .height(MENU_ITEM_HEIGHT)
           .onClick(() => {
             this.result?.paste();
             this.showMenu = false;
@@ -107,10 +120,10 @@ export struct WebCustomPressMenu {
       // 如果元素可全选
       if (this.param?.getEditStateFlags() === ContextMenuEditStateFlags.CAN_PASTE) {
         MenuItem({
-          content: $r('app.string.select_all'),
+          content: $r('app.string.web_press_select_all'),
         })
-          .width($r('app.string.common_menu_item_width'))
-          .height($r('app.string.common_menu_item_height'))
+          .width(MENU_ITEM_WIDTH_LEVEL1)
+          .height(MENU_ITEM_HEIGHT)
           .onClick(() => {
             this.result?.selectAll();
             this.showMenu = false;
@@ -120,12 +133,12 @@ export struct WebCustomPressMenu {
       if (this.linkUrl) {
         // 浏览器打开链接
         MenuItem({
-          content: $r('app.string.open_link'),
+          content: $r('app.string.web_press_open_link'),
         })
-          .width($r('app.string.long_menu_item_width'))
-          .height($r('app.string.common_menu_item_height'))
+          .width(MENU_ITEM_WIDTH_LEVEL2)
+          .height(MENU_ITEM_HEIGHT)
           .onClick(() => {
-            let wantInfo: Want = {
+            const wantInfo: Want = {
               action: 'ohos.want.action.viewData',
               entities: ['entity.system.browsable'],
               uri: this.linkUrl
@@ -140,12 +153,12 @@ export struct WebCustomPressMenu {
           })
         // 复制链接
         MenuItem({
-          content: $r('app.string.copy_link'),
+          content: $r('app.string.web_press_copy_link'),
         })
-          .width($r('app.string.common_menu_item_width'))
-          .height($r('app.string.common_menu_item_height'))
+          .width(MENU_ITEM_WIDTH_LEVEL1)
+          .height(MENU_ITEM_HEIGHT)
           .onClick(() => {
-            let pasteData = pasteboard.createData('text/plain', this.linkUrl);
+            const pasteData = pasteboard.createData('text/plain', this.linkUrl);
             pasteboard.getSystemPasteboard().setData(pasteData, (error) => {
               if (error) {
                 logger.error(TAG, 'Failed to set PasteData. Cause: ' + error.message);
@@ -159,10 +172,10 @@ export struct WebCustomPressMenu {
       // 判断是否输入框
       if (this.inputType !== ContextMenuInputFieldType.None) {
         MenuItem({
-          content: $r('app.string.input_field'),
+          content: $r('app.string.web_press_input_field'),
         })
-          .width($r('app.string.long_menu_item_width'))
-          .height($r('app.string.common_menu_item_height'))
+          .width(MENU_ITEM_WIDTH_LEVEL1)
+          .height(MENU_ITEM_HEIGHT)
           .onClick(() => {
             this.showMenu = false;
           })
@@ -173,27 +186,36 @@ export struct WebCustomPressMenu {
   build() {
     Column() {
       Web({ src: $rawfile('index.html'), controller: this.controller })
+        .width('100%')
+        .height('100%')
+        .onAreaChange((oldArea, newArea) => {
+          // TODO: 性能关注点: onAreaChange为高频系统调用，不要进行冗余的操作
+          this.webWidth = newArea.width as number;
+          this.webHeight = newArea.height as number;
+        })
         // TODO: 知识点: 长按或者鼠标右键触发该事件，当前只对图片、链接有效。
         .onContextMenuShow((event) => {
           if (event) {
             this.result = event.result;
             this.param = event.param;
-            logger.debug(TAG, "x coord = " + event.param.x());
-            logger.debug(TAG, "y coord = " + event.param.y());
+            this.pressPosX = px2vp(event.param.x());
+            this.pressPosY = px2vp(event.param.y());
+            logger.debug(TAG, `x coord = ${this.pressPosX}, y coord = ${this.pressPosY}`);
             logger.info(TAG, "link url = " + event.param.getLinkUrl());
             this.linkUrl = event.param.getLinkUrl();
             this.inputType = this.param.getInputFieldType();
           }
           this.showMenu = true;
           return true;
-        })
+         })
         // TODO: 知识点: 通过bindPopup绑定自定义的弹窗。
         .bindPopup(this.showMenu,
           {
             builder: this.menuBuilder(),
             enableArrow: false,
-            placement: Placement.LeftTop,
+            placement: Placement.TopLeft,
             mask: false,
+            offset: this.getPopupPosition(),
             onStateChange: (e) => {
               if (!e.isVisible) {
                 this.showMenu = false;
@@ -202,8 +224,60 @@ export struct WebCustomPressMenu {
             }
           })
     }
-    .width($r('app.string.full_size'))
-    .height($r('app.string.full_size'))
+    .width($r('app.string.web_press_full_size'))
+    .height($r('app.string.web_press_full_size'))
+  }
+
+  /**
+   * 计算弹窗相对手指和屏幕的偏移量。
+   * @returns 弹窗的偏移量。
+   */
+  getPopupPosition(): Position {
+    // 计算弹窗的宽高，用于计算偏移量
+    let popupWidth: number = MENU_ITEM_WIDTH_LEVEL1;
+    let popupHeight: number = 0;
+    if (this.param?.existsImageContents()) {
+      popupHeight += MENU_ITEM_HEIGHT;
+    }
+    if (this.param?.getEditStateFlags() === ContextMenuEditStateFlags.CAN_CUT) {
+      popupHeight += MENU_ITEM_HEIGHT;
+    }
+    if (this.param?.getEditStateFlags() === ContextMenuEditStateFlags.CAN_PASTE) {
+      popupHeight += MENU_ITEM_HEIGHT;
+    }
+    if (this.param?.getEditStateFlags() === ContextMenuEditStateFlags.CAN_PASTE) {
+      popupHeight += MENU_ITEM_HEIGHT;
+    }
+    if (this.param?.getEditStateFlags() === ContextMenuEditStateFlags.CAN_PASTE) {
+      popupHeight += MENU_ITEM_HEIGHT;
+    }
+    if (this.linkUrl) {
+      popupWidth = MENU_ITEM_WIDTH_LEVEL2 > popupWidth ? MENU_ITEM_WIDTH_LEVEL2 : popupWidth;
+      popupHeight += MENU_ITEM_HEIGHT * 2;
+    }
+    if (this.inputType !== ContextMenuInputFieldType.None) {
+      popupHeight += MENU_ITEM_HEIGHT;
+    }
+    logger.debug(TAG, `popup width: ${popupWidth}, height: ${popupHeight}`);
+
+    /**
+     * 弹窗默认居中，计算与手指按压的距离。然后再根据弹窗实际大小和手指按压位置，保持弹窗与手指平行，且不会被挡住（FINGER_SIZE）。
+     * 如果按压位置在屏幕左上，则弹窗顶部与手指右侧平行；如果弹窗在屏幕左下，则弹窗底部与手指右侧平行。
+     * 如果按压位置在屏幕右上，则弹窗顶部与手指左侧平行；如果弹窗在屏幕右下，则弹窗底部与手指左侧平行。
+     */
+    let offset: Position = { x: 0, y: 0};
+    if (this.pressPosX <= this.webWidth / 2) {
+      offset.x = -(this.webWidth / 2 - this.pressPosX) + popupWidth / 2 + FINGER_OFFSET_X;
+    } else {
+      offset.x = -(this.webWidth / 2 - this.pressPosX) - popupWidth / 2 - FINGER_OFFSET_X;
+    }
+    if (this.pressPosY <= this.webHeight / 2) {
+      offset.y = -(this.webHeight / 2 - this.pressPosY) + popupHeight / 2 + FINGER_OFFSET_Y;
+    } else {
+      offset.y = (this.pressPosY - this.webHeight / 2) - popupHeight / 2 - FINGER_OFFSET_Y;
+    }
+    logger.debug(TAG, `popup offset: ${offset.x}, ${offset.y}`);
+    return offset;
   }
 }
 

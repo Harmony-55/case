@@ -289,7 +289,7 @@ export struct XVideoComponent {
           logger.info('state error called');
           break;
         default:
-          logger.info('unkown state :' + state);
+          logger.info('unknown state :' + state);
           break;
       }
     })

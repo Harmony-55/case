@@ -17,8 +17,8 @@ import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsRouter';
 import { SceneModuleInfo } from './model/SceneModuleInfo';
 import { WaterFlowDataSource } from './model/WaterFlowDataSource';
 import { TAB_DATA, TabDataModel } from './model/TabsData';
-import { BusinessError, emitter } from '@kit.BasicServicesKit';
-import { window } from '@kit.ArkUI';
+import { display } from '@kit.ArkUI';
+import { FunctionalScenesConstants } from './model/FunctionalScenesConstants';
 
 /**
  * 主页瀑布流列表
@@ -124,14 +124,22 @@ export struct FunctionalScenes {
 @Component
 struct methodPoints {
   @State listData: SceneModuleInfo = new SceneModuleInfo($r("app.media.address_exchange"), '地址交换动画', new RouterInfo('@ohos/addressexchange', 'AddressExchangeView'), '动效')
-  @State windowWidth: number = 0;
+  @State screenW: number = px2vp(display.getDefaultDisplaySync().width);
+  @State isNeedClear: boolean = false;
   private deviceSize: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
+  // 当前屏幕折叠态（仅折叠屏设备下有效）
+  curFoldStatus: display.FoldStatus = display.FoldStatus.FOLD_STATUS_UNKNOWN;
 
   aboutToAppear(): void {
-    window.getLastWindow(getContext(this), (err: BusinessError, data: window.Window) => {
-      const rect: window.Rect = data.getWindowProperties().windowRect;
-      this.windowWidth = px2vp(rect.width);
-    })
+    if (display.isFoldable()) {
+      this.regDisplayListener();
+    } else {
+      if (this.screenW >= this.deviceSize) {
+        this.isNeedClear = true;
+      } else {
+        this.isNeedClear = false;
+      }
+    }
   }
 
   /**
@@ -140,6 +148,31 @@ struct methodPoints {
    */
   aboutToReuse(params: Record<string, SceneModuleInfo>): void {
     this.listData = params.listData as SceneModuleInfo
+  }
+
+  /**
+   * 注册屏幕状态监听 (仅限折叠屏)
+   * @returns {void}
+   */
+  regDisplayListener(): void {
+    this.changeNeedClear(display.getFoldStatus());
+    display.on('foldStatusChange', async (curFoldStatus: display.FoldStatus) => {
+      // 同一个状态重复触发不做处理
+      if (this.curFoldStatus === curFoldStatus) {
+        return;
+      }
+      // 缓存当前折叠状态
+      this.curFoldStatus = curFoldStatus;
+      this.changeNeedClear(this.curFoldStatus);
+    })
+  }
+
+  changeNeedClear(status: number): void {
+    if (status === display.FoldStatus.FOLD_STATUS_FOLDED) {
+      this.isNeedClear = false;
+    } else {
+      this.isNeedClear = true;
+    }
   }
 
   build() {
@@ -184,12 +217,18 @@ struct methodPoints {
     .backgroundColor(Color.White)
     .onClick(() => {
       // 平板采用点击切换案例，需要pop，手机则不需要，左滑时已pop。
-      if (this.windowWidth >= this.deviceSize) {
-        DynamicsRouter.pop();
+      if (this.isNeedClear) {
+        DynamicsRouter.clear();
       }
       if (this.listData !== undefined) {
-        // 点击瀑布流Item时，根据点击的模块信息，将页面放入路由栈
-        DynamicsRouter.push(this.listData.routerInfo, this.listData.param);
+        // 一多适配需要全屏转场时可加动画
+        if (this.listData.routerInfo.pageName === FunctionalScenesConstants.MUSICPLAYERPAGE) {
+          // 点击瀑布流Item时，根据点击的模块信息，将页面放入路由栈
+          DynamicsRouter.push(this.listData.routerInfo, this.listData.param, true);
+        } else {
+          // 点击瀑布流Item时，根据点击的模块信息，将页面放入路由栈
+          DynamicsRouter.push(this.listData.routerInfo, this.listData.param);
+        }
       }
     })
   }

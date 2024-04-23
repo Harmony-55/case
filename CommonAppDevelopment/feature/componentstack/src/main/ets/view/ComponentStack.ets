@@ -46,29 +46,29 @@ export struct ComponentStack {
     // TODO: 知识点：堆叠容器，子组件按照顺序依次入栈，后一个子组件覆盖前一个子组件。
     Stack({ alignContent: Alignment.Top }) {
       Flex({ justifyContent: FlexAlign.SpaceBetween }) {
-        Image($r("app.media.user_portrait"))
-          .width($r('app.integer.user_portrait_width'))
+        Image($r("app.media.component_stack_user_portrait"))
+          .width($r("app.integer.component_stack_user_portrait_width"))
           .aspectRatio(ASPECTRATIO)
-          .borderRadius($r('app.integer.user_portrait_border_radius'))
+          .borderRadius($r("app.integer.component_stack_user_portrait_border_radius"))
 
 
-        Image($r("app.media.stack_scan"))
-          .width($r('app.integer.scan_width'))
+        Image($r("app.media.component_stack_stack_scan"))
+          .width($r("app.integer.component_stack_scan_width"))
           .aspectRatio(ASPECTRATIO)
       }
       .padding({
-        left: $r('app.integer.flex_padding_left'),
-        right: $r('app.integer.flex_padding_right'),
-        top: $r('app.integer.flex_padding_top')
+        left: $r("app.integer.component_stack_flex_padding_left"),
+        right: $r("app.integer.component_stack_flex_padding_right"),
+        top: $r("app.integer.component_stack_flex_padding_top")
       })
-      .width('100%').height($r('app.integer.flex_height'))
+      .width('100%').height($r("app.integer.component_stack_flex_height"))
 
       ScrollView()
     }
     .width('100%')
     .layoutWeight(LAYOUT_WEIGHT)
     .backgroundColor($r('app.color.ohos_id_color_sub_background'))
-    .padding({ top: $r('app.integer.stack_padding_top') })
+    .padding({ top: $r("app.integer.component_stack_stack_padding_top") })
   }
 }
 
@@ -154,9 +154,9 @@ struct ScrollView {
       }
       .height('100%')
       .width('100%')
-      .margin({ top: $r('app.integer.margin_search_view') }) // 不遮挡搜索栏
+      .margin({ top: $r("app.integer.component_stack_margin_search_view") }) // 不遮挡搜索栏
     }
-    .padding({ left: $r('app.integer.scroll_padding'), right: $r('app.integer.scroll_padding') })
+    .padding({ left: $r("app.integer.component_stack_scroll_padding"), right: $r("app.integer.component_stack_scroll_padding") })
     .width('100%')
     .height('100%')
     .scrollBar(BarState.Off)
@@ -176,21 +176,21 @@ struct SearchView {
 
   build() {
     Row() {
-      Image($r('app.media.search'))
-        .width($r('app.integer.search_width'))
+      Image($r("app.media.component_stack_search"))
+        .width($r("app.integer.component_stack_search_width"))
         .aspectRatio(ASPECTRATIO)
-        .margin({ left: $r('app.integer.search_icon_margin_left') })
+        .margin({ left: $r("app.integer.component_stack_search_icon_margin_left") })
 
-      Text($r('app.string.search_title'))
+      Text($r("app.string.component_stack_search_title"))
         .opacity(OPACITY)
         .fontColor(Color.Black)
-        .fontSize($r('app.integer.search_font_size'))
-        .margin({ left: $r('app.integer.search_text_margin_left') })
+        .fontSize($r("app.integer.component_stack_search_font_size"))
+        .margin({ left: $r("app.integer.component_stack_search_text_margin_left") })
     }
     .width('100%')
     .height(this.searchHeight)
     .backgroundColor(Color.White)
-    .borderRadius($r('app.integer.search_border_radius'))
+    .borderRadius($r("app.integer.component_stack_search_border_radius"))
     .onClick(() => {
       promptAction.showToast({ message: $r('app.string.component_stack_other_function') });
     });
@@ -210,7 +210,7 @@ struct IconView {
       }
       .backgroundColor($r('app.color.ohos_id_color_sub_background'))
       .width('100%')
-      .height($r('app.integer.icon_list_height3'))
+      .height($r("app.integer.component_stack_icon_list_height3"))
       .opacity(this.opacity1)
       // TODO: 知识点：组件的Z序，设置组件的堆叠顺序，zIndex值越大，显示层级越高。
       .zIndex(ZINDEX)
@@ -219,7 +219,7 @@ struct IconView {
         IconList1()
       }
       .width('100%')
-      .height($r('app.integer.icon_list_height1'))
+      .height($r("app.integer.component_stack_icon_list_height1"))
       .opacity(this.opacity1)
     }
   }
