@@ -21,12 +21,12 @@
 ```typescript
 Column() {
   Row() {...}
-  .padding($r('app.integer.padding_small'))
-  .width($r('app.string.size_full'))
+  .padding($r('app.integer.slidetohideanddisplace_padding_small'))
+  .width($r('app.string.slidetohideanddisplace_size_full'))
   .alignItems(VerticalAlign.Center)
   Row() {...}
-  .height($r('app.integer.height_one_hundred'))
-  .width($r('app.string.size_full'))
+  .height($r('app.integer.slidetohideanddisplace_height_one_hundred'))
+  .width($r('app.string.slidetohideanddisplace_size_full'))
   Scroll() {...}
 }
 ```
@@ -40,7 +40,7 @@ Column() {
     Column() {
       Row() {
         ...
-        Text($r('app.string.phone_number'))
+        Text($r('app.string.slidetohideanddisplace_phone_number'))
           .opacity(this.userNameOpacity) // userNameOpacity控制顶部用户名的透明度
         Blank()
         Text("设置")
@@ -50,7 +50,7 @@ Column() {
       }
 
       Row() {
-        Image($r('app.media.batman'))
+        Image($r('app.media.slidetohideanddisplace_batman'))
           .width(this.userImageHeight)
           .height(this.userImageHeight) // userImageHeight控制头像尺寸
           // userImageMarginTop和userImageMarginLeft控制头像在父容器内的位置
@@ -71,11 +71,11 @@ Column() {
   IconAndDescription(icon: Resource, description: string | Resource, iconSize?: Size, radius?: number) {
     Column() {
       Image(icon)
-        .size(iconSize === undefined ? { height: $r('app.integer.icon_default_height'),
-          width: $r('app.integer.icon_default_height') } : iconSize)
+        .size(iconSize === undefined ? { height: $r('app.integer.slidetohideanddisplace_icon_default_height'),
+          width: $r('app.integer.slidetohideanddisplace_icon_default_height') } : iconSize)
         .borderRadius(radius)
       Text(description)
-        .margin({ top: $r('app.integer.margin_between_icon_and_description') })
+        .margin({ top: $r('app.integer.slidetohideanddisplace_margin_between_icon_and_description') })
     }
   }
 
@@ -87,12 +87,12 @@ Column() {
         this.IconAndDescription(item.icon, item.description)
       })
     }
-    .width($r('app.string.size_full'))
+    .width($r('app.string.slidetohideanddisplace_size_full'))
     .justifyContent(FlexAlign.SpaceAround)
-    .padding($r('app.integer.padding_small'))
-    .margin({ top: $r('app.integer.margin_small') })
-    .backgroundColor($r('app.color.color_transparent_aa'))
-    .borderRadius($r('app.integer.border_radius'))
+    .padding($r('app.integer.slidetohideanddisplace_padding_small'))
+    .margin({ top: $r('app.integer.slidetohideanddisplace_margin_small') })
+    .backgroundColor($r('app.color.slidetohideanddisplace_color_transparent_aa'))
+    .borderRadius($r('app.integer.slidetohideanddisplace_border_radius'))
   }
 ```
 ### 高性能知识点

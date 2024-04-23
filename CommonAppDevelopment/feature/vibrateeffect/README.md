@@ -15,7 +15,7 @@
 ### 实现思路
 
 1. 创建一个函数startVibrate()调用vibrator.startVibration方法实现手机振动效果（需要权限：ohos.permission.VIBRATE）。源码参考[VibrateEffect.ets](./src/main/ets/VibrateEffect.ets)
-```ts
+```typescript
   startVibrate() {
     try {
       // TODO: 知识点：vibrator.startVibration 根据指定振动效果和振动属性触发马达振动
@@ -40,7 +40,7 @@
   }
   ```
 2. 创建一个函数startAnimation()使用keyframeAnimateTo关键帧动画实现提示文本的抖动动画。源码参考[VibrateEffect.ets](./src/main/ets/VibrateEffect.ets)
-```ts
+```typescript
   startAnimation() {
     if (!this.uiContext) {
       return;

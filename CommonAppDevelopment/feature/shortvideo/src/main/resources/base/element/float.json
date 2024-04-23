@@ -1,11 +1,11 @@
 {
   "float": [
     {
-      "name": "avatar_borderRadius",
+      "name": "shortvideo_avatar_borderRadius",
       "value": "22.5"
     },
     {
-      "name": "fabulous_opacity",
+      "name": "shortvideo_fabulous_opacity",
       "value": "0.7"
     }
   ]

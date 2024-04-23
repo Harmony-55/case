@@ -1,55 +1,55 @@
 {
   "string": [
     {
-      "name": "full_size",
+      "name": "vibrateeffect_full_size",
       "value": "100%"
     },
     {
-      "name": "other_login_methods",
+      "name": "vibrateeffect_other_login_methods",
       "value": "其他号码登录/注册"
     },
     {
-      "name": "login_in",
+      "name": "vibrateeffect_login_in",
       "value": "本机号码一键登录"
     },
     {
-      "name": "read_and_check",
+      "name": "vibrateeffect_read_and_check",
       "value": "请阅读并勾选协议"
     },
     {
-      "name": "read_and_agreed",
+      "name": "vibrateeffect_read_and_agreed",
       "value": "我已阅读并同意"
     },
     {
-      "name": "services_and_policies",
+      "name": "vibrateeffect_services_and_policies",
       "value": "「**账号服务与隐私政策」"
     },
     {
-      "name": "service_agreement",
+      "name": "vibrateeffect_service_agreement",
       "value": "「服务协议」"
     },
     {
-      "name": "privacy_policy",
+      "name": "vibrateeffect_privacy_policy",
       "value": "「隐私政策」"
     },
     {
-      "name": "and",
+      "name": "vibrateeffect_and",
       "value": "和"
     },
     {
-      "name": "phone_number",
+      "name": "vibrateeffect_phone_number",
       "value": "188******74"
     },
     {
-      "name": "reason",
+      "name": "vibrateeffect_reason",
       "value": "get vibrate permission"
     },
     {
-      "name": "login_text",
+      "name": "vibrateeffect_login_text",
       "value": "登录成功，仅演示"
     },
     {
-      "name": "prompt_text",
+      "name": "vibrateeffect_prompt_text",
       "value": "仅演示，可自行实现业务功能"
     }
   ]
