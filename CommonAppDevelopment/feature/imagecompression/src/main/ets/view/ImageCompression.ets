@@ -13,13 +13,13 @@
  * limitations under the License.
  */
 
-import { logger } from '@ohos/base';
-import { BusinessError } from '@ohos.base';
-import fs from '@ohos.file.fs'; // 导入文件管理模块
 import fileUri from "@ohos.file.fileuri"; // 导入文件URI模块
+import fs from '@ohos.file.fs'; // 导入文件管理模块
 import image from '@ohos.multimedia.image'; // 导入Image模块
 import resourceManager from '@ohos.resourceManager'; // 导入资源管理模块
+import { BusinessError } from '@ohos.base';
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { logger } from '@ohos/base';
 
 /**
  * 图片压缩实现步骤
@@ -183,6 +183,7 @@ export struct ImageCompression {
   @State compressedImageSrc: string | Resource = ''; // 压缩后的图片路径
   @State beforeCompressionSize: string = ''; // 压缩前的图片大小,单位kb
   @State afterCompressionSize: string = ''; // 压缩后的图片大小,单位kb
+  @State strMaxCompressedImageSize: string = ''; // 指定图片压缩目标大小,string类型
   private sourceImageByteLength: number = 0; // 压缩前的原图字节长度
   private compressedByteLength: number = 0; // 压缩后的图片字节长度
   private maxCompressedImageSize: number = 0; // 指定图片压缩目标大小，单位kb
@@ -229,6 +230,13 @@ export struct ImageCompression {
           this.compressedImageSrc = fileUri.getUriFromPath(showImage.imageUri);
           this.compressedByteLength = showImage.imageByteLength;
           this.afterCompressionSize = (this.compressedByteLength / BYTE_CONVERSION).toFixed(1);
+          // 图片压缩后的大小如果未能达到指定压缩目标大小。提示修改代码中的图片缩小倍数（REDUCE_SCALE），以便进一步压缩图片大小。
+          if (this.compressedByteLength / BYTE_CONVERSION > this.maxCompressedImageSize) {
+            AlertDialog.show({
+              message: $r('app.string.image_compression_size_not_reached'),
+              alignment: DialogAlignment.Center
+            });
+          }
         })
       }).catch((err: BusinessError) => {
         logger.error(TAG, `Failed to create PixelMap with error message: ${err.message}, error code: ${err.code}`);
@@ -241,12 +249,25 @@ export struct ImageCompression {
   build() {
     Column({ space: SPACE_TEN }) {
       Row({ space: SPACE_TEN }) {
-        Text($r('app.string.image_compression_max_compression_image_size')).fontSize($r('app.integer.image_compression_font_size'))
-        TextInput()
+        Text($r('app.string.image_compression_max_compression_image_size'))
+          .fontSize($r('app.integer.image_compression_font_size'))
+        TextInput({
+          text: $$this.strMaxCompressedImageSize // $$运算符为系统内置组件提供TS变量的引用，使得TS变量和系统内置组件的内部状态保持同步。
+        })
           .type(InputType.NUMBER_DECIMAL) // 带小数点的数字输入模式。支持数字，小数点（只能存在一个小数点）。
           .fontSize($r('app.integer.image_compression_font_size'))
           .width($r('app.string.image_compression_text_input_width'))
           .onChange((value: string) => {
+            // 由于TextInput组件的InputType.NUMBER_DECIMAL能力对输入的0个数和'.'的位置没有限制，会存在'000.8'，'008'和'.008'也能输入的情况，所以需要手动限制'0'和'.'。
+            if (value.charAt(0) === '.') {
+              // 如果字符串第一个字符是'.'时,TextInput的值重置为''
+              this.strMaxCompressedImageSize = '';
+            } else if (value.charAt(0) === '0' && value.length > 1 && value.charAt(1) !== '.') {
+              // 如果字符串第一个字符是0，且输入的总长度大于1，输入的第二个字符如果不是'.'，则重置TextInput中的值为0
+              this.strMaxCompressedImageSize = '0';
+            } else {
+              this.strMaxCompressedImageSize = value;
+            }
             this.maxCompressedImageSize = Number(value);
           })
       }
