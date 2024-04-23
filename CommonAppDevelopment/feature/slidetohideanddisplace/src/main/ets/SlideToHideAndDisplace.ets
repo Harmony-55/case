@@ -53,24 +53,24 @@ export struct SlideToHideAndDisplace {
   @State userImageMarginLeft: number = 0;
   // 订单相关的图标和描述的数据列表
   iconsAndDescriptions1: IconAndDescription[] = [
-    new IconAndDescription($r('app.media.payment'), $r('app.string.icon_and_description_11')),
-    new IconAndDescription($r('app.media.payment'), $r('app.string.icon_and_description_12')),
-    new IconAndDescription($r('app.media.payment'), $r('app.string.icon_and_description_13')),
-    new IconAndDescription($r('app.media.payment'), $r('app.string.icon_and_description_14'))
+    new IconAndDescription($r("app.media.slidetohideanddisplace_payment"), $r('app.string.slidetohideanddisplace_icon_and_description_11')),
+    new IconAndDescription($r("app.media.slidetohideanddisplace_payment"), $r('app.string.slidetohideanddisplace_icon_and_description_12')),
+    new IconAndDescription($r("app.media.slidetohideanddisplace_payment"), $r('app.string.slidetohideanddisplace_icon_and_description_13')),
+    new IconAndDescription($r("app.media.slidetohideanddisplace_payment"), $r('app.string.slidetohideanddisplace_icon_and_description_14'))
   ]
   // 粉丝/收藏/关注/历史相关的栏目的图标和描述的数据列表
   iconsAndDescriptions2: IconAndDescription[] = [
-    new IconAndDescription($r('app.media.payment'), $r('app.string.icon_and_description_21')),
-    new IconAndDescription($r('app.media.payment'), $r('app.string.icon_and_description_22')),
-    new IconAndDescription($r('app.media.payment'), $r('app.string.icon_and_description_23')),
-    new IconAndDescription($r('app.media.payment'), $r('app.string.icon_and_description_24'))
+    new IconAndDescription($r("app.media.slidetohideanddisplace_payment"), $r('app.string.slidetohideanddisplace_icon_and_description_21')),
+    new IconAndDescription($r("app.media.slidetohideanddisplace_payment"), $r('app.string.slidetohideanddisplace_icon_and_description_22')),
+    new IconAndDescription($r("app.media.slidetohideanddisplace_payment"), $r('app.string.slidetohideanddisplace_icon_and_description_23')),
+    new IconAndDescription($r("app.media.slidetohideanddisplace_payment"), $r('app.string.slidetohideanddisplace_icon_and_description_24'))
   ]
   // 商品会场的图标和描述的数据列表
   merchandiseVenue: IconAndDescription[] = [
-    new IconAndDescription($r('app.media.arc_of_light'), $r('app.string.icon_and_description_31')),
-    new IconAndDescription($r('app.media.arc_of_light'), $r('app.string.icon_and_description_32')),
-    new IconAndDescription($r('app.media.arc_of_light'), $r('app.string.icon_and_description_33')),
-    new IconAndDescription($r('app.media.arc_of_light'), $r('app.string.icon_and_description_34')),
+    new IconAndDescription($r("app.media.slidetohideanddisplace_arc_of_light"), $r('app.string.slidetohideanddisplace_icon_and_description_31')),
+    new IconAndDescription($r("app.media.slidetohideanddisplace_arc_of_light"), $r('app.string.slidetohideanddisplace_icon_and_description_32')),
+    new IconAndDescription($r("app.media.slidetohideanddisplace_arc_of_light"), $r('app.string.slidetohideanddisplace_icon_and_description_33')),
+    new IconAndDescription($r("app.media.slidetohideanddisplace_arc_of_light"), $r('app.string.slidetohideanddisplace_icon_and_description_34')),
   ]
   // 可滑动容器组件的控制器
   scroller: Scroller = new Scroller();
@@ -81,12 +81,12 @@ export struct SlideToHideAndDisplace {
     Column() {
       Image(icon)
         .size(iconSize === undefined ? {
-          height: $r('app.integer.icon_default_height'),
-          width: $r('app.integer.icon_default_height')
+          height: $r('app.integer.slidetohideanddisplace_icon_default_height'),
+          width: $r('app.integer.slidetohideanddisplace_icon_default_height')
         } : iconSize)
         .borderRadius(radius)
       Text(description)
-        .margin({ top: $r('app.integer.margin_between_icon_and_description') })
+        .margin({ top: $r('app.integer.slidetohideanddisplace_margin_between_icon_and_description') })
     }
     .onClick(() => {
       promptAction.showToast({ message: description });
@@ -105,11 +105,11 @@ export struct SlideToHideAndDisplace {
         .width((FULL_SIZE / iconsAndDescriptions.length).toString() + '%')
       })
     }
-    .width($r('app.string.size_full'))
-    .padding($r('app.integer.padding_small'))
-    .margin({ top: $r('app.integer.margin_small') })
-    .backgroundColor($r('app.color.color_transparent_aa'))
-    .borderRadius($r('app.integer.border_radius'))
+    .width($r('app.string.slidetohideanddisplace_size_full'))
+    .padding($r('app.integer.slidetohideanddisplace_padding_small'))
+    .margin({ top: $r('app.integer.slidetohideanddisplace_margin_small') })
+    .backgroundColor($r('app.color.slidetohideanddisplace_color_transparent_aa'))
+    .borderRadius($r('app.integer.slidetohideanddisplace_border_radius'))
   }
 
   // 会员和权益中心栏目
@@ -117,36 +117,36 @@ export struct SlideToHideAndDisplace {
   memberBanner() {
     Row() {
       Column() {
-        Text($r('app.string.member'))
-          .fontSize($r('app.integer.font_size_mid'))
-          .fontColor($r('app.color.member1'))
-        Text($r('app.string.get_off_your_purchases'))
-          .margin({ top: $r('app.integer.margin_between_icon_and_description') })
-          .fontColor($r('app.color.member2'))
+        Text($r('app.string.slidetohideanddisplace_member'))
+          .fontSize($r('app.integer.slidetohideanddisplace_font_size_mid'))
+          .fontColor($r('app.color.slidetohideanddisplace_member1'))
+        Text($r('app.string.slidetohideanddisplace_get_off_your_purchases'))
+          .margin({ top: $r('app.integer.slidetohideanddisplace_margin_between_icon_and_description') })
+          .fontColor($r('app.color.slidetohideanddisplace_member2'))
       }
       .alignItems(HorizontalAlign.Start)
-      .padding($r('app.integer.padding_small'))
+      .padding($r('app.integer.slidetohideanddisplace_padding_small'))
 
       Blank() // 在容器主轴方向上自动填充容器空余部分
 
       Column() {
-        Image($r('app.media.crown'))
-          .size({ width: $r('app.integer.icon_default_height'), height: $r('app.integer.icon_default_height') })
-        Text($r('app.string.center_of_right'))
-          .margin({ top: $r('app.integer.margin_between_icon_and_description') })
-          .fontColor($r('app.color.member3'))
+        Image($r("app.media.slidetohideanddisplace_crown"))
+          .size({ width: $r('app.integer.slidetohideanddisplace_icon_default_height'), height: $r('app.integer.slidetohideanddisplace_icon_default_height') })
+        Text($r('app.string.slidetohideanddisplace_center_of_right'))
+          .margin({ top: $r('app.integer.slidetohideanddisplace_margin_between_icon_and_description') })
+          .fontColor($r('app.color.slidetohideanddisplace_member3'))
       }
-      .padding($r('app.integer.padding_small'))
+      .padding($r('app.integer.slidetohideanddisplace_padding_small'))
     }
-    .height($r('app.integer.height_eighty'))
-    .width($r('app.string.size_full'))
-    .borderRadius($r('app.integer.border_radius'))
+    .height($r('app.integer.slidetohideanddisplace_height_eighty'))
+    .width($r('app.string.slidetohideanddisplace_size_full'))
+    .borderRadius($r('app.integer.slidetohideanddisplace_border_radius'))
     .linearGradient({
       angle: 45, // 设置颜色渐变起始角度为顺时针方向45°
       colors: [[0x30fa908a, 0.0], [0x44aaaaa, 0.5], [0x30c2b1fa, 1.0]]
     })
     .onClick(() => {
-      promptAction.showToast({ message: $r('app.string.member_services') });
+      promptAction.showToast({ message: $r('app.string.slidetohideanddisplace_member_services') });
     })
   }
 
@@ -154,11 +154,11 @@ export struct SlideToHideAndDisplace {
   @Builder
   shoppingVenue() {
     Column() {
-      Text($r('app.string.orange_shopping_festival'))
-        .fontSize($r('app.integer.margin_mid'))
-        .fontColor($r('app.color.shopping'))
-        .width($r('app.string.size_full'))
-        .margin({ left: $r('app.integer.margin_small'), top: $r('app.integer.margin_small') })
+      Text($r('app.string.slidetohideanddisplace_orange_shopping_festival'))
+        .fontSize($r('app.integer.slidetohideanddisplace_margin_mid'))
+        .fontColor($r('app.color.slidetohideanddisplace_shopping'))
+        .width($r('app.string.slidetohideanddisplace_size_full'))
+        .margin({ left: $r('app.integer.slidetohideanddisplace_margin_small'), top: $r('app.integer.slidetohideanddisplace_margin_small') })
 
       Grid() {
         // 性能知识点：此处在Grid中排列组件，列表项确定、数量较少，且需要一次性加载，因此使用ForEach。在列表项多的情况下，推荐使用LazyForEach
@@ -170,14 +170,14 @@ export struct SlideToHideAndDisplace {
         })
       }
       .columnsTemplate('1fr 1fr') // 将父组件均分为2列
-      .rowsGap($r('app.integer.margin_small'))
-      .width($r('app.string.size_full'))
-      .height($r('app.integer.grid_height'))
-      .margin({ top: $r('app.integer.margin_small') })
+      .rowsGap($r('app.integer.slidetohideanddisplace_margin_small'))
+      .width($r('app.string.slidetohideanddisplace_size_full'))
+      .height($r('app.integer.slidetohideanddisplace_grid_height'))
+      .margin({ top: $r('app.integer.slidetohideanddisplace_margin_small') })
     }
-    .backgroundColor($r('app.color.color_transparent_55'))
-    .margin({ top: $r('app.integer.margin_small'), bottom: $r('app.integer.margin_small') })
-    .borderRadius($r('app.integer.border_radius'))
+    .backgroundColor($r('app.color.slidetohideanddisplace_color_transparent_55'))
+    .margin({ top: $r('app.integer.slidetohideanddisplace_margin_small'), bottom: $r('app.integer.slidetohideanddisplace_margin_small') })
+    .borderRadius($r('app.integer.slidetohideanddisplace_border_radius'))
   }
 
   /**
@@ -187,72 +187,72 @@ export struct SlideToHideAndDisplace {
   build() {
     Column() {
       Row() {
-        Text($r('app.string.back'))
+        Text($r('app.string.slidetohideanddisplace_back'))
           .onClick(() => {
-            promptAction.showToast({ message: $r('app.string.back') });
+            promptAction.showToast({ message: $r('app.string.slidetohideanddisplace_back') });
           })
-        Text($r("app.string.user_name"))
-          .margin({ left: $r('app.integer.margin_large') })
+        Text($r("app.string.slidetohideanddisplace_user_name"))
+          .margin({ left: $r('app.integer.slidetohideanddisplace_margin_large') })
           .opacity(this.userNameOpacity) // userNameOpacity控制顶部用户名的透明度
         Blank()
-        Text($r('app.string.settings'))
+        Text($r('app.string.slidetohideanddisplace_settings'))
           .opacity(this.userNameOpacity) // 设置的文字透明度与顶部用户名相同
           .onClick(() => {
             // 当组件的不透明度大于阈值时，响应点击事件，显示文本提示框
             if (this.userNameOpacity > HIT_TEST_BLOCK_THRESHOLD) {
-              promptAction.showToast({ message: $r('app.string.settings') });
+              promptAction.showToast({ message: $r('app.string.slidetohideanddisplace_settings') });
             }
           })
-        Text($r('app.string.customer_service'))
+        Text($r('app.string.slidetohideanddisplace_customer_service'))
           .margin({
-            left: $r('app.integer.margin_small'),
-            right: $r('app.integer.margin_small')
+            left: $r('app.integer.slidetohideanddisplace_margin_small'),
+            right: $r('app.integer.slidetohideanddisplace_margin_small')
           })
           .opacity(this.userNameOpacity) // 客服的文字透明度与顶部用户名相同
           .onClick(() => {
             // 当组件的不透明度大于阈值时，响应点击事件，显示文本提示框
             if (this.userNameOpacity > HIT_TEST_BLOCK_THRESHOLD) {
-              promptAction.showToast({ message: $r('app.string.customer_service') });
+              promptAction.showToast({ message: $r('app.string.slidetohideanddisplace_customer_service') });
             }
           })
       }
-      .width($r('app.string.size_full'))
+      .width($r('app.string.slidetohideanddisplace_size_full'))
       .alignItems(VerticalAlign.Center)
 
       Row() {
-        Image($r('app.media.batman'))
+        Image($r("app.media.slidetohideanddisplace_batman"))
           .width(this.userImageHeight)
           .height(this.userImageHeight)// userImageHeight控制头像尺寸
             // userImageMarginTop和userImageMarginLeft控制头像在父容器内的位置
           .margin({ top: this.userImageMarginTop, left: this.userImageMarginLeft })
 
         Column() {
-          Text($r("app.string.user_name"))
-          Button($r('app.string.choose_identity'))
-            .height($r('app.integer.button_height'))
-            .width($r('app.integer.button_width'))
+          Text($r("app.string.slidetohideanddisplace_user_name"))
+          Button($r('app.string.slidetohideanddisplace_choose_identity'))
+            .height($r('app.integer.slidetohideanddisplace_button_height'))
+            .width($r('app.integer.slidetohideanddisplace_button_width'))
             .fontColor(Color.White)
-            .margin({ top: $r('app.integer.margin_between_icon_and_description') })
+            .margin({ top: $r('app.integer.slidetohideanddisplace_margin_between_icon_and_description') })
             .onClick(() => {
-              promptAction.showToast({ message: $r('app.string.choose_identity') });
+              promptAction.showToast({ message: $r('app.string.slidetohideanddisplace_choose_identity') });
             })
         }
         .alignItems(HorizontalAlign.Start)
         .opacity(this.userRowOpacity) // 控制Row组件的透明度
-        .padding($r('app.integer.padding_small'))
+        .padding($r('app.integer.slidetohideanddisplace_padding_small'))
 
         Blank() // 在容器主轴方向上自动填充容器空余部分
 
         Row() {
-          this.iconAndDescription($r('app.media.setting'), $r('app.string.settings'), new Size(SETTING_WIDTH, SETTING_WIDTH))
-          this.iconAndDescription($r('app.media.dialog'), $r('app.string.customer_service'), new Size(SETTING_WIDTH, SETTING_WIDTH))
+          this.iconAndDescription($r("app.media.slidetohideanddisplace_setting"), $r('app.string.slidetohideanddisplace_settings'), new Size(SETTING_WIDTH, SETTING_WIDTH))
+          this.iconAndDescription($r("app.media.slidetohideanddisplace_dialog"), $r('app.string.slidetohideanddisplace_customer_service'), new Size(SETTING_WIDTH, SETTING_WIDTH))
         }
-        .width($r('app.integer.height_eighty'))
+        .width($r('app.integer.slidetohideanddisplace_height_eighty'))
         .justifyContent(FlexAlign.SpaceBetween)
         .opacity(this.userRowOpacity)
       }
-      .height($r('app.integer.height_one_hundred'))
-      .width($r('app.string.size_full'))
+      .height($r('app.integer.slidetohideanddisplace_height_one_hundred'))
+      .width($r('app.string.slidetohideanddisplace_size_full'))
       // 当组件的不透明度小于阈值时，阻塞子节点和兄弟节点的触摸测试
       .hitTestBehavior(this.userRowOpacity < HIT_TEST_BLOCK_THRESHOLD ? HitTestMode.Block : HitTestMode.Default)
 
@@ -268,13 +268,13 @@ export struct SlideToHideAndDisplace {
           // 橘子购物街会场
           this.shoppingVenue()
 
-          Text($r('app.string.in_the_end'))
+          Text($r('app.string.slidetohideanddisplace_in_the_end'))
             .fontColor(Color.Grey)
         }
-        .height($r('app.string.size_full'))
-        .width($r('app.string.size_full'))
+        .height($r('app.string.slidetohideanddisplace_size_full'))
+        .width($r('app.string.slidetohideanddisplace_size_full'))
       }
-      .height($r("app.string.size_one_hundred_and_twenty"))
+      .height($r("app.string.slidetohideanddisplace_size_one_hundred_and_twenty"))
       .margin({ top: this.scrollMarginTop })
       .scrollBar(BarState.Off)
       .onScroll(() => {
@@ -300,8 +300,8 @@ export struct SlideToHideAndDisplace {
         }
       })
     }
-    .width($r('app.string.size_full'))
-    .padding($r('app.integer.margin_default'))
+    .width($r('app.string.slidetohideanddisplace_size_full'))
+    .padding($r('app.integer.slidetohideanddisplace_margin_default'))
     .linearGradient({
       angle: 180, // 渐变方向为从上到下
       colors: [[0xffffff, 0.0], [0xfff1f1, 0.2], [0xffdddd, 0.8], [0xffffff, 1.0]] // 优化底部视觉效果

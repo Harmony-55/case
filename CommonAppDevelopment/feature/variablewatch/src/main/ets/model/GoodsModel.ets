@@ -59,20 +59,20 @@ export class FistGoodsModel {
  * 需要更新的商品数据
  */
 export let targetItemList: ThirdGoodsItem[] = [
-  new ThirdGoodsItem($r('app.media.strawberry'), '价格5'),
-  new ThirdGoodsItem($r('app.media.banana'), '价格6'),
-  new ThirdGoodsItem($r('app.media.apple'), '价格7'),
-  new ThirdGoodsItem($r('app.media.mango'), '价格8')
+  new ThirdGoodsItem($r("app.media.variablewatch_strawberry"), '价格5'),
+  new ThirdGoodsItem($r("app.media.variablewatch_banana"), '价格6'),
+  new ThirdGoodsItem($r("app.media.variablewatch_apple"), '价格7'),
+  new ThirdGoodsItem($r("app.media.variablewatch_mango"), '价格8')
 ]
 
 /**
  * 初始商品数据
  */
 export let originItemList: ThirdGoodsItem[] = [
-  new ThirdGoodsItem($r('app.media.grape'), '价格1'),
-  new ThirdGoodsItem($r('app.media.kiwifruit'), '价格2'),
-  new ThirdGoodsItem($r('app.media.persimmon'), '价格3'),
-  new ThirdGoodsItem($r('app.media.watermelon'), '价格4')
+  new ThirdGoodsItem($r("app.media.variablewatch_grape"), '价格1'),
+  new ThirdGoodsItem($r("app.media.variablewatch_kiwifruit"), '价格2'),
+  new ThirdGoodsItem($r("app.media.variablewatch_persimmon"), '价格3'),
+  new ThirdGoodsItem($r("app.media.variablewatch_watermelon"), '价格4')
 ]
 
 /**
