@@ -1,0 +1,20 @@
+{
+  "color": [
+    {
+      "name": "browser_safe_check_progress_color",
+      "value": "#0000ff"
+    },
+    {
+      "name": "browser_safe_check_divider_color",
+      "value": "#c6c6c6"
+    },
+    {
+      "name": "browser_safe_check_down_color",
+      "value": "#e4e4e4"
+    },
+    {
+      "name": "browser_safe_check_up_color",
+      "value": "#00000000"
+    }
+  ]
+}
