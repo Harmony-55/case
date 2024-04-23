@@ -168,10 +168,10 @@
 1. 在前端通过调用Native中的getRawFileContent接口读取文件部分内容。传入的参数为文件名、开始读取位置、读取文件长度。
 
    ```typescript
-   Button($r('app.string.ReadButton'))
+   Button($r('app.string.nativerawfile_ReadButton'))
      .onClick(()=> {
         this.rawfileContent = nativeRawfileApi.getRawFileContent(getContext().resourceManager, 'rawfile.txt', this.ReadStartPos, this.readLength);
-   }).margin($r('app.string.rawfile_margin'))
+   }).margin($r('app.string.nativerawfile_margin'))
    ```
 
 2. 在Native侧native_rawfile.cpp的getRawFileContent接口中通过Rawfile的API接口以及pread函数读取Rawfile文件部分内容。
