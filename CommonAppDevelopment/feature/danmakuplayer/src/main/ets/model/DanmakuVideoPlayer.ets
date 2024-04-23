@@ -82,9 +82,9 @@ export struct DanmakuVideoPlayer {
   // 当前音量 [0-20]
   @State currentVolumeValue: number = 0;
   // 系统最大音量
-  @State maxVolumeValue: number = getContext(this).resourceManager.getNumber($r("app.integer.max_volume_value"));
+  @State maxVolumeValue: number = getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_max_volume_value"));
   // 当前亮度 [0-255]
-  @State currentBrightness: number = getContext(this).resourceManager.getNumber($r("app.integer.current_brightness"));
+  @State currentBrightness: number = getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_current_brightness"));
   // 拖拽的时间
   @State seekCurrentTime: string = this.currentTime;
   // 当前进度
@@ -94,7 +94,7 @@ export struct DanmakuVideoPlayer {
   // 是否正在加载手势滑动禁止
   private isLoadNotSeek: boolean = false;
   // 当前拖拽进度的方向资源
-  @State seekDirectionRes: Resource = $r('app.media.video_forward_icon');
+  @State seekDirectionRes: Resource = $r("app.media.danmaku_player_video_forward_icon");
   private audioManager: audio.AudioManager | null = null;
   private isVerticalDrag: boolean = false;
   private isHorizontalDrag: boolean = false;
@@ -109,8 +109,8 @@ export struct DanmakuVideoPlayer {
   private xComponentId: string = 'xid';
   @State ijkComponentVisible: Visibility = Visibility.Hidden;
   private danmakuShow: boolean = true;
-  second: number = getContext(this).resourceManager.getNumber($r("app.integer.second"));
-  PROGRESS_MAX_VALUE: number = getContext(this).resourceManager.getNumber($r("app.integer.process_maxvalue"));
+  second: number = getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_second"));
+  PROGRESS_MAX_VALUE: number = getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_process_maxvalue"));
   // 构建StandardGSYVideoModel对象
   public videoModel: StandardGSYVideoModel = new StandardGSYVideoModel();
   @State model: DanmakuView.Model = new DanmakuView.Model();
@@ -147,12 +147,12 @@ export struct DanmakuVideoPlayer {
     }
     let danmaku: BaseDanmaku = this.context.mDanmakuFactory.createDanmaku(BaseDanmaku.TYPE_SCROLL_RL);
     danmaku.text = "这是一条弹幕" + SystemClock.uptimeMillis();
-    danmaku.padding = getContext(this).resourceManager.getNumber($r("app.integer.danmaku_padding"));
+    danmaku.padding = getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_danmaku_padding"));
     danmaku.priority = 0; // 可能会被各种过滤器过滤并隐藏显示
     danmaku.isLive = isLive.valueOf();
-    danmaku.setTime(this.model.getCurrentTime() + getContext(this).resourceManager.getNumber($r("app.integer.time_range")));
+    danmaku.setTime(this.model.getCurrentTime() + getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_time_range")));
     if (this.parser) {
-      danmaku.textSize = getContext(this).resourceManager.getNumber($r("app.integer.new_danmaku_fontsize")) * (this.parser.getDisplayer().getDensity() * 0.5);
+      danmaku.textSize = getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_new_danmaku_fontsize")) * (this.parser.getDisplayer().getDensity() * 0.5);
     }
     danmaku.textColor = 0xffff0000;
     danmaku.textShadowColor = 0xffffffff;
@@ -164,16 +164,16 @@ export struct DanmakuVideoPlayer {
    */
   @Builder topTitle() {
     Row() {
-      Image($r('app.media.video_back'))
+      Image($r("app.media.danmaku_player_video_back"))
         .width(getContext(this)
           .resourceManager
-          .getNumber($r("app.integer.back_icon_width")))
+          .getNumber($r("app.integer.danmaku_player_back_icon_width")))
         .height(getContext(this)
           .resourceManager
-          .getNumber($r("app.integer.back_icon_height")))
+          .getNumber($r("app.integer.danmaku_player_back_icon_height")))
         .margin({
-          top: getContext(this).resourceManager.getNumber($r("app.integer.back_icon_margin_top")),
-          left: getContext(this).resourceManager.getNumber($r("app.integer.back_icon_margin_left"))
+          top: getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_back_icon_margin_top")),
+          left: getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_back_icon_margin_left"))
         })
         .onClick( () => {
           this.videoModel.ExecuteBackClickListener();
@@ -181,23 +181,23 @@ export struct DanmakuVideoPlayer {
       Text(this.videoModel.getTitle())
         .fontSize(getContext(this)
           .resourceManager
-          .getStringSync($r("app.string.video_title_fontsize")))
+          .getStringSync($r("app.string.danmaku_player_video_title_fontsize")))
         .margin({
-          top: getContext(this).resourceManager.getNumber($r("app.integer.title_margin_top")),
-          left: getContext(this).resourceManager.getNumber($r("app.integer.title_margin_left"))
+          top: getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_title_margin_top")),
+          left: getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_title_margin_left"))
         })
-        .fontColor($r('app.color.title_color'))
+        .fontColor($r("app.color.danmaku_player_title_color"))
     }
     .alignItems(VerticalAlign.Center)
     .justifyContent(FlexAlign.Start)
-    .backgroundColor($r('app.color.bottom_controls_color'))
+    .backgroundColor($r("app.color.danmaku_player_bottom_controls_color"))
     .position({
       x: 0,
       y: 0
     })
     .padding(getContext(this)
       .resourceManager
-      .getNumber($r("app.integer.top_title_padding")))
+      .getNumber($r("app.integer.danmaku_player_top_title_padding")))
   }
   /*
    * 播放暂停控制装饰器
@@ -206,26 +206,26 @@ export struct DanmakuVideoPlayer {
     Row() {
       Row() {
         if (this.showPlay) {
-          Image($r('app.media.video_play_pressed'))
+          Image($r("app.media.danmaku_player_video_play_pressed"))
             .width(getContext(this)
               .resourceManager
-              .getNumber($r("app.integer.play_icon_width")))
+              .getNumber($r("app.integer.danmaku_player_play_icon_width")))
             .height(getContext(this)
               .resourceManager
-              .getNumber($r("app.integer.play_icon_width")))
+              .getNumber($r("app.integer.danmaku_player_play_icon_width")))
             .onClick( () => {
               this.videoToPlay();
             })
         }
 
-        Image($r('app.media.icon_load'))
+        Image($r("app.media.danmaku_player_icon_load"))
           .objectFit(ImageFit.Auto)
           .width(getContext(this)
             .resourceManager
-            .getNumber($r("app.integer.play_icon_width")))
+            .getNumber($r("app.integer.danmaku_player_play_icon_width")))
           .height(getContext(this)
             .resourceManager
-            .getNumber($r("app.integer.play_icon_width")))
+            .getNumber($r("app.integer.danmaku_player_play_icon_width")))
           .visibility(this.loadingVisible)
           .border({
             width: 0
@@ -233,13 +233,13 @@ export struct DanmakuVideoPlayer {
           .borderStyle(BorderStyle.Dashed)
         Stack() {
           if (this.showPause) {
-            Image($r('app.media.video_pause_normal'))
+            Image($r("app.media.danmaku_player_video_pause_normal"))
               .width(getContext(this)
                 .resourceManager
-                .getNumber($r("app.integer.play_icon_width")))
+                .getNumber($r("app.integer.danmaku_player_play_icon_width")))
               .height(getContext(this)
                 .resourceManager
-                .getNumber($r("app.integer.play_icon_width")))
+                .getNumber($r("app.integer.danmaku_player_play_icon_width")))
               .onClick( () => {
                 logger.info('click pause');
                 this.videoToPause();
@@ -252,21 +252,21 @@ export struct DanmakuVideoPlayer {
       .align(Alignment.BottomEnd)
       .width(getContext(this)
         .resourceManager
-        .getStringSync($r("app.string.empty_width")))
+        .getStringSync($r("app.string.danmaku_player_empty_width")))
       .height('100%')
 
       Row() {
         if (this.curDirection === 1 && this.fullShowLock) {
-          Image(this.lock ? $r('app.media.lock') : $r('app.media.unlock'))
+          Image(this.lock ? $r("app.media.danmaku_player_lock") : $r("app.media.danmaku_player_unlock"))
             .width(getContext(this)
               .resourceManager
-              .getNumber($r("app.integer.lock_icon_width")))
+              .getNumber($r("app.integer.danmaku_player_lock_icon_width")))
             .height(getContext(this)
               .resourceManager
-              .getNumber($r("app.integer.lock_icon_width")))
+              .getNumber($r("app.integer.danmaku_player_lock_icon_width")))
             .objectFit(ImageFit.Contain)
             .margin({
-              right: getContext(this).resourceManager.getNumber($r("app.integer.lock_margin"))
+              right: getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_lock_margin"))
             })
             .onClick( () => {
               this.lock = ! this.lock;
@@ -283,7 +283,7 @@ export struct DanmakuVideoPlayer {
       .alignItems(VerticalAlign.Center)
       .width(getContext(this)
         .resourceManager
-        .getStringSync($r("app.string.empty_width")))
+        .getStringSync($r("app.string.danmaku_player_empty_width")))
       .height('100%')
     }
     .width("100%")
@@ -346,9 +346,9 @@ export struct DanmakuVideoPlayer {
         Text(this.currentTime)
           .fontSize('35px')
           .margin({
-            left: getContext(this).resourceManager.getNumber($r("app.integer.time_margin"))
+            left: getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_time_margin"))
           })
-          .fontColor($r('app.color.time_color'))
+          .fontColor($r('app.color.danmaku_player_time_color'))
 
         Slider({
           value: this.progressValue,
@@ -357,7 +357,7 @@ export struct DanmakuVideoPlayer {
           step: 1,
           style: SliderStyle.OutSet
         })
-          .width(this.screenIsFull ? getContext(this).resourceManager.getStringSync($r("app.string.slider_length_horizontal")) : getContext(this).resourceManager.getStringSync($r("app.string.slider_length_vertical")) )
+          .width(this.screenIsFull ? getContext(this).resourceManager.getStringSync($r("app.string.danmaku_player_slider_length_horizontal")) : getContext(this).resourceManager.getStringSync($r("app.string.danmaku_player_slider_length_vertical")) )
           .blockColor(Color.Blue)
           .trackColor(Color.White)
           .selectedColor(Color.Blue)
@@ -391,21 +391,21 @@ export struct DanmakuVideoPlayer {
         Text(this.totalTime)
           .fontSize(getContext(this)
             .resourceManager
-            .getStringSync($r("app.string.total_time_fontsize")))
+            .getStringSync($r("app.string.danmaku_player_total_time_fontsize")))
           .margin({
-            right: getContext(this).resourceManager.getNumber($r("app.integer.total_time_right_margin"))
+            right: getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_total_time_right_margin"))
           })
-          .fontColor($r('app.color.time_color'))
+          .fontColor($r('app.color.danmaku_player_time_color'))
 
-        Image(this.screenIsFull ? $r('app.media.video_shrink') : $r('app.media.video_enlarge'))
+        Image(this.screenIsFull ? $r("app.media.danmaku_player_video_shrink") : $r("app.media.danmaku_player_video_enlarge"))
           .width(getContext(this)
             .resourceManager
-            .getNumber($r("app.integer.enlarge_icon_width")))
+            .getNumber($r("app.integer.danmaku_player_enlarge_icon_width")))
           .height(getContext(this)
             .resourceManager
-            .getNumber($r("app.integer.enlarge_icon_width")))
+            .getNumber($r("app.integer.danmaku_player_enlarge_icon_width")))
           .margin({
-            right: getContext(this).resourceManager.getNumber($r("app.integer.enlarge_icon_margin"))
+            right: getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_enlarge_icon_margin"))
           })
           .onClick( () => {
             if (this.screenIsFull) {
@@ -416,46 +416,46 @@ export struct DanmakuVideoPlayer {
           })
       }
       .width("100%")
-      .backgroundColor($r('app.color.bottom_controls_color'))
+      .backgroundColor($r("app.color.danmaku_player_bottom_controls_color"))
 
       Row() {
         Text("点击发送一条弹幕")
-          .backgroundColor($r('app.color.color_add_danmaku'))
+          .backgroundColor($r("app.color.danmaku_player_color_add_danmaku"))
           .width(getContext(this)
             .resourceManager
-            .getStringSync($r("app.string.send_danmaku_width")))
+            .getStringSync($r("app.string.danmaku_player_send_danmaku_width")))
           .textAlign(TextAlign.Center)
-          .fontColor($r('app.color.color_add_text_danmaku'))
+          .fontColor($r("app.color.danmaku_player_color_add_text_danmaku"))
           .borderRadius(getContext(this)
             .resourceManager
-            .getStringSync($r("app.string.send_danmaku_border_radius")))
+            .getStringSync($r("app.string.danmaku_player_send_danmaku_border_radius")))
           .onClick( () => {
             this.addDanmaku(false);
           })
           .layoutWeight(1)
           .fontSize(getContext(this)
             .resourceManager
-            .getStringSync($r("app.string.send_danmaku_fontsize")))
+            .getStringSync($r("app.string.danmaku_player_send_danmaku_fontsize")))
           .margin(getContext(this)
             .resourceManager
-            .getStringSync($r("app.string.send_danmaku_margin")))
+            .getStringSync($r("app.string.danmaku_player_send_danmaku_margin")))
 
         Text(this.danmakuText)
           .textAlign(TextAlign.Center)
-          .fontColor($r('app.color.color_show_danmaku'))
+          .fontColor($r("app.color.danmaku_player_color_show_danmaku"))
           .fontSize(getContext(this)
             .resourceManager
-            .getStringSync($r("app.string.send_danmaku_fontsize")))
+            .getStringSync($r("app.string.danmaku_player_send_danmaku_fontsize")))
         Toggle({
           type: ToggleType.Switch,
           isOn: this.danmakuShow
         })
           .size({
-            width: getContext(this).resourceManager.getStringSync($r("app.string.toggle_width")),
-            height: getContext(this).resourceManager.getStringSync($r("app.string.toggle_height"))
+            width: getContext(this).resourceManager.getStringSync($r("app.string.danmaku_player_toggle_width")),
+            height: getContext(this).resourceManager.getStringSync($r("app.string.danmaku_player_toggle_height"))
           })
-          .selectedColor($r("app.color.toggle_color"))
-          .switchPointColor($r("app.color.switchPoint_color"))
+          .selectedColor($r("app.color.danmaku_player_toggle_color"))
+          .switchPointColor($r("app.color.danmaku_player_switchPoint_color"))
           .onChange( (isOn: boolean) => {
             logger.info('Component status:' + isOn)
             if (! isOn) {
@@ -471,7 +471,7 @@ export struct DanmakuVideoPlayer {
             this.danmakuShow = ! this.danmakuShow;
           })
       }
-      .backgroundColor($r('app.color.bottom_controls_color'))
+      .backgroundColor($r("app.color.danmaku_player_bottom_controls_color"))
       .margin({
         bottom: (this.screenIsFull ? 10 : 0)
       })
@@ -482,23 +482,23 @@ export struct DanmakuVideoPlayer {
    */
   @Builder volumeUI() {
     Column() {
-      Image($r('app.media.video_volume_icon'))
+      Image($r("app.media.danmaku_player_video_volume_icon"))
         .objectFit(ImageFit.Auto)
         .width(getContext(this)
           .resourceManager
-          .getNumber($r("app.integer.volume_icon_width")))
+          .getNumber($r("app.integer.danmaku_player_volume_icon_width")))
         .height(getContext(this)
           .resourceManager
-          .getNumber($r("app.integer.volume_icon_height")))
+          .getNumber($r("app.integer.danmaku_player_volume_icon_height")))
         .alignSelf(ItemAlign.Center)
         .borderStyle(BorderStyle.Dashed)
 
-      Text((this.currentVolumeValue / getContext(this).resourceManager.getNumber($r("app.integer.max_volume_value")) * 100).toFixed(0) + '%')
+      Text((this.currentVolumeValue / getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_max_volume_value")) * 100).toFixed(0) + '%')
         .fontColor(Color.White)
         .textAlign(TextAlign.Center)
         .width(getContext(this)
           .resourceManager
-          .getNumber($r("app.integer.brightness_text_width")))
+          .getNumber($r("app.integer.danmaku_player_brightness_text_width")))
     }
     .height("80%")
     .visibility(this.showVolumeUi ? Visibility.Visible : Visibility.Hidden)
@@ -510,30 +510,30 @@ export struct DanmakuVideoPlayer {
    */
   @Builder brightnessUI() {
     Column() {
-      Image($r('app.media.video_brightness_6_white_36dp'))
+      Image($r("app.media.danmaku_player_video_brightness_6_white_36dp"))
         .objectFit(ImageFit.Auto)
         .width(getContext(this)
           .resourceManager
-          .getNumber($r("app.integer.volume_icon_width")))
+          .getNumber($r("app.integer.danmaku_player_volume_icon_width")))
         .height(getContext(this)
           .resourceManager
-          .getNumber($r("app.integer.volume_icon_height")))
+          .getNumber($r("app.integer.danmaku_player_volume_icon_height")))
         .border({
           width: 0
         })
         .alignSelf(ItemAlign.Center)
 
-      Text((this.currentBrightness / getContext(this).resourceManager.getNumber($r("app.integer.max_brightness")) * 100).toFixed(0) + '%')
+      Text((this.currentBrightness / getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_max_brightness")) * 100).toFixed(0) + '%')
         .fontColor(Color.White)
         .textAlign(TextAlign.Center)
         .width(getContext(this)
           .resourceManager
-          .getNumber($r("app.integer.brightness_text_width")))
+          .getNumber($r("app.integer.danmaku_player_brightness_text_width")))
     }
     .visibility(this.showBrightnessUi ? Visibility.Visible : Visibility.Hidden)
     .width(getContext(this)
       .resourceManager
-      .getNumber($r("app.integer.brightness_UI_width")))
+      .getNumber($r("app.integer.danmaku_player_brightness_UI_width")))
     .alignSelf(ItemAlign.Center)
   }
   /*
@@ -545,15 +545,15 @@ export struct DanmakuVideoPlayer {
         .objectFit(ImageFit.Auto)
         .width(getContext(this)
           .resourceManager
-          .getNumber($r("app.integer.volume_icon_height")))
+          .getNumber($r("app.integer.danmaku_player_volume_icon_height")))
         .height(getContext(this)
           .resourceManager
-          .getNumber($r("app.integer.volume_icon_height")))
+          .getNumber($r("app.integer.danmaku_player_volume_icon_height")))
         .border({
           width: 0
         })
         .margin({
-          top: getContext(this).resourceManager.getNumber($r("app.integer.seek_progress_margin_top"))
+          top: getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_seek_progress_margin_top"))
         })
         .alignSelf(ItemAlign.Center)
 
@@ -561,32 +561,32 @@ export struct DanmakuVideoPlayer {
         Text(`${this.seekCurrentTime}/${this.totalTime}`)
       }
       .margin({
-        top: getContext(this).resourceManager.getNumber($r("app.integer.seek_progress_margin_top"))
+        top: getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_seek_progress_margin_top"))
       })
 
       Progress({
         value: this.seekTimePosition,
-        total: getContext(this).resourceManager.getNumber($r("app.integer.progress_total")),
+        total: getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_progress_total")),
         type: ProgressType.Linear
       })
         .style({
-          strokeWidth: getContext(this).resourceManager.getNumber($r("app.integer.progress_stroke_width")),
+          strokeWidth: getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_progress_stroke_width")),
           enableSmoothEffect: false
         })
         .padding({
-          left: getContext(this).resourceManager.getNumber($r("app.integer.seek_padding_Left")),
-          right: getContext(this).resourceManager.getNumber($r("app.integer.seek_padding_right"))
+          left: getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_seek_padding_Left")),
+          right: getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_seek_padding_right"))
         })
         .margin({
-          top: getContext(this).resourceManager.getNumber($r("app.integer.seek_margin_top")),
-          bottom: getContext(this).resourceManager.getNumber($r("app.integer.seek_margin_bottom"))
+          top: getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_seek_margin_top")),
+          bottom: getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_seek_margin_bottom"))
         })
         .backgroundColor(Color.White);
     }
     .visibility(this.showSeekProgressUi ? Visibility.Visible : Visibility.Hidden)
     .width(getContext(this)
       .resourceManager
-      .getNumber($r("app.integer.seek_progress_width")))
+      .getNumber($r("app.integer.danmaku_player_seek_progress_width")))
     .backgroundColor('#55bcbcbc')
     .alignItems(HorizontalAlign.Center)
     .alignSelf(ItemAlign.Center)
@@ -706,14 +706,14 @@ export struct DanmakuVideoPlayer {
             } else {
               this.showBrightnessUi = true;
               let brightness = this.currentBrightness;
-              brightness += getContext(this).resourceManager.getNumber($r("app.integer.max_brightness")) * percent;
+              brightness += getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_max_brightness")) * percent;
               if (brightness < 0) {
-                brightness = getContext(this).resourceManager.getNumber($r("app.integer.min_brightness"));
+                brightness = getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_min_brightness"));
               }
-              if (brightness > getContext(this).resourceManager.getNumber($r("app.integer.max_brightness"))) {
-                brightness = getContext(this).resourceManager.getNumber($r("app.integer.max_brightness"));
+              if (brightness > getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_max_brightness"))) {
+                brightness = getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_max_brightness"));
               }
-              const finalValue = brightness / getContext(this).resourceManager.getNumber($r("app.integer.max_brightness"));
+              const finalValue = brightness / getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_max_brightness"));
               if (windowClass) {
                 windowClass.setWindowBrightness(finalValue);
               }
@@ -761,9 +761,9 @@ export struct DanmakuVideoPlayer {
             const touchX = event.fingerList[0].localX;
             const deltaX = touchX - touchStartX;
             if (deltaX > 0) {
-              this.seekDirectionRes = $r('app.media.video_forward_icon');
+              this.seekDirectionRes = $r("app.media.danmaku_player_video_forward_icon");
             } else {
-              this.seekDirectionRes = $r('app.media.video_backward_icon');
+              this.seekDirectionRes = $r("app.media.danmaku_player_video_backward_icon");
             }
             const position: number = this.iVideoPlayer.getCurrentPosition();
             const totalTimeDuration: number = this.iVideoPlayer.getDuration();
@@ -824,7 +824,7 @@ export struct DanmakuVideoPlayer {
       screenWidth = px2vp(display.getDefaultDisplaySync().width);
       screenHeight = px2vp(display.getDefaultDisplaySync().height);
       this.curDirection = this.getDirection();
-      this.screenIsFull = (screenHeight - changeHeight) < getContext(this).resourceManager.getNumber($r("app.integer.height_difference"));
+      this.screenIsFull = (screenHeight - changeHeight) < getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_height_difference"));
       // 如果用户不隐藏状态栏，全屏的时候组件高度与手机的高度差距小于50.就显示上方控制栏
       if (this.curDirection === 1 && this.screenIsFull) {
         this.fullShowTop = true;
@@ -965,20 +965,20 @@ export struct DanmakuVideoPlayer {
   danmakuInit() {
     const maxLinesPair: Map<number, number> = new Map();
     // 滚动弹幕最大显示5行
-    maxLinesPair.set(BaseDanmaku.TYPE_SCROLL_RL, getContext(this).resourceManager.getNumber($r("app.integer.max_danmaku_lines")));
+    maxLinesPair.set(BaseDanmaku.TYPE_SCROLL_RL, getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_max_danmaku_lines")));
     // 设置是否禁止重叠
     const overlappingEnablePair: Map<number, boolean> = new Map();
     overlappingEnablePair.set(BaseDanmaku.TYPE_SCROLL_RL, true);
     overlappingEnablePair.set(BaseDanmaku.TYPE_FIX_TOP, true);
     this.context = DanmakuContext.create();
-    const danmakuStyle = getContext(this).resourceManager.getNumber($r("app.integer.danmaku_style_example"))
+    const danmakuStyle = getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_danmaku_style_example"))
     this.context.setDanmakuStyle(DANMAKU_STYLE_STROKEN, danmakuStyle)
     this.context.setDuplicateMergingEnabled(false)
-    this.context.setScrollSpeedFactor(getContext(this).resourceManager.getNumber($r("app.float.scroll_speed_factor")))
-    this.context.setScaleTextSize(getContext(this).resourceManager.getNumber($r("app.float.scale_text_size")))
+    this.context.setScrollSpeedFactor(getContext(this).resourceManager.getNumber($r("app.float.danmaku_player_time_scroll_speed_factor")))
+    this.context.setScaleTextSize(getContext(this).resourceManager.getNumber($r("app.float.danmaku_player_time_scale_text_size")))
     this.context.setCacheStuffer(new SpannedCacheStuffer(), this.cacheStufferAdapter)
     this.context.setMaximumLines(maxLinesPair).preventOverlapping(overlappingEnablePair)
-    this.context.setDanmakuMargin(getContext(this).resourceManager.getNumber($r("app.integer.danmaku_margin")))
+    this.context.setDanmakuMargin(getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_danmaku_margin")))
     if (this.model === null) {
       return;
     }
@@ -1038,7 +1038,7 @@ export struct DanmakuVideoPlayer {
    * 时间格式化
    */
   private completionNum(num: number): string | number {
-    if (num < getContext(this).resourceManager.getNumber($r("app.integer.completion_time"))) {
+    if (num < getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_completion_time"))) {
       return '0' + num;
     } else {
       return num;
@@ -1048,14 +1048,14 @@ export struct DanmakuVideoPlayer {
    * 获取时间字符串
    */
   private stringForTime(timeMs: number): string {
-    const totalSeconds: number | string = (timeMs / getContext(this).resourceManager.getNumber($r("app.integer.ms_unit")));
-    let seconds: number | string = totalSeconds % getContext(this).resourceManager.getNumber($r("app.integer.second_unit"));
-    let minutes: number | string = (totalSeconds / getContext(this).resourceManager.getNumber($r("app.integer.second_unit"))) % getContext(this).resourceManager.getNumber($r("app.integer.minute_unit"));
-    let hours: number | string = (totalSeconds / getContext(this).resourceManager.getNumber($r("app.integer.second_in_hour")));
+    const totalSeconds: number | string = (timeMs / getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_ms_unit")));
+    let seconds: number | string = totalSeconds % getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_second_unit"));
+    let minutes: number | string = (totalSeconds / getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_second_unit"))) % getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_minute_unit"));
+    let hours: number | string = (totalSeconds / getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_second_in_hour")));
 
-    hours = this.completionNum(Math.floor(Math.floor(hours * getContext(this).resourceManager.getNumber($r("app.integer.time_multiple"))) / getContext(this).resourceManager.getNumber($r("app.integer.time_multiple"))));
-    minutes = this.completionNum(Math.floor(Math.floor(minutes * getContext(this).resourceManager.getNumber($r("app.integer.time_multiple"))) / getContext(this).resourceManager.getNumber($r("app.integer.time_multiple"))));
-    seconds = this.completionNum(Math.floor(Math.floor(seconds * getContext(this).resourceManager.getNumber($r("app.integer.time_multiple"))) / getContext(this).resourceManager.getNumber($r("app.integer.time_multiple"))));
+    hours = this.completionNum(Math.floor(Math.floor(hours * getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_time_multiple"))) / getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_time_multiple"))));
+    minutes = this.completionNum(Math.floor(Math.floor(minutes * getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_time_multiple"))) / getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_time_multiple"))));
+    seconds = this.completionNum(Math.floor(Math.floor(seconds * getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_time_multiple"))) / getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_time_multiple"))));
 
     if (hours > 0) {
       return hours + ":" + minutes + ":" + seconds;
@@ -1089,7 +1089,7 @@ export struct DanmakuVideoPlayer {
     if (duration > 0) {
       this.slideEnable = true;
       const curPercent = position / duration;
-      pos = curPercent * getContext(this).resourceManager.getNumber($r("app.integer.percent"));
+      pos = curPercent * getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_percent"));
       this.progressValue = pos;
     }
     logger.info('setProgress position: ' + position + ' duration: ' + duration + ' progressValue: ' + pos);
@@ -1110,7 +1110,7 @@ export struct DanmakuVideoPlayer {
       this.fullShowLock = true;
       this.fullShowTop = true;
     }
-    this.second = getContext(this).resourceManager.getNumber($r("app.integer.count_backwards"));
+    this.second = getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_count_backwards"));
     uiTime = setInterval( () => {
       if (this.second <= 0) {
         clearTimeout(uiTime);
@@ -1120,13 +1120,13 @@ export struct DanmakuVideoPlayer {
       } else {
         this.second--;
       }
-    }, getContext(this).resourceManager.getNumber($r("app.integer.interval_time")))
+    }, getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_interval_time")))
   }
 
   private timeLockCountdown() {
     clearTimeout(uiLockTime);
     this.fullShowLock = true;
-    this.second = getContext(this).resourceManager.getNumber($r("app.integer.count_backwards"));
+    this.second = getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_count_backwards"));
     uiLockTime = setInterval( () => {
       if (this.second <= 0) {
         clearTimeout(uiLockTime);
@@ -1134,7 +1134,7 @@ export struct DanmakuVideoPlayer {
       } else {
         this.second--;
       }
-    }, getContext(this).resourceManager.getNumber($r("app.integer.interval_time")))
+    }, getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_interval_time")))
   }
 }
 class Call implements Callback {
