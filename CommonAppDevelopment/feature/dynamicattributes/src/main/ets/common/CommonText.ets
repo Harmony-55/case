@@ -25,16 +25,16 @@ export struct CommonText {
 
   build() {
     Row() {
-      Text($r('app.string.text_one'))
+      Text($r('app.string.dynamicattributes_text_one'))
         .attributeModifier(this.textFour)
 
-      Text($r('app.string.text_two'))
+      Text($r('app.string.dynamicattributes_text_two'))
         .attributeModifier(this.textFour)
 
-      Text($r('app.string.text_three'))
+      Text($r('app.string.dynamicattributes_text_three'))
         .attributeModifier(this.textFour)
     }
-    .width($r('app.string.max_size'))
+    .width($r('app.string.dynamicattributes_max_size'))
   }
 }
 
@@ -45,18 +45,18 @@ export struct CommonText {
 export struct BottomBar {
   @State buttonModifier: AttributeModifier<ButtonAttribute> = new ButtonModifier();
   @State barModifier: AttributeModifier<RowAttribute> = new BarModifier();
-  @State buttonName: Resource = $r('app.string.settlement');
+  @State buttonName: Resource = $r('app.string.dynamicattributes_settlement');
   @State barType: BarType = BarType.SHOPPING_CART;
 
   build() {
     Row() {
       Column() {
         if (this.barType === BarType.DETAILS) {
-          Button($r('app.string.add_cart'))
+          Button($r('app.string.dynamicattributes_add_cart'))
             .attributeModifier(this.buttonModifier)
-            .margin({ right: $r('app.float.float_10') })
+            .margin({ right: $r('app.float.dynamicattributes_float_10') })
             .onClick(() => {
-              promptAction.showToast({ message: $r('app.string.only_show') });
+              promptAction.showToast({ message: $r('app.string.dynamicattributes_only_show') });
             })
         }
       }
@@ -64,7 +64,7 @@ export struct BottomBar {
       Button(this.buttonName)
         .attributeModifier(this.buttonModifier)
         .onClick(() => {
-          promptAction.showToast({ message: $r('app.string.only_show') });
+          promptAction.showToast({ message: $r('app.string.dynamicattributes_only_show') });
         })
     }
     .attributeModifier(this.barModifier)
@@ -76,10 +76,10 @@ export struct BottomBar {
  */
 @Component
 export struct ImageText {
-  @State item: string | Resource = $r('app.string.text');
-  @State textOneContent: string | Resource = $r('app.string.text');
-  @State textTwoContent: string | Resource = $r('app.string.text');
-  @State textThreeContent: string | Resource = $r('app.string.text');
+  @State item: string | Resource = $r('app.string.dynamicattributes_text');
+  @State textOneContent: string | Resource = $r('app.string.dynamicattributes_text');
+  @State textTwoContent: string | Resource = $r('app.string.dynamicattributes_text');
+  @State textThreeContent: string | Resource = $r('app.string.dynamicattributes_text');
   @State imageSrc: PixelMap | ResourceStr | DrawableDescriptor = $r('app.media.icon');
   // TODO：知识点：接受外部传入的AttributeModifier类实例,可以只定制部分组件，选择性传入参数。
   @State textOne: AttributeModifier<TextAttribute> = new TextModifier();
@@ -99,7 +99,7 @@ export struct ImageText {
           .attributeModifier(this.imageModifier)
       }
 
-      .margin({ right: $r('app.float.float_10'), bottom: $r('app.float.float_15') })
+      .margin({ right: $r('app.float.dynamicattributes_float_10'), bottom: $r('app.float.dynamicattributes_float_15') })
 
       Column({ space: COLUMN_SPACE }) {
         // TODO：知识点：将入参的AttributeModifier类实例与系统组件绑定
@@ -113,12 +113,12 @@ export struct ImageText {
 
         Text(this.textOneContent)
           .attributeModifier(this.textOne)
-          .fontColor($r('app.color.orange'))
+          .fontColor($r('app.color.dynamicattributes_orange'))
       }
     }
-    .padding({ top: $r('app.float.float_5') })
-    .width($r('app.string.max_size'))
-    .height($r('app.string.max_size'))
+    .padding({ top: $r('app.float.dynamicattributes_float_5') })
+    .width($r('app.string.dynamicattributes_max_size'))
+    .height($r('app.string.dynamicattributes_max_size'))
   }
 }
 
@@ -127,8 +127,8 @@ export struct ImageText {
 */
 export class ButtonModifier implements AttributeModifier<ButtonAttribute> {
   applyNormalAttribute(instance: ButtonAttribute): void {
-    instance.width($r('app.float.float_30'));
-    instance.height($r('app.float.float_15'));
+    instance.width($r('app.float.dynamicattributes_float_30'));
+    instance.height($r('app.float.dynamicattributes_float_15'));
   }
 }
 
@@ -137,11 +137,11 @@ export class ButtonModifier implements AttributeModifier<ButtonAttribute> {
 */
 class TextModifier implements AttributeModifier<TextAttribute> {
   applyNormalAttribute(instance: TextAttribute): void {
-    instance.fontSize($r('app.float.float_12'));
-    instance.fontColor($r('app.color.orange'));
+    instance.fontSize($r('app.float.dynamicattributes_float_12'));
+    instance.fontColor($r('app.color.dynamicattributes_orange'));
     instance.textAlign(TextAlign.Center);
-    instance.border({ width: $r('app.float.float_1'), color: $r('app.color.orange'), style: BorderStyle.Solid });
-    instance.margin({ right: $r('app.float.float_10') });
+    instance.border({ width: $r('app.float.dynamicattributes_float_1'), color: $r('app.color.dynamicattributes_orange'), style: BorderStyle.Solid });
+    instance.margin({ right: $r('app.float.dynamicattributes_float_10') });
   }
 }
 
@@ -150,8 +150,8 @@ class TextModifier implements AttributeModifier<TextAttribute> {
 */
 class ImageModifier implements AttributeModifier<ImageAttribute> {
   applyNormalAttribute(instance: ImageAttribute): void {
-    instance.width($r('app.float.float_100'));
-    instance.height($r('app.float.float_100'));
+    instance.width($r('app.float.dynamicattributes_float_100'));
+    instance.height($r('app.float.dynamicattributes_float_100'));
   }
 }
 
@@ -160,8 +160,8 @@ class ImageModifier implements AttributeModifier<ImageAttribute> {
 */
 class BarModifier implements AttributeModifier<RowAttribute> {
   applyNormalAttribute(instance: RowAttribute): void {
-    instance.width($r('app.float.float_30'));
-    instance.height($r('app.float.float_15'));
+    instance.width($r('app.float.dynamicattributes_float_30'));
+    instance.height($r('app.float.dynamicattributes_float_15'));
   }
 }
 
@@ -170,8 +170,8 @@ class BarModifier implements AttributeModifier<RowAttribute> {
 */
 class CheckboxModifier implements AttributeModifier<CheckboxAttribute> {
   applyNormalAttribute(instance: CheckboxAttribute): void {
-    instance.width($r('app.float.float_15'));
-    instance.height($r('app.float.float_15'));
+    instance.width($r('app.float.dynamicattributes_float_15'));
+    instance.height($r('app.float.dynamicattributes_float_15'));
   }
 }
 

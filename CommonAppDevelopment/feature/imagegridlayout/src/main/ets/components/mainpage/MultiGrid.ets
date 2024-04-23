@@ -87,7 +87,7 @@ export struct MultiGrid {
             }
           )
           .onClick(() => {
-            promptAction.showToast({ message: $r('app.string.image_toast') });
+            promptAction.showToast({ message: $r('app.string.imagegridlayout_image_toast') });
           })
       })
     }
