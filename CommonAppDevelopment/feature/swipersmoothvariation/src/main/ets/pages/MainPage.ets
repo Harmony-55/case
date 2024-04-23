@@ -38,7 +38,7 @@ struct CustomDialogExample{
 
   build() {
     Column() {
-      Text($r('app.string.message_custom_dialog'))
+      Text($r('app.string.swipersmoothvariation_message_custom_dialog'))
     }
     .justifyContent(FlexAlign.Start)
   }
@@ -50,38 +50,38 @@ struct CustomDialogExample{
 @Component
 struct ViewItem {
   item: GridItemInfo = {
-    name: $r('app.string.name_pageone'),
+    name: $r('app.string.swipersmoothvariation_name_pageone'),
     image: $r('app.media.taxi'),
-    prompt: $r('app.string.first_prompt')
+    prompt: $r('app.string.swipersmoothvariation_first_prompt')
   };
 
   build() {
     Column() {
       Stack() {
         Image(this.item.image)
-          .height($r('app.float.app_side_length'))
-          .width($r('app.float.app_side_length'))
+          .height($r('app.float.swipersmoothvariation_app_side_length'))
+          .width($r('app.float.swipersmoothvariation_app_side_length'))
         Text(this.item.prompt)
-          .fontColor($r('app.color.color_white'))
-          .fontSize($r('app.float.badge_font_size'))
-          .backgroundColor($r('app.color.badge_color'))
+          .fontColor($r('app.color.swipersmoothvariation_color_white'))
+          .fontSize($r('app.float.swipersmoothvariation_badge_font_size'))
+          .backgroundColor($r('app.color.swipersmoothvariation_badge_color'))
           .borderRadius({
-            topLeft: $r('app.float.text_border_radius'),
-            topRight: $r('app.float.text_border_radius'),
-            bottomRight: $r('app.float.text_border_radius')
+            topLeft: $r('app.float.swipersmoothvariation_text_border_radius'),
+            topRight: $r('app.float.swipersmoothvariation_text_border_radius'),
+            bottomRight: $r('app.float.swipersmoothvariation_text_border_radius')
           })
           .textAlign(TextAlign.Center)
-          .width($r('app.integer.item_width'))
-          .height($r('app.integer.item_height'))
-          .margin({ top: $r('app.integer.margin_top'), left: $r('app.integer.margin_left') })
+          .width($r('app.integer.swipersmoothvariation_item_width'))
+          .height($r('app.integer.swipersmoothvariation_item_height'))
+          .margin({ top: $r('app.integer.swipersmoothvariation_margin_top'), left: $r('app.integer.swipersmoothvariation_margin_left') })
             // TODO: 知识点: Text绑定visibility属性方法，进而控制组件的显隐状态，避免组件的频繁创建与销毁，提升性能。
             // 性能知识点: Text绑定visibility属性方法，避免组件的频繁创建与销毁，提升性能。
           .visibility(this.item.prompt !== undefined ? Visibility.Visible : Visibility.None)
       }
       .width(Const.FULL_PERCENT)
       Text(this.item.name)
-        .margin({ top: $r('app.float.item_text_offset') })
-        .fontSize($r('app.float.small_font_size'))
+        .margin({ top: $r('app.float.swipersmoothvariation_item_text_offset') })
+        .fontSize($r('app.float.swipersmoothvariation_small_font_size'))
     }
   }
 }
@@ -103,46 +103,46 @@ export struct SwiperSmoothVariation {
   });
   // swiper的第一个页面数据
   private dataPageOne: GridItemInfo[] = [
-    { name: $r('app.string.name_pageone'), image: $r('app.media.taxi') },
-    { name: $r('app.string.name_pageone'), image: $r('app.media.taxi') },
-    { name: $r('app.string.name_pageone'), image: $r('app.media.taxi') },
-    { name: $r('app.string.name_pageone'), image: $r('app.media.taxi') },
-    { name: $r('app.string.name_pageone'), image: $r('app.media.taxi') },
-    { name: $r('app.string.name_pageone'), image: $r('app.media.taxi'), prompt: $r('app.string.first_prompt') },
-    { name: $r('app.string.name_pageone'), image: $r('app.media.taxi') },
-    { name: $r('app.string.name_pageone'), image: $r('app.media.taxi'), prompt: $r('app.string.sec_prompt') },
-    { name: $r('app.string.name_pageone'), image: $r('app.media.taxi') },
-    { name: $r('app.string.name_pageone'), image: $r('app.media.taxi') },
+    { name: $r('app.string.swipersmoothvariation_name_pageone'), image: $r('app.media.taxi') },
+    { name: $r('app.string.swipersmoothvariation_name_pageone'), image: $r('app.media.taxi') },
+    { name: $r('app.string.swipersmoothvariation_name_pageone'), image: $r('app.media.taxi') },
+    { name: $r('app.string.swipersmoothvariation_name_pageone'), image: $r('app.media.taxi') },
+    { name: $r('app.string.swipersmoothvariation_name_pageone'), image: $r('app.media.taxi') },
+    { name: $r('app.string.swipersmoothvariation_name_pageone'), image: $r('app.media.taxi'), prompt: $r('app.string.swipersmoothvariation_first_prompt') },
+    { name: $r('app.string.swipersmoothvariation_name_pageone'), image: $r('app.media.taxi') },
+    { name: $r('app.string.swipersmoothvariation_name_pageone'), image: $r('app.media.taxi'), prompt: $r('app.string.swipersmoothvariation_sec_prompt') },
+    { name: $r('app.string.swipersmoothvariation_name_pageone'), image: $r('app.media.taxi') },
+    { name: $r('app.string.swipersmoothvariation_name_pageone'), image: $r('app.media.taxi') },
   ];
   // swiper的第二个页面数据
   private dataPageTwo: GridItemInfo[] = [
-    { name: $r('app.string.name_pagetwo'), image: $r('app.media.car_icon2') },
-    { name: $r('app.string.name_pagetwo'), image: $r('app.media.car_icon2') },
-    { name: $r('app.string.name_pagetwo'), image: $r('app.media.car_icon2') },
-    { name: $r('app.string.name_pagetwo'), image: $r('app.media.car_icon2') },
-    { name: $r('app.string.name_pagetwo'), image: $r('app.media.car_icon2') },
-    { name: $r('app.string.name_pagetwo'), image: $r('app.media.car_icon2') },
-    { name: $r('app.string.name_pagetwo'), image: $r('app.media.car_icon2') },
-    { name: $r('app.string.name_pagetwo'), image: $r('app.media.car_icon2') },
-    { name: $r('app.string.name_pagetwo'), image: $r('app.media.car_icon2') },
-    { name: $r('app.string.name_pagetwo'), image: $r('app.media.car_icon2') },
+    { name: $r('app.string.swipersmoothvariation_name_pagetwo'), image: $r('app.media.car_icon2') },
+    { name: $r('app.string.swipersmoothvariation_name_pagetwo'), image: $r('app.media.car_icon2') },
+    { name: $r('app.string.swipersmoothvariation_name_pagetwo'), image: $r('app.media.car_icon2') },
+    { name: $r('app.string.swipersmoothvariation_name_pagetwo'), image: $r('app.media.car_icon2') },
+    { name: $r('app.string.swipersmoothvariation_name_pagetwo'), image: $r('app.media.car_icon2') },
+    { name: $r('app.string.swipersmoothvariation_name_pagetwo'), image: $r('app.media.car_icon2') },
+    { name: $r('app.string.swipersmoothvariation_name_pagetwo'), image: $r('app.media.car_icon2') },
+    { name: $r('app.string.swipersmoothvariation_name_pagetwo'), image: $r('app.media.car_icon2') },
+    { name: $r('app.string.swipersmoothvariation_name_pagetwo'), image: $r('app.media.car_icon2') },
+    { name: $r('app.string.swipersmoothvariation_name_pagetwo'), image: $r('app.media.car_icon2') },
   ];
   // swiper的第三个页面数据
   private dataPageThree: GridItemInfo[] = [
-    { name: $r('app.string.name_pagethree'), image: $r('app.media.car_icon') },
-    { name: $r('app.string.name_pagethree'), image: $r('app.media.car_icon') },
-    { name: $r('app.string.name_pagethree'), image: $r('app.media.car_icon') },
-    { name: $r('app.string.name_pagethree'), image: $r('app.media.car_icon') },
-    { name: $r('app.string.name_pagethree'), image: $r('app.media.car_icon') },
-    { name: $r('app.string.name_pagethree'), image: $r('app.media.car_icon') },
-    { name: $r('app.string.name_pagethree'), image: $r('app.media.car_icon') },
-    { name: $r('app.string.name_pagethree'), image: $r('app.media.car_icon') },
-    { name: $r('app.string.name_pagethree'), image: $r('app.media.car_icon') },
-    { name: $r('app.string.name_pagethree'), image: $r('app.media.car_icon') },
+    { name: $r('app.string.swipersmoothvariation_name_pagethree'), image: $r('app.media.car_icon') },
+    { name: $r('app.string.swipersmoothvariation_name_pagethree'), image: $r('app.media.car_icon') },
+    { name: $r('app.string.swipersmoothvariation_name_pagethree'), image: $r('app.media.car_icon') },
+    { name: $r('app.string.swipersmoothvariation_name_pagethree'), image: $r('app.media.car_icon') },
+    { name: $r('app.string.swipersmoothvariation_name_pagethree'), image: $r('app.media.car_icon') },
+    { name: $r('app.string.swipersmoothvariation_name_pagethree'), image: $r('app.media.car_icon') },
+    { name: $r('app.string.swipersmoothvariation_name_pagethree'), image: $r('app.media.car_icon') },
+    { name: $r('app.string.swipersmoothvariation_name_pagethree'), image: $r('app.media.car_icon') },
+    { name: $r('app.string.swipersmoothvariation_name_pagethree'), image: $r('app.media.car_icon') },
+    { name: $r('app.string.swipersmoothvariation_name_pagethree'), image: $r('app.media.car_icon') },
   ];
   // swiper的第四个页面数据
   private dataPageFour: GridItemInfo[] = [
-    { name: $r('app.string.name_pagefour'), image: $r('app.media.taxi') }
+    { name: $r('app.string.swipersmoothvariation_name_pagefour'), image: $r('app.media.taxi') }
   ];
   // 下方页面对应swiper上下位置的变化
   @State swiperDistance: number = 0;
@@ -161,12 +161,12 @@ export struct SwiperSmoothVariation {
           }
           .width(Const.FULL_PERCENT)
           .height(height)
-          .width($r('app.float.scroll_width'))
+          .width($r('app.float.swipersmoothvariation_scroll_width'))
         })
       }
       .height(height)
-      .width($r('app.string.width_full'))
-      .borderRadius($r('app.float.border_radius'))
+      .width($r('app.string.swipersmoothvariation_width_full'))
+      .borderRadius($r('app.float.swipersmoothvariation_border_radius'))
       .edgeEffect(EdgeEffect.None)
       .columnsTemplate(Const.COLUMN_TEMPLATE)
       .rowsTemplate(template)
@@ -175,18 +175,18 @@ export struct SwiperSmoothVariation {
       if (page === this.dataPageOne) {
         Column()
           .margin({ top: this.swiperDistance })
-          .height($r('app.float.blank_height'))
-          .width($r('app.float.scroll_width'))
+          .height($r('app.float.swipersmoothvariation_blank_height'))
+          .width($r('app.float.swipersmoothvariation_scroll_width'))
       } else {
         Column()
           .margin(height === Const.GRID_SINGLE_HEIGHT ?
             { top: Const.SWIPER_OFFSET + Const.GRID_SINGLE_HEIGHT + this.swiperDistance } :
             { top: Const.SWIPER_OFFSET + this.swiperDistance })
-          .height($r('app.float.blank_height'))
-          .width($r('app.float.scroll_width'))
+          .height($r('app.float.swipersmoothvariation_blank_height'))
+          .width($r('app.float.swipersmoothvariation_scroll_width'))
       }
     }
-    .margin(page === this.dataPageOne ? { top: $r('app.float.swiper_offset') } : 0)
+    .margin(page === this.dataPageOne ? { top: $r('app.float.swipersmoothvariation_swiper_offset') } : 0)
   }
 
   /**
@@ -200,7 +200,7 @@ export struct SwiperSmoothVariation {
           Stack() {
             Text('功能栏')
               .textAlign(TextAlign.Center)
-              .margin({ top: $r('app.integer.margin_small'), left: $r('app.integer.default_padding') })
+              .margin({ top: $r('app.integer.swipersmoothvariation_margin_small'), left: $r('app.integer.swipersmoothvariation_default_padding') })
             // swiper第一个page
             this.GridBuilderFunction(this.dataPageOne, Const.GRID_DOUBLE_HEIGHT, Const.GRID_TEMPLATE)
           }
@@ -214,10 +214,10 @@ export struct SwiperSmoothVariation {
         // swiper第四个page
         this.GridBuilderFunction(this.dataPageFour, Const.GRID_SINGLE_HEIGHT, Const.GRID_SINGLE_TEMPLATE)
       }
-      .width($r('app.string.width_full'))
-      .backgroundColor($r('app.color.color_white'))
-      .borderRadius($r('app.integer.border_radius'))
-      .margin({ top: $r('app.float.margin_fifteen') })
+      .width($r('app.string.swipersmoothvariation_width_full'))
+      .backgroundColor($r('app.color.swipersmoothvariation_color_white'))
+      .borderRadius($r('app.integer.swipersmoothvariation_border_radius'))
+      .margin({ top: $r('app.float.swipersmoothvariation_margin_fifteen') })
       .effectMode(EdgeEffect.None)
       .loop(false)
       // TODO: 知识点: Swiper组件绑定onGestureSwipe事件，在页面跟手滑动过程中，逐帧触发该回调
@@ -263,22 +263,22 @@ export struct SwiperSmoothVariation {
       })
       // swiper指示器
       .indicator(new DotIndicator()
-        .selectedItemWidth($r('app.float.select_item_width'))
-        .selectedItemHeight($r('app.float.select_item_height'))
-        .itemWidth($r('app.float.default_item_width'))
-        .itemHeight($r('app.float.default_item_height'))
-        .selectedColor($r('app.color.swiper_selected_color'))
-        .color($r('app.color.swiper_unselected_color')))
+        .selectedItemWidth($r('app.float.swipersmoothvariation_select_item_width'))
+        .selectedItemHeight($r('app.float.swipersmoothvariation_select_item_height'))
+        .itemWidth($r('app.float.swipersmoothvariation_default_item_width'))
+        .itemHeight($r('app.float.swipersmoothvariation_default_item_height'))
+        .selectedColor($r('app.color.swipersmoothvariation_swiper_selected_color'))
+        .color($r('app.color.swipersmoothvariation_swiper_unselected_color')))
       // swiper下方的页面
       Image($r('app.media.test'))
-        .height($r('app.integer.height_1'))
-        .borderRadius($r('app.integer.border_radius'))
-        .width($r('app.string.width_full'))
+        .height($r('app.integer.swipersmoothvariation_height_1'))
+        .borderRadius($r('app.integer.swipersmoothvariation_border_radius'))
+        .width($r('app.string.swipersmoothvariation_width_full'))
         .offset({ y: this.swiperDistance })
-        .margin({ top: $r('app.float.colum_offset_one') })
+        .margin({ top: $r('app.float.swipersmoothvariation_colum_offset_one') })
     }
-    .backgroundColor($r('app.color.stack_color'))
-    .padding($r('app.integer.default_padding'))
+    .backgroundColor($r('app.color.swipersmoothvariation_stack_color'))
+    .padding($r('app.integer.swipersmoothvariation_default_padding'))
     .alignContent(Alignment.TopStart)
   }
 }

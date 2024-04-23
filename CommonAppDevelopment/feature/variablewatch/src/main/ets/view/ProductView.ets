@@ -48,8 +48,8 @@ struct SecondViews {
     .rowsTemplate('1fr 1fr') // 2行
     .rowsGap($r('app.string.ohos_id_elements_margin_vertical_m')) // 行间距
     .columnsGap($r('app.string.ohos_id_elements_margin_vertical_m')) // 列间距
-    .width($r('app.string.full_size'))
-    .height($r('app.string.picture_size'))
+    .width($r('app.string.variablewatch_full_size'))
+    .height($r('app.string.variablewatch_picture_size'))
   }
 }
 
@@ -60,11 +60,11 @@ struct ThirdView {
 
   build() {
     Column({ space: OHOS_CARD_MARGIN }) {
-      Image(this.item.imgSrc).width($r('app.integer.picture_width'))
+      Image(this.item.imgSrc).width($r('app.integer.variablewatch_picture_width'))
       Text(this.item.price.toString()).fontSize($r('app.string.ohos_id_text_size_body2'))
     }
     .alignItems(HorizontalAlign.Center)
-    .width($r('app.string.full_size'))
+    .width($r('app.string.variablewatch_full_size'))
     .padding($r('app.string.ohos_id_elements_margin_vertical_m'))
     .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
   }

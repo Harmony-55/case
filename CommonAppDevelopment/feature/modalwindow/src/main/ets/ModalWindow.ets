@@ -37,16 +37,16 @@ export struct ModalWindow {
   build() {
     Column() {
       // TODO：需求：增加其他登录方式，如半模态窗口
-      Button($r('app.string.full_screen_modal_login_description'))
+      Button($r('app.string.modalwindow_full_screen_modal_login_description'))
         .fontColor(Color.White)
-        .borderRadius($r('app.integer.border_radius'))
+        .borderRadius($r('app.integer.modalwindow_border_radius'))
          /**
          * ButtonType为Normal时，按钮圆角通过通用属性borderRadius设置。不同ButtonType下borderRadius属性是否生效，详见：
          * https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-basic-components-button-0000001815086854-V5#ZH-CN_TOPIC_0000001815086854__buttontype枚举说明
          */
         .type(ButtonType.Normal)
-        .backgroundColor($r('app.color.grey_2'))
-        .width($r('app.string.size_full'))
+        .backgroundColor($r('app.color.modalwindow_grey_2'))
+        .width($r('app.string.modalwindow_size_full'))
          /**
          * TODO: 知识点: 通过bindContentCover属性为组件绑定全屏模态页面
          * isPresent：是否显示全屏模态页面
@@ -57,8 +57,8 @@ export struct ModalWindow {
           this.isPresent = true; // 当isPresent为true时显示模态页面，反之不显示
         })
     }
-    .size({ width: $r('app.string.size_full'), height: $r('app.string.size_full') })
-    .padding($r('app.integer.padding_default'))
+    .size({ width: $r('app.string.modalwindow_size_full'), height: $r('app.string.modalwindow_size_full') })
+    .padding($r('app.integer.modalwindow_padding_default'))
     .justifyContent(FlexAlign.Center)
   }
 }

@@ -1,39 +1,39 @@
 {
   "color": [
     {
-      "name": "start_window_background",
+      "name": "fontdynamicregistration_start_window_background",
       "value": "#FFFFFF"
     },
     {
-      "name": "global_bg",
+      "name": "fontdynamicregistration_global_bg",
       "value": "#ff3f89fd"
     },
     {
-      "name": "gery_bg",
+      "name": "fontdynamicregistration_gery_bg",
       "value": "#ffefefef"
     },
     {
-      "name": "progress_normal",
+      "name": "fontdynamicregistration_progress_normal",
       "value": "#ff3f89fd"
     },
     {
-      "name": "progress_downloading",
+      "name": "fontdynamicregistration_progress_downloading",
       "value": "#ffefefef"
     },
     {
-      "name": "progress_bg_normal",
+      "name": "fontdynamicregistration_progress_bg_normal",
       "value": "#ff3f89fd"
     },
     {
-      "name": "progress_bg_downloading",
+      "name": "fontdynamicregistration_progress_bg_downloading",
       "value": "#ffffffff"
     },
     {
-      "name": "progress_font_normal",
+      "name": "fontdynamicregistration_progress_font_normal",
       "value": "#ffffffff"
     },
     {
-      "name": "progress_font_downloading",
+      "name": "fontdynamicregistration_progress_font_downloading",
       "value": "#ff182431"
     }
   ]

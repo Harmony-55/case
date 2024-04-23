@@ -87,21 +87,21 @@ export struct VibrateEffectView {
   build() {
     Column() {
       Row()
-        .width($r('app.string.full_size'))
-        .height($r('app.integer.elements_height'))
+        .width($r('app.string.vibrateeffect_full_size'))
+        .height($r('app.integer.vibrateeffect_elements_height'))
         .backgroundColor($r('app.color.ohos_id_color_background'))
 
       Scroll() {
         // 应用图标
         Column({ space: CONFIGURATION.MARGIN_VERTICAL }) {
           Image($r('app.media.speed_train'))
-            .width($r('app.integer.image_size'))
-            .height($r('app.integer.image_size'))
+            .width($r('app.integer.vibrateeffect_image_size'))
+            .height($r('app.integer.vibrateeffect_image_size'))
             .backgroundColor($r('app.color.ohos_id_color_palette8'))
             .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
 
           // 手机号
-          Text($r('app.string.phone_number'))
+          Text($r('app.string.vibrateeffect_phone_number'))
             .fontSize($r('app.string.ohos_id_text_size_headline'))
             .fontWeight(FontWeight.Bold)
 
@@ -110,51 +110,51 @@ export struct VibrateEffectView {
             Row() {
               Button() {
                 Image(this.confirm ? $r('app.media.ic_ok') : $r('app.media.ic_default'))
-                  .height($r('app.integer.circle_icon_size'))
-                  .width($r('app.integer.circle_icon_size'))
+                  .height($r('app.integer.vibrateeffect_circle_icon_size'))
+                  .width($r('app.integer.vibrateeffect_circle_icon_size'))
               }
               .onClick(() => {
                 this.confirm = !this.confirm;
               })
-              .height($r('app.integer.circle_elements_height'))
-              .width($r('app.integer.circle_elements_width'))
+              .height($r('app.integer.vibrateeffect_circle_elements_height'))
+              .width($r('app.integer.vibrateeffect_circle_elements_width'))
               .backgroundColor($r('app.color.ohos_id_color_background'))
 
               Text() {
-                Span($r('app.string.read_and_agreed'))
+                Span($r('app.string.vibrateeffect_read_and_agreed'))
                   .fontColor($r('app.color.ohos_id_color_text_secondary'))
                   .fontSize($r('app.string.ohos_id_text_size_body3'))
-                Span($r('app.string.services_and_policies'))
+                Span($r('app.string.vibrateeffect_services_and_policies'))
                   .fontColor($r('app.color.ohos_id_color_palette8'))
                   .fontSize($r('app.string.ohos_id_text_size_body3'))
                   .onClick(() => {
                     promptAction.showToast({
-                      message: $r('app.string.prompt_text')
+                      message: $r('app.string.vibrateeffect_prompt_text')
                     });
                   })
-                Span($r('app.string.and'))
+                Span($r('app.string.vibrateeffect_and'))
                   .fontColor($r('app.color.ohos_id_color_text_secondary'))
                   .fontSize($r('app.string.ohos_id_text_size_body3'))
-                Span($r('app.string.service_agreement'))
+                Span($r('app.string.vibrateeffect_service_agreement'))
                   .fontColor($r('app.color.ohos_id_color_palette8'))
                   .fontSize($r('app.string.ohos_id_text_size_body3'))
                   .onClick(() => {
                     promptAction.showToast({
-                      message: $r('app.string.prompt_text')
+                      message: $r('app.string.vibrateeffect_prompt_text')
                     });
                   })
-                Span($r('app.string.privacy_policy'))
+                Span($r('app.string.vibrateeffect_privacy_policy'))
                   .fontColor($r('app.color.ohos_id_color_palette8'))
                   .fontSize($r('app.string.ohos_id_text_size_body3'))
                   .onClick(() => {
                     promptAction.showToast({
-                      message: $r('app.string.prompt_text')
+                      message: $r('app.string.vibrateeffect_prompt_text')
                     });
                   })
               }
               .flexShrink(CONFIGURATION.FLEX_SHRINK)
             }
-            .width($r('app.string.full_size'))
+            .width($r('app.string.vibrateeffect_full_size'))
             .alignItems(VerticalAlign.Top)
 
             // 若没有勾选协议，则会出现提示文本：“请阅读并勾选协议”
@@ -162,21 +162,21 @@ export struct VibrateEffectView {
               if (!this.confirm) {
                 Column() {
                   Image($r('app.media.login_popup'))
-                    .width($r('app.integer.image_size2'))
-                    .height($r('app.integer.image_size2'))
+                    .width($r('app.integer.vibrateeffect_image_size2'))
+                    .height($r('app.integer.vibrateeffect_image_size2'))
                     .position({
                       x: CONFIGURATION.POPUP_POSITION_X,
                       y: CONFIGURATION.POPUP_POSITION_Y
                     })
                     .opacity(CONFIGURATION.OPACITY_VALUE)
 
-                  Text($r('app.string.read_and_check'))
+                  Text($r('app.string.vibrateeffect_read_and_check'))
                     .fontColor($r('app.color.ohos_id_color_background'))
                     .fontSize($r('app.string.ohos_id_text_size_caption'))
                     .textAlign(TextAlign.Center)
                     .backgroundColor($r('app.color.ohos_id_color_foreground'))
-                    .width($r('app.integer.text_width'))
-                    .height($r('app.integer.mark_height'))
+                    .width($r('app.integer.vibrateeffect_text_width'))
+                    .height($r('app.integer.vibrateeffect_mark_height'))
                     .position({
                       x: CONFIGURATION.MARK_POSITION_X,
                       y: CONFIGURATION.MARK_POSITION_Y
@@ -184,8 +184,8 @@ export struct VibrateEffectView {
                     .borderRadius($r('app.string.ohos_id_corner_radius_subtab'))
                     .opacity(CONFIGURATION.OPACITY_VALUE)
                 }
-                .width($r('app.integer.elements_height'))
-                .height($r('app.integer.total_mark_height'))
+                .width($r('app.integer.vibrateeffect_elements_height'))
+                .height($r('app.integer.vibrateeffect_total_mark_height'))
                 .position({
                   x: this.translateX,
                   y: CONFIGURATION.POSITION_ZERO
@@ -193,17 +193,17 @@ export struct VibrateEffectView {
               }
             }
             .alignContent(Alignment.Start)
-            .height($r('app.integer.total_mark_height'))
-            .width($r('app.string.full_size'))
+            .height($r('app.integer.vibrateeffect_total_mark_height'))
+            .width($r('app.string.vibrateeffect_full_size'))
           }
 
           // 登录按钮
-          Button($r('app.string.login_in'))
+          Button($r('app.string.vibrateeffect_login_in'))
             .type(ButtonType.Normal)
             .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
             .fontColor($r('app.color.ohos_id_color_background'))
             .fontSize($r('app.string.ohos_id_text_size_body1'))
-            .width($r('app.string.full_size'))
+            .width($r('app.string.vibrateeffect_full_size'))
             .onClick(() => {
               // 点击登录按钮，若没有勾选协议则触发手机振动效果和抖动动画
               if (!this.confirm) {
@@ -211,27 +211,27 @@ export struct VibrateEffectView {
                 this.startAnimation();
               } else {
                 promptAction.showToast({
-                  message: $r('app.string.login_text')
+                  message: $r('app.string.vibrateeffect_login_text')
                 });
               }
             })
 
-          Text($r('app.string.other_login_methods'))
+          Text($r('app.string.vibrateeffect_other_login_methods'))
             .fontColor($r('app.color.ohos_id_color_palette8'))
             .fontSize($r('app.string.ohos_id_text_size_body2'))
             .backgroundColor($r('app.color.ohos_id_color_background'))
             .onClick(() => {
               promptAction.showToast({
-                message: $r('app.string.prompt_text')
+                message: $r('app.string.vibrateeffect_prompt_text')
               });
             })
         }
-        .width($r('app.string.full_size'))
+        .width($r('app.string.vibrateeffect_full_size'))
       }
       .scrollBar(BarState.Off)
     }
-    .width($r('app.string.full_size'))
-    .height($r('app.string.full_size'))
+    .width($r('app.string.vibrateeffect_full_size'))
+    .height($r('app.string.vibrateeffect_full_size'))
     .padding(12)
   }
 }
