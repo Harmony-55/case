@@ -1,15 +1,19 @@
 {
   "color": [
     {
-      "name": "time_node_color",
+      "name": "refreshtimeline_time_node_color",
       "value": "#FF9EA5AB"
     },
     {
-      "name": "time_line_color",
+      "name": "refreshtimeline_time_line_color",
       "value": "#FFC6CACE"
     },
     {
-      "name": "time_line_mode_back_color",
+      "name": "refreshtimeline_time_line_mode_back_color",
+      "value": "#FFEEEFF2"
+    },
+    {
+      "name": "refreshtimeline_back_color",
       "value": "#FFEEEFF2"
     }
   ]

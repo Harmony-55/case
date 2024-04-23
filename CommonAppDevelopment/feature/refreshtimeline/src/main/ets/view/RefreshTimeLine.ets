@@ -71,62 +71,67 @@ export struct RefreshTimeLine {
   getTimeLineMode(time: string, text: string) {
     Row() {
       Column() {
-        // 时间轴节点
-        Column()
-          .width($r('app.integer.width_and_height_ten'))
-          .height($r('app.integer.width_and_height_ten'))
-          .backgroundColor($r('app.color.time_node_color'))
-          .borderRadius($r('app.integer.borderRadius_fifty'))
-          .margin({ top: $r('app.integer.margin_top_five') })
-
         // 时间轴
         Column()
-          .width($r('app.integer.width_and_height_zero'))
-          .height($r('app.integer.width_and_height_one_hundred'))
-          .margin({ top: $r('app.integer.margin_top_five') })
+          .width($r('app.integer.refreshtimeline_width_and_height_zero'))
+          .height($r('app.integer.refreshtimeline_width_and_height_one_hundred_and_forty'))
           .border({
-            width: { left: $r('app.string.time_line_width') },
-            color: { left: $r('app.color.time_line_color') },
+            width: { left: $r('app.string.refreshtimeline_time_line_width') },
+            color: { left: $r('app.color.refreshtimeline_time_line_color') },
             style: { left: BorderStyle.Dotted }
           })
+
+        // 时间轴节点
+        Column()
+          .width($r('app.integer.refreshtimeline_width_and_height_ten'))
+          .height($r('app.integer.refreshtimeline_width_and_height_ten'))
+          .backgroundColor($r('app.color.refreshtimeline_time_node_color'))
+          .borderRadius($r('app.integer.refreshtimeline_borderRadius_fifty'))
+          .position({
+            x: $r('app.integer.refreshtimeline_position_X'),
+            y: $r('app.integer.refreshtimeline_position_Y')
+          })
       }
-      .margin({ left: $r('app.integer.margin_left_twenty') })
+      .margin({ left: $r('app.integer.refreshtimeline_margin_left_twenty') })
 
       // 内容区域
       Column() {
         Text(time)
-          .fontSize($r('app.integer.font_size_fourteen'))
-          .width($r('app.string.one_hundred_percent'))
-          .height($r('app.integer.width_and_height_twenty'))
+          .fontSize($r('app.integer.refreshtimeline_font_size_fourteen'))
+          .width($r('app.string.refreshtimeline_one_hundred_percent'))
+          .height($r('app.integer.refreshtimeline_width_and_height_twenty'))
           .margin({
-            left: $r('app.integer.margin_left_ten'),
-            top: $r('app.integer.margin_top_five'),
-            bottom: $r('app.integer.margin_bottom_five')
+            left: $r('app.integer.refreshtimeline_margin_left_ten'),
+            top: $r('app.integer.refreshtimeline_margin_top_five'),
+            bottom: $r('app.integer.refreshtimeline_margin_bottom_five')
           })
 
         Text(text)
-          .width($r('app.string.one_hundred_percent'))
-          .margin({ left: $r('app.integer.margin_left_ten'), top: $r('app.integer.margin_top_five') })
-          .fontSize($r('app.integer.font_size_sixteen'))
+          .width($r('app.string.refreshtimeline_one_hundred_percent'))
+          .margin({
+            left: $r('app.integer.refreshtimeline_margin_left_ten'),
+            top: $r('app.integer.refreshtimeline_margin_top_five')
+          })
+          .fontSize($r('app.integer.refreshtimeline_font_size_sixteen'))
       }
-      .width($r('app.string.eighty_four_percent'))
-      .height($r('app.integer.width_and_height_one_hundred_and_twenty'))
-      .borderRadius($r('app.integer.borderRadius_ten'))
+      .width($r('app.string.refreshtimeline_eighty_four_percent'))
+      .height($r('app.integer.refreshtimeline_width_and_height_one_hundred_and_twenty'))
+      .borderRadius($r('app.integer.refreshtimeline_borderRadius_ten'))
       .margin({
-        left: $r('app.integer.margin_left_twelve'),
-        top: $r('app.integer.margin_top_fifteen'),
-        bottom: $r('app.integer.margin_bottom_five')
+        left: $r('app.integer.refreshtimeline_margin_left_twelve'),
+        top: $r('app.integer.refreshtimeline_margin_top_fifteen'),
+        bottom: $r('app.integer.refreshtimeline_margin_bottom_five')
       })
       .backgroundColor(Color.White)
     }
-    .width($r('app.string.one_hundred_percent'))
-    .backgroundColor($r('app.color.time_line_mode_back_color'))
+    .width($r('app.string.refreshtimeline_one_hundred_percent'))
+    .backgroundColor($r('app.color.refreshtimeline_time_line_mode_back_color'))
   }
 
   build() {
     Column() {
       Image($r('app.media.head_back_image'))
-        .height($r('app.integer.width_and_height_four_hundred'))
+        .height($r('app.integer.refreshtimeline_width_and_height_four_hundred'))
         .objectFit(ImageFit.Cover)
         .position({ y: (this.imgMarginTop + this.refreshPullDownHeight) })
 
@@ -159,6 +164,7 @@ export struct RefreshTimeLine {
           this.windowHeight = (newValue.height as number);
         })
     }
+    .backgroundColor($r('app.color.refreshtimeline_back_color'))
   }
 
   @Builder
@@ -169,28 +175,28 @@ export struct RefreshTimeLine {
         ListItem() {
           if (timeLine.index === this.viewIndex) {
             Column()
-              .height($r('app.integer.width_and_height_two_hundred'))
-              .opacity($r('app.integer.opacity_Value'))
+              .height($r('app.integer.refreshtimeline_width_and_height_two_hundred'))
+              .opacity($r('app.integer.refreshtimeline_opacity_Value'))
           } else {
             this.getTimeLineMode(timeLine.time, timeLine.text);
           }
         }
       })
     }
-      .width($r('app.string.one_hundred_percent'))
-      .height($r('app.string.one_hundred_percent'))
-      // TODO: 性能知识点：onScroll属于频繁回调接口，应该避免在内部进行冗余和耗时操作，例如避免打印日志
-      .onScroll((scrollOffset: number) => {
-        // 获取List上滑的高度，控制图片上滑的高度
-        this.imgMarginTop -= scrollOffset;
-      })
-      // TODO: 性能知识点：onAreaChange回调监听接口: 组件位置变化时，每一帧都会触发回调，属于频繁回调接口，内部需要避免打印日志等耗时操作
-      .onAreaChange((oldValue, newValue) => {
-        // TODO: 知识点: 通过onAreaChange获取到List的区域高度，与屏幕高度计算差值，得到下拉高度，除以高度基数，表明图片变化的高度是下拉高度的1/2
-        this.refreshPullDownHeight = (this.windowHeight - (newValue.height as number)) / this.pullDownHeightRadix;
-      })
-      .scrollBar(BarState.Off)
-      .edgeEffect(EdgeEffect.None) // 必须设置列表为滑动到边缘无效果
+    .width($r('app.string.refreshtimeline_one_hundred_percent'))
+    .height($r('app.string.refreshtimeline_one_hundred_percent'))
+    // TODO: 性能知识点：onScroll属于频繁回调接口，应该避免在内部进行冗余和耗时操作，例如避免打印日志
+    .onScroll((scrollOffset: number) => {
+      // 获取List上滑的高度，控制图片上滑的高度
+      this.imgMarginTop -= scrollOffset;
+    })
+    // TODO: 性能知识点：onAreaChange回调监听接口: 组件位置变化时，每一帧都会触发回调，属于频繁回调接口，内部需要避免打印日志等耗时操作
+    .onAreaChange((oldValue, newValue) => {
+      // TODO: 知识点: 通过onAreaChange获取到List的区域高度，与屏幕高度计算差值，得到下拉高度，除以高度基数，表明图片变化的高度是下拉高度的1/2
+      this.refreshPullDownHeight = (this.windowHeight - (newValue.height as number)) / this.pullDownHeightRadix;
+    })
+    .scrollBar(BarState.Off)
+    .edgeEffect(EdgeEffect.None) // 必须设置列表为滑动到边缘无效果
   }
 }
 
