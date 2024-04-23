@@ -114,4 +114,10 @@ export class RouterInfo {
   static readonly DANMAKU_PLAYER: RouterInfo = new RouterInfo('@ohos/danmakuplayer', 'danmakuplayer');
   static readonly LIST_EXCHANGE: RouterInfo = new RouterInfo('@ohos/listexchange', 'listexchange');
   static readonly TABCONTENT_OVERFLOW: RouterInfo = new RouterInfo('@ohos/tabcontentoverflow', 'tabcontentoverflow');
+  static readonly CHAT_WITH_EXPRESSION: RouterInfo = new RouterInfo('@ohos/chatwithexpression', 'chatwithexpression');
+  static readonly FLOAT_WINDOW: RouterInfo = new RouterInfo('@ohos/floatwindow', 'FloatWindowMainPage');
+  static readonly GRID_EXCHANGE: RouterInfo = new RouterInfo('@ohos/gridexchange', 'GridExchange');
+  static readonly MINI_PLAYER_ANIMATION: RouterInfo = new RouterInfo('@ohos/miniplayeranimation', 'MiniPlayerAnimation');
+  static readonly REFRESH_TIME_LINE: RouterInfo = new RouterInfo('@ohos/refreshtimeline', 'RefreshTimeLine');
+  static readonly WEB_PAGE_SNAPSHOT: RouterInfo = new RouterInfo('@ohos/webpagesnapshot', 'MainPage');
 }
