@@ -5,7 +5,7 @@
 本示例提供组件实例在页面间共享的解决方案：通过[Stack](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-container-stack-0000001774280970)容器，下层放地图组件，上层放[Navigation](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-navigation-0000001821000861)组件来管理页面，页面可以共享下层的地图组件，页面中需要显示地图的区域设置为透明，并参考[触摸交互控制](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/6_31_u89e6_u6478_u4ea4_u4e92_u63a7_u5236-0000001821000817)，设置事件透传及响应区域。
 ### 效果图预览
 
-![](../../product/entry/src/main/resources/base/media/componentinstancesharedinpages.gif)
+![](../../product/entry/src/main/resources/base/media/component_instance_shared_in_pages.gif)
 
 **使用说明**
 
