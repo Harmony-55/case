@@ -1,16 +1,16 @@
 {
   "string": [
     {
-      "name": "thirty_percent",
+      "name": "indicatorbelowswiper_thirty_percent",
       "value": "22%"
     },
     {
-      "name": "ninety_five_percent",
+      "name": "indicatorbelowswiper_ninety_five_percent",
       "value": "95%"
     },
 
     {
-      "name": "one_hundred_percent",
+      "name": "indicatorbelowswiper_one_hundred_percent",
       "value": "100%"
     }
   ]

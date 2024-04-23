@@ -38,30 +38,30 @@ export struct VariableWatchView {
   build() {
     Column({ space: OHOS_CARD_MARGIN }) {
       Column({ space: OHOS_CARD_MARGIN }) {
-        Text($r('app.string.headline')).fontSize($r('app.string.ohos_id_text_size_headline'))
-        Text($r('app.string.function_introduction')).fontSize($r('app.string.ohos_id_text_size_body1'))
+        Text($r('app.string.variablewatch_headline')).fontSize($r('app.string.ohos_id_text_size_headline'))
+        Text($r('app.string.variablewatch_function_introduction')).fontSize($r('app.string.ohos_id_text_size_body1'))
       }
       .backgroundColor($r('app.color.ohos_id_color_background'))
-      .width($r('app.string.full_size'))
+      .width($r('app.string.variablewatch_full_size'))
       .padding($r('app.string.ohos_id_card_margin_start'))
       .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
 
       Column() {
-        Text($r('app.string.mall')).fontSize($r('app.string.ohos_id_text_size_headline'))
+        Text($r('app.string.variablewatch_mall')).fontSize($r('app.string.ohos_id_text_size_headline'))
       }
 
       Row() {
-        Text($r('app.string.top_recommend'))
-      }.justifyContent(FlexAlign.Start).width($r('app.string.full_size'))
+        Text($r('app.string.variablewatch_top_recommend'))
+      }.justifyContent(FlexAlign.Start).width($r('app.string.variablewatch_full_size'))
 
       Column() {
         // 显示自定义组件
         GoodViewStruct({model: $model})
       }
-      .width($r('app.string.full_size'))
+      .width($r('app.string.variablewatch_full_size'))
 
       Column() {
-        Button($r('app.string.refresh_data')).fontSize($r('app.string.ohos_id_text_size_body1')).width($r('app.string.full_size'))
+        Button($r('app.string.variablewatch_refresh_data')).fontSize($r('app.string.ohos_id_text_size_body1')).width($r('app.string.variablewatch_full_size'))
           // 点击后更新第三层嵌套class ThirdGoodsItem的数据，UI刷新
           .onClick(() => {
             this.isGoodsChanged = !this.isGoodsChanged
@@ -82,8 +82,8 @@ export struct VariableWatchView {
           })
       }
     }
-    .height($r('app.string.full_size'))
-    .width($r('app.string.full_size'))
+    .height($r('app.string.variablewatch_full_size'))
+    .width($r('app.string.variablewatch_full_size'))
     .backgroundColor($r('app.color.ohos_id_color_sub_background'))
     .padding($r('app.string.ohos_id_card_margin_start'))
   }

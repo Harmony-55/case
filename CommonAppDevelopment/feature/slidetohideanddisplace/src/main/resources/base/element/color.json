@@ -1,27 +1,27 @@
 {
   "color": [
     {
-      "name": "color_transparent_aa",
+      "name": "slidetohideanddisplace_color_transparent_aa",
       "value": "#aaffffff"
     },
     {
-      "name": "color_transparent_55",
+      "name": "slidetohideanddisplace_color_transparent_55",
       "value": "#55ffffff"
     },
     {
-      "name": "member1",
+      "name": "slidetohideanddisplace_member1",
       "value": "#ffffdd00"
     },
     {
-      "name": "member2",
+      "name": "slidetohideanddisplace_member2",
       "value": "#ffcd9900"
     },
     {
-      "name": "member3",
+      "name": "slidetohideanddisplace_member3",
       "value": "#ffffd247"
     },
     {
-      "name": "shopping",
+      "name": "slidetohideanddisplace_shopping",
       "value": "#ffa4750d"
     }
   ]
