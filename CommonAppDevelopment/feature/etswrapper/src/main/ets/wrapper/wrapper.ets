@@ -96,7 +96,9 @@ function documentViewPickerSave(uiContext: UIContext, options: picker.DocumentSa
  * }
  */
 export function registryDocumentViewPickerFn(): void {
-  etswrapper.registryDocumentViewPickerFn(documentViewPickerSelect, documentViewPickerSave);
+  if (etswrapper !== undefined && etswrapper.registryDocumentViewPickerFn !== undefined) {
+    etswrapper.registryDocumentViewPickerFn(documentViewPickerSelect, documentViewPickerSave);
+  }
 }
 
 /**
@@ -123,7 +125,9 @@ export function generateAbilityID(): string {
 export function addUIContext(abilityID: string, windowStage: window.WindowStage): void {
   const uiContext: UIContext = windowStage.getMainWindowSync().getUIContext();
   // TODO：知识点：添加UIAbility的id及其对应UIContext，后续将uiContext传回ets侧，以确保多实例情况下事件在正确的窗口/UIAbility内发生
-  etswrapper.addUIContext(abilityID, uiContext);
+  if (etswrapper !== undefined && etswrapper.addUIContext !== undefined) {
+    etswrapper.addUIContext(abilityID, uiContext);
+  }
 }
 
 /**
@@ -137,7 +141,9 @@ export function setTopAbilityID(abilityID: string, windowStage: window.WindowSta
     if (data === window.WindowStageEventType.ACTIVE) {
       logger.debug(`[activeAbility]${abilityID}`);
       // TODO：知识点：当窗口为Active时，设置当前UIAbility的id为活跃的id，则在Native执行方法时，需要取到对应id的UIContext
-      etswrapper.setTopAbilityID(abilityID);
+      if (etswrapper !== undefined && etswrapper.setTopAbilityID !== undefined) {
+        etswrapper.setTopAbilityID(abilityID);
+      }
     }
   })
 }
@@ -148,19 +154,25 @@ export function setTopAbilityID(abilityID: string, windowStage: window.WindowSta
  * @param abilityID
  */
 export function removeUIContext(abilityID: string): void {
-  etswrapper.removeUIContext(abilityID);
+  if (etswrapper !== undefined && etswrapper.removeUIContext !== undefined) {
+    etswrapper.removeUIContext(abilityID);
+  }
 }
 
 /**
  * 模拟从native侧在JS线程发起调用
  */
 export function mockDocumentViewPickerSelectJSThread(): void {
-  etswrapper.mockDocumentViewPickerSelectJSThread();
+  if (etswrapper !== undefined && etswrapper.mockDocumentViewPickerSelectJSThread !== undefined) {
+    etswrapper.mockDocumentViewPickerSelectJSThread();
+  }
 }
 
 /**
  * 模拟native侧在PThread线程发起调用
  */
 export function mockDocumentViewPickerSelectPThread(): void {
-  etswrapper.mockDocumentViewPickerSelectPThread();
+  if (etswrapper !== undefined && etswrapper.mockDocumentViewPickerSelectPThread !== undefined) {
+    etswrapper.mockDocumentViewPickerSelectPThread();
+  }
 }
