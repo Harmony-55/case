@@ -45,7 +45,7 @@ Text()
   .bindSheet($$this.isPresent, this.halfModalLogin(), { // Text绑定半模态转场
     height: this.sheetHeight, // 半模态高度
     dragBar: this.showDragBar, // 是否显示控制条
-    backgroundColor: $r('app.color.btn_bgc'),
+    backgroundColor: $r('app.color.multimodaltransion_btn_bgc'),
     showClose: true, // 是否显示关闭图标
     shouldDismiss: ((sheetDismiss: SheetDismiss) => { // 半模态页面交互式关闭回调函数
       sheetDismiss.dismiss();
