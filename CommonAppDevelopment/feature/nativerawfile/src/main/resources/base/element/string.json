@@ -1,63 +1,55 @@
 {
   "string": [
     {
-      "name": "module_desc",
-      "value": "module description"
-    },
-    {
-      "name": "EntryAbility_desc",
-      "value": "description"
-    },
-    {
-      "name": "rawfile_font_size_20",
+      "name": "nativerawfile_font_size_20",
       "value": "20"
     },
     {
-      "name": "rawfile_font_size_14",
+      "name": "nativerawfile_font_size_14",
       "value": "14"
     },
     {
-      "name": "rawfile_margin",
+      "name": "nativerawfile_margin",
       "value": "10"
     },
     {
-      "name": "rawfile_radius",
+      "name": "nativerawfile_radius",
       "value": "10"
     },
     {
-      "name": "rawfile_borderRadius",
+      "name": "nativerawfile_borderRadius",
       "value": "12"
     },
     {
-      "name": "rawfile_margin12",
+      "name": "nativerawfile_margin12",
       "value": "12"
     },
     {
-      "name": "rawfile_padding",
+      "name": "nativerawfile_padding",
       "value": "12"
     },
     {
-      "name": "rawFileContent",
+      "name": "nativerawfile_rawFileContent",
       "value": "Rawfile内容:"
     },
     {
-      "name": "ReadStartPos",
+      "name": "nativerawfile_ReadStartPos",
       "value": "读取位置:"
     },
     {
-      "name": "ReadLength",
+      "name": "nativerawfile_ReadLength",
       "value": "读取长度:"
     },
     {
-      "name": "ReadLength_toast",
+      "name": "nativerawfile_ReadLength_toast",
       "value": "读取位置和读取长度的和不能超过Rawfile内容长度"
     },
     {
-      "name": "ReadResult",
+      "name": "nativerawfile_ReadResult",
       "value": "读取结果:"
     },
     {
-      "name": "ReadButton",
+      "name": "nativerawfile_ReadButton",
       "value": "开始读取"
     }
   ]
