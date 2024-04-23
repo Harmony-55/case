@@ -199,9 +199,9 @@
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/tabcontentoverflow.gif" width="200">
 
-#### 98.使用web预渲染实现功能介绍模块（0418更新）
+#### 98.使用预渲染实现Web页面瞬开效果实践（0418更新）
 
-本案例集成在应用entry模块中，使用Web预渲染实现了对各个案例的功能介绍。具体细节见[详细说明文档](./CommonAppDevelopment/product/entry/README.md#使用web预渲染实现功能介绍)
+本案例集成在应用entry模块中，使用Web预渲染实现了对各个案例的功能介绍。具体细节见[详细说明文档](./CommonAppDevelopment/product/entry/README.md#使用预渲染实现Web页面瞬开效果实践)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/helper.gif" width="200">
 
