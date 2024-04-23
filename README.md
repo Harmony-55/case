@@ -413,7 +413,7 @@ OhosVideoCache是一个支持边播放边缓存的库，只需要将音视频的
 
 本示例提供组件实例在页面间共享的解决方案：通过Stack容器，下层放地图组件，上层放Navigation组件来管理页面，页面可以共享下层的地图组件，页面中需要显示地图的区域设置为透明，并参考触摸交互控制，设置事件透传及响应区域。[详细说明文档](./CommonAppDevelopment/feature/componentinstancesharedinpages/README.md)
 
-<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/componentinstancesharedinpages.gif" width="200">
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/component_instance_shared_in_pages.gif" width="200">
 
 #### 62.多文件下载监听案例（0312更新）
 
