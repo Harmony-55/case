@@ -45,34 +45,34 @@ export struct NativeRawfileDemo {
   build() {
     Column() {
       Row() {
-        Text($r('app.string.rawFileContent'))
+        Text($r('app.string.nativerawfile_rawFileContent'))
           .width('35%')
           .align(Alignment.End)
           .textAlign(TextAlign.End)
           .fontWeight(FontWeight.Normal)
-          .margin($r('app.string.rawfile_margin'))
+          .margin($r('app.string.nativerawfile_margin'))
         Text(rawfileTotalContent)
           .width('50%')
           .fontWeight(FontWeight.Normal)
-          .margin($r('app.string.rawfile_margin'))
+          .margin($r('app.string.nativerawfile_margin'))
       }
       .width('100%')
 
       Row() {
-        Text($r('app.string.ReadStartPos'))
+        Text($r('app.string.nativerawfile_ReadStartPos'))
           .width('35%')
           .textAlign(TextAlign.End)
           .fontWeight(FontWeight.Normal)
-          .margin($r('app.string.rawfile_margin'))
+          .margin($r('app.string.nativerawfile_margin'))
           .align(Alignment.End)
         TextInput({ text: this.ReadStartPos.toString() })
           .id('startPos')
           .width('50%')
           .type(InputType.Number)
           .placeholderColor(Color.Grey)
-          .placeholderFont({ size: $r('app.string.rawfile_font_size_14') })
+          .placeholderFont({ size: $r('app.string.nativerawfile_font_size_14') })
           .caretColor(Color.Blue)
-          .margin($r('app.string.rawfile_margin'))
+          .margin($r('app.string.nativerawfile_margin'))
           .fontColor(Color.Black)
           .onChange((value: string) => {
             if (value === '') {
@@ -93,10 +93,10 @@ export struct NativeRawfileDemo {
       .width('100%')
 
       Row() {
-        Text($r('app.string.ReadLength'))
+        Text($r('app.string.nativerawfile_ReadLength'))
           .width('35%')
           .fontWeight(FontWeight.Normal)
-          .margin($r('app.string.rawfile_margin'))
+          .margin($r('app.string.nativerawfile_margin'))
           .textAlign(TextAlign.End)
           .align(Alignment.End)
         TextInput({ text: this.readLength.toString() })
@@ -104,9 +104,9 @@ export struct NativeRawfileDemo {
           .width('50%')
           .type(InputType.Number)
           .placeholderColor(Color.Grey)
-          .placeholderFont({ size: $r('app.string.rawfile_font_size_14') })
+          .placeholderFont({ size: $r('app.string.nativerawfile_font_size_14') })
           .caretColor(Color.Blue)
-          .margin($r('app.string.rawfile_margin'))
+          .margin($r('app.string.nativerawfile_margin'))
           .fontColor(Color.Black)
           .onChange((value: string) => {
             if (value === '') {
@@ -115,7 +115,7 @@ export struct NativeRawfileDemo {
               this.readLength = Number(value);
               if (rawfileTotalContent.length < this.readLength + this.ReadStartPos) {
                 promptAction.showToast({
-                  message: $r('app.string.ReadLength_toast')
+                  message: $r('app.string.nativerawfile_ReadLength_toast')
                 });
                 this.buttonEnabledStatus = false;
               } else {
@@ -127,39 +127,39 @@ export struct NativeRawfileDemo {
       .width('100%')
 
       Row() {
-        Text($r('app.string.ReadResult'))
+        Text($r('app.string.nativerawfile_ReadResult'))
           .width('35%')
           .fontWeight(FontWeight.Normal)
-          .margin($r('app.string.rawfile_margin'))
+          .margin($r('app.string.nativerawfile_margin'))
           .textAlign(TextAlign.End)
           .align(Alignment.Start)
         Text(this.rawfileContent)
           .width('50%')
           .fontWeight(FontWeight.Normal)
-          .margin($r('app.string.rawfile_margin'))
+          .margin($r('app.string.nativerawfile_margin'))
           .align(Alignment.Start)
       }
       .width('100%')
       .margin($r('app.string.ohos_id_elements_margin_vertical_m'))
 
-      Button($r('app.string.ReadButton'))
+      Button($r('app.string.nativerawfile_ReadButton'))
         .onClick(() => {
           this.rawfileContent = nativeRawfileApi.getRawFileContent(getContext()
             .resourceManager, this.rawfileName, this.ReadStartPos, this.readLength);
         })
-        .margin($r('app.string.rawfile_margin'))
+        .margin($r('app.string.nativerawfile_margin'))
         .enabled(this.buttonEnabledStatus)
     }
     .backgroundColor('#FFFFFF')
     .border({
       width: 1,
-      color: $r('app.color.border_color'),
-      radius: $r('app.string.rawfile_radius'),
+      color: $r('app.color.nativerawfile_border_color'),
+      radius: $r('app.string.nativerawfile_radius'),
       style: BorderStyle.Solid
     })
-    .borderRadius($r('app.string.rawfile_borderRadius'))
-    .padding($r('app.string.rawfile_padding'))
-    .margin($r('app.string.rawfile_margin12'))
+    .borderRadius($r('app.string.nativerawfile_borderRadius'))
+    .padding($r('app.string.nativerawfile_padding'))
+    .margin($r('app.string.nativerawfile_margin12'))
   }
 }
 
