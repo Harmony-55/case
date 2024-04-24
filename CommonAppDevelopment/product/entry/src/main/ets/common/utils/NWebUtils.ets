@@ -94,7 +94,7 @@ function loadUrl(url: string): void {
 const currentNode: CurrentNode = { url: null, nWebController: null, webController: null, lastNetAvailable: true };
 
 /**
- * 销毁相关资源，避免内存泄漏
+ * 销毁相关资源
  */
 export function clearHelperWeb() {
   currentNode.url = null;
