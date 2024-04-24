@@ -94,6 +94,9 @@ export struct HalfModalWindow {
           if (this.isConfirmed) {
             // 调用Toast显示登录成功提示
             promptAction.showToast({ message: $r('app.string.multimodaltransion_login_success') });
+            AppStorage.set("login", true);
+            DynamicsRouter.pop();
+            DynamicsRouter.push(RouterInfo.NAVIGATION_INTERCEPTOR);
           } else {
             // 调用Toast显示请先阅读并同意协议提示
             promptAction.showToast({ message: $r('app.string.multimodaltransion_please_read_and_agree') });
