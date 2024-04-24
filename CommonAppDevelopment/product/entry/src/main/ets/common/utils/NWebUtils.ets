@@ -35,8 +35,8 @@ function WebBuilder(data: Data) {
     .onPageBegin(() => {
       data.controller.onActive();
     })
-    .width($r("app.string.full_size"))
-    .height($r("app.string.full_size"))
+    .width('100%')
+    .height('100%')
 }
 
 
