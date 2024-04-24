@@ -128,8 +128,8 @@ export struct ImageItemView {
   build() {
     Stack() {
       Image(this.imagePixelMap)// TODO：知识点：宽高只根据其尺寸设置一个，通过保持宽高比来设置另一个属性
-        .width(this.fitWH === "width" ? $r("app.string.image_default_width") : undefined)
-        .height(this.fitWH === "height" ? $r("app.string.image_default_height") : undefined)
+        .width(this.fitWH === "width" ? $r("app.string.imageviewer_image_default_width") : undefined)
+        .height(this.fitWH === "height" ? $r("app.string.imageviewer_image_default_height") : undefined)
         .aspectRatio(this.imageWHRatio)
         .objectFit(ImageFit.Cover)// TODO：知识点：保持宽高比进行缩放，可以超出父组件，以便实现多图切换的增强功能
         .autoResize(false)
@@ -148,8 +148,8 @@ export struct ImageItemView {
     .backgroundColor(this.bgc)
     .alignContent(Alignment.Center)
     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
-    .width($r("app.string.image_item_stack_width"))
-    .height($r("app.string.image_item_stack_height"))
+    .width($r("app.string.imageviewer_image_item_stack_width"))
+    .height($r("app.string.imageviewer_image_item_stack_height"))
     .gesture(
       GestureGroup(
         GestureMode.Exclusive,
