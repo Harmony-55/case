@@ -466,6 +466,10 @@
     {
       "name": "webpagesnapshot",
       "srcPath": "./feature/webpagesnapshot"
+    },
+    {
+      "name": "navigationinterceptor",
+      "srcPath": "./feature/navigationinterceptor"
     }
   ]
 }

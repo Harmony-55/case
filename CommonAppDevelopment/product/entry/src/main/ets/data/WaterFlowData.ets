@@ -115,4 +115,5 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r("app.media.mini_player_animation"), '音乐播放转场一镜到底效果实现', RouterInfo.MINI_PLAYER_ANIMATION, '动效', 5),
   new SceneModuleInfo($r("app.media.refresh_time_line"), 'timeline时间轴下拉刷新效果', RouterInfo.REFRESH_TIME_LINE, '动效', 3),
   new SceneModuleInfo($r("app.media.web_snapshot"), 'Web页面长截图', RouterInfo.WEB_PAGE_SNAPSHOT, '其他', 3),
+  new SceneModuleInfo($r("app.media.navigation_interceptor"), 'Navigation路由拦截', RouterInfo.NAVIGATION_INTERCEPTOR, '其他', 2),
 ]

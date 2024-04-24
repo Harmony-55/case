@@ -204,6 +204,8 @@
     // timeline时间轴下拉刷新效果
     "@ohos/refreshtimeline": "file:../../feature/refreshtimeline",
     // Web页面长截图
-    "@ohos/webpagesnapshot": "file:../../feature/webpagesnapshot"
+    "@ohos/webpagesnapshot": "file:../../feature/webpagesnapshot",
+    // Navigation路由拦截案例
+    "@ohos/navigationinterceptor": "file:../../feature/navigationinterceptor"
   }
 }

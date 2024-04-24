@@ -117,7 +117,8 @@
           "@ohos/gridexchange",
           "@ohos/miniplayeranimation",
           "@ohos/refreshtimeline",
-          "@ohos/webpagesnapshot"
+          "@ohos/webpagesnapshot",
+          "@ohos/navigationinterceptor"
         ]
       }
     }

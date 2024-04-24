@@ -13,8 +13,9 @@
 * limitations under the License.
 */
 
-import { RouterInfo } from '../constants/RouterInfo';
 import { logger } from '@ohos/base';
+import { RouterInfo } from '../constants/RouterInfo';
+import { Interceptor } from '../interceptor/Interceptor';
 
 /**
  * 动态路由
@@ -69,6 +70,10 @@ export class DynamicsRouter {
 
   // 通过获取页面栈跳转到指定页面
   public static async push(routerInfo: RouterInfo, param?: string, isAnimated?: boolean): Promise<void> {
+    // TODO：知识点：在路由模块的动态路由.push()中调用拦截方法，如果未登陆且跳转页面为需要拦截的页面，则跳转到登录页
+    if (Interceptor.interceptor(routerInfo)) {
+      return;
+    }
     const pageName: string = routerInfo.pageName;
     const moduleName: string = routerInfo.moduleName;
     // 动态加载模块是否成功
