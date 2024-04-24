@@ -141,6 +141,7 @@ struct DeductionView {
       Image(this.listItemInfo.icon)
         .width($r('app.integer.list_exchange_icon_size'))
         .height($r('app.integer.list_exchange_icon_size'))
+        .draggable(false) // TODO：知识点：保持默认值true时，图片有默认拖拽效果，会影响Grid子组件拖拽判断，所以修改为false
       Text(this.listItemInfo.name)
         .margin({ left: $r('app.string.ohos_id_elements_margin_vertical_l') })
       Blank()
@@ -148,6 +149,7 @@ struct DeductionView {
         .width($r('app.integer.list_exchange_icon_size'))
         .height($r('app.integer.list_exchange_icon_size'))
         .objectFit(ImageFit.Cover)
+        .draggable(false) // TODO：知识点：保持默认值true时，图片有默认拖拽效果，会影响Grid子组件拖拽判断，所以修改为false
     }
     .width('100%')
     .height(ITEM_HEIGHT)
