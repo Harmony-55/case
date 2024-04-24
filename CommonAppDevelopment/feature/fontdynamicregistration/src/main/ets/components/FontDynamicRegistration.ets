@@ -38,68 +38,68 @@ const DIVIDER_STROKEWIDTH: number = 1;
 @Preview
 @Component
 export struct FontDynamicRegistration {
-  @State targetFont: ResourceStr = $r('app.string.font_sans');
+  @State targetFont: ResourceStr = $r('app.string.fontdynamicregistration_font_sans');
   //进度条进度
   @State downloadTotal: number = 0;
   @State downloadNow: number = 0;
   @State progressContent: string | undefined = PROGRESS_CONTENT;
-  @State progressColor: ResourceColor = $r('app.color.progress_normal');
-  @State progressFontColor: ResourceColor = $r('app.color.progress_font_normal');
-  @State progressBgColor: ResourceColor = $r('app.color.progress_bg_normal');
+  @State progressColor: ResourceColor = $r('app.color.fontdynamicregistration_progress_normal');
+  @State progressFontColor: ResourceColor = $r('app.color.fontdynamicregistration_progress_font_normal');
+  @State progressBgColor: ResourceColor = $r('app.color.fontdynamicregistration_progress_bg_normal');
 
   build() {
     Column() {
       Column() {
         Column() {
-          Text($r('app.string.main_title'))
-            .fontSize($r('app.integer.title_font_size'))
+          Text($r('app.string.fontdynamicregistration_main_title'))
+            .fontSize($r('app.integer.fontdynamicregistration_title_font_size'))
             .textAlign(TextAlign.Start)
-          Text($r('app.string.question'))
+          Text($r('app.string.fontdynamicregistration_question'))
             .fontFamily(this.targetFont)
-            .fontSize($r('app.integer.body_font_size'))
-            .margin({ top: $r('app.integer.body_text_margin') })
-            .padding($r('app.integer.body_text_padding'))
-            .width($r('app.string.text_dialog_width'))
-            .borderRadius($r('app.integer.body_text_borderRadius'))
+            .fontSize($r('app.integer.fontdynamicregistration_body_font_size'))
+            .margin({ top: $r('app.integer.fontdynamicregistration_body_text_margin') })
+            .padding($r('app.integer.fontdynamicregistration_body_text_padding'))
+            .width($r('app.string.fontdynamicregistration_text_dialog_width'))
+            .borderRadius($r('app.integer.fontdynamicregistration_body_text_borderRadius'))
             .fontColor(Color.White)
-            .backgroundColor($r('app.color.global_bg'))
+            .backgroundColor($r('app.color.fontdynamicregistration_global_bg'))
             .alignSelf(ItemAlign.End)
 
-          Text($r('app.string.answer'))
+          Text($r('app.string.fontdynamicregistration_answer'))
             .fontFamily(this.targetFont)
-            .fontSize($r('app.integer.body_font_size'))
-            .margin({ top: $r('app.integer.body_text_margin') })
-            .padding($r('app.integer.body_text_padding'))
-            .width($r('app.string.text_dialog_width'))
-            .borderRadius($r('app.integer.body_text_borderRadius'))
-            .backgroundColor($r('app.color.gery_bg'))
+            .fontSize($r('app.integer.fontdynamicregistration_body_font_size'))
+            .margin({ top: $r('app.integer.fontdynamicregistration_body_text_margin') })
+            .padding($r('app.integer.fontdynamicregistration_body_text_padding'))
+            .width($r('app.string.fontdynamicregistration_text_dialog_width'))
+            .borderRadius($r('app.integer.fontdynamicregistration_body_text_borderRadius'))
+            .backgroundColor($r('app.color.fontdynamicregistration_gery_bg'))
 
-        }.width($r('app.string.text_wrapper_width'))
+        }.width($r('app.string.fontdynamicregistration_text_wrapper_width'))
         .alignItems(HorizontalAlign.Start)
 
         Column() {
           Text() {
-            Span($r('app.string.target_font'))
+            Span($r('app.string.fontdynamicregistration_target_font'))
             Span(this.targetFont)
           }
 
           Divider()
-            .margin($r('app.integer.divider_margin'))
+            .margin($r('app.integer.fontdynamicregistration_divider_margin'))
             .strokeWidth(DIVIDER_STROKEWIDTH)
           Row() {
-            Button($r('app.string.font_sans'))
-              .width($r('app.integer.bt_width'))
-              .height($r('app.integer.bt_height'))
-              .backgroundColor($r('app.color.global_bg'))
-              .margin({ right: $r('app.integer.button_spacing') })
+            Button($r('app.string.fontdynamicregistration_font_sans'))
+              .width($r('app.integer.fontdynamicregistration_bt_width'))
+              .height($r('app.integer.fontdynamicregistration_bt_height'))
+              .backgroundColor($r('app.color.fontdynamicregistration_global_bg'))
+              .margin({ right: $r('app.integer.fontdynamicregistration_button_spacing') })
               .onClick(() => {
-                this.targetFont = $r('app.string.font_sans');
+                this.targetFont = $r('app.string.fontdynamicregistration_font_sans');
               })
             Progress({ value: this.downloadNow, total: this.downloadTotal, type: ProgressType.Capsule })
-              .width($r('app.integer.bt_width'))
-              .height($r('app.integer.bt_height'))
+              .width($r('app.integer.fontdynamicregistration_bt_width'))
+              .height($r('app.integer.fontdynamicregistration_bt_height'))
               .style({
-                borderColor: $r('app.color.progress_bg_normal'),
+                borderColor: $r('app.color.fontdynamicregistration_progress_bg_normal'),
                 content: this.progressContent,
                 showDefaultPercentage: true,
                 fontColor: this.progressFontColor
@@ -111,14 +111,14 @@ export struct FontDynamicRegistration {
               })
           }
         }
-        .width($r('app.string.bottom_wrapper_width'))
+        .width($r('app.string.fontdynamicregistration_bottom_wrapper_width'))
       }
       .justifyContent(FlexAlign.SpaceBetween)
       .alignItems(HorizontalAlign.Start)
-      .height($r('app.string.second_wrapper_size'))
-      .width($r('app.string.second_wrapper_size'))
-    }.width($r('app.string.top_wrapper_size'))
-    .height($r('app.string.top_wrapper_size'))
+      .height($r('app.string.fontdynamicregistration_second_wrapper_size'))
+      .width($r('app.string.fontdynamicregistration_second_wrapper_size'))
+    }.width($r('app.string.fontdynamicregistration_top_wrapper_size'))
+    .height($r('app.string.fontdynamicregistration_top_wrapper_size'))
     .justifyContent(FlexAlign.Center)
   }
 
@@ -130,19 +130,19 @@ export struct FontDynamicRegistration {
     if (res) {
       // TODO ：知识点：注册自定义字体
       font.registerFont({
-        familyName: $r('app.string.font_SourceHanSerif'),
+        familyName: $r('app.string.fontdynamicregistration_font_SourceHanSerif'),
         familySrc: DOWNLOAD_HEADER + filePath
       })
       // 字体变更为思源宋体
-      this.targetFont = $r('app.string.font_SourceHanSerif');
+      this.targetFont = $r('app.string.fontdynamicregistration_font_SourceHanSerif');
       logger.info(TAG, 'registerFont successful');
       return;
     }
     try {
       this.progressContent = PROGRESS_CONTENT_START_DOWNLOADING;
-      this.progressColor = $r('app.color.progress_downloading');
-      this.progressFontColor = $r('app.color.progress_font_downloading');
-      this.progressBgColor = $r('app.color.progress_bg_downloading');
+      this.progressColor = $r('app.color.fontdynamicregistration_progress_downloading');
+      this.progressFontColor = $r('app.color.fontdynamicregistration_progress_font_downloading');
+      this.progressBgColor = $r('app.color.fontdynamicregistration_progress_bg_downloading');
       // TODO ：知识点：下载网络文件
       request.downloadFile(getContext(), {
         url: URL,
@@ -162,17 +162,17 @@ export struct FontDynamicRegistration {
 
         // 监听下载完成事件
         downloadTask.on('complete', () => {
-          this.progressColor = $r('app.color.progress_normal');
-          this.progressFontColor = $r('app.color.progress_font_normal');
-          this.progressBgColor = $r('app.color.progress_bg_normal');
+          this.progressColor = $r('app.color.fontdynamicregistration_progress_normal');
+          this.progressFontColor = $r('app.color.fontdynamicregistration_progress_font_normal');
+          this.progressBgColor = $r('app.color.fontdynamicregistration_progress_bg_normal');
           this.progressContent = PROGRESS_CONTENT;
           downloadTask.off('progress');
           downloadTask.off('fail');
           font.registerFont({
-            familyName: $r('app.string.font_SourceHanSerif'),
+            familyName: $r('app.string.fontdynamicregistration_font_SourceHanSerif'),
             familySrc: DOWNLOAD_HEADER + filePath
           })
-          this.targetFont = $r('app.string.font_SourceHanSerif');
+          this.targetFont = $r('app.string.fontdynamicregistration_font_SourceHanSerif');
         })
 
         // 监听下载失败事件

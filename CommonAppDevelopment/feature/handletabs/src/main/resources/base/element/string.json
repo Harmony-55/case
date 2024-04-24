@@ -1,19 +1,19 @@
 {
   "string": [
     {
-      "name": "handle_tabs_shared_desc",
+      "name": "handletabs_handle_tabs_shared_desc",
       "value": "description"
     },
     {
-      "name": "handle_tabs_handle_tabs",
+      "name": "handletabs_handle_tabs_handle_tabs",
       "value": "增删页签"
     },
     {
-      "name": "handle_tabs_handle_tabs_desc",
+      "name": "handletabs_handle_tabs_handle_tabs_desc",
       "value": "本示例介绍使用了实现自定义增删Tab页签的功能。该场景多用于浏览器等场景。"
     },
     {
-      "name": "handle_tabs_new_sheet",
+      "name": "handletabs_handle_tabs_new_sheet",
       "value": "新建标签"
     }
   ]
