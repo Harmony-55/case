@@ -1,23 +1,23 @@
 {
   "string": [
     {
-      "name": "layout_100",
+      "name": "media_full_screen_layout_100",
       "value": "100%"
     },
     {
-      "name": "video_width",
+      "name": "media_full_screen_video_width",
       "value": "100%"
     },
     {
-      "name": "video_height",
+      "name": "media_full_screen_video_height",
       "value": "100%"
     },
     {
-      "name": "harmony_hei_ti",
+      "name": "media_full_screen_harmony_hei_ti",
       "value": "HarmonyHeiTi"
     },
     {
-      "name": "harmony_hei_ti_medium",
+      "name": "media_full_screen_harmony_hei_ti_medium",
       "value": "HarmonyHeiTi-Medium"
     }
   ]
