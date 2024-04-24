@@ -40,7 +40,7 @@ export struct TabSheets {
           Image($r('app.media.handle_tabs_ic_public_worldclock_filled'))
             .width(STYLE_CONFIGURATION.ICON_SIZE)
             .aspectRatio(1)
-          Text($r('app.string.handle_tabs_new_sheet'))
+          Text($r('app.string.handletabs_handle_tabs_new_sheet'))
             .textOverflow({ overflow: TextOverflow.Clip })
             .maxLines(1)
             .flexShrink(1)

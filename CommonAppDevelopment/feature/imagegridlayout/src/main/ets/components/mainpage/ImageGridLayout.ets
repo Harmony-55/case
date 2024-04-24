@@ -62,15 +62,15 @@ export struct ImageGridLayout {
         // TODO：性能知识点：List、Grid、Swiper、以及WaterFlow组件，在超过2屏滚动的场景中，建议使用LazyForeach+组件复用提升滚动性能
         ForEach(this.imageSet, (item: Resource[], index: number) => {
           Text(this.textArray[index])
-            .margin({ top: $r('app.float.text_margin'), bottom: $r('app.float.text_margin') })
+            .margin({ top: $r('app.float.imagegridlayout_text_margin'), bottom: $r('app.float.imagegridlayout_text_margin') })
           MultiGrid({ imageSource: item, modifier: this.imageModifier })
-          Divider().margin({ top: $r('app.float.divider_margin') })
+          Divider().margin({ top: $r('app.float.imagegridlayout_divider_margin') })
         })
       }.alignItems(HorizontalAlign.Start)
     }
-    .padding($r('app.float.padding_20'))
-    .width($r('app.string.width_100'))
-    .height($r('app.string.height_100'))
+    .padding($r('app.float.imagegridlayout_padding_20'))
+    .width($r('app.string.imagegridlayout_width_100'))
+    .height($r('app.string.imagegridlayout_height_100'))
   }
 }
 
