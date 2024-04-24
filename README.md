@@ -138,7 +138,7 @@
    |   |---floatwindow                    // 悬浮窗拖拽和吸附动画
    |   |---gridexchange                   // 网格元素交换案例
    |   |---miniplayeranimation            // 音乐播放转场一镜到底效果实现
-   |   |---refreshtimeline                // timeline时间轴下拉刷新效果
+   |   |---refreshtimeline                // 下拉展开图片和时间轴效果实现案例
    |   |---webpagesnapshot                // Web页面长截图
    |---libs
    |---product 
@@ -165,9 +165,10 @@
 
 首页以[Navigation组件](./CommonAppDevelopment/product/entry/README.md)为基础，通过[路由管理](./CommonAppDevelopment/feature/routermodule/README.md)实现了页面或者模块间的跳转。
 
-#### 104.timeline时间轴下拉刷新效果（0422更新）
+#### 104.下拉展开图片和时间轴效果实现案例（0422更新）
 
-本示例介绍使用PullToRefresh、List等组件、onAreaChange事件，实现时间轴下拉刷新效果。[详细说明文档](./CommonAppDevelopment/feature/refreshtimeline/README.md)
+下拉展开图片效果：初始时顶部图片只显示中间部分，其余部分，分别隐藏在屏幕上边缘和时间轴模块下方，随着下拉，图片会逐渐展开。
+时间轴效果：位于左边，虚线贯穿整个List，每个内容模块前都有一个时间轴节点。[详细说明文档](./CommonAppDevelopment/feature/refreshtimeline/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/refresh_time_line.gif" width="200">
 
