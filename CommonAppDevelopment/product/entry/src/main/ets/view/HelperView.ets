@@ -110,10 +110,10 @@ export struct HelperView {
   buildReadMeSheet(): void {
     Column() {
       NodeContainer(getNWeb(this.helperUrl))
-        .width($r("app.string.full_size"))
-        .height($r("app.string.full_size"))
+        .width('100%')
+        .height('100%')
     }
-    .width($r("app.string.full_size"))
-    .height($r("app.string.full_size"))
+    .width('100%')
+    .height('100%')
   }
 }
