@@ -40,7 +40,7 @@ export struct FunctionalScenes {
         .fontWeight(this.tabsIndex === index ? 600 : 400)
         .height('100%')
         .border(this.tabsIndex === index ? {
-          width: { left: 0, right: 0, top: 0, bottom: $r('app.string.main_page_tab_text_underline') },
+          width: { left: 0, right: 0, top: 0, bottom: $r('app.string.functional_scenes_main_page_tab_text_underline') },
           color: { bottom: Color.Black },
           style: BorderStyle.Solid
         } :
@@ -78,14 +78,14 @@ export struct FunctionalScenes {
                 }
               }, (waterFlowItem: SceneModuleInfo) => JSON.stringify(waterFlowItem))
             }
-            .margin({ top: $r('app.string.main_page_padding2') })
+            .margin({ top: $r('app.string.functional_scenes_main_page_padding2') })
             .nestedScroll({
               scrollForward: NestedScrollMode.PARENT_FIRST,
               scrollBackward: NestedScrollMode.SELF_FIRST
             })
             .cachedCount(1)
             .columnsTemplate('1fr 1fr')
-            .columnsGap($r('app.string.main_page_water_flow_gap'))
+            .columnsGap($r('app.string.functional_scenes_main_page_water_flow_gap'))
             .width('100%')
           }
           .backgroundColor("#F1F1F1")
@@ -97,10 +97,10 @@ export struct FunctionalScenes {
         })
       }
       .barBackgroundColor(Color.White)
-      .margin({ top: $r('app.string.main_page_padding2') })
+      .margin({ top: $r('app.string.functional_scenes_main_page_padding2') })
       .padding({
-        left: $r('app.string.main_page_padding2'),
-        right: $r('app.string.main_page_padding2')
+        left: $r('app.string.functional_scenes_main_page_padding2'),
+        right: $r('app.string.functional_scenes_main_page_padding2')
       })
       .barWidth('100%')
       .onChange((index: number) => {
@@ -123,7 +123,7 @@ export struct FunctionalScenes {
 @Reusable
 @Component
 struct methodPoints {
-  @State listData: SceneModuleInfo = new SceneModuleInfo($r("app.media.address_exchange"), '地址交换动画', new RouterInfo('@ohos/addressexchange', 'AddressExchangeView'), '动效')
+  @State listData: SceneModuleInfo = new SceneModuleInfo($r("app.media.functional_scenes_address_exchange"), '地址交换动画', new RouterInfo('@ohos/addressexchange', 'AddressExchangeView'), '动效')
   @State screenW: number = px2vp(display.getDefaultDisplaySync().width);
   @State isNeedClear: boolean = false;
   private deviceSize: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
@@ -178,25 +178,25 @@ struct methodPoints {
   build() {
     Column() {
       Image(this.listData.imageSrc)
-        .borderRadius($r('app.string.main_page_list_borderRadius'))
+        .borderRadius($r('app.string.functional_scenes_main_page_list_borderRadius'))
         .objectFit(ImageFit.Contain)
         .width('100%')
       Text(this.listData.name)
-        .padding({ left: $r('app.string.main_page_padding6'), right: $r('app.string.main_page_padding6') })
+        .padding({ left: $r('app.string.functional_scenes_main_page_padding6'), right: $r('app.string.functional_scenes_main_page_padding6') })
         .width('100%')
         .fontColor(Color.Black)
         .textAlign(TextAlign.Start)
         .maxLines(2)
         .fontSize($r('app.string.ohos_id_text_size_body1'))
-        .margin({ top: $r('app.string.main_page_margin1'), bottom: $r('app.string.main_page_margin1') })
+        .margin({ top: $r('app.string.functional_scenes_main_page_margin1'), bottom: $r('app.string.functional_scenes_main_page_margin1') })
       Row() {
-        Text($r('app.string.difficulty'))
-          .padding({ left: $r('app.string.main_page_padding1') })
+        Text($r('app.string.functional_scenes_difficulty'))
+          .padding({ left: $r('app.string.functional_scenes_main_page_padding1') })
           .fontColor('#B7B9B8')
           .textAlign(TextAlign.Start)
           .maxLines(1)
-          .height($r('app.string.main_page_text_height'))
-          .fontSize($r('app.string.main_page_text_font_size'))
+          .height($r('app.string.functional_scenes_main_page_text_height'))
+          .fontSize($r('app.string.functional_scenes_main_page_text_font_size'))
         Rating({
           rating: this.listData.ratingNumber,
           indicator: true
@@ -212,8 +212,8 @@ struct methodPoints {
     })
     .shadow(ShadowStyle.OUTER_DEFAULT_XS)
     .width('49%')
-    .borderRadius($r('app.string.main_page_list_borderRadius'))
-    .margin({ top: $r('app.string.item_gap_half'), bottom: $r('app.string.item_gap_half') })
+    .borderRadius($r('app.string.functional_scenes_main_page_list_borderRadius'))
+    .margin({ top: $r('app.string.functional_scenes_item_gap_half'), bottom: $r('app.string.functional_scenes_item_gap_half') })
     .backgroundColor(Color.White)
     .onClick(() => {
       // 平板采用点击切换案例，需要pop，手机则不需要，左滑时已pop。
