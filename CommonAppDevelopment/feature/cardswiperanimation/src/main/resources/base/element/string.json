@@ -7,6 +7,10 @@
     {
       "name": "card_swiper_photo_preview_width",
       "value": "90%"
+    },
+    {
+      "name": "card_swiper_tablet_preview_width",
+      "value": "45%"
     }
   ]
 }

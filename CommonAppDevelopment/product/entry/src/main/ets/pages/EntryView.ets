@@ -28,10 +28,10 @@ struct EntryView {
   @Provide('pageStack') pageStack: NavPathStack = DynamicsRouter.navPathStack;
   // TODO:需求：路由栈信息，待后续封装路由管理HAR
   @State listData: SceneModuleInfo[] = waterFlowData;
-  @Provide('fullScreenSize') fullScreenSize: string = '50%';
+  @Provide('isFullScreen') isFullScreen: boolean = false;
   @State navigationMode: number = NavigationMode.Stack;
   @State curFoldStatus: number = 0;
-  @State screenW: number = px2vp(display.getDefaultDisplaySync().width);
+  private screenW: number = px2vp(display.getDefaultDisplaySync().width);
   private readonly DEVICESIZE: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
   private isSecondPressBack: boolean = false; // 在侧滑退出应用时，用于判断是否第二次滑动
   private readonly EXIT_TOAST_DURATION: number = 1800; // 侧滑拦截toast提示时长
@@ -131,7 +131,8 @@ struct EntryView {
       }
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
-      .navBarWidth(this.fullScreenSize)
+      .navBarWidth($r('app.string.entry_half_size'))
+      .hideNavBar(this.isFullScreen)
       .navDestination(this.pageMap)
       .mode(this.navigationMode)
 
