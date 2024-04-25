@@ -13,12 +13,14 @@
  * limitations under the License.
  */
 
+import { GlobalStateDialogManager } from '@ohos/base/Index';
 import { Side } from './Side';
 import { VideoDes } from './Side';
 import { BasicDataSource } from '../model/BasicDataSource';
-import { VideoData } from '../model/DataModel';
+import { CommentDataSource, VideoData } from '../model/DataModel';
 import curves from '@ohos.curves';
 import { promptAction } from '@kit.ArkUI';
+import { Constants } from '../constant/Contants';
 
 // 视频下标
 let videoIndex: number = 0;
@@ -30,6 +32,7 @@ export struct VideoSwiper {
   controller: VideoController = new VideoController();
   @State playBoo: boolean = true; // 是否为播放状态
   @State index: number = 0; // 当前视频下标
+  @StorageProp('isShowGlobalStateDialog') isShowGlobalStateDialog: boolean = false; // 是否展示全局弹窗
   private data: VideoNew = new VideoNew();
   videoData: Array<VideoData> = [
     {
@@ -46,7 +49,8 @@ export struct VideoSwiper {
       shareCount: '4234',
       hotspot: '猫长藓要多晒太阳',
       play: true,
-      index: 0
+      index: 0,
+      commentDataSource: new CommentDataSource()
     },
     {
       video: $r("app.media.shortvideo_short_video2"),
@@ -62,7 +66,8 @@ export struct VideoSwiper {
       shareCount: '9991',
       hotspot: '栈桥海鸥',
       play: true,
-      index: 1
+      index: 1,
+      commentDataSource: new CommentDataSource()
     },
     {
       video: $r("app.media.shortvideo_short_video3"),
@@ -78,7 +83,8 @@ export struct VideoSwiper {
       shareCount: '7667',
       hotspot: '社恐',
       play: true,
-      index: 2
+      index: 2,
+      commentDataSource: new CommentDataSource()
     }
   ]
 
@@ -97,7 +103,20 @@ export struct VideoSwiper {
     if (videoIndex) {
       this.index = videoIndex;
     }
+
     for (let i = 0; i < this.videoData.length; i++) {
+      // 模拟评论数据,真实场景需要请求后台获取评论数据
+      for (let j = 0; j < 100; j++) {
+        this.videoData[i].commentDataSource.pushData({
+          id: j + "",
+          avatar: this.videoData[i].head,
+          name: "精灵球收七龙珠" + j,
+          commentContent: "我没有看到后续，但总有人会看到" + j,
+          timeAgo: j + "小时前",
+          address: "广州",
+          likeCount: j + ""
+        });
+      }
       this.data.pushData(this.videoData[i]);
     }
   }
@@ -106,21 +125,22 @@ export struct VideoSwiper {
     Column() {
       Swiper(this.swiperController) { // 使用Swiper组件实现滑动轮播显示的能力
         /*
-         *性能知识点：列表中数据较多且不确定的情况下，使用LazyForEach进行数据循环渲染。
+         *TODO 性能知识点：列表中数据较多且不确定的情况下，使用LazyForEach进行数据循环渲染。
          *当组件滑出可视区域外时，框架会进行组件销毁回收以降低内存占用。
          *文档参考链接：https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V2/arkts-rendering-control-lazyforeach-0000001524417213-V2
          */
         LazyForEach(this.data, (item: VideoData, index: number) => {
           Stack({ alignContent: Alignment.Center }) { // 点击屏幕时，显示暂停图标
             Stack({ alignContent: Alignment.BottomStart }) { // 展示视频信息
-              Stack({ alignContent: Alignment.BottomEnd }) { // 视频播放组件
+              Stack({ alignContent: Alignment.TopEnd }) { // 视频播放组件
                 Video({
                   // 使用Video组件实现播放视频并控制其播放状态
                   src: item.video,
                   controller: item.controller
                 })
-                  .width('100%')
-                  .height('100%')
+                  .width($r('app.string.shortvideo_hundred_percent'))
+                  .height(this.isShowGlobalStateDialog ? $r('app.string.shortvideo_fifty_percent') : $r('app.string.shortvideo_hundred_percent'))
+                  .animation({ duration: Constants.NUMBER_200 })
                   .objectFit(ImageFit.Contain)// 保持宽高比进行缩小或者放大，使得图片完全显示在显示边界内
                   .loop(true)
                   .autoPlay(item.auto)
@@ -137,6 +157,10 @@ export struct VideoSwiper {
                     this.playBoo = this.data.getData(this.index).play;
                   })
                   .onClick(() => {
+                    if (this.isShowGlobalStateDialog) {
+                      GlobalStateDialogManager.operateGlobalStateDialog({ isShowGlobalStateDialog: false });
+                      return;
+                    }
                     if (item.play) {
                       item.controller.pause();
                     } else {
@@ -156,27 +180,28 @@ export struct VideoSwiper {
                   commentCount: item.commentCount,
                   favoriteCount: item.favoriteCount,
                   shareCount: item.shareCount,
-                  index: item.index
+                  index: item.index,
+                  commentData: item.commentDataSource
                 })
-              }.width('100%').height('100%').padding($r('app.integer.shortvideo_stack_padding'))
+              }.width('100%').height('100%').padding($r("app.integer.shortvideo_stack_padding"))
 
               // 展示视频播放界面左下角作者名字、作品描述等相关信息
               VideoDes({ name: item.name, description: item.description, hotspot: item.hotspot, time: item.time })
-                .margin({ bottom: $r('app.integer.shortvideo_video_des_margin_bottom') })
+                .margin({ bottom: $r("app.integer.shortvideo_video_des_margin_bottom") })
               Row() {
                 Row() {
                   Image($r("app.media.shortvideo_ic_public_upgrade_filled"))
-                    .height($r('app.integer.shortvideo_upgrade_icon_size'))
-                    .width($r('app.integer.shortvideo_upgrade_icon_size'))
-                  Text($r('app.string.shortvideo_upgrade_hot'))
-                    .fontSize($r('app.integer.shortvideo_upgrade_text_font_size'))
-                    .fontColor($r('app.color.shortvideo_up_color'))
+                    .height($r("app.integer.shortvideo_upgrade_icon_size"))
+                    .width($r("app.integer.shortvideo_upgrade_icon_size"))
+                  Text($r("app.string.shortvideo_upgrade_hot"))
+                    .fontSize($r("app.integer.shortvideo_upgrade_text_font_size"))
+                    .fontColor($r("app.color.shortvideo_up_color"))
                   Text(' · ' + item.hotspot)
-                    .fontSize($r('app.integer.shortvideo_mus_font_size'))
+                    .fontSize($r("app.integer.shortvideo_mus_font_size"))
                     .maxLines(1)
                     .width(item.hotspot.length * 12)
                     .fontColor(Color.White)
-                    .height($r('app.integer.shortvideo_mus_height'))
+                    .height($r("app.integer.shortvideo_mus_height"))
                     .textOverflow({ overflow: TextOverflow.Ellipsis })
                     .layoutWeight(1)
                 }
@@ -188,41 +213,47 @@ export struct VideoSwiper {
                     .vertical(true)
                     .color(Color.White)
                     .strokeWidth(1)
-                    .height($r('app.integer.shortvideo_upgrade_text_font_size'))
-                    .margin({ left: $r('app.integer.shortvideo_upgrade_margin'), right: $r('app.integer.shortvideo_upgrade_margin') })
-                  Text($r('app.string.shortvideo_online_people'))
-                    .fontSize($r('app.integer.shortvideo_mus_font_size'))
+                    .height($r("app.integer.shortvideo_upgrade_text_font_size"))
+                    .margin({
+                      left: $r("app.integer.shortvideo_upgrade_margin"),
+                      right: $r("app.integer.shortvideo_upgrade_margin")
+                    })
+                  Text($r("app.string.shortvideo_online_people"))
+                    .fontSize($r("app.integer.shortvideo_mus_font_size"))
                     .fontColor(Color.White)
                   Image($r("app.media.shortvideo_ic_arrow_right"))
-                    .width($r('app.integer.shortvideo_upgrade_text_font_size'))
+                    .width($r("app.integer.shortvideo_upgrade_text_font_size"))
                 }
                 .layoutWeight(1)
                 .justifyContent(FlexAlign.End)
               }
               .width('100%')
-              .height($r('app.integer.shortvideo_upgrade_height'))
+              .height($r("app.integer.shortvideo_upgrade_height"))
               .backgroundColor(Color.Gray)
-              .opacity($r('app.float.shortvideo_fabulous_opacity'))
-              .padding({ left: $r('app.integer.shortvideo_upgrade_padding'), right: $r('app.integer.shortvideo_upgrade_padding') })
+              .opacity($r("app.float.shortvideo_fabulous_opacity"))
+              .padding({
+                left: $r("app.integer.shortvideo_upgrade_padding"),
+                right: $r("app.integer.shortvideo_upgrade_padding")
+              })
               .justifyContent(FlexAlign.Start)
               .onClick(() => {
                 // 调用Toast显示提示：此样式仅为案例演示
-                promptAction.showToast({ message: $r('app.string.shortvideo_demo_toast_tips')});
+                promptAction.showToast({ message: $r("app.string.shortvideo_demo_toast_tips") });
               })
 
             }.width('100%').height('100%').padding(0)
 
             if (!this.playBoo) {
               Image($r("app.media.shortvideo_pau"))
-                .height($r('app.integer.shortvideo_play_icon_size'))
-                .width($r('app.integer.shortvideo_play_icon_size'))
+                .height($r("app.integer.shortvideo_play_icon_size"))
+                .width($r("app.integer.shortvideo_play_icon_size"))
                 .onClick(() => {
                   item.controller.start();
                   item.play = true;
                   this.playBoo = true;
                 })
             }
-          }.width('100%').height('100%').padding($r('app.integer.shortvideo_stack_padding'))
+          }.width('100%').height('100%').padding($r("app.integer.shortvideo_stack_padding"))
         }, (item: VideoData) => JSON.stringify(item))
       }
       .index(videoIndex) // 设置当前在容器中显示的子组件的索引值
@@ -240,6 +271,7 @@ export struct VideoSwiper {
        * 弹簧在振动过程中的减震力，使得弹簧振幅逐渐减小直至停止在平衡位置
        */
       .curve(curves.interpolatingSpring(-1, 1, 328, 34))
+      // .curve(Curve.Linear)
       .onChange((index) => {
         this.index = index;
         this.playBoo = true;
