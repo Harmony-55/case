@@ -18,7 +18,7 @@
     },
     {
       "name": "image_depthcopy_savepath",
-      "value": "图片已保存到如下路径：\n"
+      "value": "图片已保存到沙箱路径：\n"
     },
     {
       "name": "image_depthcopy_crop",

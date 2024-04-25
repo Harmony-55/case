@@ -13,16 +13,16 @@
  * limitations under the License.
  */
 
+import image from '@ohos.multimedia.image';                  // 导入Image模块
+import resourceManager from '@ohos.resourceManager';         // 导入资源管理模块
 import { promptAction } from '@kit.ArkUI';
 import { BusinessError } from '@ohos.base';
 import { logger } from '@ohos/base';
-import image from '@ohos.multimedia.image';                  // 导入Image模块
-import resourceManager from '@ohos.resourceManager';         // 导入资源管理模块
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 import { CropTasks, TaskData, cropTaskDatas } from '../model/AdjustData';
 import { savePixelMap } from '../util/FileUtil';
 import { copyPixelMap } from '../util/CopyObj';
 import { ImageCropConstants } from '../constants/ImageCropConstants';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 
 /**
  * PixelMap深拷贝实现步骤
@@ -41,6 +41,7 @@ export struct ImageDepthCopy {
   @State pixelMapDst: PixelMap | undefined | null = undefined;      // 目标PixelMap
   @State cropIndex: number = 0;                                     // 裁剪选项索引
   @State currentCropTask: number = CropTasks.NONE;                  // 裁剪任务
+  private toastDuration: number = 3000;                             // toast弹窗时长
 
   /**
    * 保存图片
@@ -54,12 +55,12 @@ export struct ImageDepthCopy {
           message: $r('app.string.image_depthcopy_save_confirm'),
           buttons: [
             {
-              text: $r('app.string.image_depthcopy_confirm'),
-              color: $r('app.color.image_depthcopy_confirm')
-            },
-            {
               text: $r('app.string.image_depthcopy_cancel'),
               color: $r('app.color.image_depthcopy_cancel')
+            },
+            {
+              text: $r('app.string.image_depthcopy_confirm'),
+              color: $r('app.color.image_depthcopy_confirm')
             }
           ]
         }, async (err, data) => {
@@ -67,16 +68,17 @@ export struct ImageDepthCopy {
             logger.error(TAG, 'showDialog err: ' + err);
             return;
           }
-          if (data.index === 0) {
+          if (data.index === 1) {
             // 确认保存图片
             const uri: string = await savePixelMap(getContext(this), this.pixelMapDst!);
             const strMsg: string = getContext(this)
               .resourceManager
               .getStringSync($r('app.string.image_depthcopy_savepath').id) + uri;
             logger.info(TAG, `imageInfo SavePath is ` + uri);
-            promptAction.showDialog({
+            promptAction.showToast({
               message: strMsg,
-              alignment: DialogAlignment.Center
+              duration: this.toastDuration
+
             });
           }
         });
