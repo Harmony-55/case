@@ -1,19 +1,19 @@
 {
   "integer": [
     {
-      "name": "title_font_size",
+      "name": "digging_hole_screen_title_font_size",
       "value": 16
     },
     {
-      "name": "text_padding_left",
+      "name": "digging_hole_screen_text_padding_left",
       "value": 12
     },
     {
-      "name": "text_padding_right",
+      "name": "digging_hole_screen_text_padding_right",
       "value": 16
     },
     {
-      "name": "text_margin_top",
+      "name": "digging_hole_screen_text_margin_top",
       "value": 14
     }
   ]
