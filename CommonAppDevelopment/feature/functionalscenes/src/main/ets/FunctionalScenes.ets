@@ -13,12 +13,11 @@
  * limitations under the License.
  */
 
+import { display } from '@kit.ArkUI';
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsRouter';
 import { SceneModuleInfo } from './model/SceneModuleInfo';
 import { WaterFlowDataSource } from './model/WaterFlowDataSource';
 import { TAB_DATA, TabDataModel } from './model/TabsData';
-import { display } from '@kit.ArkUI';
-import { FunctionalScenesConstants } from './model/FunctionalScenesConstants';
 
 /**
  * 主页瀑布流列表
@@ -221,14 +220,8 @@ struct methodPoints {
         DynamicsRouter.clear();
       }
       if (this.listData !== undefined) {
-        // 一多适配需要全屏转场时可加动画
-        if (this.listData.routerInfo.pageName === FunctionalScenesConstants.MUSICPLAYERPAGE) {
-          // 点击瀑布流Item时，根据点击的模块信息，将页面放入路由栈
-          DynamicsRouter.push(this.listData.routerInfo, this.listData.param, true);
-        } else {
-          // 点击瀑布流Item时，根据点击的模块信息，将页面放入路由栈
-          DynamicsRouter.push(this.listData.routerInfo, this.listData.param);
-        }
+        // 点击瀑布流Item时，根据点击的模块信息，将页面放入路由栈
+        DynamicsRouter.push(this.listData.routerInfo, this.listData.param);
       }
     })
   }

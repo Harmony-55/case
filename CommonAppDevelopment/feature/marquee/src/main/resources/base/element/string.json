@@ -73,8 +73,12 @@
       "value": "高铁"
     },
     {
-      "name": "marquee_scroll_width",
-      "value": "40%"
+      "name": "marquee_scroll_tablet_width",
+      "value": "25%"
+    },
+    {
+      "name": "marquee_scroll_phone_width",
+      "value": "30%"
     }
   ]
 }

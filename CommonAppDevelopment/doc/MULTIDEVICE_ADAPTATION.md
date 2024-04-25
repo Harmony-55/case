@@ -18,113 +18,119 @@
 
 #### 1.分屏的使用
 首先介绍的是本案例的关键特性`Navigation`的`mode`属性，原先采用的是`NavigationMode.Stack`，导航栏与内容区独立显示，相当于两个页面。
-那么使用`NavigationMode.Auto`，在API version 10及以上：窗口宽度>=600vp时，采用`Split`模式显示；窗口宽度<600vp时，采用`Stack`模式显示。
+现在采用当设备宽度>=600vp时，采用`Split`模式显示；设备宽度<600vp时，采用`Stack`模式显示。通过display.isFoldable()判断是否设备可折叠，如果可折叠
+通过display.on('foldStatusChange')来开启折叠设备折叠状态变化的监听，折叠时是`Stack`模式，半折叠和完全展开时采用`Split`模式。
 <br>源码参考[EntryView.ets](../product/entry/src/main/ets/pages/EntryView.ets)
 
 ```ts
+
+if (display.isFoldable()) {
+   this.regDisplayListener();
+} else {
+   if (this.screenW >= this.DEVICESIZE) {
+     this.navigationMode = NavigationMode.Split;
+   } else {
+     this.navigationMode = NavigationMode.Stack;
+   }
+}
+
+/**
+* 注册屏幕状态监听
+* @returns {void}
+*/
+regDisplayListener(): void {
+   this.changeNavigationMode(display.getFoldStatus());
+   display.on('foldStatusChange', async (curFoldStatus: display.FoldStatus) => {
+      // 同一个状态重复触发不做处理
+      if (this.curFoldStatus === curFoldStatus) {
+         return;
+      }
+      // 缓存当前折叠状态
+      this.curFoldStatus = curFoldStatus;
+      this.changeNavigationMode(this.curFoldStatus);
+   })
+}
+
+// 更改NavigationMode
+changeNavigationMode(status: number): void {
+   if (status === display.FoldStatus.FOLD_STATUS_FOLDED) {
+      this.navigationMode = NavigationMode.Stack;
+   } else {
+      this.navigationMode = NavigationMode.Split;
+   }
+}
+...
 Navigation(this.pageStack) { ... }
-  .backgroundColor($r('app.color.main_background_color'))
-  .hideTitleBar(true)
-  .navBarWidth(this.fullScreenSize)
-  .navDestination(this.pageMap)
-  .mode(NavigationMode.Auto)
+   .backgroundColor($r('app.color.main_background_color'))
+   .hideTitleBar(true)
+   .navBarWidth($r('app.string.entry_half_size'))
+   .hideNavBar(this.isFullScreen)
+   .navDestination(this.pageMap)
+   .mode(this.navigationMode)
 ```
 
+
 #### 2.模块全屏的使用以及Bug解决
-在`EntryView`的`Navigation`中设置`navBarWidth`，其值设置为由`@Provide`装饰器装饰过的变量，默认值为50%，作用是为了适配需要全屏的模块。
-目前只有折叠屏音乐播放器案例需要全屏，在对应模块的实现文件声明由`@Consume`装饰器装饰过的变量，更改变量的值就可以实现与后代组件双向同步的通信，从而改变
-`EntryView`中`navBarWidth`的宽度。<br>这只实现了全屏变换，可是原来`Navigation`更换模块时会有一个动画，会与全屏变换动画冲突，右半屏会出现上一个模块画面一闪而过的bug。这需要更改`isNeedFullScreen`的值来控制
-路由跳转时是否有动画显示。<br>源码参考:<br>[DynamicsRouter.ets](../feature/routermodule/src/main/ets/router/DynamicsRouter.ets)<br>
+在`EntryView`的`Navigation`中设置`hideNavBar`，其值设置为由`@Provide`装饰器装饰过的变量，默认值为false，作用是为了适配需要全屏的模块。
+在对应模块的实现文件声明由`@Consume`装饰器装饰过的变量，更改变量的值就可以实现与后代组件双向同步的通信，从而实时确定是否需要
+`hideNavBar`。<br>源码参考:<br>
 [MusicPlayerInfoComp.ets](../feature/foldablescreencases/src/main/ets/components/MusicPlayerInfoComp.ets)<br>[EntryView.ets](../product/entry/src/main/ets/pages/EntryView.ets)
 
 ```ts
  // EntryView.ets
  ...
- @Provide('fullScreenSize') fullScreenSize: string = '50%';
+ @Provide('isFullScreen') isFullScreen: boolean = false;
  ...
  Navigation(this.pageStack) { ... }
    .backgroundColor($r('app.color.main_background_color'))
    .hideTitleBar(true)
-   .navBarWidth(this.fullScreenSize)
+   .navBarWidth($r('app.string.entry_half_size'))
+   .hideNavBar(this.isFullScreen)
    .navDestination(this.pageMap)
-   .mode(NavigationMode.Auto)
+   .mode(this.navigationMode)
  ...
  
+ // FunctionalScenes.ets
+  if (this.isNeedClear) {
+     DynamicsRouter.clear();
+  }
+  if (this.listData !== undefined) {
+     // 点击瀑布流Item时，根据点击的模块信息，将页面放入路由栈
+     DynamicsRouter.push(this.listData.routerInfo, this.listData.param);
+  }
  
  // MusicPlayerInfoComp.ets
  ...
- @Consume('fullScreenSize') fullScreenSize: string;
+ // 通知Navigation组件隐藏导航栏
+ @Consume('isFullScreen') isFullScreen: boolean;
  ...
- aboutToAppear(): void {
-   ...
-   // 隐藏navigation导航栏，设置为全屏。
-   animateTo({
-     duration: 400,
-     curve: Curve.EaseInOut,
-   }, () => {
-     this.fullScreenSize = '0.01%';
-   })
-   ...
- }
- ...
- build() {
-   Flex({ direction: this.curFlexDirection }) {
-     Image($r('app.media.ic_public_back'))
-       .width($r('app.integer.font_size_music_title'))
-       .height($r('app.integer.font_size_music_title'))
-       .onClick(() => {
-         DynamicsRouter.pop()
-         // 呈现navigation导航栏，设置为半屏。
-         animateTo({
-           duration: 200,
-           curve: Curve.EaseInOut,
-         }, () => {
-           this.fullScreenSize = '50%';
-         })
-       })
-       .position({ x: $r('app.integer.image_position_x'), y: $r('app.integer.image_position_y') })
-       .fillColor(Color.White)
-     ...
-   }
- } 
-  
-  
- //DynamicsRouter.ets
- public static async push(routerInfo: RouterInfo, param?: string): Promise<void> {
-   ...
-   // 模块是否需要转场动画
-   let isNeedFullScreen: boolean = true;
-   // TODO：知识点：通过动态import的方式引入模块，在需要进入页面时才加载模块，可以减少主页面的初始化时间及占用的内存
-   await import(moduleName).then((result: ESObject) => {
-     ...
-     if (FullScreenArray.includes(moduleName)) {
-       isNeedFullScreen = false;
-     }
-   }, (error: ESObject) => {
-     // 动态加载模块失败时，打印错误日志
-     logger.error(LOGGER_TAG, error);
-   });
-   if (isImportSucceed) {
-     ...
-     // 查找到对应的路由栈进行跳转
-     DynamicsRouter.getNavPathStack().pushPath({ name: builderName, param: param }, isNeedFullScreen);
-     ...
-   }
+ navigationAnimation(isFullScreen: boolean): void {
+    animateTo({
+       duration: 200,
+       curve: Curve.EaseInOut,
+    }, () => {
+       this.isFullScreen = isFullScreen;
+    })
  }
 ```
 
 #### 3.主页Navigation弹出路由栈
-手机的`Navigation`采用`Stack`模式，手势右滑退出会自动`pop`路由栈，但是采用分栏可以直接点击跳转到下一模块，那么就需要在点击瀑布流的`FlowItem`的时刻`pop`上一个路由栈。<br>源码参考[FunctionalScenes.ets](../feature/functionalscenes/src/main/ets/FunctionalScenes.ets)。
+手机的`Navigation`采用`Stack`模式，手势右滑退出会自动`pop`路由栈，但是采用分栏可以直接点击跳转到下一模块，那么就需要在点击瀑布流的`FlowItem`的时刻`clear`上一个路由栈。<br>源码参考[FunctionalScenes.ets](../feature/functionalscenes/src/main/ets/FunctionalScenes.ets)。
 
 ```ts
   @Builder
   methodPoints(listData: SceneModuleInfo) {
-    ...
-    .onClick(() => {
-      DynamicsRouter.pop();
-      // 点击瀑布流Item时，根据点击的模块信息，将页面放入路由栈
-      DynamicsRouter.push(listData.routerInfo, listData.param);
-    })
+     ...
+     .onClick(() => {
+       // 平板采用点击切换案例，需要pop，手机则不需要，左滑时已pop。
+       if (this.isNeedClear) {
+          DynamicsRouter.clear();
+       }
+       if (this.listData !== undefined) {
+          // 点击瀑布流Item时，根据点击的模块信息，将页面放入路由栈
+          DynamicsRouter.push(this.listData.routerInfo, this.listData.param);
+       }
+     })
   }
 ```
 
@@ -153,17 +159,16 @@ Navigation(this.pageStack) { ... }
   
   //TakeTaxiDetailPage.ets
   ...
-  @State windowWidth: number = 0;
-  readonly componentsWindowWidth: number = 600;
-  ...
-  /**
-   * 获取应用主窗口的宽高
-   */
   aboutToAppear() {
-    window.getLastWindow(getContext(this), (err: BusinessError, data: window.Window) => {
-      let rect: window.Rect = data.getWindowProperties().windowRect;
-      this.windowWidth = px2vp(rect.width);
-    })
+     if (display.isFoldable()) {
+        this.regDisplayListener();
+     } else {
+        if (this.screenW >= this.DEVICESIZE) {
+           this.isCenter = true;
+        } else {
+           this.isCenter = false;
+        }
+     }
   }
   ...
   build() {
@@ -173,7 +178,7 @@ Navigation(this.pageStack) { ... }
       .bindSheet($$this.isShow, this.taxiContentBuilder(),
         {
           detents: TakeTaxiPageCommonConstants.SHEET_DETENTS,
-          preferType: this.windowWidth > this.componentsWindowWidth ? SheetType.CENTER : SheetType.POPUP,
+           preferType: this.isCenter ? SheetType.CENTER : SheetType.POPUP,
           ...
         }
       )
