@@ -466,7 +466,7 @@ OhosVideoCache是一个支持边播放边缓存的库，只需要将音视频的
 
 MpChart是一个包含各种类型图表的图表库，主要用于业务数据汇总，例如销售数据走势图，股价走势图等场景中使用，方便开发者快速实现图表UI，MpChart主要包括线形图、柱状图、饼状图、蜡烛图、气泡图、雷达图、瀑布图等自定义图表库。 本示例介绍了MpChart图表组件的使用方法。 该组件多用于可视化等场景。[详细说明文档](./CommonAppDevelopment/feature/barchart/src/main/ets/health/README.md)
 
-<img src="./CommonAppDevelopment/feature/barchart/src/main/resources/base/media/MpCharts.gif" width="200">
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/mp_charts.gif" width="200">
 
 #### 53.大文件拷贝案例（0302更新）
 
@@ -717,7 +717,7 @@ AKI提供了极简语法糖使用方式，一行代码完成JS与C/C++的无障�
 
 本示例介绍使用第三方库的Axios获取GBK格式的网络数据时，通过util实现GBK转换UTF-8格式。该场景多用于需要转换编码格式的应用。[详细说明文档](./CommonAppDevelopment/feature/gbktranscoding/README.md)。
 
-<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/friends_book.jpeg" width="200">
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/gbk_friends_book.jpeg" width="200">
 
 #### 11.读取Rawfile中文件部分内容案例（0127更新）
 
