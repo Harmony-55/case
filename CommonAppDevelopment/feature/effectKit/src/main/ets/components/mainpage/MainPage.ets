@@ -18,6 +18,7 @@ import effectKit from '@ohos.effectKit';
 import resourceManager from '@ohos.resourceManager';
 import window from '@ohos.window';
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import FaultLogger from '@ohos.faultLogger';
 
 /**
  * 实现步骤：
@@ -71,6 +72,11 @@ export struct MainPage {
     })
   }
 
+  async aboutToDisappear() {
+    let windowHight: window.Window = await window.getLastWindow(getContext(this));
+    await windowHight.setWindowLayoutFullScreen(false);
+  }
+
   build() {
     Column() {
       Swiper(this.swiperController) {
@@ -81,7 +87,10 @@ export struct MainPage {
         })
       }
       .width($r('app.string.effectKit_swiper_width'))
-      .padding({ left: $r('app.integer.effectKit_swiper_padding_left'), right: $r('app.integer.effectKit_swiper_padding_right') })
+      .padding({
+        left: $r('app.integer.effectKit_swiper_padding_left'),
+        right: $r('app.integer.effectKit_swiper_padding_right')
+      })
       .autoPlay(true)
       .interval(this.swiperInterval)
       .duration(this.swiperDuration)
