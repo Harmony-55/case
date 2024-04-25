@@ -16,6 +16,7 @@ import { SwiperComponent } from '@ohos/swipercomponent/Index';
 import { SearchComponent } from '@ohos/searchcomponent/Index';
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsRouter/Index';
 import { FunctionalScenes, SceneModuleInfo } from '@ohos/functionalscenes/Index';
+import { GlobalStateDialog, GlobalStateDialogManager } from '@ohos/base/Index';
 import { waterFlowData } from '../data/WaterFlowData';
 import { HelperView } from '../view/HelperView';
 import { promptAction } from '@kit.ArkUI';
@@ -42,6 +43,7 @@ struct EntryView {
     DynamicsRouter.init();
     // 存储初始数据用于搜索筛选
     AppStorage.setOrCreate('listData', this.listData)
+    GlobalStateDialogManager.getGlobalStateDialogNodeController().setUIContext(this.getUIContext());
     if (display.isFoldable()) {
       this.regDisplayListener();
     } else {
@@ -137,6 +139,9 @@ struct EntryView {
 
       // 帮助功能：在每个案例的右下角添加“帮助”功能
       HelperView()
+
+      // 全局状态保留能力弹窗
+      GlobalStateDialog()
     }
     .alignContent(Alignment.BottomEnd)
     .height('100%')
