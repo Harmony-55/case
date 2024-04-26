@@ -15,3 +15,4 @@
 
 export { logger } from './src/main/ets/log/Logger';
 export { FunctionDescription } from './src/main/ets/component/FunctionDescription';
+export { GlobalStateDialog, GlobalStateDialogManager } from './src/main/ets/component/GlobalStateDialog';

@@ -38,11 +38,11 @@ export struct ShortVideo {
       }
       Row() {
         Image($r("app.media.shortvideo_search_icon"))
-          .width($r('app.integer.shortvideo_search_icon_width'))
-          .height($r('app.integer.shortvideo_search_icon_height'))
+          .width($r("app.integer.shortvideo_search_icon_width"))
+          .height($r("app.integer.shortvideo_search_icon_height"))
           .onClick(() => {
             // 调用Toast显示提示：此样式仅为案例演示
-            promptAction.showToast({ message: $r('app.string.shortvideo_demo_toast_tips')});
+            promptAction.showToast({ message: $r("app.string.shortvideo_demo_toast_tips")});
           })
         List({ scroller: this.scroller }) {
           /*
@@ -54,21 +54,21 @@ export struct ShortVideo {
             ListItem() {
               Column() {
                 Text(item)
-                  .fontColor(this.currentIndex === index ? Color.White : $r('app.color.shortvideo_font_color'))
-                  .fontSize($r('app.integer.shortvideo_tab_font_size'))
+                  .fontColor(this.currentIndex === index ? Color.White : $r("app.color.shortvideo_ont_color"))
+                  .fontSize($r("app.integer.shortvideo_tab_font_size"))
                   .onClick(() => {
                     // 调用Toast显示提示：此样式仅为案例演示
-                    promptAction.showToast({ message: $r('app.string.shortvideo_demo_toast_tips')});
+                    promptAction.showToast({ message: $r("app.string.shortvideo_demo_toast_tips")});
                   })
                 Divider()
-                  .width(this.currentIndex === index ? $r('app.integer.shortvideo_tab_divider_width') : $r('app.integer.shortvideo_tab_divider_width_0'))
+                  .width(this.currentIndex === index ? $r("app.integer.shortvideo_tab_divider_width") : $r("app.integer.shortvideo_tab_divider_width_0"))
                   .strokeWidth(2)
                   .color(this.currentIndex === index ? Color.White : Color.Gray)
                   .margin({
-                    top: $r('app.integer.shortvideo_divider_margin_top')
+                    top: $r("app.integer.shortvideo_divider_margin_top")
                   })
               }
-              .padding({ top: $r('app.integer.shortvideo_tab_padding_top') })
+              .padding({ top: $r("app.integer.shortvideo_tab_padding_top") })
               .width('25%')
             }
           }, (item: string, index) => JSON.stringify(item))
@@ -78,14 +78,14 @@ export struct ShortVideo {
         .width('60%')
 
         Image($r("app.media.shortvideo_add1"))
-          .width($r('app.integer.shortvideo_add_icon_width'))
-          .height($r('app.integer.shortvideo_add_icon_width'))
+          .width($r("app.integer.shortvideo_add_icon_width"))
+          .height($r("app.integer.shortvideo_add_icon_width"))
           .onClick(() => {
             // 调用Toast显示提示：此样式仅为案例演示
-            promptAction.showToast({ message: $r('app.string.shortvideo_demo_toast_tips')})
+            promptAction.showToast({ message: $r("app.string.shortvideo_demo_toast_tips")})
           })
       }
-      .height($r('app.integer.shortvideo_tab_list_height'))
+      .height($r("app.integer.shortvideo_tab_list_height"))
       .width('100%')
       .alignItems(VerticalAlign.Center)
       .justifyContent(FlexAlign.SpaceAround)
