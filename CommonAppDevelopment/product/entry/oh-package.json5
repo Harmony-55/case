@@ -207,5 +207,7 @@
     "@ohos/webpagesnapshot": "file:../../feature/webpagesnapshot",
     // Navigation路由拦截案例
     "@ohos/navigationinterceptor": "file:../../feature/navigationinterceptor"
+    // 语音录制和声音动效实现
+    "@ohos/voicerecordynamiceffect": "file:../../feature/voicerecordynamiceffect",
   }
 }
