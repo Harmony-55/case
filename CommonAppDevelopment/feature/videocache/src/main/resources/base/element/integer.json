@@ -15,6 +15,18 @@
     {
       "name": "video_cache_download_progress_size",
       "value": 40
+    },
+    {
+      "name": "video_cache_cases_back_image_size",
+      "value": 25
+    },
+    {
+      "name": "video_cache_cases_back_image_position",
+      "value": 0
+    },
+    {
+      "name": "video_cache_cases_back_image_zIndex",
+      "value": 0
     }
   ]
 }

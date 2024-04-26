@@ -13,8 +13,9 @@
  * limitations under the License.
  */
 
-import Constants from '../../utils/Constants';
+import { display } from '@kit.ArkUI';
 import { CardInfo } from '../model/CardModel';
+import Constants from '../../utils/Constants';
 
 /**
  * 卡片组件的实现。
@@ -29,6 +30,9 @@ export default struct CardComponent {
   };
   @State cardWith: number = this.cardInfo.width;
   @State cardHeight: number = this.cardInfo.height;
+  @State isTablet: boolean = false;
+  @State screenW: number = px2vp(display.getDefaultDisplaySync().width);
+  private readonly DEVICESIZE: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
   // 卡片偏移量
   @Prop cardOffset: number = 0;
   // 图片预览窗口是否出现的标志位
@@ -39,6 +43,11 @@ export default struct CardComponent {
   @Prop showingCard: number = 0;
 
   aboutToAppear(): void {
+    if ((display.isFoldable() && display.getFoldStatus() === display.FoldStatus.FOLD_STATUS_EXPANDED) || this.screenW >= this.DEVICESIZE) {
+      this.isTablet = true;
+    } else {
+      this.isTablet = false;
+    }
     this.cardWith = this.cardInfo.width;
     this.cardHeight = this.cardInfo.height;
   }
@@ -95,12 +104,13 @@ export default struct CardComponent {
     .alignItems(VerticalAlign.Center)
   }
 
-  @Builder photoShowBuilder(img: Resource, id: string) {
+  @Builder
+  photoShowBuilder(img: Resource, id: string) {
     Column() {
       Image(img)
         .borderRadius($r('app.integer.card_swiper_photo_radius'))
         .geometryTransition(id, { follow: true })
-        .width($r('app.string.card_swiper_photo_preview_width'))
+        .width(this.isTablet ? $r('app.string.card_swiper_tablet_preview_width') : $r('app.string.card_swiper_photo_preview_width'))
         .transition(TransitionEffect.opacity(Constants.OPACITY))
     }
     .width($r('app.string.card_swiper_full_size'))
