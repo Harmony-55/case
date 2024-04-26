@@ -44,10 +44,10 @@ export struct CustomFaceDialog {
       .maxCount(FaceGridConstants.GRID_MAX_COUNT)
       .columnsTemplate("1fr 1fr 1fr 1fr 1fr 1fr") // 分成6份
       .rowsGap(FaceGridConstants.ROWS_GAP)
-      .margin($r('app.integer.grid_item_margin'))
-      .width($r('app.string.chat_layout_100'))
+      .margin($r('app.integer.chat_with_expression_grid_item_margin'))
+      .width($r('app.string.chat_with_expression_layout_100'))
     }
-    .backgroundColor($r('app.color.message_body_background'))
-    .width($r('app.string.chat_layout_100'))
+    .backgroundColor($r('app.color.chat_with_expression_message_body_background'))
+    .width($r('app.string.chat_with_expression_layout_100'))
   }
 }

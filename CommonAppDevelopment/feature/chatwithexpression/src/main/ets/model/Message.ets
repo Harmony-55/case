@@ -14,34 +14,36 @@
  */
 
 import { BasicDataSource } from './BasicDataSource';
+import { SpanType } from '../constants/ChatConstants';
 
-// 聊天内容样式
-const META: string = '<meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0">';
-const P_STYLE_PREFIX_1: string = '<p style="font-size: ';
-const P_STYLE_PREFIX_2: string = ';  vertical-align: middle; width: auto; line-height: ';
-const P_STYLE_PREFIX_3: string = ';">';
-const P_STYLE_SUFFIX: string = '</p>';
+/**
+ * 聊天内容item
+ */
+export class SpanItem {
+  spanType: SpanType;
+  text: string;
+  imgSrc: string;
+  constructor(spanType: SpanType, text: string, imgSrc: string) {
+    this.spanType = spanType;
+    this.text = text;
+    this.imgSrc = imgSrc;
+  }
+}
 
-// 聊天信息
+/**
+ * 聊天信息
+ */
 export class MessageBase {
-  msgBody: string = ''; // 消息体
-  height: number = 0; // 消息高度
-  width: number = 0; // 消息宽度
+  maxWidth: number = 0; // 最大宽度
   isSelf: boolean = true; // 是否本人发言
   userName: string = ''; // 发言人信息
   profilePicture: string = '' // 发言人头像
-
-  constructor(msg: string, self: boolean, width: number, height: number, userName: string, profilePicture: string, fontSize: number, lineHeight: number) {
-    this.msgBody = META + P_STYLE_PREFIX_1 + fontSize.toString() + 'px' + P_STYLE_PREFIX_2 + lineHeight.toString() + 'px' + P_STYLE_PREFIX_3 + msg + P_STYLE_SUFFIX;
+  spanItems: Array<SpanItem> = []; // Span、ImageSpan 信息列表
+  constructor(self: boolean, userName: string, profilePicture: string, maxWidth: number) {
     this.isSelf = self;
-    this.width = width;
-    this.height = height;
     this.userName = userName;
     this.profilePicture = profilePicture;
-  }
-
-  toString(): string {
-    return this.msgBody + '  ';
+    this.maxWidth = maxWidth;
   }
 }
 
