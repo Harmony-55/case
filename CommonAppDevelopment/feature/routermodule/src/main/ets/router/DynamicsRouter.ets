@@ -69,7 +69,7 @@ export class DynamicsRouter {
   }
 
   // 通过获取页面栈跳转到指定页面
-  public static async push(routerInfo: RouterInfo, param?: string, isAnimated?: boolean): Promise<void> {
+  public static async push(routerInfo: RouterInfo, param?: string): Promise<void> {
     // TODO：知识点：在路由模块的动态路由.push()中调用拦截方法，如果未登陆且跳转页面为需要拦截的页面，则跳转到登录页
     if (Interceptor.interceptor(routerInfo)) {
       return;
@@ -96,7 +96,7 @@ export class DynamicsRouter {
       // 使用moduleName和pageName生成builderName，通过pushPath加载页面
       const builderName: string = moduleName + "/" + pageName;
       // 查找到对应的路由栈进行跳转
-      DynamicsRouter.getNavPathStack().pushPath({ name: builderName, param: param }, isAnimated);
+      DynamicsRouter.getNavPathStack().pushPath({ name: builderName, param: param });
       // 自定义栈也加入指定页面
       DynamicsRouter.routerStack.push(routerInfo);
       const referrerModel: RouterInfo = DynamicsRouter.routerStack[DynamicsRouter.routerStack.length - 2];

@@ -1,15 +1,15 @@
 {
   "string": [
     {
-      "name": "swiper_width",
+      "name": "effectKit_swiper_width",
       "value": "100%"
     },
     {
-      "name": "column_width",
+      "name": "effectKit_column_width",
       "value": "100%"
     },
     {
-      "name": "column_height",
+      "name": "effectKit_column_height",
       "value": "100%"
     }
   ]

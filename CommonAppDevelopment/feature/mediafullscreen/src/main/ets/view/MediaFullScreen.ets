@@ -21,7 +21,7 @@ import { XVideoComponent } from './XComponentVideo';
 // window.setWindowSystemBarEnable方法的预设值，设置窗口全屏模式时状态栏和导航栏是否显示
 const WINDOW_SYSTEM_BAR: Array<'status' | 'navigation'> = ['navigation', 'status'];
 const LAYOUT_WEIGHT: number = 1; // 自动分配剩余空间
-const JSON_URI: string = 'mockData.json'; // 获取mock数据的json名称
+const JSON_URI: string = 'media_full_screen_mockData.json'; // 获取mock数据的json名称
 const ASPECT_RATIO: number = 1.77777778; //元素宽高比
 
 /**
@@ -35,9 +35,11 @@ const ASPECT_RATIO: number = 1.77777778; //元素宽高比
 
 @Component
 export struct MediaFullScreen {
+  @State isLandscape: boolean = false; // 是否横屏状态
   @State cachedCountNumber: number = 6; // 懒加载缓存数
   @State contentData: FlowItemContentsData = new FlowItemContentsData(); // 瀑布流内容
   @State selectedVideo: string = ''; // 选择的视频名称
+  @Provide pageMediaFullScreen: NavPathStack = new NavPathStack();
   @State videoLocation: Area = {
     // 视频在屏幕中的位置信息
     width: 0,
@@ -60,32 +62,64 @@ export struct MediaFullScreen {
   }
 
   build() {
-    Column() {
-      // 引入自定义视频组件
-      XVideoComponent({ fileName: this.selectedVideo, videoLocation: this.videoLocation })
-      WaterFlow() {
-        // 性能知识点: LazyForEach 懒加载优化，详情请见 https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/performance/lazyforeach_optimization.md/
-        LazyForEach(this.contentData, (moment: FlowItemContent) => {
-          FlowItem() {
-            ReusableComponent({
-              moment,
-              selectedVideo: this.selectedVideo,
-              videoLocation: this.videoLocation
-            })
-          }
-          .width($r('app.string.video_width'))
-        }, (moment: FlowItemContent) => moment.id)
-      }
-      .columnsTemplate('1fr 1fr')
-      .columnsGap($r('app.integer.main_page_row_padding_left'))
-      .rowsGap($r('app.integer.main_page_row_padding_left'))
-      .cachedCount(this.cachedCountNumber) // 懒加载缓存配置
-      .width($r('app.string.layout_100'))
-      .height($r('app.string.layout_100'))
+    // 应用主页用NavDestination承载，用于显示Navigation的内容区
+    Navigation(this.pageMediaFullScreen) {
+
     }
-    .backgroundColor($r('app.color.friends_page_search_border_color'))
-    .height($r('app.string.layout_100'))
-    .layoutWeight(LAYOUT_WEIGHT)
+    .mode(NavigationMode.Stack)
+    .onAppear(() => {
+      this.pageMediaFullScreen.pushPathByName("MediaFullScreen", null, false);
+    })
+    // 创建NavDestination组件，需使用此组件的onBackPressed回调拦截返回事件
+    .navDestination(this.videoArea)
+  }
+
+  @Builder
+  videoArea() {
+    // 性能知识点: 功能是以har的形式集成在主工程中，没有@Entry修饰的组件，无法使用@Entry组件的onBackPress生命周期函数。
+    NavDestination() {
+      Column() {
+        // 引入自定义视频组件
+        XVideoComponent({
+          fileName: this.selectedVideo,
+          videoLocation: this.videoLocation,
+          isLandscape: this.isLandscape
+        })
+        WaterFlow() {
+          // 性能知识点: LazyForEach 懒加载优化，详情请见 https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/performance/lazyforeach_optimization.md/
+          LazyForEach(this.contentData, (moment: FlowItemContent) => {
+            FlowItem() {
+              ReusableComponent({
+                moment,
+                selectedVideo: this.selectedVideo,
+                videoLocation: this.videoLocation
+              })
+            }
+            .width($r('app.string.media_full_screen_video_width'))
+          }, (moment: FlowItemContent) => moment.id)
+        }
+        .columnsTemplate('1fr 1fr')
+        .columnsGap($r('app.integer.media_full_screen_main_page_row_padding_left'))
+        .rowsGap($r('app.integer.media_full_screen_main_page_row_padding_left'))
+        .cachedCount(this.cachedCountNumber) // 懒加载缓存配置
+        .width($r('app.string.media_full_screen_layout_100'))
+        .height($r('app.string.media_full_screen_layout_100'))
+      }
+      .backgroundColor($r('app.color.media_full_screen_search_border_color'))
+      .height($r('app.string.media_full_screen_layout_100'))
+      .layoutWeight(LAYOUT_WEIGHT)
+    }
+    .hideTitleBar(true)
+    // TODO：知识点：返回时通过弹窗拦截，点击弹窗不保存按钮直接返回主界面，点击保存按钮将数据写入到preferences实例中，持久化存储数据
+    .onBackPressed(() => {
+      if (this.selectedVideo === '') {
+        DynamicsRouter.pop();
+        return true;
+      } else {
+        this.isLandscape = !this.isLandscape;
+        return true;
+      }
+    })
   }
 }
 
@@ -103,9 +137,9 @@ struct ReusableComponent {
         Image($r(`app.media.${this.moment.mediaPreview}`))
           .width('100%')
           .aspectRatio(ASPECT_RATIO)
-        Image($r('app.media.play'))
-          .width($r('app.integer.main_page_icon_play_width'))
-          .height($r('app.integer.main_page_icon_play_height'))
+        Image($r("app.media.media_full_screen_play"))
+          .width($r('app.integer.media_full_screen_main_page_icon_play_width'))
+          .height($r('app.integer.media_full_screen_main_page_icon_play_height'))
       }
       .onClick((event?: ClickEvent) => {
         if (this.selectedVideo !== '') {
@@ -118,35 +152,35 @@ struct ReusableComponent {
       })
 
       Text(this.moment.text)
-        .lineHeight($r('app.integer.main_page_useName_line_height'))
-        .fontFamily($r('app.string.harmony_hei_ti'))
+        .lineHeight($r('app.integer.media_full_screen_main_page_useName_line_height'))
+        .fontFamily($r('app.string.media_full_screen_harmony_hei_ti'))
         .fontWeight(FontWeight.Medium)
-        .fontSize($r('app.integer.main_page_userText_fontSize'))
-        .fontColor($r('app.color.title_font_color'))
-        .padding($r('app.integer.main_page_row_padding_left'))
+        .fontSize($r('app.integer.media_full_screen_main_page_userText_fontSize'))
+        .fontColor($r('app.color.media_full_screen_title_font_color'))
+        .padding($r('app.integer.media_full_screen_main_page_row_padding_left'))
       Row() {
         Image($r(`app.media.${this.moment.user.userImage}`))
           .autoResize(false)
-          .width($r('app.integer.main_page_user_image_width'))
-          .height($r('app.integer.main_page_user_image_height'))
-          .borderRadius($r('app.integer.main_page_user_image_border_radius'))
+          .width($r('app.integer.media_full_screen_main_page_user_image_width'))
+          .height($r('app.integer.media_full_screen_main_page_user_image_height'))
+          .borderRadius($r('app.integer.media_full_screen_main_page_user_image_border_radius'))
         Text(this.moment.user.userName)
-          .fontSize($r('app.integer.main_page_useName_fontSize'))
-          .fontColor($r('app.color.title_font_color'))
-          .lineHeight($r('app.integer.main_page_userText_line_height'))
-          .fontFamily($r('app.string.harmony_hei_ti'))
-          .margin({ left: $r('app.integer.main_page_user_col_margin_left') })
+          .fontSize($r('app.integer.media_full_screen_main_page_useName_fontSize'))
+          .fontColor($r('app.color.media_full_screen_title_font_color'))
+          .lineHeight($r('app.integer.media_full_screen_main_page_userText_line_height'))
+          .fontFamily($r('app.string.media_full_screen_harmony_hei_ti'))
+          .margin({ left: $r('app.integer.media_full_screen_main_page_user_col_margin_left') })
           .layoutWeight(LAYOUT_WEIGHT)
       }
       .padding({
-        left: $r('app.integer.main_page_row_padding_left'),
-        right: $r('app.integer.main_page_row_padding_right'),
-        top: $r('app.integer.main_page_row_padding_top'),
-        bottom: $r('app.integer.main_page_row_padding_bottom')
+        left: $r('app.integer.media_full_screen_main_page_row_padding_left'),
+        right: $r('app.integer.media_full_screen_main_page_row_padding_right'),
+        top: $r('app.integer.media_full_screen_main_page_row_padding_top'),
+        bottom: $r('app.integer.media_full_screen_main_page_row_padding_bottom')
       })
     }
-    .shadow({ radius: $r('app.integer.stack_shadow_radius'), color: Color.Gray })
-    .border({ radius: $r('app.integer.main_page_row_padding_left') })
+    .shadow({ radius: $r('app.integer.media_full_screen_stack_shadow_radius'), color: Color.Gray })
+    .border({ radius: $r('app.integer.media_full_screen_main_page_row_padding_left') })
     .backgroundColor(Color.White)
     .alignItems(HorizontalAlign.Start)
   }

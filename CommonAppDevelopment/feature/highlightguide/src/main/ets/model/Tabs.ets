@@ -20,8 +20,8 @@ const RADIUS = 2;
 
 @Component
 export struct Tab {
-  @State fontColor: Resource = $r('app.color.unselect_font_color');
-  @State selectedFontColor: Resource = $r('app.color.select_font_color');
+  @State fontColor: Resource = $r('app.color.highlightguide_unselect_font_color');
+  @State selectedFontColor: Resource = $r('app.color.highlightguide_select_font_color');
   @State currentIndex: number = 0;
   @State changeValue: string = '';
   @State numbers: Resource[] = [
@@ -43,14 +43,14 @@ export struct Tab {
   tabBuilder(index: number, name: Resource, icon: Resource) {
     Column() {
       Image(icon)
-        .width($r('app.integer.builder_size'))
-        .height($r('app.integer.builder_size'))
+        .width($r('app.integer.highlightguide_builder_size'))
+        .height($r('app.integer.highlightguide_builder_size'))
 
       Text(name)
         .fontColor(this.currentIndex === index ? this.selectedFontColor : this.fontColor)
         .fontWeight(this.currentIndex === index ? FONT_WEIGHT_SELECT : FONT_WEIGHT)
-        .fontSize($r('app.integer.access_font_size'))
-        .lineHeight($r('app.integer.line_height'))
+        .fontSize($r('app.integer.highlightguide_access_font_size'))
+        .lineHeight($r('app.integer.highlightguide_line_height'))
     }
     .width('100%')
   }
@@ -69,25 +69,25 @@ export struct Tab {
             placeholder: 'Type to search...',
             controller: this.controller
           })
-            .width($r('app.integer.swiper_width'))
-            .height($r('app.integer.search_height'))
-            .backgroundColor($r('app.color.module_back_ground'))
+            .width($r('app.integer.highlightguide_swiper_width'))
+            .height($r('app.integer.highlightguide_search_height'))
+            .backgroundColor($r('app.color.highlightguide_module_back_ground'))
             .placeholderColor(Color.Grey)
             .placeholderFont({
-              size: $r('app.integer.access_font_size'),
+              size: $r('app.integer.highlightguide_access_font_size'),
               weight: FONT_WEIGHT
             })
             .textFont({
-              size: $r('app.integer.access_font_size'),
+              size: $r('app.integer.highlightguide_access_font_size'),
               weight: FONT_WEIGHT
             })
             .enableKeyboardOnFocus(false)
 
           Row()
-            .width($r('app.integer.swiper_width'))
-            .height($r('app.integer.high_light_swiper_height'))
-            .backgroundColor($r('app.color.module_back_ground'))
-            .borderRadius($r('app.integer.border_radius'))
+            .width($r('app.integer.highlightguide_swiper_width'))
+            .height($r('app.integer.highlightguide_high_light_swiper_height'))
+            .backgroundColor($r('app.color.highlightguide_module_back_ground'))
+            .borderRadius($r('app.integer.highlightguide_border_radius'))
 
           Grid() {
             // TODO：知识点：使用ForEach加载简易布局，数据源不变，自动为组件生成键值
@@ -95,16 +95,16 @@ export struct Tab {
               GridItem() {
                 Column() {
                   Image(day)
-                    .width($r('app.integer.sort_order_width'))
-                    .height($r('app.integer.sort_order_height'))
+                    .width($r('app.integer.highlightguide_sort_order_width'))
+                    .height($r('app.integer.highlightguide_sort_order_height'))
 
                   Text() {
-                    Span($r('app.string.grid_module'))
+                    Span($r('app.string.highlightguide_grid_module'))
                     Span(this.numbers.indexOf(day) + '')
                   }
-                  .fontSize($r('app.integer.access_font_size'))
+                  .fontSize($r('app.integer.highlightguide_access_font_size'))
                   .margin({
-                    top: $r('app.integer.common_margin_top')
+                    top: $r('app.integer.highlightguide_common_margin_top')
                   })
                 }
               }
@@ -120,99 +120,99 @@ export struct Tab {
           .columnsTemplate('1fr 1fr 1fr 1fr')
           .rowsTemplate('1fr 1fr')
           .columnsGap(10)
-          .width($r('app.integer.grid_width'))
-          .height($r('app.integer.high_light_swiper_height'))
+          .width($r('app.integer.highlightguide_grid_width'))
+          .height($r('app.integer.highlightguide_high_light_swiper_height'))
           .margin({
-            top: $r('app.integer.common_margin')
+            top: $r('app.integer.highlightguide_common_margin')
           })
 
           Row() {
             Row({
               space: SPACE
             }) {
-              Text($r('app.string.module_text'))
+              Text($r('app.string.highlightguide_module_text'))
                 .margin({
-                  left: $r('app.integer.text_left')
+                  left: $r('app.integer.highlightguide_text_left')
                 })
-              Text($r('app.string.test_number1'))
-                .fontSize($r('app.integer.mid_font_size'))
+              Text($r('app.string.highlightguide_test_number1'))
+                .fontSize($r('app.integer.highlightguide_mid_font_size'))
                 .fontColor(Color.Red)
             }
 
             Row({
               space: SPACE
             }) {
-              Text($r('app.string.test_number2'))
-                .fontSize($r('app.integer.mid_font_size'))
+              Text($r('app.string.highlightguide_test_number2'))
+                .fontSize($r('app.integer.highlightguide_mid_font_size'))
                 .fontColor(Color.Red)
-              Text($r('app.string.test_number3'))
-                .fontSize($r('app.integer.mid_font_size'))
+              Text($r('app.string.highlightguide_test_number3'))
+                .fontSize($r('app.integer.highlightguide_mid_font_size'))
                 .fontColor(Color.Red)
               Image($r('app.media.ic_public_arrow_right'))
-                .width($r('app.integer.sort_order_width'))
-                .height($r('app.integer.sort_order_height'))
+                .width($r('app.integer.highlightguide_sort_order_width'))
+                .height($r('app.integer.highlightguide_sort_order_height'))
                 .margin({
-                  right: $r('app.integer.image_right')
+                  right: $r('app.integer.highlightguide_image_right')
                 })
             }
           }
           .justifyContent(FlexAlign.SpaceBetween)
           .width('100%')
-          .padding($r('app.integer.common_margin'))
+          .padding($r('app.integer.highlightguide_common_margin'))
 
           Row()
-            .width($r('app.integer.swiper_width'))
-            .height($r('app.integer.high_light_swiper_height'))
-            .backgroundColor($r('app.color.module_back_ground'))
-            .borderRadius($r('app.integer.border_radius'))
+            .width($r('app.integer.highlightguide_swiper_width'))
+            .height($r('app.integer.highlightguide_high_light_swiper_height'))
+            .backgroundColor($r('app.color.highlightguide_module_back_ground'))
+            .borderRadius($r('app.integer.highlightguide_border_radius'))
           Row() {
-            Text($r('app.string.module_text'))
+            Text($r('app.string.highlightguide_module_text'))
               .margin({
-                left: $r('app.integer.text_left')
+                left: $r('app.integer.highlightguide_text_left')
               })
             Image($r('app.media.ic_public_arrow_right'))
-              .width($r('app.integer.sort_order_width'))
-              .height($r('app.integer.sort_order_height'))
+              .width($r('app.integer.highlightguide_sort_order_width'))
+              .height($r('app.integer.highlightguide_sort_order_height'))
               .margin({
-                right: $r('app.integer.image_right')
+                right: $r('app.integer.highlightguide_image_right')
               })
           }
           .justifyContent(FlexAlign.SpaceBetween)
           .width('100%')
-          .padding($r('app.integer.common_margin'))
+          .padding($r('app.integer.highlightguide_common_margin'))
         }
         .width('100%')
         .height('100%')
         .alignItems(HorizontalAlign.Center)
-      }.tabBar(this.tabBuilder(0, $r('app.string.tab_bar1'), $r("app.media.ic_public_home_filled")))
+      }.tabBar(this.tabBuilder(0, $r('app.string.highlightguide_tab_bar1'), $r("app.media.ic_public_home_filled")))
 
       TabContent() {
-        Text($r('app.string.custom_text'))
+        Text($r('app.string.highlightguide_custom_text'))
           .width('100%').height('100%')
       }
-      .tabBar(this.tabBuilder(1, $r('app.string.tab_bar2'), $r('app.media.ic_contacts_company')))
+      .tabBar(this.tabBuilder(1, $r('app.string.highlightguide_tab_bar2'), $r('app.media.ic_contacts_company')))
 
       TabContent() {
-        Text($r('app.string.custom_text'))
+        Text($r('app.string.highlightguide_custom_text'))
           .width('100%').height('100%')
       }
-      .tabBar(this.tabBuilder(2, $r('app.string.tab_bar3'), $r('app.media.ic_gallery_puzzle')))
+      .tabBar(this.tabBuilder(2, $r('app.string.highlightguide_tab_bar3'), $r('app.media.ic_gallery_puzzle')))
 
       TabContent() {
-        Text($r('app.string.custom_text'))
+        Text($r('app.string.highlightguide_custom_text'))
           .width('100%').height('100%')
       }
-      .tabBar(this.tabBuilder(3, $r('app.string.tab_bar4'), $r('app.media.ic_public_contacts')))
+      .tabBar(this.tabBuilder(3, $r('app.string.highlightguide_tab_bar4'), $r('app.media.ic_public_contacts')))
     }
     .vertical(false)
     .barMode(BarMode.Fixed)
-    .barWidth($r('app.integer.tab_bar_width'))
-    .barHeight($r('app.integer.tab_bar_height'))
+    .barWidth($r('app.integer.highlightguide_tab_bar_width'))
+    .barHeight($r('app.integer.highlightguide_tab_bar_height'))
     .onChange((index: number) => {
       this.currentIndex = index;
     })
-    .width($r('app.integer.tab_bar_width'))
+    .width($r('app.integer.highlightguide_tab_bar_width'))
     .height('100%')
-    .backgroundColor($r('app.color.tab_back_ground'))
+    .backgroundColor($r('app.color.highlightguide_tab_back_ground'))
   }
 }

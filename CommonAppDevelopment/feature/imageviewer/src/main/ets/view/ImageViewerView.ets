@@ -42,10 +42,7 @@ export struct ImageViewerView {
    */
   aboutToAppear(): void {
     const resourceDir: string = this.context.resourceDir;
-    const files: string[] = fs.listFileSync(resourceDir);
-    for (let f of files) {
-      this.imageDataSource.pushData(resourceDir + '/' + f);
-    }
+    this.imageDataSource.pushData(resourceDir + '/' + ImageViewerConstants.IMAGE_NAME);
   }
 
   build() {
@@ -53,15 +50,15 @@ export struct ImageViewerView {
       // TODO：性能知识点：懒加载
       LazyForEach(this.imageDataSource, (item: string, index: number) => {
         ImageItemView({ imageUri: item, isEnableSwipe: this.isEnableSwipe })
-          .width($r("app.string.image_item_width"))
-          .height($r("app.string.image_item_height"))
+          .width($r("app.string.imageviewer_image_item_width"))
+          .height($r("app.string.imageviewer_image_item_height"))
       })
     }
     .onClick(() => {
       this.bgc = this.bgc === Color.White ? Color.Black : Color.White;
     })
-    .width($r("app.string.full_size"))
-    .height($r("app.string.full_size"))
+    .width($r("app.string.imageviewer_full_size"))
+    .height($r("app.string.imageviewer_full_size"))
     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
     .autoPlay(false)
     .disableSwipe(!this.isEnableSwipe)

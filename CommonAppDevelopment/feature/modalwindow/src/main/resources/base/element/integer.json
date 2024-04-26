@@ -1,67 +1,67 @@
 {
   "integer": [
     {
-      "name": "border_radius",
+      "name": "modalwindow_border_radius",
       "value": 8
     },
     {
-      "name": "border_radius_mid",
+      "name": "modalwindow_border_radius_mid",
       "value": 16
     },
     {
-      "name": "other_ways_border_radius",
+      "name": "modalwindow_other_ways_border_radius",
       "value": 16
     },
     {
-      "name": "duration",
+      "name": "modalwindow_duration",
       "value": 800
     },
     {
-      "name": "user_image_height",
+      "name": "modalwindow_user_image_height",
       "value": 40
     },
     {
-      "name": "font_size_mid",
+      "name": "modalwindow_font_size_mid",
       "value": 20
     },
     {
-      "name": "font_size_big",
+      "name": "modalwindow_font_size_big",
       "value": 25
     },
     {
-      "name": "padding_default",
+      "name": "modalwindow_padding_default",
       "value": 12
     },
     {
-      "name": "padding_to_top",
+      "name": "modalwindow_padding_to_top",
       "value": 200
     },
     {
-      "name": "padding_mid",
+      "name": "modalwindow_padding_mid",
       "value": 20
     },
     {
-      "name": "height_fifty",
+      "name": "modalwindow_height_fifty",
       "value": 50
     },
     {
-      "name": "height_twenty_five",
+      "name": "modalwindow_height_twenty_five",
       "value": 25
     },
     {
-      "name": "margin_default",
+      "name": "modalwindow_margin_default",
       "value": 10
     },
     {
-      "name": "margin_mid",
+      "name": "modalwindow_margin_mid",
       "value": 20
     },
     {
-      "name": "other_ways_icon_height",
+      "name": "modalwindow_other_ways_icon_height",
       "value": 32
     },
     {
-      "name": "arrow_right_height",
+      "name": "modalwindow_arrow_right_height",
       "value": 16
     }
   ]

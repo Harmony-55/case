@@ -44,34 +44,34 @@ export struct DefaultLogin {
     Column({ space: SPACE_TEN }) {
       Row({ space: SPACE_TEN }) {
         Image($r('app.media.batman'))
-          .width($r('app.integer.user_image_height'))
-          .height($r('app.integer.user_image_height'))
+          .width($r('app.integer.modalwindow_user_image_height'))
+          .height($r('app.integer.modalwindow_user_image_height'))
         Column({ space: SPACE_TEN }) {
-          Text($r('app.string.welcome_back'))
+          Text($r('app.string.modalwindow_welcome_back'))
             .fontWeight(FontWeight.Bold)
-            .fontSize($r('app.integer.font_size_mid'))
+            .fontSize($r('app.integer.modalwindow_font_size_mid'))
             .fontColor(Color.Black)
 
-          Text($r('app.string.more_wonderful_after_login'))
-            .fontColor($r('app.color.grey_3'))
+          Text($r('app.string.modalwindow_more_wonderful_after_login'))
+            .fontColor($r('app.color.modalwindow_grey_3'))
         }
         .alignItems(HorizontalAlign.Start)
       }
       .alignItems(VerticalAlign.Center)
-      .width($r('app.string.size_full'))
+      .width($r('app.string.modalwindow_size_full'))
 
       Text(this.userName)
-        .fontColor($r('app.color.grey_3'))
+        .fontColor($r('app.color.modalwindow_grey_3'))
         .fontWeight(FontWeight.Bold)
-        .padding({ left: $r('app.integer.padding_default') })
-        .height($r('app.integer.user_image_height'))
-        .width($r('app.string.size_full'))
-        .borderRadius($r('app.integer.border_radius'))
-        .backgroundColor($r('app.color.grey_e'))
+        .padding({ left: $r('app.integer.modalwindow_padding_default') })
+        .height($r('app.integer.modalwindow_user_image_height'))
+        .width($r('app.string.modalwindow_size_full'))
+        .borderRadius($r('app.integer.modalwindow_border_radius'))
+        .backgroundColor($r('app.color.modalwindow_grey_e'))
 
-      Text($r('app.string.verify_server_tip'))
-        .fontColor($r('app.color.grey_6'))
-        .width($r('app.string.size_full'))
+      Text($r('app.string.modalwindow_verify_server_tip'))
+        .fontColor($r('app.color.modalwindow_grey_6'))
+        .width($r('app.string.modalwindow_size_full'))
         .textAlign(TextAlign.Start)
 
       Row() {
@@ -82,47 +82,47 @@ export struct DefaultLogin {
           })
         ReadAgreement()
       }
-      .width($r('app.string.size_full'))
+      .width($r('app.string.modalwindow_size_full'))
       .alignItems(VerticalAlign.Center)
 
-      Button($r('app.string.phone_start_login'))
+      Button($r('app.string.modalwindow_phone_start_login'))
         .fontColor(Color.White)
-        .borderRadius($r('app.integer.border_radius'))
+        .borderRadius($r('app.integer.modalwindow_border_radius'))
         .type(ButtonType.Normal)
-        .backgroundColor($r('app.color.grey_2'))
+        .backgroundColor($r('app.color.modalwindow_grey_2'))
         .onClick(() => {
           if (this.isConfirmed) {
             // 调用Toast显示登录成功提示
-            promptAction.showToast({ message: $r('app.string.login_success') });
+            promptAction.showToast({ message: $r('app.string.modalwindow_login_success') });
           } else {
             // 调用Toast显示请先阅读并同意协议提示
-            promptAction.showToast({ message: $r('app.string.please_read_and_agree') });
+            promptAction.showToast({ message: $r('app.string.modalwindow_please_read_and_agree') });
           }
         })
-        .width($r('app.string.size_full'))
-        .height($r('app.integer.height_fifty'))
+        .width($r('app.string.modalwindow_size_full'))
+        .height($r('app.integer.modalwindow_height_fifty'))
       Row() {
-        Text($r('app.string.other_way_login'))
-          .fontColor($r('app.color.grey_7'))
-          .backgroundColor($r('app.color.transparent_7'))
+        Text($r('app.string.modalwindow_other_way_login'))
+          .fontColor($r('app.color.modalwindow_grey_7'))
+          .backgroundColor($r('app.color.modalwindow_transparent_7'))
           .onClick(() => {
             this.isDefaultLogin = false;
           })
 
         Blank() // 在容器主轴方向上自动填充容器空余部分
 
-        Text($r('app.string.login_problems'))
-          .fontColor($r('app.color.grey_7'))
-          .backgroundColor($r('app.color.transparent_7'))
+        Text($r('app.string.modalwindow_login_problems'))
+          .fontColor($r('app.color.modalwindow_grey_7'))
+          .backgroundColor($r('app.color.modalwindow_transparent_7'))
           .onClick(() => {
             // 调用Toast显示遇到问题提示
-            promptAction.showToast({ message: $r('app.string.login_problems') });
+            promptAction.showToast({ message: $r('app.string.modalwindow_login_problems') });
           })
       }
-      .width($r('app.string.size_full'))
+      .width($r('app.string.modalwindow_size_full'))
     }
-    .width($r('app.string.size_full'))
-    .height($r('app.string.size_full'))
+    .width($r('app.string.modalwindow_size_full'))
+    .height($r('app.string.modalwindow_size_full'))
     .backgroundColor(Color.White)
     .justifyContent(FlexAlign.Center)
   }
@@ -137,8 +137,8 @@ export struct DefaultLogin {
           .transition(this.effect) // 此处涉及到组件的显示和消失，所以使用transition属性设置出现/消失转场
       }
       Image($r('app.media.arrow_back'))// 通过Stack组件，两个页面只实现一个back
-        .width($r('app.integer.height_twenty_five')).height($r('app.integer.height_twenty_five'))
-        .margin({ top: $r('app.integer.margin_mid') })
+        .width($r('app.integer.modalwindow_height_twenty_five')).height($r('app.integer.modalwindow_height_twenty_five'))
+        .margin({ top: $r('app.integer.modalwindow_margin_mid') })
         .onClick(() => {
           if (this.isDefaultLogin) {
             this.isPresentInLoginView = false;
@@ -147,11 +147,11 @@ export struct DefaultLogin {
           }
         })
     }
-    .size({ width: $r('app.string.size_full'), height: $r('app.string.size_full') })
+    .size({ width: $r('app.string.modalwindow_size_full'), height: $r('app.string.modalwindow_size_full') })
     .padding({
-      top: $r('app.integer.padding_default'),
-      left: $r('app.integer.padding_default'),
-      right: $r('app.integer.padding_default')
+      top: $r('app.integer.modalwindow_padding_default'),
+      left: $r('app.integer.modalwindow_padding_default'),
+      right: $r('app.integer.modalwindow_padding_default')
     })
     .backgroundColor(Color.White) // 将模态页面背景设置为白色，以避免模态页面内组件发生显隐变化时露出下层页面
   }

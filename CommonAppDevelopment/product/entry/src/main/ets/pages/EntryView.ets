@@ -16,6 +16,7 @@ import { SwiperComponent } from '@ohos/swipercomponent/Index';
 import { SearchComponent } from '@ohos/searchcomponent/Index';
 import { DynamicsRouter, RouterInfo, Interceptor } from '@ohos/dynamicsRouter/Index';
 import { FunctionalScenes, SceneModuleInfo } from '@ohos/functionalscenes/Index';
+import { GlobalStateDialog, GlobalStateDialogManager } from '@ohos/base/Index';
 import { waterFlowData } from '../data/WaterFlowData';
 import { HelperView } from '../view/HelperView';
 import { promptAction } from '@kit.ArkUI';
@@ -28,10 +29,10 @@ struct EntryView {
   @Provide('pageStack') pageStack: NavPathStack = DynamicsRouter.navPathStack;
   // TODO:需求：路由栈信息，待后续封装路由管理HAR
   @State listData: SceneModuleInfo[] = waterFlowData;
-  @Provide('fullScreenSize') fullScreenSize: string = '50%';
+  @Provide('isFullScreen') isFullScreen: boolean = false;
   @State navigationMode: number = NavigationMode.Stack;
   @State curFoldStatus: number = 0;
-  @State screenW: number = px2vp(display.getDefaultDisplaySync().width);
+  private screenW: number = px2vp(display.getDefaultDisplaySync().width);
   private readonly DEVICESIZE: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
   private isSecondPressBack: boolean = false; // 在侧滑退出应用时，用于判断是否第二次滑动
   private readonly EXIT_TOAST_DURATION: number = 1800; // 侧滑拦截toast提示时长
@@ -46,6 +47,7 @@ struct EntryView {
     AppStorage.setOrCreate("login",false);
     // 注册拦截页面
     Interceptor.registerIncludePage(RouterInfo.NAVIGATION_INTERCEPTOR);
+    GlobalStateDialogManager.getGlobalStateDialogNodeController().setUIContext(this.getUIContext());
     if (display.isFoldable()) {
       this.regDisplayListener();
     } else {
@@ -135,12 +137,16 @@ struct EntryView {
       }
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
-      .navBarWidth(this.fullScreenSize)
+      .navBarWidth($r('app.string.entry_half_size'))
+      .hideNavBar(this.isFullScreen)
       .navDestination(this.pageMap)
       .mode(this.navigationMode)
 
       // 帮助功能：在每个案例的右下角添加“帮助”功能
       HelperView()
+
+      // 全局状态保留能力弹窗
+      GlobalStateDialog()
     }
     .alignContent(Alignment.BottomEnd)
     .height('100%')

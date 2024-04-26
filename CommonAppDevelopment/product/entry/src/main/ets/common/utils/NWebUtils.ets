@@ -35,8 +35,8 @@ function WebBuilder(data: Data) {
     .onPageBegin(() => {
       data.controller.onActive();
     })
-    .width($r("app.string.full_size"))
-    .height($r("app.string.full_size"))
+    .width('100%')
+    .height('100%')
 }
 
 
@@ -94,7 +94,7 @@ function loadUrl(url: string): void {
 const currentNode: CurrentNode = { url: null, nWebController: null, webController: null, lastNetAvailable: true };
 
 /**
- * 销毁相关资源，避免内存泄漏
+ * 销毁相关资源
  */
 export function clearHelperWeb() {
   currentNode.url = null;

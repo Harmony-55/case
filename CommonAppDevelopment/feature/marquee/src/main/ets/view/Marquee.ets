@@ -13,9 +13,10 @@
  * limitations under the License.
  */
 
+import display from '@ohos.display';
 import { FunctionDescription, logger } from '@ohos/base';
-import { TripDataType } from '../model/DataType';
 import Constants from '../model/Constants';
+import { TripDataType } from '../model/DataType';
 import { TripDataSource } from '../model/DataSource';
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 
@@ -191,13 +192,12 @@ struct TripMessage {
             }
           }.offset({ x: this.ticketCheckTextOffset })
         }
-        .width($r('app.string.marquee_scroll_width'))
+        .width(display.isFoldable() ? $r('app.string.marquee_scroll_phone_width') : $r('app.string.marquee_scroll_tablet_width'))
         .id('marquee')
         .alignRules({
           top: { anchor: '__container__', align: VerticalAlign.Top },
           left: { anchor: 'ticketEntrance', align: HorizontalAlign.End }
         })
-        .width('30%')
         .align(Alignment.Start)
         .enableScrollInteraction(false)
         .scrollable(ScrollDirection.Horizontal)

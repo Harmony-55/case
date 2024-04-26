@@ -138,7 +138,7 @@
    |   |---floatwindow                    // 悬浮窗拖拽和吸附动画
    |   |---gridexchange                   // 网格元素交换案例
    |   |---miniplayeranimation            // 音乐播放转场一镜到底效果实现
-   |   |---refreshtimeline                // timeline时间轴下拉刷新效果
+   |   |---refreshtimeline                // 下拉展开图片和时间轴效果实现案例
    |   |---webpagesnapshot                // Web页面长截图
    |---libs
    |---product 
@@ -165,9 +165,10 @@
 
 首页以[Navigation组件](./CommonAppDevelopment/product/entry/README.md)为基础，通过[路由管理](./CommonAppDevelopment/feature/routermodule/README.md)实现了页面或者模块间的跳转。
 
-#### 104.timeline时间轴下拉刷新效果（0422更新）
+#### 104.下拉展开图片和时间轴效果实现案例（0422更新）
 
-本示例介绍使用PullToRefresh、List等组件、onAreaChange事件，实现时间轴下拉刷新效果。[详细说明文档](./CommonAppDevelopment/feature/refreshtimeline/README.md)
+下拉展开图片效果：初始时顶部图片只显示中间部分，其余部分，分别隐藏在屏幕上边缘和时间轴模块下方，随着下拉，图片会逐渐展开。
+时间轴效果：位于左边，虚线贯穿整个List，每个内容模块前都有一个时间轴节点。[详细说明文档](./CommonAppDevelopment/feature/refreshtimeline/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/refresh_time_line.gif" width="200">
 
@@ -465,7 +466,7 @@ OhosVideoCache是一个支持边播放边缓存的库，只需要将音视频的
 
 MpChart是一个包含各种类型图表的图表库，主要用于业务数据汇总，例如销售数据走势图，股价走势图等场景中使用，方便开发者快速实现图表UI，MpChart主要包括线形图、柱状图、饼状图、蜡烛图、气泡图、雷达图、瀑布图等自定义图表库。 本示例介绍了MpChart图表组件的使用方法。 该组件多用于可视化等场景。[详细说明文档](./CommonAppDevelopment/feature/barchart/src/main/ets/health/README.md)
 
-<img src="./CommonAppDevelopment/feature/barchart/src/main/resources/base/media/MpCharts.gif" width="200">
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/mp_charts.gif" width="200">
 
 #### 53.大文件拷贝案例（0302更新）
 
@@ -716,7 +717,7 @@ AKI提供了极简语法糖使用方式，一行代码完成JS与C/C++的无障�
 
 本示例介绍使用第三方库的Axios获取GBK格式的网络数据时，通过util实现GBK转换UTF-8格式。该场景多用于需要转换编码格式的应用。[详细说明文档](./CommonAppDevelopment/feature/gbktranscoding/README.md)。
 
-<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/friends_book.jpeg" width="200">
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/gbk_friends_book.jpeg" width="200">
 
 #### 11.读取Rawfile中文件部分内容案例（0127更新）
 
