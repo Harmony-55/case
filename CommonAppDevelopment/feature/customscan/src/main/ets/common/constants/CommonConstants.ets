@@ -64,6 +64,8 @@ export default class CommonConstants {
    */
   static readonly SCAN_DIVIDER_OPACITY_END = 0;
 
+  static readonly SCAN_DURATION = 400;
+
   /**
    * 扫描动画配置
    */

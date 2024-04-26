@@ -13,9 +13,10 @@
  * limitations under the License.
  */
 
+import { display } from '@kit.ArkUI';
+import promptAction from '@ohos.promptAction';
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 import { CaptchaLogin } from '../model/CaptchaLogin';
-import promptAction from '@ohos.promptAction';
 
 const SPACE_THIRTY = 30;
 
@@ -52,9 +53,48 @@ export struct HalfModalWindow {
   @State op: number = 0.5;
   // 用于标识转场类型，从半模态跳转至手机验证码组件时为false，从账号密码组件跳转至手机验证码组件时为true
   @State isShowTransition: boolean = false;
+  @State isCenter: boolean = true;
+  @State screenW: number = px2vp(display.getDefaultDisplaySync().width);
+  private deviceSize: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
+  // 当前屏幕折叠态（仅折叠屏设备下有效）
+  curFoldStatus: display.FoldStatus = display.FoldStatus.FOLD_STATUS_UNKNOWN;
 
   aboutToAppear(): void {
     this.isPresent = true; // 当isPresent为true时显示半模态页面，反之不显示
+    if (display.isFoldable()) {
+      this.regDisplayListener();
+    } else {
+      if (this.screenW >= this.deviceSize) {
+        this.isCenter = true;
+      } else {
+        this.isCenter = false;
+      }
+    }
+  }
+
+  /**
+   * 注册屏幕状态监听
+   * @returns {void}
+   */
+  regDisplayListener(): void {
+    this.changePreferType(display.getFoldStatus());
+    display.on('foldStatusChange', async (curFoldStatus: display.FoldStatus) => {
+      // 同一个状态重复触发不做处理
+      if (this.curFoldStatus === curFoldStatus) {
+        return;
+      }
+      // 缓存当前折叠状态
+      this.curFoldStatus = curFoldStatus;
+      this.changePreferType(this.curFoldStatus);
+    })
+  }
+  // 更改PreferType
+  changePreferType(status: number): void {
+    if (status === display.FoldStatus.FOLD_STATUS_FOLDED) {
+      this.isCenter = false;
+    } else {
+      this.isCenter = true;
+    }
   }
 
   @Builder
@@ -189,6 +229,8 @@ export struct HalfModalWindow {
           // Text绑定半模态转场
           height: this.sheetHeight, // 半模态高度
           dragBar: this.showDragBar, // 是否显示控制条
+          // 平板或折叠屏展开态在中间显示
+          preferType: this.isCenter ? SheetType.CENTER : SheetType.POPUP,
           backgroundColor: $r('app.color.multimodaltransion_btn_bgc'),
           showClose: true, // 是否显示关闭图标
           shouldDismiss: ((sheetDismiss: SheetDismiss) => { // 半模态页面交互式关闭回调函数

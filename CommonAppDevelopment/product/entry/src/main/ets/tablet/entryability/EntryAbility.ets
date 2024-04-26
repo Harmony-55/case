@@ -23,23 +23,13 @@ import { logger } from '@ohos/base/Index';
 import { Configuration } from '@ohos.app.ability.Configuration';
 import display from '@ohos.display';
 import { BusinessError } from '@ohos.base';
-import { KeyboardAvoidMode } from '@ohos.arkui.UIContext';
 // 日期数据持久化数据模块
 import { DataManager, DateModel } from '@ohos/customcalendarpickerdialog/Index';
 import webview from '@ohos.web.webview';
 
-// Napi封装ETS代码
-import {
-  registryDocumentViewPickerFn,
-  generateAbilityID,
-  addUIContext,
-  setTopAbilityID,
-  removeUIContext
-} from '@ohos/etswrapper/Index';
 // 引用异常处理模块
 import { eventSubscription } from '@ohos/applicationexception/Index';
 import { preloadSOByTaskPool } from '@ohos/nativerawfile/Index';
-// import { GlobalContext } from '@ohos/danmakuflamemaster';
 
 const TAG = 'EntryAbility'
 // 资源异常枚举
