@@ -19,7 +19,7 @@
 ```typescript
 aboutToAppear(): void {
   // 初始化登录状态
-  AppStorage.setOrCreate("login",false) 
+  AppStorage.setOrCreate("login", false) 
 }
 ```
 2、在路由模块增加路由拦截器[interceptor.ets](../routermodule/src/main/ets/interceptor/Interceptor.ets)，定义拦截方法。
