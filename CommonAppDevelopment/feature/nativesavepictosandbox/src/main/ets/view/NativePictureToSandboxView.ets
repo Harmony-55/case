@@ -21,7 +21,7 @@
 import fileUri from "@ohos.file.fileuri";
 import testNapi from 'libnativesavepictosandbox.so';
 import { logger } from '@ohos/base';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsRouter/Index';
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 
 @Component
 export struct NativePictureToSandboxView {

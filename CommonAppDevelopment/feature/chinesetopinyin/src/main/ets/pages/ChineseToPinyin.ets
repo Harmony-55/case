@@ -21,7 +21,7 @@
 
 // TODO: 知识点: 引入pinyin4js三方库
 import { pinyin4js } from '@ohos/pinyin4js';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsRouter/Index';
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 import promptAction from '@ohos.promptAction';
 
 const LAYOUT_WEIGHT: number = 1; // 自动分配剩余空间

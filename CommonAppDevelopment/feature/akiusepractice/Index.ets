@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { RouterInfo } from '@ohos/dynamicsrouter';
+import { RouterInfo } from '@ohos/dynamicsrouter/Index';
 
 export { AkiView } from './src/main/ets/view/AkiView';
 

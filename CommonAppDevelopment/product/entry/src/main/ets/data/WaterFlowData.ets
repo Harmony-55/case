@@ -14,7 +14,7 @@
  */
 
 import { SceneModuleInfo } from '@ohos/functionalscenes';
-import { RouterInfo } from '@ohos/dynamicsRouter/Index';
+import { RouterInfo } from '@ohos/dynamicsrouter/Index';
 import { UserBookingInfo } from '@ohos/navigationparametertransfer/Index';
 
 const userBooking: UserBookingInfo = new UserBookingInfo('张山', '332212199507270611', '7F');
