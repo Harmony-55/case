@@ -4,6 +4,8 @@
 
 本示例分别通过onItemDrop()和onDrop()回调，实现子组件在Grid和List中的子组件位置交换。
 
+此案例目前已有动效升级版，请参考：[**列表项交换案例**](../listexchange)、[**网格元素交换案例**](../gridexchange)。
+
 ### 效果图预览
 
 ![demo](../../product/entry/src/main/resources/base/media/drag_and_exchange.gif)
