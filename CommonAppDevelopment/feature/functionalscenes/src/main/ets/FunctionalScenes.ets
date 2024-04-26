@@ -14,7 +14,7 @@
  */
 
 import { display } from '@kit.ArkUI';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsRouter';
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 import { SceneModuleInfo } from './model/SceneModuleInfo';
 import { WaterFlowDataSource } from './model/WaterFlowDataSource';
 import { TAB_DATA, TabDataModel } from './model/TabsData';
