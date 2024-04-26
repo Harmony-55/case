@@ -12,8 +12,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 
+import { display } from '@kit.ArkUI';
+import { Callback } from '@ohos.base';
+import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 import CommonConstants from '../common/constants/CommonConstants';
 import CustomScanViewModel from '../viewmodel/CustomScanViewModel';
 
@@ -33,6 +35,9 @@ export default struct CustomScanCtrlComp {
   @State dividerOpacity: number = CommonConstants.SCAN_DIVIDER_OPACITY_BEGIN;
   // 相机闪光灯开启状态
   @State isCameraLightOpen: boolean = false;
+  // 通知Navigation组件隐藏导航栏
+  @Consume('isFullScreen') isFullScreen: boolean;
+  callBack: Callback<display.FoldStatus> = ()=>{};
 
   aboutToAppear() {
     // 设置扫描动画
@@ -65,6 +70,16 @@ export default struct CustomScanCtrlComp {
           }))
           .onClick(() => {
             DynamicsRouter.pop();
+            // 呈现navigation导航栏，设置为半屏。
+            animateTo({
+              duration: CommonConstants.SCAN_DURATION,
+              curve: Curve.EaseInOut,
+            }, () => {
+              this.isFullScreen = false;
+            })
+            if (display.isFoldable()) {
+              display.off('foldStatusChange', this.callBack);
+            }
           })
         // 自定义退出按钮
         Image($r('app.media.custom_scan_picture'))

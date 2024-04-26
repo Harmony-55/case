@@ -23,7 +23,6 @@ import { logger } from '@ohos/base/Index';
 import { Configuration } from '@ohos.app.ability.Configuration';
 import display from '@ohos.display';
 import { BusinessError } from '@ohos.base';
-import { KeyboardAvoidMode } from '@ohos.arkui.UIContext';
 // 日期数据持久化数据模块
 import { DataManager, DateModel } from '@ohos/customcalendarpickerdialog/Index';
 import webview from '@ohos.web.webview';
