@@ -18,7 +18,7 @@ export { GestureGroupExample } from './src/main/ets/pages/Index';
 // 动态import时需要调用的接口，接口名请使用harInit，用于动态加载页面
 export function harInit(pageName: string) {
   switch (pageName) {
-    case RouterInfo.VARIABLE_WATCH.pageName:
+    case RouterInfo.VOICE_RECORDYNAMIC_EFFECT.pageName:
       import('./src/main/ets/pages/Index');
       break;
   }

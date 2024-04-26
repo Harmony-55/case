@@ -165,6 +165,22 @@
 
 首页以[Navigation组件](./CommonAppDevelopment/product/entry/README.md)为基础，通过[路由管理](./CommonAppDevelopment/feature/routermodule/README.md)实现了页面或者模块间的跳转。
 
+#### 107.全局状态保留能力弹窗（0426更新）
+全局状态保留能力弹窗一种很常见的能力，能够保持状态，且支持全局控制显隐状态以及自定义布局。[详细说明文档](./CommonAppDevelopment/common/utils/src/main/ets/component/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/short_video_comment.gif" width="200">
+
+#### 106.评论组件案例实现（0426更新）
+评论组件在目前市面上的短视频app中是一种很常见的场景，本案例使用全局状态保留能力弹窗来实现评论组件。[详细说明文档](./CommonAppDevelopment/feature/shortvideo/README_COMMENT.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/short_video_comment.gif" width="200">
+
+#### 105.网格元素交换案例（0426更新）
+直接进行交换和删除元素会给用户带来不好的体验效果，因此需要在此过程中注入一些特色的动画来提升体验效果，本案例通过Grid组件、attributeModifier、以
+及animateTo函数实现了拖拽动画和删除动画。[详细说明文档](./CommonAppDevelopment/feature/gridexchange/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/grid_exchange.gif" width="200">
+
 #### 104.下拉展开图片和时间轴效果实现案例（0422更新）
 
 下拉展开图片效果：初始时顶部图片只显示中间部分，其余部分，分别隐藏在屏幕上边缘和时间轴模块下方，随着下拉，图片会逐渐展开。
@@ -219,10 +235,9 @@ XComponent 提供了应用在 native 侧调用 OpenGLES 图形接口的能力，
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/canvas_clock.gif" width="200">
 
 #### 95.网格元素交换案例（0417更新）
-直接进行交换和删除元素会给用户带来不好的体验效果，因此需要在此过程中注入一些特色的动画来提升体验效果，本案例通过Grid组件、attributeModifier、以
-及animateTo函数实现了拖拽动画和删除动画。[详细说明文档](./CommonAppDevelopment/feature/gridexchange/README.md)
+本示例分别通过onItemDrop()和onDrop()回调，实现子组件在Grid和List中的子组件位置交换。[详细说明文档](./CommonAppDevelopment/feature/dragandexchange/README.md)
 
-<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/grid_exchange.gif" width="200">
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/drag_and_exchange.gif" width="200">
 
 #### 94.视频弹幕功能（0411更新）
 
@@ -548,7 +563,7 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
 
 #### 40.短视频切换实现案例（0222更新）
 
-短视频切换在应用开发中是一种常见场景，上下滑动可以切换视频，十分方便。本模块基于Swiper组件和Video组件实现短视频切换功能。[详细说明文档](./CommonAppDevelopment/feature/shortvideo/README.md)
+短视频切换在应用开发中是一种常见场景，上下滑动可以切换视频，十分方便。本模块基于Swiper组件和Video组件实现短视频切换功能。[详细说明文档](./CommonAppDevelopment/feature/shortvideo/README_VIDEO_SWITCH.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/short_video.gif" width="200">
 

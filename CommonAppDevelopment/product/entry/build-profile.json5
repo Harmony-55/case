@@ -119,6 +119,7 @@
           "@ohos/refreshtimeline",
           "@ohos/webpagesnapshot",
           "@ohos/navigationinterceptor"
+          "@ohos/voicerecordynamiceffect",
         ]
       }
     }

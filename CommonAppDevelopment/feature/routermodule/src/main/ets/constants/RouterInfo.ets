@@ -121,4 +121,5 @@ export class RouterInfo {
   static readonly REFRESH_TIME_LINE: RouterInfo = new RouterInfo('@ohos/refreshtimeline', 'RefreshTimeLine');
   static readonly WEB_PAGE_SNAPSHOT: RouterInfo = new RouterInfo('@ohos/webpagesnapshot', 'MainPage');
   static readonly NAVIGATION_INTERCEPTOR: RouterInfo = new RouterInfo('@ohos/navigationinterceptor', 'InterceptorPage');
+  static readonly VOICE_RECORDYNAMIC_EFFECT: RouterInfo = new RouterInfo('@ohos/voicerecordynamiceffect', 'Index');
 }
