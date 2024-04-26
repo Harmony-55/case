@@ -1,23 +1,23 @@
 {
   "float": [
     {
-      "name": "mask_opacity",
+      "name": "imagegridlayout_mask_opacity",
       "value": "0.5"
     },
     {
-      "name": "mask_font_size",
+      "name": "imagegridlayout_mask_font_size",
       "value": "30"
     },
     {
-      "name": "padding_20",
+      "name": "imagegridlayout_padding_20",
       "value": "20"
     },
     {
-      "name": "text_margin",
+      "name": "imagegridlayout_text_margin",
       "value": "20"
     },
     {
-      "name": "divider_margin",
+      "name": "imagegridlayout_divider_margin",
       "value": "20"
     }
   ]

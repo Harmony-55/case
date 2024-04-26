@@ -19,6 +19,10 @@
     {
       "name": "app_exit_toast_msg",
       "value": "再滑一次退出"
+    },
+    {
+      "name": "entry_half_size",
+      "value": "50%"
     }
   ]
 }

@@ -135,6 +135,7 @@ struct DiscoverTopView {
       }
       .height($r('app.integer.custom_view_width_and_height_thirty'))
       .width($r('app.string.custom_view_one_hundred_percent'))
+      .justifyContent(FlexAlign.SpaceBetween)
 
       Row()
         .width($r('app.integer.custom_view_width_and_height_twenty'))
