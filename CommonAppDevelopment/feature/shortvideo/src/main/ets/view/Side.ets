@@ -13,6 +13,9 @@
  * limitations under the License.
  */
 import { promptAction } from '@kit.ArkUI';
+import { GlobalStateDialogManager } from '@ohos/base';
+import { CommentDataSource } from '../model/DataModel';
+import { CommentComponent } from './CommentView';
 
 // 展示视频播放界面右侧用户头像、视频评论数量、收藏数量、分享数量、作者是否被用户关注等信息
 @Component
@@ -26,11 +29,23 @@ export struct Side {
   @State isLike: boolean = false; // 是否点赞
   @State isFavorite: boolean = true; // 是否收藏
   @State index: number = 0; // 用户下标
+  @ObjectLink @Watch('changeCommentData') commentData: CommentDataSource; // 当评论内容更改时刷新全局弹窗
+
+  changeCommentData() {
+    GlobalStateDialogManager.operateGlobalStateDialog({
+      wrapBuilder: wrapBuilder(commentBuilder),
+      params: this.commentData
+    });
+  }
+
+  aboutToAppear(): void {
+    this.changeCommentData();
+  }
 
   // 点击点赞按钮的回调函数
   private changeLikeCount(isAdd: boolean) {
     let likeCountNum = Number(this.likeCount);
-    if(isAdd) {
+    if (isAdd) {
       likeCountNum++;
     } else {
       likeCountNum--;
@@ -44,7 +59,7 @@ export struct Side {
   // 点击收藏按钮的回调函数
   private changefavoriteCount(isIncrease: boolean) {
     let favoriteCountNum = Number(this.favoriteCount);
-    if(isIncrease) {
+    if (isIncrease) {
       favoriteCountNum++;
     } else {
       favoriteCountNum--;
@@ -59,35 +74,34 @@ export struct Side {
     Column() {
       Stack({ alignContent: Alignment.Bottom }) {
         Image(this.head)
-          .width($r('app.integer.shortvideo_avatar_size'))
-          .height($r('app.integer.shortvideo_avatar_size'))
-          .borderRadius($r('app.float.shortvideo_avatar_borderRadius'))
+          .width($r("app.integer.shortvideo_avatar_size"))
+          .height($r("app.integer.shortvideo_avatar_size"))
+          .borderRadius($r("app.float.shortvideo_avatar_borderRadius"))
           .border({
             width: 1,
             color: Color.White
           })
           .onClick(() => {
             // 调用Toast显示提示：此样式仅为案例演示
-            promptAction.showToast({ message: $r('app.string.shortvideo_demo_toast_tips')});
+            promptAction.showToast({ message: $r("app.string.shortvideo_demo_toast_tips") });
           })
         if (this.isFocus) {
           Image($r("app.media.shortvideo_img"))
-            .width($r('app.integer.shortvideo_concern_size'))
-            .height($r('app.integer.shortvideo_concern_size'))
-            .borderRadius($r('app.integer.shortvideo_concern_border_radius'))
-            .margin({ bottom: $r('app.integer.shortvideo_concern_margin_bottom') })
+            .width($r("app.integer.shortvideo_concern_size"))
+            .height($r("app.integer.shortvideo_concern_size"))
+            .borderRadius($r("app.integer.shortvideo_concern_border_radius"))
+            .margin({ bottom: $r("app.integer.shortvideo_concern_margin_bottom") })
             .onClick(() => {
               animateTo({ duration: 200, curve: Curve.EaseInOut }, () => {
                 this.isFocus = !this.isFocus;
               })
             })
-        }
-        if (!this.isFocus) {
+        } else {
           Image($r("app.media.shortvideo_follow1"))
-            .width($r('app.integer.shortvideo_concern_size'))
-            .height($r('app.integer.shortvideo_concern_size'))
-            .borderRadius($r('app.integer.shortvideo_concern_border_radius'))
-            .margin({ bottom: $r('app.integer.shortvideo_concern_margin_bottom') })
+            .width($r("app.integer.shortvideo_concern_size"))
+            .height($r("app.integer.shortvideo_concern_size"))
+            .borderRadius($r("app.integer.shortvideo_concern_border_radius"))
+            .margin({ bottom: $r("app.integer.shortvideo_concern_margin_bottom") })
             .onClick(() => {
               animateTo({ duration: 200, curve: Curve.EaseInOut }, () => {
                 this.isFocus = !this.isFocus;
@@ -96,113 +110,116 @@ export struct Side {
         }
       }
       .width('100%')
-      .height($r('app.integer.shortvideo_avatar_height'))
-      .padding({ bottom: $r('app.integer.shortvideo_avatar_padding_bottom') })
+      .height($r("app.integer.shortvideo_avatar_height"))
+      .padding({ bottom: $r("app.integer.shortvideo_avatar_padding_bottom") })
 
       Column() {
         if (!this.isLike) {
           Image($r("app.media.shortvideo_fabulous"))
-            .height($r('app.integer.shortvideo_fabulous_height'))
-            .width($r('app.integer.shortvideo_fabulous_width'))
+            .height($r("app.integer.shortvideo_fabulous_height"))
+            .width($r("app.integer.shortvideo_fabulous_width"))
             .objectFit(ImageFit.ScaleDown)
             .onClick(() => {
               this.changeLikeCount(true);
             })
-            .margin({ bottom: $r('app.integer.shortvideo_fabulous_margin_bottom') })
+            .margin({ bottom: $r("app.integer.shortvideo_fabulous_margin_bottom") })
           Text(this.likeCount)
-            .fontSize($r('app.integer.shortvideo_fabulous_font_size'))
+            .fontSize($r("app.integer.shortvideo_fabulous_font_size"))
             .fontColor(Color.White)
-            .opacity($r('app.float.shortvideo_fabulous_opacity'))
-        }
-        if (this.isLike) {
+            .opacity($r("app.float.shortvideo_fabulous_opacity"))
+        } else {
           Image($r("app.media.shortvideo_fabulo"))
-            .height($r('app.integer.shortvideo_fabulous_height'))
-            .width($r('app.integer.shortvideo_fabulous_width'))
+            .height($r("app.integer.shortvideo_fabulous_height"))
+            .width($r("app.integer.shortvideo_fabulous_width"))
             .objectFit(ImageFit.ScaleDown)
             .onClick(() => {
               this.changeLikeCount(false);
             })
-            .margin({ bottom: $r('app.integer.shortvideo_fabulous_margin_bottom') })
+            .margin({ bottom: $r("app.integer.shortvideo_fabulous_margin_bottom") })
           Text(this.likeCount)
-            .fontSize($r('app.integer.shortvideo_fabulous_font_size'))
+            .fontSize($r("app.integer.shortvideo_fabulous_font_size"))
             .fontColor(Color.White)
-            .opacity($r('app.float.shortvideo_fabulous_opacity'))
+            .opacity($r("app.float.shortvideo_fabulous_opacity"))
         }
       }.width('60%')
-      .height($r('app.integer.shortvideo_all_fabulous_height'))
+      .height($r("app.integer.shortvideo_all_fabulous_height"))
 
       Column() {
         Image($r("app.media.shortvideo_new_icon"))
-          .height($r('app.integer.shortvideo_fabulous_height'))
-          .width($r('app.integer.shortvideo_fabulous_width'))
+          .height($r("app.integer.shortvideo_fabulous_height"))
+          .width($r("app.integer.shortvideo_fabulous_width"))
           .objectFit(ImageFit.ScaleDown)
-          .margin({ bottom: $r('app.integer.shortvideo_fabulous_margin_bottom') })
+          .margin({ bottom: $r("app.integer.shortvideo_fabulous_margin_bottom") })
         Text(this.commentCount)
-          .fontSize($r('app.integer.shortvideo_fabulous_font_size'))
+          .fontSize($r("app.integer.shortvideo_fabulous_font_size"))
           .fontColor(Color.White)
-          .opacity($r('app.float.shortvideo_fabulous_opacity'))
+          .opacity($r("app.float.shortvideo_fabulous_opacity"))
       }.width('60%')
-      .height($r('app.integer.shortvideo_all_fabulous_height'))
+      .height($r("app.integer.shortvideo_all_fabulous_height"))
       .onClick(() => {
-        // 调用Toast显示提示：此样式仅为案例演示
-        promptAction.showToast({ message: $r('app.string.shortvideo_demo_toast_tips')});
+        // 开启全局弹窗
+        GlobalStateDialogManager.operateGlobalStateDialog({ isShowGlobalStateDialog: true });
       })
 
       Column() {
         if (this.isFavorite) {
           Image($r("app.media.shortvideo_ic_public_highlightsed_white"))
-            .height($r('app.integer.shortvideo_fabulous_height'))
-            .width($r('app.integer.shortvideo_fabulous_width'))
+            .height($r("app.integer.shortvideo_fabulous_height"))
+            .width($r("app.integer.shortvideo_fabulous_width"))
             .onClick(() => {
               this.changefavoriteCount(true);
             })
-            .margin({ bottom: $r('app.integer.shortvideo_fabulous_margin_bottom') })
+            .margin({ bottom: $r("app.integer.shortvideo_fabulous_margin_bottom") })
           Text(this.favoriteCount)
-            .fontSize($r('app.integer.shortvideo_fabulous_font_size'))
+            .fontSize($r("app.integer.shortvideo_fabulous_font_size"))
             .fontColor(Color.White)
-            .opacity($r('app.float.shortvideo_fabulous_opacity'))
-        }
-        if (!this.isFavorite) {
+            .opacity($r("app.float.shortvideo_fabulous_opacity"))
+        } else {
           Image($r("app.media.shortvideo_ic_public_highlightsed_yellow"))
-            .height($r('app.integer.shortvideo_fabulous_height'))
-            .width($r('app.integer.shortvideo_fabulous_width'))
+            .height($r("app.integer.shortvideo_fabulous_height"))
+            .width($r("app.integer.shortvideo_fabulous_width"))
             .onClick(() => {
               this.changefavoriteCount(false);
             })
-            .margin({ bottom: $r('app.integer.shortvideo_fabulous_margin_bottom') })
+            .margin({ bottom: $r("app.integer.shortvideo_fabulous_margin_bottom") })
           Text(this.favoriteCount)
-            .fontSize($r('app.integer.shortvideo_fabulous_font_size'))
+            .fontSize($r("app.integer.shortvideo_fabulous_font_size"))
             .fontColor(Color.White)
-            .opacity($r('app.float.shortvideo_fabulous_opacity'))
+            .opacity($r("app.float.shortvideo_fabulous_opacity"))
         }
       }.width('60%')
       .height(60)
 
       Column() {
         Image($r("app.media.shortvideo_share1"))
-          .height($r('app.integer.shortvideo_share_height'))
-          .width($r('app.integer.shortvideo_share_height'))
+          .height($r("app.integer.shortvideo_share_height"))
+          .width($r("app.integer.shortvideo_share_height"))
           .objectFit(ImageFit.ScaleDown)
           .onClick(() => {
             // 调用Toast显示提示：此样式仅为案例演示
-            promptAction.showToast({ message: $r('app.string.shortvideo_demo_toast_tips')});
+            promptAction.showToast({ message: $r("app.string.shortvideo_demo_toast_tips") });
           })
-        Text($r('app.string.shortvideo_share'))
-          .fontSize($r('app.integer.shortvideo_fabulous_font_size'))
+        Text($r("app.string.shortvideo_share"))
+          .fontSize($r("app.integer.shortvideo_fabulous_font_size"))
           .fontColor(Color.White)
-          .opacity($r('app.float.shortvideo_fabulous_opacity'))
+          .opacity($r("app.float.shortvideo_fabulous_opacity"))
           .onClick(() => {
             // 调用Toast显示提示：此样式仅为案例演示
-            promptAction.showToast({ message: $r('app.string.shortvideo_demo_toast_tips')});
+            promptAction.showToast({ message: $r("app.string.shortvideo_demo_toast_tips") });
           })
       }.width('60%')
-      .height($r('app.integer.shortvideo_share_all_width'))
+      .height($r("app.integer.shortvideo_share_all_width"))
     }
-    .margin({ bottom: $r('app.integer.shortvideo_side_margin_bottom') })
+    .margin({ top: $r("app.integer.shortvideo_side_margin_top") })
     .height('60%')
-    .width($r('app.integer.shortvideo_side_width'))
+    .width($r("app.integer.shortvideo_side_width"))
     .justifyContent(FlexAlign.End)
   }
+}
+
+@Builder
+function commentBuilder(commentData: CommentDataSource): void {
+  CommentComponent({ commentData: commentData })
 }
 
 // 展示视频相关信息，比如视频作者的昵称、视频文案、搭配的音乐以及发布时间
@@ -216,33 +233,33 @@ export struct VideoDes {
   build() {
     Column() {
       Text(this.name)
-        .fontSize($r('app.integer.shortvideo_name_font_size'))
+        .fontSize($r("app.integer.shortvideo_name_font_size"))
         .fontWeight(FontWeight.Bold)
         .fontColor(Color.White)
-        .margin({ bottom: $r('app.integer.shortvideo_name_margin_bottom') })
+        .margin({ bottom: $r("app.integer.shortvideo_name_margin_bottom") })
         .onClick(() => {
           // 调用Toast显示提示：此样式仅为案例演示
-          promptAction.showToast({ message: $r('app.string.shortvideo_demo_toast_tips')});
+          promptAction.showToast({ message: $r("app.string.shortvideo_demo_toast_tips") });
         })
 
       Text(this.description)
-        .fontSize($r('app.integer.shortvideo_new_font_size'))
+        .fontSize($r("app.integer.shortvideo_new_font_size"))
         .fontColor(Color.White)
         .width('70%')
         .maxLines(2)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
         .onClick(() => {
           // 调用Toast显示提示：此样式仅为案例演示
-          promptAction.showToast({ message: $r('app.string.shortvideo_demo_toast_tips')});
+          promptAction.showToast({ message: $r("app.string.shortvideo_demo_toast_tips") });
         })
 
       Row() {
         Text(this.time)
-          .fontSize($r('app.integer.shortvideo_time_font_size'))
-          .fontColor($r('app.color.shortvideo_time_color'))
+          .fontSize($r("app.integer.shortvideo_time_font_size"))
+          .fontColor($r("app.color.shortvideo_time_color"))
       }
     }
-    .padding({ left: $r('app.integer.shortvideo_name_padding_left') })
+    .padding({ left: $r("app.integer.shortvideo_name_padding_left") })
     .alignItems(HorizontalAlign.Start)
     .width('80%')
   }

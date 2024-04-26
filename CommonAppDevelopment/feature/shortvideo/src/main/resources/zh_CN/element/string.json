@@ -35,6 +35,22 @@
     {
       "name": "shortvideo_demo_toast_tips",
       "value": "仅演示，请根据业务需要自行实现"
+    },
+    {
+      "name": "shortvideo_comment_split",
+      "value": " · "
+    },
+    {
+      "name": "shortvideo_fifty_percent",
+      "value": "50%"
+    },
+    {
+      "name": "shortvideo_sixty_percent",
+      "value": "60%"
+    },
+    {
+      "name": "shortvideo_hundred_percent",
+      "value": "100%"
     }
   ]
 }

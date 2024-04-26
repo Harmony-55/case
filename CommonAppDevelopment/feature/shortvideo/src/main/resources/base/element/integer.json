@@ -105,8 +105,8 @@
       "value": 50
     },
     {
-      "name": "shortvideo_side_margin_bottom",
-      "value": 36
+      "name": "shortvideo_side_margin_top",
+      "value": 220
     },
     {
       "name": "shortvideo_side_width",
@@ -171,7 +171,38 @@
     {
       "name": "shortvideo_play_icon_size",
       "value": 80
+    },
+    {
+      "name": "shortvideo_comment_avatar_size",
+      "value": 30
+    },
+    {
+      "name": "shortvideo_comment_avatar_border_radius",
+      "value": 15
+    },
+    {
+      "name": "shortvideo_comment_name_font_size",
+      "value": 12
+    },
+    {
+      "name": "shortvideo_comment_content_number_5",
+      "value": 5
+    },
+    {
+      "name": "shortvideo_comment_content_font_size",
+      "value": 15
+    },
+    {
+      "name": "shortvideo_comment_number_10",
+      "value": 12
+    },
+    {
+      "name": "shortvideo_comment_number_12",
+      "value": 12
+    },
+    {
+      "name": "shortvideo_comment_number_20",
+      "value": 20
     }
-
   ]
 }
