@@ -695,11 +695,13 @@ struct Page {
 
 多个组件依赖对象中的不同属性时，直接关联该对象会出现改变任一属性所有组件都刷新的现象，可以通过将类中的属性拆分组合成新类的方式精准控制组件刷新。
 
-在多个组件依赖同一个数据源并根据数据源变化刷新组件的情况下，直接关联数据源会导致每次数据源改变都刷新所有组件。在这种情况下，推荐使用@Watch装饰器监听数据源，在数据变化时执行业务逻辑，精确控制组件刷新。对于复杂组件关系或跨层级情况，使用Emitter自定义事件发布订阅可实现精准控制组件刷新逻辑，提升性能。
+在多个组件依赖同一个数据源并根据数据源变化刷新组件的情况下，直接关联数据源会导致每次数据源改变都刷新所有组件。为精准控制组件刷新，可以采取以下策略：
+  1. 使用 @Watch 装饰器：在组件中使用@Watch装饰器监听数据源，当数据变化时执行业务逻辑，确保只有满足条件的组件进行刷新。
+  2. 事件驱动更新：对于复杂组件关系或跨层级情况，使用Emitter自定义事件发布订阅机制。数据源变化时触发相应事件，订阅该事件的组件接收到通知后，根据变化的具体值判断组件是否刷新。
 
-### 冗余刷新场景示例
+【反例】
 
-在下面的示例代码中，多个组件直接关联同一个数据源，导致了冗余的组件刷新。
+在下面的示例代码中，多个组件直接关联同一个数据源，但是未使用@Watch装饰器和Emitter事件驱动更新，导致了冗余的组件刷新。
 
 ```ts
 @Entry  
@@ -764,11 +766,12 @@ struct ListItemComponent {
 
 可以看到每次点击后即使其中部分Text组件的颜色并没有发生改变，所有的Text组件也都会刷新。这是由于ListItemComponent组件中的Text组件直接关联了currentIndex，而不是根据currentIndex计算得到的颜色。
 
-### 优化建议
-
 针对上述父子组件层级关系的场景，推荐使用状态装饰器@Watch监听数据源。当数据源改变时，在@Watch的监听回调中执行业务逻辑。组件关联回调的处理结果，而不是直接关联数据源。
 
-下面是对上述示例的优化。
+【正例】
+
+下面是对上述示例的优化，展示如何通过@Watch装饰器实现精准刷新。
+
 ```ts
 @Entry
 @Component
@@ -813,7 +816,7 @@ struct ListItemComponent {
     return 50;
   }
 
-  onCurrentIndexUpdate(propName: string) {
+  onCurrentIndexUpdate() {
     // 根据当前列表项下标index与currentIndex的差值来动态修改color的值
     this.color = Math.abs(this.index - this.currentIndex) <= 1 ? Color.Red : Color.Blue;
   }
@@ -844,38 +847,37 @@ struct ListItemComponent {
 // in ParentComponent
 @Provide @Watch('onCurrentValueUpdate') currentValue: number = 0;
 @State parentComponentResult: number = 0;
-onCurrentValueUpdate(propName: string) {
+onCurrentValueUpdate() {
   // 执行业务逻辑
-  this.parentComponentResult = X;
+  this.parentComponentResult = X; // X 代表基于业务逻辑需要赋给parentComponentResult的值
 }
 Component.property(this.parentComponentResult)
 
 // in ChildComponent
 @Provide @Watch('onCurrentValueUpdate') currentValue: number = 0;
 @State childComponentResult: number = 0;
-onCurrentValueUpdate(propName: string) {
+onCurrentValueUpdate() {
   // 执行业务逻辑
-  this.childComponentResult = X;
+  this.childComponentResult = X; // X 代表基于业务逻辑需要赋给childComponentResult的值
 }
 Component.property(this.childComponentResult)
 
 // in NestedComponent
 @Provide @Watch('onCurrentValueUpdate') currentValue: number = 0;
 @State nestedComponentResult: number = 0;
-onCurrentValueUpdate(propName: string) {
+onCurrentValueUpdate() {
   // 执行业务逻辑
-  this.nestedComponentResult = X;
+  this.nestedComponentResult = X; // X 代表基于业务逻辑需要赋给nestedComponentResult的值
 }
 Component.property(this.nestedComponentResult)
 ```
 
-### 利用Emitter实现复杂组件间的精准刷新控制
-
-当组件关系复杂或跨越层级过多时，推荐使用[Emitter](https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/reference/apis/js-apis-emitter.md)自定义事件发布订阅的方式。当数据源改变时发布事件，依赖该数据源的组件通过订阅事件来获取数据源的改变，完成业务逻辑的处理，从而实现组件的精准刷新。
+当组件关系复杂或跨越层级过多时，推荐使用 [Emitter] (../reference/apis-basic-services-kit/js-apis-emitter.md)自定义事件发布订阅的方式。当数据源改变时发布事件，依赖该数据源的组件通过订阅事件来获取数据源的改变，完成业务逻辑的处理，从而实现组件的精准刷新。
 
 下面通过部分示例代码介绍使用方式。
 
 ButtonComponent组件作为交互组件触发数据变更，ListItemComponent组件接收数据做相应的UI刷新。
+
 ```ts
 Column() {
   Row() {
@@ -896,6 +898,7 @@ Column() {
 }
 ```
 由于ButtonComponent组件和ListItemComponent组件的组件关系较为复杂，因此在ButtonComponent组件中的Button回调中，可以使用emitter.emit发送事件，在ListItemComponent组件中订阅事件。在事件触发的回调中接收数据value，通过业务逻辑决定是否修改状态变量color，从而实现精准控制ListItemComponent组件中Text的刷新。
+
 ```ts
 // in ButtonComponent
 Button(`下标是${this.value}的倍数的组件文字变为红色`)
