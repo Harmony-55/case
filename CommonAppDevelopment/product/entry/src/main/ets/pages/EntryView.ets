@@ -14,7 +14,7 @@
  */
 import { SwiperComponent } from '@ohos/swipercomponent/Index';
 import { SearchComponent } from '@ohos/searchcomponent/Index';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsRouter/Index';
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 import { FunctionalScenes, SceneModuleInfo } from '@ohos/functionalscenes/Index';
 import { GlobalStateDialog, GlobalStateDialogManager } from '@ohos/base/Index';
 import { waterFlowData } from '../data/WaterFlowData';
