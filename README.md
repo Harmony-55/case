@@ -140,6 +140,7 @@
    |   |---miniplayeranimation            // 音乐播放转场一镜到底效果实现
    |   |---refreshtimeline                // 下拉展开图片和时间轴效果实现案例
    |   |---webpagesnapshot                // Web页面长截图
+   |   |---naviagtioninterceptor          // Navigation路由拦截案例
    |---libs
    |---product 
    |   |---entry                          // 产品定制层-应用入口
@@ -165,13 +166,14 @@
 
 首页以[Navigation组件](./CommonAppDevelopment/product/entry/README.md)为基础，通过[路由管理](./CommonAppDevelopment/feature/routermodule/README.md)实现了页面或者模块间的跳转。
 
-#### 107.全局状态保留能力弹窗（0426更新）
-全局状态保留能力弹窗一种很常见的能力，能够保持状态，且支持全局控制显隐状态以及自定义布局。[详细说明文档](./CommonAppDevelopment/common/utils/src/main/ets/component/README.md)
+#### 107.Navigation路由拦截案例（0430更新）
 
-<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/short_video_comment.gif" width="200">
+本示例介绍在Navigation中如何完成路由拦截：首次登录时记录登录状态，再次登录时可以直接访问主页无需重复登录，当退出登录时，下次需重新登录。
 
-#### 106.评论组件案例实现（0426更新）
-评论组件在目前市面上的短视频app中是一种很常见的场景，本案例使用全局状态保留能力弹窗来实现评论组件。[详细说明文档](./CommonAppDevelopment/feature/shortvideo/README_COMMENT.md)
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/navigation_interceptor.gif" width="200">
+
+#### 106.通过全局状态保留弹窗实现评论组件案例（0426更新）
+评论组件在目前市面上的短视频app中是一种很常见的场景，本案例使用**全局状态保留能力弹窗**来实现评论组件。[详细说明文档](./CommonAppDevelopment/feature/shortvideo/README_COMMENT.md)、[全局状态保留能力弹窗说明文档](./CommonAppDevelopment/common/utils/src/main/ets/component/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/short_video_comment.gif" width="200">
 

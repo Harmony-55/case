@@ -13,27 +13,136 @@
  * limitations under the License.
  */
 
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { DynamicsRouter, RouterInfo, Interceptor,InterceptorExecute } from '@ohos/dynamicsrouter/Index';
+import { IconList, IconList2, IconList3, IconListType, IconListsType, IconType } from '../model/DataModel';
 import promptAction from '@ohos.promptAction';
-import { IconList, IconType, IconList2, IconListType, IconList3, IconListsType } from '../model/DataModel';
 
 const SPACE_DISTANCE = 12; // 子元素的间距
 
 /**
  * Navigation路由拦截：
- * 实现步骤：
- * 1、注册需要拦截的页面+初始化登陆状态（true：已登录过，false：未登录）。
- * 2、在路由模块增加路由拦截器interceptor，定义拦截方法。（此方法定义在har包-routermodule/interceptor中。）
- * 3、在路由模块的动态路由.push()中调用拦截方法，如果未登陆且跳转页面为需要拦截的页面，则跳转到登录页。
- * 4、在登录页点击：一键登录后，登陆成功，登陆状态置为true，且跳转到主页。
- * 5、详情页中点击：注销登录，登录状态置为false，退出登录。
- * Navigation参考文档:https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ts-basic-components-navigation-0000001815927580
+ * 如何封装：
+ * 1、在路由模块增加路由拦截器interceptor.ets，定义拦截容器、注册方法和公共拦截逻辑。
+ * 2、当点击本案例时，触发在路由模块的动态路由.push()中的interceptor的公共拦截方法（此处需动态路由完成加载后执行否则首次路由拦截失败）。
+ * 3、子模块中定义业务具体拦截逻辑，做具体的拦截实现：通过routerInfo判断目的地为"我的页面"时判断登录状态是"未登录"，此时执行跳转到登录页并返回true给拦截容器list（告知需拦截），已登录返回false，放行。并且注册到拦截器容器list中
+ * 4、拦截器获取拦截容器list中所有注册过的子模块的拦截函数，如果子模块拦截函数返回true，即需要拦截，否则放行。
+ * 5、通过循环拦截容器list得到返回true时通知动态路由不再继续跳转, 否则返回false，通知动态路由继续执行跳转，跳转到我的页面。
+ * 6、在登录页点击：手机号码一键登录后，登陆成功，登陆状态置为true，且跳转到主页。
+ * 7、详情页中点击：注销登录，登录状态置为false，退出登录。
+ * Navigation参考文档:https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V2/arkts-navigation-navigation-0000001453365116-V2
  */
+
 
 @Component
 export struct InterceptorPage {
   @StorageLink('login') hasLogin: boolean = true; // 记录登陆状态，true：已登录过。
   scorller: Scroller = new Scroller();
+  private cateName: ResourceStr = $r('app.string.naviagtion_interceptor_more_service'); // 标题
+
+  @Builder
+  AppCate() {
+    GridRow({ columns: { sm: 8, md: 8, lg: 8 } }) {
+      ForEach(IconList, (item: IconType, index) => {
+        GridCol({ span: { sm: 2, md: 2, lg: 2 } }) {
+          Column() {
+            Image(item.icon)
+              .width($r('app.integer.naviagtion_interceptor_cate_img_width'))
+              .height($r('app.integer.naviagtion_interceptor_cate_img_width'))
+
+            Text(item.name)
+              .fontSize($r('app.integer.naviagtion_interceptor_cate_text_font_size'))
+              .margin({ top: $r('app.integer.naviagtion_interceptor_cate_text_margin_top') })
+          }
+        }
+        .margin({
+          top: $r('app.integer.naviagtion_interceptor_cate_margin_top'),
+          bottom: $r('app.integer.naviagtion_interceptor_cate_margin_top')
+        })
+        .onClick(() => {
+          // 点击后显示提示文本框
+          promptAction.showToast({
+            message: $r('app.string.naviagtion_interceptor_prompt_text')
+          });
+        })
+      })
+    }.padding($r('app.integer.naviagtion_interceptor_cate_padding'))
+  }
+
+  // 更多服务的组件
+  @Builder
+  AppCate2() {
+    Column() {
+      Text(this.cateName)
+        .fontSize(16)
+        .width('100%')
+        .fontWeight(FontWeight.Bold)
+        .margin({ left: 5 })
+      GridRow({ columns: { sm: 8, md: 8, lg: 8 } }) {
+        /* 性能知识点：当数据量较大时，推荐使用懒加载加载数据。
+         * 参考使用数据懒加载文章：
+         * https://gitee.com/harmonyos-cases/cases/blob/master/docs/performance/arkts-performance-improvement-recommendation.md
+         */
+        ForEach(IconList2, (item: IconListType, index) => {
+          GridCol({ span: { sm: 2, md: 2, lg: 2 } }) {
+            Column() {
+              Image(item.icon)
+                .width($r('app.integer.naviagtion_interceptor_cate_img_width'))
+                .height($r('app.integer.naviagtion_interceptor_cate_img_width'))
+
+              Text(item.name)
+                .fontSize($r('app.integer.naviagtion_interceptor_cate_text_font_size'))
+                .margin({ top: $r('app.integer.naviagtion_interceptor_cate_text_margin_top') })
+            }
+          }
+          .margin({
+            top: $r('app.integer.naviagtion_interceptor_cate_margin_top'),
+            bottom: $r('app.integer.naviagtion_interceptor_cate_margin_top')
+          })
+          .onClick(() => {
+            // 点击后显示提示文本框
+            promptAction.showToast({
+              message: $r('app.string.naviagtion_interceptor_prompt_text')
+            });
+          })
+        })
+      }
+    }.padding($r('app.integer.naviagtion_interceptor_cate_padding'))
+  }
+
+  // 基础数据的组件
+  @Builder
+  AppCate3() {
+    GridRow({ columns: { sm: 8, md: 8, lg: 8 } }) {
+      /* 性能知识点：当数据量较大时，推荐使用懒加载加载数据。
+       * 参考使用数据懒加载文章：
+       * https://gitee.com/harmonyos-cases/cases/blob/master/docs/performance/arkts-performance-improvement-recommendation.md
+       */
+      ForEach(IconList3, (item: IconListsType, index) => {
+        GridCol({ span: { sm: 2, md: 2, lg: 2 } }) {
+          Column() {
+            Text(item.num)
+              .width($r('app.integer.naviagtion_interceptor_cate_img_width'))
+              .height($r('app.integer.naviagtion_interceptor_cate_img_width'))
+              .margin({ left: $r('app.integer.naviagtion_interceptor_cate_margin_left') })
+
+            Text(item.name)
+              .fontSize($r('app.integer.naviagtion_interceptor_cate_text_font_size'))
+              .margin({ top: $r('app.integer.naviagtion_interceptor_cate_text_margin_top') })
+          }
+        }
+        .margin({
+          top: $r('app.integer.naviagtion_interceptor_cate_margin_top'),
+          bottom: $r('app.integer.naviagtion_interceptor_cate_margin_top')
+        })
+        .onClick(() => {
+          // 点击后显示提示文本框
+          promptAction.showToast({
+            message: $r('app.string.naviagtion_interceptor_prompt_text')
+          });
+        })
+      })
+    }.padding($r('app.integer.naviagtion_interceptor_cate_padding'))
+  }
 
   build() {
     Column() {
@@ -123,13 +232,13 @@ export struct InterceptorPage {
 
       List({ scroller: this.scorller }) {
         ListItem() {
-          AppCate3() // 渲染基础数据组件
+          this.AppCate3(); // 渲染基础数据组件
         }
         .borderRadius(10)
         .margin({ top: $r('app.integer.naviagtion_interceptor_appcast3_margin_top') })
 
         ListItem() {
-          AppCate() // 渲染基础服务组件
+          this.AppCate(); // 渲染基础服务组件
         }
         .backgroundColor($r('app.color.naviagtion_interceptor_burble_bgc_color'))
         .borderRadius(10)
@@ -183,7 +292,7 @@ export struct InterceptorPage {
         .margin({ bottom: $r('app.integer.naviagtion_interceptor_back_padding') })
 
         ListItem() {
-          AppCate2({ cateName: $r('app.string.naviagtion_interceptor_more_service') })
+          this.AppCate2();
         }
         .backgroundColor($r('app.color.naviagtion_interceptor_burble_bgc_color'))
         .borderRadius(10)
@@ -214,114 +323,30 @@ export struct InterceptorPage {
   }
 }
 
-// 基础服务的组件
-@Component
-struct AppCate {
-  build() {
-    // Column() {
-    GridRow({ columns: { sm: 8, md: 8, lg: 8 } }) {
-      ForEach(IconList, (item: IconType, index) => {
-        GridCol({ span: { sm: 2, md: 2, lg: 2 } }) {
-          Column() {
-            Image(item.icon)
-              .width($r('app.integer.naviagtion_interceptor_cate_img_width'))
-              .height($r('app.integer.naviagtion_interceptor_cate_img_width'))
-
-            Text(item.name)
-              .fontSize($r('app.integer.naviagtion_interceptor_cate_text_font_size'))
-              .margin({ top: $r('app.integer.naviagtion_interceptor_cate_text_margin_top') })
-          }
-        }
-        .margin({
-          top: $r('app.integer.naviagtion_interceptor_cate_margin_top'),
-          bottom: $r('app.integer.naviagtion_interceptor_cate_margin_top')
-        })
-        .onClick(() => {
-          // 点击后显示提示文本框
-          promptAction.showToast({
-            message: $r('app.string.naviagtion_interceptor_prompt_text')
-          });
-        })
-      })
-    }.padding($r('app.integer.naviagtion_interceptor_cate_padding'))
-    // }.padding(8)
-  }
-}
-
-// 更多服务的组件
-@Component
-struct AppCate2 {
-  private cateName: ResourceStr = ''; // 标题
-
-  build() {
-    Column() {
-      Text(this.cateName)
-        .fontSize(16)
-        .width('100%')
-        .fontWeight(FontWeight.Bold)
-        .margin({ left: 5 })
-      GridRow({ columns: { sm: 8, md: 8, lg: 8 } }) {
-        ForEach(IconList2, (item: IconListType, index) => {
-          GridCol({ span: { sm: 2, md: 2, lg: 2 } }) {
-            Column() {
-              Image(item.icon)
-                .width($r('app.integer.naviagtion_interceptor_cate_img_width'))
-                .height($r('app.integer.naviagtion_interceptor_cate_img_width'))
-
-              Text(item.name)
-                .fontSize($r('app.integer.naviagtion_interceptor_cate_text_font_size'))
-                .margin({ top: $r('app.integer.naviagtion_interceptor_cate_text_margin_top') })
-            }
-          }
-          .margin({ top: $r('app.integer.naviagtion_interceptor_cate_margin_top'), bottom: $r('app.integer.naviagtion_interceptor_cate_margin_top') })
-          .onClick(() => {
-            // 点击后显示提示文本框
-            promptAction.showToast({
-              message: $r('app.string.naviagtion_interceptor_prompt_text')
-            });
-          })
-        })
+// 子模块实现拦截接口，做具体的拦截实现
+export class MyPageInterceptorExecute implements InterceptorExecute {
+  executeFunction(routerInfo: RouterInfo, param?: string): boolean {
+    // 通过routerInfo判断目的地为"我的页面"时判断登录状态是"未登录"，此时执行跳转到登录页并返回true给拦截容器list（告知需拦截），已登录返回false，放行。
+    if (routerInfo !== undefined && routerInfo.pageName === RouterInfo.NAVIGATION_INTERCEPTOR.pageName) {
+      // 如果未登录
+      if (!AppStorage.get("login")) {
+        // 跳转登录页
+        DynamicsRouter.push(RouterInfo.MULTI_MODAL_TRANSITION, param);
+        return true; // true：路由拦截
+      } else {
+        return false; // false：否则放行
       }
-    }.padding($r('app.integer.naviagtion_interceptor_cate_padding'))
+    }
+    // 通过routerInfo判断目的地为"登录页面"时放行。
+    if (routerInfo !== undefined && routerInfo.pageName === RouterInfo.MULTI_MODAL_TRANSITION.pageName) {
+      return false;
+    }
+    return true; // true，路由拦截
   }
 }
 
-// 基础数据的组件
-@Component
-struct AppCate3 {
-  build() {
-    // Column() {
-    GridRow({ columns: { sm: 8, md: 8, lg: 8 } }) {
-      /* 性能知识点：当数据量较大时，推荐使用懒加载加载数据。
-       * 参考使用数据懒加载文章：
-       * https://gitee.com/harmonyos-cases/cases/blob/master/docs/performance/arkts-performance-improvement-recommendation.md
-       */
-      ForEach(IconList3, (item: IconListsType, index) => {
-        GridCol({ span: { sm: 2, md: 2, lg: 2 } }) {
-          Column() {
-            Text(item.num)
-              .width($r('app.integer.naviagtion_interceptor_cate_img_width'))
-              .height($r('app.integer.naviagtion_interceptor_cate_img_width'))
-              .margin({ left: $r('app.integer.naviagtion_interceptor_cate_margin_left') })
-
-            Text(item.name)
-              .fontSize($r('app.integer.naviagtion_interceptor_cate_text_font_size'))
-              .margin({ top: $r('app.integer.naviagtion_interceptor_cate_text_margin_top') })
-          }
-        }
-        .margin({ top: $r('app.integer.naviagtion_interceptor_cate_margin_top'), bottom: $r('app.integer.naviagtion_interceptor_cate_margin_top') })
-        .onClick(() => {
-          // 点击后显示提示文本框
-          promptAction.showToast({
-            message: $r('app.string.naviagtion_interceptor_prompt_text')
-          });
-        })
-      })
-    }.padding($r('app.integer.naviagtion_interceptor_cate_padding'))
-
-    // }.padding(8)
-  }
-}
+// 拦截器注册拦截函数
+Interceptor.registerInterceptorPage(new MyPageInterceptorExecute());
 
 // 创建WrappedBuilder对象，动态路由跳转时构建页面
 @Builder
@@ -331,3 +356,6 @@ export function getInterceptorPageView(): void {
 
 // 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
 DynamicsRouter.registerRouterPage(RouterInfo.NAVIGATION_INTERCEPTOR, wrapBuilder(getInterceptorPageView));
+
+
+

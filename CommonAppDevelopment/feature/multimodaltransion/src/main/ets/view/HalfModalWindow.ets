@@ -14,9 +14,9 @@
  */
 
 import { display } from '@kit.ArkUI';
-import promptAction from '@ohos.promptAction';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 import { CaptchaLogin } from '../model/CaptchaLogin';
+import { DynamicsRouter, RouterInfo, Interceptor } from '@ohos/dynamicsrouter/Index';
+import promptAction from '@ohos.promptAction';
 
 const SPACE_THIRTY = 30;
 
@@ -134,9 +134,9 @@ export struct HalfModalWindow {
           if (this.isConfirmed) {
             // 调用Toast显示登录成功提示
             promptAction.showToast({ message: $r('app.string.multimodaltransion_login_success') });
-            AppStorage.set("login", true);
+            AppStorage.set("login", true); // 登录状态置为已登录
             DynamicsRouter.pop();
-            DynamicsRouter.push(RouterInfo.NAVIGATION_INTERCEPTOR);
+            DynamicsRouter.push(RouterInfo.NAVIGATION_INTERCEPTOR); // 路由跳转
           } else {
             // 调用Toast显示请先阅读并同意协议提示
             promptAction.showToast({ message: $r('app.string.multimodaltransion_please_read_and_agree') });

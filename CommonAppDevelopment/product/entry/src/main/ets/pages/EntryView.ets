@@ -14,7 +14,7 @@
  */
 import { SwiperComponent } from '@ohos/swipercomponent/Index';
 import { SearchComponent } from '@ohos/searchcomponent/Index';
-import { DynamicsRouter, RouterInfo, Interceptor } from '@ohos/dynamicsRouter/Index';
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsRouter/Index';
 import { FunctionalScenes, SceneModuleInfo } from '@ohos/functionalscenes/Index';
 import { GlobalStateDialog, GlobalStateDialogManager } from '@ohos/base/Index';
 import { waterFlowData } from '../data/WaterFlowData';
@@ -44,9 +44,7 @@ struct EntryView {
     // 存储初始数据用于搜索筛选
     AppStorage.setOrCreate('listData', this.listData);
     // 初始化登录状态
-    AppStorage.setOrCreate("login",false);
-    // 注册拦截页面
-    Interceptor.registerIncludePage(RouterInfo.NAVIGATION_INTERCEPTOR);
+    AppStorage.setOrCreate("login", false);
     GlobalStateDialogManager.getGlobalStateDialogNodeController().setUIContext(this.getUIContext());
     if (display.isFoldable()) {
       this.regDisplayListener();

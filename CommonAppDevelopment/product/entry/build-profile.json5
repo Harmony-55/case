@@ -118,7 +118,7 @@
           "@ohos/miniplayeranimation",
           "@ohos/refreshtimeline",
           "@ohos/webpagesnapshot",
-          "@ohos/navigationinterceptor"
+          "@ohos/navigationinterceptor",
           "@ohos/voicerecordynamiceffect",
         ]
       }

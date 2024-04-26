@@ -70,10 +70,6 @@ export class DynamicsRouter {
 
   // 通过获取页面栈跳转到指定页面
   public static async push(routerInfo: RouterInfo, param?: string): Promise<void> {
-    // TODO：知识点：在路由模块的动态路由.push()中调用拦截方法，如果未登陆且跳转页面为需要拦截的页面，则跳转到登录页
-    if (Interceptor.interceptor(routerInfo)) {
-      return;
-    }
     const pageName: string = routerInfo.pageName;
     const moduleName: string = routerInfo.moduleName;
     // 动态加载模块是否成功
@@ -93,6 +89,10 @@ export class DynamicsRouter {
       });
     }
     if (isImportSucceed) {
+      // TODO：知识点：在路由模块的动态路由.push()中调用拦截方法，此处必须等待动态路由加载完成后再进行拦截，否则页面加载不成功，导致无法注册拦截的函数，出现拦截失效。
+      if (Interceptor.interceptor(routerInfo, param)) {
+        return;
+      }
       // 使用moduleName和pageName生成builderName，通过pushPath加载页面
       const builderName: string = moduleName + "/" + pageName;
       // 查找到对应的路由栈进行跳转

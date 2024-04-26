@@ -15,7 +15,7 @@
 
 import { LineCharts } from './LineCharts';
 import { BarCharts } from './BarCharts';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsRouter/Index';
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 
 const HEART_RATE: string = 'heartRate';
 const STEP_NUMBER: string = 'stepNumber';
