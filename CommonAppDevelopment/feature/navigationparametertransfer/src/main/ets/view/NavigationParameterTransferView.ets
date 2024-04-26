@@ -23,7 +23,7 @@
 import { UserBookingInfo } from '../components/UserBookingInfo'
 // TODO: 导入第三方插件class-transformer
 import { plainToClass } from "class-transformer";
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsRouter/Index';
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 
 @Component
 export struct NavigationParameterTransferView {
