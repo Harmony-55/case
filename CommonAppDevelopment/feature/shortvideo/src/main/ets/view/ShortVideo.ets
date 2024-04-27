@@ -12,10 +12,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+import { promptAction } from '@kit.ArkUI';
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 import { TopTabContent } from '../model/DataModel';
 import { VideoSwiper } from './VideoSwiper';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
-import { promptAction } from '@kit.ArkUI';
 
 /**
  * 实现步骤：
