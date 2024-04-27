@@ -197,7 +197,9 @@ export struct SearchComponent {
                 }
               })
             })
-        }.height($r('app.string.search_history_delete_size'))
+        }
+        .visibility(this.searchHistoryData.length === 0 || this.searchContext.length !== 0 || this.searchNewListData.length !== 0 ? Visibility.None : Visibility.Visible) // 没有搜索历史时隐藏
+        .height($r('app.string.search_history_delete_size'))
         .width('100%')
         .margin({ top: $r('app.string.search_history_text_padding_margin1') })
 
@@ -231,9 +233,9 @@ export struct SearchComponent {
           }
           .margin({ top: $r('app.string.search_history_text_padding_margin3') })
         }
+        .visibility(this.searchHistoryData.length === 0 || this.searchContext.length !== 0 || this.searchNewListData.length !== 0 ? Visibility.None : Visibility.Visible) // 没有搜索历史时隐藏
         .width('100%')
       }
-      .visibility(this.searchHistoryData.length === 0 || this.searchContext.length !== 0 || this.searchNewListData.length !== 0 ? Visibility.None : Visibility.Visible) // 没有搜索历史时隐藏
       .alignItems(HorizontalAlign.Start)
       // TODO：知识点：通过transition属性配置转场参数，在组件插入和删除时显示过渡动效。非对称对称转场，第一个为出现动效有150的延迟，第二个为消失动效
       .transition(TransitionEffect.asymmetric(
