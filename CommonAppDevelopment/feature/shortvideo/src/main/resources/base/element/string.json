@@ -2,35 +2,35 @@
   "string": [
     {
       "name": "shortvideo_share",
-      "value": "share"
+      "value": "分享"
     },
     {
       "name": "shortvideo_upgrade_hot",
-      "value": "upgrade hot"
+      "value": "上升热点"
     },
     {
       "name": "shortvideo_online_people",
-      "value": "98 millions people are watching"
+      "value": "98万人在看"
     },
     {
       "name": "shortvideo_focus",
-      "value": "focus"
+      "value": "关注"
     },
     {
       "name": "shortvideo_featured",
-      "value": "featured"
+      "value": "精选"
     },
     {
       "name": "shortvideo_recommend",
-      "value": "recommend"
+      "value": "推荐"
     },
     {
       "name": "shortvideo_movie_room",
-      "value": "movie room"
+      "value": "放映厅"
     },
     {
       "name": "shortvideo_demo_toast_tips",
-      "value": "Only for demonstration, please implement it yourself according to business needs"
+      "value": "仅演示，请根据业务需要自行实现"
     },
     {
       "name": "shortvideo_comment_split",
