@@ -13,15 +13,15 @@
  * limitations under the License.
  */
 
-import hilog from '@ohos.hilog';
 import { promptAction, Scale } from '@kit.ArkUI';
+import { logger } from '@ohos/base';
 import { FloorView } from './FloorView'; // 二楼视图、动画、时长
 import { UserInformation } from '../model/UserInformation';
 
-const ICON_NUM_IN_USER: number = 6; // 示例中小程序数目
+const ICON_NUM_IN_USER: number = 6; // 示例中用户信息数目
 const EXPAND_FLOOR_INTERVAL_TIME: number = 50; // 展开二楼的时间
-const FLING_FACTOR: number = 1.5; // 阻尼系数，可根据不同设别摩擦系数设置
-const OFFSET_STEP: number = 100; // 用于计算下拉距离不够自动收起的常量
+const FLING_FACTOR: number = 1.5; // 阻尼系数，可根据不同设备摩擦系数设置
+const OFFSET_STEP: number = 30; // 用于计算下拉距离不够自动收起的常量
 const TRIGGER_HEIGHT: number = 200; // 触发动画高度或者动效消失高度
 const MINI_SHOW_DISTANCE: number = 3; // 动效最小展示距离
 
@@ -30,47 +30,55 @@ export struct SecondFloor {
   @Provide startPackUpFloor: boolean = false; // 监听当处于二楼状态点击标题时的状态
   @State topRectHeight: number | undefined = AppStorage.get('statusHeight'); // 顶部系统导航栏高度
   @State bottomRectHeight: number | undefined = AppStorage.get('bottomHeight'); // 底部系统导航栏高度
-  @State mFloorHeight: number = 760; // floor高度
-  @State mExpandFloorTriggerDistance: number = 200; // 展开二楼拉拽触发距离
-  @State mPackUpFloorTriggerDistance: number = 150; // 收起二楼拉拽触发距离
-  @State mPackUpIntervalTime: number = 50; // 收起二楼动效时间
+  @State floorHeight: number = 760; // floor高度
+  @State expandFloorTriggerDistance: number = 200; // 展开二楼拉拽触发距离
+  @State packUpFloorTriggerDistance: number = 150; // 收起二楼拉拽触发距离
   @State dragging: boolean = false; // 是否在拉拽
-  @State offsetY: number = -this.mFloorHeight; // Y轴偏移量，下拉的距离
+  @State offsetY: number = -this.floorHeight; // Y轴偏移量，下拉的距离（初始值为二楼高度的负值）
   private lastY: number = 0; // Y轴的值
-  @State immediatelyScale: Scale = { x: 0, y: 0 }; // 设置组件缩放，初始值为0
+  @State immediatelyScale: Scale = { x: 0, y: 0 }; // 设置动效组件缩放，初始值为0
   @State roundSize: number = 0; // 动效中圆的大小
   @State onShow: boolean = false; // 是否展示动效
   @State animationXLeft: number = 60; // 左圆平移距离，初始值为60使得左圆与中心圆重合
   @State animationXRight: number = -60; // 右圆平移距离，初始值为-60使得右圆与中心圆重合
   @State screenHeight: number | undefined = AppStorage.get("screenHeight"); // 当前窗口高度
+  @State miniAppScale: Scale = { x: 0, y: 0 }; // 设置小程序缩放，初始值为0
+  @State userInfoList: UserInformation[] = []; // 用户信息数组
+
+  aboutToAppear() {
+    // 将用户信息图片、名称、最后发送信息推入空数组
+    for (let index = 1; index <= ICON_NUM_IN_USER; index++) {
+      this.userInfoList.push(new UserInformation($r(`app.media.second_floor_ic_public_user${index}`), `User${index}`, `lastMsg${index}`));
+    }
+  }
 
   build() {
     Column() {
       // 开启沉浸式后上导航
-      if (Math.abs(this.offsetY) <= this.mFloorHeight && Math.abs(this.offsetY) >= this.mFloorHeight - TRIGGER_HEIGHT) {
+      if (Math.abs(this.offsetY) <= this.floorHeight && Math.abs(this.offsetY) >= this.floorHeight - TRIGGER_HEIGHT) {
         Blank()
           .width($r('app.string.second_floor_full_size'))
-          .height(px2vp(this.topRectHeight) * (1 - (this.mFloorHeight - Math.abs(this.offsetY)) / TRIGGER_HEIGHT))
+          .height(px2vp(this.topRectHeight) * (1 - (this.floorHeight - Math.abs(this.offsetY)) / TRIGGER_HEIGHT))
           .backgroundColor($r('app.color.second_floor_navigation_bar_color'))
       }
       Column() {
         // 二楼页面
         FloorView({
-          mFloorHeight: this.mFloorHeight,
+          floorHeight: this.floorHeight,
           mainPageOffsetY: $offsetY,
-          mPackUpFloorTriggerDistance: this.mPackUpFloorTriggerDistance,
-          mPackUpIntervalTime: this.mPackUpIntervalTime,
+          packUpFloorTriggerDistance: this.packUpFloorTriggerDistance,
           immediatelyScale: $immediatelyScale,
           animationXLeft: $animationXLeft,
           animationXRight: $animationXRight,
           roundSize: $roundSize,
-          onShow: $onShow
+          onShow: $onShow,
+          miniAppScale: $miniAppScale
         })
         // 三点动效布局
         if (this.onShow) {
           Row() {
-            // this.mFloorHeight - Math.abs(this.offsetY)为下拉距离，下拉距离超过MINI_SHOW_DISTANCE（动效最小展示距离）且小于TRIGGER_HEIGHT（触发动画高度或者动效消失高度）展示动画
-            if ((this.mFloorHeight - Math.abs(this.offsetY)) > MINI_SHOW_DISTANCE && (this.mFloorHeight - Math.abs(this.offsetY)) <= TRIGGER_HEIGHT) {
+            // this.floorHeight - Math.abs(this.offsetY)为下拉距离，下拉距离超过MINI_SHOW_DISTANCE（动效最小展示距离）且小于TRIGGER_HEIGHT（触发动画高度或者动效消失高度）展示动画
+            if ((this.floorHeight - Math.abs(this.offsetY)) > MINI_SHOW_DISTANCE && (this.floorHeight - Math.abs(this.offsetY)) <= TRIGGER_HEIGHT) {
               Row() {
                 // 向左偏移圆
                 Blank()
@@ -79,9 +87,9 @@ export struct SecondFloor {
                   .borderRadius($r('app.integer.second_floor_circular_border_radius'))
                   .scale(this.immediatelyScale)
                   .backgroundColor($r('app.color.second_floor_circular_color'))
-                  .translate({ x: this.animationXLeft }) // 使用下拉距离除以二楼高度获得圆的透明度
-                  .opacity(((this.mFloorHeight - Math.abs(this.offsetY)) / this.mFloorHeight))
-                // 中心圆
+                  .translate({ x: this.animationXLeft })
+                  .opacity(((this.floorHeight - Math.abs(this.offsetY)) / this.floorHeight)) // 使用下拉距离除以二楼高度获得圆的透明度
+                // 中心加载点
                 Blank()
                   .width(this.roundSize)
                   .height(this.roundSize)
@@ -91,7 +99,7 @@ export struct SecondFloor {
                     right: $r('app.integer.second_floor_center_circular_margin')
                   })
                   .backgroundColor($r('app.color.second_floor_circular_color'))
-                  .opacity(((this.mFloorHeight - Math.abs(this.offsetY)) / this.mFloorHeight))
+                  .opacity(((this.floorHeight - Math.abs(this.offsetY)) / this.floorHeight))
                 // 向右偏移圆
                 Blank()
                   .width(this.roundSize)
@@ -100,33 +108,33 @@ export struct SecondFloor {
                   .scale(this.immediatelyScale)
                   .backgroundColor($r('app.color.second_floor_circular_color'))
                   .translate({ x: this.animationXRight })
-                  .opacity(((this.mFloorHeight - Math.abs(this.offsetY)) / this.mFloorHeight))
+                  .opacity(((this.floorHeight - Math.abs(this.offsetY)) / this.floorHeight))
               }
             }
           }
           .justifyContent(FlexAlign.Center)
           .alignItems(VerticalAlign.Center)
           .width($r('app.string.second_floor_full_size'))
-          .height(this.mFloorHeight - Math.abs(this.offsetY))
+          .height(this.floorHeight - Math.abs(this.offsetY))
           .backgroundColor($r('app.color.second_floor_screen_color'))
-          // 当动效高度超过200的时候，背景色透明度开始改变，Math.abs(this.offsetY)除以(this.mFloorHeight - TRIGGER_HEIGHT)获取到的是超过动效高度的百分比可以来显示透明度，由于透明度小于0.6后蒙层效果不明显，所以当值小于0.6时固定为0.6
-          .opacity(Math.abs(this.offsetY) / (this.mFloorHeight - TRIGGER_HEIGHT) >= 0.6 || Math.abs(this.offsetY) / (this.mFloorHeight - TRIGGER_HEIGHT) === 0 ? Math.abs(this.offsetY) / (this.mFloorHeight - TRIGGER_HEIGHT) : 0.6)
+          // 当动效高度超过200的时候，背景色透明度开始改变，Math.abs(this.offsetY)除以(this.floorHeight - TRIGGER_HEIGHT)获取到的是超过动效高度的百分比可以来显示透明度，由于透明度小于0.6后蒙层效果不明显，所以当值小于0.6时固定为0.6
+          .opacity(Math.abs(this.offsetY) / (this.floorHeight - TRIGGER_HEIGHT) >= 0.6 || Math.abs(this.offsetY) / (this.floorHeight - TRIGGER_HEIGHT) === 0 ? Math.abs(this.offsetY) / (this.floorHeight - TRIGGER_HEIGHT) : 0.6)
         }
 
-        // 首页
+        // 一楼页面
         Column() {
-          this.mainPageBuilder()
+          this.mainPageBuilder();
         }
         .width($r('app.string.second_floor_full_size'))
         .layoutWeight(1)
         .position({
           x: 0,
-          y: this.offsetY + this.mFloorHeight
+          y: this.offsetY + this.floorHeight
         })
       }
       .width($r('app.string.second_floor_full_size'))
       .height($r('app.string.second_floor_full_size'))
-      .clip(true)
+      .clip(true) // TODO：知识点：按指定的形状对当前组件进行裁剪，参数为boolean类型时，设置是否按照父容器边缘轮廓进行裁剪。
       .onTouch((event) => {
         switch (event.type) {
           case TouchType.Down:
@@ -170,7 +178,7 @@ export struct SecondFloor {
   private onTouchUp(): void {
     if (this.dragging) {
       // 二楼自身的高度减去向下Y轴的位移的绝对值大于触发值进入二楼，否则回弹
-      if ((this.mFloorHeight - Math.abs(this.offsetY)) > this.mExpandFloorTriggerDistance) {
+      if ((this.floorHeight - Math.abs(this.offsetY)) > this.expandFloorTriggerDistance) {
         // 进入二楼
         this.expandSecondFloor();
       } else {
@@ -190,23 +198,23 @@ export struct SecondFloor {
     // onTouch事件中本次Y轴大小减去上一次获取的Y轴大小，为负值则是向上滑动，为正值则是向下滑动
     let deltaY = currentY - this.lastY;
     if (this.dragging) {
-      // TODO：知识点：确定是滑动状态后，进入动效界面，this.mFloorHeight减去this.offsetY的绝对值为滑动距离，在大于60(60指的是中心圆加载范围)和隐藏动效高度范围对左右圆的平移距离和和缩放进行设置
-      if (((this.mFloorHeight - Math.abs(this.offsetY)) <= TRIGGER_HEIGHT) && (this.mFloorHeight - Math.abs(this.offsetY)) >= 60) {
+      // TODO：知识点：确定是滑动状态后，进入动效界面，this.floorHeight减去this.offsetY的绝对值为滑动距离，在大于60(60指的是中心圆加载范围)和隐藏动效高度范围对左右圆的平移距离和和缩放进行设置
+      if (((this.floorHeight - Math.abs(this.offsetY)) <= TRIGGER_HEIGHT) && (this.floorHeight - Math.abs(this.offsetY)) >= 60) {
         this.roundSize = 20;
         this.animationXLeft = 60;
         this.animationXRight = -60;
-        // (this.mFloorHeight - Math.abs(this.offsetY))除以TRIGGER_HEIGHT 获取下拉百分比，使用百分比乘以60（60是根据圆最开始的位置获取）获得每次平移的距离，用来达到左右圆的X轴最后为0
-        this.animationXLeft = this.animationXLeft - ((this.mFloorHeight - Math.abs(this.offsetY)) / TRIGGER_HEIGHT) * 60;
-        this.animationXRight = this.animationXRight + ((this.mFloorHeight - Math.abs(this.offsetY)) / TRIGGER_HEIGHT) * 60;
+        // (this.floorHeight - Math.abs(this.offsetY))除以TRIGGER_HEIGHT 获取下拉百分比，使用百分比乘以60（60是根据圆最开始的位置获取）获得每次平移的距离，用来达到左右圆的X轴最后为0
+        this.animationXLeft = this.animationXLeft - ((this.floorHeight - Math.abs(this.offsetY)) / TRIGGER_HEIGHT) * 60;
+        this.animationXRight = this.animationXRight + ((this.floorHeight - Math.abs(this.offsetY)) / TRIGGER_HEIGHT) * 60;
         // 使用移动距离除以动效消失的高度，用来获取左右圆的缩放比例
         this.immediatelyScale = {
-          x: ((this.mFloorHeight - Math.abs(this.offsetY)) / TRIGGER_HEIGHT),
-          y: ((this.mFloorHeight - Math.abs(this.offsetY)) / TRIGGER_HEIGHT)
+          x: ((this.floorHeight - Math.abs(this.offsetY)) / TRIGGER_HEIGHT),
+          y: ((this.floorHeight - Math.abs(this.offsetY)) / TRIGGER_HEIGHT)
         };
-      } else if (((this.mFloorHeight - Math.abs(this.offsetY)) < 60)) {
+      } else if (((this.floorHeight - Math.abs(this.offsetY)) < 60)) {
         // TODO：知识点：在中心圆加载的时候，左右圆是不显示的，因此将左右圆缩放比例大小调整为0，使用移动高度除以60（中心圆加载高度）再乘以20（圆的最终大小），以此来达到中心圆的加载效果
         this.roundSize = 0;
-        this.roundSize = 20 * ((this.mFloorHeight - Math.abs(this.offsetY)) / 60);
+        this.roundSize = 20 * ((this.floorHeight - Math.abs(this.offsetY)) / 60);
         this.immediatelyScale = {
           x: 0,
           y: 0
@@ -219,13 +227,19 @@ export struct SecondFloor {
         this.animationXRight = 0;
       }
 
+      // 在Y轴为达到0的之前使用1 - (Math.abs(this.offsetY) / this.floorHeight)来控制二楼页面缩放
+      this.miniAppScale = {
+        x: 1 - (Math.abs(this.offsetY) / this.floorHeight),
+        y: 1 - (Math.abs(this.offsetY) / this.floorHeight)
+      };
+
       // 拖动过程中向上拖动
       if (deltaY < 0) {
-        if (this.offsetY > -this.mFloorHeight) {
+        if (this.offsetY > -this.floorHeight) {
           // 往回拖动一楼漏出高度
           this.offsetY = this.offsetY + px2vp(deltaY) * FLING_FACTOR;
         } else {
-          this.offsetY = -this.mFloorHeight;
+          this.offsetY = -this.floorHeight;
         }
       } else {
         // 向下拖动二楼漏出高度
@@ -248,10 +262,17 @@ export struct SecondFloor {
       if (this.offsetY >= 0) {
         this.offsetY = 0;
         this.onShow = false;
+        // 在Y轴为达到0的时候缩放比例为正常显示
+        this.miniAppScale = { x: 1, y: 1 };
         clearInterval(intervalId);
       } else {
         // 在Y轴为达到0的时候每EXPAND_FLOOR_INTERVAL_TIME移动OFFSET_STEP这么长的距离，可以用来控制展开的速度
         this.offsetY = (this.offsetY + OFFSET_STEP) < 0 ? (this.offsetY + OFFSET_STEP) : 0;
+        // 在Y轴为达到0的之前使用1 - (Math.abs(this.offsetY) / this.floorHeight)来控制二楼页面缩放
+        this.miniAppScale = {
+          x: 1 - (Math.abs(this.offsetY) / this.floorHeight),
+          y: 1 - (Math.abs(this.offsetY) / this.floorHeight)
+        };
       }
     }, EXPAND_FLOOR_INTERVAL_TIME);
   }
@@ -261,30 +282,30 @@ export struct SecondFloor {
    */
   private scrollByTop(): void {
     // 坐标位置不等于二楼高度进入判断
-    if (this.offsetY !== -this.mFloorHeight) {
+    if (this.offsetY !== -this.floorHeight) {
       let intervalId = setInterval(() => {
-        if (this.offsetY <= -this.mFloorHeight) {
-          this.offsetY = -this.mFloorHeight;
+        if (this.offsetY <= -this.floorHeight) {
+          this.offsetY = -this.floorHeight;
           clearInterval(intervalId);
         } else {
           // 相当于回弹的速度
-          this.offsetY = ((this.offsetY - OFFSET_STEP) < -this.mFloorHeight) ? (-this.mFloorHeight) : (this.offsetY - OFFSET_STEP);
+          this.offsetY = ((this.offsetY - OFFSET_STEP) < -this.floorHeight) ? (-this.floorHeight) : (this.offsetY - OFFSET_STEP);
         }
-        // TODO：知识点：this.mFloorHeight减去this.offsetY的绝对值为滑动距离，在大于60(60指的是中心圆加载范围)和隐藏动效高度范围对左右圆的平移距离和和缩放进行设置
-        if (((this.mFloorHeight - Math.abs(this.offsetY)) <= TRIGGER_HEIGHT) && (this.mFloorHeight - Math.abs(this.offsetY)) >= 60) {
+        // TODO：知识点：this.floorHeight减去this.offsetY的绝对值为滑动距离，在大于60(60指的是中心圆加载范围)和隐藏动效高度范围对左右圆的平移距离和和缩放进行设置
+        if (((this.floorHeight - Math.abs(this.offsetY)) <= TRIGGER_HEIGHT) && (this.floorHeight - Math.abs(this.offsetY)) >= 60) {
           this.animationXLeft = 60;
           this.animationXRight = -60;
           // this.totalY / TRIGGER_HEIGHT 获取下拉百分比
-          this.animationXLeft = this.animationXLeft - ((this.mFloorHeight - Math.abs(this.offsetY)) / TRIGGER_HEIGHT) * 60;
-          this.animationXRight = this.animationXRight + ((this.mFloorHeight - Math.abs(this.offsetY)) / TRIGGER_HEIGHT) * 60;
+          this.animationXLeft = this.animationXLeft - ((this.floorHeight - Math.abs(this.offsetY)) / TRIGGER_HEIGHT) * 60;
+          this.animationXRight = this.animationXRight + ((this.floorHeight - Math.abs(this.offsetY)) / TRIGGER_HEIGHT) * 60;
           this.immediatelyScale = {
-            x: ((this.mFloorHeight - Math.abs(this.offsetY)) / TRIGGER_HEIGHT),
-            y: ((this.mFloorHeight - Math.abs(this.offsetY)) / TRIGGER_HEIGHT)
+            x: ((this.floorHeight - Math.abs(this.offsetY)) / TRIGGER_HEIGHT),
+            y: ((this.floorHeight - Math.abs(this.offsetY)) / TRIGGER_HEIGHT)
           };
-        } else if (((this.mFloorHeight - Math.abs(this.offsetY)) < 60)) {
+        } else if (((this.floorHeight - Math.abs(this.offsetY)) < 60)) {
           // TODO：知识点：在中心圆加载的时候，左右圆是不显示的，因此将左右圆缩放比例大小调整为0，使用移动高度除以60（中心圆加载高度）再乘以20（圆的最终大小），以此来达到中心圆的加载效果
           this.roundSize = 0;
-          this.roundSize = 20 * ((this.mFloorHeight - Math.abs(this.offsetY)) / 60);
+          this.roundSize = 20 * ((this.floorHeight - Math.abs(this.offsetY)) / 60);
           this.immediatelyScale = {
             x: 0,
             y: 0
@@ -298,7 +319,7 @@ export struct SecondFloor {
         }
       }, EXPAND_FLOOR_INTERVAL_TIME);
     } else {
-      hilog.debug(0x0000, "tag", "scrollByTop(): already scrolled to top edge")
+      logger.debug("scrollByTop(): already scrolled to top edge")
     }
   }
 
@@ -307,41 +328,40 @@ export struct SecondFloor {
    */
   @Builder
   mainPageBuilder() {
-    MainPageTitle()
-      .onClick(event => {
-        this.startPackUpFloor = true;
-      })
-    UserInfo()
+    // 二楼底层/一楼标题
+    this.mainPageTitle();
+    // 聊天列表
+    this.userInfo();
   }
-}
 
-/**
- * 二楼底层/一楼标题
- */
-@Component
-export struct MainPageTitle {
-  build() {
+  /**
+   * 二楼底层/一楼标题
+   */
+  @Builder
+  mainPageTitle() {
     Row() {
       Blank()
         .width($r('app.integer.second_floor_main_page_title_blank_width'))
       Text($r('app.string.second_floor_main_page_title'))
         .fontSize($r('app.integer.second_floor_main_page_title_blank_font_size'))
-      MainPageSearch()
-        .margin({ left: $r('app.integer.second_floor_main_page_search_margin_left') })
+      // 搜索、查询
+      this.mainPageSearch();
     }
     .backgroundColor("#EDEDED")
     .width($r('app.string.second_floor_full_size'))
     .height($r('app.integer.second_floor_main_page_title_height'))
     .justifyContent(FlexAlign.SpaceEvenly)
+    .onClick(event => {
+      // 点击触发startPackUp方法，收起二楼页面
+      this.startPackUpFloor = true;
+    })
   }
-}
 
-/**
- * 搜索、查询
- */
-@Component
-export struct MainPageSearch {
-  build() {
+  /**
+   * 搜索、查询
+   */
+  @Builder
+  mainPageSearch() {
     Row() {
       Image($r('app.media.second_floor_search_main'))
         .width($r('app.integer.second_floor_main_page_search_image'))
@@ -361,32 +381,24 @@ export struct MainPageSearch {
     }
     .height($r('app.integer.second_floor_main_page_search_row_height'))
     .width($r('app.integer.second_floor_main_page_search_row_width'))
-  }
-}
-
-/**
- * 聊天列表
- */
-@Component
-export struct UserInfo {
-  @State userInfoList: UserInformation[] = [];
-  private listScroller: Scroller = new Scroller();
-
-  aboutToAppear() {
-    for (let index = 1; index <= ICON_NUM_IN_USER; index++) {
-      this.userInfoList.push(new UserInformation($r(`app.media.second_floor_ic_public_user${index}`), `User${index}`, `lastMsg${index}`));
-    }
+    .margin({ left: $r('app.integer.second_floor_main_page_search_margin_left') })
   }
 
-  build() {
+  /**
+   * 聊天列表
+   */
+  @Builder
+  userInfo() {
     Column() {
-      List({ scroller: this.listScroller }) {
+      List() {
         // 性能关注点：本例首次进入页面就需要全部加载且数据不大就不需要使用LazyForeach懒加载。如果是数据过大超过可视区域就需要使用LazyForEach进行数据懒加载，List布局时会根据可视区域按需创建组件，并在组件滑出可视区域外时销毁以降低内存占用。
         ForEach(this.userInfoList, (item: UserInformation) => {
-          ChatView({ userinfo: item })
+          // 用户信息
+          this.chatView(item);
         })
       }
       .width($r('app.string.second_floor_full_size'))
+      .height($r('app.string.second_floor_full_size'))
       .padding({
         left: $r('app.integer.second_floor_userinfo_list_padding'),
         right: $r('app.integer.second_floor_userinfo_list_padding')
@@ -394,21 +406,17 @@ export struct UserInfo {
       .edgeEffect(EdgeEffect.None)
     }
   }
-}
 
-/**
- * 用户信息
- */
-@Component
-export struct ChatView {
-  @ObjectLink userinfo: UserInformation;
-
-  build() {
+  /**
+   * 用户信息
+   */
+  @Builder
+  chatView(userinfo: UserInformation) {
     Row() {
       Column() {
         Stack({ alignContent: Alignment.TopEnd }) {
           // 用户头像
-          Image(this.userinfo.icon)
+          Image(userinfo.icon)
             .width($r('app.integer.second_floor_chat_view_image'))
             .height($r('app.integer.second_floor_chat_view_image'))
             .margin({ left: $r('app.integer.second_floor_chat_view_image_margin') })
@@ -421,11 +429,11 @@ export struct ChatView {
 
       // 对方用户名
       Column() {
-        Text(this.userinfo.name)
+        Text(userinfo.name)
           .fontColor(Color.Black)
           .fontSize($r('app.integer.second_floor_chat_view_userinfo_name_font_size'))
           .margin({ bottom: $r('app.integer.second_floor_chat_view_userinfo_name_margin') })
-        Text(this.userinfo.lastMsg)
+        Text(userinfo.lastMsg)
           .fontColor($r('app.color.second_floor_chat_view_userinfo_last_msg_font_color'))
           .maxLines(1)
           .fontSize($r('app.integer.second_floor_chat_view_userinfo_last_msg_font_size'))
@@ -443,5 +451,9 @@ export struct ChatView {
       bottom: $r('app.integer.second_floor_chat_view_padding')
     })
     .border({ width: { bottom: 1.5 }, color: $r('app.color.second_floor_chat_view_border_color') })
+    .onClick(() => {
+      // 调用Toast显示提示:此样式仅为案例展示
+      promptAction.showToast({ message: $r("app.string.second_floor_toast_tips") });
+    })
   }
 }

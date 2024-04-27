@@ -12,19 +12,19 @@
 
 1. 向下滑动首页页面超过触发距离，页面进入二楼，未超过触发距离页面回弹。
 2. 二楼页面向上滑动超过触发距离，页面进入首页，未超过触发距离页面回弹。
-3. 效果图因要展示动效效果对展开速度进行了调整，可以通过[SecondFloor.ets](./src/main/ets/view/SecondFloor.ets)中的OFFSET_STEP和EXPAND_FLOOR_INTERVAL_TIME来调整二楼展开的速度，同理也可通过[FloorView.ets](./src/main/ets/view/FloorView.ets)中的OFFSET_STEP和mPackUpIntervalTime来调整一楼展开的速度
+3. 效果图因要展示动效效果对展开速度进行了调整，可以通过[SecondFloor.ets](./src/main/ets/view/SecondFloor.ets)中的OFFSET_STEP和EXPAND_FLOOR_INTERVAL_TIME来调整二楼展开的速度，同理也可通过[FloorView.ets](./src/main/ets/view/FloorView.ets)中的OFFSET_STEP和EXPAND_FLOOR_INTERVAL_TIME来调整一楼展开的速度
 
 ### 实现思路
 
 本例涉及的关键特性和实现方案如下：
 
-1. 使用Column布局将一楼页面二楼页面包裹，使用position将一、二楼页面固定，mFloorHeight设置二楼高度（初始Y轴为负的二楼高度），源码参考[SecondFloor.ets](./src/main/ets/view/SecondFloor.ets)和[FloorView.ets](./src/main/ets/view/FloorView.ets)。
+1. 使用Column布局将一楼页面二楼页面包裹，使用position将一、二楼页面固定，floorHeight设置二楼高度（初始Y轴为负的二楼高度），使用clip按指定的形状对当前组件进行裁剪，源码参考[SecondFloor.ets](./src/main/ets/view/SecondFloor.ets)和[FloorView.ets](./src/main/ets/view/FloorView.ets)。
 
 ```typescript
 Column() {
   // 二楼页面
   Column() {
-    this.floorViewBuilder()
+    this.floorViewBuilder();
   }
   // 固定二楼刚开始位置
   .position({
@@ -33,16 +33,17 @@ Column() {
     y: this.mainPageOffsetY
   })
   ...
-  // 一楼
+  // 一楼页面
   Column() {
-    this.mHomeView()
+    this.mainPageBuilder();
   }
   .position({
     x: 0,
     // Y轴大小加上二楼高度
-    y: this.offsetY + this.mFloorConfig.getFloorHeight()
+    y: this.offsetY + this.floorHeight
   })
 }
+.clip(true) // TODO：知识点：按指定的形状对当前组件进行裁剪，参数为boolean类型时，设置是否按照父容器边缘轮廓进行裁剪。
 ```
 
 2. 通过对Column设置onTouch属性，记录手指按下和离开屏幕Y轴坐标，判断手势是上/下滑，当下滑距离达到触发距离进入二楼，未达到触发距离页面回弹（以一楼页面下滑为例），源码参考[SecondFloor.ets](./src/main/ets/view/SecondFloor.ets)。
@@ -50,9 +51,9 @@ Column() {
 ```typescript
 Column() {
   ...
-  // 首页
+  // 一楼页面
   Column() {
-    this.mHomeView()
+    this.mainPageBuilder();
   }
   ...
 }
@@ -93,12 +94,12 @@ private onTouchMove(event: TouchEvent) {
 }
 ```
 
-3. 使用Row布局将加载动画三个圆进行包裹，使用translate来实现圆的移动，使用opacity来控制圆的加载，源码参考[SecondFloor.ets](./src/main/ets/view/SecondFloor.ets)。
+3. 使用Row布局将加载动画三个圆进行包裹，使用translate来实现圆的移动，使用scale来控制圆的加载，源码参考[SecondFloor.ets](./src/main/ets/view/SecondFloor.ets)。
 
 ```typescript
 Row() {
-  // this.mFloorHeight - Math.abs(this.offsetY)为下拉距离，下拉距离超过MINI_SHOW_DISTANCE（动效最小展示距离）且小于TRIGGER_HEIGHT（触发动画高度或者动效消失高度）展示动画
-  if ((this.mFloorHeight - Math.abs(this.offsetY)) > MINI_SHOW_DISTANCE && (this.mFloorHeight - Math.abs(this.offsetY)) <= TRIGGER_HEIGHT) {
+  // this.floorHeight - Math.abs(this.offsetY)为下拉距离，下拉距离超过MINI_SHOW_DISTANCE（动效最小展示距离）且小于TRIGGER_HEIGHT（触发动画高度或者动效消失高度）展示动画
+  if ((this.floorHeight - Math.abs(this.offsetY)) > MINI_SHOW_DISTANCE && (this.floorHeight - Math.abs(this.offsetY)) <= TRIGGER_HEIGHT) {
     Row() {
       // 向左偏移圆
       Blank()
@@ -107,8 +108,8 @@ Row() {
         .borderRadius($r('app.integer.second_floor_circular_border_radius'))
         .scale(this.immediatelyScale)
         .backgroundColor($r('app.color.second_floor_circular_color'))
-        .translate({ x: this.animationXLeft })// 使用下拉距离除以二楼高度获得圆的透明度
-        .opacity(((this.mFloorHeight - Math.abs(this.offsetY)) / this.mFloorHeight))
+        .translate({ x: this.animationXLeft })
+        .opacity(((this.mFloorHeight - Math.abs(this.offsetY)) / this.mFloorHeight)) // 使用下拉距离除以二楼高度获得圆的透明度
       // 中心加载点
       Blank()
       ...
@@ -120,7 +121,7 @@ Row() {
 }
 ```
 
-4. 操作translate来实现圆实时的移动，使用opacity来控制圆的加载，源码参考[SecondFloor.ets](./src/main/ets/view/SecondFloor.ets)。
+4. 操作translate来实现左右两圆实时的移动，使用scale来控制左右两圆的加载，源码参考[SecondFloor.ets](./src/main/ets/view/SecondFloor.ets)。
 
 ```typescript
 /**
@@ -129,23 +130,23 @@ Row() {
  */
 private onTouchMove(event: TouchEvent) {
 ...
-  // TODO：知识点：确定是滑动状态后，进入动效界面，this.mFloorHeight减去this.offsetY的绝对值为滑动距离，在大于60(60指的是中心圆加载范围)和隐藏动效高度范围对左右圆的平移距离和和缩放进行设置
-  if (((this.mFloorHeight - Math.abs(this.offsetY)) <= TRIGGER_HEIGHT) && (this.mFloorHeight - Math.abs(this.offsetY)) >= 60) {
+  // TODO：知识点：确定是滑动状态后，进入动效界面，this.floorHeight减去this.offsetY的绝对值为滑动距离，在大于60(60指的是中心圆加载范围)和隐藏动效高度范围对左右圆的平移距离和和缩放进行设置
+  if (((this.floorHeight - Math.abs(this.offsetY)) <= TRIGGER_HEIGHT) && (this.floorHeight - Math.abs(this.offsetY)) >= 60) {
     this.roundSize = 20;
     this.animationXLeft = 60;
     this.animationXRight = -60;
-    // (this.mFloorHeight - Math.abs(this.offsetY))除以TRIGGER_HEIGHT获取下拉百分比，使用百分比乘以60（60是根据圆最开始的位置获取）获得每次平移的距离，用来达到左右圆的X轴最后为0
-    this.animationXLeft = this.animationXLeft - ((this.mFloorHeight - Math.abs(this.offsetY)) / TRIGGER_HEIGHT) * 60;
-    this.animationXRight = this.animationXRight + ((this.mFloorHeight - Math.abs(this.offsetY)) / TRIGGER_HEIGHT) * 60;
+    // (this.floorHeight - Math.abs(this.offsetY))除以TRIGGER_HEIGHT 获取下拉百分比，使用百分比乘以60（60是根据圆最开始的位置获取）获得每次平移的距离，用来达到左右圆的X轴最后为0
+    this.animationXLeft = this.animationXLeft - ((this.floorHeight - Math.abs(this.offsetY)) / TRIGGER_HEIGHT) * 60;
+    this.animationXRight = this.animationXRight + ((this.floorHeight - Math.abs(this.offsetY)) / TRIGGER_HEIGHT) * 60;
     // 使用移动距离除以动效消失的高度，用来获取左右圆的缩放比例
     this.immediatelyScale = {
-      x: ((this.mFloorHeight - Math.abs(this.offsetY)) / TRIGGER_HEIGHT),
-      y: ((this.mFloorHeight - Math.abs(this.offsetY)) / TRIGGER_HEIGHT)
+      x: ((this.floorHeight - Math.abs(this.offsetY)) / TRIGGER_HEIGHT),
+      y: ((this.floorHeight - Math.abs(this.offsetY)) / TRIGGER_HEIGHT)
     };
-  } else if (((this.mFloorHeight - Math.abs(this.offsetY)) < 60)) {
+  } else if (((this.floorHeight - Math.abs(this.offsetY)) < 60)) {
     // TODO：知识点：在中心圆加载的时候，左右圆是不显示的，因此将左右圆缩放比例大小调整为0，使用移动高度除以60（中心圆加载高度）再乘以20（圆的最终大小），以此来达到中心圆的加载效果
     this.roundSize = 0;
-    this.roundSize = 20 * ((this.mFloorHeight - Math.abs(this.offsetY)) / 60);
+    this.roundSize = 20 * ((this.floorHeight - Math.abs(this.offsetY)) / 60);
     this.immediatelyScale = {
       x: 0,
       y: 0
@@ -170,7 +171,7 @@ private onTouchMove(event: TouchEvent) {
 private onTouchUp() {
   if (this.dragging) {
     // 二楼自身的高度减去向下Y轴的位移的绝对值大于触发值进入二楼，否则回弹
-    if ((this.mFloorHeight - Math.abs(this.offsetY)) > this.mExpandFloorTriggerDistance) {
+    if ((this.floorHeight - Math.abs(this.offsetY)) > this.expandFloorTriggerDistance) {
       // 进入二楼
       this.expandSecondFloor();
     } else {
@@ -185,17 +186,17 @@ private onTouchUp() {
 
 本例使用了onTouch事件实时监听获取相关数据，避免在函数中进行冗余或耗时操作，例如应该减少或避免在函数打印日志，会有较大的性能损耗。
 
-本示例使用了setInterval进行页面移动控制，在页面移动到正确坐标点后使用clearInterval销毁以降低内存占用。
+本示例使用了setInterval进行页面移动控制，在页面移动到相应的位置后使用clearInterval销毁以降低内存占用。
 
 ### 工程结构&模块类型
 
    ```
-secondfloor                                  // har类型
+secondfloorloadanimation                     // har类型
 |---model 
 |   |---AppInfo.ets                          // App信息
 |   |---UserInformation.ets                  // 用户信息    
 |---view
-|   |---ListExchangeView.ets                 // 视图层-应用主页面
+|   |---SecondFloorLoadAnimation.ets         // 视图层-应用主页面
 |   |---SecondFloor.ets                      // 视图层-应用一楼页面
 |   |---FloorView.ets                        // 视图层-应用二楼页面
    ```
