@@ -13,15 +13,16 @@
  * limitations under the License.
  */
 
-import { GlobalStateDialogManager } from '@ohos/base/Index';
-import { Side } from './Side';
-import { VideoDes } from './Side';
-import { BasicDataSource } from '../model/BasicDataSource';
-import { CommentDataSource, VideoData } from '../model/DataModel';
 import curves from '@ohos.curves';
 import { promptAction } from '@kit.ArkUI';
+import { GlobalStateDialogManager } from '@ohos/base/Index';
+import { logger } from '@ohos/base';
+import { BasicDataSource } from '../model/BasicDataSource';
+import { CommentDataSource, VideoData } from '../model/DataModel';
 import { Constants } from '../constant/Contants';
+import { Side, VideoDes } from './Side';
 
+const TAG = 'video_swiper';
 // 视频下标
 let videoIndex: number = 0;
 
@@ -29,7 +30,6 @@ let videoIndex: number = 0;
 @Component
 export struct VideoSwiper {
   private swiperController: SwiperController = new SwiperController();
-  controller: VideoController = new VideoController();
   @State playBoo: boolean = true; // 是否为播放状态
   @State index: number = 0; // 当前视频下标
   @StorageProp('isShowGlobalStateDialog') isShowGlobalStateDialog: boolean = false; // 是否展示全局弹窗
@@ -40,15 +40,16 @@ export struct VideoSwiper {
       name: '@北大是只猫',
       description: '欢迎来到霍格莫德村',
       time: '2024-1-3 14:52',
-      controller: this.controller,
+      controller: new VideoController(),
       auto: true,
+      duration: 0,
       head: $r("app.media.shortvideo_photo33"),
       likeCount: '1234',
       commentCount: '2234',
       favoriteCount: '3234',
       shareCount: '4234',
       hotspot: '猫长藓要多晒太阳',
-      play: true,
+      play: false,
       index: 0,
       commentDataSource: new CommentDataSource()
     },
@@ -57,15 +58,16 @@ export struct VideoSwiper {
       name: '@谭 雪',
       description: '#栈桥',
       time: '2024-1-2 10:52',
-      controller: this.controller,
-      auto: true,
+      controller: new VideoController(),
+      auto: false,
+      duration: 0,
       head: $r("app.media.shortvideo_photo35"),
       likeCount: '7890',
       commentCount: '8890',
       favoriteCount: '9990',
       shareCount: '9991',
       hotspot: '栈桥海鸥',
-      play: true,
+      play: false,
       index: 1,
       commentDataSource: new CommentDataSource()
     },
@@ -74,15 +76,16 @@ export struct VideoSwiper {
       name: '@刘格格',
       description: '生活不止眼前的苟且，还有诗和远方',
       time: '2024-1-2 16:03',
-      controller: this.controller,
-      auto: true,
+      controller: new VideoController(),
+      auto: false,
+      duration: 0,
       head: $r("app.media.shortvideo_photo37"),
       likeCount: '4567',
       commentCount: '5567',
       favoriteCount: '6667',
       shareCount: '7667',
       hotspot: '社恐',
-      play: true,
+      play: false,
       index: 2,
       commentDataSource: new CommentDataSource()
     }
@@ -146,15 +149,32 @@ export struct VideoSwiper {
                   .autoPlay(item.auto)
                   .controls(false)// 控制视频播放的控制栏是否显示
                   .onPrepared((e) => { // 准备事件回调
-                    item.controller.start();
+                    item.duration = e.duration;
+                    logger.info(TAG, 'onPrepared index=' + item.index.toString() + ', isplay=' + item.play.toString() + ', SwiperIndex=' + videoIndex.toString() + ', duration=' + e.duration.toString());
                   })
                   .onStart(() => {
+                    logger.info(TAG, 'onStart index=' + item.index.toString() + ', isplay=' + item.play.toString() + ', SwiperIndex = ' + videoIndex.toString());
                     item.play = true;
                     this.playBoo = this.data.getData(this.index).play;
                   })
                   .onPause(() => {
+                    logger.info(TAG, 'onPause index=' + item.index.toString() + ', isplay=' + item.play.toString() + ', SwiperIndex = ' + videoIndex.toString());
                     item.play = false;
                     this.playBoo = this.data.getData(this.index).play;
+                  })
+                  .onUpdate((e) => {
+                    if (e !== undefined) {
+                      const isPlayFinish: boolean = ((e.time === item.duration) ? true : false);
+                      if (isPlayFinish) {
+                        logger.debug(TAG, 'onUpdate index=' + item.index.toString() + ', isplay=' + item.play.toString() + ', SwiperIndex=' + videoIndex.toString() + ' duration=' + e.time.toString());
+                      }
+                    }
+                  })
+                  .onFinish(() => {
+                    logger.info(TAG, 'onFinish index=' + item.index.toString() + ', isplay=' + item.play.toString() + ', SwiperIndex=' + videoIndex.toString());
+                  })
+                  .onError(() => {
+                    logger.error(TAG, 'onError, index=' + item.index.toString() + ', isplay=' + item.play.toString() + ', SwiperIndex=' + videoIndex.toString());
                   })
                   .onClick(() => {
                     if (this.isShowGlobalStateDialog) {
@@ -169,7 +189,8 @@ export struct VideoSwiper {
                   })// 组件可见区域变化事件
                   .onVisibleAreaChange([0.0, 1.0], (isVisisble: boolean, currentRatio: number) => {
                     // 通过设置ratios为[0.0, 1.0]，实现当组件完全显示或完全消失在屏幕中时触发回调
-                    if (isVisisble && currentRatio >= 1.0) {
+                    logger.info(TAG, 'onVisibleAreaChange index=' + item.index.toString() + ', isplay=' + item.play.toString() + ', SwiperIndex=' + videoIndex.toString() + ', visble=' + isVisisble.toString());
+                    if (isVisisble && currentRatio >= 1.0 && item.index === videoIndex) {
                       item.controller.start();
                     }
                   })
@@ -257,6 +278,7 @@ export struct VideoSwiper {
         }, (item: VideoData) => JSON.stringify(item))
       }
       .index(videoIndex) // 设置当前在容器中显示的子组件的索引值
+      .displayCount(1)
       .width('100%')
       .height('100%')
       .autoPlay(false)
@@ -271,11 +293,18 @@ export struct VideoSwiper {
        * 弹簧在振动过程中的减震力，使得弹簧振幅逐渐减小直至停止在平衡位置
        */
       .curve(curves.interpolatingSpring(-1, 1, 328, 34))
-      // .curve(Curve.Linear)
-      .onChange((index) => {
+      .onAnimationStart((index: number, targetIndex: number, extraInfo: SwiperAnimationEvent) => {
+        logger.info(TAG, 'onAnimationStart old index=' + index.toString() + ', isplay=' + this.data.getData(index).play.toString() + ', new index=' + targetIndex.toString());
+        // 跳转之前停止当前视频
+        this.data.getData(index).controller.pause();
+      })
+      .onChange(async (index) => {
         this.index = index;
+        // 跳转成功之后播放当前视频
+        this.data.getData(this.index).controller.start();
         this.playBoo = true;
         videoIndex = index;
+        logger.info(TAG, 'onChange New index=' + this.index.toString() + ', isplay=' + this.data.getData(this.index).play.toString() + ', SwiperIndex=' + videoIndex.toString());
       })
     }
     .width('100%')
