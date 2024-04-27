@@ -17,30 +17,44 @@ import { display, promptAction, Scale } from '@kit.ArkUI';
 import { logger } from '@ohos/base';
 import { AppInfo } from '../model/AppInfo';
 
-const ICON_NUM_IN_Recently: number = 8; // 示例中最近使用小程序数目
-const ICON_NUM_IN_Usefulness: number = 2; // 示例中实用小程序数目
+const ICON_NUM_IN_RECENTLY: number = 8; // 示例中最近使用小程序数目
+const ICON_NUM_IN_USEFULNESS: number = 2; // 示例中实用小程序数目
 const TRIGGER_HEIGHT: number = 200; // 触发动画高度或者动效消失高度
-const FLING_FACTOR: number = 1.5; // 阻尼系数，可根据不同设别摩擦系数设置
+const FLING_FACTOR: number = 1.5; // 阻尼系数，可根据不同设备摩擦系数设置
 const TOUCH_SLOP: number = 2; // 可滑动的最小距离
-const OFFSET_STEP: number = 130; // 用于计算下拉距离不够自动收起的常量
+const OFFSET_STEP: number = 30; // 用于计算下拉距离不够自动收起的常量
+const EXPAND_FLOOR_INTERVAL_TIME:number=50; // 二楼滑动触发距离
 
 
 @Component
 export struct FloorView {
   @Link mainPageOffsetY: number; // Y轴偏移量，下拉的距离
-  @State mFloorHeight: number = getScreenHeight() // 二楼高度
-  @Link immediatelyScale: Scale; // 设置组件缩放
+  @State floorHeight: number = getScreenHeight(); // 二楼高度（初始值设置为屏幕高度）
+  @Link immediatelyScale: Scale; // 设置动效组件缩放
   @Link animationXLeft: number; // 左圆点平移距离
   @Link animationXRight: number; // 右圆点平移距离
   @Link roundSize: number; // 中心圆点大小
   @Link onShow: boolean; // 动画是否显示
-  @State mPackUpIntervalTime: number = 50; // 展开收起动画效果时长
-  @State mPackUpFloorTriggerDistance: number = 150; // 二楼滑动触发距离
+  @Link miniAppScale: Scale; //小程序缩放
+  @State packUpFloorTriggerDistance: number = 150; // 二楼滑动触发距离
   private lastY: number = 0; // Y轴的值
   private downY: number = 0; // 两次Y轴差值
   private dragging: boolean = false; // 是否在拉拽
   @Consume @Watch("startPackUp") startPackUpFloor: boolean; // 调用开始收起方法
   @State topRectHeight: number | undefined = AppStorage.get('statusHeight'); // 顶部系统导航栏高度
+  @State appInfoList: AppInfo[] = []; // 实用小程序数组
+  @State miniAppInfoList: AppInfo[] = []; // 最近使用小程序数组
+
+  aboutToAppear() {
+    // 将实用小程序图片、名称推入空数组
+    for (let index = 1; index <= ICON_NUM_IN_USEFULNESS; index++) {
+      this.appInfoList.push(new AppInfo($r(`app.media.second_floor_ic_public_app${index}`), `App${index}`));
+    }
+    // 将最近使用小程序图片、名称推入空数组
+    for (let index = 1; index <= ICON_NUM_IN_RECENTLY; index++) {
+      this.miniAppInfoList.push(new AppInfo($r(`app.media.second_floor_ic_public_app${index}`), `App${index}`));
+    }
+  }
 
   /**
    * 收起方法，与startPackUp绑定
@@ -54,10 +68,10 @@ export struct FloorView {
 
   build() {
     Column() {
-      this.floorViewBuilder()
+      this.floorViewBuilder();
     }
     .width($r('app.string.second_floor_full_size'))
-    .height(this.mFloorHeight)
+    .height(this.floorHeight)
     // 固定二楼刚开始位置
     .position({
       x: 0,
@@ -106,14 +120,14 @@ export struct FloorView {
     if (this.dragging) {
       // deltaY值为负值，指的是二楼向上滑动的距离
       if (deltaY < 0) {
-        if (this.mFloorHeight - Math.abs(this.mainPageOffsetY) <= TRIGGER_HEIGHT) {
+        if (this.floorHeight - Math.abs(this.mainPageOffsetY) <= TRIGGER_HEIGHT) {
           this.onShow = true;
         }
-        // this.mainPageOffsetY 值为0 ，this.mFloorHeight值为760
-        if (this.mainPageOffsetY > -this.mFloorHeight) {
+        // this.mainPageOffsetY 值为0 ，this.floorHeight值为760
+        if (this.mainPageOffsetY > -this.floorHeight) {
           this.mainPageOffsetY = this.mainPageOffsetY + px2vp(deltaY) * FLING_FACTOR;
         } else {
-          this.mainPageOffsetY = -this.mFloorHeight;
+          this.mainPageOffsetY = -this.floorHeight;
           this.downY = this.lastY;
         }
       } else {
@@ -136,38 +150,38 @@ export struct FloorView {
    */
   private packUpFloor(): void {
     let intervalId = setInterval(() => {
-      if (this.mainPageOffsetY <= -this.mFloorHeight) {
+      if (this.mainPageOffsetY <= -this.floorHeight) {
         // 二楼已经被正常回收
-        if (this.mainPageOffsetY < -this.mFloorHeight) {
-          this.mainPageOffsetY = -this.mFloorHeight;
+        if (this.mainPageOffsetY < -this.floorHeight) {
+          this.mainPageOffsetY = -this.floorHeight;
         }
         clearInterval(intervalId);
       } else {
         // 回收的速度
-        this.mainPageOffsetY = (this.mainPageOffsetY - OFFSET_STEP) > (-this.mFloorHeight) ? (this.mainPageOffsetY - OFFSET_STEP) : -this.mFloorHeight;
+        this.mainPageOffsetY = (this.mainPageOffsetY - OFFSET_STEP) > (-this.floorHeight) ? (this.mainPageOffsetY - OFFSET_STEP) : -this.floorHeight;
       }
       this.roundSize = 20;
       // 三点动效展示的范围是在60到TRIGGER_HEIGHT之间
-      if ((this.mFloorHeight - Math.abs(this.mainPageOffsetY)) <= TRIGGER_HEIGHT && this.mFloorHeight - Math.abs(this.mainPageOffsetY) > 60) {
+      if ((this.floorHeight - Math.abs(this.mainPageOffsetY)) <= TRIGGER_HEIGHT && this.floorHeight - Math.abs(this.mainPageOffsetY) > 60) {
         this.animationXLeft = 0;
         this.animationXRight = 0;
-        // (this.mFloorHeight - Math.abs(this.mainPageOffsetY))除以TRIGGER_HEIGHT 获取上拉百分比，使得最后获animationXLeft的值为60，animationXRight的值为-60
-        this.animationXLeft = 60 - ((this.mFloorHeight - Math.abs(this.mainPageOffsetY)) / TRIGGER_HEIGHT) * 60;
-        this.animationXRight = ((this.mFloorHeight - Math.abs(this.mainPageOffsetY)) / TRIGGER_HEIGHT) * 60 - 60;
+        // (this.floorHeight - Math.abs(this.mainPageOffsetY))除以TRIGGER_HEIGHT 获取上拉百分比，使得最后获animationXLeft的值为60，animationXRight的值为-60
+        this.animationXLeft = 60 - ((this.floorHeight - Math.abs(this.mainPageOffsetY)) / TRIGGER_HEIGHT) * 60;
+        this.animationXRight = ((this.floorHeight - Math.abs(this.mainPageOffsetY)) / TRIGGER_HEIGHT) * 60 - 60;
         this.immediatelyScale = {
-          x: (-(this.mFloorHeight - Math.abs(this.mainPageOffsetY)) / TRIGGER_HEIGHT),
-          y: (-(this.mFloorHeight - Math.abs(this.mainPageOffsetY)) / TRIGGER_HEIGHT)
+          x: (-(this.floorHeight - Math.abs(this.mainPageOffsetY)) / TRIGGER_HEIGHT),
+          y: (-(this.floorHeight - Math.abs(this.mainPageOffsetY)) / TRIGGER_HEIGHT)
         };
-      } else if (this.mFloorHeight - Math.abs(this.mainPageOffsetY) < 60) {
+      } else if (this.floorHeight - Math.abs(this.mainPageOffsetY) < 60) {
         // 当动效展示距离小于60，控制缩小中心圆的大小，左右圆的大小固定为0
         this.roundSize = 0;
-        this.roundSize = 20 * ((this.mFloorHeight - Math.abs(this.mainPageOffsetY)) / 60);
+        this.roundSize = 20 * ((this.floorHeight - Math.abs(this.mainPageOffsetY)) / 60);
         this.immediatelyScale = {
           x: 0,
           y: 0
         };
       }
-    }, this.mPackUpIntervalTime);
+    }, EXPAND_FLOOR_INTERVAL_TIME);
   }
 
   /**
@@ -177,7 +191,7 @@ export struct FloorView {
   private secondFloorTouchUp(event: TouchEvent): void {
     if (this.dragging) {
       // Y轴像上滑动距离是否达到触发收回距离
-      if (Math.abs(this.mainPageOffsetY) > this.mPackUpFloorTriggerDistance) {
+      if (Math.abs(this.mainPageOffsetY) > this.packUpFloorTriggerDistance) {
         this.onShow = true;
         // 滑动高度大于限定高度展示首页
         this.packUpFloor();
@@ -200,7 +214,7 @@ export struct FloorView {
         // 回收速度
         this.mainPageOffsetY = ((this.mainPageOffsetY + OFFSET_STEP) < 0) ? this.mainPageOffsetY + OFFSET_STEP : 0;
       }
-    }, this.mPackUpIntervalTime);
+    }, EXPAND_FLOOR_INTERVAL_TIME);
   }
 
   /**
@@ -209,38 +223,25 @@ export struct FloorView {
   @Builder
   floorViewBuilder() {
     Column() {
-      Blank()
-        .width($r('app.string.second_floor_full_size'))
-        .height(px2vp(this.topRectHeight))
-      SecondFloorTitle()
-        .margin({ bottom: $r('app.integer.second_floor_second_floor_title_margin') })
-      SecondFloorCenter()
-        .width($r('app.string.second_floor_full_size'))
-        .layoutWeight(1)
+      Column() {
+        Blank()
+          .width($r('app.string.second_floor_full_size'))
+          .height(px2vp(this.topRectHeight))
+        // 二楼标题
+        this.secondFloorTitle();
+        // 二楼中间小程序
+        this.secondFloorCenter();
+      }
+      .scale(this.miniAppScale)
     }
     .backgroundImage($r('app.media.second_floor_bg_blurry'))
   }
-}
 
-/**
- * 屏幕高度
- */
-export function getScreenHeight(): number {
-  try {
-    let displayClass = display.getDefaultDisplaySync();
-    return px2vp(displayClass.height);
-  } catch (exception) {
-    logger.error('Failed to obtain the default display object. Code: ' + JSON.stringify(exception));
-  }
-  return 0;
-}
-
-/**
- * 二楼标题
- */
-@Component
-export struct SecondFloorTitle {
-  build() {
+  /**
+   * 二楼标题
+   */
+  @Builder
+  secondFloorTitle() {
     Row() {
       Blank()
         .width($r('app.integer.second_floor_main_page_title_blank_width'))
@@ -278,42 +279,34 @@ export struct SecondFloorTitle {
         promptAction.showToast({ message: $r("app.string.second_floor_toast_tips") });
       })
     }
+    .scale(this.miniAppScale)
     .width($r('app.string.second_floor_full_size'))
     .height($r('app.string.second_floor_second_floor_title_height'))
     .justifyContent(FlexAlign.SpaceAround)
+    .margin({ bottom: $r('app.integer.second_floor_second_floor_title_margin') })
   }
-}
 
-/**
- * 二楼中间小程序
- */
-@Component
-export struct SecondFloorCenter {
-  build() {
+  /**
+   * 二楼中间小程序
+   */
+  @Builder
+  secondFloorCenter() {
     Column() {
-      UsefulnessMiniApps()
-        .margin({ bottom: $r('app.integer.second_floor_usefulness_mini_apps_margin') })
-      RecentlyUsedMiniApps()
+      // 实用小程序
+      this.usefulnessMiniApps();
+      // 最近使用
+      this.recentlyUsedMiniApps();
     }
     .height($r('app.integer.second_floor_second_floor_center_height'))
-  }
-}
-
-/**
- * 实用小程序
- */
-@Component
-export struct UsefulnessMiniApps {
-  @State appInfoList: AppInfo[] = [];
-  movedItem: AppInfo = new AppInfo();
-
-  aboutToAppear() {
-    for (let index = 1; index <= ICON_NUM_IN_Usefulness; index++) {
-      this.appInfoList.push(new AppInfo($r(`app.media.second_floor_ic_public_app${index}`), `App${index}`));
-    }
+    .width($r('app.string.second_floor_full_size'))
+    .layoutWeight(1)
   }
 
-  build() {
+  /**
+   * 实用小程序
+   */
+  @Builder
+  usefulnessMiniApps() {
     Column() {
       // 标题
       Text($r('app.string.second_floor_usefulness_mini_apps_title'))
@@ -327,10 +320,10 @@ export struct UsefulnessMiniApps {
       Row() {
         // 性能关注点：本例首次进入页面就需要全部加载且数据不大就不需要使用LazyForeach懒加载。如果是数据过大超过可视区域就需要使用LazyForEach进行数据懒加载，List布局时会根据可视区域按需创建组件，并在组件滑出可视区域外时销毁以降低内存占用。
         ForEach(this.appInfoList, (item: AppInfo) => {
-          SecondFloorComp({ app: item })
+          this.secondFloorComp(item);
         })
         // 最近播放
-        RecentlyPlayed()
+        this.recentlyPlayed();
       }
       .justifyContent(FlexAlign.SpaceAround)
       .width($r('app.string.second_floor_full_size'))
@@ -339,39 +332,37 @@ export struct UsefulnessMiniApps {
       left: $r('app.integer.second_floor_usefulness_mini_apps_padding'),
       right: $r('app.integer.second_floor_usefulness_mini_apps_padding')
     })
-
+    .margin({ bottom: $r('app.integer.second_floor_usefulness_mini_apps_margin') })
   }
-}
 
-/**
- * 小程序组件布局
- */
-@Component
-struct SecondFloorComp {
-  @ObjectLink app: AppInfo;
-
-  build() {
+  /**
+   * 小程序组件布局
+   */
+  @Builder
+  secondFloorComp(app: AppInfo) {
     Row() {
       Column() {
-        Image(this.app.icon)
+        Image(app.icon)
           .height($r('app.integer.second_floor_chat_view_image'))
           .width($r('app.integer.second_floor_chat_view_image'))
           .borderRadius($r('app.integer.second_floor_second_floor_comp_border_radius'))
-        Text(this.app.name)
+        Text(app.name)
           .fontSize($r('app.integer.second_floor_chat_view_userinfo_name_font_size'))
           .fontColor(Color.White)
       }
     }
     .margin({ left: $r('app.integer.second_floor_second_floor_comp_margin') })
+    .onClick(() => {
+      // 调用Toast显示提示:此样式仅为案例展示
+      promptAction.showToast({ message: $r("app.string.second_floor_toast_tips") });
+    })
   }
-}
 
-/**
- * 最近播放
- */
-@Component
-export struct RecentlyPlayed {
-  build() {
+  /**
+   * 最近播放
+   */
+  @Builder
+  recentlyPlayed() {
     Column() {
       Row() {
         Image($r('app.media.second_floor_play'))
@@ -412,23 +403,12 @@ export struct RecentlyPlayed {
     }
     .margin({ right: $r('app.integer.second_floor_recently_played_margin') })
   }
-}
 
-/**
- * 最近使用
- */
-@Component
-export struct RecentlyUsedMiniApps {
-  @State appInfoList: AppInfo[] = [];
-  movedItem: AppInfo = new AppInfo();
-
-  aboutToAppear() {
-    for (let index = 1; index <= ICON_NUM_IN_Recently; index++) {
-      this.appInfoList.push(new AppInfo($r(`app.media.second_floor_ic_public_app${index}`), `App${index}`));
-    }
-  }
-
-  build() {
+  /**
+   * 最近使用
+   */
+  @Builder
+  recentlyUsedMiniApps() {
     Column() {
       // 标题
       Row() {
@@ -467,9 +447,9 @@ export struct RecentlyUsedMiniApps {
           direction: GridRowDirection.Row
         }) {
           // 性能关注点：本例首次进入页面就需要全部加载且数据不大就不需要使用LazyForeach懒加载。如果是数据过大超过可视区域就需要使用LazyForEach进行数据懒加载，List布局时会根据可视区域按需创建组件，并在组件滑出可视区域外时销毁以降低内存占用。
-          ForEach(this.appInfoList, (item: AppInfo) => {
+          ForEach(this.miniAppInfoList, (item: AppInfo) => {
             GridCol({ span: { xs: 1, sm: 1, md: 1, lg: 1 }, offset: 0, order: 0 }) {
-              SecondFloorComp({ app: item })
+              this.secondFloorComp(item);
             }
           })
         }
@@ -485,6 +465,21 @@ export struct RecentlyUsedMiniApps {
     }
   }
 }
+
+/**
+ * 获取屏幕高度
+ */
+export function getScreenHeight(): number {
+  try {
+    let displayClass = display.getDefaultDisplaySync();
+    return px2vp(displayClass.height);
+  } catch (exception) {
+    logger.error('Failed to obtain the default display object. Code: ' + JSON.stringify(exception));
+  }
+  return 0;
+}
+
+
 
 
 
