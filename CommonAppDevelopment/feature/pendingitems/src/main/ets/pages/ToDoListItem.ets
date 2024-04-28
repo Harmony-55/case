@@ -49,9 +49,13 @@ export struct ToDoListItem {
           })
 
           Text(`${this.toDoItem.name}`)
-            .maxLines(1)
             .fontSize($r('sys.float.ohos_id_text_size_headline9'))
+            .maxFontSize(STYLE_CONFIG.FONT_SIZE_MAX)
+            .minFontSize(STYLE_CONFIG.FONT_SIZE_MIN)
             .layoutWeight(1)
+            .maxLines(3)
+            .textAlign(TextAlign.JUSTIFY)
+            .textOverflow({overflow: TextOverflow.Ellipsis})
             .decoration({ type: this.toDoItem.isFinished ? TextDecorationType.LineThrough : TextDecorationType.None })
         }
         else {
