@@ -29,4 +29,6 @@ export const STYLE_CONFIG: Record<string, number> = {
   'ANIMATION_DURATION': 600,
   'CUSTOM_CHECKBOX_SIZE': 20,
   'IMAGE_SIZE': 32,
+  'FONT_SIZE_MAX': 18,
+  'FONT_SIZE_MIN': 14
 }
