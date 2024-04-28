@@ -137,7 +137,7 @@ export struct SearchComponent {
   searchPage() {
     Column() {
       Row() {
-        Image($r('app.media.ic_public_back'))
+        Image($r("app.media.search_component_ic_public_back"))
           .width(20)
           .onClick(() => {
             this.onArrowClicked();
@@ -149,18 +149,18 @@ export struct SearchComponent {
               .animation({ curve: curves.cubicBezierCurve(0.33, 0, 0.67, 1), duration: 200 }),
           ))
         // TODO：知识点：使用搜索框组件，不需要自己进行封装搜索样式
-        Search({ value: this.searchContext, placeholder: $r('app.string.search_placeholder') })
+        Search({ value: this.searchContext, placeholder: $r('app.string.search_component_search_placeholder') })
           .defaultFocus(true)// 默认获取焦点拉起键盘
-          .backgroundColor($r('app.string.search_background_color'))
+          .backgroundColor($r('app.string.search_component_search_background_color'))
           .onChange((value: string) => {
             this.searchFunc(value);
           })
-          .borderRadius($r('app.string.main_page_top_borderRadius'))
+          .borderRadius($r('app.string.search_component_main_page_top_borderRadius'))
           .geometryTransition(this.geometryId, { follow: true })
           .width(px2vp(this.screenWidth) - 64)
-          .height($r('app.string.search_height'))
+          .height($r('app.string.search_component_search_height'))
           .margin({ left: 20 })
-          .backgroundColor($r('app.string.search_background_color'))
+          .backgroundColor($r('app.string.search_component_search_background_color'))
           .borderRadius(8)
       }
       .alignSelf(ItemAlign.Start)
@@ -169,25 +169,25 @@ export struct SearchComponent {
       Column() {
         // 搜索历史标题区
         Row() {
-          Text($r('app.string.search_history'))
-            .fontSize($r('app.string.search_history_font_size2'))
+          Text($r('app.string.search_component_search_history'))
+            .fontSize($r('app.string.search_component_search_history_font_size2'))
             .fontWeight(FontWeight.Bold)
           Blank()
-          Image($r('app.media.ic_public_delete'))
-            .width($r('app.string.search_history_delete_size'))
+          Image($r("app.media.search_component_ic_public_delete"))
+            .width($r('app.string.search_component_search_history_delete_size'))
             .onClick(() => {
               // 清空历史记录-确认弹框
               promptAction.showDialog({
-                message: $r('app.string.search_delete_title'),
+                message: $r('app.string.search_component_search_delete_title'),
                 alignment: DialogAlignment.Center,
                 buttons: [
                   {
-                  text: $r('app.string.delete_back'),
-                  color: $r('app.string.button_text_color')
+                  text: $r('app.string.search_component_delete_back'),
+                  color: $r('app.string.search_component_button_text_color')
                   },
                   {
-                    text: $r('app.string.delete_ok'),
-                    color: $r('app.string.button_text_color')
+                    text: $r('app.string.search_component_delete_ok'),
+                    color: $r('app.string.search_component_button_text_color')
                   }
                 ]
               }).then((data: ShowDialogSuccessResponse) => {
@@ -197,9 +197,9 @@ export struct SearchComponent {
                 }
               })
             })
-        }.height($r('app.string.search_history_delete_size'))
+        }.height($r('app.string.search_component_search_history_delete_size'))
         .width('100%')
-        .margin({ top: $r('app.string.search_history_text_padding_margin1') })
+        .margin({ top: $r('app.string.search_component_search_history_text_padding_margin1') })
 
         //搜索历史内容区
         Scroll() {
@@ -208,13 +208,13 @@ export struct SearchComponent {
             ForEach(this.searchHistoryData, (item: SceneModuleInfo) => {
               Column() {
                 Text(item.name)
-                  .fontSize($r('app.string.search_history_font_size3'))
-                  .backgroundColor($r('app.string.search_list_text_color'))
-                  .padding($r('app.string.search_history_text_padding_margin3'))
-                  .borderRadius($r('app.string.main_page_top_borderRadius'))
+                  .fontSize($r('app.string.search_component_search_history_font_size3'))
+                  .backgroundColor($r('app.string.search_component_search_list_text_color'))
+                  .padding($r('app.string.search_component_search_history_text_padding_margin3'))
+                  .borderRadius($r('app.string.search_component_main_page_top_borderRadius'))
               }
-              .margin({ top: $r('app.string.search_history_text_padding_margin4') })
-              .padding({ right: $r('app.string.search_history_text_padding_margin2') })
+              .margin({ top: $r('app.string.search_component_search_history_text_padding_margin4') })
+              .padding({ right: $r('app.string.search_component_search_history_text_padding_margin2') })
               .onClick(() => {
                 // 点击历史记录直接跳转到指定范例
                 this.onItemClicked();
@@ -229,7 +229,7 @@ export struct SearchComponent {
               })
             })
           }
-          .margin({ top: $r('app.string.search_history_text_padding_margin3') })
+          .margin({ top: $r('app.string.search_component_search_history_text_padding_margin3') })
         }
         .width('100%')
       }
@@ -252,23 +252,23 @@ export struct SearchComponent {
           ListItem() {
             Column() {
               Row() {
-                Image($r('app.media.search'))
-                  .width($r('app.string.search_list_image_width'))
+                Image($r("app.media.search_component_search"))
+                  .width($r('app.string.search_component_search_list_image_width'))
                 Text(item.name)
-                  .fontSize($r('app.string.search_history_font_size2'))
-                  .margin({ left: $r('app.string.search_history_text_padding_margin2') })
+                  .fontSize($r('app.string.search_component_search_history_font_size2'))
+                  .margin({ left: $r('app.string.search_component_search_history_text_padding_margin2') })
               }
 
               Divider()
                 .width('100%')
                 .height(1)
-                .margin({ top: $r('app.string.search_history_text_padding_margin1') })
+                .margin({ top: $r('app.string.search_component_search_history_text_padding_margin1') })
             }
             .width('100%')
             .alignItems(HorizontalAlign.Start)
           }
           .width('100%')
-          .margin({ top: $r('app.string.search_history_text_padding_margin1') })
+          .margin({ top: $r('app.string.search_component_search_history_text_padding_margin1') })
           .onClick(() => {
             if (!this.searchHistoryData.includes(item)) {
               // 更新搜索历史数据,插入数组最前侧
@@ -298,8 +298,8 @@ export struct SearchComponent {
     .transition(TransitionEffect.opacity(0))
     .backgroundColor(Color.White)
     .padding({
-      left: $r('app.string.main_page_padding'),
-      right: $r('app.string.main_page_padding'),
+      left: $r('app.string.search_component_main_page_padding'),
+      right: $r('app.string.search_component_main_page_padding'),
       top: px2vp(this.avoidAreaHeight)
     })
     .width('100%')
@@ -309,14 +309,14 @@ export struct SearchComponent {
   build() {
     // 顶部搜索框
     Column() {
-      Search({ placeholder: $r('app.string.search_placeholder') })
+      Search({ placeholder: $r('app.string.search_component_search_placeholder') })
         .focusOnTouch(false)
         .focusable(false)
         .enableKeyboardOnFocus(false)
         .backgroundColor('#E7E9E8')
         .width(px2vp(this.screenWidth) - 24)
-        .height($r('app.string.search_height'))
-        .borderRadius($r('app.string.main_page_top_borderRadius'))
+        .height($r('app.string.search_component_search_height'))
+        .borderRadius($r('app.string.search_component_main_page_top_borderRadius'))
         .onClick(() => {
           this.onSearchClicked();
         })
@@ -326,10 +326,10 @@ export struct SearchComponent {
           curve: curves.cubicBezierCurve(0.33, 0, 0.67, 1)// 搜索框转场过渡动画，cubicBezierCurve为三阶贝塞尔曲线动画
         }))
         .backgroundColor('#E7E9E8')
-        .borderRadius($r('app.string.main_page_top_borderRadius'))
+        .borderRadius($r('app.string.search_component_main_page_top_borderRadius'))
     }
     .width('100%')
-    .borderRadius($r('app.string.main_page_top_borderRadius'))
+    .borderRadius($r('app.string.search_component_main_page_top_borderRadius'))
     // TODO：知识点：通过bindContentCover属性为组件绑定全屏模态页面，在组件插入和删除时可通过设置转场参数ModalTransition显示过渡动效
     .bindContentCover(this.isSearchPageShow, this.searchPage(), {
       modalTransition: ModalTransition.NONE,
