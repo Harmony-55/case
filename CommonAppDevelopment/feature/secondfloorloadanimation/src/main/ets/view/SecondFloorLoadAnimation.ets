@@ -17,6 +17,7 @@ import window from '@ohos.window';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { logger } from '@ohos/base';
 import { SecondFloor } from './SecondFloor';
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 
 // 初始化窗口管理model
 const windowStage: window.WindowStage | undefined = AppStorage.get('windowStage');
@@ -83,3 +84,12 @@ export struct SecondFloorLoadAnimation {
     });
   }
 }
+
+// 创建WrappedBuilder对象，动态路由跳转时构建页面
+@Builder
+export function getSecondFloorLoadAnimation(): void {
+  SecondFloorLoadAnimation();
+}
+
+// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
+DynamicsRouter.registerRouterPage(RouterInfo.SECOND_FLOOR_LOAD_ANIMATION,wrapBuilder(getSecondFloorLoadAnimation));
