@@ -119,6 +119,9 @@
           "@ohos/refreshtimeline",
           "@ohos/webpagesnapshot",
           "@ohos/voicerecordynamiceffect",
+          "@ohos/blendmode",
+          "@ohos/secondfloorloadanimation",
+          "@ohos/styledtext",
         ]
       }
     }

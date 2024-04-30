@@ -207,5 +207,11 @@
     "@ohos/webpagesnapshot": "file:../../feature/webpagesnapshot",
     // 语音录制和声音动效实现
     "@ohos/voicerecordynamiceffect": "file:../../feature/voicerecordynamiceffect",
+    // 图片混合案例
+    "@ohos/blendmode": "file:../../feature/blendmode",
+    // 首页下拉进入二楼效果案例
+    "@ohos/secondfloorloadanimation": "file:../../feature/secondfloorloadanimation",
+    // Text实现部分文本高亮和超链接样式
+    "@ohos/styledtext": "file:../../feature/styledtext",
   }
 }
