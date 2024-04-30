@@ -142,7 +142,7 @@
     },
     {
       "name": "naviagtion_interceptor_head_image_position_y",
-      "value": 50
+      "value": 1
     },
     {
       "name": "naviagtion_interceptor_image_aspectRatio",
@@ -162,7 +162,7 @@
     },
     {
       "name": "naviagtion_interceptor_myself_position_y",
-      "value": 60
+      "value": 8
     },
     {
       "name": "naviagtion_interceptor_appcast3_margin_top",
@@ -174,7 +174,7 @@
     },
     {
       "name": "naviagtion_interceptor_text_position_y",
-      "value": 58
+      "value": 8
     },
     {
       "name": "naviagtion_interceptor_text_font_size",

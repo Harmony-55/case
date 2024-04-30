@@ -122,4 +122,7 @@ export class RouterInfo {
   static readonly WEB_PAGE_SNAPSHOT: RouterInfo = new RouterInfo('@ohos/webpagesnapshot', 'MainPage');
   static readonly NAVIGATION_INTERCEPTOR: RouterInfo = new RouterInfo('@ohos/navigationinterceptor', 'InterceptorPage');
   static readonly VOICE_RECORDYNAMIC_EFFECT: RouterInfo = new RouterInfo('@ohos/voicerecordynamiceffect', 'Index');
+  static readonly BLEND_MODE: RouterInfo = new RouterInfo('@ohos/blendmode', 'BlendModeView');
+  static readonly SECOND_FLOOR_LOAD_ANIMATION: RouterInfo = new RouterInfo('@ohos/secondfloorloadanimation', 'SecondFloorLoadAnimation');
+  static readonly STYLED_TEXT: RouterInfo = new RouterInfo('@ohos/styledtext', 'StyledText');
 }

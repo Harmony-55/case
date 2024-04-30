@@ -19,7 +19,7 @@
  * 2. 使用RichEditor组件接收表情文字输入。
  * 3. 通过RichEditorController的getSpans方法，将聊天信息中ImageSpan、Span分别push到要发送的信息的spanItems中。
  * 4. 在聊天对话框中通过LazyForEach循环加载聊天信息。
- * 5. 将聊天信息的SpanItems根据spanType在Text中分别包裹为ImageSpan跟Span。。
+ * 5. 将聊天信息的SpanItems根据spanType在Text中分别包裹为ImageSpan跟Span。
  */
 
 import { display } from '@kit.ArkUI';

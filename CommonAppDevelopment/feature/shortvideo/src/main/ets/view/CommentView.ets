@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
+import { promptAction } from '@kit.ArkUI';
 import { Constants } from '../constant/Contants';
 import { Comment, CommentDataSource } from '../model/DataModel';
-import { promptAction } from '@kit.ArkUI';
 
 /**
  * 单条评论布局

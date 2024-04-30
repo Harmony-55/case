@@ -92,7 +92,7 @@ export class MyPageInterceptorExecute implements InterceptorExecute {
     if (routerInfo !== undefined && routerInfo.pageName === RouterInfo.MULTI_MODAL_TRANSITION.pageName) {
       return false;
     }
-    return true; // true，路由拦截
+    return false; // false，路由放行
   }
 }
 

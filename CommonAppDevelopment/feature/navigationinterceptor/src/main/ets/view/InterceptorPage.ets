@@ -146,39 +146,6 @@ export struct InterceptorPage {
 
   build() {
     Column() {
-      GridRow({ columns: { sm: 4, md: 8, lg: 12 } }) {
-        GridCol({ span: { sm: 2, md: 4, lg: 8 }, order: { sm: 1, md: 1, lg: 1 } }) {
-          Row({ space: SPACE_DISTANCE }) {
-            Image($r("app.media.naviagtion_interceptor_back"))
-              .width(30)
-              .aspectRatio(1)
-              .onClick(() => {
-                DynamicsRouter.pop();
-              })
-          }
-          .justifyContent(FlexAlign.Start)
-          .padding($r('app.integer.naviagtion_interceptor_back_padding'))
-          .width($r('app.string.naviagtion_interceptor_row_width'))
-        }
-
-        GridCol({ span: { sm: 2, md: 1, lg: 4 }, order: { sm: 2, md: 2, lg: 3 } }) {
-          Row({ space: SPACE_DISTANCE }) {
-            Image($r("app.media.naviagtion_interceptor_setting"))
-              .width(30)
-              .aspectRatio(1)
-              .onClick(() => {
-                // 点击后显示提示文本框
-                promptAction.showToast({
-                  message: $r('app.string.naviagtion_interceptor_prompt_text')
-                });
-              })
-          }
-          .justifyContent(FlexAlign.End)
-          .padding($r('app.integer.naviagtion_interceptor_back_padding'))
-          .width($r('app.string.naviagtion_interceptor_row_width'))
-        }
-      }.width($r('app.string.naviagtion_interceptor_row_width'))
-
       Image($r("app.media.naviagtion_interceptor_head_image"))
         .width($r('app.integer.naviagtion_interceptor_setting_head_image_width'))
         .height($r('app.integer.naviagtion_interceptor_setting_head_image_width'))
@@ -341,7 +308,7 @@ export class MyPageInterceptorExecute implements InterceptorExecute {
     if (routerInfo !== undefined && routerInfo.pageName === RouterInfo.MULTI_MODAL_TRANSITION.pageName) {
       return false;
     }
-    return true; // true，路由拦截
+    return false; // false，路由放行
   }
 }
 

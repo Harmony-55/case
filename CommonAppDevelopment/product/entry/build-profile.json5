@@ -120,6 +120,9 @@
           "@ohos/webpagesnapshot",
           "@ohos/navigationinterceptor",
           "@ohos/voicerecordynamiceffect",
+          "@ohos/blendmode",
+          "@ohos/secondfloorloadanimation",
+          "@ohos/styledtext",
         ]
       }
     }
