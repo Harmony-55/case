@@ -28,34 +28,47 @@ export struct FunctionalScenes {
   dataSource: WaterFlowDataSource = new WaterFlowDataSource(this.listData);
   @State tabsIndex: number = 0;
   tabsController: TabsController = new TabsController();
+  private scrollController: Scroller = new Scroller();
 
   @Builder
   tabBuilder(index: number, name: string | undefined) {
-    Row() {
+    Stack() {
+      Column() {
+      }
+      .width(this.tabsIndex === index ? $r('app.integer.functional_scenes_tab_bar_background_width1') : $r('app.integer.functional_scenes_tab_bar_background_width2'))
+      .backgroundColor(this.tabsIndex === index ? '#0A59F7' : '#000000')
+      .opacity(this.tabsIndex === index ? 1 : 0.05)
+      .height($r('app.integer.functional_scenes_tab_bar_background_height'))
+      .borderRadius($r('app.integer.functional_scenes_tab_bar_background_border_radius'))
+
       Text(name)
         .fontSize($r('app.string.ohos_id_text_size_body1'))
-        .fontColor(Color.Black)
+        .fontColor(this.tabsIndex === index ? Color.White : Color.Black)
         .opacity(this.tabsIndex === index ? 1 : 0.8)
-        .fontWeight(this.tabsIndex === index ? 600 : 400)
         .height('100%')
-        .border(this.tabsIndex === index ? {
-          width: { left: 0, right: 0, top: 0, bottom: $r('app.string.functional_scenes_main_page_tab_text_underline') },
-          color: { bottom: Color.Black },
-          style: BorderStyle.Solid
-        } :
-          {
-            width: 0
-          })
     }
-    .justifyContent(FlexAlign.Center)
-    .width('100%')
-    .backgroundColor(Color.White)
-    .height('100%')
+    .margin(index !== 0 && index !== TAB_DATA.length ? { left: $r('app.integer.functional_scenes_tab_bar_margin') } : { left: 0, right: 0 })
     .align(Alignment.Center)
     .onClick(() => {
       this.tabsIndex = index;
       this.tabsController.changeIndex(index);
     })
+  }
+
+  @Builder
+  tabsMenu() {
+    Menu() {
+      ForEach(TAB_DATA, (item: TabDataModel) => {
+        MenuItem({ content: item.navData })
+          .onClick(() => {
+            this.tabsIndex = item.id;
+            this.tabsController.changeIndex(item.id);
+            if (item.id > 2) {
+              this.scrollController.scrollToIndex(item.id);
+            }
+          })
+      })
+    }
   }
 
   /**
@@ -65,6 +78,46 @@ export struct FunctionalScenes {
    */
   build() {
     Column() {
+      Row() {
+        Stack() {
+          List({ scroller: this.scrollController }) {
+            ForEach(TAB_DATA, (tabItem: TabDataModel) => {
+              ListItem() {
+                this.tabBuilder(tabItem.id, tabItem.navData);
+              }
+            })
+          }
+          .margin({ top: $r('app.integer.functional_scenes_tab_bar_list_margin') })
+          .height($r('app.integer.functional_scenes_tab_bar_list_height'))
+          .listDirection(Axis.Horizontal)
+          .padding({ right: $r('app.integer.functional_scenes_tab_bar_list_padding') })
+          .scrollBar(BarState.Off)
+
+          Row() {
+            Row() {
+              Image($r('app.media.ic_public_more'))
+                .width($r('app.integer.functional_scenes_tab_bar_image_more'))
+            }
+            .bindMenu(this.tabsMenu)
+            .justifyContent(FlexAlign.Center)
+            .width($r('app.integer.functional_scenes_tab_bar_image_more_background_size'))
+            .height($r('app.integer.functional_scenes_tab_bar_image_more_background_size'))
+            .borderRadius($r('app.integer.functional_scenes_tab_bar_image_more_border_radius'))
+            .backgroundColor('#D8D8D8')
+          }
+          .linearGradient({
+            angle: 90,
+            colors: [['rgba(241, 241, 241, 0)', 0], ['#F1F3F5', 0.2], ['#F1F3F5', 1]]
+          })
+          .justifyContent(FlexAlign.End)
+          .width($r('app.integer.functional_scenes_tab_bar_image_more_row_width'))
+          .height($r('app.integer.functional_scenes_tab_bar_image_more_row_height'))
+        }
+        .alignContent(Alignment.TopEnd)
+      }
+      .padding({ left: $r('app.integer.functional_scenes_tab_bar_image_more_row_padding'), right: $r('app.integer.functional_scenes_tab_bar_image_more_row_padding') })
+      .margin({ top: $r('app.integer.functional_scenes_tab_bar_image_more_row_margin') })
+
       Tabs({ controller: this.tabsController }) {
         ForEach(TAB_DATA, (tabItem: TabDataModel) => {
           TabContent() {
@@ -77,7 +130,6 @@ export struct FunctionalScenes {
                 }
               }, (waterFlowItem: SceneModuleInfo) => JSON.stringify(waterFlowItem))
             }
-            .margin({ top: $r('app.string.functional_scenes_main_page_padding2') })
             .nestedScroll({
               scrollForward: NestedScrollMode.PARENT_FIRST,
               scrollBackward: NestedScrollMode.SELF_FIRST
@@ -88,20 +140,13 @@ export struct FunctionalScenes {
             .width('100%')
           }
           .backgroundColor("#F1F1F1")
-          .tabBar(
-            SubTabBarStyle.of(tabItem.navData)
-              .indicator({ color: Color.Black })
-              .labelStyle({ font: { size: 14 } })
-          )
         })
       }
+      .margin({ top: $r('app.integer.functional_scenes_tab_bar_image_more_row_margin') })
       .barBackgroundColor(Color.White)
-      .margin({ top: $r('app.string.functional_scenes_main_page_padding2') })
-      .padding({
-        left: $r('app.string.functional_scenes_main_page_padding2'),
-        right: $r('app.string.functional_scenes_main_page_padding2')
-      })
-      .barWidth('100%')
+      .padding({ left: $r('app.integer.functional_scenes_tab_bar_image_more_row_padding'), right: $r('app.integer.functional_scenes_tab_bar_image_more_row_padding') })
+      .barWidth(0)
+      .barHeight(0)
       .onChange((index: number) => {
         this.tabsIndex = index;
       })
@@ -146,7 +191,7 @@ struct methodPoints {
    * @param params：组件更新时所需参数
    */
   aboutToReuse(params: Record<string, SceneModuleInfo>): void {
-    this.listData = params.listData as SceneModuleInfo
+    this.listData = params.listData as SceneModuleInfo;
   }
 
   /**
@@ -177,7 +222,7 @@ struct methodPoints {
   build() {
     Column() {
       Image(this.listData.imageSrc)
-        .borderRadius($r('app.string.functional_scenes_main_page_list_borderRadius'))
+        .borderRadius({ topLeft: $r('app.string.functional_scenes_main_page_list_borderRadius'), topRight: $r('app.string.functional_scenes_main_page_list_borderRadius'), bottomLeft: 0, bottomRight: 0 })
         .objectFit(ImageFit.Contain)
         .width('100%')
       Text(this.listData.name)
@@ -190,8 +235,8 @@ struct methodPoints {
         .margin({ top: $r('app.string.functional_scenes_main_page_margin1'), bottom: $r('app.string.functional_scenes_main_page_margin1') })
       Row() {
         Text($r('app.string.functional_scenes_difficulty'))
-          .padding({ left: $r('app.string.functional_scenes_main_page_padding1') })
-          .fontColor('#B7B9B8')
+          .fontColor(Color.Black)
+          .opacity(0.6)
           .textAlign(TextAlign.Start)
           .maxLines(1)
           .height($r('app.string.functional_scenes_main_page_text_height'))
@@ -202,6 +247,8 @@ struct methodPoints {
         })
           .stars(5)
       }
+      .margin({ bottom: $r('app.string.functional_scenes_main_page_padding6') })
+      .padding({ left: $r('app.string.functional_scenes_main_page_padding6'), right: $r('app.string.functional_scenes_main_page_padding6') })
       .width('100%')
       .justifyContent(FlexAlign.End)
     }
@@ -209,11 +256,9 @@ struct methodPoints {
       angle: 180,
       colors: [['#CCDFFF', 0], ['#F3F4F7', 1]]
     })
-    .shadow(ShadowStyle.OUTER_DEFAULT_XS)
-    .width('49%')
+    .width($r('app.integer.functional_scenes_item_width'))
     .borderRadius($r('app.string.functional_scenes_main_page_list_borderRadius'))
     .margin({ top: $r('app.string.functional_scenes_item_gap_half'), bottom: $r('app.string.functional_scenes_item_gap_half') })
-    .backgroundColor(Color.White)
     .onClick(() => {
       // 平板采用点击切换案例，需要pop，手机则不需要，左滑时已pop。
       if (this.isNeedClear) {
