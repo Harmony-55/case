@@ -34,19 +34,19 @@
     },
     {
       "name": "bar_chart_control_leftYAxis_is_display",
-      "value": "Y轴是否显示："
+      "value": "左Y轴表外："
     },
     {
       "name": "bar_chart_control_leftYAxis",
-      "value": "左Y轴"
+      "value": "左Y轴表内"
     },
     {
       "name": "bar_chart_control_rightYAxis",
-      "value": "右Y轴"
+      "value": "右Y轴表外"
     },
     {
       "name": "bar_chart_control_leftYAxis_location",
-      "value": "左Y轴位置："
+      "value": "右Y轴表内："
     },
     {
       "name": "bar_chart_control_outSideChart",
