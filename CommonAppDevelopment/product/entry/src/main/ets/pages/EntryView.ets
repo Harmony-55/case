@@ -19,6 +19,7 @@ import { FunctionalScenes, SceneModuleInfo } from '@ohos/functionalscenes/Index'
 import { GlobalStateDialog, GlobalStateDialogManager } from '@ohos/base/Index';
 import { waterFlowData } from '../data/WaterFlowData';
 import { HelperView } from '../view/HelperView';
+import { HomePageSwiper } from '../view/HomePageSwiper'
 import { promptAction } from '@kit.ArkUI';
 import { display } from '@kit.ArkUI';
 
@@ -32,6 +33,7 @@ struct EntryView {
   @Provide('isFullScreen') isFullScreen: boolean = false;
   @State navigationMode: number = NavigationMode.Stack;
   @State curFoldStatus: number = 0;
+  private readonly loginPage: string = RouterInfo.MULTI_MODAL_TRANSITION.moduleName + "/" + RouterInfo.MULTI_MODAL_TRANSITION.pageName;
   private screenW: number = px2vp(display.getDefaultDisplaySync().width);
   private readonly DEVICESIZE: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
   private isSecondPressBack: boolean = false; // 在侧滑退出应用时，用于判断是否第二次滑动
@@ -76,14 +78,75 @@ struct EntryView {
 
   @Builder
   pageMap(name: string, param: ESObject) {
-    NavDestination() {
-      // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
-      DynamicsRouter.getBuilder(name).builder(param);
+    if (this.loginPage === name) {
+      NavDestination() {
+        // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
+        DynamicsRouter.getBuilder(name).builder(param);
+      }
+      // 登录页是半模态，需要背景透明，设置为DIALOG
+      .mode(NavDestinationMode.DIALOG)
+      .hideTitleBar(true)
+    } else {
+      NavDestination() {
+        this.navDestinationTitle(name);
+        // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
+        DynamicsRouter.getBuilder(name).builder(param);
+      }
+      .backgroundColor($r('app.color.main_background_color'))
+      .hideTitleBar(true)
     }
-    // 按需将NavDestinationMode配置为DIALOG类型，此时背景默认透明
-    .mode(name === RouterInfo.MULTI_MODAL_TRANSITION.moduleName + "/" + RouterInfo.MULTI_MODAL_TRANSITION.pageName ?
-    NavDestinationMode.DIALOG : NavDestinationMode.STANDARD)
-    .hideTitleBar(true)
+
+  }
+
+  @Builder
+  navDestinationTitle(name: string) {
+    Row() {
+      Row() {
+        Row() {
+          Column() {
+            Image($r('app.media.ic_public_arrow_left'))
+              .width($r('app.integer.nav_destination_title_image_size'))
+          }
+          .onClick(() => {
+            DynamicsRouter.pop()
+          })
+          .justifyContent(FlexAlign.Center)
+          .width($r('app.integer.nav_destination_title_image_background_size'))
+          .height($r('app.integer.nav_destination_title_image_background_size'))
+          .borderRadius($r('app.integer.nav_destination_title_image_border_radius'))
+          .backgroundColor($r('app.color.nav_destination_title_image_background_color'))
+
+          Text(this.getModuleTitle(name))
+            .fontWeight(FontWeight.Bold)
+            .fontSize($r('app.integer.nav_destination_title_text_size'))
+            .margin({ left: $r('app.integer.nav_destination_title_text_margin') })
+        }
+
+        HelperView({ name: name })
+      }
+      .justifyContent(FlexAlign.SpaceBetween)
+      .width($r('app.integer.nav_destination_title_width'))
+      .height($r('app.integer.nav_destination_title_height'))
+    }
+    .backgroundColor($r('app.color.main_background_color'))
+    .margin({ bottom: $r('app.integer.nav_destination_title_bottom') })
+    .justifyContent(FlexAlign.Center)
+    .width('100%')
+  }
+
+  /**
+   * 获取当前页面name
+   * @param name 模块路由信息
+   * @returns
+   */
+  getModuleTitle(name: string): null | string {
+    let moduleName = name.split('/')[1]
+    for (let index = 0; index < waterFlowData.length; index++) {
+      if (waterFlowData[index].routerInfo.moduleName.split('/')[1] === moduleName) {
+        return waterFlowData[index].name
+      }
+    }
+    return null
   }
 
   /**
@@ -117,12 +180,12 @@ struct EntryView {
       Navigation(this.pageStack) {
         // 使用规避手段增加外层嵌套，待系统问题修复后去除
         Column() {
+          // 首页搜索组件
+          SearchComponent()
           Scroll() {
             Column() {
-              // 首页搜索组件
-              SearchComponent()
               // 首页轮播图组件
-              SwiperComponent()
+              HomePageSwiper()
               // 首页列表组件
               FunctionalScenes({ listData: this.listData })
             }
@@ -133,15 +196,13 @@ struct EntryView {
           .scrollable(ScrollDirection.Vertical)
         }
       }
+      .padding({ bottom: 1 })
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
       .navBarWidth($r('app.string.entry_half_size'))
       .hideNavBar(this.isFullScreen)
       .navDestination(this.pageMap)
       .mode(this.navigationMode)
-
-      // 帮助功能：在每个案例的右下角添加“帮助”功能
-      HelperView()
 
       // 全局状态保留能力弹窗
       GlobalStateDialog()

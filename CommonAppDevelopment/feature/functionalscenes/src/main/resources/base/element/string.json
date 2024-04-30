@@ -34,7 +34,7 @@
     },
     {
       "name": "functional_scenes_main_page_list_borderRadius",
-      "value": "6"
+      "value": "8"
     },
     {
       "name": "functional_scenes_main_page_padding1",
@@ -58,7 +58,7 @@
     },
     {
       "name": "functional_scenes_main_page_padding6",
-      "value": "14"
+      "value": "16"
     },
     {
       "name": "functional_scenes_main_page_padding_list_bottom",
@@ -70,7 +70,7 @@
     },
     {
       "name": "functional_scenes_main_page_text_height",
-      "value": "16"
+      "value": "18"
     },
     {
       "name": "functional_scenes_main_page_text_font_size",
@@ -94,7 +94,7 @@
     },
     {
       "name": "functional_scenes_item_gap_half",
-      "value": "3"
+      "value": "4"
     }
   ]
 }

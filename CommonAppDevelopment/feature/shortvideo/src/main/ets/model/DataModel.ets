@@ -23,6 +23,7 @@ export interface VideoData {
   time: string;
   controller: VideoController;
   auto: boolean;
+  duration: number; // 视频时长
   head: Resource;
   likeCount: string;
   commentCount: string;

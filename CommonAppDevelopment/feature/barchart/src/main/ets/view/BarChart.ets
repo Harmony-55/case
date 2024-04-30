@@ -55,6 +55,11 @@ export struct BarChartPage {
   @State isEnableXPosition: boolean = true; // 是否使能X轴位置
   @State isEnableLeftYAxis: boolean = true; // 是否使能左Y轴
   @State isEnableRightYAxis: boolean = false; // 是否使能右Y轴
+  @State xPosition: string[] = ['Top', 'Bottom', 'Both Side', 'Top InSide', 'Bottom InSide'];
+  @State xPositionIndex: number = 0;
+  @State dataTypeCheckbox: string = 'normal';
+  @State yAxisPosition: string = 'leftYAxisOutSide';
+  @State limitLinePosition: string = 'Both';
   // 构造数据选择监听器
   private valueSelectedListener: OnChartValueSelectedListener = {
     onValueSelected: (e: EntryOhos, h: Highlight) => {
@@ -305,343 +310,745 @@ export struct BarChartPage {
     }
   }
 
-  build() {
+  @Builder
+  xPositionMenu() {
     Column() {
-      Column({ space: SPACE_FIVE }) {
-        // TODO 知识点：为组件设置配置构建类。可通过在事件中使用this.model.notifyDataSetChanged()触发坐标轴数据更新。通过在事件中使用this.model.invalidate()触发绘制更新。
-        BarChart({ model: this.model })
-          .width($r('app.string.bar_chart_bar_chart_width'))
-          .height($r('app.string.bar_chart_bar_chart_height'))
-      }
-      .border({ width: 1, color: $r('app.color.bar_chart_border_color'), radius: 10, style: BorderStyle.Solid })
-      .backgroundColor(Color.White)
-
-      Divider()
-        .width($r('app.string.bar_chart_divider'))
-        .padding({ top: $r('app.integer.bar_chart_padding_top') })
-
-      Column({ space: SPACE_FIVE }) {
-        Row() {
-          Text($r('app.string.bar_chart_control_data_type'))
-          Text($r('app.string.bar_chart_control_normal'))
-          Radio({ value: 'normal', group: 'dataType' })
-            .margin({ right: $r('app.integer.bar_chart_margin_right_twenty_five') })
-            .checked(true)
-            .onChange((isChecked: boolean) => {
-              if (isChecked) {
-                this.data = this.getNormalData();
-                if (this.model) {
-                  if (this.normalMarker) {
-                    this.model.setMarker(this.normalMarker);
-                  }
-                  this.model.setData(this.data);
-                }
-              }
-            })
-
-          Text($r('app.string.bar_chart_control_gradient'))
-          Radio({ value: 'gradient', group: 'dataType' })
-            .margin({ right: $r('app.integer.bar_chart_margin_right_twenty_five') })
-            .checked(false)
-            .onChange((isChecked: boolean) => {
-              if (isChecked) {
-                this.data = this.getGradientData();
-                if (this.model) {
-                  if (this.normalMarker) {
-                    this.model.setMarker(this.normalMarker);
-                  }
-                  this.model.setData(this.data);
-                }
-              }
-            })
-
-          Text($r('app.string.bar_chart_control_stack'))
-          Radio({ value: 'stack', group: 'dataType' })
-            .checked(false)
-            .onChange((isChecked: boolean) => {
-              if (isChecked) {
-                this.data = this.getStackData();
-                if (this.model) {
-                  this.model.setData(this.data);
-                }
-              }
-            })
-        }.alignSelf(ItemAlign.Start)
-
-        Row() {
-          Text($r('app.string.bar_chart_control_XAxis_is_display'))
-          Checkbox({ name: 'isShowXAxis', group: 'xAxis' })
-            .select(true)
-            .onChange((isChecked: boolean) => {
-              if (this.xAxis) {
-                this.xAxis.setEnabled(isChecked);
-                this.isEnableXPosition = isChecked;
-                this.refresh();
-              }
-            })
-        }.alignSelf(ItemAlign.Start)
-
-        Text($r('app.string.bar_chart_control_XAxis_location')).alignSelf(ItemAlign.Start)
-
-        Flex({ wrap: FlexWrap.Wrap }) {
-          Row() {
-            Text('Top')
-            Radio({ value: 'top', group: 'xAxisLabelPosition' })
-              .checked(false)
-              .enabled(this.isEnableXPosition)
-              .onChange((isChecked: boolean) => {
-                if (this.xAxis && isChecked) {
-                  this.xAxis.setPosition(XAxisPosition.TOP);
-                  this.refresh();
-                }
-              })
-          }.margin({ top: $r('app.integer.bar_chart_radius_top'), right: $r('app.integer.bar_chart_margin_left') })
-
-          Row() {
-            Text('Bottom')
-            Radio({ value: 'bottom', group: 'xAxisLabelPosition' })
-              .checked(true)
-              .enabled(this.isEnableXPosition)
-              .onChange((isChecked: boolean) => {
-                if (this.xAxis && isChecked) {
-                  this.xAxis.setPosition(XAxisPosition.BOTTOM);
-                  this.refresh();
-                }
-              })
-          }.margin({ top: $r('app.integer.bar_chart_radius_top'), right: $r('app.integer.bar_chart_margin_left') })
-
-          Row() {
-            Text('Both Side')
-            Radio({ value: 'both', group: 'xAxisLabelPosition' })
-              .checked(false)
-              .enabled(this.isEnableXPosition)
-              .onChange((isChecked: boolean) => {
-                if (this.xAxis && isChecked) {
-                  this.xAxis.setPosition(XAxisPosition.BOTH_SIDED);
-                  this.refresh();
-                }
-              })
-          }.margin({ top: $r('app.integer.bar_chart_radius_top'), right: $r('app.integer.bar_chart_margin_left') })
-
-          Row() {
-            Text('Top InSide')
-            Radio({ value: 'topInSide', group: 'xAxisLabelPosition' })
-              .checked(false)
-              .enabled(this.isEnableXPosition)
-              .onChange((isChecked: boolean) => {
-                if (this.xAxis && isChecked) {
-                  this.xAxis.setPosition(XAxisPosition.TOP_INSIDE);
-                  this.refresh();
-                }
-              })
-          }.margin({ top: $r('app.integer.bar_chart_radius_top'), right: $r('app.integer.bar_chart_margin_left') })
-
-          Row() {
-            Text('Bottom InSide')
-            Radio({ value: 'bottomInSide', group: 'xAxisLabelPosition' })
-              .checked(false)
-              .enabled(this.isEnableXPosition)
-              .onChange((isChecked: boolean) => {
-                if (this.xAxis && isChecked) {
-                  this.xAxis.setPosition(XAxisPosition.BOTTOM_INSIDE);
-                  this.refresh();
-                }
-              })
-          }.margin({ top: $r('app.integer.bar_chart_radius_top') })
-        }.alignSelf(ItemAlign.Start)
-
-        Row() {
-          Text($r('app.string.bar_chart_control_leftYAxis_is_display'))
-          Text($r('app.string.bar_chart_control_leftYAxis'))
-          Checkbox({ name: 'leftYAxis', group: 'yAxis' })
-            .margin({ right: $r('app.integer.bar_chart_margin_right_twenty_five') })
-            .select(true)
-            .onChange((isChecked: boolean) => {
-              if (this.leftAxis) {
-                this.leftAxis.setEnabled(isChecked);
-                this.isEnableLeftYAxis = isChecked;
-                this.refresh();
-              }
-            })
-
-          Text($r('app.string.bar_chart_control_rightYAxis'))
-          Checkbox({ name: 'rightYAxis', group: 'yAxis' })
-            .onChange((isChecked: boolean) => {
-              if (this.rightAxis) {
-                this.rightAxis.setEnabled(isChecked);
-                this.isEnableRightYAxis = isChecked;
-                this.refresh();
-              }
-            })
-        }.alignSelf(ItemAlign.Start)
-
-        Row() {
-          Text($r('app.string.bar_chart_control_leftYAxis_location'))
-          Text($r('app.string.bar_chart_control_outSideChart'))
-          Radio({ value: 'outSideChart', group: 'leftYAxisLabelPosition' })
-            .margin({ right: $r('app.integer.bar_chart_margin_right_twenty_five') })
-            .checked(true)
-            .enabled(this.isEnableLeftYAxis)
-            .onChange((isChecked: boolean) => {
-              if (this.leftAxis && isChecked) {
-                this.leftAxis.setPosition(YAxisLabelPosition.OUTSIDE_CHART);
-                this.refresh();
-              }
-            })
-
-          Text($r('app.string.bar_chart_control_inSideChart'))
-          Radio({ value: 'inSideChart', group: 'leftYAxisLabelPosition' })
-            .checked(false)
-            .enabled(this.isEnableLeftYAxis)
-            .onChange((isChecked: boolean) => {
-              if (this.leftAxis && isChecked) {
-                this.leftAxis.setPosition(YAxisLabelPosition.INSIDE_CHART);
-                this.refresh();
-              }
-            })
-        }.alignSelf(ItemAlign.Start)
-
-        Row() {
-          Text($r('app.string.bar_chart_control_right_YAxis_location'))
-          Text($r('app.string.bar_chart_control_right_outSideChart'))
-          Radio({ value: 'outSideChart', group: 'rightYAxisLabelPosition' })
-            .margin({ right: $r('app.integer.bar_chart_margin_right_twenty_five') })
-            .checked(true)
-            .enabled(this.isEnableRightYAxis)
-            .onChange((isChecked: boolean) => {
-              if (this.rightAxis && isChecked) {
-                this.rightAxis.setPosition(YAxisLabelPosition.OUTSIDE_CHART);
-                this.refresh();
-              }
-            })
-
-          Text($r('app.string.bar_chart_control_left_outSideChart'))
-          Radio({ value: 'inSideChart', group: 'rightYAxisLabelPosition' })
-            .checked(false)
-            .enabled(this.isEnableRightYAxis)
-            .onChange((isChecked: boolean) => {
-              if (this.rightAxis && isChecked) {
-                this.rightAxis.setPosition(YAxisLabelPosition.INSIDE_CHART);
-                this.refresh();
-              }
-            })
-        }.alignSelf(ItemAlign.Start)
-
-        Row() {
-          Text($r('app.string.bar_chart_control_is_show_limitline_behinddata'))
-          Checkbox({ name: 'isShowLimitLineBehindData', group: 'isShowLimitLineBehindData' })
-            .select(false)
-            .enabled(this.isEnableLeftYAxis)
-            .onChange((isChecked: boolean) => {
-              if (this.leftAxis) {
-                this.leftAxis.setDrawLimitLinesBehindData(isChecked);
-                this.refresh();
-              }
-            })
-        }.alignSelf(ItemAlign.Start)
-
-        Text($r('app.string.bar_chart_control_leftYAxis_limitline_location')).alignSelf(ItemAlign.Start)
-
-        Flex({ wrap: FlexWrap.Wrap }) {
-          Row() {
-            Text('Both')
-            Radio({ value: 'both', group: 'limitLinePosition' })
-              .checked(true)
-              .enabled(this.isEnableLeftYAxis)
-              .onChange((isChecked: boolean) => {
-                if (this.leftAxis && isChecked) {
-                  this.leftAxis.removeAllLimitLines();
-                  if (this.limitLine1) {
-                    this.leftAxis.addLimitLine(this.limitLine1);
-                  }
-                  if (this.limitLine2) {
-                    this.leftAxis.addLimitLine(this.limitLine2);
-                  }
-                  this.refresh();
-                }
-              })
-          }.margin({ right: $r('app.integer.bar_chart_margin_left') })
-
-          Row() {
-            Text('None')
-            Radio({ value: 'none', group: 'limitLinePosition' })
-              .checked(false)
-              .enabled(this.isEnableLeftYAxis)
-              .onChange((isChecked: boolean) => {
-                if (this.leftAxis && isChecked) {
-                  this.leftAxis.removeAllLimitLines();
-                  this.refresh();
-                }
-              })
-          }.margin({ right: $r('app.integer.bar_chart_margin_left') })
-
-          Row() {
-            Text('Upper')
-            Radio({ value: 'upper', group: 'limitLinePosition' })
-              .checked(false)
-              .enabled(this.isEnableLeftYAxis)
-              .onChange((isChecked: boolean) => {
-                if (this.leftAxis && isChecked) {
-                  this.leftAxis.removeAllLimitLines();
-                  if (this.limitLine1) {
-                    this.leftAxis.addLimitLine(this.limitLine1);
-                  }
-                  this.refresh();
-                }
-              })
-          }.margin({ right: $r('app.integer.bar_chart_margin_left') })
-
-          Row() {
-            Text('Lower')
-            Radio({ value: 'lower', group: 'limitLinePosition' })
-              .checked(false)
-              .enabled(this.isEnableLeftYAxis)
-              .onChange((isChecked: boolean) => {
-                if (this.leftAxis && isChecked) {
-                  this.leftAxis.removeAllLimitLines();
-                  if (this.limitLine2) {
-                    this.leftAxis.addLimitLine(this.limitLine2);
-                  }
-                  this.refresh();
-                }
-              })
+      ForEach(this.xPosition, (item: string, index: number) => {
+        Column() {
+          Flex({
+            direction: FlexDirection.Row,
+            justifyContent: FlexAlign.SpaceBetween,
+            alignItems: ItemAlign.Center
+          }) {
+            Text(item)
+              .fontSize($r('app.integer.bar_chart_menu_text_size'))
+              .fontWeight(500)
+            Image($r('app.media.bar_chart_ok'))
+              .visibility(this.xPositionIndex === index ? Visibility.Visible : Visibility.Hidden)
+              .width($r('app.integer.bar_chart_menu_image_size'))
+              .height($r('app.integer.bar_chart_menu_image_size'))
           }
-        }.alignSelf(ItemAlign.Start)
+          .height($r('app.integer.bar_chart_menu_item_height'))
 
-        Row() {
-          Text($r('app.string.bar_chart_control_is_draw_background'))
-          Checkbox({ name: 'isDrawBackground', group: 'isDrawBackground' })
-            .select(false)
-            .onChange((isChecked: boolean) => {
-              if (this.model) {
-                this.model.setDrawGridBackground(isChecked);
-                this.model.notifyDataSetChanged();
-                this.model.invalidate();
-              }
-            })
-        }.alignSelf(ItemAlign.Start)
-
-        Row() {
-          Text($r('app.string.bar_chart_control_is_show_markerview'))
-          Checkbox({ name: 'isShowMarkerView', group: 'isShowMarkerView' })
-            .select(true)
-            .onChange((isChecked: boolean) => {
-              if (this.model) {
-                // 使用setDrawMarkerViews设置true，点击柱状图中柱子会有弹窗效果
-                this.model.setDrawMarkerViews(isChecked);
-                this.model.notifyDataSetChanged();
-                this.model.invalidate();
-              }
-            })
-        }.alignSelf(ItemAlign.Start)
-      }
-      .border({ width: 1, color: $r('app.color.bar_chart_border_color'), radius: 10, style: BorderStyle.Solid })
-      .backgroundColor(Color.White)
-      .padding($r('app.integer.bar_chart_padding'))
+          Divider()
+            .visibility(index !== 3 ? Visibility.Visible : Visibility.Hidden)
+            .width('100%')
+        }
+        .width($r('app.integer.bar_chart_menu_item_width'))
+        .onClick(() => {
+          this.xPositionIndex = index;
+          if (this.xAxis) {
+            switch (item) {
+              case 'Top':
+                this.xAxis.setPosition(XAxisPosition.TOP);
+                break;
+              case 'Bottom':
+                this.xAxis.setPosition(XAxisPosition.BOTTOM);
+                break;
+              case 'Both Side':
+                this.xAxis.setPosition(XAxisPosition.BOTH_SIDED);
+                break;
+              case 'Top InSide':
+                this.xAxis.setPosition(XAxisPosition.TOP_INSIDE);
+                break;
+              case 'Bottom InSide':
+                this.xAxis.setPosition(XAxisPosition.BOTTOM_INSIDE);
+                break;
+            }
+            this.refresh();
+          }
+        })
+      })
     }
-    .height($r('app.string.bar_chart_column_height'))
-    .backgroundColor($r('app.color.bar_chart_background_color'))
-    .padding($r('app.integer.bar_chart_padding'))
+    .borderRadius($r('app.integer.bar_chart_menu_border_radius'))
+    .backgroundColor(Color.White)
+    .alignItems(HorizontalAlign.Center)
+    .justifyContent(FlexAlign.Center)
+    .width($r('app.integer.bar_chart_menu_width'))
+  }
+
+  build() {
+    Scroll() {
+      Column() {
+        Column() {
+          // TODO 知识点：为组件设置配置构建类。可通过在事件中使用this.model.notifyDataSetChanged()触发坐标轴数据更新。通过在事件中使用this.model.invalidate()触发绘制更新。
+          BarChart({ model: this.model })
+            .width('100%')
+            .height($r('app.integer.bar_chart_height'))
+            .backgroundColor(Color.White)
+            .borderRadius($r('app.integer.bar_chart_border_radius'))
+        }
+        .width('100%')
+        .padding({
+          left: $r('app.integer.bar_chart_border_padding'),
+          right: $r('app.integer.bar_chart_border_padding')
+        })
+        .backgroundColor($r('app.color.bar_chart_background_color'))
+
+        Column() {
+          Column() {
+            Text($r('app.string.bar_chart_control_data_type'))
+              .fontSize($r('app.integer.bar_chart_list_small_text_size'))
+              .opacity(0.6)
+              .fontColor(Color.Black)
+              .fontWeight(500)
+          }
+          .justifyContent(FlexAlign.End)
+          .margin({ left: $r('app.integer.bar_chart_list_small_text_margin') })
+          .height($r('app.integer.bar_chart_list_small_text_height'))
+
+
+          Column() {
+            Column() {
+              Flex({
+                direction: FlexDirection.Row,
+                justifyContent: FlexAlign.SpaceBetween,
+                alignItems: ItemAlign.Center
+              }) {
+                Text($r('app.string.bar_chart_control_normal'))
+                  .fontSize($r('app.integer.bar_chart_list_big_text_size'))
+                  .fontWeight(500)
+
+                Checkbox({ name: 'normal', group: 'dataType' })
+                  .width($r('app.integer.bar_chart_list_checkbox_size'))
+                  .height($r('app.integer.bar_chart_list_checkbox_size'))
+                  .select(this.dataTypeCheckbox === 'normal' ? true : false)
+                  .onChange((isChecked: boolean) => {
+                    if (isChecked) {
+                      this.dataTypeCheckbox = 'normal';
+                      this.data = this.getNormalData();
+                      if (this.model) {
+                        if (this.normalMarker) {
+                          this.model.setMarker(this.normalMarker);
+                        }
+                        this.model.setData(this.data);
+                      }
+                    }
+                  })
+              }
+              .height($r('app.integer.bar_chart_list_item_height'))
+
+              Divider()
+                .width('100%')
+            }
+            .padding({
+              left: $r('app.integer.bar_chart_list_item_padding'),
+              right: $r('app.integer.bar_chart_list_item_padding')
+            })
+
+            Column() {
+              Flex({
+                direction: FlexDirection.Row,
+                justifyContent: FlexAlign.SpaceBetween,
+                alignItems: ItemAlign.Center
+              }) {
+                Text($r('app.string.bar_chart_control_gradient'))
+                  .fontSize($r('app.integer.bar_chart_list_big_text_size'))
+                  .fontWeight(500)
+
+                Checkbox({ name: 'gradient', group: 'dataType' })
+                  .width($r('app.integer.bar_chart_list_checkbox_size'))
+                  .height($r('app.integer.bar_chart_list_checkbox_size'))
+                  .select(this.dataTypeCheckbox === 'gradient' ? true : false)
+                  .onChange((isChecked: boolean) => {
+                    if (isChecked) {
+                      this.dataTypeCheckbox = 'gradient';
+                      this.data = this.getGradientData();
+                      if (this.model) {
+                        if (this.normalMarker) {
+                          this.model.setMarker(this.normalMarker);
+                        }
+                        this.model.setData(this.data);
+                      }
+                    }
+                  })
+              }
+              .height($r('app.integer.bar_chart_list_item_height'))
+
+              Divider()
+                .width('100%')
+            }
+            .padding({
+              left: $r('app.integer.bar_chart_list_item_padding'),
+              right: $r('app.integer.bar_chart_list_item_padding')
+            })
+
+            Column() {
+              Flex({
+                direction: FlexDirection.Row,
+                justifyContent: FlexAlign.SpaceBetween,
+                alignItems: ItemAlign.Center
+              }) {
+                Text($r('app.string.bar_chart_control_stack'))
+                  .fontSize($r('app.integer.bar_chart_list_big_text_size'))
+                  .fontWeight(500)
+
+                Checkbox({ name: 'stack', group: 'dataType' })
+                  .width($r('app.integer.bar_chart_list_checkbox_size'))
+                  .height($r('app.integer.bar_chart_list_checkbox_size'))
+                  .select(this.dataTypeCheckbox === 'stack' ? true : false)
+                  .onChange((isChecked: boolean) => {
+                    if (isChecked) {
+                      this.dataTypeCheckbox = 'stack';
+                      this.data = this.getStackData();
+                      if (this.model) {
+                        this.model.setData(this.data);
+                      }
+                    }
+                  })
+              }
+              .height($r('app.integer.bar_chart_list_item_height'))
+            }
+            .padding({
+              left: $r('app.integer.bar_chart_list_item_padding'),
+              right: $r('app.integer.bar_chart_list_item_padding')
+            })
+
+          }
+          .padding({
+            top: $r('app.integer.bar_chart_list_card_padding'),
+            bottom: $r('app.integer.bar_chart_list_card_padding')
+          })
+          .margin({ top: $r('app.integer.bar_chart_list_card_margin') })
+          .borderRadius($r('app.integer.bar_chart_list_card_border_radius'))
+          .backgroundColor(Color.White)
+          .alignItems(HorizontalAlign.Start)
+          .width('100%')
+
+          Column() {
+            Column() {
+              Flex({
+                direction: FlexDirection.Row,
+                justifyContent: FlexAlign.SpaceBetween,
+                alignItems: ItemAlign.Center
+              }) {
+                Text($r('app.string.bar_chart_control_XAxis_location'))
+                  .fontSize($r('app.integer.bar_chart_list_big_text_size'))
+                  .fontWeight(500)
+
+                Row() {
+                  Text(this.xPosition[this.xPositionIndex])
+                    .fontSize($r('app.integer.bar_chart_list_small_text_size'))
+                    .fontWeight(400)
+                    .fontColor(Color.Black)
+                    .opacity(0.6)
+
+                  Image($r('app.media.bar_chart_spinner'))
+                    .width($r('app.integer.bar_chart_spinner_width'))
+                    .height($r('app.integer.bar_chart_menu_text_size'))
+                    .opacity(0.4)
+                    .margin({ left: $r('app.integer.bar_chart_list_card_margin') })
+                }
+                .bindMenu(this.xPositionMenu())
+              }
+              .height($r('app.integer.bar_chart_list_item_height'))
+            }
+            .padding({
+              left: $r('app.integer.bar_chart_list_item_padding'),
+              right: $r('app.integer.bar_chart_list_item_padding')
+            })
+
+          }
+          .padding({
+            top: $r('app.integer.bar_chart_list_card_padding'),
+            bottom: $r('app.integer.bar_chart_list_card_padding')
+          })
+          .margin({ top: $r('app.integer.bar_chart_list_item_padding') })
+          .borderRadius($r('app.integer.bar_chart_list_card_border_radius'))
+          .backgroundColor(Color.White)
+          .alignItems(HorizontalAlign.Start)
+          .width('100%')
+
+          Column() {
+            Column() {
+              Flex({
+                direction: FlexDirection.Row,
+                justifyContent: FlexAlign.SpaceBetween,
+                alignItems: ItemAlign.Center
+              }) {
+                Text($r('app.string.bar_chart_control_XAxis_is_display'))
+                  .fontSize($r('app.integer.bar_chart_list_big_text_size'))
+                  .fontWeight(500)
+
+                Toggle({ type: ToggleType.Switch, isOn: true })
+                  .selectedColor('#0A59F7')
+                  .onChange((isChecked: boolean) => {
+                    if (this.leftAxis) {
+                      this.leftAxis.setEnabled(isChecked);
+                      this.isEnableLeftYAxis = isChecked;
+                      this.refresh();
+                    }
+                  })
+              }
+              .height($r('app.integer.bar_chart_list_item_height'))
+            }
+            .padding({
+              left: $r('app.integer.bar_chart_list_item_padding'),
+              right: $r('app.integer.bar_chart_list_item_padding')
+            })
+
+          }
+          .padding({
+            top: $r('app.integer.bar_chart_list_card_padding'),
+            bottom: $r('app.integer.bar_chart_list_card_padding')
+          })
+          .margin({ top: $r('app.integer.bar_chart_list_item_padding') })
+          .borderRadius($r('app.integer.bar_chart_list_card_border_radius'))
+          .backgroundColor(Color.White)
+          .alignItems(HorizontalAlign.Start)
+          .width('100%')
+
+          Column() {
+            Text($r('app.string.bar_chart_control_leftYAxis_is_display'))
+              .fontSize($r('app.integer.bar_chart_list_small_text_size'))
+              .opacity(0.6)
+              .fontColor(Color.Black)
+              .fontWeight(500)
+          }
+          .justifyContent(FlexAlign.End)
+          .margin({ left: $r('app.integer.bar_chart_list_item_padding') })
+          .height($r('app.integer.bar_chart_list_item_height'))
+
+          Column() {
+            Column() {
+              Flex({
+                direction: FlexDirection.Row,
+                justifyContent: FlexAlign.SpaceBetween,
+                alignItems: ItemAlign.Center
+              }) {
+                Text($r('app.string.bar_chart_control_leftYAxis_is_display'))
+                  .fontSize($r('app.integer.bar_chart_list_big_text_size'))
+                  .fontWeight(500)
+
+                Checkbox({ name: 'leftYAxisOutSide', group: 'axisLabelPosition' })
+                  .select(this.yAxisPosition === 'leftYAxisOutSide' ? true : false)
+                  .onChange((isChecked: boolean) => {
+                    if (isChecked) {
+                      this.yAxisPosition = 'leftYAxisOutSide';
+                    }
+                    if (this.leftAxis) {
+                      this.leftAxis.setEnabled(isChecked);
+                      this.leftAxis.setPosition(YAxisLabelPosition.OUTSIDE_CHART);
+                      this.isEnableLeftYAxis = isChecked;
+                      this.refresh();
+                    }
+                  })
+              }
+              .height($r('app.integer.bar_chart_list_item_height'))
+
+              Divider()
+                .width('100%')
+            }
+            .padding({
+              left: $r('app.integer.bar_chart_list_item_padding'),
+              right: $r('app.integer.bar_chart_list_item_padding')
+            })
+
+            Column() {
+              Flex({
+                direction: FlexDirection.Row,
+                justifyContent: FlexAlign.SpaceBetween,
+                alignItems: ItemAlign.Center
+              }) {
+                Text($r('app.string.bar_chart_control_leftYAxis'))
+                  .fontSize($r('app.integer.bar_chart_list_big_text_size'))
+                  .fontWeight(500)
+
+                Checkbox({ name: 'leftYAxisInSide', group: 'axisLabelPosition' })
+                  .select(this.yAxisPosition === 'leftYAxisInSide' ? true : false)
+                  .onChange((isChecked: boolean) => {
+                    if (isChecked) {
+                      this.yAxisPosition = 'leftYAxisInSide';
+                    }
+                    if (this.leftAxis) {
+                      this.leftAxis.setEnabled(isChecked);
+                      this.leftAxis.setPosition(YAxisLabelPosition.INSIDE_CHART);
+                      this.isEnableLeftYAxis = isChecked;
+                      this.refresh();
+                    }
+                  })
+              }
+              .height($r('app.integer.bar_chart_list_item_height'))
+
+              Divider()
+                .width('100%')
+            }
+            .padding({
+              left: $r('app.integer.bar_chart_list_item_padding'),
+              right: $r('app.integer.bar_chart_list_item_padding')
+            })
+
+            Column() {
+              Flex({
+                direction: FlexDirection.Row,
+                justifyContent: FlexAlign.SpaceBetween,
+                alignItems: ItemAlign.Center
+              }) {
+                Text($r('app.string.bar_chart_control_rightYAxis'))
+                  .fontSize($r('app.integer.bar_chart_list_big_text_size'))
+                  .fontWeight(500)
+
+                Checkbox({ name: 'RightYAxisOutSide', group: 'axisLabelPosition' })
+                  .select(this.yAxisPosition === 'RightYAxisOutSide' ? true : false)
+                  .onChange((isChecked: boolean) => {
+                    if (isChecked) {
+                      this.yAxisPosition = 'RightYAxisOutSide';
+                    }
+                    if (this.rightAxis) {
+                      this.rightAxis.setEnabled(isChecked);
+                      this.rightAxis.setPosition(YAxisLabelPosition.OUTSIDE_CHART);
+                      this.isEnableRightYAxis = isChecked;
+                      this.refresh();
+                    }
+                  })
+              }
+              .height($r('app.integer.bar_chart_list_item_height'))
+
+              Divider()
+                .width('100%')
+            }
+            .padding({
+              left: $r('app.integer.bar_chart_list_item_padding'),
+              right: $r('app.integer.bar_chart_list_item_padding')
+            })
+
+            Column() {
+              Flex({
+                direction: FlexDirection.Row,
+                justifyContent: FlexAlign.SpaceBetween,
+                alignItems: ItemAlign.Center
+              }) {
+                Text($r('app.string.bar_chart_control_leftYAxis_location'))
+                  .fontSize($r('app.integer.bar_chart_list_big_text_size'))
+                  .fontWeight(500)
+
+                Checkbox({ name: 'RightYAxisInSide', group: 'axisLabelPosition' })
+                  .select(this.yAxisPosition === 'RightYAxisInSide' ? true : false)
+                  .onChange((isChecked: boolean) => {
+                    if (isChecked) {
+                      this.yAxisPosition = 'RightYAxisInSide';
+                    }
+                    if (this.rightAxis) {
+                      this.yAxisPosition = 'RightYAxisInSide';
+                      this.rightAxis.setEnabled(isChecked);
+                      this.rightAxis.setPosition(YAxisLabelPosition.OUTSIDE_CHART);
+                      this.isEnableRightYAxis = isChecked;
+                      this.refresh();
+                    }
+                  })
+              }
+              .height($r('app.integer.bar_chart_list_item_height'))
+            }
+            .padding({
+              left: $r('app.integer.bar_chart_list_item_padding'),
+              right: $r('app.integer.bar_chart_list_item_padding')
+            })
+
+          }
+          .padding({
+            top: $r('app.integer.bar_chart_list_card_padding'),
+            bottom: $r('app.integer.bar_chart_list_card_padding')
+          })
+          .margin({ top: $r('app.integer.bar_chart_list_card_margin') })
+          .borderRadius($r('app.integer.bar_chart_list_card_border_radius'))
+          .backgroundColor(Color.White)
+          .alignItems(HorizontalAlign.Start)
+          .width('100%')
+
+          Column() {
+            Column() {
+              Flex({
+                direction: FlexDirection.Row,
+                justifyContent: FlexAlign.SpaceBetween,
+                alignItems: ItemAlign.Center
+              }) {
+                Text($r('app.string.bar_chart_control_is_show_limitline_behinddata'))
+                  .fontSize($r('app.integer.bar_chart_list_big_text_size'))
+                  .fontWeight(500)
+
+                Toggle({ type: ToggleType.Switch, isOn: false })
+                  .selectedColor('#007DFF')
+                  .onChange((isChecked: boolean) => {
+                    if (this.leftAxis) {
+                      this.leftAxis.setDrawLimitLinesBehindData(isChecked);
+                      this.refresh();
+                    }
+                  })
+              }
+              .height($r('app.integer.bar_chart_list_item_height'))
+            }
+            .padding({
+              left: $r('app.integer.bar_chart_list_item_padding'),
+              right: $r('app.integer.bar_chart_list_item_padding')
+            })
+          }
+          .padding({
+            top: $r('app.integer.bar_chart_list_card_padding'),
+            bottom: $r('app.integer.bar_chart_list_card_padding')
+          })
+          .margin({ top: $r('app.integer.bar_chart_list_item_padding') })
+          .borderRadius($r('app.integer.bar_chart_list_card_border_radius'))
+          .backgroundColor(Color.White)
+          .alignItems(HorizontalAlign.Start)
+          .width('100%')
+
+          Column() {
+            Text($r('app.string.bar_chart_control_leftYAxis_limitline_location'))
+              .fontSize($r('app.integer.bar_chart_list_small_text_size'))
+              .opacity(0.6)
+              .fontColor(Color.Black)
+              .fontWeight(500)
+          }
+          .justifyContent(FlexAlign.End)
+          .margin({ left: $r('app.integer.bar_chart_list_item_padding') })
+          .height($r('app.integer.bar_chart_list_item_height'))
+
+          Column() {
+            Column() {
+              Flex({
+                direction: FlexDirection.Row,
+                justifyContent: FlexAlign.SpaceBetween,
+                alignItems: ItemAlign.Center
+              }) {
+                Text('Both')
+                  .fontSize($r('app.integer.bar_chart_list_big_text_size'))
+                  .fontWeight(500)
+
+                Checkbox({ name: 'Both', group: 'limitLinePosition' })
+                  .width($r('app.integer.bar_chart_list_checkbox_size'))
+                  .height($r('app.integer.bar_chart_list_checkbox_size'))
+                  .select(this.limitLinePosition === 'Both' ? true : false)
+                  .onChange((isChecked: boolean) => {
+                    if (isChecked) {
+                      this.limitLinePosition = 'Both';
+                    } else {
+                      return;
+                    }
+                    if (this.leftAxis) {
+                      this.leftAxis.removeAllLimitLines();
+                      if (this.limitLine1) {
+                        this.leftAxis.addLimitLine(this.limitLine1);
+                      }
+                      if (this.limitLine2) {
+                        this.leftAxis.addLimitLine(this.limitLine2);
+                      }
+                      this.refresh();
+                    }
+                  })
+              }
+              .height($r('app.integer.bar_chart_list_item_height'))
+
+              Divider()
+                .width('100%')
+            }
+            .padding({
+              left: $r('app.integer.bar_chart_list_item_padding'),
+              right: $r('app.integer.bar_chart_list_item_padding')
+            })
+
+            Column() {
+              Flex({
+                direction: FlexDirection.Row,
+                justifyContent: FlexAlign.SpaceBetween,
+                alignItems: ItemAlign.Center
+              }) {
+                Text('None')
+                  .fontSize($r('app.integer.bar_chart_list_big_text_size'))
+                  .fontWeight(500)
+
+                Checkbox({ name: 'None', group: 'limitLinePosition' })
+                  .width($r('app.integer.bar_chart_list_checkbox_size'))
+                  .height($r('app.integer.bar_chart_list_checkbox_size'))
+                  .select(this.limitLinePosition === 'None' ? true : false)
+                  .onChange((isChecked: boolean) => {
+                    if (isChecked) {
+                      this.limitLinePosition = 'None';
+                    } else {
+                      return;
+                    }
+                    if (this.leftAxis) {
+                      this.leftAxis.removeAllLimitLines();
+                      this.refresh();
+                    }
+                  })
+              }
+              .height($r('app.integer.bar_chart_list_item_height'))
+
+              Divider()
+                .width('100%')
+            }
+            .padding({
+              left: $r('app.integer.bar_chart_list_item_padding'),
+              right: $r('app.integer.bar_chart_list_item_padding')
+            })
+
+            Column() {
+              Flex({
+                direction: FlexDirection.Row,
+                justifyContent: FlexAlign.SpaceBetween,
+                alignItems: ItemAlign.Center
+              }) {
+                Text('Upper')
+                  .fontSize($r('app.integer.bar_chart_list_big_text_size'))
+                  .fontWeight(500)
+
+                Checkbox({ name: 'Upper', group: 'limitLinePosition' })
+                  .width($r('app.integer.bar_chart_list_checkbox_size'))
+                  .height($r('app.integer.bar_chart_list_checkbox_size'))
+                  .select(this.limitLinePosition === 'Upper' ? true : false)
+                  .onChange((isChecked: boolean) => {
+                    if (isChecked) {
+                      this.limitLinePosition = 'Upper';
+                    } else {
+                      return;
+                    }
+                    if (this.leftAxis) {
+                      this.leftAxis.removeAllLimitLines();
+                      if (this.limitLine1) {
+                        this.leftAxis.addLimitLine(this.limitLine1);
+                      }
+                      this.refresh();
+                    }
+                  })
+              }
+              .height($r('app.integer.bar_chart_list_item_height'))
+            }
+            .padding({
+              left: $r('app.integer.bar_chart_list_item_padding'),
+              right: $r('app.integer.bar_chart_list_item_padding')
+            })
+
+            Column() {
+              Flex({
+                direction: FlexDirection.Row,
+                justifyContent: FlexAlign.SpaceBetween,
+                alignItems: ItemAlign.Center
+              }) {
+                Text('Lower')
+                  .fontSize($r('app.integer.bar_chart_list_big_text_size'))
+                  .fontWeight(500)
+
+                Checkbox({ name: 'Lower', group: 'limitLinePosition' })
+                  .width($r('app.integer.bar_chart_list_checkbox_size'))
+                  .height($r('app.integer.bar_chart_list_checkbox_size'))
+                  .select(this.limitLinePosition === 'Lower' ? true : false)
+                  .onChange((isChecked: boolean) => {
+                    if (isChecked) {
+                      this.limitLinePosition = 'Lower';
+                      this.data = this.getStackData();
+                      if (this.model) {
+                        this.model.setData(this.data);
+                      }
+                    }
+                  })
+              }
+              .height($r('app.integer.bar_chart_list_item_height'))
+            }
+            .padding({
+              left: $r('app.integer.bar_chart_list_item_padding'),
+              right: $r('app.integer.bar_chart_list_item_padding')
+            })
+
+          }
+          .padding({
+            top: $r('app.integer.bar_chart_list_card_padding'),
+            bottom: $r('app.integer.bar_chart_list_card_padding')
+          })
+          .margin({ top: $r('app.integer.bar_chart_list_card_margin') })
+          .borderRadius($r('app.integer.bar_chart_list_card_border_radius'))
+          .backgroundColor(Color.White)
+          .alignItems(HorizontalAlign.Start)
+          .width('100%')
+
+          Column() {
+            Column() {
+              Flex({
+                direction: FlexDirection.Row,
+                justifyContent: FlexAlign.SpaceBetween,
+                alignItems: ItemAlign.Center
+              }) {
+                Text($r('app.string.bar_chart_control_is_draw_background'))
+                  .fontSize($r('app.integer.bar_chart_list_big_text_size'))
+                  .fontWeight(500)
+
+                Toggle({ type: ToggleType.Switch, isOn: false })
+                  .selectedColor('#007DFF')
+                  .onChange((isChecked: boolean) => {
+                    if (this.model) {
+                      this.model.setDrawGridBackground(isChecked);
+                      this.model.notifyDataSetChanged();
+                      this.model.invalidate();
+                    }
+                  })
+              }
+              .height($r('app.integer.bar_chart_list_item_height'))
+            }
+            .padding({
+              left: $r('app.integer.bar_chart_list_item_padding'),
+              right: $r('app.integer.bar_chart_list_item_padding')
+            })
+          }
+          .padding({
+            top: $r('app.integer.bar_chart_list_card_padding'),
+            bottom: $r('app.integer.bar_chart_list_card_padding')
+          })
+          .margin({ top: $r('app.integer.bar_chart_list_item_padding') })
+          .borderRadius($r('app.integer.bar_chart_list_card_border_radius'))
+          .backgroundColor(Color.White)
+          .alignItems(HorizontalAlign.Start)
+          .width('100%')
+
+          Column() {
+            Column() {
+              Flex({
+                direction: FlexDirection.Row,
+                justifyContent: FlexAlign.SpaceBetween,
+                alignItems: ItemAlign.Center
+              }) {
+                Text($r('app.string.bar_chart_control_is_show_markerview'))
+                  .fontSize($r('app.integer.bar_chart_list_big_text_size'))
+                  .fontWeight(500)
+
+                Toggle({ type: ToggleType.Switch, isOn: false })
+                  .selectedColor('#007DFF')
+                  .onChange((isChecked: boolean) => {
+                    if (this.model) {
+                      // 使用setDrawMarkerViews设置true，点击柱状图中柱子会有弹窗效果
+                      this.model.setDrawMarkerViews(isChecked);
+                      this.model.notifyDataSetChanged();
+                      this.model.invalidate();
+                    }
+                  })
+              }
+              .height($r('app.integer.bar_chart_list_item_height'))
+            }
+            .padding({
+              left: $r('app.integer.bar_chart_list_item_padding'),
+              right: $r('app.integer.bar_chart_list_item_padding')
+            })
+          }
+          .padding({
+            top: $r('app.integer.bar_chart_list_card_padding'),
+            bottom: $r('app.integer.bar_chart_list_card_padding')
+          })
+          .margin({ top: $r('app.integer.bar_chart_list_item_padding') })
+          .borderRadius($r('app.integer.bar_chart_list_card_border_radius'))
+          .backgroundColor(Color.White)
+          .alignItems(HorizontalAlign.Start)
+          .width('100%')
+        }
+        .width('100%')
+        .alignItems(HorizontalAlign.Start)
+        .padding({
+          left: $r('app.integer.bar_chart_border_padding'),
+          right: $r('app.integer.bar_chart_border_padding')
+        })
+      }
+      .backgroundColor($r('app.color.bar_chart_background_color'))
+    }
+    .padding({ bottom: $r('app.integer.bar_chart_padding_bottom') })
+    .width('100%')
+    .height('100%')
   }
 }
 
