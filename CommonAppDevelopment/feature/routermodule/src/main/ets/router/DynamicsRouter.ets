@@ -13,8 +13,9 @@
 * limitations under the License.
 */
 
-import { RouterInfo } from '../constants/RouterInfo';
 import { logger } from '@ohos/base';
+import { RouterInfo } from '../constants/RouterInfo';
+import { Interceptor } from '../interceptor/Interceptor';
 
 /**
  * 动态路由
@@ -88,6 +89,10 @@ export class DynamicsRouter {
       });
     }
     if (isImportSucceed) {
+      // TODO：知识点：在路由模块的动态路由.push()中调用拦截方法，此处必须等待动态路由加载完成后再进行拦截，否则页面加载不成功，导致无法注册拦截的函数，出现拦截失效。
+      if (Interceptor.interceptor(routerInfo, param)) {
+        return;
+      }
       // 使用moduleName和pageName生成builderName，通过pushPath加载页面
       const builderName: string = moduleName + "/" + pageName;
       // 查找到对应的路由栈进行跳转

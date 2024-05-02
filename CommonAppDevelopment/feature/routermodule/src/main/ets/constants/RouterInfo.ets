@@ -120,6 +120,7 @@ export class RouterInfo {
   static readonly MINI_PLAYER_ANIMATION: RouterInfo = new RouterInfo('@ohos/miniplayeranimation', 'MiniPlayerAnimation');
   static readonly REFRESH_TIME_LINE: RouterInfo = new RouterInfo('@ohos/refreshtimeline', 'RefreshTimeLine');
   static readonly WEB_PAGE_SNAPSHOT: RouterInfo = new RouterInfo('@ohos/webpagesnapshot', 'MainPage');
+  static readonly NAVIGATION_INTERCEPTOR: RouterInfo = new RouterInfo('@ohos/navigationinterceptor', 'InterceptorPage');
   static readonly VOICE_RECORDYNAMIC_EFFECT: RouterInfo = new RouterInfo('@ohos/voicerecordynamiceffect', 'Index');
   static readonly BLEND_MODE: RouterInfo = new RouterInfo('@ohos/blendmode', 'BlendModeView');
   static readonly SECOND_FLOOR_LOAD_ANIMATION: RouterInfo = new RouterInfo('@ohos/secondfloorloadanimation', 'SecondFloorLoadAnimation');
