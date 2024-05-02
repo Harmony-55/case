@@ -468,6 +468,10 @@
       "srcPath": "./feature/webpagesnapshot"
     },
     {
+      "name": "navigationinterceptor",
+      "srcPath": "./feature/navigationinterceptor"
+    },
+    {
       "name": "blendmode",
       "srcPath": "./feature/blendmode"
     },

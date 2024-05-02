@@ -14,7 +14,7 @@
  */
 import { SwiperComponent } from '@ohos/swipercomponent/Index';
 import { SearchComponent } from '@ohos/searchcomponent/Index';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsRouter/Index';
 import { FunctionalScenes, SceneModuleInfo } from '@ohos/functionalscenes/Index';
 import { GlobalStateDialog, GlobalStateDialogManager } from '@ohos/base/Index';
 import { waterFlowData } from '../data/WaterFlowData';
@@ -33,6 +33,7 @@ struct EntryView {
   @Provide('isFullScreen') isFullScreen: boolean = false;
   @State navigationMode: number = NavigationMode.Stack;
   @State curFoldStatus: number = 0;
+  private readonly loginPage: string = RouterInfo.MULTI_MODAL_TRANSITION.moduleName + "/" + RouterInfo.MULTI_MODAL_TRANSITION.pageName;
   private screenW: number = px2vp(display.getDefaultDisplaySync().width);
   private readonly DEVICESIZE: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
   private isSecondPressBack: boolean = false; // 在侧滑退出应用时，用于判断是否第二次滑动
@@ -43,7 +44,9 @@ struct EntryView {
     // 注册动态router
     DynamicsRouter.init();
     // 存储初始数据用于搜索筛选
-    AppStorage.setOrCreate('listData', this.listData)
+    AppStorage.setOrCreate('listData', this.listData);
+    // 初始化登录状态
+    AppStorage.setOrCreate("login", false);
     GlobalStateDialogManager.getGlobalStateDialogNodeController().setUIContext(this.getUIContext());
     if (display.isFoldable()) {
       this.regDisplayListener();
@@ -75,16 +78,24 @@ struct EntryView {
 
   @Builder
   pageMap(name: string, param: ESObject) {
-    NavDestination() {
-      this.navDestinationTitle(name)
-      // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
-      DynamicsRouter.getBuilder(name).builder(param);
+    if (this.loginPage === name) {
+      NavDestination() {
+        // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
+        DynamicsRouter.getBuilder(name).builder(param);
+      }
+      // 登录页是半模态，需要背景透明，设置为DIALOG
+      .mode(NavDestinationMode.DIALOG)
+      .hideTitleBar(true)
+    } else {
+      NavDestination() {
+        this.navDestinationTitle(name);
+        // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
+        DynamicsRouter.getBuilder(name).builder(param);
+      }
+      .backgroundColor($r('app.color.main_background_color'))
+      .hideTitleBar(true)
     }
-    .backgroundColor($r('app.color.main_background_color'))
-    // 按需将NavDestinationMode配置为DIALOG类型，此时背景默认透明
-    .mode(name === RouterInfo.MULTI_MODAL_TRANSITION.moduleName + "/" + RouterInfo.MULTI_MODAL_TRANSITION.pageName ?
-    NavDestinationMode.DIALOG : NavDestinationMode.STANDARD)
-    .hideTitleBar(true)
+
   }
 
   @Builder
