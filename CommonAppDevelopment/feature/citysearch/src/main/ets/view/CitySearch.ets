@@ -49,7 +49,7 @@ export struct CitySearch {
         .searchButton(SEARCH_BUTTON_TEXT)
         .width('100%')
         .height($r('app.integer.citysearch_search_height'))
-        .margin({ top: $r('app.integer.citysearch_search_margin_top'), left: $r('app.integer.citysearch_search_margin_left') })
+        .margin({ left: $r('app.integer.citysearch_search_margin_left') })
         .backgroundColor($r('app.color.citysearch_search_bgc'))
         .placeholderColor(Color.Grey)
         .placeholderFont({ size: $r('app.integer.citysearch_placeholderFont_size'), weight: 400 })
