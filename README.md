@@ -140,6 +140,10 @@
    |   |---miniplayeranimation            // 音乐播放转场一镜到底效果实现
    |   |---refreshtimeline                // 下拉展开图片和时间轴效果实现案例
    |   |---webpagesnapshot                // Web页面长截图
+   |   |---naviagtioninterceptor          // Navigation路由拦截案例
+   |   |---blendmode                      // 图片混合案例
+   |   |---secondfloorloadanimation       // 首页下拉进入二楼效果案例
+   |   |---styledtext                     // Text实现部分文本高亮和超链接样式
    |---libs
    |---product 
    |   |---entry                          // 产品定制层-应用入口
@@ -163,7 +167,32 @@
 
 基础特性层为上层的产品定制层提供稳健且丰富的基础功能支持，包括UI组件、基础服务等。同时依赖于下层的公共能力层为其提供通用功能和服务。
 
-首页以[Navigation组件](./CommonAppDevelopment/product/entry/README.md)为基础，通过[路由管理](./CommonAppDevelopment/feature/routermodule/README.md)实现了页面或者模块间的跳转。
+首页以[Navigation组件](./CommonAppDevelopment/product/entry/README.md)为基础，通过[路由管理](./CommonAppDevelopment/feature/routermodule/README.md)实现了页面或者模块间的跳转，嵌套了搜索、精品案例轮播、案例瀑布流列表等模块，预览效果如下：
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/functional_scenes.gif" width="200">
+
+**下面是详细的案例列表：**
+
+#### 110.Text实现部分文本高亮和超链接样式（0430更新）
+本示例通过自定义Span类型，在Text组件中使用ForEach遍历，根据不同的Span类型生成不同样式和功能的Span组件，实现部分文本高亮和超链接。[详细说明文档](./CommonAppDevelopment/feature/styledtext/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/styled_text.gif" width="200">
+
+#### 109.首页下拉进入二楼效果案例（0430更新）
+本示例主要介绍了利用position和onTouch来实现首页下拉进入二楼、二楼上划进入首页的效果场景，利用translate和opacity实现动效的移动和缩放，并将界面沉浸式（全屏）显示。[详细说明文档](./CommonAppDevelopment/feature/secondfloorloadanimation/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/second_floor_load_animation.gif" width="200">
+
+#### 108.图片混合案例（0430更新）
+本实例主要通过BlendMode属性来实现挂件和图片的混合，通过更改不同的混合参数，能够展示不同的混合效果。[详细说明文档](./CommonAppDevelopment/feature/blendmode/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/blend_mode.gif" width="200">
+
+#### 107.Navigation路由拦截案例（0430更新）
+
+本示例介绍在Navigation中如何完成路由拦截：首次登录时记录登录状态，再次登录时可以直接访问主页无需重复登录，当退出登录时，下次需重新登录。
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/navigation_interceptor.gif" width="200">
 
 #### 106.通过全局状态保留弹窗实现评论组件案例（0426更新）
 评论组件在目前市面上的短视频app中是一种很常见的场景，本案例使用**全局状态保留能力弹窗**来实现评论组件。[详细说明文档](./CommonAppDevelopment/feature/shortvideo/README_COMMENT.md)、[全局状态保留能力弹窗说明文档](./CommonAppDevelopment/common/utils/src/main/ets/component/README.md)

@@ -11,6 +11,10 @@
     {
       "name": "helper_bindsheet_bgc",
       "value": "#303643"
+    },
+    {
+      "name": "nav_destination_title_image_background_color",
+      "value": "#E5E7E9"
     }
   ]
 }
