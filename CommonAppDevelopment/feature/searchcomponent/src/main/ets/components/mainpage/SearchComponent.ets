@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { DynamicsRouter } from '@ohos/dynamicsRouter/Index';
 import { SceneModuleInfo } from '@ohos/functionalscenes';
 import { promptAction, ShowDialogSuccessResponse } from '@kit.ArkUI';
 import curves from '@ohos.curves';
@@ -46,17 +46,17 @@ export struct SearchComponent {
   @State geometryId: string = ''; // 组件内隐式共享元素转场id
   @State searchNewListData: SceneModuleInfo[] = [];
   @State avoidAreaHeight: number = 0;
-  @State screenWidth: number = 0
+  @State screenWidth: number = 0;
   @StorageLink('context') UIContext: common.UIAbilityContext | undefined = AppStorage.get('context');
 
   aboutToAppear(): void {
     const type = window.AvoidAreaType.TYPE_SYSTEM;
     window.getLastWindow(this.UIContext, (err, data) => {
       let avoidArea = data.getWindowAvoidArea(type);
-      this.avoidAreaHeight = avoidArea.topRect.height
+      this.avoidAreaHeight = avoidArea.topRect.height;
     })
     display.getAllDisplays((err, data: Array<display.Display>) => {
-      this.screenWidth = data[0].width
+      this.screenWidth = data[0].width;
     });
   }
 
@@ -76,9 +76,9 @@ export struct SearchComponent {
     }
     // 判断是否有输入的值
     if (value.length !== 0) {
-      this.searchNewListData = newListData
+      this.searchNewListData = newListData;
     } else {
-      this.searchNewListData = []
+      this.searchNewListData = [];
     }
   }
 
@@ -113,7 +113,7 @@ export struct SearchComponent {
         this.geometryId = '';
       }
     }, () => {
-      this.searchNewListData = []
+      this.searchNewListData = [];
       this.isSearchPageShow = false;
     })
   }
@@ -128,7 +128,7 @@ export struct SearchComponent {
         this.geometryId = '';
       }
     }, () => {
-      this.searchNewListData = []
+      this.searchNewListData = [];
       this.isSearchPageShow = false;
     })
   }
@@ -137,32 +137,42 @@ export struct SearchComponent {
   searchPage() {
     Column() {
       Row() {
-        Image($r("app.media.search_component_ic_public_back"))
-          .width(20)
-          .onClick(() => {
-            this.onArrowClicked();
-          })// TODO：知识点：通过transition属性配置转场参数，在组件插入和删除时显示过渡动效
-          .transition(TransitionEffect.asymmetric(
-            TransitionEffect.opacity(0)
-              .animation({ curve: curves.cubicBezierCurve(0.33, 0, 0.67, 1), duration: 200, delay: 150 }),
-            TransitionEffect.opacity(0)
-              .animation({ curve: curves.cubicBezierCurve(0.33, 0, 0.67, 1), duration: 200 }),
-          ))
+        Row() {
+          Image($r("app.media.search_component_arrow_left"))
+            .width($r('app.integer.search_component_image_left_width'))
+            .onClick(() => {
+              this.onArrowClicked();
+            })// TODO：知识点：通过transition属性配置转场参数，在组件插入和删除时显示过渡动效
+            .transition(TransitionEffect.asymmetric(
+              TransitionEffect.opacity(0)
+                .animation({ curve: curves.cubicBezierCurve(0.33, 0, 0.67, 1), duration: 200, delay: 150 }),
+              TransitionEffect.opacity(0)
+                .animation({ curve: curves.cubicBezierCurve(0.33, 0, 0.67, 1), duration: 200 }),
+            ))
+        }
+        .justifyContent(FlexAlign.Center)
+        .width($r('app.integer.search_component_image_left_background_size'))
+        .height($r('app.integer.search_component_image_left_background_size'))
+        .borderRadius($r('app.integer.search_component_image_left_border_radius'))
+        .backgroundColor('#E5E7E9')
+
         // TODO：知识点：使用搜索框组件，不需要自己进行封装搜索样式
         Search({ value: this.searchContext, placeholder: $r('app.string.search_component_search_placeholder') })
+          .textFont({ weight: 500 })
+          .searchButton('搜索', { fontSize: $r('app.integer.search_component_search_button_text_size') })
           .defaultFocus(true)// 默认获取焦点拉起键盘
           .backgroundColor($r('app.string.search_component_search_background_color'))
           .onChange((value: string) => {
             this.searchFunc(value);
           })
-          .borderRadius($r('app.string.search_component_main_page_top_borderRadius'))
+          .borderRadius($r('app.integer.search_component_search_border_radius'))
           .geometryTransition(this.geometryId, { follow: true })
-          .width(px2vp(this.screenWidth) - 64)
+          .width($r('app.integer.search_component_search_width'))
           .height($r('app.string.search_component_search_height'))
-          .margin({ left: 20 })
+          .margin({ left: $r('app.integer.search_component_search_margin') })
           .backgroundColor($r('app.string.search_component_search_background_color'))
-          .borderRadius(8)
       }
+      .padding({ left: $r('app.integer.search_component_search_padding'), right: $r('app.integer.search_component_search_padding') })
       .alignSelf(ItemAlign.Start)
 
       // 搜索历史
@@ -173,7 +183,7 @@ export struct SearchComponent {
             .fontSize($r('app.string.search_component_search_history_font_size2'))
             .fontWeight(FontWeight.Bold)
           Blank()
-          Image($r("app.media.search_component_ic_public_delete"))
+          Image($r('app.media.search_component_ic_public_delete'))
             .width($r('app.string.search_component_search_history_delete_size'))
             .onClick(() => {
               // 清空历史记录-确认弹框
@@ -182,8 +192,8 @@ export struct SearchComponent {
                 alignment: DialogAlignment.Center,
                 buttons: [
                   {
-                  text: $r('app.string.search_component_delete_back'),
-                  color: $r('app.string.search_component_button_text_color')
+                    text: $r('app.string.search_component_delete_back'),
+                    color: $r('app.string.search_component_button_text_color')
                   },
                   {
                     text: $r('app.string.search_component_delete_ok'),
@@ -223,7 +233,7 @@ export struct SearchComponent {
                 // 点击的项提到历史记录的最前面
                 this.searchHistoryData.map((historyItem, index) => {
                   if (historyItem === item) {
-                    this.searchHistoryData.unshift(this.searchHistoryData.splice(index, 1)[0])
+                    this.searchHistoryData.unshift(this.searchHistoryData.splice(index, 1)[0]);
                   }
                 })
               })
@@ -233,6 +243,7 @@ export struct SearchComponent {
         }
         .width('100%')
       }
+      .padding({ left: $r('app.integer.search_component_history_padding'), right: $r('app.integer.search_component_history_padding') })
       .visibility(this.searchHistoryData.length === 0 || this.searchContext.length !== 0 || this.searchNewListData.length !== 0 ? Visibility.None : Visibility.Visible) // 没有搜索历史时隐藏
       .alignItems(HorizontalAlign.Start)
       // TODO：知识点：通过transition属性配置转场参数，在组件插入和删除时显示过渡动效。非对称对称转场，第一个为出现动效有150的延迟，第二个为消失动效
@@ -252,17 +263,15 @@ export struct SearchComponent {
           ListItem() {
             Column() {
               Row() {
-                Image($r("app.media.search_component_search"))
-                  .width($r('app.string.search_component_search_list_image_width'))
+                Image($r('app.media.search_component_search'))
+                  .width($r('app.integer.search_component_list_size'))
+                  .height(16)
                 Text(item.name)
+                  .fontWeight(500)
                   .fontSize($r('app.string.search_component_search_history_font_size2'))
+                  .opacity(0.9)
                   .margin({ left: $r('app.string.search_component_search_history_text_padding_margin2') })
               }
-
-              Divider()
-                .width('100%')
-                .height(1)
-                .margin({ top: $r('app.string.search_component_search_history_text_padding_margin1') })
             }
             .width('100%')
             .alignItems(HorizontalAlign.Start)
@@ -277,7 +286,7 @@ export struct SearchComponent {
               // 搜索点击的为已有历史记录内容，该记录提到最前
               this.searchHistoryData.map((historyItem, index) => {
                 if (historyItem === item) {
-                  this.searchHistoryData.unshift(this.searchHistoryData.splice(index, 1)[0])
+                  this.searchHistoryData.unshift(this.searchHistoryData.splice(index, 1)[0]);
                 }
               })
 
@@ -289,6 +298,7 @@ export struct SearchComponent {
           })
         }, (item: SceneModuleInfo) => JSON.stringify(item))
       }
+      .margin({ left: $r('app.integer.search_component_list_margin'), right: $r('app.integer.search_component_list_margin') })
       .edgeEffect(EdgeEffect.Spring)
       .sticky(StickyStyle.Header)
       .chainAnimation(false)
@@ -298,8 +308,6 @@ export struct SearchComponent {
     .transition(TransitionEffect.opacity(0))
     .backgroundColor(Color.White)
     .padding({
-      left: $r('app.string.search_component_main_page_padding'),
-      right: $r('app.string.search_component_main_page_padding'),
       top: px2vp(this.avoidAreaHeight)
     })
     .width('100%')
@@ -310,13 +318,13 @@ export struct SearchComponent {
     // 顶部搜索框
     Column() {
       Search({ placeholder: $r('app.string.search_component_search_placeholder') })
+        .backgroundColor(Color.Black)
         .focusOnTouch(false)
         .focusable(false)
         .enableKeyboardOnFocus(false)
         .backgroundColor('#E7E9E8')
-        .width(px2vp(this.screenWidth) - 24)
-        .height($r('app.string.search_component_search_height'))
-        .borderRadius($r('app.string.search_component_main_page_top_borderRadius'))
+        .width($r('app.integer.search_component_home_search_width'))
+        .height($r('app.integer.search_component_home_search_height'))
         .onClick(() => {
           this.onSearchClicked();
         })
@@ -326,16 +334,15 @@ export struct SearchComponent {
           curve: curves.cubicBezierCurve(0.33, 0, 0.67, 1)// 搜索框转场过渡动画，cubicBezierCurve为三阶贝塞尔曲线动画
         }))
         .backgroundColor('#E7E9E8')
-        .borderRadius($r('app.string.search_component_main_page_top_borderRadius'))
+        .borderRadius($r('app.integer.search_component_search_border_radius'))
     }
     .width('100%')
-    .borderRadius($r('app.string.search_component_main_page_top_borderRadius'))
     // TODO：知识点：通过bindContentCover属性为组件绑定全屏模态页面，在组件插入和删除时可通过设置转场参数ModalTransition显示过渡动效
     .bindContentCover(this.isSearchPageShow, this.searchPage(), {
       modalTransition: ModalTransition.NONE,
       onDisappear: () => {
         this.onArrowClicked();
-        this.searchContext = ''
+        this.searchContext = '';
       }
     })
     .alignItems(HorizontalAlign.Center)

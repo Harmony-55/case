@@ -470,6 +470,22 @@
     {
       "name": "customdialog",
       "srcPath": "./feature/customdialog"
+    },
+    {
+      "name": "navigationinterceptor",
+      "srcPath": "./feature/navigationinterceptor"
+    },
+    {
+      "name": "blendmode",
+      "srcPath": "./feature/blendmode"
+    },
+    {
+      "name": "secondfloorloadanimation",
+      "srcPath": "./feature/secondfloorloadanimation"
+    },
+    {
+      "name": "styledtext",
+      "srcPath": "./feature/styledtext"
     }
   ]
 }
