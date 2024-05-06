@@ -92,6 +92,7 @@ struct EntryView {
         // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
         DynamicsRouter.getBuilder(name).builder(param);
       }
+      .padding({ bottom: $r('app.integer.nav_destination_padding_bottom') })
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
     }
