@@ -87,6 +87,10 @@
     {
       "name": "readme_sheet_margin",
       "value": 16
+    },
+    {
+      "name": "nav_destination_padding_bottom",
+      "value": 64
     }
   ]
 }
