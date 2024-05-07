@@ -39,152 +39,22 @@ export struct SecondaryLinkExample {
     // 构造数据
     for (let i = 0; i < TAG_LIST_LENGTH; i++) {
       this.tagLists.push(`类别${i + 1}`);
-      const tempData: Array<CustomDataType> = new Array(CONTENT_PER_TAG).fill({ desc: '内容数据', tag: `类别${i + 1}` });
+      const tempData: Array<CustomDataType> = new Array(CONTENT_PER_TAG).fill({
+        desc: '内容数据',
+        tag: `类别${i + 1}`
+      });
       this.records.push(i * CONTENT_PER_TAG);
       this.contentData.pushData(tempData);
     }
     this.records.push(CONTENT_PER_TAG * TAG_LIST_LENGTH);
   }
 
-  /**
-   * 监听一级列表获焦索引变化
-   */
-  onIndexChange() {
-    const start = this.tagIndexPosition.start;
-    const end = this.tagIndexPosition.end;
-    if ((this.currentTagIndex === end || this.currentTagIndex === end - 1)) {
-      let leftScrollCount: number = this.currentTagIndex + 2;
-      leftScrollCount = leftScrollCount >= this.tagLists.length - 1 ? this.tagLists.length - 1 : leftScrollCount;
-      /**
-       * scrollToIndex(value: number, smooth?: boolean, align?: ScrollAlign)
-       * 性能知识点：开启smooth动效时，会对经过的所有item进行加载和布局计算，当大量加载item时会导致性能问题。
-       */
-      this.classifyScroller.scrollToIndex(leftScrollCount, true); // 使获焦item向左滚动
-    }
-    if (this.currentTagIndex === start || this.currentTagIndex === start + 1) {
-      let rightScrollCount: number = this.currentTagIndex - 2;
-      rightScrollCount = rightScrollCount <= 0 ? 0 : rightScrollCount;
-      this.classifyScroller.scrollToIndex(rightScrollCount, true); // 使获焦item向右滚动
-    }
-  }
-
-  /**
-   * 根据二级列表索引值获取对应一级列表索引
-   *
-   * @param {number} index - 二级列表索引值
-   * @returns {number} 一级列表索引值
-   */
-  findClassIndex(index: number): number {
-    let ans = 0;
-    for (let i = 0; i < this.records.length; i++) {
-      if (index >= this.records[i] && index < this.records[i + 1]) {
-        ans = i;
-        break;
-      }
-    }
-    return ans;
-  }
-
-  /**
-   * 根据一级列表索引值获取二级列表索引值
-   *
-   * @param {number} index - 一级列表索引值
-   * @returns {number} 二级列表索引值
-   */
-  findItemIndex(index: number): number {
-    return this.records[index];
-  }
-
-  /**
-   * 左侧类别视图
-   */
-  @Builder
-  tagListItemBuilder(item: string, index: number) {
-    ListItem() {
-      Text(item)
-        .width('100%')
-        .height(COMPONENT_STYLE.TAG_TEXT_HEIGHT)
-        .fontWeight(FontWeight.Regular)
-        .fontColor($r('sys.color.ohos_fa_text_secondary'))
-        .textAlign(TextAlign.Center)
-        .backgroundColor(this.currentTagIndex === index ? $r('sys.color.ohos_id_color_background') : $r('sys.color.ohos_id_color_component_normal'))
-        .onTouch((event: TouchEvent) => {
-          if (event.type === TouchType.Down) {
-            this.isClickTagList = true; // 当前点击的是一级列表
-          }
-        })
-        .onClick(() => {
-          // TODO:知识点: 3.点击一级列表后，通过一级列表索引获取二级列表索引，分别操作不同的Scroller对象使列表滚动到指定位置
-          this.currentTagIndex = index;
-          const itemIndex = this.findItemIndex(index);
-          this.scroller.scrollToIndex(itemIndex, true);
-        })
-    }
-  }
-
-  /**
-   * 右侧内容视图
-   */
-  @Builder
-  contentListItemBuilder(item: CustomDataType, index: number) {
-    ListItem() {
-      Row({ space: COMPONENT_STYLE.ITEM_GUTTER }) {
-        Text()
-          .aspectRatio(1)
-          .height('100%')
-          .backgroundColor($r('sys.color.ohos_id_color_component_normal'))
-          .borderRadius($r('sys.float.ohos_id_corner_radius_default_m'))
-        Column({ space: COMPONENT_STYLE.SUB_ITEM_GUTTER }) {
-          Text(item.desc + index)
-          Text(item.tag)
-            .fontSize($r('sys.float.ohos_id_text_size_body2'))
-            .fontColor($r('app.color.secondarylinkage_contentTextFontColor'))
-          Text()
-            .height(COMPONENT_STYLE.SUB_ITEM_TEXT_HEIGHT)
-            .width(COMPONENT_STYLE.SUB_ITEM_TEXT_WIDTH_TITLE)
-            .backgroundColor($r('sys.color.ohos_id_color_component_normal'))
-          Text()
-            .height(COMPONENT_STYLE.SUB_ITEM_TEXT_HEIGHT)
-            .width(COMPONENT_STYLE.SUB_ITEM_TEXT_WIDTH_BODY)
-            .backgroundColor($r('sys.color.ohos_id_color_component_normal'))
-
-        }
-        .width('100%')
-        .alignItems(HorizontalAlign.Start)
-        .justifyContent(FlexAlign.SpaceEvenly)
-        .height('100%')
-      }
-      .backgroundColor($r('app.color.secondarylinkage_white'))
-      .height(COMPONENT_STYLE.SUB_ITEM_HEIGHT)
-    }
-    .padding({
-      left: $r('sys.float.ohos_id_card_margin_start'),
-      right: $r('sys.float.ohos_id_card_margin_end'),
-    })
-  }
-
-  /**
-   * 内容底部"没有更多"视图
-   */
-  @Builder
-  contentListNoMoreBuilder() {
-    ListItem() {
-      Column() {
-        Text($r('app.string.secondarylinkage_nomore'))
-          .fontColor($r('sys.color.ohos_fa_text_secondary'))
-        Row()
-          .width('100%')
-          .layoutWeight(1)
-          .constraintSize({ maxHeight: COMPONENT_STYLE.BOTTOM_TOAST_TEXT_MAX_HEIGHT })
-      }
-    }
-    .width('100%')
-    .margin({ top: $r('sys.float.ohos_id_card_margin_middle') })
-  }
-
   build() {
     Column() {
-      FunctionDescription({ title: $r('app.string.secondarylinkage_secondary_link'), content: $r('app.string.secondarylinkage_secondary_link_desc') })
+      FunctionDescription({
+        title: $r('app.string.secondarylinkage_secondary_link'),
+        content: $r('app.string.secondarylinkage_secondary_link_desc')
+      })
 
       Row() {
         // TODO:知识点: 2.一级列表绑定Scroller对象
@@ -244,6 +114,142 @@ export struct SecondaryLinkExample {
       .layoutWeight(1)
     }
   }
+
+  /**
+   * 内容底部"没有更多"视图
+   */
+  @Builder
+  contentListNoMoreBuilder() {
+    ListItem() {
+      Column() {
+        Text($r('app.string.secondarylinkage_nomore'))
+          .fontColor($r('sys.color.ohos_fa_text_secondary'))
+        Row()
+          .width('100%')
+          .layoutWeight(1)
+          .constraintSize({ maxHeight: COMPONENT_STYLE.BOTTOM_TOAST_TEXT_MAX_HEIGHT })
+      }
+    }
+    .width('100%')
+    .margin({ top: $r('sys.float.ohos_id_card_margin_middle') })
+  }
+
+  /**
+   * 右侧内容视图
+   */
+  @Builder
+  contentListItemBuilder(item: CustomDataType, index: number) {
+    ListItem() {
+      Row({ space: COMPONENT_STYLE.ITEM_GUTTER }) {
+        Text()
+          .aspectRatio(1)
+          .height('100%')
+          .backgroundColor($r('sys.color.ohos_id_color_component_normal'))
+          .borderRadius($r('sys.float.ohos_id_corner_radius_default_m'))
+        Column({ space: COMPONENT_STYLE.SUB_ITEM_GUTTER }) {
+          Text(item.desc + index)
+          Text(item.tag)
+            .fontSize($r('sys.float.ohos_id_text_size_body2'))
+            .fontColor($r('app.color.secondarylinkage_contentTextFontColor'))
+          Text()
+            .height(COMPONENT_STYLE.SUB_ITEM_TEXT_HEIGHT)
+            .width(COMPONENT_STYLE.SUB_ITEM_TEXT_WIDTH_TITLE)
+            .backgroundColor($r('sys.color.ohos_id_color_component_normal'))
+          Text()
+            .height(COMPONENT_STYLE.SUB_ITEM_TEXT_HEIGHT)
+            .width(COMPONENT_STYLE.SUB_ITEM_TEXT_WIDTH_BODY)
+            .backgroundColor($r('sys.color.ohos_id_color_component_normal'))
+
+        }
+        .width('100%')
+        .alignItems(HorizontalAlign.Start)
+        .justifyContent(FlexAlign.SpaceEvenly)
+        .height('100%')
+      }
+      .backgroundColor($r('app.color.secondarylinkage_white'))
+      .height(COMPONENT_STYLE.SUB_ITEM_HEIGHT)
+    }
+    .padding({
+      left: $r('sys.float.ohos_id_card_margin_start'),
+      right: $r('sys.float.ohos_id_card_margin_end'),
+    })
+  }
+
+  /**
+   * 左侧类别视图
+   */
+  @Builder
+  tagListItemBuilder(item: string, index: number) {
+    ListItem() {
+      Text(item)
+        .width('100%')
+        .height(COMPONENT_STYLE.TAG_TEXT_HEIGHT)
+        .fontWeight(FontWeight.Regular)
+        .fontColor($r('sys.color.ohos_fa_text_secondary'))
+        .textAlign(TextAlign.Center)
+        .backgroundColor(this.currentTagIndex === index ? $r('sys.color.ohos_id_color_background') : $r('sys.color.ohos_id_color_component_normal'))
+        .onTouch((event: TouchEvent) => {
+          if (event.type === TouchType.Down) {
+            this.isClickTagList = true; // 当前点击的是一级列表
+          }
+        })
+        .onClick(() => {
+          // TODO:知识点: 3.点击一级列表后，通过一级列表索引获取二级列表索引，分别操作不同的Scroller对象使列表滚动到指定位置
+          this.currentTagIndex = index;
+          const itemIndex = this.findItemIndex(index);
+          this.scroller.scrollToIndex(itemIndex, true);
+        })
+    }
+  }
+
+  /**
+   * 根据一级列表索引值获取二级列表索引值
+   *
+   * @param {number} index - 一级列表索引值
+   * @returns {number} 二级列表索引值
+   */
+  findItemIndex(index: number): number {
+    return this.records[index];
+  }
+
+  /**
+   * 根据二级列表索引值获取对应一级列表索引
+   *
+   * @param {number} index - 二级列表索引值
+   * @returns {number} 一级列表索引值
+   */
+  findClassIndex(index: number): number {
+    let ans = 0;
+    for (let i = 0; i < this.records.length; i++) {
+      if (index >= this.records[i] && index < this.records[i + 1]) {
+        ans = i;
+        break;
+      }
+    }
+    return ans;
+  }
+
+  /**
+   * 监听一级列表获焦索引变化
+   */
+  onIndexChange() {
+    const start = this.tagIndexPosition.start;
+    const end = this.tagIndexPosition.end;
+    if ((this.currentTagIndex === end || this.currentTagIndex === end - 1)) {
+      let leftScrollCount: number = this.currentTagIndex + 2;
+      leftScrollCount = leftScrollCount >= this.tagLists.length - 1 ? this.tagLists.length - 1 : leftScrollCount;
+      /**
+       * scrollToIndex(value: number, smooth?: boolean, align?: ScrollAlign)
+       * 性能知识点：开启smooth动效时，会对经过的所有item进行加载和布局计算，当大量加载item时会导致性能问题。
+       */
+      this.classifyScroller.scrollToIndex(leftScrollCount, true); // 使获焦item向左滚动
+    }
+    if (this.currentTagIndex === start || this.currentTagIndex === start + 1) {
+      let rightScrollCount: number = this.currentTagIndex - 2;
+      rightScrollCount = rightScrollCount <= 0 ? 0 : rightScrollCount;
+      this.classifyScroller.scrollToIndex(rightScrollCount, true); // 使获焦item向右滚动
+    }
+  }
 }
 
 // 创建WrappedBuilder对象，动态路由跳转时构建页面
@@ -253,4 +259,4 @@ export function getSecondaryLinkExample(): void {
 }
 
 // 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.SECONDARY_LINKAGE,wrapBuilder(getSecondaryLinkExample));
+DynamicsRouter.registerRouterPage(RouterInfo.SECONDARY_LINKAGE, wrapBuilder(getSecondaryLinkExample));

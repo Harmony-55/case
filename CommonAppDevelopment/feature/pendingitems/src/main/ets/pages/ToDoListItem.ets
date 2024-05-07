@@ -23,20 +23,6 @@ export struct ToDoListItem {
   @ObjectLink toDoItem: ToDo; // item数据项
   @State isEdited: boolean = false; // 编辑状态
 
-  /**
-   * 添加已完成数据项
-   */
-  addAchieveData() {
-    this.toDoItem.isFinished = true;
-    if (this.toDoItem.isFinished) {
-      animateTo({ duration: STYLE_CONFIG.ANIMATION_DURATION }, () => {
-        const tempData = this.toDoData.filter(item => item.key !== this.toDoItem.key);
-        this.toDoData = tempData;
-        this.achieveData.push(this.toDoItem);
-      })
-    }
-  }
-
   build() {
     Flex({ justifyContent: FlexAlign.SpaceBetween, alignItems: ItemAlign.Center }) {
       Row({ space: STYLE_CONFIG.ICON_GUTTER }) {
@@ -110,5 +96,19 @@ export struct ToDoListItem {
     })
     .borderRadius($r('sys.float.ohos_id_corner_radius_default_m'))
     .backgroundColor(Color.White)
+  }
+
+  /**
+   * 添加已完成数据项
+   */
+  addAchieveData() {
+    this.toDoItem.isFinished = true;
+    if (this.toDoItem.isFinished) {
+      animateTo({ duration: STYLE_CONFIG.ANIMATION_DURATION }, () => {
+        const tempData = this.toDoData.filter(item => item.key !== this.toDoItem.key);
+        this.toDoData = tempData;
+        this.achieveData.push(this.toDoItem);
+      })
+    }
   }
 }
