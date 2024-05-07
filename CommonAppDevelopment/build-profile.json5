@@ -468,6 +468,10 @@
       "srcPath": "./feature/webpagesnapshot"
     },
     {
+      "name": "customdialog",
+      "srcPath": "./feature/customdialog"
+    },
+    {
       "name": "navigationinterceptor",
       "srcPath": "./feature/navigationinterceptor"
     },
@@ -482,6 +486,6 @@
     {
       "name": "styledtext",
       "srcPath": "./feature/styledtext"
-    },
+    }
   ]
 }
