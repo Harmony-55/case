@@ -28,8 +28,8 @@ import { STYLE_CONFIG } from '../model/ConstData';
 
 @Extend(Image)
 function imageStyle() {
-  .width(STYLE_CONFIG.IMAGE_SIZE)
   .aspectRatio(1)
+  .width(STYLE_CONFIG.IMAGE_SIZE)
   .margin(STYLE_CONFIG.IMAGE_MARGIN)
 }
 
@@ -38,39 +38,6 @@ export struct ToDoList {
   @State toDoData: ToDo[] = []; // 待办事项
   @State achieveData: ToDo[] = []; // 已完成事项
   private availableThings: string[] = ['读书', '运动', '旅游', '听音乐', '看电影', '唱歌']; // 待办可选事项
-
-  /**
-   * 删除待办/已完成事项
-   */
-  deleteTodoItem(item: ToDo) {
-    if (item.isFinished) {
-      this.achieveData = this.achieveData.filter(todoItem => item.key !== todoItem.key);
-    } else {
-      this.toDoData = this.toDoData.filter(todoItem => item.key !== todoItem.key);
-    }
-    promptAction.showToast({ message: $r('app.string.pendingitems_deleted') });
-  }
-
-  // item左滑显示工具栏
-  @Builder
-  itemEnd(item: ToDo) {
-    Row({ space: STYLE_CONFIG.ICON_GUTTER }) {
-      Image($r('app.media.pendingitems_ic_public_settings_filled')).imageStyle()
-        .onClick(() => {
-          promptAction.showToast({ message: $r('app.string.pendingitems_incomplete') });
-        })
-      Image($r('app.media.pendingitems_ic_public_detail_filled')).imageStyle()
-        .onClick(() => {
-          promptAction.showToast({ message: $r('app.string.pendingitems_incomplete') });
-        })
-      Image($r('app.media.pendingitems_ic_public_delete_filled')).imageStyle()
-        .onClick(() => {
-          this.deleteTodoItem(item);
-        })
-    }
-    .padding(STYLE_CONFIG.OPERATION_BUTTON_PADDING)
-    .justifyContent(FlexAlign.SpaceEvenly)
-  }
 
   build() {
     Column() {
@@ -151,6 +118,39 @@ export struct ToDoList {
     .backgroundColor($r('app.color.pendingitems_pageBcColor'))
     .width($r('app.string.pendingitems_max_size'))
     .height($r('app.string.pendingitems_max_size'))
+  }
+
+  // item左滑显示工具栏
+  @Builder
+  itemEnd(item: ToDo) {
+    Row({ space: STYLE_CONFIG.ICON_GUTTER }) {
+      Image($r('app.media.pendingitems_ic_public_settings_filled')).imageStyle()
+        .onClick(() => {
+          promptAction.showToast({ message: $r('app.string.pendingitems_incomplete') });
+        })
+      Image($r('app.media.pendingitems_ic_public_detail_filled')).imageStyle()
+        .onClick(() => {
+          promptAction.showToast({ message: $r('app.string.pendingitems_incomplete') });
+        })
+      Image($r('app.media.pendingitems_ic_public_delete_filled')).imageStyle()
+        .onClick(() => {
+          this.deleteTodoItem(item);
+        })
+    }
+    .padding(STYLE_CONFIG.OPERATION_BUTTON_PADDING)
+    .justifyContent(FlexAlign.SpaceEvenly)
+  }
+
+  /**
+   * 删除待办/已完成事项
+   */
+  deleteTodoItem(item: ToDo) {
+    if (item.isFinished) {
+      this.achieveData = this.achieveData.filter(todoItem => item.key !== todoItem.key);
+    } else {
+      this.toDoData = this.toDoData.filter(todoItem => item.key !== todoItem.key);
+    }
+    promptAction.showToast({ message: $r('app.string.pendingitems_deleted') });
   }
 }
 
