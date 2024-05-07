@@ -14,7 +14,6 @@
  */
 
 export const STYLE_CONFIG: Record<string, number> = {
-  'IMAGE_SIZE': 32,
   'IMAGE_MARGIN': 4,
   'ICON_GUTTER': 4,
   'OPERATION_BUTTON_PADDING': 4,
@@ -29,4 +28,5 @@ export const STYLE_CONFIG: Record<string, number> = {
   'IMAGE_ICON_OK_SIZE': 15,
   'ANIMATION_DURATION': 600,
   'CUSTOM_CHECKBOX_SIZE': 20,
+  'IMAGE_SIZE': 32,
 }
