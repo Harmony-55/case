@@ -172,7 +172,10 @@ export struct SearchComponent {
           .margin({ left: $r('app.integer.search_component_search_margin') })
           .backgroundColor($r('app.string.search_component_search_background_color'))
       }
-      .padding({ left: $r('app.integer.search_component_search_padding'), right: $r('app.integer.search_component_search_padding') })
+      .padding({
+        left: $r('app.integer.search_component_search_padding'),
+        right: $r('app.integer.search_component_search_padding')
+      })
       .alignSelf(ItemAlign.Start)
 
       // 搜索历史
@@ -207,7 +210,9 @@ export struct SearchComponent {
                 }
               })
             })
-        }.height($r('app.string.search_component_search_history_delete_size'))
+        }
+        .visibility(this.searchHistoryData.length === 0 || this.searchContext.length !== 0 || this.searchNewListData.length !== 0 ? Visibility.None : Visibility.Visible) // 没有搜索历史时隐藏
+        .height($r('app.string.search_component_search_history_delete_size'))
         .width('100%')
         .margin({ top: $r('app.string.search_component_search_history_text_padding_margin1') })
 
@@ -241,10 +246,14 @@ export struct SearchComponent {
           }
           .margin({ top: $r('app.string.search_component_search_history_text_padding_margin3') })
         }
-        .width('100%')
+        .align(Alignment.TopStart)
+        .visibility(this.searchHistoryData.length === 0 || this.searchContext.length !== 0 || this.searchNewListData.length !== 0 ? Visibility.None : Visibility.Visible) // 没有搜索历史时隐藏
+        .height('100%')
       }
-      .padding({ left: $r('app.integer.search_component_history_padding'), right: $r('app.integer.search_component_history_padding') })
-      .visibility(this.searchHistoryData.length === 0 || this.searchContext.length !== 0 || this.searchNewListData.length !== 0 ? Visibility.None : Visibility.Visible) // 没有搜索历史时隐藏
+      .padding({
+        left: $r('app.integer.search_component_history_padding'),
+        right: $r('app.integer.search_component_history_padding')
+      })
       .alignItems(HorizontalAlign.Start)
       // TODO：知识点：通过transition属性配置转场参数，在组件插入和删除时显示过渡动效。非对称对称转场，第一个为出现动效有150的延迟，第二个为消失动效
       .transition(TransitionEffect.asymmetric(
@@ -298,7 +307,10 @@ export struct SearchComponent {
           })
         }, (item: SceneModuleInfo) => JSON.stringify(item))
       }
-      .margin({ left: $r('app.integer.search_component_list_margin'), right: $r('app.integer.search_component_list_margin') })
+      .margin({
+        left: $r('app.integer.search_component_list_margin'),
+        right: $r('app.integer.search_component_list_margin')
+      })
       .edgeEffect(EdgeEffect.Spring)
       .sticky(StickyStyle.Header)
       .chainAnimation(false)
