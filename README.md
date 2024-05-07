@@ -144,6 +144,8 @@
    |   |---blendmode                      // 图片混合案例
    |   |---secondfloorloadanimation       // 首页下拉进入二楼效果案例
    |   |---styledtext                     // Text实现部分文本高亮和超链接样式
+   |   |---navigationinterceptor          // Navigation路由拦截案例
+   |   |---customdialog                   // 全局弹窗封装案例
    |---libs
    |---product 
    |   |---entry                          // 产品定制层-应用入口
@@ -173,33 +175,45 @@
 
 **下面是详细的案例列表：**
 
-#### 110.Text实现部分文本高亮和超链接样式（0430更新）
+
+#### 111.全局弹窗封装案例（0507更新）
+
+本示例介绍两种弹窗的封装案例。一种是自定义弹窗封装成自定义组件的方式，使用一句代码即可控制显示；一种是使用子窗口的方式实现弹窗，使用一句代码即可展示。[详细说明文档](./CommonAppDevelopment/feature/customdialog/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_dialog.gif" width="200">
+
+#### 110.Navigation路由拦截案例（0507更新）
+
+本示例介绍在Navigation中如何完成路由拦截：首次登录时记录登录状态，再次登录时可以直接访问主页无需重复登录，当退出登录时，下次需重新登录。[详细说明文档](./CommonAppDevelopment/feature/navigationinterceptor/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/navigation_interceptor.gif" width="200">
+
+#### 109.Text实现部分文本高亮和超链接样式（0430更新）
+
 本示例通过自定义Span类型，在Text组件中使用ForEach遍历，根据不同的Span类型生成不同样式和功能的Span组件，实现部分文本高亮和超链接。[详细说明文档](./CommonAppDevelopment/feature/styledtext/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/styled_text.gif" width="200">
 
-#### 109.首页下拉进入二楼效果案例（0430更新）
+#### 108.首页下拉进入二楼效果案例（0430更新）
+
 本示例主要介绍了利用position和onTouch来实现首页下拉进入二楼、二楼上划进入首页的效果场景，利用translate和opacity实现动效的移动和缩放，并将界面沉浸式（全屏）显示。[详细说明文档](./CommonAppDevelopment/feature/secondfloorloadanimation/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/second_floor_load_animation.gif" width="200">
 
-#### 108.图片混合案例（0430更新）
+#### 107.图片混合案例（0430更新）
+
 本实例主要通过BlendMode属性来实现挂件和图片的混合，通过更改不同的混合参数，能够展示不同的混合效果。[详细说明文档](./CommonAppDevelopment/feature/blendmode/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/blend_mode.gif" width="200">
 
-#### 107.Navigation路由拦截案例（0430更新）
-
-本示例介绍在Navigation中如何完成路由拦截：首次登录时记录登录状态，再次登录时可以直接访问主页无需重复登录，当退出登录时，下次需重新登录。
-
-<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/navigation_interceptor.gif" width="200">
-
 #### 106.通过全局状态保留弹窗实现评论组件案例（0426更新）
+
 评论组件在目前市面上的短视频app中是一种很常见的场景，本案例使用**全局状态保留能力弹窗**来实现评论组件。[详细说明文档](./CommonAppDevelopment/feature/shortvideo/README_COMMENT.md)、[全局状态保留能力弹窗说明文档](./CommonAppDevelopment/common/utils/src/main/ets/component/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/short_video_comment.gif" width="200">
 
 #### 105.网格元素交换案例（0426更新）
+
 直接进行交换和删除元素会给用户带来不好的体验效果，因此需要在此过程中注入一些特色的动画来提升体验效果，本案例通过Grid组件、attributeModifier、以
 及animateTo函数实现了拖拽动画和删除动画。[详细说明文档](./CommonAppDevelopment/feature/gridexchange/README.md)
 

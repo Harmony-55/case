@@ -215,5 +215,7 @@
     "@ohos/secondfloorloadanimation": "file:../../feature/secondfloorloadanimation",
     // Text实现部分文本高亮和超链接样式
     "@ohos/styledtext": "file:../../feature/styledtext",
+    // 全局弹窗封装案例
+    "@ohos/customdialog": "file:../../feature/customdialog",
   }
 }

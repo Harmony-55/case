@@ -125,4 +125,5 @@ export class RouterInfo {
   static readonly BLEND_MODE: RouterInfo = new RouterInfo('@ohos/blendmode', 'BlendModeView');
   static readonly SECOND_FLOOR_LOAD_ANIMATION: RouterInfo = new RouterInfo('@ohos/secondfloorloadanimation', 'SecondFloorLoadAnimation');
   static readonly STYLED_TEXT: RouterInfo = new RouterInfo('@ohos/styledtext', 'StyledText');
+  static readonly CUSTOM_DIALOG: RouterInfo = new RouterInfo('@ohos/customdialog', 'CustomDialog');
 }
