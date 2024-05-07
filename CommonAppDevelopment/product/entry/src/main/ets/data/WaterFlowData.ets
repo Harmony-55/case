@@ -120,4 +120,5 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r("app.media.blend_mode"), '图片混合案例', RouterInfo.BLEND_MODE, '其他', 2),
   new SceneModuleInfo($r("app.media.second_floor_load_animation"), '首页下拉进入二楼效果案例', RouterInfo.SECOND_FLOOR_LOAD_ANIMATION, '动效', 3),
   new SceneModuleInfo($r("app.media.styled_text"), 'Text实现部分文本高亮和超链接样式', RouterInfo.STYLED_TEXT, '其他', 2),
+  new SceneModuleInfo($r("app.media.custom_dialog"), '全局弹窗封装案例', RouterInfo.CUSTOM_DIALOG, '其他', 2),
 ]
