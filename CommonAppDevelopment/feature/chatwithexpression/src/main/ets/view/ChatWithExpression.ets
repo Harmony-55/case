@@ -79,9 +79,17 @@ export struct ChatWithExpression {
     builder: CustomFaceDialog({ controller: this.controllerRich, imageSize: this.msgFontSize / 3 }), // 3 输入框中表情图片尺寸
     alignment: DialogAlignment.Bottom,
     autoCancel: true,
+    cancel: this.onCancel, // 返回、ESC键和点击遮障层弹窗退出时回调
     isModal: false,
     customStyle: true,
   })
+
+  // 返回、ESC键和点击遮障层弹窗退出时回调
+  onCancel(): void {
+    this.customFaceDialogCtl.close();
+    this.isFaceDlgOpen = false;
+    this.marginBottomInput = 0;
+  }
 
   aboutToAppear() {
     const displayData: display.Display = display.getDefaultDisplaySync();
