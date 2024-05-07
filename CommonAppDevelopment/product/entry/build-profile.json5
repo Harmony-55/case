@@ -123,6 +123,7 @@
           "@ohos/blendmode",
           "@ohos/secondfloorloadanimation",
           "@ohos/styledtext",
+          "@ohos/customdialog",
         ]
       }
     }
