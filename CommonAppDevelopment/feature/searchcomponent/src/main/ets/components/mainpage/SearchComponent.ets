@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { DynamicsRouter } from '@ohos/dynamicsRouter/Index';
+import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 import { SceneModuleInfo } from '@ohos/functionalscenes';
 import { promptAction, ShowDialogSuccessResponse } from '@kit.ArkUI';
 import curves from '@ohos.curves';
