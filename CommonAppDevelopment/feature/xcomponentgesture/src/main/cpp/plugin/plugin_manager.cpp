@@ -13,21 +13,18 @@
  * limitations under the License.
  */
 
-#include <ace/xcomponent/native_interface_xcomponent.h>
 #include <cstdint>
-#include <hilog/log.h>
 #include <string>
+#include <ace/xcomponent/native_interface_xcomponent.h>
 #include "../common/log_common.h"
 #include "plugin_manager.h"
 
-PluginManager *PluginManager::GetInstance()
-{
+PluginManager *PluginManager::GetInstance() {
     static PluginManager pluginManager;
     return &pluginManager;
 }
 
-PluginManager::~PluginManager()
-{
+PluginManager::~PluginManager() {
     DRAWING_LOGI("~PluginManager");
     for (auto iter = pluginRenderMap_.begin(); iter != pluginRenderMap_.end(); ++iter) {
         if (iter->second != nullptr) {
@@ -36,7 +33,7 @@ PluginManager::~PluginManager()
         }
     }
     pluginRenderMap_.clear();
-    
+
     for (auto iter = nativeXComponentMap_.begin(); iter != nativeXComponentMap_.end(); ++iter) {
         if (iter->second != nullptr) {
             delete iter->second;
@@ -44,11 +41,9 @@ PluginManager::~PluginManager()
         }
     }
     nativeXComponentMap_.clear();
-
 }
 
-void PluginManager::Export(napi_env env, napi_value exports)
-{
+void PluginManager::Export(napi_env env, napi_value exports) {
     if ((env == nullptr) || (exports == nullptr)) {
         DRAWING_LOGE("Export: env or exports is null");
         return;
@@ -76,9 +71,7 @@ void PluginManager::Export(napi_env env, napi_value exports)
     std::string id(idStr);
     auto context = PluginManager::GetInstance();
     if ((context != nullptr) && (nativeXComponent != nullptr)) {
-        DRAWING_LOGE("SetNativeXComponent begin");
         context->SetNativeXComponent(id, nativeXComponent);
-        DRAWING_LOGE("SetNativeXComponent end");
         
         auto render = context->GetRender(id);
         if (render != nullptr) {
@@ -90,36 +83,27 @@ void PluginManager::Export(napi_env env, napi_value exports)
     }
 }
 
-void PluginManager::SetNativeXComponent(std::string &id, OH_NativeXComponent *nativeXComponent)
-{
+void PluginManager::SetNativeXComponent(std::string &id, OH_NativeXComponent *nativeXComponent) {
     DRAWING_LOGI("set native xComponent, ID = %{public}s.", id.c_str());
     if (nativeXComponent == nullptr) {
-        DRAWING_LOGE("xcomponent null");
+        DRAWING_LOGE("set native xcomponent is null");
         return;
     }
 
     if (nativeXComponentMap_.find(id) == nativeXComponentMap_.end()) {
         nativeXComponentMap_[id] = nativeXComponent;
-        DRAWING_LOGI("set native xComponent not find.");
+        DRAWING_LOGI("first set native xComponent.");
         return;
     }
 
     if (nativeXComponentMap_[id] != nativeXComponent) {
-        /*OH_NativeXComponent *tmp = nativeXComponentMap_[id];
-        if (tmp != nullptr) {
-            DRAWING_LOGI("set native xComponent 4444.");
-            delete tmp;
-            tmp = nullptr;
-        } */
-        DRAWING_LOGI("set native xComponent find 1.");
         nativeXComponentMap_[id] = nativeXComponent;
-        DRAWING_LOGI("set native xComponent find 2.");
+        DRAWING_LOGI("new set native xComponent.");
     }
     DRAWING_LOGI("set native xComponent end.");
 }
 
-DrawBitMap *PluginManager::GetRender(std::string &id)
-{
+DrawBitMap *PluginManager::GetRender(std::string &id) {
     if (pluginRenderMap_.find(id) == pluginRenderMap_.end()) {
         DrawBitMap *instance = DrawBitMap::GetInstance(id);
         pluginRenderMap_[id] = instance;

@@ -47,10 +47,7 @@ public:
     static void Release(std::string &id);
     void SetStartPos(double startX, double startY);
     void InitDrawArea(uint64_t width, uint64_t height);
-    uint64_t GetWidth();
-    uint64_t GetHeight();
     void DrawPath();
-    void DrawText();
     void SetLen(double len);
     double GetLen();
     void SetNativeWindow(OHNativeWindow *nativeWindow);
@@ -64,7 +61,8 @@ public:
     void Destroy();
     static DrawBitMap *GetInstance(std::string &id);
     void DispatchTouchEvent(OH_NativeXComponent *component, void *window);
-    void DrawStar();
+    bool DrawStar(double panX,double panY);
+    bool DrawStar(double ratio);
     std::string id_;
 private:
     OH_NativeXComponent_Callback renderCallback_;
@@ -75,8 +73,8 @@ private:
     double min_len = 0;   // 最小长度    
     GestureType gestureType = UNKNOWN_GESTURE;  // 手势类型 1、移动、2、捏合
 
-    double startX_;  // 开始位置X坐标
-    double startY_;  // 开始位置Y坐标
+    double startX_ = 0;  // 开始位置X坐标
+    double startY_ = 0;  // 开始位置Y坐标
     double off_x[2]; // 按下时的X坐标  2 // 最多处理两个手指手势
     double off_y[2]; // 按下时的Y坐标
     

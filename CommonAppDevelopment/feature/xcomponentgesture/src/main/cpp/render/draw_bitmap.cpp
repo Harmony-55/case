@@ -16,12 +16,14 @@
 #include <aarch64-linux-ohos/bits/alltypes.h>
 #include <bits/alltypes.h>
 #include <GLES3/gl31.h>
+#include <linux/bpf.h>
+#include <unistd.h>
 #include <native_drawing/drawing_font_collection.h>
 #include <native_drawing/drawing_text_typography.h>
-#include <unistd.h>
 #include "../common/log_common.h"
 #include "draw_bitmap.h"
 
+// Surface创建时开始绘图
 static void OnSurfaceCreatedCB(OH_NativeXComponent *component, void *window) {
     DRAWING_LOGI("OnSurfaceCreatedCB");
     if ((component == nullptr) || (window == nullptr)) {
@@ -37,36 +39,54 @@ static void OnSurfaceCreatedCB(OH_NativeXComponent *component, void *window) {
     std::string id(idStr);
     auto render = DrawBitMap::GetInstance(id);
     OHNativeWindow *nativeWindow = static_cast<OHNativeWindow *>(window);
+    if (render == nullptr) {
+        DRAWING_LOGE("OnSurfaceCreatedCB: render is nullptr");
+        return;
+    }
+    // 设置 OHNativeWindow 实例
     render->SetNativeWindow(nativeWindow);
 
     uint64_t width;
     uint64_t height;
     int32_t xSize = OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
     if ((xSize == OH_NATIVEXCOMPONENT_RESULT_SUCCESS) && (render != nullptr)) {
+        // 初始化绘制区域及位置、大小
         render->InitDrawArea(width, height);
-    }
-    // TODO: lhm 初始化绘制
-    if (render != nullptr) {
-        DRAWING_LOGE("lhm OnSurfaceCreatedCB begin， %{public}llu %{public}llu", height, width);
-        render->SetStartPos(width / 2, height / 4);
-        // render->SetStartPos(width / 2, 0);
-        render->SetLen(height / 4);
-        render->Prepare();
-        render->Create();
-        render->ConstructPath();
-        render->SetPenAndBrush();
-        render->DrawPath();
-        render->DisPlay();
-        render->Destroy();
-        DRAWING_LOGI("DrawPath executed");
-    } else {
-        DRAWING_LOGE("render is nullptr");
+        render->SetStartPos(width / 2, height / 4);  // 设置绘图位置
+        render->SetLen(height / 4);  // 设置绘图大小
+        // 开始绘图
+        render->DrawStar(0, 0);
+        DRAWING_LOGI("OnSurfaceCreatedCB, DrawPath executed, %{public}llu %{public}llu", height, width);
     }
 }
 
+// 监听 surfaceID 变化
+static void OnSurfaceChangedCB(OH_NativeXComponent *component, void *window) {
+    DRAWING_LOGI("OnSurfaceChangedCB");
+    int32_t ret;
+    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {};
+    uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
+    ret = OH_NativeXComponent_GetXComponentId(component, idStr, &idSize);
+    if (ret != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
+        return;
+    }
+    std::string id(idStr);
+    DrawBitMap *render = DrawBitMap().GetInstance(id);
+    if (render != nullptr) {
+        uint64_t width;
+        uint64_t height;
+        int32_t xSize = OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
+        OHNativeWindow *nativeWindow = static_cast<OHNativeWindow *>(window);
+        render->SetNativeWindow(nativeWindow);
+        render->InitDrawArea(width, height);
+    } else {
+        DRAWING_LOGE("OnSurfaceChangedCB, render is nullptr");
+    }
+}
+
+// 监听 surfaceID 销毁
 static void OnSurfaceDestroyedCB(OH_NativeXComponent *component, void *window) {
     DRAWING_LOGI("OnSurfaceDestroyedCB");
-   // return;
     if ((component == nullptr) || (window == nullptr)) {
         DRAWING_LOGE("OnSurfaceDestroyedCB: component or window is null");
         return;
@@ -81,9 +101,9 @@ static void OnSurfaceDestroyedCB(OH_NativeXComponent *component, void *window) {
     DrawBitMap::Release(id);
 }
 
+// 监听触摸变化
 static void DispatchTouchEventCB(OH_NativeXComponent *component, void *window) {
-     return;
-    DRAWING_LOGI("lhm DispatchTouchEventCB");
+    DRAWING_LOGI("DispatchTouchEventCB");
     int32_t ret;
     char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {};
     uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
@@ -103,6 +123,7 @@ static void DispatchTouchEventCB(OH_NativeXComponent *component, void *window) {
 
 static std::unordered_map<std::string, DrawBitMap *> g_instance;
 
+// 初始化绘制区域及并定义图片大小区间
 void DrawBitMap::InitDrawArea(uint64_t width, uint64_t height) {
     width_ = width;
     height_ = height;
@@ -110,6 +131,7 @@ void DrawBitMap::InitDrawArea(uint64_t width, uint64_t height) {
     min_len = height / 16;
 }
 
+// 设置绘图位置
 void DrawBitMap::SetStartPos(double startX, double startY) {
     startX_ = startX;
     startY_ = startY;
@@ -119,12 +141,9 @@ void DrawBitMap::SetLen(double len) { len_ = len; }
 
 double DrawBitMap::GetLen() { return len_; }
 
-uint64_t DrawBitMap::GetHeight() { return height_; }
-
-uint64_t DrawBitMap::GetWidth() { return width_; }
-
 void DrawBitMap::SetNativeWindow(OHNativeWindow *nativeWindow) { nativeWindow_ = nativeWindow; }
 
+// 准备绘制，获取内存地址
 void DrawBitMap::Prepare() {
     if (nativeWindow_ == nullptr) {
         DRAWING_LOGE("nativeWindow_ is nullptr");
@@ -144,14 +163,77 @@ void DrawBitMap::Prepare() {
     }
 }
 
-void DrawBitMap::DrawStar() {
-    int32_t code = SET_BUFFER_GEOMETRY;
-    int32_t ret = OH_NativeWindow_NativeWindowHandleOpt(nativeWindow_, code, width_, height_);
-    code = SET_STRIDE;
-    int32_t stride = 0x8;
-    ret = OH_NativeWindow_NativeWindowHandleOpt(nativeWindow_, code, stride);
+// 创建图片
+void DrawBitMap::Create() {
+    uint32_t width = static_cast<uint32_t>(bufferHandle_->stride / 4);
+    // 创建一个bitmap对象
+    cBitmap_ = OH_Drawing_BitmapCreate();
+    // 定义bitmap的像素格式
+    OH_Drawing_BitmapFormat cFormat{COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE};
+    // 构造对应格式的bitmap
+    OH_Drawing_BitmapBuild(cBitmap_, width, height_, &cFormat);
+
+    // 创建一个canvas对象
+    cCanvas_ = OH_Drawing_CanvasCreate();
+    // 将画布与bitmap绑定，画布画的内容会输出到绑定的bitmap内存中
+    OH_Drawing_CanvasBind(cCanvas_, cBitmap_);
+    // 使用白色清除画布内容
+    OH_Drawing_CanvasClear(cCanvas_, OH_Drawing_ColorSetArgb(0xFF, 0xFF, 0xFF, 0xFF));
 }
 
+// 构建连接路径
+void DrawBitMap::ConstructPath() {
+    DRAWING_LOGI("start draw : len_ = %{public}lf, startX_ = %{public}lf, startY_ = %{public}lf", len_, startX_,
+                 startY_);
+    float dX = startX_ - len_ * std::sin(18.0f);
+    float dY = startY_ + len_ * std::cos(18.0f);
+    float cX = startX_ + len_ * std::sin(18.0f);
+    float cY = dY;
+    float bX = startX_ + (len_ / 2.0);
+    float bY = startY_ + std::sqrt((cX - dX) * (cX - dX) + (len_ / 2.0) * (len_ / 2.0));
+    float eX = startX_ - (len_ / 2.0);
+    float eY = bY;
+    // 创建一个path对象，然后使用接口连接成一个五角星形状
+    cPath_ = OH_Drawing_PathCreate();
+    // 指定path的起始位置
+    OH_Drawing_PathMoveTo(cPath_, startX_, startY_);
+    // 用直线连接到目标点
+    OH_Drawing_PathLineTo(cPath_, bX, bY);
+    OH_Drawing_PathLineTo(cPath_, cX, cY);
+    OH_Drawing_PathLineTo(cPath_, dX, dY);
+    OH_Drawing_PathLineTo(cPath_, eX, eY);
+    // 闭合形状，path绘制完毕
+    OH_Drawing_PathClose(cPath_);
+}
+
+// 设置画笔画刷
+void DrawBitMap::SetPenAndBrush() {
+    constexpr float penWidth = 10.0f; // pen width 10
+    // 创建一个画笔Pen对象，Pen对象用于形状的边框线绘制
+    cPen_ = OH_Drawing_PenCreate();
+    OH_Drawing_PenSetAntiAlias(cPen_, true);
+    OH_Drawing_PenSetColor(cPen_, OH_Drawing_ColorSetArgb(0xFF, 0xFF, 0x00, 0x00));
+    OH_Drawing_PenSetWidth(cPen_, penWidth);
+    OH_Drawing_PenSetJoin(cPen_, LINE_ROUND_JOIN);
+    // 将Pen画笔设置到canvas中
+    OH_Drawing_CanvasAttachPen(cCanvas_, cPen_);
+
+    // 创建一个画刷Brush对象，Brush对象用于形状的填充
+    cBrush_ = OH_Drawing_BrushCreate();
+    OH_Drawing_BrushSetColor(cBrush_, OH_Drawing_ColorSetArgb(0xFF, 0x00, 0xFF, 0x00));
+
+    // 将Brush画刷设置到canvas中
+    OH_Drawing_CanvasAttachBrush(cCanvas_, cBrush_);
+}
+
+// 绘制连接路径
+void DrawBitMap::DrawPath() {
+    // 在画布上画path的形状，五角星的边框样式为pen设置，颜色填充为Brush设置
+    OH_Drawing_CanvasDrawPath(cCanvas_, cPath_);
+}
+
+
+// 显示图片
 void DrawBitMap::DisPlay() {
     // 画完后获取像素地址，地址指向的内存包含画布画的像素数据
     void *bitmapAddr = OH_Drawing_BitmapGetPixels(cBitmap_);
@@ -183,132 +265,95 @@ void DrawBitMap::DisPlay() {
     }
 }
 
-void DrawBitMap::Create() {
-    uint32_t width = static_cast<uint32_t>(bufferHandle_->stride / 4);
-    // 创建一个bitmap对象
-    cBitmap_ = OH_Drawing_BitmapCreate();
-    // 定义bitmap的像素格式
-    OH_Drawing_BitmapFormat cFormat{COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE};
-    // 构造对应格式的bitmap
-    OH_Drawing_BitmapBuild(cBitmap_, width, height_, &cFormat);
-
-    // 创建一个canvas对象
-    cCanvas_ = OH_Drawing_CanvasCreate();
-    // 将画布与bitmap绑定，画布画的内容会输出到绑定的bitmap内存中
-    OH_Drawing_CanvasBind(cCanvas_, cBitmap_);
-    // 使用白色清除画布内容
-    OH_Drawing_CanvasClear(cCanvas_, OH_Drawing_ColorSetArgb(0xFF, 0xFF, 0xFF, 0xFF));
+/**
+ * 根据手势移动位置进行绘图
+ * @param panX 当前手指X轴位置
+ * @param panY 当前手指Y轴位置
+ * @return 
+ */
+bool DrawBitMap::DrawStar(double panX, double panY) {
+    // 手指移动，重新计算绘图开始位置
+    startX_ += panX;
+    startX_ -= off_x[0];
+    startY_ += panY;
+    startY_ -= off_y[0];
+    // 增加判断，避免绘制到屏幕外面
+    if (startX_ < len_ / 2) {
+        startX_ = len_ / 2;
+    } else if (startX_ > (width_ - len_ / 2)) {
+        startX_ = width_ - len_ / 2;
+    }
+    if (startY_ < 0) {
+        startY_ = 0;
+    } else if (startY_ > height_ - len_ - len_ * std::cos(18.0f)) {
+        startY_ = height_ - len_ - len_ * std::cos(18.0f);
+    }
+    // 开始绘图
+    Prepare();
+    Create();
+    ConstructPath();
+    SetPenAndBrush();
+    DrawPath();
+    DisPlay();
+    Destroy();
+    // 绘图完毕，更新手指按下位置
+    off_x[0] = panX;
+    off_y[0] = panY;
+    return true;
 }
 
-void DrawBitMap::ConstructPath() {
-    DRAWING_LOGE("lhm start draw : len_ = %{public}lf, startX_ = %{public}lf, startY_ = %{public}lf", len_, startX_,
-                 startY_);
-    float dX = startX_ - len_ * std::sin(18.0f);
-    float dY = startY_ + len_ * std::cos(18.0f);
-    float cX = startX_ + len_ * std::sin(18.0f);
-    float cY = dY;
-    float bX = startX_ + (len_ / 2.0);
-    float bY = startY_ + std::sqrt((cX - dX) * (cX - dX) + (len_ / 2.0) * (len_ / 2.0));
-    float eX = startX_ - (len_ / 2.0);
-    float eY = bY;
-    // 创建一个path对象，然后使用接口连接成一个五角星形状
-    cPath_ = OH_Drawing_PathCreate();
-    // 指定path的起始位置
-    OH_Drawing_PathMoveTo(cPath_, startX_, startY_);
-    // 用直线连接到目标点
-    OH_Drawing_PathLineTo(cPath_, bX, bY);
-    OH_Drawing_PathLineTo(cPath_, cX, cY);
-    OH_Drawing_PathLineTo(cPath_, dX, dY);
-    OH_Drawing_PathLineTo(cPath_, eX, eY);
-    // 闭合形状，path绘制完毕
-    OH_Drawing_PathClose(cPath_);
+/**
+ * 根据缩放比率进行绘图
+ * @param ratio 缩放比率
+ * @return
+ */
+bool DrawBitMap::DrawStar(double ratio) {
+    double tmpLen = len_ * ratio;
+    if (tmpLen > max_len || tmpLen < min_len) {
+        DRAWING_LOGW("the ratio is not in range, ratio = %{public}lf", ratio);
+        return false;
+    }
+    len_ = tmpLen;
+    // 开始绘图
+    Prepare();
+    Create();
+    ConstructPath();
+    SetPenAndBrush();
+    DrawPath();
+    DisPlay();
+    Destroy();
+    return true;
 }
 
-void DrawBitMap::SetPenAndBrush() {
-    constexpr float penWidth = 10.0f; // pen width 10
-    // 创建一个画笔Pen对象，Pen对象用于形状的边框线绘制
-    cPen_ = OH_Drawing_PenCreate();
-    OH_Drawing_PenSetAntiAlias(cPen_, true);
-    OH_Drawing_PenSetColor(cPen_, OH_Drawing_ColorSetArgb(0xFF, 0xFF, 0x00, 0x00));
-    OH_Drawing_PenSetWidth(cPen_, penWidth);
-    OH_Drawing_PenSetJoin(cPen_, LINE_ROUND_JOIN);
-    // 将Pen画笔设置到canvas中
-    OH_Drawing_CanvasAttachPen(cCanvas_, cPen_);
-
-    // 创建一个画刷Brush对象，Brush对象用于形状的填充
-    cBrush_ = OH_Drawing_BrushCreate();
-    OH_Drawing_BrushSetColor(cBrush_, OH_Drawing_ColorSetArgb(0xFF, 0x00, 0xFF, 0x00));
-
-    // 将Brush画刷设置到canvas中
-    OH_Drawing_CanvasAttachBrush(cCanvas_, cBrush_);
-}
-
-void DrawBitMap::DrawPath() {
-    // 在画布上画path的形状，五角星的边框样式为pen设置，颜色填充为Brush设置
-    OH_Drawing_CanvasDrawPath(cCanvas_, cPath_);
-}
-
-void DrawBitMap::DrawText() {
-    // 选择从左到右/左对齐等排版属性
-    OH_Drawing_TypographyStyle *typoStyle = OH_Drawing_CreateTypographyStyle();
-    OH_Drawing_SetTypographyTextDirection(typoStyle, TEXT_DIRECTION_LTR);
-    OH_Drawing_SetTypographyTextAlign(typoStyle, TEXT_ALIGN_JUSTIFY);
-
-    // TEXT_ALIGN_JUSTIFY
-    // 设置文字颜色，例如黑色
-    OH_Drawing_TextStyle *txtStyle = OH_Drawing_CreateTextStyle();
-    OH_Drawing_SetTextStyleColor(txtStyle, OH_Drawing_ColorSetArgb(0xFF, 0x00, 0x00, 0x00));
-    // 设置文字大小、字重等属性
-    double fontSize = width_ / 15;
-    OH_Drawing_SetTextStyleFontSize(txtStyle, fontSize);
-    OH_Drawing_SetTextStyleFontWeight(txtStyle, FONT_WEIGHT_400);
-    OH_Drawing_SetTextStyleBaseLine(txtStyle, TEXT_BASELINE_ALPHABETIC);
-    OH_Drawing_SetTextStyleFontHeight(txtStyle, 1);
-    // 设置字体类型等
-    const char *fontFamilies[] = {"Roboto"};
-    OH_Drawing_SetTextStyleFontFamilies(txtStyle, 1, fontFamilies);
-    OH_Drawing_SetTextStyleFontStyle(txtStyle, FONT_STYLE_NORMAL);
-    OH_Drawing_SetTextStyleLocale(txtStyle, "en");
-    OH_Drawing_TypographyCreate *handler =
-        OH_Drawing_CreateTypographyHandler(typoStyle, OH_Drawing_CreateFontCollection());
-    OH_Drawing_TypographyHandlerPushTextStyle(handler, txtStyle);
-    // 设置文字内容
-    const char *text = "Hello World Drawing\n";
-    OH_Drawing_TypographyHandlerAddText(handler, text);
-    OH_Drawing_TypographyHandlerPopTextStyle(handler);
-    OH_Drawing_Typography *typography = OH_Drawing_CreateTypography(handler);
-    // 设置页面最大宽度
-    double maxWidth = width_;
-    OH_Drawing_TypographyLayout(typography, maxWidth);
-    // 设置文本在画布上绘制的起始位置
-    double position[2] = {width_ / 5.0, height_ / 2.0};
-    // 将文本绘制到画布上
-    OH_Drawing_TypographyPaint(typography, cCanvas_, position[0], position[1]);
-}
-
+/**
+ * 监听手势变化
+ */
 void DrawBitMap::DispatchTouchEvent(OH_NativeXComponent *component, void *window) {
-    return;
+
     int32_t ret = OH_NativeXComponent_GetTouchEvent(component, window, &touchEvent_);
+    // 手指抬起时，重新初始化手势
     if (touchEvent_.type == OH_NATIVEXCOMPONENT_UP || touchEvent_.type == OH_NATIVEXCOMPONENT_CANCEL) {
-        DRAWING_LOGE("lhm Touchevent type : %{public}d, return!", touchEvent_.type);
+        gestureType = UNKNOWN_GESTURE;
+        DRAWING_LOGI("Touchevent type : %{public}d, return!", touchEvent_.type);
         usleep(1000000);
         return;
     }
-    // return;
+    // TODO: 知识点：根据touchEvent_.numPoints的数值为来判断时捏合还是移动。单指移动，双指捏合
     if (ret == OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
-        // TODO: 知识点：根据手指按下跟移动，重新计算绘图开始位置
-        if (touchEvent_.numPoints == 1) {
-            DRAWING_LOGE("lhm Touchevent Info 1 : x = %{public}f, y = %{public}f screenx = %{public}f, screeny = "
-                         "%{public}f, type =%{public}d ",
-                         touchEvent_.x, touchEvent_.y, touchEvent_.screenX, touchEvent_.screenY, touchEvent_.type);
+        // 单指移动
+        if (touchEvent_.numPoints == PAN_GESTURE) {
+            DRAWING_LOGI(
+                "Touchevent Info pan_gesture : x = %{public}f, y = %{public}f, screenx = %{public}f, screeny = "
+                "%{public}f, type =%{public}d",
+                touchEvent_.x, touchEvent_.y, touchEvent_.screenX, touchEvent_.screenY, touchEvent_.type);
             if (touchEvent_.type == OH_NATIVEXCOMPONENT_DOWN) {
-                // 手指按下时，记录按下的坐标位置
+                // 手指按下时，记录按下的坐标位置，设置手势为移动
                 off_x[0] = touchEvent_.x;
                 off_y[0] = touchEvent_.y;
-                // usleep(300000);
                 gestureType = PAN_GESTURE;
             } else if (touchEvent_.type == OH_NATIVEXCOMPONENT_MOVE) {
                 if (gestureType != PAN_GESTURE) {
+                    DRAWING_LOGW("current gesture is not pan, return!");
                     return;
                 }
                 int32_t ret;
@@ -320,93 +365,70 @@ void DrawBitMap::DispatchTouchEvent(OH_NativeXComponent *component, void *window
                 }
                 std::string id(idStr);
                 DrawBitMap *render = DrawBitMap().GetInstance(id);
-                // 手指移动，重新计算绘图开始位置
-                startX_ += touchEvent_.x;
-                startX_ -= off_x[0];
-                startY_ += touchEvent_.y;
-                startY_ -= off_y[0];
-
-                if (startX_ < render->GetLen() / 2) {
-                    startX_ = render->GetLen() / 2;
-                } else if (startX_ > (render->GetWidth() - render->GetLen() / 2)) {
-                    startX_ = render->GetWidth() - render->GetLen() / 2;
+                if (render == nullptr) {
+                    DRAWING_LOGE("pan, render is null, return!");
+                    return;
                 }
-                if (startY_ < 0) {
-                    startY_ = 0;
-                } else if (startY_ > render->GetHeight() - render->GetLen() - render->GetLen() * std::cos(18.0f)) {
-                    startY_ = render->GetHeight() - render->GetLen() - render->GetLen() * std::cos(18.0f);
+                // 手指移动时，将当前手指位置传入进行绘图
+                bool bRet = render->DrawStar(touchEvent_.x, touchEvent_.y);
+                if (bRet) {
+                    DRAWING_LOGI(
+                        "draw move success,: len_ =[%{public}lf], startX_ = %{public}lf, startY_ = %{public}lf",
+                        render->GetLen(), startX_, startY_);
                 }
-                DRAWING_LOGE(
-                    "lhm Touchevent draw 1 : len_ =[%{public}lf], startX_ = %{public}lf, startY_ = %{public}lf", len_,
-                    startX_, startY_);
-                if (render != nullptr) {
-                    render->startX_ = startX_;
-                    render->startY_ = startY_;
-                    render->Prepare();
-                    render->Create();
-                    render->ConstructPath();
-                    render->SetPenAndBrush();
-                    render->DrawPath();
-                    render->DisPlay();
-                    render->Destroy();
-                    DRAWING_LOGI("DrawText executed");
-                } else {
-                    DRAWING_LOGE("render is nullptr");
-                }
-                // 绘图完毕，更新手指按下位置
-                off_x[0] = touchEvent_.x;
-                off_y[0] = touchEvent_.y;
             }
-        } else if (touchEvent_.numPoints == 2) { // 双指捏合
-            DRAWING_LOGE("lhm Touchevent Info 2 : x = %{public}f, y = %{public}f screenx = %{public}f, screeny = "
-                         "%{public}f, type =%{public}d ",
-                         touchEvent_.x, touchEvent_.y, touchEvent_.screenX, touchEvent_.screenY, touchEvent_.type);
-            DRAWING_LOGE("lhm Touchevent Info 2 : 0x = %{public}f, 0y = %{public}f  1x = %{public}f, 1y = %{public}f ",
-                         touchEvent_.touchPoints[0].x, touchEvent_.touchPoints[0].y, touchEvent_.touchPoints[1].x,
-                         touchEvent_.touchPoints[1].y);
+        } else if (touchEvent_.numPoints == PIN_GESTURE) { // 双指捏合
+            DRAWING_LOGI(
+                "Touchevent Info pin_gesture : x = %{public}f, y = %{public}f, screenx = %{public}f, screeny = "
+                "%{public}f, type =%{public}d",
+                touchEvent_.x, touchEvent_.y, touchEvent_.screenX, touchEvent_.screenY, touchEvent_.type);
+            DRAWING_LOGI(
+                "Touchevent Info pin_gesture : 0x = %{public}f, 0y = %{public}f, 1x = %{public}f, 1y = %{public}f",
+                touchEvent_.touchPoints[0].x, touchEvent_.touchPoints[0].y, touchEvent_.touchPoints[1].x,
+                touchEvent_.touchPoints[1].y);
             if (touchEvent_.type == OH_NATIVEXCOMPONENT_DOWN) {
-                // 手指按下时，记录按下的坐标位置
+                // 手指按下时，记录按下的坐标位置，设置手势为捏合
                 off_x[0] = touchEvent_.touchPoints[0].x;
                 off_y[0] = touchEvent_.touchPoints[0].y;
                 off_x[1] = touchEvent_.touchPoints[1].x;
                 off_y[1] = touchEvent_.touchPoints[1].y;
                 gestureType = PIN_GESTURE;
-                usleep(300000);
             } else if (touchEvent_.type == OH_NATIVEXCOMPONENT_MOVE) {
-
                 if (gestureType != PIN_GESTURE) {
+                    DRAWING_LOGW("current gesture is not pin, return!");
                     return;
                 }
-                // 手指移动，重新计算绘图开始位置
-                double lenX = std::abs(off_x[1] - off_x[0]);
-                double leny = std::abs(off_y[1] - off_y[0]);
-                if (lenX == 0 || leny == 0) {
+                // 计算上一次两指之间坐标距离
+                double last_distance_x = std::abs(off_x[1] - off_x[0]);
+                double last_distance_y = std::abs(off_y[1] - off_y[0]);
+                if (last_distance_x == 0 || last_distance_y == 0) {
+                    DRAWING_LOGW("last_distance is 0, return!");
                     return;
                 }
-
-                DRAWING_LOGE("lhm DispatchTouchEvent2 : lenX = %{public}lf, leny = %{public}lf", lenX, leny);
-                double lenNewX = std::abs(touchEvent_.touchPoints[1].x - touchEvent_.touchPoints[0].x);
-                double lenNewy = std::abs(touchEvent_.touchPoints[1].y - touchEvent_.touchPoints[0].y);
-                DRAWING_LOGE("lhm DispatchTouchEvent2 : lenNewX = %{public}lf, lenNewy = %{public}lf", lenNewX,
-                             lenNewy);
-                double xlen = lenNewX / lenX;
-                double ylen = lenNewy / leny;
-                double bilv = 1;
-                if (xlen > 1 && ylen > 1) {
-                    bilv = (xlen > ylen ? xlen : ylen);
-                } else if (xlen < 1 && ylen < 1) {
-                    bilv = (xlen > ylen ? (ylen > 0 ? ylen : xlen) : xlen);
+                DRAWING_LOGI("DispatchTouchEvent : last_distance_x = %{public}lf, last_distance_y = %{public}lf",
+                             last_distance_x, last_distance_y);
+                // 计算当前两指之间的坐标距离
+                double current_distance_x = std::abs(touchEvent_.touchPoints[1].x - touchEvent_.touchPoints[0].x);
+                double current_distance_y = std::abs(touchEvent_.touchPoints[1].y - touchEvent_.touchPoints[0].y);
+                if (current_distance_x == 0 || current_distance_y == 0) {
+                    DRAWING_LOGW("current_distance is 0, return!");
+                    return;
+                }
+                DRAWING_LOGI("DispatchTouchEvent : current_distance_x = %{public}lf, current_distance_y = %{public}lf",
+                             current_distance_x, current_distance_y);
+                // 计算横纵坐标距离前后比
+                double ratio_x = current_distance_x / last_distance_x;
+                double ratio_y = current_distance_y / last_distance_y;
+                double ratio = 1;
+                if (ratio_x > 1 && ratio_y > 1) {
+                    ratio = (ratio_x > ratio_y ? ratio_x : ratio_y);
+                } else if (ratio_x < 1 && ratio_y < 1) {
+                    ratio = (ratio_x > ratio_y ? ratio_y : ratio_x);
                 } else {
-                    bilv = (xlen + ylen) / 2;
+                    ratio = (ratio_x + ratio_y) / 2;
                 }
-                DRAWING_LOGE("lhm DispatchTouchEvent2 : xlen = %{public}lf, ylen = %{public}lf, bilv = %{public}lf",
-                             xlen, ylen, bilv);
-                //  重新保存
-                off_x[0] = touchEvent_.touchPoints[0].x;
-                off_y[0] = touchEvent_.touchPoints[0].y;
-                off_x[1] = touchEvent_.touchPoints[1].x;
-                off_y[1] = touchEvent_.touchPoints[1].y;
-
+                DRAWING_LOGI("DispatchTouchEvent : ratio_x = %{public}lf, ratio_y = %{public}lf, ratio = %{public}lf",
+                             ratio_x, ratio_y, ratio);
                 int32_t ret;
                 char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {};
                 uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
@@ -416,37 +438,29 @@ void DrawBitMap::DispatchTouchEvent(OH_NativeXComponent *component, void *window
                 }
                 std::string id(idStr);
                 DrawBitMap *render = DrawBitMap().GetInstance(id);
-                if (render != nullptr) {
-                    // render->startX_ = startX_;
-                    // render->startY_ = startY_;
-                    if (render->GetLen() * bilv > render->max_len || render->GetLen() * bilv < render->min_len) {
-                        return;
-                    }
-                    DRAWING_LOGE("lhm draw 2 : len = %{public}lf", render->GetLen() * bilv);
-                    render->SetLen(render->GetLen() * bilv);
-                    render->Prepare();
-                    render->Create();
-                    render->ConstructPath();
-                    render->SetPenAndBrush();
-                    render->DrawPath();
-                    render->DisPlay();
-                    render->Destroy();
-                    DRAWING_LOGI("DrawText executed");
-                } else {
-                    DRAWING_LOGE("render is nullptr");
+                if (render == nullptr) {
+                    DRAWING_LOGE("pin, render is null, return!");
+                    return;
                 }
-                // 绘图完毕，更新手指按下位置
-                // usleep(100000);
+                // 手指移动时，根据双指前后距离比率进行绘制
+                bool bRet = render->DrawStar(ratio);
+                //  重新保存手指位置
+                if (bRet) {
+                    DRAWING_LOGE("draw by ratio success, ratio = %{public}lf", ratio);
+                    off_x[0] = touchEvent_.touchPoints[0].x;
+                    off_y[0] = touchEvent_.touchPoints[0].y;
+                    off_x[1] = touchEvent_.touchPoints[1].x;
+                    off_y[1] = touchEvent_.touchPoints[1].y;
+                }
             }
-            //}
         }
     } else {
-        DRAWING_LOGE("lhm Touch fail");
+        DRAWING_LOGE("Touch fail");
     }
 }
 
 DrawBitMap::~DrawBitMap() {
-    DRAWING_LOGE("DrawBitMap::~DrawBitMap()");
+    DRAWING_LOGI("DrawBitMap::~DrawBitMap()");
     Destroy();
     buffer_ = nullptr;
     bufferHandle_ = nullptr;
@@ -481,7 +495,6 @@ void DrawBitMap::Destroy() {
 }
 
 void DrawBitMap::Release(std::string &id) {
-    return;
     DrawBitMap *render = DrawBitMap::GetInstance(id);
     if (render != nullptr) {
         DRAWING_LOGE("Release: DrawBitMap");
@@ -501,12 +514,13 @@ void DrawBitMap::Export(napi_env env, napi_value exports) {
 void DrawBitMap::RegisterCallback(OH_NativeXComponent *nativeXComponent) {
     DRAWING_LOGI("register callback");
     renderCallback_.OnSurfaceCreated = OnSurfaceCreatedCB;
+    renderCallback_.OnSurfaceChanged = OnSurfaceChangedCB;
     renderCallback_.OnSurfaceDestroyed = OnSurfaceDestroyedCB;
+
     // Callback must be initialized
-    renderCallback_.DispatchTouchEvent = nullptr;
+    // TODO: 知识点，注册XComponent的手指触摸回调
     renderCallback_.DispatchTouchEvent = DispatchTouchEventCB;
     renderCallback_.OnSurfaceChanged = nullptr;
-    // TODO: 知识点，注册XComponent回调
     OH_NativeXComponent_RegisterCallback(nativeXComponent, &renderCallback_);
 }
 

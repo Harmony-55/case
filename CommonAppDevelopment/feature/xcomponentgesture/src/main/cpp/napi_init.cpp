@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-#include <hilog/log.h>
 #include "napi/native_api.h"
 #include "common/log_common.h"
 #include "plugin/plugin_manager.h"
@@ -32,11 +31,10 @@ static napi_module demoModule = {
     .nm_filename = nullptr,
     .nm_register_func = Init,
     .nm_modname = "xcomponentgesture",
-    .nm_priv = ((void*)0),
-    .reserved = { 0 },
+    .nm_priv = ((void *)0),
+    .reserved = {0},
 };
 
-extern "C" __attribute__((constructor)) void RegisterXcomponentgestureModule(void)
-{
+extern "C" __attribute__((constructor)) void RegisterXcomponentgestureModule(void) {
     napi_module_register(&demoModule);
 }

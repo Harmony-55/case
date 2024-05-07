@@ -15,11 +15,11 @@
 #ifndef PLUGIN_MANAGER_H
 #define PLUGIN_MANAGER_H
 
+#include <string>
+#include <unordered_map>
 #include <ace/xcomponent/native_interface_xcomponent.h>
 #include <js_native_api.h>
 #include <js_native_api_types.h>
-#include <string>
-#include <unordered_map>
 #include "../render/draw_bitmap.h"
 
 class PluginManager {
