@@ -41,10 +41,10 @@ const CANVAS_SIZE = 250;
 const CANVAS_ASPACTRADIO = 1;
 const IMAGE_WIDTH = 10;
 // 时钟图片名称
-const CLOCK_BG_PATH = 'clock_bg.png';
-const CLOCK_HOUR_PATH = 'hour_hand.png';
-const CLOCK_MINUTE_PATH = 'minute_hand.png';
-const CLOCK_SECOND_PATH = 'second_hand.png';
+const CLOCK_BG_PATH = 'analog_clock_bg.png';
+const CLOCK_HOUR_PATH = 'analog_clock_hour_hand.png';
+const CLOCK_MINUTE_PATH = 'analog_clock_minute_hand.png';
+const CLOCK_SECOND_PATH = 'analog_clock_second_hand.png';
 
 @Component
 export struct AnalogClock {
