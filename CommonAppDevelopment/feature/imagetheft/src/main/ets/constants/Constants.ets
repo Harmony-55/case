@@ -14,7 +14,7 @@
  */
 
 // 默认图片url
-export const DEFAULT_IMG_URL: string = 'https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/imageenableanalyzer/src/main/resources/base/media/cat2.JPG';
+export const DEFAULT_IMG_URL: string = 'https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/imageenableanalyzer/src/main/resources/base/media/imageenableanalyzer_cat2.JPG';
 
 // 默认图片Referer
 export const DEFAULT_REFER: string = 'https://gitee.com/';
