@@ -56,7 +56,6 @@ export struct ImageTheft {
     Column() {
       // 场景描述组件
       FunctionDescription({
-        title: $r("app.string.image_theft_title"),
         content: $r("app.string.image_theft_content")
       })
       // 输入框和按钮
