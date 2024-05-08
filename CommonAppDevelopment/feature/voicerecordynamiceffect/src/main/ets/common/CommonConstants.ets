@@ -26,7 +26,7 @@ export class CommonConstants{
   static readonly  ANIMATION_DURATION: number = 500;
   static  readonly  AUDIO_BITRATE: number = 100000;
   static  readonly  AUDIO_CHANNELS: number = 2;
-  static  readonly  AUDIO_SAMPLE_RATE: number = 2;
+  static  readonly  AUDIO_SAMPLE_RATE: number = 48000;
   static  readonly  BLANK_COLUMN: number = 20;
   static  readonly  BLANK_row: number = 10;
   static  readonly  HEIGHT_ST: number = 70;
