@@ -70,7 +70,7 @@ export class AudioRecorderDemo {
     // 2.获取录制文件fd赋予avConfig里的url；参考FilePicker文档
     const context = getContext(this);
     const path = context.filesDir;
-    const filepath = path + '01.mp3';
+    const filepath = path + '/01.mp3';
 
     const file = fs.openSync(filepath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
     const fdNumber = file.fd;
@@ -451,7 +451,7 @@ export struct GestureGroupExample {
                     });
                     this.flagUpOpacity = Const.OPACITY_FALSE;
                     this.flagInfoOpacity = Const.OPACITY_TRUE;
-                    this.AVrecord.startRecordingProcess();
+                    this.AVrecord.stopRecordingProcess();
                   })
               )
             Image($r("app.media.voice_record_dynamic_effect_emoji")).width($r("app.integer.voice_record_dynamic_effect_width_image")).height($r("app.integer.voice_record_dynamic_effect_height_image"))
