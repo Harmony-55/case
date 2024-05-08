@@ -47,7 +47,10 @@ export struct FunctionalScenes {
         .opacity(this.tabsIndex === index ? 1 : 0.8)
         .height('100%')
     }
-    .margin(index !== 0 && index !== TAB_DATA.length ? { left: $r('app.integer.functional_scenes_tab_bar_margin') } : { left: 0, right: 0 })
+    .margin(index !== 0 && index !== TAB_DATA.length ? { left: $r('app.integer.functional_scenes_tab_bar_margin') } : {
+      left: 0,
+      right: 0
+    })
     .align(Alignment.Center)
     .onClick(() => {
       this.tabsIndex = index;
@@ -115,7 +118,10 @@ export struct FunctionalScenes {
         }
         .alignContent(Alignment.TopEnd)
       }
-      .padding({ left: $r('app.integer.functional_scenes_tab_bar_image_more_row_padding'), right: $r('app.integer.functional_scenes_tab_bar_image_more_row_padding') })
+      .padding({
+        left: $r('app.integer.functional_scenes_tab_bar_image_more_row_padding'),
+        right: $r('app.integer.functional_scenes_tab_bar_image_more_row_padding')
+      })
       .margin({ top: $r('app.integer.functional_scenes_tab_bar_image_more_row_margin') })
 
       Tabs({ controller: this.tabsController }) {
@@ -144,13 +150,17 @@ export struct FunctionalScenes {
       }
       .margin({ top: $r('app.integer.functional_scenes_tab_bar_image_more_row_margin') })
       .barBackgroundColor(Color.White)
-      .padding({ left: $r('app.integer.functional_scenes_tab_bar_image_more_row_padding'), right: $r('app.integer.functional_scenes_tab_bar_image_more_row_padding') })
+      .padding({
+        left: $r('app.integer.functional_scenes_tab_bar_image_more_row_padding'),
+        right: $r('app.integer.functional_scenes_tab_bar_image_more_row_padding')
+      })
       .barWidth(0)
       .barHeight(0)
       .onChange((index: number) => {
         this.tabsIndex = index;
       })
     }
+    .padding({ bottom: $r('app.integer.functional_scenes_water_flow_padding_bottom') })
     .height('100%')
     .backgroundColor("#F1F1F1")
   }
@@ -222,17 +232,29 @@ struct methodPoints {
   build() {
     Column() {
       Image(this.listData.imageSrc)
-        .borderRadius({ topLeft: $r('app.string.functional_scenes_main_page_list_borderRadius'), topRight: $r('app.string.functional_scenes_main_page_list_borderRadius'), bottomLeft: 0, bottomRight: 0 })
+        .borderRadius({
+          topLeft: $r('app.string.functional_scenes_main_page_list_borderRadius'),
+          topRight: $r('app.string.functional_scenes_main_page_list_borderRadius'),
+          bottomLeft: 0,
+          bottomRight: 0
+        })
         .objectFit(ImageFit.Contain)
         .width('100%')
       Text(this.listData.name)
-        .padding({ left: $r('app.string.functional_scenes_main_page_padding6'), right: $r('app.string.functional_scenes_main_page_padding6') })
+        .padding({
+          left: $r('app.string.functional_scenes_main_page_padding6'),
+          right: $r('app.string.functional_scenes_main_page_padding6')
+        })
         .width('100%')
         .fontColor(Color.Black)
         .textAlign(TextAlign.Start)
         .maxLines(2)
         .fontSize($r('app.string.ohos_id_text_size_body1'))
-        .margin({ top: $r('app.string.functional_scenes_main_page_margin1'), bottom: $r('app.string.functional_scenes_main_page_margin1') })
+        .margin({
+          top: $r('app.string.functional_scenes_main_page_margin1'),
+          bottom: $r('app.string.functional_scenes_main_page_margin1')
+        })
+        .textOverflow({ overflow: TextOverflow.Ellipsis })
       Row() {
         Text($r('app.string.functional_scenes_difficulty'))
           .fontColor(Color.Black)
@@ -248,7 +270,10 @@ struct methodPoints {
           .stars(5)
       }
       .margin({ bottom: $r('app.string.functional_scenes_main_page_padding6') })
-      .padding({ left: $r('app.string.functional_scenes_main_page_padding6'), right: $r('app.string.functional_scenes_main_page_padding6') })
+      .padding({
+        left: $r('app.string.functional_scenes_main_page_padding6'),
+        right: $r('app.string.functional_scenes_main_page_padding6')
+      })
       .width('100%')
       .justifyContent(FlexAlign.End)
     }
@@ -258,7 +283,10 @@ struct methodPoints {
     })
     .width($r('app.integer.functional_scenes_item_width'))
     .borderRadius($r('app.string.functional_scenes_main_page_list_borderRadius'))
-    .margin({ top: $r('app.string.functional_scenes_item_gap_half'), bottom: $r('app.string.functional_scenes_item_gap_half') })
+    .margin({
+      top: $r('app.string.functional_scenes_item_gap_half'),
+      bottom: $r('app.string.functional_scenes_item_gap_half')
+    })
     .onClick(() => {
       // 平板采用点击切换案例，需要pop，手机则不需要，左滑时已pop。
       if (this.isNeedClear) {
