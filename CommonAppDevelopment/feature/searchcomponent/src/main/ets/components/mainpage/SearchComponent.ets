@@ -52,11 +52,15 @@ export struct SearchComponent {
   aboutToAppear(): void {
     const type = window.AvoidAreaType.TYPE_SYSTEM;
     window.getLastWindow(this.UIContext, (err, data) => {
-      let avoidArea = data.getWindowAvoidArea(type);
-      this.avoidAreaHeight = avoidArea.topRect.height;
+      if (data !== undefined) {
+        let avoidArea = data.getWindowAvoidArea(type);
+        this.avoidAreaHeight = avoidArea.topRect.height;
+      }
     })
     display.getAllDisplays((err, data: Array<display.Display>) => {
-      this.screenWidth = data[0].width;
+      if (data !== undefined && data[0] !== undefined) {
+        this.screenWidth = data[0].width;
+      }
     });
   }
 
