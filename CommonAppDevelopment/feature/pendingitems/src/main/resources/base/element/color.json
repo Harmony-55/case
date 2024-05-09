@@ -3,7 +3,8 @@
     {
       "name": "pendingitems_white",
       "value": "#FFFFFF"
-    },{
+    },
+    {
       "name": "pendingitems_pageBcColor",
       "value": "#fff1f3f5"
     },
