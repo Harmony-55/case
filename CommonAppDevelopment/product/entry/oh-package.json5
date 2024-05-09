@@ -201,7 +201,7 @@
     "@ohos/gridexchange": "file:../../feature/gridexchange",
     // 音乐播放转场一镜到底效果实现
     "@ohos/miniplayeranimation": "file:../../feature/miniplayeranimation",
-    // timeline时间轴下拉刷新效果
+    // 下拉展开图片和时间轴效果实现案例
     "@ohos/refreshtimeline": "file:../../feature/refreshtimeline",
     // Web页面长截图
     "@ohos/webpagesnapshot": "file:../../feature/webpagesnapshot",
