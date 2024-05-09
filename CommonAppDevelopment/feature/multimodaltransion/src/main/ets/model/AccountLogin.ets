@@ -47,7 +47,7 @@ export struct AccountLogin {
         .type(InputType.Normal)
         .backgroundColor(Color.Transparent)
         .caretColor(Color.Grey)
-        .width($r('app.string.multimodaltransion_size_eighty_three_percent'))
+        .width($r('app.string.multimodaltransion_size_account_width'))
         .margin({ top: 12 })
         .maxLength(PHONE_NUMBER_LENGTH) // 设置最大输入字符数
         .onChange((value: string) => {
