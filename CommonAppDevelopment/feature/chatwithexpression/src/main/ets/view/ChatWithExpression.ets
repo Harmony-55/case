@@ -23,12 +23,13 @@
  */
 
 import { display } from '@kit.ArkUI';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
-import { logger } from '@ohos/base';
 
-import { CustomFaceDialog } from '../components/CustomFaceDialog'; // 表情键盘
+import { logger } from '@ohos/base';
 import { FaceGridConstants, SpanType } from '../constants/ChatConstants';
-import { MessageBase, TextDetailData, SpanItem } from '../model/Message'; // 聊天内容数据
+import { MessageBase, SpanItem, TextDetailData } from '../model/Message'; // 聊天内容数据
+import { CustomFaceDialog } from '../components/CustomFaceDialog'; // 表情键盘
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
+
 
 const TAG = 'ChatWithExpression';
 const DESIGN_WIDTH: number = 640; // 设计宽度
@@ -53,6 +54,7 @@ const EMOJI_SUFFIX: string = '.png'; // 资源图片后缀
 const EMOJI_SRC_POS: number = 19; // 图片路径在资源中的开始位置（resource://RAWFILE/01.png截为01.png）
 const EMOJI_FILENAME_LEN: number = 2; // 图片名长度
 
+@AppRouter({ name: "chatwithexpression/ChatWithExpression" })
 @Component
 export struct ChatWithExpression {
   // 滚动条组件
@@ -453,12 +455,3 @@ export struct MessageItemView {
     .justifyContent(FlexAlign.Start)
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getChatWithExpressionView(): void {
-  ChatWithExpression();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.CHAT_WITH_EXPRESSION, wrapBuilder(getChatWithExpressionView));

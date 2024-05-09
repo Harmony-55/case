@@ -41,8 +41,6 @@ struct EntryView {
   private readonly EXIT_PRESS_BACK_DURATION: number = 1000; // 两次侧滑事件间隔时长
 
   aboutToAppear(): void {
-    // 注册动态router
-    DynamicsRouter.init();
     // 存储初始数据用于搜索筛选
     AppStorage.setOrCreate('listData', this.listData);
     // 初始化登录状态
@@ -96,7 +94,6 @@ struct EntryView {
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
     }
-
   }
 
   @Builder
@@ -109,7 +106,7 @@ struct EntryView {
               .width($r('app.integer.nav_destination_title_image_size'))
           }
           .onClick(() => {
-            DynamicsRouter.pop()
+            DynamicsRouter.pop();
           })
           .justifyContent(FlexAlign.Center)
           .width($r('app.integer.nav_destination_title_image_background_size'))
@@ -141,13 +138,13 @@ struct EntryView {
    * @returns
    */
   getModuleTitle(name: string): null | string {
-    let moduleName = name.split('/')[1]
+    let moduleName = name.split('/')[1];
     for (let index = 0; index < waterFlowData.length; index++) {
       if (waterFlowData[index].routerInfo.moduleName.split('/')[1] === moduleName) {
-        return waterFlowData[index].name
+        return waterFlowData[index].name;
       }
     }
-    return null
+    return null;
   }
 
   /**

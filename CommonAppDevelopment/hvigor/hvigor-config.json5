@@ -1,0 +1,7 @@
+{
+	"hvigorVersion": "file:../dependencies/hvigor-4.1.1.tgz",
+	"dependencies": {
+		"@ohos/hvigor-ohos-plugin": "file:../dependencies/hvigor-ohos-plugin-4.1.1.tgz",
+		"@app/ets-generator": "file:../plugin/AutoBuildRouter"
+	}
+}
