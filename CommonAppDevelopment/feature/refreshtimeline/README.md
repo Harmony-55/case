@@ -116,7 +116,7 @@ onAreaChange回调监听接口: 组件位置变化时，每一帧都会触发回
    ```
    refreshtimeline                                       // har类型
    |---view
-   |   |---RefreshTimeLine.ets                           // 视图层-timeline时间轴下拉刷新效果
+   |   |---RefreshTimeLine.ets                           // 视图层-下拉展开图片和时间轴效果实现案例
    ```
 
 ### 模块依赖
