@@ -15,7 +15,7 @@
 
 import { LineCharts } from './LineCharts';
 import { BarCharts } from './BarCharts';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsRouter/Index';
 
 const HEART_RATE: string = 'heartRate';
 const STEP_NUMBER: string = 'stepNumber';
@@ -33,6 +33,7 @@ const STEP_NUMBER_REFERENCE_DATA: Array<number> = [0, 0, 0, 0, 0, 0, 230, 706, 8
  * 利用曲线图和柱状图构建了的健康数据页面。
  * 具体实现参考 LineCharts 和 BarCharts 页面。
  */
+@AppRouter({ name: "barchart/MpCharts" })
 @Preview
 @Component
 export struct MpCharts {
@@ -150,13 +151,3 @@ export struct MpCharts {
     .width($r('app.string.bar_chart_health_layout_full_size'))
   }
 }
-
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getMpCharts(): void {
-  MpCharts();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.MP_CHAT,wrapBuilder(getMpCharts));
