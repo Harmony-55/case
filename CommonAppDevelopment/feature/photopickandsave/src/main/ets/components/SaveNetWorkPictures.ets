@@ -51,7 +51,8 @@ export struct SaveNetWorkPictures {
    */
   async getPicture() {
     http.createHttp()
-      .request('https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/variablewatch/src/main/resources/base/media/grape.png',
+      // 显示网络图片的地址
+      .request('https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/variablewatch/src/main/resources/base/media/variablewatch_grape.png',
         (error: BusinessError, data: http.HttpResponse) => {
           if (error) {
             // 下载失败时弹窗提示检查网络，不执行后续逻辑
