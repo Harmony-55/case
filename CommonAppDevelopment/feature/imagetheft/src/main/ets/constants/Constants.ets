@@ -14,10 +14,10 @@
  */
 
 // 默认图片url
-export const DEFAULT_IMG_URL: string = 'https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/imageenableanalyzer/src/main/resources/base/media/cat2.JPG';
+export const DEFAULT_IMG_URL: string = 'https://img-blog.csdn.net/20140514114029140';
 
 // 默认图片Referer
-export const DEFAULT_REFER: string = 'https://gitee.com/';
+export const DEFAULT_REFER: string = 'https://img-blog.csdn.net/';
 
 // column间隔
 export const IMAGE_THEFT_COLUMN_SPACE: number = 10;

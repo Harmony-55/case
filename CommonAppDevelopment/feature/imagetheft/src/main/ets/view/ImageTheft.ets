@@ -19,7 +19,7 @@ import {
   ImageKnifeGlobal,
   ImageKnifeOption,
   NONE,
-  RequestOption
+  RequestOption,
 } from '@ohos/imageknife';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { Size } from '@kit.ArkUI';
@@ -34,6 +34,7 @@ import {
   IMAGE_THEFT_IMAGEKNIFE_COMPONENT_HEIGHT,
   IMAGE_THEFT_IMAGEKNIFE_COMPONENT_WIDTH
 } from '../constants/Constants';
+import { ImageKnifeDrawFactory } from '../utils/ImageKnifeDrawFactory'
 
 /**
  * 实现步骤：
@@ -48,7 +49,10 @@ export struct ImageTheft {
   @State imageKnifeOption: ImageKnifeOption = {
     // 图片组件ImageKnifeComponent的配置项
     loadSrc: '',
-    isCacheable: false,
+    placeholderSrc: $r('app.media.icon_loading'),
+    // TODO：自定义绘制方案
+    drawLifeCycle:ImageKnifeDrawFactory.createRoundLifeCycle(5,"#ff00ff",30),
+
   };
   emptyPixel: image.PixelMap | null = null; // 存储重置用的空白图片
 
@@ -131,7 +135,16 @@ export struct ImageTheft {
    * @param url 图片url
    * @param ref 图片来源
    */
+  // sendRequest(url: string, ref: string): void {
+  //   this.imageKnifeOption.loadSrc = 'https://img-blog.csdn.net/20140514114029140';
+  // }
+
   sendRequest(url: string, ref: string): void {
+    // this.imageKnifeOption.loadSrc = 'https://img-blog.csdn.net/20140514114029140';
+    // TODO: 为了显示占位图，需要置空主图，同时设置占位图
+    this.imageKnifeOption.loadSrc = ''
+    this.imageKnifeOption.placeholderSrc = $r('app.media.icon_loading')
+    // this.imageKnifeOption.drawLifeCycle = ImageKnifeDrawFactory.createRoundLifeCycle(5,"#ff00ff",30)
     // TODO: 知识点：自定义RequestOption来获取image图片。
     const request = new RequestOption();
     // TODO: 知识点：使用addHeader添加请求头。
@@ -143,6 +156,7 @@ export struct ImageTheft {
           if (data.isPixelMap()) {
             this.imageKnifeOption.loadSrc = data.drawPixelMap?.imagePixelMap;
           }
+          // this.imageKnifeOption.loadSrc = 'https://img-blog.csdn.net/20140514114029140'
         }
       })
       .load(url)// TODO: 知识点：添加请求url。
@@ -153,9 +167,31 @@ export struct ImageTheft {
             if (data.drawPixelMap) {
               // TODO: 知识点：在这里获取到请求返回的图片，将图片赋值给imageKnifeOption.loadSrc。
               this.imageKnifeOption.loadSrc = data.drawPixelMap.imagePixelMap;
+              // this.imageKnifeOption = {
+              //   // 图片组件ImageKnifeComponent的配置项
+              //   loadSrc: data.drawPixelMap.imagePixelMap,
+              //   placeholderSrc: $r('app.media.icon_loading'),
+              //   isCacheable: false,
+              //   strategy: new NONE(),
+              //   // onlyRetrieveFromCache: false,
+              //   drawLifeCycle:ImageKnifeDrawFactory.createRoundLifeCycle(5,"#ff00ff",30),
+              //   // customGetImage:custom
+              // };
             } else {
               this.imageKnifeOption.loadSrc = $r("app.media.image_theft_failed");
+              // this.imageKnifeOption = {
+              //   // 图片组件ImageKnifeComponent的配置项
+              //   loadSrc: $r("app.media.image_theft_failed"),
+              //   placeholderSrc: $r('app.media.icon_loading'),
+              //   isCacheable: false,
+              //   strategy: new NONE(),
+              //   // onlyRetrieveFromCache: false,
+              //   drawLifeCycle:ImageKnifeDrawFactory.createRoundLifeCycle(5,"#ff00ff",30),
+              //   // customGetImage:custom
+              // };
             }
+            // this.imageKnifeOption.loadSrc = 'https://img-blog.csdn.net/20140514114029140'
+
           }
           return true;
         }
@@ -167,6 +203,11 @@ export struct ImageTheft {
     // (必传)这里setImageViewSize函数必传初始组件大小，因为涉及到图片变换效果都需要适配图像源和组件大小。
     // TODO: 知识点：如果是自适应组件等不确定初始图片宽高的情况，可以通过getInspectorByKey获取，参考https://developer.huawei.com/consumer/cn/doc/harmonyos-faqs/faqs-arkui-kit-0000001769732210#section10880155113412。
     request.setImageViewSize(compSize);
+    // request.placeholder(this.imageKnifeOption.placeholderSrc)
+    // request.customGetImage = (context: Context, src: string) => {
+      // 这里是模拟的customGetImage逻辑
+      // return Promise.resolve(new DataFetchResult());
+    // }
     // 最后使用ImageKnife的call函数调用request即可
     const imageKnife: ImageKnife | undefined = ImageKnifeGlobal.getInstance().getImageKnife();
     if (imageKnife !== undefined) {
@@ -175,7 +216,10 @@ export struct ImageTheft {
       imageKnife.call(request);
     }
   }
+
 }
+
+
 
 // 创建WrappedBuilder对象，动态路由跳转时构建页面
 @Builder
