@@ -54,7 +54,7 @@
    |   |---eventpropagation               // 阻塞事件冒泡案例
    |   |---fitfordarkmode                 // 深色模式适配案例
    |   |---functionalscenes               // 主页瀑布流实现 
-   |   |---gbktranscoding                 // Axios获取网络数据案例
+   |   |---gbktranscoding                 // Axios获取网络GBK数据转换UTF-8网络数据
    |   |---handletabs                     // Tab组件实现增删Tab标签案例
    |   |---imageviewer                    // 图片预览方案
    |   |---marquee                        // 跑马灯案例
@@ -766,7 +766,7 @@ AKI提供了极简语法糖使用方式，一行代码完成JS与C/C++的无障�
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/handle_tabs.gif" width="200">
 
-#### 12.Axios获取解析网络数据案例（0204更新）
+#### 12.Axios获取网络GBK数据转换UTF-8网络数据（0204更新）
 
 本示例介绍使用第三方库的Axios获取GBK格式的网络数据时，通过util实现GBK转换UTF-8格式。该场景多用于需要转换编码格式的应用。[详细说明文档](./CommonAppDevelopment/feature/gbktranscoding/README.md)。
 
