@@ -1393,3 +1393,4 @@ SmartPerf-Host是一款深入挖掘数据、细粒度展示数据的性能功耗
     - [性能优化工具SmartPerf-Host](performance-optimization-using-smartperf-host.md)
     - [常用trace使用指导](common-trace-using-instructions.md)
     - [状态变量组件定位工具实践](state_variable_dfx_pratice.md)
+    - [应用滑动场景帧率问题分析实践](long-frame-optimization.md)
