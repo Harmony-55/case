@@ -31,6 +31,10 @@ import webview from '@ohos.web.webview';
 import { eventSubscription } from '@ohos/applicationexception/Index';
 import { preloadSOByTaskPool } from '@ohos/nativerawfile/Index';
 
+import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+
+import { GlobalContext } from '@ohos/danmakuflamemaster';
+
 const TAG = 'EntryAbility'
 // 资源异常枚举
 const RESOURCE_CONTROL: number = 7;
@@ -45,6 +49,9 @@ export default class EntryAbility extends UIAbility {
 
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
     logger.info(TAG, '%{public}s', 'Ability onCreate');
+    DynamicsRouter.routerInit({
+      libPrefix: "@ohos", mapPath: "routerMap"
+    }, this.context);
     // TODO：需求：待系统查杀类型需求开发，补充查杀系统枚举类型
     if (launchParam.lastExitReason === RESOURCE_CONTROL) {
     }
@@ -57,7 +64,7 @@ export default class EntryAbility extends UIAbility {
      * 此处在Ability的onCreate周期函数中使用TaskPool子线程预加载so库，加载完成后在nativerawfile模块中使用。
      */
     preloadSOByTaskPool();
-    // GlobalContext.getContext().setValue("path", this.context.filesDir);
+    GlobalContext.getContext().setValue("path", this.context.filesDir);
     // 全局设置为浅色模式
     let applicationContext = this.context.getApplicationContext();
     applicationContext.setColorMode(ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT);
