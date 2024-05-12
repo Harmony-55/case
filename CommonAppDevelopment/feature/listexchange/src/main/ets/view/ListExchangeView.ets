@@ -37,11 +37,11 @@ export struct ListExchangeView {
    */
   @Builder
   deleteBuilder(item: ListInfo) {
-    Image($r('app.media.icon_delete'))
-      .width($r('app.integer.icon_size'))
-      .height($r('app.integer.icon_size'))
+    Image($r("app.media.list_exchange_icon_delete"))
+      .width($r('app.integer.list_exchange_icon_size'))
+      .height($r('app.integer.list_exchange_icon_size'))
       .objectFit(ImageFit.Cover)
-      .margin({ right: $r('app.integer.delete_icon_margin_right') })
+      .margin({ right: $r('app.integer.list_exchange_delete_icon_margin_right') })
       .interpolation(ImageInterpolation.High)// 抗锯齿
       .onClick(() => {
         this.listExchangeCtrl.deleteItem(item);
@@ -52,10 +52,10 @@ export struct ListExchangeView {
     Column() {
       // 标题栏
       Row() {
-        Text($r('app.string.deduction_sort'))
+        Text($r('app.string.list_exchange_deduction_sort'))
           .textAlign(TextAlign.Start)
         Blank()
-        Text($r('app.string.custom_sort'))
+        Text($r('app.string.list_exchange_custom_sort'))
       }
       .backgroundColor(Color.White)
       .border({
@@ -69,7 +69,7 @@ export struct ListExchangeView {
         right: $r('app.string.ohos_id_card_padding_start')
       })
       .width('100%')
-      .height($r('app.integer.title_height'))
+      .height($r('app.integer.list_exchange_title_height'))
 
       // 列表区域
       List() {
@@ -122,7 +122,7 @@ export struct ListExchangeView {
     .height('100%')
     .width('100%')
     .justifyContent(FlexAlign.Center)
-    .backgroundColor($r('app.color.list_drag_background_color'))
+    .backgroundColor($r('app.color.list_exchange_background_color'))
     .padding({ left: $r('app.string.ohos_id_card_padding_start'), right: $r('app.string.ohos_id_card_padding_start') })
   }
 }
@@ -139,15 +139,17 @@ struct DeductionView {
   build() {
     Row() {
       Image(this.listItemInfo.icon)
-        .width($r('app.integer.icon_size'))
-        .height($r('app.integer.icon_size'))
+        .width($r('app.integer.list_exchange_icon_size'))
+        .height($r('app.integer.list_exchange_icon_size'))
+        .draggable(false) // TODO：知识点：保持默认值true时，图片有默认拖拽效果，会影响Grid子组件拖拽判断，所以修改为false
       Text(this.listItemInfo.name)
         .margin({ left: $r('app.string.ohos_id_elements_margin_vertical_l') })
       Blank()
-      Image($r('app.media.ic_public_drawer'))
-        .width($r('app.integer.icon_size'))
-        .height($r('app.integer.icon_size'))
+      Image($r("app.media.list_exchange_ic_public_drawer"))
+        .width($r('app.integer.list_exchange_icon_size'))
+        .height($r('app.integer.list_exchange_icon_size'))
         .objectFit(ImageFit.Cover)
+        .draggable(false) // TODO：知识点：保持默认值true时，图片有默认拖拽效果，会影响Grid子组件拖拽判断，所以修改为false
     }
     .width('100%')
     .height(ITEM_HEIGHT)

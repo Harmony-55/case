@@ -1,39 +1,39 @@
 {
   "color": [
     {
-      "name": "start_window_background",
+      "name": "highlightguide_start_window_background",
       "value": "#FFFFFF"
     },
     {
-      "name": "first_direct_background",
+      "name": "highlightguide_first_direct_background",
       "value": "#00fffafa"
     },
     {
-      "name": "access_button_background",
+      "name": "highlightguide_access_button_background",
       "value": "#A5D61D"
     },
     {
-      "name": "access_background",
+      "name": "highlightguide_access_background",
       "value": "#fffffafa"
     },
     {
-      "name": "unselect_font_color",
+      "name": "highlightguide_unselect_font_color",
       "value": "#182431"
     },
     {
-      "name": "select_font_color",
+      "name": "highlightguide_select_font_color",
       "value": "#007DFF"
     },
     {
-      "name": "module_back_ground",
+      "name": "highlightguide_module_back_ground",
       "value": "#ffe2e1e1"
     },
     {
-      "name": "tab_back_ground",
+      "name": "highlightguide_tab_back_ground",
       "value": "#F1F3F5"
     },
     {
-      "name": "toast_success_back_ground",
+      "name": "highlightguide_toast_success_back_ground",
       "value": "#000000"
     }
   ]

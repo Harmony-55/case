@@ -16,7 +16,6 @@ import { SideBarAnimationViewConstants } from '../constants/SideBarAnimationView
 import { promptAction } from '@kit.ArkUI';
 import { resourceManager } from '@kit.LocalizationKit';
 
-@Preview
 @Component
 export struct SideBarContentView {
   @Link isShowSideBar: boolean;
@@ -41,18 +40,18 @@ export struct SideBarContentView {
   buildChatInfo() {
     Row() {
       Image(null)
-        .width($r("app.integer.headIconSize"))
-        .height($r("app.integer.headIconSize"))
-        .borderRadius($r("app.integer.headIconRadius"))
+        .width($r("app.integer.sidebaranimation_headIconSize"))
+        .height($r("app.integer.sidebaranimation_headIconSize"))
+        .borderRadius($r("app.integer.sidebaranimation_headIconRadius"))
         .backgroundColor($r("sys.color.ohos_id_color_sub_background"))
       Column() {
-        Text($r("app.string.sender_info"))
-        Text($r("app.string.case_description"))
+        Text($r("app.string.sidebaranimation_sender_info"))
+        Text($r("app.string.sidebaranimation_case_description"))
           .backgroundColor($r("sys.color.ohos_id_color_sub_background"))
           .padding($r("sys.float.ohos_id_card_margin_start"))
           .borderRadius($r("sys.float.ohos_id_corner_radius_default_m"))
           .constraintSize({
-            maxWidth: $r("app.string.message_max_width")
+            maxWidth: $r("app.string.sidebaranimation_message_max_width")
           }) // TODO：知识点：这里使用了计算特性对组件的最大宽度进行了限制，以避免组件尺寸超出父组件
       }
       .alignItems(HorizontalAlign.Start)
@@ -60,7 +59,7 @@ export struct SideBarContentView {
         left: $r("sys.float.ohos_id_card_margin_start"),
       })
     }
-    .width($r("app.string.full_size"))
+    .width($r("app.string.sidebaranimation_full_size"))
     .alignItems(VerticalAlign.Top)
   }
 
@@ -68,7 +67,7 @@ export struct SideBarContentView {
     Stack() {
       Column() {
         Column() {
-          Text($r("app.string.group_name"))
+          Text($r("app.string.sidebaranimation_group_name"))
             .fontSize($r("sys.float.ohos_id_text_size_headline8"))
             .fontWeight(SideBarAnimationViewConstants.GROUP_NAME_FONT_WEIGHT)
             .margin($r("sys.float.ohos_id_card_margin_start"))
@@ -76,25 +75,25 @@ export struct SideBarContentView {
           Column() {
             this.buildChatInfo()
           }
-          .width($r("app.string.full_size"))
+          .width($r("app.string.sidebaranimation_full_size"))
           .padding({ top: $r("sys.float.ohos_id_card_margin_start") })
         }
         .alignItems(HorizontalAlign.Start)
-        .width($r("app.string.full_size"))
+        .width($r("app.string.sidebaranimation_full_size"))
 
         Blank()
         if (this.deviceType === resourceManager.DeviceType.DEVICE_TYPE_PHONE) {
           TextInput()
             .defaultFocus(false)
-            .width($r("app.string.full_size"))
+            .width($r("app.string.sidebaranimation_full_size"))
         } else {
           Stack() {
             TextArea()
               .borderRadius($r("sys.float.ohos_id_corner_radius_default_m"))
-              .height($r("app.integer.input_box_height"))
-            Button($r("app.string.btn_send_msg"))
+              .height($r("app.integer.sidebaranimation_input_box_height"))
+            Button($r("app.string.sidebaranimation_btn_send_msg"))
               .onClick(() => {
-                promptAction.showToast({ message: $r("app.string.not_implement_prompt") })
+                promptAction.showToast({ message: $r("app.string.sidebaranimation_not_implement_prompt") })
               })
               .margin($r("sys.float.ohos_id_card_margin_end"))
           }
@@ -102,8 +101,8 @@ export struct SideBarContentView {
         }
       }
       .alignItems(HorizontalAlign.End)
-      .width($r("app.string.full_size"))
-      .height($r("app.string.full_size"))
+      .width($r("app.string.sidebaranimation_full_size"))
+      .height($r("app.string.sidebaranimation_full_size"))
       .padding({ left: $r("sys.float.ohos_id_card_margin_start"), right: $r("sys.float.ohos_id_card_margin_start") })
 
       Image(this.isShowSideBar ? $r("sys.media.ohos_ic_public_arrow_right") : $r("sys.media.ohos_ic_public_arrow_left"))
@@ -112,23 +111,23 @@ export struct SideBarContentView {
         .onClick(() => {
           this.switchTabBar();
         })
-        .height($r("app.integer.sidebar_button_height"))
-        .width($r("app.integer.sidebar_button_width"))
+        .height($r("app.integer.sidebaranimation_sidebar_button_height"))
+        .width($r("app.integer.sidebaranimation_sidebar_button_width"))
         .borderRadius({
-          topLeft: $r("app.integer.sidebar_button_radius"),
-          bottomLeft: $r("app.integer.sidebar_button_radius")
+          topLeft: $r("app.integer.sidebaranimation_sidebar_button_radius"),
+          bottomLeft: $r("app.integer.sidebaranimation_sidebar_button_radius")
         })
         .offset({ x: this.sideBarBtnOffset })
         .responseRegion({
           // TODO：知识点：在手机上，边缘较难相应事件，因此这里扩展了热区
-          x: $r("app.integer.back_btn_x"),
-          y: $r("app.integer.back_btn_y"),
-          width: $r("app.integer.back_btn_response_width"),
-          height: $r("app.integer.back_btn_response_height")
+          x: $r("app.integer.sidebaranimation_back_btn_x"),
+          y: $r("app.integer.sidebaranimation_back_btn_y"),
+          width: $r("app.integer.sidebaranimation_back_btn_response_width"),
+          height: $r("app.integer.sidebaranimation_back_btn_response_height")
         })
         .backgroundColor($r("sys.color.ohos_id_color_sub_background"))
     }
-    .width($r("app.string.full_size"))
+    .width($r("app.string.sidebaranimation_full_size"))
     .alignContent(Alignment.End)
   }
 }

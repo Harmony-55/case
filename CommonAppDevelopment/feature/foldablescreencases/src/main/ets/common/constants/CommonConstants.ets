@@ -144,5 +144,6 @@ export default class CommonConstants {
    * 歌曲进度条最大值
    */
   static readonly MUSIC_SLIDER_MAX = 100;
+  static readonly MUSIC_DURATION = 400;
 }
 

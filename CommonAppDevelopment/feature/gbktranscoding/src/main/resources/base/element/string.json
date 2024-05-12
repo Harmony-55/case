@@ -1,36 +1,40 @@
 {
   "string": [
     {
-      "name": "contacts",
+      "name": "gbk_contacts",
       "value": "通讯录"
     },
     {
-      "name": "harmony_hei_ti",
+      "name": "gbk_harmony_hei_ti",
       "value": "HarmonyHeiTi"
     },
     {
-      "name": "layout_100",
+      "name": "gbk_layout_100",
       "value": "100%"
     },
     {
-      "name": "search_place_holder",
+      "name": "gbk_search_place_holder",
       "value": "搜索..."
     },
     {
-      "name": "search_inline_border_color",
+      "name": "gbk_search_inline_border_color",
       "value": "rgba(24,36,49,0.20)"
     },
     {
-      "name": "friends_page_height",
+      "name": "gbk_friends_page_height",
       "value": "82%"
     },
     {
-      "name": "friends_pages_tips_title",
+      "name": "gbk_friends_pages_tips_title",
       "value": "功能描述"
     },
     {
-      "name": "friends_pages_tips_content",
+      "name": "gbk_friends_pages_tips_content",
       "value": "使用Axios获取编码格式为GBK的数据，使用TextDecoder解码成UTF-8。"
+    },
+    {
+      "name": "gbk_only_show",
+      "value": "此样式仅为案例展示"
     }
   ]
 }

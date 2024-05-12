@@ -16,7 +16,7 @@ import dataPreferences from '@ohos.data.preferences';
 import { BusinessError } from '@ohos.base';
 import { common } from '@kit.AbilityKit';
 import { promptAction, ShowDialogSuccessResponse } from '@kit.ArkUI';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsRouter/Index';
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 
 const MYSTORE = 'myStore';  // Preferences实例名称
 const STARTUP = 'startup'; // 写入与读取数据的key值
@@ -35,7 +35,6 @@ export struct SideslipIntercept {
   controller: TextAreaController = new TextAreaController();
   @State text: string = '';
   @Provide pageStackForComponentSharedPages: NavPathStack = new NavPathStack();
-  @Consume('pageStack') homePageStack: NavPathStack;
   @State context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
 
   aboutToAppear() {
@@ -90,7 +89,7 @@ export struct SideslipIntercept {
         // 点击不保存按钮
         if (data.index === 0) {
           // 返回到主页面
-          this.homePageStack.pop(true);
+          DynamicsRouter.pop();
         }
         // 点击保存按钮，保存编辑返回主界面
         if (data.index === 1) {
@@ -98,7 +97,8 @@ export struct SideslipIntercept {
           dataPreferences.getPreferences(this.context, MYSTORE, (err: BusinessError, val: dataPreferences.Preferences) => {
             preferences = val;
             // 订阅数据变更需要指定observer作为回调方法
-            let observer = (key: string) => {
+            const observer = (key: string):void => {
+              return;
             }
             preferences.on(CHANGE, observer);
             // TODO：知识点：触发返回后点击保存通过preferences.put()方法将数据写入到preferences实例中，持久化存储数据
@@ -117,7 +117,7 @@ export struct SideslipIntercept {
             })
           })
           // 返回到主页面
-          this.homePageStack.pop(true);
+          DynamicsRouter.pop();
         }
       }).catch((err: object) => {
         return err

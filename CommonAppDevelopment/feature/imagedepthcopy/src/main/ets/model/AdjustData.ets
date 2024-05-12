@@ -37,8 +37,8 @@ export class TaskData {
  * 裁剪图片按钮资源
  */
 export const cropTaskDatas: TaskData[] = [
-  new TaskData(CropTasks.ORIGIN, $r('app.media.ic_origin'), $r('app.string.origin_photo')),
-  new TaskData(CropTasks.THREE_FOUR, $r('app.media.three_four_gray'), $r('app.string.proportion_three_four')),
-  new TaskData(CropTasks.NINE_SIXTH, $r('app.media.nine_sixth_gray'), $r('app.string.proportion_nine_sixth')),
-  new TaskData(CropTasks.ONE_ONE, $r('app.media.one_one_gray'), $r('app.string.proportion_one_one'))
+  new TaskData(CropTasks.ORIGIN, $r('app.media.ic_origin'), $r('app.string.image_depthcopy_origin_photo')),
+  new TaskData(CropTasks.THREE_FOUR, $r('app.media.three_four_gray'), $r('app.string.image_depthcopy_proportion_three_four')),
+  new TaskData(CropTasks.NINE_SIXTH, $r('app.media.nine_sixth_gray'), $r('app.string.image_depthcopy_proportion_nine_sixth')),
+  new TaskData(CropTasks.ONE_ONE, $r('app.media.one_one_gray'), $r('app.string.image_depthcopy_proportion_one_one'))
 ];

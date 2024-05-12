@@ -75,23 +75,23 @@ export struct ListSlideToHistory {
   build() {
     Column() {
       Row() {
-        Text($r('app.string.near_message'))
-          .fontSize($r('app.integer.list_history_title_fontSize'))
-          .fontColor($r('app.color.title_font_color'))
+        Text($r('app.string.list_slide_to_history_near_message'))
+          .fontSize($r('app.integer.list_slide_to_history_title_fontSize'))
+          .fontColor($r('app.color.list_slide_to_history_title_font_color'))
           .fontWeight(FontWeight.Bold)
-          .margin({ left: $r('app.integer.list_history_title_margin_left') })
-          .fontFamily($r('app.string.harmony_hei_ti'))
-          .lineHeight($r('app.integer.list_history_title_line_height'))
+          .margin({ left: $r('app.integer.list_slide_to_history_title_margin_left') })
+          .fontFamily($r('app.string.list_slide_to_history_harmony_hei_ti'))
+          .lineHeight($r('app.integer.list_slide_to_history_title_line_height'))
           .layoutWeight(ListConstants.LAYOUT_WEIGHT)
       }
       .alignItems(VerticalAlign.Center)
-      .height($r('app.integer.list_history_title_height'))
-      .width($r('app.string.layout_100'))
+      .height($r('app.integer.list_slide_to_history_title_height'))
+      .width($r('app.string.list_slide_to_history_layout_100'))
       .padding({
-        left: $r('app.integer.list_history_title_padding_left'),
-        right: $r('app.integer.list_history_title_padding_right'),
-        top: $r('app.integer.list_history_title_padding_top'),
-        bottom: $r('app.integer.list_history_title_padding_bottom')
+        left: $r('app.integer.list_slide_to_history_title_padding_left'),
+        right: $r('app.integer.list_slide_to_history_title_padding_right'),
+        top: $r('app.integer.list_slide_to_history_title_padding_top'),
+        bottom: $r('app.integer.list_slide_to_history_title_padding_bottom')
       })
 
       List({ space: ListConstants.LIST_SPACE, scroller: this.listScroller }) {
@@ -104,31 +104,31 @@ export struct ListSlideToHistory {
       }
       // TODO：高性能知识点：为保证滑动流畅，采用cachedCount缓存前后节点。
       .cachedCount(this.cachedCountNumber)
-      .width($r('app.string.layout_100'))
-      .height($r('app.string.layout_100'))
+      .width($r('app.string.list_slide_to_history_layout_100'))
+      .height($r('app.string.list_slide_to_history_layout_100'))
       .listDirection(Axis.Vertical)
       .divider({
-        strokeWidth: $r('app.integer.friends_page_divider_width'),
-        color: $r('app.color.friends_page_divider_color'),
-        startMargin: $r('app.integer.list_history_list_divider_margin'),
-        endMargin: $r('app.integer.list_history_list_divider_margin')
+        strokeWidth: $r('app.integer.list_slide_to_history_divider_width'),
+        color: $r('app.color.list_slide_to_history_divider_color'),
+        startMargin: $r('app.integer.list_slide_to_history_list_divider_margin'),
+        endMargin: $r('app.integer.list_slide_to_history_list_divider_margin')
       })
       .onScrollIndex((first: number) => {
         this.firstIndex = first;
       })
 
-      Button(this.firstIndex < this.SWITCH_BUTTON ? $r('app.string.jump_to_history') : $r('app.string.jump_to_top'), {
+      Button(this.firstIndex < this.SWITCH_BUTTON ? $r('app.string.list_slide_to_history_jump_to_history') : $r('app.string.list_slide_to_history_jump_to_top'), {
         type: ButtonType.Normal,
         stateEffect: true
       })
-        .fontColor($r('app.color.jump_button_font_color'))
-        .height($r('app.integer.jump_button_height'))
-        .borderRadius($r('app.integer.jump_button_radius'))
-        .backgroundColor($r('app.color.jump_button_bgc'))
-        .opacity($r('app.float.jump_button_opacity'))
-        .width($r('app.integer.jump_button_width'))
-        .position({ x: $r('app.string.jump_position_x'), y: $r('app.string.jump_position_y') })
-        .markAnchor({ x: $r('app.string.jump_markAnchor_x') })
+        .fontColor($r('app.color.list_slide_to_history_jump_button_font_color'))
+        .height($r('app.integer.list_slide_to_history_jump_button_height'))
+        .borderRadius($r('app.integer.list_slide_to_history_jump_button_radius'))
+        .backgroundColor($r('app.color.list_slide_to_history_jump_button_bgc'))
+        .opacity($r('app.float.list_slide_to_history_jump_button_opacity'))
+        .width($r('app.integer.list_slide_to_history_jump_button_width'))
+        .position({ x: $r('app.string.list_slide_to_history_jump_position_x'), y: $r('app.string.list_slide_to_history_jump_position_y') })
+        .markAnchor({ x: $r('app.string.list_slide_to_history_jump_markAnchor_x') })
         .onClick(() => {
           // 当前显示的index值小于设定的SWITCH_BUTTON时，按钮为跳转到上次浏览记录，否则为跳转到顶部
           if (this.firstIndex < this.SWITCH_BUTTON) {
@@ -147,8 +147,8 @@ export struct ListSlideToHistory {
           }
         })
     }
-    .height($r('app.string.layout_100'))
-    .width($r('app.string.layout_100'))
+    .height($r('app.string.list_slide_to_history_layout_100'))
+    .width($r('app.string.list_slide_to_history_layout_100'))
   }
 }
 
@@ -158,7 +158,7 @@ export struct ListSlideToHistory {
  */
 async function getFriendMomentFromRawfile(): Promise<void> {
   const resourceManager = getContext().resourceManager;
-  const res = await resourceManager.getRawFileContent("mockFriendMomentOneModelData.json");
+  const res = await resourceManager.getRawFileContent("list_slide_to_history_mock_data.json");
 
   interface MyJsonModel {
     friendMoments: FriendMoment[];
@@ -170,7 +170,7 @@ async function getFriendMomentFromRawfile(): Promise<void> {
   friendMomentArray.forEach(item => {
     // 由于获取的json的id是固定0-9，所以使用当前列表数量totalCount的十位部分加上json的id生成新的不重复id。
     item.id = Math.floor(momentData.totalCount() / 10) + item.id;
-    item.text = resourceManager.getStringSync($r('app.string.jump_text_one'), parseInt(item.id) + 1) + item.text;
+    item.text = resourceManager.getStringSync($r('app.string.list_slide_to_history_jump_text_one'), parseInt(item.id) + 1) + item.text;
     momentData.pushData(item);
   })
 }

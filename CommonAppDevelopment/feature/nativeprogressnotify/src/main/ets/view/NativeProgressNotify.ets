@@ -31,8 +31,8 @@ export struct NativeProgressNotify {
     Column({ space: 10 }) {
       // TODO 知识点：进度信息使用Progress组件进行显示
       Progress({ value: this.progress, total: 100, type: ProgressType.Ring })
-        .width($r("app.integer.progress_size"))
-        .height($r("app.integer.progress_size"))
+        .width($r("app.integer.nativeprogressnotify_progress_size"))
+        .height($r("app.integer.nativeprogressnotify_progress_size"))
         .animation({ duration: NativeProgressNotifyConstants.PROGRESS_ANIMATION_DURATION, curve: Curve.Ease })
         .style({ strokeWidth: 15 })
       Text(`当前下载进度：${this.progress}%`)

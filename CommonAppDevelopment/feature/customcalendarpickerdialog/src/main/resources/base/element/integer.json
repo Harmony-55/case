@@ -1,24 +1,24 @@
 {
   "integer": [
     {
-      "name": "train_image_size",
+      "name": "customcalendarpickerdialog_train_image_size",
       "value": 20
     },
     {
-      "name": "check_button_height",
+      "name": "customcalendarpickerdialog_check_button_height",
       "value": 40
     },
     {
-      "name": "card_padding",
+      "name": "customcalendarpickerdialog_card_padding",
       "value": 16
     },
     {
-      "name": "text_height",
+      "name": "customcalendarpickerdialog_text_height",
       "value": 40
     },
     {
-      "name": "month_text",
+      "name": "customcalendarpickerdialog_month_text",
       "value": 240
-    },
+    }
   ]
 }

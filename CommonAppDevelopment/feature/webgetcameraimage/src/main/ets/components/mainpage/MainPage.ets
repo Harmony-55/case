@@ -19,7 +19,6 @@ import { BusinessError } from '@ohos.base';
 import Want from '@ohos.app.ability.Want';
 import { logger } from '@ohos/base/Index';
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
-import { constant } from '@kit.ConnectivityKit';
 
 /**
  * 实现思路：

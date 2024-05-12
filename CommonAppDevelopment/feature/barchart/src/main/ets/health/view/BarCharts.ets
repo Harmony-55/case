@@ -26,7 +26,6 @@ import {
   Legend, // 图表Legend(图例)部件
   LimitLabelPosition, // 图表的LimitLine标签位置枚举类
   LimitLine, // 图表LimitLine
-  MarkerView, // 图表的Marker(标志气泡)部件
   XAxis, // 图表X轴部件
   XAxisPosition, // 图表X轴标签位置枚举类
   YAxis, // 图表Y轴部件
@@ -165,9 +164,9 @@ export struct BarCharts {
 
   build() {
     BarChart({ model: this.model })
-      .width($r('app.string.layout_100'))
-      .height($r('app.string.layout_40'))
-      .margin({ bottom: $r('app.integer.margin_20') })
+      .width($r('app.string.bar_chart_health_layout_full_size'))
+      .height($r('app.string.bar_chart_health_layout_forty'))
+      .margin({ bottom: $r('app.integer.bar_chart_health_margin_twenty') })
   }
 }
 

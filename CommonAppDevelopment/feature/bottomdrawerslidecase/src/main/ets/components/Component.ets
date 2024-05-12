@@ -22,13 +22,13 @@ export struct HomeTop {
 
   build() {
     Row() {
-      Text($r('app.string.homeTop'))
-        .margin({ left: $r('app.integer.number_25'), right: $r('app.integer.number_15') })
+      Text($r("app.string.bottomdrawerslidecase_homeTop"))
+        .margin({ left: $r("app.integer.bottomdrawerslidecase_number_25"), right: $r("app.integer.bottomdrawerslidecase_number_15") })
         .fontColor(Color.Black)
-        .fontSize($r('app.integer.number_18'))
+        .fontSize($r("app.integer.bottomdrawerslidecase_number_18"))
     }
     .width('100%')
-    .height($r('app.integer.height_48'))
+    .height($r("app.integer.bottomdrawerslidecase_height_48"))
     .margin({ top: this.statusBarHeight })
   }
 }
@@ -40,10 +40,11 @@ export struct SettingItemView {
 
   build() {
     Column() {
-      Image($r('app.media.list_item'))
-        .height($r('app.integer.other_itemheight'))
+      Image($r("app.media.bottomdrawerslidecase_list_item"))
+        .draggable(false)
+        .height($r("app.integer.bottomdrawerslidecase_other_itemheight"))
         .width('98%')
-        .borderRadius($r('app.integer.number_10'))
+        .borderRadius($r("app.integer.bottomdrawerslidecase_number_10"))
       Blank()
         .color(Color.White)
         .height(this.bottomAvoidHeight)
@@ -62,14 +63,16 @@ export struct ImageMapView {
   build() {
     Column() {
       // 背景地图图片
-      Image($r('app.media.map'))
+      Image($r("app.media.bottomdrawerslidecase_map"))
         .id("bg_img")
-        .height($r('app.integer.number_2000'))
-        .width($r('app.integer.number_2000'))
+        .width($r("app.integer.bottomdrawerslidecase_number_1000"))
+        .height($r("app.integer.bottomdrawerslidecase_number_1000"))
+        .objectFit(ImageFit.Contain)
         .translate({ x: this.offsetX, y: this.offsetY })// 以组件左上角为坐标原点进行移动
-        .draggable(false) // 单指操作拖动背景地图
+        .draggable(false) // 图片不可手势拖动，默认为true
 
-    }.width('100%')
+    }
+    .width('100%')
     .height('100%')
     .clip(true) // 地图图片超出页面区域时裁剪掉
     .gesture(
@@ -100,13 +103,13 @@ export struct StatusHead {
         .backgroundColor(Color.White)
         .height(this.statusBarHeight)
       Row() {
-        Image($r('app.media.next'))
-          .width($r('app.integer.height_22'))
-          .height($r('app.integer.height_22'))
-          .margin({ left: $r('app.integer.number_25'), right: $r('app.integer.number_15') })
-        Text($r('app.string.homeTop'))
+        Image($r("app.media.bottomdrawerslidecase_next"))
+          .width($r("app.integer.bottomdrawerslidecase_height_22"))
+          .height($r("app.integer.bottomdrawerslidecase_height_22"))
+          .margin({ left: $r("app.integer.bottomdrawerslidecase_number_25"), right: $r("app.integer.bottomdrawerslidecase_number_15") })
+        Text($r("app.string.bottomdrawerslidecase_homeTop"))
           .fontColor(Color.Black)
-          .fontSize($r('app.integer.number_20'))
+          .fontSize($r("app.integer.bottomdrawerslidecase_number_20"))
       }
       .backgroundColor(Color.White)
       .width(CommonConstants.FULL_SIZE)
@@ -121,4 +124,5 @@ export struct StatusHead {
     })
   }
 }
+
 

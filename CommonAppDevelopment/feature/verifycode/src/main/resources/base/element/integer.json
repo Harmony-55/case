@@ -1,19 +1,19 @@
 {
   "integer": [
     {
-      "name": "code_unit_with",
+      "name": "verify_code_code_unit_with",
       "value": 60
     },
     {
-      "name": "code_unit_margin",
+      "name": "verify_code_code_unit_margin",
       "value": 5
     },
     {
-      "name": "code_border_width",
+      "name": "verify_code_code_border_width",
       "value": 1
     },
     {
-      "name": "verify_code_height",
+      "name": "verify_code_verify_code_height",
       "value": 50
     }
   ]

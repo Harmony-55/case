@@ -36,7 +36,7 @@ export struct MusicPlayerInfoComp {
   // 父组件单向绑定的屏幕状态
   @Prop @Watch('updateWithFoldStatus') curFoldStatus: display.FoldStatus;
   // 通知Navigation组件隐藏导航栏
-  @Consume('fullScreenSize') fullScreenSize: string;
+  @Consume('isFullScreen') isFullScreen: boolean;
   // list控制器
   private lyricsScrollerCtrl: Scroller = new Scroller();
   // 当前是否横屏状态
@@ -60,50 +60,96 @@ export struct MusicPlayerInfoComp {
   @State curImgSize: number = CommonConstants.MUSIC_COVER_SIZE_COMMON;
   // 歌曲信息组件Flex布局方向
   @State curFlexDirection: FlexDirection = FlexDirection.Row;
+  private screenW: number = px2vp(display.getDefaultDisplaySync().width);
+  private readonly DEVICESIZE: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
+  private callBack = async (curFoldStatus: display.FoldStatus) =>
+  {
+    // 同一个状态重复触发不做处理
+    if (this.curFoldStatus === curFoldStatus) {
+      return;
+    }
+    // 缓存当前折叠状态
+    this.curFoldStatus = curFoldStatus;
+    this.hideNavBar(this.curFoldStatus);
+  }
+
 
   aboutToAppear(): void {
     // 初始化各组件样式
     this.updateWithFoldStatus();
-    // 隐藏navigation导航栏，设置为全屏。
-    animateTo({
-      duration: 400,
-      curve: Curve.EaseInOut,
-    }, () => {
-      this.fullScreenSize = '0.01%';
-    })
+    if (display.isFoldable()) {
+      this.regDisplayListener();
+    } else {
+      if (this.screenW >= this.DEVICESIZE) {
+        this.navigationAnimation(true);
+      } else {
+        this.navigationAnimation(false);
+      }
+    }
     // 监听媒体查询横屏切换
     this.landscapeListener.on('change', (mediaQueryResult: mediaquery.MediaQueryResult) => {
       this.updateWithOrientation(mediaQueryResult);
     });
   }
 
+  // 隐藏navigation导航栏，设置为全屏。
+  navigationAnimation(isFullScreen: boolean): void {
+    animateTo({
+      duration: CommonConstants.MUSIC_DURATION,
+      curve: Curve.EaseInOut,
+    }, () => {
+      this.isFullScreen = isFullScreen;
+    })
+  }
+
+  /**
+   * 注册屏幕状态监听
+   * @returns {void}
+   */
+  regDisplayListener(): void {
+    this.hideNavBar(display.getFoldStatus());
+    display.on('foldStatusChange', this.callBack);
+  }
+
+  hideNavBar(status: number): void {
+    if (status === display.FoldStatus.FOLD_STATUS_FOLDED) {
+      this.navigationAnimation(false);
+    } else {
+      this.navigationAnimation(true);
+    }
+  }
+
   aboutToDisappear(): void {
     this.landscapeListener.off('change');
+    this.navigationAnimation(false);
+    if (display.isFoldable()) {
+      display.off('foldStatusChange', this.callBack);
+    }
   }
 
   build() {
     Flex({ direction: this.curFlexDirection }) {
-      Image($r('app.media.ic_public_back'))
+      Image($r('app.media.foldable_screen_cases_back'))
         .width(CommonConstants.MUSIC_PLAYER_CTRL_BTN_SIZE_COMMON)
         .height(CommonConstants.MUSIC_PLAYER_CTRL_BTN_SIZE_COMMON)
         .onClick(() => {
-          DynamicsRouter.pop()
-          // 呈现navigation导航栏，设置为半屏。
-          animateTo({
-            duration: 200,
-            curve: Curve.EaseInOut,
-          }, () => {
-            this.fullScreenSize = '50%';
-          })
+          DynamicsRouter.pop();
+          this.navigationAnimation(false);
+          if (display.isFoldable()) {
+            display.off('foldStatusChange', this.callBack);
+          }
         })
-        .position({ x: $r('app.integer.btn_back_position_x'), y: $r('app.integer.btn_back_position_y') })
+        .position({
+          x: $r('app.integer.foldable_screen_cases_btn_back_position_x'),
+          y: $r('app.integer.foldable_screen_cases_btn_back_position_y')
+        })
         .fillColor(Color.White)
       Column() {
         Text(this.musicModel.title)
-          .fontSize($r('app.integer.font_size_music_title'))
+          .fontSize($r('app.integer.foldable_screen_cases_font_size_music_title'))
           .fontColor(Color.White)
         Text(this.musicModel.singer)
-          .fontSize($r('app.integer.font_size_music_singer'))
+          .fontSize($r('app.integer.foldable_screen_cases_font_size_music_singer'))
           .fontColor(Color.White)
         Image(this.musicModel.cover)
           .width(this.curImgSize)
@@ -115,7 +161,7 @@ export struct MusicPlayerInfoComp {
       }
       .width('100%')
       .height('50%')
-      .margin({ top: $r('app.integer.music_info_margin_top') })
+      .margin({ top: $r('app.integer.foldable_screen_cases_music_info_margin_top') })
 
       /**
        * TODO：高性能知识点：歌词列表数据较多，不需要全部渲染上屏，采用LazyForEach，仅渲染可视区域的歌词

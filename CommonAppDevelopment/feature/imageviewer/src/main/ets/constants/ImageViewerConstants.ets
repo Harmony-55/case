@@ -18,4 +18,6 @@ export class ImageViewerConstants {
   static readonly ANIMATE_DURATION: number = 300;
   // swiper中缓存图片的数量
   static readonly SWIPER_CACHE_COUNT: number = 2;
+  // 测试文件名称
+  static readonly IMAGE_NAME: string = "imageviewer_test1.jpg";
 }

@@ -18,6 +18,7 @@ import effectKit from '@ohos.effectKit';
 import resourceManager from '@ohos.resourceManager';
 import window from '@ohos.window';
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import FaultLogger from '@ohos.faultLogger';
 
 /**
  * 实现步骤：
@@ -71,17 +72,25 @@ export struct MainPage {
     })
   }
 
+  async aboutToDisappear() {
+    let windowHight: window.Window = await window.getLastWindow(getContext(this));
+    await windowHight.setWindowLayoutFullScreen(false);
+  }
+
   build() {
     Column() {
       Swiper(this.swiperController) {
         // TODO 高性能知识点：此处为了演示场景，数量只有4个，使用ForEach，真实场景列表数量较多的场景，推荐使用LazyForEach+组件复用+缓存列表项实现
         ForEach(this.imgData, (item: Resource) => {
-          Image(item).borderRadius($r('app.integer.image_borderRadius'))
-            .margin({ top: $r('app.integer.image_margin_top') })
+          Image(item).borderRadius($r('app.integer.effectKit_image_borderRadius'))
+            .margin({ top: $r('app.integer.effectKit_image_margin_top') })
         })
       }
-      .width($r('app.string.swiper_width'))
-      .padding({ left: $r('app.integer.swiper_padding_left'), right: $r('app.integer.swiper_padding_right') })
+      .width($r('app.string.effectKit_swiper_width'))
+      .padding({
+        left: $r('app.integer.effectKit_swiper_padding_left'),
+        right: $r('app.integer.effectKit_swiper_padding_right')
+      })
       .autoPlay(true)
       .interval(this.swiperInterval)
       .duration(this.swiperDuration)
@@ -116,8 +125,8 @@ export struct MainPage {
         }
       })
     }
-    .width($r('app.string.column_width'))
-    .height($r('app.string.column_height'))
+    .width($r('app.string.effectKit_column_width'))
+    .height($r('app.string.effectKit_column_height'))
     .linearGradient({
       // 渐变方向
       direction: GradientDirection.Bottom,

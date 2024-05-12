@@ -22,7 +22,7 @@ Swiper() {
     Stack() {
       Text('功能栏')
         .textAlign(TextAlign.Center)
-        .margin({ top: $r('app.integer.margin_small'), left: $r('app.integer.default_padding') })
+        .margin({ top: $r('app.integer.swipersmoothvariation_margin_small'), left: $r('app.integer.swipersmoothvariation_default_padding') })
             // swiper第一个page
         this.GridBuilderFunction(this.dataPageOne, Const.GRID_DOUBLE_HEIGHT, Const.GRID_TEMPLATE)
     }

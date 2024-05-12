@@ -27,7 +27,7 @@
     "@ohos/imageviewer": "file:../../feature/imageviewer",
     // 列表编辑实现方案
     "@ohos/pendingitems": "file:../../feature/pendingitems",
-    // GBK转码UTF-8方案
+    // Axios获取网络GBK数据转换UTF-8网络数据
     "@ohos/gbktranscoding": 'file:../../feature/gbktranscoding',
     // 自定义增删tab页签
     "@ohos/handletabs": "file:../../feature/handletabs",
@@ -185,5 +185,37 @@
     "@ohos/xcomponentvsync": "file:../../feature/xcomponentvsync",
     // Web 长按自定义菜单
     "@ohos/webcustompressmenu": "file:../../feature/webcustompressmenu",
+    // 底部面板嵌套列表滑动案例
+    "@ohos/bottompanelslide": "file:../../feature/bottompanelslide",
+    // 视频弹幕功能
+    "@ohos/danmakuplayer": "file:../../feature/danmakuplayer",
+    // 列表项交换案例
+    "@ohos/listexchange": "file:../../feature/listexchange",
+    // tabContent内容可以在tabBar上显示并响应滑动事件案例
+    "@ohos/tabcontentoverflow": "file:../../feature/tabcontentoverflow",
+    // 表情聊天案例
+    "@ohos/chatwithexpression": "file:../../feature/chatwithexpression",
+    // 悬浮窗拖拽和吸附动画
+    "@ohos/floatwindow": "file:../../feature/floatwindow",
+    // 网格元素交换案例
+    "@ohos/gridexchange": "file:../../feature/gridexchange",
+    // 音乐播放转场一镜到底效果实现
+    "@ohos/miniplayeranimation": "file:../../feature/miniplayeranimation",
+    // 下拉展开图片和时间轴效果实现案例
+    "@ohos/refreshtimeline": "file:../../feature/refreshtimeline",
+    // Web页面长截图
+    "@ohos/webpagesnapshot": "file:../../feature/webpagesnapshot",
+    // Navigation路由拦截案例
+    "@ohos/navigationinterceptor": "file:../../feature/navigationinterceptor",
+    // 语音录制和声音动效实现
+    "@ohos/voicerecordynamiceffect": "file:../../feature/voicerecordynamiceffect",
+    // 图片混合案例
+    "@ohos/blendmode": "file:../../feature/blendmode",
+    // 首页下拉进入二楼效果案例
+    "@ohos/secondfloorloadanimation": "file:../../feature/secondfloorloadanimation",
+    // Text实现部分文本高亮和超链接样式
+    "@ohos/styledtext": "file:../../feature/styledtext",
+    // 全局弹窗封装案例
+    "@ohos/customdialog": "file:../../feature/customdialog",
   }
 }

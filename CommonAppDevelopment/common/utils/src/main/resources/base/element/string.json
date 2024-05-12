@@ -10,7 +10,7 @@
     },
     {
       "name": "ohos_id_text_size_body1",
-      "value": "16"
+      "value": "14"
     },
     {
       "name": "ohos_id_text_size_body2",
@@ -51,6 +51,14 @@
     {
       "name": "ohos_id_elements_margin_vertical_l",
       "value": "16"
+    },
+    {
+      "name": "ohos_global_state_dialog_sixty_percent",
+      "value": "60%"
+    },
+    {
+      "name": "ohos_global_state_dialog_hundred_percent",
+      "value": "100%"
     }
   ]
 }

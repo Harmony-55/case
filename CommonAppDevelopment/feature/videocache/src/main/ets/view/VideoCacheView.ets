@@ -22,6 +22,7 @@ import { HttpProxyCacheServer, HttpProxyCacheServerBuilder } from '@ohos/video-c
 import { handleTime } from '../utils/utils';
 import GlobalProxyServer from '../model/GlobalProxyServer';
 import AvPlayManager from '../model/VideoPlayerManager';
+import { Callback } from '@ohos.base';
 
 const SURFACE_W = 0.9; // 表面宽比例
 const SURFACE_H = 1.78; // 表面高比例
@@ -31,6 +32,8 @@ const SURFACE_WIDTH: number = 1920; // XComponent持有Surface的宽度
 const SURFACE_HEIGHT: number = 1080; // XComponent持有Surface的高度
 const SET_TIMEOUT_TIME: number = 10; // 计时器延迟时间
 const ANIMATION_DURATION: number = 500; // 动画总时长
+const Z_INDEX: number = 2;
+const DURATION: number = 400;
 
 /**
  * 1.XComponent组件绘制视频播放窗口。
@@ -53,6 +56,20 @@ export struct VideoCacheView {
   private componentController: XComponentController = new XComponentController();
   @StorageLink('playStatus') @Watch('updateImageStatus') playStatus: string = '';
   @StorageLink('currentCachePercent') currentCachePercent: number = 0;
+  private screenW: number = px2vp(display.getDefaultDisplaySync().width);
+  @State curFoldStatus: display.FoldStatus = 0;
+  private readonly DEVICESIZE: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
+  // 通知Navigation组件隐藏导航栏
+  @Consume('isFullScreen') isFullScreen: boolean;
+  private callBack: Callback<display.FoldStatus> = async (curFoldStatus: display.FoldStatus) => {
+    // 同一个状态重复触发不做处理
+    if (this.curFoldStatus === curFoldStatus) {
+      return;
+    }
+    // 缓存当前折叠状态
+    this.curFoldStatus = curFoldStatus;
+    this.hideNavBar(this.curFoldStatus);
+  }
 
   aboutToAppear() {
     // 执行加载动画
@@ -63,9 +80,45 @@ export struct VideoCacheView {
     this.windowHeight = display.getDefaultDisplaySync().height;
     this.xComponentWidth = this.windowWidth * SURFACE_W;
     this.xComponentHeight = this.xComponentWidth / SURFACE_H;
+    if (display.isFoldable()) {
+      this.regDisplayListener();
+    } else {
+      if (this.screenW >= this.DEVICESIZE) {
+        this.navigationAnimation(true);
+      } else {
+        this.navigationAnimation(false);
+      }
+    }
     // 初始化代理服务器
     const server: HttpProxyCacheServer = new HttpProxyCacheServerBuilder(getContext()).build();
     GlobalProxyServer?.getInstance()?.setServer(server);
+  }
+
+  /**
+   * 注册屏幕状态监听
+   * @returns {void}
+   */
+  regDisplayListener(): void {
+    this.hideNavBar(display.getFoldStatus());
+    display.on('foldStatusChange', this.callBack);
+  }
+
+  hideNavBar(status: number): void {
+    if (status === display.FoldStatus.FOLD_STATUS_FOLDED) {
+      this.navigationAnimation(false);
+    } else {
+      this.navigationAnimation(true);
+    }
+  }
+
+  // 隐藏navigation导航栏，设置为全屏。
+  navigationAnimation(isFullScreen: boolean): void {
+    animateTo({
+      duration: DURATION,
+      curve: Curve.EaseInOut,
+    }, () => {
+      this.isFullScreen = isFullScreen;
+    })
   }
 
   /**
@@ -91,6 +144,9 @@ export struct VideoCacheView {
    */
   aboutToDisappear(): void {
     AvPlayManager.getInstance().videoRelease();
+    if (display.isFoldable()) {
+      display.off('foldStatusChange', this.callBack);
+    }
   }
 
   /**
@@ -107,6 +163,22 @@ export struct VideoCacheView {
   build() {
     Column() {
       Stack({ alignContent: Alignment.Center }) {
+        Image($r("app.media.video_cache_cases_back"))
+          .width($r('app.integer.video_cache_cases_back_image_size'))
+          .height($r('app.integer.video_cache_cases_back_image_size'))
+          .onClick(() => {
+            DynamicsRouter.pop();
+            this.navigationAnimation(false);
+            if (display.isFoldable()) {
+              display.off('foldStatusChange', this.callBack);
+            }
+          })
+          .position({
+            x: $r('app.integer.video_cache_cases_back_image_position'),
+            y: $r('app.integer.video_cache_cases_back_image_position')
+          })
+          .fillColor(Color.White)
+          .zIndex(Z_INDEX)
         XComponent({
           id: 'xcomponent',
           type: 'surface',
@@ -142,6 +214,7 @@ export struct VideoCacheView {
       Row() {
         Image(this.isPlaying ? $r("app.media.video_cache_pause") : $r("app.media.video_cache_play"))
           .width($r('app.integer.video_cache_play_image_size'))
+          .id('videoSwitch')
           .onClick(() => {
             this.isPlaying = !this.isPlaying;
             if (this.isPlaying) {
@@ -157,7 +230,7 @@ export struct VideoCacheView {
         Stack({ alignContent: Alignment.Center }) {
           Progress({ value: this.currentCachePercent, total: TOTAL, type: ProgressType.Linear })
             .width($r('app.string.video_cache_progress_width_size'))
-            .color($r('app.color.cache_progress_color'))
+            .color($r('app.color.video_cache_progress_color'))
             .backgroundColor(Color.White)
 
           Progress({

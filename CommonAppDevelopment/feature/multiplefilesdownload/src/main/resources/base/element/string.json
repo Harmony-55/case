@@ -1,63 +1,63 @@
 {
   "string": [
     {
-      "name": "text_width_40",
+      "name": "multiple_files_download_text_width",
       "value": "40%"
     },
     {
-      "name": "relative_container_width",
+      "name": "multiple_files_download_relative_container_width",
       "value": "100%"
     },
     {
-      "name": "relative_container_height",
+      "name": "multiple_files_download_relative_container_height",
       "value": "30%"
     },
     {
-      "name": "row_width_50",
+      "name": "multiple_files_download_row_width",
       "value": "50%"
     },
     {
-      "name": "text_width_100",
+      "name": "multiple_files_download_row_text_width",
       "value": "100%"
     },
     {
-      "name": "row_width_100",
+      "name": "multiple_files_download_outer_row_width",
       "value": "100%"
     },
     {
-      "name": "transfer_list",
+      "name": "multiple_files_download_transfer_list",
       "value": "传输列表"
     },
     {
-      "name": "download_queue",
+      "name": "multiple_files_download_queue",
       "value": "下载队列  "
     },
     {
-      "name": "download_completed",
+      "name": "multiple_files_download_completed",
       "value": "下载已完成"
     },
     {
-      "name": "function_only_display_purposes",
+      "name": "multiple_files_download_function_only_display_purposes",
       "value": "功能仅做展示"
     },
     {
-      "name": "download_list",
+      "name": "multiple_files_download_list",
       "value": "下载列表"
     },
     {
-      "name": "file_upload",
+      "name": "multiple_files_download_file_upload",
       "value": "文件上传"
     },
     {
-      "name": "album_backup",
+      "name": "multiple_files_download_album_backup",
       "value": "相册备份"
     },
     {
-      "name": "row_height",
+      "name": "multiple_files_download_row_height",
       "value": "30%"
     },
     {
-      "name": "list_width",
+      "name": "multiple_files_download_list_width",
       "value": "100%"
     }
   ]

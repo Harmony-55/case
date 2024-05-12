@@ -17,10 +17,10 @@ import { ProductDataModel } from '../model/GoodsModel';
 
 // 商品列表数据源
 export const PRODUCT_DATA: Array<ProductDataModel> = [
-  new ProductDataModel(0, $r('app.media.product000'), $r('app.string.product_title000'), $r('app.string.product_price000')),
-  new ProductDataModel(1, $r('app.media.product001'), $r('app.string.product_title001'), $r('app.string.product_price001')),
-  new ProductDataModel(2, $r('app.media.product002'), $r('app.string.product_title002'), $r('app.string.product_price002')),
-  new ProductDataModel(3, $r('app.media.product003'), $r('app.string.product_title003'), $r('app.string.product_price003')),
-  new ProductDataModel(4, $r('app.media.product004'), $r('app.string.product_title004'), $r('app.string.product_price004')),
-  new ProductDataModel(5, $r('app.media.product005'), $r('app.string.product_title005'), $r('app.string.product_price005')),
+  new ProductDataModel(0, $r("app.media.nativeembed_product000"), $r("app.string.nativeembed_product_title000"), $r("app.string.nativeembed_product_price000")),
+  new ProductDataModel(1, $r("app.media.nativeembed_product001"), $r("app.string.nativeembed_product_title001"), $r("app.string.nativeembed_product_price001")),
+  new ProductDataModel(2, $r("app.media.nativeembed_product002"), $r("app.string.nativeembed_product_title002"), $r("app.string.nativeembed_product_price002")),
+  new ProductDataModel(3, $r("app.media.nativeembed_product003"), $r("app.string.nativeembed_product_title003"), $r("app.string.nativeembed_product_price003")),
+  new ProductDataModel(4, $r("app.media.nativeembed_product004"), $r("app.string.nativeembed_product_title004"), $r("app.string.nativeembed_product_price004")),
+  new ProductDataModel(5, $r("app.media.nativeembed_product005"), $r("app.string.nativeembed_product_title005"), $r("app.string.nativeembed_product_price005")),
 ];

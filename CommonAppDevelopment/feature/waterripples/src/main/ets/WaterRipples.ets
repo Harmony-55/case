@@ -25,16 +25,16 @@ export struct WaterRipples {
    */
   build() {
     Column() {
-      Text($r('app.string.sound_hound'))
+      Text($r('app.string.water_ripples_sound_hound'))
         .fontColor(Color.White)
         .fontSize(18)
-        .margin({ top: $r('app.integer.margin_large') })
+        .margin({ top: $r('app.integer.water_ripples_margin_large') })
 
       ButtonWithWaterRipples({ isListening: this.isListening })
 
-      Text(this.isListening ? $r('app.string.is_listening') : $r('app.string.click_to_listen'))
+      Text(this.isListening ? $r('app.string.water_ripples_is_listening') : $r('app.string.water_ripples_click_to_listen'))
         .fontColor(Color.White)
-        .margin({ bottom: $r('app.integer.margin_large') })
+        .margin({ bottom: $r('app.integer.water_ripples_margin_large') })
     }
     .backgroundColor(Color.Black)
     .justifyContent(FlexAlign.SpaceBetween)
@@ -84,12 +84,12 @@ struct ButtonWithWaterRipples {
         .opacity(this.delayOpacity)
         .scale(this.delayScale)
       Button() {
-        Image($r("app.media.ic_public_music_filled"))
+        Image($r("app.media.water_ripples_music_filled"))
           .width(50)
           .fillColor(Color.White)
       }
       .clickEffect({ level: ClickEffectLevel.HEAVY, scale: this.BUTTON_CLICK_SCALE })
-      .backgroundColor($r("app.color.music_icon"))
+      .backgroundColor($r("app.color.water_ripples_music_icon"))
       .type(ButtonType.Circle)
       .width(this.BUTTON_SIZE)
       .height(this.BUTTON_SIZE)

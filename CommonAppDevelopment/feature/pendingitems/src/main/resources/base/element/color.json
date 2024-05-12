@@ -1,14 +1,15 @@
 {
   "color": [
     {
-      "name": "white",
+      "name": "pendingitems_white",
       "value": "#FFFFFF"
-    },{
-      "name": "pageBcColor",
+    },
+    {
+      "name": "pendingitems_pageBcColor",
       "value": "#fff1f3f5"
     },
     {
-      "name": "borderColor",
+      "name": "pendingitems_borderColor",
       "value": "#ffdcdfdf"
     }
   ]

@@ -56,7 +56,6 @@ export struct ImageTheft {
     Column() {
       // 场景描述组件
       FunctionDescription({
-        title: $r("app.string.image_theft_title"),
         content: $r("app.string.image_theft_content")
       })
       // 输入框和按钮
@@ -138,7 +137,7 @@ export struct ImageTheft {
     request.addHeader('Referer', ref);
     request.skipMemoryCache(true)
       .diskCacheStrategy(new NONE())// 取消磁盘缓存
-      .errorholder($r('app.media.image_failed'), {
+      .errorholder($r("app.media.image_theft_failed"), {
         asyncSuccess: (data: ImageKnifeData) => {
           if (data.isPixelMap()) {
             this.imageKnifeOption.loadSrc = data.drawPixelMap?.imagePixelMap;
@@ -154,7 +153,7 @@ export struct ImageTheft {
               // TODO: 知识点：在这里获取到请求返回的图片，将图片赋值给imageKnifeOption.loadSrc。
               this.imageKnifeOption.loadSrc = data.drawPixelMap.imagePixelMap;
             } else {
-              this.imageKnifeOption.loadSrc = $r('app.media.image_failed');
+              this.imageKnifeOption.loadSrc = $r("app.media.image_theft_failed");
             }
           }
           return true;

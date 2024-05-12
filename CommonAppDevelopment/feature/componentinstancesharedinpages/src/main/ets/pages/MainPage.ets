@@ -15,6 +15,7 @@
 
 import { MainPageCommonConstants, CommonConstants} from '../model/CommonConstants';
 import promptAction from '@ohos.promptAction';
+import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 
 // 整个页面使用Scroll作为容器，实现页面内容滑动，Scroll中第一个组件设置为透明，并设置页面的事件穿透，用于显示和操作下层地图组件
 @Component
@@ -23,7 +24,6 @@ export struct MainPageComponent {
   @State transParentInitHeight: number = 0;
   @State pageHeight: number = 0;
   @Consume pageStackForComponentSharedPages: NavPathStack;
-  @Consume('pageStack') homePageStack: NavPathStack;
   // 用于调整下层地图组件和上层内容的手势响应区域，跟scroll的currentOffset相关
   @Consume mapResponseRegionHeight: number;
   private scrollCurOffset: number = 0;
@@ -40,17 +40,17 @@ export struct MainPageComponent {
           .height(this.transParentInitHeight)
           // 模拟页面的内容区域
           Column() {
-            Image($r('app.media.MainPageGrid'))
+            Image($r("app.media.componentinstancesharedinpages_main_page_grid"))
               .margin({top:CommonConstants.titleTextMargin})
               .width('100%')
               .onClick(() => {
                 this.pageStackForComponentSharedPages.pushPathByName("TakeTaxiDetailPage", null, false);
               })
-            Image($r('app.media.MainPageAds'))
+            Image($r("app.media.componentinstancesharedinpages_main_page_ads"))
               .width('100%')
               .onClick(() => {
                 // 调用Toast显示提示:此样式仅为案例展示
-                promptAction.showToast({ message: $r('app.string.demo_toast_tips')});
+                promptAction.showToast({ message: $r("app.string.componentinstancesharedinpages_demo_toast_tips")});
               })
           }
           .borderRadius(MainPageCommonConstants.contentAreaRadius)
@@ -95,7 +95,7 @@ export struct MainPageComponent {
     })
     // 主页侧滑返回瀑布流页面
     .onBackPressed(() => {
-      this.homePageStack.pop(true);
+      DynamicsRouter.pop();
       return true;
     })
   }

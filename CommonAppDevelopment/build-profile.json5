@@ -426,6 +426,66 @@
     {
       "name": "webcustompressmenu",
       "srcPath": "./feature/webcustompressmenu"
+    },
+    {
+      "name": "bottompanelslide",
+      "srcPath": "./feature/bottompanelslide"
+    },
+    {
+      "name": "danmakuplayer",
+      "srcPath": "./feature/danmakuplayer"
+    },
+    {
+      "name": "listexchange",
+      "srcPath": "./feature/listexchange"
+    },
+    {
+      "name": "tabcontentoverflow",
+      "srcPath": "./feature/tabcontentoverflow"
+    },
+    {
+      "name": "chatwithexpression",
+      "srcPath": "./feature/chatwithexpression"
+    },
+    {
+      "name": "floatwindow",
+      "srcPath": "./feature/floatwindow"
+    },
+    {
+      "name": "gridexchange",
+      "srcPath": "./feature/gridexchange"
+    },
+    {
+      "name": "miniplayeranimation",
+      "srcPath": "./feature/miniplayeranimation"
+    },
+    {
+      "name": "refreshtimeline",
+      "srcPath": "./feature/refreshtimeline"
+    },
+    {
+      "name": "webpagesnapshot",
+      "srcPath": "./feature/webpagesnapshot"
+    },
+    {
+      "name": "customdialog",
+      "srcPath": "./feature/customdialog"
+    },
+    {
+      "name": "navigationinterceptor",
+      "srcPath": "./feature/navigationinterceptor"
+    },
+    {
+      "name": "blendmode",
+      "srcPath": "./feature/blendmode"
+    },
+    {
+      "name": "secondfloorloadanimation",
+      "srcPath": "./feature/secondfloorloadanimation"
+    },
+    {
+      "name": "styledtext",
+      "srcPath": "./feature/styledtext"
     }
   ]
 }

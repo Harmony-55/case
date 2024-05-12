@@ -15,7 +15,7 @@
 
 import { STYLE_CONFIGURATION } from '../model/constantsData';
 
-const MAX_SHEET_COUNT = 6; // 最大页签数量
+const MAX_SHEET_COUNT = 5; // 最大页签数量
 const HIDE_CLOSE_SHEET_COUNT = 4; // 隐藏关闭按钮时页签数量
 
 @Component
@@ -34,12 +34,13 @@ export struct TabSheets {
 
   build() {
     Row({ space: STYLE_CONFIGURATION.TAB_BAR_ITEM_GUTTER }) {
+      // 性能知识点：此处为横向列表，列表项确定且数量较少，使用了ForEach，在列表项多的情况下，推荐使用LazyForeEach
       ForEach(this.tabArray, (item: number, index: number) => {
         Row({ space: STYLE_CONFIGURATION.TAB_BAR_CONTENT_GUTTER }) {
-          Image($r('app.media.ic_public_worldclock_filled'))
+          Image($r('app.media.handle_tabs_ic_public_worldclock_filled'))
             .width(STYLE_CONFIGURATION.ICON_SIZE)
             .aspectRatio(1)
-          Text($r('app.string.newSheet'))
+          Text($r('app.string.handletabs_handle_tabs_new_sheet'))
             .textOverflow({ overflow: TextOverflow.Clip })
             .maxLines(1)
             .flexShrink(1)
@@ -49,9 +50,10 @@ export struct TabSheets {
            */
           Stack() {
             if (this.tabArray.length < HIDE_CLOSE_SHEET_COUNT || this.middleIndex === index) {
-              Image($r('app.media.ic_public_cancel_filled'))
-                .width(STYLE_CONFIGURATION.ICON_SIZE)
+              Image($r('app.media.handle_tabs_ic_public_cancel_filled'))
+                .width(STYLE_CONFIGURATION.BIG_ICON_SIZE)
                 .aspectRatio(1)
+                .padding(STYLE_CONFIGURATION.BIG_ICON_PADDING)
                 .onClick(() => {
                   // 关闭页签
                   if (this.tabArray.length > 1) {
@@ -91,14 +93,15 @@ export struct TabSheets {
         }
       })
 
-      Image($r('app.media.ic_public_add_filled'))
-        .width(STYLE_CONFIGURATION.ICON_SIZE)
+      Image($r('app.media.handle_tabs_ic_public_add_filled'))
+        .width(STYLE_CONFIGURATION.BIG_ICON_SIZE)
         .aspectRatio(1)
+        .padding(STYLE_CONFIGURATION.BIG_ICON_PADDING)
         .onClick(() => {
           // 新增页签
           if (this.tabArray.length < MAX_SHEET_COUNT) {
             this.tabArray.push(this.tabArray.length);
-            let newTabIndex: number = this.tabArray.length - 1;
+            const newTabIndex: number = this.tabArray.length - 1;
             this.middleIndex = newTabIndex;
             animateTo({ duration: 200 }, () => {
               this.focusIndex = newTabIndex;
