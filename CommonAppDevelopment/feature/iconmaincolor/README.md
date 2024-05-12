@@ -115,7 +115,7 @@
     }
     ```
 
-5. 将RGB颜色格式转换为HSV格式，转换公式如图所示。![RGB转为HSV](src/main/resources/base/media/rgb_to_hsv.png)
+5. 将RGB颜色格式转换为HSV格式，转换公式如图所示。![RGB转为HSV](src/main/resources/base/media/icon_main_color_rgb_to_hsv.png)
 
     ```typescript
     ...
@@ -177,7 +177,7 @@
     }
     ```
    
-7. 将HSV格式转换为RGB格式，转换公式如图所示。![HSV转为RGB](src/main/resources/base/media/hsv_to_rgb.png)
+7. 将HSV格式转换为RGB格式，转换公式如图所示。![HSV转为RGB](src/main/resources/base/media/icon_main_color_hsv_to_rgb.png)
 
     ```typescript
     ...

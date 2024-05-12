@@ -32,48 +32,48 @@ export struct TabView {
       Tabs({ index: this.selectedIndex, barPosition: BarPosition.End, controller: this.controller }) {
         // 首页模块
         TabContent() {
-          Text($r('app.string.home'))
-            .fontSize($r('app.integer.title_font_size'))
+          Text($r('app.string.custom_tab_home'))
+            .fontSize($r('app.integer.custom_tab_title_font_size'))
             .padding(20)
         }
 
         // 新品模块
         TabContent() {
-          Text($r('app.string.news'))
-            .fontSize($r('app.integer.title_font_size'))
+          Text($r('app.string.custom_tab_news'))
+            .fontSize($r('app.integer.custom_tab_title_font_size'))
         }
 
         // 社区模块
         TabContent() {
-          Text($r('app.string.community'))
-            .fontSize($r('app.integer.title_font_size'))
+          Text($r('app.string.custom_tab_community'))
+            .fontSize($r('app.integer.custom_tab_title_font_size'))
         }
 
         // 购物车模块
         TabContent() {
-          Text($r('app.string.shopping_cart'))
-            .fontSize($r('app.integer.title_font_size'))
+          Text($r('app.string.custom_tab_shopping_cart'))
+            .fontSize($r('app.integer.custom_tab_title_font_size'))
         }
 
         // 我的模块
         TabContent() {
-          Text($r('app.string.mine'))
-            .fontSize($r('app.integer.title_font_size'))
+          Text($r('app.string.custom_tab_mine'))
+            .fontSize($r('app.integer.custom_tab_title_font_size'))
         }
       }
       .vertical(false)
       .scrollable(false)
       .layoutWeight(1)
       .backgroundColor('#ffdbd9d9')
-      .barHeight($r('app.integer.common_size_0'))
+      .barHeight($r('app.integer.custom_tab_common_size_0'))
       .onChange((index: number) => {
         this.selectedIndex = index;
       })
 
       // 自定义TabBar组件
       CustomTabBar({ selectedIndex: $selectedIndex })
-    }.width($r('app.string.full_size'))
-    .height($r('app.string.full_size'))
+    }.width($r('app.string.custom_tab_full_size'))
+    .height($r('app.string.custom_tab_full_size'))
   }
 }
 
@@ -95,7 +95,7 @@ struct CustomTabBar {
 
       })
     }
-    .height($r('app.integer.tab_bar_height_size'))
+    .height($r('app.integer.custom_tab_height_size'))
   }
 }
 
@@ -128,15 +128,15 @@ struct TabItem {
             Image(this.selectedIndex === this.tabBarIndex ? TABINFO[this.tabBarIndex].selectedIcon :
                   TABINFO[this.tabBarIndex].defaultIcon)
               .size({
-                width: $r('app.integer.community_image_size'),
-                height: $r('app.integer.community_image_size')
+                width: $r('app.integer.custom_tab_community_image_size'),
+                height: $r('app.integer.custom_tab_community_image_size')
               })
               .interpolation(ImageInterpolation.High) // TODO：知识点：使用interpolation属性对图片进行插值，使图片显示得更清晰
           }
-          .width($r('app.integer.community_image_container_size'))
-          .height($r('app.integer.community_image_container_size'))
+          .width($r('app.integer.custom_tab_community_image_container_size'))
+          .height($r('app.integer.custom_tab_community_image_container_size'))
           // TODO：知识点：通过设置borderRadius以及margin的top值实现圆弧外轮廓效果。
-          .borderRadius($r('app.integer.community_image_container_border_radius_size'))
+          .borderRadius($r('app.integer.custom_tab_community_image_container_border_radius_size'))
           .margin({ top: ARC_MARGIN_TOP })
           .backgroundColor(Color.White)
           .justifyContent(FlexAlign.Center)
@@ -148,15 +148,15 @@ struct TabItem {
               // TODO：知识点：使用interpolation属性对图片进行插值，使图片显示得更清晰
               .interpolation(ImageInterpolation.High)
               .size(this.selectedIndex === HOME_TAB_BAR_INDEX && this.selectedIndex === this.tabBarIndex ?
-                { width: $r('app.integer.community_image_size'), height: $r('app.integer.community_image_size') } :
+                { width: $r('app.integer.custom_tab_community_image_size'), height: $r('app.integer.custom_tab_community_image_size') } :
                 {
-                  width: $r('app.integer.tab_bar_image_size'),
-                  height: $r('app.integer.tab_bar_image_size')
+                  width: $r('app.integer.custom_tab_image_size'),
+                  height: $r('app.integer.custom_tab_image_size')
                 })
               // TODO：知识点：通过offset控制图片的纵向偏移。
               .offset({
                 y: (this.selectedIndex === this.tabBarIndex && this.selectedIndex !== COMMUNITY_TAB_BAR_INDEX) ?
-                this.iconOffset : $r('app.integer.common_size_0')
+                this.iconOffset : $r('app.integer.custom_tab_common_size_0')
               })
               // TODO：知识点：组件的某些通用属性变化时，可以通过属性动画animation实现过渡效果。本示例的动画效果是tabBar的图片向上偏移一小段距离
               .animation({
@@ -167,19 +167,19 @@ struct TabItem {
               })
           }
           .width(this.selectedIndex === HOME_TAB_BAR_INDEX && this.selectedIndex === this.tabBarIndex ?
-          $r('app.integer.community_image_size') : $r('app.integer.tab_bar_image_container_size'))
+          $r('app.integer.custom_tab_community_image_size') : $r('app.integer.custom_tab_image_container_size'))
           .height(this.selectedIndex === HOME_TAB_BAR_INDEX && this.selectedIndex === this.tabBarIndex ?
-          $r('app.integer.community_image_size') : $r('app.integer.tab_bar_image_container_size'))
+          $r('app.integer.custom_tab_community_image_size') : $r('app.integer.custom_tab_image_container_size'))
           .justifyContent(FlexAlign.Center)
         }
       }
 
       Text(TABINFO[this.tabBarIndex].title)
-        .fontSize($r('app.integer.tab_bar_text_font_size'))
-        .fontColor(this.selectedIndex === this.tabBarIndex ? $r('app.color.selected_text_color') : Color.Black)
+        .fontSize($r('app.integer.custom_tab_text_font_size'))
+        .fontColor(this.selectedIndex === this.tabBarIndex ? $r('app.color.custom_tab_selected_text_color') : Color.Black)
         .visibility(this.selectedIndex === HOME_TAB_BAR_INDEX && this.selectedIndex === this.tabBarIndex ? Visibility.None : Visibility.Visible)
     }
-    .width($r('app.integer.tab_bar_height_size'))
+    .width($r('app.integer.custom_tab_height_size'))
     .onClick(() => {
       // 更新被选中的tabBar下标
       this.selectedIndex = this.tabBarIndex;

@@ -13,8 +13,9 @@
 * limitations under the License.
 */
 
-import { RouterInfo } from '../constants/RouterInfo';
 import { logger } from '@ohos/base';
+import { RouterInfo } from '../constants/RouterInfo';
+import { Interceptor } from '../interceptor/Interceptor';
 
 /**
  * 动态路由
@@ -51,8 +52,7 @@ export class DynamicsRouter {
   }
 
   // 注册router
-  public static createNavPathStack(navPathStack: NavPathStack): void {
-    DynamicsRouter.navPathStack = navPathStack;
+  public static init(): void {
     // 初始化时来源页为未定义
     DynamicsRouter.routerStack.push(RouterInfo.HOME_PAGE)
     logger.info(`DynamicsRouter create routerStack Home is: ${RouterInfo.HOME_PAGE.moduleName} + ${RouterInfo.HOME_PAGE.pageName}`);
@@ -72,28 +72,31 @@ export class DynamicsRouter {
   public static async push(routerInfo: RouterInfo, param?: string): Promise<void> {
     const pageName: string = routerInfo.pageName;
     const moduleName: string = routerInfo.moduleName;
-    const FullScreenArray: string[] = ['@ohos/foldablescreencases'];
     // 动态加载模块是否成功
     let isImportSucceed: boolean = false;
-    // 模块是否需要转场动画
-    let isNeedFullScreen: boolean = true;
-    // TODO：知识点：通过动态import的方式引入模块，在需要进入页面时才加载模块，可以减少主页面的初始化时间及占用的内存
-    await import(moduleName).then((result: ESObject) => {
-      // 动态加载模块成功时，通过模块中的harInit接口加载页面
-      result.harInit(pageName);
+    // entry模块不需要动态加载源码
+    if (routerInfo.moduleName === RouterInfo.HOME_PAGE.moduleName) {
       isImportSucceed = true;
-      if (FullScreenArray.includes(moduleName)) {
-        isNeedFullScreen = false;
-      }
-    }, (error: ESObject) => {
-      // 动态加载模块失败时，打印错误日志
-      logger.error(LOGGER_TAG, error);
-    });
+    } else {
+      // TODO：知识点：通过动态import的方式引入模块，在需要进入页面时才加载模块，可以减少主页面的初始化时间及占用的内存
+      await import(moduleName).then((result: ESObject) => {
+        // 动态加载模块成功时，通过模块中的harInit接口加载页面
+        result.harInit(pageName);
+        isImportSucceed = true;
+      }, (error: ESObject) => {
+        // 动态加载模块失败时，打印错误日志
+        logger.error(LOGGER_TAG, error);
+      });
+    }
     if (isImportSucceed) {
+      // TODO：知识点：在路由模块的动态路由.push()中调用拦截方法，此处必须等待动态路由加载完成后再进行拦截，否则页面加载不成功，导致无法注册拦截的函数，出现拦截失效。
+      if (Interceptor.interceptor(routerInfo, param)) {
+        return;
+      }
       // 使用moduleName和pageName生成builderName，通过pushPath加载页面
       const builderName: string = moduleName + "/" + pageName;
       // 查找到对应的路由栈进行跳转
-      DynamicsRouter.getNavPathStack().pushPath({ name: builderName, param: param }, isNeedFullScreen);
+      DynamicsRouter.getNavPathStack().pushPath({ name: builderName, param: param });
       // 自定义栈也加入指定页面
       DynamicsRouter.routerStack.push(routerInfo);
       const referrerModel: RouterInfo = DynamicsRouter.routerStack[DynamicsRouter.routerStack.length - 2];

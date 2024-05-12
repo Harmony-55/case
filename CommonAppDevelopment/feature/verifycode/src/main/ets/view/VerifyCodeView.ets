@@ -24,11 +24,11 @@ function verifyCodeUnitStyle() {
   .fontSize($r("sys.float.ohos_id_text_size_body1"))
   .fontWeight(VerifyCodeConstants.VERIFY_CODE_FONTWEIGHT)
   .textAlign(TextAlign.Center)
-  .width($r("app.integer.code_unit_with"))
+  .width($r("app.integer.verify_code_code_unit_with"))
   .height('100%')
-  .margin({ left: $r("app.integer.code_unit_margin"), right: $r("app.integer.code_unit_margin") })
+  .margin({ left: $r("app.integer.verify_code_code_unit_margin"), right: $r("app.integer.verify_code_code_unit_margin") })
   .border({
-    width: { bottom: $r("app.integer.code_border_width") },
+    width: { bottom: $r("app.integer.verify_code_code_border_width") },
     color: { bottom: Color.Grey },
     style: { bottom: BorderStyle.Solid }
   })
@@ -64,7 +64,7 @@ struct VerifyCodeComponentWithoutCursor {
    */
   listen() {
     this.inputController.on("insertText", (text: string) => {
-      if (this.codeText.length >= this.verifyCodeLength || isNaN(Number(text))) {
+      if (this.codeText.length >= this.verifyCodeLength || isNaN(Number(text)) || text === ' ') {
         return;
       }
       this.codeText += text;
@@ -118,7 +118,7 @@ struct VerifyCodeComponentWithoutCursor {
       }
     })
     .backgroundColor(Color.Transparent)
-    .height($r("app.integer.verify_code_height"))
+    .height($r("app.integer.verify_code_verify_code_height"))
     .margin({ left: $r("sys.float.ohos_id_card_margin_start"), right: $r("sys.float.ohos_id_card_margin_start") })
     .defaultFocus(true)
     .onClick(() => {

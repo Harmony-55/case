@@ -15,7 +15,7 @@
 
 import libaki from 'libaki_use_practice.so'; // 导入自定义AKI插件
 import { FunctionDescription } from '@ohos/base';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 
 /**
  * 本示例介绍使用AKI编写的C++函数实现跨线程调用JS函数场景。在ArkTS侧使用AKI的JSBind.bindFunction绑定
@@ -27,9 +27,9 @@ import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
 export struct AkiView {
   @StorageLink('akiViewValue') akiViewValue: number = 0;
   // 描述标题
-  @State title: Resource = $r('app.string.common_title');
+  @State title: Resource = $r('app.string.aki_use_practice_title');
   // 描述详情
-  @State content: Resource = $r('app.string.common_content');
+  @State content: Resource = $r('app.string.aki_use_practice_content');
 
   aboutToAppear(): void {
     // 页面加载重置变量值
@@ -42,14 +42,14 @@ export struct AkiView {
       FunctionDescription({ title: this.title, content: this.content })
 
       Text(this.akiViewValue.toString())
-        .fontSize($r('app.integer.common_fontSize'))
+        .fontSize($r('app.integer.aki_use_practice_fontSize'))
         .fontWeight(FontWeight.Bold)
-        .margin($r('app.integer.common_margin'))
+        .margin($r('app.integer.aki_use_practice_margin'))
 
-      Button($r('app.string.page_button'))
-        .width($r('app.string.common_button_width'))
-        .height($r('app.integer.common_button_height'))
-        .fontSize($r('app.integer.common_button_fontSize'))
+      Button($r('app.string.aki_use_practice_page_button'))
+        .width($r('app.string.aki_use_practice_button_width'))
+        .height($r('app.integer.aki_use_practice_button_height'))
+        .fontSize($r('app.integer.aki_use_practice_button_fontSize'))
         .onClick(() => {
           // TODO：知识点：使用AKI的JSBind.bindFunction绑定JavaScript全局函数。这里第一个参数"akiAccumulate"用于指定绑定的JavaScript函数名，用于Native索引。第二个参数是被绑定的JavaScript函数体。
           libaki.JSBind.bindFunction("akiAccumulate", (values: number) => {
@@ -61,9 +61,9 @@ export struct AkiView {
           libaki.AkiThreadsCallJs(this.akiViewValue);
         })
     }
-    .height($r('app.string.common_size'))
+    .height($r('app.string.aki_use_practice_size'))
     .padding($r('app.string.ohos_id_card_padding_start'))
-    .width($r('app.string.common_size'))
+    .width($r('app.string.aki_use_practice_size'))
 
   }
 }

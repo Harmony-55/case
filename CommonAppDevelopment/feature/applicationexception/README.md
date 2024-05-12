@@ -62,7 +62,7 @@ export function eventSubscription() {
 3. @StorageLink('appEventGroups')接收订阅事件函数传递的事件组信息，调用getFaultMessage函数对信息进行处理，将处理后的信息通过 this.faultDataSource.pushData(message)
    添加到懒加载数据源中，并通过this.faultDataSource.persistenceStorage()执行持久化存储，最后通过使用LazyForEach将数据信息加载到页面上。
    具体源码参考[ApplicationException.ets](./src/main/ets/view/ApplicationException.ets)
-```
+```typescript
 @Component
 struct FaultArea {
   // 懒加载数据源
@@ -71,7 +71,10 @@ struct FaultArea {
   @StorageLink('faultDataSourceLength') faultDataSourceLength: number = 0;
   // 双向数据绑定事件组，与AppStorage.setOrCreate进行绑定，此变量发生变化触发getFaultMessage函数
   @StorageLink('appEventGroups') @Watch('getFaultMessage') appEventGroups: Array<hiAppEvent.AppEventGroup> = [];
+  // 被点击的异常事件下标
   @Consume eventIndex: number;
+  // 异常触发标识
+  @StorageLink('faultSign') faultSign: boolean = false;
 
   async aboutToAppear() {
     logger.info(TAG, `aboutToAppear start`);
@@ -121,18 +124,19 @@ struct FaultArea {
       } else {
         ListItem() {
           // 根据被点击事件的下标响应指定的信息
-          Text(this.eventIndex === 0 ? $r('app.string.crash_event_message') :
-            (this.eventIndex === 1 ? $r('app.string.freeze_event_message') :
-              (this.faultSign ? $r('app.string.data_delay_toast') :
-              $r('app.string.no_message'))))
+          Text(this.eventIndex === 0 ? $r('app.string.application_exception_crash_event_message') :
+            (this.eventIndex === 1 ? $r('app.string.application_exception_freeze_event_message') :
+              (this.faultSign ? $r('app.string.application_exception_data_delay_toast') :
+              $r('app.string.application_exception_no_message'))))
         }
       }
     }
-    .width('92%')
+    .width('100%')
     .height(300)
-    .shadow(ShadowStyle.OUTER_DEFAULT_SM)
+    .shadow(ShadowStyle.OUTER_DEFAULT_XS)
     .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
     .padding($r('app.string.ohos_id_card_padding_start'))
+    .margin({ top: $r('app.string.ohos_id_elements_margin_vertical_l') })
   }
 }
 ```

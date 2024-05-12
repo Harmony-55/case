@@ -107,7 +107,23 @@
           "@ohos/highlightguide",
           "@ohos/wordrecognition",
           "@ohos/analogclock",
-          "@ohos/webcustompressmenu"
+          "@ohos/webcustompressmenu",
+          "@ohos/bottompanelslide",
+          "@ohos/danmakuplayer",
+          "@ohos/listexchange",
+          "@ohos/tabcontentoverflow",
+          "@ohos/chatwithexpression",
+          "@ohos/floatwindow",
+          "@ohos/gridexchange",
+          "@ohos/miniplayeranimation",
+          "@ohos/refreshtimeline",
+          "@ohos/webpagesnapshot",
+          "@ohos/navigationinterceptor",
+          "@ohos/voicerecordynamiceffect",
+          "@ohos/blendmode",
+          "@ohos/secondfloorloadanimation",
+          "@ohos/styledtext",
+          "@ohos/customdialog",
         ]
       }
     }

@@ -39,7 +39,7 @@ Stack() {
         .objectFit(ImageFit.Auto)
         .width('100%')
         .height('100%')
-        .borderRadius($r('app.string.main_page_top_borderRadius'))
+        .borderRadius($r('app.string.swipercomponent_main_page_top_borderRadius'))
       // 轮播图底部蒙层
        Stack() {
          Column() {
@@ -51,8 +51,8 @@ Stack() {
          .borderRadius({
             topLeft: 0,
             topRight: 0,
-            bottomLeft: $r('app.string.main_page_top_borderRadius'),
-            bottomRight: $r('app.string.main_page_top_borderRadius')
+            bottomLeft: $r('app.string.swipercomponent_main_page_top_borderRadius'),
+            bottomRight: $r('app.string.swipercomponent_main_page_top_borderRadius')
           })
 
           Text(item.name)
@@ -61,7 +61,7 @@ Stack() {
             .fontSize(16)
             .fontColor(Color.White)
             .textAlign(TextAlign.Start)
-            .padding($r('app.string.main_page_padding5'))
+            .padding($r('app.string.swipercomponent_main_page_padding5'))
         }
         .height('17%')
 }

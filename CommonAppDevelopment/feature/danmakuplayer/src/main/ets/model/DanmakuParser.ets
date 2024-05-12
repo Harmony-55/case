@@ -54,8 +54,8 @@ export class DanmakuParser extends BaseDanmakuParser {
       let item: SpecialDanmaku = this.mContext.mDanmakuFactory.createDanmakuByContext(Number(sourceItem.DanmakuType), this.mContext);
       if(item !== null){
         item.setTime(Number.parseFloat(sourceItem.time));
-        const textBaseSize = getContext(this).resourceManager.getNumber($r("app.float.text_base_size"))
-        const baseDispDensity = getContext(this).resourceManager.getNumber($r("app.float.base_disp_density"))
+        const textBaseSize = getContext(this).resourceManager.getNumber($r("app.float.danmaku_player_time_text_base_size"))
+        const baseDispDensity = getContext(this).resourceManager.getNumber($r("app.float.danmaku_player_time_base_disp_density"))
         item.textSize = textBaseSize * Number.parseFloat(sourceItem.textSize) * (this.mDispDensity * 0.8);
         item.textColor = Number(sourceItem.textColor);
         item.textShadowColor = Number(sourceItem.textShadowColor);

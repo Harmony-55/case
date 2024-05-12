@@ -1,92 +1,84 @@
 {
   "string": [
     {
-      "name": "page_show",
-      "value": "page from package"
-    },
-    {
-      "name": "image_request_fail",
+      "name": "photopickandsave_image_request_fail",
       "value": "图片加载失败，请检查网络"
     },
     {
-      "name": "image_request_success",
+      "name": "photopickandsave_image_request_success",
       "value": "图片下载到图库成功"
     },
     {
-      "name": "title",
+      "name": "photopickandsave_title",
       "value": "下载并保存网络图片"
     },
     {
-      "name": "content",
+      "name": "photopickandsave_content",
       "value": "本示例介绍使用http、photoAccessHelper、fs接口从网络下载图片的场景。"
     },
     {
-      "name": "upload_desc",
+      "name": "photopickandsave_upload_desc",
       "value": "本示例介绍使用PhotoViewPicker选择图片预览的场景,点击“+”从图库中选择图片，并在当前当前页面显示选择的图片。"
     },
     {
-      "name": "MainAbility_label",
+      "name": "photopickandsave_MainAbility_label",
       "value": "图片处理"
     },
     {
-      "name": "recently_added",
+      "name": "photopickandsave_recently_added",
       "value": "最近添加"
     },
     {
-      "name": "next",
-      "value": "下一步"
-    },
-    {
-      "name": "choice_photo",
+      "name": "photopickandsave_choice_photo",
       "value": "选照片"
     },
     {
-      "name": "choice_video",
+      "name": "photopickandsave_choice_video",
       "value": "选视频"
     },
 
     {
-      "name": "photograph",
+      "name": "photopickandsave_photograph",
       "value": "拍照"
     },
     {
-      "name": "take_video",
+      "name": "photopickandsave_take_video",
       "value": "拍视频"
     },
     {
-      "name": "choice_number",
+      "name": "photopickandsave_choice_number",
       "value": "最多选择六张图片"
     },
     {
-      "name": "user_tip",
+      "name": "photopickandsave_user_tip",
       "value": "功能开发中"
     },
     {
-      "name": "picker_save",
+      "name": "photopickandsave_picker_save",
       "value": "下载到指定路径"
     },
     {
-      "name": "photo_preview",
+      "name": "photopickandsave_photo_preview",
       "value": "选择图片预览"
     },
     {
-      "name": "download_photo",
+      "name": "photopickandsave_download_photo",
       "value": "下载保存图片到图库"
     },
     {
-      "name": "save_picture",
+      "name": "photopickandsave_save_picture",
       "value": "下载保存图片到指定路径成功"
     },
     {
-      "name": "savebutton_width",
+      "name": "photopickandsave_savebutton_width",
       "value": "143"
     },
     {
-      "name": "button_height",
+      "name": "photopickandsave_button_height",
       "value": "43"
     },
     {
-      "name": "request_permissions_reason",
+      "name": "photopickandsave_request_permissions_reason",
       "value": "user_grant"
     }
   ]

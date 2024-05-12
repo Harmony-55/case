@@ -23,7 +23,6 @@ import { logger } from '@ohos/base/Index';
 import { Configuration } from '@ohos.app.ability.Configuration';
 import display from '@ohos.display';
 import { BusinessError } from '@ohos.base';
-import { KeyboardAvoidMode } from '@ohos.arkui.UIContext';
 // 日期数据持久化数据模块
 import { DataManager, DateModel } from '@ohos/customcalendarpickerdialog/Index';
 import webview from '@ohos.web.webview';
@@ -138,8 +137,11 @@ export default class EntryAbility extends UIAbility {
       // 存储当前窗口高度
       AppStorage.setOrCreate('screenHeight', screenHeight);
 
-      // TODO: 知识点：设置监听键盘变化，控制虚拟键盘抬起时页面的避让模式
-      windowClass.getUIContext().setKeyboardAvoidMode(KeyboardAvoidMode.RESIZE);
+      // TODO: 知识点：设置监听键盘变化，控制虚拟键盘抬起时页面避让
+      let bottomAvoidArea = windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR).bottomRect.height;
+      windowClass.on('keyboardHeightChange',(data)=>{
+        AppStorage.setOrCreate('keyboardHeight',data - bottomAvoidArea);
+      })
     });
 
     // 获取当前的颜色模式并保存

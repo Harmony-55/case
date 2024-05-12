@@ -1,4 +1,4 @@
-# Axios获取解析网络数据
+# Axios获取网络GBK数据转换UTF-8网络数据
 
 ### 介绍
 
@@ -6,7 +6,7 @@
 
 ### 效果图预览
 
-<img src="../../product/entry/src/main/resources/base/media/friends_book.jpeg" width="200">
+<img src="../../product/entry/src/main/resources/base/media/gbk_friends_book.jpeg" width="200">
 
 **使用说明**
 

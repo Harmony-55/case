@@ -88,7 +88,7 @@
     }
    ```
 
-4. 保存图片。将裁剪后的图片保存。源码参考[FileUtil.ets](./src/main/ets/util/FileUtil.ets)。
+4. 保存图片。将裁剪后的图片保存到沙箱路径。源码参考[FileUtil.ets](./src/main/ets/util/FileUtil.ets)。沙箱路径与物理路径的关系可查阅[应用文件分享](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/share-app-file-0000001821000041)
 
    ```typescript
    export async function savePixelMap(context: Context, pm: PixelMap): Promise<string> {

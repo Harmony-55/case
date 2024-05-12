@@ -125,26 +125,26 @@ struct SearchComponent {
   build() {
     Column({ space: MARGIN_VERTICAL }) {
       // 原生Text组件
-      Text($r('app.string.mall')).fontSize($r('app.string.ohos_id_text_size_body1'))
+      Text($r("app.string.nativeembed_mall")).fontSize($r('app.string.ohos_id_text_size_body1'))
       Row() {
-        Image($r('app.media.search_icon'))
-          .width($r('app.integer.search_icon_width'))
-          .margin({ left: $r('app.integer.left_margin') })
-        Text($r('app.string.search_text_placeholder'))
+        Image($r("app.media.nativeembed_search_icon"))
+          .width($r("app.integer.nativeembed_search_icon_width"))
+          .margin({ left: $r("app.integer.nativeembed_left_margin") })
+        Text($r("app.string.nativeembed_search_text_placeholder"))
           .fontSize($r('app.string.ohos_id_text_size_body2'))
           .opacity(OPACITY)
           .fontColor($r('app.color.ohos_id_color_foreground'))
-          .margin({ left: $r('app.integer.left_margin') })
+          .margin({ left: $r("app.integer.nativeembed_left_margin") })
       }
-      .width($r('app.string.full_percent'))
-      .margin($r('app.integer.row_margin'))
-      .height($r('app.integer.search_row_height'))
+      .width($r("app.string.nativeembed_full_percent"))
+      .margin($r("app.integer.nativeembed_row_margin"))
+      .height($r("app.integer.nativeembed_search_row_height"))
       .backgroundColor($r('app.color.ohos_id_color_background'))
-      .borderRadius($r('app.integer.search_border_radius'))
+      .borderRadius($r("app.integer.nativeembed_search_border_radius"))
       .onClick(() => {
         // 点击搜索框提示
         promptAction.showToast({
-          message: $r('app.string.prompt_text')
+          message: $r("app.string.nativeembed_prompt_text")
         });
       })
       Grid() {
@@ -152,7 +152,7 @@ struct SearchComponent {
         ForEach(PRODUCT_DATA, (item: ProductDataModel, index: number) => {
           GridItem() {
             Column({ space: MARGIN_VERTICAL }) {
-              Image(item.uri).width($r('app.integer.image_size'))
+              Image(item.uri).width($r("app.integer.nativeembed_image_size"))
               Row({ space: MARGIN_VERTICAL }) {
                 Text(item.title).fontSize($r('app.string.ohos_id_text_size_body3'))
                 Text(item.price).fontSize($r('app.string.ohos_id_text_size_body3'))
@@ -161,8 +161,8 @@ struct SearchComponent {
             .backgroundColor($r('app.color.ohos_id_color_background'))
             .alignItems(HorizontalAlign.Center)
             .justifyContent(FlexAlign.Center)
-            .width($r('app.string.full_percent'))
-            .height($r('app.string.full_percent'))
+            .width($r("app.string.nativeembed_full_percent"))
+            .height($r("app.string.nativeembed_full_percent"))
             .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
           }
         })
@@ -171,8 +171,8 @@ struct SearchComponent {
       .rowsTemplate('1fr 1fr 1fr')
       .rowsGap($r('app.string.ohos_id_elements_margin_vertical_m'))
       .columnsGap($r('app.string.ohos_id_elements_margin_vertical_m'))
-      .width($r('app.string.full_percent'))
-      .height($r('app.string.sixty_percent'))
+      .width($r("app.string.nativeembed_full_percent"))
+      .height($r("app.string.nativeembed_sixty_percent"))
       .backgroundColor($r('app.color.ohos_id_color_sub_background'))
     }
     .padding($r('app.string.ohos_id_card_margin_start'))
@@ -200,7 +200,7 @@ export struct WebViewDemo {
         NodeContainer(this.nodeControllerMap.get(componentId));
       }, (embedId: string) => embedId)
       // web组件加载本地test.html页面
-      Web({ src: $rawfile("view.html"), controller: this.browserTabController })
+      Web({ src: $rawfile("nativeembed_view.html"), controller: this.browserTabController })
         .backgroundColor($r('app.color.ohos_id_color_sub_background'))
         .zoomAccess(false) // 不允许执行缩放
         .enableNativeEmbedMode(true) // TODO: 知识点：通过enableNativeEmbedMode（）配置同层渲染开关

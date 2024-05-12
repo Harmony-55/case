@@ -26,34 +26,34 @@ export struct CommentView {
     Column() {
       Row() {
         Image(this.comment.avatar)
-          .width($r('app.integer.image_avatar_width'))
-          .height($r('app.integer.image_avatar_height'))
-          .borderRadius($r('app.integer.image_avatar_border_radius'))
+          .width($r('app.integer.image_comment_image_avatar_width'))
+          .height($r('app.integer.image_comment_image_avatar_height'))
+          .borderRadius($r('app.integer.image_comment_image_avatar_border_radius'))
         Column() {
           Text(this.comment.name)
           Text(this.comment.time)
         }
         .alignItems(HorizontalAlign.Start)
         .margin({
-          left: $r('app.integer.comment_column_info_margin_left')
+          left: $r('app.integer.image_comment_comment_column_info_margin_left')
         })
       }
-      .width($r('app.string.percent_100'))
+      .width($r('app.string.image_comment_percent_100'))
 
       Text(this.comment.comment)
-        .width($r('app.string.percent_100'))
+        .width($r('app.string.image_comment_percent_100'))
         .margin({
-          top: $r('app.integer.text_comment_margin_top')
+          top: $r('app.integer.image_comment_text_comment_margin_top')
         })
       // 如果评论中有图片，则显示List组件
       if (this.comment.images.length > 0) {
         ImageListView({ selectedImages: this.comment.images })
           .margin({
-            top: $r('app.integer.list_comment_image_margin_top')
+            top: $r('app.integer.image_comment_list_comment_image_margin_top')
           })
       }
     }
-    .width($r('app.string.percent_100'))
-    .padding($r('app.integer.view_comment_padding'))
+    .width($r('app.string.image_comment_percent_100'))
+    .padding($r('app.integer.image_comment_view_comment_padding'))
   }
 }

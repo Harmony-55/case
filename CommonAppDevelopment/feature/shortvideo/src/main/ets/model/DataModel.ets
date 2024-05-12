@@ -23,6 +23,7 @@ export interface VideoData {
   time: string;
   controller: VideoController;
   auto: boolean;
+  duration: number; // 视频时长
   head: Resource;
   likeCount: string;
   commentCount: string;
@@ -31,6 +32,7 @@ export interface VideoData {
   hotspot: string;
   play: boolean;
   index: number;
+  commentDataSource: CommentDataSource;
 }
 
 // 继承自BasicDataSource的子类，重写了方法
@@ -57,5 +59,59 @@ export class TopTabContent extends BasicDataSource {
   public pushData(data: string): void {
     this.tabContent.push(data);
     this.notifyDataAdd(this.tabContent.length - 1);
+  }
+}
+
+/**
+ * 评论属性
+ */
+@Observed
+export class Comment {
+  id?: string; // 评论id
+  avatar?: Resource; // 评论人头像
+  name?: string; // 评论人昵称
+  commentContent?: string; // 评论内容
+  timeAgo?: string; // 评论时间
+  address?: string; // 评论地址
+  likeCount?: string; // 评论的点赞人数
+}
+
+/**
+ * 评论数据源
+ */
+@Observed
+export class CommentDataSource extends BasicDataSource {
+  private commentArray: Comment[] = [];
+
+  public totalCount(): number {
+    return this.commentArray.length;
+  }
+
+  /**
+   * 获取指定索引数据
+   * @param index
+   * @returns
+   */
+  public getData(index: number): Comment {
+    return this.commentArray[index];
+  }
+
+  /**
+   * 改变单个数据
+   * @param index
+   * @param data
+   */
+  public addData(index: number, data: Comment): void {
+    this.commentArray.splice(index, 0, data);
+    this.notifyDataAdd(index);
+  }
+
+  /**
+   * 添加数据
+   * @param data
+   */
+  public pushData(data: Comment): void {
+    this.commentArray.push(data);
+    this.notifyDataAdd(this.commentArray.length - 1);
   }
 }

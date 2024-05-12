@@ -1,80 +1,168 @@
 {
   "integer": [
     {
-      "name": "common_padding_top",
+      "name": "bar_chart_padding_top",
       "value": 5
     },
     {
-      "name": "common_margin_left",
+      "name": "bar_chart_margin_left",
       "value": 10
     },
     {
-      "name": "common_radius",
+      "name": "bar_chart_radius",
       "value": 10
     },
     {
-      "name": "common_padding",
+      "name": "bar_chart_padding",
       "value": 10
     },
     {
-      "name": "font_size_24",
+      "name": "bar_chart_health_font_size_twenty_four",
       "value": 24
     },
     {
-      "name": "font_size_20",
+      "name": "bar_chart_health_font_size_twenty",
       "value": 20
     },
     {
-      "name": "font_size_18",
+      "name": "bar_chart_health_font_size_eighteen",
       "value": 18
     },
     {
-      "name": "margin_5",
+      "name": "bar_chart_health_margin_five",
       "value": 5
     },
     {
-      "name": "margin_10",
+      "name": "bar_chart_health_margin_ten",
       "value": 10
     },
     {
-      "name": "margin_20",
+      "name": "bar_chart_health_margin_twenty",
       "value": 20
     },
     {
-      "name": "padding_4",
+      "name": "bar_chart_health_padding_four",
       "value": 4
     },
     {
-      "name": "padding_10",
+      "name": "bar_chart_health_padding_ten",
       "value": 10
     },
     {
-      "name": "padding_20",
+      "name": "bar_chart_health_padding_twenty",
       "value": 20
     },
     {
-      "name": "radius_20",
+      "name": "bar_chart_health_radius_twenty",
       "value": 20
     },
     {
-      "name": "radius_6",
+      "name": "bar_chart_health_radius_six",
       "value": 6
     },
     {
-      "name": "radius_10",
+      "name": "bar_chart_health_radius_ten",
       "value": 10
     },
     {
-      "name": "font_size_12",
+      "name": "bar_chart_health_font_size_twelve",
       "value": 12
     },
     {
-      "name": "border_width_1",
+      "name": "bar_chart_health_border_width_one",
       "value": 1
     },
     {
-      "name": "margin_right_25",
+      "name": "bar_chart_margin_right_twenty_five",
       "value": 25
+    },
+    {
+      "name": "bar_chart_radius_top",
+      "value": 8
+    },
+    {
+      "name": "bar_chart_menu_text_size",
+      "value": 16
+    },
+    {
+      "name": "bar_chart_menu_image_size",
+      "value": 24
+    },
+    {
+      "name": "bar_chart_menu_item_height",
+      "value": 48
+    },
+    {
+      "name": "bar_chart_menu_item_width",
+      "value": 192
+    },
+    {
+      "name": "bar_chart_menu_border_radius",
+      "value": 20
+    },
+    {
+      "name": "bar_chart_menu_width",
+      "value": 224
+    },
+    {
+      "name": "bar_chart_height",
+      "value": 150
+    },
+    {
+      "name": "bar_chart_border_radius",
+      "value": 16
+    },
+    {
+      "name": "bar_chart_border_padding",
+      "value": 16
+    },
+    {
+      "name": "bar_chart_list_small_text_size",
+      "value": 14
+    },
+    {
+      "name": "bar_chart_list_small_text_margin",
+      "value": 12
+    },
+    {
+      "name": "bar_chart_list_small_text_height",
+      "value": 48
+    },
+    {
+      "name": "bar_chart_list_big_text_size",
+      "value": 16
+    },
+    {
+      "name": "bar_chart_list_checkbox_size",
+      "value": 20
+    },
+    {
+      "name": "bar_chart_list_item_height",
+      "value": 48
+    },
+    {
+      "name": "bar_chart_list_item_padding",
+      "value": 12
+    },
+    {
+      "name": "bar_chart_padding_bottom",
+      "value": 60
+    },
+    {
+      "name": "bar_chart_list_card_padding",
+      "value": 4
+    },
+    {
+      "name": "bar_chart_list_card_margin",
+      "value": 8
+    },
+    {
+      "name": "bar_chart_list_card_border_radius",
+      "value": 24
+    },
+    {
+      "name": "bar_chart_spinner_width",
+      "value": 22
     }
   ]
 }

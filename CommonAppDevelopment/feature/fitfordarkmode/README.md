@@ -23,28 +23,28 @@
 // 将Text直接设置成'#000000'固定色值
 Text("精品好礼")
  .opacity(0.6)
- .fontColor($r('app.color.black_font_color'))
- .margin({ left: $r('app.integer.text_margin_left') })
+ .fontColor($r('app.color.fit_for_dark_mode_black_font_color'))
+ .margin({ left: $r('app.integer.fit_for_dark_mode_text_margin_left') })
 ```
 2. 为了实现深色模式下的颜色适配，可以在resources目录下新建'dark/element'的子目录，并在此目录中创建color.json文件。为深色模式下的各个UI组件指定相应的颜色值，务必确保与浅色模式下同名颜色资源名称一致，以确保系统能够正确识别并切换。
 ```javascript
 // 用资源ID方式设置Column背景色。（浅色模式色值为'#FA5A3C'、深色模式色值为'#000000'）
-.backgroundColor($r('app.color.column_bg_color'))
+.backgroundColor($r('app.color.fit_for_dark_mode_column_bg_color'))
 ```
 3. 若UI组件的颜色属性引用的是系统提供的具有层级参数的颜色资源，则当设备在深色模式和浅色模式间切换时，这些颜色会自动调整至对应模式下的预设色值。
 ```javascript   
 // 用系统提供的分层参数颜色资源方式设置色值 
 Text(item.price)
- .fontSize($r('app.integer.goods_font'))
+ .fontSize($r('app.integer.fit_for_dark_mode_goods_font'))
  .offset({ x: -3 })// 因为￥是中文字符，上面的是中文字符，占的宽度不一样，所以需要对齐，添加offset
  .fontColor($r('sys.color.ohos_id_color_foreground'))
 ```
 4. 对于PNG、WEBP或JPEG格式的图片资源，若需支持深色模式，应在resources目录下新增一个'dark/media'子目录，将深色模式下对应的图片放入此目录，并确保图片文件名与浅色模式下的图片相同，以便系统根据当前模式加载合适的图片资源。
 ```javascript   
 // SVG格式图片fillColor颜色资源ID方式设置（浅色模式色值为'#000000'、深色模式色值为'#FFFFFF'）
-Image($r('app.media.view'))
- .fillColor($r('app.color.view_fill_color'))
- .width($r('app.integer.view_image_width'))
+Image($r('app.media.fit_for_dark_mode_view'))
+ .fillColor($r('app.color.fit_for_dark_mode_view_fill_color'))
+ .width($r('app.integer.fit_for_dark_mode_view_image_width'))
  .aspectRatio(1)
  .objectFit(ImageFit.Contain)
 ```
@@ -70,9 +70,9 @@ onConfigurationUpdate(config: Configuration) {
 // @Watch回调函数，监听颜色模式刷新状态变量
 onColorModeChange(): void {
   if (this.currentMode === ConfigurationConstant.ColorMode.COLOR_MODE_DARK) {
-    this.banner = $r("app.media.dark_mode_banner");
+    this.banner = $r("app.media.fit_for_dark_mode_dark_mode_banner");
   } else {
-    this.banner = $r("app.media.light_mode_banner");
+    this.banner = $r("app.media.fit_for_dark_mode_light_mode_banner");
   }
 }
 ```
@@ -81,9 +81,9 @@ onColorModeChange(): void {
 // 在自定义组件生命周期aboutToAppear中，根据当前颜色模式刷新banner状态变量，切换不同的图片。
 aboutToAppear(): void {
   if (this.currentMode === ConfigurationConstant.ColorMode.COLOR_MODE_DARK) {
-    this.banner = $r("app.media.dark_mode_banner");
+    this.banner = $r("app.media.fit_for_dark_mode_dark_mode_banner");
 } else {
-    this.banner = $r("app.media.light_mode_banner");
+    this.banner = $r("app.media.fit_for_dark_mode_light_mode_banner");
     // 在当前为浅色模式中，确保界面美观且颜色统一，设置导航栏的背景色。
     setStatusBar(ConfigurationConstant.ColorMode.COLOR_MODE_NOT_SET);
   }
@@ -131,6 +131,6 @@ fitfordarkmode                                   // har类型
 
 ### 参考资料
 
-[设置深色模式](https://developer.harmonyos.com/cn/docs/documentation/doc-guides-V2/web-set-dark-mode-0000001630145893-V2)
+[设置深色模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/web-set-dark-mode-0000001774279942)
 
-[@ohos.app.ability.ConfigurationConstant (ConfigurationConstant)](https://developer.harmonyos.com/cn/docs/documentation/doc-references-V2/js-apis-app-ability-configurationconstant-0000001580185482-V2)
+[@ohos.app.ability.ConfigurationConstant (ConfigurationConstant)](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-app-ability-configurationconstant-0000001774280550)

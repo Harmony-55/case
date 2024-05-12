@@ -35,11 +35,15 @@ export struct CardSwiperAnimation {
   private swiperMargin: number = Constants.SWIPER_MARGIN;
   // Swiper 当前索引值
   @State private currentSwiperIndex: number = 0;
+  private readonly DEVICESIZE: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
 
   aboutToAppear(): void {
     // 获取屏幕大小，用于后续计算卡片的偏移量
     const displayData: display.Display = display.getDefaultDisplaySync();
     this.displayWidth = px2vp(displayData.width);
+    if ((display.isFoldable() && display.getFoldStatus() === display.FoldStatus.FOLD_STATUS_EXPANDED) || this.displayWidth >= this.DEVICESIZE) {
+      this.displayWidth = px2vp(displayData.width) / 2;
+    }
     logger.info(TAG, `Display width ${this.displayWidth}`);
     // 添加卡片数据，来自预置用例，可根据实际情况自行修改。同时初始化偏移量列表。
     Constants.CARD_TEST_CASE.forEach((item) => {
@@ -107,7 +111,7 @@ export struct CardSwiperAnimation {
             this.cardsOffset[index + 1] = (currentOffset / this.displayWidth) * maxOffset;
           }
           if (this.isIndexValid(index - 1)) {
-            const maxOffset = this.getMaxOffset(index -1) / 2;
+            const maxOffset = this.getMaxOffset(index - 1) / 2;
             this.cardsOffset[index - 1] = 2 * maxOffset - (currentOffset / this.displayWidth) * maxOffset;
           }
         }
@@ -115,10 +119,10 @@ export struct CardSwiperAnimation {
       .onAnimationStart((index, targetIndex) => {
         this.calculateOffset(targetIndex);
       })
-      .height($r('app.integer.swiper_height'))
+      .height($r('app.integer.card_swiper_swiper_height'))
     }
-    .width($r('app.string.full_size'))
-    .height($r('app.string.full_size'))
+    .width($r('app.string.card_swiper_full_size'))
+    .height($r('app.string.card_swiper_full_size'))
     .justifyContent(FlexAlign.Center)
   }
 

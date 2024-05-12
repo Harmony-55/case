@@ -25,20 +25,20 @@ export struct DesignCattleView {
   build() {
     Column() {
       Text($r('app.string.dragtoswitchpictures_title'))
-        .width($r('app.string.full_size'))
+        .width($r('app.string.dragtoswitchpictures_full_size'))
         .textAlign(TextAlign.Center)
         .fontSize($r('sys.float.ohos_id_text_size_headline8'))
         .fontWeight('sys.string.ohos_id_text_font_family_medium')
-        .margin({ top: $r('app.integer.margin_length') })
+        .margin({ top: $r('app.integer.dragtoswitchpictures_margin_length') })
 
       DecorationComparisonView()
 
       RelativeContainer() {
         Text()
           .aspectRatio(CONFIGURATION.DESIGNCATTLEVIEW_TEXT_ASPECTRATIO)
-          .width($r('app.integer.designcattleview_column_row_text_width'))
-          .height($r('app.string.full_size'))
-          .backgroundColor($r('app.color.designcattleview_column_row_text_backgroundcolor'))
+          .width($r('app.integer.dragtoswitchpictures_designcattleview_column_row_text_width'))
+          .height($r('app.string.dragtoswitchpictures_full_size'))
+          .backgroundColor($r('app.color.dragtoswitchpictures_designcattleview_column_row_text_backgroundcolor'))
           .borderRadius($r('sys.float.ohos_id_corner_radius_default_m'))
           .margin({ right: $r('app.integer.dragtoswitchpictures_margin_right_170') })
           .onClick((event?: ClickEvent) => {
@@ -54,31 +54,31 @@ export struct DesignCattleView {
           .id("text1")
           .margin({ left: 10, top: 10 })
 
-        Text($r('app.string.design_cattle'))
-          .fontSize($r('app.integer.designcattleview_designcattle_text_fontsize'))
-          .fontColor($r('app.color.designcattleview_column_designcattle_fontcolor'))
+        Text($r('app.string.dragtoswitchpictures_design_cattle'))
+          .fontSize($r('app.integer.dragtoswitchpictures_designcattleview_designcattle_text_fontsize'))
+          .fontColor($r('app.color.dragtoswitchpictures_designcattleview_column_designcattle_fontcolor'))
           .alignRules({
             top: { anchor: "text1", align: VerticalAlign.Top },
             left: { anchor: "text1", align: HorizontalAlign.End }
           })
           .id("text2")
           .margin({ left: 10, top: 10 })
-        Text($r('app.string.ai_design'))
-          .fontSize($r('app.integer.ai_design_fontsize'))
-          .width($r('app.integer.ai_design_width'))
-          .fontColor($r('app.color.ai_design_fontcolor'))
+        Text($r('app.string.dragtoswitchpictures_ai_design'))
+          .fontSize($r('app.integer.dragtoswitchpictures_ai_design_fontsize'))
+          .width($r('app.integer.dragtoswitchpictures_ai_design_width'))
+          .fontColor($r('app.color.dragtoswitchpictures_ai_design_fontcolor'))
           .textAlign(TextAlign.Center)
-          .borderRadius($r('app.integer.ai_design_borderradius'))
-          .margin({ left: $r('app.integer.ai_design_margin_length') })
-          .backgroundColor($r('app.color.ai_design_backgroundcolor'))
+          .borderRadius($r('app.integer.dragtoswitchpictures_ai_design_borderradius'))
+          .margin({ left: $r('app.integer.dragtoswitchpictures_ai_design_margin_length') })
+          .backgroundColor($r('app.color.dragtoswitchpictures_ai_design_backgroundcolor'))
           .alignRules({
             top: { anchor: "text2", align: VerticalAlign.Top },
             left: { anchor: "text2", align: HorizontalAlign.End }
           })
           .id("text3")
           .margin({ left: 2, top: 2 })
-        Text($r('app.string.10s_text'))
-          .fontSize($r('app.integer.10s_fontsize'))
+        Text($r('app.string.dragtoswitchpictures_10s_text'))
+          .fontSize($r('app.integer.dragtoswitchpictures_10s_fontsize'))
           .alignRules({
             top: { anchor: "text2", align: VerticalAlign.Bottom },
             left: { anchor: "text2", align: HorizontalAlign.Start }
@@ -86,10 +86,10 @@ export struct DesignCattleView {
           .id("text4")
 
         Button({ type: ButtonType.Capsule, stateEffect: true })
-          .borderRadius($r('app.integer.borderradius'))
-          .backgroundColor($r('app.color.go_to_try_button_backgroundcolor'))
-          .width($r('app.integer.go_to_try_button_width'))
-          .height($r('app.integer.go_to_try_button_height'))
+          .borderRadius($r('app.integer.dragtoswitchpictures_borderradius'))
+          .backgroundColor($r('app.color.dragtoswitchpictures_go_to_try_button_backgroundcolor'))
+          .width($r('app.integer.dragtoswitchpictures_go_to_try_button_width'))
+          .height($r('app.integer.dragtoswitchpictures_go_to_try_button_height'))
           .onClick((event?: ClickEvent) => {
             promptAction.showToast({
               message: $r('app.string.dragtoswitchpictures_toast_two'),
@@ -103,12 +103,12 @@ export struct DesignCattleView {
           .id("button1")
           .margin({ left: 70 })
 
-        Text($r('app.string.go_to_try'))
-          .fontSize($r('app.integer.10s_fontsize'))
-          .fontColor($r('app.color.ai_design_fontcolor'))
+        Text($r('app.string.dragtoswitchpictures_go_to_try'))
+          .fontSize($r('app.integer.dragtoswitchpictures_10s_fontsize'))
+          .fontColor($r('app.color.dragtoswitchpictures_ai_design_fontcolor'))
           .margin({
-            left: $r('app.integer.ai_design_margin_length'),
-            right: $r('app.integer.ai_design_margin_length')
+            left: $r('app.integer.dragtoswitchpictures_ai_design_margin_length'),
+            right: $r('app.integer.dragtoswitchpictures_ai_design_margin_length')
           })
           .alignRules({
             top: { anchor: "button1", align: VerticalAlign.Top },
@@ -116,10 +116,10 @@ export struct DesignCattleView {
           })
           .id("text5")
           .margin({ left: 15, top: 8 })
-        Image($r('app.media.go_to_try'))
-          .width($r('app.integer.go_to_try_image_width'))
+        Image($r("app.media.dragtoswitchpictures_go_to_try"))
+          .width($r('app.integer.dragtoswitchpictures_go_to_try_image_width'))
           .objectFit(ImageFit.Auto)
-          .height($r('app.integer.go_to_try_image_height'))
+          .height($r('app.integer.dragtoswitchpictures_go_to_try_image_height'))
           .draggable(false)
           .alignRules({
             top: { anchor: "text5", align: VerticalAlign.Top },
@@ -129,12 +129,12 @@ export struct DesignCattleView {
           .margin({ left: 4, top: 1 })
       }
       .width(320)
-      .height($r('app.integer.designcattleview_column_row_height'))
+      .height($r('app.integer.dragtoswitchpictures_designcattleview_column_row_height'))
     }
     .justifyContent(FlexAlign.Center)
-    .backgroundColor($r('app.color.designcattleview_backgroundcolor'))
-    .margin({ top: $r('app.integer.margin_length') })
-    .width($r('app.string.95_size'))
-    .borderRadius($r('app.integer.borderradius'))
+    .backgroundColor($r('app.color.dragtoswitchpictures_designcattleview_backgroundcolor'))
+    .margin({ top: $r('app.integer.dragtoswitchpictures_margin_length') })
+    .width($r('app.string.dragtoswitchpictures_95_size'))
+    .borderRadius($r('app.integer.dragtoswitchpictures_borderradius'))
   }
 }

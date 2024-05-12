@@ -1,39 +1,35 @@
 {
   "color": [
     {
-      "name": "time_color",
+      "name": "danmaku_player_time_color",
       "value": "#FFFFFF"
     },
     {
-      "name": "title_color",
+      "name": "danmaku_player_title_color",
       "value": "#FFFFFF"
     },
     {
-      "name": "bottom_controls_color",
+      "name": "danmaku_player_bottom_controls_color",
       "value": "#99000000"
     },
     {
-      "name": "start_window_background",
-      "value": "#FFFFFF"
-    },
-    {
-      "name": "color_add_danmaku",
+      "name": "danmaku_player_color_add_danmaku",
       "value": "#808080"
     },
     {
-      "name": "color_add_text_danmaku",
+      "name": "danmaku_player_color_add_text_danmaku",
       "value": "#ffffff"
     },
     {
-      "name": "color_show_danmaku",
+      "name": "danmaku_player_color_show_danmaku",
       "value": "#ffffff"
     },
     {
-      "name": "toggle_color",
+      "name": "danmaku_player_toggle_color",
       "value": "#007DFF"
     },
     {
-      "name": "switchPoint_color",
+      "name": "danmaku_player_switchPoint_color",
       "value": "#FFFFFF"
     }
   ]

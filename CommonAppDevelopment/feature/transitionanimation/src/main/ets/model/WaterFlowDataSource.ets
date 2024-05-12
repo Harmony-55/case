@@ -22,12 +22,12 @@ export class WaterFlowDataSource implements IDataSource {
 
   constructor() {
     this.dataArray = [
-      new CardData(1, $r('app.media.image1'), $r('app.string.card_title1'), $r('app.string.card_content1'), $r('app.string.author_name1'), $r('app.media.avator1')),
-      new CardData(2, $r('app.media.image2'), $r('app.string.card_title2'), $r('app.string.card_content2'), $r('app.string.author_name2'), $r('app.media.avator2')),
-      new CardData(3, $r('app.media.image3'), $r('app.string.card_title3'), $r('app.string.card_content3'), $r('app.string.author_name3'), $r('app.media.avator3')),
-      new CardData(4, $r('app.media.image4'), $r('app.string.card_title4'), $r('app.string.card_content4'), $r('app.string.author_name4'), $r('app.media.avator4')),
-      new CardData(5, $r('app.media.image5'), $r('app.string.card_title5'), $r('app.string.card_content5'), $r('app.string.author_name5'), $r('app.media.avator5')),
-      new CardData(6, $r('app.media.image6'), $r('app.string.card_title6'), $r('app.string.card_content6'), $r('app.string.author_name6'), $r('app.media.avator6'))
+      new CardData(1, $r("app.media.transitionanimation_image1"), $r("app.string.transition_animation_card_title1"), $r("app.string.transition_animation_card_content1"), $r("app.string.transition_animation_author_name1"), $r("app.media.transitionanimation_avator1")),
+      new CardData(2, $r("app.media.transitionanimation_image2"), $r("app.string.transition_animation_card_title2"), $r("app.string.transition_animation_card_content2"), $r("app.string.transition_animation_author_name2"), $r("app.media.transitionanimation_avator2")),
+      new CardData(3, $r("app.media.transitionanimation_image3"), $r("app.string.transition_animation_card_title3"), $r("app.string.transition_animation_card_content3"), $r("app.string.transition_animation_author_name3"), $r("app.media.transitionanimation_avator3")),
+      new CardData(4, $r("app.media.transitionanimation_image4"), $r("app.string.transition_animation_card_title4"), $r("app.string.transition_animation_card_content4"), $r("app.string.transition_animation_author_name4"), $r("app.media.transitionanimation_avator4")),
+      new CardData(5, $r("app.media.transitionanimation_image5"), $r("app.string.transition_animation_card_title5"), $r("app.string.transition_animation_card_content5"), $r("app.string.transition_animation_author_name5"), $r("app.media.transitionanimation_avator5")),
+      new CardData(6, $r("app.media.transitionanimation_image6"), $r("app.string.transition_animation_card_title6"), $r("app.string.transition_animation_card_content6"), $r("app.string.transition_animation_author_name6"), $r("app.media.transitionanimation_avator6"))
     ];
   }
 

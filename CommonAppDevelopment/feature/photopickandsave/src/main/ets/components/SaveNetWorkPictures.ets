@@ -51,12 +51,13 @@ export struct SaveNetWorkPictures {
    */
   async getPicture() {
     http.createHttp()
-      .request('https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/variablewatch/src/main/resources/base/media/grape.png',
+      // 显示网络图片的地址
+      .request('https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/variablewatch/src/main/resources/base/media/variablewatch_grape.png',
         (error: BusinessError, data: http.HttpResponse) => {
           if (error) {
             // 下载失败时弹窗提示检查网络，不执行后续逻辑
             promptAction.showToast({
-              message: $r('app.string.image_request_fail'),
+              message: $r("app.string.photopickandsave_image_request_fail"),
               duration: 2000
             })
             return;
@@ -124,7 +125,7 @@ export struct SaveNetWorkPictures {
         await fs.write(file.fd, buffer);
         await fs.close(file.fd);
         promptAction.showToast({
-          message: $r('app.string.save_picture'),
+          message: $r("app.string.photopickandsave_save_picture"),
           duration: 2000
         })
       });
@@ -140,11 +141,11 @@ export struct SaveNetWorkPictures {
   build() {
     Column() {
       Column() {
-        Text($r('app.string.title'))
+        Text($r("app.string.photopickandsave_title"))
           .fontSize($r('app.string.ohos_id_text_size_headline'))
           .fontWeight(FontWeight.Medium)
           .margin({ bottom: $r('app.string.ohos_id_elements_margin_vertical_m') })
-        Text($r('app.string.content'))
+        Text($r("app.string.photopickandsave_content"))
       }
       .backgroundColor($r('app.color.ohos_id_color_sub_background'))
       .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
@@ -153,23 +154,23 @@ export struct SaveNetWorkPictures {
       Image(this.image)
         .objectFit(ImageFit.Contain)
         .width('50%')
-        .height($r('app.integer.image_height'))
+        .height($r("app.integer.photopickandsave_image_height"))
 
       SaveButton()
-        .width($r('app.string.savebutton_width'))
+        .width($r("app.string.photopickandsave_savebutton_width"))
         .onClick(async () => {
           if (this.imageBuffer !== undefined) {
             await this.saveImage(this.imageBuffer);
             promptAction.showToast({
-              message: $r('app.string.image_request_success'),
+              message: $r("app.string.photopickandsave_image_request_success"),
               duration: 2000
             })
           }
         })
 
-      Button($r("app.string.picker_save"))
+      Button($r("app.string.photopickandsave_picker_save"))
         .margin({ top: $r('app.string.ohos_id_elements_margin_vertical_m') })
-        .height($r('app.string.button_height'))
+        .height($r("app.string.photopickandsave_button_height"))
         .onClick(async () => {
           if (this.imageBuffer !== undefined) {
             this.pickerSave(this.imageBuffer);

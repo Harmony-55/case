@@ -70,7 +70,7 @@ export class AudioRecorderDemo {
     // 2.获取录制文件fd赋予avConfig里的url；参考FilePicker文档
     const context = getContext(this);
     const path = context.filesDir;
-    const filepath = path + '01.mp3';
+    const filepath = path + '/01.mp3';
 
     const file = fs.openSync(filepath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
     const fdNumber = file.fd;
@@ -235,18 +235,17 @@ struct ButtonWithWaterRipples {
           .width(this.columnX)
           .height(Math.floor(Math.random() * (this.yMin - this.yMax + Const.OPACITY_TRUE) + this.yMax))
           .backgroundColor(Color.Gray)
-          .borderRadius($r('app.integer.radius_column'))
+          .borderRadius($r("app.integer.voice_record_dynamic_effect_radius_column"))
       }, (index: number) => index.toString())
     }
     .borderRadius(Const.BLANK_COLUMN)
-    .backgroundColor($r('app.color.color_message'))
-    .width($r('app.string.width_half'))
+    .backgroundColor($r("app.color.voice_record_dynamic_effect_color_message"))
+    .width($r("app.string.voice_record_dynamic_effect_width_half"))
     .height(Const.COLUMN_HEIGHT)
     .justifyContent(FlexAlign.Center)
   }
 }
 
-@Entry
 @Component
 export struct GestureGroupExample {
   @State columnX: number = Const.COLUMN_WIDTH; // Column宽度
@@ -274,27 +273,27 @@ export struct GestureGroupExample {
   message(message: string | Resource) {
 
     Row({ space: Const.BLANK_row }) {
-      Image($r('app.media.avatar_friend'))
-        .width($r('app.integer.width_image'))
-        .height($r('app.integer.height_image'))
+      Image($r("app.media.voice_record_dynamic_effect_avatar_friend"))
+        .width($r("app.integer.voice_record_dynamic_effect_width_image"))
+        .height($r("app.integer.voice_record_dynamic_effect_height_image"))
 
       Text(message)
-        .fontSize($r('app.integer.font_size_text'))
+        .fontSize($r("app.integer.voice_record_dynamic_effect_font_size_text"))
         .textAlign(TextAlign.Center)
         .margin(5)
         .backgroundColor(Color.White)
         .padding({
-          left: $r('app.integer.margin_left'),
-          right: $r('app.integer.margin_left'),
-          top: $r('app.integer.margin_left'),
-          bottom: $r('app.integer.margin_left')
+          left: $r('app.integer.voice_record_dynamic_effect_margin_left'),
+          right: $r('app.integer.voice_record_dynamic_effect_margin_left'),
+          top: $r('app.integer.voice_record_dynamic_effect_margin_left'),
+          bottom: $r('app.integer.voice_record_dynamic_effect_margin_left')
         })
         .borderRadius(Const.COLUMN_WIDTH)
     }
     .justifyContent(FlexAlign.Start)
-    .width($r('app.string.width_full'))
-    .margin({ top: $r('app.integer.margin_top') })
-    .padding({ left: $r('app.integer.margin_left'), right: $r('app.integer.margin_left') })
+    .width($r('app.string.voice_record_dynamic_effect_width_full'))
+    .margin({ top: $r('app.integer.voice_record_dynamic_effect_margin_top') })
+    .padding({ left: $r('app.integer.voice_record_dynamic_effect_margin_left'), right: $r('app.integer.voice_record_dynamic_effect_margin_left') })
   }
 
   @Builder
@@ -302,92 +301,92 @@ export struct GestureGroupExample {
 
     Row({ space: Const.BLANK_row }) {
 
-      Text($r('app.string.talk_message_thr'))
-        .fontSize($r('app.integer.font_size_text'))
+      Text($r("app.string.voice_record_dynamic_effect_talk_message_thr"))
+        .fontSize($r("app.integer.voice_record_dynamic_effect_font_size_text"))
         .textAlign(TextAlign.Center)
         .margin(5)
-        .backgroundColor($r('app.color.color_message'))
+        .backgroundColor($r("app.color.voice_record_dynamic_effect_color_message"))
         .padding({
-          left: $r('app.integer.margin_left'),
-          right: $r('app.integer.margin_left'),
-          top: $r('app.integer.margin_left'),
-          bottom: $r('app.integer.margin_left')
+          left: $r('app.integer.voice_record_dynamic_effect_margin_left'),
+          right: $r('app.integer.voice_record_dynamic_effect_margin_left'),
+          top: $r('app.integer.voice_record_dynamic_effect_margin_left'),
+          bottom: $r('app.integer.voice_record_dynamic_effect_margin_left')
         })
         .borderRadius(Const.COLUMN_WIDTH)
 
-      Image($r('app.media.avatar_own'))
-        .width($r('app.integer.width_image'))
-        .height($r('app.integer.height_image'))
+      Image($r("app.media.voice_record_dynamic_effect_avatar_own"))
+        .width($r("app.integer.voice_record_dynamic_effect_width_image"))
+        .height($r("app.integer.voice_record_dynamic_effect_height_image"))
 
     }
     .justifyContent(FlexAlign.End)
-    .width($r('app.string.width_full'))
-    .margin({ top: $r('app.integer.margin_top') })
-    .padding({ left: $r('app.integer.margin_left'), right: $r('app.integer.margin_left') })
+    .width($r('app.string.voice_record_dynamic_effect_width_full'))
+    .margin({ top: $r('app.integer.voice_record_dynamic_effect_margin_top') })
+    .padding({ left: $r('app.integer.voice_record_dynamic_effect_margin_left'), right: $r('app.integer.voice_record_dynamic_effect_margin_left') })
   }
 
   build() {
     Stack() {
       Column() {
         Row() {
-          Image($r('app.media.left')).width($r('app.integer.width_image')).height($r('app.integer.height_image'))
-          Text($r('app.string.friend')).fontSize($r('app.integer.font_size_text')).textAlign(TextAlign.Center)
-          Image($r('app.media.qmz0nuwq')).width($r('app.integer.width_image')).height($r('app.integer.height_image'))
+          Image($r("app.media.voice_record_dynamic_effect_left")).width($r("app.integer.voice_record_dynamic_effect_width_image")).height($r("app.integer.voice_record_dynamic_effect_height_image"))
+          Text($r("app.string.voice_record_dynamic_effect_friend")).fontSize($r("app.integer.voice_record_dynamic_effect_font_size_text")).textAlign(TextAlign.Center)
+          Image($r("app.media.voice_record_dynamic_effect_qmz0nuwq")).width($r("app.integer.voice_record_dynamic_effect_width_image")).height($r("app.integer.voice_record_dynamic_effect_height_image"))
         }
-        .backgroundColor($r('app.color.color_all'))
+        .backgroundColor($r("app.color.voice_record_dynamic_effect_color_all"))
         .justifyContent(FlexAlign.SpaceBetween)
-        .width($r('app.string.width_full'))
-        .padding($r('app.integer.padding_row'))
+        .width($r('app.string.voice_record_dynamic_effect_width_full'))
+        .padding($r("app.integer.voice_record_dynamic_effect_padding_row"))
 
         Column() {
 
-          this.message($r('app.string.talk_info'))
-          this.message($r('app.string.talk_message'))
-          this.message($r('app.string.talk_message_one'))
-          this.message($r('app.string.talk_message_two'))
-          this.myMessage($r('app.string.talk_message_thr'))
-          this.message($r('app.string.talk_message_four'))
+          this.message($r("app.string.voice_record_dynamic_effect_talk_info"))
+          this.message($r("app.string.voice_record_dynamic_effect_talk_message"))
+          this.message($r("app.string.voice_record_dynamic_effect_talk_message_one"))
+          this.message($r("app.string.voice_record_dynamic_effect_talk_message_two"))
+          this.myMessage($r("app.string.voice_record_dynamic_effect_talk_message_thr"))
+          this.message($r("app.string.voice_record_dynamic_effect_talk_message_four"))
 
 
           Row({ space: Const.BLANK_row }) {
             Row() {
-              Image($r('app.media.volume'))
-                .width($r('app.integer.width_image'))
-                .height($r('app.integer.height_image'))
-              Text(this.timeAv.toString()).fontSize($r('app.integer.font_size_text')).margin(5)
+              Image($r("app.media.voice_record_dynamic_effect_volume"))
+                .width($r("app.integer.voice_record_dynamic_effect_width_image"))
+                .height($r("app.integer.voice_record_dynamic_effect_height_image"))
+              Text(this.timeAv.toString()).fontSize($r("app.integer.voice_record_dynamic_effect_font_size_text")).margin(5)
             }
             .borderRadius(Const.COLUMN_WIDTH)
             .justifyContent(FlexAlign.SpaceAround)
             .width(this.timeAv * Const.COLUMN_WIDTH + Const.HEIGHT_MIN)
-            .backgroundColor($r('app.color.color_message'))
-            .margin({ top: $r('app.integer.margin_top') })
-            .padding({ left: $r('app.integer.margin_left'), right: $r('app.integer.margin_left') })
+            .backgroundColor($r("app.color.voice_record_dynamic_effect_color_message"))
+            .margin({ top: $r('app.integer.voice_record_dynamic_effect_margin_top') })
+            .padding({ left: $r('app.integer.voice_record_dynamic_effect_margin_left'), right: $r('app.integer.voice_record_dynamic_effect_margin_left') })
             .onClick(() => {
               this.AVplaer.avPlayerUrlDemo();
             })
 
-            Image($r('app.media.avatar_own'))
-              .width($r('app.integer.width_image'))
-              .height($r('app.integer.height_image'))
+            Image($r("app.media.voice_record_dynamic_effect_avatar_own"))
+              .width($r("app.integer.voice_record_dynamic_effect_width_image"))
+              .height($r("app.integer.voice_record_dynamic_effect_height_image"))
           }
-          .width($r('app.string.width_full'))
+          .width($r('app.string.voice_record_dynamic_effect_width_full'))
           .justifyContent(FlexAlign.End)
           .opacity(this.flagInfoOpacity)
-          .margin({ top: $r('app.integer.margin_top') })
-          .padding({ left: $r('app.integer.margin_left'), right: $r('app.integer.margin_left') })
+          .margin({ top: $r('app.integer.voice_record_dynamic_effect_margin_top') })
+          .padding({ left: $r('app.integer.voice_record_dynamic_effect_margin_left'), right: $r('app.integer.voice_record_dynamic_effect_margin_left') })
 
 
           Blank(Const.BLANK_COLUMN)
           Row() {
-            Image($r('app.media.icon'))
-              .width($r('app.integer.width_image'))
-              .height($r('app.integer.height_image'))
-            Button($r('app.string.button'))
+            Image($r("app.media.voice_record_dynamic_effect_icon"))
+              .width($r("app.integer.voice_record_dynamic_effect_width_image"))
+              .height($r("app.integer.voice_record_dynamic_effect_height_image"))
+            Button($r("app.string.voice_record_dynamic_effect_button"))
               .type(ButtonType.Normal)
               .borderRadius(5)
               .backgroundColor(Color.White)
-              .width($r('app.integer.width_button'))
-              .height($r('app.integer.height_button'))
+              .width($r("app.integer.voice_record_dynamic_effect_width_button"))
+              .height($r("app.integer.voice_record_dynamic_effect_height_button"))
               .fontColor(Color.Black)
               .gesture(
                 GestureGroup(GestureMode.Sequence,
@@ -452,56 +451,56 @@ export struct GestureGroupExample {
                     });
                     this.flagUpOpacity = Const.OPACITY_FALSE;
                     this.flagInfoOpacity = Const.OPACITY_TRUE;
-                    this.AVrecord.startRecordingProcess();
+                    this.AVrecord.stopRecordingProcess();
                   })
               )
-            Image($r('app.media.emoji')).width($r('app.integer.width_image')).height($r('app.integer.height_image'))
-            Image($r('app.media.add')).width($r('app.integer.width_image')).height($r('app.integer.height_image'))
+            Image($r("app.media.voice_record_dynamic_effect_emoji")).width($r("app.integer.voice_record_dynamic_effect_width_image")).height($r("app.integer.voice_record_dynamic_effect_height_image"))
+            Image($r("app.media.voice_record_dynamic_effect_add")).width($r("app.integer.voice_record_dynamic_effect_width_image")).height($r("app.integer.voice_record_dynamic_effect_height_image"))
           }
           .justifyContent(FlexAlign.SpaceAround)
-          .width($r('app.string.width_full'))
-          .height($r('app.integer.height_row'))
-          .backgroundColor($r('app.color.color_row'))
+          .width($r('app.string.voice_record_dynamic_effect_width_full'))
+          .height($r("app.integer.voice_record_dynamic_effect_height_row"))
+          .backgroundColor($r("app.color.voice_record_dynamic_effect_color_row"))
 
         }
-        .backgroundColor($r('app.color.color_all'))
+        .backgroundColor($r("app.color.voice_record_dynamic_effect_color_all"))
         .justifyContent(FlexAlign.End)
-        .width($r('app.string.width_full'))
-        .height($r('app.string.width_nine'))
+        .width($r('app.string.voice_record_dynamic_effect_width_full'))
+        .height($r("app.string.voice_record_dynamic_effect_width_nine"))
       }
-      .width($r('app.string.width_full'))
-      .height($r('app.string.height_full'))
+      .width($r('app.string.voice_record_dynamic_effect_width_full'))
+      .height($r("app.string.voice_record_dynamic_effect_height_full"))
 
       if (this.flagUpOpacity === 1) {
         Column() {
           Column() {
             ButtonWithWaterRipples({ columnX: this.columnX, yMax: this.yMax, yMin: this.yMin });
-            Text($r('app.string.top_fig'))
-              .fontSize($r('app.integer.font_size_text'))
-              .height($r('app.integer.height_text'))
+            Text($r("app.string.voice_record_dynamic_effect_top_fig"))
+              .fontSize($r("app.integer.voice_record_dynamic_effect_font_size_text"))
+              .height($r("app.integer.voice_record_dynamic_effect_height_text"))
           }
           .justifyContent(FlexAlign.Center)
-          .width($r('app.string.width_full'))
-          .height($r('app.string.width_nine'))
+          .width($r('app.string.voice_record_dynamic_effect_width_full'))
+          .height($r("app.string.voice_record_dynamic_effect_width_nine"))
 
           Row() {
-            Text($r('app.string.send_message')).fontSize($r('app.integer.font_size_text')).fontColor(Color.White)
+            Text($r("app.string.voice_record_dynamic_effect_send_message")).fontSize($r("app.integer.voice_record_dynamic_effect_font_size_text")).fontColor(Color.White)
           }
           .justifyContent(FlexAlign.Center)
           .height(Const.HEIGHT_ST)
-          .width($r('app.string.width_full'))
-          .borderRadius($r('app.integer.radius_row'))
+          .width($r('app.string.voice_record_dynamic_effect_width_full'))
+          .borderRadius($r("app.integer.voice_record_dynamic_effect_radius_row"))
           .backgroundColor(Color.Gray)
         }
         .justifyContent(FlexAlign.SpaceBetween)
-        .backgroundColor($r('app.string.color_stack'))
-        .width($r('app.string.width_full'))
-        .height($r('app.string.height_full'))
+        .backgroundColor($r("app.string.voice_record_dynamic_effect_color_stack"))
+        .width($r('app.string.voice_record_dynamic_effect_width_full'))
+        .height($r("app.string.voice_record_dynamic_effect_height_full"))
       }
     }
     .alignContent(Alignment.Bottom)
-    .width($r('app.string.width_full'))
-    .height($r('app.string.height_full'))
+    .width($r('app.string.voice_record_dynamic_effect_width_full'))
+    .height($r("app.string.voice_record_dynamic_effect_height_full"))
   }
 }
 

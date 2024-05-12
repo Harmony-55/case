@@ -60,7 +60,7 @@ export struct XVideoComponent {
   @State currentTime: number = 0; // 视频当前时间
   @State totalDuration: number = 0; // 视频总时长
   @State @Watch('onChangePlay') isPlaying: boolean = false; // 是否播放状态
-  @State @Watch('changeOrientation') isLandscape: boolean = false; // 是否横屏状态
+  @Link @Watch('changeOrientation') isLandscape: boolean; // 是否横屏状态
   @State isSpeedShow: boolean = false; // 是否倍速状态
   @State speed: string = '1.0x'; // 倍速大小
   @Link @Watch('createOrFinish') fileName: string; // 视频名称
@@ -110,8 +110,8 @@ export struct XVideoComponent {
     context.resourceManager.getRawFd(this.fileName).then(async (value: resourceManager.RawFileDescriptor) => {
       this.avPlayer = await media.createAVPlayer();
       this.isCreate = true;
-      this.setSourceInfo(); // 视频信息上报函数
-      this.setStateChangeCallback(); // 状态机上报回调函数
+      await this.setSourceInfo(); // 视频信息上报函数
+      await this.setStateChangeCallback(); // 状态机上报回调函数
       this.avPlayer.fdSrc = {
         fd: value.fd,
         offset: value.offset,
@@ -289,7 +289,7 @@ export struct XVideoComponent {
           logger.info('state error called');
           break;
         default:
-          logger.info('unkown state :' + state);
+          logger.info('unknown state :' + state);
           break;
       }
     })
@@ -347,7 +347,7 @@ export struct XVideoComponent {
           Row() {
             Text(item.text)
               .fontColor('rgba(255,255,255,0.90)')
-              .fontSize($r('app.integer.speed_popup_text_font'))
+              .fontSize($r('app.integer.media_full_screen_speed_popup_text_font'))
               .onClick(() => {
                 if (this.isCreate) {
                   this.avPlayer.setSpeed(item.value);
@@ -356,16 +356,16 @@ export struct XVideoComponent {
                 this.isSpeedShow = false;
               })
           }
-          .padding({ left: $r('app.integer.speed_popup_row_padding') })
-          .width($r('app.string.layout_100'))
-          .height($r('app.integer.speed_popup_row_height'))
+          .padding({ left: $r('app.integer.media_full_screen_speed_popup_row_padding') })
+          .width($r('app.string.media_full_screen_layout_100'))
+          .height($r('app.integer.media_full_screen_speed_popup_row_height'))
         }
       }, (item: speedObj) => {
         return JSON.stringify(item);
       })
     }
-    .width($r('app.integer.speed_popup_list_width'))
-    .padding($r('app.integer.speed_popup_list_padding'))
+    .width($r('app.integer.media_full_screen_speed_popup_list_width'))
+    .padding($r('app.integer.media_full_screen_speed_popup_list_padding'))
   }
 
   build() {
@@ -376,19 +376,19 @@ export struct XVideoComponent {
           type: 'surface',
           controller: this.xComponentController
         })
-          .width($r('app.string.layout_100'))
+          .width($r('app.string.media_full_screen_layout_100'))
           .aspectRatio(ASPECT_RATIO)
           .onLoad(() => {
             this.surfaceID = this.xComponentController.getXComponentSurfaceId();
           })
       }
       .borderRadius(this.isFullScreen ? 0 : {
-        topLeft: $r('app.integer.video_border_radius'),
-        topRight: $r('app.integer.video_border_radius')
+        topLeft: $r('app.integer.media_full_screen_video_border_radius'),
+        topRight: $r('app.integer.media_full_screen_video_border_radius')
       })
       .justifyContent(FlexAlign.Center)
-      .width($r('app.string.layout_100'))
-      .height($r('app.string.layout_100'))
+      .width($r('app.string.media_full_screen_layout_100'))
+      .height($r('app.string.media_full_screen_layout_100'))
       .aspectRatio(this.isFullScreen ? -1 : ASPECT_RATIO)
       .layoutWeight(LAYOUT_WEIGHT)
       .backgroundColor(Color.Black)
@@ -397,23 +397,23 @@ export struct XVideoComponent {
       Flex({ direction: FlexDirection.Column, justifyContent: FlexAlign.SpaceBetween }) {
         Text(this.fileName)
           .textAlign(TextAlign.Start)
-          .fontFamily($r('app.string.harmony_hei_ti_medium'))
+          .fontFamily($r('app.string.media_full_screen_harmony_hei_ti_medium'))
           .textOverflow({ overflow: TextOverflow.Ellipsis })
-          .fontSize($r('app.integer.video_name_font_size'))
+          .fontSize($r('app.integer.media_full_screen_video_name_font_size'))
           .fontColor(Color.White)
-          .padding($r('app.integer.video_name_padding'))
-          .width($r('app.string.layout_100'))
+          .padding($r('app.integer.media_full_screen_video_name_padding'))
+          .width($r('app.string.media_full_screen_layout_100'))
 
         Row() {
           // 播放icon
-          Image(this.isPlaying ? $r('app.media.icon_play') : $r('app.media.icon_pause'))
-            .width($r('app.integer.video_icon_play_width'))
-            .height($r('app.integer.video_icon_play_height'))
+          Image(this.isPlaying ? $r("app.media.media_full_screen_icon_play") : $r("app.media.media_full_screen_icon_pause"))
+            .width($r('app.integer.media_full_screen_video_icon_play_width'))
+            .height($r('app.integer.media_full_screen_video_icon_play_height'))
             .margin({
               top: 0,
               bottom: 0,
-              left: $r('app.integer.video_icon_play_margin'),
-              right: $r('app.integer.video_icon_play_margin')
+              left: $r('app.integer.media_full_screen_video_icon_play_margin'),
+              right: $r('app.integer.media_full_screen_video_icon_play_margin')
             })
             .onClick(() => {
               this.isPlaying = !this.isPlaying
@@ -421,8 +421,8 @@ export struct XVideoComponent {
           // 时间轴
           Row() {
             Text(getTimeString(this.currentTime))
-              .fontSize($r('app.integer.current_time_font_size'))
-              .fontColor($r('app.color.white_color'))
+              .fontSize($r('app.integer.media_full_screen_current_time_font_size'))
+              .fontColor($r('app.color.media_full_screen_white_color'))
               .fontWeight(500)
               .opacity(0.6)
             Slider({
@@ -438,23 +438,23 @@ export struct XVideoComponent {
                 }
               })
             Text(getTimeString(this.totalDuration))
-              .fontSize($r('app.integer.duration_font_size'))
-              .fontColor($r('app.color.white_color'))
+              .fontSize($r('app.integer.media_full_screen_duration_font_size'))
+              .fontColor($r('app.color.media_full_screen_white_color'))
               .fontWeight(500)
               .opacity(0.6)
           }
           .layoutWeight(1)
-          .height($r('app.integer.duration_row_height'))
+          .height($r('app.integer.media_full_screen_duration_row_height'))
 
           // 全屏icon
-          Image($r('app.media.icon_large'))
-            .width($r('app.integer.icon_large_width'))
-            .height($r('app.integer.icon_large_height'))
+          Image($r("app.media.media_full_screen_icon_large"))
+            .width($r('app.integer.media_full_screen_icon_large_width'))
+            .height($r('app.integer.media_full_screen_icon_large_height'))
             .margin({
               top: 0,
               bottom: 0,
-              left: $r('app.integer.icon_large_margin'),
-              right: $r('app.integer.icon_large_margin')
+              left: $r('app.integer.media_full_screen_icon_large_margin'),
+              right: $r('app.integer.media_full_screen_icon_large_margin')
             })
             .opacity(0.6)
             .onClick(() => {
@@ -463,9 +463,9 @@ export struct XVideoComponent {
           // 倍速icon
           Text(this.speed)
             .fontColor('rgba(255,255,255,0.90)')
-            .fontSize($r('app.integer.speed_icon_font_size'))
-            .fontFamily($r('app.string.harmony_hei_ti_medium'))
-            .margin($r('app.integer.speed_icon_margin'))
+            .fontSize($r('app.integer.media_full_screen_speed_icon_font_size'))
+            .fontFamily($r('app.string.media_full_screen_harmony_hei_ti_medium'))
+            .margin($r('app.integer.media_full_screen_speed_icon_margin'))
             .onClick(() => {
               this.isSpeedShow = !this.isSpeedShow;
             })
@@ -477,13 +477,13 @@ export struct XVideoComponent {
         }
       }
       .visibility(this.isFullScreen ? Visibility.Visible : Visibility.None)
-      .width($r('app.string.layout_100'))
-      .height($r('app.string.layout_100'))
+      .width($r('app.string.media_full_screen_layout_100'))
+      .height($r('app.string.media_full_screen_layout_100'))
       .zIndex(1)
     }
     .visibility(this.fileName !== '' ? Visibility.Visible : Visibility.None)
-    .width(this.isFullScreen ? $r('app.string.video_width') : this.videoLocation.width)
-    .height($r('app.string.video_height'))
+    .width(this.isFullScreen ? $r('app.string.media_full_screen_video_width') : this.videoLocation.width)
+    .height($r('app.string.media_full_screen_video_height'))
     .aspectRatio(this.isFullScreen ? -1 : ASPECT_RATIO)
     .position(this.isFullScreen ? { x: 0, y: 0 } : {
       x: this.videoLocation.globalPosition.x,

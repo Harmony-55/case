@@ -19,7 +19,7 @@ export struct SubDetailPage {
   build() {
     Column() {
       Row() {
-        Image($r('app.media.left'))
+        Image($r("app.media.transitionanimation_left"))
           .width(20)
       }
       .width('100%')

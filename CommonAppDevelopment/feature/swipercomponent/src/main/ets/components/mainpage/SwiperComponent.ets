@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsRouter/Index';
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 
 import { SwiperData } from '../model/SwiperData';
 
@@ -22,12 +22,11 @@ import { SwiperData } from '../model/SwiperData';
  */
 @Component
 export struct SwiperComponent {
-  @Consume('pageStack') pageStack: NavPathStack;
   @State currentIndex: number = 0;
   @State swiperData: SwiperData[] = [
-    new SwiperData($r("app.media.mp_chart"), 'MpChart图表实现案例', RouterInfo.BAR_CHAT),
-    new SwiperData($r("app.media.lottie"), 'Lottie动画', RouterInfo.LOTTIE_VIEW),
-    new SwiperData($r("app.media.component_tack"), '组件堆叠', RouterInfo.COMPONENT_TACK),
+    new SwiperData($r("app.media.swipercomponent_mp_chart"), 'MpChart图表实现案例', RouterInfo.BAR_CHAT),
+    new SwiperData($r("app.media.swipercomponent_lottie"), 'Lottie动画', RouterInfo.LOTTIE_VIEW),
+    new SwiperData($r("app.media.swipercomponent_component_tack"), '组件堆叠', RouterInfo.COMPONENT_TACK),
   ];
   private halfCount: number = Math.floor(3 / 2);
   private manualSlidingDuration: number = 800;
@@ -101,7 +100,7 @@ export struct SwiperComponent {
               .objectFit(ImageFit.Cover)
               .width('100%')
               .height('100%')
-              .borderRadius($r('app.string.main_page_top_borderRadius'))
+              .borderRadius($r('app.string.swipercomponent_main_page_top_borderRadius'))
             // 轮播图底部蒙层
             Stack() {
               Column() {
@@ -113,8 +112,8 @@ export struct SwiperComponent {
               .borderRadius({
                 topLeft: 0,
                 topRight: 0,
-                bottomLeft: $r('app.string.main_page_top_borderRadius'),
-                bottomRight: $r('app.string.main_page_top_borderRadius')
+                bottomLeft: $r('app.string.swipercomponent_main_page_top_borderRadius'),
+                bottomRight: $r('app.string.swipercomponent_main_page_top_borderRadius')
               })
 
               Text(item.name)
@@ -123,9 +122,9 @@ export struct SwiperComponent {
                 .fontSize(16)
                 .fontColor(Color.White)
                 .textAlign(TextAlign.Start)
-                .padding($r('app.string.main_page_padding5'))
+                .padding($r('app.string.swipercomponent_main_page_padding5'))
             }
-            .height($r('app.string.bottom_title_height'))
+            .height($r('app.string.swipercomponent_bottom_title_height'))
           }
           .shadow(ShadowStyle.OUTER_DEFAULT_SM)
           .backgroundColor(Color.White)
@@ -138,8 +137,8 @@ export struct SwiperComponent {
           // TODO: 知识点:通过animateTo实现动画并且同时改变currentIndex数据中间值来判断组件zIndex实现切换动画
           .zIndex(index !== this.currentIndex && this.getImgCoefficients(index) === 0 ?
             0 : 2 - Math.abs(this.getImgCoefficients(index)))
-          .width($r('app.string.swiper_stack_width'))
-          .height(index !== this.currentIndex ? $r('app.string.swiper_stack_height1') : $r('app.string.swiper_stack_height2'))
+          .width($r('app.string.swipercomponent_swiper_stack_width'))
+          .height(index !== this.currentIndex ? $r('app.string.swipercomponent_swiper_stack_height1') : $r('app.string.swipercomponent_swiper_stack_height2'))
           .onClick(() => {
             // 点击轮播图Item时，根据点击的模块信息，将页面放入路由栈
             DynamicsRouter.push(item.routerInfo, item.param);
@@ -158,7 +157,7 @@ export struct SwiperComponent {
           clearInterval(this.swiperInterval);
         }
       })
-      .height($r('app.string.main_page_swiper_height'))
+      .height($r('app.string.swipercomponent_main_page_swiper_height'))
       .width('100%')
       .gesture(
         PanGesture({ direction: PanDirection.Horizontal })
@@ -174,9 +173,9 @@ export struct SwiperComponent {
       )
       .alignContent(Alignment.Center)
       .padding({
-        left: $r('app.string.main_page_padding2'),
-        right: $r('app.string.main_page_padding2'),
-        top: $r('app.string.main_page_padding2')
+        left: $r('app.string.swipercomponent_main_page_padding2'),
+        right: $r('app.string.swipercomponent_main_page_padding2'),
+        top: $r('app.string.swipercomponent_main_page_padding2')
       })
 
       Row({ space: 10 }) {

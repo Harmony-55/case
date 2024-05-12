@@ -20,7 +20,7 @@ export { BottomPanelSlide } from './src/main/ets/view/BottomPanelSlide';
 // 动态import时需要调用的接口，接口名请使用harInit，用于动态加载页面
 export function harInit(pageName: string) {
   switch (pageName) {
-    case RouterInfo.BOTTOM_DRAWER_SLIDE_CASE.pageName:
+    case RouterInfo.BOTTOM_PANEL_SLIDE.pageName:
       import('./src/main/ets/view/BottomPanelSlide');
       break;
   }

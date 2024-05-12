@@ -1,40 +1,52 @@
 {
   "string": [
     {
-      "name": "page_show",
-      "value": "page from package"
+      "name": "shortvideo_share",
+      "value": "分享"
     },
     {
-      "name": "share",
-      "value": "share"
+      "name": "shortvideo_upgrade_hot",
+      "value": "上升热点"
     },
     {
-      "name": "upgrade_hot",
-      "value": "upgrade hot"
+      "name": "shortvideo_online_people",
+      "value": "98万人在看"
     },
     {
-      "name": "online_people",
-      "value": "98 millions people are watching"
+      "name": "shortvideo_focus",
+      "value": "关注"
     },
     {
-      "name": "focus",
-      "value": "focus"
+      "name": "shortvideo_featured",
+      "value": "精选"
     },
     {
-      "name": "featured",
-      "value": "featured"
+      "name": "shortvideo_recommend",
+      "value": "推荐"
     },
     {
-      "name": "recommend",
-      "value": "recommend"
+      "name": "shortvideo_movie_room",
+      "value": "放映厅"
     },
     {
-      "name": "movie_room",
-      "value": "movie room"
+      "name": "shortvideo_demo_toast_tips",
+      "value": "仅演示，请根据业务需要自行实现"
     },
     {
-      "name": "demo_toast_tips",
-      "value": "Only for demonstration, please implement it yourself according to business needs"
+      "name": "shortvideo_comment_split",
+      "value": " · "
+    },
+    {
+      "name": "shortvideo_fifty_percent",
+      "value": "50%"
+    },
+    {
+      "name": "shortvideo_sixty_percent",
+      "value": "60%"
+    },
+    {
+      "name": "shortvideo_hundred_percent",
+      "value": "100%"
     }
   ]
 }

@@ -41,10 +41,10 @@ const CANVAS_SIZE = 250;
 const CANVAS_ASPACTRADIO = 1;
 const IMAGE_WIDTH = 10;
 // 时钟图片名称
-const CLOCK_BG_PATH = 'clock_bg.png';
-const CLOCK_HOUR_PATH = 'hour_hand.png';
-const CLOCK_MINUTE_PATH = 'minute_hand.png';
-const CLOCK_SECOND_PATH = 'second_hand.png';
+const CLOCK_BG_PATH = 'analog_clock_bg.png';
+const CLOCK_HOUR_PATH = 'analog_clock_hour_hand.png';
+const CLOCK_MINUTE_PATH = 'analog_clock_minute_hand.png';
+const CLOCK_SECOND_PATH = 'analog_clock_second_hand.png';
 
 @Component
 export struct AnalogClock {
@@ -76,10 +76,10 @@ export struct AnalogClock {
 
   build() {
     Column() {
-      Text($r('app.string.canvas_title'))
-        .fontSize($r('app.integer.font_size'))
+      Text($r("app.string.analog_clock_canvas_title"))
+        .fontSize($r("app.integer.analog_clock_font_size"))
         .fontWeight(FontWeight.Bold)
-        .margin($r('app.integer.text_margin'))
+        .margin($r("app.integer.analog_clock_text_margin"))
       Canvas(this.renderContext)
         .width(this.canvasSize)
         .aspectRatio(CANVAS_ASPACTRADIO)
@@ -87,9 +87,9 @@ export struct AnalogClock {
           this.paintTask();
         })
       Text(this.time)
-        .fontSize($r('app.integer.font_size'))
+        .fontSize($r("app.integer.analog_clock_font_size"))
         .fontWeight(FontWeight.Bold)
-        .margin($r('app.integer.text_margin'))
+        .margin($r("app.integer.analog_clock_text_margin"))
     }
     .width('100%')
     .height('100%')

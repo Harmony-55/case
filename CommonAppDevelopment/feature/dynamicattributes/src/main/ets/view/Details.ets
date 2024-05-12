@@ -24,7 +24,7 @@ const TEXT_SIZE = 15; // 自定义组件中text大小
 export struct Details {
   // TODO：知识点：实例化自定义的样式类
   @State rowModifier: BarModifier = new BarModifier();
-  @State imageModifier: ImageModifier = new ImageModifier($r('app.string.max_size'), $r('app.string.image_proportion'));
+  @State imageModifier: ImageModifier = new ImageModifier($r('app.string.dynamicattributes_max_size'), $r('app.string.dynamicattributes_image_proportion'));
 
   build() {
     Stack({ alignContent: Alignment.Bottom }) {
@@ -33,19 +33,19 @@ export struct Details {
         Image($r('app.media.icon'))
           .attributeModifier(this.imageModifier)
           .onClick(() => {
-            promptAction.showToast({ message: $r('app.string.only_show') });
+            promptAction.showToast({ message: $r('app.string.dynamicattributes_only_show') });
           })
         // 商品详情区
         ProductInfo()
       }
-      .width($r('app.string.max_size'))
-      .height($r('app.string.max_size'))
+      .width($r('app.string.dynamicattributes_max_size'))
+      .height($r('app.string.dynamicattributes_max_size'))
 
       // 底部购买区
       BottomBar({
         buttonModifier: new ButtonModifier(),
         barModifier: new BarModifier(),
-        buttonName: $r('app.string.settlement'),
+        buttonName: $r('app.string.dynamicattributes_settlement'),
         barType: BarType.DETAILS
       })
     }
@@ -63,49 +63,49 @@ struct ProductInfo {
     Row() {
       Column({ space: COLUMN_SPACE }) {
         Row() {
-          Text($r('app.string.commodity_price'))// 动态设置组件样式
+          Text($r('app.string.dynamicattributes_commodity_price'))// 动态设置组件样式
             .attributeModifier(this.textOne)
-            .width($r('app.float.float_100'))
-          Text($r('app.string.sold'))
+            .width($r('app.float.dynamicattributes_float_100'))
+          Text($r('app.string.dynamicattributes_sold'))
             .attributeModifier(this.textThree)
-            .fontSize($r('app.float.float_15'))
-            .width($r('app.float.float_60'))
+            .fontSize($r('app.float.dynamicattributes_float_15'))
+            .width($r('app.float.dynamicattributes_float_60'))
         }
-        .width($r('app.string.max_size'))
+        .width($r('app.string.dynamicattributes_max_size'))
         .justifyContent(FlexAlign.SpaceBetween)
 
         Row() {
-          Text($r('app.string.full_reduction'))
+          Text($r('app.string.dynamicattributes_full_reduction'))
             .attributeModifier(this.textFour)
-            .fontColor($r('app.color.red'))
+            .fontColor($r('app.color.dynamicattributes_red'))
 
-          Button($r('app.string.coupon_collection'))
-            .height($r('app.float.float_15'))
-            .backgroundColor($r('app.color.red'))
+          Button($r('app.string.dynamicattributes_coupon_collection'))
+            .height($r('app.float.dynamicattributes_float_15'))
+            .backgroundColor($r('app.color.dynamicattributes_red'))
             .onClick(() => {
-              promptAction.showToast({ message: $r('app.string.only_show') });
+              promptAction.showToast({ message: $r('app.string.dynamicattributes_only_show') });
             })
         }
         .justifyContent(FlexAlign.SpaceBetween)
-        .width($r('app.string.max_size'))
+        .width($r('app.string.dynamicattributes_max_size'))
 
-        Text($r('app.string.commodity_name'))
+        Text($r('app.string.dynamicattributes_commodity_name'))
           .attributeModifier(this.textTwo)
 
-        Text($r('app.string.commodity_model'))
+        Text($r('app.string.dynamicattributes_commodity_model'))
           .attributeModifier(this.textThree)
 
         CommonText({ textFour: new CommodityText(TextType.TYPE_FOUR, TEXT_SIZE) })
       }
-      .backgroundColor($r('app.color.white'))
-      .padding($r('app.float.float_10'))
-      .borderRadius($r('app.float.float_10'))
-      .height($r('app.string.max_size'))
+      .backgroundColor($r('app.color.dynamicattributes_white'))
+      .padding($r('app.float.dynamicattributes_float_10'))
+      .borderRadius($r('app.float.dynamicattributes_float_10'))
+      .height($r('app.string.dynamicattributes_max_size'))
     }
     .backgroundColor($r('sys.color.ohos_id_color_component_normal'))
-    .padding($r('app.float.float_10'))
-    .height($r('app.string.text_proportion'))
-    .width($r('app.string.max_size'))
+    .padding($r('app.float.dynamicattributes_float_10'))
+    .height($r('app.string.dynamicattributes_text_proportion'))
+    .width($r('app.string.dynamicattributes_max_size'))
   }
 }
 

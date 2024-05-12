@@ -23,14 +23,14 @@ export struct LoadingHUD {
       // TODO: 知识点：创建加载进展组件，除支持通用属性外，还支持设置加载进度条前景色和设置动画显示或者不显示。
       LoadingProgress()
         .color(Color.White)
-        .width($r('app.integer.loading_progress_width')).height($r('app.integer.loading_progress_height'))
-      Text($r('app.string.loading_progress_text'))
-        .fontSize($r('app.integer.loading_progress_font_size'))
+        .width($r("app.integer.page_loading_progress_width")).height($r("app.integer.page_loading_progress_height"))
+      Text($r("app.string.page_loading_progress_text"))
+        .fontSize($r("app.integer.page_loading_progress_font_size"))
         .fontColor(Color.White)
     }
     .width('100%')
     .height('100%')
-    .backgroundColor($r('app.color.loading_progress_background'))
+    .backgroundColor($r("app.color.page_loading_progress_background"))
     .justifyContent(FlexAlign.Center)
   }
 }

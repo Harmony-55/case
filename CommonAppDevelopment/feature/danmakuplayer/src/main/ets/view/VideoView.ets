@@ -14,7 +14,6 @@
  */
 
 import { BaseVideoPlayer, GlobalContext, OrientationUtil, StandardGSYVideoModel, } from '@ohos/gsyvideoplayer';
-import router from '@ohos.router';
 import Window from '@ohos.window';
 import display from '@ohos.display';
 import { DanmakuVideoPlayer } from '../model/DanmakuVideoPlayer';
@@ -40,7 +39,7 @@ export struct DanmakuVideoDemo {
   backClickListener: () => void = () => {
     if (screenWidth < getContext(this)
       .resourceManager
-      .getNumber($r("app.integer.screen_width_standard")) && direction === Directions.VERTICAL) {
+      .getNumber($r("app.integer.danmaku_player_screen_width_standard")) && direction === Directions.VERTICAL) {
       this.changeOrientation();
     }
   }
@@ -51,7 +50,7 @@ export struct DanmakuVideoDemo {
     this.changeOrientation();
   }
   // 视频来源
-  private videoUrl = getContext(this).resourceManager.getStringSync($r("app.string.video_url"));
+  private videoUrl = getContext(this).resourceManager.getStringSync($r("app.string.danmaku_player_video_url"));
 
   build() {
     Row() {
@@ -69,7 +68,7 @@ export struct DanmakuVideoDemo {
     this.videoModel.setTitle("这是测试视频的标题"); //设置标题
     this.videoModel.setBackClickListener(this.backClickListener); //设置退出全屏的回调
     this.videoModel.setFullClickListener(this.fullClickListener); //设置进入全屏的回调
-    this.videoModel.setCoverImage($r('app.media.cover')); //设置封面图
+    this.videoModel.setCoverImage($r('app.media.danmaku_player_cover')); //设置封面图
     direction = this.getDirection() === 0 ? Directions.HORIZONTAL : Directions.VERTICAL; //获取当前方向
     screenWidth = px2vp(display.getDefaultDisplaySync().width); //获取视频宽度
   }
@@ -117,7 +116,7 @@ export struct DanmakuVideoDemo {
     if (player) {
       player.stop();
     }
-    if (screenWidth > getContext(this).resourceManager.getNumber($r("app.integer.screen_width_standard")) && direction === Directions.VERTICAL) {
+    if (screenWidth > getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_screen_width_standard")) && direction === Directions.VERTICAL) {
       this.changeOrientation();
     }
   }
@@ -133,22 +132,22 @@ export struct DanmakuVideoDemo {
    * 旋转方法
    * */
   private changeOrientation() {
-    if (screenWidth > getContext(this).resourceManager.getNumber($r("app.integer.screen_width_standard"))) {
+    if (screenWidth > getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_screen_width_standard"))) {
       if (direction === Directions.HORIZONTAL) {
-        this.screenHeight = getContext(this).resourceManager.getStringSync($r("app.string.screen_height_horizontal"));
+        this.screenHeight = getContext(this).resourceManager.getStringSync($r("app.string.danmaku_player_screen_height_horizontal"));
         direction = Directions.VERTICAL;
       } else {
-        this.screenHeight = getContext(this).resourceManager.getStringSync($r("app.string.screen_height_vertical"));
+        this.screenHeight = getContext(this).resourceManager.getStringSync($r("app.string.danmaku_player_screen_height_vertical"));
         direction = Directions.HORIZONTAL;
       }
     } else {
       if (direction === Directions.HORIZONTAL) {
         OrientationUtil.changeOrientation(getContext(), Window.Orientation.LANDSCAPE_INVERTED);
-        this.screenHeight = getContext(this).resourceManager.getStringSync($r("app.string.screen_height_horizontal"));
+        this.screenHeight = getContext(this).resourceManager.getStringSync($r("app.string.danmaku_player_screen_height_horizontal"));
         direction = Directions.VERTICAL;
       } else {
         OrientationUtil.changeOrientation(getContext(), Window.Orientation.PORTRAIT);
-        this.screenHeight = getContext(this).resourceManager.getStringSync($r("app.string.screen_height_vertical"));
+        this.screenHeight = getContext(this).resourceManager.getStringSync($r("app.string.danmaku_player_screen_height_vertical"));
         direction = Directions.HORIZONTAL;
       }
     }

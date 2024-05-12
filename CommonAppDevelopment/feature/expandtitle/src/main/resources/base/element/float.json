@@ -1,23 +1,19 @@
 {
   "float": [
     {
-      "name": "max_text_lines",
-      "value": "1"
-    },
-    {
-      "name": "font_size_normal",
+      "name": "expanded_title_font_size_normal",
       "value": "17fp"
     },
     {
-      "name": "font_size_smaller",
+      "name": "expanded_title_font_size_smaller",
       "value": "14fp"
     },
     {
-      "name": "list_item_border_radius",
+      "name": "expanded_title_list_item_border_radius",
       "value": "24vp"
     },
     {
-      "name": "list_item_padding",
+      "name": "expanded_title_list_item_padding",
       "value": "12vp"
     }
   ]

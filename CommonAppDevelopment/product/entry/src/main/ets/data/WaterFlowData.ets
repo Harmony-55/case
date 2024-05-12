@@ -14,7 +14,7 @@
  */
 
 import { SceneModuleInfo } from '@ohos/functionalscenes';
-import { RouterInfo } from '@ohos/dynamicsRouter/Index';
+import { RouterInfo } from '@ohos/dynamicsrouter/Index';
 import { UserBookingInfo } from '@ohos/navigationparametertransfer/Index';
 
 const userBooking: UserBookingInfo = new UserBookingInfo('张山', '332212199507270611', '7F');
@@ -25,7 +25,7 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.address_exchange'), '地址交换动画', RouterInfo.ADDRESS_EXCHANGE, '动效'),
   new SceneModuleInfo($r('app.media.tab_bar'), '自定义TabBar页签', RouterInfo.CUSTOM_TAB_BAR, 'UI布局'),
   new SceneModuleInfo($r('app.media.secondary_linkage'), '列表二级联动', RouterInfo.SECONDARY_LINKAGE, 'UI布局', 1),
-  new SceneModuleInfo($r('app.media.raw_file'), '读取RawFile文件部分内容', RouterInfo.READ_RAW_FILE, 'Native'),
+  new SceneModuleInfo($r('app.media.raw_file'), '预加载so并读取RawFile文件', RouterInfo.READ_RAW_FILE, 'Native'),
   new SceneModuleInfo($r('app.media.event_propagation'), '阻塞事件冒泡', RouterInfo.EVENT_TRANSMISSION_SOLUTION, '其他', 1),
   new SceneModuleInfo($r('app.media.image_viewer'), '图片缩放功能实现', RouterInfo.IMAGE_VIEWER, '其他'),
   new SceneModuleInfo($r('app.media.todo_list'), '列表编辑', RouterInfo.PENDING_ITEMS, 'UI布局', 1),
@@ -35,7 +35,7 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.navigationParameterTransfer'), 'Navigation页面跳转对象传递', RouterInfo.NAVIGATION_PARAMETER_TRANSFER, '其他', 1, strUserBooking),
   new SceneModuleInfo($r('app.media.aki_use_practice'), 'AKI使用实践', RouterInfo.AKI_USE_PRACTICE, '三方库'),
   new SceneModuleInfo($r('app.media.variable_watch'), '多层嵌套类监听', RouterInfo.VARIABLE_WATCH, '其他'),
-  new SceneModuleInfo($r('app.media.friends_book'), 'GBK文本格式解码', RouterInfo.GBK_TRANSCODING, '其他'),
+  new SceneModuleInfo($r("app.media.gbk_friends_book"), 'Axios获取网络GBK数据转换UTF-8网络数据', RouterInfo.GBK_TRANSCODING, '三方库'),
   new SceneModuleInfo($r('app.media.photo_pick_and_save'), '图片选择和下载保存', RouterInfo.PHOTO_PICK_AND_SAVE, '其他', 1),
   new SceneModuleInfo($r('app.media.application_exception'), '异常处理', RouterInfo.FAULT, '其他'),
   new SceneModuleInfo($r('app.media.fit_for_dark_mode'), '深色模式', RouterInfo.DARK_MODE, 'UI布局'),
@@ -56,7 +56,7 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.component_stack'), '组件堆叠', RouterInfo.COMPONENT_TACK, 'UI布局'),
   new SceneModuleInfo($r('app.media.native_image2sandbox'), 'native保存图片到沙箱', RouterInfo.NATIVE_PICTURE_SANDBOX, 'Native'),
   new SceneModuleInfo($r('app.media.custom_view'), '自定义视图实现Tab效果', RouterInfo.CUSTOM_VIEW, 'UI布局'),
-  new SceneModuleInfo($r('app.media.drag_and_exchange'), 'Grid和List内拖拽交换子组件位置', RouterInfo.DRAG_EXCHANGE, '动效'),
+  new SceneModuleInfo($r('app.media.drag_and_exchange'), 'Grid和List内拖拽交换子组件位置', RouterInfo.DRAG_EXCHANGE, '动效'), // 此案例以升级成：网格元素交换案例 + 列表项交换案例
   new SceneModuleInfo($r('app.media.custom_calendar_picker_dialog'), '自定义日历选择器', RouterInfo.CUSTOM_CALENDAR_PICKER_DIALOG, 'UI布局'),
   new SceneModuleInfo($r('app.media.decompress_file'), 'Worker子线程中解压文件', RouterInfo.DECOMPRESS_FILE, '其他'),
   new SceneModuleInfo($r('app.media.paint_component'), '使用绘制组件实现自定义进度动画', RouterInfo.PAINT_COMPONENT, '动效', 1),
@@ -78,7 +78,7 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.digging_hole_screen'), '适配挖孔屏案例', RouterInfo.DIGGING_HOLE_SCREEN, 'UI布局'),
   new SceneModuleInfo($r('app.media.drag_to_switch_pictures'), '左右拖动切换图片效果案例', RouterInfo.DRAG_TO_SWITCH_PICTURES, 'UI布局'),
   new SceneModuleInfo($r('app.media.listitem_overflow'), '元素超出List区域', RouterInfo.LIST_ITEM_OVERFLOW, 'UI布局'),
-  new SceneModuleInfo($r('app.media.componentinstancesharedinpages'), '页面间共享组件实例的案例', RouterInfo.COMPONENT_SHARED_IN_PAGES, 'UI布局'),
+  new SceneModuleInfo($r('app.media.component_instance_shared_in_pages'), '页面间共享组件实例的案例', RouterInfo.COMPONENT_SHARED_IN_PAGES, 'UI布局'),
   new SceneModuleInfo($r('app.media.custom_safe_keyboard'), '自定义安全键盘案例', RouterInfo.CUSTOM_SAFE_KEYBOARD, 'UI布局'),
   new SceneModuleInfo($r('app.media.database_upgrade'), '数据库版本升级案例', RouterInfo.DATABASE_UPGRADE, '其他', 3),
   new SceneModuleInfo($r('app.media.transition_animation'), '一镜到底“页面转场”动画', RouterInfo.TRANSITION_ANIMATION, '动效', 2),
@@ -93,7 +93,7 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.web_pdf_viewer'), 'Web组件预览PDF文件实现案例', RouterInfo.WEB_PDF_VIEWER, '其他'),
   new SceneModuleInfo($r('app.media.image_theft'), '配置ImageKnife请求头实现防盗链功能', RouterInfo.IMAGE_THEFT, '三方库', 4),
   new SceneModuleInfo($r('app.media.card_swiper_animation'), '自定义Swiper卡片预览效果实现', RouterInfo.CARD_SWIPER, '动效', 3),
-  new SceneModuleInfo($r('app.media.ets_wrapper'), 'Napi封装ETS', RouterInfo.ETS_WRAPPER, 'Native', 3),
+  new SceneModuleInfo($r('app.media.ets_wrapper'), 'Napi封装ArkTS接口', RouterInfo.ETS_WRAPPER, 'Native', 3),
   new SceneModuleInfo($r('app.media.font_registration'), '动态注册字体案例', RouterInfo.FONT_DYNAMIC_REGISTRATION, '其他', 1),
   new SceneModuleInfo($r('app.media.custom_scan'), '折叠屏扫描二维码方案', RouterInfo.CUSTOM_SCAN, 'UI布局', 3),
   new SceneModuleInfo($r('app.media.image_depthcopy'), 'PixelMap深拷贝案例', RouterInfo.IMAGE_DEPTH_COPY, '其他'),
@@ -105,4 +105,20 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.word_recognition'), '文字识别案例', RouterInfo.WORD_RECOGNITION, '其他'),
   new SceneModuleInfo($r("app.media.canvas_clock"), '模拟时钟案例', RouterInfo.ANALOG_CLOCK, 'UI布局'),
   new SceneModuleInfo($r("app.media.web_custom_menu"), 'Web长按自定义菜单', RouterInfo.WEB_CUSTOM_MENU, '其他', 2),
+  new SceneModuleInfo($r("app.media.bottom_panel_slide"), '底部面板嵌套列表滑动案例', RouterInfo.BOTTOM_PANEL_SLIDE, 'UI布局', 3),
+  new SceneModuleInfo($r("app.media.danmaku_example"), '视频弹幕功能', RouterInfo.DANMAKU_PLAYER, '三方库', 3),
+  new SceneModuleInfo($r("app.media.list_exchange"), '列表项交换案例', RouterInfo.LIST_EXCHANGE, '动效'),
+  new SceneModuleInfo($r("app.media.tabcontentoverflow"), 'tabContent内容可以在tabBar上显示并响应滑动事件案例', RouterInfo.TABCONTENT_OVERFLOW, 'UI布局', 3),
+  new SceneModuleInfo($r("app.media.chat_with_expression"), '表情聊天案例', RouterInfo.CHAT_WITH_EXPRESSION, '其他', 3),
+  new SceneModuleInfo($r("app.media.float_window"), '悬浮窗拖拽和吸附动画', RouterInfo.FLOAT_WINDOW, '动效', 3),
+  new SceneModuleInfo($r("app.media.grid_exchange"), '网格元素交换案例', RouterInfo.GRID_EXCHANGE, '动效', 3),
+  new SceneModuleInfo($r("app.media.mini_player_animation"), '音乐播放转场一镜到底效果实现', RouterInfo.MINI_PLAYER_ANIMATION, '动效', 5),
+  new SceneModuleInfo($r("app.media.refresh_time_line"), '下拉展开图片和时间轴效果实现案例', RouterInfo.REFRESH_TIME_LINE, '动效', 3),
+  new SceneModuleInfo($r("app.media.web_snapshot"), 'Web页面长截图', RouterInfo.WEB_PAGE_SNAPSHOT, '其他', 3),
+  new SceneModuleInfo($r("app.media.navigation_interceptor"), 'Navigation路由拦截', RouterInfo.NAVIGATION_INTERCEPTOR, '其他', 3),
+  new SceneModuleInfo($r("app.media.normal_AV_record"), '语音录制和声音动效实现', RouterInfo.VOICE_RECORDYNAMIC_EFFECT, '动效', 5),
+  new SceneModuleInfo($r("app.media.blend_mode"), '图片混合案例', RouterInfo.BLEND_MODE, '其他', 2),
+  new SceneModuleInfo($r("app.media.second_floor_load_animation"), '首页下拉进入二楼效果案例', RouterInfo.SECOND_FLOOR_LOAD_ANIMATION, '动效', 3),
+  new SceneModuleInfo($r("app.media.styled_text"), 'Text实现部分文本高亮和超链接样式', RouterInfo.STYLED_TEXT, '其他', 2),
+  new SceneModuleInfo($r("app.media.custom_dialog"), '全局弹窗封装案例', RouterInfo.CUSTOM_DIALOG, '其他', 2),
 ]

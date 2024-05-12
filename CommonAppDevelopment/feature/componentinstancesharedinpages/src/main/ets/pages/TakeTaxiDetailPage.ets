@@ -15,8 +15,7 @@
 
 import { TakeTaxiPageCommonConstants, CommonConstants } from '../model/CommonConstants';
 import { logger } from '@ohos/utils';
-import { window } from '@kit.ArkUI';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { display } from '@kit.ArkUI';
 import promptAction from '@ohos.promptAction';
 
 // 页面背景透明并设置事件穿透，用于显示及操作下层地图组件，绑定半模态用来显示内容
@@ -27,29 +26,66 @@ export struct TakeTaxiDetailPage {
   // 用于调整下层地图组件和上层内容的手势响应区域，跟scroll的currentOffset相关
   @Consume mapResponseRegionHeight: number;
   @State isShow: boolean = true;
-  @State windowWidth: number = 0;
-  readonly componentsWindowWidth: number = 600;
+  @State isCenter: boolean = true;
+  @State curFoldStatus: display.FoldStatus = 0;
+  private screenW: number = px2vp(display.getDefaultDisplaySync().width);
+  private readonly DEVICESIZE: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
+  private callBack = async (curFoldStatus: display.FoldStatus) =>
+  {
+    // 同一个状态重复触发不做处理
+    if (this.curFoldStatus === curFoldStatus) {
+      return;
+    }
+    // 缓存当前折叠状态
+    this.curFoldStatus = curFoldStatus;
+    this.changePreferType(this.curFoldStatus);
+  }
+
+  aboutToAppear() {
+    if (display.isFoldable()) {
+      this.regDisplayListener();
+    } else {
+      if (this.screenW >= this.DEVICESIZE) {
+        this.isCenter = true;
+      } else {
+        this.isCenter = false;
+      }
+    }
+  }
+
+  aboutToDisappear(): void {
+    if (display.isFoldable()) {
+      display.off('foldStatusChange', this.callBack);
+    }
+  }
 
   /**
-   * 获取应用主窗口的宽高
+   * 注册屏幕状态监听
+   * @returns {void}
    */
-  aboutToAppear() {
-    window.getLastWindow(getContext(this), (err: BusinessError, data: window.Window) => {
-      const RECT: window.Rect = data.getWindowProperties().windowRect;
-      this.windowWidth = px2vp(RECT.width);
-    })
+  regDisplayListener(): void {
+    this.changePreferType(display.getFoldStatus());
+    display.on('foldStatusChange', this.callBack);
+  }
+  // 更改PreferType
+  changePreferType(status: number): void {
+    if (status === display.FoldStatus.FOLD_STATUS_FOLDED) {
+      this.isCenter = false;
+    } else {
+      this.isCenter = true;
+    }
   }
 
   @Builder
   taxiContentBuilder() {
     // 页面的内容区域
     Column() {
-      Image($r('app.media.TaxiPageDetail'))
+      Image($r("app.media.componentinstancesharedinpages_taxi_page_detail"))
         .margin({top:CommonConstants.titleTextMargin})
         .width('100%')
         .onClick(() => {
           // 调用Toast显示提示:此样式仅为案例展示
-          promptAction.showToast({ message: $r('app.string.demo_toast_tips')});
+          promptAction.showToast({ message: $r("app.string.componentinstancesharedinpages_demo_toast_tips")});
         })
     }
     .width('100%')
@@ -66,7 +102,7 @@ export struct TakeTaxiDetailPage {
       .bindSheet($$this.isShow, this.taxiContentBuilder(),
         {
           detents: TakeTaxiPageCommonConstants.sheetDetents,
-          preferType: this.windowWidth > this.componentsWindowWidth ? SheetType.CENTER : SheetType.POPUP,
+          preferType: this.isCenter ? SheetType.CENTER : SheetType.POPUP,
           enableOutsideInteractive: true,
           dragBar: false,
           backgroundColor: TakeTaxiPageCommonConstants.backgroundColor,

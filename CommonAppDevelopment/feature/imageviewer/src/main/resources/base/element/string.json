@@ -5,31 +5,31 @@
       "value": "page from package"
     },
     {
-      "name": "image_item_width",
+      "name": "imageviewer_image_item_width",
       "value": "100%"
     },
     {
-      "name": "image_item_height",
+      "name": "imageviewer_image_item_height",
       "value": "100%"
     },
     {
-      "name": "image_item_stack_width",
+      "name": "imageviewer_image_item_stack_width",
       "value": "100%"
     },
     {
-      "name": "image_item_stack_height",
+      "name": "imageviewer_image_item_stack_height",
       "value": "100%"
     },
     {
-      "name": "image_default_width",
+      "name": "imageviewer_image_default_width",
       "value": "100%"
     },
     {
-      "name": "image_default_height",
+      "name": "imageviewer_image_default_height",
       "value": "100%"
     },
     {
-      "name": "full_size",
+      "name": "imageviewer_full_size",
       "value": "100%"
     }
   ]
