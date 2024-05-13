@@ -217,5 +217,9 @@
     "@ohos/styledtext": "file:../../feature/styledtext",
     // 全局弹窗封装案例
     "@ohos/customdialog": "file:../../feature/customdialog",
+    // 文字展开收起案例
+    "@ohos/textexpand": "file:../../feature/textexpand",
+    // 边框或背景图片拉伸案例
+    "@ohos/imageresizable": "file:../../feature/imageresizable",
   }
 }

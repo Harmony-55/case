@@ -16,6 +16,7 @@
 import CommonConstants from '../common/constants/CommonConstants';
 import { ProductItemComp } from '../components/ProductItemComp';
 import { Product, ProductsDataSource } from '../model/ProductModel';
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 
 /**
  * 商品瀑布流页面
@@ -45,3 +46,12 @@ export struct ProductWaterFlowPage {
     .edgeEffect(EdgeEffect.Fade)
   }
 }
+
+// 创建WrappedBuilder对象，动态路由跳转时构建页面
+@Builder
+export function getProductWaterFlowPage(): void {
+  ProductWaterFlowPage();
+}
+
+// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
+DynamicsRouter.registerRouterPage(RouterInfo.IMAGE_RESIZABLE, wrapBuilder(getProductWaterFlowPage));
