@@ -50,7 +50,7 @@ export struct TransitionAnimationPage {
           }
           .onAppear(() => {
             // 即将触底时提前增加数据
-            let cardData = JSON.parse(JSON.stringify(this.dataSource.getData(Math.floor(Math.random() * 6)))) as CardData;
+            let cardData: CardData = JSON.parse(JSON.stringify(this.dataSource.getData(Math.floor(Math.random() * 6)))) as CardData;
             cardData.id = Date.now();
             this.dataSource.addLastItem(cardData);
           })
