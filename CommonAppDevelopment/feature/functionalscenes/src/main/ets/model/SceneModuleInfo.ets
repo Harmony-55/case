@@ -22,8 +22,10 @@ export class SceneModuleInfo {
   imageSrc: ResourceStr;
   // 首页列表名称
   name: string;
-  // 路由信息
+  // 路由信息（旧），为兼容旧版本没有删除，后续全部替换为自动生成路由后将不再使用
   routerInfo: RouterInfo;
+  // 路由信息（新），自动生成路由时，在自定义装饰器中AppRouter中配置的参数，使用新版本自动路由时需要添加此参数，用于动态路由的跳转。使用规则：模块名/需要加载的自定义组件名，如addressexchange/AddressExchangeView
+  appUri: string | undefined;
   // 路由传参数据
   param: string;
   // 难度星级
@@ -31,10 +33,11 @@ export class SceneModuleInfo {
   // 分类
   category: string;
 
-  constructor(imageSrc: ResourceStr, name: string, routerInfo: RouterInfo, category: string, ratingNumber?: number, param?: string) {
+  constructor(imageSrc: ResourceStr, name: string, routerInfo: RouterInfo, category: string, ratingNumber?: number, appUri?: string, param?: string) {
     this.imageSrc = imageSrc;
     this.name = name;
-    this.routerInfo = routerInfo
+    this.routerInfo = routerInfo;
+    this.appUri = appUri;
     this.param = param === undefined ? '' : param;
     this.ratingNumber = ratingNumber === undefined ? 2 : ratingNumber;
     this.category = category;

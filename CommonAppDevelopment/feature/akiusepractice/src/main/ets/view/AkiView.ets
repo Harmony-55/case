@@ -15,7 +15,7 @@
 
 import libaki from 'libaki_use_practice.so'; // 导入自定义AKI插件
 import { FunctionDescription } from '@ohos/base';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter';
 
 /**
  * 本示例介绍使用AKI编写的C++函数实现跨线程调用JS函数场景。在ArkTS侧使用AKI的JSBind.bindFunction绑定
@@ -23,6 +23,7 @@ import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
  * 线程去调用JS侧函数akiAccumulate，从而实现对变量value的加10操作，为开发者使用AKI提供参考。
  */
 
+@AppRouter({ name: "akiusepractice/AkiView" })
 @Component
 export struct AkiView {
   @StorageLink('akiViewValue') akiViewValue: number = 0;
@@ -67,12 +68,3 @@ export struct AkiView {
 
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getAkiView(): void {
-  AkiView();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.AKI_USE_PRACTICE, wrapBuilder(getAkiView));
