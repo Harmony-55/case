@@ -1,0 +1,32 @@
+{
+  "color": [
+    {
+      "name": "expand_and_collapse_button_bkg_selected",
+      "value": "#ffc8cfd0"
+    },
+    {
+      "name": "expand_and_collapse_button_bkg_not_select",
+      "value": "#ffd5f5ff"
+    },
+    {
+      "name": "expand_and_collapse_button_text_selected",
+      "value": "#9e3e3939"
+    },
+    {
+      "name": "expand_and_collapse_button_text_not_select",
+      "value": "#ff0095ff"
+    },
+    {
+      "name": "expand_and_collapse_transparent",
+      "value": "#00ffffff"
+    },
+    {
+      "name": "expand_and_collapse_white_transparent_cc",
+      "value": "#ccffffff"
+    },
+    {
+      "name": "expand_and_collapse_white",
+      "value": "#ffffffff"
+    }
+  ]
+}
