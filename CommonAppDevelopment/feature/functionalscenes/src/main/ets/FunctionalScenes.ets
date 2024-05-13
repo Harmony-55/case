@@ -294,7 +294,11 @@ struct methodPoints {
       }
       if (this.listData !== undefined) {
         // 点击瀑布流Item时，根据点击的模块信息，将页面放入路由栈
-        DynamicsRouter.push(this.listData.routerInfo, this.listData.param);
+        if (this.listData.appUri) {
+          DynamicsRouter.pushUri(this.listData.appUri);
+        } else {
+          DynamicsRouter.push(this.listData.routerInfo, this.listData.param);
+        }
       }
     })
   }
