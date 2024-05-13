@@ -19,7 +19,7 @@ export { TextExpand } from './src/main/ets/view/TextExpand';
 // 动态import时需要调用的接口，接口名请使用harInit，用于动态加载页面
 export function harInit(pageName: string) {
   switch (pageName) {
-    case RouterInfo.MEDIA_FULL_SCREEN.pageName:
+    case RouterInfo.TEXT_EXPAND.pageName:
       import('./src/main/ets/view/TextExpand');
       break;
   }
