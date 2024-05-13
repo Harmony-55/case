@@ -486,6 +486,14 @@
     {
       "name": "styledtext",
       "srcPath": "./feature/styledtext"
-    }
+    },
+    {
+      "name": "textexpand",
+      "srcPath": "./feature/textexpand"
+    },
+    {
+      "name": "imageresizable",
+      "srcPath": "./feature/imageresizable"
+    },
   ]
 }

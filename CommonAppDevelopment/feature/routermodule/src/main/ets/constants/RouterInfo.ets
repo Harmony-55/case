@@ -126,4 +126,7 @@ export class RouterInfo {
   static readonly SECOND_FLOOR_LOAD_ANIMATION: RouterInfo = new RouterInfo('@ohos/secondfloorloadanimation', 'SecondFloorLoadAnimation');
   static readonly STYLED_TEXT: RouterInfo = new RouterInfo('@ohos/styledtext', 'StyledText');
   static readonly CUSTOM_DIALOG: RouterInfo = new RouterInfo('@ohos/customdialog', 'CustomDialog');
+  static readonly TEXT_EXPAND: RouterInfo = new RouterInfo('@ohos/textexpand', 'TextExpand');
+  static readonly IMAGE_RESIZABLE: RouterInfo = new RouterInfo('@ohos/imageresizable', 'ProductWaterFlowPage');
+  static readonly SWIPER_COMPONENT: RouterInfo = new RouterInfo('@ohos/swipercomponent', 'SwiperComponent');
 }

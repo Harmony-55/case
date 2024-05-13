@@ -124,6 +124,9 @@
           "@ohos/secondfloorloadanimation",
           "@ohos/styledtext",
           "@ohos/customdialog",
+          "@ohos/textexpand",
+          "@ohos/imageresizable",
+          "@ohos/swipercomponent",
         ]
       }
     }
