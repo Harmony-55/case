@@ -4,6 +4,8 @@
 
 - 避免主线程被非UI任务阻塞
 - 减少组件刷新的数量
+- 合理使用缓存提升响应速度
+- 合理使用预加载提升响应速度
 
 ## 避免主线程被非UI任务阻塞
 
@@ -61,7 +63,7 @@ struct ImageExample2 {
 
 ### 使用TaskPool线程池异步处理
 
-当前系统提供了[TaskPool线程池](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/apis/js-apis-taskpool.md)，相比worker线程，TaskPool提供了任务优先级设置、线程池自动管理机制，示例如下：
+当前系统提供了[TaskPool线程池](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/apis-arkts/js-apis-taskpool.md)，相比worker线程，TaskPool提供了任务优先级设置、线程池自动管理机制，示例如下：
 
 ```typescript
 import taskpool from '@ohos.taskpool';
@@ -99,39 +101,98 @@ struct AspectRatioExample3 {
 
 ### 创建异步任务
 
-以下代码展示了将一个长时间执行的非UI任务通过Promise声明成异步任务，主线程可以先进行用户反馈-绘制初始页面。等主线程空闲时，再执行异步任务。等到异步任务运行完毕后，重绘相关组件刷新页面。
+反例：将非UI的耗时任务通过Promise进行Async异步执行。虽然执行了异步操作，但只是将顺序移到了下一个执行的任务位置，还是会影响页面响应速度。
 
 ```typescript
 @Entry
 @Component
-struct AspectRatioExample4 {
-  @State private children: string[] = ['1', '2', '3', '4', '5', '6'];
+struct Index {
+  @State private text: string = "hello world";
   private count: number = 0;
 
   aboutToAppear() {
-    this.computeTaskAsync();  // 调用异步运算函数
+    const result: Promise<void> = new Promise(() => {
+      this.computeTask();
+    });
   }
 
-  // 模拟一个计算密集型任务
+  build() {
+    Column({space: 10}) {
+      Text(this.text).fontSize(50)
+    }
+    .width('100%')
+    .height('100%')
+    .padding(10)
+  }
+
   computeTask() {
     this.count = 0;
-    while (this.count < 100000000) {
+    while (this.count < 10000000) {
       this.count++;
     }
-    this.children = this.children.reverse();
   }
+}
+```
 
-  computeTaskAsync() {
-    setTimeout(() => { // 这里使用setTimeout来实现异步延迟运行
+建议：将一个长时间执行的非UI任务通过setTimeout改造成异步任务，主线程可以先绘制初始页面。等主线程空闲时，再执行异步任务。
+
+```typescript
+@Entry
+@Component
+struct Index {
+  @State private text: string = "Hello World";
+  private count: number = 0;
+
+  aboutToAppear() {
+    setTimeout(() => {
       this.computeTask();
     }, 1000)
   }
 
   build() {
-    // 组件布局
+    Column({space: 10}) {
+      Text(this.text).fontSize(50)
+    }
+    .width('100%')
+    .height('100%')
+    .padding(10)
+  }
+
+  computeTask() {
+    this.count = 0;
+    while (this.count < 10000000) {
+      this.count++;
+    }
   }
 }
 ```
+
+通过SmartPerf-Host工具对trace进行抓取，可从应用启动阶段分析响应速度。
+
+
+如下图所示，反例中启动时总耗时为457ms。
+
+![反例总时长](./images/improve-application-response-promise-all-duration.png)
+
+反例中启动时aboutToAppear阶段耗时为295ms。
+
+![反例时长](./images/improve-application-response-promise-duration.png)
+
+正例中启动时总耗时为169ms。
+
+![正例总时长](./images/improve-application-response-settimeout-all-duration.png)
+
+正例中启动时aboutToAppear阶段耗时为167us。
+
+![正例时长](./images/improve-application-response-settimeout-duration.png)
+
+其中setTimeout真正的耗时为308ms。
+
+![正例时长](./images/improve-application-response-settimeout-real-duration.png)
+
+异步运行机制如图所示。
+
+![异步运行机制](./images/improve-application-response-async.png)
 
 ## 减少刷新的组件数量
 
@@ -671,3 +732,93 @@ export class ControllerManager {
 ![正例响应时延](./images/preload_positive_example_delay.png)
 
 由上述对比数据即可得出结论，预加载首页能优化首页响应时延。
+
+### 使用条件渲染实现预加载
+
+当页面较为复杂时，跳转至该页面的响应时长较高。可通过条件渲染的方式，使用**骨架图**作为默认展示，等数据加载完再显示最终布局，从而加快响应速度。
+
+```typescript
+@Entry
+@Component
+struct Index {
+  @State simpleList: Array<number> = [1, 2, 3, 4, 5];
+  @State isInitialized: boolean = false; // 是否已获取数据进行初始化
+  @State isClicked: boolean = false;
+
+  build() {
+    Column() {
+      Button('点击加载')
+        .onClick(() => {
+          this.isClicked = !this.isClicked;
+          setTimeout(() => {
+            this.isInitialized = !this.isInitialized;
+          }, 300);
+        })
+      if (this.isClicked) {
+        ForEach(this.simpleList, (item: number) => {
+          if (!this.isInitialized) {
+            // 未获取数据前使用骨架图
+            ArticleSkeletonView()
+              .margin({ top: 20 })
+          } else {
+            // 获取数据后再刷新显示内容
+            Text('OK')
+            // ...
+          }
+        }, (item: number) => item.toString())
+      }
+    }
+    .padding(20)
+    .width('100%')
+    .height('100%')
+  }
+}
+
+@Builder
+function textArea(width: number | Resource | string = '100%', height: number | Resource | string = '100%') {
+  Row()
+    .width(width)
+    .height(height)
+    .backgroundColor('#FFF2F3F4')
+}
+
+@Component
+struct ArticleSkeletonView { // 自定义骨架图
+  build() {
+    Row() {
+      Column() {
+        textArea(80, 80)
+      }
+      .margin({ right: 20 })
+
+      Column() {
+        textArea('60%', 20)
+        textArea('50%', 20)
+      }
+      .alignItems(HorizontalAlign.Start)
+      .justifyContent(FlexAlign.SpaceAround)
+      .height('100%')
+    }
+    .padding(20)
+    .borderRadius(12)
+    .backgroundColor('#FFECECEC')
+    .height(120)
+    .width('100%')
+    .justifyContent(FlexAlign.SpaceBetween)
+  }
+}
+```
+
+效果如下图：
+
+![骨架图占位](./images/improve-application-response-skeleton.png)
+
+将使用和未使用骨架图的组件通过SmartPerf-Host工具抓取trace后对比可得：
+
+未使用骨架图时，响应时间约为321.5ms。(其中包含setTimeout的300ms)
+
+![骨架图占位](./images/improve-application-response-no-skeleton-duration.png)
+
+使用了骨架图后，响应时间变为10.3ms。
+
+![骨架图占位](./images/improve-application-response-skeleton-duration.png)
