@@ -121,4 +121,7 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r("app.media.second_floor_load_animation"), '首页下拉进入二楼效果案例', RouterInfo.SECOND_FLOOR_LOAD_ANIMATION, '动效', 3),
   new SceneModuleInfo($r("app.media.styled_text"), 'Text实现部分文本高亮和超链接样式', RouterInfo.STYLED_TEXT, '其他', 2),
   new SceneModuleInfo($r("app.media.custom_dialog"), '全局弹窗封装案例', RouterInfo.CUSTOM_DIALOG, '其他', 2),
+  new SceneModuleInfo($r("app.media.text_expand"), '文字展开收起案例', RouterInfo.TEXT_EXPAND, '其他', 2),
+  new SceneModuleInfo($r("app.media.image_resizable"), '边框或背景图片拉伸案例', RouterInfo.IMAGE_RESIZABLE, '其他', 2),
+  new SceneModuleInfo($r("app.media.swiper_component"), '多层级轮播图方案', RouterInfo.SWIPER_COMPONENT, '动效', 2),
 ]
