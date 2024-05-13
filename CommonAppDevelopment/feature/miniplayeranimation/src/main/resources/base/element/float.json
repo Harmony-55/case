@@ -127,14 +127,6 @@
     {
       "name": "mini_player_animation_padding_left",
       "value": "20"
-    },
-    {
-      "name": "mini_player_animation_gradient_zero",
-      "value": "0.0"
-    },
-    {
-      "name": "mini_player_animation_gradient_one",
-      "value": "1.0"
     }
   ]
 }
