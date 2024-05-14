@@ -17,8 +17,7 @@ import { harTasks } from '@ohos/hvigor-ohos-plugin';
 import { PluginConfig, etsGeneratorPlugin } from '@app/ets-generator';
 
 const config: PluginConfig = {
-    scanDir: ["src/main/ets/view"],
-    viewKeyword: ["BottomDrawerSlideCase"]
+    scanFiles: ["src/main/ets/view/BottomDrawerSlideCase"],
 }
 
 export default {
