@@ -2,8 +2,7 @@ import { harTasks } from '@ohos/hvigor-ohos-plugin';
 import { PluginConfig, etsGeneratorPlugin } from '@app/ets-generator';
 
 const config: PluginConfig = {
-  scanDir: ["src/main/ets/view"],
-  viewKeyword: ["AkiView"]
+  scanFiles: ["src/main/ets/view/AkiView"]
 }
 
 export default {

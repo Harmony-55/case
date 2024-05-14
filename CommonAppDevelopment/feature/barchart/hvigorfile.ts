@@ -2,8 +2,7 @@ import { harTasks } from '@ohos/hvigor-ohos-plugin';
 import { PluginConfig, etsGeneratorPlugin } from '@app/ets-generator';
 
 const config: PluginConfig = {
-  scanDir: ["src/main/ets/view","src/main/ets/health/view"],
-  viewKeyword: ["BarChartPage","MpCharts"]
+  scanFiles: ["src/main/ets/view/BarChart","src/main/ets/health/view/MpCharts"],
 }
 export default {
   system: harTasks, /* Built-in plugin of Hvigor. It cannot be modified. */
