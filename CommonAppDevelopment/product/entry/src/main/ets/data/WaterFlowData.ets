@@ -17,7 +17,7 @@ import { SceneModuleInfo } from '@ohos/functionalscenes';
 import { RouterInfo } from '@ohos/dynamicsrouter/Index';
 import { UserBookingInfo } from '@ohos/navigationparametertransfer/Index';
 
-const userBooking: UserBookingInfo = new UserBookingInfo('张山', '332212199507270611', '7F');
+const userBooking: UserBookingInfo = new UserBookingInfo('张山', '332212199507270611', '6月8日');
 const strUserBooking: string = JSON.stringify(userBooking);
 
 export const waterFlowData: SceneModuleInfo[] = [
