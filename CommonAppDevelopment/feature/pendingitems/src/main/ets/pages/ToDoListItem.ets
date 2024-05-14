@@ -23,20 +23,6 @@ export struct ToDoListItem {
   @ObjectLink toDoItem: ToDo; // item数据项
   @State isEdited: boolean = false; // 编辑状态
 
-  /**
-   * 添加已完成数据项
-   */
-  addAchieveData() {
-    this.toDoItem.isFinished = true;
-    if (this.toDoItem.isFinished) {
-      animateTo({ duration: STYLE_CONFIG.ANIMATION_DURATION }, () => {
-        const tempData = this.toDoData.filter(item => item.key !== this.toDoItem.key);
-        this.toDoData = tempData;
-        this.achieveData.push(this.toDoItem);
-      })
-    }
-  }
-
   build() {
     Flex({ justifyContent: FlexAlign.SpaceBetween, alignItems: ItemAlign.Center }) {
       Row({ space: STYLE_CONFIG.ICON_GUTTER }) {
@@ -63,9 +49,13 @@ export struct ToDoListItem {
           })
 
           Text(`${this.toDoItem.name}`)
-            .maxLines(1)
             .fontSize($r('sys.float.ohos_id_text_size_headline9'))
+            .maxFontSize(STYLE_CONFIG.FONT_SIZE_MAX)
+            .minFontSize(STYLE_CONFIG.FONT_SIZE_MIN)
             .layoutWeight(1)
+            .maxLines(3)
+            .textAlign(TextAlign.JUSTIFY)
+            .textOverflow({overflow: TextOverflow.Ellipsis})
             .decoration({ type: this.toDoItem.isFinished ? TextDecorationType.LineThrough : TextDecorationType.None })
         }
         else {
@@ -110,5 +100,19 @@ export struct ToDoListItem {
     })
     .borderRadius($r('sys.float.ohos_id_corner_radius_default_m'))
     .backgroundColor(Color.White)
+  }
+
+  /**
+   * 添加已完成数据项
+   */
+  addAchieveData() {
+    this.toDoItem.isFinished = true;
+    if (this.toDoItem.isFinished) {
+      animateTo({ duration: STYLE_CONFIG.ANIMATION_DURATION }, () => {
+        const tempData = this.toDoData.filter(item => item.key !== this.toDoItem.key);
+        this.toDoData = tempData;
+        this.achieveData.push(this.toDoItem);
+      })
+    }
   }
 }

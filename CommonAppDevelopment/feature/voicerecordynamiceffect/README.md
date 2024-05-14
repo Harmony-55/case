@@ -47,6 +47,8 @@ build() {
 
 ```
 2. 在音频录制的时候通过getAudioCapturerMaxAmplitude获取声音振幅使UI变化。
+   (1)在录制音频的时候通过getAudioCapturerMaxAmplitude获取振幅；
+   (2)对振幅做占比运算，随机取最大值与最小值之间的值（Math.floor(Math.random()）来使column的高度随机变化；
 ```typescript
 async
 startRecordingProcess()

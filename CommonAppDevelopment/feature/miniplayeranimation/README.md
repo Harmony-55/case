@@ -197,6 +197,12 @@ if (this.animatorObject) {
 - [LazyForEach](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-rendering-control-lazyforeach-0000001820879609) 进行数据懒加载优化,以降低内存占用和渲染开销。
 - [@Reusable](https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/performance/component-recycle.md/)复用组件优化，提升应用性能。
 
+### FAQ
+
+1. Mini条一镜到底动画为什么没有使用组件内隐式共享元素转场 (geometryTransition)的方式来实现。
+
+   答：最初方案是使用geometryTransition实现Mini条里歌曲封面图的一镜到底动画，然后使用animateTo实现全屏播放页的展开收起动画，组合成一个完整的一镜到底动画。由于geometryTransition是隐式动画，歌曲封面图在动画过程中不可控。比如展开动画过程中，无法实现歌曲封面图一镜到底动画和Mini条向上平移动画保持同步。还存在歌曲封面图的一镜到底动画速度比全屏播放页向上平移的展开动画速度快，导致动画过程中歌曲封面图超出全屏播放页的问题。动画的可控性和效果不好，所以最终改用@ohos.animator动画模块的onframe方式，通过监听动画进度实时控制Mini条，歌曲封面图，全屏播放页的动画来实现一镜到底动画。
+
 ### 工程结构&模块类型
 
    ```

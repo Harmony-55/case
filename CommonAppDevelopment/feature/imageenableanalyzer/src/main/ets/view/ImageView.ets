@@ -40,96 +40,66 @@ export struct ImageView {
   }
 
   build() {
-    Stack() {
-      Scroll(this.scroller) {
-        Column() {
-          Stack({ alignContent: Alignment.BottomEnd }) {
-            Swiper() {
-              ForEach(this.imagePixelMapList, (item: image.PixelMap) => { // 传入符合AI处理的图片类型并渲染图片
-                /* 性能知识点：当数据量较大时，推荐使用懒加载加载数据。
-                 * 参考使用数据懒加载文章：
-                 * https://gitee.com/harmonyos-cases/cases/blob/master/docs/performance/arkts-performance-improvement-recommendation.md
-                 */
-                Image(item)
-                  .enableAnalyzer(true) // TODO：知识点：开启Image组件的AI分析能力，目前支持分析PixelMap且为RGBA_8888类型的图片
-                  .objectFit(ImageFit.Contain)
-                  .width('100%')
-                  .draggable(false) // 禁止整张图片拖动
-              })
-            }
-            .index(this.swiperIndex)
-            .onChange((index: number) => {
-              this.swiperIndex = index;
+    Scroll(this.scroller) {
+      Column() {
+        Stack({ alignContent: Alignment.BottomEnd }) {
+          Swiper() {
+            ForEach(this.imagePixelMapList, (item: image.PixelMap) => { // 传入符合AI处理的图片类型并渲染图片
+              /* 性能知识点：当数据量较大时，推荐使用懒加载加载数据。
+               * 参考使用数据懒加载文章：
+               * https://gitee.com/harmonyos-cases/cases/blob/master/docs/performance/arkts-performance-improvement-recommendation.md
+               */
+              Image(item)
+                .enableAnalyzer(true)// TODO：知识点：开启Image组件的AI分析能力，目前支持分析PixelMap且为RGBA_8888类型的图片
+                .objectFit(ImageFit.Contain)
+                .width('100%')
+                .draggable(false) // 禁止整张图片拖动
             })
-            .indicator(new DotIndicator()
-              .itemWidth($r('app.integer.imageenableanalyzer_indicator_itemWidth'))
-              .itemHeight($r('app.integer.imageenableanalyzer_indicator_itemWidth'))
-              .selectedItemWidth($r('app.integer.imageenableanalyzer_indicator_selectedItemWidth'))
-              .selectedItemHeight($r('app.integer.imageenableanalyzer_indicator_selectedItemHeight'))
-              .color(Color.Gray)
-              .selectedColor(Color.Red))
-
-            Text(`${this.swiperIndex + 1}/${this.imagePixelMapList.length}`)
-              .fontSize($r('app.integer.imageenableanalyzer_bubble_text_fontSize'))
-              .fontColor($r('app.color.imageenableanalyzer_white'))
-              .width($r('app.integer.imageenableanalyzer_row_text_width'))
-              .height($r('app.integer.imageenableanalyzer_row_text_height'))
-              .borderRadius($r('app.integer.imageenableanalyzer_row_borderRadius'))
-              .textAlign(TextAlign.Center)
-              .backgroundColor($r('app.color.imageenableanalyzer_bg3'))
-              .margin({ right: $r('app.integer.imageenableanalyzer_row_margin_right'), bottom: $r('app.integer.imageenableanalyzer_row_margin_bottom') })
           }
-          .width('100%')
-          .height($r('app.integer.imageenableanalyzer_swiper_height'))
-          .margin({ top: $r('app.integer.imageenableanalyzer_view_margin_top') })
-          .backgroundColor($r('app.color.imageenableanalyzer_white'))
+          .index(this.swiperIndex)
+          .onChange((index: number) => {
+            this.swiperIndex = index;
+          })
+          .indicator(new DotIndicator()
+            .itemWidth($r('app.integer.imageenableanalyzer_indicator_itemWidth'))
+            .itemHeight($r('app.integer.imageenableanalyzer_indicator_itemWidth'))
+            .selectedItemWidth($r('app.integer.imageenableanalyzer_indicator_selectedItemWidth'))
+            .selectedItemHeight($r('app.integer.imageenableanalyzer_indicator_selectedItemHeight'))
+            .color(Color.Gray)
+            .selectedColor(Color.Red))
 
-          Column() {
-            Content()
-              .margin({ top: $r('app.integer.imageenableanalyzer_content_margin_top') })
-          }
-          .padding({ left: $r('app.integer.imageenableanalyzer_column_padding_left'), right: $r('app.integer.imageenableanalyzer_column_padding_right') })
+          Text(`${this.swiperIndex + 1}/${this.imagePixelMapList.length}`)
+            .fontSize($r('app.integer.imageenableanalyzer_bubble_text_fontSize'))
+            .fontColor($r('app.color.imageenableanalyzer_white'))
+            .width($r('app.integer.imageenableanalyzer_row_text_width'))
+            .height($r('app.integer.imageenableanalyzer_row_text_height'))
+            .borderRadius($r('app.integer.imageenableanalyzer_row_borderRadius'))
+            .textAlign(TextAlign.Center)
+            .backgroundColor($r('app.color.imageenableanalyzer_bg3'))
+            .margin({
+              right: $r('app.integer.imageenableanalyzer_row_margin_right'),
+              bottom: $r('app.integer.imageenableanalyzer_row_margin_bottom')
+            })
         }
         .width('100%')
-        .margin({ top: $r('app.integer.imageenableanalyzer_column_margin_top') })
+        .height($r('app.integer.imageenableanalyzer_swiper_height'))
+        .backgroundColor($r('app.color.imageenableanalyzer_white'))
+
+        Column() {
+          Content()
+            .margin({ top: $r('app.integer.imageenableanalyzer_content_margin_top') })
+        }
+        .padding({
+          left: $r('app.integer.imageenableanalyzer_column_padding_left'),
+          right: $r('app.integer.imageenableanalyzer_column_padding_right')
+        })
       }
-      .scrollable(ScrollDirection.Vertical) // 滚动方向纵向
-      .scrollBarColor(Color.Gray) // 滚动条颜色
-      .scrollBarWidth(3) // 滚动条宽度
-
-      Image($r("app.media.imageenableanalyzer_back"))
-        .width($r('app.integer.imageenableanalyzer_icon_width'))
-        .aspectRatio(1)
-        .position({ x: 20, y: 20 })
-        .onClick(() => {
-          DynamicsRouter.pop();
-        })
-      Image($r("app.media.imageenableanalyzer_batman"))
-        .width($r('app.integer.imageenableanalyzer_icon_width'))
-        .height($r('app.integer.imageenableanalyzer_icon_width'))
-        .position({ x: 60, y: 20 })
-        .onClick(()=>{
-          // 调用Toast显示提示:此样式仅为案例展示
-          promptAction.showToast({ message: $r('app.string.imageenableanalyzer_only_show_ui') });
-        })
-
-      Text($r('app.string.imageenableanalyzer_user_name'))
-        .position({ x: 100, y: 26 })
-        .onClick(()=>{
-          // 调用Toast显示提示:此样式仅为案例展示
-          promptAction.showToast({ message: $r('app.string.imageenableanalyzer_only_show_ui') });
-        })
-
-      Image($r("app.media.imageenableanalyzer_share"))
-        .width($r('app.integer.imageenableanalyzer_icon_width'))
-        .aspectRatio(1)
-        .position({ x: '100%', y: 20 })
-        .translate({ x: -62, y: 0 })
-        .onClick(()=>{
-          // 调用Toast显示提示:此样式仅为案例展示
-          promptAction.showToast({ message: $r('app.string.imageenableanalyzer_only_show_ui') });
-        })
+      .width('100%')
+      .margin({ top: $r('app.integer.imageenableanalyzer_column_margin_top') })
     }
+    .scrollable(ScrollDirection.Vertical) // 滚动方向纵向
+    .scrollBarColor(Color.Gray) // 滚动条颜色
+    .scrollBarWidth(3) // 滚动条宽度
   }
 
   private async getPixmapFromMedia(resource: Resource) {

@@ -24,8 +24,8 @@
 import { promptAction } from '@kit.ArkUI';
 // TODO: 导入第三方插件class-transformer
 import { plainToClass } from "class-transformer";
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsRouter/Index';
-import { UserBookingInfo } from '../components/UserBookingInfo'
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { UserBookingInfo } from '../components/UserBookingInfo';
 
 @Component
 export struct NavigationParameterTransferView {

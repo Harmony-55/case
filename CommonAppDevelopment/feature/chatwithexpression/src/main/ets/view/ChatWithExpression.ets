@@ -19,16 +19,17 @@
  * 2. 使用RichEditor组件接收表情文字输入。
  * 3. 通过RichEditorController的getSpans方法，将聊天信息中ImageSpan、Span分别push到要发送的信息的spanItems中。
  * 4. 在聊天对话框中通过LazyForEach循环加载聊天信息。
- * 5. 将聊天信息的SpanItems根据spanType在Text中分别包裹为ImageSpan跟Span。。
+ * 5. 将聊天信息的SpanItems根据spanType在Text中分别包裹为ImageSpan跟Span。
  */
 
 import { display } from '@kit.ArkUI';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
-import { logger } from '@ohos/base';
 
-import { CustomFaceDialog } from '../components/CustomFaceDialog'; // 表情键盘
+import { logger } from '@ohos/base';
 import { FaceGridConstants, SpanType } from '../constants/ChatConstants';
-import { MessageBase, TextDetailData, SpanItem } from '../model/Message'; // 聊天内容数据
+import { MessageBase, SpanItem, TextDetailData } from '../model/Message'; // 聊天内容数据
+import { CustomFaceDialog } from '../components/CustomFaceDialog'; // 表情键盘
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
+
 
 const TAG = 'ChatWithExpression';
 const DESIGN_WIDTH: number = 640; // 设计宽度
@@ -53,6 +54,7 @@ const EMOJI_SUFFIX: string = '.png'; // 资源图片后缀
 const EMOJI_SRC_POS: number = 19; // 图片路径在资源中的开始位置（resource://RAWFILE/01.png截为01.png）
 const EMOJI_FILENAME_LEN: number = 2; // 图片名长度
 
+@AppRouter({ name: "chatwithexpression/ChatWithExpression" })
 @Component
 export struct ChatWithExpression {
   // 滚动条组件
@@ -79,9 +81,17 @@ export struct ChatWithExpression {
     builder: CustomFaceDialog({ controller: this.controllerRich, imageSize: this.msgFontSize / 3 }), // 3 输入框中表情图片尺寸
     alignment: DialogAlignment.Bottom,
     autoCancel: true,
+    cancel: this.onCancel, // 返回、ESC键和点击遮障层弹窗退出时回调
     isModal: false,
     customStyle: true,
   })
+
+  // 返回、ESC键和点击遮障层弹窗退出时回调
+  onCancel(): void {
+    this.customFaceDialogCtl.close();
+    this.isFaceDlgOpen = false;
+    this.marginBottomInput = 0;
+  }
 
   aboutToAppear() {
     const displayData: display.Display = display.getDefaultDisplaySync();
@@ -445,12 +455,3 @@ export struct MessageItemView {
     .justifyContent(FlexAlign.Start)
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getChatWithExpressionView(): void {
-  ChatWithExpression();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.CHAT_WITH_EXPRESSION, wrapBuilder(getChatWithExpressionView));

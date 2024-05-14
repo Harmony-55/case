@@ -55,6 +55,8 @@ export struct RefreshTimeLine {
   private pullDownHeightRadix: number = 2;
   // 刷新成功提示
   private refreshSuccessFlag: string = '刷新成功';
+  // clip属性值，表示裁剪掉超出父组件的部分
+  private clipValue: boolean = true;
   // 时间轴模块数据
   private timeLineData: TimeLineInfo[] = [
     { index: 1, time: '', text: '' },
@@ -131,6 +133,7 @@ export struct RefreshTimeLine {
   build() {
     Column() {
       Image($r('app.media.head_back_image'))
+        .width($r('app.string.refreshtimeline_one_hundred_percent'))
         .height($r('app.integer.refreshtimeline_width_and_height_four_hundred'))
         .objectFit(ImageFit.Cover)
         .position({ y: (this.imgMarginTop + this.refreshPullDownHeight) })
@@ -165,6 +168,7 @@ export struct RefreshTimeLine {
         })
     }
     .backgroundColor($r('app.color.refreshtimeline_back_color'))
+    .clip(this.clipValue)
   }
 
   @Builder

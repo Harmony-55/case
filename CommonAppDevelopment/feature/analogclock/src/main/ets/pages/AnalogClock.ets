@@ -20,7 +20,7 @@
  */
 
 import { TimeChangeListener } from './TimeChangeListener';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter, DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 import { logger } from '@ohos/common';
 import { BusinessError } from '@kit.BasicServicesKit';
 import image from '@ohos.multimedia.image';
@@ -41,11 +41,12 @@ const CANVAS_SIZE = 250;
 const CANVAS_ASPACTRADIO = 1;
 const IMAGE_WIDTH = 10;
 // 时钟图片名称
-const CLOCK_BG_PATH = 'clock_bg.png';
-const CLOCK_HOUR_PATH = 'hour_hand.png';
-const CLOCK_MINUTE_PATH = 'minute_hand.png';
-const CLOCK_SECOND_PATH = 'second_hand.png';
+const CLOCK_BG_PATH = 'analog_clock_bg.png';
+const CLOCK_HOUR_PATH = 'analog_clock_hour_hand.png';
+const CLOCK_MINUTE_PATH = 'analog_clock_minute_hand.png';
+const CLOCK_SECOND_PATH = 'analog_clock_second_hand.png';
 
+@AppRouter({ name: "analogclock/AnalogClock" })
 @Component
 export struct AnalogClock {
   // 当前时间
@@ -239,12 +240,3 @@ export struct AnalogClock {
     return `${hourPrefix}${hour}:${minutePrefix}${minute}:${secondPrefix}${second}`;
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getAnalogClock(): void {
-  AnalogClock();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.ANALOG_CLOCK, wrapBuilder(getAnalogClock));

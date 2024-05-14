@@ -118,7 +118,15 @@
           "@ohos/miniplayeranimation",
           "@ohos/refreshtimeline",
           "@ohos/webpagesnapshot",
+          "@ohos/navigationinterceptor",
           "@ohos/voicerecordynamiceffect",
+          "@ohos/blendmode",
+          "@ohos/secondfloorloadanimation",
+          "@ohos/styledtext",
+          "@ohos/customdialog",
+          "@ohos/textexpand",
+          "@ohos/imageresizable",
+          "@ohos/swipercomponent",
         ]
       }
     }
