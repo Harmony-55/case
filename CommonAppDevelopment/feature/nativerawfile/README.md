@@ -196,8 +196,6 @@
    nativerawfile                               // har类型
    |---libs\
    |   |---arm64-v8a\libnativeRawFile.so       // arm64-v8a类型so库
-   |   |---armeabi-v7a\libnativeRawFile.so     // armeabi-v7a类型so库
-   |   |---x86_64\libnativeRawFile.so          // x86_64类型so库
    |---src\main\ets\components\mainpage\
    |   |---MainPage.ets                        // 视图层-Rawfile场景主页面
    |---src\main\ets\utils\

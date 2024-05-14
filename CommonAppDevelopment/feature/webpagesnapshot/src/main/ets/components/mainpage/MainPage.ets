@@ -299,7 +299,8 @@ export struct WebPageSnapshot {
           format: Constants.SAVE_IMAGE_FORMAT,
           quality: Constants.SAVE_IMAGE_QUALITY,
         };
-        imagePackerApi.packToFile(this.mergedImage, file.fd, packOpts).then(() => {
+        imagePackerApi.packing(this.mergedImage, packOpts).then((data) => {
+          fs.writeSync(file.fd, data);
           logger.info(TAG, `Succeeded in packToFile`);
           promptAction.showToast({
             message: $r('app.string.web_snap_saved_to_album'),

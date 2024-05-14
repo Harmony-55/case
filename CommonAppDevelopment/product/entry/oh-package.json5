@@ -27,7 +27,7 @@
     "@ohos/imageviewer": "file:../../feature/imageviewer",
     // 列表编辑实现方案
     "@ohos/pendingitems": "file:../../feature/pendingitems",
-    // GBK转码UTF-8方案
+    // Axios获取网络GBK数据转换UTF-8网络数据
     "@ohos/gbktranscoding": 'file:../../feature/gbktranscoding',
     // 自定义增删tab页签
     "@ohos/handletabs": "file:../../feature/handletabs",
@@ -201,11 +201,25 @@
     "@ohos/gridexchange": "file:../../feature/gridexchange",
     // 音乐播放转场一镜到底效果实现
     "@ohos/miniplayeranimation": "file:../../feature/miniplayeranimation",
-    // timeline时间轴下拉刷新效果
+    // 下拉展开图片和时间轴效果实现案例
     "@ohos/refreshtimeline": "file:../../feature/refreshtimeline",
     // Web页面长截图
     "@ohos/webpagesnapshot": "file:../../feature/webpagesnapshot",
+    // Navigation路由拦截案例
+    "@ohos/navigationinterceptor": "file:../../feature/navigationinterceptor",
     // 语音录制和声音动效实现
     "@ohos/voicerecordynamiceffect": "file:../../feature/voicerecordynamiceffect",
+    // 图片混合案例
+    "@ohos/blendmode": "file:../../feature/blendmode",
+    // 首页下拉进入二楼效果案例
+    "@ohos/secondfloorloadanimation": "file:../../feature/secondfloorloadanimation",
+    // Text实现部分文本高亮和超链接样式
+    "@ohos/styledtext": "file:../../feature/styledtext",
+    // 全局弹窗封装案例
+    "@ohos/customdialog": "file:../../feature/customdialog",
+    // 文字展开收起案例
+    "@ohos/textexpand": "file:../../feature/textexpand",
+    // 边框或背景图片拉伸案例
+    "@ohos/imageresizable": "file:../../feature/imageresizable",
   }
 }

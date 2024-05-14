@@ -39,6 +39,7 @@ import {
 import { eventSubscription } from '@ohos/applicationexception/Index';
 import { preloadSOByTaskPool } from '@ohos/nativerawfile/Index';
 import { GlobalContext } from '@ohos/danmakuflamemaster';
+import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 
 const TAG = 'EntryAbility'
 // 资源异常枚举
@@ -54,6 +55,9 @@ export default class EntryAbility extends UIAbility {
 
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
     logger.info(TAG, '%{public}s', 'Ability onCreate');
+    DynamicsRouter.routerInit({
+      libPrefix: "@ohos", mapPath: "routerMap"
+    }, this.context);
     // TODO：需求：待系统查杀类型需求开发，补充查杀系统枚举类型
     if (launchParam.lastExitReason === RESOURCE_CONTROL) {
     }
@@ -138,9 +142,11 @@ export default class EntryAbility extends UIAbility {
       AppStorage.setOrCreate('screenHeight', screenHeight);
 
       // TODO: 知识点：设置监听键盘变化，控制虚拟键盘抬起时页面避让
-      let bottomAvoidArea = windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR).bottomRect.height;
-      windowClass.on('keyboardHeightChange',(data)=>{
-        AppStorage.setOrCreate('keyboardHeight',data - bottomAvoidArea);
+      let bottomAvoidArea = windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR)
+        .bottomRect
+        .height;
+      windowClass.on('keyboardHeightChange', (data) => {
+        AppStorage.setOrCreate('keyboardHeight', data - bottomAvoidArea);
       })
     });
 

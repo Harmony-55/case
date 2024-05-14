@@ -50,6 +50,8 @@ export struct WebCustomPressMenu {
   @State linkUrl: string | undefined = undefined;
   // 是否打开弹窗的标志位
   @State showMenu: boolean = false;
+  // 是否存在图片元素的标志位
+  @State isExistImage: boolean = false;
   // 长按时手指位置
   private pressPosX: number = 0;
   private pressPosY: number = 0;
@@ -70,7 +72,7 @@ export struct WebCustomPressMenu {
     //以垂直列表形式显示的菜单。
     Menu() {
       // 如果元素存在图片
-      if (this.param?.getMediaType() === ContextMenuMediaType.Image) {
+      if (this.isExistImage) {
         MenuItem({
           content: $r('app.string.web_press_copy_image'),
         })
@@ -203,7 +205,8 @@ export struct WebCustomPressMenu {
             logger.debug(TAG, `x coord = ${this.pressPosX}, y coord = ${this.pressPosY}`);
             logger.info(TAG, "link url = " + event.param.getLinkUrl());
             this.linkUrl = event.param.getLinkUrl();
-            this.inputType = this.param.getInputFieldType();
+            this.inputType = event.param.getInputFieldType();
+            this.isExistImage = event.param.existsImageContents();
           }
           this.showMenu = true;
           return true;

@@ -135,7 +135,6 @@ struct DiscoverTopView {
       }
       .height($r('app.integer.custom_view_width_and_height_thirty'))
       .width($r('app.string.custom_view_one_hundred_percent'))
-      .justifyContent(FlexAlign.SpaceBetween)
 
       Row()
         .width($r('app.integer.custom_view_width_and_height_twenty'))
@@ -145,7 +144,7 @@ struct DiscoverTopView {
         .position({x: this.transitionX, y: $r('app.integer.custom_view_offsetY')})
     }
     .height($r('app.integer.custom_view_width_and_height_forty'))
-    .width($r('app.string.custom_view_ninety_two_percent'))
+    .width($r('app.integer.custom_view_width_and_height_three_hundred_and_twenty'))
   }
 }
 
