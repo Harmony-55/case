@@ -125,6 +125,13 @@ export struct ChatWithExpression {
     this.textDetailData.pushData(msgBase3);
   }
 
+  aboutToDisappear(): void {
+    this.customFaceDialogCtl.close();
+    this.isFaceDlgOpen = false;
+    this.marginBottomInput = 0;
+  }
+
+
   /**
    * 将聊天信息中的文字、表情分别解析为span、imageSpan
    * @param strMessage 聊天内容, msgBase 聊天消息结构
