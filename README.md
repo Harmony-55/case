@@ -1,3 +1,5 @@
+###  如果认为咱们群的开发案例有帮助，请在页面右上角点一下star和star，及时接收案例更新通知。
+### 🙏🙏🙏
 ###  如果你是HarmonyOS Next开发者，欢迎加入 微信交流3群
 
 <img src="https://foruda.gitee.com/images/1715498153878142921/ef20fa0a_5416512.png" width="50%" height="50%" alt="微信交流群">
