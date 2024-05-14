@@ -18,12 +18,14 @@
  2.在使用第三方插件class-transformer的页面导入class-transformer库。
  3.定义要传递的类UserBookingInfo。
  4.在获取到其他页面传过来的参数后通过class-transformer的plainToClass方法转换成类对象
- 5.调用类对象的方法
+ 5.调用类对象的方法generateRandSeatNo()
  */
-import { UserBookingInfo } from '../components/UserBookingInfo'
+
+import { promptAction } from '@kit.ArkUI';
 // TODO: 导入第三方插件class-transformer
 import { plainToClass } from "class-transformer";
 import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsRouter/Index';
+import { UserBookingInfo } from '../components/UserBookingInfo'
 
 @Component
 export struct NavigationParameterTransferView {
@@ -31,6 +33,7 @@ export struct NavigationParameterTransferView {
   @State userID: string = '';
   @State seatNo: string = "";
   private userBooking: UserBookingInfo = new UserBookingInfo('', '', '');
+  private toastDuration: number = 3000; // toast弹窗时长
   pageStack: NavPathStack = DynamicsRouter.navPathStack;
 
   getParams() {
@@ -41,7 +44,8 @@ export struct NavigationParameterTransferView {
     this.userBooking = plainToClass(UserBookingInfo, userBookingTmp);
     this.userName = this.userBooking.userName;
     this.userID = this.userBooking.userID;
-    this.seatNo = this.userBooking.seatNo;
+    // TODO：知识点：调用转换后的类对象的方法
+    this.seatNo = this.userBooking.generateRandSeatNo().toString();
   }
 
   aboutToAppear(): void {
@@ -52,43 +56,90 @@ export struct NavigationParameterTransferView {
     Column() {
       Column() {
         Row() {
-          Text($r('app.string.navigation_parametertransfer_user_name'))
-            .fontSize($r('app.string.navigation_parametertransfer_font_size_20'))
-            .width('35%')
-            .textAlign(TextAlign.End)
+          Text($r('app.string.navigation_parametertransfer_bookingInfo'))
+            .fontSize($r('app.string.navigation_parametertransfer_font_size_txt'))
+            .textAlign(TextAlign.Start)
             .fontWeight(FontWeight.Normal)
-            .margin($r('app.string.navigation_parametertransfer_margin'))
-            .align(Alignment.End)
-          Text(this.userName)
-            .width('55%')
-            .margin($r('app.string.navigation_parametertransfer_margin'))
-            .fontSize($r('app.string.navigation_parametertransfer_font_size_14'))
+            .margin($r('app.string.navigation_parametertransfer_title_margin'))
+            .align(Alignment.Start)
         }
 
         Row() {
-          Text($r('app.string.navigation_parametertransfer_user_id'))
-            .fontSize($r('app.string.navigation_parametertransfer_font_size_20'))
-            .width('35%')
+          Text($r('app.string.navigation_parametertransfer_date'))
+            .fontSize($r('app.string.navigation_parametertransfer_font_size_txt'))
+            .width($r('app.string.navigation_parametertransfer_width_left'))
+            .textAlign(TextAlign.End)
             .fontWeight(FontWeight.Normal)
             .margin($r('app.string.navigation_parametertransfer_margin'))
-            .textAlign(TextAlign.End)
             .align(Alignment.End)
-          Text(this.userID)
-            .width('55%')
+          Text(this.userBooking.date)
+            .width($r('app.string.navigation_parametertransfer_width_right'))
             .margin($r('app.string.navigation_parametertransfer_margin'))
             .fontSize($r('app.string.navigation_parametertransfer_font_size_14'))
         }
 
         Row() {
           Text($r('app.string.navigation_parametertransfer_user_seatNo'))
-            .fontSize($r('app.string.navigation_parametertransfer_font_size_20'))
-            .width('35%')
+            .fontSize($r('app.string.navigation_parametertransfer_font_size_txt'))
+            .width($r('app.string.navigation_parametertransfer_width_left'))
             .fontWeight(FontWeight.Normal)
             .margin($r('app.string.navigation_parametertransfer_margin'))
             .textAlign(TextAlign.End)
             .align(Alignment.End)
           Text(this.seatNo)
-            .width('55%')
+            .width($r('app.string.navigation_parametertransfer_width_mid'))
+            .margin($r('app.string.navigation_parametertransfer_margin'))
+            .textAlign(TextAlign.JUSTIFY)
+            .fontSize($r('app.string.navigation_parametertransfer_font_size_14'))
+          Text($r('app.string.navigation_parametertransfer_btn_select'))
+            .width($r('app.string.navigation_parametertransfer_width_left'))
+            .fontColor($r('app.color.ohos_id_color_palette8'))
+            .fontSize($r('app.string.ohos_id_text_size_body2'))
+            .backgroundColor($r('app.color.ohos_id_color_background'))
+            .onClick(() => {
+              // 调用主页传过来的类对象的generateRandSeatNo方法
+              this.seatNo = this.userBooking.generateRandSeatNo().toString();
+            });
+        }
+
+        Row() {
+          Text($r('app.string.navigation_parametertransfer_price'))
+            .fontSize($r('app.string.navigation_parametertransfer_font_size_txt'))
+            .width($r('app.string.navigation_parametertransfer_width_left'))
+            .fontWeight(FontWeight.Normal)
+            .margin($r('app.string.navigation_parametertransfer_margin'))
+            .textAlign(TextAlign.End)
+            .align(Alignment.End)
+          Text(this.userBooking.price.toString())
+            .width($r('app.string.navigation_parametertransfer_width_right'))
+            .margin($r('app.string.navigation_parametertransfer_margin'))
+            .fontSize($r('app.string.navigation_parametertransfer_font_size_14'))
+        }
+
+        Row() {
+          Text($r('app.string.navigation_parametertransfer_user_name'))
+            .fontSize($r('app.string.navigation_parametertransfer_font_size_txt'))
+            .width($r('app.string.navigation_parametertransfer_width_left'))
+            .textAlign(TextAlign.End)
+            .fontWeight(FontWeight.Normal)
+            .margin($r('app.string.navigation_parametertransfer_margin'))
+            .align(Alignment.End)
+          Text(this.userName)
+            .width($r('app.string.navigation_parametertransfer_width_right'))
+            .margin($r('app.string.navigation_parametertransfer_margin'))
+            .fontSize($r('app.string.navigation_parametertransfer_font_size_14'))
+        }
+
+        Row() {
+          Text($r('app.string.navigation_parametertransfer_user_id'))
+            .fontSize($r('app.string.navigation_parametertransfer_font_size_txt'))
+            .width($r('app.string.navigation_parametertransfer_width_left'))
+            .fontWeight(FontWeight.Normal)
+            .margin($r('app.string.navigation_parametertransfer_margin'))
+            .textAlign(TextAlign.End)
+            .align(Alignment.End)
+          Text(this.userID)
+            .width($r('app.string.navigation_parametertransfer_width_right'))
             .margin($r('app.string.navigation_parametertransfer_margin'))
             .fontSize($r('app.string.navigation_parametertransfer_font_size_14'))
         }
@@ -96,16 +147,14 @@ export struct NavigationParameterTransferView {
         Row() {
           Button($r('app.string.navigation_parametertransfer_btn_submit'))
             .onClick(() => {
-              // 调用主页传过来的类对象的getUserInfo方法
-              this.userBooking.getUserInfo();
-            }).margin($r('app.string.navigation_parametertransfer_margin'))
-          Button($r('app.string.navigation_parametertransfer_btn_back'))
-            .onClick(() => {
-              this.pageStack.pop();
+              promptAction.showToast({
+                message: $r('app.string.navigation_parametertransfer_todo'),
+                duration: this.toastDuration
+              })
             }).margin($r('app.string.navigation_parametertransfer_margin'))
         }
       }
-      .backgroundColor('#FFFFFF')
+      .backgroundColor($r('app.color.navigation_parametertransfer_background_color'))
       .border({
         width: 1,
         color: $r('app.color.navigation_parametertransfer_border_color'),
