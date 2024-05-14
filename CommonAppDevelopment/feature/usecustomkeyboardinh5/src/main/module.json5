@@ -1,0 +1,11 @@
+{
+  "module": {
+    "name": "usecustomkeyboardinh5",
+    "type": "har",
+    "deviceTypes": [
+      "default",
+      "tablet",
+      "2in1"
+    ]
+  }
+}
