@@ -87,7 +87,6 @@ export struct SecondaryLinkExample {
         }
         .scrollBar(BarState.Off)
         .listDirection(Axis.Vertical) // 列表排列方向水平
-        .edgeEffect(EdgeEffect.None) // 不支持滑动效果
         .flexShrink(1)
         .divider({
           strokeWidth: 1,
@@ -236,7 +235,7 @@ export struct SecondaryLinkExample {
     const start = this.tagIndexPosition.start;
     const end = this.tagIndexPosition.end;
     if ((this.currentTagIndex === end || this.currentTagIndex === end - 1)) {
-      let leftScrollCount: number = this.currentTagIndex + 2;
+      let leftScrollCount: number = this.currentTagIndex + 1;
       leftScrollCount = leftScrollCount >= this.tagLists.length - 1 ? this.tagLists.length - 1 : leftScrollCount;
       /**
        * scrollToIndex(value: number, smooth?: boolean, align?: ScrollAlign)
@@ -245,7 +244,7 @@ export struct SecondaryLinkExample {
       this.classifyScroller.scrollToIndex(leftScrollCount, true); // 使获焦item向左滚动
     }
     if (this.currentTagIndex === start || this.currentTagIndex === start + 1) {
-      let rightScrollCount: number = this.currentTagIndex - 2;
+      let rightScrollCount: number = this.currentTagIndex - 1;
       rightScrollCount = rightScrollCount <= 0 ? 0 : rightScrollCount;
       this.classifyScroller.scrollToIndex(rightScrollCount, true); // 使获焦item向右滚动
     }
