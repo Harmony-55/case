@@ -89,36 +89,36 @@
     ```typescript
     function pluginExec(config: PluginConfig) {
       ...
-      // 遍历需要扫描的文件夹列表
-      config.scanDir.forEach((dir) => {
-      // 设置需要扫描的文件路径
-      const scanPath = `${config.modulePath}/${dir}`;
-      // 读取文件路径下的所有文件
-      const files: string[] = readdirSync(scanPath);
-      // 遍历所有文件
-      files.forEach((fileName) => {
-        // 获取文件绝对路径
-        const sourcePath = `${scanPath}/${fileName}`;
-        // 获取文件相对路径
-        const importPath = path.relative(`${config.modulePath}/${config.builderDir}`, sourcePath).replaceAll("\\", "/").replaceAll(".ets", "");
-        const analyzer = new EtsAnalyzer(config, sourcePath);
-        // 开始解析文件
-        analyzer.start();
-        // 如果解析的文件中存在装饰器，则将结果保存到列表中
-        if (analyzer.routerAnnotationExisted) {
-          // 模板参数列表，用于生成组件注册类
-          templateModel.viewList.push({
-            viewName: analyzer.analyzeResult.viewName,
-            importPath: importPath
-          });
-          // 路由表列表，用于生成路由表文件
-          routerMap.routerMap.push({
-            name: analyzer.analyzeResult.name,
-            pageModule: config.moduleName,
-            pageSourceFile: `${config.builderDir}/${config.builderFileName}`,
-            registerFunction: `${analyzer.analyzeResult.viewName}Register`
-          });
-        }
+      // 遍历需要扫描的文件列表
+      config.scanFiles.forEach((file) => {
+      // 文件绝对路径
+      let sourcePath = `${config.modulePath}/${file}`;
+      // 如果配置的文件路径没有ets后缀，则添加后缀名
+      if(!sourcePath.endsWith('.ets')){
+        sourcePath = sourcePath+'.ets';
+      }
+      // 获取文件相对路径
+      const importPath = path.relative(`${config.modulePath}/${config.builderDir}`, sourcePath).replaceAll("\\", "/").replaceAll(".ets", "");
+      const analyzer = new EtsAnalyzer(config, sourcePath);
+      // 开始解析文件
+      analyzer.start();
+      console.log(JSON.stringify(analyzer.analyzeResult));
+      console.log(importPath);
+      // 如果解析的文件中存在装饰器，则将结果保存到列表中
+      if (analyzer.routerAnnotationExisted) {
+        templateModel.viewList.push({
+          viewName: analyzer.analyzeResult.viewName,
+          importPath: importPath,
+          functionName:analyzer.analyzeResult.functionName
+        });
+        routerMap.routerMap.push({
+          name: analyzer.analyzeResult.name,
+          pageModule: config.moduleName,
+          pageSourceFile: `${config.builderDir}/${config.builderFileName}`,
+          registerFunction: `${analyzer.analyzeResult.functionName}Register`
+        });
+      }
+      
       })
     }
     ```
@@ -193,8 +193,12 @@
     resolveExpression(node: ts.Node) {
       let args = node as ts.ExpressionStatement;
       let identifier = this.resolveNode(args.expression);
-      if (this.pluginConfig.viewKeyword.includes(identifier?.value)) {
+      if (this.analyzeResult.name.endsWith(identifier?.value)) {
         this.analyzeResult.viewName = identifier?.value;
+        // 通过identifier获取到的自定义组件的名字是大驼峰，方法名需要使用小驼峰，所以此处对组件名首字母进行处理，变为符合规则的小驼峰格式的方法名
+        let viewName: string = identifier?.value.toString();
+        viewName = `${viewName.charAt(0).toLowerCase()}${viewName.slice(1, viewName.length)}`;
+        this.analyzeResult.functionName = viewName;
       }
     }
     ```

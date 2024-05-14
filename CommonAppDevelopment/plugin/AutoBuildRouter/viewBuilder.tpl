@@ -21,12 +21,12 @@ import { {{viewName}} } from '{{importPath}}'
 
 {{#each viewList}}
 @Builder
-function {{viewName}}Builder() {
+function {{functionName}}Builder() {
   {{viewName}}();
 }
 
-export function {{viewName}}Register(routerInfo: AppRouterInfo) {
-  DynamicsRouter.registerAppRouterPage(routerInfo, wrapBuilder({{viewName}}Builder));
+export function {{functionName}}Register(routerInfo: AppRouterInfo) {
+  DynamicsRouter.registerAppRouterPage(routerInfo, wrapBuilder({{functionName}}Builder));
 }
 
 {{/each}}

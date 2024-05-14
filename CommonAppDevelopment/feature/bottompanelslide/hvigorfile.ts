@@ -2,8 +2,7 @@ import { harTasks } from '@ohos/hvigor-ohos-plugin';
 import { PluginConfig, etsGeneratorPlugin } from '@app/ets-generator';
 
 const config: PluginConfig = {
-    scanDir: ["src/main/ets/view"],
-    viewKeyword: ["BottomPanelSlide"]
+    scanFiles: ["src/main/ets/view/BottomPanelSlide"],
 }
 
 export default {

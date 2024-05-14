@@ -14,7 +14,7 @@
 
 ### 实现思路
 
-**[动态路由的实现](./src/main/ets/router/DynamicsRouter.ets)**
+#### [动态路由的实现](./src/main/ets/router/DynamicsRouter.ets)
 
 1. 初始化动态路由
 
@@ -90,7 +90,7 @@
     }
     ```
 
-**动态路由的使用**
+#### 动态路由的使用
 
 1. 在工程的hvigor/hvigor-config.json5中配置插件
 
@@ -209,9 +209,9 @@
    {
      ...
      "dependencies": {
-     ...
-     // 动态路由模块，用于配置动态路由
-     "@ohos/dynamicsrouter": "file:../../feature/routermodule"
+       ...
+       // 动态路由模块，用于配置动态路由
+       "@ohos/dynamicsrouter": "file:../../feature/routermodule"
      }
    }
    ```
@@ -221,11 +221,10 @@
    ```typescript
    ...
    import { PluginConfig, etsGeneratorPlugin } from '@app/ets-generator';
+   // 配置路由信息
    const config: PluginConfig = {
-     // 扫描文件的路径，子模块中需要加载的页面所在的路径
-     scanDir: ["src/main/ets/view"],
-     // 扫描的关键字，此处为需要加载的自定义组件的名字，比如addressexchange模块中添加自定义装饰器的自定义组件是AddressExchangeView，则此处填写AddressExchangeView
-     viewKeyword: ["AddressExchangeView"],
+     // 需要扫描的文件的路径，即配置自定义装饰AppRouter的文件路径
+     scanFiles: ["src/main/ets/view/AddressExchangeView"]
    }
    
    export default {

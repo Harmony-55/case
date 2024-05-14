@@ -17,8 +17,7 @@ import { harTasks } from '@ohos/hvigor-ohos-plugin';
 import { PluginConfig, etsGeneratorPlugin } from '@app/ets-generator';
 
 const config: PluginConfig = {
-    scanDir: ["src/main/ets/pages"],
-    viewKeyword: ["AnalogClock"]
+    scanFiles: ["src/main/ets/pages/AnalogClock"],
 }
 export default {
     system: harTasks,  /* Built-in plugin of Hvigor. It cannot be modified. */
