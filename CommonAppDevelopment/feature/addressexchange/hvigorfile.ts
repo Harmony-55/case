@@ -18,9 +18,7 @@ import { PluginConfig, etsGeneratorPlugin } from '@app/ets-generator';
 // 配置路由信息
 const config: PluginConfig = {
   // 扫描文件的路径
-  scanDir: ["src/main/ets/view"],
-  // 扫描的关键字，此处为需要加载自定义组件的名字
-  viewKeyword: ["AddressExchangeView"],
+  scanFiles: ["src/main/ets/view/AddressExchangeView"]
 }
 
 export default {

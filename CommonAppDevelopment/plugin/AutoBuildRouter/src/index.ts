@@ -41,6 +41,8 @@ class ViewInfo {
   viewName?: string;
   // import路径
   importPath?: string;
+  // 组件注册方法名
+  functionName?: string;
 }
 
 class RouterInfo {
@@ -74,7 +76,7 @@ export class PluginConfig {
   // 装饰器名称
   annotation?: string;
   // 扫描的文件路径
-  scanDir?: string[];
+  scanFiles?: string[];
   // 查找生成struct的关键字
   viewKeyword?: string[];
   // 生成代码模板
@@ -85,6 +87,8 @@ export class PluginConfig {
 class AnalyzeResult {
   // 加载的组件名
   viewName?: string;
+  // 组件注册方法名
+  functionName?: string;
   // 路由中配置的路径
   name?: string;
 }
@@ -207,8 +211,11 @@ export class EtsAnalyzer {
   resolveExpression(node: ts.Node) {
     let args = node as ts.ExpressionStatement;
     let identifier = this.resolveNode(args.expression);
-    if (this.pluginConfig.viewKeyword.includes(identifier?.value)) {
+    if (this.analyzeResult.name.endsWith(identifier?.value)) {
       this.analyzeResult.viewName = identifier?.value;
+      let viewName: string = identifier?.value.toString();
+      viewName = `${viewName.charAt(0).toLowerCase()}${viewName.slice(1, viewName.length)}`;
+      this.analyzeResult.functionName = viewName;
     }
   }
 
@@ -288,38 +295,35 @@ function pluginExec(config: PluginConfig) {
   const routerMap: RouterMap = {
     routerMap: []
   };
-  // 遍历需要扫描的文件夹列表
-  config.scanDir.forEach((dir) => {
-    // 设置需要扫描的文件路径
-    const scanPath = `${config.modulePath}/${dir}`;
-    // 读取文件路径下的所有文件
-    const files: string[] = readdirSync(scanPath);
-    // 遍历所有文件
-    files.forEach((fileName) => {
-      // 文件绝对路径
-      const sourcePath = `${scanPath}/${fileName}`;
-      // 获取文件相对路径
-      const importPath = path.relative(`${config.modulePath}/${config.builderDir}`, sourcePath).replaceAll("\\", "/").replaceAll(".ets", "");
-      const analyzer = new EtsAnalyzer(config, sourcePath);
-      // 开始解析文件
-      analyzer.start();
-      console.log(JSON.stringify(analyzer.analyzeResult));
-      console.log(importPath);
-      // 如果解析的文件中存在装饰器，则将结果保存到列表中
-      if (analyzer.routerAnnotationExisted) {
-        templateModel.viewList.push({
-          viewName: analyzer.analyzeResult.viewName,
-          importPath: importPath
-        });
-        routerMap.routerMap.push({
-          name: analyzer.analyzeResult.name,
-          pageModule: config.moduleName,
-          pageSourceFile: `${config.builderDir}/${config.builderFileName}`,
-          registerFunction: `${analyzer.analyzeResult.viewName}Register`
-        });
-      }
+  // 遍历需要扫描的文件列表
+  config.scanFiles.forEach((file) => {
+    // 文件绝对路径
+    let sourcePath = `${config.modulePath}/${file}`;
+    if (!sourcePath.endsWith('.ets')) {
+      sourcePath = sourcePath + '.ets';
+    }
+    // 获取文件相对路径
+    const importPath = path.relative(`${config.modulePath}/${config.builderDir}`, sourcePath).replaceAll("\\", "/").replaceAll(".ets", "");
+    const analyzer = new EtsAnalyzer(config, sourcePath);
+    // 开始解析文件
+    analyzer.start();
+    console.log(JSON.stringify(analyzer.analyzeResult));
+    console.log(importPath);
+    // 如果解析的文件中存在装饰器，则将结果保存到列表中
+    if (analyzer.routerAnnotationExisted) {
+      templateModel.viewList.push({
+        viewName: analyzer.analyzeResult.viewName,
+        importPath: importPath,
+        functionName: analyzer.analyzeResult.functionName
+      });
+      routerMap.routerMap.push({
+        name: analyzer.analyzeResult.name,
+        pageModule: config.moduleName,
+        pageSourceFile: `${config.builderDir}/${config.builderFileName}`,
+        registerFunction: `${analyzer.analyzeResult.functionName}Register`
+      });
+    }
 
-    })
   })
   // 生成路由方法文件
   generateBuilder(templateModel, config);
