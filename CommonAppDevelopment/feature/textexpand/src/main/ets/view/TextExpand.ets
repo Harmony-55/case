@@ -119,16 +119,17 @@ export struct TextExpand {
           TabContent() {
             Column() {
               List({ space: 20, initialIndex: 0 }) {
-                ForEach(item.ItemList, (itemData: ItemData, indexNumber: number) => {
+                ForEach(item.ItemList, (itemData: ItemData) => {
                   // 自定义 ItemPart 组件
                   ItemPart({
                     profileImg: itemData.profileImg,
                     imgUrlList: itemData.imgUrlList,
-                    rawTitle: itemData.rawTitle,
-                    idNumber: `${index}-${indexNumber}`
+                    rawTitle: itemData.rawTitle
                   })
                 })
               }
+              .width($r('app.string.text_expand_layout_100'))
+              .height($r('app.string.text_expand_layout_100'))
               .divider({
                 strokeWidth: $r('app.integer.text_expand_divider_stroke_width'),
                 color: $r('app.color.text_expand_divider_0c_color')
