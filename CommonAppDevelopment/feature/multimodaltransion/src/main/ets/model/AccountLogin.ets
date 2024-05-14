@@ -59,7 +59,7 @@ export struct AccountLogin {
         .type(InputType.Password)
         .backgroundColor(Color.Transparent)
         .caretColor(Color.Grey)
-        .width("85%")
+        .width("87%")
         .margin({ top: 12 })
         .maxLength(PHONE_NUMBER_LENGTH) // 设置最大输入字符数
         .onChange((value: string) => {
