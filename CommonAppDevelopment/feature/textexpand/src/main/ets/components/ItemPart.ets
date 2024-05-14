@@ -28,10 +28,13 @@ export struct ItemPart {
   @Prop profileImg: string | Resource = ''; // 头像图片
   @Prop imgUrlList: Array<string | Resource> = []; // 展示图片
   @Prop rawTitle: Resource; // 接收到的文字
-  @Prop idNumber: string; // 组件序号，用于Text组件id
+  @State exceedOneLine: boolean = false; // 加上'收起'二字时超过一行需要换行
 
   // 判断执行展开还是收起
   process(): void {
+    if (!this.needProcess) {
+      return;
+    }
     if (this.expanded) {
       this.collapseText();
     } else {
@@ -46,9 +49,31 @@ export struct ItemPart {
   // 展开文字
   expandText(): void {
     if (this.needProcess) {
-      this.lastSpan = $r('app.string.text_expand_collapse_title');
+      this.lastSpan = this.getStringFromResource($r('app.string.text_expand_collapse_title'));
       this.expanded = true;
       this.title = this.rawTitle;
+      let clipTitle: string = this.getStringFromResource(this.rawTitle);
+      // 计算接收文字的高度
+      // TODO：知识点：使用 measure.measureTextSize 方法计算全部文字占用的高度
+      let titleSize: SizeOptions = measure.measureTextSize({
+        textContent: this.rawTitle, // 被计算文本内容
+        constraintWidth: $r('app.string.text_expand_item_main_body_title_width'), // 被计算文本布局宽度
+        fontSize: $r('app.string.text_expand_measure_font_size') // 被计算文本字体大小
+      })
+      // 计算文字加'收起'时的高度
+      // TODO：知识点：使用 measure.measureTextSize 方法计算文字加'收起'时占用的高度
+      let twoLineSize: SizeOptions = measure.measureTextSize({
+        textContent: clipTitle + `  ${this.lastSpan}`, // 被计算文本内容
+        constraintWidth: $r('app.string.text_expand_item_main_body_title_width'), // 被计算文本布局宽度
+        fontSize: $r('app.string.text_expand_measure_font_size'), // 被计算文本字体大小
+      })
+      // 判断接收文字高度是否等于文字加'收起'时的高度，若等于则不用另起一行显示'收起'
+      if (Number(titleSize.height) === Number(twoLineSize.height)) {
+        this.exceedOneLine = false;
+        return;
+      } else {
+        this.exceedOneLine = true;
+      }
     }
   }
 
@@ -57,15 +82,15 @@ export struct ItemPart {
     if (!this.needProcess) {
       return;
     }
-    // 计算接收文字的宽度和高度
-    // TODO：知识点：使用 measure.measureTextSize 方法计算全部文字占用的宽度和高度
+    // 计算接收文字的高度
+    // TODO：知识点：使用 measure.measureTextSize 方法计算全部文字占用的高度
     let titleSize: SizeOptions = measure.measureTextSize({
       textContent: this.rawTitle, // 被计算文本内容
       constraintWidth: $r('app.string.text_expand_item_main_body_title_width'), // 被计算文本布局宽度
       fontSize: $r('app.string.text_expand_measure_font_size') // 被计算文本字体大小
     })
-    // 计算指定行数文字的宽度和高度
-    // TODO：知识点：使用 measure.measureTextSize 方法计算文本最大行数(maxLines参数)文字占用的宽度和高度
+    // 计算指定行数文字的高度
+    // TODO：知识点：使用 measure.measureTextSize 方法计算文本最大行数(maxLines参数)文字占用的高度
     let twoLineSize: SizeOptions = measure.measureTextSize({
       textContent: this.rawTitle, // 被计算文本内容
       constraintWidth: $r('app.string.text_expand_item_main_body_title_width'), // 被计算文本布局宽度
@@ -85,11 +110,12 @@ export struct ItemPart {
       this.expanded = true;
       clipTitle = clipTitle.substring(0, clipTitle.length - 1); // 每次减少一个字符长度，再进行比较计算，直到符合高度要求
       titleSize = measure.measureTextSize({
-        textContent: clipTitle + MEASURE_ELLIPSIS + this.lastSpan, // 按钮文字也要放入进行计算
+        textContent: clipTitle + MEASURE_ELLIPSIS + `  ${this.lastSpan}`, // 按钮文字也要放入进行计算
         constraintWidth: $r('app.string.text_expand_item_main_body_title_width'), // 被计算文本布局宽度
         fontSize: $r('app.string.text_expand_measure_font_size') // 被计算文本字体大小
       });
     }
+    this.exceedOneLine = false;
     this.title = clipTitle + MEASURE_ELLIPSIS;
     this.expanded = false;
   }
@@ -133,18 +159,25 @@ export struct ItemPart {
         Column() {
           Text() {
             Span(this.title)
-            if (this.needProcess) {
-              Span(this.lastSpan)
+            if (this.needProcess && !this.exceedOneLine) {
+              Span(`  ${this.lastSpan}`)
                 .fontColor(Color.Orange)
-                .onClick(() => {
-                  this.process();
-                })
             }
           }
-          .id('ItemPartSpan-' + this.idNumber)
           .fontSize($r('app.integer.text_expand_item_main_body_font'))
           .width($r('app.integer.text_expand_item_main_body_title_width'))
+
+          if (this.exceedOneLine) {
+            Text(this.lastSpan)
+              .fontSize($r('app.integer.text_expand_item_main_body_font'))
+              .width($r('app.integer.text_expand_item_main_body_title_width'))
+              .textAlign(TextAlign.End)
+              .fontColor(Color.Orange)
+          }
         }
+        .onClick(() => {
+          this.process();
+        })
         .margin({
           left: $r('app.integer.text_expand_item_main_body_column_margin'),
           bottom: $r('app.integer.text_expand_item_main_body_column_margin'),
