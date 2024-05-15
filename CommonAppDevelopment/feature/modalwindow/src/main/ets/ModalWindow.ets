@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 import { DefaultLogin } from './model/DefaultLogin';
 
@@ -22,6 +22,7 @@ import { DefaultLogin } from './model/DefaultLogin';
  * 包含默认一键登录页面和其他登录方式页面。
  */
 
+@AppRouter({ name: "modalwindow/ModalWindow" })
 @Component
 export struct ModalWindow {
   // 是否显示全屏模态页面
@@ -62,12 +63,3 @@ export struct ModalWindow {
     .justifyContent(FlexAlign.Center)
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getModalWindow(): void {
-  ModalWindow();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.MODAL_WINDOW,wrapBuilder(getModalWindow));

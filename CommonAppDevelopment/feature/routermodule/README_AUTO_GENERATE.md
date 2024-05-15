@@ -232,7 +232,7 @@
      plugins: [etsGeneratorPlugin(config)]         /* Custom plugin to extend the functionality of Hvigor. */
    }
    ```
-3. 在需要跳转的页面的自定义组件上添加装饰器，可参考[AddressExchangeView.ets](../addressexchange/src/main/ets/view/AddressExchangeView.ets)
+3. 在需要跳转的页面的自定义组件上添加装饰器，可参考[AddressExchangeView.ets](../addressexchange/src/main/ets/view/AddressExchangeView.ets)，如果需要通过路由传递参数，则需要设置hasParam为true，可参考[NavigationParameterTransferView.ets](../navigationparametertransfer/src/main/ets/view/NavigationParameterTransferView.ets)。
    
    ```typescript
    // 自定义装饰器，用于自动生成动态路由代码及页面的跳转。命名规则：模块名/自定义组件名

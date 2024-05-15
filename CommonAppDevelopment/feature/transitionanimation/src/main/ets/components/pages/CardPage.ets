@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 import { CardData } from '../../model/CardData';
 
 @Component
@@ -127,8 +127,8 @@ export struct CardPage {
 
         Button($r("app.string.transition_animation_page_description"))
           .onClick(() => {
-            const path: string = RouterInfo.TRANSITION_ANIMATION_SUB_Detail.moduleName + '/' + RouterInfo.TRANSITION_ANIMATION_SUB_Detail.pageName;
-            DynamicsRouter.navPathStack.pushPath({ name: path });
+            let path = "transitionanimation/SubDetailPage";
+            DynamicsRouter.pushUri(path);
           })
           .width("60%")
           .margin({ top: 10, bottom: 40 })

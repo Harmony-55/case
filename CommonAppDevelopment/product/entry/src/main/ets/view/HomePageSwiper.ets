@@ -14,16 +14,16 @@
  */
 
 import { SceneModuleInfo } from '@ohos/functionalscenes';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 
 @Component
 export struct HomePageSwiper {
   @Consume('pageStack') pageStack: NavPathStack;
   @State currentIndex: number = 0;
   @State swiperData: SceneModuleInfo[] = [
-    new SceneModuleInfo($r("app.media.swipercomponent_mp_chart"), 'MpChart图表实现案例', RouterInfo.BAR_CHAT, '三方库', 1),
-    new SceneModuleInfo($r("app.media.swipercomponent_lottie"), 'Lottie动画', RouterInfo.LOTTIE_VIEW, '三方库', 1),
-    new SceneModuleInfo($r("app.media.swipercomponent_component_tack"), '组件堆叠', RouterInfo.COMPONENT_TACK, 'UI'),
+    new SceneModuleInfo($r("app.media.swipercomponent_mp_chart"), 'MpChart图表实现案例', "barchart/BarChartPage", '三方库', 1),
+    new SceneModuleInfo($r("app.media.swipercomponent_lottie"), 'Lottie动画', "lottieview/LottieView", '三方库', 1),
+    new SceneModuleInfo($r("app.media.swipercomponent_component_tack"), '组件堆叠', "componentstack/ComponentStack", 'UI'),
   ];
 
   build() {
@@ -36,7 +36,7 @@ export struct HomePageSwiper {
           .borderRadius($r('app.integer.swiper_border_radius'))
           .onClick(() => {
             // 点击轮播图Item时，根据点击的模块信息，将页面放入路由栈
-            DynamicsRouter.push(dataItem.routerInfo, dataItem.param);
+            DynamicsRouter.pushUri(dataItem.appUri, dataItem.param);
           })
       })
     }

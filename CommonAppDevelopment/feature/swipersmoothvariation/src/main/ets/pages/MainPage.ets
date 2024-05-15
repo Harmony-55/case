@@ -15,7 +15,7 @@
 
 import { CommonConstants as Const } from '../common/CommonConstants';
 import { logger } from '@ohos/base';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 /**
  * 代表自定义类型数据的接口。
@@ -93,7 +93,7 @@ struct ViewItem {
  * 滑动swiper，页面高度随着swiper高度平滑变化
  * 效果：当不同swiper页面的高度发生变化时，下方页面的高度也会随着一起平滑的变化
  */
-
+@AppRouter({ name: "swipersmoothvariation/SwiperSmoothVariation" })
 @Component
 export struct SwiperSmoothVariation {
   // scroller控制器初始化
@@ -282,12 +282,3 @@ export struct SwiperSmoothVariation {
     .alignContent(Alignment.TopStart)
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getSwiperSmoothVariation(): void {
-  SwiperSmoothVariation();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.SWIPER_SMOOTH_VARIATION,wrapBuilder(getSwiperSmoothVariation));

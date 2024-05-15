@@ -13,8 +13,9 @@
  * limitations under the License.
  */
 
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
+@AppRouter({ name: "waterripples/WaterRipples" })
 @Component
 export struct WaterRipples {
   @State isListening: boolean = false; // 控制组件状态 true：开启水波纹 false：停止水波纹
@@ -123,13 +124,3 @@ struct ButtonWithWaterRipples {
     }
   }
 }
-
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getWaterRipplesView(): void {
-  WaterRipples();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.WATER_RIPPLES,wrapBuilder(getWaterRipplesView));

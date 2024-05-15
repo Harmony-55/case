@@ -15,7 +15,7 @@
 
 import { FileDownloadItem } from './FileDownloadItem';
 import request from '@ohos.request'; // 导入上传下载模块。需要配置ohos.permission.INTERNET权限
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsRouter/Index';
+import { AppRouter } from '@ohos/dynamicsRouter/Index';
 import {
   ItemRestriction,
   SegmentButton,
@@ -55,6 +55,7 @@ function downloadConfig(downloadUrl: string): request.agent.Config {
   return config;
 }
 
+@AppRouter({ name: "multiplefilesdownload/MultipleFilesDownload" })
 @Component
 export struct MultipleFilesDownload {
   // 文件下载链接数组
@@ -169,12 +170,3 @@ export struct MultipleFilesDownload {
     }.padding($r('app.integer.multiple_files_download_padding_fifteen')).focusable(false) // 避免SegmentButton组件在Navigator路由页面中获焦显示多余的选中框
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getMultipleFilesDownload(): void {
-  MultipleFilesDownload();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.MULTIPLE_FILES_DOWNLOAD, wrapBuilder(getMultipleFilesDownload));

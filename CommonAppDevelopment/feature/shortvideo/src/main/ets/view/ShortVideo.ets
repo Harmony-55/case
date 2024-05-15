@@ -14,7 +14,7 @@
  */
 
 import { promptAction } from '@kit.ArkUI';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { TopTabContent } from '../model/DataModel';
 import { VideoSwiper } from './VideoSwiper';
 
@@ -25,6 +25,7 @@ import { VideoSwiper } from './VideoSwiper';
  * 3. 在Swiper组件中使用Video组件承载视频
  */
 
+@AppRouter({ name: "shortvideo/ShortVideo" })
 @Component
 export struct ShortVideo {
   @State currentIndex: number = 1; // 当前tab下标
@@ -95,12 +96,3 @@ export struct ShortVideo {
     .height('100%')
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getShortVideo(): void {
-  ShortVideo();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.SHORT_VIDEO, wrapBuilder(getShortVideo));

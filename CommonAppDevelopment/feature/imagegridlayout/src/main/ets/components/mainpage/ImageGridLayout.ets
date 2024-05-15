@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
-import { MultiGrid } from './MultiGrid'
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { MultiGrid } from './MultiGrid';
 
 // 图片属性的modifier类，便于用户扩展image相关的属性
 class ImageModifier implements AttributeModifier<ImageAttribute> {
@@ -42,6 +42,7 @@ class ImageModifier implements AttributeModifier<ImageAttribute> {
 
 
 // 九宫格图片布局实例
+@AppRouter({ name: "imagegridlayout/ImageGridLayout" })
 @Component
 export struct ImageGridLayout {
   // 不同图片数量的图片集合
@@ -73,13 +74,3 @@ export struct ImageGridLayout {
     .height($r('app.string.imagegridlayout_height_100'))
   }
 }
-
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getImageGridLayout(): void {
-  ImageGridLayout();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.IMAGE_GRID_LAYOUT, wrapBuilder(getImageGridLayout));

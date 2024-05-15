@@ -14,7 +14,7 @@
  */
 import { SwiperComponent } from '@ohos/swipercomponent/Index';
 import { SearchComponent } from '@ohos/searchcomponent/Index';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsRouter/Index';
+import { DynamicsRouter } from '@ohos/dynamicsRouter/Index';
 import { FunctionalScenes, SceneModuleInfo } from '@ohos/functionalscenes/Index';
 import { waterFlowData } from '../../data/WaterFlowData';
 import { HelperView } from '../../view/HelperView';
@@ -30,8 +30,6 @@ struct EntryView {
   @State windowWidth: number = 0;
 
   aboutToAppear(): void {
-    // 注册动态router
-    DynamicsRouter.init();
     // 存储初始数据用于搜索筛选
     AppStorage.setOrCreate('listData', this.listData)
     window.getLastWindow(getContext(this), (err: BusinessError, data: window.Window) => {
@@ -47,7 +45,7 @@ struct EntryView {
       DynamicsRouter.getBuilder(name).builder(param);
     }
     // 按需将NavDestinationMode配置为DIALOG类型，此时背景默认透明
-    .mode(name === RouterInfo.MULTI_MODAL_TRANSITION.moduleName + "/" + RouterInfo.MULTI_MODAL_TRANSITION.pageName ?
+    .mode(name === "multimodaltransion/HalfModalWindow" ?
     NavDestinationMode.DIALOG : NavDestinationMode.STANDARD)
     .hideTitleBar(true)
   }

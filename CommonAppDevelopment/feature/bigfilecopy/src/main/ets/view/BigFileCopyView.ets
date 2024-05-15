@@ -22,7 +22,7 @@
 import { BigFileCopyConstants } from '../constants/BigFileCopyConstants';
 import { common } from '@kit.AbilityKit';
 import { resourceManager } from '@kit.LocalizationKit';
-import { AppRouter, DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
+import { AppRouter } from '@ohos/dynamicsrouter';
 import fs from '@ohos.file.fs';
 
 

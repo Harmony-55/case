@@ -19,6 +19,7 @@ import ts, { StringLiteral } from "typescript";
 import Handlebars from "handlebars";
 import { accessSync, existsSync, mkdirSync, readdirSync, writeFileSync } from "fs";
 import { HvigorNode, HvigorPlugin } from "@ohos/hvigor";
+import { json } from "stream/consumers";
 
 const PLUGIN_ID = "etsGeneratorPlugin";
 const ROUTER_BUILDER_PATH = "src/main/ets/generated";
@@ -43,6 +44,8 @@ class ViewInfo {
   importPath?: string;
   // 组件注册方法名
   functionName?: string;
+  // 方法是否有参数
+  param?:string;
 }
 
 class RouterInfo {
@@ -91,6 +94,8 @@ class AnalyzeResult {
   functionName?: string;
   // 路由中配置的路径
   name?: string;
+  // 路由中传递的参数
+  param?:string;
 }
 
 // ets文件解析
@@ -186,14 +191,21 @@ export class EtsAnalyzer {
           // 调用方法的第一个参数是否是表达式
           if (arg.kind === ts.SyntaxKind.ObjectLiteralExpression) {
             const properties = (arg as ts.ObjectLiteralExpression).properties;
-            // 第一个参数是否是表达式
-            if (properties[0].kind === ts.SyntaxKind.PropertyAssignment) {
-              // 设置的第一个参数是否是自定义装饰器中的变量名
-              if ((properties[0].name as ts.Identifier).escapedText === "name") {
-                // 将装饰器中的变量的值赋值给解析结果中的变量
-                this.analyzeResult.name = (properties[0].initializer as ts.StringLiteral).text;
+            // 遍历装饰器中的所有参数
+            properties.forEach((propertie)=>{
+              if (propertie.kind === ts.SyntaxKind.PropertyAssignment) {
+                // 参数是否是自定义装饰器中的变量名
+                if ((propertie.name as ts.Identifier).escapedText === "name") {
+                  // 将装饰器中的变量的值赋值给解析结果中的变量
+                  this.analyzeResult.name = (propertie.initializer as ts.StringLiteral).text;
+                }
+                if ((propertie.name as ts.Identifier).escapedText === "hasParam") {
+                  // 将装饰器中的变量的值赋值给解析结果中的变量
+                  this.analyzeResult.param = propertie.initializer.kind === ts.SyntaxKind.TrueKeyword?"param: ESObject":"";
+                }
               }
-            }
+            })
+            
           }
         }
       }
@@ -211,7 +223,7 @@ export class EtsAnalyzer {
   resolveExpression(node: ts.Node) {
     let args = node as ts.ExpressionStatement;
     let identifier = this.resolveNode(args.expression);
-    if (this.analyzeResult.name.endsWith(identifier?.value)) {
+    if (this.analyzeResult?.name?.endsWith(identifier?.value)) {
       this.analyzeResult.viewName = identifier?.value;
       let viewName: string = identifier?.value.toString();
       viewName = `${viewName.charAt(0).toLowerCase()}${viewName.slice(1, viewName.length)}`;
@@ -314,7 +326,8 @@ function pluginExec(config: PluginConfig) {
       templateModel.viewList.push({
         viewName: analyzer.analyzeResult.viewName,
         importPath: importPath,
-        functionName: analyzer.analyzeResult.functionName
+        functionName: analyzer.analyzeResult.functionName,
+        param:analyzer.analyzeResult.param===undefined?"":analyzer.analyzeResult.param
       });
       routerMap.routerMap.push({
         name: analyzer.analyzeResult.name,
@@ -363,10 +376,19 @@ function generateRouterMap(routerMap: RouterMap, config: PluginConfig) {
 // 生成Index.ets，导出路由方法
 function generateIndex(config: PluginConfig) {
   const indexPath = `${config.modulePath}/Index.ets`;
-  const indexContent = readFileSync(indexPath, { encoding: "utf8" });
-  const indexArr = indexContent.split("\n").filter((value) => {
-    !value.includes(config.builderDir!);
+  let indexContent: string = readFileSync(indexPath, { encoding: "utf8" });
+  if (!indexContent.includes(" * Copyright (c) 2024 Huawei Device Co., Ltd.\r")) {
+    const licensesPath = path.resolve(__dirname, `../license.tpl`);
+    const licenses: string = readFileSync(licensesPath, { encoding: "utf-8" });
+    indexContent = licenses + "\n" + indexContent;
+  }
+  const indexArr: string[] = indexContent.split("\n");
+  const indexArray: string[] = [];
+  indexArr.forEach((value: string) => {
+    if (!value.includes(config?.builderDir.toString())) {
+      indexArray.push(value);
+    }
   });
-  indexArr.push(`export * from './${config.builderDir}/${config.builderFileName?.replace(".ets", "")}';`);
-  writeFileSync(indexPath, indexArr.join("\n"), { encoding: "utf8" });
+  indexArray.push(`export * from './${config.builderDir}/${config.builderFileName?.replace(".ets", "")}';`);
+  writeFileSync(indexPath, indexArray.join("\n"), { encoding: "utf8" });
 }

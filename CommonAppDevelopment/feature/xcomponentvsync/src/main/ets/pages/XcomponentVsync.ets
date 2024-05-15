@@ -13,9 +13,10 @@
  * limitations under the License.
  */
 
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { logger } from '@ohos/base/Index';
 
+@AppRouter({ name: "xcomponentvsync/XcomponentVsync" })
 @Component
 export struct XcomponentVsync {
   build() {
@@ -40,12 +41,3 @@ export struct XcomponentVsync {
     .height('100%')
   }
 }
-
-// 创建对象，动态路由跳转时构建页面
-@Builder
-export function getXcomponentVsync(): void {
-  XcomponentVsync();
-}
-
-// 动态路由第一次加载当前页面时调用，创建对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.XCOMPONENT_VSYNC, wrapBuilder(getXcomponentVsync));

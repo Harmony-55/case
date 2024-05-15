@@ -18,7 +18,7 @@ import fs from '@ohos.file.fs'; // 导入文件管理模块
 import image from '@ohos.multimedia.image'; // 导入Image模块
 import resourceManager from '@ohos.resourceManager'; // 导入资源管理模块
 import { BusinessError } from '@ohos.base';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { logger } from '@ohos/base';
 
 /**
@@ -178,6 +178,7 @@ async function saveImage(compressedImageData: ArrayBuffer): Promise<CompressedIm
   return compressedImageInfo;
 }
 
+@AppRouter({ name: "imagecompression/ImageCompression" })
 @Component
 export struct ImageCompression {
   @State compressedImageSrc: string | Resource = ''; // 压缩后的图片路径
@@ -324,12 +325,3 @@ export struct ImageCompression {
     }.alignItems(HorizontalAlign.Start).padding($r('app.integer.image_compression_column_padding'))
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getImageCompression(): void {
-  ImageCompression();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.IMAGE_COMPRESSION, wrapBuilder(getImageCompression));

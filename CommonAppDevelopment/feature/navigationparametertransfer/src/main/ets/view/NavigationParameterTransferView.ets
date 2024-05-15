@@ -21,12 +21,13 @@
  5.调用类对象的方法generateRandSeatNo()
  */
 
-import { promptAction } from '@kit.ArkUI';
-// TODO: 导入第三方插件class-transformer
-import { plainToClass } from "class-transformer";
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 import { UserBookingInfo } from '../components/UserBookingInfo';
+// TODO: 导入第三方插件class-transformer
+import { plainToClass } from 'class-transformer';
+import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { promptAction } from '@kit.ArkUI';
 
+@AppRouter({ name: "navigationparametertransfer/NavigationParameterTransferView", hasParam: true })
 @Component
 export struct NavigationParameterTransferView {
   @State userName: string = '';
@@ -37,7 +38,7 @@ export struct NavigationParameterTransferView {
   pageStack: NavPathStack = DynamicsRouter.navPathStack;
 
   getParams() {
-    const bookingString: string = this.pageStack.getParamByName(RouterInfo.NAVIGATION_PARAMETER_TRANSFER.moduleName + '/' + RouterInfo.NAVIGATION_PARAMETER_TRANSFER.pageName)[0] as string;
+    const bookingString: string = this.pageStack.getParamByName("navigationparametertransfer/NavigationParameterTransferView")[0] as string;
     // 转化成普通对象
     const userBookingTmp: UserBookingInfo = JSON.parse(bookingString);
     // TODO：知识点：通过调用第三方插件class-transformer的plainToClass方法转换成类对象, 不进行转换直接使用userBookingTmp调用getUserInfo方法会造成crash
@@ -167,13 +168,3 @@ export struct NavigationParameterTransferView {
     .padding($r('app.string.ohos_id_card_padding_start'))
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-// 当需要接收通过navigation传递的数据时，需要给接口添加参数
-@Builder
-export function getNavigationParameterTransferView(param: ESObject): void {
-  NavigationParameterTransferView(param);
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.NAVIGATION_PARAMETER_TRANSFER, wrapBuilder(getNavigationParameterTransferView));
