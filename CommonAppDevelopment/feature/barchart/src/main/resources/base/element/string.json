@@ -34,18 +34,34 @@
     },
     {
       "name": "bar_chart_control_leftYAxis_is_display",
+      "value": "左Y轴是否显示："
+    },
+    {
+      "name": "bar_chart_control_left_YAxis_sheet",
+      "value": "左Y轴相关设置："
+    },
+    {
+      "name": "bar_chart_control_right_YAxis_sheet",
+      "value": "右Y轴相关设置："
+    },
+    {
+      "name": "bar_chart_control_rightYAxis_is_display",
+      "value": "右Y轴是否显示："
+    },
+    {
+      "name": "bar_chart_control_leftYAxis_sheet_outside",
       "value": "左Y轴表外："
     },
     {
-      "name": "bar_chart_control_leftYAxis",
+      "name": "bar_chart_control_leftYAxis_sheet_inside",
       "value": "左Y轴表内"
     },
     {
-      "name": "bar_chart_control_rightYAxis",
+      "name": "bar_chart_control_rightYAxis_sheet_outside",
       "value": "右Y轴表外"
     },
     {
-      "name": "bar_chart_control_leftYAxis_location",
+      "name": "bar_chart_control_rightYAxis_sheet_inside",
       "value": "右Y轴表内："
     },
     {
