@@ -14,3 +14,5 @@
 /build-profile.json5
 **/BuildProfile.ets
 /dependencies
+/feature/**/src/main/ets/generated
+/feature/**/src/main/resources/rawfile/routerMap
