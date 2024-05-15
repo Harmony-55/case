@@ -23,7 +23,7 @@ const TRIGGER_HEIGHT: number = 200; // 触发动画高度或者动效消失高�
 const FLING_FACTOR: number = 1.5; // 阻尼系数，可根据不同设备摩擦系数设置
 const TOUCH_SLOP: number = 2; // 可滑动的最小距离
 const OFFSET_STEP: number = 30; // 用于计算下拉距离不够自动收起的常量
-const EXPAND_FLOOR_INTERVAL_TIME:number=50; // 二楼滑动触发距离
+const EXPAND_FLOOR_INTERVAL_TIME: number = 50; // 二楼滑动触发距离
 
 
 @Component
@@ -206,15 +206,19 @@ export struct FloorView {
    * 二楼向上滑动未达到触发距离滚动回到底部
    */
   private scrollByBottom(): void {
-    let intervalId = setInterval(() => {
-      if (this.mainPageOffsetY >= 0) {
+    if (this.mainPageOffsetY < 0) {
+      animateTo({
+        duration: 500,
+        curve: Curve.EaseOut,
+        iterations: 1,
+        playMode: PlayMode.Normal,
+        onFinish: () => {
+          this.onShow = false;
+        },
+      }, () => {
         this.mainPageOffsetY = 0;
-        clearInterval(intervalId);
-      } else {
-        // 回收速度
-        this.mainPageOffsetY = ((this.mainPageOffsetY + OFFSET_STEP) < 0) ? this.mainPageOffsetY + OFFSET_STEP : 0;
-      }
-    }, EXPAND_FLOOR_INTERVAL_TIME);
+      });
+    }
   }
 
   /**
