@@ -155,8 +155,8 @@ export struct SecondFloor {
       if (this.screenHeight && this.bottomRectHeight) {
         Blank()
           .width($r('app.string.second_floor_full_size'))
-          .height(px2vp(this.bottomRectHeight)) // 使用屏幕高度减去下导航键高度获得Y轴的值
-          .position({ x: 0, y: px2vp(this.screenHeight - this.bottomRectHeight) })
+          .height(px2vp(this.bottomRectHeight))
+          .position({ x: 0, y: px2vp(this.screenHeight - this.bottomRectHeight) }) // 使用屏幕高度减去下导航键高度获得Y轴的值
           .backgroundColor(Color.White)
       }
     }
@@ -258,23 +258,22 @@ export struct SecondFloor {
    * 展开二楼时添加一个动效、加计时器将二楼坐标轴改为0
    */
   private expandSecondFloor(): void {
-    let intervalId = setInterval(() => {
-      if (this.offsetY >= 0) {
+    if (this.offsetY < 0) {
+      animateTo({
+        duration: 500,
+        curve: Curve.EaseOut,
+        iterations: 1,
+        playMode: PlayMode.Normal,
+        finishCallbackType: FinishCallbackType.REMOVED,
+        onFinish: () => {
+          this.onShow = false;
+        }
+      }, () => {
         this.offsetY = 0;
-        this.onShow = false;
         // 在Y轴为达到0的时候缩放比例为正常显示
         this.miniAppScale = { x: 1, y: 1 };
-        clearInterval(intervalId);
-      } else {
-        // 在Y轴为达到0的时候每EXPAND_FLOOR_INTERVAL_TIME移动OFFSET_STEP这么长的距离，可以用来控制展开的速度
-        this.offsetY = (this.offsetY + OFFSET_STEP) < 0 ? (this.offsetY + OFFSET_STEP) : 0;
-        // 在Y轴为达到0的之前使用1 - (Math.abs(this.offsetY) / this.floorHeight)来控制二楼页面缩放
-        this.miniAppScale = {
-          x: 1 - (Math.abs(this.offsetY) / this.floorHeight),
-          y: 1 - (Math.abs(this.offsetY) / this.floorHeight)
-        };
-      }
-    }, EXPAND_FLOOR_INTERVAL_TIME);
+      });
+    }
   }
 
   /**
