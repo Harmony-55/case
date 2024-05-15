@@ -263,8 +263,8 @@ export struct ImageCompression {
               // 如果字符串第一个字符是'.'时,TextInput的值重置为''
               this.strMaxCompressedImageSize = '';
             } else if (value.charAt(0) === '0' && value.length > 1 && value.charAt(1) !== '.') {
-              // 如果字符串第一个字符是0，且输入的总长度大于1，输入的第二个字符如果不是'.'，则重置TextInput中的值为0
-              this.strMaxCompressedImageSize = '0';
+              // value长度为2时，第一个字符是'0'，第二个字符输入还是'0'，则TextInput重置为'0'。否则，用空字符串替换字符串开头所有0。比如，数字8006，删除'8'后，TextInput显示为6。
+              this.strMaxCompressedImageSize = (value.length === 2 && value.charAt(1) === '0') ? '0' : value.replace(/^0+/, '');
             } else {
               this.strMaxCompressedImageSize = value;
             }
