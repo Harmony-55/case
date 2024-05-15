@@ -50,11 +50,9 @@ export struct TransitionAnimationPage {
           }
           .onAppear(() => {
             // 即将触底时提前增加数据
-            for (let i = 0; i < 8; i++) {
-              let cardData = JSON.parse(JSON.stringify(this.dataSource.getData(Math.floor(Math.random() * 6)))) as CardData;
-              cardData.id = Date.now();
-              this.dataSource.addLastItem(cardData);
-            }
+            let cardData: CardData = JSON.parse(JSON.stringify(this.dataSource.getData(Math.floor(Math.random() * 6)))) as CardData;
+            cardData.id = Date.now();
+            this.dataSource.addLastItem(cardData);
           })
           .onAreaChange((oldValue, newValue) => {
             // 记录每个卡片点击时的位置尺寸数据，用于设置动画前后的数据

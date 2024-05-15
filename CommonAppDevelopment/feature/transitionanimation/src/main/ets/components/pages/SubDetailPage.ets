@@ -30,9 +30,7 @@ export struct SubDetailPage {
         DynamicsRouter.navPathStack.pop(true);
       })
 
-      Column() {
-        Text($r("app.string.transition_animation_sub_page_description"))
-      }
+      Text($r("app.string.sub_page_description"))
     }
   }
 }
