@@ -16,7 +16,7 @@
 import { CustomCalendarPickerDialog } from './CustomCalendarPickerDialog';
 import { DateModel } from '../components/DateModel';
 import { getRealTimeDate } from '../components/GetDate';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
+import { AppRouter } from '@ohos/dynamicsrouter';
 import promptAction from '@ohos.promptAction';
 
 /**
@@ -29,6 +29,7 @@ import promptAction from '@ohos.promptAction';
 const ELEMENTS_MARGIN_L = 24;
 const ELEMENTS_MARGIN_M = 8;
 
+@AppRouter({ name: "customcalendarpickerdialog/CalendarView" })
 @Component
 export struct CalendarView {
   private week: string[] = ['日', '一', '二', '三', '四', '五', '六']; // 设置日历周，从周日开始
@@ -116,12 +117,3 @@ export struct CalendarView {
     .padding($r('app.string.ohos_id_corner_radius_default_m'))
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getCalendarView(): void {
-  CalendarView();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.CUSTOM_CALENDAR_PICKER_DIALOG,wrapBuilder(getCalendarView));

@@ -221,5 +221,9 @@
     "@ohos/textexpand": "file:../../feature/textexpand",
     // 边框或背景图片拉伸案例
     "@ohos/imageresizable": "file:../../feature/imageresizable",
+    // 边缘渐变实现
+    "@ohos/fadingedge": "file:../../feature/fadingedge",
+    // textOverflow长文本省略
+    "@ohos/textoverflow": "file:../../feature/textoverflow",
   }
 }

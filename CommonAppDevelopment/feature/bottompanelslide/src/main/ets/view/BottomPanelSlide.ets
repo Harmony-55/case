@@ -16,7 +16,7 @@
 import { VideoDataSource, VideoDataType, PanelDataType, PanelDataSource } from '../model/DataSource';
 import { PanelListItem, ListItemView } from '../components/Component'
 import promptAction from '@ohos.promptAction';
-import { AppRouter, DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { Constants } from '../Constants/Constant'
 
 /**

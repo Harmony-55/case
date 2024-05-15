@@ -14,7 +14,7 @@
  */
 
 import { display } from '@kit.ArkUI';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 import { SceneModuleInfo } from './model/SceneModuleInfo';
 import { WaterFlowDataSource } from './model/WaterFlowDataSource';
 import { TAB_DATA, TabDataModel } from './model/TabsData';
@@ -177,7 +177,7 @@ export struct FunctionalScenes {
 @Reusable
 @Component
 struct methodPoints {
-  @State listData: SceneModuleInfo = new SceneModuleInfo($r("app.media.functional_scenes_address_exchange"), '地址交换动画', new RouterInfo('@ohos/addressexchange', 'AddressExchangeView'), '动效')
+  @State listData: SceneModuleInfo = new SceneModuleInfo($r("app.media.functional_scenes_address_exchange"), '地址交换动画', 'addressexchange/AddressExchangeView', '动效')
   @State screenW: number = px2vp(display.getDefaultDisplaySync().width);
   @State isNeedClear: boolean = false;
   private deviceSize: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
@@ -294,11 +294,7 @@ struct methodPoints {
       }
       if (this.listData !== undefined) {
         // 点击瀑布流Item时，根据点击的模块信息，将页面放入路由栈
-        if (this.listData.appUri) {
-          DynamicsRouter.pushUri(this.listData.appUri);
-        } else {
-          DynamicsRouter.push(this.listData.routerInfo, this.listData.param);
-        }
+        DynamicsRouter.pushUri(this.listData.appUri,this.listData.param);
       }
     })
   }

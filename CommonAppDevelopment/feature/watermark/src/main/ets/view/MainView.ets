@@ -18,12 +18,12 @@ import photoAccessHelper from '@ohos.file.photoAccessHelper';
 import fs from '@ohos.file.fs';
 import promptAction from '@ohos.promptAction';
 import common from '@ohos.app.ability.common';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { display } from '@kit.ArkUI';
 import { logger } from '@ohos/base';
 import { createWaterMarkView } from './WaterMarkView';
-import { ImageData, FeatureData } from '../model/MockData';
-import { ImageDataType, FeatureDataType } from '../model/DataType';
+import { FeatureData, ImageData } from '../model/MockData';
+import { FeatureDataType, ImageDataType } from '../model/DataType';
 
 const CONTEXT: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
 const DURATION: number = 300;
@@ -32,6 +32,7 @@ const DURATION: number = 300;
  * 本示例主要从两个方面添加水印，一方面Canvas组件绘制水印，然后将水印组件通过overlay属性将水印作为浮层放置在页面中，另一方面获取初始图片的pixelMap对象，
  * 通过OffscreenCanvas绘制水印，并生成一个新的pixelMap对象进行保存。
  */
+@AppRouter({ name: "watermark/MainView" })
 @Component
 export struct MainView {
   @State imageDataSource: ImageDataType[] = ImageData;
@@ -323,14 +324,3 @@ export struct MainView {
     })
   }
 }
-
-/**
- * 创建WrappedBuilder对象，动态路由跳转时构建页面
- */
-@Builder
-export function getMainView(): void {
-  MainView();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.WATER_MARK, wrapBuilder(getMainView));

@@ -14,7 +14,7 @@
  */
 
 import promptAction from '@ohos.promptAction';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { ItemPart } from '../components/ItemPart';
 
 const SEARCH_BUTTON: string = '搜索'; // 搜索按钮文字
@@ -54,6 +54,7 @@ class TabData {
   }
 }
 
+@AppRouter({ name: "textexpand/TextExpand" })
 @Component
 export struct TextExpand {
   @State currentIndex: number = 0; // 当前索引
@@ -157,12 +158,3 @@ export struct TextExpand {
     .width($r('app.string.text_expand_layout_100'))
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getTextExpand(): void {
-  TextExpand();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.TEXT_EXPAND, wrapBuilder(getTextExpand));

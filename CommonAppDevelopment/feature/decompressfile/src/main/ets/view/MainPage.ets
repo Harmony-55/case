@@ -19,7 +19,7 @@ import worker, { MessageEvents } from '@ohos.worker'; // 引入worker模块
 import { BusinessError } from '@ohos.base';
 import fs from '@ohos.file.fs'; // 引入文件管理模块
 import { logger } from '@ohos/base';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
+import { AppRouter } from '@ohos/dynamicsrouter';
 import { promptAction } from '@kit.ArkUI';
 
 const TAG = 'DecompressFileMainPage';
@@ -36,6 +36,7 @@ const LINEAR_GRADIENT_END = 1; // 颜色渐变结束位置
  * 4. 根据解压后的文件所属沙箱目录，获取解压后的文件列表。
  */
 
+@AppRouter({ name: "decompressfile/DecompressFileView" })
 @Component
 export struct DecompressFileView {
   @State pathDir: string = ''; // 应用沙箱目录
@@ -234,12 +235,4 @@ struct FileListItem {
   }
 }
 
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getDecompressFileView(): void {
-  DecompressFileView();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.DECOMPRESS_FILE, wrapBuilder(getDecompressFileView));
 

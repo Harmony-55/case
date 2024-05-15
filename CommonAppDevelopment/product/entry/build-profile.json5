@@ -127,6 +127,8 @@
           "@ohos/textexpand",
           "@ohos/imageresizable",
           "@ohos/swipercomponent",
+          "@ohos/fadingedge",
+          "@ohos/textoverflow"
         ]
       }
     }

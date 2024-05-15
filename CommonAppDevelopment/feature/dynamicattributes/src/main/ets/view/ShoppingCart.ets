@@ -13,9 +13,16 @@
  * limitations under the License.
  */
 import { MyDataSource } from '../common/LazyForEach';
-import { CommodityText, BarModifier, CheckboxModifier, TextType, ImageModifier, ButtonModifier } from '../common/AttributeModifier';
+import {
+  BarModifier,
+  ButtonModifier,
+  CheckboxModifier,
+  CommodityText,
+  ImageModifier,
+  TextType
+} from '../common/AttributeModifier';
 import { BottomBar, ImageText } from '../common/CommonText';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 import { window } from '@kit.ArkUI';
 
 /*
@@ -28,6 +35,7 @@ import { window } from '@kit.ArkUI';
  * 2.使用方分别实现Image组件和Text组件的AttributeModifier接口实现类。
  * 3.使用方创建Image组件和Text组件的AttributeModifier接口实现类实例，并作为提供方自定义组件CustomImageText的入参传入。
  * */
+@AppRouter({ name: "dynamicattributes/ShoppingCart" })
 @Component
 export struct ShoppingCart {
   private data: MyDataSource = new MyDataSource();
@@ -140,7 +148,7 @@ struct ShoppingInfo {
       })
         .onClick(() => {
           // 动态路由跳转
-          DynamicsRouter.push(RouterInfo.DYNAMIC_ATTRIBUTES_DETAILS);
+          DynamicsRouter.pushUri("dynamicattributes/Details");
         })
     }
     .padding($r('app.float.dynamicattributes_float_15'))
@@ -155,13 +163,4 @@ struct ShoppingInfo {
     .borderRadius($r('app.float.dynamicattributes_float_20'))
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getShoppingCart(): void {
-  ShoppingCart();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.DYNAMIC_ATTRIBUTES, wrapBuilder(getShoppingCart))
 

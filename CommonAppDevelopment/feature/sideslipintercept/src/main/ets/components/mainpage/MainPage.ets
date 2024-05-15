@@ -16,7 +16,7 @@ import dataPreferences from '@ohos.data.preferences';
 import { BusinessError } from '@ohos.base';
 import { common } from '@kit.AbilityKit';
 import { promptAction, ShowDialogSuccessResponse } from '@kit.ArkUI';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 
 const MYSTORE = 'myStore';  // Preferences实例名称
 const STARTUP = 'startup'; // 写入与读取数据的key值
@@ -30,6 +30,7 @@ const CHANGE = 'change';  // 事件类型，固定为change
  * 3. 在页面加载时读取存储在preferences实例中的数据
  */
 
+@AppRouter({ name: "sideslipintercept/SideslipIntercept" })
 @Component
 export struct SideslipIntercept {
   controller: TextAreaController = new TextAreaController();
@@ -89,7 +90,7 @@ export struct SideslipIntercept {
         // 点击不保存按钮
         if (data.index === 0) {
           // 返回到主页面
-          DynamicsRouter.pop();
+          DynamicsRouter.popAppRouter();
         }
         // 点击保存按钮，保存编辑返回主界面
         if (data.index === 1) {
@@ -117,7 +118,7 @@ export struct SideslipIntercept {
             })
           })
           // 返回到主页面
-          DynamicsRouter.pop();
+          DynamicsRouter.popAppRouter();
         }
       }).catch((err: object) => {
         return err
@@ -139,12 +140,3 @@ export struct SideslipIntercept {
     .navDestination(this.textArea)
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getSideslipIntercept(): void {
-  SideslipIntercept();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.SIDE_SLIP_INTERCEPT, wrapBuilder(getSideslipIntercept));

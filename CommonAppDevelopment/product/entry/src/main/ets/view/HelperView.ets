@@ -116,7 +116,7 @@ export struct HelperView {
   getModuleTitle(name: string): null | string {
     let moduleName = name.split('/')[1];
     for (let index = 0; index < waterFlowData.length; index++) {
-      if (waterFlowData[index].routerInfo.moduleName.split('/')[1] === moduleName) {
+      if (waterFlowData[index].appUri.split('/')[0] === moduleName) {
         return waterFlowData[index].name;
       }
     }

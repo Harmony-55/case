@@ -14,7 +14,7 @@
  */
 
 import image from '@ohos.multimedia.image';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import promptAction from '@ohos.promptAction';
 
 /**
@@ -25,6 +25,8 @@ import promptAction from '@ohos.promptAction';
  * Image.enableAnalyzer()参考文档：
  * https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-image-0000001815927572
  */
+
+@AppRouter({ name: "imageenableanalyzer/ImageView" })
 @Component
 export struct ImageView {
   @State swiperIndex: number = 0;
@@ -153,13 +155,3 @@ struct Content {
     .borderRadius($r('app.integer.imageenableanalyzer_view_borderRadius'))
   }
 }
-
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getImageView(): void {
-  ImageView();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.IMAGE_ENABLE_ANALYZER, wrapBuilder(getImageView));

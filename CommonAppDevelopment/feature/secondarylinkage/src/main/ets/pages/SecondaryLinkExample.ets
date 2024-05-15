@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 import { CustomDataType, MyDataSource, ListIndexPosition, COMPONENT_STYLE } from './DataType';
 import { FunctionDescription } from '@ohos/base';
@@ -20,6 +20,7 @@ import { FunctionDescription } from '@ohos/base';
 const TAG_LIST_LENGTH = 12; // TagList长度
 const CONTENT_PER_TAG = 6; // 每个TAG对应多少个元素
 
+@AppRouter({ name: "secondarylinkage/SecondaryLinkExample" })
 @Component
 export struct SecondaryLinkExample {
   @State @Watch('onIndexChange') currentTagIndex: number = 0; // 一级列表焦点索引值
@@ -250,12 +251,3 @@ export struct SecondaryLinkExample {
     }
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getSecondaryLinkExample(): void {
-  SecondaryLinkExample();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.SECONDARY_LINKAGE, wrapBuilder(getSecondaryLinkExample));

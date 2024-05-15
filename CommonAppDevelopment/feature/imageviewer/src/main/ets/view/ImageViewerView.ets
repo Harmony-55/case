@@ -22,13 +22,13 @@
  * 4. Image.objectFile使用Cover以便图片能够超出其父组件显示（而不撑大父组件）——供增强需求：多张图片切换使用
  */
 
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { common } from '@kit.AbilityKit';
 import { ImageViewerConstants } from '../constants/ImageViewerConstants';
 import { CommonLazyDataSourceModel } from '../model/CommonLazyDataSourceModel';
 import { ImageItemView } from './ImageItemView';
-import fs from '@ohos.file.fs';
 
+@AppRouter({ name: "imageviewer/ImageViewerView" })
 @Component
 export struct ImageViewerView {
   @State isEnableSwipe: boolean = true;
@@ -67,12 +67,3 @@ export struct ImageViewerView {
     .cachedCount(ImageViewerConstants.SWIPER_CACHE_COUNT)
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getImageViewerView(): void {
-  ImageViewerView();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.IMAGE_VIEWER, wrapBuilder(getImageViewerView));

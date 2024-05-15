@@ -59,7 +59,7 @@ export struct CaptchaLogin {
   }
 
   aboutToDisappear(): void {
-    DynamicsRouter.pop();
+    DynamicsRouter.popAppRouter();
   }
 
   build() {

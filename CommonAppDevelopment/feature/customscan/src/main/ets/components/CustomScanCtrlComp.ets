@@ -69,7 +69,7 @@ export default struct CustomScanCtrlComp {
             height: CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE
           }))
           .onClick(() => {
-            DynamicsRouter.pop();
+            DynamicsRouter.popAppRouter();
             // 呈现navigation导航栏，设置为半屏。
             animateTo({
               duration: CommonConstants.SCAN_DURATION,

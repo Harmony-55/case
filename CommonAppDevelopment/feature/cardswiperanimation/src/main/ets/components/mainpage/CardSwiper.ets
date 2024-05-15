@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { AppRouter, DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import Constants from '../../utils/Constants';
 import CardComponent from '../viewmodel/CardViewModel';
 import { CardsSource, CardInfo } from '../model/CardModel';

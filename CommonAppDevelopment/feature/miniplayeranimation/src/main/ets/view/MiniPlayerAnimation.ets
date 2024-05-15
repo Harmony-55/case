@@ -21,7 +21,7 @@ import display from '@ohos.display'; // 屏幕属性模块。本例用于获取�
 import window from '@ohos.window'; // 窗口模块。本例用于获取屏幕中顶部和底部非安全区域高度。
 import common from '@ohos.app.ability.common';
 import animator, { AnimatorResult } from '@ohos.animator'; // 动画模块
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 /**
  * 实现步骤
@@ -65,6 +65,7 @@ async function getBottomUnsafeHeight(): Promise<number> {
   return bottomUnsafeHeight;
 }
 
+@AppRouter({ name: "miniplayeranimation/MiniPlayerAnimation" })
 @Component
 export struct MiniPlayerAnimation {
   // 动画相关参数类
@@ -251,12 +252,3 @@ export struct MiniPlayerAnimation {
     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM]) // 通过expandSafeArea属性支持组件不改变布局情况下扩展其绘制区域至安全区外。本例设置扩展安全区域上方和下方区域（即顶部和底部的非安全区域）。
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getMiniPlayerAnimation(): void {
-  MiniPlayerAnimation();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.MINI_PLAYER_ANIMATION, wrapBuilder(getMiniPlayerAnimation));

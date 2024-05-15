@@ -19,7 +19,7 @@ import { MemoDataSource } from '../model/DataSource';
 import { MemoInfo } from '../model/MemoInfo';
 import MemoItem from '../view/MemoItem';
 import Constants from '../model/Constants';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 /**
  * 本示例以备忘录应用为示例，介绍如何在实现标题展开时继续下拉的动效。
@@ -27,6 +27,8 @@ import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
  * 而状态变量的更新在onTouch时间的响应函数handleTouchEvent中处理，根据手指滑动类型TouchType分情况处理；
  * 当响应状态变量更新的动画，通过为标题和菜单绑定属性动画animation实现。
  */
+
+@AppRouter({ name: "expandtitle/TitleExpansion" })
 @Preview
 @Component
 export struct TitleExpansion {
@@ -242,12 +244,3 @@ export struct TitleExpansion {
     }
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getTitleExpansion(): void {
-  TitleExpansion();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.EXPAND_TITLE, wrapBuilder(getTitleExpansion));
