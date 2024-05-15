@@ -127,7 +127,7 @@ export struct CardPage {
 
         Button($r("app.string.transition_animation_page_description"))
           .onClick(() => {
-            let path = RouterInfo.TRANSITION_ANIMATION_SUB_Detail.moduleName + '/' + RouterInfo.TRANSITION_ANIMATION_SUB_Detail.pageName;
+            const path: string = RouterInfo.TRANSITION_ANIMATION_SUB_Detail.moduleName + '/' + RouterInfo.TRANSITION_ANIMATION_SUB_Detail.pageName;
             DynamicsRouter.navPathStack.pushPath({ name: path });
           })
           .width("60%")
