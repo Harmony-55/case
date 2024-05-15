@@ -1,4 +1,4 @@
-###  如果认为咱们群的开发案例有帮助，请在页面右上角点一下star和star，及时接收案例更新通知。
+###  案例会定期更新，如果认为开发案例有帮助，欢迎在页面右上角点击 Star&Watch，方便及时接收案例更新通知。
 ### 🙏🙏🙏
 ###  如果你是HarmonyOS Next开发者，欢迎加入 微信交流3群
 
@@ -154,6 +154,9 @@
    |   |---customdialog                   // 全局弹窗封装案例
    |   |---textexpand                     // 文字展开收起案例
    |   |---imageresizable                 // 边框或背景图片拉伸案例
+   |   |---watermark                      // 水印案例
+   |   |---textoverflow                   // textOverflow长文本省略
+   |   |---fadingedge                     // 边缘渐变实现
    |---libs
    |---product 
    |   |---entry                          // 产品定制层-应用入口
@@ -183,6 +186,23 @@
 
 **下面是详细的案例列表：**
 
+#### 116.边缘渐变实现（0515更新）
+
+本案例介绍组件内容边缘渐变的实现，通常用于提示长列表滑动到边缘的场景。[详细说明文档](./CommonAppDevelopment/feature/fadingedge/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/fading_edge.gif" width="200">
+
+#### 115.textOverflow长文本省略（0515更新）
+
+本示例实现了回复评论时，当回复人的昵称与被回复人的昵称长度都过长时，使用textOverflow和maxLines()实现昵称的长文本省略展示的功能。[详细说明文档](./CommonAppDevelopment/feature/textoverflow/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/text_overflow.gif" width="200">
+
+#### 114.水印案例（0515更新）
+
+在很多的场景中，如保存图片以及容器封面都能够见到水印，本案例通过Canvas组件以及OffscreenCanvas实现了页面添加水印以及保存图片时添加水印的功能。[详细说明文档](./CommonAppDevelopment/feature/watermark/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/water_mark.gif" width="200">
 
 #### 113.边框或背景图片拉伸案例（0513更新）
 
