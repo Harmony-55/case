@@ -163,7 +163,7 @@
    ```
 ## FAQ
 
-高频问题请查看[FAQ](docs\faq\FAQ.md)
+高频问题请查看[FAQ](docs/faq/FAQ.md)
 
 ## 工程框架和实现设计
 
