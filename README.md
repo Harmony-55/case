@@ -186,6 +186,12 @@
 
 **下面是详细的案例列表：**
 
+#### 117.自定义Stepper（0516更新）
+
+在许多场景下，我们都需要引导用户按照步骤完成任务，此功能在HarmonyOS Next中可以使用Stepper来实现，但是Stepper的定制化能力较弱，开发者无法定制上下页切换按钮的样式、位置，因此本例介绍了如何基于Swiper实现Stepper的能力。[详细说明文档](./CommonAppDevelopment/feature/customstepper/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_stepper.gif" width="200">
+
 #### 116.边缘渐变实现（0515更新）
 
 本案例介绍组件内容边缘渐变的实现，通常用于提示长列表滑动到边缘的场景。[详细说明文档](./CommonAppDevelopment/feature/fadingedge/README.md)
