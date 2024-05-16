@@ -2,7 +2,7 @@
 ##### 1、ENOENT：no such file or directory, open 'D:\cases-master\CommonAppDevelopment\dependencies\hvigor-ohos-pluin-4.1.2.tgz'
 
 该问题原因是 hvigor-config.json5文件中配置文件与dependencies目录下的文件版本不匹配。  
-解决办法：点击Tools -> UpgradDependencies 目录选定如下图：
+解决办法：点击Tools -> UpgradDependencies 目录选定如下图：  
 ![alt text](image.png)  
 点击 'Upgrade'后可解决
 
