@@ -12,7 +12,7 @@
 
 1. 向下滑动首页页面超过触发距离，页面进入二楼，未超过触发距离页面回弹。
 2. 二楼页面向上滑动超过触发距离，页面进入首页，未超过触发距离页面回弹。
-3. 效果图因要展示动效效果对展开速度进行了调整，可以通过[SecondFloor.ets](./src/main/ets/view/SecondFloor.ets)中的OFFSET_STEP和EXPAND_FLOOR_INTERVAL_TIME来调整二楼展开的速度，同理也可通过[FloorView.ets](./src/main/ets/view/FloorView.ets)中的OFFSET_STEP和EXPAND_FLOOR_INTERVAL_TIME来调整一楼展开的速度
+3. 效果图因要展示动效效果对展开速度进行了调整，可以通过[SecondFloor.ets](./src/main/ets/view/SecondFloor.ets)中expandSecondFloor的动效时长来调整二楼展开的速度，也可通过[FloorView.ets](./src/main/ets/view/FloorView.ets)中的OFFSET_STEP和EXPAND_FLOOR_INTERVAL_TIME来调整一楼展开的速度
 
 ### 实现思路
 
