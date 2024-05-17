@@ -13,7 +13,7 @@
   "devDependencies": {
     "@ohos/hvigor": "^4.1.2",
     "@ohos/hvigor-ohos-plugin": "^4.1.2",
-    "@types/node": "^20.12.11"
+    "@types/node": "^20.12.12"
   },
   "dependencies": {
     "handlebars": "^4.7.8",

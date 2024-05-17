@@ -20,7 +20,7 @@
  */
 
 import { BasicDataSource } from '../viewModel/BasicDataSource';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 const STROKE_WIDTH: number = 2; // strokeWidth的宽度
 const LAYOUT_WEIGHT: number = 1; // layoutWeight参数
@@ -30,6 +30,7 @@ const EMAIL: number = 2; // 识别邮箱的枚举数
 const ADDRESS: number = 3; // 识别地址的枚举数
 const TYPES: TextDataDetectorType[] = [PHONE_NUMBER, URL, EMAIL, ADDRESS]; // 允许识别的文本类型
 
+@AppRouter({ name: "wordrecognition/WordRecognition" })
 @Preview
 @Component
 export struct WordRecognition {
@@ -246,12 +247,3 @@ class TextDetailData extends BasicDataSource<MessageBase> {
     this.notifyDataAdd(this.msgList.length - 1);
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getWordRecognition(): void {
-  WordRecognition();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.WORD_RECOGNITION, wrapBuilder(getWordRecognition));

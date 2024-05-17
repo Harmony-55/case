@@ -18,7 +18,7 @@ import common from '@ohos.app.ability.common';
 import { BusinessError } from '@ohos.base';
 import Want from '@ohos.app.ability.Want';
 import { logger } from '@ohos/base/Index';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 /**
  * 实现思路：
@@ -45,6 +45,7 @@ class FileResult {
   }
 }
 
+@AppRouter({ name: "webgetcameraimage/WebGetCameraImageView" })
 @Component
 export struct WebGetCameraImageView {
   controller: web_webview.WebviewController = new web_webview.WebviewController();
@@ -90,12 +91,3 @@ export struct WebGetCameraImageView {
     context.startAbilityForResult(want, result);
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getWebView(): void {
-  WebGetCameraImageView();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.WEB_GET_CAMERA_IMAGE, wrapBuilder(getWebView));

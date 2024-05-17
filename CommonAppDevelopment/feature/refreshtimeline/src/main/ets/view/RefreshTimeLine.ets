@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
+import { AppRouter } from '@ohos/dynamicsrouter';
 import { PullToRefresh, PullToRefreshConfigurator } from '@ohos/pulltorefresh';
 
 // 定义时间轴类型
@@ -28,7 +28,7 @@ interface TimeLineInfo {
  * 1. 下拉刷新效果：通过 PullToRefresh 组件实现，通过onAreaChange接口计算图片下拉高度。
  * 2. 时间轴效果：时间轴部分：通过设置Column的bordier属性，只设置左边框实现。时间轴节点：样式通过设置borderRadius属性实现，位置通过设置margin的top实现偏移显示。
  */
-
+@AppRouter({ name: "refreshtimeline/RefreshTimeLine" })
 @Component
 export struct RefreshTimeLine {
   // PullToRefresh组件必需参数
@@ -204,11 +204,3 @@ export struct RefreshTimeLine {
   }
 }
 
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getRefreshTimeLine(): void {
-  RefreshTimeLine();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.REFRESH_TIME_LINE, wrapBuilder(getRefreshTimeLine));

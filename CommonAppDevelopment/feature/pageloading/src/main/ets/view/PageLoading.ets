@@ -15,7 +15,7 @@
 
 import { CommodityList } from './CommodityList';
 import { LoadingHUD } from './LoadingHUD';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
+import { AppRouter } from '@ohos/dynamicsrouter';
 
 /**
  * 实现步骤：
@@ -25,6 +25,7 @@ import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
 
 const MILLISECONDS: number = 3000; // 毫秒数
 
+@AppRouter({ name: "pageloading/PageLoading" })
 @Component
 export struct PageLoading {
   @State isLoading: Boolean = true;
@@ -51,12 +52,3 @@ export struct PageLoading {
     .backgroundColor(Color.White)
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getPageLoading(): void {
-  PageLoading();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.PAGE_LOADING, wrapBuilder(getPageLoading));

@@ -17,7 +17,7 @@ import { Comment, CommentData } from '../model/CommentModel';
 import { CommentView } from './CommentItemView';
 import { CommentInputDialog } from './CommentInputDialog';
 import { mockData } from '../model/MockCommentData';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 /** 图片评论页面
  * 实现步骤：
@@ -32,6 +32,7 @@ const ID_LIST: string = "id_list";
 const ID_TEXT_TITLE: string = "id_text_title";
 const ID_IMAGE: string = "id_image";
 
+@AppRouter({ name: "imagecomment/ImageCommentView" })
 @Component
 export struct ImageCommentView {
   // 评论列表
@@ -199,12 +200,3 @@ export struct ImageCommentView {
     .height('100%')
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getImageCommentView(): void {
-  ImageCommentView();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.IMAGE_COMMENT, wrapBuilder(getImageCommentView));

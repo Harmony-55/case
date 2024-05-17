@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 
 import { SwiperData } from '../model/SwiperData';
 
@@ -24,9 +24,9 @@ import { SwiperData } from '../model/SwiperData';
 export struct SwiperComponent {
   @State currentIndex: number = 0;
   @State swiperData: SwiperData[] = [
-    new SwiperData($r("app.media.swipercomponent_mp_chart"), 'MpChart图表实现案例', RouterInfo.BAR_CHAT),
-    new SwiperData($r("app.media.swipercomponent_lottie"), 'Lottie动画', RouterInfo.LOTTIE_VIEW),
-    new SwiperData($r("app.media.swipercomponent_component_tack"), '组件堆叠', RouterInfo.COMPONENT_TACK),
+    new SwiperData($r("app.media.swipercomponent_mp_chart"), 'MpChart图表实现案例', "barchart/BarChartPage"),
+    new SwiperData($r("app.media.swipercomponent_lottie"), 'Lottie动画', "lottieview/LottieView"),
+    new SwiperData($r("app.media.swipercomponent_component_tack"), '组件堆叠', "componentstack/ComponentStack"),
   ];
   private halfCount: number = Math.floor(3 / 2);
   private manualSlidingDuration: number = 800;
@@ -141,7 +141,7 @@ export struct SwiperComponent {
           .height(index !== this.currentIndex ? $r('app.string.swipercomponent_swiper_stack_height1') : $r('app.string.swipercomponent_swiper_stack_height2'))
           .onClick(() => {
             // 点击轮播图Item时，根据点击的模块信息，将页面放入路由栈
-            DynamicsRouter.push(item.routerInfo, item.param);
+            DynamicsRouter.pushUri(item.appUri, item.param);
           })
         })
       }
@@ -190,12 +190,3 @@ export struct SwiperComponent {
     .width('100%')
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getSwiperComponent(): void {
-  SwiperComponent();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.SWIPER_COMPONENT, wrapBuilder(getSwiperComponent));

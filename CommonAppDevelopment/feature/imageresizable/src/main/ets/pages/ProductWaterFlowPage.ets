@@ -16,13 +16,15 @@
 import CommonConstants from '../common/constants/CommonConstants';
 import { ProductItemComp } from '../components/ProductItemComp';
 import { Product, ProductsDataSource } from '../model/ProductModel';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 
 /**
  * 商品瀑布流页面
  * 实现步骤：
  * 1.使用WaterFlow+LazyForEach+组件复用实现高性能瀑布流
  */
+
+@AppRouter({ name: "imageresizable/ProductWaterFlowPage" })
 @Component
 export struct ProductWaterFlowPage {
   @State productsDataSource: ProductsDataSource = new ProductsDataSource();
@@ -46,12 +48,3 @@ export struct ProductWaterFlowPage {
     .edgeEffect(EdgeEffect.Fade)
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getProductWaterFlowPage(): void {
-  ProductWaterFlowPage();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.IMAGE_RESIZABLE, wrapBuilder(getProductWaterFlowPage));

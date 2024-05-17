@@ -25,7 +25,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 import { Size } from '@kit.ArkUI';
 import { image } from '@kit.ImageKit';
 import { FunctionDescription } from '@ohos/base';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import {
   DEFAULT_IMG_URL,
   DEFAULT_REFER,
@@ -41,6 +41,8 @@ import {
  * 2. 新建RequestOption对象实例，并在里面配置请求头，缓存规则，以及请求成功和回调等配置。
  * 3. 在imageknife实例调用call函数，传入步骤2里面的实例。
  */
+
+@AppRouter({ name: "imagetheft/ImageTheft" })
 @Component
 export struct ImageTheft {
   @State imgUrl: string = DEFAULT_IMG_URL; // 图片image的url
@@ -176,11 +178,3 @@ export struct ImageTheft {
   }
 }
 
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getImageTheft(): void {
-  ImageTheft();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.IMAGE_THEFT, wrapBuilder(getImageTheft));

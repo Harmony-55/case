@@ -13,8 +13,6 @@
 * limitations under the License.
 */
 
-import { RouterInfo } from '../constants/RouterInfo';
-
 /**
  * Navigation路由拦截：
  * 如何封装：
@@ -35,7 +33,7 @@ import { RouterInfo } from '../constants/RouterInfo';
  * @param param 路由参数
  */
 export interface InterceptorExecute {
-  executeFunction(router: RouterInfo, param?: string): boolean;
+  executeFunction(appUri: string, param?: string): boolean;
 }
 
 /**
@@ -57,13 +55,13 @@ export class Interceptor {
   /**
    * 公共拦截器逻辑
    *
-   * @param routerInfo 接收传过来的路由名
+   * @param appUri 接收传过来的路由名
    * @param param 路由参数
    */
-  public static interceptor(routerInfo: RouterInfo, param?: string): boolean {
+  public static interceptor(appUri: string, param?: string): boolean {
     // 循环拦截器容器中所有的子模块自定义的拦截函数
     for (let i = 0; i < Interceptor.list.length; i++) {
-      if (Interceptor.list[i].executeFunction(routerInfo, param))
+      if (Interceptor.list[i].executeFunction(appUri, param))
         return true; // 如果子模块拦截函数返回true，即需要拦截
     }
     // 否则就放行

@@ -15,8 +15,6 @@
 
 export { DynamicsRouter } from './src/main/ets/router/DynamicsRouter';
 
-export { RouterInfo } from './src/main/ets/constants/RouterInfo';
-
 export { Interceptor, InterceptorExecute } from './src/main/ets/interceptor/Interceptor';
 
 export { AppRouterInfo } from './src/main/ets/model/AppRouterInfo';

@@ -18,7 +18,7 @@ import { FunctionDescription, logger } from '@ohos/base';
 import Constants from '../model/Constants';
 import { TripDataType } from '../model/DataType';
 import { TripDataSource } from '../model/DataSource';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 /**
  * 本示例介绍了文本宽度过宽时，则实现跑马灯效果(文本首尾相连循环滚动并且显示在同一可视区，以及每循环一次之后会停滞一段时间后再滚动)。
@@ -27,6 +27,8 @@ import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
  * 宽度的时候，将Text文本向左偏移，偏移一段距离之后，可视区显示下一段文本。其中偏移过程使用animateTo来实现。每循环滚动一次停滞操作
  * 通过使用计时器setTimeout来实现，1s之后，初始化偏移量，再次执行动画。
  */
+
+@AppRouter({ name: "marquee/MarqueeView" })
 @Preview
 @Component
 export struct MarqueeView {
@@ -233,12 +235,3 @@ struct TripMessage {
     })
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getMarqueeView(): void {
-  MarqueeView();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.MARQUEE, wrapBuilder(getMarqueeView));

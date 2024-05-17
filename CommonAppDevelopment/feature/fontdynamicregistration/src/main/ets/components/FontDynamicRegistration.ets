@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { request } from '@kit.BasicServicesKit';
 import { font } from '@kit.ArkUI';
 import fs from '@ohos.file.fs';
@@ -35,6 +35,7 @@ const PROGRESS_CONTENT: string = '思源宋体';
 const PROGRESS_CONTENT_START_DOWNLOADING: string = '准备中...';
 const DIVIDER_STROKEWIDTH: number = 1;
 
+@AppRouter({ name: "fontdynamicregistration/FontDynamicRegistration" })
 @Preview
 @Component
 export struct FontDynamicRegistration {
@@ -190,14 +191,5 @@ export struct FontDynamicRegistration {
     }
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getFontDynamicRegistration(): void {
-  FontDynamicRegistration();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.FONT_DYNAMIC_REGISTRATION, wrapBuilder(getFontDynamicRegistration));
 
 

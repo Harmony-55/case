@@ -21,7 +21,7 @@ import { {{viewName}} } from '{{importPath}}'
 
 {{#each viewList}}
 @Builder
-function {{functionName}}Builder() {
+function {{functionName}}Builder({{param}}) {
   {{viewName}}();
 }
 

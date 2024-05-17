@@ -19,7 +19,7 @@ import { Constants } from '../constants/Constants';
 import commonUtils from '../utils/CommonUtils';
 import { CustomFormComponent } from '../components/CustomFormComponent';
 import { V1DataService, V2DataService } from '../service/DataService';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 /**
  * 数据库版本升级案例
@@ -29,6 +29,7 @@ import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
  * 3、根据数据库当前版本和需升级至版本，选择对应的升级逻辑。
  * 4、数据库接口几乎都是异步接口，为实现与业务解耦，对数据库操作进行封装
  */
+@AppRouter({ name: "databaseupgrade/DatabaseUpgrade" })
 @Component
 export struct DatabaseUpgrade {
   @State res: object = Constants.students[0];
@@ -201,14 +202,3 @@ export struct DatabaseUpgrade {
     }.width($r("app.string.database_upgrade_ninety_percent"))
   }
 }
-
-/**
- * 创建WrappedBuilder对象，动态路由跳转时构建页面
- */
-@Builder
-export function getDatabaseUpgrade(): void {
-  DatabaseUpgrade();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.DATABASE_UPGRADE, wrapBuilder(getDatabaseUpgrade));

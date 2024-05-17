@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 /**
  * 实现步骤
@@ -57,6 +57,7 @@ struct BookPage {
   }
 }
 
+@AppRouter({ name: "pageturninganimation/PageTurningAnimation" })
 @Component
 export struct PageTurningAnimation {
   // 父组件变量设置，使用@State做状态管理
@@ -151,12 +152,3 @@ export struct PageTurningAnimation {
     .backgroundColor($r('app.color.page_turning_animation_stack_background_color'))
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getPageTurningAnimation(): void {
-  PageTurningAnimation();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.PAGE_TURNING_ANIMATION, wrapBuilder(getPageTurningAnimation));

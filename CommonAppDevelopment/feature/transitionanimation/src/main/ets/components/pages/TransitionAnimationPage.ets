@@ -16,9 +16,9 @@ import { CardData } from '../../model/CardData';
 import { CardPage } from './CardPage';
 import { display } from '@kit.ArkUI';
 import { WaterFlowDataSource } from '../../model/WaterFlowDataSource';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
-
+@AppRouter({ name: "transitionanimation/TransitionAnimationPage" })
 @Component
 export struct TransitionAnimationPage {
   // 存储当前设备高度，用于计算详情页展开后高度
@@ -134,12 +134,3 @@ export struct TransitionAnimationPage {
     }
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getTransitionAnimationPageView(): void {
-  TransitionAnimationPage();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.TRANSITION_ANIMATION, wrapBuilder(getTransitionAnimationPageView));

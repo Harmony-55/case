@@ -16,7 +16,7 @@
 import { inputMethod } from '@kit.IMEKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { VerifyCodeConstants } from '../constants/VerifyCodeConstants';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { logger } from '@ohos/common';
 
 @Extend(Text)
@@ -138,6 +138,7 @@ struct VerifyCodeComponentWithoutCursor {
 /**
  * 验证码组件：禁用选中、复制、光标
  */
+@AppRouter({ name: "verifycode/VerifyCodeView" })
 @Component
 export struct VerifyCodeView {
   build() {
@@ -149,12 +150,3 @@ export struct VerifyCodeView {
     .justifyContent(FlexAlign.Center)
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getVerifyCodeView(): void {
-  VerifyCodeView();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.VERIFY_CODE, wrapBuilder(getVerifyCodeView));

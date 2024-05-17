@@ -17,7 +17,7 @@ import { PreferencesManager } from '../model/PreferencesManager';
 import { BUTTON_TEXT } from '../model/MockData';
 import { FaultDataSource } from '../model/DataSource';
 import { FunctionDescription, logger } from '@ohos/base';
-import { AppRouter, DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 const TAG: string = 'FaultLogger'; // 应用异常页面标识
 const DELAY_TIME: number = 3000; // 延时时间

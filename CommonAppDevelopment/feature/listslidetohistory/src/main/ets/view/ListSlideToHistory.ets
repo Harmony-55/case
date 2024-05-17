@@ -15,7 +15,7 @@
 
 import { BasicDataSource, FriendMoment } from '../model/BasicDataSource';
 import { OneMoment } from './components/OneMoment';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import util from '@ohos.util';
 import { ListConstants } from '../constants/ListConstants';
 
@@ -56,6 +56,8 @@ const momentData: FriendMomentsData = new FriendMomentsData(); // 公共常亮�
  * 2.创建ListScroller对象，将ListScroller对象绑定到List组件内。
  * 3.在需要记录当前位置时通过currentOffset方法存储当前偏移量historyOffset，在需要跳转时用scrollTo方法跳转。
  */
+
+@AppRouter({ name: "listslidetohistory/ListSlideToHistory" })
 @Component
 export struct ListSlideToHistory {
   @State cachedCountNumber: number = 3; // 懒加载缓存数
@@ -174,12 +176,3 @@ async function getFriendMomentFromRawfile(): Promise<void> {
     momentData.pushData(item);
   })
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getListSlideToHistory(): void {
-  ListSlideToHistory();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.LIST_SLIDE_TO_HISTORY, wrapBuilder(getListSlideToHistory));

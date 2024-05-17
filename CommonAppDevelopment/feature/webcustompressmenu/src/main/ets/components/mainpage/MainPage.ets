@@ -19,7 +19,7 @@ import { common, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { logger } from '@ohos/base/Index';
 import webview from '@ohos.web.webview';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 /**
  * 实现思路：
@@ -37,6 +37,7 @@ const MENU_ITEM_HEIGHT: number = 50;
 const FINGER_OFFSET_X: number = 20;
 const FINGER_OFFSET_Y: number = 20;
 
+@AppRouter({ name: "webcustompressmenu/WebCustomPressMenu" })
 @Component
 export struct WebCustomPressMenu {
   controller: web_webview.WebviewController = new web_webview.WebviewController();
@@ -283,12 +284,3 @@ export struct WebCustomPressMenu {
     return offset;
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getEventPropagation(): void {
-  WebCustomPressMenu();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.WEB_CUSTOM_MENU,wrapBuilder(getEventPropagation));

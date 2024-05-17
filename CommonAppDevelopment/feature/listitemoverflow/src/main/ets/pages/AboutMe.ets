@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 import promptAction from '@ohos.promptAction';
 
 /*
@@ -44,6 +44,7 @@ function imageStyle() {
   .margin($r("app.integer.listitem_overflow_default_margin"))
 }
 
+@AppRouter({ name: "listitemoverflow/AboutMe" })
 @Preview
 @Component
 export struct AboutMe {
@@ -245,18 +246,9 @@ export struct AboutMe {
       .fontColor(Color.Red)
       .margin($r("app.integer.listitem_overflow_default_margin"))
       .onClick(() => {
-        DynamicsRouter.pop()
+        DynamicsRouter.popAppRouter();
       })
       .width('100%')
       .textAlign(TextAlign.Center)
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getAboutMe(): void {
-  AboutMe();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.LIST_ITEM_OVERFLOW, wrapBuilder(getAboutMe));
