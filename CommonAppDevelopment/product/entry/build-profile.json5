@@ -128,7 +128,9 @@
           "@ohos/imageresizable",
           "@ohos/swipercomponent",
           "@ohos/fadingedge",
-          "@ohos/textoverflow"
+          "@ohos/textoverflow",
+          "@ohos/watermark",
+          "@ohos/customstepper",
         ]
       }
     }
