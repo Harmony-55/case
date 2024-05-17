@@ -236,6 +236,23 @@ export struct ImageItemView {
           }),
         // TODO：知识点：滑动图片
         PanGesture({ fingers: 1 })// TODO：需求：默认大小下左右滑动应当是切换图片
+          .onActionStart((event: GestureEvent) => {
+            if (this.imageScaleInfo.scaleValue === this.imageScaleInfo.defaultScaleValue) {
+              // 默认大小下不允许移动
+              return;
+            }
+
+            let iw = this.imageDefaultSize.width * this.imageScaleInfo.scaleValue
+            let ih = this.imageDefaultSize.height * this.imageScaleInfo.scaleValue;
+
+            let displaySize = windowSizeManager.get();
+            this.imageOffsetInfo.minX = displaySize.width / 2 - iw / 2
+            this.imageOffsetInfo.maxX = iw / 2 - displaySize.width / 2
+
+            this.imageOffsetInfo.minY = displaySize.height / 2 - ih / 2
+            this.imageOffsetInfo.maxY = ih / 2 - displaySize.height / 2
+
+          })
           .onActionUpdate((event: GestureEvent) => {
             if (this.imageScaleInfo.scaleValue === this.imageScaleInfo.defaultScaleValue) {
               // 默认大小下不允许移动
@@ -245,7 +262,19 @@ export struct ImageItemView {
             this.imageOffsetInfo.currentY = this.imageOffsetInfo.lastY + event.offsetY;
           })
           .onActionEnd((event: GestureEvent) => {
-            this.imageOffsetInfo.stash();
+            runWithAnimation(() => {
+              if (this.imageOffsetInfo.currentX < this.imageOffsetInfo.minX) {
+                this.imageOffsetInfo.currentX = this.imageOffsetInfo.minX
+              } else if (this.imageOffsetInfo.currentX > this.imageOffsetInfo.maxX) {
+                this.imageOffsetInfo.currentX = this.imageOffsetInfo.maxX
+              }
+              if (this.imageOffsetInfo.currentY < this.imageOffsetInfo.minY) {
+                this.imageOffsetInfo.currentY = this.imageOffsetInfo.minY
+              } else if (this.imageOffsetInfo.currentY > this.imageOffsetInfo.maxY) {
+                this.imageOffsetInfo.currentY = this.imageOffsetInfo.maxY
+              }
+              this.imageOffsetInfo.stash();
+            });
           })
       ),
     )

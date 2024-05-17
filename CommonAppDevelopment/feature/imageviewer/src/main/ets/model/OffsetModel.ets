@@ -19,6 +19,10 @@ export class OffsetModel {
   public currentY: number;
   public lastX: number = 0;
   public lastY: number = 0;
+  public minX: number = 0;
+  public maxX: number = 0
+  public minY: number = 0;
+  public maxY: number = 0
 
   constructor(currentX: number = 0, currentY: number = 0) {
     this.currentX = currentX;
