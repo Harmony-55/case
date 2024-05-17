@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import Const from '../common/Constants';
 import { promptAction } from '@kit.ArkUI';
 
@@ -24,6 +24,7 @@ import { promptAction } from '@kit.ArkUI';
  * 3. 通过overlay通用属性，设置子组件为遮罩层。
  */
 
+@AppRouter({ name: "fadingedge/FadingEdge" })
 @Component
 export struct FadingEdge {
   private textArray: number[] = [];
@@ -130,8 +131,7 @@ export struct FadingEdge {
   fadingOverlay() {
     Column()
       .width($r('app.string.fadingedge_fill_size'))
-      .height($r('app.integer.fadingedge_list_height'))
-        // TODO: 知识点: linearGradient 可以设置指定范围内的颜色渐变效果
+      .height($r('app.integer.fadingedge_list_height'))// TODO: 知识点: linearGradient 可以设置指定范围内的颜色渐变效果
       .linearGradient({
         angle: Const.OVERLAY_LINEAR_GRADIENT_ANGLE,
         colors: [
@@ -158,12 +158,3 @@ export struct FadingEdge {
     })
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getEventPropagation(): void {
-  FadingEdge();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.FADING_EDGE, wrapBuilder(getEventPropagation));

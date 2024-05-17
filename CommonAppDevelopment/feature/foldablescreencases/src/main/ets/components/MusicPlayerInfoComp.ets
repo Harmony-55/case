@@ -133,7 +133,7 @@ export struct MusicPlayerInfoComp {
         .width(CommonConstants.MUSIC_PLAYER_CTRL_BTN_SIZE_COMMON)
         .height(CommonConstants.MUSIC_PLAYER_CTRL_BTN_SIZE_COMMON)
         .onClick(() => {
-          DynamicsRouter.pop();
+          DynamicsRouter.popAppRouter();
           this.navigationAnimation(false);
           if (display.isFoldable()) {
             display.off('foldStatusChange', this.callBack);

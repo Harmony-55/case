@@ -19,7 +19,6 @@ import { HOME_PAGE, RouterConfig, AppRouterInfo } from '../model/AppRouterInfo';
 import { Context } from '@kit.AbilityKit';
 import { RouterLoader } from '../util/RouterLoader';
 import { BusinessError } from '@kit.BasicServicesKit';
-import { RouterInfo } from '../constants/RouterInfo';
 
 
 /**
@@ -39,13 +38,11 @@ export class DynamicsRouter {
   // 管理需要动态导入的模块，key是模块名，value是WrappedBuilder对象，动态调用创建页面的接口
   static builderMap: Map<string, WrappedBuilder<[object]>> = new Map<string, WrappedBuilder<[object]>>();
   static navPathStack: NavPathStack = new NavPathStack();
-  // 通过数组实现自定义栈的管理
-  static routerStack: Array<RouterInfo> = new Array();
   // 自动生成的路由列表
   static appRouterStack: Array<AppRouterInfo> = new Array();
   static referrer: string[] = [];
 
-  // 初始化动态路由，和init功能类似，目前为了兼容暂时保留两个方法
+  // 初始化动态路由
   public static routerInit(config: RouterConfig, context: Context) {
     DynamicsRouter.config = config;
     DynamicsRouter.appRouterStack.push(HOME_PAGE);
@@ -68,13 +65,6 @@ export class DynamicsRouter {
     return builder as WrappedBuilder<[object]>;
   }
 
-  // 注册router
-  public static init(): void {
-    // 初始化时来源页为未定义
-    DynamicsRouter.routerStack.push(RouterInfo.HOME_PAGE)
-    logger.info(`DynamicsRouter create routerStack Home is: ${RouterInfo.HOME_PAGE.moduleName} + ${RouterInfo.HOME_PAGE.pageName}`);
-  }
-
   // 通过名称获取router
   private static getNavPathStack(): NavPathStack {
     return DynamicsRouter.navPathStack;
@@ -85,14 +75,17 @@ export class DynamicsRouter {
     return DynamicsRouter.referrer;
   }
 
-  // 根据路由信息跳转到对应的页面，和push方法相同，目前为了兼容暂时保留两个方法
-  public static pushUri(name: string, param?: Object) {
+  // 根据路由信息跳转到对应的页面
+  public static pushUri(name: string, param?: ESObject) {
     // 如果路由表中没有该路由信息，直接中断执行
     if (!DynamicsRouter.routerMap.has(name)) {
       return;
     }
     // 根据路由名获取路由信息
     let routerInfo: AppRouterInfo = DynamicsRouter.routerMap.get(name)!;
+    if (Interceptor.interceptor(name, param)) {
+      return;
+    }
     // 如果是第一次跳转，则需要动态引入模块
     if (!DynamicsRouter.builderMap.has(name)) {
       // 动态引用模块，如“@ohos/addressexchange”，和entry/oh-package.json中配置的模块名相同
@@ -116,48 +109,10 @@ export class DynamicsRouter {
   // 存储引用信息
   private static pushRouterStack(routerInfo: AppRouterInfo) {
     DynamicsRouter.appRouterStack.push(routerInfo);
-    const referrerModel: AppRouterInfo = DynamicsRouter.appRouterStack[DynamicsRouter.routerStack.length-2];
+    const referrerModel: AppRouterInfo = DynamicsRouter.appRouterStack[DynamicsRouter.appRouterStack.length-2];
     DynamicsRouter.referrer[0] = referrerModel.pageModule;
     DynamicsRouter.referrer[1] = referrerModel.name;
     logger.info(`From DynamicsRouter.routerStack push preview module name is ${DynamicsRouter.referrer[0]},path is ${DynamicsRouter.referrer[1]}`);
-  }
-
-  // 通过获取页面栈跳转到指定页面
-  public static async push(routerInfo: RouterInfo, param?: string): Promise<void> {
-    const pageName: string = routerInfo.pageName;
-    const moduleName: string = routerInfo.moduleName;
-    // 动态加载模块是否成功
-    let isImportSucceed: boolean = false;
-    // entry模块不需要动态加载源码
-    if (routerInfo.moduleName === RouterInfo.HOME_PAGE.moduleName) {
-      isImportSucceed = true;
-    } else {
-      // TODO：知识点：通过动态import的方式引入模块，在需要进入页面时才加载模块，可以减少主页面的初始化时间及占用的内存
-      await import(moduleName).then((result: ESObject) => {
-        // 动态加载模块成功时，通过模块中的harInit接口加载页面
-        result.harInit(pageName);
-        isImportSucceed = true;
-      }, (error: ESObject) => {
-        // 动态加载模块失败时，打印错误日志
-        logger.error(LOGGER_TAG, error);
-      });
-    }
-    if (isImportSucceed) {
-      // TODO：知识点：在路由模块的动态路由.push()中调用拦截方法，此处必须等待动态路由加载完成后再进行拦截，否则页面加载不成功，导致无法注册拦截的函数，出现拦截失效。
-      if (Interceptor.interceptor(routerInfo, param)) {
-        return;
-      }
-      // 使用moduleName和pageName生成builderName，通过pushPath加载页面
-      const builderName: string = moduleName + "/" + pageName;
-      // 查找到对应的路由栈进行跳转
-      DynamicsRouter.getNavPathStack().pushPath({ name: builderName, param: param });
-      // 自定义栈也加入指定页面
-      DynamicsRouter.routerStack.push(routerInfo);
-      const referrerModel: RouterInfo = DynamicsRouter.routerStack[DynamicsRouter.routerStack.length - 2];
-      DynamicsRouter.referrer[0] = referrerModel.moduleName;
-      DynamicsRouter.referrer[1] = referrerModel.pageName;
-      logger.info(`From DynamicsRouter.routerStack push preview module name is + ${DynamicsRouter.referrer[0]}, path is ${DynamicsRouter.referrer[1]}`);
-    }
   }
 
   // 通过获取页面栈并pop
@@ -167,28 +122,8 @@ export class DynamicsRouter {
     DynamicsRouter.referrer[0] = referrerModel.pageModule;
     DynamicsRouter.referrer[1] = referrerModel.name;
     logger.info(`From DynamicsRouter.routerStack pop preview module name is + ${DynamicsRouter.referrer[0]}, path is ${DynamicsRouter.referrer[1]}`);
-    if (DynamicsRouter.routerStack.length > 1) {
-      DynamicsRouter.routerStack.pop();
-    } else {
-      logger.info("DynamicsRouter.routerStack is only Home.");
-    }
-    // 查找到对应的路由栈进行pop
-    DynamicsRouter.getNavPathStack().pop();
-  }
-
-  // 通过获取页面栈并pop
-  public static pop(): void {
-    // pop前记录的来源页为当前栈顶
-    const referrerModel: RouterInfo = DynamicsRouter.routerStack[DynamicsRouter.routerStack.length - 1];
-    if (referrerModel === undefined) {
-      DynamicsRouter.popAppRouter();
-      return;
-    }
-    DynamicsRouter.referrer[0] = referrerModel.moduleName;
-    DynamicsRouter.referrer[1] = referrerModel.pageName;
-    logger.info(`From DynamicsRouter.routerStack pop preview module name is + ${DynamicsRouter.referrer[0]}, path is ${DynamicsRouter.referrer[1]}`);
-    if (DynamicsRouter.routerStack.length > 1) {
-      DynamicsRouter.routerStack.pop();
+    if (DynamicsRouter.appRouterStack.length > 1) {
+      DynamicsRouter.appRouterStack.pop();
     } else {
       logger.info("DynamicsRouter.routerStack is only Home.");
     }
@@ -203,20 +138,7 @@ export class DynamicsRouter {
   }
 
   /**
-   * 注册动态路由需要加载的页面
-   *
-   * @param pageName 页面名，需要动态加载的页面名称
-   * @param wrapBuilder wrapBuilder对象
-   */
-  public static registerRouterPage(routerInfo: RouterInfo, wrapBuilder: WrappedBuilder<[object]>): void {
-    const builderName: string = routerInfo.moduleName + "/" + routerInfo.pageName;
-    if (!DynamicsRouter.builderMap.has(builderName)) {
-      DynamicsRouter.registerBuilder(builderName, wrapBuilder);
-    }
-  }
-
-  /**
-   * 注册动态路由需要加载的页面，用于自动生成的路由，和registerRouterPage功能相同，目前为了兼容暂时保留两个方法
+   * 注册动态路由需要加载的页面，用于自动生成的路由
    *
    * @param pageName 页面名，需要动态加载的页面名称
    * @param wrapBuilder wrapBuilder对象

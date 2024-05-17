@@ -19,7 +19,7 @@ import { BusinessError } from '@ohos.base';
 import { logger } from '@ohos/base';
 import { UIContext } from '@ohos.arkui.UIContext';
 import { CONFIGURATION } from './components/constantsData';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 /**
  * 抖动动画及手机振动效果
@@ -27,6 +27,7 @@ import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
  * 效果：手机产生振动效果，提示文本触发抖动动画
  */
 
+@AppRouter({ name: "vibrateeffect/VibrateEffectView" })
 @Component
 export struct VibrateEffectView {
   @State translateX: number = 0; // 初始化提示文本的偏移量
@@ -235,12 +236,3 @@ export struct VibrateEffectView {
     .padding(12)
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getVibrateEffectView(): void {
-  VibrateEffectView();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.VIBRATE_EFFECT, wrapBuilder(getVibrateEffectView));

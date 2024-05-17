@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 // 功能模块结构
 interface ItemInfo {
@@ -28,6 +28,7 @@ interface ItemInfo {
  * 2. 通过获取Scroll的偏移量，计算透明度，分别对状态栏的组件设置透明度来实现状态栏的显隐变化效果
  */
 
+@AppRouter({ name: "navigationbarchange/NavigationBarChangeView" })
 @Component
 export struct NavigationBarChangeView {
   // Scroll的偏移量
@@ -202,12 +203,3 @@ struct  Header{
     .backgroundColor(this.titleBackgroundColor)
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getNavigationBarChangeView(): void {
-  NavigationBarChangeView();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.NAVIGATION_BAR_CHANGE,wrapBuilder(getNavigationBarChangeView));

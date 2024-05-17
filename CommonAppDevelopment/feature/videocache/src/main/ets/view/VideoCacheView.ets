@@ -16,7 +16,7 @@
 import media from '@ohos.multimedia.media';
 import common from '@ohos.app.ability.common';
 import display from '@ohos.display';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { DynamicsRouter, AppRouter } from '@ohos/dynamicsrouter/Index';
 import { logger } from '@ohos/base/Index';
 import { HttpProxyCacheServer, HttpProxyCacheServerBuilder } from '@ohos/video-cache';
 import { handleTime } from '../utils/utils';
@@ -41,6 +41,7 @@ const DURATION: number = 400;
  * 3.media.createAVPlayer()创建播放管理类，用于管理和播放媒体资源。
  * 4.边播放边缓存，MyCacheListener监听缓存进度，getProxyUrl(ORIGIN_URL)获取视频播放地址并设置给播放器。
  */
+@AppRouter({ name: "videocache/VideoCacheView" })
 @Component
 export struct VideoCacheView {
   @State isPlaying: boolean = true; // 是否处于播放中状态
@@ -167,7 +168,7 @@ export struct VideoCacheView {
           .width($r('app.integer.video_cache_cases_back_image_size'))
           .height($r('app.integer.video_cache_cases_back_image_size'))
           .onClick(() => {
-            DynamicsRouter.pop();
+            DynamicsRouter.popAppRouter();
             this.navigationAnimation(false);
             if (display.isFoldable()) {
               display.off('foldStatusChange', this.callBack);
@@ -256,12 +257,3 @@ export struct VideoCacheView {
     .padding($r('app.string.ohos_id_card_padding_start'))
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getVideoCacheView(): void {
-  VideoCacheView();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.VIDEO_CACHE, wrapBuilder(getVideoCacheView));

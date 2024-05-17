@@ -238,7 +238,7 @@ export struct SearchComponent {
                 // 点击历史记录直接跳转到指定范例
                 this.onItemClicked();
                 // 调用动态路由相关方法实现页面跳转
-                DynamicsRouter.push(item.routerInfo, item.param);
+                DynamicsRouter.pushUri(item.appUri, item.param);
                 // 点击的项提到历史记录的最前面
                 this.searchHistoryData.map((historyItem, index) => {
                   if (historyItem === item) {
@@ -307,7 +307,7 @@ export struct SearchComponent {
             this.onItemClicked();
 
             // 调用动态路由相关方法实现页面跳转
-            DynamicsRouter.push(item.routerInfo, item.param);
+            DynamicsRouter.pushUri(item.appUri, item.param);
           })
         }, (item: SceneModuleInfo) => JSON.stringify(item))
       }

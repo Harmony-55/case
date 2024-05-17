@@ -17,7 +17,7 @@ import { BaseVideoPlayer, GlobalContext, OrientationUtil, StandardGSYVideoModel,
 import Window from '@ohos.window';
 import display from '@ohos.display';
 import { DanmakuVideoPlayer } from '../model/DanmakuVideoPlayer';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 // 当前屏幕方向
 enum Directions { HORIZONTAL, VERTICAL }
@@ -26,6 +26,8 @@ enum Directions { HORIZONTAL, VERTICAL }
 let direction = Directions.HORIZONTAL;
 // 当前视频宽度
 let screenWidth = 0;
+
+@AppRouter({ name: "danmakuplayer/DanmakuVideoDemo" })
 @Component
 export struct DanmakuVideoDemo {
 
@@ -153,11 +155,3 @@ export struct DanmakuVideoDemo {
     }
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder export function getDanmakuView() : void {
-  DanmakuVideoDemo();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.DANMAKU_PLAYER, wrapBuilder(getDanmakuView));

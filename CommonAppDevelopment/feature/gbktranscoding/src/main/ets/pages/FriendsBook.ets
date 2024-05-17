@@ -19,10 +19,10 @@
  * 2. 使用util.TextDecoder方法进行解码
  */
 import util from '@ohos.util';
-import axios, { AxiosResponse } from "@ohos/axios";
+import axios, { AxiosResponse } from '@ohos/axios';
 import { BasicDataSource } from '../viewModel/BasicDataSource';
 import { FunctionDescription } from '@ohos/base';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import promptAction from '@ohos.promptAction';
 
 const LIST_SPACE: number = 0; // 列表默认间隔
@@ -31,6 +31,7 @@ const LIST_INITIAL_INDEX: number = 0;
 const ID_SEARCH: string = 'search'; // 搜索框中搜索栏的ID
 const URL: string = 'https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/gbktranscoding/src/main/ets/resources/rawfile/mockData.txt'
 
+@AppRouter({ name: "gbktranscoding/FriendsBook" })
 @Component
 export struct FriendsBook {
   private friendsListData: FriendListData = new FriendListData();
@@ -209,12 +210,3 @@ class FriendListData extends BasicDataSource<FriendData> {
     this.notifyDataAdd(this.friendList.length - 1);
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getFriendsBook(): void {
-  FriendsBook();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.GBK_TRANSCODING,wrapBuilder(getFriendsBook));

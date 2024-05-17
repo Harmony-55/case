@@ -14,7 +14,7 @@
  */
 
 import promptAction from '@ohos.promptAction';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { IconAndDescription, Size } from './model/Util';
 
 const Y_OFFSET130 = 130;
@@ -37,6 +37,7 @@ const HIT_TEST_BLOCK_THRESHOLD = 0.2;
  * 下滑页面，用户头像逐渐放大并向下移动，顶部用户名文本渐隐，下方用户名/选择身份/设置/客服的文本和图标渐显
  */
 
+@AppRouter({ name: "slidetohideanddisplace/SlideToHideAndDisplace" })
 @Component
 export struct SlideToHideAndDisplace {
   // 用户头像图片后方个人信息相关组件(用户名/选择身份/满意度调查)的透明度
@@ -308,12 +309,3 @@ export struct SlideToHideAndDisplace {
     })
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getSlideToHideAndDisplace(): void {
-  SlideToHideAndDisplace();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.SLIDE_TO_HIDE_AND_DISPLACE, wrapBuilder(getSlideToHideAndDisplace));

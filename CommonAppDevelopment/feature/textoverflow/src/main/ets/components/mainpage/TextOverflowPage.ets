@@ -15,9 +15,9 @@
 
 import promptAction from '@ohos.promptAction';
 import util from '@ohos.util';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { curUser, mockData } from '../mock/DetailData';
-import { CommentModel, CommentData } from '../model/TextFlowMode';
+import { CommentData, CommentModel } from '../model/TextFlowMode';
 import { CommentInputDialog } from './CommentInputDialog';
 import { CommentPage } from './CommentPage';
 
@@ -37,6 +37,7 @@ const FONT_WEIGHT_FOUR_HUNDRED = 400; // 字体粗细
  * 8、子回复列表的展示样式xxxxxx>xxxxx，设定回复人和被回复人昵称的文本属性.maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }),如果回复人和被回复人的昵称超出设定的长度则会以省略号展示。从而实现长文本overflow。
  */
 
+@AppRouter({ name: "textoverflow/TextOverflowPage" })
 @Component
 export struct TextOverflowPage {
   private scroller: Scroller = new Scroller();
@@ -213,11 +214,3 @@ export struct TextOverflowPage {
   }
 }
 
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getTextOverflowPageView(): void {
-  TextOverflowPage();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.TEXT_OVER_FLOW, wrapBuilder(getTextOverflowPageView));

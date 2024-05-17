@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { display, window } from '@kit.ArkUI';
 import { ConfigurationConstant } from '@kit.AbilityKit';
@@ -29,6 +29,7 @@ import { logger } from '@ohos/common';
  * 3.将Tabs组件的zIndex属性设置为2，tabContent的视图就可以堆叠在自定义tabBar之上。
  * 4.再设置hitTestBehavior属性使被覆盖的自定义的tabBar可以响应点击事件。
  */
+@AppRouter({ name: "tabcontentoverflow/TabContentOverFlow" })
 @Component
 export struct TabContentOverFlow {
   @State tabArray: string[] = ['app.string.tabcontentoverflow_homepage', 'app.string.tabcontentoverflow_video', 'app.string.tabcontentoverflow_mall', 'app.string.tabcontentoverflow_mine'];
@@ -401,12 +402,3 @@ async function setStatusBar(currentMode: number): Promise<void> {
     });
   })
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getTabContentOverFlow(): void {
-  TabContentOverFlow();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.TABCONTENT_OVERFLOW, wrapBuilder(getTabContentOverFlow));

@@ -95,7 +95,7 @@ export struct MainPageComponent {
     })
     // 主页侧滑返回瀑布流页面
     .onBackPressed(() => {
-      DynamicsRouter.pop();
+      DynamicsRouter.popAppRouter();
       return true;
     })
   }

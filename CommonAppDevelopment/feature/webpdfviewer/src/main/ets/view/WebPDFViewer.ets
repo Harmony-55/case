@@ -14,7 +14,7 @@
  */
 
 import webview from '@ohos.web.webview';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
+import { AppRouter } from '@ohos/dynamicsrouter';
 
 /**
  * 实现步骤：
@@ -28,6 +28,7 @@ const TOTAL_VALUE: number = 100; // 指定进度总长，进度条总长度为10
 const RESOURCE_URL: string = 'resource://rawfile/sample.pdf#toolbar=0'; // 本地PDF文件，其中“#toolbar=0”屏蔽Web组件的工具栏
 const REMOTE_URL: string = 'https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/webpdfviewer/src/main/resources/rawfile/sample.pdf#toolbar=0'; // 网络PDF文件路径，其中“#toolbar=0”屏蔽Web组件的工具栏
 
+@AppRouter({ name: "webpdfviewer/WebPDFViewer" })
 @Component
 export struct WebPDFViewer {
   @State tabsIndex: number = 0; // tabs组件选中的初始位置
@@ -160,12 +161,3 @@ struct RemotePDFViewer {
     }
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getWebPDFViewer(): void {
-  WebPDFViewer();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.WEB_PDF_VIEWER, wrapBuilder(getWebPDFViewer));

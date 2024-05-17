@@ -12,16 +12,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { SwiperComponent } from '@ohos/swipercomponent/Index';
 import { SearchComponent } from '@ohos/searchcomponent/Index';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 import { FunctionalScenes, SceneModuleInfo } from '@ohos/functionalscenes/Index';
 import { GlobalStateDialog, GlobalStateDialogManager } from '@ohos/base/Index';
 import { waterFlowData } from '../data/WaterFlowData';
 import { HelperView } from '../view/HelperView';
-import { HomePageSwiper } from '../view/HomePageSwiper'
-import { promptAction } from '@kit.ArkUI';
-import { display } from '@kit.ArkUI';
+import { HomePageSwiper } from '../view/HomePageSwiper';
+import { display, promptAction } from '@kit.ArkUI';
 
 @Entry
 @Component
@@ -33,8 +31,9 @@ struct EntryView {
   @Provide('isFullScreen') isFullScreen: boolean = false;
   @State navigationMode: number = NavigationMode.Stack;
   @State curFoldStatus: number = 0;
-  private readonly loginPage: string = RouterInfo.MULTI_MODAL_TRANSITION.moduleName + "/" + RouterInfo.MULTI_MODAL_TRANSITION.pageName;
-  private readonly miniPlayerAnimationPage: string = RouterInfo.MINI_PLAYER_ANIMATION.moduleName + "/" + RouterInfo.MINI_PLAYER_ANIMATION.pageName;
+
+  private readonly miniPlayerAnimationPage: string ='miniplayeranimation/MiniPlayerAnimation';
+  private readonly loginPage: string = 'multimodaltransion/HalfModalWindow';
   private screenW: number = px2vp(display.getDefaultDisplaySync().width);
   private readonly DEVICESIZE: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
   private isSecondPressBack: boolean = false; // 在侧滑退出应用时，用于判断是否第二次滑动
@@ -115,7 +114,7 @@ struct EntryView {
               .width($r('app.integer.nav_destination_title_image_size'))
           }
           .onClick(() => {
-            DynamicsRouter.pop();
+            DynamicsRouter.popAppRouter();
           })
           .justifyContent(FlexAlign.Center)
           .width($r('app.integer.nav_destination_title_image_background_size'))
@@ -149,7 +148,7 @@ struct EntryView {
   getModuleTitle(name: string): null | string {
     let moduleName = name.split('/')[1];
     for (let index = 0; index < waterFlowData.length; index++) {
-      if (waterFlowData[index].routerInfo.moduleName.split('/')[1] === moduleName) {
+      if (waterFlowData[index].appUri.split('/')[0] === moduleName) {
         return waterFlowData[index].name;
       }
     }

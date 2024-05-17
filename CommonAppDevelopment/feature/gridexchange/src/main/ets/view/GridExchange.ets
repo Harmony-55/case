@@ -16,7 +16,7 @@
 import { AppInfo } from '../model/AppInfo';
 import { APP_LIST_DATA } from '../model/MockData';
 import { GridItemDeletionCtrl } from '../model/GridItemDeletionCtrl';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import promptAction from '@ohos.promptAction';
 import { logger } from '@ohos/base/Index';
 
@@ -26,6 +26,8 @@ import { logger } from '@ohos/base/Index';
  * 拖拽动画，在onItemDragStart开始拖拽网格元素时触发，onItemDragStart可以返回一个@Builder修饰的自定义组件，这样在拖拽的时候，
  * 能够显示目标元素。onItemDrop在网格元素内停止拖拽时触发。此时执行元素位置的切换功能。
  */
+
+@AppRouter({ name: "gridexchange/GridExchange" })
 @Component
 export struct GridExchange {
   @Provide isEdit: boolean = false;
@@ -249,12 +251,3 @@ struct IconWithNameView {
     .justifyContent(FlexAlign.Center)
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getGridExchange(): void {
-  GridExchange();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.GRID_EXCHANGE, wrapBuilder(getGridExchange));
