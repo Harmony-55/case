@@ -11,8 +11,11 @@
 **使用说明**
 
 1. 按住按钮开始录音。
-2. 上划取消录制。
-3. 录制完成后点击消息框可播放录音。
+2. 释放发送语音消息。
+3. 拖拽到“文”字进行语音转文字模拟。
+4. 拖拽到“取消”则放弃发送。
+5. 录制完成后点击语音消息框可播放录音。
+
 
 ### 实现思路
 
@@ -79,83 +82,116 @@ startRecordingProcess()
   }, Const.COLUMN_HEIGHT);
 }
 
-Button($r('app.string.voice_record_dynamic_effect_button'))
-  .gesture(
-    GestureGroup(GestureMode.Sequence,
-      LongPressGesture()
-        .onAction(() => {
-          // 获取时间戳
-          this.timeStart = Math.floor(new Date().getTime() / Const.ANIMATION_DURATION);
-          this.flag2 = Const.OPACITY_FALSE;
-          this.isListening = !this.isListening;
-          this.flag = Const.OPACITY_TRUE;
-          this.AVrecord.startRecordingProcess();
-          // 每隔100ms获取一次振幅
-          this.count = setInterval(() => {
-            if (this.AVrecord.maxAmplitude > Const.MIN_AMPLITUDE) {
-              this.maxNumber = (this.AVrecord.maxAmplitude) / Const.MAX_AMPLITUDE * Const.COLUMN_HEIGHT;
-              this.minNumber = (this.AVrecord.maxAmplitude) / Const.MAX_AMPLITUDE * Const.COLUMN_HEIGHT - Const.HEIGHT_MIN;
-            } else {
-              this.maxNumber = Const.OPACITY_FALSE;
-              this.minNumber = Const.OPACITY_FALSE;
-            }
-            if (this.isListening) {
-              animateTo({ duration: Const.ANIMATION_DURATION, curve: Curve.EaseInOut }, () => {
-                this.yMax = this.maxNumber;
-                this.yMin = this.minNumber;
-              })
-            }
-          }, Const.SET_INTERVAL_TIME);
-        })
-        .onActionEnd(() => {
-          clearInterval(this.count);
-          this.flag2 = Const.OPACITY_TRUE;
-          this.yMax = Const.OPACITY_FALSE;
-          this.yMin = Const.OPACITY_FALSE;
-          this.AVrecord.stopRecordingProcess();
-        }),
-      // 上划取消
-      PanGesture()
-        .onActionStart(() => {
-          clearInterval(this.count);
-        })
-        .onActionEnd(() => {
-          this.isListening = false;
-          animateTo({ duration: Const.OPACITY_FALSE }, () => {
-            this.yMax = Const.OPACITY_FALSE;
-            this.yMin = Const.OPACITY_FALSE;
-          })
-          this.flag = Const.OPACITY_FALSE;
-          this.flag2 = Const.OPACITY_FALSE;
-          this.AVrecord.stopRecordingProcess();
-        })
-    )
-      .onCancel(() => {
-        // 获取结束时间戳并计算出手势持续时间
-        this.timeEnd = Math.floor(new Date().getTime() / Const.ANIMATION_DURATION);
-        this.timeAv = this.timeEnd - this.timeStart;
-        clearInterval(this.count);
-        this.isListening = false;
-        animateTo({ duration: Const.OPACITY_FALSE }, () => {
-          this.yMax = Const.OPACITY_FALSE;
-          this.yMin = Const.OPACITY_FALSE;
-        });
-        this.flag = Const.OPACITY_FALSE;
-        this.flag2 = Const.OPACITY_TRUE;
-        this.AVrecord.startRecordingProcess();
-      })
-  )
-build()
-{
-  Row
-  ({ space: 5 })
-  {
-    ForEach(this.arr, (_:number) => {
-      Column()
-        .width(this.x)
-        .height(Math.floor(Math.random() * (this.yMin - this.yMax + Const.ONE) + this.yMax))
-    }, (index: number) => index.toString())
-  }
+Row() {
+   Image($r("app.media.voice_record_dynamic_effect_icon"))
+      .width($r("app.integer.voice_record_dynamic_effect_width_image"))
+      .height($r("app.integer.voice_record_dynamic_effect_height_image"))
+   Button($r("app.string.voice_record_dynamic_effect_button"))
+      .type(ButtonType.Normal)
+      .borderRadius(5)
+      .backgroundColor(Color.White)
+      .width($r("app.integer.voice_record_dynamic_effect_width_button"))
+      .height($r("app.integer.voice_record_dynamic_effect_height_button"))
+      .fontColor(Color.Black)
+      .gesture(
+         GestureGroup(GestureMode.Sequence,
+            LongPressGesture()
+               .onAction(() => {
+                  this.mode = 0;
+                  // 获取时间戳
+                  this.timeStart = Math.floor(new Date().getTime() / Const.ANIMATION_DURATION);
+                  this.flagInfoOpacity = Const.OPACITY_FALSE;
+                  this.isListening = !this.isListening;
+                  this.flagUpOpacity = Const.OPACITY_TRUE;
+                  this.AVrecord.startRecordingProcess();
+                  // 每隔100ms获取一次振幅
+                  this.count = setInterval(() => {
+                     if (this.AVrecord.maxAmplitude > Const.MIN_AMPLITUDE) {
+                        this.maxNumber = (this.AVrecord.maxAmplitude) / Const.MAX_AMPLITUDE * Const.COLUMN_HEIGHT;
+                        this.maxNumber = this.maxNumber >= 60 ? 60 : this.maxNumber;
+                        this.minNumber = this.maxNumber - Const.HEIGHT_MIN;
+                     } else {
+                        this.maxNumber = Const.OPACITY_FALSE;
+                        this.minNumber = Const.OPACITY_FALSE;
+                     }
+                     if (this.isListening) {
+                        animateTo({ duration: Const.ANIMATION_DURATION, curve: Curve.EaseInOut }, () => {
+                           this.yMax = Math.round(Math.random()*60);
+                           this.yMin = Math.round(Math.random()*20);
+                        })
+                     }
+                  }, Const.SET_INTERVAL_TIME);
+               })
+               .onActionEnd(() => {
+                  clearInterval(this.count);
+                  this.flagInfoOpacity = Const.OPACITY_TRUE;
+                  this.yMax = Const.OPACITY_FALSE;
+                  this.yMin = Const.OPACITY_FALSE;
+                  this.AVrecord.stopRecordingProcess();
+               }),
+            // 上划左边取消，右边转文字
+            PanGesture({ direction: PanDirection.Left | PanDirection.Right | PanDirection.Up, distance: 50 })
+               .onActionStart((event: GestureEvent) => {
+                  let offsetX = event.offsetX;
+                  let offsetY = event.offsetY;
+                  //0=语音录制，1=转文字，2=取消
+                  this.mode = getMode(offsetX, offsetY);
+                  this.updateStateByMode();
+               })
+               .onActionUpdate((event: GestureEvent) => {
+                  let offsetX = event.offsetX;
+                  let offsetY = event.offsetY;
+                  //0=语音录制，1=转文字，2=取消
+                  this.mode = getMode(offsetX, offsetY);
+                  this.updateStateByMode();
+               })
+               .onActionEnd(() => {
+                  this.resetState();
+                  //发送语音，计算时间
+                  if(this.mode == 0){
+                     this.timeEnd = Math.floor(new Date().getTime() / Const.ANIMATION_DURATION);
+                     this.timeAv = this.timeEnd - this.timeStart;
+                  }
+                  clearInterval(this.count);
+                  this.isListening = false;
+                  animateTo({ duration: Const.OPACITY_FALSE }, () => {
+                     this.yMax = Const.OPACITY_FALSE;
+                     this.yMin = Const.OPACITY_FALSE;
+                  })
+                  this.flagUpOpacity = Const.OPACITY_FALSE;
+                  if(this.mode == 0){
+                     this.flagInfoOpacity = Const.OPACITY_TRUE;
+                  }
+                  this.AVrecord.stopRecordingProcess();
+               })
+         )
+            .onCancel(() => {
+               //重置状态
+               this.resetState();
+               // 获取结束时间戳并计算出手势持续时间
+               this.timeEnd = Math.floor(new Date().getTime() / Const.ANIMATION_DURATION);
+               this.timeAv = this.timeEnd - this.timeStart;
+               clearInterval(this.count);
+               this.isListening = false;
+               // TODO：知识点：当不需要动画时设置duration为0打断动画。
+               animateTo({ duration: Const.OPACITY_FALSE }, () => {
+                  this.yMax = Const.OPACITY_FALSE;
+                  this.yMin = Const.OPACITY_FALSE;
+               });
+               this.flagUpOpacity = Const.OPACITY_FALSE;
+               if(this.mode == 0){
+                  this.flagInfoOpacity = Const.OPACITY_TRUE;
+               }
+               this.AVrecord.stopRecordingProcess();
+            })
+      )
+   Image($r("app.media.voice_record_dynamic_effect_emoji")).width($r("app.integer.voice_record_dynamic_effect_width_image")).height($r("app.integer.voice_record_dynamic_effect_height_image"))
+   Image($r("app.media.voice_record_dynamic_effect_add")).width($r("app.integer.voice_record_dynamic_effect_width_image")).height($r("app.integer.voice_record_dynamic_effect_height_image"))
+}
+.justifyContent(FlexAlign.SpaceAround)
+   .width($r('app.string.voice_record_dynamic_effect_width_full'))
+   .height($r("app.integer.voice_record_dynamic_effect_height_row"))
+   .backgroundColor($r("app.color.voice_record_dynamic_effect_color_row"))
   ...
 }
 ```

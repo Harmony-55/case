@@ -9,6 +9,18 @@
       "value": "100%"
     },
     {
+      "name": "voice_record_height_mode",
+      "value": "50%"
+    },
+    {
+      "name": "voice_record_water_height",
+      "value": "30%"
+    },
+    {
+      "name": "voice_record_mode_height",
+      "value": "20%"
+    },
+    {
       "name": "voice_record_dynamic_effect_top_fig",
       "value": "上划取消"
     },
@@ -18,7 +30,7 @@
     },
     {
       "name": "voice_record_dynamic_effect_width_half",
-      "value": "50%"
+      "value": "80%"
     },
     {
       "name": "voice_record_dynamic_effect_app_name",
