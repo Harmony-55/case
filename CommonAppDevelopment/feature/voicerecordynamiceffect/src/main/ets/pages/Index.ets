@@ -226,23 +226,39 @@ struct ButtonWithWaterRipples {
   @Link columnX: number; // 矩形width
   @Link yMax: number; // 矩形height最大值
   @Link yMin: number; // 矩形height最小值
-  @State arr: Array<number> = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+  @State arr: Array<number> = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
+  @Link waterRipplesBg: string;
+  @Link mode: number;
+  @Link textRecog: string;
 
   build() {
-    Row({ space: Const.COLUMN_WIDTH }) {
-      ForEach(this.arr, (_: number) => {
-        Column()
-          .width(this.columnX)
-          .height(Math.floor(Math.random() * (this.yMin - this.yMax + Const.OPACITY_TRUE) + this.yMax))
-          .backgroundColor(Color.Gray)
-          .borderRadius($r("app.integer.voice_record_dynamic_effect_radius_column"))
-      }, (index: number) => index.toString())
+    Column() {
+      Row({ space: Const.COLUMN_WIDTH }){
+        ForEach(this.arr, (_: number) => {
+          Column()
+            .width(this.columnX)
+            .height(Math.floor(Math.random() * (this.yMin - this.yMax + Const.OPACITY_TRUE) + this.yMax))
+            .backgroundColor(Color.Gray)
+            .borderRadius($r("app.integer.voice_record_dynamic_effect_radius_column"))
+        }, (index: number) => index.toString())
+      }
+      .width($r("app.string.voice_record_dynamic_effect_width_full"))
+      .height(this.mode == 1 ? '70%' : '100%')
+      .justifyContent(FlexAlign.Center)
+      if(this.mode == 1){
+        //转文字
+        Row(){
+          Text(this.textRecog).width($r("app.string.voice_record_dynamic_effect_width_full")).textAlign(TextAlign.Center)
+        }
+        .width($r("app.string.voice_record_dynamic_effect_width_full"))
+        .height($r('app.string.voice_record_water_height'))
+      }
     }
     .borderRadius(Const.BLANK_COLUMN)
-    .backgroundColor($r("app.color.voice_record_dynamic_effect_color_message"))
+    .backgroundColor(this.waterRipplesBg)
     .width($r("app.string.voice_record_dynamic_effect_width_half"))
     .height(Const.COLUMN_HEIGHT)
-    .justifyContent(FlexAlign.Center)
+    .alignItems(HorizontalAlign.Center)
   }
 }
 
@@ -261,6 +277,26 @@ export struct GestureGroupExample {
   @State timeStart: number = Const.OPACITY_FALSE; // 初始时间戳
   @State timeEnd: number = Const.OPACITY_FALSE; // 结束时间戳
   @State timeAv: number = Const.OPACITY_FALSE; // 首饰持续时间
+  @State waterRipplesBg: string = "#ab8bf58b";
+
+  //取消识别背景色
+  @State backgroundCancel: Color = Color.Gray;
+  //取消识别字体颜色
+  @State fontColorCancel: Color = Color.White;
+  //识别文字背景色
+  @State backgroundWord: Color = Color.Gray;
+  //识别文字字体颜色
+  @State fontColorWord: Color = Color.White;
+  //松开发送背景色
+  @State backgroundVoice: Color = Color.White;
+  //松开发送字体颜色
+  @State fontColorVoice: Color = Color.Black;
+  @State textSize:number = 64;
+
+  //当前模式；0=语音录制，1=转文字，2=取消
+  @State mode: number = 0;
+  //识别的文字结果
+  @State textRecog: string = "";
   // 创建音频录制与播放实例
   AVrecord = new AudioRecorderDemo();
   AVplaer = new AVPlayerDemo();
@@ -268,6 +304,52 @@ export struct GestureGroupExample {
   aboutToAppear() {
     const context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
     reqPermissionsFromUser(permissions, context);
+  }
+
+  resetState():void{
+    this.backgroundCancel = Color.Gray;
+    this.fontColorCancel = Color.White;
+    this.backgroundWord = Color.Gray;
+    this.fontColorWord = Color.White;
+    this.backgroundVoice = Color.White;
+    this.fontColorVoice = Color.Black;
+    this.waterRipplesBg = "#ab8bf58b"
+    this.textRecog = "";
+  }
+
+  updateStateByMode():void {
+    if(this.mode == 0){
+      this.backgroundVoice = Color.White;
+      this.fontColorVoice = Color.Black;
+      this.waterRipplesBg = "#ab8bf58b"
+      //更新取消
+      this.fontColorCancel = Color.White;
+      this.backgroundCancel = Color.Gray;
+      //更新转文字
+      this.fontColorWord = Color.White;
+      this.backgroundWord = Color.Gray;
+    }else if(this.mode == 1){
+      //转文字
+      this.fontColorWord = Color.Black;
+      this.backgroundWord = Color.White;
+      this.waterRipplesBg = "#ab8bf58b"
+      //更新取消
+      this.fontColorCancel = Color.White;
+      this.backgroundCancel = Color.Gray;
+      this.backgroundVoice = Color.Gray;
+      this.fontColorVoice = Color.White;
+      this.textRecog = "这是模拟识别的文字"
+    }else if(this.mode == 2){
+      //取消
+      this.fontColorCancel = Color.Black;
+      this.backgroundCancel = Color.White;
+      this.waterRipplesBg = "#abFF0000";
+      //更新转文字
+      this.fontColorWord = Color.White;
+      this.backgroundWord = Color.Gray;
+      this.backgroundVoice = Color.Gray;
+      this.fontColorVoice = Color.White;
+    }
   }
 
   @Builder
@@ -302,7 +384,7 @@ export struct GestureGroupExample {
 
     Row({ space: Const.BLANK_row }) {
 
-      Text($r("app.string.voice_record_dynamic_effect_talk_message_thr"))
+      Text(message)
         .fontSize($r("app.integer.voice_record_dynamic_effect_font_size_text"))
         .textAlign(TextAlign.Center)
         .margin(5)
@@ -318,7 +400,6 @@ export struct GestureGroupExample {
       Image($r("app.media.voice_record_dynamic_effect_avatar_own"))
         .width($r("app.integer.voice_record_dynamic_effect_width_image"))
         .height($r("app.integer.voice_record_dynamic_effect_height_image"))
-
     }
     .justifyContent(FlexAlign.End)
     .width($r('app.string.voice_record_dynamic_effect_width_full'))
@@ -348,13 +429,17 @@ export struct GestureGroupExample {
           this.myMessage($r("app.string.voice_record_dynamic_effect_talk_message_thr"))
           this.message($r("app.string.voice_record_dynamic_effect_talk_message_four"))
 
-
+          if(this.mode == 1){
+            this.myMessage("这是模拟识别的文字")
+          }
           Row({ space: Const.BLANK_row }) {
             Row() {
               Image($r("app.media.voice_record_dynamic_effect_volume"))
                 .width($r("app.integer.voice_record_dynamic_effect_width_image"))
                 .height($r("app.integer.voice_record_dynamic_effect_height_image"))
-              Text(this.timeAv.toString()).fontSize($r("app.integer.voice_record_dynamic_effect_font_size_text")).margin(5)
+              Text(this.timeAv.toString())
+                .fontSize($r("app.integer.voice_record_dynamic_effect_font_size_text"))
+                .margin(5)
             }
             .borderRadius(Const.COLUMN_WIDTH)
             .justifyContent(FlexAlign.SpaceAround)
@@ -393,6 +478,7 @@ export struct GestureGroupExample {
                 GestureGroup(GestureMode.Sequence,
                   LongPressGesture()
                     .onAction(() => {
+                      this.mode = 0;
                       // 获取时间戳
                       this.timeStart = Math.floor(new Date().getTime() / Const.ANIMATION_DURATION);
                       this.flagInfoOpacity = Const.OPACITY_FALSE;
@@ -403,15 +489,16 @@ export struct GestureGroupExample {
                       this.count = setInterval(() => {
                         if (this.AVrecord.maxAmplitude > Const.MIN_AMPLITUDE) {
                           this.maxNumber = (this.AVrecord.maxAmplitude) / Const.MAX_AMPLITUDE * Const.COLUMN_HEIGHT;
-                          this.minNumber = (this.AVrecord.maxAmplitude) / Const.MAX_AMPLITUDE * Const.COLUMN_HEIGHT - Const.HEIGHT_MIN;
+                          this.maxNumber = this.maxNumber >= 60 ? 60 : this.maxNumber;
+                          this.minNumber = this.maxNumber - Const.HEIGHT_MIN;
                         } else {
                           this.maxNumber = Const.OPACITY_FALSE;
                           this.minNumber = Const.OPACITY_FALSE;
                         }
                         if (this.isListening) {
                           animateTo({ duration: Const.ANIMATION_DURATION, curve: Curve.EaseInOut }, () => {
-                            this.yMax = this.maxNumber;
-                            this.yMin = this.minNumber;
+                            this.yMax = Math.round(Math.random()*60);
+                            this.yMin = Math.round(Math.random()*20);
                           })
                         }
                       }, Const.SET_INTERVAL_TIME);
@@ -423,23 +510,45 @@ export struct GestureGroupExample {
                       this.yMin = Const.OPACITY_FALSE;
                       this.AVrecord.stopRecordingProcess();
                     }),
-                  // 上划取消
-                  PanGesture()
-                    .onActionStart(() => {
-                      clearInterval(this.count);
+                  // 上划左边取消，右边转文字
+                  PanGesture({ direction: PanDirection.Left | PanDirection.Right | PanDirection.Up, distance: 50 })
+                    .onActionStart((event: GestureEvent) => {
+                      let offsetX = event.offsetX;
+                      let offsetY = event.offsetY;
+                      //0=语音录制，1=转文字，2=取消
+                      this.mode = getMode(offsetX, offsetY);
+                      this.updateStateByMode();
+                    })
+                    .onActionUpdate((event: GestureEvent) => {
+                      let offsetX = event.offsetX;
+                      let offsetY = event.offsetY;
+                      //0=语音录制，1=转文字，2=取消
+                      this.mode = getMode(offsetX, offsetY);
+                      this.updateStateByMode();
                     })
                     .onActionEnd(() => {
+                      this.resetState();
+                      //发送语音，计算时间
+                      if(this.mode == 0){
+                        this.timeEnd = Math.floor(new Date().getTime() / Const.ANIMATION_DURATION);
+                        this.timeAv = this.timeEnd - this.timeStart;
+                      }
+                      clearInterval(this.count);
                       this.isListening = false;
                       animateTo({ duration: Const.OPACITY_FALSE }, () => {
                         this.yMax = Const.OPACITY_FALSE;
                         this.yMin = Const.OPACITY_FALSE;
                       })
                       this.flagUpOpacity = Const.OPACITY_FALSE;
-                      this.flagInfoOpacity = Const.OPACITY_FALSE;
+                      if(this.mode == 0){
+                        this.flagInfoOpacity = Const.OPACITY_TRUE;
+                      }
                       this.AVrecord.stopRecordingProcess();
                     })
                 )
                   .onCancel(() => {
+                    //重置状态
+                    this.resetState();
                     // 获取结束时间戳并计算出手势持续时间
                     this.timeEnd = Math.floor(new Date().getTime() / Const.ANIMATION_DURATION);
                     this.timeAv = this.timeEnd - this.timeStart;
@@ -451,7 +560,9 @@ export struct GestureGroupExample {
                       this.yMin = Const.OPACITY_FALSE;
                     });
                     this.flagUpOpacity = Const.OPACITY_FALSE;
-                    this.flagInfoOpacity = Const.OPACITY_TRUE;
+                    if(this.mode == 0){
+                      this.flagInfoOpacity = Const.OPACITY_TRUE;
+                    }
                     this.AVrecord.stopRecordingProcess();
                   })
               )
@@ -474,26 +585,69 @@ export struct GestureGroupExample {
 
       if (this.flagUpOpacity === 1) {
         Column() {
-          Column() {
-            ButtonWithWaterRipples({ columnX: this.columnX, yMax: this.yMax, yMin: this.yMin });
-            Text($r("app.string.voice_record_dynamic_effect_top_fig"))
-              .fontSize($r("app.integer.voice_record_dynamic_effect_font_size_text"))
-              .height($r("app.integer.voice_record_dynamic_effect_height_text"))
+          Row() {
+            ButtonWithWaterRipples({ columnX: this.columnX, yMax: this.yMax, yMin: this.yMin, waterRipplesBg: this.waterRipplesBg, mode: this.mode, textRecog: this.textRecog });
           }
           .justifyContent(FlexAlign.Center)
           .width($r('app.string.voice_record_dynamic_effect_width_full'))
-          .height($r("app.string.voice_record_dynamic_effect_width_nine"))
+          .height($r('app.string.voice_record_water_height'))
+          .margin({bottom: 10})
 
           Row() {
-            Text($r("app.string.voice_record_dynamic_effect_send_message")).fontSize($r("app.integer.voice_record_dynamic_effect_font_size_text")).fontColor(Color.White)
+            Column(){
+              if(this.mode == 2){
+                Text('松开取消')
+                  .fontSize($r("app.integer.voice_record_dynamic_effect_font_size_text"))
+                  .fontColor(Color.White)
+                  .textAlign(TextAlign.Center)
+                  .margin({bottom: 5})
+              }
+              Text('X')
+                .fontSize($r("app.integer.voice_record_font_size_mode"))
+                .fontColor(this.fontColorCancel)
+                .textAlign(TextAlign.Center)
+                .height(this.textSize)
+                .width(this.textSize)
+                .backgroundColor(this.backgroundCancel)
+                .borderWidth(1)
+                .borderRadius('50')
+            }.width($r('app.string.voice_record_height_mode')).justifyContent(FlexAlign.Center)
+            Column(){
+              if(this.mode == 1){
+                Text('转文字')
+                  .fontSize($r("app.integer.voice_record_dynamic_effect_font_size_text"))
+                  .fontColor(Color.White)
+                  .textAlign(TextAlign.Center)
+                  .margin({bottom: 5})
+              }
+              Text('文')
+                .fontSize($r("app.integer.voice_record_font_size_mode"))
+                .fontColor(this.fontColorWord)
+                .textAlign(TextAlign.Center)
+                .height(this.textSize)
+                .width(this.textSize)
+                .backgroundColor(this.backgroundWord)
+                .borderWidth(1)
+                .borderRadius('50')
+            }.width($r('app.string.voice_record_height_mode')).justifyContent(FlexAlign.Center)
+          }
+          .justifyContent(FlexAlign.SpaceAround)
+          .width($r('app.string.voice_record_dynamic_effect_width_full'))
+          .height($r('app.string.voice_record_mode_height'))
+          .margin({bottom: 10})
+
+          Row() {
+            Text($r("app.string.voice_record_dynamic_effect_send_message"))
+              .fontSize($r("app.integer.voice_record_dynamic_effect_font_size_text"))
+              .fontColor(this.fontColorVoice)
           }
           .justifyContent(FlexAlign.Center)
           .height(Const.HEIGHT_ST)
           .width($r('app.string.voice_record_dynamic_effect_width_full'))
           .borderRadius($r("app.integer.voice_record_dynamic_effect_radius_row"))
-          .backgroundColor(Color.Gray)
+          .backgroundColor(this.backgroundVoice)
         }
-        .justifyContent(FlexAlign.SpaceBetween)
+        .justifyContent(FlexAlign.End)
         .backgroundColor($r("app.string.voice_record_dynamic_effect_color_stack"))
         .width($r('app.string.voice_record_dynamic_effect_width_full'))
         .height($r("app.string.voice_record_dynamic_effect_height_full"))
@@ -502,5 +656,14 @@ export struct GestureGroupExample {
     .alignContent(Alignment.Bottom)
     .width($r('app.string.voice_record_dynamic_effect_width_full'))
     .height($r("app.string.voice_record_dynamic_effect_height_full"))
+  }
+}
+
+/** 根据偏倚计算模式：0=语音录制，1=转文字，2=取消 */
+function getMode(offsetX: number, offsetY: number):number{
+  if(offsetX < 0){
+    return offsetY <= -20 ? 2 : 0;
+  }else{
+    return offsetY <= -20 ? 1 : 0;
   }
 }
