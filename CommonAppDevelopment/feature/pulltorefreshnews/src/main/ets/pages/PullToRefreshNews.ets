@@ -20,7 +20,7 @@
  */
 
 import util from '@ohos.util';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { PullToRefresh } from '@ohos/pulltorefresh/index';
 import { BasicDataSource } from '../viewModel/BasicDataSource';
 
@@ -35,6 +35,7 @@ const MOCK_DATA_FILE_ONE_DIR: string = 'mockDataOne.json'; // 模拟数据路径
 const MOCK_DATA_FILE_TWO_DIR: string = 'mockDataTwo.json'; // 模拟数据路径
 const NEWS_REFRESH_TIME: number = 1500; // 数据刷新时间
 
+@AppRouter({ name: "pulltorefreshnews/PullToRefreshNews" })
 @Component
 export struct PullToRefreshNews {
   // 创建用于懒加载的数据对象
@@ -282,12 +283,3 @@ function getNews(mockFileDir: string): Array<NewsData> {
   const newsModelMockData: Array<NewsData> = jsonObj.getNewsData()
   return newsModelMockData
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getPullToRefreshNews(): void {
-  PullToRefreshNews();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.PULL_TO_REFRESH,wrapBuilder(getPullToRefreshNews));

@@ -15,7 +15,7 @@
 
 import lottie from '@ohos/lottie';
 import { FunctionDescription } from '@ohos/base';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 const FRAME_START: number = 60; // 动画播放的起始帧
 const FRAME_END: number = 120; // 动画播放的终止帧
@@ -25,6 +25,7 @@ const TEXT_DATA_LENGTH: number = 3; // 可变文本数据的长度
  * 页面一进来，在onReady函数中执行lottie.loadAnimation来加载动画，默认不自动播放，
  * 点击加载的动画卡片，动画播放，并叠加点击的次数，最后根据(点击的次数%文本数据的数组长度)来更新响应动画的文本。
  */
+@AppRouter({ name: "lottieview/LottieView" })
 @Preview
 @Component
 export struct LottieView {
@@ -108,12 +109,3 @@ struct LottieAnimation {
     }.margin({ top: $r('app.string.ohos_id_elements_margin_vertical_l') })
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getLottieView(): void {
-  LottieView();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.LOTTIE_VIEW, wrapBuilder(getLottieView));

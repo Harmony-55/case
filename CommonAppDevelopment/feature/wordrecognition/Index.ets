@@ -13,15 +13,4 @@
  * limitations under the License.
  */
 
-import { RouterInfo } from '@ohos/dynamicsrouter/Index';
-
-export { WordRecognition } from './src/main/ets/pages/WordRecognition';
-
-// 动态import时需要调用的接口，接口名请使用harInit，用于动态加载页面
-export function harInit(pageName: string) {
-  switch (pageName) {
-    case RouterInfo.WORD_RECOGNITION.pageName:
-      import('./src/main/ets/pages/WordRecognition');
-      break;
-  }
-}
+export * from './src/main/ets/generated/RouterBuilder';

@@ -14,7 +14,7 @@
  */
 
 import image from '@ohos.multimedia.image';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { ColorHsv, ColorRgb, ColorUtils } from '../utils/ColorUtils';
 import { findMaxPixel, image2PixelMap, modifySVValue, traverseAllPixel } from '../utils/ImageUtils';
 
@@ -32,7 +32,7 @@ import { findMaxPixel, image2PixelMap, modifySVValue, traverseAllPixel } from '.
  * 10.将RGB颜色格式转换为数字，放入模拟数据中
  * 11.在ListItem组件中，设置子组件的背景色
  */
-
+@AppRouter({ name: "iconmaincolor/MainPage" })
 @Component
 export struct MainPage {
   // 模拟数据列表
@@ -146,12 +146,3 @@ class AppInfo {
     this.description = description;
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getIconMainColor(): void {
-  MainPage();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.ICON_MAIN_COLOR, wrapBuilder(getIconMainColor));

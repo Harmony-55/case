@@ -20,7 +20,7 @@
  */
 
 import { TimeChangeListener } from './TimeChangeListener';
-import { AppRouter, DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { logger } from '@ohos/common';
 import { BusinessError } from '@kit.BasicServicesKit';
 import image from '@ohos.multimedia.image';
@@ -46,7 +46,7 @@ const CLOCK_HOUR_PATH = 'analog_clock_hour_hand.png';
 const CLOCK_MINUTE_PATH = 'analog_clock_minute_hand.png';
 const CLOCK_SECOND_PATH = 'analog_clock_second_hand.png';
 
-@AppRouter({ name: "analogclock/AnalogClock" })
+@AppRouter({ name: "analogclock/AnalogClock", hasParam: true })
 @Component
 export struct AnalogClock {
   // 当前时间

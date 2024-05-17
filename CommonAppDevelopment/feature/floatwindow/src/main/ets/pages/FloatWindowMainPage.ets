@@ -15,7 +15,7 @@
 
 import { curves, window } from '@kit.ArkUI';
 import { BusinessError } from '@kit.BasicServicesKit';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { logger } from '@ohos/base';
 import { Constants } from '../common/Constants';
 
@@ -31,6 +31,7 @@ import { Constants } from '../common/Constants';
 
 const TAG = 'FloatWindow';
 
+@AppRouter({ name: "floatwindow/FloatWindowMainPage" })
 @Component
 export struct FloatWindowMainPage {
   private scroller: Scroller = new Scroller();
@@ -313,12 +314,3 @@ struct FloatWindowView {
     })
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getFloatWindowMainPage(): void {
-  FloatWindowMainPage();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.FLOAT_WINDOW, wrapBuilder(getFloatWindowMainPage));

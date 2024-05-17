@@ -408,7 +408,7 @@
       "srcPath": "./feature/iconmaincolor"
     },
     {
-      "name": "direct",
+      "name": "highlightguide",
       "srcPath": "./feature/highlightguide"
     },
     {
@@ -495,5 +495,13 @@
       "name": "imageresizable",
       "srcPath": "./feature/imageresizable"
     },
+    {
+      "name": "fadingedge",
+      "srcPath": "./feature/fadingedge"
+    },
+    {
+      "name": "textoverflow",
+      "srcPath": "./feature/textoverflow"
+    }
   ]
 }

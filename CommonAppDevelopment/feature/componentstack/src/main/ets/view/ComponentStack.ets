@@ -15,7 +15,7 @@
 
 import { IconList1, IconList2, IconList3 } from '../view/IconView';
 import { ProductList } from '../view/ProductList';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
+import { AppRouter } from '@ohos/dynamicsrouter';
 import { promptAction } from '@kit.ArkUI';
 
 /**
@@ -40,6 +40,7 @@ const ZINDEX: number = 1; // 快截图标区域3放在最上层
 const LAYOUT_WEIGHT: number = 1; // 分配剩余空间
 const USED_HEIGHT: number = 110; // 已占用高度
 
+@AppRouter({ name: "componentstack/ComponentStack" })
 @Component
 export struct ComponentStack {
   build() {
@@ -252,12 +253,3 @@ struct BottomView {
     .margin({ top: this.marginTop }) // 防止遮挡IconList1
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getComponentStack(): void {
-  ComponentStack();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.COMPONENT_TACK, wrapBuilder(getComponentStack));

@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { CONFIGURATION, STRINGCONFIGURATION } from '../../common/Constants';
 import { BottomView } from '../../view/BottomView';
 import { CoverFlipPage } from '../../view/CoverFlipPage';
@@ -25,6 +25,7 @@ import { window } from '@kit.ArkUI';
  * 创建一个Stack组件，上下菜单通过zIndex在阅读页面之上。
  * 通过底部点击的按钮名来确定翻页方式，创建翻页组件。
  */
+@AppRouter({ name: "pageflip/PageFlip" })
 @Component
 export struct PageFlip {
   @State isMenuViewVisible: boolean = false; // 用来判断上下菜单视图是否显示。
@@ -100,12 +101,3 @@ export struct PageFlip {
     }
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getEventPropagation(): void {
-  PageFlip();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.PAGE_FLIP, wrapBuilder(getEventPropagation));
