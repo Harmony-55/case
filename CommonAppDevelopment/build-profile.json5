@@ -502,6 +502,14 @@
     {
       "name": "textoverflow",
       "srcPath": "./feature/textoverflow"
+    },
+    {
+      "name": "watermark",
+      "srcPath": "./feature/watermark"
+    },
+    {
+      "name": "customstepper",
+      "srcPath": "./feature/customstepper"
     }
   ]
 }

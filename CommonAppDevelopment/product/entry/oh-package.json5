@@ -225,5 +225,9 @@
     "@ohos/fadingedge": "file:../../feature/fadingedge",
     // textOverflow长文本省略
     "@ohos/textoverflow": "file:../../feature/textoverflow",
+    // 水印案例
+    "@ohos/watermark": "file:../../feature/watermark",
+    // 自定义Stepper
+    "@ohos/customstepper": "file:../../feature/customstepper",
   }
 }
