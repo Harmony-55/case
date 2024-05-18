@@ -124,4 +124,6 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r("app.media.fading_edge"), '边缘渐变实现', 'fadingedge/FadingEdge', '动效', 2),
   new SceneModuleInfo($r("app.media.text_overflow"), 'textOverflow长文本省略', 'textoverflow/TextOverflowPage', 'UI布局', 2),
   new SceneModuleInfo($r("app.media.text_expand"), '文字展开收起案例', 'textexpand/TextExpand', 'UI布局', 2),
+  new SceneModuleInfo($r("app.media.water_mark"), '水印案例', 'watermark/MainView', '其他', 2),
+  new SceneModuleInfo($r("app.media.custom_stepper"), '自定义Stepper', 'customstepper/CustomStepperView', 'UI布局', 2),
 ]
