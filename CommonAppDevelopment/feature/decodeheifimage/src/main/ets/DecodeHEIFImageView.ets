@@ -30,11 +30,14 @@ import { heifUrls, ImageInfo, WaterFlowDataSource } from './model/WaterFlowData'
 import { executeTasks } from './model/Taskpool';
 import { ReusableFlowItem } from './components/ReusableFlowItem';
 import { FunctionDescription } from '@ohos/base';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
+@AppRouter({ name: "decodeheifimage/DecodeHEIFImageView" })
 @Component
 export struct DecodeHEIFImageView {
   private dataSource: WaterFlowDataSource = new WaterFlowDataSource();
   private buttonClickEffectScale = 0.8;
+
   build() {
     Column() {
       FunctionDescription({
@@ -46,7 +49,10 @@ export struct DecodeHEIFImageView {
         .type(ButtonType.Capsule)
         .width($r("app.integer.decode_heif_image_button_width"))
         .clickEffect({ level: ClickEffectLevel.HEAVY, scale: this.buttonClickEffectScale })
-        .margin({ top: $r("app.integer.decode_heif_image_button_margin_top"), bottom: $r("app.integer.decode_heif_image_button_margin_bottom")})
+        .margin({
+          top: $r("app.integer.decode_heif_image_button_margin_top"),
+          bottom: $r("app.integer.decode_heif_image_button_margin_bottom")
+        })
         .onClick(() => {
           this.dataSource.clearData();
           // TODO：知识点：在Taskpool中执行异步并发任务（网络请求和图片软解码）
@@ -61,7 +67,10 @@ export struct DecodeHEIFImageView {
               ReusableFlowItem({ item })
             }
             .width('100%')
-            .margin({ top: $r("app.integer.decode_heif_image_flow_item_margin_top"), bottom: $r("app.integer.decode_heif_image_flow_item_margin_bottom") })
+            .margin({
+              top: $r("app.integer.decode_heif_image_flow_item_margin_top"),
+              bottom: $r("app.integer.decode_heif_image_flow_item_margin_bottom")
+            })
           }, (item: ImageInfo, index: number) => index + JSON.stringify(item))
         }
         .cachedCount(1)
@@ -78,12 +87,4 @@ export struct DecodeHEIFImageView {
     .padding($r("app.integer.decode_heif_image_padding"))
     .backgroundColor($r("app.color.decode_heif_image_background_color"))
   }
-}
-
-/**
- * 创建WrappedBuilder对象，动态路由跳转时构建页面
- */
-@Builder
-export function getDecodeHEIFImageView(): void {
-  DecodeHEIFImageView();
 }

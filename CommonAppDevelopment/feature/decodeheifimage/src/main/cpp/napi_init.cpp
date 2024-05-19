@@ -13,14 +13,14 @@
  * limitations under the License.
  */
 
+#include <string>
+#include <fstream>
 #include "napi/native_api.h"
 #include <hilog/log.h>
-#include <string>
 #include "libheif/heif.h"
 #include <multimedia/image_framework/image_mdk_common.h>
 #include <multimedia/image_framework/image_pixel_map_mdk.h>
 #include <multimedia/image_framework/image_pixel_map_napi.h>
-#include <fstream>
 #include "curl.h"
 #include "easy.h"
 
@@ -41,7 +41,7 @@ struct MemoryStruct {
 };
 
 /**
- * 
+ *
  * @param contents
  * @param size
  * @param nmemb
@@ -106,7 +106,7 @@ MemoryStruct DownloadFromInternet(std::string imageUrl) {
  * 通过libheif软解码HEIF网络图片
  * @param env
  * @param info
- * @return 解码后的HEIF图片数据 
+ * @return 解码后的HEIF图片数据
  */
 static napi_value DecodeHeifImageFromInternet(napi_env env, napi_callback_info info) {
     napi_value pixel_map = nullptr;
@@ -182,7 +182,7 @@ static napi_value DecodeHeifImageFromInternet(napi_env env, napi_callback_info i
     }
 
     const size_t bpp = 4;
-    const size_t pixel_count = width * height; // 像素总数
+    const size_t pixel_count = width * height;   // 像素总数
     const size_t row_bytes = width * bpp;        // 每一行的字节数，每个像素4个字节
     const size_t total_size = pixel_count * bpp; // 计算平面的总数据大小
 
@@ -232,11 +232,9 @@ static napi_value DecodeHeifImageFromInternet(napi_env env, napi_callback_info i
 }
 
 EXTERN_C_START
-static napi_value Init(napi_env env, napi_value exports)
-{
-    napi_property_descriptor desc[] = {
-        { "decodeHeifImageFromInternet", nullptr, DecodeHeifImageFromInternet, nullptr, nullptr, nullptr, napi_default, nullptr }
-    };
+static napi_value Init(napi_env env, napi_value exports) {
+    napi_property_descriptor desc[] = {{"decodeHeifImageFromInternet", nullptr, DecodeHeifImageFromInternet, nullptr,
+                                        nullptr, nullptr, napi_default, nullptr}};
     napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc);
     return exports;
 }
@@ -248,11 +246,8 @@ static napi_module demoModule = {
     .nm_filename = nullptr,
     .nm_register_func = Init,
     .nm_modname = "decodeheifimage",
-    .nm_priv = ((void*)0),
-    .reserved = { 0 },
+    .nm_priv = ((void *)0),
+    .reserved = {0},
 };
 
-extern "C" __attribute__((constructor)) void RegisterDecodeHEIFImageModule(void)
-{
-    napi_module_register(&demoModule);
-}
+extern "C" __attribute__((constructor)) void RegisterDecodeHEIFImageModule(void) { napi_module_register(&demoModule); }

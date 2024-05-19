@@ -1,10 +1,6 @@
 {
   "string": [
     {
-      "name": "page_show",
-      "value": "page from package"
-    },
-    {
       "name": "decode_heif_image_title",
       "value": "HEIF图片软解码"
     },
