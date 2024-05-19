@@ -14,7 +14,7 @@ include_directories(${NATIVERENDER_ROOT_PATH}
 add_library(decodeheifimage SHARED napi_init.cpp)
 
 add_definitions("-DLOG_DOMAIN=0xd0d0")
-add_definitions("-DLOG_TAG=\"testTag\"")
+add_definitions("-DLOG_TAG=\"decodeheifimage\"")
 
 target_link_libraries(decodeheifimage PUBLIC libace_napi.z.so  libhilog_ndk.z.so libpixelmap_ndk.z.so)
 
@@ -28,4 +28,3 @@ target_include_directories(decodeheifimage PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/t
 target_link_libraries(decodeheifimage PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/libheif/${OHOS_ARCH}/lib/libheif.so)
 # 将libheif的头文件加入工程中
 target_include_directories(decodeheifimage PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/libheif/${OHOS_ARCH}/include)
-

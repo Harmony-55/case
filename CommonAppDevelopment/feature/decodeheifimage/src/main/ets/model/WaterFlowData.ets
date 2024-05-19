@@ -19,12 +19,12 @@ import { image } from '@kit.ImageKit';
  * 图片信息类
  */
 export class ImageInfo {
-  data: image.PixelMap | null= null;
+  data: image.PixelMap | null = null;
   width: number = 0;
   height: number = 0;
   description: string | undefined = undefined;
 
-  constructor(data: image.PixelMap | null, width: number, height:number, description?: string) {
+  constructor(data: image.PixelMap | null, width: number, height: number, description?: string) {
     this.data = data;
     this.width = width;
     this.height = height;

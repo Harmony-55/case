@@ -2,7 +2,7 @@
 
 ### 介绍
 
-高效图像文件格式HEIF（High Efficiency Image File Format）具有更高的图像质量，更高效地压缩算法，在Top应用中大量使用，某些Top应用静态图90%以上都是HEIF图片（.heic后缀）。本示例介绍将[libheif](https://github.com/strukturag/libheif)编译移植到鸿蒙平台，通过网络库[curl](https://curl.se/)请求HEIF图片资源、libheif软解码HEIF图片，最后在瀑布流中加载解码后的HEIF图片。截止本案例发布时间（2024.4），鸿蒙暂不支持HEIF硬解码，本案例HEIF软解码方案可供开发者调试，硬解码不支持的设备也可以使用软解码方案。
+高效图像文件格式HEIF（High Efficiency Image File Format）具有更高的图像质量，更高效的压缩算法，在应用中大量使用，有些应用静态图90%以上都是HEIF图片（.heic后缀）。本示例介绍将[libheif](https://github.com/strukturag/libheif)编译移植到鸿蒙平台，通过网络库[curl](https://curl.se/)请求HEIF图片资源、libheif软解码HEIF图片，最后在瀑布流中加载解码后的HEIF图片的过程。截止本案例发布时间（2024.4），鸿蒙暂不支持HEIF硬解码，本案例HEIF软解码方案可供开发者调试，硬解码不支持的设备也可以使用软解码方案。
 
 ### 效果图预览
 
@@ -14,7 +14,7 @@
 
 ### 实现方案
 
-#### libheif移植
+#### 1.libheif移植
 
 本文在Linux平台上编译libheif，下载[sdk-linux](https://developer.harmonyos.com/deveco-developer-suite/enabling/detail?id=2c0250172ae547efaa8b7b16f85a00a3)并配置好环境变量，然后按照文档[libheif 集成到应用hap](https://gitee.com/openharmony-sig/tpc_c_cplusplus/blob/master/thirdparty/libheif/docs/hap_integrate.md#libheif-%E9%9B%86%E6%88%90%E5%88%B0%E5%BA%94%E7%94%A8hap)的流程进行即可。
 
@@ -22,27 +22,27 @@
 
 根据[libheif github源工程](https://github.com/strukturag/libheif)，libheif解码依赖libde265/ffmpeg，所以还需要集成libd265/ffmpeg。
 
-<img src="./src/main/resources/base/media/libheif_dependency_so.png" alt="img" style="zoom: 67%;" />
+<img src="./src/main/resources/base/media/libheif_dependency_so.png" alt="img" width="300" />
 
 libd265移植参考[ libde265 集成到应用hap](https://gitee.com/openharmony-sig/tpc_c_cplusplus/blob/master/thirdparty/libde265/docs/hap_integrate.md)， libde265文件夹与libheif保持同级目录。
 
 修改thirdparty/libheif/HPKBUILD构建脚本，添加libde265依赖，libde265的编译选项由disable改为enable，这样就可以在libheif编译时链接到libde265。
 
-<img src="./src/main/resources/base/media/HPKBUILD1.png" alt="img" style="zoom:50%;" />
+<img src="./src/main/resources/base/media/HPKBUILD1.png" alt="img" width="300" />
 
-<img src="./src/main/resources/base/media/HPKBUILD2.png" alt="img" style="zoom:50%;" />
+<img src="./src/main/resources/base/media/HPKBUILD2.png" alt="img" width="300" />
 
 最后编译成功的产物可在/lycium/usr下获取，可以看到thirdparty/libheif/HPKBUILD依赖的库都成功编译了，并且查看libheif.so的属性，运行时会依赖libde265.so。
 
-<img src="./src/main/resources/base/media/libheif_compile_result.png" alt="img" style="zoom:50%;" />
+<img src="./src/main/resources/base/media/libheif_compile_result.png" alt="img" width="300" />
 
-<img src="./src/main/resources/base/media/libheif_symbol_info.png" alt="img" style="zoom:50%;" />
+<img src="./src/main/resources/base/media/libheif_symbol_info.png" alt="img" width="300" />
 
-#### 使用curl网络请求HEIF图片
+#### 2.使用curl网络请求HEIF图片
 
 本案例将[网络库curl集成到hap](https://gitee.com/openharmony-sig/tpc_c_cplusplus/blob/master/thirdparty/curl/docs/hap_integrate.md)，这样在Native侧就可以直接请求到HEIF图片，并在Native侧解码，减少跨语言调用开销。
 
-#### 读取HEIF图片
+#### 3.读取HEIF图片
 
 libheif允许开发者从不同的来源（磁盘文件、内存、自定义Reader）读取HEIF图片文件，并将其加载到heif_context中，以便后续操作和处理HEIF内容。
 
@@ -88,7 +88,7 @@ struct heif_error heif_context_read_from_reader(struct heif_context*,
                                                 const struct heif_reading_options*);
 ```
 
-#### 解码HEIF图片
+#### 4.解码HEIF图片
 
 解码函数（heif_decode_image）的主要作用是将HEIF图片处理句柄（heif_image_handle）解码为实际的像素图像，并可以设置colorspace和chroma参数来指定输出图像的色彩空间和色度采样方式，如果不需要更改，可以保持为默认值，解码选项参数option可以设置解码后的质量、缩放等。
 
@@ -103,7 +103,7 @@ heif_image *heif_img;
 heif_decode_image(handle, &heif_img, heif_colorspace_RGB, heif_chroma_interleaved_RGBA, nullptr);
 ```
 
-#### 创建PixelMap
+#### 5.创建PixelMap
 
 ##### 访问heif图像
 
