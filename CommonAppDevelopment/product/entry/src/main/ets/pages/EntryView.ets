@@ -93,14 +93,30 @@ struct EntryView {
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
     } else {
-      NavDestination() {
-        this.navDestinationTitle(name);
-        // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
-        DynamicsRouter.getBuilder(name).builder(param);
+      if (this.getModuleTitle(name) !== null) {
+        // 显示标题
+        NavDestination() {
+          this.navDestinationTitle(name);
+          // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
+          DynamicsRouter.getBuilder(name).builder(param);
+        }
+        .padding({
+          bottom: $r('app.integer.nav_destination_padding_bottom')
+        })
+        .backgroundColor($r('app.color.main_background_color'))
+        .hideTitleBar(true)
+      } else {
+        // 不显示标题
+        NavDestination() {
+          // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
+          DynamicsRouter.getBuilder(name).builder(param);
+        }
+        .padding({
+          bottom: $r('app.integer.nav_destination_padding_bottom_no_title')
+        })
+        .backgroundColor($r('app.color.main_background_color'))
+        .hideTitleBar(true)
       }
-      .padding({ bottom: $r('app.integer.nav_destination_padding_bottom') })
-      .backgroundColor($r('app.color.main_background_color'))
-      .hideTitleBar(true)
     }
   }
 
