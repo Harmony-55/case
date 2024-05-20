@@ -90,7 +90,6 @@ export struct VibrateEffectView {
       Row()
         .width($r('app.string.vibrateeffect_full_size'))
         .height($r('app.integer.vibrateeffect_elements_height'))
-        .backgroundColor($r('app.color.ohos_id_color_background'))
 
       Scroll() {
         // 应用图标
@@ -109,17 +108,13 @@ export struct VibrateEffectView {
           // 协议阅读与勾选
           Column() {
             Row() {
-              Button() {
-                Image(this.confirm ? $r("app.media.vibrateeffect_ic_ok") : $r("app.media.vibrateeffect_ic_default"))
-                  .height($r('app.integer.vibrateeffect_circle_icon_size'))
-                  .width($r('app.integer.vibrateeffect_circle_icon_size'))
-              }
-              .onClick(() => {
-                this.confirm = !this.confirm;
-              })
-              .height($r('app.integer.vibrateeffect_circle_elements_height'))
-              .width($r('app.integer.vibrateeffect_circle_elements_width'))
-              .backgroundColor($r('app.color.ohos_id_color_background'))
+              Image(this.confirm ? $r("app.media.vibrateeffect_ic_ok") : $r("app.media.vibrateeffect_ic_default"))
+                .height($r('app.integer.vibrateeffect_circle_icon_size'))
+                .width($r('app.integer.vibrateeffect_circle_icon_size'))
+                .margin({ right: $r('app.integer.vibrateeffect_flex_margin') })
+                .onClick(() => {
+                  this.confirm = !this.confirm;
+                })
 
               Text() {
                 Span($r('app.string.vibrateeffect_read_and_agreed'))
@@ -220,7 +215,6 @@ export struct VibrateEffectView {
           Text($r('app.string.vibrateeffect_other_login_methods'))
             .fontColor($r('app.color.ohos_id_color_palette8'))
             .fontSize($r('app.string.ohos_id_text_size_body2'))
-            .backgroundColor($r('app.color.ohos_id_color_background'))
             .onClick(() => {
               promptAction.showToast({
                 message: $r('app.string.vibrateeffect_prompt_text')
