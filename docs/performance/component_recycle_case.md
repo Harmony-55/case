@@ -165,7 +165,7 @@ class Temp {
 @Builder
 export function interactiveButton($$: Temp) {
   Row() {
-    // 此处使用`${}`来进行按引用传递，让@Builder感知到数据变化，进行UI刷新
+    // 此处使用$$来进行按引用传递，让@Builder感知到数据变化，进行UI刷新
     Image($$.imageStr)
     Text($$.text)
   }
