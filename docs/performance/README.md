@@ -366,6 +366,7 @@ Row() {
 反例代码如下：
 
 ```typescript
+@Entry
 @Component
 struct ComponentA {
   build() {
@@ -388,6 +389,7 @@ struct ComponentB {
 正例代码如下：
 
 ```typescript
+@Entry
 @Component
 struct ComponentA {
   build() {
