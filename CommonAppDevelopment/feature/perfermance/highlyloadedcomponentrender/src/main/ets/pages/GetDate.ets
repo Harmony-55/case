@@ -14,7 +14,8 @@
  */
 import { LunarDate, solar2lunar } from 'lunar_lite';
 
-const SATURDAY = 6; // 日历表上周六对应的序列号，从周日开始算起，取值0~6
+const SATURDAY: number = 6; // 日历表上周六对应的序列号，从周日开始算起，取值0~6
+const LUNAR_STR: string = '初';
 
 /*
  * 根据指定年份和月份获取该月在日历表上的日期排布数据
@@ -49,7 +50,7 @@ export function dateToLunar(year: number, month: number, day: number): string {
   let lunarDay: string = '';
   const numberDay: number = lunarDate.lunarDay;
   if (numberDay <= 10 && numberDay > 0) {
-    lunarDay = '初' + dayStr[numberDay-1];
+    lunarDay = LUNAR_STR + dayStr[numberDay-1];
   } else {
     const first =
       numberDay.toString().charAt(0) === '1' ? '十' : (numberDay.toString().charAt(0) === '2' ? '廿' : '三');

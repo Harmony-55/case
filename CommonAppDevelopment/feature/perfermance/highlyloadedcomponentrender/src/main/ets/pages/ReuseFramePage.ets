@@ -1,3 +1,18 @@
+/*
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 import { dateToLunar, getMonthDate } from './GetDate';
 import hiTraceMeter from '@ohos.hiTraceMeter';
 import { displaySync } from '@kit.ArkGraphics2D';
@@ -12,8 +27,14 @@ const FRIDAY = '五';
 const SATURDAY = '六';
 const SUNDAY = '日';
 const WEEK: string[] = [SUNDAY, MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY]; // 设置日历周，从周日开始
+const MONTH: string = '月';
+const YEAR: string = '年';
 
 const allDisplaySyncArray: displaySync.DisplaySync[] = [];
+
+/**
+ * 组件复用时，不是一次性放入整个月份的数据，而是将一个月的数据拆分成多份，然后通过DisplaySync的帧回调，每一帧处理一份数据，减少每帧绘制的组件数量，避免掉帧现象的发生
+ */
 
 @AppRouter({ name: "highlyloadedcomponentrender/ReuseFramePage" })
 @Component
@@ -42,7 +63,7 @@ export struct ReuseFramePage {
           }
         }
         const month: Month = {
-          month: i + '月',
+          month: i + MONTH,
           num: i,
           days: monthDays,
           lunarDays: lunarDays,
@@ -68,7 +89,7 @@ export struct ReuseFramePage {
 
   build() {
     Column() {
-      Text(this.currentYear + "年")
+      Text(this.currentYear + YEAR)
         .width($r('app.string.percent_100'))
         .height($r('app.integer.highlyloadedcomponentrender_year_height'))
         .fontSize($r('app.integer.highlyloadedcomponentrender_year_font_size'))
@@ -174,7 +195,7 @@ struct ItemView {
           hiTraceMeter.startTrace("reuse_" + this.step, 1);
           const start: number = this.MAX_EVERY_FRAME * (this.step - 1);
           const end: number = (this.MAX_EVERY_FRAME * this.step) > this.temp[0].days.length ?
-            this.temp[0].days.length : this.MAX_EVERY_FRAME * this.step;
+          this.temp[0].days.length : this.MAX_EVERY_FRAME * this.step;
           for (let i = start; i < end; i++) {
             this.days[i] = this.temp[0].days[i];
             this.lunarDays[i] = this.temp[0].lunarDays[i];
@@ -205,7 +226,7 @@ struct ItemView {
           .fontSize($r('app.integer.highlyloadedcomponentrender_week_font_size'))
           .width($r('app.integer.highlyloadedcomponentrender_week_width'))
           .height($r('app.integer.highlyloadedcomponentrender_week_height'))
-          .fontColor(weekday === '日' || weekday === '六' ? Color.Red : Color.Black)
+          .fontColor(weekday === SUNDAY || weekday === SATURDAY ? Color.Red : Color.Black)
           .borderRadius($r('app.integer.highlyloadedcomponentrender_week_border_radius'))
           .textAlign(TextAlign.Center)
           .layoutWeight(1)
@@ -225,7 +246,8 @@ struct ItemView {
         .borderRadius($r('app.integer.highlyloadedcomponentrender_day_border_radius'))
         .textAlign(TextAlign.Center)
         .opacity(day === 0 ? 0 : 1) // 将日期数组中为0的都设置为不显示，即不显示上个月和下个月的内容
-        .backgroundColor(day === this.currentDay && this.monthNumber === this.currentMonth ? $r('app.color.ohos_id_color_palette9') : Color.Transparent)
+        .backgroundColor(day === this.currentDay && this.monthNumber === this.currentMonth ?
+        $r('app.color.ohos_id_color_palette9') : Color.Transparent)
         .layoutWeight(1)
       }, (index: number): string => index.toString())
     }
