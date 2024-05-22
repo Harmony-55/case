@@ -111,8 +111,8 @@ export struct Tab {
               .id(this.numbers.indexOf(day) === SELECT_INDEX ? 'test' : '')
               .onAreaChange((oldValue: Area, newValue: Area) => {
                 if (this.numbers.indexOf(day) === SELECT_INDEX) {
-                  this.PosX = Number(newValue.width) / RADIUS;
-                  this.PosY = Number(newValue.globalPosition.y);
+                  this.PosX = Number(newValue.width) / RADIUS + 3;
+                  this.PosY = Number(newValue.globalPosition.y) - 40;
                 }
               })
             })
