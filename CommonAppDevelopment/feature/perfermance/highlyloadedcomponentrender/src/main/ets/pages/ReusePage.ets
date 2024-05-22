@@ -1,3 +1,18 @@
+/*
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 import { dateToLunar, getMonthDate } from './GetDate';
 import hiTraceMeter from '@ohos.hiTraceMeter';
 import { displaySync } from '@kit.ArkGraphics2D';
@@ -12,6 +27,12 @@ const FRIDAY = '五';
 const SATURDAY = '六';
 const SUNDAY = '日';
 const WEEK: string[] = [SUNDAY, MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY]; // 设置日历周，从周日开始
+const MONTH: string = '月';
+const YEAR: string = '年';
+
+/**
+ * 通过组件复用，加载每个月份的数据，当数据量较多时，快速滑动到底部，会出现掉帧的情况。
+ */
 
 @AppRouter({ name: "highlyloadedcomponentrender/ReusePage" })
 @Component
@@ -40,7 +61,7 @@ export struct ReusePage {
           }
         }
         const month: Month = {
-          month: i + '月',
+          month: i + MONTH,
           num: i,
           days: monthDays,
           lunarDays: lunarDays,
@@ -58,7 +79,7 @@ export struct ReusePage {
 
   build() {
     Column() {
-      Text(this.currentYear + "年")
+      Text(this.currentYear + YEAR)
         .width($r('app.string.percent_100'))
         .height($r('app.integer.highlyloadedcomponentrender_year_height'))
         .fontSize($r('app.integer.highlyloadedcomponentrender_year_font_size'))
@@ -132,7 +153,7 @@ struct ItemView {
           .fontSize($r('app.integer.highlyloadedcomponentrender_week_font_size'))
           .width($r('app.integer.highlyloadedcomponentrender_week_width'))
           .height($r('app.integer.highlyloadedcomponentrender_week_height'))
-          .fontColor(weekday === '日' || weekday === '六' ? Color.Red : Color.Black)
+          .fontColor(weekday === SUNDAY || weekday === SATURDAY ? Color.Red : Color.Black)
           .borderRadius($r('app.integer.highlyloadedcomponentrender_week_border_radius'))
           .textAlign(TextAlign.Center)
           .layoutWeight(1)

@@ -17,8 +17,8 @@ export interface Month {
   month: string; // 具体年月
   num: number; // 月份
   days: number[]; // 该月日期
-  lunarDays: string[];
-  year:number;
+  lunarDays: string[];// 农历日期
+  year:number; // 年份
 }
 
 /**
