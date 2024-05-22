@@ -83,9 +83,6 @@ export class DynamicsRouter {
     }
     // 根据路由名获取路由信息
     let routerInfo: AppRouterInfo = DynamicsRouter.routerMap.get(name)!;
-    if (Interceptor.interceptor(name, param)) {
-      return;
-    }
     // 如果是第一次跳转，则需要动态引入模块
     if (!DynamicsRouter.builderMap.has(name)) {
       // 动态引用模块，如“@ohos/addressexchange”，和entry/oh-package.json中配置的模块名相同
@@ -93,6 +90,10 @@ export class DynamicsRouter {
         .then((module: ESObject) => {
           // 通过路由注册方法注册路由
           module[routerInfo.registerFunction!](routerInfo);
+          // TODO：知识点：在路由模块的动态路由.pushUri()中调用拦截方法，此处必须等待动态路由加载完成后再进行拦截，否则页面加载不成功，导致无法注册拦截的函数，出现首次拦截失效。
+          if (Interceptor.interceptor(name, param)) {
+            return;
+          }
           // 跳转页面
           DynamicsRouter.navPathStack.pushPath({ name: name, param: param });
         })
@@ -100,6 +101,10 @@ export class DynamicsRouter {
           logger.error(`promise import module failed, error code:${error.code}, message:${error.message}`);
         });
     } else {
+      // TODO：知识点：除首次跳转后，之后的每次跳转都需进行路由拦截。
+      if (Interceptor.interceptor(name, param)) {
+        return;
+      }
       // 如果已经跳转过，则直接跳转，不需要重新动态引用
       DynamicsRouter.navPathStack.pushPath({ name: name, param: param });
       DynamicsRouter.pushRouterStack(routerInfo);

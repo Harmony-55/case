@@ -82,8 +82,8 @@
      ...
    }
    .onAreaChange((oldValue: Area, newValue: Area) => {
-     this.PosX = Number(newValue.width) / RADIUS;// 此案例需获取此组件宽度的一半，作为演示
-     this.PosY = Number(newValue.globalPosition.y);
+     this.PosX = Number(newValue.width) / RADIUS + 3; // 引导文字的x坐标
+     this.PosY = Number(newValue.globalPosition.y) - 40; // 引导文字的y坐标
    })
    ```
 
