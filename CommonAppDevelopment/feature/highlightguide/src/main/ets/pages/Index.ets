@@ -89,6 +89,7 @@ export struct HighLightGuide {
   @Provide PosX: number = 0;
   @Provide PosY: number = 0;
   @State firstIndicatorHeight: number = 0;
+  topRectHeight: number | undefined = AppStorage.get("statusHeight");
 
   aboutToAppear() {
     // 自定义高光形状
@@ -178,7 +179,8 @@ export struct HighLightGuide {
       this.firstIndicatorHeight = Number(newValue.height);
     })
     .width('100%')
-    .position({ x: this.PosX, y: this.PosY - this.firstIndicatorHeight })
+    // position坐标是以页面顶部中心为原点，不包括系统状态栏
+    .position({ x: this.PosX, y: this.PosY - this.firstIndicatorHeight - px2vp(this.topRectHeight) })
     .alignItems(HorizontalAlign.Center)
   }
 
