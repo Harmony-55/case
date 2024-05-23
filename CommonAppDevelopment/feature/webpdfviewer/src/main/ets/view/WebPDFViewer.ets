@@ -161,7 +161,7 @@ struct RemotePDFViewer {
         .domStorageAccess(true) // 设置是否开启文档对象模型存储接口（DOM Storage API）权限，默认未开启。
         .onErrorReceive((event) => {
           if (event) {
-            promptAction.showToast({ message: event.error.getErrorInfo() });
+            promptAction.showToast({ message: event.error.getErrorInfo(),bottom:'45%' });
           }
         })
     }
