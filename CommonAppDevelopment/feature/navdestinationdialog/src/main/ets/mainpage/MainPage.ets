@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { DynamicsRouter, AppRouter } from '@ohos/dynamicsrouter/Index';
 import { showCaseOnly } from '../common/Utils';
 import Consts from '../common/Constants';
 import { logger } from '@ohos/base/Index';
@@ -27,6 +27,7 @@ import { logger } from '@ohos/base/Index';
 
 const TAG: string = Consts.MAIN_PAGE_TAG;
 
+@AppRouter({ name: "navdestinationdialog/NavDestinationDialog" })
 @Component
 export struct NavDestinationDialog {
   @LocalStorageLink('ndDialogHeight') ndDialogHeight: number = 0;
@@ -62,7 +63,7 @@ export struct NavDestinationDialog {
           this.ndDialogHeight = this.ndPageHeight * Consts.COMMENT_DIALOG_SCALE;
         })
 
-        DynamicsRouter.push(RouterInfo.NAVDESTINATION_COMMENT_DIALOG)
+        // DynamicsRouter.push(RouterInfo.NAVDESTINATION_COMMENT_DIALOG) // TODO: 新路由没有push方法
         logger.info(TAG, `open dialog`);
       })
     }
@@ -164,6 +165,3 @@ export struct NavDestinationDialog {
 export function getEventPropagation(): void {
   NavDestinationDialog();
 }
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.NAVDESTINATION_DIALOG,wrapBuilder(getEventPropagation));

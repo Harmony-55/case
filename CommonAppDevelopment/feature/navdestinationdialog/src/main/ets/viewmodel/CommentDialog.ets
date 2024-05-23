@@ -12,13 +12,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 import { logger } from '@ohos/base/Index';
 import { Comment } from './Comment';
 import Consts from '../common/Constants';
 
 const TAG: string = Consts.DIALOG_PAGE_TAG;
 
+@AppRouter({ name: "navdestinationdialog/CommentDialog" })
 @Component
 export struct CommentDialog {
   @LocalStorageProp('ndPageHeight') ndPageHeight: number = 0;
@@ -124,7 +125,7 @@ export struct CommentDialog {
       duration: Consts.COMMENT_DIALOG_CLOSE_DURATION,
       curve: Curve.FastOutLinearIn,
       onFinish: () => {
-        DynamicsRouter.pop();
+        // DynamicsRouter.pop(); // TODO: 新路由没有pop方法
       } }, () => {
         this.ndDialogHeight = 0;
       });
@@ -148,6 +149,3 @@ export struct CommentDialog {
 export function getCommentDialog(): void {
   CommentDialog();
 }
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.NAVDESTINATION_COMMENT_DIALOG, wrapBuilder(getCommentDialog));
