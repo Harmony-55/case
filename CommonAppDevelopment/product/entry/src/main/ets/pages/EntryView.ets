@@ -33,6 +33,7 @@ struct EntryView {
   @State curFoldStatus: number = 0;
 
   private readonly miniPlayerAnimationPage: string ='miniplayeranimation/MiniPlayerAnimation';
+  private readonly mediaFullScreenPage: string ='mediafullscreen/MediaFullScreen';
   private readonly loginPage: string = 'multimodaltransion/HalfModalWindow';
   private screenW: number = px2vp(display.getDefaultDisplaySync().width);
   private readonly DEVICESIZE: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
@@ -84,8 +85,8 @@ struct EntryView {
       // 登录页是半模态，需要背景透明，设置为DIALOG
       .mode(NavDestinationMode.DIALOG)
       .hideTitleBar(true)
-    } else if (this.miniPlayerAnimationPage === name) {
-      // 音乐播放转场一镜到底案例需要全屏显示
+    } else if (this.miniPlayerAnimationPage === name || this.mediaFullScreenPage === name) {
+      // 音乐播放转场一镜到底案例或视频全屏切换案例需要全屏显示
       NavDestination() {
         // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
         DynamicsRouter.getBuilder(name).builder(param);
