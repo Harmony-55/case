@@ -45,6 +45,7 @@ export struct Tab {
       Image(icon)
         .width($r('app.integer.highlightguide_builder_size'))
         .height($r('app.integer.highlightguide_builder_size'))
+        .fillColor(this.currentIndex === index ? $r('app.color.highlightguide_select_font_color') : $r('app.color.highlightguide_unselect_font_color'))
 
       Text(name)
         .fontColor(this.currentIndex === index ? this.selectedFontColor : this.fontColor)
