@@ -36,7 +36,7 @@ import {
   removeUIContext
 } from '@ohos/etswrapper/Index';
 // 引用异常处理模块
-// import { eventSubscription } from '@ohos/applicationexception/Index'; // TODO: 此处新路由修改中，暂时屏蔽
+import { eventSubscription } from '@ohos/applicationexception/Index';
 import { preloadSOByTaskPool } from '@ohos/nativerawfile/Index';
 import { GlobalContext } from '@ohos/danmakuflamemaster';
 import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
@@ -64,7 +64,7 @@ export default class EntryAbility extends UIAbility {
     // 绑定上下文信息
     AppStorage.setOrCreate('context', this.context);
     // 事件订阅(获取上次异常退出信息)
-    // eventSubscription(); // TODO: 此处新路由修改中，暂时屏蔽
+    eventSubscription();
     /**
      * 在Ability的onCreate周期函数中和后续的应用声明周期函数中可以使用TaskPool子线程预加载so库，后续通过句柄调用库中的native方法。
      * 此处在Ability的onCreate周期函数中使用TaskPool子线程预加载so库，加载完成后在nativerawfile模块中使用。
