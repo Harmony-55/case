@@ -133,11 +133,11 @@ export default class EntryAbility extends UIAbility {
       let displayClass: display.Display | null = null;
       try {
         displayClass = display.getDefaultDisplaySync();
+        console.info('Succeeded to obtain the default display object. Code: ' + JSON.stringify(displayClass));
         screenHeight = displayClass.height;
       } catch (exception) {
         console.error('Failed to obtain the default display object. Code: ' + JSON.stringify(exception));
       }
-      console.error('Succeeded to obtain the default display object. Code: ' + JSON.stringify(displayClass));
       // 存储当前窗口高度
       AppStorage.setOrCreate('screenHeight', screenHeight);
 
@@ -148,6 +148,17 @@ export default class EntryAbility extends UIAbility {
       windowClass.on('keyboardHeightChange', (data) => {
         AppStorage.setOrCreate('keyboardHeight', data - bottomAvoidArea);
       })
+
+      // window的宽度
+      let windowWidth: number = 0;
+      try {
+        const windowProperties = windowClass.getWindowProperties();
+        windowWidth = windowProperties.windowRect.width;
+        console.info("Succeeded to obtain the window properties. Window width: ", windowWidth)
+      } catch (exception) {
+        console.error('Failed to obtain the window properties. Code: ' + JSON.stringify(exception));
+      }
+      AppStorage.setOrCreate("windowWidth", windowWidth);
     });
 
     // 获取当前的颜色模式并保存
