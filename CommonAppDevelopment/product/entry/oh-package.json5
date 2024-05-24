@@ -229,5 +229,7 @@
     "@ohos/watermark": "file:../../feature/watermark",
     // 自定义Stepper
     "@ohos/customstepper": "file:../../feature/customstepper",
+    // NavDestination弹窗
+    "@ohos/navdestinationdialog": "file:../../feature/navdestinationdialog",
   }
 }

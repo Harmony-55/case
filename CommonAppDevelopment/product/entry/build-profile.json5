@@ -131,6 +131,7 @@
           "@ohos/textoverflow",
           "@ohos/watermark",
           "@ohos/customstepper",
+          "@ohos/navdestinationdialog",
         ]
       }
     }
