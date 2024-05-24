@@ -23,19 +23,16 @@ let dataPreferencesManager: dataPreferences.Preferences = {} as dataPreferences.
 
 export class PreferencesManager {
   // 获取Preferences实例
-  public static getPreferences(faultDataSource: FaultDataSource): void {
+  public static async getPreferences(faultDataSource: FaultDataSource): Promise<void> {
     logger.info('getPreferences start.');
     try {
-      dataPreferences.getPreferences(AppStorage.get('context'), 'myStore', (err: BusinessError, val: dataPreferences.Preferences) => {
-        if (err) {
-          return;
-        }
-        dataPreferencesManager = val;
-        logger.info('Succeeded in getting preferences.');
-        // 获取异常信息
-        PreferencesManager.getFaultMessage(faultDataSource);
-        PreferencesManager.getFaultSign();
-      })
+      let val: dataPreferences.Preferences = await (dataPreferences.getPreferences(AppStorage.get('context'),
+        'myStore') as Promise<dataPreferences.Preferences>);
+      dataPreferencesManager = val;
+      logger.info('Succeeded in getting preferences.');
+      // 获取异常信息
+      await PreferencesManager.getFaultMessage(faultDataSource);
+      await PreferencesManager.getFaultSign();
     } catch (err) {
       logger.error("Failed to get preferences");
     }
@@ -45,7 +42,7 @@ export class PreferencesManager {
    * 存储数据异常信息
    * @param faultMessage 异常信息集合
    */
-  public static putFaultMessage(faultMessage: Array<string>): void {
+  public static async putFaultMessage(faultMessage: Array<string>): Promise<void> {
     logger.info(`putMessage start`);
     try {
       // TODO：知识点：通过 dataPreferencesManager.put方法存储数据
@@ -68,23 +65,21 @@ export class PreferencesManager {
    * 获取数据异常信息
    * @param faultMessage 异常信息集合
    */
-  public static getFaultMessage(faultDataSource: FaultDataSource):void {
+  public static async getFaultMessage(faultDataSource: FaultDataSource): Promise<void> {
     logger.info(`getFaultMessage start`);
     try {
       // TODO：知识点：通过dataPreferencesManager.get方法获取异常信息数据
-      const promise = dataPreferencesManager.get('faultMessage', []);
-      promise.then(async (data: dataPreferences.ValueType) => {
-        if (typeof data === 'string') {
-          const faultData: Array<string> = JSON.parse(data);
-          // 将异常数据添加到懒加载数据源中
-          faultData.forEach((item: string) => {
-            faultDataSource.pushData(item);
-          })
-          // 双向数据绑定懒加载数据源长度，更新数据源长度
-          AppStorage.setOrCreate('faultDataSourceLength', faultDataSource.totalCount())
-          logger.info('Succeeded in getting value of faultMessage.');
-        }
-      })
+      const data: dataPreferences.ValueType = await dataPreferencesManager.get('faultMessage', []);
+      if (typeof data === 'string') {
+        const faultData: Array<string> = JSON.parse(data);
+        // 将异常数据添加到懒加载数据源中
+        faultData.forEach((item: string) => {
+          faultDataSource.pushData(item);
+        })
+        // 双向数据绑定懒加载数据源长度，更新数据源长度
+        AppStorage.setOrCreate('faultDataSourceLength', faultDataSource.totalCount())
+        logger.info('Succeeded in getting value of faultMessage.');
+      }
     } catch (err) {
       logger.error("Failed to get value of 'catch err'. code =" + err.code + ", message =" + err.message);
     }
@@ -93,7 +88,7 @@ export class PreferencesManager {
   /**
    * 存储数据标识
    */
-  public static putFaultSign():void {
+  public static async putFaultSign(): Promise<void> {
     logger.info(`putMessage start`);
     try {
       // TODO：知识点：通过 dataPreferencesManager.put方法存储数据
@@ -113,18 +108,16 @@ export class PreferencesManager {
   /**
    * 获取数据异常信息
    */
-  public static getFaultSign():void {
+  public static async getFaultSign(): Promise<void> {
     logger.info(`getFaultMessage start`);
     let faultSign: boolean = false;
     try {
       // TODO：知识点：通过dataPreferencesManager.get方法获取异常标识
-      const promise = dataPreferencesManager.get('faultSign', faultSign);
-      promise.then((data: dataPreferences.ValueType) => {
-        if (typeof data === 'string') {
-          faultSign = JSON.parse(data);
-          AppStorage.setOrCreate('faultSign', faultSign);
-        }
-      })
+      const data: dataPreferences.ValueType = await dataPreferencesManager.get('faultSign', faultSign);
+      if (typeof data === 'string') {
+        faultSign = JSON.parse(data);
+        AppStorage.setOrCreate('faultSign', faultSign);
+      }
     } catch (err) {
       logger.error("getFaultSign Failed to get value of 'catch err'. code =" + err.code + ", message =" + err.message);
     }
