@@ -157,6 +157,7 @@
    |   |---watermark                      // 水印案例
    |   |---textoverflow                   // textOverflow长文本省略
    |   |---fadingedge                     // 边缘渐变实现
+   |   |---customstepper                  // 自定义Stepper
    |---libs
    |---product 
    |   |---entry                          // 产品定制层-应用入口
@@ -188,9 +189,16 @@
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/functional_scenes.gif" width="200">
 
 **下面是详细的案例列表：**
+
+#### 119.自动生成动态路由（0523更新）
+
+本示例将介绍如何使用装饰器和插件，自动生成动态路由表，并通过动态路由跳转到模块中的页面，以及如何使用动态import的方式加载模块。[详细说明文档](./CommonAppDevelopment/feature/routermodule/README_AUTO_GENERATE.md)
+
 #### 118.使用GTest测试C++案例（0521更新）
 
 本案例介绍如何在HarmonyNext应用中接入GTest测试框架测试C++代码。[详细说明文档](./CommonAppDevelopment/doc/GTEST_ADAPATATION.md)
+
+<img src="./CommonAppDevelopment/feature/nativesavepictosandbox/src/main/resources/rawfile/test_pass.png" width="200">
 
 #### 117.自定义Stepper（0516更新）
 
