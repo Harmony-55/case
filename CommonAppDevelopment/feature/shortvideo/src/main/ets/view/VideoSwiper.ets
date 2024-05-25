@@ -97,7 +97,10 @@ export struct VideoSwiper {
   }
 
   // 页面隐藏时，视频停止播放
-  onPageHide() {
+  aboutToDisappear() {
+    if (this.isShowGlobalStateDialog) {
+      GlobalStateDialogManager.operateGlobalStateDialog({ isShowGlobalStateDialog: false });
+    }
     this.data.getData(this.index).controller.pause();
   }
 
