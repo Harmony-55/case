@@ -176,8 +176,7 @@ export struct VotingComponent {
           // TODO：知识点3：使用绘制组件Polygon投票组件中间的平行四边形空隙效果
           Polygon()
             .points(this.points)
-            .fill(Color.White)
-            .stroke(Color.White)
+            .fill($r("app.color.voting_component_pk"))
             .antiAlias(true)
             .width($r("app.integer.voting_component_polygon_width"))
             .height($r("app.integer.voting_component_polygon_height"))
