@@ -111,7 +111,7 @@ export struct MediaFullScreen {
       .layoutWeight(LAYOUT_WEIGHT)
     }
     .hideTitleBar(true)
-    // TODO：知识点：返回时通过弹窗拦截，点击弹窗不保存按钮直接返回主界面，点击保存按钮将数据写入到preferences实例中，持久化存储数据
+    // TODO：知识点：返回时进行判断，如果在非全屏状态则返回首页，否则仅退出全屏
     .onBackPressed(() => {
       if (this.selectedVideo === '') {
         DynamicsRouter.popAppRouter();
