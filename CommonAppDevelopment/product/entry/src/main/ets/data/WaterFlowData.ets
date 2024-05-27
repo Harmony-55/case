@@ -126,4 +126,5 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r("app.media.text_expand"), '文字展开收起案例', 'textexpand/TextExpand', 'UI布局', 2),
   new SceneModuleInfo($r("app.media.water_mark"), '水印案例', 'watermark/MainView', '其他', 2),
   new SceneModuleInfo($r("app.media.custom_stepper"), '自定义Stepper', 'customstepper/CustomStepperView', 'UI布局', 2),
+  new SceneModuleInfo($r("app.media.search_swiper"), '搜索框热搜词自动滚动', 'searchswiper/SearchSwiper', '动效', 2),
 ]

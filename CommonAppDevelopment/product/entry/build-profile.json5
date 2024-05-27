@@ -132,6 +132,7 @@
           "@ohos/watermark",
           "@ohos/customstepper",
           "@ohos/navdestinationdialog",
+          "@ohos/searchswiper",
         ]
       }
     }
