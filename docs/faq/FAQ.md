@@ -10,21 +10,165 @@
 ![alt text](image.png)  
 点击 'Upgrade'后可解决
 
-#### 2、案例如何适配4.1版本的IDE?
-当前的案例适配为5.0.3.200版本的IDE, 使用 4.1.3.700版本的IDE 案例不能正常运行。  
-解决方法：  
+#### 2、案例如何适配5.0.3.300以下版本的IDE?
+
+5.0.3.300版本的IDE与之前版本的IDE都不兼容，需修改如下配置进行适配：  
+
+1. 在build-profile.json5中的product里增加`compileSdkVersion`，如下：
+    ```typescript
+    {
+      "name": "default",
+      "signingConfig": "default",
+      "compileSdkVersion": '5.0.0(12)',
+      "compatibleSdkVersion": '5.0.0(12)',
+      "runtimeOS": "HarmonyOS"
+    }
+    ```
+2. 添加hvigorw文件：
+    ```
+    #!/bin/bash
+
+    # ----------------------------------------------------------------------------
+    #  Hvigor startup script, version 1.0.0
+    #
+    #  Required ENV vars:
+    #  ------------------
+    #    NODE_HOME - location of a Node home dir
+    #    or
+    #    Add /usr/local/nodejs/bin to the PATH environment variable
+    # ----------------------------------------------------------------------------
+
+    HVIGOR_APP_HOME="`pwd -P`"
+    HVIGOR_WRAPPER_SCRIPT=${HVIGOR_APP_HOME}/hvigor/hvigor-wrapper.js
+    warn() {
+    	echo ""
+    	echo -e "\033[1;33m`date '+[%Y-%m-%d %H:%M:%S]'`$@\033[0m"
+    }
+
+    error() {
+    	echo ""
+    	echo -e "\033[1;31m`date '+[%Y-%m-%d %H:%M:%S]'`$@\033[0m"
+    }
+
+    fail() {
+    	error "$@"
+    	exit 1
+    }
+
+    # Determine node to start hvigor wrapper script
+    if [ -n "${NODE_HOME}" ];then
+       EXECUTABLE_NODE="${NODE_HOME}/bin/node"
+       if [ ! -x "$EXECUTABLE_NODE" ];then
+           fail "ERROR: NODE_HOME is set to an invalid directory,check $NODE_HOME\n\nPlease set NODE_HOME in your environment to the location where your nodejs installed"
+       fi
+    else
+       EXECUTABLE_NODE="node"
+       which ${EXECUTABLE_NODE} > /dev/null 2>&1 || fail "ERROR: NODE_HOME is not set and not 'node' command found in your path"
+    fi
+
+    # Check hvigor wrapper script
+    if [ ! -r "$HVIGOR_WRAPPER_SCRIPT" ];then
+    	fail "ERROR: Couldn't find hvigor/hvigor-wrapper.js in ${HVIGOR_APP_HOME}"
+    fi
+
+    # start hvigor-wrapper script
+    exec "${EXECUTABLE_NODE}" \
+    	"${HVIGOR_WRAPPER_SCRIPT}" "$@"
+    ```
+3. 添加hvigorw.bat文件:
+    ```bash
+    @if "%DEBUG%" == "" @echo off
+    @rem ##########################################################################
+    @rem
+    @rem  Hvigor startup script for Windows
+    @rem
+    @rem ##########################################################################
+
+    @rem Set local scope for the variables with windows NT shell
+    if "%OS%"=="Windows_NT" setlocal
+
+    set DIRNAME=%~dp0
+    if "%DIRNAME%" == "" set DIRNAME=.
+    set APP_BASE_NAME=%~n0
+    set APP_HOME=%DIRNAME%
+
+    @rem Resolve any "." and ".." in APP_HOME to make it shorter.
+    for %%i in ("%APP_HOME%") do set APP_HOME=%%~fi
+
+    set WRAPPER_MODULE_PATH=%APP_HOME%\hvigor\hvigor-wrapper.js
+    set NODE_EXE=node.exe
+
+    goto start
+
+    :start
+    @rem Find node.exe
+    if defined NODE_HOME goto findNodeFromNodeHome
+
+    %NODE_EXE% --version >NUL 2>&1
+    if "%ERRORLEVEL%" == "0" goto execute
+
+    echo.
+    echo ERROR: NODE_HOME is not set and no 'node' command could be found in your PATH.
+    echo.
+    echo Please set the NODE_HOME variable in your environment to match the
+    echo location of your NodeJs installation.
+
+    goto fail
+
+    :findNodeFromNodeHome
+    set NODE_HOME=%NODE_HOME:"=%
+    set NODE_EXE_PATH=%NODE_HOME%/%NODE_EXE%
+
+    if exist "%NODE_EXE_PATH%" goto execute
+    echo.
+    echo ERROR: NODE_HOME is not set and no 'node' command could be found in your PATH.
+    echo.
+    echo Please set the NODE_HOME variable in your environment to match the
+    echo location of your NodeJs installation.
+
+    goto fail
+
+    :execute
+    @rem Execute hvigor
+    "%NODE_EXE%" "%WRAPPER_MODULE_PATH%" %*
+
+    if "%ERRORLEVEL%" == "0" goto hvigorwEnd
+
+    :fail
+    exit /b 1
+
+    :hvigorwEnd
+    if "%OS%" == "Windows_NT" endlocal
+
+    :end
+    ```
+4. 将oh-package.json5中的`"modelVersion": "5.0.0",`删除。
+
+5. 将hvigor/hvigor-config.json5修改为当前工程的本地dependencies依赖（版本号与本地相同）：
+    ```
+    {
+	    "hvigorVersion": "file:../dependencies/hvigor-4.3.0.tgz", 
+	    "dependencies": {
+	    	"@ohos/hvigor-ohos-plugin": "file:../dependencies/hvigor-ohos-plugin-4.3.0.tgz",
+	    	"@app/ets-generator": "file:../libs/autobuildrouter-1.0.0.tgz"
+	    }
+    }
+    ```
+6. 根据提示同步hvigor和工程。
+
+#### 3、案例如何适配4.1版本的IDE?
+
+当前的案例适配为5.0.3.300版本的IDE, 使用 4.1.3.700版本的IDE 案例不能正常运行。  
+解决方法，先按照2的操作修改，然后进行如下操作：  
 build-profile.json5文中修改配置如下图：  
 ![alt text](image-2.png)  
-hvigor-config.json5文件中修改配置如下图：  
+hvigor/hvigor-config.json5文件中修改配置如下图：  
 ![alt text](image-3.png)
-#### 3、案例适配5.0.3.300版本的IDE?
-
-5.0.3.300版本的IDE与之前版本的IDE都不兼容，需参考如下链接进行适配：  
-https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-integrated-project-migration-0000001900435341-V5
-
 
 ### 案例相关
+
 #### 1、如何将开发案例放入自己的构建的项目
+
 当前工程的每一个案例都是一个Har包。如果需要将开发案例放入自己的项目，可在本地以Har包的形式引用，相关的配置项需要根据项目自行修改适配。
 
 可参考如下链接：
