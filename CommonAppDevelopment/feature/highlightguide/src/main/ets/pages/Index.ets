@@ -89,6 +89,7 @@ export struct HighLightGuide {
   @Provide PosX: number = 0;
   @Provide PosY: number = 0;
   @State firstIndicatorHeight: number = 0;
+  topRectHeight: number | undefined = AppStorage.get("statusHeight");
 
   aboutToAppear() {
     // 自定义高光形状
@@ -115,6 +116,7 @@ export struct HighLightGuide {
         .setEnterAnimation(this.enterAnimatorParam)
         .setExitAnimation(this.exitAnimatorParam))
       .addGuidePage(GuidePage.newInstance()// 设定第二处提示
+        .setEverywhereCancelable(false) // 要求用户点击"我知道了"才能关闭提示
         .setHighLightIndicator(this.secondIndicator)
         .setEnterAnimation(this.enterAnimatorParam)
         .setExitAnimation(this.exitAnimatorParam))
@@ -178,7 +180,8 @@ export struct HighLightGuide {
       this.firstIndicatorHeight = Number(newValue.height);
     })
     .width('100%')
-    .position({ x: this.PosX, y: this.PosY - this.firstIndicatorHeight })
+    // position坐标是以页面顶部中心为原点，不包括系统状态栏
+    .position({ x: this.PosX, y: this.PosY - this.firstIndicatorHeight - px2vp(this.topRectHeight) })
     .alignItems(HorizontalAlign.Center)
   }
 
@@ -226,6 +229,7 @@ export struct HighLightGuide {
               color: $r('app.color.highlightguide_toast_success_back_ground')
             }
           ],
+          isModal: false
         }).then(() => {
           if (this.controller) {
             this.controller.remove();
