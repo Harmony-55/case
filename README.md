@@ -158,6 +158,7 @@
    |   |---textoverflow                   // textOverflow长文本省略
    |   |---fadingedge                     // 边缘渐变实现
    |   |---customstepper                  // 自定义Stepper
+   |   |---searchswiper                   // 搜索框热搜词自动滚动
    |---libs
    |---product 
    |   |---entry                          // 产品定制层-应用入口
@@ -189,6 +190,12 @@
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/functional_scenes.gif" width="200">
 
 **下面是详细的案例列表：**
+
+#### 120.搜索框热搜词自动滚动（0527更新）
+
+本示例介绍使用TextInput组件与Swiper组件实现搜索框内热搜词自动切换。[详细说明文档](./CommonAppDevelopment/feature/searchswiper/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/search_swiper.gif" width="200">
 
 #### 119.自动生成动态路由（0523更新）
 

@@ -512,6 +512,10 @@
     {
       "name": "navdestinationdialog",
       "srcPath": "./feature/navdestinationdialog"
+    },
+    {
+      "name": "searchswiper",
+      "srcPath": "./feature/searchswiper"
     }
   ]
 }
