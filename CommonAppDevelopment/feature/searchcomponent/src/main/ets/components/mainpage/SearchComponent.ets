@@ -78,6 +78,9 @@ export struct SearchComponent {
         }
       }
     }
+    if (value !== '' && newListData.length === 0) {
+      promptAction.showToast({ message: $r('app.string.search_component_content_alarm') });
+    }
     // 判断是否有输入的值
     if (value.length !== 0) {
       this.searchNewListData = newListData;
@@ -95,10 +98,7 @@ export struct SearchComponent {
     animateTo({
       duration: 100,
       // 构造插值器弹簧曲线对象，生成一条从0到1的动画曲线
-      curve: curves.interpolatingSpring(0, 1, 324, 38),
-      onFinish: () => {
-        this.geometryId = '';
-      }
+      curve: curves.interpolatingSpring(0, 1, 324, 38)
     }, () => {
       this.isSearchPageShow = true;
     })
@@ -112,10 +112,7 @@ export struct SearchComponent {
     this.geometryId = 'search';
     animateTo({
       // 构造插值器弹簧曲线对象，生成一条从0到1的动画曲线
-      curve: curves.interpolatingSpring(0, 1, 342, 38),
-      onFinish: () => {
-        this.geometryId = '';
-      }
+      curve: curves.interpolatingSpring(0, 1, 342, 38)
     }, () => {
       this.searchNewListData = [];
       this.isSearchPageShow = false;
@@ -127,10 +124,7 @@ export struct SearchComponent {
     this.geometryId = 'search';
     animateTo({
       curve: Curve.Ease,
-      duration: 20,
-      onFinish: () => {
-        this.geometryId = '';
-      }
+      duration: 20
     }, () => {
       this.searchNewListData = [];
       this.isSearchPageShow = false;
@@ -215,7 +209,8 @@ export struct SearchComponent {
               })
             })
         }
-        .visibility(this.searchHistoryData.length === 0 || this.searchContext.length !== 0 || this.searchNewListData.length !== 0 ? Visibility.None : Visibility.Visible) // 没有搜索历史时隐藏
+        .visibility(this.searchHistoryData.length === 0 || this.searchContext.length !== 0 ||
+          this.searchNewListData.length !== 0 ? Visibility.None : Visibility.Visible) // 没有搜索历史时隐藏
         .height($r('app.string.search_component_search_history_delete_size'))
         .width('100%')
         .margin({ top: $r('app.string.search_component_search_history_text_padding_margin1') })
@@ -250,9 +245,11 @@ export struct SearchComponent {
           }
           .margin({ top: $r('app.string.search_component_search_history_text_padding_margin3') })
         }
+        .scrollBar(BarState.Off) // 滚动条常驻不显示
         .align(Alignment.TopStart)
-        .visibility(this.searchHistoryData.length === 0 || this.searchContext.length !== 0 || this.searchNewListData.length !== 0 ? Visibility.None : Visibility.Visible) // 没有搜索历史时隐藏
-        .height('100%')
+        .visibility(this.searchHistoryData.length === 0 || this.searchContext.length !== 0 ||
+          this.searchNewListData.length !== 0 ? Visibility.None : Visibility.Visible) // 没有搜索历史时隐藏
+        .height($r('app.string.search_component_scroll_height'))
       }
       .padding({
         left: $r('app.integer.search_component_history_padding'),
