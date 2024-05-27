@@ -231,5 +231,7 @@
     "@ohos/customstepper": "file:../../feature/customstepper",
     // NavDestination弹窗
     "@ohos/navdestinationdialog": "file:../../feature/navdestinationdialog",
+    // 搜索框热搜词自动滚动
+    "@ohos/searchswiper": "file:../../feature/searchswiper",
   }
 }
