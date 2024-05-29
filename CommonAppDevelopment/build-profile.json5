@@ -516,6 +516,10 @@
     {
       "name": "searchswiper",
       "srcPath": "./feature/searchswiper"
+    },
+    {
+      "name": "highlyloadedcomponentrender",
+      "srcPath": "./feature/perfermance/highlyloadedcomponentrender"
     }
   ]
 }

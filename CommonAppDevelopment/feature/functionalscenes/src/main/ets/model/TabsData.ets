@@ -35,7 +35,8 @@ export const TAB_DATA: Array<TabDataModel> = [
   new TabDataModel(2, '动效'),
   new TabDataModel(3, '三方库'),
   new TabDataModel(4, 'Native'),
-  new TabDataModel(5, '其他'),
+  new TabDataModel(5, '性能示例'),
+  new TabDataModel(6, '其他'),
 ]
 
 // Basic implementation of IDataSource to handle data listener
