@@ -216,7 +216,10 @@ aboutToReuse(params: Record<string, Object>): void {
 ## 参考链接
 
 [使用SmartPerf-Host分析应用性能](performance-optimization-using-smartperf-host.md)
+
 [DisplaySync 文档](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-graphics-displaysync-0000001813575980)
+
+[示例代码](../../CommonAppDevelopment/feature/perfermance/highlyloadedcomponentrender)
 
 
 ## FAQ
