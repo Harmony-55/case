@@ -50,6 +50,7 @@ export struct WordRecognition {
     // 设定预设信息内容
     this.textDetailData.pushData(new MessageBase($r('app.string.recognition_text_content_one')));
     this.textDetailData.pushData(new MessageBase($r('app.string.recognition_text_content_two')));
+    focusControl.requestFocus('searchInput')
   }
 
   build() {
@@ -102,6 +103,7 @@ export struct WordRecognition {
             right: $r('app.integer.recognition_search_font_size')
           })
         TextInput({ placeholder: '', text: this.keyboardStr })
+          .id('searchInput')
           .height($r('app.integer.recognition_input_height'))
           .layoutWeight(LAYOUT_WEIGHT)
           .borderRadius($r('app.integer.recognition_input_border_radius'))
@@ -110,6 +112,7 @@ export struct WordRecognition {
           .onChange((value: string) => {
             this.keyboardStr = value;
           })
+          .defaultFocus(false)
           .onSubmit(() => {
             if (this.keyboardStr) {
               let msgBody = new MessageBase(this.keyboardStr);

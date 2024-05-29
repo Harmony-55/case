@@ -15,12 +15,14 @@
 import { CardData } from '../../model/CardData';
 import { CardPage } from './CardPage';
 import { display } from '@kit.ArkUI';
+import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 import { WaterFlowDataSource } from '../../model/WaterFlowDataSource';
 import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 @AppRouter({ name: "transitionanimation/TransitionAnimationPage" })
 @Component
 export struct TransitionAnimationPage {
+  @Provide pageTransitionAnimation: NavPathStack = new NavPathStack();
   // 存储当前设备高度，用于计算详情页展开后高度
   @State currentDisplayHeight: Length = 0;
   // 详情页是否显示标识
@@ -127,10 +129,39 @@ export struct TransitionAnimationPage {
     .backgroundColor(Color.Transparent)
   }
 
-  build() {
-    Stack() {
-      this.cardList();
-      this.detailPage();
+  @Builder
+  stuckComponent() {
+    // 性能知识点: 功能是以har的形式集成在主工程中，没有@Entry修饰的组件，无法使用@Entry组件的onBackPress生命周期函数。
+    NavDestination() {
+      Stack() {
+        this.cardList();
+        this.detailPage();
+      }
     }
+    .hideTitleBar(true)
+    // TODO：知识点：返回时进行判断,当前为详情页时仅退出详情页，否则返回首页
+    .onBackPressed(() => {
+      if (this.expandCardId === -1) {
+        DynamicsRouter.popAppRouter();
+        return true;
+      } else {
+        this.expandCardId = -1;
+        return true;
+      }
+    })
+  }
+
+  build() {
+    // 应用主页用NavDestination承载，用于显示Navigation的内容区
+    Navigation(this.pageTransitionAnimation) {
+
+    }
+    .mode(NavigationMode.Stack)
+    .onAppear(() => {
+      this.pageTransitionAnimation.pushPathByName("TransitionAnimation", null, false);
+    })
+    // 创建NavDestination组件，需使用此组件的onBackPressed回调拦截返回事件
+    .navDestination(this.stuckComponent)
+
   }
 }
