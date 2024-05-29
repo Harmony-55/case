@@ -30,6 +30,9 @@ export class CommonConstants{
   static  readonly  BLANK_COLUMN: number = 20;
   static  readonly  BLANK_row: number = 10;
   static  readonly  HEIGHT_ST: number = 70;
-
+  static  readonly  GESTURE_DISTANCE: number = -20;
+  static  readonly  WATER_RIPPLES_BG: string = "#ab8bf58b";
+  static  readonly  WATER_RIPPLES_BG_OVER: string = "#abFF0000";
+  static readonly VERIFY_TEXT_FONT_SIZE: number = 64;
 
 }

@@ -25,6 +25,7 @@ import common from '@ohos.app.ability.common';
 import abilityAccessCtrl, { Permissions } from '@ohos.abilityAccessCtrl';
 import { CommonConstants as Const } from '../common/CommonConstants';
 import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { VerifyModeEnum } from '../enums/VerifyModeEnum';
 
 // 音频录制
 export class AudioRecorderDemo {
@@ -229,11 +230,10 @@ struct ButtonWithWaterRipples {
   @State arr: Array<number> = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
   @Link waterRipplesBg: string;
   @Link mode: number;
-  @Link textRecog: string;
 
   build() {
     Column() {
-      Row({ space: Const.COLUMN_WIDTH }){
+      Row({ space: Const.COLUMN_WIDTH }) {
         ForEach(this.arr, (_: number) => {
           Column()
             .width(this.columnX)
@@ -243,12 +243,15 @@ struct ButtonWithWaterRipples {
         }, (index: number) => index.toString())
       }
       .width($r("app.string.voice_record_dynamic_effect_width_full"))
-      .height(this.mode == 1 ? '70%' : '100%')
+      .height(this.mode === VerifyModeEnum.TEXT ? '70%' : '100%')
       .justifyContent(FlexAlign.Center)
-      if(this.mode == 1){
+
+      if (this.mode === VerifyModeEnum.TEXT) {
         //转文字
-        Row(){
-          Text(this.textRecog).width($r("app.string.voice_record_dynamic_effect_width_full")).textAlign(TextAlign.Center)
+        Row() {
+          Text($r("app.string.voice_record_verify_message"))
+            .width($r("app.string.voice_record_dynamic_effect_width_full"))
+            .textAlign(TextAlign.Center)
         }
         .width($r("app.string.voice_record_dynamic_effect_width_full"))
         .height($r('app.string.voice_record_water_height'))
@@ -278,7 +281,6 @@ export struct GestureGroupExample {
   @State timeEnd: number = Const.OPACITY_FALSE; // 结束时间戳
   @State timeAv: number = Const.OPACITY_FALSE; // 首饰持续时间
   @State waterRipplesBg: string = "#ab8bf58b";
-
   //取消识别背景色
   @State backgroundCancel: Color = Color.Gray;
   //取消识别字体颜色
@@ -291,12 +293,9 @@ export struct GestureGroupExample {
   @State backgroundVoice: Color = Color.White;
   //松开发送字体颜色
   @State fontColorVoice: Color = Color.Black;
-  @State textSize:number = 64;
-
+  @State textSize: number = Const.VERIFY_TEXT_FONT_SIZE;
   //当前模式；0=语音录制，1=转文字，2=取消
-  @State mode: number = 0;
-  //识别的文字结果
-  @State textRecog: string = "";
+  @State mode: number = VerifyModeEnum.VOICE;
   // 创建音频录制与播放实例
   AVrecord = new AudioRecorderDemo();
   AVplaer = new AVPlayerDemo();
@@ -306,44 +305,42 @@ export struct GestureGroupExample {
     reqPermissionsFromUser(permissions, context);
   }
 
-  resetState():void{
+  resetState(): void {
     this.backgroundCancel = Color.Gray;
     this.fontColorCancel = Color.White;
     this.backgroundWord = Color.Gray;
     this.fontColorWord = Color.White;
     this.backgroundVoice = Color.White;
     this.fontColorVoice = Color.Black;
-    this.waterRipplesBg = "#ab8bf58b"
-    this.textRecog = "";
+    this.waterRipplesBg = Const.WATER_RIPPLES_BG;
   }
 
-  updateStateByMode():void {
-    if(this.mode == 0){
+  updateStateByMode(): void {
+    if (this.mode === VerifyModeEnum.VOICE) {
       this.backgroundVoice = Color.White;
       this.fontColorVoice = Color.Black;
-      this.waterRipplesBg = "#ab8bf58b"
+      this.waterRipplesBg = Const.WATER_RIPPLES_BG;
       //更新取消
       this.fontColorCancel = Color.White;
       this.backgroundCancel = Color.Gray;
       //更新转文字
       this.fontColorWord = Color.White;
       this.backgroundWord = Color.Gray;
-    }else if(this.mode == 1){
+    } else if (this.mode === VerifyModeEnum.TEXT) {
       //转文字
       this.fontColorWord = Color.Black;
       this.backgroundWord = Color.White;
-      this.waterRipplesBg = "#ab8bf58b"
+      this.waterRipplesBg = Const.WATER_RIPPLES_BG;
       //更新取消
       this.fontColorCancel = Color.White;
       this.backgroundCancel = Color.Gray;
       this.backgroundVoice = Color.Gray;
       this.fontColorVoice = Color.White;
-      this.textRecog = "这是模拟识别的文字"
-    }else if(this.mode == 2){
+    } else if (this.mode === VerifyModeEnum.CANCEL) {
       //取消
       this.fontColorCancel = Color.Black;
       this.backgroundCancel = Color.White;
-      this.waterRipplesBg = "#abFF0000";
+      this.waterRipplesBg = Const.WATER_RIPPLES_BG_OVER;
       //更新转文字
       this.fontColorWord = Color.White;
       this.backgroundWord = Color.Gray;
@@ -354,7 +351,6 @@ export struct GestureGroupExample {
 
   @Builder
   message(message: string | Resource) {
-
     Row({ space: Const.BLANK_row }) {
       Image($r("app.media.voice_record_dynamic_effect_avatar_friend"))
         .width($r("app.integer.voice_record_dynamic_effect_width_image"))
@@ -363,37 +359,38 @@ export struct GestureGroupExample {
       Text(message)
         .fontSize($r("app.integer.voice_record_dynamic_effect_font_size_text"))
         .textAlign(TextAlign.Center)
-        .margin(5)
+        .margin($r("app.integer.voice_record_message_margin"))
         .backgroundColor(Color.White)
         .padding({
-          left: $r('app.integer.voice_record_dynamic_effect_margin_left'),
-          right: $r('app.integer.voice_record_dynamic_effect_margin_left'),
-          top: $r('app.integer.voice_record_dynamic_effect_margin_left'),
-          bottom: $r('app.integer.voice_record_dynamic_effect_margin_left')
+          left: $r("app.integer.voice_record_dynamic_effect_margin"),
+          right: $r("app.integer.voice_record_dynamic_effect_margin"),
+          top: $r("app.integer.voice_record_dynamic_effect_margin"),
+          bottom: $r("app.integer.voice_record_dynamic_effect_margin")
         })
         .borderRadius(Const.COLUMN_WIDTH)
     }
     .justifyContent(FlexAlign.Start)
     .width($r('app.string.voice_record_dynamic_effect_width_full'))
     .margin({ top: $r('app.integer.voice_record_dynamic_effect_margin_top') })
-    .padding({ left: $r('app.integer.voice_record_dynamic_effect_margin_left'), right: $r('app.integer.voice_record_dynamic_effect_margin_left') })
+    .padding({
+      left: $r("app.integer.voice_record_dynamic_effect_margin"),
+      right: $r("app.integer.voice_record_dynamic_effect_margin")
+    })
   }
 
   @Builder
   myMessage(message: string | Resource) {
-
     Row({ space: Const.BLANK_row }) {
-
       Text(message)
         .fontSize($r("app.integer.voice_record_dynamic_effect_font_size_text"))
         .textAlign(TextAlign.Center)
-        .margin(5)
+        .margin($r("app.integer.voice_record_message_margin"))
         .backgroundColor($r("app.color.voice_record_dynamic_effect_color_message"))
         .padding({
-          left: $r('app.integer.voice_record_dynamic_effect_margin_left'),
-          right: $r('app.integer.voice_record_dynamic_effect_margin_left'),
-          top: $r('app.integer.voice_record_dynamic_effect_margin_left'),
-          bottom: $r('app.integer.voice_record_dynamic_effect_margin_left')
+          left: $r("app.integer.voice_record_dynamic_effect_margin"),
+          right: $r("app.integer.voice_record_dynamic_effect_margin"),
+          top: $r("app.integer.voice_record_dynamic_effect_margin"),
+          bottom: $r("app.integer.voice_record_dynamic_effect_margin")
         })
         .borderRadius(Const.COLUMN_WIDTH)
 
@@ -404,16 +401,25 @@ export struct GestureGroupExample {
     .justifyContent(FlexAlign.End)
     .width($r('app.string.voice_record_dynamic_effect_width_full'))
     .margin({ top: $r('app.integer.voice_record_dynamic_effect_margin_top') })
-    .padding({ left: $r('app.integer.voice_record_dynamic_effect_margin_left'), right: $r('app.integer.voice_record_dynamic_effect_margin_left') })
+    .padding({
+      left: $r("app.integer.voice_record_dynamic_effect_margin"),
+      right: $r("app.integer.voice_record_dynamic_effect_margin")
+    })
   }
 
   build() {
     Stack() {
       Column() {
         Row() {
-          Image($r("app.media.voice_record_dynamic_effect_left")).width($r("app.integer.voice_record_dynamic_effect_width_image")).height($r("app.integer.voice_record_dynamic_effect_height_image"))
-          Text($r("app.string.voice_record_dynamic_effect_friend")).fontSize($r("app.integer.voice_record_dynamic_effect_font_size_text")).textAlign(TextAlign.Center)
-          Image($r("app.media.voice_record_dynamic_effect_qmz0nuwq")).width($r("app.integer.voice_record_dynamic_effect_width_image")).height($r("app.integer.voice_record_dynamic_effect_height_image"))
+          Image($r("app.media.voice_record_dynamic_effect_left"))
+            .width($r("app.integer.voice_record_dynamic_effect_width_image"))
+            .height($r("app.integer.voice_record_dynamic_effect_height_image"))
+          Text($r("app.string.voice_record_dynamic_effect_friend"))
+            .fontSize($r("app.integer.voice_record_dynamic_effect_font_size_text"))
+            .textAlign(TextAlign.Center)
+          Image($r("app.media.voice_record_dynamic_effect_qmz0nuwq"))
+            .width($r("app.integer.voice_record_dynamic_effect_width_image"))
+            .height($r("app.integer.voice_record_dynamic_effect_height_image"))
         }
         .backgroundColor($r("app.color.voice_record_dynamic_effect_color_all"))
         .justifyContent(FlexAlign.SpaceBetween)
@@ -429,8 +435,8 @@ export struct GestureGroupExample {
           this.myMessage($r("app.string.voice_record_dynamic_effect_talk_message_thr"))
           this.message($r("app.string.voice_record_dynamic_effect_talk_message_four"))
 
-          if(this.mode == 1){
-            this.myMessage("这是模拟识别的文字")
+          if (this.mode === VerifyModeEnum.TEXT) {
+            this.myMessage($r("app.string.voice_record_verify_message"))
           }
           Row({ space: Const.BLANK_row }) {
             Row() {
@@ -439,14 +445,17 @@ export struct GestureGroupExample {
                 .height($r("app.integer.voice_record_dynamic_effect_height_image"))
               Text(this.timeAv.toString())
                 .fontSize($r("app.integer.voice_record_dynamic_effect_font_size_text"))
-                .margin(5)
+                .margin($r("app.integer.voice_record_message_margin"))
             }
             .borderRadius(Const.COLUMN_WIDTH)
             .justifyContent(FlexAlign.SpaceAround)
             .width(this.timeAv * Const.COLUMN_WIDTH + Const.HEIGHT_MIN)
             .backgroundColor($r("app.color.voice_record_dynamic_effect_color_message"))
             .margin({ top: $r('app.integer.voice_record_dynamic_effect_margin_top') })
-            .padding({ left: $r('app.integer.voice_record_dynamic_effect_margin_left'), right: $r('app.integer.voice_record_dynamic_effect_margin_left') })
+            .padding({
+              left: $r("app.integer.voice_record_dynamic_effect_margin"),
+              right: $r("app.integer.voice_record_dynamic_effect_margin")
+            })
             .onClick(() => {
               this.AVplaer.avPlayerUrlDemo();
             })
@@ -459,7 +468,10 @@ export struct GestureGroupExample {
           .justifyContent(FlexAlign.End)
           .opacity(this.flagInfoOpacity)
           .margin({ top: $r('app.integer.voice_record_dynamic_effect_margin_top') })
-          .padding({ left: $r('app.integer.voice_record_dynamic_effect_margin_left'), right: $r('app.integer.voice_record_dynamic_effect_margin_left') })
+          .padding({
+            left: $r("app.integer.voice_record_dynamic_effect_margin"),
+            right: $r("app.integer.voice_record_dynamic_effect_margin")
+          })
 
 
           Blank(Const.BLANK_COLUMN)
@@ -469,7 +481,7 @@ export struct GestureGroupExample {
               .height($r("app.integer.voice_record_dynamic_effect_height_image"))
             Button($r("app.string.voice_record_dynamic_effect_button"))
               .type(ButtonType.Normal)
-              .borderRadius(5)
+              .borderRadius($r("app.integer.voice_record_border_radio"))
               .backgroundColor(Color.White)
               .width($r("app.integer.voice_record_dynamic_effect_width_button"))
               .height($r("app.integer.voice_record_dynamic_effect_height_button"))
@@ -478,7 +490,7 @@ export struct GestureGroupExample {
                 GestureGroup(GestureMode.Sequence,
                   LongPressGesture()
                     .onAction(() => {
-                      this.mode = 0;
+                      this.mode = VerifyModeEnum.VOICE;
                       // 获取时间戳
                       this.timeStart = Math.floor(new Date().getTime() / Const.ANIMATION_DURATION);
                       this.flagInfoOpacity = Const.OPACITY_FALSE;
@@ -497,8 +509,8 @@ export struct GestureGroupExample {
                         }
                         if (this.isListening) {
                           animateTo({ duration: Const.ANIMATION_DURATION, curve: Curve.EaseInOut }, () => {
-                            this.yMax = Math.round(Math.random()*60);
-                            this.yMin = Math.round(Math.random()*20);
+                            this.yMax = Math.round(Math.random() * 60);
+                            this.yMin = Math.round(Math.random() * 20);
                           })
                         }
                       }, Const.SET_INTERVAL_TIME);
@@ -513,15 +525,15 @@ export struct GestureGroupExample {
                   // 上划左边取消，右边转文字
                   PanGesture({ direction: PanDirection.Left | PanDirection.Right | PanDirection.Up, distance: 50 })
                     .onActionStart((event: GestureEvent) => {
-                      let offsetX = event.offsetX;
-                      let offsetY = event.offsetY;
+                      const offsetX = event.offsetX;
+                      const offsetY = event.offsetY;
                       //0=语音录制，1=转文字，2=取消
                       this.mode = getMode(offsetX, offsetY);
                       this.updateStateByMode();
                     })
                     .onActionUpdate((event: GestureEvent) => {
-                      let offsetX = event.offsetX;
-                      let offsetY = event.offsetY;
+                      const offsetX = event.offsetX;
+                      const offsetY = event.offsetY;
                       //0=语音录制，1=转文字，2=取消
                       this.mode = getMode(offsetX, offsetY);
                       this.updateStateByMode();
@@ -529,7 +541,7 @@ export struct GestureGroupExample {
                     .onActionEnd(() => {
                       this.resetState();
                       //发送语音，计算时间
-                      if(this.mode == 0){
+                      if (this.mode === VerifyModeEnum.VOICE) {
                         this.timeEnd = Math.floor(new Date().getTime() / Const.ANIMATION_DURATION);
                         this.timeAv = this.timeEnd - this.timeStart;
                       }
@@ -540,7 +552,7 @@ export struct GestureGroupExample {
                         this.yMin = Const.OPACITY_FALSE;
                       })
                       this.flagUpOpacity = Const.OPACITY_FALSE;
-                      if(this.mode == 0){
+                      if (this.mode === VerifyModeEnum.VOICE) {
                         this.flagInfoOpacity = Const.OPACITY_TRUE;
                       }
                       this.AVrecord.stopRecordingProcess();
@@ -560,14 +572,18 @@ export struct GestureGroupExample {
                       this.yMin = Const.OPACITY_FALSE;
                     });
                     this.flagUpOpacity = Const.OPACITY_FALSE;
-                    if(this.mode == 0){
+                    if (this.mode === VerifyModeEnum.VOICE) {
                       this.flagInfoOpacity = Const.OPACITY_TRUE;
                     }
                     this.AVrecord.stopRecordingProcess();
                   })
               )
-            Image($r("app.media.voice_record_dynamic_effect_emoji")).width($r("app.integer.voice_record_dynamic_effect_width_image")).height($r("app.integer.voice_record_dynamic_effect_height_image"))
-            Image($r("app.media.voice_record_dynamic_effect_add")).width($r("app.integer.voice_record_dynamic_effect_width_image")).height($r("app.integer.voice_record_dynamic_effect_height_image"))
+            Image($r("app.media.voice_record_dynamic_effect_emoji"))
+              .width($r("app.integer.voice_record_dynamic_effect_width_image"))
+              .height($r("app.integer.voice_record_dynamic_effect_height_image"))
+            Image($r("app.media.voice_record_dynamic_effect_add"))
+              .width($r("app.integer.voice_record_dynamic_effect_width_image"))
+              .height($r("app.integer.voice_record_dynamic_effect_height_image"))
           }
           .justifyContent(FlexAlign.SpaceAround)
           .width($r('app.string.voice_record_dynamic_effect_width_full'))
@@ -586,21 +602,27 @@ export struct GestureGroupExample {
       if (this.flagUpOpacity === 1) {
         Column() {
           Row() {
-            ButtonWithWaterRipples({ columnX: this.columnX, yMax: this.yMax, yMin: this.yMin, waterRipplesBg: this.waterRipplesBg, mode: this.mode, textRecog: this.textRecog });
+            ButtonWithWaterRipples({
+              columnX: this.columnX,
+              yMax: this.yMax,
+              yMin: this.yMin,
+              waterRipplesBg: this.waterRipplesBg,
+              mode: this.mode
+            });
           }
           .justifyContent(FlexAlign.Center)
           .width($r('app.string.voice_record_dynamic_effect_width_full'))
           .height($r('app.string.voice_record_water_height'))
-          .margin({bottom: 10})
+          .margin({ bottom: $r("app.integer.voice_record_dynamic_effect_margin") })
 
           Row() {
-            Column(){
-              if(this.mode == 2){
-                Text('松开取消')
+            Column() {
+              if (this.mode === VerifyModeEnum.CANCEL) {
+                Text($r("app.string.voice_record_cancel_send"))
                   .fontSize($r("app.integer.voice_record_dynamic_effect_font_size_text"))
                   .fontColor(Color.White)
                   .textAlign(TextAlign.Center)
-                  .margin({bottom: 5})
+                  .margin({ bottom: $r("app.integer.voice_record_message_margin") })
               }
               Text('X')
                 .fontSize($r("app.integer.voice_record_font_size_mode"))
@@ -609,32 +631,31 @@ export struct GestureGroupExample {
                 .height(this.textSize)
                 .width(this.textSize)
                 .backgroundColor(this.backgroundCancel)
-                .borderWidth(1)
-                .borderRadius('50')
+                .borderRadius($r("app.string.voice_record_border_radius_percent"))
             }.width($r('app.string.voice_record_height_mode')).justifyContent(FlexAlign.Center)
-            Column(){
-              if(this.mode == 1){
-                Text('转文字')
+
+            Column() {
+              if (this.mode === VerifyModeEnum.TEXT) {
+                Text($r("app.string.voice_record_translate_word"))
                   .fontSize($r("app.integer.voice_record_dynamic_effect_font_size_text"))
                   .fontColor(Color.White)
                   .textAlign(TextAlign.Center)
-                  .margin({bottom: 5})
+                  .margin({ bottom: $r("app.integer.voice_record_message_margin") })
               }
-              Text('文')
+              Text($r("app.string.voice_record_word"))
                 .fontSize($r("app.integer.voice_record_font_size_mode"))
                 .fontColor(this.fontColorWord)
                 .textAlign(TextAlign.Center)
                 .height(this.textSize)
                 .width(this.textSize)
                 .backgroundColor(this.backgroundWord)
-                .borderWidth(1)
-                .borderRadius('50')
+                .borderRadius($r("app.string.voice_record_border_radius_percent"))
             }.width($r('app.string.voice_record_height_mode')).justifyContent(FlexAlign.Center)
           }
           .justifyContent(FlexAlign.SpaceAround)
           .width($r('app.string.voice_record_dynamic_effect_width_full'))
           .height($r('app.string.voice_record_mode_height'))
-          .margin({bottom: 10})
+          .margin({ bottom: $r("app.integer.voice_record_dynamic_effect_margin") })
 
           Row() {
             Text($r("app.string.voice_record_dynamic_effect_send_message"))
@@ -659,11 +680,13 @@ export struct GestureGroupExample {
   }
 }
 
-/** 根据偏倚计算模式：0=语音录制，1=转文字，2=取消 */
-function getMode(offsetX: number, offsetY: number):number{
-  if(offsetX < 0){
-    return offsetY <= -20 ? 2 : 0;
-  }else{
-    return offsetY <= -20 ? 1 : 0;
+/*
+* 根据偏移计算模式：0=语音录制，1=转文字，2=取消
+*/
+function getMode(offsetX: number, offsetY: number): number {
+  if (offsetX < 0) {
+    return offsetY <= Const.GESTURE_DISTANCE ? VerifyModeEnum.CANCEL : VerifyModeEnum.VOICE;
+  } else {
+    return offsetY <= Const.GESTURE_DISTANCE ? VerifyModeEnum.TEXT : VerifyModeEnum.VOICE;
   }
 }
