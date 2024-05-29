@@ -1,6 +1,6 @@
 {
   "modelVersion": "5.0.0",
   "dependencies": {
-    "@app/ets-generator": "file:../libs/autobuildrouter-1.0.0.tgz"
+    "@app/ets-generator": "file:../libs/autobuildrouter-1.0.1.tgz"
   }
 }
