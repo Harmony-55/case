@@ -20,14 +20,14 @@
  * 3. 为了便于做数据较验，将前进/后退的控制按钮置于swiper item中
  * 4. 每个页面的数据校验通过回调验证，只有当验证通过，回调函数返回true时，才能正常进入下一页面，否则提示用户当前页面数据填写不完整
  */
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { SubmitInfoWrapper } from '../common/DataModel';
 import { CategoryView } from './CategoryView';
 import { HeaderView } from './HeaderView';
 import { TableView } from './TableView';
 import { UserNoticeView } from './UserNoticeView';
 
-
+@AppRouter({ name: "customstepper/CustomStepperView" })
 @Component
 export struct CustomStepperView {
   @State currentIndex: number = 0; // 当前页面的索引，用以和HeaderView中的文字部分联动
@@ -87,6 +87,3 @@ export struct CustomStepperView {
 export function getCustomStepperView(): void {
   CustomStepperView();
 }
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.CUSTOM_STEPPER, wrapBuilder(getCustomStepperView));

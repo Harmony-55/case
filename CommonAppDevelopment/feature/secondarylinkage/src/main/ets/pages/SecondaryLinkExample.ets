@@ -121,17 +121,10 @@ export struct SecondaryLinkExample {
   @Builder
   contentListNoMoreBuilder() {
     ListItem() {
-      Column() {
-        Text($r('app.string.secondarylinkage_nomore'))
-          .fontColor($r('sys.color.ohos_fa_text_secondary'))
-        Row()
-          .width('100%')
-          .layoutWeight(1)
-          .constraintSize({ maxHeight: COMPONENT_STYLE.BOTTOM_TOAST_TEXT_MAX_HEIGHT })
-      }
+      Text($r('app.string.secondarylinkage_nomore'))
+        .fontColor($r('sys.color.ohos_fa_text_secondary'))
     }
     .width('100%')
-    .margin({ top: $r('sys.float.ohos_id_card_margin_middle') })
   }
 
   /**
@@ -187,7 +180,8 @@ export struct SecondaryLinkExample {
         .fontWeight(FontWeight.Regular)
         .fontColor($r('sys.color.ohos_fa_text_secondary'))
         .textAlign(TextAlign.Center)
-        .backgroundColor(this.currentTagIndex === index ? $r('sys.color.ohos_id_color_background') : $r('sys.color.ohos_id_color_component_normal'))
+        .backgroundColor(this.currentTagIndex === index ? $r('sys.color.ohos_id_color_background') :
+        $r('sys.color.ohos_id_color_component_normal'))
         .onTouch((event: TouchEvent) => {
           if (event.type === TouchType.Down) {
             this.isClickTagList = true; // 当前点击的是一级列表

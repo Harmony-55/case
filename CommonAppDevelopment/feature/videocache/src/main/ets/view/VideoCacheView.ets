@@ -16,13 +16,13 @@
 import media from '@ohos.multimedia.media';
 import common from '@ohos.app.ability.common';
 import display from '@ohos.display';
+import { Callback } from '@ohos.base';
+import { HttpProxyCacheServer, HttpProxyCacheServerBuilder } from '@ohos/video-cache';
 import { DynamicsRouter, AppRouter } from '@ohos/dynamicsrouter/Index';
 import { logger } from '@ohos/base/Index';
-import { HttpProxyCacheServer, HttpProxyCacheServerBuilder } from '@ohos/video-cache';
 import { handleTime } from '../utils/utils';
-import GlobalProxyServer from '../model/GlobalProxyServer';
 import AvPlayManager from '../model/VideoPlayerManager';
-import { Callback } from '@ohos.base';
+import GlobalProxyServer from '../model/GlobalProxyServer';
 
 const SURFACE_W = 0.9; // 表面宽比例
 const SURFACE_H = 1.78; // 表面高比例
@@ -82,6 +82,7 @@ export struct VideoCacheView {
     this.xComponentWidth = this.windowWidth * SURFACE_W;
     this.xComponentHeight = this.xComponentWidth / SURFACE_H;
     if (display.isFoldable()) {
+      logger.info(`AVPlayManager, regDisplayListener start`);
       this.regDisplayListener();
     } else {
       if (this.screenW >= this.DEVICESIZE) {
@@ -133,7 +134,7 @@ export struct VideoCacheView {
       iterations: -1, // 播放次数,-1为无限循环
       playMode: PlayMode.Normal, // 动画模式
       onFinish: () => {
-        logger.info('play end')
+        logger.info('AVPlayManager, play end')
       }
     }, () => {
       this.rotateAngle = ROTATE_ANGLE;
