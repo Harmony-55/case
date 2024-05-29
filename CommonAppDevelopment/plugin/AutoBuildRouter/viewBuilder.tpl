@@ -14,7 +14,7 @@
  */
 
 // auto-generated
-import { DynamicsRouter, AppRouterInfo } from '@ohos/dynamicsRouter/Index';
+import { DynamicsRouter, AppRouterInfo } from '@ohos/dynamicsrouter/Index';
 {{#each viewList}}
 import { {{viewName}} } from '{{importPath}}'
 {{/each}}
