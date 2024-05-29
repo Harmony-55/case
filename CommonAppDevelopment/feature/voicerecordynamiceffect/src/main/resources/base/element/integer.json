@@ -33,7 +33,7 @@
       "value": 8
     },
     {
-      "name": "voice_record_dynamic_effect_margin_left",
+      "name": "voice_record_dynamic_effect_margin",
       "value": 10
     },
     {
@@ -51,6 +51,18 @@
     {
       "name": "voice_record_dynamic_effect_width_button",
       "value": 250
+    },
+    {
+      "name": "voice_record_message_margin",
+      "value": 5
+    },
+    {
+      "name": "voice_record_border_radio",
+      "value": 5
+    },
+    {
+      "name": "voice_record_gesture_distance",
+      "value": -20
     }
   ]
 }
