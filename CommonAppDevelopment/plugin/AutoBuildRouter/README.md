@@ -17,8 +17,8 @@
 
     ```shell
     npm init
-    npm -i --save-dev @types/node @ohos/hvigor @ohos/hvigor-ohos-plugin
-    npm i typescript handlebars
+    npm install --save-dev @types/node @ohos/hvigor @ohos/hvigor-ohos-plugin
+    npm install typescript handlebars
     ```
 
 2. 初始化ts配置
