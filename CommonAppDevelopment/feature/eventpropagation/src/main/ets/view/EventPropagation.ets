@@ -24,7 +24,10 @@ export struct EventPropagation {
   build() {
     Column() {
       // 场景描述组件
-      FunctionDescription({ title: $r('app.string.event_propagation'), content: $r('app.string.event_propagation_event_content') })
+      FunctionDescription({
+        title: $r('app.string.event_propagation'),
+        content: $r('app.string.event_propagation_event_content')
+      })
       Row() {
         // 阻塞事件冒泡使能开关
         Text($r('app.string.event_propagation_control_enable_toggle'))
@@ -158,11 +161,13 @@ struct TouchEvent {
           .textAlign(TextAlign.Center)
           .backgroundColor($r('sys.color.ohos_id_color_focused_bg'))
           .onTouch((event) => {
-            if (this.isEnabled) {
-              // TODO：知识点：在onTouch事件里，通过调用event.stopPropagation()阻止事件冒泡(子组件向父组件透传Touch事件)
-              event.stopPropagation();
+            if (event.type === TouchType.Down) {
+              if (this.isEnabled) {
+                // TODO：知识点：在onTouch事件里，通过调用event.stopPropagation()阻止事件冒泡(子组件向父组件透传Touch事件)
+                event.stopPropagation();
+              }
+              this.childCompResponseTimes++;
             }
-            this.childCompResponseTimes++;
           })
       }
       .width($r('app.string.event_propagation_common_container_width'))
@@ -171,9 +176,11 @@ struct TouchEvent {
       .backgroundColor($r('app.color.ohos_id_color_sub_background'))
       .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
       .alignItems(HorizontalAlign.Center)
-      .onTouch(() => {
-        // 冒泡事件发生时，该回调不会触发
-        this.parentCompResponseTimes++;
+      .onTouch((event) => {
+        if (event.type === TouchType.Down) {
+          // 冒泡事件发生时，该回调不会触发
+          this.parentCompResponseTimes++;
+        }
       })
     }.margin({ top: $r('app.string.ohos_id_elements_margin_vertical_l') })
   }

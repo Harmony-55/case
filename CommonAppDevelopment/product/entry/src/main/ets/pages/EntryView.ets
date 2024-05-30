@@ -163,9 +163,8 @@ struct EntryView {
    * @returns
    */
   getModuleTitle(name: string): null | string {
-    let moduleName = name.split('/')[1];
     for (let index = 0; index < waterFlowData.length; index++) {
-      if (waterFlowData[index].appUri.split('/')[0] === moduleName) {
+      if (waterFlowData[index].appUri === name) {
         return waterFlowData[index].name;
       }
     }

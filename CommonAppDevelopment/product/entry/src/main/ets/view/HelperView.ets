@@ -33,9 +33,7 @@ export struct HelperView {
     if (!this.pageStack.size()) {
       this.helperUrl = HelperConstants.HELPER_URL_HOME;
     } else {
-      const size: number = this.pageStack.size();
-      let moduleName: string = this.pageStack.getAllPathName()[size-1].split('/')[1];
-      this.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE.replace("{placeholder}", moduleName);
+      this.changeHelpUrl();
     }
   }
 
@@ -45,7 +43,15 @@ export struct HelperView {
     console.debug(`[onHelperUrlChange]${this.helperUrl}`);
   }
 
+  changeHelpUrl():void{
+    const size: number = this.pageStack.size();
+    let moduleName: string = this.pageStack.getAllPathName()[size-1].split('/')[0];
+    this.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE.replace("{placeholder}", moduleName);
+  }
+
   aboutToAppear(): void {
+    this.changeHelpUrl();
+
     createNWeb(this.helperUrl, this.getUIContext());
     window.getLastWindow(getContext(this), (err: BusinessError, data: window.Window) => {
       let rect: window.Rect = data.getWindowProperties().windowRect;
@@ -74,27 +80,6 @@ export struct HelperView {
                 } else {
                   promptAction.showToast({ message: $r("app.string.no_network_prompt_msg") });
                 }
-              }),
-            PanGesture({ fingers: 1 })
-              .onActionUpdate((event: GestureEvent) => {
-                const ICON_SIZE: number = 54;
-                this.helperIconOffset.currentX = event.offsetX + this.helperIconOffset.lastX;
-                this.helperIconOffset.currentY = event.offsetY + this.helperIconOffset.lastY;
-
-                // 限制icon的偏移：不能超出屏幕
-                if (this.helperIconOffset.currentX > 0) {
-                  this.helperIconOffset.currentX = 0;
-                } else if (this.helperIconOffset.currentX < -1 * (this.windowSize.width - ICON_SIZE)) {
-                  this.helperIconOffset.currentX = -1 * (this.windowSize.width - ICON_SIZE);
-                }
-                if (this.helperIconOffset.currentY > 0) {
-                  this.helperIconOffset.currentY = 0;
-                } else if (this.helperIconOffset.currentY < -1 * (this.windowSize.height - ICON_SIZE * 2)) {
-                  this.helperIconOffset.currentY = -1 * (this.windowSize.height - ICON_SIZE * 2);
-                }
-              })
-              .onActionEnd((event: GestureEvent) => {
-                this.helperIconOffset.stash();
               })
           )
         )
@@ -114,9 +99,8 @@ export struct HelperView {
   }
 
   getModuleTitle(name: string): null | string {
-    let moduleName = name.split('/')[1];
     for (let index = 0; index < waterFlowData.length; index++) {
-      if (waterFlowData[index].appUri.split('/')[0] === moduleName) {
+      if (waterFlowData[index].appUri === name) {
         return waterFlowData[index].name;
       }
     }
