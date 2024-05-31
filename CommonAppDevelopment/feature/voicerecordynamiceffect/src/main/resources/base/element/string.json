@@ -9,6 +9,10 @@
       "value": "100%"
     },
     {
+      "name": "voice_record_dynamic_effect_height_text",
+      "value": "70%"
+    },
+    {
       "name": "voice_record_border_radius_percent",
       "value": "50"
     },
@@ -55,6 +59,10 @@
     {
       "name": "voice_record_water_ripples_bg",
       "value": "#ab8bf58b"
+    },
+    {
+      "name": "voice_record_water_ripples_bg_over",
+      "value": "#abFF0000"
     },
     {
       "name": "voice_record_dynamic_effect_send_message",
