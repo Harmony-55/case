@@ -5,6 +5,10 @@
       "value": 18
     },
     {
+      "name": "voice_record_verify_text_font_size",
+      "value": 64
+    },
+    {
       "name": "voice_record_font_size_mode",
       "value": 24
     },
