@@ -30,6 +30,5 @@ export class CommonConstants{
   static  readonly  BLANK_COLUMN: number = 20;
   static  readonly  BLANK_row: number = 10;
   static  readonly  HEIGHT_ST: number = 70;
-
-
+  static  readonly  GESTURE_DISTANCE: number = -20;
 }
