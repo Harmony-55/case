@@ -106,7 +106,7 @@ export struct SearchSwiper {
           // 根据搜索框是否有内容控制显示隐藏
           .visibility(this.textData ? Visibility.Hidden : Visibility.Visible)
           .loop(true)
-          .autoPlay(true)
+          .autoPlay(this.isAutoPlay)
           .vertical(true)
           .indicator(false)
           .interval(SWIPER_INTERVAL)
