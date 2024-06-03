@@ -127,5 +127,6 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r("app.media.water_mark"), '水印案例', 'watermark/MainView', '其他', 2),
   new SceneModuleInfo($r("app.media.custom_stepper"), '自定义Stepper', 'customstepper/CustomStepperView', 'UI布局', 2),
   new SceneModuleInfo($r("app.media.search_swiper"), '搜索框热搜词自动滚动', 'searchswiper/SearchSwiper', '动效', 2),
-  new SceneModuleInfo($r("app.media.highly_loaded_component_render"), '合理处理高负载组件的渲染文章示例代码', 'highlyloadedcomponentrender/MainPage', '性能示例', 5)
+  new SceneModuleInfo($r("app.media.highly_loaded_component_render"), '合理处理高负载组件的渲染文章示例代码', 'highlyloadedcomponentrender/MainPage', '性能示例', 5),
+  new SceneModuleInfo($r("app.media.video_linkage_list"), '视频卡片和列表区域的联动滚动', 'videolinkagelist/VideoLinkageListView', 'UI布局', 4)
 ]
