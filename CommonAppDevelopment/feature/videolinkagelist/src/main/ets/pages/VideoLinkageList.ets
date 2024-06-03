@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter';
 import { Constants } from '../common/Constants';
 import { NEWS_LIST_DATA } from '../mock/NewsListData';
 import { NewsItem } from '../model/NewsItemModel';

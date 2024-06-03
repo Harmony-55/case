@@ -133,7 +133,8 @@
           "@ohos/customstepper",
           "@ohos/navdestinationdialog",
           "@ohos/searchswiper",
-          "@ohos/highlyloadedcomponentrender"
+          "@ohos/highlyloadedcomponentrender",
+          "@ohos/videolinkagelist"
         ]
       }
     }
