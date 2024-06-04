@@ -147,6 +147,7 @@ export default class EntryAbility extends UIAbility {
         .height;
       windowClass.on('keyboardHeightChange', (data) => {
         AppStorage.setOrCreate('keyboardHeight', data - bottomAvoidArea);
+        logger.info(TAG, 'keyboardHeight data:' + data.toString() + ',bottomAvoidArea:' + bottomAvoidArea.toString());
       })
 
       // window的宽度
