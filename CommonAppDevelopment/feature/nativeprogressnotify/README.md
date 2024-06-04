@@ -39,8 +39,8 @@
    ```cpp
     while (context && context->progress < 100) {
         context->progress += 1;
-        napi_acquire_threadsafe_function(tsfn);
-        napi_call_threadsafe_function(tsfn, (void *)context, napi_tsfn_blocking);
+        napi_acquire_threadsafe_function(context->tsfn);
+        napi_call_threadsafe_function(context->tsfn, (void *)context, napi_tsfn_blocking);
         std::this_thread::sleep_for(std::chrono::milliseconds(100));
     }
    ```
