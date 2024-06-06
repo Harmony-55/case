@@ -50,8 +50,6 @@ export struct HelperView {
   }
 
   aboutToAppear(): void {
-    this.changeHelpUrl();
-
     createNWeb(this.helperUrl, this.getUIContext());
     window.getLastWindow(getContext(this), (err: BusinessError, data: window.Window) => {
       let rect: window.Rect = data.getWindowProperties().windowRect;
@@ -152,6 +150,9 @@ export struct HelperView {
       NodeContainer(getNWeb(this.helperUrl))
         .width('100%')
         .height('100%')
+        .onAppear(() => {
+          this.changeHelpUrl();
+        })
     }
     .width('100%')
     .height('100%')
