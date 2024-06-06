@@ -272,14 +272,13 @@ export struct SlideToHideAndDisplace {
           Text($r('app.string.slidetohideanddisplace_in_the_end'))
             .fontColor(Color.Grey)
         }
-        .height($r('app.string.slidetohideanddisplace_size_full'))
         .width($r('app.string.slidetohideanddisplace_size_full'))
       }
-      .height($r("app.string.slidetohideanddisplace_size_one_hundred_and_twenty"))
+      .layoutWeight(1)
       .margin({ top: this.scrollMarginTop })
       .scrollBar(BarState.Off)
-      .onScroll(() => {
-        // TODO: 知识点: Scroll组件绑定onScroll事件，然后在此方法里改变该组件的margin和opacity属性值的大小实现组件移动和隐显
+      .onDidScroll(() => {
+        // TODO: 知识点: Scroll组件绑定onDidScroll事件，然后在此方法里改变该组件的margin和opacity属性值的大小实现组件移动和隐显
         // 性能知识点: onScroll属于频繁回调，不建议在onScroll做耗时和冗余操作
         const yOffset: number = this.scroller.currentOffset().yOffset;
         this.userRowOpacity = yOffset < Y_OFFSET60 ? 1 - yOffset / Y_OFFSET60 : 0;
