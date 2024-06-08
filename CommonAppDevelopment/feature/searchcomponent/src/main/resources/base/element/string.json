@@ -73,6 +73,10 @@
       "value": "40"
     },
     {
+      "name": "search_component_scroll_height",
+      "value": "680"
+    },
+    {
       "name": "search_component_search_background_color",
       "value": "#E7E9E8"
     },
@@ -87,6 +91,10 @@
     {
       "name": "search_component_button_text_color",
       "value": "#0000FF"
+    },
+    {
+      "name": "search_component_content_alarm",
+      "value": "暂无查询内容"
     }
   ]
 }

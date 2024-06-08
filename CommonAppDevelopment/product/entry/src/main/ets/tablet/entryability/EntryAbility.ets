@@ -138,8 +138,9 @@ export default class EntryAbility extends UIAbility {
       // TODO: 知识点：设置监听键盘变化，控制虚拟键盘抬起时页面的避让模式
       let avoidArea = windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR)
       let bottomRectHeight = avoidArea.bottomRect.height
-      windowClass.on('keyboardHeightChange',(data)=>{
-        AppStorage.setOrCreate('keyboardHeight',data - bottomRectHeight)
+      windowClass.on('keyboardHeightChange', (data) => {
+        AppStorage.setOrCreate('keyboardHeight', data - bottomRectHeight)
+        logger.info(TAG, 'tablet keyboardHeight data:' + data.toString() + ',bottomAvoidArea:' + bottomRectHeight.toString());
       })
     });
 

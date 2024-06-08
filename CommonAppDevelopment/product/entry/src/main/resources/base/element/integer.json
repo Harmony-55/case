@@ -91,6 +91,10 @@
     {
       "name": "nav_destination_padding_bottom",
       "value": 64
+    },
+    {
+      "name": "nav_destination_padding_bottom_no_title",
+      "value": 8
     }
   ]
 }

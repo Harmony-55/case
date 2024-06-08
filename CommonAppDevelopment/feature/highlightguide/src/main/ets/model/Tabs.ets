@@ -45,6 +45,7 @@ export struct Tab {
       Image(icon)
         .width($r('app.integer.highlightguide_builder_size'))
         .height($r('app.integer.highlightguide_builder_size'))
+        .fillColor(this.currentIndex === index ? $r('app.color.highlightguide_select_font_color') : $r('app.color.highlightguide_unselect_font_color'))
 
       Text(name)
         .fontColor(this.currentIndex === index ? this.selectedFontColor : this.fontColor)
@@ -111,7 +112,9 @@ export struct Tab {
               .id(this.numbers.indexOf(day) === SELECT_INDEX ? 'test' : '')
               .onAreaChange((oldValue: Area, newValue: Area) => {
                 if (this.numbers.indexOf(day) === SELECT_INDEX) {
-                  this.PosX = Number(newValue.width) / RADIUS;
+                  // newValue.globalPosition是以屏幕左上角为原点，得到的坐标
+                  const windowWidth: number | undefined = AppStorage.get("windowWidth");
+                  this.PosX = Number(newValue.globalPosition.x) - px2vp(windowWidth)/2 + Number(newValue.width) / RADIUS;
                   this.PosY = Number(newValue.globalPosition.y);
                 }
               })
