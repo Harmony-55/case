@@ -376,6 +376,9 @@ function generateRouterMap(routerMap: RouterMap, config: PluginConfig) {
 // 生成Index.ets，导出路由方法
 function generateIndex(config: PluginConfig) {
   const indexPath = `${config.modulePath}/Index.ets`;
+  if(!existsSync(indexPath)){
+    writeFileSync(indexPath,'','utf-8');
+  }
   let indexContent: string = readFileSync(indexPath, { encoding: "utf8" });
   if (!indexContent.includes(" * Copyright (c) 2024 Huawei Device Co., Ltd.\r")) {
     const licensesPath = path.resolve(__dirname, `../license.tpl`);

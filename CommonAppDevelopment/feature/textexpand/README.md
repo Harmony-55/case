@@ -2,7 +2,7 @@
 
 ### 介绍
 
-本示例介绍了[@ohos.measure](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/apis-arkui/js-apis-measure.md)
+本示例介绍了[@ohos.measure](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-measure-0000001774280802)
 组件接口实现文字展开收起的功能。
 该场景多用于图文列表展示等。
 
@@ -17,7 +17,7 @@
 
 ## 实现步骤
 
-想要实现文字收起，难点在于如何判断展示多少文字可以达到只显示到指定行数（以两行为例）的目的。通过判断文字其在容器内的高度来将文字缩减到指定行数，可以实现收起效果的目的。利用 [measure.measureTextSize](https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/reference/apis/js-apis-measure.md#measuremeasuretextsize10)
+想要实现文字收起，难点在于如何判断展示多少文字可以达到只显示到指定行数（以两行为例）的目的。通过判断文字其在容器内的高度来将文字缩减到指定行数，可以实现收起效果的目的。利用 [measure.measureTextSize](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-measure-0000001774280802#ZH-CN_TOPIC_0000001811158890__measuremeasuretextsize10)
 方法去分别计算文字总体的高度和两行文字的高度，再进行缩减文字，直到文字高度符合两行文字的要求。
 
 1. 使用measure.measureTextSize方法来判断总体文字的高度
@@ -74,4 +74,4 @@ while (Number(titleSize.height) > Number(twoLineSize.height)) {
 
 ### 参考资料
 
-[@ohos.measure](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/apis-arkui/js-apis-measure.md)
+[@ohos.measure](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-measure-0000001774280802)

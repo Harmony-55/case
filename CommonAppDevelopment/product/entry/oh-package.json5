@@ -225,5 +225,17 @@
     "@ohos/fadingedge": "file:../../feature/fadingedge",
     // textOverflow长文本省略
     "@ohos/textoverflow": "file:../../feature/textoverflow",
+    // 水印案例
+    "@ohos/watermark": "file:../../feature/watermark",
+    // 自定义Stepper
+    "@ohos/customstepper": "file:../../feature/customstepper",
+    // NavDestination弹窗
+    "@ohos/navdestinationdialog": "file:../../feature/navdestinationdialog",
+    // 搜索框热搜词自动滚动
+    "@ohos/searchswiper": "file:../../feature/searchswiper",
+    // 合理处理高负载组件的渲染文章示例代码
+    "@ohos/highlyloadedcomponentrender": "file:../../feature/perfermance/highlyloadedcomponentrender",
+    // 视频卡片和列表区域的联动滚动
+    "@ohos/videolinkagelist": "file:../../feature/videolinkagelist"
   }
 }

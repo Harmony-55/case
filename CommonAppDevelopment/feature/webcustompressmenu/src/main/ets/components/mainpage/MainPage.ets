@@ -97,7 +97,7 @@ export struct WebCustomPressMenu {
           })
       }
       // 如果元素可拷贝
-      if (this.param?.getEditStateFlags() === ContextMenuEditStateFlags.CAN_PASTE) {
+      if (this.param?.getEditStateFlags() === ContextMenuEditStateFlags.CAN_COPY) {
         MenuItem({
           content: $r('app.string.web_press_copy'),
         })
@@ -121,7 +121,7 @@ export struct WebCustomPressMenu {
           })
       }
       // 如果元素可全选
-      if (this.param?.getEditStateFlags() === ContextMenuEditStateFlags.CAN_PASTE) {
+      if (this.param?.getEditStateFlags() === ContextMenuEditStateFlags.CAN_SELECT_ALL) {
         MenuItem({
           content: $r('app.string.web_press_select_all'),
         })
@@ -149,7 +149,6 @@ export struct WebCustomPressMenu {
             this.context.startAbility(wantInfo).then(() => {
               logger.info(TAG, 'startAbility succeed');
             }).catch((err: BusinessError) => {
-              logger.error(TAG, `startAbility failed, code is ${err.code}, message is ${err.message}`);
               return;
             });
             this.showMenu = false;
@@ -195,8 +194,7 @@ export struct WebCustomPressMenu {
           // TODO: 性能关注点: onAreaChange为高频系统调用，不要进行冗余的操作
           this.webWidth = newArea.width as number;
           this.webHeight = newArea.height as number;
-        })
-        // TODO: 知识点: 长按或者鼠标右键触发该事件，当前只对图片、链接有效。
+        })// TODO: 知识点: 长按或者鼠标右键触发该事件，当前只对图片、链接有效。
         .onContextMenuShow((event) => {
           if (event) {
             this.result = event.result;
@@ -211,8 +209,7 @@ export struct WebCustomPressMenu {
           }
           this.showMenu = true;
           return true;
-         })
-        // TODO: 知识点: 通过bindPopup绑定自定义的弹窗。
+        })// TODO: 知识点: 通过bindPopup绑定自定义的弹窗。
         .bindPopup(this.showMenu,
           {
             builder: this.menuBuilder(),
@@ -243,17 +240,13 @@ export struct WebCustomPressMenu {
     if (this.param?.existsImageContents()) {
       popupHeight += MENU_ITEM_HEIGHT;
     }
-    if (this.param?.getEditStateFlags() === ContextMenuEditStateFlags.CAN_CUT) {
-      popupHeight += MENU_ITEM_HEIGHT;
-    }
-    if (this.param?.getEditStateFlags() === ContextMenuEditStateFlags.CAN_PASTE) {
-      popupHeight += MENU_ITEM_HEIGHT;
-    }
-    if (this.param?.getEditStateFlags() === ContextMenuEditStateFlags.CAN_PASTE) {
-      popupHeight += MENU_ITEM_HEIGHT;
-    }
-    if (this.param?.getEditStateFlags() === ContextMenuEditStateFlags.CAN_PASTE) {
-      popupHeight += MENU_ITEM_HEIGHT;
+    switch (this.param?.getEditStateFlags()) {
+      case ContextMenuEditStateFlags.CAN_CUT:
+      case ContextMenuEditStateFlags.CAN_COPY:
+      case ContextMenuEditStateFlags.CAN_PASTE:
+      case ContextMenuEditStateFlags.CAN_SELECT_ALL:
+        popupHeight += MENU_ITEM_HEIGHT;
+      break;
     }
     if (this.linkUrl) {
       popupWidth = MENU_ITEM_WIDTH_LEVEL2 > popupWidth ? MENU_ITEM_WIDTH_LEVEL2 : popupWidth;
@@ -269,7 +262,7 @@ export struct WebCustomPressMenu {
      * 如果按压位置在屏幕左上，则弹窗顶部与手指右侧平行；如果弹窗在屏幕左下，则弹窗底部与手指右侧平行。
      * 如果按压位置在屏幕右上，则弹窗顶部与手指左侧平行；如果弹窗在屏幕右下，则弹窗底部与手指左侧平行。
      */
-    let offset: Position = { x: 0, y: 0};
+    let offset: Position = { x: 0, y: 0 };
     if (this.pressPosX <= this.webWidth / 2) {
       offset.x = -(this.webWidth / 2 - this.pressPosX) + popupWidth / 2 + FINGER_OFFSET_X;
     } else {
