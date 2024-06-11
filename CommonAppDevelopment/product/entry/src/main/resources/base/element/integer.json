@@ -95,6 +95,10 @@
     {
       "name": "nav_destination_padding_bottom_no_title",
       "value": 8
+    },
+    {
+      "name": "nav_destination_title_text_width",
+      "value": 250
     }
   ]
 }
