@@ -14,7 +14,11 @@
     },
     {
       "name": "handletabs_handle_tabs_new_sheet",
-      "value": "新建标签"
+      "value": "新增标签"
+    },
+    {
+      "name": "handletabs_handle_toast",
+      "value": "最多6个标签"
     }
   ]
 }
