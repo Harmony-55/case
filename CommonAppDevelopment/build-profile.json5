@@ -5,7 +5,8 @@
       {
         "name": "default",
         "signingConfig": "default",
-        "compatibleSdkVersion": '5.0.0(12)',
+        "compatibleSdkVersion": '4.1.0(11)',
+        "compileSdkVersion": "4.1.0(11)",
         "runtimeOS": "HarmonyOS"
       },
       {
@@ -14,7 +15,8 @@
         "bundleName": "com.north.commonappdevelopmenttablet",
         // 定义tablet版本的签名文件信息
         "signingConfig": "tablet",
-        "compatibleSdkVersion": '5.0.0(12)',
+        "compatibleSdkVersion": '4.1.0(11)',
+        "compileSdkVersion": "4.1.0(11)",
         "runtimeOS": "HarmonyOS"
       }
     ],
