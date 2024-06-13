@@ -135,7 +135,8 @@
           "@ohos/searchswiper",
           "@ohos/highlyloadedcomponentrender",
           "@ohos/videolinkagelist",
-          "@ohos/customkeyboardtoh5"
+          "@ohos/customkeyboardtoh5",
+          "@ohos/customreusablepool"
         ]
       }
     }

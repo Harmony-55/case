@@ -27,7 +27,7 @@
 
 图1 应用场景示意图
 
-![custom_reusable_pool](D:\case_0520\CommonAppDevelopment\product\entry\src\main\resources\base\media\custom_reusable_pool.gif)
+![custom_reusable_pool](../../CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_reusable_pool.gif)
 
 ## 示例代码
 
@@ -228,7 +228,7 @@
 5. 实现recycleNode方法，回收Node组件
 
     ```ts
-    // 回收Node组件，提供给下次复用
+      // 回收Node组件，提供给下次复用
       public recycleNode(type: string, node: NodeItem) {
         let nodeArray: Array<NodeItem> = this.nodePool.get(type);
         if (!nodeArray) {
@@ -295,7 +295,7 @@
 
 ### 性能数据对比
 
-| 页面             | 电影   | 电视剧 | 动画   | 体育   |
+| 页面             | 风景   | 商品 | 旅游   | 头像   |
 | :-------------: | :----: | :----: | :----: | :----: |
 | 创建耗时（优化前） | 39.5ms | 35.7ms | 29.8ms | 26.5ms |
 | 创建耗时（优化后） | 40.3ms | 14.8ms | 17.8ms | 18.3ms |
@@ -319,3 +319,5 @@
 [NodeContainer](https://gitee.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-basic-components-nodecontainer.md#nodecontainer)
 
 [NodeController](https://gitee.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis-arkui/js-apis-arkui-nodeController.md)
+
+[场景示例代码](../../CommonAppDevelopment/feature/perfermance/customreusablepool)
