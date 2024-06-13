@@ -13,12 +13,12 @@
 * limitations under the License.
 */
 
-import { logger } from '@ohos/base';
 import { Interceptor } from '../interceptor/Interceptor';
 import { HOME_PAGE, RouterConfig, AppRouterInfo } from '../model/AppRouterInfo';
 import { Context } from '@kit.AbilityKit';
 import { RouterLoader } from '../util/RouterLoader';
 import { BusinessError } from '@kit.BasicServicesKit';
+import { logger } from '@ohos/base/Index';
 
 
 /**

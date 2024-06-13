@@ -513,6 +513,10 @@
     {
       "name": "customkeyboardtoh5",
       "srcPath": "./feature/customkeyboardtoh5"
+    },
+    {
+      "name": "customreusablepool",
+      "srcPath": "./feature/perfermance/customreusablepool"
     }
   ]
 }

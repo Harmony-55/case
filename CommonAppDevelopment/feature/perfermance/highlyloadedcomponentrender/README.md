@@ -124,7 +124,7 @@
 
 ### 工程结构&模块类型
    ```
-   pulltorefreshnews                                  // har类型
+   highlyloadedcomponentrender                        // har类型
    |---pages
    |---|---GetDate.ets                                // 获取日期数据
    |---|---MainPage.ets                               // 首页
