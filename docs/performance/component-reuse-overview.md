@@ -4,16 +4,16 @@
 
 本文系统地描述了六种复用类型及其应用场景，帮助开发者更好地理解和实施组件复用策略以优化应用性能。
 
-关于组件复用的原理机制可以参考资料[组件复用原理机制](https://gitee.com/harmonyos-cases/cases/blob/master/docs/performance/component_recycle_case.md#%E7%BB%84%E4%BB%B6%E5%A4%8D%E7%94%A8%E5%8E%9F%E7%90%86%E6%9C%BA%E5%88%B6)，便于理解本文内容。
+关于组件复用的原理机制可以参考资料[组件复用原理机制](./component_recycle_case.md#%E7%BB%84%E4%BB%B6%E5%A4%8D%E7%94%A8%E5%8E%9F%E7%90%86%E6%9C%BA%E5%88%B6)，便于理解本文内容。
 
 ## 复用类型总览
 
 |复用类型|描述|复用思路|参考文档|
 |:--:|--|--|--|
-|**标准型**|复用组件之间布局完全相同|标准复用|[组件复用实践](https://gitee.com/harmonyos-cases/cases/blob/master/docs/performance/component-recycle.md)|
-|**有限变化型**|复用组件之间有不同，但是类型有限|使用reuseId或者独立成两个自定义组件|[组件复用四板斧](https://gitee.com/harmonyos-cases/cases/blob/master/docs/performance/component_recycle_case.md)|
+|**标准型**|复用组件之间布局完全相同|标准复用|[组件复用实践](./component-recycle.md)|
+|**有限变化型**|复用组件之间有不同，但是类型有限|使用reuseId或者独立成两个自定义组件|[组件复用四板斧](./component_recycle_case.md)|
 |**组合型**|复用组件之间有不同，情况非常多，但是拥有共同的子组件|将复用组件改为Builder，让内部子组件相互之间复用|[组合型组件复用指导](#组合型)|
-|**全局型**|组件可在不同的父组件中复用，并且不适合使用@Builder|使用BuilderNode自定义复用组件池，在整个应用中自由流转|/|
+|**全局型**|组件可在不同的父组件中复用，并且不适合使用@Builder|使用BuilderNode自定义复用组件池，在整个应用中自由流转|[全局自定义组件复用实现](./node_custom_component_reusable_pool.md)|
 |**嵌套型**|复用组件的子组件的子组件存在差异|采用化归思想将嵌套问题转化为上面四种标准类型来解决|/|
 |**无法复用型**|组件之间差别很大，规律性不强，子组件也不相同|不建议使用组件复用|/|
 
@@ -25,7 +25,7 @@
 
 ![normal](./figures/component_reuse_overview_normal.png)
 
-这是一个标准的组件复用场景，一个滚动容器内的复用组件布局相同，只有数据不同。这种类型的组件复用可以直接参考资料[组件复用实践](https://gitee.com/harmonyos-cases/cases/blob/master/docs/performance/component-recycle.md)。
+这是一个标准的组件复用场景，一个滚动容器内的复用组件布局相同，只有数据不同。这种类型的组件复用可以直接参考资料[组件复用实践](./component-recycle.md)。
 
 **应用场景案例**
 
@@ -194,9 +194,7 @@ struct ReusableComponent {
 
 ![composition_cache](./figures/component_reuse_overview_composition_cache.png)
 
-#### 相关示例
-
-##### 反例
+**反例**
 
 下面是使用有限变化型组件复用的一段示例代码：
 
@@ -417,7 +415,7 @@ struct ChildComponentD {
 
 ![composition_optimization_before_trace](./figures/component_reuse_overview_composition_optimization_before.png)
 
-##### 正例
+**正例**
 
 按照组合型的组件复用方式，将上述示例中的三种复用组件转变为 Builder 函数后，内部共同的子组件就处于同一个父组件 MyComponent 下。对这些子组件使用组件复用时，它们的缓存池也会在父组件上共享，节省组件创建时的消耗。
 
@@ -606,7 +604,7 @@ struct ChildComponentD {
 
 一些场景中组件需要在不同的父组件中复用，并且不适合改为Builder。如上图所示，有时候应用在多个tab页之间切换，tab页之间结构类似，需要在tab页之间复用组件，提升页面切换性能。或者有些应用在组合型场景下，由于复用组件内部含有带状态的业务逻辑，不适合改为Builder函数。
 
-针对这种类型的组件复用场景，可以通过BuilderNode自定义缓存池，将要复用的组件封装在BuilderNode中，将BuilderNode的NodeController作为复用的最小单元，自行管理复用池。
+针对这种类型的组件复用场景，可以通过BuilderNode自定义缓存池，将要复用的组件封装在BuilderNode中，将BuilderNode的NodeController作为复用的最小单元，自行管理复用池。具体实现可以参考资料[全局自定义组件复用实现](./node_custom_component_reusable_pool.md)。
 
 这种场景不适用系统自带的复用池，自行管理组件复用。
 
