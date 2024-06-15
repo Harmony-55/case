@@ -181,7 +181,7 @@ export struct HighLightGuide {
     })
     .width('100%')
     // position坐标是以页面顶部中心为原点，不包括系统状态栏
-    .position({ x: this.PosX, y: this.PosY - this.firstIndicatorHeight - px2vp(this.topRectHeight) })
+    .position({ x: this.PosX, y: this.PosY - this.firstIndicatorHeight })
     .alignItems(HorizontalAlign.Center)
   }
 
