@@ -134,7 +134,8 @@
           "@ohos/navdestinationdialog",
           "@ohos/searchswiper",
           "@ohos/highlyloadedcomponentrender",
-          "@ohos/videolinkagelist"
+          "@ohos/videolinkagelist",
+          "@ohos/customkeyboardtoh5"
         ]
       }
     }
