@@ -63,7 +63,7 @@ export struct NavDestinationDialog {
           this.ndDialogHeight = this.ndPageHeight * Consts.COMMENT_DIALOG_SCALE;
         })
 
-        // DynamicsRouter.push(RouterInfo.NAVDESTINATION_COMMENT_DIALOG) // TODO: 新路由没有push方法
+        DynamicsRouter.pushUri("navdestinationdialog/CommentDialog") // TODO: 新路由没有push方法
         logger.info(TAG, `open dialog`);
       })
     }
@@ -158,10 +158,4 @@ export struct NavDestinationDialog {
     })
     .alignItems(VerticalAlign.Center)
   }
-}
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getEventPropagation(): void {
-  NavDestinationDialog();
 }
