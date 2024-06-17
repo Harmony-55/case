@@ -2,7 +2,7 @@
 
 ### 介绍
 
-本示例将介绍如何使用动态路由跳转到模块中的页面，以及如何使用动态import的方式加载模块
+当前已有新的自动生成动态路由模块，此篇文档后续将不再维护，请移步至新的路由模块文档。详情说明请参考[自动生成动态路由](./README_AUTO_GENERATE.md)。
 
 **使用说明**
 
@@ -135,7 +135,7 @@
     }
     ```
 
-4. 在routermodule模块中添加动态路由跳转的moduleName（模块名）和pageName（页面名），RouterInfo中配置的moduleName必须和[oh-package.json](../../product/entry/oh-package.json5)中配置的名称相同，RouterInfo中添加的pageName是子模块中需要加载的页面，详细代码请参考[RouterInfo.ets](./src/main/ets/constants/RouterInfo.ets)。
+4. 在routermodule模块中添加动态路由跳转的moduleName（模块名）和pageName（页面名），RouterInfo中配置的moduleName必须和[oh-package.json](../../product/entry/oh-package.json5)中配置的名称相同。
 
     ```ts
     export class RouterInfo {
