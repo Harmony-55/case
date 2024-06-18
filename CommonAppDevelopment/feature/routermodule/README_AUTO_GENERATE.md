@@ -10,11 +10,11 @@
 2. 添加装饰器和插件配置文件，编译时自动生成动态路由表
 3. 配置动态路由，通过WrapBuilder接口，动态创建页面并跳转。
 4. 动态import变量表达式，需要DevEco Studio NEXT Developer Preview1 （4.1.3.500）版本IDE，配合hvigor 4.0.2版本使用。
-5. 支持自定义路由栈管理，相关内容请参考[路由来源页的相关说明](./README_ROUTER_REFERRER.md)
+5. 支持自定义路由栈管理，相关内容请参考[路由来源页的相关说明](README_ROUTER_REFERRER.md)
 
 ### 实现思路
 
-#### [动态路由的实现](./src/main/ets/router/DynamicsRouter.ets)
+#### [动态路由的实现](src/main/ets/router/DynamicsRouter.ets)
 
 1. 初始化动态路由
 

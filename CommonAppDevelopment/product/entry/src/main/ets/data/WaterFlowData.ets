@@ -131,4 +131,5 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r("app.media.video_linkage_list"), '视频卡片和列表区域的联动滚动', 'videolinkagelist/VideoLinkageListView', 'UI布局', 4),
   new SceneModuleInfo($r("app.media.navdestination_dialog"), 'NavDestination弹窗', "navdestinationdialog/NavDestinationDialog", 'UI布局', 2),
   new SceneModuleInfo($r("app.media.custom_keyboard_to_h5"), 'H5页面调用自定义输入法案例', "customkeyboardtoh5/CustomKeyboardToH5", '其他', 2),
+  new SceneModuleInfo($r("app.media.custom_reusable_pool"), '全局自定义组件复用实现案例', 'customreusablepool/BuilderNodePoolDemo', '性能示例', 5)
 ]

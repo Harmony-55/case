@@ -6,11 +6,11 @@
 
 **使用说明**
 
-无特殊使用说明，其他使用说明参考[动态路由的相关说明](./README.md)
+无特殊使用说明，其他使用说明参考[动态路由的相关说明](README.md)
 
 ### 实现思路
 
-**[路由来源页的实现](./src/main/ets/router/DynamicsRouter.ets)**
+**[路由来源页的实现](src/main/ets/router/DynamicsRouter.ets)**
 
 1. 新增来源页字段
 
