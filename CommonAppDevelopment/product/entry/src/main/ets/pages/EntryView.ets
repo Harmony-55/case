@@ -20,6 +20,7 @@ import { waterFlowData } from '../data/WaterFlowData';
 import { HelperView } from '../view/HelperView';
 import { HomePageSwiper } from '../view/HomePageSwiper';
 import { display, promptAction } from '@kit.ArkUI';
+import { emitter } from '@kit.BasicServicesKit';
 
 const CANCEL_ROUTE_TITLE: string[] =
   ['miniplayeranimation/MiniPlayerAnimation', 'mediafullscreen/MediaFullScreen', 'fitfordarkmode/FitForDarkMode',
@@ -36,10 +37,13 @@ struct EntryView {
   @Provide('isFullScreen') isFullScreen: boolean = false;
   @State navigationMode: number = NavigationMode.Stack;
   @State curFoldStatus: number = 0;
+  private readonly miniPlayerAnimationPage: string = 'miniplayeranimation/MiniPlayerAnimation';
+  private readonly mediaFullScreenPage: string = 'mediafullscreen/MediaFullScreen';
   private readonly loginPage: string = 'multimodaltransion/HalfModalWindow';
   private readonly navdestinationdialog: string = "navdestinationdialog/CommentDialog";
   private screenW: number = px2vp(display.getDefaultDisplaySync().width);
-  private readonly DEVICESIZE: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
+  private readonly DEVICESIZE: number =
+    600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
   private isSecondPressBack: boolean = false; // 在侧滑退出应用时，用于判断是否第二次滑动
   private readonly EXIT_TOAST_DURATION: number = 1800; // 侧滑拦截toast提示时长
   private readonly EXIT_PRESS_BACK_DURATION: number = 1000; // 两次侧滑事件间隔时长
@@ -104,6 +108,19 @@ struct EntryView {
       // 登录页是半模态，需要背景透明，设置为DIALOG
       .mode(NavDestinationMode.DIALOG)
       .hideTitleBar(true)
+      .onBackPressed(() => {
+        if (this.miniPlayerAnimationPage === name) {
+          let innerEvent: emitter.InnerEvent = { eventId: 1 }
+          let eventData: emitter.EventData = {
+            data: {
+              "backPressed": true
+            }
+          }
+          emitter.emit(innerEvent, eventData)
+          return true;
+        }
+        return false;
+      })
     } else {
       // 显示标题
       NavDestination() {
