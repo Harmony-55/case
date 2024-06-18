@@ -24,7 +24,7 @@ import { display, promptAction } from '@kit.ArkUI';
 const CANCEL_ROUTE_TITLE: string[] =
   ['miniplayeranimation/MiniPlayerAnimation', 'mediafullscreen/MediaFullScreen', 'fitfordarkmode/FitForDarkMode',
     'foldablescreencases/MusicPlayerPage', 'pageflip/PageFlip',
-    'secondfloorloadanimation/SecondFloorLoadAnimation']; // 取消相关页面路由标题的路由信息
+    'secondfloorloadanimation/SecondFloorLoadAnimation', 'diggingholescreen/DiggingHoleScreen']; // 取消相关页面路由标题的路由信息
 
 @Entry
 @Component
