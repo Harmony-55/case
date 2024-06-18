@@ -56,8 +56,8 @@
 | param set persist.ace.debug.enabled 1             | 一些调试的Trace开关，包括状态变更更新的Trace |
 | param set persist.ace.trace.enabled 1             | ArkUI全局的Trace开关                         |
 | param set persist.ace.layout.enabled true         | 节点树布局的详细过程的Trace                  |
-| param set persist.ace.property.build.enabled      | 属性设置构建的开关                           |
-| param set const.security.developermode.state true | 开发者模式的开关                             |
+| param set persist.ace.property.build.enabled      | 属性设置构建的开关（仅限root镜像）          |
+| param set const.security.developermode.state true | 开发者模式的开关（仅限root镜像）           |
 
 在设备相关debug开关打开后，通过Frame或SmartPerf Host等工具抓取场景Trace，开发者在抓取时，应结合问题现象，使Trace短小而有针对性，以方便后续问题定位。
 
