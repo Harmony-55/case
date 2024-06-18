@@ -157,7 +157,7 @@ export struct WordRecognition {
       .height($r('app.integer.recognition_outline_height'))
     }
     // 通过获取的键盘高度设置底部高度
-    .padding({ bottom: px2vp((this.keyboardHeight)) })
+    // .padding({ bottom: px2vp((this.keyboardHeight)) })
     // TODO: 知识点：开启键盘安全区域
     .expandSafeArea([SafeAreaType.KEYBOARD])
     .backgroundColor($r('app.color.recognition_message_body_background'))
@@ -177,7 +177,7 @@ export struct MessageItemView {
   }
 
   build() {
-    // 聊天列
+    // 聊天列表
     Row() {
       Text(this.msg.msgBody)
         .lineHeight($r('app.integer.recognition_message_text_height'))

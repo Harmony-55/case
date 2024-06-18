@@ -21,7 +21,8 @@ import display from '@ohos.display'; // 屏幕属性模块。本例用于获取�
 import window from '@ohos.window'; // 窗口模块。本例用于获取屏幕中顶部和底部非安全区域高度。
 import common from '@ohos.app.ability.common';
 import animator, { AnimatorResult } from '@ohos.animator'; // 动画模块
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { emitter } from '@kit.BasicServicesKit';
 
 /**
  * 实现步骤
@@ -92,6 +93,21 @@ export struct MiniPlayerAnimation {
       this.animationData.bottomUnsafeHeight = bottomUnsafeHeight;
       // 创建动画
       this.createAnimation();
+    })
+    //定义事件ID
+    let innerEvent: emitter.InnerEvent = { eventId: 1 }
+    emitter.on(innerEvent, data => {
+      if(data?.data?.backPressed){
+        if (this.animatorObject) {
+          // 启动动画。这里为收起动画
+          if(this.animationData.isExpand){
+            this.animatorObject.play();
+            this.animationData.isAnimating = true;
+          }else{
+            DynamicsRouter.popAppRouter();
+          }
+        }
+      }
     })
   }
 
@@ -181,7 +197,7 @@ export struct MiniPlayerAnimation {
       end: this.animationData.miniImgToDetailsPageImgDistance
     });
     // onfinish动画完成时回调
-    this.animatorObject.onfinish = () => {
+    this.animatorObject.onFinish = () => {
       // 重置正在动画标志位
       this.animationData.isAnimating = false;
       if (!this.animationData.isExpand) {
@@ -198,7 +214,7 @@ export struct MiniPlayerAnimation {
       }
     }
     // onframe接收到动画帧时回调，value返回当前的动画进度。value的取值范围就是前面animatorOption中设定的动画插值起点begin到动画插值终点end。
-    this.animatorObject.onframe = (value: number) => {
+    this.animatorObject.onFrame = (value: number) => {
       // 展开动画
       if (!this.animationData.isExpand) {
         // 计算当前动画进度占比。
