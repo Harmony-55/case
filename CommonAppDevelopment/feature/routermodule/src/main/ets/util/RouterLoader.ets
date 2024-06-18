@@ -16,8 +16,9 @@
 import { AppRouterInfo, RouterMapModel } from '../model/AppRouterInfo';
 import { resourceManager } from '@kit.LocalizationKit';
 import { util } from '@kit.ArkTS';
-import { logger } from '@ohos/base/Index';
 import { BusinessError } from '@kit.BasicServicesKit';
+import { logger } from '@ohos/base/Index';
+
 // 加载路由
 export namespace RouterLoader {
   // 加载所有路由表文件

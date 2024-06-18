@@ -238,6 +238,8 @@
     // 视频卡片和列表区域的联动滚动
     "@ohos/videolinkagelist": "file:../../feature/videolinkagelist",
     // 自定义安全键盘案例
-    "@ohos/customkeyboardtoh5": "file:../../feature/customkeyboardtoh5"
+    "@ohos/customkeyboardtoh5": "file:../../feature/customkeyboardtoh5",
+    // 自定义组件复用池文章示例代码
+    "@ohos/customreusablepool": "file:../../feature/perfermance/customreusablepool"
   }
 }
