@@ -115,8 +115,7 @@ export struct CardPage {
           top: 0,
           bottom: 10
         })
-      }
-      else {
+      } else {
         Column() {
           Text(this.cardData.content)
             .textAlign(TextAlign.Start)
@@ -137,14 +136,29 @@ export struct CardPage {
   }
 
   build() {
-    List() {
-      this.topBar();
-      this.contentImage();
-      this.title();
-      this.bottomContent();
+    if (this.expandCardId === -1) {
+      List() {
+        this.topBar();
+        this.contentImage();
+        this.title();
+        this.bottomContent();
+      }
+      .backgroundColor(Color.White)
+      .clip(true)
+    } else {
+      Scroll() {
+        Column() {
+          this.topBar();
+          this.contentImage();
+          this.title();
+          this.bottomContent();
+        }
+      }
+      .padding({ bottom: 20 })
+      .height('90%')
+      .scrollBar(BarState.Off)
+      .backgroundColor(Color.White)
+      .clip(true)
     }
-    .scrollBar(BarState.Off)
-    .backgroundColor(Color.White)
-    .clip(true)
   }
 }
