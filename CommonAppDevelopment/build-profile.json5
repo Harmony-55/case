@@ -509,6 +509,10 @@
     {
       "name": "videolinkagelist",
       "srcPath": "./feature/videolinkagelist"
+    },
+    {
+      "name": "customkeyboardtoh5",
+      "srcPath": "./feature/customkeyboardtoh5"
     }
   ]
 }
