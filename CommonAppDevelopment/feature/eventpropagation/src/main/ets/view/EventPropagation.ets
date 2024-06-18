@@ -14,6 +14,7 @@
  */
 import { FunctionDescription } from '@ohos/base';
 import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { display } from '@kit.ArkUI';
 
 @AppRouter({ name: "eventpropagation/EventPropagation" })
 @Component
@@ -67,6 +68,10 @@ struct ClickEvent {
   @Consume isEnabled: boolean;
   // 父组件响应次数
   @State parentCompResponseTimes: number = 0;
+  // 获取当前窗口的宽度
+  private screenW: number = px2vp(display.getDefaultDisplaySync().width);
+  // 当前窗口宽度>=600vp时更改相关组件高度
+  private readonly DEVICESIZE: number = 600;
 
   build() {
     Column() {
@@ -102,7 +107,7 @@ struct ClickEvent {
         .hitTestBehavior(this.isEnabled ? HitTestMode.Block : HitTestMode.Default)
       }
       .width($r('app.string.event_propagation_common_container_width'))
-      .height($r('app.integer.event_propagation_button_click_event_area_height'))
+      .height(this.screenW >= this.DEVICESIZE ? $r('app.integer.event_propagation_button_click_event_area_height_fold') : $r('app.integer.event_propagation_button_click_event_area_height'))
       .backgroundColor($r('app.color.ohos_id_color_sub_background'))
       .alignItems(HorizontalAlign.Center)
       .onClick(() => {
@@ -128,6 +133,10 @@ struct TouchEvent {
   @State parentCompResponseTimes: number = 0;
   // 子组件响应次数
   @State childCompResponseTimes: number = 0;
+  // 获取当前窗口的宽度
+  private screenW: number = px2vp(display.getDefaultDisplaySync().width);
+  // 当前窗口宽度>=600vp时更改相关组件高度
+  private readonly DEVICESIZE: number = 600;
 
   build() {
     Column() {
@@ -171,7 +180,7 @@ struct TouchEvent {
           })
       }
       .width($r('app.string.event_propagation_common_container_width'))
-      .height($r('app.integer.event_propagation_button_click_event_area_height'))
+      .height(this.screenW >= this.DEVICESIZE ? $r('app.integer.event_propagation_button_click_event_area_height_fold') : $r('app.integer.event_propagation_button_click_event_area_height'))
       .margin({ top: $r('app.string.ohos_id_elements_margin_vertical_m') })
       .backgroundColor($r('app.color.ohos_id_color_sub_background'))
       .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
