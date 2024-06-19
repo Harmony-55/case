@@ -38,7 +38,6 @@ struct EntryView {
   @State navigationMode: number = NavigationMode.Stack;
   @State curFoldStatus: number = 0;
   private readonly miniPlayerAnimationPage: string = 'miniplayeranimation/MiniPlayerAnimation';
-  private readonly mediaFullScreenPage: string = 'mediafullscreen/MediaFullScreen';
   private readonly loginPage: string = 'multimodaltransion/HalfModalWindow';
   private readonly navdestinationdialog: string = "navdestinationdialog/CommentDialog";
   private screenW: number = px2vp(display.getDefaultDisplaySync().width);
@@ -89,6 +88,19 @@ struct EntryView {
         // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
         DynamicsRouter.getBuilder(name).builder(param);
       }
+      .onBackPressed(() => {
+        if (this.miniPlayerAnimationPage === name) {
+          let innerEvent: emitter.InnerEvent = { eventId: 1 }
+          let eventData: emitter.EventData = {
+            data: {
+              "backPressed": true
+            }
+          }
+          emitter.emit(innerEvent, eventData)
+          return true;
+        }
+        return false;
+      })
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
     } else if (this.navdestinationdialog === name) {
@@ -108,19 +120,6 @@ struct EntryView {
       // 登录页是半模态，需要背景透明，设置为DIALOG
       .mode(NavDestinationMode.DIALOG)
       .hideTitleBar(true)
-      .onBackPressed(() => {
-        if (this.miniPlayerAnimationPage === name) {
-          let innerEvent: emitter.InnerEvent = { eventId: 1 }
-          let eventData: emitter.EventData = {
-            data: {
-              "backPressed": true
-            }
-          }
-          emitter.emit(innerEvent, eventData)
-          return true;
-        }
-        return false;
-      })
     } else {
       // 显示标题
       NavDestination() {
