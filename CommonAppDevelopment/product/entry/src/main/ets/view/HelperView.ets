@@ -46,7 +46,11 @@ export struct HelperView {
   changeHelpUrl():void{
     const size: number = this.pageStack.size();
     let moduleName: string = this.pageStack.getAllPathName()[size-1].split('/')[0];
-    this.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE.replace("{placeholder}", moduleName);
+    if (moduleName === 'customreusablepool' || moduleName === 'highlyloadedcomponentrender') {
+      this.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE_PERFERMANCE.replace("{placeholder}", moduleName);
+    } else {
+      this.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE.replace("{placeholder}", moduleName);
+    }
   }
 
   aboutToAppear(): void {
