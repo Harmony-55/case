@@ -31,7 +31,7 @@ const TAG: string = Consts.MAIN_PAGE_TAG;
 @Component
 export struct NavDestinationDialog {
   @LocalStorageLink('ndDialogHeight') ndDialogHeight: number = 0;
-  @LocalStorageLink('ndPageHeight') ndPageHeight: number =0;
+  @LocalStorageLink('ndPageHeight') ndPageHeight: number = 0;
   @StorageProp('screenHeight') screenHeight: number = 0;
   @StorageProp('statusHeight') statusHeight: number = 0;
   @StorageProp('bottomHeight') bottomHeight: number = 0;
@@ -157,5 +157,6 @@ export struct NavDestinationDialog {
       right: $r('app.integer.navdialog_comment_padding')
     })
     .alignItems(VerticalAlign.Center)
+    .margin({ bottom: 64 })
   }
 }
