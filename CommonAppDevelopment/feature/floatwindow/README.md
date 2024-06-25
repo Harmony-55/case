@@ -163,7 +163,7 @@ Stack({ alignContent: Alignment.Bottom }) {
 
 ### 模块依赖
 
-1. 本示例依赖[动态路由模块](../../feature/routermodule/src/main/ets/router/DynamicsRouter.ets)来实现页面的动态加载。
+1. 本示例依赖[动态路由模块](../../common/routermodule/src/main/ets/router/DynamicsRouter.ets)来实现页面的动态加载。
 
 ### 参考资料
 

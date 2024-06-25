@@ -120,7 +120,7 @@
     },
     {
       "name": "routermodule",
-      "srcPath": "./feature/routermodule"
+      "srcPath": "./common/routermodule"
     },
     {
       "name": "pageturninganimation",

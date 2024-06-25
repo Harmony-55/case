@@ -102,7 +102,7 @@
         },
         {
           "name": "routermodule",
-          "srcPath": "./feature/routermodule"
+          "srcPath": "./common/routermodule"
         }
         ...
       }
@@ -113,7 +113,7 @@
 
     ```
     "dependencies": {
-      "@ohos/dynamicsrouter": "file:../../feature/routermodule",    
+      "@ohos/dynamicsrouter": "file:../../common/routermodule",    
       "@ohos/event-propagation": "file:../../feature/eventpropagation",
       ...
     }
@@ -176,7 +176,7 @@
     }
     ```
 
-7. 在需要加载时将页面放入路由栈，详细代码请参考[FunctionalScenes.ets](../functionalscenes/src/main/ets/FunctionalScenes.ets)。
+7. 在需要加载时将页面放入路由栈，详细代码请参考[FunctionalScenes.ets](../../feature/functionalscenes/src/main/ets/FunctionalScenes.ets)。
 
     ```ts
     @Builder
@@ -190,18 +190,18 @@
     
     ```
 
-8. 在子模块中添加动态路由的依赖，详细代码可参考[oh-package.json](../eventpropagation/oh-package.json5)。
+8. 在子模块中添加动态路由的依赖，详细代码可参考[oh-package.json](../../feature/eventpropagation/oh-package.json5)。
 
     ```
     ...
     "dependencies": {
       ...
-      "@ohos/dynamicsrouter": "file:../../feature/routermodule"
+      "@ohos/dynamicsrouter": "file:../../common/routermodule"
     }
     ```
 
-9. 在子模块中添加动态加载页面组件的接口harInit，其中pageName和RouterInfo中配置的pageName相同，import()接口中传入的参数，是页面的相对路径。详细代码可参考[Index.ets](../eventpropagation/Index.ets)。
-如果模块中有多个页面需要跳转，则需要配置多个pageName和页面路径，并且pageName和页面路径需要一一对应，否则无法跳转到预期中的页面，可参考[barchart模块中的Index.ets](../barchart/Index.ets)文件。
+9. 在子模块中添加动态加载页面组件的接口harInit，其中pageName和RouterInfo中配置的pageName相同，import()接口中传入的参数，是页面的相对路径。详细代码可参考[Index.ets](../../feature/eventpropagation/Index.ets)。
+如果模块中有多个页面需要跳转，则需要配置多个pageName和页面路径，并且pageName和页面路径需要一一对应，否则无法跳转到预期中的页面，可参考[barchart模块中的Index.ets](../../feature/barchart/Index.ets)文件。
 
     ```ts
     export function harInit(pageName: string) {
@@ -213,7 +213,7 @@
     }
     ```
 
-10. 在子模块中添加动态创建组件的方法，并注册到动态路由中，详细代码可参考[EventPropagation.ets](../eventpropagation/src/main/ets/view/EventPropagation.ets)。
+10. 在子模块中添加动态创建组件的方法，并注册到动态路由中，详细代码可参考[EventPropagation.ets](../../feature/eventpropagation/src/main/ets/view/EventPropagation.ets)。
 
     ```ts
     ...
@@ -225,7 +225,7 @@
     DynamicsRouter.registerRouterPage(RouterInfo.EVENT_TRANSMISSION_SOLUTION, wrapBuilder(getEventPropagation));
     ```
 
-11. 如果**7**中设置的router.param是非空的，需要给**10**中的@Buidler接口添加参数，否则会报错，详细代码请参考[NavigationParameterTransferView](../navigationparametertransfer/src/main/ets/view/NavigationParameterTransferView.ets)。
+11. 如果**7**中设置的router.param是非空的，需要给**10**中的@Buidler接口添加参数，否则会报错，详细代码请参考[NavigationParameterTransferView](../../feature/navigationparametertransfer/src/main/ets/view/NavigationParameterTransferView.ets)。
 
     ```ts
     ...

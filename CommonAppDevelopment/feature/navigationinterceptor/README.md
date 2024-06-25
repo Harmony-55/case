@@ -186,7 +186,7 @@ Button($r('app.string.naviagtion_interceptor_loginout'))
 ### 模块依赖
 
 [har包-common库中UX标准](../../common/utils/src/main/resources/base/element)  
-[@ohos/routermodule(动态路由)](../../feature/routermodule)
+[@ohos/routermodule(动态路由)](../../common/routermodule)
 
 ### 参考资料
 
