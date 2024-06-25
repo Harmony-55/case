@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 
 import { SwiperData } from '../model/SwiperData';
 
@@ -20,6 +20,7 @@ import { SwiperData } from '../model/SwiperData';
  * 主页轮播图组件
  * 通过stack组件堆叠图片，实现多层级效果，配合手势滑动和显式动画实现切换的动画效果。同时通过改变数据中间值currentIndex来改变组件zIndex层级和高度来实现切换的效果。该场景多用于购物、资讯类应用。
  */
+@AppRouter({ name: "swipercomponent/SwiperComponent" })
 @Component
 export struct SwiperComponent {
   @State currentIndex: number = 0;
