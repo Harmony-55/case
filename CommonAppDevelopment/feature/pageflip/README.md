@@ -226,7 +226,7 @@ simulatePageContent() {
 
 ### 模块依赖
 
-[**routermodule**](../../feature/routermodule)
+[**routermodule**](../../common/routermodule)
 
 ### 高性能知识点
 

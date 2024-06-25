@@ -119,7 +119,7 @@
         },
         {
           "name": "routermodule",
-          "srcPath": "./feature/routermodule"
+          "srcPath": "./common/routermodule"
         }
         ...
       }
@@ -130,7 +130,7 @@
 
     ```
     "dependencies": {
-      "@ohos/dynamicsrouter": "file:../../feature/routermodule",    
+      "@ohos/dynamicsrouter": "file:../../common/routermodule",    
       "@ohos/event-propagation": "file:../../feature/eventpropagation",
       ...
     }
@@ -165,7 +165,7 @@
     ...
     ```
 
-6. 在主模块的WaterFlowData.ets中，将子模块要加载的页面，添加到列表中，详细代码请参考[WaterFlowData.ets](../../product/entry/src/main/ets/data/WaterFlowData.ets)和[SceneModuleInfo](../functionalscenes/src/main/ets/model/SceneModuleInfo.ets)。
+6. 在主模块的WaterFlowData.ets中，将子模块要加载的页面，添加到列表中，详细代码请参考[WaterFlowData.ets](../../product/entry/src/main/ets/data/WaterFlowData.ets)和[SceneModuleInfo](../../feature/functionalscenes/src/main/ets/model/SceneModuleInfo.ets)。
 
     ```ts
     export const waterFlowData: SceneModuleInfo[] = [
@@ -175,7 +175,7 @@
     }
     ```
 
-7. 在需要加载时将页面放入路由栈，详细代码请参考[FunctionalScenes.ets](../functionalscenes/src/main/ets/FunctionalScenes.ets)。
+7. 在需要加载时将页面放入路由栈，详细代码请参考[FunctionalScenes.ets](../../feature/functionalscenes/src/main/ets/FunctionalScenes.ets)。
 
     ```ts
     @Builder
@@ -191,7 +191,7 @@
     
     ```
 
-8. 在子模块中添加动态路由的依赖，详细代码可参考[oh-package.json](../eventpropagation/oh-package.json5)。
+8. 在子模块中添加动态路由的依赖，详细代码可参考[oh-package.json](../../feature/eventpropagation/oh-package.json5)。
 
     ```
     ...
@@ -203,7 +203,7 @@
 
 **以上是需要在主模块中添加的配置，如果已经添加过相关代码，则可以直接略过，按照下面的步骤在子模块中添加相关即可自动生成动态路由相关文件。**
 
-1. 在子模块的oh-package.json5中添加路由模块依赖，可参考[oh-package.json5](../addressexchange/oh-package.json5)
+1. 在子模块的oh-package.json5中添加路由模块依赖，可参考[oh-package.json5](../../feature/addressexchange/oh-package.json5)
 
    ```typescript
    {
@@ -216,7 +216,7 @@
    }
    ```
 
-2. 在子模块的hvigorfile.ts文件中添加插件配置，可参考[hvigorfile.ts](../addressexchange/hvigorfile.ts)
+2. 在子模块的hvigorfile.ts文件中添加插件配置，可参考[hvigorfile.ts](../../feature/addressexchange/hvigorfile.ts)
 
    ```typescript
    ...
@@ -232,7 +232,7 @@
      plugins: [etsGeneratorPlugin(config)]         /* Custom plugin to extend the functionality of Hvigor. */
    }
    ```
-3. 在需要跳转的页面的自定义组件上添加装饰器，可参考[AddressExchangeView.ets](../addressexchange/src/main/ets/view/AddressExchangeView.ets)，如果需要通过路由传递参数，则需要设置hasParam为true，可参考[NavigationParameterTransferView.ets](../navigationparametertransfer/src/main/ets/view/NavigationParameterTransferView.ets)。
+3. 在需要跳转的页面的自定义组件上添加装饰器，可参考[AddressExchangeView.ets](../../feature/addressexchange/src/main/ets/view/AddressExchangeView.ets)，如果需要通过路由传递参数，则需要设置hasParam为true，可参考[NavigationParameterTransferView.ets](../../feature/navigationparametertransfer/src/main/ets/view/NavigationParameterTransferView.ets)。
    
    ```typescript
    // 自定义装饰器，用于自动生成动态路由代码及页面的跳转。命名规则：模块名/自定义组件名
