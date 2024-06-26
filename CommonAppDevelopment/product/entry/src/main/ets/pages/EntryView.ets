@@ -24,7 +24,9 @@ import { display, promptAction } from '@kit.ArkUI';
 const CANCEL_ROUTE_TITLE: string[] =
   ['miniplayeranimation/MiniPlayerAnimation', 'mediafullscreen/MediaFullScreen', 'fitfordarkmode/FitForDarkMode',
     'foldablescreencases/MusicPlayerPage', 'pageflip/PageFlip',
-    'secondfloorloadanimation/SecondFloorLoadAnimation']; // 取消相关页面路由标题的路由信息
+    'secondfloorloadanimation/SecondFloorLoadAnimation', 'diggingholescreen/DiggingHoleScreen',
+    'dynamicattributes/ShoppingCart', 'dynamicattributes/Details',
+    'bottomdrawerslidecase/BottomDrawerSlideCase']; // 取消相关页面路由标题的路由信息
 
 @Entry
 @Component
@@ -38,7 +40,8 @@ struct EntryView {
   @State curFoldStatus: number = 0;
   private readonly loginPage: string = 'multimodaltransion/HalfModalWindow';
   private screenW: number = px2vp(display.getDefaultDisplaySync().width);
-  private readonly DEVICESIZE: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
+  private readonly DEVICESIZE: number =
+    600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
   private isSecondPressBack: boolean = false; // 在侧滑退出应用时，用于判断是否第二次滑动
   private readonly EXIT_TOAST_DURATION: number = 1800; // 侧滑拦截toast提示时长
   private readonly EXIT_PRESS_BACK_DURATION: number = 1000; // 两次侧滑事件间隔时长
