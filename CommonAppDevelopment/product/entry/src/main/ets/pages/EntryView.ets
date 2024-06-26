@@ -26,7 +26,8 @@ const CANCEL_ROUTE_TITLE: string[] =
   ['miniplayeranimation/MiniPlayerAnimation', 'mediafullscreen/MediaFullScreen', 'fitfordarkmode/FitForDarkMode',
     'foldablescreencases/MusicPlayerPage', 'pageflip/PageFlip',
     'secondfloorloadanimation/SecondFloorLoadAnimation', 'diggingholescreen/DiggingHoleScreen',
-    'dynamicattributes/ShoppingCart', 'dynamicattributes/Details']; // 取消相关页面路由标题的路由信息
+    'dynamicattributes/ShoppingCart', 'dynamicattributes/Details',
+    'bottomdrawerslidecase/BottomDrawerSlideCase']; // 取消相关页面路由标题的路由信息
 
 @Entry
 @Component
