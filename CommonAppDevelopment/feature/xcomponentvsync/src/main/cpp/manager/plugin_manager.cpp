@@ -100,9 +100,6 @@ void PluginManager::SetNativeXComponent(std::string& id, OH_NativeXComponent* na
     }
 
     if (nativeXComponentMap_[id] != nativeXComponent) {
-        OH_NativeXComponent *tmp = nativeXComponentMap_[id];
-        delete tmp;
-        tmp = nullptr;
         nativeXComponentMap_[id] = nativeXComponent;
     }
 }

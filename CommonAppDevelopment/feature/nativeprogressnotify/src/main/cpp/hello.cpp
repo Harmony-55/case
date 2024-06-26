@@ -13,13 +13,16 @@
  * limitations under the License.
  */
 
-#include "napi/native_api.h"
 #include <thread>
 #include <uv.h>
+#include "hilog/log.h"
+#include "napi/native_api.h"
 
+const int GLOBAL_RESMGR = 0xFF00;
+const char *TAG = "[nativeprogressnotify]";
 typedef struct CallbackContext {
     napi_env env = nullptr;
-    napi_ref callbackRef = nullptr;
+    napi_threadsafe_function tsfn = nullptr; // 线程安全函数
     int progress = 0;
 } CallbackContext;
 
@@ -35,20 +38,13 @@ static void callTS(napi_env env, napi_value jsCb, void *context, void *data) {
  * TODO 知识点：模拟下载任务，这里因为调用了ts侧函数，所以要使用线程安全函数
  */
 void downloadTask(CallbackContext *context) {
-    // 创建线程安全函数
-    napi_value workName;
-    napi_create_string_utf8(context->env, "download", NAPI_AUTO_LENGTH, &workName);
-    napi_value jsCb;
-    napi_get_reference_value(context->env, context->callbackRef, &jsCb);
-    napi_threadsafe_function tsfn;
-    napi_create_threadsafe_function(context->env, jsCb, nullptr, workName, 0, 1, nullptr, nullptr, nullptr, callTS,
-                                    &tsfn);
     while (context && context->progress < 100) {
         context->progress += 1;
-        napi_acquire_threadsafe_function(tsfn);
-        napi_call_threadsafe_function(tsfn, (void *)context, napi_tsfn_blocking);
+        napi_acquire_threadsafe_function(context->tsfn);
+        napi_call_threadsafe_function(context->tsfn, (void *)context, napi_tsfn_blocking);
         std::this_thread::sleep_for(std::chrono::milliseconds(100));
     }
+    OH_LOG_Print(LOG_APP, LOG_ERROR, GLOBAL_RESMGR, TAG, "downloadTask finish");
     delete context;
 };
 
@@ -56,9 +52,15 @@ static napi_value startDownload(napi_env env, napi_callback_info info) {
     size_t argc = 1;
     napi_value args[1] = {nullptr};
     napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
+
     auto asyncContext = new CallbackContext();
     asyncContext->env = env;
-    napi_create_reference(env, args[0], 1, &asyncContext->callbackRef);
+    // 创建线程安全函数
+    napi_value workName;
+    napi_create_string_utf8(env, "nativeprogressdownload", NAPI_AUTO_LENGTH, &workName);
+    napi_threadsafe_function tsfn;
+    napi_create_threadsafe_function(env, args[0], nullptr, workName, 0, 1, nullptr, nullptr, nullptr, callTS, &tsfn);
+    asyncContext->tsfn = tsfn;
     // TODO 知识点：启动下载线程，在子线程中执行下载任务并实时将进度通知到arkts线程
     std::thread downloadThread(downloadTask, asyncContext);
     downloadThread.detach();

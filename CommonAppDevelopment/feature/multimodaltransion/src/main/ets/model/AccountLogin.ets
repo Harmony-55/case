@@ -15,7 +15,7 @@
 
 import promptAction from '@ohos.promptAction';
 
-const PHONE_NUMBER_LENGTH = 11; // 最大输入字符数
+const PHONE_NUMBER_LENGTH = 30; // 最大输入字符数
 const SPACE_TEN = 10; // 子元素的间距
 
 /**

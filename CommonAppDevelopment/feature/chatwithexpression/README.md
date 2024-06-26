@@ -138,7 +138,7 @@
 
 ### 模块依赖
 
-本实例依赖[动态路由模块](../../feature/routermodule)实现页面的动态加载。   
+本实例依赖[动态路由模块](../../common/routermodule)实现页面的动态加载。   
 本实例依赖[har包-common库中日志打印模块](../../common/utils/src/main/ets/log/Logger.ets)进行日志打印。 
 
 

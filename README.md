@@ -2,10 +2,11 @@
 ### 🙏🙏🙏
 ###  如果你是HarmonyOS Next开发者，欢迎加入 微信交流4群
 
-<img src="https://foruda.gitee.com/images/1717075489612139101/64f54514_5416512.png" width="50%" height="50%" alt="微信交流群">
+<img src="https://foruda.gitee.com/images/1718863949920390813/b052b481_5416512.png" width="50%" height="50%" alt="微信交流群">
 
 # HarmonyOS NEXT应用开发性能指导
-在开发HarmonyOS NEXT应用时，优化应用性能是至关重要的。本文将介绍应用开发过程中常见的一些性能问题，并提供相应的解决方案，配合相关参考示例，帮助开发者解决大部分性能问题。我们把应用性能分析的方法划分为了**性能分析四板斧**，详细介绍可以参考文章[HarmonyOS NEXT应用开发性能优化入门指导](docs/performance/README.md)：
+在开发HarmonyOS NEXT应用时，优化应用性能是至关重要的。本文将介绍应用开发过程中常见的一些性能问题，并提供相应的解决方案，配合相关参考示例，帮助开发者解决大部分性能问题。我们把应用性能分析的方法划分为了**性能分析四板斧**，详细介绍可以参考文章[HarmonyOS NEXT应用开发性能优化入门指导](docs/performance/README.md)，
+另外我们提供一个应用性能优化实操宝典，开发者可以按照宝典指引，排查并解决常见的性能问题，详见[性能优化实操宝典](docs/performance/performance-optimization-practical-guidance.md)：
 
 * **第一板斧：合理使用并行化、预加载和缓存**，我们需要合理的使用并行化、预加载和缓存等方法，例如使用多线程并发、异步并发、Web预加载等能力，提升系统资源利用率，减少主线程负载，加快应用的启动速度和响应速度。
 
@@ -162,6 +163,8 @@
    |   |---perfermance
    |   |   |---highlyloadedcomponentrender  // 合理处理高负载组件的渲染文章示例代码
    |   |---videolinkagelist                 // 视频卡片和列表区域的联动滚动
+   |   |---navdestinationdialog             // NavDestination弹窗
+   |   |---customkeyboardtoh5               // H5页面调用自定义输入法案例
    |---libs
    |---product 
    |   |---entry                            // 产品定制层-应用入口
@@ -193,6 +196,18 @@
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/functional_scenes.gif" width="200">
 
 **下面是详细的案例列表：**
+
+#### 124.H5页面调用自定义输入法案例（0617更新）
+
+本示例介绍了Web场景中使用CustomDialog接口实现H5页面调用自定义输入法的功能。该场景多用于浏览器需要使用安全输入法时。[详细说明文档](./CommonAppDevelopment/feature/customkeyboardtoh5/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_keyboard_to_h5.gif" width="200">
+
+#### 123.NavDestination弹窗（0617更新）
+
+本案例介绍了使用NavDestination组件的Dialog模式实现与前一个页面的联动的评论弹窗。[详细说明文档](./CommonAppDevelopment/feature/navdestinationdialog/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/navdestination_dialog.gif" width="200">
 
 #### 122.视频卡片和列表区域的联动滚动（0603更新）
 
@@ -571,7 +586,7 @@ OhosVideoCache是一个支持边播放边缓存的库，只需要将音视频的
 
 #### 59.自定义路由栈管理（0312更新）
 
-本案例将介绍如何使用路由跳转返回时获取到来源页的模块名以及路径名，在实际场景中同一页面通常会根据不同来源页展示不同的UI。[详细说明文档](./CommonAppDevelopment/feature/routermodule/README.md)
+本案例将介绍如何使用路由跳转返回时获取到来源页的模块名以及路径名，在实际场景中同一页面通常会根据不同来源页展示不同的UI。[详细说明文档](./CommonAppDevelopment/feature/routermodule/README_ROUTER_REFERRER.md)
 
 #### 58.左右拖动切换图片效果案例（0304更新）
 
@@ -767,7 +782,7 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
 
 #### 26.动态路由（0219更新）
 
-本示例将介绍如何使用动态路由跳转到模块中的页面，以及如何使用动态import的方式加载模块。[详细说明文档](./CommonAppDevelopment/feature/routermodule/README.md)
+当前已有新的自动生成动态路由模块，此篇文档后续将不再维护，请移步至新的路由模块文档。详情说明请参考[自动生成动态路由](./CommonAppDevelopment/feature/routermodule/README_AUTO_GENERATE.md)。
 
 #### 25.状态栏显隐变化案例（0204更新）
 
