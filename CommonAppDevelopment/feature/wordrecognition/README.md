@@ -40,7 +40,7 @@
 
 ### 模块依赖
 
-[@ohos/routermodule(动态路由)](../../feature/routermodule)
+[@ohos/routermodule(动态路由)](../../common/routermodule)
 
 ### 参考资料
 

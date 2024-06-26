@@ -123,7 +123,7 @@ onAreaChange回调监听接口: 组件位置变化时，每一帧都会触发回
 
 [**utils**](../../common/utils)
 
-[@ohos/routermodule(动态路由)](../../feature/routermodule)
+[@ohos/routermodule(动态路由)](../../common/routermodule)
 
 ### 参考资料
 
