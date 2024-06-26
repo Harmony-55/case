@@ -31,11 +31,13 @@ export struct AccountLogin {
   @State userIsblank: boolean = true;
   // 密码输入校验
   @State pwdIsblank: boolean = true;
+  //密码
+  @State passwordText:string = "";
   // 通过控制此变量来展示验证码登录或者账户登录，通过link和父组件双向绑定
   @Link isDefaultLogin: boolean;
   // 用于标识转场类型，从半模态跳转至手机验证码组件时为false，从账号密码组件跳转至手机验证码组件时为true
   @Link isShowTransition: boolean;
-
+ 
   build() {
     Column({ space: SPACE_TEN }) {
       Text($r('app.string.multimodaltransion_account_login_text'))
@@ -54,17 +56,22 @@ export struct AccountLogin {
           // 当用户有输入时，userIsblank为false
           this.userIsblank = value.length === 0;
         })
-      TextInput({ placeholder: $r('app.string.multimodaltransion_text_input_place_holder') })
+      TextInput({text:this.passwordText,placeholder: $r('app.string.multimodaltransion_text_input_place_holder') })
         .showUnderline(true) // 显示下划线
         .type(InputType.Password)
         .backgroundColor(Color.Transparent)
         .caretColor(Color.Grey)
         .width("87%")
-        .margin({ top: 12 })
-        .maxLength(PHONE_NUMBER_LENGTH) // 设置最大输入字符数
+        .margin({ top: 12 }) 
         .onChange((value: string) => {
           // 当用户有输入时，pwdIsblank为false
           this.pwdIsblank = value.length === 0;
+          this.passwordText=value;
+          //设置最大输入字符数,当超过最大输入，弹窗提示
+          if(value.length>PHONE_NUMBER_LENGTH){
+            this.passwordText=value.substring(0,PHONE_NUMBER_LENGTH)
+            promptAction.showToast({ message: '已超过最大输入值' })
+          }
         })
       Row() {
         Text($r('app.string.multimodaltransion_row_text'))
