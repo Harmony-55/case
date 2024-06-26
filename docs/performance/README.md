@@ -1400,3 +1400,4 @@ SmartPerf-Host是一款深入挖掘数据、细粒度展示数据的性能功耗
     - [状态变量组件定位工具实践](state_variable_dfx_pratice.md)
     - [应用滑动场景帧率问题分析实践](long-frame-optimization.md)
     - [Web性能问题分析案例](web-analyse.md)
+    - [时延类性能问题分析实践](delay_related_performance.md)
