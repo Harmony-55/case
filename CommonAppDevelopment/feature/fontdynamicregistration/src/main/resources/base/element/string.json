@@ -58,6 +58,10 @@
     {
       "name": "fontdynamicregistration_second_wrapper_size",
       "value": "85%"
+    },
+    {
+      "name": "fontdynamicregistration_not_connected_the_internet",
+      "value": "网络未连接，请先连接网络"
     }
   ]
 }
