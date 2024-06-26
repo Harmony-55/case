@@ -294,7 +294,7 @@
 
 ### 模块依赖
 
-本示例依赖[路由管理模块](../../feature/routermodule)。
+本示例依赖[路由管理模块](../../common/routermodule)。
 
 ### 参考资料
 

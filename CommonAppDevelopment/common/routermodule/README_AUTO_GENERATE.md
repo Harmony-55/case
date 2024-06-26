@@ -197,7 +197,7 @@
     ...
     "dependencies": {
       ...
-      "@ohos/dynamicsrouter": "file:../../feature/routermodule"
+      "@ohos/dynamicsrouter": "file:../../common/routermodule"
     }
     ```
 
@@ -211,7 +211,7 @@
      "dependencies": {
        ...
        // 动态路由模块，用于配置动态路由
-       "@ohos/dynamicsrouter": "file:../../feature/routermodule"
+       "@ohos/dynamicsrouter": "file:../../common/routermodule"
      }
    }
    ```
