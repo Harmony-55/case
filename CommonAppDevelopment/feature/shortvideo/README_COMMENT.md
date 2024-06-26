@@ -87,7 +87,7 @@ import { GlobalStateDialogManager } from '@ohos/base';
    ```
 
 ### 模块依赖
-1. [路由模块](../../feature/routermodule)：供entry模块实现路由导航
+1. [路由模块](../../common/routermodule)：供entry模块实现路由导航
 2. [公共模块](../../common/utils)：全局状态保留能力弹窗
 
 ### 参考资料

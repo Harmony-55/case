@@ -31,7 +31,7 @@ const TAG: string = Consts.MAIN_PAGE_TAG;
 @Component
 export struct NavDestinationDialog {
   @LocalStorageLink('ndDialogHeight') ndDialogHeight: number = 0;
-  @LocalStorageLink('ndPageHeight') ndPageHeight: number =0;
+  @LocalStorageLink('ndPageHeight') ndPageHeight: number = 0;
   @StorageProp('screenHeight') screenHeight: number = 0;
   @StorageProp('statusHeight') statusHeight: number = 0;
   @StorageProp('bottomHeight') bottomHeight: number = 0;
@@ -63,7 +63,7 @@ export struct NavDestinationDialog {
           this.ndDialogHeight = this.ndPageHeight * Consts.COMMENT_DIALOG_SCALE;
         })
 
-        // DynamicsRouter.push(RouterInfo.NAVDESTINATION_COMMENT_DIALOG) // TODO: 新路由没有push方法
+        DynamicsRouter.pushUri("navdestinationdialog/CommentDialog") // TODO: 新路由没有push方法
         logger.info(TAG, `open dialog`);
       })
     }
@@ -157,11 +157,6 @@ export struct NavDestinationDialog {
       right: $r('app.integer.navdialog_comment_padding')
     })
     .alignItems(VerticalAlign.Center)
+    .margin({ bottom: 64 })
   }
-}
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getEventPropagation(): void {
-  NavDestinationDialog();
 }

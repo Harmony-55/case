@@ -12,4 +12,4 @@ include_directories(${NATIVERENDER_ROOT_PATH}
                     ${NATIVERENDER_ROOT_PATH}/include)
 
 add_library(nativeprogressnotify SHARED hello.cpp)
-target_link_libraries(nativeprogressnotify PUBLIC libace_napi.z.so libuv.so)
+target_link_libraries(nativeprogressnotify PUBLIC libace_napi.z.so libuv.so libhilog_ndk.z.so)

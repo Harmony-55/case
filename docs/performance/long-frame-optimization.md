@@ -56,8 +56,8 @@
 | param set persist.ace.debug.enabled 1             | 一些调试的Trace开关，包括状态变更更新的Trace |
 | param set persist.ace.trace.enabled 1             | ArkUI全局的Trace开关                         |
 | param set persist.ace.layout.enabled true         | 节点树布局的详细过程的Trace                  |
-| param set persist.ace.property.build.enabled      | 属性设置构建的开关                           |
-| param set const.security.developermode.state true | 开发者模式的开关                             |
+| param set persist.ace.property.build.enabled      | 属性设置构建的开关（仅限root镜像）          |
+| param set const.security.developermode.state true | 开发者模式的开关（仅限root镜像）           |
 
 在设备相关debug开关打开后，通过Frame或SmartPerf Host等工具抓取场景Trace，开发者在抓取时，应结合问题现象，使Trace短小而有针对性，以方便后续问题定位。
 
@@ -157,11 +157,11 @@
 
 RS进程卡顿一般是由界面结构过于复杂或者GPU负载过大等原因导致的。如果应用侧没有卡顿且每帧耗时比较平均，则可以初步判断应用没有问题，同时也可以通过应用侧Trace中`H:SendCommands`下的`H:MarshRSTransactionData cmdCount`查看应用提交的绘制指令树是否过多。
 
-如下图RS侧卡顿原因是由RS的`H:RSUniRender:FlushFrame`阶段耗时较长，此时可以找图形系统进一步确认耗时原因。
+如下图RS侧卡顿原因是由RS的`H:RSUniRender:FlushFrame`阶段耗时较长，此时可能是系统绘制机制引起的丢帧。
 
 ![image-20240525201203384](./pic/long-frame-optimization/cmdCountTooMany.png)
 
-**经验总结**：RenderService侧卡顿通常是应用UI线程阻塞提交绘制指令较慢导致，此时应当初步定位应用侧耗时长原因。如果应用侧无阻塞情况，绘制指令正常提交，则可以找图形系统协助进一步分析卡顿原因。
+**经验总结**：RenderService侧卡顿通常是应用UI线程阻塞提交绘制指令较慢导致，此时应当初步定位应用侧耗时长原因。如果应用侧无阻塞情况，绘制指令正常提交，则可能是系统绘制机制引起的丢帧，并不是应用问题。
 
 ## 典型问题
 

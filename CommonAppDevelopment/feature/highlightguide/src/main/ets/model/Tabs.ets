@@ -112,10 +112,8 @@ export struct Tab {
               .id(this.numbers.indexOf(day) === SELECT_INDEX ? 'test' : '')
               .onAreaChange((oldValue: Area, newValue: Area) => {
                 if (this.numbers.indexOf(day) === SELECT_INDEX) {
-                  // newValue.globalPosition是以屏幕左上角为原点，得到的坐标
-                  const windowWidth: number | undefined = AppStorage.get("windowWidth");
-                  this.PosX = Number(newValue.globalPosition.x) - px2vp(windowWidth)/2 + Number(newValue.width) / RADIUS;
-                  this.PosY = Number(newValue.globalPosition.y);
+                  this.PosX += Number(newValue.position.x) + Number(newValue.width) / RADIUS;
+                  this.PosY += Number(newValue.position.y);
                 }
               })
             })
@@ -127,6 +125,14 @@ export struct Tab {
           .height($r('app.integer.highlightguide_high_light_swiper_height'))
           .margin({
             top: $r('app.integer.highlightguide_common_margin')
+          })
+          .onAreaChange((oldValue: Area, newValue: Area) => {
+            if (newValue.position.y !== oldValue.position.y) {
+              this.PosY += Number(newValue.position.y);
+            }
+            if (newValue.width !== oldValue.width) {
+              this.PosX -= (newValue.width as number / 2);
+            }
           })
 
           Row() {
