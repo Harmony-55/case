@@ -159,7 +159,6 @@ export struct GridExchange {
              * 参考链接:https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V2/ts-universal-component-area-change-event-0000001478061665-V2
              */
             .onAreaChange((oldValue: Area, newValue: Area) => {
-              console.info(`mast 333`)
               this.itemAreaWidth = Number(newValue.width);
             })
             /**
@@ -183,7 +182,7 @@ export struct GridExchange {
         }
         .columnsTemplate('1fr 1fr 1fr 1fr 1fr')
         .width($r('app.string.grid_exchange_container_size'))
-        .height($r('app.string.grid_exchange_grid_container_height'))
+        .layoutWeight(1)
         // TODO:知识点:支持GridItem拖拽动画。
         .supportAnimation(true)
         .editMode(this.isEdit)
