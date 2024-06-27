@@ -15,7 +15,8 @@
 
 import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { request } from '@kit.BasicServicesKit';
-import { font } from '@kit.ArkUI';
+import { font, promptAction } from '@kit.ArkUI';
+import { connection } from '@kit.NetworkKit';
 import fs from '@ohos.file.fs';
 import { logger } from '@ohos/common';
 
@@ -24,7 +25,8 @@ import { logger } from '@ohos/common';
 const TAG: string = 'FontDynamicRegistration'
 
 // 字体下载链接
-const URL: string = "https://gitee.com/coufran/font-online/raw/master/fonts/SourceHanSerif/SourceHanSerif-ExtraLight.otf";
+const URL: string =
+  "https://gitee.com/coufran/font-online/raw/master/fonts/SourceHanSerif/SourceHanSerif-ExtraLight.otf";
 //字体文件名
 const FILE_NAME: string = '/font.TTF';
 // 字体下载目录
@@ -108,7 +110,13 @@ export struct FontDynamicRegistration {
               .color(this.progressColor)
               .backgroundColor(this.progressBgColor)
               .onClick(() => {
-                this.downloadAndRegister();
+                if (connection.hasDefaultNetSync()) {
+                  this.downloadAndRegister();
+                } else {
+                  promptAction.showToast({
+                    message: $r('app.string.fontdynamicregistration_not_connected_the_internet')
+                  });
+                }
               })
           }
         }
