@@ -19,6 +19,7 @@ import { EKeyType, EKeyboardType, IKeyAttribute } from '../model/Constants';
 export struct CustomKeyboard {
   customController: CustomDialogController;
   @Link dialogClose: boolean; // 输入法弹窗是否关闭
+  @Link dialogOpen: boolean; // 输入法弹窗是否开启
   @Link items: IKeyAttribute[]; // 键盘按键数组
   @Link curKeyboardType: EKeyboardType; // 当前键盘类型，默认为数字键盘
   @Link inputValue: string; // 输入框内容
