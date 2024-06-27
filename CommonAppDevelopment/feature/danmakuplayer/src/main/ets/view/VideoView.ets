@@ -13,35 +13,37 @@
  * limitations under the License.
  */
 
-import { BaseVideoPlayer, GlobalContext, OrientationUtil, StandardGSYVideoModel, } from '@ohos/gsyvideoplayer';
-import Window from '@ohos.window';
+import { BaseVideoPlayer, GlobalContext, StandardGSYVideoModel, } from '@ohos/gsyvideoplayer';
+import window from '@ohos.window';
 import display from '@ohos.display';
 import { DanmakuVideoPlayer } from '../model/DanmakuVideoPlayer';
 import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 // 当前屏幕方向
-enum Directions { HORIZONTAL, VERTICAL }
+export enum Directions { HORIZONTAL, VERTICAL };
 
-// 当前旋转状态，1为垂直，0为水平
-let direction = Directions.HORIZONTAL;
 // 当前视频宽度
 let screenWidth = 0;
 
-@AppRouter({ name: "danmakuplayer/DanmakuVideoDemo" })
+@AppRouter({ name: 'danmakuplayer/DanmakuVideoDemo' })
 @Component
 export struct DanmakuVideoDemo {
-
   // 设置视频高度
-  @State screenHeight: string = '30%';
+  @State screenHeight: string | Resource = $r('app.string.danmaku_player_screen_height_vertical');
   // 实例化StandardGSYVideoModel实例
   videoModel: StandardGSYVideoModel = new StandardGSYVideoModel();
+  context: Context = getContext(this);
+  standardScreenWidth: number =
+    this.context.resourceManager.getNumber($r('app.integer.danmaku_player_screen_width_standard'));
+  @State windowClass: window.Window | undefined = undefined;
+  isQuit: boolean = false; // 是否退出页面
+  // 当前旋转状态，1为垂直，0为水平
+  @State curDirection: Directions = Directions.HORIZONTAL;
   /*
    * 从全屏点左上角返回，视频旋转回来同时返回上一页面
    * */
   backClickListener: () => void = () => {
-    if (screenWidth < getContext(this)
-      .resourceManager
-      .getNumber($r("app.integer.danmaku_player_screen_width_standard")) && direction === Directions.VERTICAL) {
+    if (screenWidth < this.standardScreenWidth && this.curDirection === Directions.VERTICAL) {
       this.changeOrientation();
     }
   }
@@ -52,26 +54,49 @@ export struct DanmakuVideoDemo {
     this.changeOrientation();
   }
   // 视频来源
-  private videoUrl = getContext(this).resourceManager.getStringSync($r("app.string.danmaku_player_video_url"));
+  private videoUrl = this.context.resourceManager.getStringSync($r('app.string.danmaku_player_video_url').id);
 
   build() {
     Row() {
       DanmakuVideoPlayer({
-        videoModel: this.videoModel
+        videoModel: this.videoModel,
+        curDirection: this.curDirection,
+        windowClass: this.windowClass
       })
         .height(this.screenHeight)
     }
-    .width('100%')
-    .height('100%')
+    .width($r('app.string.danmaku_player_full_size'))
+    .height($r('app.string.danmaku_player_full_size'))
   }
 
   async aboutToAppear() {
+    window.getLastWindow(this.context).then((lastWindow) => {
+      this.windowClass = lastWindow;
+      // 监听窗口尺寸变化
+      this.windowClass.on('windowSizeChange', (data: Size) => {
+        if (this.getDirection() === 1) {
+          // 设置窗口全屏模式时导航栏、状态栏不可见
+          this.windowClass?.setWindowSystemBarEnable([]);
+          this.screenHeight = $r('app.string.danmaku_player_screen_height_horizontal');
+          this.curDirection = Directions.VERTICAL;
+        } else {
+          // 设置窗口退出全屏模式时导航栏、状态栏可见
+          this.windowClass?.setWindowSystemBarEnable(['navigation', 'status']);
+          this.screenHeight = $r('app.string.danmaku_player_screen_height_vertical');
+          this.curDirection = Directions.HORIZONTAL;
+          // 退出页面时注销窗口监听
+          if (this.isQuit) {
+            this.windowClass?.off('windowRectChange');
+          }
+        }
+      })
+    })
     this.videoModel.setUrl(this.videoUrl, false); //设置播放源
-    this.videoModel.setTitle("这是测试视频的标题"); //设置标题
+    this.videoModel.setTitle('这是测试视频的标题'); //设置标题
     this.videoModel.setBackClickListener(this.backClickListener); //设置退出全屏的回调
     this.videoModel.setFullClickListener(this.fullClickListener); //设置进入全屏的回调
     this.videoModel.setCoverImage($r('app.media.danmaku_player_cover')); //设置封面图
-    direction = this.getDirection() === 0 ? Directions.HORIZONTAL : Directions.VERTICAL; //获取当前方向
+    this.curDirection = this.getDirection() === 0 ? Directions.HORIZONTAL : Directions.VERTICAL; //获取当前方向
     screenWidth = px2vp(display.getDefaultDisplaySync().width); //获取视频宽度
   }
 
@@ -79,11 +104,12 @@ export struct DanmakuVideoDemo {
    * 页面消失停止播放
    * */
   aboutToDisappear() {
-    const player: BaseVideoPlayer = GlobalContext.getContext().getObject("currentPlayer") as BaseVideoPlayer;
+    const player: BaseVideoPlayer = GlobalContext.getContext().getObject('currentPlayer') as BaseVideoPlayer;
     if (player) {
       player.stop();
     }
-    if (direction === Directions.VERTICAL) {
+    this.isQuit = true;
+    if (this.curDirection === Directions.VERTICAL) {
       this.changeOrientation();
     }
   }
@@ -92,8 +118,8 @@ export struct DanmakuVideoDemo {
    * 页面展示时重新播放
    * */
   onPageShow() {
-    const player: BaseVideoPlayer = GlobalContext.getContext().getObject("currentPlayer") as BaseVideoPlayer;
-    if (! player) {
+    const player: BaseVideoPlayer = GlobalContext.getContext().getObject('currentPlayer') as BaseVideoPlayer;
+    if (!player) {
       return;
     }
     player.resumePlay();
@@ -103,8 +129,8 @@ export struct DanmakuVideoDemo {
    * 页面隐藏时播放暂停
    * */
   onPageHide() {
-    const player: BaseVideoPlayer = GlobalContext.getContext().getObject("currentPlayer") as BaseVideoPlayer;
-    if (! player) {
+    const player: BaseVideoPlayer = GlobalContext.getContext().getObject('currentPlayer') as BaseVideoPlayer;
+    if (!player) {
       return;
     }
     player.pause();
@@ -114,11 +140,11 @@ export struct DanmakuVideoDemo {
    * 如果是全屏状态，侧滑退出时就旋转，否则暂停播放器，退出页面
    * */
   onBackPress() {
-    const player: BaseVideoPlayer = GlobalContext.getContext().getObject("currentPlayer") as BaseVideoPlayer;
+    const player: BaseVideoPlayer = GlobalContext.getContext().getObject('currentPlayer') as BaseVideoPlayer;
     if (player) {
       player.stop();
     }
-    if (screenWidth > getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_screen_width_standard")) && direction === Directions.VERTICAL) {
+    if (screenWidth < this.standardScreenWidth && this.curDirection === Directions.VERTICAL) {
       this.changeOrientation();
     }
   }
@@ -134,23 +160,21 @@ export struct DanmakuVideoDemo {
    * 旋转方法
    * */
   private changeOrientation() {
-    if (screenWidth > getContext(this).resourceManager.getNumber($r("app.integer.danmaku_player_screen_width_standard"))) {
-      if (direction === Directions.HORIZONTAL) {
-        this.screenHeight = getContext(this).resourceManager.getStringSync($r("app.string.danmaku_player_screen_height_horizontal"));
-        direction = Directions.VERTICAL;
+    if (screenWidth > this.standardScreenWidth) {
+      if (this.curDirection === Directions.HORIZONTAL) {
+        this.screenHeight = $r('app.string.danmaku_player_screen_height_horizontal');
+        this.curDirection = Directions.VERTICAL;
       } else {
-        this.screenHeight = getContext(this).resourceManager.getStringSync($r("app.string.danmaku_player_screen_height_vertical"));
-        direction = Directions.HORIZONTAL;
+        this.screenHeight = $r('app.string.danmaku_player_screen_height_vertical');
+        this.curDirection = Directions.HORIZONTAL;
       }
     } else {
-      if (direction === Directions.HORIZONTAL) {
-        OrientationUtil.changeOrientation(getContext(), Window.Orientation.LANDSCAPE_INVERTED);
-        this.screenHeight = getContext(this).resourceManager.getStringSync($r("app.string.danmaku_player_screen_height_horizontal"));
-        direction = Directions.VERTICAL;
+      if (this.curDirection === Directions.HORIZONTAL) {
+        // 设置窗口的显示方向属性，LANDSCAPE表示横屏显示模式
+        this.windowClass?.setPreferredOrientation(window.Orientation.LANDSCAPE);
       } else {
-        OrientationUtil.changeOrientation(getContext(), Window.Orientation.PORTRAIT);
-        this.screenHeight = getContext(this).resourceManager.getStringSync($r("app.string.danmaku_player_screen_height_vertical"));
-        direction = Directions.HORIZONTAL;
+        // 设置窗口的显示方向属性，PORTRAIT表示竖屏显示模式
+        this.windowClass?.setPreferredOrientation(window.Orientation.PORTRAIT);
       }
     }
   }
