@@ -238,7 +238,7 @@ ArkWeb同层渲染原生组件，原生组件不仅可以提供H5组件无法实
 ### 模块依赖
 
 本实例依赖common模块来实现[资源](../../common/utils/src/main/resources/base/element)的调用。
-依赖[动态路由模块](../../feature/routermodule/src/main/ets/router/DynamicsRouter.ets)来实现页面的动态加载。
+依赖[动态路由模块](../../common/routermodule/src/main/ets/router/DynamicsRouter.ets)来实现页面的动态加载。
 
 ### 参考资料
 

@@ -2,7 +2,7 @@
   "string": [
     {
       "name": "danmaku_player_video_url",
-      "value": "https://assets.mixkit.co/videos/preview/mixkit-white-sand-beach-background-1564-large.mp4"
+      "value": "https://nsp-hicinema-mmpopenforum-drcn.obs.cn-north-2.myhuaweicloud.cn/contentsrc/import/CP180774455534414881/mos/part/0000000000011111111.20240621121427.11435877675321222286849612037573.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=CDSZEUVKWPXUTO6MQ6S2%2F20240626%2Fcn-north-2%2Fs3%2Faws4_request&X-Amz-Date=20240626T022824Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=host&X-Amz-Signature=9edd30ef7f660aa4988cbac816f40867b29ed2d4674fc6ad9f4c98b004677fc5"
     },
     {
       "name": "danmaku_player_screen_height_vertical",
@@ -13,8 +13,12 @@
       "value": "100%"
     },
     {
+      "name": "danmaku_player_full_size",
+      "value": "100%"
+    },
+    {
       "name": "danmaku_player_video_title_fontsize",
-      "value": "10vp"
+      "value": "14vp"
     },
     {
       "name": "danmaku_player_empty_width",
@@ -22,11 +26,15 @@
     },
     {
       "name": "danmaku_player_slider_length_horizontal",
-      "value": "88%"
+      "value": "75%"
     },
     {
       "name": "danmaku_player_slider_length_vertical",
-      "value": "75%"
+      "value": "88%"
+    },
+    {
+      "name": "danmaku_player_brightness_position_right",
+      "value": "8%"
     },
     {
       "name": "danmaku_player_total_time_fontsize",
@@ -55,6 +63,18 @@
     {
       "name": "danmaku_player_toggle_height",
       "value": "60px"
+    },
+    {
+      "name": "danmaku_player_danmaku_toggle_text_show",
+      "value": "弹幕开"
+    },
+    {
+      "name": "danmaku_player_danmaku_toggle_text_hide",
+      "value": "弹幕关"
+    },
+    {
+      "name": "danmaku_player_send_danmu",
+      "value": "点击发送一条弹幕"
     }
 
   ]
