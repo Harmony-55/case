@@ -105,6 +105,7 @@ struct EntryView {
       })
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
+      .expandSafeArea([SafeAreaType.KEYBOARD])
     } else if (this.navdestinationdialog === name) {
       // navdestinationdialog需要设置成dialog
       NavDestination() {
@@ -114,6 +115,7 @@ struct EntryView {
       // 登录页是半模态，需要背景透明，设置为DIALOG
       .mode(NavDestinationMode.DIALOG)
       .hideTitleBar(true)
+      .expandSafeArea([SafeAreaType.KEYBOARD])
     } else if (this.loginPage === name) {
       NavDestination() {
         // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
@@ -122,6 +124,7 @@ struct EntryView {
       // 登录页是半模态，需要背景透明，设置为DIALOG
       .mode(NavDestinationMode.DIALOG)
       .hideTitleBar(true)
+      .expandSafeArea([SafeAreaType.KEYBOARD])
     } else {
       // 显示标题
       NavDestination() {
@@ -129,6 +132,7 @@ struct EntryView {
         // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
         DynamicsRouter.getBuilder(name).builder(param);
       }
+      .expandSafeArea([SafeAreaType.KEYBOARD])
       .padding({
         bottom: $r('app.integer.nav_destination_padding_bottom')
       })
