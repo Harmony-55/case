@@ -1,0 +1,16 @@
+{
+  "color": [
+    {
+      "name": "operate_rdb_in_taskpool_divider_color",
+      "value": "#aaaaaa"
+    },
+    {
+      "name": "operate_rdb_in_taskpool_head_background_color",
+      "value": "#aabbcc"
+    },
+    {
+      "name": "operate_rdb_in_taskpool_button_background_color",
+      "value": "#317aff"
+    }
+  ]
+}
