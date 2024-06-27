@@ -172,6 +172,7 @@ export struct CustomCalendarPickerDialog {
     .padding({ top: ELEMENTS_MARGIN })
     .width('100%')
     .height('85%')
+    .transition(TransitionEffect.translate({x: 0, y: 800}).animation({ duration: 200}))
     .borderRadius({topLeft: $r('app.string.ohos_id_corner_radius_default_l'), topRight: $r('app.string.ohos_id_corner_radius_default_l')})
     .backgroundColor($r('app.color.ohos_id_color_background'))
     .alignItems(HorizontalAlign.Center)
