@@ -23,7 +23,7 @@ export function SwiperBuilder(data: ESObject) {
         .height($r('app.string.customreusablepool_percent_100'))
     })
   }
-  .loop(false)
+  .loop(true)
   .width($r('app.string.customreusablepool_percent_100'))
   .height($r('app.integer.customreusablepool_flow_swiper_height'))
   .nestedScroll(SwiperNestedScrollMode.SELF_FIRST)
