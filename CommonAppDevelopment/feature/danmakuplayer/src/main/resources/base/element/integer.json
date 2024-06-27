@@ -1,10 +1,6 @@
 {
   "integer": [
     {
-      "name": "danmaku_player_max_volume_value",
-      "value": 20
-    },
-    {
       "name": "danmaku_player_current_brightness",
       "value": 10
     },
@@ -85,11 +81,19 @@
       "value": 15
     },
     {
-      "name": "danmaku_player_volume_icon_width",
+      "name": "danmaku_player_seek_icon_width",
       "value": 30
     },
     {
-      "name": "danmaku_player_volume_icon_height",
+      "name": "danmaku_player_seek_icon_height",
+      "value": 30
+    },
+    {
+      "name": "danmaku_player_brightness_icon_width",
+      "value": 30
+    },
+    {
+      "name": "danmaku_player_brightness_icon_height",
       "value": 30
     },
     {
@@ -195,6 +199,10 @@
     {
       "name": "danmaku_player_interval_time",
       "value": 1000
+    },
+    {
+      "name": "danmaku_player_send_danmu_padding",
+      "value": 10
     }
   ]
 }
