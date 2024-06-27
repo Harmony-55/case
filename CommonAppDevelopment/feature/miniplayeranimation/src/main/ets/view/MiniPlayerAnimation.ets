@@ -44,27 +44,7 @@ import { emitter } from '@kit.BasicServicesKit';
  * 播放页Y轴位置大于1/2屏幕高度时，做向下回弹动画。
  */
 
-// 顶部非安全区域高度（状态栏高度）
-let topUnsafeHeight: number = 0;
-// 底部非安全区域高度（导航栏高度）
-let bottomUnsafeHeight: number = 0;
 const context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
-
-// 获取顶部非安全区域高度（状态栏高度）
-async function getTopUnsafeHeight(): Promise<number> {
-  const windowHight: window.Window = await window.getLastWindow(context);
-  // 使用window.AvoidAreaType.TYPE_SYSTEM获取获取顶部非安全区域高度
-  topUnsafeHeight = px2vp(windowHight.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM).topRect.height);
-  return topUnsafeHeight;
-}
-
-// 获取底部非安全区域高度（导航栏高度）
-async function getBottomUnsafeHeight(): Promise<number> {
-  const windowHight: window.Window = await window.getLastWindow(context);
-  // 使用window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR获取底部非安全区域高度
-  bottomUnsafeHeight = px2vp(windowHight.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR).bottomRect.height);
-  return bottomUnsafeHeight;
-}
 
 @AppRouter({ name: "miniplayeranimation/MiniPlayerAnimation" })
 @Component
@@ -77,23 +57,24 @@ export struct MiniPlayerAnimation {
   /**
    * 获取屏幕宽高，顶部和底部非安全区域高度
    */
-  aboutToAppear(): void {
+  async aboutToAppear() {
     // 获取屏幕宽高
     this.animationData.screenHeight = px2vp(display.getDefaultDisplaySync().height);
     this.animationData.screenWidth = px2vp(display.getDefaultDisplaySync().width);
+    const windowHight: window.Window = await window.getLastWindow(context);
     // 获取顶部非安全区域高度（状态栏高度）
-    getTopUnsafeHeight().then((topUnsafeHeight: number) => {
-      this.animationData.topUnsafeHeight = topUnsafeHeight;
-      // 计算全屏播放页歌曲封面Y轴位置。全屏播放页歌曲封面Y轴位置=顶部非安全区域高度（状态栏高度）+全屏播放页左上角收起按钮父容器Row高度+全屏播放页左上角收起按钮父容器Row的底部外边距
-      this.animationData.detailsPageImgPositionY = this.animationData.topUnsafeHeight + Constants.DOWN_ARROW_ROW_HEIGHT +
-      Constants.ROW_MARGIN_BOTTOM;
-    })
+    const TOP_UNSAFE_HEIGHT: number =
+      px2vp(windowHight.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM).topRect.height);
     // 获取底部非安全区域高度（导航栏高度）
-    getBottomUnsafeHeight().then((bottomUnsafeHeight: number) => {
-      this.animationData.bottomUnsafeHeight = bottomUnsafeHeight;
-      // 创建动画
-      this.createAnimation();
-    })
+    const BOTTOM_UNSAFE_HEIGHT: number =
+      px2vp(windowHight.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR).bottomRect.height);
+    this.animationData.topUnsafeHeight = TOP_UNSAFE_HEIGHT;
+    // 计算全屏播放页歌曲封面Y轴位置。全屏播放页歌曲封面Y轴位置=顶部非安全区域高度（状态栏高度）+全屏播放页左上角收起按钮父容器Row高度+全屏播放页左上角收起按钮父容器Row的底部外边距
+    this.animationData.detailsPageImgPositionY =
+      this.animationData.topUnsafeHeight + Constants.DOWN_ARROW_ROW_HEIGHT + Constants.ROW_MARGIN_BOTTOM;
+    this.animationData.bottomUnsafeHeight = BOTTOM_UNSAFE_HEIGHT;
+    // 创建动画
+    this.createAnimation();
     //定义事件ID
     let innerEvent: emitter.InnerEvent = { eventId: 1 }
     emitter.on(innerEvent, data => {
