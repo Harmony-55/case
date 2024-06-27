@@ -27,7 +27,7 @@ const CANCEL_ROUTE_TITLE: string[] =
     'foldablescreencases/MusicPlayerPage', 'pageflip/PageFlip',
     'secondfloorloadanimation/SecondFloorLoadAnimation', 'diggingholescreen/DiggingHoleScreen',
     'dynamicattributes/ShoppingCart', 'dynamicattributes/Details',
-    'bottomdrawerslidecase/BottomDrawerSlideCase']; // 取消相关页面路由标题的路由信息
+    'bottomdrawerslidecase/BottomDrawerSlideCase', 'danmakuplayer/DanmakuVideoDemo']; // 取消相关页面路由标题的路由信息
 
 @Entry
 @Component
@@ -235,7 +235,6 @@ struct EntryView {
           .scrollable(ScrollDirection.Vertical)
         }
       }
-      .padding({ bottom: 1 })
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
       .navBarWidth($r('app.string.entry_half_size'))
