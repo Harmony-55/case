@@ -1,6 +1,6 @@
 ###  案例会定期更新，如果认为开发案例有帮助，欢迎在页面右上角点击 Star&Watch，方便及时接收案例更新通知。
 ### 🙏🙏🙏
-###  如果你是HarmonyOS Next开发者，欢迎加入 微信交流4群
+###  如果你是HarmonyOS Next开发者，欢迎加入 微信交流5群
 
 <img src="https://foruda.gitee.com/images/1719492579270814264/e24abcd0_13484660.jpeg" width="50%" height="50%" alt="微信交流群">
 
