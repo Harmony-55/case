@@ -78,7 +78,7 @@ export struct ChatWithExpression {
   private msgMaxWidth: number = 0; // 聊天信息最大宽度
   // 自定义表情组件
   customFaceDialogCtl: CustomDialogController = new CustomDialogController({
-    builder: CustomFaceDialog({ controller: this.controllerRich, imageSize: this.msgFontSize / 3 }), // 3 输入框中表情图片尺寸
+    builder: CustomFaceDialog({ controller: this.controllerRich, imageSize: this.msgFontSize / 3.2 }),
     alignment: DialogAlignment.Bottom,
     autoCancel: true,
     cancel: this.onCancel, // 返回、ESC键和点击遮障层弹窗退出时回调
@@ -99,6 +99,7 @@ export struct ChatWithExpression {
 
     // 根据设计稿及屏幕宽度计算fontsize及行间距
     this.msgFontSize = this.screenWidth * 100 / DESIGN_WIDTH; // 100,百分比
+    logger.info(TAG, 'FontSize:' + this.msgFontSize.toString());
     // 聊天信息最大宽度
     this.msgMaxWidth = (this.screenWidth - HEAD_IMAGE_EDGE_PADDING * 2 - HEAD_IMAGE_MSG_PADDING * 2 - MSG_HEADIMG_SIZE * 2) * 0.95; // 2、0.95 聊天内容最大长度设为两个聊天对象之间宽度的95%
 
@@ -320,8 +321,6 @@ export struct ChatWithExpression {
     }
     // 通过获取的键盘高度设置底部高度
     .padding({ bottom: px2vp((this.keyboardHeight)) })
-    // TODO: 知识点：开启键盘安全区域
-    .expandSafeArea([SafeAreaType.KEYBOARD])
     .backgroundColor($r('app.color.chat_with_expression_message_body_background'))
     .height($r('app.string.chat_with_expression_layout_100'))
   }
