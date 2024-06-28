@@ -53,14 +53,42 @@ export struct MiniPlayerAnimation {
   @Provide animationData: AnimationInfo = new AnimationInfo();
   // 动画对象
   @State animatorObject: AnimatorResult | undefined = undefined;
+  // 依据cases工程Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
+  private readonly DEVICESIZE: number = 600;
+  // 检查设备是否可折叠
+  private isFoldable: boolean = false;
+  // 折叠设备屏幕显示模式回调
+  private callback: Callback<display.FoldDisplayMode> = (mode: display.FoldDisplayMode) => {
+    // 可折叠设备的显示模式改变时(如展开或者折叠)，重新获取屏幕宽度
+    this.animationData.screenWidth = this.getCurrentScreenWidth();
+  };
+
+  /**
+   * 获取当前屏幕宽度
+   */
+  getCurrentScreenWidth(): number {
+    let screenW: number = px2vp(display.getDefaultDisplaySync().width);
+    // 适配cases中Navigation在不同mode时，计算相对需要使用的屏幕宽度。当屏幕宽度大于600vp时，cases工程Navigation的mode采用Split模式显示，需要重新计算实际页面所需的屏幕宽度。
+    if (screenW >= this.DEVICESIZE) {
+      return screenW / 2;
+    } else {
+      return screenW;
+    }
+  }
 
   /**
    * 获取屏幕宽高，顶部和底部非安全区域高度
    */
   async aboutToAppear() {
+    // 检查设备是否可折叠。false表示不可折叠，true表示可折叠。
+    this.isFoldable = display.isFoldable();
+    if (this.isFoldable) {
+      // 如果是可折叠设备，注册折叠设备屏幕显示模式变化监听
+      display.on('foldDisplayModeChange', this.callback);
+    }
     // 获取屏幕宽高
     this.animationData.screenHeight = px2vp(display.getDefaultDisplaySync().height);
-    this.animationData.screenWidth = px2vp(display.getDefaultDisplaySync().width);
+    this.animationData.screenWidth = this.getCurrentScreenWidth();
     const windowHight: window.Window = await window.getLastWindow(context);
     // 获取顶部非安全区域高度（状态栏高度）
     const TOP_UNSAFE_HEIGHT: number =
@@ -95,6 +123,10 @@ export struct MiniPlayerAnimation {
   aboutToDisappear() {
     // TODO 知识点：由于animatorObject在onframe中引用了this, this中保存了animatorObject，在自定义组件消失时应该将保存在组件中的animatorObject置空，避免内存泄漏。
     this.animatorObject = undefined;
+    if (this.isFoldable) {
+      // 关闭显示设备变化的监听
+      display.off('foldDisplayModeChange', this.callback);
+    }
   }
 
   /**
