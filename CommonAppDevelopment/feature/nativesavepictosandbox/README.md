@@ -24,15 +24,31 @@
 1. 参考[libcurl编译](https://gitee.com/openharmony-sig/tpc_c_cplusplus/blob/master/thirdparty/curl/docs/hap_integrate.md)，编译libcurl.so等相关库文件。当前编译后加载libcurl.so时，通过hilog日志发现依赖了libcurl.so libcurl.so.4 libnghttp2.so libnghttp2.so.14 libzstd.so几个so文件。  
    其中libcurl.so为开源的跨平台网络协议库，支持七层网络模型中应用层的各种协议；libnghttp2.so是一个HTTP/2和SPDY协议的实现，用于客户端，服务器，代理，和服务器推送应用；libzstd.so是一个实现了Zstandard算法的压缩库，常用于数据库、文件系统及网络传输等。
 
-2. 将开源库libcurl相关的so文件以及封装了libcurl下载功能的libcurlDownload.so放入模块下的libs相应目录。
+2. 将编译好的开源库libcurl相关的so文件放入模块下的libs相应目录，curl头文件目录放入cpp文件夹下，修改CMakeLists文件BUILD_CURLDOWNLOAD_SO变量值为1，封装curl下载功能。
 
-3. 在CMakeLists中导入相关库文件。
+ ```c++   
+   if(BUILD_CURLDOWNLOAD_SO)
+      add_library(curlDownload SHARED curl_download.cpp)
+      target_link_directories(curlDownload PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/../../../libs/${OHOS_ARCH}/)
+      target_link_libraries(curlDownload PUBLIC libhilog_ndk.z.so libace_napi.z.so libzstd.so libnghttp2.so libcurl.so)
+   ```  
+   
+3. 将开源库libcurl相关的so文件以及封装了libcurl下载功能的libcurlDownload.so放入模块下的libs相应目录。
+
+4. 修改CMakeLists文件BUILD_CURLDOWNLOAD_SO变量值为0，导入相关库文件。
 
    ```c++   
-   target_link_directories(nativesavepictosandbox PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/../../../libs/${OHOS_ARCH}/)
-   target_link_libraries(nativesavepictosandbox PUBLIC libace_napi.z.so libcurlDownload.so libhilog_ndk.z.so librawfile.z.so)
-   ```   
-4. 在前端通过调用Native中的saveImageOfInternetCallback接口获取沙箱地址并将沙箱地址转换为url地址绑定到Image组件显示。传入的参数为网络图片地址、应用的文件路径、沙箱中的文件名。
+   else()
+     # 生成nativesavepictosandbox.so文件
+     add_library(nativesavepictosandbox SHARED native_picture_to_sandbox.cpp dl_util.cpp)
+     # 链接库目录
+     target_link_directories(nativesavepictosandbox PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/../../../libs/${OHOS_ARCH}/)
+     # TODO：知识点：指定目标链接的库。日志库：libhilog_ndk.z.so；curl下载库：libcurlDownload.so，该库封装了开源库libcurl的下载功能；rawfile相关接口库：librawfile.z.so
+     target_link_libraries(nativesavepictosandbox PUBLIC libace_napi.z.so libcurlDownload.so libhilog_ndk.z.so librawfile.z.so)
+   endif()
+   ```  
+
+5. 在前端通过调用Native中的saveImageOfInternetCallback接口获取沙箱地址并将沙箱地址转换为url地址绑定到Image组件显示。传入的参数为网络图片地址、应用的文件路径、沙箱中的文件名。
 
    ```typescript
       Button($r('app.string.nativesavepictosandbox_tbn_InternetPicture'))
@@ -52,7 +68,7 @@
             }))
           })
    ```
-5. 在Native的saveImageOfInternetCallback接口中通过调用libcurlDownload.so的接口将网络图片写入沙箱。
+6. 在Native的saveImageOfInternetCallback接口中通过调用libcurlDownload.so的接口将网络图片写入沙箱。
 
    ```c++
     // TODO：知识点：使用dlopen动态加载so库，返回so库的句柄
