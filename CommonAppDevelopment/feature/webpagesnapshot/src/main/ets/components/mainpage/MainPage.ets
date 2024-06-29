@@ -150,7 +150,6 @@ export struct WebPageSnapshot {
             });
           })
           .onScroll((event) => {
-            console.log('当前滚动到：x:'+event.xOffset+'    y:'+event.yOffset)
             this.curXOffset = event.xOffset;
             this.curYOffset = event.yOffset;
             logger.info(TAG, `Web page current position (x: ${event.xOffset}, y: ${event.yOffset})`);
