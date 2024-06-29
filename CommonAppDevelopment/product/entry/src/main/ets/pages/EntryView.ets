@@ -27,7 +27,8 @@ const CANCEL_ROUTE_TITLE: string[] =
     'foldablescreencases/MusicPlayerPage', 'pageflip/PageFlip',
     'secondfloorloadanimation/SecondFloorLoadAnimation', 'diggingholescreen/DiggingHoleScreen',
     'dynamicattributes/ShoppingCart', 'dynamicattributes/Details',
-    'bottomdrawerslidecase/BottomDrawerSlideCase', 'danmakuplayer/DanmakuVideoDemo']; // 取消相关页面路由标题的路由信息
+    'bottomdrawerslidecase/BottomDrawerSlideCase', 'danmakuplayer/DanmakuVideoDemo',
+    'effectKit/MainPage']; // 取消相关页面路由标题的路由信息
 
 @Entry
 @Component
