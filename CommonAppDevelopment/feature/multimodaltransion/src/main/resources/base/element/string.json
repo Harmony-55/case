@@ -117,6 +117,10 @@
       "value": "100%"
     },
     {
+      "name": "multimodaltransion_page_size_full",
+      "value": "120%"
+    },
+    {
       "name": "multimodaltransion_size_ninety_percent",
       "value": "90%"
     },
@@ -183,6 +187,14 @@
     {
       "name": "multimodaltransion_only_show_ui",
       "value": "此样式仅为案例展示"
+    },
+    {
+      "name": "multimodaltransion_show_password_already_max",
+      "value": "密码不能超过15位"
+    },
+    {
+      "name": "multimodaltransion_show_id_already_max",
+      "value": "账号不能超过15位"
     }
   ]
 }
