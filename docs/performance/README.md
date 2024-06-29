@@ -1367,6 +1367,8 @@ SmartPerf-Host是一款深入挖掘数据、细粒度展示数据的性能功耗
     - [合理处理高负载组件的渲染](reasonably-dispose-highly-loaded-component-render.md)
     - [合理使用自定义组件冻结功能](custom_component_freeze.md)
     - [避免在滑动场景的高频回调接口中处理耗时操作](avoid_high_frequency_callback_execute_lengthy_operation.md)
+    - [避免在主线程中执行耗时操作](avoid_time_consuming_operations_in_mainthread.md)
+    - [合理使用系统接口](reasonable_using_system_interfaces.md)
   - 提升应用启动和响应速度
     - [提升应用冷启动速度](improve-application-cold-start-speed.md)
     - [提升应用响应速度](improve-application-response.md)
