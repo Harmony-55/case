@@ -128,7 +128,6 @@ export struct WebPageSnapshot {
           .onPageEnd(() => {
             const SCRIPT = '[document.documentElement.scrollWidth, document.documentElement.scrollHeight]';
             this.webviewController.runJavaScriptExt(SCRIPT).then((result) => {
-              console.log(`我在滚！！！！${JSON.stringify(result.getArray())} 或者${result.getArray()}`)
               try {
                 switch (result.getType()) {
                   case webview.JsMessageType.ARRAY:
@@ -180,7 +179,6 @@ export struct WebPageSnapshot {
     // 前置常量
 
     const snipTimes = Math.ceil(this.h5Height / this.webHeight);
-    console.log(`h5高度${this.h5Height} web高度${this.webHeight} snipTimes:${snipTimes}`)
     logger.info(TAG, `Need to snapshot ${snipTimes} times.`);
     const lastTime = snipTimes - 1;
     const leftoverHeight = this.h5Height % this.webHeight;
@@ -200,7 +198,6 @@ export struct WebPageSnapshot {
         logger.info(TAG, `The last snapshot image height ${leftoverHeight}`);
         await curSnip.crop(cropLeftover);
         await offCanvasCtx.drawImage(curSnip, 0, this.webHeight * i, this.webWidth, leftoverHeight);
-        logger.debug(TAG, `Screenshot ${i}: 我是最后一次裁剪！！${JSON.stringify(await curSnip.getImageInfo())}`);
       } else {
         await offCanvasCtx.drawImage(curSnip, 0, this.webHeight * i, this.webWidth, this.webHeight);
       }
