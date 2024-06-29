@@ -128,6 +128,7 @@ export struct WebPageSnapshot {
           .onPageEnd(() => {
             const SCRIPT = '[document.documentElement.scrollWidth, document.documentElement.scrollHeight]';
             this.webviewController.runJavaScriptExt(SCRIPT).then((result) => {
+              console.log(`我在滚！！！！${JSON.stringify(result.getArray())} 或者${result.getArray()}`)
               try {
                 switch (result.getType()) {
                   case webview.JsMessageType.ARRAY:
@@ -150,6 +151,7 @@ export struct WebPageSnapshot {
             });
           })
           .onScroll((event) => {
+            console.log('当前滚动到：x:'+event.xOffset+'    y:'+event.yOffset)
             this.curXOffset = event.xOffset;
             this.curYOffset = event.yOffset;
             logger.info(TAG, `Web page current position (x: ${event.xOffset}, y: ${event.yOffset})`);
@@ -176,7 +178,9 @@ export struct WebPageSnapshot {
     const canvasSetting: RenderingContextSettings = new RenderingContextSettings(true);
     const offCanvasCtx: OffscreenCanvasRenderingContext2D = new OffscreenCanvasRenderingContext2D(this.h5Width, this.h5Height, canvasSetting);
     // 前置常量
+
     const snipTimes = Math.ceil(this.h5Height / this.webHeight);
+    console.log(`h5高度${this.h5Height} web高度${this.webHeight} snipTimes:${snipTimes}`)
     logger.info(TAG, `Need to snapshot ${snipTimes} times.`);
     const lastTime = snipTimes - 1;
     const leftoverHeight = this.h5Height % this.webHeight;
@@ -195,9 +199,10 @@ export struct WebPageSnapshot {
       if (i === lastTime) {
         logger.info(TAG, `The last snapshot image height ${leftoverHeight}`);
         await curSnip.crop(cropLeftover);
-        offCanvasCtx.drawImage(curSnip, 0, this.webHeight * i, this.webWidth, leftoverHeight);
+        await offCanvasCtx.drawImage(curSnip, 0, this.webHeight * i, this.webWidth, leftoverHeight);
+        logger.debug(TAG, `Screenshot ${i}: 我是最后一次裁剪！！${JSON.stringify(await curSnip.getImageInfo())}`);
       } else {
-        offCanvasCtx.drawImage(curSnip, 0, this.webHeight * i, this.webWidth, this.webHeight);
+        await offCanvasCtx.drawImage(curSnip, 0, this.webHeight * i, this.webWidth, this.webHeight);
       }
       // debug使用，否则影响性能
       logger.debug(TAG, `Screenshot ${i}: ${JSON.stringify(await curSnip.getImageInfo())}`);
@@ -226,6 +231,8 @@ export struct WebPageSnapshot {
     // 保存网页当前位置，用于恢复
     this.xOffsetBefore = this.curXOffset;
     this.yOffsetBefore = this.curYOffset;
+    // this.h5Width = this.curXOffset;
+    this.h5Height = this.curYOffset + this.webHeight;
     // TODO: 知识点: 使用componentSnapshot.get接口直接获取组件的渲染结果，而不需要将屏幕截图
     this.webMaskImage = await componentSnapshot.get(Constants.WEB_ID);
     this.webMaskImageZIndex = Constants.MASK_TOP_LAYER;
