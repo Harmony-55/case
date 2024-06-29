@@ -520,29 +520,42 @@ struct AspectRatioExample11 {
 
 在复杂页面开发的场景下，精准控制组件更新的范围对提高应用运行性能尤为重要。我们应该避免状态变量的滥用引起的容器组件的刷新，进而影响帧率。
 
-#### 使用Stack包裹条件渲染组件，减小更新范围
+#### 使用指定宽高的容器限制刷新范围
 
-用条件渲染的方式控制组件的显示，在条件发生变化时会引起父组件的重新渲染。如果在同个父组件下存在复杂组件，在高频操作场景会产生性能问题。因此，对于该场景，我们应该用父容器组件包裹可能会频繁条件变化的组件
+当在一个同时指定宽高的容器里改变容器内部的布局，那么只会在该容器内部做布局和测量更新，不会扩散影响到容器外面的组件。
 
 反例代码如下：
 
 ```typescript
-@State isVisible: boolean;
-@State realData: Data[] = [];
+struct StackExample {
+  @State isVisible: boolean = true;
+  private data: number[] = [];
 
-aboutToAppear() {
-  // 更新状态变量
-  this.realData = [...]
-}
-
-build() {
-  Column() {
-    if(this.isVisible) {
-      Text()
+  aboutToAppear() {
+    for (let i: number = 0; i < Constants.IMAGE_TOTAL_NUM; i++) {
+      this.data.push(i);
     }
-    ForEach(this.realData,(item: Data) => {
-      Text(`${item.label}`)
-    })
+  }
+
+  build() {
+    Column() {
+      Button('Switch Hidden and Show').onClick(() => {
+        this.isVisible = !(this.isVisible);
+      })
+
+      Stack() {
+        if (this.isVisible) {
+          Text('New Page').width(100).height(30).backgroundColor(0xd2cab3)
+        }
+      }.width(100) // 本案例以Stack容器为例，只指定了宽，会触发父容器组件重新布局计算，引起ForEach中文本测量。
+
+      ForEach(this.data, (item: number) => { // 由于Stack容器没有同时指定宽高，会扩散影响到这一层，引起Text的测量更新。
+        Text(`Item value: ${item}`)
+          .fontSize($r('app.integer.font_size_20'))
+          .width($r('app.string.layout_100_percent'))
+          .textAlign(TextAlign.Center)
+      }, (item: number) => item.toString())
+    }
   }
 }
 ```
@@ -550,26 +563,36 @@ build() {
 正例代码如下：
 
 ```typescript
-@State isVisible: boolean;
-@State realData: Data[] = [];
+struct StackExample2 {
+  @State isVisible: boolean = true;
+  private data: number[] = [];
 
-aboutToAppear() {
-  // 更新状态变量
-  this.realData = [...]
-}
-
-build() {
-  Column() {
-    Stack() {
-      if(this.isVisible) {
-        Text()
-      }
+  aboutToAppear() {
+    for (let i: number = 0; i < Constants.IMAGE_TOTAL_NUM; i++) {
+      this.data.push(i);
     }
-    ForEach(this.realData,(item: Data) => {
-      Text(`${item.label}`)
-    })
   }
-}
+
+  build() {
+    Column() { // 父容器
+      Button('Switch Hidden and Show').onClick(() => {
+        this.isVisible = !(this.isVisible);
+      })
+
+      Stack() {
+        if (this.isVisible) {
+          Text('New Page').width(100).height(30).backgroundColor(0xd2cab3)
+        }
+      }.width(100).height(30) // 在指定宽高的Stack容器内，内部的Text组件变化只会在容器内部做布局和测量更新，不会影响到容器外ForEach中的Text组件。
+
+      ForEach(this.data, (item: number) => { // Stack容器指定了宽高，不会影响到这一层兄弟节点
+        Text(`Item value: ${item}`)
+          .fontSize($r('app.integer.font_size_20'))
+          .width($r('app.string.layout_100_percent'))
+          .textAlign(TextAlign.Center)
+      }, (item: number) => item.toString())
+    }
+  }
 ```
 
 #### 减少不必要的参数层次传递
