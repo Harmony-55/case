@@ -18,6 +18,7 @@ import { resourceManager } from '@kit.LocalizationKit';
 
 @Component
 export struct SideBarContentView {
+  @StorageLink('keyboardHeight') keyboardHeight: number = 0;
   @Link isShowSideBar: boolean;
   @State sideBarBtnOffset: number = 0;
   deviceType: resourceManager.DeviceType = resourceManager.DeviceType.DEVICE_TYPE_PHONE;
@@ -129,5 +130,6 @@ export struct SideBarContentView {
     }
     .width($r("app.string.sidebaranimation_full_size"))
     .alignContent(Alignment.End)
+    .padding({ bottom: px2vp((this.keyboardHeight)) })
   }
 }
