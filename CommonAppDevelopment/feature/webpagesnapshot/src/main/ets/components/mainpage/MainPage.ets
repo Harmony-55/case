@@ -195,9 +195,9 @@ export struct WebPageSnapshot {
       if (i === lastTime) {
         logger.info(TAG, `The last snapshot image height ${leftoverHeight}`);
         await curSnip.crop(cropLeftover);
-        offCanvasCtx.drawImage(curSnip, 0, this.webHeight * i, this.webWidth, leftoverHeight);
+        await offCanvasCtx.drawImage(curSnip, 0, this.webHeight * i, this.webWidth, leftoverHeight);
       } else {
-        offCanvasCtx.drawImage(curSnip, 0, this.webHeight * i, this.webWidth, this.webHeight);
+        await offCanvasCtx.drawImage(curSnip, 0, this.webHeight * i, this.webWidth, this.webHeight);
       }
       // debug使用，否则影响性能
       logger.debug(TAG, `Screenshot ${i}: ${JSON.stringify(await curSnip.getImageInfo())}`);
@@ -226,6 +226,7 @@ export struct WebPageSnapshot {
     // 保存网页当前位置，用于恢复
     this.xOffsetBefore = this.curXOffset;
     this.yOffsetBefore = this.curYOffset;
+    this.h5Height = this.curYOffset + this.webHeight;
     // TODO: 知识点: 使用componentSnapshot.get接口直接获取组件的渲染结果，而不需要将屏幕截图
     this.webMaskImage = await componentSnapshot.get(Constants.WEB_ID);
     this.webMaskImageZIndex = Constants.MASK_TOP_LAYER;
