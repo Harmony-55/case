@@ -23,12 +23,14 @@ import { display, promptAction } from '@kit.ArkUI';
 import { emitter } from '@kit.BasicServicesKit';
 
 const CANCEL_ROUTE_TITLE: string[] =
-  ['miniplayeranimation/MiniPlayerAnimation', 'mediafullscreen/MediaFullScreen', 'fitfordarkmode/FitForDarkMode',
+  ['mediafullscreen/MediaFullScreen', 'fitfordarkmode/FitForDarkMode',
     'foldablescreencases/MusicPlayerPage', 'pageflip/PageFlip',
     'secondfloorloadanimation/SecondFloorLoadAnimation', 'diggingholescreen/DiggingHoleScreen',
     'dynamicattributes/ShoppingCart', 'dynamicattributes/Details',
     'bottomdrawerslidecase/BottomDrawerSlideCase', 'danmakuplayer/DanmakuVideoDemo',
     'effectKit/MainPage']; // 取消相关页面路由标题的路由信息
+
+const NO_NEED_PULL_UP_KEYBOARD: string[] = ['miniplayeranimation/MiniPlayerAnimation']; // 不需要拉起键盘，取消相关页面路由标题的路由信息
 
 @Entry
 @Component
@@ -91,6 +93,14 @@ struct EntryView {
         // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
         DynamicsRouter.getBuilder(name).builder(param);
       }
+      .backgroundColor($r('app.color.main_background_color'))
+      .hideTitleBar(true)
+      .expandSafeArea([SafeAreaType.KEYBOARD])
+    } else if (NO_NEED_PULL_UP_KEYBOARD.includes(name)) {
+      NavDestination() {
+        // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
+        DynamicsRouter.getBuilder(name).builder(param);
+      }
       .onBackPressed(() => {
         if (this.miniPlayerAnimationPage === name) {
           let innerEvent: emitter.InnerEvent = { eventId: 1 }
@@ -106,7 +116,6 @@ struct EntryView {
       })
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
-      .expandSafeArea([SafeAreaType.KEYBOARD])
     } else if (this.navdestinationdialog === name) {
       // navdestinationdialog需要设置成dialog
       NavDestination() {
