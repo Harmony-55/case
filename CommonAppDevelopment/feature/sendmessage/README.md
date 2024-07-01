@@ -6,7 +6,7 @@
 
 ### 效果图预览
 
-![](../../product/entry/src/main/resources/base/media/send_message.gif)
+<img src="../../product/entry/src/main/resources/base/media/send_message.gif" width="200">
 
 **使用说明**
 1. 点击发短信案例。
