@@ -45,6 +45,10 @@
       "value": 30
     },
     {
+      "name": "search_component_list_height",
+      "value": 720
+    },
+    {
       "name": "search_component_home_search_width",
       "value": 353
     },
