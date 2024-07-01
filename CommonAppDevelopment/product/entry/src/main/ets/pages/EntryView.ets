@@ -42,6 +42,7 @@ struct EntryView {
   @Provide('isFullScreen') isFullScreen: boolean = false;
   @State navigationMode: number = NavigationMode.Stack;
   @State curFoldStatus: number = 0;
+  private readonly pageFlipPage: string = 'pageflip/PageFlip';
   private readonly miniPlayerAnimationPage: string = 'miniplayeranimation/MiniPlayerAnimation';
   private readonly loginPage: string = 'multimodaltransion/HalfModalWindow';
   private readonly navdestinationdialog: string = "navdestinationdialog/CommentDialog";
@@ -102,7 +103,7 @@ struct EntryView {
         DynamicsRouter.getBuilder(name).builder(param);
       }
       .onBackPressed(() => {
-        if (this.miniPlayerAnimationPage === name) {
+        if (this.miniPlayerAnimationPage === name || this.pageFlipPage === name) {
           let innerEvent: emitter.InnerEvent = { eventId: 1 }
           let eventData: emitter.EventData = {
             data: {
