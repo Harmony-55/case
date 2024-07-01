@@ -176,7 +176,6 @@ export struct WebPageSnapshot {
     const canvasSetting: RenderingContextSettings = new RenderingContextSettings(true);
     const offCanvasCtx: OffscreenCanvasRenderingContext2D = new OffscreenCanvasRenderingContext2D(this.h5Width, this.h5Height, canvasSetting);
     // 前置常量
-
     const snipTimes = Math.ceil(this.h5Height / this.webHeight);
     logger.info(TAG, `Need to snapshot ${snipTimes} times.`);
     const lastTime = snipTimes - 1;
@@ -227,7 +226,6 @@ export struct WebPageSnapshot {
     // 保存网页当前位置，用于恢复
     this.xOffsetBefore = this.curXOffset;
     this.yOffsetBefore = this.curYOffset;
-    // this.h5Width = this.curXOffset;
     this.h5Height = this.curYOffset + this.webHeight;
     // TODO: 知识点: 使用componentSnapshot.get接口直接获取组件的渲染结果，而不需要将屏幕截图
     this.webMaskImage = await componentSnapshot.get(Constants.WEB_ID);
