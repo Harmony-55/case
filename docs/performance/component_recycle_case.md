@@ -532,6 +532,148 @@ export class FriendMoment {
 
 > 因为示例中仅涉及一个简单对象FriendMoment的深拷贝，所以优化时间绝对值较小。如果涉及变量较多、对象较复杂，性能提升会更明显。
 
+### 3.避免对@Link/@ObjectLink/@Prop等自动更新的状态变量，在aboutToReuse方法中再进行更新
+
+在父子组件数据同步时，如果子组件已经使用@Link/@ObjectLink/@Prop等会自动同步父子组件数据、且驱动组件刷新的状态变量。不需要再在boutToReuse方法中再进行数据更新，此操作会造成不必要的方法执行和变量更新的耗时。正反例如下：
+
+反例：
+
+```ts
+@Entry
+@Component
+struct LessEmbeddedComponent {
+  @State momentData: FriendMomentsData = new FriendMomentsData();
+  aboutToAppear(): void {
+    getFriendMomentFromRawfile();
+  }
+
+  build() {
+    Column() {
+      TopBar()
+      List({ space: ListConstants.LIST_SPACE }) {
+        LazyForEach(momentData, (moment: FriendMoment) => {
+          ListItem() {
+            OneMoment({moment: moment})
+          }
+        }, (moment: FriendMoment) => moment.id)
+      }
+      .cachedCount(Constants.CACHED_COUNT)
+    }
+  }
+}
+
+@Reusable
+@Component
+export struct OneMoment {
+  // 该类型的状态变量已包含自动刷新功能，不需要再重复进行刷新
+  @ObjectLink moment: FriendMoment;
+
+    // 此处aboutToReuse为多余刷新
+    aboutToReuse(params: Record<string, Object>): void {
+    this.moment.id = (params.moment as FriendMoment).id
+    this.moment.userName = (params.moment as FriendMoment).userName
+    this.moment.avatar = (params.moment as FriendMoment).avatar
+    this.moment.text = (params.moment as FriendMoment).text
+    this.moment.image = (params.moment as FriendMoment).image
+  }
+    
+  build() {
+    Column() {
+      ...
+      Text(`${this.moment.userName}`)
+      ...
+    }
+  }
+}
+    
+@Observed
+export class FriendMoment {
+  id: string; 
+  userName: string; 
+  avatar: string; 
+  text: string; 
+  size: number; 
+  image?: string; 
+
+  constructor(id: string, userName: string, avatar: string, text: string, size: number, image?: string) {
+    this.id = id;
+    this.userName = userName;
+    this.avatar = avatar;
+    this.text = text;
+    this.size = size;
+    if (image !== undefined) {
+      this.image = image;
+    }
+  }
+}
+```
+
+上述反例的操作中，子组件中moment变量被@ObjectLink修饰，把当前this指针注册给父组件，会直接将父组件的数据同步给子组件，实现数据刷新。重新在aboutToReuse中刷新，如果刷新的变量数量多、嵌套层级深可能会造成较大性能开销。
+
+正例：
+
+```ts
+@Entry
+@Component
+struct LessEmbeddedComponent {
+  @State momentData: FriendMomentsData = new FriendMomentsData();
+  aboutToAppear(): void {
+    getFriendMomentFromRawfile();
+  }
+
+  build() {
+    Column() {
+      TopBar()
+      List({ space: ListConstants.LIST_SPACE }) {
+        LazyForEach(momentData, (moment: FriendMoment) => {
+          ListItem() {
+            OneMoment({moment: moment})
+          }
+        }, (moment: FriendMoment) => moment.id)
+      }
+      .cachedCount(Constants.CACHED_COUNT)
+    }
+  }
+}
+
+@Reusable
+@Component
+export struct OneMoment {
+  @ObjectLink moment: FriendMoment;
+    
+  build() {
+    Column() {
+      ...
+      Text(`${this.moment.userName}`)
+      ...
+    }
+  }
+}
+    
+@Observed
+export class FriendMoment {
+  id: string; 
+  userName: string; 
+  avatar: string; 
+  text: string; 
+  size: number; 
+  image?: string; 
+
+  constructor(id: string, userName: string, avatar: string, text: string, size: number, image?: string) {
+    this.id = id;
+    this.userName = userName;
+    this.avatar = avatar;
+    this.text = text;
+    this.size = size;
+    if (image !== undefined) {
+      this.image = image;
+    }
+  }
+}
+```
+
+上述正例的操作中，子组件中moment变量被@ObjectLink修饰，把当前this指针注册给父组件，会直接将父组件的数据同步给子组件，实现数据刷新。
+
 ## 第三板斧，复用组件嵌套结构会变更的场景，使用reuseId标记不同结构的组件构成
 
 在自定义组件复用的场景中，如果使用if/else条件语句来控制布局的结构，会导致在不同逻辑创建不同布局结构嵌套的组件，从而造成组件树结构的不同。此时我们应该使用reuseId来区分不同结构的组件，确保系统能够根据reuseId缓存各种结构的组件，提升复用性能。正反例如下：
