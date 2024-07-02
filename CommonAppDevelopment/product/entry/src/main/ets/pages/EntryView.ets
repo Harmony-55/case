@@ -97,13 +97,26 @@ struct EntryView {
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
       .expandSafeArea([SafeAreaType.KEYBOARD])
+      .onBackPressed(() => {
+        if (this.pageFlipPage === name) {
+          let innerEvent: emitter.InnerEvent = { eventId: 2 };
+          let eventData: emitter.EventData = {
+            data: {
+              'backPressed': true
+            }
+          }
+          emitter.emit(innerEvent, eventData);
+          return true;
+        }
+        return false;
+      })
     } else if (NO_NEED_PULL_UP_KEYBOARD.includes(name)) {
       NavDestination() {
         // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
         DynamicsRouter.getBuilder(name).builder(param);
       }
       .onBackPressed(() => {
-        if (this.miniPlayerAnimationPage === name || this.pageFlipPage === name) {
+        if (this.miniPlayerAnimationPage === name) {
           let innerEvent: emitter.InnerEvent = { eventId: 1 }
           let eventData: emitter.EventData = {
             data: {

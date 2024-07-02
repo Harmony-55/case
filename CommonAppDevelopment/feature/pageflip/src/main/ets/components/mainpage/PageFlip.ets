@@ -55,7 +55,7 @@ export struct PageFlip {
    */
   registerEmitter(windowClass: window.Window) {
     // 定义返回主页时发送的事件id
-    let innerEvent: emitter.InnerEvent = { eventId: 1 };
+    let innerEvent: emitter.InnerEvent = { eventId: 2 };
     emitter.on(innerEvent, (data: emitter.EventData) => {
       // 收到返回事件，显示状态栏和导航栏，退出全屏模式，再返回主页
       if (data?.data?.backPressed) {
