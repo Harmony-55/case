@@ -2,7 +2,7 @@
   "string": [
     {
       "name": "danmaku_player_video_url",
-      "value": "https://nsp-hicinema-mmpopenforum-drcn.obs.cn-north-2.myhuaweicloud.cn/contentsrc/import/CP180774455534414881/mos/part/0000000000011111111.20240621121427.11435877675321222286849612037573.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=CDSZEUVKWPXUTO6MQ6S2%2F20240626%2Fcn-north-2%2Fs3%2Faws4_request&X-Amz-Date=20240626T022824Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=host&X-Amz-Signature=9edd30ef7f660aa4988cbac816f40867b29ed2d4674fc6ad9f4c98b004677fc5"
+      "value": "https://v.oh4k.com/muhou/2022/07/20220704-RIUq3Z.mp4"
     },
     {
       "name": "danmaku_player_screen_height_vertical",
