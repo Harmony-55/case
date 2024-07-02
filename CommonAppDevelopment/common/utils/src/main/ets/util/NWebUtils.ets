@@ -16,14 +16,14 @@
 /**
  * Web预渲染
  */
-import { logger } from '@ohos/base';
 import { BuilderNode, FrameNode, NodeController, UIContext } from '@kit.ArkUI';
 import webview from '@ohos.web.webview';
 import { connection } from '@kit.NetworkKit';
+import { logger } from '../log/Logger';
 
 const TAG: string = 'NWebUtils'; // 应用异常页面标识
 
-interface Data {
+interface preRenderProps {
   url: string;
   controller: webview.WebviewController;
 }
@@ -33,7 +33,7 @@ interface Data {
  * 调用onActive，开启渲染
  */
 @Builder
-function WebBuilder(data: Data) {
+function WebBuilder(data: preRenderProps) {
   Web({ src: data.url, controller: data.controller })
     .onPageBegin(() => {
       data.controller.onActive();
@@ -42,14 +42,13 @@ function WebBuilder(data: Data) {
     .height('100%')
 }
 
-
-const wrap: WrappedBuilder<Data[]> = wrapBuilder<Data[]>(WebBuilder);
+const wrap: WrappedBuilder<preRenderProps[]> = wrapBuilder<preRenderProps[]>(WebBuilder);
 
 /**
  * 用于控制和反馈对应的NodeContainer上的节点的行为，需要与NodeContainer一起使用
  */
 export class NWebNodeController extends NodeController {
-  private rootNode: BuilderNode<Data[]> | null = null;
+  private rootNode: BuilderNode<preRenderProps[]> | null = null;
 
   /**
    * 必须要重写的方法，用于构建节点数、返回节点挂载在对应NodeContainer中

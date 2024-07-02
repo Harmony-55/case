@@ -18,3 +18,5 @@ export { FunctionalScenes } from './src/main/ets/FunctionalScenes';
 export { SceneModuleInfo } from './src/main/ets/model/SceneModuleInfo';
 
 
+
+export * from './src/main/ets/generated/RouterBuilder';
