@@ -104,6 +104,10 @@ export struct InteractiveButton {
 
 上述反例的操作中，在复用的自定义组件中嵌套了新的自定义组件。ArkUI中使用自定义组件时，在build阶段将在在后端FrameNode树创建一个相应的CustomNode节点，在渲染阶段时也会创建对应的RenderNode节点。会造成组件复用下，CustomNode创建和和RenderNod渲染的耗时。且嵌套的自定义组件InteractiveButton，也需要实现aboutToReuse来进行数据的刷新。
 
+优化前，以11号列表项复用过程为例，观察Trace信息，看到该过程中需要逐个实现所有嵌套组件InteractiveButton中aboutToReuse回调，导致复用时间较长，BuildLazyItem耗时7ms。
+
+![noBuilder](./pic/component_recycle_case/noBuilder.png)
+
 正例：
 
 ```ts
@@ -177,10 +181,6 @@ export function interactiveButton($$: Temp) {
 **优化效果**
 
 在正反例中，针对列表滑动场景中单个列表项中的三个交互按钮，反例中采用了自定义组件方式实现，正例中采用了自定义构建函数方式实现。
-
-优化前，以11号列表项复用过程为例，观察Trace信息，看到该过程中需要逐个实现所有嵌套组件InteractiveButton中aboutToReuse回调，导致复用时间较长，BuildLazyItem耗时7ms。
-
-![noBuilder](./pic/component_recycle_case/noBuilder.png)
 
 优化后，11号列表项复用时，不再需要需要逐个实现所有嵌套组件中aboutToReuse回调，BuildLazyItem耗时3ms。可见该示例中，BuildLazyItem优化大约4ms。
 
@@ -259,6 +259,16 @@ export struct OneMomentNoModifier {
 ```
 
 上述反例的操作中，通过aboutToReuse对fontSize状态变量更新，进而导致组件的全部属性进行刷新，造成不必要的耗时。可以考虑对需要更新的组件的属性，进行精准刷新，避免不必要的重绘和渲染。
+
+优化前，由`viewPropertyHasChanged OneMomentNoModifier fontSize 1`标签可知，OneMomentNoModifier自定义组件下的状态变量fontSize发生变化，与之相关联的子控件数量为1，即有一个子控件发生了标脏，之后Text全部属性会进行了刷新。
+
+![noModifier1](./pic/component_recycle_case/noModifier1.png)
+
+此时，aboutToReuse的耗时，为336μs，Create[Text]耗时为8μs。
+
+![noModifier2](./pic/component_recycle_case/noModifier2.png)
+
+![noModifier3](./pic/component_recycle_case/noModifier3.png)
 
 正例：
 
@@ -358,16 +368,6 @@ export struct OneMomentNoModifier {
 
 在正反例中，针对列表滑动场景中，单个列表项中Text组件字体大小属性的修改，反例中采用了普通组件属性刷新方式实现，正例中采用了attributeModifier动态属性设置方式实现。
 
-优化前，由`viewPropertyHasChanged OneMomentNoModifier fontSize 1`标签可知，OneMomentNoModifier自定义组件下的状态变量fontSize发生变化，与之相关联的子控件数量为1，即有一个子控件发生了标脏，之后Text全部属性会进行了刷新。
-
-![noModifier1](./pic/component_recycle_case/noModifier1.png)
-
-此时，aboutToReuse的耗时，为336μs，Create[Text]耗时为8μs。
-
-![noModifier2](./pic/component_recycle_case/noModifier2.png)
-
-![noModifier3](./pic/component_recycle_case/noModifier3.png)
-
 在优化后，由`viewPropertyHasChanged OneMomentNoModifier fontSize 0`标签可知，OneMomentNoModifier自定义组件下的状态变量fontSize发生变化，与之相关联的子控件数量为0，即Text没有走常规的标脏，不会刷新全部属性。
 
 ![modifer1](./pic/component_recycle_case/modifer1.png)
@@ -450,6 +450,10 @@ export class FriendMoment {
 
 上述反例的操作中，父子组件之间的数据同步用了@Prop来进行，各@Prop装饰的变量在初始化时都在本地拷贝了一份数据。会增加创建时间及内存的消耗，造成性能问题。
 
+优化前，子组件在初始化时都在本地拷贝了一份数据，BuildItem耗时7ms175μs。
+
+![useProp](./pic/component_recycle_case/useProp.png)
+
 正例：
 
 ```ts
@@ -517,12 +521,6 @@ export class FriendMoment {
 **优化效果**
 
 在正反例中，针对列表滑动场景，单个列表项中Text组件字体大小属性的修改，反例中采用了普通组件属性刷新方式实现，正例中采用了attributeModifier动态属性设置方式实现。
-
-优化前，子组件在初始化时都在本地拷贝了一份数据，BuildItem耗时7ms175μs。
-
-![useProp](./pic/component_recycle_case/useProp.png)
-
-
 
 优化后，子组件直接同步父组件数据，无需深拷贝，BuildItem耗时缩短为7ms1μs。
 
@@ -608,7 +606,11 @@ export class FriendMoment {
 }
 ```
 
-上述反例的操作中，子组件中moment变量被@ObjectLink修饰，把当前this指针注册给父组件，会直接将父组件的数据同步给子组件，实现数据刷新。重新在aboutToReuse中刷新，如果刷新的变量数量多、嵌套层级深可能会造成较大性能开销。
+上述反例的操作中，子组件中moment变量被@ObjectLink修饰，把当前this指针注册给父组件，会直接将父组件的数据同步给子组件，实现数据刷新。重新在aboutToReuse中刷新，如果刷新涉及的变量较多、变量中成员变量复杂，可能会造成较大性能开销。
+
+优化前，由于在复用组件OneMoment的aboutToReuse方法中，对moment变量的各个成员变量进行了刷新，aboutToReuse耗时168μs。
+
+![refresh_auto_fresh_variable](./images/avoid_auto_variable_false_trace.png)
 
 正例：
 
@@ -674,6 +676,18 @@ export class FriendMoment {
 
 上述正例的操作中，子组件中moment变量被@ObjectLink修饰，把当前this指针注册给父组件，会直接将父组件的数据同步给子组件，实现数据刷新。
 
+**优化效果**
+
+在正反例中，针对列表滑动场景，反例中在aboutToReuse方法中，冗余刷新了自动刷新的变量moment中的各个成员变量。正例中，利用@ObjectLink修饰的变量moment自动同步数据的特性，直接进行刷新，不在aboutToReuse方法再进行刷新。
+
+优化后，避免在复用组件OneMoment的aboutToReuse方法中，重复刷新变量moment的各个成员变量，aboutToReuse耗时110μs。
+
+![aovid_refresh_auto_fresh_variable](./images/avoid_auto_vaiable_true_trace.png)
+
+所以，通过上述Trace数据证明，避免在复用组件中，对@Link/@ObjectLink/@Prop等自动更新的状态变量，在aboutToReuse方法中再进行更新。会减少aboutToReuse方法的时间，进而减少复用组件的创建时间。
+
+> 因为示例中仅涉及一个简单变量moment的各成员变量的冗余刷新，所以优化时间绝对值不大。如果涉及变量较多、变量中成员变量复杂，性能提升会更明显。
+
 ## 第三板斧，复用组件嵌套结构会变更的场景，使用reuseId标记不同结构的组件构成
 
 在自定义组件复用的场景中，如果使用if/else条件语句来控制布局的结构，会导致在不同逻辑创建不同布局结构嵌套的组件，从而造成组件树结构的不同。此时我们应该使用reuseId来区分不同结构的组件，确保系统能够根据reuseId缓存各种结构的组件，提升复用性能。正反例如下：
@@ -733,6 +747,10 @@ export struct OneMoment {
 
 上述反例的操作中，通过if来控制组件树走不同的分支，分别选择是否创建Flex组件。导致更新if分支时仍然可能走删除重创的逻辑。考虑采用根据不同的分支设置不同的reuseId来提高复用的性能。
 
+优化前，2号列表项复用时长为3ms。
+
+![noReuseId](./pic/component_recycle_case/noReuseId.png)
+
 正例：
 
 ```ts
@@ -758,7 +776,7 @@ struct withoutReuseId {
       .cachedCount(Constants.CACHED_COUNT) 
     }
   }
-}re
+}
 
 @Reusable
 @Component
@@ -790,10 +808,6 @@ export struct OneMoment {
 
 针对列表滑动场景中单个列表项中的一个包含4个Image组件的Flex容器组件，通过if进行条件渲染，存在不同逻辑创建不同布局结构嵌套的组件的情况，反例中没有使用复用标识reuseId，正例中采用复用标识reuseId区分不同结构的组件。
 
-优化前，2号列表项复用时长为3ms。
-
-![noReuseId](./pic/component_recycle_case/noReuseId.png)
-
 优化后，2号列表项复用时长缩短为2ms。
 
 ![ReuseId](./pic/component_recycle_case/ReuseId.png)
@@ -804,7 +818,7 @@ export struct OneMoment {
 
 由于在组件复用的场景下，每次复用都需要重新创建组件关联的数据对象，导致重复执行入参中的函数来获取入参结果。如果函数中存在耗时操作，会严重影响性能。正反例如下：
 
-【反例】
+反例：
 
 ```ts
 @Entry
@@ -862,7 +876,11 @@ export struct OneMoment {
 
 上述反例的操作中，复用的子组件参数sum是通过耗时函数生成。该函数在每次组件复用时都需要执行，会造成性能问题，甚至是列表滑动过程中的卡顿丢帧现象。
 
-【正例】
+优化前，aboutToReuse中需要重复执行入参中的函数来获取入参结果，导致耗时较长为4ms。
+
+![FuncParam](./pic/component_recycle_case/FuncParam.png)
+
+正例：
 
 ```ts
 @Entry
@@ -929,10 +947,6 @@ export struct OneMoment {
 **优化效果**
 
 针对列表滑动场景，单个列表项中的一个Text组件，需要依赖复用组件创建时的入参，反例中入参直接传入函数，正例中入参通过状态变量传递。
-
-优化前，aboutToReuse中需要重复执行入参中的函数来获取入参结果，导致耗时较长为4ms。
-
-![FuncParam](./pic/component_recycle_case/FuncParam.png)
 
 优化后，aboutToReuse中只是通过变量传参，无需重复执行计算函数，耗时缩短为2ms。
 
