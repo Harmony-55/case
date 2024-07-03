@@ -44,6 +44,7 @@ struct EntryView {
   @State curFoldStatus: number = 0;
   private readonly pageFlipPage: string = 'pageflip/PageFlip';
   private readonly miniPlayerAnimationPage: string = 'miniplayeranimation/MiniPlayerAnimation';
+  private readonly bottomDrawerSlideCase: string = 'bottomdrawerslidecase/BottomDrawerSlideCase';
   private readonly loginPage: string = 'multimodaltransion/HalfModalWindow';
   private readonly navdestinationdialog: string = "navdestinationdialog/CommentDialog";
   private screenW: number = px2vp(display.getDefaultDisplaySync().width);
@@ -116,7 +117,7 @@ struct EntryView {
         DynamicsRouter.getBuilder(name).builder(param);
       }
       .onBackPressed(() => {
-        if (this.miniPlayerAnimationPage === name) {
+        if (this.miniPlayerAnimationPage === name || this.bottomDrawerSlideCase === name) {
           let innerEvent: emitter.InnerEvent = { eventId: 1 }
           let eventData: emitter.EventData = {
             data: {
