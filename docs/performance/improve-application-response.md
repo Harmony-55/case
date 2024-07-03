@@ -13,7 +13,7 @@
 
 ### 使用组件异步加载特性
 
-当前系统提供的Image组件默认生效异步加载特性，当应用在页面上展示一批本地图片的时候，会先显示空白占位块，当图片在其他线程加载完毕后，再替换占位块。这样图片加载就可以不阻塞页面的显示，给用户带来良好的交互体验。因此，只在加载图片耗时比较短的情况下建议下述代码。 
+当前系统提供的Image组件默认生效异步加载特性，当应用在页面上展示一批本地图片的时候，会先显示空白占位块，当图片在其他线程加载完毕后，再替换占位块。这样图片加载就可以不阻塞页面的显示，给用户带来良好的交互体验。因此，只在加载图片耗时比较短的情况下建议下述代码。
 
 ```typescript
 @Entry
@@ -31,7 +31,7 @@ struct ImageExample1 {
         Image('resources/base/media/sss004.jpg')
           .border({ width: 1 }).borderStyle(BorderStyle.Dashed).aspectRatio(1).width('25%').height('12.5%')
       }
-    // 此处省略若干个Row容器，每个容器内都包含如上的若干Image组件
+      // 此处省略若干个Row容器，每个容器内都包含如上的若干Image组件
     }
   }
 }
@@ -55,7 +55,7 @@ struct ImageExample2 {
         Image('resources/base/media/sss004.jpg')
           .border({ width: 1 }).borderStyle(BorderStyle.Dashed).aspectRatio(1).width('25%').height('12.5%').syncLoad(true)
       }
-    // 此处省略若干个Row容器，每个容器内都包含如上的若干Image组件
+      // 此处省略若干个Row容器，每个容器内都包含如上的若干Image组件
     }
   }
 }
@@ -121,8 +121,8 @@ struct Index {
       Text(this.text).fontSize(50)
     }
     .width('100%')
-    .height('100%')
-    .padding(10)
+      .height('100%')
+      .padding(10)
   }
 
   computeTask() {
@@ -154,8 +154,8 @@ struct Index {
       Text(this.text).fontSize(50)
     }
     .width('100%')
-    .height('100%')
-    .padding(10)
+      .height('100%')
+      .padding(10)
   }
 
   computeTask() {
@@ -782,8 +782,8 @@ struct Index {
       }
     }
     .padding(20)
-    .width('100%')
-    .height('100%')
+      .width('100%')
+      .height('100%')
   }
 }
 
@@ -809,15 +809,15 @@ struct ArticleSkeletonView { // 自定义骨架图
         textArea('50%', 20)
       }
       .alignItems(HorizontalAlign.Start)
-      .justifyContent(FlexAlign.SpaceAround)
-      .height('100%')
+        .justifyContent(FlexAlign.SpaceAround)
+        .height('100%')
     }
     .padding(20)
-    .borderRadius(12)
-    .backgroundColor('#FFECECEC')
-    .height(120)
-    .width('100%')
-    .justifyContent(FlexAlign.SpaceBetween)
+      .borderRadius(12)
+      .backgroundColor('#FFECECEC')
+      .height(120)
+      .width('100%')
+      .justifyContent(FlexAlign.SpaceBetween)
   }
 }
 ```
