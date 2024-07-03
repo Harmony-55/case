@@ -41,7 +41,7 @@ struct Index {
 
 通过[SmartPerf Host](performance-optimization-using-smartperf-host.md)工具抓取Trace。持续时间为1.621ms。
 
-![](images/avoid_time_getstringsync.png)
+![](images/reasonable_using_system_interfaces_getstringsync.png)
 
 ### 正例
 
@@ -72,7 +72,7 @@ struct Index {
 
 通过[SmartPerf Host](performance-optimization-using-smartperf-host.md)工具抓取Trace。持续时间为0.124ms。
 
-![](images/avoid_time_getstringsyncafter.png)
+![](images/reasonable_using_system_interfaces_getstringsyncafter.png)
 
 | 写法                                                  | 耗时情况 |
 | ----------------------------------------------------- | -------- |
