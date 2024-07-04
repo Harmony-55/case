@@ -1397,6 +1397,8 @@ struct PositiveOfOnClick {
     - [使用同层渲染在Web上渲染原生组件](webview-render-app-components.md)
     - [减小应用包大小](reduce-package-size.md)
     - [全局自定义组件复用实现](node_custom_component_reusable_pool.md)
+    - [ArrayBuffer的线程间数据传输方法实现](thread_data_transfer.md)
+    - [主线程和子线程的通信](thread_communication.md)
   - 性能工具
     - [性能分析工具CPU Profiler](application-performance-analysis.md)
     - [页面布局检查器ArkUI Inspector](arkUI-inspector.md)
