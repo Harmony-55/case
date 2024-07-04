@@ -39,7 +39,8 @@ const TAG = 'EntryAbility'
 // 资源异常枚举
 const RESOURCE_CONTROL: number = 7;
 // 网络PDF文件路径，其中“#toolbar=0”屏蔽Web组件的工具栏
-const REMOTE_URL: string = 'https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/webpdfviewer/src/main/resources/rawfile/sample.pdf#toolbar=0';
+const REMOTE_URL: string =
+  'https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/webpdfviewer/src/main/resources/rawfile/sample.pdf#toolbar=0';
 
 // registryDocumentViewPickerFn(); // napi封装ets
 
@@ -107,12 +108,12 @@ export default class EntryAbility extends UIAbility {
       // 窗口内容规避的底部安全区高度
       let bottomHeight = 0;
       // 获取窗口内容规避的区域在componentstack里使用
-      let type = window.AvoidAreaType.TYPE_SYSTEM;
+      const type = window.AvoidAreaType.TYPE_SYSTEM;
       try {
-        let avoidArea = windowClass.getWindowAvoidArea(type);
+        const avoidArea = windowClass.getWindowAvoidArea(type);
         console.info('Succeeded to obtain the area. Cause:' + JSON.stringify(avoidArea));
         statusHeight = avoidArea.topRect.height;
-        bottomHeight = avoidArea.bottomRect.height
+        bottomHeight = avoidArea.bottomRect.height;
       } catch (exception) {
         console.error('Failed to obtain the area. Cause:' + JSON.stringify(exception));
       }
@@ -136,11 +137,17 @@ export default class EntryAbility extends UIAbility {
       AppStorage.setOrCreate('screenHeight', screenHeight);
 
       // TODO: 知识点：设置监听键盘变化，控制虚拟键盘抬起时页面的避让模式
-      let avoidArea = windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR)
-      let bottomRectHeight = avoidArea.bottomRect.height
+      const avoidArea = windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR);
+      const bottomRectHeight = avoidArea.bottomRect.height;
       windowClass.on('keyboardHeightChange', (data) => {
-        AppStorage.setOrCreate('keyboardHeight', data - bottomRectHeight)
-        logger.info(TAG, 'tablet keyboardHeight data:' + data.toString() + ',bottomAvoidArea:' + bottomRectHeight.toString());
+        if (data > 0) {
+          AppStorage.setOrCreate('keyboardHeight', data - bottomRectHeight);
+        } else {
+          AppStorage.setOrCreate('keyboardHeight', 0);
+        }
+
+        logger.info(TAG,
+          'tablet keyboardHeight data:' + data.toString() + ',bottomAvoidArea:' + bottomRectHeight.toString());
       })
     });
 
