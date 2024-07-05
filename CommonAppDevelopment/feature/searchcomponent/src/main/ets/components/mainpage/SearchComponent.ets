@@ -49,6 +49,8 @@ export struct SearchComponent {
   @State avoidAreaHeight: number = 0;
   @State screenWidth: number = 0;
   @StorageLink('context') UIContext: common.UIAbilityContext | undefined = AppStorage.get('context');
+  // 从AppStorage中获取设别类别，判断是否为折叠屏
+  isFoldable: boolean | undefined = AppStorage.get('isFoldable');
 
   aboutToAppear(): void {
     const type = window.AvoidAreaType.TYPE_SYSTEM;
@@ -175,7 +177,7 @@ export struct SearchComponent {
           })
           .borderRadius($r('app.integer.search_component_search_border_radius'))
           .geometryTransition(this.geometryId, { follow: true })
-          .width($r('app.integer.search_component_search_width'))
+          .width(this.isFoldable ? $r('app.integer.search_component_search_foldable_width') : $r('app.integer.search_component_search_width'))
           .height($r('app.string.search_component_search_height'))
           .margin({ left: $r('app.integer.search_component_search_margin') })
           .backgroundColor($r('app.string.search_component_search_background_color'))
@@ -363,7 +365,7 @@ export struct SearchComponent {
         .focusable(false)
         .enableKeyboardOnFocus(false)
         .backgroundColor('#E7E9E8')
-        .width($r('app.integer.search_component_home_search_width'))
+        .width(this.isFoldable ? $r('app.string.search_component_search_foldable_width') : $r('app.integer.search_component_home_search_width'))
         .height($r('app.integer.search_component_home_search_height'))
         .onClick(() => {
           this.onSearchClicked();
@@ -386,5 +388,7 @@ export struct SearchComponent {
       }
     })
     .alignItems(HorizontalAlign.Center)
+    .padding(this.isFoldable ? { left: $r('app.integer.search_component_search_foldable_padding1'), right: $r('app.integer.search_component_search_foldable_padding1') } :
+      { left: $r('app.integer.search_component_search_foldable_padding2'), right: $r('app.integer.search_component_search_foldable_padding2') })
   }
 }

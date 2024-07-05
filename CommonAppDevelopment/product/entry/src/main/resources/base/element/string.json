@@ -23,6 +23,10 @@
     {
       "name": "entry_half_size",
       "value": "50%"
+    },
+    {
+      "name": "swiper_image_foldable_width",
+      "value": "100%"
     }
   ]
 }
