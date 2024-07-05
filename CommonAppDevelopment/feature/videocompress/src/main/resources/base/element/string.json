@@ -41,8 +41,12 @@
       "value": "100%"
     },
     {
+      "name": "videocompress_per95",
+      "value": "95%"
+    },
+    {
       "name": "videocompress_video_height",
-      "value": "30%"
+      "value": "35%"
     },
     {
       "name": "videocompress_input_width",

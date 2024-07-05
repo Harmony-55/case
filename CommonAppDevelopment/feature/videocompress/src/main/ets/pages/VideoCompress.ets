@@ -163,10 +163,11 @@ export struct VideoCompress {
           src: $rawfile(this.rawfileVideo),
           controller: this.controllerInput
         })
-          .width($r('app.string.videocompress_full_width'))
+          .width($r('app.string.videocompress_per95'))
           .height($r('app.string.videocompress_video_height'))
+          .alignSelf(ItemAlign.Center)
           .animation({ duration: ANIMATION_DURATION })
-          .objectFit(ImageFit.Contain)
+          .objectFit(ImageFit.Cover)
           .loop(true)
           .autoPlay(true)
           .controls(false)
@@ -183,7 +184,6 @@ export struct VideoCompress {
               this.controllerInput.start();
             }
           })
-          .width($r('app.string.videocompress_full_width'))
       }
       // 压缩后的视频界面
       if (this.videoSandBoxPath !== "") {
@@ -213,10 +213,11 @@ export struct VideoCompress {
           src: this.videoSandBoxPath,
           controller: this.controllerOutput
         })
-          .width($r('app.string.videocompress_full_width'))
+          .width($r('app.string.videocompress_per95'))
           .height($r('app.string.videocompress_video_height'))
+          .alignSelf(ItemAlign.Center)
           .animation({ duration: ANIMATION_DURATION })
-          .objectFit(ImageFit.Contain)
+          .objectFit(ImageFit.Cover)
           .loop(true)
           .autoPlay(true)
           .controls(false)
