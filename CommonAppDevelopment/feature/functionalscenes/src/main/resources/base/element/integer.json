@@ -67,6 +67,10 @@
     {
       "name": "functional_scenes_water_flow_padding_bottom",
       "value": 100
+    },
+    {
+      "name": "functional_scenes_item_foldable_width",
+      "value": 158
     }
   ]
 }
