@@ -55,6 +55,18 @@
     {
       "name": "search_component_home_search_height",
       "value": 43
+    },
+    {
+      "name": "search_component_search_foldable_padding1",
+      "value": 16
+    },
+    {
+      "name": "search_component_search_foldable_padding2",
+      "value": 0
+    },
+    {
+      "name": "search_component_search_foldable_width",
+      "value": 264
     }
   ]
 }

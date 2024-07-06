@@ -60,7 +60,10 @@ struct EntryView {
     // 初始化登录状态
     AppStorage.setOrCreate("login", false);
     GlobalStateDialogManager.getGlobalStateDialogNodeController().setUIContext(this.getUIContext());
-    if (display.isFoldable()) {
+    // 存储折叠屏设备信息
+    const isFoldable: boolean = display.isFoldable();
+    AppStorage.setOrCreate('isFoldable', isFoldable);
+    if (isFoldable) {
       this.regDisplayListener();
     } else {
       if (this.screenW >= this.DEVICESIZE) {
@@ -188,7 +191,8 @@ struct EntryView {
             .fontWeight(FontWeight.Bold)
             .fontSize($r('app.integer.nav_destination_title_text_size'))
             .margin({ left: $r('app.integer.nav_destination_title_text_margin') })
-            .width($r('app.integer.nav_destination_title_text_width'))
+            .width(AppStorage.get('isFoldable') ? $r('app.integer.nav_destination_title_text_foldable_width') : $r('app.integer.nav_destination_title_text_width'))
+            .textOverflow({ overflow: TextOverflow.Ellipsis })
         }
 
         HelperView({ name: name })
