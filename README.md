@@ -2,7 +2,7 @@
 ### 🙏🙏🙏
 ###  如果你是HarmonyOS Next开发者，欢迎加入 微信交流5群
 
-<img src="https://foruda.gitee.com/images/1719492579270814264/e24abcd0_13484660.jpeg" width="50%" height="50%" alt="微信交流群">
+<img src="https://foruda.gitee.com/images/1720336190118657529/3550a46b_13484660.png" width="50%" height="50%" alt="微信交流群">
 
 # HarmonyOS NEXT应用开发性能指导
 在开发HarmonyOS NEXT应用时，优化应用性能是至关重要的。本文将介绍应用开发过程中常见的一些性能问题，并提供相应的解决方案，配合相关参考示例，帮助开发者解决大部分性能问题。我们把应用性能分析的方法划分为了**性能分析四板斧**，详细介绍可以参考文章[HarmonyOS NEXT应用开发性能优化入门指导](docs/performance/README.md)，
