@@ -240,6 +240,10 @@
     // 自定义安全键盘案例
     "@ohos/customkeyboardtoh5": "file:../../feature/customkeyboardtoh5",
     // 自定义组件复用池文章示例代码
-    "@ohos/customreusablepool": "file:../../feature/perfermance/customreusablepool"
+    "@ohos/customreusablepool": "file:../../feature/perfermance/customreusablepool",
+    // 在TaskPool线程中操作关系型数据库实现案例
+    "@ohos/operaterdbintaskpool": "file:../../feature/perfermance/operaterdbintaskpool",
+    // 发短信案例
+    "@ohos/sendmessage": "file:../../feature/sendmessage"
   }
 }
