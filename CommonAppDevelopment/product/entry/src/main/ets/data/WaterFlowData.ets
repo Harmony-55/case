@@ -132,5 +132,7 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r("app.media.navdestination_dialog"), 'NavDestination弹窗', "navdestinationdialog/NavDestinationDialog", 'UI布局', 2),
   new SceneModuleInfo($r("app.media.custom_keyboard_to_h5"), 'H5页面调用自定义输入法案例', "customkeyboardtoh5/CustomKeyboardToH5", '其他', 2),
   new SceneModuleInfo($r("app.media.custom_reusable_pool"), '全局自定义组件复用实现案例', 'customreusablepool/BuilderNodePoolDemo', '性能示例', 5),
-  new SceneModuleInfo($r("app.media.swiper_component"), '多层级轮播图方案', "swipercomponent/SwiperComponent", '动效', 2)
+  new SceneModuleInfo($r("app.media.swiper_component"), '多层级轮播图方案', "swipercomponent/SwiperComponent", '动效', 2),
+  new SceneModuleInfo($r("app.media.send_message"), '发短信案例', "sendmessage/MessageView", '其他', 2),
+  new SceneModuleInfo($r("app.media.operate_rdb_in_taskpool"), '在TaskPool线程中操作关系型数据库实现案例', "operaterdbintaskpool/OperateRDBInTaskPool", '性能示例', 3)
 ]
