@@ -7,7 +7,7 @@ import { HvigorNode, HvigorPlugin } from "@ohos/hvigor";
 import { json } from "stream/consumers";
 
 // 配置文件，在hvigor中配置
-export class PluginConfig {
+export class DecorationPluginConfig {
   // 模块名
   moduleName?: string;
   // 模块路径
@@ -29,7 +29,7 @@ class DecorationInfo {
   // 方法信息
   methods: MethodInfo[] = [];
   // 组件ID
-  bindId: string='';
+  bindId: string = '';
 }
 
 class MethodInfo {
@@ -37,28 +37,30 @@ class MethodInfo {
   value: string;
 }
 
-const PLUGIN_ID = "etsGeneratorPlugin";
+const PLUGIN_ID = "etsDecorationPlugin";
 
 // hvigor中配置的插件方法
-export function etsDecorationPlugin(pluginConfig: PluginConfig): HvigorPlugin {
-  pluginConfig.annotation = 'CallbackObserver';
+export function etsDecorationPlugin(pluginConfig: DecorationPluginConfig): HvigorPlugin {
+  pluginConfig.annotation = 'AutoAddInspector';
   pluginConfig.builderTpl = 'methodBuilder.tpl'
   return {
     pluginId: PLUGIN_ID,
     apply(node: HvigorNode) {
       console.log(`Exec ${PLUGIN_ID}...${__dirname}`);
-      console.log(`node:${node.getNodeName},nodePath:${node.getNodePath()}`);
+      console.log(`Exec ${PLUGIN_ID}...${JSON.stringify(pluginConfig)}`);
+      console.log(`node:${node.getNodeName()},nodePath:${node.getNodePath()}`);
       // 获取模块名
       pluginConfig.moduleName = node.getNodeName();
       // 获取模块路径
       pluginConfig.modulePath = node.getNodePath();
+
       pluginExec(pluginConfig);
     }
   }
 }
 
 // 解析插件开始执行
-function pluginExec(config: PluginConfig) {
+function pluginExec(config: DecorationPluginConfig) {
   console.log("plugin exec...");
   // 遍历需要扫描的文件列表
   config.scanFiles.forEach((file) => {
@@ -86,49 +88,51 @@ function pluginExec(config: PluginConfig) {
           // 如果已经存在aboutToAppear，则根据aboutToAppear方法的位置拆分结构体，并将需要生成的代码添加到对应的位置
           let beforeAboutToAppear = firstHalfText.slice(0, analyzer.positionOfAboutToAppear);
           let inAboutToAppear =
-            firstHalfText.slice(analyzer.positionOfAboutToAppear, analyzer.positionOfAboutToAppearEnd-2);
-          let afterAboutToAppear = firstHalfText.slice(analyzer.positionOfAboutToAppearEnd-2, firstHalfText.length);
+            firstHalfText.slice(analyzer.positionOfAboutToAppear, analyzer.positionOfAboutToAppearEnd - 2);
+          let afterAboutToAppear = firstHalfText.slice(analyzer.positionOfAboutToAppearEnd - 2, firstHalfText.length);
           // 遍历所有装饰器，根据装饰器中配置的方法名，添加listener初始化和调用代码
           analyzer.decorationInfos.forEach((decorationInfo: DecorationInfo) => {
             if (decorationInfo.bindId !== '' && !firstHalfText.includes(`${decorationInfo.bindId}Listener`)) {
               beforeAboutToAppear = beforeAboutToAppear +
-                `\n  ${decorationInfo.bindId}Listener: inspector.ComponentObserver = inspector.createComponentObserver('${decorationInfo.bindId}')`;
+                `\n\n  ${decorationInfo.bindId}Listener: inspector.ComponentObserver = inspector.createComponentObserver('${decorationInfo.bindId}');\n`;
               decorationInfo.methods.forEach((methodInfo: MethodInfo) => {
                 if (methodInfo.name === 'onDraw') {
                   inAboutToAppear =
-                    inAboutToAppear + `\nthis.${decorationInfo.bindId}Listener.on('draw',this.${methodInfo.value});\n`
+                    inAboutToAppear +
+                      `    this.${decorationInfo.bindId}Listener.on('draw', this.${methodInfo.value});\n`
                 }
                 if (methodInfo.name === 'onLayout') {
                   inAboutToAppear =
-                    inAboutToAppear + `this.${decorationInfo.bindId}Listener.on('layout',this.${methodInfo.value});\n`
+                    inAboutToAppear +
+                      `    this.${decorationInfo.bindId}Listener.on('layout', this.${methodInfo.value});\n`
                 }
               });
-              
+
             }
           })
-          firstHalfText=beforeAboutToAppear+inAboutToAppear+afterAboutToAppear;
+          firstHalfText = beforeAboutToAppear + inAboutToAppear + '  ' + afterAboutToAppear;
         } else {
           // 如果不存在aboutToAppear方法，则创建aboutToAppear方法，并添加调用代码
           analyzer.decorationInfos.forEach((decorationInfo: DecorationInfo) => {
-            if (decorationInfo.bindId !== ''&& !firstHalfText.includes(`${decorationInfo.bindId}Listener`)) {
-              firstHalfText = firstHalfText +
-                `  ${decorationInfo.bindId}Listener: inspector.ComponentObserver = inspector.createComponentObserver('${decorationInfo.bindId}');\n  aboutToAppear(): void {\n`;
-                
+            if (decorationInfo.bindId !== '' && !firstHalfText.includes(`${decorationInfo.bindId}Listener`)) {
+              firstHalfText = firstHalfText + "\n" +
+                `  ${decorationInfo.bindId}Listener: inspector.ComponentObserver = inspector.createComponentObserver('${decorationInfo.bindId}');\n\n  aboutToAppear(): void {\n`;
+
               decorationInfo.methods.forEach((methodInfo: MethodInfo) => {
                 if (methodInfo.name === 'onDraw') {
                   firstHalfText =
-                  firstHalfText + `    this.${decorationInfo.bindId}Listener.on('draw',this.${methodInfo.value});\n`
+                    firstHalfText + `    this.${decorationInfo.bindId}Listener.on('draw', this.${methodInfo.value});\n`
                 }
                 if (methodInfo.name === 'onLayout') {
                   firstHalfText =
-                  firstHalfText + `    this.${decorationInfo.bindId}Listener.on('layout',this.${methodInfo.value});\n`
+                    firstHalfText + `    this.${decorationInfo.bindId}Listener.on('layout', this.${methodInfo.value});`
                 }
               });
-            
-              firstHalfText=firstHalfText+'\n  }\n';
+
+              firstHalfText = firstHalfText + '\n  }\n';
             }
           })
-          firstHalfText=firstHalfText+'\n';
+          firstHalfText = firstHalfText + '\n';
         }
         // 根据模板创建装饰器中配置的方法
         const builderPath = path.resolve(__dirname, `../${config.builderTpl}`);
@@ -138,9 +142,9 @@ function pluginExec(config: PluginConfig) {
           const output = template({
             functionName: name
           });
-          firstHalfText = firstHalfText + "\n" + output;
+          firstHalfText = firstHalfText + output + "\n\n";
         })
-        fileContent = firstHalfText + '\n' + secondHalfText;
+        fileContent = firstHalfText + secondHalfText;
         // 将生成的代码写入文件中
         writeFileSync(sourcePath, fileContent, { encoding: "utf8" })
       }
@@ -154,7 +158,7 @@ export class EtsAnalyzer {
   // 文件路径
   sourcePath: string;
   // hvigor配置
-  pluginConfig: PluginConfig;
+  pluginConfig: DecorationPluginConfig;
   // 关键字位置
   keywordPos: number = 0;
   // 是否存在装饰器
@@ -182,12 +186,13 @@ export class EtsAnalyzer {
   // 需要创建的方法列表
   methodArray: string[] = [];
 
-  constructor(pluginConfig: PluginConfig, sourcePath: string) {
+  constructor(pluginConfig: DecorationPluginConfig, sourcePath: string) {
     this.pluginConfig = pluginConfig;
     this.sourcePath = sourcePath;
   }
 
   start() {
+
     // 读取文件
     const sourceCode = readFileSync(this.sourcePath, "utf-8");
     // 解析文件，生成节点树信息
@@ -210,11 +215,11 @@ export class EtsAnalyzer {
       case ts.SyntaxKind.Decorator:
         this.resolveDecoration(node);
         break;
-        // 获取节点的位置
+    // 获取节点的位置
       case ts.SyntaxKind.ExpressionStatement:
         this.resolveExpressionStatement(node);
         break;
-        // 解析装饰器装饰的自定义组件
+    // 解析装饰器装饰的自定义组件
       case ts.SyntaxKind.Block:
         this.resolveBlock(node);
         break;
@@ -283,10 +288,11 @@ export class EtsAnalyzer {
     if (node.pos === this.positionOfComponent) {
       this.positionOfBlock = node.end;
     }
-    if(node.pos===this.positionOfAboutToAppear){
-      this.positionOfAboutToAppearEnd=node.end;
+    if (node.pos === this.positionOfAboutToAppear) {
+      this.positionOfAboutToAppearEnd = node.end;
     }
   }
+
   // 解析装饰器装饰的自定义组件（从“{”到“}”）
   resolveBlock(node: ts.Node) {
     if (node.pos === this.positionOfBlock) {
