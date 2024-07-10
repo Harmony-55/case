@@ -107,6 +107,8 @@ export struct TakeTaxiDetailPage {
           dragBar: false,
           backgroundColor: TakeTaxiPageCommonConstants.backgroundColor,
           showClose: false,
+          // 设置半模态高度变化过程中持续更新内容
+          scrollSizeMode: ScrollSizeMode.CONTINUOUS,
           // 关闭半模态组件时直接返回上一级页面
           shouldDismiss: ()=>{
             this.isShow = false; // 系统在这块的处理有bug，返回前主动设置false，否则可能引入一些问题，已知：安全键盘无法弹出
