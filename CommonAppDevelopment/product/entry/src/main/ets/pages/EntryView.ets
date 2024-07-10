@@ -97,7 +97,7 @@ struct EntryView {
       }
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
-      .expandSafeArea([SafeAreaType.KEYBOARD])
+      .expandSafeArea([SafeAreaType.KEYBOARD, SafeAreaType.SYSTEM])
       .onBackPressed(() => {
         if (this.pageFlipPage === name) {
           let innerEvent: emitter.InnerEvent = { eventId: 2 };
@@ -140,7 +140,7 @@ struct EntryView {
       // 登录页是半模态，需要背景透明，设置为DIALOG
       .mode(NavDestinationMode.DIALOG)
       .hideTitleBar(true)
-      .expandSafeArea([SafeAreaType.KEYBOARD])
+      .expandSafeArea([SafeAreaType.KEYBOARD, SafeAreaType.SYSTEM])
     } else if (this.loginPage === name) {
       NavDestination() {
         // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
@@ -149,7 +149,7 @@ struct EntryView {
       // 登录页是半模态，需要背景透明，设置为DIALOG
       .mode(NavDestinationMode.DIALOG)
       .hideTitleBar(true)
-      .expandSafeArea([SafeAreaType.KEYBOARD])
+      .expandSafeArea([SafeAreaType.KEYBOARD, SafeAreaType.SYSTEM])
     } else {
       // 显示标题
       NavDestination() {
@@ -157,7 +157,7 @@ struct EntryView {
         // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
         DynamicsRouter.getBuilder(name).builder(param);
       }
-      .expandSafeArea([SafeAreaType.KEYBOARD])
+      .expandSafeArea([SafeAreaType.KEYBOARD, SafeAreaType.SYSTEM])
       .padding({
         bottom: $r('app.integer.nav_destination_padding_bottom')
       })
