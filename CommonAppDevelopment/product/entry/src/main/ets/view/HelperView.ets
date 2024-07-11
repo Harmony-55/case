@@ -93,6 +93,8 @@ export struct HelperView {
           backgroundColor: $r("app.color.helper_bindsheet_bgc"),
           preferType: SheetType.CENTER,
           enableOutsideInteractive: true,
+          // 设置半模态高度变化过程中持续更新内容
+          scrollSizeMode: ScrollSizeMode.CONTINUOUS
         })
     }
     .width($r('app.integer.helper_width'))
