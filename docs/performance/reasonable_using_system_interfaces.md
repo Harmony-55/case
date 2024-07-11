@@ -9,7 +9,8 @@
 
 ## ResourceManager的getXXXSync接口
 
-ResourceManager通过getXXXSync接口获取资源的方式有两种：通过resource对象（resourceManager.getStringSync(\$r('app.string.test'))）和通过id（resourceManager.getStringSync(\$r('app.string.test').id)）。
+ResourceManager通过getXXXSync接口获取资源的方式有两种：通过resource对象```resourceManager.getStringSync($r('app.string.test'))```和通过id```resourceManager.getStringSync($r('app.string.test').id)```。
+通过resource对象的方式在获取过程中发生了一次拷贝，通过id的方式只是对原对象的引用。
 下面以[getStringSync](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-resource-manager-0000001774281590#ZH-CN_TOPIC_0000001857915357__getstringsync10)为例，测试一下这两种参数在方法中的使用是否会有耗时区别。
 
 ### 通过resource对象获取
