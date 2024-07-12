@@ -32,7 +32,7 @@
 
 ## 使用指导
 
-- 预加载子组件的个数在[cachedCount](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/arkui-ts/ts-container-swiper.md#%E5%B1%9E%E6%80%A7)属性中配置。
+- 预加载子组件的个数在[cachedCount](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-container-swiper.md#属性)属性中配置。
 
 Swiper 共 5 页，当开发者设置了 cacheCount 属性为 1 且 loop 属性为 false 时，预加载的结果如下：\
  ![loop=false](figures/swiper_loop_false.png)
@@ -170,7 +170,7 @@ Swiper 子组件页面代码如下：
 
 ```TypeScript
 import image from '@ohos.multimedia.image';
-import { MyDataSource } from './Index'
+import { MyDataSource } from './Index';
 
 @Component
 export struct PhotoItem { //Swiper的子组件
@@ -192,13 +192,13 @@ export struct PhotoItem { //Swiper的子组件
           // 创建imageSource
           const imageSource = image.createImageSource(value.buffer);
           imageSource.createPixelMap().then((value) => {
-            console.log("aboutToAppear push" + this.myIndex)
+            console.info("aboutToAppear push" + this.myIndex)
             this.dataSource.addData(this.myIndex, { description: "" + this.myIndex, image: value })
             this.imageContent = value;
           })
         })
       } catch (err) {
-        console.log("error code" + err);
+        console.error("error code" + err);
       }
     }
   }
@@ -301,7 +301,7 @@ struct Index {
             })
           })
         } catch (err) {
-          console.log("error code" + err);
+          console.error("error code" + err);
         }
       }
     })
