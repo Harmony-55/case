@@ -41,8 +41,9 @@ export struct TabContentOverFlow {
   @State playTime: string = ''; // 用来记录现在播放的时间
   @State totalTime: number = 0; // 用来记录视频全部时长
   @State isPlay: boolean = false; // 用来控制播放状态
-  @State isTouch: boolean = false;
+  @State isTouch: boolean = false; // 是否处于拖动状态
   @State isTextButtonVisible: boolean = true;
+  private isSeek: boolean = false; // 是否拖拽跳转
   private tabsController: TabsController = new TabsController();
   private videoController: VideoController = new VideoController();
   private panOption: PanGestureOptions = new PanGestureOptions({
@@ -98,9 +99,14 @@ export struct TabContentOverFlow {
         .onUpdate((event) => {
           if (event !== undefined) {
             if (!this.isTouch) {
-              // 当没有进行拖动进度条时，进度条根据播放进度进行变化。
-              this.offsetX = event.time / this.totalTime * (this.screenW - CONFIGURATION.TABCONTENT_OVERFLOW_INTERVAL_NUMBER);
-              this.positionX = this.offsetX;
+              if (!this.isSeek) {
+                // 当没有进行拖动进度条时，进度条根据播放进度进行变化。
+                this.offsetX =
+                  event.time / this.totalTime * (this.screenW - CONFIGURATION.TABCONTENT_OVERFLOW_INTERVAL_NUMBER);
+                this.positionX = this.offsetX;
+              } else {
+                this.isSeek = false;
+              }
             }
           }
         })
@@ -252,6 +258,7 @@ export struct TabContentOverFlow {
           .onActionStart(() => {
             this.dragAnimation();
             this.isTextButtonVisible = false;
+            this.isSeek = true;
           })
           /**
            * TODO: 性能知识点: onActionUpdate是系统高频回调函数，避免在函数中进行冗余或耗时操作，例如应该减少或避免在函数打印日志，会有较大的性能损耗。
@@ -271,11 +278,16 @@ export struct TabContentOverFlow {
             } else {
               this.playTime = STRINGCONFIGURATION.TABCONTENT_OVERFLOW_TIME_ZERO + playTime.toString();
             }
-            // 拖动后通过this.videoController.setCurrentTime来精准定位视频现在播放位置。
-            this.videoController.setCurrentTime(this.offsetX / (this.screenW - CONFIGURATION.TABCONTENT_OVERFLOW_INTERVAL_NUMBER) * this.totalTime, SeekMode.Accurate);
           })
           .onActionEnd(() => {
-            this.positionX = this.offsetX;
+            if (this.positionX === this.offsetX) { // 进度条未发生改变
+              this.isSeek = false;
+            } else {
+              // 拖动进度条发生改变后通过this.videoController.setCurrentTime来精准定位视频现在播放位置。
+              this.videoController.setCurrentTime(Number((this.offsetX /
+                (this.screenW - CONFIGURATION.TABCONTENT_OVERFLOW_INTERVAL_NUMBER) * this.totalTime).toFixed(3)), SeekMode.Accurate);
+              this.positionX = this.offsetX;
+            }
             this.isTextButtonVisible = true;
             this.isTouch = false;
           })
