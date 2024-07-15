@@ -206,7 +206,7 @@ struct MyComponent {
 @Reusable
 @Component
 struct ReusableChildComponent {
-  @State item: string = ''
+  @State item: string = '';
   // 复用时触发的生命周期
   aboutToReuse(params: ESObject) {
     this.item = params.item;
@@ -598,7 +598,7 @@ struct componentParent{
 
   build() {
     Column() {
-      componentSon({data: this.data})
+      componentSon({ data: this.data })
     }
   }
 }
@@ -612,7 +612,7 @@ struct componentSon{
   build() {
     Column() {
       Text(data.text)
-      componentGrandSon({data: this.data})
+      componentGrandSon({ data: this.data })
     }
   }
 }
@@ -1303,7 +1303,7 @@ struct NegativeOfOnClick {
     Button('Click', { type: ButtonType.Normal, stateEffect: true })
       .onClick(() => {
         hitrace.startTrace("ButtonClick", 1004);
-        hilog.info(1004, 'Click', 'ButtonType.Normal')
+        hilog.info(1004, 'Click', 'ButtonType.Normal');
         hitrace.finishTrace("ButtonClick", 1004);
         // 业务代码
         // ...
