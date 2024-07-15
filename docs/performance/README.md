@@ -1369,7 +1369,7 @@ struct PositiveOfOnClick {
     - [合理进行状态管理](proper_state_management.md)
     - [精准控制组件的更新范围](precisely-control-render-scope.md)
     - [合理使用renderGroup](reasonable-using-renderGroup.md)
-    - [减少动画丢帧](reduce-animation-frame-loss.md)
+    - [合理使用动画](reasonable-using-animation)
     - [合理使用多线程共享内存](thread_memory_shared.md)
     - [Grid高性能开发指导](grid_optimization.md)
     - [状态管理优秀实践](arkts-state-management-best-practices.md)

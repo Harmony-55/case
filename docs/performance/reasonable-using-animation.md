@@ -1,4 +1,8 @@
-# 减少动画丢帧
+# 合理使用动画
+
+本文协助开发者解决构建页面动画时遇到的丢帧与动画时延较长的问题。
+
+## 减少动画丢帧
 
 在播放动画或者生成动画时，画面产生停滞而导致帧率过低的现象，称为动画丢帧。
 
@@ -52,7 +56,7 @@ struct AttrAnimationExample0 {
 }
 ```
 
-## 使用系统提供的属性动效API
+### 使用系统提供的属性动效API
 
 建议：通过系统提供的属性动效API实现上述动效功能。
 
@@ -92,7 +96,7 @@ struct AttrAnimationExample1 {
 
 更详细的API文档请参考：[属性动画](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/arkui-ts/ts-animatorproperty.md)。
 
-## 使用系统提供的显式动效API
+### 使用系统提供的显式动效API
 
 建议：通过系统提供的显式动效API实现上述动效功能。
 
@@ -140,3 +144,140 @@ struct AnimateToExample2 {
 ```
 
 更详细的API文档请参考：[显式动画](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/arkui-ts/ts-explicit-animation.md)。
+
+## 合理设置隐式动画
+
+Tabs组件在切换页面时默认加载300ms的隐式动画，如果开发场景不需要该动画效果，会因默认加载导致页面跳转完成时延变长，此时可手动设置`animationDuration`减少动画完成时延。下述正反示例分别为100ms和1000ms的动画时延：
+
+### 反例：
+
+```javascript
+@Entry
+@Component
+struct TabsExample {
+  ...
+  private controller: TabsController = new TabsController();
+
+  build() {
+    Column() {
+      Tabs({ barPosition: BarPosition.Start, index: this.currentIndex, controller: this.controller }) {
+        TabContent()
+        TabContent()
+        ...
+      }
+      ...
+      // 设置Tabs页面跳转的动画时长为1000ms
+      .animationDuration(1000)
+    }
+    .width('100%')
+  }
+}
+```
+
+![img](./figures/reasonable-using-animation-1.PNG)
+
+### 正例：
+
+```javascript
+@Entry
+@Component
+struct TabsExample {
+  ...
+  private controller: TabsController = new TabsController();
+
+  build() {
+    Column() {
+      Tabs({ barPosition: BarPosition.Start, index: this.currentIndex, controller: this.controller }) {
+        TabContent()
+        TabContent()
+        ...
+      }
+      ...
+      // 设置Tabs页面跳转的动画时长为100ms
+      .animationDuration(100)
+    }
+    .width('100%')
+  }
+}
+```
+
+![img](./figures/reasonable-using-animation-2.PNG)
+
+### 优化效果
+
+| 优化前 1000ms                                         | 优化后 100ms                                          |   
+|----------------------------------------------------|----------------------------------------------------|
+| ![img](./figures/reasonable-using-animation-3.gif) | ![img](./figures/reasonable-using-animation-4.gif) |
+
+上述示例通过减少`animationDuration`数值，减少Tabs切换完成时延。开发者可根据实际场景适当减少隐式动画时延，提高应用性能。
+
+更详细的API文档请参考：[Tabs-animationduration](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-container-tabs-V5#animationduration)。
+
+## 合理设置动效时长
+
+滚动类组件可使用**fling**方法按传入的初始速度进行惯性滚动，不合理的滚动速度设置可能导致动效时长过长，此时应通过加快滚动速度减少动效时长。下述正反示例通过改变List组件惯性滚动速度减少动效时长：
+
+### 反例：
+
+```javascript
+@Entry
+@Component
+struct ListExample {
+  scrollerForList: Scroller = new Scroller();
+
+  build() {
+    Column() {
+      Button('Fling100')
+        .onClick(() => {
+          // 设置当前滚动初始速度为100vp/s
+          this.scrollerForList.fling(100);
+        })
+      List({ space: 20, initialIndex: 0, scroller: this.scrollerForList }) {
+        ...
+      }
+    }
+  }
+}
+```
+
+### 正例：
+
+```javascript
+@Entry
+@Component
+struct ListExample {
+  scrollerForList: Scroller = new Scroller();
+
+  build() {
+    Column() {
+      Button('Fling100')
+        .onClick(() => {
+          // 设置当前滚动初始速度为10000vp/s
+          this.scrollerForList.fling(10000);
+        })
+      List({ space: 20, initialIndex: 0, scroller: this.scrollerForList }) {
+        ...
+      }
+    }
+  }
+}
+```
+
+### 优化效果
+
+*100vp/s：*
+
+![img](./figures/reasonable-using-animation-5.PNG)
+
+*10000vp/s：*
+
+![img](./figures/reasonable-using-animation-6.PNG)
+
+| 示例  | 动效耗时（ms） |
+|-----|----------|
+| 优化前 | 392      |
+| 优化后 | 200      |
+
+上述示例在提高滚动速度到10000vp/s后，相比100vp/s减少了200ms的动画时延。开发者可根据实际场景适当增加滚动速度，在不影响页面效果的情况下减少页面完成时延，提高应用性能。
+
+更详细的API文档请参考：[Scroll-fling](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-container-scroll-V5#fling12)。
