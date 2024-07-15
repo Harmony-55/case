@@ -21,6 +21,7 @@ import { HelperView } from '../view/HelperView';
 import { HomePageSwiper } from '../view/HomePageSwiper';
 import { display, promptAction } from '@kit.ArkUI';
 import { emitter } from '@kit.BasicServicesKit';
+import { deviceInfo } from '@kit.BasicServicesKit';
 
 const CANCEL_ROUTE_TITLE: string[] =
   ['mediafullscreen/MediaFullScreen', 'fitfordarkmode/FitForDarkMode',
@@ -53,6 +54,7 @@ struct EntryView {
   private isSecondPressBack: boolean = false; // 在侧滑退出应用时，用于判断是否第二次滑动
   private readonly EXIT_TOAST_DURATION: number = 1800; // 侧滑拦截toast提示时长
   private readonly EXIT_PRESS_BACK_DURATION: number = 1000; // 两次侧滑事件间隔时长
+  private readonly OPEN_EMULATOR_TOAST_DURATION: number = 2000; // 模拟器打开应用toast提示时长
 
   aboutToAppear(): void {
     // 存储初始数据用于搜索筛选
@@ -71,6 +73,14 @@ struct EntryView {
       } else {
         this.navigationMode = NavigationMode.Stack;
       }
+    }
+    // 获取当前设备外部产品系列
+    const marketNameInfo: string = deviceInfo.marketName;
+    if (marketNameInfo === 'emulator') {
+      promptAction.showToast({
+        message: $r('app.string.app_open_emulator_toast_msg'),
+        duration: this.OPEN_EMULATOR_TOAST_DURATION
+      });
     }
   }
 
