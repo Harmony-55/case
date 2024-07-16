@@ -221,7 +221,7 @@ struct StackExample {
   build() {
     Column() {
       Button('Switch Hidden and Show').onClick(() => {
-        this.isVisible = !(this.isVisible);
+        this.isVisible = !this.isVisible;
       })
 
       Stack() {
@@ -260,7 +260,7 @@ struct StackExample2 {
   build() {
     Column() { // 父容器
       Button('Switch Hidden and Show').onClick(() => {
-        this.isVisible = !(this.isVisible);
+        this.isVisible = !this.isVisible;
       })
 
       Stack() {
@@ -879,7 +879,7 @@ public async release() {
       // 拍照模式会话类释放
       await this.captureSession?.release();
     } catch (e) {
-      logger.error("release session error:",JSON.stringify(e))
+      logger.error(`release session error: $(e.message)`);
     }
     this.isSessionStart = false;
     this.isSessionCapture = false;
@@ -891,10 +891,10 @@ public async release() {
       // 拍照输出对象类释放
       await this.cameraOutput?.release()
     } catch (e) {
-     logger.error('release input output error:',JSON.stringify(e))
+      logger.error(`release input output error: $(e.message)`);
     }
     // 相机管理对象置空
-    this.cameraManager = null
+    this.cameraManager = null;
   }
 }
 ```
@@ -926,7 +926,7 @@ public async release() {
       // 拍照模式会话类释放
       this.captureSession?.release();
     } catch (e) {
-      logger.error("release session error:",JSON.stringify(e))
+      logger.error(`release session error: $(e.message)`);
     }
     this.isSessionStart = false;
     this.isSessionCapture = false;
@@ -938,7 +938,7 @@ public async release() {
       // 拍照输出对象类释放
       this.cameraOutput?.release()
     } catch (e) {
-     logger.error('release input output error:',JSON.stringify(e))
+      logger.error(`release input output error: $(e.message)`);
     }
     // 相机管理对象置空
     this.cameraManager = null
