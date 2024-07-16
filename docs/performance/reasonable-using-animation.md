@@ -56,6 +56,8 @@ struct AttrAnimationExample0 {
 }
 ```
 
+![img](./figures/reasonable-using-animation-1.png)
+
 ### 使用系统提供的属性动效API
 
 建议：通过系统提供的属性动效API实现上述动效功能。
@@ -94,7 +96,9 @@ struct AttrAnimationExample1 {
 }
 ```
 
-更详细的API文档请参考：[属性动画](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/arkui-ts/ts-animatorproperty.md)。
+![img](./figures/reasonable-using-animation-2.png)
+
+更详细的API文档请参考：[属性动画](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-animatorproperty.md)。
 
 ### 使用系统提供的显式动效API
 
@@ -143,7 +147,19 @@ struct AnimateToExample2 {
 }
 ```
 
-更详细的API文档请参考：[显式动画](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/arkui-ts/ts-explicit-animation.md)。
+![img](./figures/reasonable-using-animation-3.png)
+
+更详细的API文档请参考：[显式动画](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-explicit-animation.md)。
+
+### 优化效果
+
+相比于自定义动画，使用系统提供的动效API可提高动画帧数，提高应用性能。
+
+| 动画实现方式  | 帧数（fps） |
+|---------|---------|
+| 自定义动画   | 60      |
+| 属性动效API | 120     |
+| 显式动效API | 120     |
 
 ## 合理设置隐式动画
 
@@ -174,7 +190,7 @@ struct TabsExample {
 }
 ```
 
-![img](./figures/reasonable-using-animation-1.PNG)
+![img](./figures/reasonable-using-animation-4.PNG)
 
 ### 正例：
 
@@ -201,13 +217,13 @@ struct TabsExample {
 }
 ```
 
-![img](./figures/reasonable-using-animation-2.PNG)
+![img](./figures/reasonable-using-animation-5.PNG)
 
 ### 优化效果
 
 | 优化前 1000ms                                         | 优化后 100ms                                          |   
 |----------------------------------------------------|----------------------------------------------------|
-| ![img](./figures/reasonable-using-animation-3.gif) | ![img](./figures/reasonable-using-animation-4.gif) |
+| ![img](./figures/reasonable-using-animation-6.gif) | ![img](./figures/reasonable-using-animation-7.gif) |
 
 上述示例通过减少`animationDuration`数值，减少Tabs切换完成时延。开发者可根据实际场景适当减少隐式动画时延，提高应用性能。
 
@@ -267,11 +283,11 @@ struct ListExample {
 
 *100vp/s：*
 
-![img](./figures/reasonable-using-animation-5.PNG)
+![img](./figures/reasonable-using-animation-8.PNG)
 
 *10000vp/s：*
 
-![img](./figures/reasonable-using-animation-6.PNG)
+![img](./figures/reasonable-using-animation-9.PNG)
 
 | 示例  | 动效耗时（ms） |
 |-----|----------|
