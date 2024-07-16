@@ -1,7 +1,5 @@
 # 减少首帧绘制时的冗余操作
 
-------
-
 ## 应用冷启动与加载绘制首页
 
 应用冷启动即当启动应用时，后台没有该应用的进程，这时系统会重新创建一个新的进程分配给该应用。
@@ -55,14 +53,14 @@ class BasicDataSource implements IDataSource {
   }
 
   public getData(index: number): string {
-    return this.originDataArray[index]
+    return this.originDataArray[index];
   }
 
   // 注册数据改变的监听器
   registerDataChangeListener(listener: DataChangeListener): void {
     if (this.listeners.indexOf(listener) < 0) {
-      console.info('add listener')
-      this.listeners.push(listener)
+      console.info('add listener');
+      this.listeners.push(listener);
     }
   }
 
@@ -70,43 +68,43 @@ class BasicDataSource implements IDataSource {
   unregisterDataChangeListener(listener: DataChangeListener): void {
     const pos = this.listeners.indexOf(listener);
     if (pos >= 0) {
-      console.info('remove listener')
-      this.listeners.splice(pos, 1)
+      console.info('remove listener');
+      this.listeners.splice(pos, 1);
     }
   }
 
   // 通知组件重新加载所有数据
   notifyDataReload(): void {
     this.listeners.forEach(listener => {
-      listener.onDataReloaded()
+      listener.onDataReloaded();
     })
   }
 
   // 通知组件index的位置有数据添加
   notifyDataAdd(index: number): void {
     this.listeners.forEach(listener => {
-      listener.onDataAdd(index)
+      listener.onDataAdd(index);
     })
   }
 
   // 通知组件index的位置有数据有变化
   notifyDataChange(index: number): void {
     this.listeners.forEach(listener => {
-      listener.onDataChange(index)
+      listener.onDataChange(index);
     })
   }
 
   // 通知组件删除index位置的数据并刷新LazyForEach的展示内容
   notifyDataDelete(index: number): void {
     this.listeners.forEach(listener => {
-      listener.onDataDelete(index)
+      listener.onDataDelete(index);
     })
   }
 
   // 通知组件数据有移动
   notifyDataMove(from: number, to: number): void {
     this.listeners.forEach(listener => {
-      listener.onDataMove(from, to)
+      listener.onDataMove(from, to);
     })
   }
 }
@@ -115,28 +113,28 @@ class MyDataSource extends BasicDataSource {
   private dataArray: string[] = Array.from(Array<string>(10000), (val, i) => i.toString());
 
   public totalCount(): number {
-    return this.dataArray.length
+    return this.dataArray.length;
   }
 
   public getData(index: number): string {
-    return this.dataArray[index]
+    return this.dataArray[index];
   }
 
   public addData(index: number, data: string): void {
-    this.dataArray.splice(index, 0, data)
-    this.notifyDataAdd(index)
+    this.dataArray.splice(index, 0, data);
+    this.notifyDataAdd(index);
   }
 
   public pushData(data: string): void {
-    this.dataArray.push(data)
-    this.notifyDataAdd(this.dataArray.length - 1)
+    this.dataArray.push(data);
+    this.notifyDataAdd(this.dataArray.length - 1);
   }
 }
 
 @Entry
 @Component
 struct SmartLoad {
-  private data: MyDataSource = new MyDataSource()
+  private data: MyDataSource = new MyDataSource();
 
   build() {
     List() {
@@ -164,7 +162,7 @@ LoadPage阶段需要等待自定义组件生命周期aboutToAppear的高耗时�
 @Entry
 @Component
 struct TaskSync {
-  @State private text: string = "";
+  @State private text: string = '';
   private count: number = 0;
 
   aboutToAppear() {
@@ -200,15 +198,15 @@ import worker from '@ohos.worker';
 @Entry
 @Component
 struct TaskAsync {
-  @State private text: string = "";
-  private workerInstance:worker.ThreadWorker = new worker.ThreadWorker("entry/ets/workers/worker.ts");
+  @State private text: string = '';
+  private workerInstance:worker.ThreadWorker = new worker.ThreadWorker('entry/ets/workers/worker.ts');
 
   aboutToAppear() {
     // 处理来自子线程的消息
     this.workerInstance.onmessage = (message)=> {
-      console.info('message from worker: ' + JSON.stringify(message))
-      this.text = JSON.parse(JSON.stringify(message)).data
-      this.workerInstance.terminate()
+      console.info(`message from worker: ${JSON.stringify(message)}`);
+      this.text = JSON.parse(JSON.stringify(message)).data;
+      this.workerInstance.terminate();
     }
     this.text = 'hello world';
     // 执行Worker线程任务
@@ -240,11 +238,11 @@ function computeTask(count: number) {
   while (count < 100000000) {
     count++;
   }
-  return 'task complete'
+  return 'task complete';
 }
 // 处理来自主线程的消息
 parentPort.onmessage = (message) => {
-  console.info("onmessage: " + JSON.stringify(message));
+  console.info('onmessage: ' + JSON.stringify(message));
   // 发送消息到主线程
   parentPort.postMessage(computeTask(0));
 }
@@ -328,7 +326,7 @@ struct AsyncLoadImage {
 @Component
 struct Depth1 {
   @State number: Number[] = Array.from(Array<number>(1000), (val, i) => i);
-  scroller: Scroller = new Scroller()
+  scroller: Scroller = new Scroller();
 
   build() {
     Column() {
@@ -354,7 +352,7 @@ struct Depth1 {
       .columnsTemplate('1fr 1fr 1fr 1fr 1fr')
       .columnsGap(0)
       .rowsGap(0)
-      .size({ width: "100%", height: "100%" })
+      .size({ width: '100%', height: '100%' })
     }
   }
 }
@@ -367,7 +365,7 @@ struct Depth1 {
 @Component
 struct Depth2 {
   @State number: Number[] = Array.from(Array<number>(1000), (val, i) => i);
-  scroller: Scroller = new Scroller()
+  scroller: Scroller = new Scroller();
 
   build() {
     Column() {
@@ -387,7 +385,7 @@ struct Depth2 {
       .columnsTemplate('1fr 1fr 1fr 1fr 1fr')
       .columnsGap(0)
       .rowsGap(0)
-      .size({ width: "100%", height: "100%" })
+      .size({ width: '100%', height: '100%' })
     }
   }
 }
