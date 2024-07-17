@@ -6,7 +6,7 @@
 
 ## 常用布局
 
-布局是UI的必要元素，它定义了组件在界面中的位置。ArkUI框架提供了多种布局方式，除了基础的[线性布局](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/ui/arkts-layout-development-linear.md)（[Row](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/arkui-ts/ts-container-row.md)/[Column](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/arkui-ts/ts-container-column.md)）、[层叠布局](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/ui/arkts-layout-development-stack-layout.md)（[Stack](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/arkui-ts/ts-container-stack.md)）、[弹性布局](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/ui/arkts-layout-development-flex-layout.md)（[Flex](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/arkui-ts/ts-container-flex.md)）、[相对布局](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/ui/arkts-layout-development-relative-layout.md)（[RelativeContainer](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/arkui-ts/ts-container-relativecontainer.md)）、[栅格布局](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/ui/arkts-layout-development-grid-layout.md)（[GridCol](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/arkui-ts/ts-container-gridcol.md)）外，也提供了相对复杂的[列表](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/ui/arkts-layout-development-create-list.md)（[List](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/arkui-ts/ts-container-list.md)）、[网格](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/ui/arkts-layout-development-create-grid.md)（[Grid](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/arkui-ts/ts-container-grid.md)/[GridItem](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/arkui-ts/ts-container-griditem.md)）、[轮播](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/ui/arkts-layout-development-create-looping.md)（[Swiper](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/arkui-ts/ts-container-swiper.md)）。
+布局是UI的必要元素，它定义了组件在界面中的位置。ArkUI框架提供了多种布局方式，除了基础的[线性布局](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/ui/arkts-layout-development-linear.md)（[Row](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-container-row.md)/[Column](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-container-column.md)）、[层叠布局](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/ui/arkts-layout-development-stack-layout.md)（[Stack](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-container-stack.md)）、[弹性布局](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/ui/arkts-layout-development-flex-layout.md)（[Flex](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-container-flex.md)）、[相对布局](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/ui/arkts-layout-development-relative-layout.md)（[RelativeContainer](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/ui/arkts-layout-development-relative-layout.md)）、[栅格布局](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/ui/arkts-layout-development-grid-layout.md)（[GridRow](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-container-gridrow.md)/[GridCol](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-container-gridcol.md)）外，也提供了相对复杂的[列表](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/ui/arkts-layout-development-create-list.md)（[List](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-container-list.md)）、[网格](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/ui/arkts-layout-development-create-grid.md)（[Grid](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-container-grid.md)/[GridItem](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-container-griditem.md)）、[轮播](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/ui/arkts-layout-development-create-looping.md)（[Swiper](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-container-swiper.md)）。
 
 ## 优化布局结构
 
@@ -50,7 +50,6 @@ struct AspectRatioExample12 {
     }  
   }  
 }
-
 ```
 
 通过查看组件树结构，发现三层Stack容器设置了不同的属性参数，可以使用GridItem的属性参数实现同样的UI效果。因此，三层Stack容器是冗余的容器，可以去掉，只留下GridItem作为组件节点。
@@ -67,6 +66,10 @@ struct AspectRatioExample12 {
     ├──GridItem
     ├──GridItem
 ```
+
+通过Trace图可以看到，创建页面耗时149ms左右。
+
+![img](images/reduce-view-nesting-level-1.png)
 
 正例：
 
@@ -107,6 +110,10 @@ struct AspectRatioExample11 {
     ├──GridItem
 ```
 
+通过Trace图可以看到，创建页面耗时99ms左右，减少了大概33%的时间。
+
+![img](images/reduce-view-nesting-levels-2.png)
+
 **使用扁平化布局优化嵌套层级**
 
 开发者在实现自适应布局的时候，常使用Flex来达到弹性效果，这可能会造成多级嵌套。建议采用相对布局RelativeContainer进行扁平化布局，有效减少容器的嵌套层级，减少组件的创建时间。
@@ -122,7 +129,7 @@ struct AspectRatioExample11 {
 ```ts
 @Entry  
 @Component  
-struct MyComponent {  
+struct MyComponent3 {  
   build() {
     Row() {  
       Column() {  
@@ -193,6 +200,10 @@ struct MyComponent {
         └──Text
 ```
 
+通过Trace图，可以看到创建页面耗时3.5ms左右。
+
+![img](images/reduce-view-nesting-levels-3.png)
+
 为了将4个元素放到合适的位置，开发者使用了11个组件，树深度为5，实际上是不合理的。
 
 分析元素之间的布局关系可以得到如下：
@@ -206,7 +217,7 @@ struct MyComponent {
 ```ts
 @Entry  
 @Component  
-struct MyComponent {  
+struct MyComponent4 {  
   build() {  
     Row() {  
       RelativeContainer() {  
@@ -283,11 +294,15 @@ struct MyComponent {
   └──Text
 ```
 
+通过Trace图可以看到，创建页面耗时只有2.9ms左右，相较于反例代码，耗时减少了14%。
+
+![img](images/reduce-view-nesting-levels-4.png)
+
 从上述案例中可以看到，使用扁平化布局逻辑概念设计更清晰，避免使用不参与绘制的布局组件，优化性能并减少占用内存。这种将一棵深度很高的UI树，改造为将内容排布到同一个节点下的思路，为扁平化布局。如下图所示，采用扁平化布局去除了中间冗余的两层布局节点。
 
 ![输入图片说明](figures/layout-relative-introduce.png)
 
-使用扁平化布局推荐使用[RelativeContainer](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/arkui-ts/ts-container-relativecontainer.md)、[绝对定位](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/arkui-ts/ts-universal-attributes-location.md)、[自定义布局](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/arkui-ts/ts-custom-component-lifecycle.md)、[Grid组件](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/arkui-ts/ts-container-grid.md)等
+使用扁平化布局推荐使用[RelativeContainer](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/ui/arkts-layout-development-relative-layout.md)、[绝对定位](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-universal-attributes-location.md)、[自定义布局](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-custom-component-lifecycle.md)、[Grid组件](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-container-grid.md)等
 
 ### 使用高性能布局组件
 
@@ -386,13 +401,8 @@ struct TopicItem {
 布局的嵌套层次过深会导致在创建节点及进行布局时耗费更多时间。因此开发者在开发时，应避免冗余的嵌套或者使用扁平化布局来优化嵌套层次。
 
 反例：
-使用线性布局，布局耗时166ms313us。
 
 ```ts
-
-import measure from '@ohos.measure';
-import prompt from '@ohos.prompt';
-
 @Entry
 @Component
 struct PerformanceRelative {
@@ -451,14 +461,15 @@ struct PerformanceRelative {
     .width("100%").height("100%")
   }
 }
-
 ```
 
+通过Trace图可以看到，使用线性布局时，从创建到布局完成，耗时大概是103.89ms。
+
+![image-20240716211906792](images/reduce-view-nesting-levels-5.png)
+
 正例：
-使用相对布局上述界面，减少了组件的嵌套深度以及组件个数，布局耗时123ms278us。
 
 ```ts
-
 @Entry
 @Component
 struct RelativePerformance {
@@ -578,8 +589,11 @@ struct RelativePerformance {
     }.width("100%").height("100%")
   }
 }
-
 ```
+
+使用相对布局实现上述界面，减少了组件的嵌套深度以及组件个数，从创建到布局完成耗时69.97ms，相对于线性布局，减少了30%左右。
+
+![image-20240716212042139](images/reduce-view-nesting-levels-6.png)
 
 ## 应用节点数优化
 
@@ -623,7 +637,7 @@ struct NormalCustom {
 
 **正例**
 
-ArkUI提供了[动态属性设置（Modifier）](https://gitee.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-universal-attributes-attribute-modifier.md)的接口，支持使用自定义Modifier构建组件并配置属性。
+ArkUI提供了[动态属性设置（Modifier）](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-universal-attributes-attribute-modifier.md)的接口，支持使用自定义Modifier构建组件并配置属性。
 
 ```ts
 @Entry
