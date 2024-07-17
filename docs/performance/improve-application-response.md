@@ -414,13 +414,20 @@ struct MyComponent {
 }
 ```
 ## 合理使用缓存提升响应速度
+
 缓存可以存储经常访问的数据或资源，当下次需要访问相同数据时，可以直接从缓存中获取，避免了重复的计算或请求，从而加快了响应速度。
+
 ### 使用AVPlayer实例缓存提升视频加载速度
+
 AVPlayer实例的创建与销毁都很消耗性能，针对这个问题可以使用实例缓存进行优化，首次加载页面时创建两个实例，在打开新页面时切换空闲实例，通过reset方法重置实例到初始化状态。优化点在于不需要频繁创建销毁实例，且reset方法性能优于release方法。下面以AVPlayer为例列出正反例对比供参考。
 
-反例：打开新页面时创建实例，离开页面时使用release方法销毁实例。
+- **反例**
+
+打开新页面时创建实例，离开页面时使用release方法销毁实例。
+
 ```typescript
 import media from '@ohos.multimedia.media';
+import { hiTraceMeter } from '@kit.PerformanceAnalysisKit'
 
 @Entry
 @Component
@@ -429,8 +436,10 @@ struct Index {
   
   aboutToAppear(): void {
     // 页面创建时初始化AVPlayer实例
+    hiTraceMeter.startTrace("startWrongPlay", 1)
     media.createAVPlayer().then((ret) => {
       this.avPlayer = ret;
+      hiTraceMeter.finishTrace("startWrongPlay", 1)
     });
   }
   
@@ -448,9 +457,19 @@ struct Index {
 }
 ```
 
-正例：首次加载页面时维护两个实例，在切换页面时切换实例，并将之前的实例通过reset方法重置。
+利用SmartPerf-Host工具分析得到反例trace图，其中主要关注trace tag是startWrongPlay代表响应，追踪流程在应用侧的aboutToAppear中整个startWrongPlay的响应过程，该过程耗时4.7ms。
+
+反例trace图
+
+![反例响应时延](./images/avplay_normal.png)
+
+- **正例**
+
+首次加载页面时维护两个实例，在切换页面时切换实例，并将之前的实例通过reset方法重置。
+
 ```typescript
 import media from '@ohos.multimedia.media';
+import { hiTraceMeter } from '@kit.PerformanceAnalysisKit'
 
 @Entry
 @Component
@@ -459,8 +478,10 @@ struct Index {
   private avPlayerManager: AVPlayerManager = AVPlayerManager.getInstance();
 
   aboutToAppear(): void {
+    hiTraceMeter.startTrace("startRightPlay", 2)
     this.avPlayerManager.switchPlayer();
     this.avPlayer = this.avPlayerManager.getCurrentPlayer();
+    hiTraceMeter.finishTrace("startRightPlay", 2)
   }
 
   aboutToDisappear(): void {
@@ -517,6 +538,12 @@ class AVPlayerManager {
   }
 }
 ```
+利用SmartPerf-Host工具分析得到正例trace图，其中主要关注trace tag是startRightPlay代表响应，追踪流程在应用侧的aboutToAppear中整个startRightPlay的响应过程，该过程耗时0.1492ms。
+
+正例trace图
+
+![正例响应时延](./images/avplay_optimization.png)
+
 ## 合理使用预加载提升响应速度
 
 ### 使用NodeContainer提前渲染降低响应时延
