@@ -428,7 +428,6 @@ AVPlayer实例的创建与销毁都很消耗性能，针对这个问题可以使
 
 ```typescript
 import media from '@ohos.multimedia.media';
-import { hiTraceMeter } from '@kit.PerformanceAnalysisKit'
 
 @Entry
 @Component
@@ -437,10 +436,8 @@ struct Index {
   
   aboutToAppear(): void {
     // 页面创建时初始化AVPlayer实例
-    hiTraceMeter.startTrace("startWrongPlay", 1)
     media.createAVPlayer().then((ret) => {
       this.avPlayer = ret;
-      hiTraceMeter.finishTrace("startWrongPlay", 1)
     });
   }
   
@@ -458,19 +455,12 @@ struct Index {
 }
 ```
 
-利用SmartPerf-Host工具分析得到反例trace图，其中主要关注trace tag是startWrongPlay代表响应，追踪流程在应用侧的aboutToAppear中整个startWrongPlay的响应过程，该过程耗时4.7ms。
-
-反例trace图
-
-![反例响应时延](./images/avplay_normal.png)
-
 - **正例**
 
 首次加载页面时维护两个实例，在切换页面时切换实例，并将之前的实例通过reset方法重置。
 
 ```typescript
 import media from '@ohos.multimedia.media';
-import { hiTraceMeter } from '@kit.PerformanceAnalysisKit'
 
 @Entry
 @Component
@@ -479,10 +469,8 @@ struct Index {
   private avPlayerManager: AVPlayerManager = AVPlayerManager.getInstance();
 
   aboutToAppear(): void {
-    hiTraceMeter.startTrace("startRightPlay", 2)
     this.avPlayerManager.switchPlayer();
     this.avPlayer = this.avPlayerManager.getCurrentPlayer();
-    hiTraceMeter.finishTrace("startRightPlay", 2)
   }
 
   aboutToDisappear(): void {
@@ -539,12 +527,6 @@ class AVPlayerManager {
   }
 }
 ```
-利用SmartPerf-Host工具分析得到正例trace图，其中主要关注trace tag是startRightPlay代表响应，追踪流程在应用侧的aboutToAppear中整个startRightPlay的响应过程，该过程耗时0.1492ms。
-
-正例trace图
-
-![正例响应时延](./images/avplay_optimization.png)
-
 ## 合理使用预加载提升响应速度
 
 ### 使用NodeContainer提前渲染降低响应时延
@@ -1138,4 +1120,4 @@ struct PanGestureExample {
 | 最小拖动距离100vp（反例） | 145.9ms  | 最小拖动距离过大会导致滑动脱手、响应时延慢等问题导致性能劣化 |
 | 最小拖动距离1vp（正例）   | 32.4ms   | 设置合理的拖动距离优化性能                                   |
 
-正反例数据表明，合理减小拖动距离能显著提升执行效率，是优化响应时延的有效手段，对提升整体用户体验具有重要价值。
+正反例数据表明，合理减小拖动距离能显著提升执行效率，是优化响应时延的有效手段，对提升整体用户体验具有重要价值。（注：本案例通过设置较大和较小拖动距离进行数据对比得出相关结论。distance的默认值为5vp，设置过小的distance容易出现误触等问题，开发者可根据具体应用场景进行设置。）
