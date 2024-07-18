@@ -41,14 +41,12 @@
     ]
 ```
 
-下面使用[SmartPerf](https://gitee.com/openharmony/developtools_smartperf_host)工具，对使用优化前的启动页图标（4096像素\*4096像素）及使用优化后的启动页图标（144像素\*144像素）的启动性能进行对比分析。分析阶段的起点为启动Ability（即`H:void OHOS::AppExecFwk::MainThread::HandleLaunchAbility`的开始点），阶段终点为应用第一次接到vsync（即`H:ReceiveVsync dataCount:24Bytes now:timestamp expectedEnd:timestamp vsyncId:int`的开始点）。
+下面使用DevEco Studio内置的Profiler中的启动分析工具Launch，对使用优化前的启动页图标（4096像素\*4096像素）及使用优化后的启动页图标（144像素\*144像素）的启动性能进行对比分析。下面是Launch工具抓取的Process Creating（应用进程创建）耗时，对比数据如下（性能耗时数据因设备型号版本而异，以实测为准）：
 
-对比数据如下：
-
-|                        | 阶段开始(秒)   | 阶段结束(秒)   | 阶段时长(秒) |
-| ---------------------- | -------------- | -------------- | ------------ |
-| 使用优化前的启动页图标 | 5419.484537973 | 5420.327775266 | 0.843237293  |
-| 使用优化后的启动页图标 | 4186.436835246 | 4186.908777335 | 0.471942089  |
+|                        | Process Creating阶段时长（ms） |
+| ---------------------- | ------------------------------ |
+| 使用优化前的启动页图标 |              97                |
+| 使用优化后的启动页图标 |              87                |
 
 可见阶段时长已缩短，故设置合适分辨率的startWindowIcon对缩短应用进程创建&初始化阶段耗时是有效的。
 
@@ -58,7 +56,7 @@
 
 ### 减少import的模块
 
-应用代码执行前，应用程序必须找到并加载import的所有模块，应用程序加载的每个额外的第三方框架或者模块都会增加启动时间，耗时长短取决于加载的第三方框架或者模块的数量和大小。推荐开发者尽可能使用系统提供的模块，按需加载，来缩短应用程序的启动耗时。
+应用代码执行前，应用程序必须找到并加载import的所有模块。如果应用程序加载的每个额外的第三方框架或者模块被使用，都会增加启动时间，耗时长短取决于加载的第三方框架或者模块的数量和大小。推荐开发者尽可能使用系统提供的模块，按需加载，来缩短应用程序的启动耗时。
 
 以下为示例代码：
 
@@ -79,6 +77,7 @@
 // import GesturePoint from '@ohos.accessibility.GesturePoint';
 // import distributedAccount from '@ohos.account.distributedAccount';
 // import osAccount from '@ohos.account.osAccount';
+// import webview from '@ohos.web.webview';
 
 import AbilityConstant from '@ohos.app.ability.AbilityConstant';
 import UIAbility from '@ohos.app.ability.UIAbility';
@@ -87,20 +86,23 @@ import window from '@ohos.window';
 import logger from '../common/Logger';
 
 export default class EntryAbility extends UIAbility {
-  // ...
+  onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
+    ...
+    // webview.WebviewController.initializeWebEngine();
+    ...
+  }
+  ...
 }
 ```
 
-下面使用[SmartPerf](https://gitee.com/openharmony/developtools_smartperf_host)工具，对优化import的模块前（模块数量20个）及优化import的模块后（模块数量5个）的启动性能进行对比分析。分析阶段的起点为启动Ability（即`H:void OHOS::AppExecFwk::MainThread::HandleLaunchAbility`的开始点），阶段终点为应用第一次接到vsync（即`H:ReceiveVsync dataCount:24Bytes now:timestamp expectedEnd:timestamp vsyncId:int`的开始点）。
+为了方便对比，这里仅以一个@ohos.web.webview模块为例，假设@ohos.web.webview模块并非该阶段必须导入的模块。下面使用DevEco Studio内置的Profiler中的启动分析工具Launch，对优化import的模块前（导入@ohos.web.webview模块）及优化import的模块后（不导入@ohos.web.webview模块）的启动性能进行对比分析。下面是Launch工具抓取的UI Ability Launching（加载UI Ability）和UI Ability OnForeground（应用进入前台）耗时，对比数据如下（性能耗时数据因设备型号版本而异，以实测为准）：
 
-对比数据如下：
+|                    | UI Ability Launching阶段时长（ms）   | UI Ability OnForeground阶段时长（ms）   |
+| ------------------ | ------------------------------------ | --------------------------------------- |
+| 优化import的模块前 |                   26                 |                  277                    |
+| 优化import的模块后 |                   10                 |                  53                     |
 
-|                    | 阶段开始(秒)   | 阶段结束(秒)   | 阶段时长(秒) |
-| ------------------ | -------------- | -------------- | ------------ |
-| 优化import的模块前 | 3042.259391282 | 3046.385614613 | 4.126223331  |
-| 优化import的模块后 | 4186.436835246 | 4186.908777335 | 0.471942089  |
-
-可见阶段时长已缩短，故减少import的模块对缩短Application&Ability初始化阶段耗时是有效的。
+可见阶段时长已缩短，故减少import的模块对缩短Application&Ability初始化阶段耗时是有效的。这里建议该阶段应减少应用启动时非必要的import模块，按需加载模块，缩短应用程序的启动耗时。
 
 ## 3、缩短AbilityStage生命周期阶段耗时
 
