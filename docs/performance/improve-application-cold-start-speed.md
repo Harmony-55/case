@@ -56,7 +56,7 @@
 
 ### 减少import的模块
 
-应用代码执行前，应用程序必须找到并加载import的所有模块。如果应用程序加载的每个额外的第三方框架或者模块被使用，都会增加启动时间，耗时长短取决于加载的第三方框架或者模块的数量和大小。推荐开发者尽可能使用系统提供的模块，按需加载，来缩短应用程序的启动耗时。
+应用代码执行前，应用程序必须找到并加载import的所有模块。应用程序启动时会因加载并使用的每个额外第三方框架或模块而增加启动耗时，耗时长短取决于加载的第三方框架或者模块的数量和大小。推荐开发者尽可能使用系统提供的模块，按需加载，来缩短应用程序的启动耗时。
 
 以下为示例代码：
 
@@ -95,7 +95,9 @@ export default class EntryAbility extends UIAbility {
 }
 ```
 
-为了方便对比，这里仅以一个@ohos.web.webview模块为例，假设@ohos.web.webview模块并非该阶段必须导入的模块。下面使用DevEco Studio内置的Profiler中的启动分析工具Launch，对优化import的模块前（导入@ohos.web.webview模块）及优化import的模块后（不导入@ohos.web.webview模块）的启动性能进行对比分析。下面是Launch工具抓取的UI Ability Launching（加载UI Ability）和UI Ability OnForeground（应用进入前台）耗时，对比数据如下（性能耗时数据因设备型号版本而异，以实测为准）：
+需要说明，这里为了方便对比该阶段导入模块和不导入模块的性能差异，用一个@ohos.web.webview模块进行对比，这里假设@ohos.web.webview模块并非该阶段必须导入的模块。而在实际业务场景中，由于webview初始化时间较长，如果放到页面跳转时再导入该模块进行使用，有可能会劣化页面跳转的完成时延。因此，模块是否能在该阶段进行优化还需要结合具体业务场景进行评估。
+
+下面使用DevEco Studio内置的Profiler中的启动分析工具Launch，对优化import的模块前（导入@ohos.web.webview模块）及优化import的模块后（不导入@ohos.web.webview模块）的启动性能进行对比分析。下面是Launch工具抓取的UI Ability Launching（加载UI Ability）和UI Ability OnForeground（应用进入前台）耗时，对比数据如下（性能耗时数据因设备型号版本而异，以实测为准）：
 
 |                    | UI Ability Launching阶段时长（ms）   | UI Ability OnForeground阶段时长（ms）   |
 | ------------------ | ------------------------------------ | --------------------------------------- |
