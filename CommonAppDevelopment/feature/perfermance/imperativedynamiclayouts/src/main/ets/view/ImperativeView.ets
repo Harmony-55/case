@@ -6,14 +6,14 @@ import { typeNode } from '@ohos.arkui.node'
  * 定义数据结构接收UI描述数据
  */
 class VM {
-  type?: string
-  content?: string
-  css?: ESObject
-  children?: VM[]
-  id?: string
+  type?: string;
+  content?: string;
+  css?: ESObject;
+  children?: VM[];
+  id?: string;
 }
 
-// 存储轮播图节点，方便后续直接操作节点
+// 存储图片节点，方便后续直接操作节点
 let carouselNodes: typeNode.Image[] = [];
 
 /**
@@ -54,32 +54,30 @@ function FrameNodeFactory(vm: VM, context: UIContext): FrameNode | null {
     node.attribute.width(vm.css.width);
     node.attribute.height(vm.css.height);
     node.attribute.borderRadius(vm.css.borderRadius);
-    node.attribute.objectFit(ImageFit.Fill)
+    node.attribute.objectFit(ImageFit.Fill);
     node.initialize($r(vm.content));
-    // 使用id来标识特殊节点，方便抽出来单独操作
     carouselNodes.push(node);
-
     return node;
   } else if (vm.type === "Text") {
     let node = typeNode.createNode(context, "Text");
     node.attribute.fontSize(vm.css.fontSize);
     node.attribute.width(vm.css.width);
     node.attribute.height(vm.css.height);
-    node.attribute.width(vm.css.width)
-    node.attribute.borderRadius(vm.css.borderRadius)
+    node.attribute.width(vm.css.width);
+    node.attribute.borderRadius(vm.css.borderRadius);
     node.attribute.backgroundColor(vm.css.backgroundColor);
     node.attribute.fontColor(vm.css.fontColor);
     node.attribute.opacity(vm.css.opacity);
-    node.attribute.textAlign(TextAlign.Center)
+    node.attribute.textAlign(TextAlign.Center);
     // 使用id来标识特殊节点，方便抽出来单独操作
     if (vm.id === 'refreshImage') {
       // 因为frameNode暂时没有Button组件，因此使用Text代替，给该组件绑定点击事件
       node.attribute.onClick(() => {
-        carouselNodes[1].initialize($r('app.media.movie6'))
-        carouselNodes[2].initialize($r('app.media.movie7'))
-        carouselNodes[3].initialize($r('app.media.movie8'))
-        carouselNodes[4].initialize($r('app.media.movie9'))
-        carouselNodes[5].initialize($r('app.media.movie10'))
+        carouselNodes[1].initialize($r('app.media.movie6'));
+        carouselNodes[2].initialize($r('app.media.movie7'));
+        carouselNodes[3].initialize($r('app.media.movie8'));
+        carouselNodes[4].initialize($r('app.media.movie9'));
+        carouselNodes[5].initialize($r('app.media.movie10'));
         node.attribute.visibility(Visibility.Hidden);
       })
     }
@@ -94,19 +92,19 @@ function setColumnNodeAttr(node: typeNode.Column, css: ESObject) {
   node.attribute.height(css.height);
   node.attribute.backgroundColor(css.backgroundColor);
   if (css.alignItems === "HorizontalAlign.Start") {
-    node.attribute.alignItems(HorizontalAlign.Start)
+    node.attribute.alignItems(HorizontalAlign.Start);
   }
 }
 
 function setRowNodeAttr(node: typeNode.Row, css: ESObject) {
   node.attribute.width(css.width);
   if (css.padding !== undefined) {
-    node.attribute.padding(css.padding as Padding)
+    node.attribute.padding(css.padding as Padding);
   }
   if (css.margin !== undefined) {
-    node.attribute.margin(css.margin as Padding)
+    node.attribute.margin(css.margin as Padding);
   }
-  node.attribute.justifyContent(FlexAlign.SpaceBetween)
+  node.attribute.justifyContent(FlexAlign.SpaceBetween);
 }
 
 /**
