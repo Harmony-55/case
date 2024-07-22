@@ -34,9 +34,9 @@ PullToRefresh({
 @Builder
 private getListView() {
   List({ scroller: this.scroller })
-    .onScroll((scrollOffset: number)=>{
+    .onDidScroll((scrollOffset: number)=>{
       // 获取List上滑的高度，控制图片上滑的高度
-      this.imgMarginTop -= scrollOffset;
+      this.imgMarginTop = IMAGE_TOP_INIT_VALUE - this.scroller.currentOffset().yOffset;
     })
     .onAreaChange((oldValue, newValue)=>{
       // TODO 知识点: 通过onAreaChange获取到List的区域高度，与屏幕高度计算差值，得到下拉高度，除以高度基数，表明图片变化的高度是下拉高度的1/2
@@ -107,7 +107,7 @@ Row() {
 
 ### 高性能知识点
 
-本示例使用了onScroll回调监听接口，此接口属于频繁回调接口，应该避免在内部进行冗余和耗时操作，例如避免打印日志。
+本示例使用了onDidScroll回调监听接口，此接口属于频繁回调接口，应该避免在内部进行冗余和耗时操作，例如避免打印日志。
 
 onAreaChange回调监听接口: 组件位置变化时，每一帧都会触发回调，同样属于频繁回调接口，内部同样需要避免打印日志等耗时操作
 
@@ -123,7 +123,7 @@ onAreaChange回调监听接口: 组件位置变化时，每一帧都会触发回
 
 [**utils**](../../common/utils)
 
-[@ohos/routermodule(动态路由)](../../feature/routermodule)
+[@ohos/routermodule(动态路由)](../../common/routermodule)
 
 ### 参考资料
 

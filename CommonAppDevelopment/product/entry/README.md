@@ -49,7 +49,7 @@ Navigation的路由切换的方式有两种：
 
 ### 实现思路
 
-以Navigation组件为基础，通过[路由管理](../../feature/routermodule/README.md)实现页面之间的跳转。
+以Navigation组件为基础，通过[路由管理](../../common/routermodule/README.md)实现页面之间的跳转。
 
 ### 开发步骤
 
@@ -64,7 +64,7 @@ Navigation的路由切换的方式有两种：
       })
     ```
 
-2. 在DynamicsRouter的push方法中，通过NavPathStack.pushPath方法实现页面的跳转。源码参考[DynamicsRouter](../../feature/routermodule/src/main/ets/router/DynamicsRouter.ets)
+2. 在DynamicsRouter的push方法中，通过NavPathStack.pushPath方法实现页面的跳转。源码参考[DynamicsRouter](../../common/routermodule/src/main/ets/router/DynamicsRouter.ets)
 
     ```ts
     public static async push(routerInfo: RouterInfo, param?: string): Promise<void> {
@@ -105,7 +105,7 @@ Navigation的路由切换的方式有两种：
     }
     ```
 
-3. 在routermodule模块中添加需要跳转的moduleName（模块名）和pageName（页面名），RouterInfo中配置的moduleName必须和[oh-package.json](../../product/entry/oh-package.json5)中配置的名称相同，RouterInfo中添加的pageName是子模块中需要加载的页面，详细代码请参考[RouterInfo.ets](../../feature/routermodule/src/main/ets/constants/RouterInfo.ets)。
+3. 在routermodule模块中添加需要跳转的moduleName（模块名）和pageName（页面名），RouterInfo中配置的moduleName必须和[oh-package.json](../../product/entry/oh-package.json5)中配置的名称相同，RouterInfo中添加的pageName是子模块中需要加载的页面，详细代码请参考[RouterInfo.ets](../../common/routermodule/src/main/ets/constants/RouterInfo.ets)。
 
     ```ts
     export class RouterInfo {
@@ -139,7 +139,7 @@ Navigation的路由切换的方式有两种：
     ...
     "dependencies": {
       ...
-      "@ohos/dynamicsrouter": "file:../../feature/routermodule"
+      "@ohos/dynamicsrouter": "file:../../common/routermodule"
     }
     ```
 
@@ -172,13 +172,13 @@ Navigation的路由切换的方式有两种：
 
 [1] [桔子购物sample · OpenHarmony - Gitee.com](https://gitee.com/openharmony/applications_app_samples/tree/master/code/Solutions/Shopping/OrangeShopping)
 
-[2] [路由管理](../../feature/routermodule/README.md)
+[2] [路由管理](../../common/routermodule/README.md)
 
 # 使用预渲染实现Web页面瞬开效果实践
 
 ## 介绍
 
-为了便于大家在使用本案例集时能够更详细的了解各个案例，本案例基于Web预渲染实现了案例介绍功能，即应用右下角的问号icon。
+为了便于大家在使用本案例集时能够更详细的了解各个案例，本案例基于Web预渲染实现了案例介绍功能，即在大部分案例右上角的问号icon。
 
 ## 效果图预览
 
@@ -187,9 +187,8 @@ Navigation的路由切换的方式有两种：
 **使用说明**
 
 1. 因为直接加载的线上README，因此本功能需联网使用
-1. 点击icon，即会弹出对应案例的README
-1. 按钮可拖动
-1. 返回或下拉bindSheet上方的dragBar可隐藏帮助页
+2. 点击icon，即会弹出对应案例的README
+3. 返回或下拉bindSheet上方的dragBar可隐藏帮助页
 
 **案例适配说明**
 

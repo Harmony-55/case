@@ -267,7 +267,7 @@
 
 ### 模块依赖
 
-[**routermodule**](../../feature/routermodule)
+[**routermodule**](../../common/routermodule)
 
 ### 参考资料
 

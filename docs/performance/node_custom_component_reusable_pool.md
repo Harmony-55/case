@@ -38,7 +38,7 @@
 1. 使用List+Swiper实现Tabs页面切换。
 
    ```ts
-   ...
+   // ...
    List() {
      ForEach(this.arrayTitle, (title: Title, index: number) => {
        ListItem() {
@@ -53,7 +53,7 @@
              this.selectIndex = index;
            }
          })
-         ...
+         // ...
        }
      })
    }
@@ -75,13 +75,13 @@
      }
    })
    .cachedCount(0) // 此处设置cachedCount为0，便于性能对比，实际开发中可按需设置
-   ...
+   // ...
    ```
 
 2. 使用Swiper组件实现轮播图，使用WaterFlow组件实现瀑布流加载数据，并给自定义组件设置reuseId，用于组件复用。
 
    ```ts
-   ...
+   // ...
    Scroll(this.scroller) {
      Column({ space: 2 }) {
        SwiperBuilder({images: this.images})
@@ -101,7 +101,7 @@
            .width('100%')
          }, (item: string) => item)
        }
-       ...
+       // ...
        .nestedScroll({ // 设置嵌套滑动属性，使
          scrollForward: NestedScrollMode.PARENT_FIRST,
          scrollBackward: NestedScrollMode.SELF_FIRST
@@ -109,7 +109,7 @@
      }
    }.width('100%')
    .height('100%')
-   ...
+   // ...
    ```
 
 3. 实现瀑布流的子组件。
@@ -119,10 +119,10 @@
    @Reusable
    @Component
    export struct FlowItemComp {
-     ...
+     // ...
    
      build() {
-       ...
+       // ...
      }
      // 通过aboutToReuse接口刷新复用后的数据
      aboutToReuse(params: ESObject): void {
@@ -133,7 +133,7 @@
    }
    ```
 
-编译运行后，点击Tabs切换页面，然后抓取Trace，通过图2可以看到，切换Tabs时，每个页面的首帧耗时（从DispatchTouchEvent标签开始，到sendCommands标签结束）都在30-40ms左右。这是因为使用@Reusable的组件复用，是使用了父组件的复用池。FlowItemComp的父组件是WaterFlow，Tab切换时新页面的WaterFlow会被重新创建，这就导致前一个页面的复用池是无法使用的，只能重新创建所有的子组件。
+编译运行后，点击Tabs切换页面，然后抓取Trace，通过图2可以看到，切换Tabs时，每个页面的首帧创建耗时（从点击Tab的DispatchTouchEvent标签开始，到sendCommands标签通知系统绘制组件结束）都在30-40ms左右。这是因为使用@Reusable的组件复用，是使用了父组件的复用池。FlowItemComp的父组件是WaterFlow，Tab切换时新页面的WaterFlow会被重新创建，这就导致前一个页面的复用池是无法使用的，只能重新创建所有的子组件。
 
 图2 常规复用Trace图
 
@@ -144,13 +144,13 @@
 1. 使用List+Swiper实现Tabs页面切换。
 
    ```ts
-   ...
+   // ...
    Swiper(this.swiperController) {
      LazyForEach(this.array, () => {
        TabNode()
      }, (title: string) => title)
    }
-   ...
+   // ...
    ```
 
 2. 继承NodeController，实现makeNode，用于组件的创建或刷新，并在组件隐藏时（aboutToDisappear）回收组件。
@@ -158,7 +158,7 @@
    ```ts
    export class NodeItem extends NodeController {
      private callback: UpdaterCallback | null = null;
-     ...
+     // ...
      // 父类方法，用于创建子组件
      makeNode(uiContext: UIContext): FrameNode | null {
        if (!this.node) {
@@ -175,7 +175,7 @@
      aboutToDisappear(): void {
        NodePool.getInstance().recycleNode(this.type, this);
      }
-     ...
+     // ...
    }
    ```
 
@@ -184,7 +184,7 @@
     ```ts
     export class NodePool {
       private static instance: NodePool;
-      ...
+      // ...
     
       private constructor() {
         this.nodePool = new HashMap();
@@ -198,14 +198,14 @@
         }
         return NodePool.instance;
       }
-      ...
+      // ...
     }
     ```
 
 4. 添加getNode方法，根据传入的type参数，获取对应的Node组件，如果未找到，则重新创建
 
     ```ts
-      ...
+      // ...
       // 获取Node组件，如果存在type类型的Node组件，则直接使用，否则重新创建
       public getNode(type: string, data: ESObject, builder: WrappedBuilder<ESObject>): NodeItem | undefined {
         let node: NodeItem | undefined = this.nodePool.get(type)?.pop();
@@ -222,7 +222,7 @@
         }
         return node;
       }
-      ...
+      // ...
     ```
 
 5. 实现recycleNode方法，回收Node组件
@@ -242,7 +242,7 @@
 6. 使用NodeContainer占位轮播图组件和瀑布流子组件的位置，在最外层的Swiper切换时，会根据LazyForEach的懒加载机制回收页面，此时会触发NodeItem中的aboutToDisappear方法，将组件回收到复用池中。而新加载的页面则可以通过自定义的组件复用池获取可用的子组件，如果未获取到对应type类型的组件，则会重新创建新的组件，否则直接获取之前回收的子组件进行复用。
 
    ```ts
-   ...
+   // ...
    @Builder
    function FlowItemBuilder(data: ESObject) {
      FlowItemNode({
@@ -259,7 +259,7 @@
    
    @Component
    export struct TabNode {
-     ...
+     // ...
      build() {
        Scroll(this.scroller) {
          Column({ space: 2 }) {
@@ -282,12 +282,12 @@
                .width('100%')
              }, (item: string) => item)
            }
-       ...
+       // ...
      }
    }
    ```
 
-编译运行后，点击Tabs切换页面，然后抓取Trace，通过图3可以看到，第一个页面的首帧耗时和常规复用是差不多的，但是后面2个页面的耗时大幅减少，只有14ms和17ms左右。这是因为第一个页面创建时自定义复用池里没有被回收的子组件，所以会和常规复用一样，需要直接创建新的子组件。而切换到第三个页面时，第一个页面中的子组件被回收到了自定义复用池NodePool中，当第三个页面被创建时，会先去复用池中查找可用的子组件直接使用，减少了创建子组件的时间。
+编译运行后，点击Tabs切换页面，然后抓取Trace，通过图3可以看到，风景页面的首帧创建耗时和常规复用是差不多的，但是后面2个页面的耗时大幅减少，只有14ms和17ms左右。这是因为风景页面创建时自定义复用池里没有可复用的子组件，所以会和常规复用一样，直接创建新的子组件。而切换到商品页面时，首页里面的子组件被回收到了自定义复用池NodePool中，当商品页面被创建时，会先去复用池中查找可用的子组件直接使用，减少了创建子组件的时间。
 
 图3 自定义组件复用池Trace图
 

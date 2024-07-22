@@ -181,7 +181,7 @@ export struct CustomDialog {
 ### 模块依赖
 
 本实例依赖common模块来实现[资源](../../common/utils/src/main/resources/base/element)的调用。
-依赖[动态路由模块](../../feature/routermodule/src/main/ets/router/DynamicsRouter.ets)来实现页面的动态加载。
+依赖[动态路由模块](../../common/routermodule/src/main/ets/router/DynamicsRouter.ets)来实现页面的动态加载。
 
 ### 参考资料
 

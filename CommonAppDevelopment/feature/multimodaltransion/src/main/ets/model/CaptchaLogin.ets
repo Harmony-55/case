@@ -207,7 +207,7 @@ export struct CaptchaLogin {
         .width($r('app.string.multimodaltransion_size_full'))
         .height($r('app.string.multimodaltransion_size_full'))
         .backgroundColor(Color.White)
-        .padding({ bottom: $r('app.integer.multimodaltransion_padding_mid'), top: $r('app.integer.multimodaltransion_padding_top') })
+        .padding({ top: $r('app.integer.multimodaltransion_padding_top') })
         .justifyContent(FlexAlign.Center)
       } else {
         AccountLogin({ isDefaultLogin: $isDefaultLogin, isShowTransition: $isShowTransition }) // 账户登录方式
@@ -223,6 +223,6 @@ export struct CaptchaLogin {
           this.isPresentInLoginView = false;
         })
     }
-    .size({ width: $r('app.string.multimodaltransion_size_full'), height: $r('app.string.multimodaltransion_size_full') })
+    .size({ width: $r('app.string.multimodaltransion_size_full'), height: $r('app.string.multimodaltransion_page_size_full') })
   }
 }

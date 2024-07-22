@@ -31,6 +31,7 @@ export struct FadingEdge {
   // 渐变起始和终止颜色
   @State linearGradientBeginColor: string = Const.BEGIN_COLOR;
   @State linearGradientEndColor: string = Const.END_COLOR;
+  private scroller: Scroller = new Scroller();
 
   aboutToAppear(): void {
     for (let i = 0; i < Const.ITEM_COUNT; i++) {
@@ -67,7 +68,7 @@ export struct FadingEdge {
         })
 
       // 主体
-      List({ space: Const.EXAMPLE_IMAGE_GAP }) {
+      List({ space: Const.EXAMPLE_IMAGE_GAP, scroller: this.scroller }) {
         ForEach(this.textArray, () => {
           ListItem() {
             Image($r("app.media.fadingedge_example1"))
@@ -90,6 +91,13 @@ export struct FadingEdge {
       .onReachEnd(() => {
         this.linearGradientBeginColor = Const.END_COLOR;
         this.linearGradientEndColor = Const.BEGIN_COLOR;
+      })
+      .onDidScroll((scrollOffset: number, scrollState: ScrollState)=>{
+        // 列表滑动到于中间位置时，两侧都有边缘渐变效果
+        if(this.scroller.currentOffset().xOffset !== 0 && !this.scroller.isAtEnd()){
+          this.linearGradientBeginColor = Const.END_COLOR;
+          this.linearGradientEndColor = Const.END_COLOR;
+        }
       })
 
       // 其余填充
