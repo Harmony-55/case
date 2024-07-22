@@ -117,7 +117,7 @@ APP_LIST_FLING终点视为滑动停止后，图片加载完成即页面不再发
 滑动页面触发上拉加载，在loading动画期间等待数据请求，数据请求完成后刷新列表，占位符加载完成时延不满足标准。
 
 图7 上拉加载示例
-![](./figures/delay_related_performance_21.gif)
+![](./figures/delay_related_performance_22.gif)
 
 #### 问题根因分析
 
@@ -150,6 +150,8 @@ APP_LIST_FLING终点视为滑动停止后，图片加载完成即页面不再发
 3. Image组件alt属性加载本地占位图，避免占位符在等待网图加载期间空白。
 4. 图片缓存机制，再次加载网图可从缓存中取图。
 
+![](./figures/delay_related_performance_29.png)
+
 占位图加载完成时延，一般受首次网络请求时延影响，如果二次加载图片完成时延<=40ms，也算达到标准。
 
 ### 因组件渲染导致占位符加载完成时延不满足标准
@@ -157,7 +159,7 @@ APP_LIST_FLING终点视为滑动停止后，图片加载完成即页面不再发
 在滚动到底部时，上拉加载更多的网络请求，等待网络请求数据完成后驱动UI刷新。实际测试中发现，上拉加载次数越多，占位图加载完成耗时就越久，可以推断出在加载更多后的渲染有异常。
 
 图12 占位符加载示例
-![](./figures/delay_related_performance_22.gif)
+![](./figures/delay_related_performance_21.gif)
 
 #### 问题根因分析
 
@@ -195,6 +197,8 @@ APP_LIST_FLING终点视为滑动停止后，图片加载完成即页面不再发
 1. 可以采用组件复用机制@Reusable优化性能。
 2. 优化LazyForEach的键值刷新规则，采用onDataAdd局部更新。onDataReloaded会通知组件重新加载所有数据，键值没有变化的数据项会使用原先的子组件，键值发生变化的会重建子组件。
 
+![](./figures/delay_related_performance_30.png)
+
 占位符Image组件加载完成需要通过UI渲染，优化滑动过程中UI组件渲染效率可提高占位符加载完成效率。
 
 ### 因组件动画导致占位符加载完成时时延不满足标准
@@ -214,6 +218,8 @@ APP_LIST_FLING终点视为滑动停止后，图片加载完成即页面不再发
 #### 优化方案
 
 评估动画是否合理或者优化参数。
+
+![](./figures/delay_related_performance_31.png)
 
 在UI显示阶段，动画是影响响应时延类的重要因素。
 
