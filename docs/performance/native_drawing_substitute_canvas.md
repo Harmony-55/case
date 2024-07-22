@@ -1,21 +1,28 @@
-# 使用drawing自绘制能力提升性能
+# 复杂绘制场景下使用Native Drawing自绘制能力替代Canvas提升性能
 
-## 概述
+## 简介
 
-在使用 [Canvas](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V2/js-components-canvas-canvas-0000001427902536-V2) 绘制多图合成的时候，会用到 [globalCompositeOperation](https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/reference/arkui-ts/ts-canvasrenderingcontext2d.md/#globalcompositeoperation) 属性来实现各种图层混合模式。其中在使用 globalCompositeOperation 属性的值为 destination-out 来实现透明空心圆的玻璃效果时，由于绘制指令非常复杂，当圆圈数量较多的时候会存在比较严重的性能问题。而 ArkTS 侧的 Drawing 缺少 SaveLayer 接口，当前尚不支持图形融合效果。Native 侧的 [OH_Drawing_CanvasSaveLayer](https://gitee.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis-arkgraphics2d/_drawing.md#oh_drawing_canvassavelayer) 接口可以起到很好的图形融合效果。
+[Canvas](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-components-canvas-canvas.md) 画布组件是用来显示自绘内容的组件，它具有保留历史绘制内容、增量绘制的特点。Canvas 有 [CanvasRenderingContext2D](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-canvasrenderingcontext2d.md)/[OffscreenCanvasRenderingContext2D](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-offscreencanvasrenderingcontext2d.md) 和 [DrawingRenderingContext](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-drawingrenderingcontext.md) 两套API，应用使用两套API绘制的内容都可以在绑定的 Canvas 组件上显示。其中 CanvasRenderingContext2D 按照W3C标准封装了 [Native Drawing](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkgraphics2d/drawing__canvas_8h.md) 接口，可以方便快速复用web应用的绘制逻辑，因此非常适用于Web应用和游戏、快速原型设计、数据可视化、在线绘图板、教学工具或创意应用等场景。然而，由于它的性能依赖于浏览器的实现，不如原生API那样接近硬件，因此对于性能要求比较高绘制比较复杂或者硬件依赖性比较强的场景如高性能游戏开发、专业图形处理软件、桌面或移动应用等，使用 Canvas CanvasRenderingContext2D 绘制会存在一定的卡顿、掉帧等性能问题，此时可以直接使用 Native Drawing 接口自绘制替代 Canvas 绘制来提升绘制性能。  
+
+| 方案                      | 适用场景 | 特点                                                       |
+| ------------------------- | -------- | ------------------------------------------------------------ |
+| 适用于Canvas CanvasRenderingContext2D绘制 | Web应用和游戏、快速原型设计、数据可视化、在线绘图板、教学工具或创意应用  | 场景简单、跨平台、快捷灵活、兼容性强、开发维护成本低、性能要求低 |
+| 适用于Native Drawing绘制   | 高性能游戏开发、专业图形处理软件、桌面或移动应用   | 场景复杂、资源管理精细、硬件依赖强、与平台深度集成、性能要求高                                   |
 
 ## 原理机制
-- Canvas 是按照W3C标准封装了drawing接口的前端组件，因此性能要差于 Native 侧的直接调用drawing 接口进行绘制。
+由于 Canvas 的 CanvasRenderingContext2D 绘制本质上是对 Native Drawing 接口的封装，相对于直接使用 Native Drawing 接口，使用 Canvas 的 CanvasRenderingContext2D 绘制多了一层接口的调用，并且它依赖于浏览器的具体实现。如果图片绘制比较复杂，执行的绘制指令可能会成倍数的增长，进而绘制性能下降的更加严重，导致卡顿、掉帧等问题。下面我们以实现在背景图上绘制1000个透明空心圆的玻璃效果来对比两者的性能差异。
  
 ## 场景示例
 
 ![](./figures/drawing-canvas.gif)
 
-上图是画1000个透明空心圆的绘制场景，下面分别使用 Canvas(反例) 和 Native 侧的 drawing(正例) 来实现该场景，并分析两者的性能差异。  
+上图是一个绘制1000个透明空心圆与背景图融合的绘制场景，下面我们分别使用 Canvas 的 CanvasRenderingContext2D(反例) 和 Native 侧的 Drawing(正例) 来实现该场景，并分析两者的性能差异。  
 
-- **反例(使用Canvas绘制)，具体步骤如下：**
+- **反例(使用Canvas 的 CanvasRenderingContext2D绘制)**    
 
-1、点击"Begin Draw"按钮，随机生成1000个0-1的位置列表。
+Canvas 的 CanvasRenderingContext2D 绘制使用 [globalCompositeOperation](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkui/arkui-js/js-components-canvas-canvasrenderingcontext2d.md#globalcompositeoperation) 属性来实现各种图层混合模式。此处将该属性值设置为 destination-out 来实现透明空心圆的玻璃融合效果。具体实现步骤如下：  
+
+1、使用自定义组件 GlassCoverView 来实现透明圆圈。 在首页点击"Begin Draw"按钮，随机生成1000个0-1的位置列表。
 
 ```ts
 //  \entry\src\main\ets\pages\Index.ets
@@ -31,6 +38,7 @@ struct Index {
       Image($r('app.media.drawImage'))
         .width('100%')
         .height('100%')
+      // 透明圆圈自定义组件，在此组件中绘制1000个透明空心圆
       GlassCoverView({ pointsToDraw: this.pointsToDraw })
         .width('100%')
         .height('100%')
@@ -135,34 +143,39 @@ export default struct GlassCoverView {
 }
 ```
 
-使用Canvas绘制trace图  
+使用Canvas 的 CanvasRenderingContext2D 绘制trace图  
 ![](./images/drawing_with_canvas.png)
 从图可以看到绘制1000个圆圈耗时34.1毫秒。
 
 
-- **正例(使用Native侧drawing绘制)，具体步骤如下：**
+- **正例(使用Native侧Drawing绘制)**  
 
-1、前端定义一个RenderNode自绘制渲染节点，以便使用Native的接口进行绘制（此处调用了Native侧的 nativeOnDraw 接口进行绘制）。
+[Native Drawing](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkgraphics2d/drawing__canvas_8h.md) 主要使用分层接口 [OH_Drawing_CanvasSaveLayer](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkgraphics2d/_drawing.md#oh_drawing_canvassavelayer) 和融合接口 [OH_Drawing_BrushSetBlendMode](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkgraphics2d/_drawing.md#oh_drawing_brushsetblendmode) 来实现多图融合效果。通过在前端创建一个自绘制节点 [RenderNode](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkui/js-apis-arkui-renderNode.md), 并将图形绘制上下文及背景图参数通过 Native 侧暴露的接口传入，由 Native 侧使用相应的 Drawing 接口进行绘制，具体实现步骤如下：
+#### 前端实现
+1、前端定义一个 [RenderNode](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkui/js-apis-arkui-renderNode.md) 自绘制渲染节点，将背景图 this.pMap 和图形绘制上下文 context 传入 Native，调用 Native 侧的 nativeOnDraw 接口进行绘制。
 ```ts
 // entry\src\main\ets\pages\Index.ets
+enum DrawType { NONE, PATH, TEXT, IMAGE };
 
 class MyRenderNode extends RenderNode {
-  private type: DrawType = DrawType.NONE;
+  private drawType: DrawType = DrawType.NONE;
   private pMap: image.PixelMap | undefined = undefined;
   draw(context: DrawContext) {
-    // 调用Native侧的nativeOnDraw接口进行绘制
-    testNapi.nativeOnDraw(666, context, vp2px(this.size.width), vp2px(this.size.height), this.type, this.pMap);
+    // 调用Native侧的nativeOnDraw接口进行绘制，将背景图 this.pMap 和图形绘制上下文 context 作为参数传入
+    testNapi.nativeOnDraw(666, context, vp2px(this.size.width), vp2px(this.size.height), this.drawType, this.pMap);
   }
+  // 设置绘制类型
   resetType(type: DrawType) {
-    this.type = type;
+    this.drawType = type;
   }
+  // 设置背景图
   setPixelMap(p: PixelMap) {
     this.pMap = p;
   }
 }
 ```
 
-2、创建一自绘制渲染节点，并将该节点挂载到NodeContainer上。
+2、新建一个自绘制渲染节点，并定义一个 [NodeController](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkui/js-apis-arkui-nodeController.md)，对该节点进行管理。
 ```ts
 // entry\src\main\ets\pages\Index.ets
 // 创建一个 MyRenderNode 对象
@@ -192,7 +205,7 @@ class MyNodeController extends NodeController {
 }
 ```
 
-3、在页面中实现自绘制渲染节点。
+3、在页面中将自绘制节点挂载到 [NodeContainer](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-basic-components-nodecontainer.md) 上。
 
 ```ts
 @Entry
@@ -203,17 +216,18 @@ struct Index {
   aboutToAppear(): void {
     const context: Context = getContext(this);
     const resourceMgr: resourceManager.ResourceManager = context.resourceManager;
-    resourceMgr.getRawFileContent("drawImage.png").then((fileData: Uint8Array) => {
-      console.info("success in getRawFileContent");
+    resourceMgr.getRawFileContent('drawImage.png').then((fileData: Uint8Array) => {
+      console.info('success in getRawFileContent');
       const buffer = fileData.buffer.slice(0);
       const imageSource: image.ImageSource = image.createImageSource(buffer);
       imageSource.createPixelMap().then((pMap: image.PixelMap) => {
+        // 自绘制渲染节点背景图
         newNode.setPixelMap(pMap);
 
       }).catch((err: BusinessError) => {
-        console.error("fail to create PixelMap");
+        console.error('fail to create PixelMap');
       }).catch((err: BusinessError) => {
-        console.error("fail to getRawFileContent");
+        console.error('fail to getRawFileContent');
       })
     })
   }
@@ -221,21 +235,22 @@ struct Index {
   build() {
     Column() {
       Row() {
+        // 将自绘制渲染节点挂载到 NodeContainer
         NodeContainer(this.myNodeController)
-          .height("100%")
+          .height('100%')
       }
       .width('100%')
       .height('80%')
 
       Row() {
-        Button("Draw Image")
+        Button('Draw Image')
           .margin({ bottom: 50, right: 12 })
           .onClick(() => {
             newNode.resetType(DrawType.IMAGE);
             newNode.invalidate();
           })
       }
-      .width("100%")
+      .width('100%')
       .justifyContent(FlexAlign.Center)
       .shadow(ShadowStyle.OUTER_DEFAULT_SM)
       .alignItems(VerticalAlign.Bottom)
@@ -246,13 +261,62 @@ struct Index {
 
 ```
 
-4、Native侧实现透明圆圈绘制（主要使用OH_Drawing_CanvasSaveLayer接口得到图形融合效果）。
+#### Native侧实现
+1、Native 侧暴露绘制接口 nativeOnDraw 供前端调用，该接口绑定 Native侧的 OnDraw 函数，ArkTs传入的参数在该函数中处理。
+```C++
+EXTERN_C_START
+static napi_value Init(napi_env env, napi_value exports) {
+    napi_property_descriptor desc[] = {
+        {"nativeOnDraw", nullptr, OnDraw, nullptr, nullptr, nullptr, napi_default, nullptr}};
+    napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc);
+    return exports;
+}
+EXTERN_C_END
+```
+
+2、在 OnDraw 函数中接收前端传入的参数，此处主要是图形绘制上下文及背景图参数。
+```C++
+static napi_value OnDraw(napi_env env, napi_callback_info info) {
+    size_t argc = 6;
+    napi_value args[6] = {nullptr};
+
+    napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
+
+    int32_t id;
+    napi_get_value_int32(env, args[0], &id);
+    
+    // 图形绘制上下文参数
+    void *temp = nullptr;
+    napi_unwrap(env, args[1], &temp);
+    OH_Drawing_Canvas *canvas = reinterpret_cast<OH_Drawing_Canvas *>(temp);
+
+    int32_t width;
+    napi_get_value_int32(env, args[2], &width);
+
+    int32_t height;
+    napi_get_value_int32(env, args[3], &height);
+    
+    DRAWING_LOGI("OnDraw, width:%{public}d, helght:%{public}d", width, height);
+    int32_t drawOption;
+    napi_get_value_int32(env, args[4], &drawOption);
+    // 背景图参数
+    NativePixelMap *nativePixelMap = OH_PixelMap_InitNativePixelMap(env, args[5]);
+    if (drawOption == IMAGE) {
+        // 调用绘制图形融合接口进行绘制
+        NativeOnDrawPixelMap(canvas, nativePixelMap, width, height);
+    }
+    return nullptr;
+}
+```
+
+3、在 NativeOnDrawPixelMap 函数中实现透明圆圈绘制（主要使用分层接口 [OH_Drawing_CanvasSaveLayer](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkgraphics2d/_drawing.md#oh_drawing_canvassavelayer) 和融合接口 [OH_Drawing_BrushSetBlendMode](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkgraphics2d/_drawing.md#oh_drawing_brushsetblendmode) 来实现多图融合效果）。
 ```C++
 // entry\src\main\cpp\native_bridge.cpp
 
 enum DrawType { NONE, PATH, TEXT, IMAGE };
 #define DRAW_MAX_NUM 1000   // 最大绘制圆圈数量
 
+// 随机生成坐标位置
 static int RangedRand(int range_min, int range_max) {
     int r = ((double)rand() / RAND_MAX) * (range_max - range_min) + range_min;
     return r;
@@ -262,20 +326,26 @@ static void NativeOnDrawPixelMap(OH_Drawing_Canvas *canvas, NativePixelMap *nati
     // 画背景图
     OH_Drawing_CanvasSave(canvas);
     OH_Drawing_PixelMap *pixelMap = OH_Drawing_PixelMapGetFromNativePixelMap(nativeMap);
+    // 创建采样选项对象
     OH_Drawing_SamplingOptions *sampling = OH_Drawing_SamplingOptionsCreate(FILTER_MODE_NEAREST, MIPMAP_MODE_NONE);
-    OH_Drawing_Rect *src = OH_Drawing_RectCreate(0, 0, 4672, 7008);
+    // 获取背景图原图区域
+    OH_Drawing_Rect *src = OH_Drawing_RectCreate(0, 0, 360, 693);
+    // 创建渲染区域
     OH_Drawing_Rect *dst = OH_Drawing_RectCreate(0, 0, 1300, 2500);
+    // 创建画刷
     OH_Drawing_Brush *brush = OH_Drawing_BrushCreate();
     OH_Drawing_CanvasAttachBrush(canvas, brush);
+    // 将背景图渲染到画布指定区域
     OH_Drawing_CanvasDrawPixelMapRect(canvas, pixelMap, src, dst, sampling);
     OH_Drawing_CanvasDetachBrush(canvas);
     
-    // 非常重要，分层，实现图形融合效果
+    // 调用分层接口
     OH_Drawing_CanvasSaveLayer(canvas, dst, brush);
     
     // 画蒙层
     OH_Drawing_Rect *rect2 = OH_Drawing_RectCreate(0, 0, 1300, 2500);
     OH_Drawing_Brush *brush2 = OH_Drawing_BrushCreate();
+    // 设置画刷颜色
     OH_Drawing_BrushSetColor(brush2, OH_Drawing_ColorSetArgb(0x77, 0xCC, 0xCC, 0xCC));
     OH_Drawing_CanvasAttachBrush(canvas, brush2);
     OH_Drawing_CanvasDrawRect(canvas, rect2);
@@ -285,6 +355,7 @@ static void NativeOnDrawPixelMap(OH_Drawing_Canvas *canvas, NativePixelMap *nati
     int x = 0;
     int y = 0;
     for (int i = 0; i < DRAW_MAX_NUM; i++) {
+        // 生成随机坐标
         x = RangedRand(0, 1300);
         y = RangedRand(0, 2500);
         pointArray[i] = OH_Drawing_PointCreate(x, y);
@@ -292,12 +363,14 @@ static void NativeOnDrawPixelMap(OH_Drawing_Canvas *canvas, NativePixelMap *nati
 
     OH_Drawing_Point *point = OH_Drawing_PointCreate(800, 1750);
     OH_Drawing_Brush *brush3 = OH_Drawing_BrushCreate();
-    // 设置圆圈的画刷和混合模式，并进行画圆
+    // 设置圆圈的画刷和混合模式
     OH_Drawing_BrushSetBlendMode(brush3, BLEND_MODE_DST_OUT);
     OH_Drawing_CanvasAttachBrush(canvas, brush3);
-    for (int i = 0; i < 1000; i++) {
+    // 画圈
+    for (int i = 0; i < DRAW_MAX_NUM; i++) {
         OH_Drawing_CanvasDrawCircle(canvas, pointArray[i], 15);
     }
+
     // 销毁对象
     OH_Drawing_CanvasDetachBrush(canvas);
     OH_Drawing_RectDestroy(rect2);
@@ -313,16 +386,16 @@ static void NativeOnDrawPixelMap(OH_Drawing_Canvas *canvas, NativePixelMap *nati
 
 ```
 
-使用Native侧drawing绘制trace图  
+使用Native侧Drawing绘制trace图  
 ![](./images/drawing_with_ndk.png)
-从图可以看到绘制1000个圆圈耗时1.2毫秒。
+从图可以看到绘制1000个圆圈耗时1.2毫秒，相较于 Canvas 的 CanvasRenderingContext2D 绘制有较大的性能提升。
 
 ## 效果对比
 
 | 方案                      | 圆圈数量 | 耗时                                                       |
 | ------------------------- | -------- | ------------------------------------------------------------ |
-| Canvas画透明圈（反例） | 1000  | 34.1毫秒 |
+| Canvas 的 CanvasRenderingContext2D画透明圈（反例） | 1000  | 34.1毫秒 |
 | Native Drawing画透明圈（正例）   | 1000   | 1.2毫秒                                   |
 
 
-通过上述对比可以发现，在实现较大数量透明空心圆绘制时，相比于Canvas，使用Native Drawing可以得到明显的性能提升。另外以上只是实现透明空心圆，针对实心圆及其他场景（如globalCompositeOperation 属性的其他值），由于实现机制的不同，性能数据会存在一些差异。
+通过上述对比可以发现，在实现较大数量透明空心圆绘制时，相比于Canvas 的 [CanvasRenderingContext2D](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-canvasrenderingcontext2d.md)，使用 [Native Drawing](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkgraphics2d/drawing__canvas_8h.md) 绘制可以得到明显的性能提升。以上只是实现透明空心圆，针对实心圆及其他场景（如[globalCompositeOperation](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkui/arkui-js/js-components-canvas-canvasrenderingcontext2d.md#globalcompositeoperation) 属性的其他值），由于实现机制的不同，绘制的指令数量也存在差异，从而性能数据会存在一些差异。实际应用中，我们可以根据自己的需要等实际情况，在对性能要求不高的情况下采用 Canvas 的 CanvasRenderingContext2D 绘制，如果对性能要求比较高或者比较依赖于硬件，建议使用 [Native Drawing](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkgraphics2d/drawing__canvas_8h.md)  进行绘制。
