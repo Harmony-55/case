@@ -26,4 +26,5 @@ export class Constants {
   static readonly MAX_LINES: number = 1; // Text最大行数
   static readonly LAYOUT_WEIGHT: number = 1; // Flex布局，自动分配剩余空间
   static readonly NAVDESTINATION_PADDING_BOTTOM: number = 8; // NavDestination页面底部padding
+  static readonly NAVDESTINATION_PADDING_TOP: number = 64; // NavDestination页面顶部padding
 }

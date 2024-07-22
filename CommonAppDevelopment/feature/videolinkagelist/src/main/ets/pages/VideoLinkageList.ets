@@ -80,7 +80,8 @@ export struct VideoLinkageListView {
     // tabs高度
     const tabsHeight: number =
       displayHeight - systemDefaultHeight - navigationIndicatorHeight - Constants.NAVDESTINATION_PADDING_BOTTOM;
-    this.scrollHeight = tabsHeight - Constants.TITLE_HEIGHT - Constants.TAB_BAR_HEIGHT - Constants.STROKE_WIDTH;
+    this.scrollHeight = tabsHeight - Constants.TITLE_HEIGHT - Constants.TAB_BAR_HEIGHT - Constants.STROKE_WIDTH -
+    Constants.NAVDESTINATION_PADDING_TOP;
   }
 
   // TODO：知识点：根据视频显隐状态修改边距，使用边距代替video占位，使Scroll容器内容高度不变，可以向下滚动显示视频，并且避免滚动混乱
@@ -154,10 +155,10 @@ export struct VideoLinkageListView {
           .width($r('app.string.video_linkage_list_full_size'))
           .layoutWeight(Constants.LAYOUT_WEIGHT)
           .scrollBar(BarState.Off)
-          // 根据新闻列表 List 设置的nestedScroll属性值，Scroll的回弹效果仅在Scroll滚动到顶部时触发
-          .edgeEffect(EdgeEffect.Spring)
-          // TODO: 性能知识点：onScroll属于频繁回调接口，应该避免在内部进行冗余和耗时操作，例如避免打印日志
-          .onScroll((xOffset: number, yOffset: number) => {
+          // 去除回弹效果，避免回弹时重复触发onReachEnd
+          .edgeEffect(EdgeEffect.None)
+          // TODO: 性能知识点：onWillScroll属于频繁回调接口，应该避免在内部进行冗余和耗时操作，例如避免打印日志
+          .onWillScroll((xOffset: number, yOffset: number) => {
             // 视频已隐藏情况下, Scroll向下滚动时显示视频
             if (yOffset < 0 && this.isHideVideo) {
               this.isHideVideo = false;
@@ -283,8 +284,7 @@ struct NewsVideoView {
         .width($r('app.string.video_linkage_list_full_size'))
         .fontSize($r('app.string.ohos_id_text_size_headline'))
         .fontWeight(FontWeight.Bolder)
-        .padding($r('app.integer.video_linkage_list_news_name_padding'))
-        // TODO: 性能知识点：onAreaChange属于频繁回调接口，应该避免在内部进行冗余和耗时操作，例如避免打印日志
+        .padding($r('app.integer.video_linkage_list_news_name_padding'))// TODO: 性能知识点：onAreaChange属于频繁回调接口，应该避免在内部进行冗余和耗时操作，例如避免打印日志
         .onAreaChange((oldValue: Area, newValue: Area) => {
           // 切换新闻后获取新闻标题高度，如果标题高度发生变化后，重新计算新闻列表高度
           if (oldValue.height !== newValue.height) {
@@ -451,12 +451,18 @@ struct NewsListView {
     .height(this.newsListHeight)
     .padding($r('app.integer.video_linkage_list_news_list_padding'))
     .scrollBar(BarState.Off)
-    // 根据 List 设置的nestedScroll属性值，List回弹效果仅在Scroll处于末尾，List自身滚动到末尾时触发
-    .edgeEffect(EdgeEffect.Spring)
+    // 去除回弹效果，避免回弹时重复触发onReachEnd
+    .edgeEffect(EdgeEffect.None)
     .backgroundColor($r('app.color.ohos_id_color_background'))
     .nestedScroll({
       scrollForward: NestedScrollMode.PARENT_FIRST, // 可滚动组件往末尾端滚动时的嵌套滚动选项,父组件先滚动，父组件滚动到边缘以后自身滚动。
       scrollBackward: NestedScrollMode.SELF_FIRST // 可滚动组件往起始端滚动时的嵌套滚动选项,自身先滚动，自身滚动到边缘以后父组件滚动。
+    })
+    .onReachEnd(()=>{
+      // 列表触底加载数据
+      NEWS_LIST_DATA.forEach((news: NewsItem) => {
+        this.newsList.pushData(news);
+      })
     })
   }
 }
