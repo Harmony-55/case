@@ -23,6 +23,10 @@
     {
       "name": "nativeembed_row_margin",
       "value": 4
+    },
+    {
+      "name": "nativeembed_grid_item_column_padding_bottom",
+      "value": 12
     }
   ]
 }

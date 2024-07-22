@@ -23,6 +23,14 @@
     {
       "name": "entry_half_size",
       "value": "50%"
+    },
+    {
+      "name": "swiper_image_foldable_width",
+      "value": "100%"
+    },
+    {
+      "name": "app_open_emulator_toast_msg",
+      "value": "当前运行环境为模拟器，性能文章数据仅供参考"
     }
   ]
 }

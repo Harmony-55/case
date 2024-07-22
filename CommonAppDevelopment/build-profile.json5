@@ -120,7 +120,7 @@
     },
     {
       "name": "routermodule",
-      "srcPath": "./feature/routermodule"
+      "srcPath": "./common/routermodule"
     },
     {
       "name": "pageturninganimation",
@@ -517,6 +517,14 @@
     {
       "name": "customreusablepool",
       "srcPath": "./feature/perfermance/customreusablepool"
+    },
+    {
+      "name": "operaterdbintaskpool",
+      "srcPath": "./feature/perfermance/operaterdbintaskpool"
+    },
+    {
+      "name": "sendmessage",
+      "srcPath": "./feature/sendmessage"
     }
   ]
 }

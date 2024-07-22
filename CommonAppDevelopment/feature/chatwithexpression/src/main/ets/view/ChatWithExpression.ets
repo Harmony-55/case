@@ -15,21 +15,21 @@
 
 /**
  * 实现步骤
- * 1. 在CustomDialog中通过Grid创建表情键盘，选中表情图片后，将表情通过imageSpan的方式加到RichEditor输入框中。
+ * 1. 通过Grid创建表情键盘，选中表情图片后，将表情通过imageSpan的方式加到RichEditor输入框中。
  * 2. 使用RichEditor组件接收表情文字输入。
  * 3. 通过RichEditorController的getSpans方法，将聊天信息中ImageSpan、Span分别push到要发送的信息的spanItems中。
  * 4. 在聊天对话框中通过LazyForEach循环加载聊天信息。
  * 5. 将聊天信息的SpanItems根据spanType在Text中分别包裹为ImageSpan跟Span。
  */
 
+import window from '@ohos.window';
 import { display } from '@kit.ArkUI';
-
+import { inputMethod } from '@kit.IMEKit';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { logger } from '@ohos/base';
 import { FaceGridConstants, SpanType } from '../constants/ChatConstants';
 import { MessageBase, SpanItem, TextDetailData } from '../model/Message'; // 聊天内容数据
-import { CustomFaceDialog } from '../components/CustomFaceDialog'; // 表情键盘
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
-
+import { EmojiData, EmojiModel } from '../model/Emoji';
 
 const TAG = 'ChatWithExpression';
 const DESIGN_WIDTH: number = 640; // 设计宽度
@@ -54,6 +54,8 @@ const EMOJI_SUFFIX: string = '.png'; // 资源图片后缀
 const EMOJI_SRC_POS: number = 19; // 图片路径在资源中的开始位置（resource://RAWFILE/01.png截为01.png）
 const EMOJI_FILENAME_LEN: number = 2; // 图片名长度
 
+const DELAY_TIME: number = 200; // 延时时间
+
 @AppRouter({ name: "chatwithexpression/ChatWithExpression" })
 @Component
 export struct ChatWithExpression {
@@ -63,11 +65,11 @@ export struct ChatWithExpression {
   @StorageLink('keyboardHeight') keyboardHeight: number = 0;
   // 发送的信息条数
   @State msgNums: number = 0;
-  @State marginBottomInput: number = 0; // 输入框距底部距离
-  private isFaceDlgOpen: boolean = false; // 表情对话框打开状态
+  @State isFaceDlgOpen: boolean = false; // 表情对话框打开状态
+  private isFaceClick = false; // 表情按钮是否点击
   // 组件的控制器
   private textDetailData = new TextDetailData();
-  controllerRich: RichEditorController = new RichEditorController()
+  controllerRich: RichEditorController = new RichEditorController();
   // 聊天输入框配置
   private start: number = -1;
   private end: number = -1;
@@ -76,22 +78,6 @@ export struct ChatWithExpression {
   private screenWidth: number = 0; // 屏幕宽度
   private msgFontSize: number = 0; // 字体
   private msgMaxWidth: number = 0; // 聊天信息最大宽度
-  // 自定义表情组件
-  customFaceDialogCtl: CustomDialogController = new CustomDialogController({
-    builder: CustomFaceDialog({ controller: this.controllerRich, imageSize: this.msgFontSize / 3 }), // 3 输入框中表情图片尺寸
-    alignment: DialogAlignment.Bottom,
-    autoCancel: true,
-    cancel: this.onCancel, // 返回、ESC键和点击遮障层弹窗退出时回调
-    isModal: false,
-    customStyle: true,
-  })
-
-  // 返回、ESC键和点击遮障层弹窗退出时回调
-  onCancel(): void {
-    this.customFaceDialogCtl.close();
-    this.isFaceDlgOpen = false;
-    this.marginBottomInput = 0;
-  }
 
   aboutToAppear() {
     const displayData: display.Display = display.getDefaultDisplaySync();
@@ -99,8 +85,11 @@ export struct ChatWithExpression {
 
     // 根据设计稿及屏幕宽度计算fontsize及行间距
     this.msgFontSize = this.screenWidth * 100 / DESIGN_WIDTH; // 100,百分比
+    logger.info(TAG, 'FontSize:' + this.msgFontSize.toString());
     // 聊天信息最大宽度
-    this.msgMaxWidth = (this.screenWidth - HEAD_IMAGE_EDGE_PADDING * 2 - HEAD_IMAGE_MSG_PADDING * 2 - MSG_HEADIMG_SIZE * 2) * 0.95; // 2、0.95 聊天内容最大长度设为两个聊天对象之间宽度的95%
+    this.msgMaxWidth =
+      (this.screenWidth - HEAD_IMAGE_EDGE_PADDING * 2 - HEAD_IMAGE_MSG_PADDING * 2 - MSG_HEADIMG_SIZE * 2) *
+        0.95; // 2、0.95 聊天内容最大长度设为两个聊天对象之间宽度的95%
 
     // 预加载三条聊天信息
     const chatMsg1: string = getContext(this)
@@ -123,14 +112,29 @@ export struct ChatWithExpression {
     let msgBase3 = new MessageBase(true, USER_NAME_MYSELF, HEAD_IMAGE_MYSELF, this.msgMaxWidth);
     this.dealImageResMsg(msgBase3, chatMsg3);
     this.textDetailData.pushData(msgBase3);
+
+    window.getLastWindow(getContext(this)).then(currentWindow => {
+      // 监视软键盘的弹出和收起
+      currentWindow.on('avoidAreaChange', async data => {
+        if (data.type !== window.AvoidAreaType.TYPE_KEYBOARD) {
+          return;
+        }
+        // TODO 知识点：点击表情按钮之后，等待系统软键盘关闭后再延迟刷新表情键盘，避免屏幕闪烁
+        if (data.area.bottomRect.height === 0 && this.isFaceClick === true) {
+          // 200毫秒之后执行
+          setTimeout(async () => {
+            this.isFaceDlgOpen = true;
+            this.scroller.scrollToIndex(this.msgNums - 1);
+          }, DELAY_TIME)
+        }
+      })
+    })
   }
 
   aboutToDisappear(): void {
-    this.customFaceDialogCtl.close();
     this.isFaceDlgOpen = false;
-    this.marginBottomInput = 0;
+    this.isFaceClick = false;
   }
-
 
   /**
    * 将聊天信息中的文字、表情分别解析为span、imageSpan
@@ -207,14 +211,10 @@ export struct ChatWithExpression {
     if (msgBase.spanItems.length !== 0) {
       this.textDetailData.pushData(msgBase);
       this.msgNums = this.textDetailData.totalCount();
-      this.scroller.scrollToIndex(this.msgNums - 1);
       this.controllerRich.deleteSpans();
       this.controllerRich.setCaretOffset(-1);
     }
-    this.customFaceDialogCtl.close();
-    this.isFaceDlgOpen = false;
-    this.marginBottomInput = 0;
-    focusControl.requestFocus(this.focusKey);
+    this.scroller.scrollToIndex(this.msgNums - 1);
   }
 
   build() {
@@ -269,28 +269,35 @@ export struct ChatWithExpression {
           .key(this.focusKey)
           .id(this.focusKey)
           .defaultFocus(false)
-          .onClick(() => {
-            this.scroller.scrollToIndex(this.msgNums - 1);
-            this.customFaceDialogCtl.close();
+          .onClick(async () => {
             this.isFaceDlgOpen = false;
-            this.marginBottomInput = 0;
+            this.isFaceClick = false;
+            this.scroller.scrollToIndex(this.msgNums - 1);
           })
         // 表情功能
         Image($r('app.media.express'))
           .height($r('app.integer.chat_with_expression_chat_express_size'))
           .width($r('app.integer.chat_with_expression_chat_express_size'))
-          .margin({ top: $r('app.integer.chat_with_expression_express_margin_top'), left: $r('app.integer.chat_with_expression_express_margin_left') })
+          .margin({
+            top: $r('app.integer.chat_with_expression_express_margin_top'),
+            left: $r('app.integer.chat_with_expression_express_margin_left')
+          })
           .id('faceBtn')
-          .onClick(() => {
-            if (this.isFaceDlgOpen === false) {
-              this.customFaceDialogCtl.open();
-              this.isFaceDlgOpen = true;
-              focusControl.requestFocus(this.focusKey);
-              this.marginBottomInput = FaceGridConstants.GRID_HEIGHT;
+          .onClick(async () => {
+            logger.info(TAG, 'face onClick keyboardHeight=' + this.keyboardHeight.toString());
+            // 系统软键盘关闭状态下直接打开
+            if (this.keyboardHeight <= 0) {
+              if (this.isFaceDlgOpen === false) {
+                this.isFaceDlgOpen = true;
+              } else {
+                this.isFaceDlgOpen = false;
+              }
+              this.scroller.scrollToIndex(this.msgNums - 1);
             } else {
-              this.customFaceDialogCtl.close();
-              this.isFaceDlgOpen = false;
-              this.marginBottomInput = 0;
+              // 系统软键盘打开状态下先关闭软键盘再延迟打开
+              this.isFaceClick = true;
+              const inputMethodController = inputMethod.getController();
+              inputMethodController.stopInputSession();
             }
           })
         Button($r('app.string.chat_with_expression_input_button'))
@@ -314,14 +321,41 @@ export struct ChatWithExpression {
         topRight: $r('app.integer.chat_with_expression_chat_border_radius')
       })
       .backgroundColor(Color.White)
-      .margin({ bottom: this.marginBottomInput })
       .width($r('app.string.chat_with_expression_layout_100'))
       .height($r('app.integer.chat_with_expression_chat_outline_height'))
+
+      // TODO 知识点：通过变量控制表情键盘的显示
+      if (this.isFaceDlgOpen) {
+        Column() {
+          Grid() {
+            // TODO: 性能知识点：使用ForEach组件循环渲染数据
+            ForEach(EmojiData, (item: EmojiModel) => {
+              GridItem() {
+                Image(item.imgSrc)
+                  .width(FaceGridConstants.EMOJI_IMAGE_SIZE)
+                  .height(FaceGridConstants.EMOJI_IMAGE_SIZE)
+                  .onClick(() => {
+                    // TODO 知识点：将表情热键添加到输入框中
+                    this.controllerRich.addImageSpan(item.imgSrc, {
+                      imageStyle: {
+                        size: [this.msgFontSize / 3.2, this.msgFontSize / 3.2],
+                        verticalAlign: ImageSpanAlignment.CENTER
+                      }
+                    });
+                  })
+              }
+            })
+          }
+          .maxCount(FaceGridConstants.GRID_MAX_COUNT)
+          .columnsTemplate("1fr 1fr 1fr 1fr 1fr 1fr") // 分成6份
+          .rowsGap(FaceGridConstants.ROWS_GAP)
+          .margin($r('app.integer.chat_with_expression_grid_item_margin'))
+          .width($r('app.string.chat_with_expression_layout_100'))
+        }
+      }
     }
     // 通过获取的键盘高度设置底部高度
     .padding({ bottom: px2vp((this.keyboardHeight)) })
-    // TODO: 知识点：开启键盘安全区域
-    .expandSafeArea([SafeAreaType.KEYBOARD])
     .backgroundColor($r('app.color.chat_with_expression_message_body_background'))
     .height($r('app.string.chat_with_expression_layout_100'))
   }

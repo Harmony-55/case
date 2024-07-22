@@ -19,6 +19,7 @@ import { clearHelperWeb, createNWeb, getNWeb, stopWebLoad } from '../common/util
 import { BusinessError } from '@kit.BasicServicesKit';
 import { HelperConstants } from '../constants/HelperConstants';
 import { waterFlowData } from '../data/WaterFlowData';
+import { SceneModuleInfo } from '@ohos/functionalscenes';
 
 @Component
 export struct HelperView {
@@ -28,6 +29,7 @@ export struct HelperView {
   @State @Watch("onHelperUrlChange") helperUrl: string = HelperConstants.HELPER_URL_HOME;
   @State helperIconOffset: PanPositionModel = new PanPositionModel();
   private name: string = '';
+  private currentSceneModuleInfo: SceneModuleInfo | undefined;
 
   onPageStackChange(): void {
     if (!this.pageStack.size()) {
@@ -43,10 +45,10 @@ export struct HelperView {
     console.debug(`[onHelperUrlChange]${this.helperUrl}`);
   }
 
-  changeHelpUrl():void{
+  changeHelpUrl(): void {
     const size: number = this.pageStack.size();
     let moduleName: string = this.pageStack.getAllPathName()[size-1].split('/')[0];
-    if (moduleName === 'customreusablepool' || moduleName === 'highlyloadedcomponentrender') {
+    if (this.currentSceneModuleInfo?.category.includes('性能示例')) {
       this.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE_PERFERMANCE.replace("{placeholder}", moduleName);
     } else {
       this.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE.replace("{placeholder}", moduleName);
@@ -60,6 +62,7 @@ export struct HelperView {
       this.windowSize.width = px2vp(rect.width);
       this.windowSize.height = px2vp(rect.height);
     })
+    this.currentSceneModuleInfo = this.getModuleInfo(this.name)
   }
 
   aboutToDisappear(): void {
@@ -93,6 +96,8 @@ export struct HelperView {
           backgroundColor: $r("app.color.helper_bindsheet_bgc"),
           preferType: SheetType.CENTER,
           enableOutsideInteractive: true,
+          // 设置半模态高度变化过程中持续更新内容
+          scrollSizeMode: ScrollSizeMode.CONTINUOUS
         })
     }
     .width($r('app.integer.helper_width'))
@@ -100,13 +105,13 @@ export struct HelperView {
     .borderRadius($r('app.integer.helper_border_radius'))
   }
 
-  getModuleTitle(name: string): null | string {
+  getModuleInfo(name: string): SceneModuleInfo | undefined {
     for (let index = 0; index < waterFlowData.length; index++) {
       if (waterFlowData[index].appUri === name) {
-        return waterFlowData[index].name;
+        return waterFlowData[index];
       }
     }
-    return null;
+    return undefined;
   }
 
   // 帮助功能：半模态弹窗显示对应案例README
@@ -115,7 +120,7 @@ export struct HelperView {
     Column() {
       Row() {
         Row() {
-          Text(this.getModuleTitle(this.name))
+          Text(this.currentSceneModuleInfo?.name)
             .textOverflow({ overflow: TextOverflow.Clip })
             .fontColor(Color.White)
             .fontWeight(700)

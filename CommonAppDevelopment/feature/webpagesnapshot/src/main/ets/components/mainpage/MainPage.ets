@@ -62,6 +62,8 @@ export struct WebPageSnapshot {
   // 是否显示预览窗口
   @State @Watch('onShowChanged') isShowSnapPopup: boolean = false;
   @State showPreview: boolean = false;
+  //Web是否已经滚动到底部
+  @State WebTouchBottom: boolean = false;
   // 屏幕尺寸
   private displayWidth: number = 0;
   private displayHeight: number = 0;
@@ -141,13 +143,21 @@ export struct WebPageSnapshot {
                 }
               } catch (e) {
                 const err = e as BusinessError;
-                logger.error(TAG, `Run script to get web page size failed. ErrorCode: ${err.code}, Message: ${err.message}`);
+                logger.error(TAG,
+                  `Run script to get web page size failed. ErrorCode: ${err.code}, Message: ${err.message}`);
               }
             });
             promptAction.showToast({
               message: Constants.FINISH_LOAD_PROMPT,
               duration: Constants.FINISH_PROMPT_DURATION
             });
+          })
+          .onOverScroll((event) => {
+            if (event?.yOffset > 0) {
+              this.WebTouchBottom = true
+            } else if (event?.yOffset === 0 && this.WebTouchBottom) {
+              this.WebTouchBottom = false
+            }
           })
           .onScroll((event) => {
             this.curXOffset = event.xOffset;
@@ -174,20 +184,36 @@ export struct WebPageSnapshot {
     await this.beforeSnapshot();
     // TODO: 性能知识点: 使用Canvas离屏绘制在缓冲区拼接截图
     const canvasSetting: RenderingContextSettings = new RenderingContextSettings(true);
-    const offCanvasCtx: OffscreenCanvasRenderingContext2D = new OffscreenCanvasRenderingContext2D(this.h5Width, this.h5Height, canvasSetting);
+    const offCanvasCtx: OffscreenCanvasRenderingContext2D =
+      new OffscreenCanvasRenderingContext2D(this.h5Width, this.h5Height, canvasSetting);
     // 前置常量
     const snipTimes = Math.ceil(this.h5Height / this.webHeight);
     logger.info(TAG, `Need to snapshot ${snipTimes} times.`);
     const lastTime = snipTimes - 1;
     const leftoverHeight = this.h5Height % this.webHeight;
-    const cropLeftover: image.Region = {
-      x: 0,
-      y: vp2px(this.webHeight - leftoverHeight),
-      size: {
-        height: vp2px(leftoverHeight),
-        width: vp2px(this.webWidth)
-      }
-    };
+    let cropLeftover: image.Region = { x: 0, y: 0, size: { height: 0, width: 0 } }
+    if (this.WebTouchBottom) {
+      //这里要分两种情况，1.滚动到底部时，裁剪应该取最后一张除去重复部分以外的底部
+      cropLeftover = {
+        x: 0,
+        y: vp2px(this.webHeight - leftoverHeight),
+        size: {
+          height: vp2px(leftoverHeight),
+          width: vp2px(this.webWidth)
+        }
+      };
+    } else {
+      //2.未滚动到底部时，裁剪应该取最后一张leftoverHeight的上部分
+      cropLeftover = {
+        x: 0,
+        y: 0,
+        size: {
+          height: vp2px(leftoverHeight),
+          width: vp2px(this.webWidth)
+        }
+      };
+    }
+
     // 开始截图
     for (let i = 0; i < snipTimes; i++) {
       const curSnip = await componentSnapshot.get(Constants.WEB_ID);
@@ -226,6 +252,7 @@ export struct WebPageSnapshot {
     // 保存网页当前位置，用于恢复
     this.xOffsetBefore = this.curXOffset;
     this.yOffsetBefore = this.curYOffset;
+    this.h5Height = this.curYOffset + Math.ceil(this.webHeight);
     // TODO: 知识点: 使用componentSnapshot.get接口直接获取组件的渲染结果，而不需要将屏幕截图
     this.webMaskImage = await componentSnapshot.get(Constants.WEB_ID);
     this.webMaskImageZIndex = Constants.MASK_TOP_LAYER;
@@ -381,7 +408,8 @@ export struct WebPageSnapshot {
   /**
    * 滚动查看图片的组件。
    */
-  @Builder previewSnapshot() {
+  @Builder
+  previewSnapshot() {
     Scroll(this.previewerScroller) {
       Column() {
         Image(this.mergedImage)
@@ -400,7 +428,8 @@ export struct WebPageSnapshot {
               this.setPopupCenter();
               this.previewerScroller.scrollTo({
                 xOffset: 0,
-                yOffset: this.previewerScrollYOffset *= (Constants.SNAP_LARGE_WINDOW_WIDTH / Constants.SNAP_WINDOW_WIDTH)
+                yOffset: this.previewerScrollYOffset *= (Constants.SNAP_LARGE_WINDOW_WIDTH /
+                Constants.SNAP_WINDOW_WIDTH)
               });
               this.showPreview = true;
             }
@@ -418,7 +447,8 @@ export struct WebPageSnapshot {
   /**
    * 保存或取消保存的操作栏。
    */
-  @Builder buttonBar() {
+  @Builder
+  buttonBar() {
     Row() {
       SaveButton({
         icon: SaveIconStyle.FULL_FILLED,
@@ -430,6 +460,8 @@ export struct WebPageSnapshot {
         })
         .backgroundColor($r('app.string.web_snap_button_backgrounp_color'))
         .width(Constants.BUTTON_WIDTH)
+        .padding(Constants.SAVE_BUTTON_BAR_PADDING)
+        .fontSize(Constants.BUTTON_BAR_FONTSIZE)
 
       Button($r('app.string.web_snap_cancel'))
         .backgroundColor($r('app.string.web_snap_button_backgrounp_color'))
@@ -438,6 +470,8 @@ export struct WebPageSnapshot {
           // 恢复一切状态
           this.closeSnapPopup();
         })
+        .fontSize(Constants.BUTTON_BAR_FONTSIZE)
+        .padding(Constants.BUTTON_BAR_PADDING)
     }
     .justifyContent(FlexAlign.SpaceEvenly)
     .width(this.snapPopupWidth)
@@ -467,7 +501,8 @@ export struct WebPageSnapshot {
   /**
    * 截图后的预览窗口。
    */
-  @Builder previewWindow() {
+  @Builder
+  previewWindow() {
     Stack({ alignContent: Alignment.Bottom }) {
       // 预览图片小窗
       this.previewSnapshot();

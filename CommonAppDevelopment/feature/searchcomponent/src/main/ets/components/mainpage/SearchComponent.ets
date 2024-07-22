@@ -19,6 +19,7 @@ import curves from '@ohos.curves';
 import window from '@ohos.window';
 import common from '@ohos.app.ability.common';
 import display from '@ohos.display';
+import { inputMethod } from '@kit.IMEKit';
 
 // 持久化存储保证应用退出后再进入数据还在
 PersistentStorage.persistProp('searchHistoryData', []);
@@ -48,6 +49,8 @@ export struct SearchComponent {
   @State avoidAreaHeight: number = 0;
   @State screenWidth: number = 0;
   @StorageLink('context') UIContext: common.UIAbilityContext | undefined = AppStorage.get('context');
+  // 从AppStorage中获取设别类别，判断是否为折叠屏
+  isFoldable: boolean | undefined = AppStorage.get('isFoldable');
 
   aboutToAppear(): void {
     const type = window.AvoidAreaType.TYPE_SYSTEM;
@@ -131,6 +134,15 @@ export struct SearchComponent {
     })
   }
 
+  /**
+   * 当开始滑动搜索列表、点击历史搜索空白部分关闭键盘
+   * @param event 触屏事件
+   */
+  private onTouchDown(event: TouchEvent): void {
+    let inputMethodController = inputMethod.getController();
+    inputMethodController.stopInputSession()
+  }
+
   @Builder
   searchPage() {
     Column() {
@@ -165,7 +177,7 @@ export struct SearchComponent {
           })
           .borderRadius($r('app.integer.search_component_search_border_radius'))
           .geometryTransition(this.geometryId, { follow: true })
-          .width($r('app.integer.search_component_search_width'))
+          .width(this.isFoldable ? $r('app.integer.search_component_search_foldable_width') : $r('app.integer.search_component_search_width'))
           .height($r('app.string.search_component_search_height'))
           .margin({ left: $r('app.integer.search_component_search_margin') })
           .backgroundColor($r('app.string.search_component_search_background_color'))
@@ -250,6 +262,14 @@ export struct SearchComponent {
         .visibility(this.searchHistoryData.length === 0 || this.searchContext.length !== 0 ||
           this.searchNewListData.length !== 0 ? Visibility.None : Visibility.Visible) // 没有搜索历史时隐藏
         .height($r('app.string.search_component_scroll_height'))
+        .onTouch((event) => {
+          switch (event.type) {
+            case TouchType.Down:
+              this.onTouchDown(event);
+              break;
+          }
+          event.stopPropagation(); // 阻止冒泡
+        })
       }
       .padding({
         left: $r('app.integer.search_component_history_padding'),
@@ -308,6 +328,15 @@ export struct SearchComponent {
           })
         }, (item: SceneModuleInfo) => JSON.stringify(item))
       }
+      .onTouch((event) => {
+        switch (event.type) {
+          case TouchType.Down:
+            this.onTouchDown(event);
+            break;
+        }
+        event.stopPropagation(); // 阻止冒泡
+      })
+      .height($r('app.integer.search_component_list_height'))
       .margin({
         left: $r('app.integer.search_component_list_margin'),
         right: $r('app.integer.search_component_list_margin')
@@ -324,7 +353,7 @@ export struct SearchComponent {
       top: px2vp(this.avoidAreaHeight)
     })
     .width('100%')
-    .height('100%')
+    .height('120%')
   }
 
   build() {
@@ -336,7 +365,7 @@ export struct SearchComponent {
         .focusable(false)
         .enableKeyboardOnFocus(false)
         .backgroundColor('#E7E9E8')
-        .width($r('app.integer.search_component_home_search_width'))
+        .width(this.isFoldable ? $r('app.string.search_component_search_foldable_width') : $r('app.integer.search_component_home_search_width'))
         .height($r('app.integer.search_component_home_search_height'))
         .onClick(() => {
           this.onSearchClicked();
@@ -359,5 +388,7 @@ export struct SearchComponent {
       }
     })
     .alignItems(HorizontalAlign.Center)
+    .padding(this.isFoldable ? { left: $r('app.integer.search_component_search_foldable_padding1'), right: $r('app.integer.search_component_search_foldable_padding1') } :
+      { left: $r('app.integer.search_component_search_foldable_padding2'), right: $r('app.integer.search_component_search_foldable_padding2') })
   }
 }

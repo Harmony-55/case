@@ -130,7 +130,7 @@ struct MyComponent {
           })
         })
     }
-}
+  }
 }
 ```
 
@@ -170,7 +170,7 @@ struct MyComponent {
           })
         })
     }
-}
+  }
 }
 ```
 
