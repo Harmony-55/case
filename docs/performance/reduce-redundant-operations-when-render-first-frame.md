@@ -441,13 +441,13 @@ struct Depth2 {
 
 使用Visibility、if条件判断都可以控制元素显示与隐藏，但是初次加载时使用visibility隐藏元素也会创建对应组件内容，因此加载绘制首页时，如果组件初始不需要显示，建议使用条件渲染替代显隐控制，以减少渲染时间。关于条件渲染和显隐控制更多内容可以参考[合理选择条件渲染和显隐控制](./proper-choice-between-if-and-visibility.md)。
 
-**案例：通过visibility属性控制当前组件显示或隐藏。**
+**案例：初次渲染通过visibility属性隐藏Image组件，为了突出效果，方便观察，设置Image的数量为1000个。**
 
 ```ts
 @Entry
 @Component
 struct VisibilityExample {
-  private data: number[] = Array.from(Array<number>(100), (val, i) => i);
+  private data: number[] = Array.from(Array<number>(1000), (val, i) => i);
 
   build() {
     Column() {
@@ -473,7 +473,7 @@ struct VisibilityExample {
 @Component
 struct IsVisibleExample {
   @State isVisible: boolean = false;
-  private data: number[] = Array.from(Array<number>(100), (val, i) => i);
+  private data: number[] = Array.from(Array<number>(1000), (val, i) => i);
 
   build() {
     Column() {
@@ -497,10 +497,20 @@ struct IsVisibleExample {
 
 优化前页面Build耗时：
 
-![reduce-redundant-operations-when-render-first-frame-visibility](figures/reduce-redundant-operations-when-render-first-frame-visibility.png)
+![reduce-redundant-operations-when-render-first-frame-visibility-build](figures/reduce-redundant-operations-when-render-first-frame-visibility-build.png)
+
+优化前render_service首帧耗时：
+
+![reduce-redundant-operations-when-render-first-frame-visibility-rs](figures/reduce-redundant-operations-when-render-first-frame-visibility-rs.png)
 
 优化后Build耗时：
 
-![reduce-redundant-operations-when-render-first-frame-ifelse](figures/reduce-redundant-operations-when-render-first-frame-ifelse.png)
+![reduce-redundant-operations-when-render-first-frame-ifelse-build](figures/reduce-redundant-operations-when-render-first-frame-ifelse-build.png)
 
-从trace图可以看出，优化前使用Visibility.None隐藏图片后再Build阶段仍然有Image元素创建，Build耗时4ms294μs，使用if else隐藏图片后Build阶段耗时减少到515μs，性能收益明显。
+优化后render_service首帧耗时：
+
+![reduce-redundant-operations-when-render-first-frame-ifelse-rs](figures/reduce-redundant-operations-when-render-first-frame-ifelse-rs.png)
+
+**说明**：在App泳道找到页面加载后第一个ReceiveVsync，其中的Trace标签H:MarshRSTransactionData携带参数transactionFlag，在render_service泳道找到相同transactionFlag的标签H:RSMainThread::ProcessCommandUni，其所属的ReceiveVsync时长就是render_service首帧耗时。
+
+从trace图可以看出，优化前使用Visibility.None隐藏图片后在Build阶段仍然有Image元素创建，Build耗时82ms230μs，使用if else隐藏图片后Build阶段耗时减少到660μs，显著减少页面加载耗时。同时优化前应用的render_service首帧耗时为10ms55μs，而优化后减少到了1ms604μs，渲染时间明显减少。
