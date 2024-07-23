@@ -1032,13 +1032,13 @@ struct PanGestureExample {
 }
 ```
 
-利用SmartPerf-Host工具分析得到反例trace图，其中主要关注两个trace tag分别是DispatchTouchEvent代表点击事件和PanGesture代表响应，追踪流程从应用侧的DispatchTouchEvent（type=0，标识手指接触屏幕）标签开始，到PanGesture（事件响应）的变化，该过程耗时145.9ms。
+利用Profiler工具分析得到反例trace图，其中主要关注两个trace tag分别是DispatchTouchEvent代表点击事件和PanGesture代表响应，追踪流程从应用侧的DispatchTouchEvent（type=0，标识手指接触屏幕）标签开始，到PanGesture（事件响应）的变化，该过程耗时145.1ms。
 
 反例trace图
 
 ![反例响应时延](./images/pangesture_distance_max.png)
 
-日志主要关注从应用接收TouchDown事件到pan识别耗时，该过程耗时118ms。（注：日志信息和trace图非同一时间获取，所获得的性能数据存在差异，提供的数值仅供参考。）
+日志主要关注从应用接收TouchDown事件到pan识别耗时，该过程耗时127ms。（注：日志信息和trace图非同一时间获取，所获得的性能数据存在差异，提供的数值仅供参考。）
 
 反例日志
 
@@ -1046,7 +1046,7 @@ struct PanGestureExample {
 
 - **正例**
 
-指定触发拖动手势事件的最小拖动距离为1vp
+指定触发拖动手势事件的最小拖动距离为4vp
 
 ```ts
 import { hiTraceMeter } from '@kit.PerformanceAnalysisKit'
@@ -1094,20 +1094,20 @@ struct PanGestureExample {
 
       Button('修改PanGesture触发条件')
         .onClick(() => {
-          this.panOption.setDistance(1)
+          this.panOption.setDistance(4)
         })
     }
   }
 }
 ```
 
-利用SmartPerf-Host工具分析得到正例trace图，其中主要关注两个trace tag分别是DispatchTouchEvent代表点击事件和PanGesture代表响应，追踪流程从应用侧的DispatchTouchEvent（type=0，标识手指接触屏幕）标签开始，到PanGesture（事件响应）的变化，该过程耗时32.4ms。
+利用Profiler工具分析得到正例trace图，其中主要关注两个trace tag分别是DispatchTouchEvent代表点击事件和PanGesture代表响应，追踪流程从应用侧的DispatchTouchEvent（type=0，标识手指接触屏幕）标签开始，到PanGesture（事件响应）的变化，该过程耗时38.4ms。
 
 正例trace图
 
 ![正例响应时延](./images/pangesture_distance_min.png)
 
-日志主要关注从应用接收TouchDown事件到pan识别耗时，该过程耗时31ms。（注：日志信息和trace图非同一时间获取，所获得的性能数据存在差异，提供的数值仅供参考。）
+日志主要关注从应用接收TouchDown事件到pan识别耗时，该过程耗时42ms。（注：日志信息和trace图非同一时间获取，所获得的性能数据存在差异，提供的数值仅供参考。）
 
 正例日志
 
@@ -1117,7 +1117,7 @@ struct PanGestureExample {
 
 | 拖动距离设置              | 执行时间 | 备注                                                         |
 | ------------------------- | -------- | ------------------------------------------------------------ |
-| 最小拖动距离100vp（反例） | 145.9ms  | 最小拖动距离过大会导致滑动脱手、响应时延慢等问题导致性能劣化 |
-| 最小拖动距离1vp（正例）   | 32.4ms   | 设置合理的拖动距离优化性能                                   |
+| 最小拖动距离100vp（反例） | 145.1ms  | 最小拖动距离过大会导致滑动脱手、响应时延慢等问题导致性能劣化 |
+| 最小拖动距离4vp（正例）   | 38.4ms   | 设置合理的拖动距离优化性能                                   |
 
 正反例数据表明，合理减小拖动距离能显著提升执行效率，是优化响应时延的有效手段，对提升整体用户体验具有重要价值。（注：本案例通过设置较大和较小拖动距离进行数据对比得出相关结论。distance的默认值为5vp，设置过小的distance容易出现误触等问题，开发者可根据具体应用场景进行设置。）
