@@ -62,6 +62,9 @@ export struct ListSceneView {
                 this.dragIndex = index;
               }
             })
+            .onDragEnd(()=>{
+              item.visible = true;
+            })
           })
         }
         .scrollBar(BarState.Off)
@@ -71,7 +74,6 @@ export struct ListSceneView {
         .onDrop((event: DragEvent, extraParams: string) => { // TODO：知识点：在List层，通过onDrop实现拖拽结束后的回调行为
           let jsonString: JsonObjType = JSON.parse(extraParams) as JsonObjType; // 通过参数extraParams获取原位置子组件index值
           this.changeIndex(this.dragIndex, jsonString.insertIndex); // 互换子组件index值
-          this.appInfoList[jsonString.insertIndex].visible = true; // 完成互换后，设置子组件原位置图标不可见
         })
         .enableScrollInteraction(false) // 禁用滑动
         .alignListItem(ListItemAlign.Center)
