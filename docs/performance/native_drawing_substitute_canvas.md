@@ -2,11 +2,11 @@
 
 ## 简介
 
-[Canvas](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-components-canvas-canvas.md) 画布组件是用来显示自绘内容的组件，它具有保留历史绘制内容、增量绘制的特点。Canvas 有 [CanvasRenderingContext2D](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-canvasrenderingcontext2d.md)/[OffscreenCanvasRenderingContext2D](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-offscreencanvasrenderingcontext2d.md) 和 [DrawingRenderingContext](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-drawingrenderingcontext.md) 两套API，应用使用两套API绘制的内容都可以在绑定的 Canvas 组件上显示。其中 CanvasRenderingContext2D 按照W3C标准封装了 [Native Drawing](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkgraphics2d/drawing__canvas_8h.md) 接口，可以方便快速复用web应用的绘制逻辑，因此非常适用于Web应用和游戏、快速原型设计、数据可视化、在线绘图板、教学工具或创意应用等场景。然而，由于它的性能依赖于浏览器的实现，不如原生API那样接近硬件，因此对于性能要求比较高绘制比较复杂或者硬件依赖性比较强的场景如高性能游戏开发、专业图形处理软件、桌面或移动应用等，使用 Canvas CanvasRenderingContext2D 绘制会存在一定的卡顿、掉帧等性能问题，此时可以直接使用 Native Drawing 接口自绘制替代 Canvas 绘制来提升绘制性能。  
+[Canvas](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-components-canvas-canvas.md) 画布组件是用来显示自绘内容的组件，它具有保留历史绘制内容、增量绘制的特点。Canvas 有 [CanvasRenderingContext2D](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-canvasrenderingcontext2d.md)/[OffscreenCanvasRenderingContext2D](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-offscreencanvasrenderingcontext2d.md) 和 [DrawingRenderingContext](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-drawingrenderingcontext.md) 两套API，应用使用两套API绘制的内容都可以在绑定的 Canvas 组件上显示。其中 CanvasRenderingContext2D 按照W3C标准封装了 [Native Drawing](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkgraphics2d/drawing__canvas_8h.md) 接口，可以方便快速复用web应用的绘制逻辑，因此非常适用于web应用和游戏、快速原型设计、数据可视化、在线绘图板、教学工具或创意应用等场景。然而，由于它的性能依赖于浏览器的实现，不如原生API那样接近硬件，因此对于性能要求比较高绘制比较复杂或者硬件依赖性比较强的场景如高性能游戏开发、专业图形处理软件、桌面或移动应用等，使用 Canvas CanvasRenderingContext2D 绘制会存在一定的卡顿、掉帧等性能问题，此时可以直接使用 Native Drawing 接口自绘制替代 Canvas 绘制来提升绘制性能。  
 
 | 方案                      | 适用场景 | 特点                                                       |
 | ------------------------- | -------- | ------------------------------------------------------------ |
-| 适用于Canvas CanvasRenderingContext2D绘制 | Web应用和游戏、快速原型设计、数据可视化、在线绘图板、教学工具或创意应用  | 场景简单、跨平台、快捷灵活、兼容性强、开发维护成本低、性能要求低 |
+| 适用于Canvas CanvasRenderingContext2D绘制 | web应用和游戏、快速原型设计、数据可视化、在线绘图板、教学工具或创意应用  | 场景简单、跨平台、快捷灵活、兼容性强、开发维护成本低、性能要求低 |
 | 适用于Native Drawing绘制   | 高性能游戏开发、专业图形处理软件、桌面或移动应用   | 场景复杂、资源管理精细、硬件依赖强、与平台深度集成、性能要求高                                   |
 
 ## 原理机制
@@ -25,7 +25,7 @@ Canvas 的 CanvasRenderingContext2D 绘制使用 [globalCompositeOperation](http
 1、使用自定义组件 GlassCoverView 来实现透明圆圈。 在首页点击"Begin Draw"按钮，随机生成1000个0-1的位置列表。
 
 ```ts
-//  \entry\src\main\ets\pages\Index.ets
+//  /entry/src/main/ets/pages/Index.ets
 import GlassCoverView from '../view/GlassCoverView'
 
 @Entry
@@ -66,7 +66,7 @@ struct Index {
 2、GlassCoverView子页面使用@Watch装饰器，监控到母页面位置列表数据pointsToDraw更新后，在屏幕上绘制1000个透明空心圆圈（具体参见 onDraw() 方法）。
 
 ```ts
-// \entry\src\main\ets\view\GlassCoverView.ets
+// /entry/src/main/ets/view/GlassCoverView.ets
 
 /**
  * 玻璃蒙层效果
@@ -111,7 +111,7 @@ export default struct GlassCoverView {
       return;
     }
     hiTraceMeter.startTrace('chisj slow', 1);
-    console.warn('chisj debug: slow start');
+    console.info('chisj debug: slow start');
     // 保存绘图上下文
     canvas.save();
     // 删除指定区域内的绘制内容
@@ -128,7 +128,7 @@ export default struct GlassCoverView {
     })
     // 对保存的绘图上下文进行恢复
     canvas.restore();
-    console.warn('chisj debug: slow end');
+    console.info('chisj debug: slow end');
     hiTraceMeter.finishTrace('chisj slow', 1);
   }
 
@@ -154,7 +154,8 @@ export default struct GlassCoverView {
 #### 前端实现
 1、前端定义一个 [RenderNode](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkui/js-apis-arkui-renderNode.md) 自绘制渲染节点，将背景图 this.pMap 和图形绘制上下文 context 传入 Native，调用 Native 侧的 nativeOnDraw 接口进行绘制。
 ```ts
-// entry\src\main\ets\pages\Index.ets
+// entry/src/main/ets/pages/Index.ets
+
 enum DrawType { NONE, PATH, TEXT, IMAGE };
 
 class MyRenderNode extends RenderNode {
@@ -177,7 +178,8 @@ class MyRenderNode extends RenderNode {
 
 2、新建一个自绘制渲染节点，并定义一个 [NodeController](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkui/js-apis-arkui-nodeController.md)，对该节点进行管理。
 ```ts
-// entry\src\main\ets\pages\Index.ets
+// entry/src/main/ets/pages/Index.ets
+
 // 创建一个 MyRenderNode 对象
 const newNode = new MyRenderNode();
 // 定义 newNode 的大小和位置
@@ -208,6 +210,8 @@ class MyNodeController extends NodeController {
 3、在页面中将自绘制节点挂载到 [NodeContainer](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-basic-components-nodecontainer.md) 上。
 
 ```ts
+// entry/src/main/ets/pages/Index.ets
+
 @Entry
 @Component
 struct Index {
@@ -264,6 +268,8 @@ struct Index {
 #### Native侧实现
 1、Native 侧暴露绘制接口 nativeOnDraw 供前端调用，该接口绑定 Native侧的 OnDraw 函数，ArkTs传入的参数在该函数中处理。
 ```C++
+// entry/src/main/cpp/native_bridge.cpp
+
 EXTERN_C_START
 static napi_value Init(napi_env env, napi_value exports) {
     napi_property_descriptor desc[] = {
@@ -276,6 +282,8 @@ EXTERN_C_END
 
 2、在 OnDraw 函数中接收前端传入的参数，此处主要是图形绘制上下文及背景图参数。
 ```C++
+// entry/src/main/cpp/native_bridge.cpp
+
 static napi_value OnDraw(napi_env env, napi_callback_info info) {
     size_t argc = 6;
     napi_value args[6] = {nullptr};
@@ -311,7 +319,7 @@ static napi_value OnDraw(napi_env env, napi_callback_info info) {
 
 3、在 NativeOnDrawPixelMap 函数中实现透明圆圈绘制（主要使用分层接口 [OH_Drawing_CanvasSaveLayer](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkgraphics2d/_drawing.md#oh_drawing_canvassavelayer) 和融合接口 [OH_Drawing_BrushSetBlendMode](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkgraphics2d/_drawing.md#oh_drawing_brushsetblendmode) 来实现多图融合效果）。
 ```C++
-// entry\src\main\cpp\native_bridge.cpp
+// entry/src/main/cpp/native_bridge.cpp
 
 enum DrawType { NONE, PATH, TEXT, IMAGE };
 #define DRAW_MAX_NUM 1000   // 最大绘制圆圈数量
@@ -398,4 +406,4 @@ static void NativeOnDrawPixelMap(OH_Drawing_Canvas *canvas, NativePixelMap *nati
 | Native Drawing画透明圈（正例）   | 1000   | 1.2毫秒                                   |
 
 
-通过上述对比可以发现，在实现较大数量透明空心圆绘制时，相比于Canvas 的 [CanvasRenderingContext2D](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-canvasrenderingcontext2d.md)，使用 [Native Drawing](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkgraphics2d/drawing__canvas_8h.md) 绘制可以得到明显的性能提升。以上只是实现透明空心圆，针对实心圆及其他场景（如[globalCompositeOperation](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkui/arkui-js/js-components-canvas-canvasrenderingcontext2d.md#globalcompositeoperation) 属性的其他值），由于实现机制的不同，绘制的指令数量也存在差异，从而性能数据会存在一些差异。实际应用中，我们可以根据自己的需要等实际情况，在对性能要求不高的情况下采用 Canvas 的 CanvasRenderingContext2D 绘制，如果对性能要求比较高或者比较依赖于硬件，建议使用 [Native Drawing](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkgraphics2d/drawing__canvas_8h.md)  进行绘制。
+通过上述对比可以发现，在实现较大数量透明空心圆绘制时，相比于Canvas 的 [CanvasRenderingContext2D](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-canvasrenderingcontext2d.md)，使用 [Native Drawing](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkgraphics2d/drawing__canvas_8h.md) 绘制可以得到明显的性能提升。以上只是实现透明空心圆，针对实心圆及其他场景（如 [globalCompositeOperation](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkui/arkui-js/js-components-canvas-canvasrenderingcontext2d.md#globalcompositeoperation) 属性的其他值），由于实现机制的不同，绘制的指令数量也存在差异，从而性能数据会存在一些差异。实际应用中，我们可以根据自己的需要等实际情况，在对性能要求不高的情况下采用 Canvas 的 CanvasRenderingContext2D 绘制，如果对性能要求比较高或者比较依赖于硬件，建议使用 [Native Drawing](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/reference/apis-arkgraphics2d/drawing__canvas_8h.md)  进行绘制。
