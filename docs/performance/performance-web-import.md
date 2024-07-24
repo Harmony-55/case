@@ -152,21 +152,21 @@ webview.WebviewController.prepareForPageLoad("https://www.example.com", true, 2)
 // ../src/main/ets/pages/WebBrowser.ets
 
 import webview from '@ohos.web.webview';
-...
+  // ...
 
   controller: webview.WebviewController = new webview.WebviewController();
-    ...
+    // ...
     Web({ src: 'https://www.example.com', controller: this.controller })
       .onPageEnd((event) => {
-         ...
-         // 在确定即将跳转的页面时开启预加载
-         this.controller.prefetchPage('https://www.example.com/nextpage');
+        //  ...
+        // 在确定即将跳转的页面时开启预加载
+        this.controller.prefetchPage('https://www.example.com/nextpage');
       })
     Button('下一页')
       .onClick(() => {
-         ...
-         // 跳转下一页
-         this.controller.loadUrl('https://www.example.com/nextpage');
+        // ...
+        // 跳转下一页
+        this.controller.loadUrl('https://www.example.com/nextpage');
       })
 ```
 
@@ -235,7 +235,7 @@ import webview from '@ohos.web.webview';
       // 必须要重写的方法，用于构建节点数、返回节点挂载在对应NodeContianer中
       // 在对应NodeContianer创建的时候调用、或者通过rebuild方法调用刷新
       makeNode(uiContext: UIContext): FrameNode | null {
-        console.log(" uicontext is undifined : "+ (uiContext === undefined));
+        console.info(" uicontext is undifined : "+ (uiContext === undefined));
         if (this.rootnode != null) {
           // 返回FrameNode节点
           return this.rootnode.getFrameNode();
@@ -245,15 +245,15 @@ import webview from '@ohos.web.webview';
       }
       // 当布局大小发生变化时进行回调
       aboutToResize(size: Size) {
-        console.log("aboutToResize width : " + size.width  +  " height : " + size.height )
+        console.info("aboutToResize width : " + size.width  +  " height : " + size.height )
       }
       // 当controller对应的NodeContainer在Appear的时候进行回调
       aboutToAppear() {
-        console.log("aboutToAppear")
+        console.info("aboutToAppear")
       }
       // 当controller对应的NodeContainer在Disappear的时候进行回调
       aboutToDisappear() {
-        console.log("aboutToDisappear")
+        console.info("aboutToDisappear")
       }
       // 此函数为自定义函数，可作为初始化函数使用
       // 通过UIContext初始化BuilderNode，再通过BuilderNode中的build接口初始化@Builder中的内容
@@ -372,7 +372,7 @@ import { webview } from '@kit.ArkWeb';
 
 export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
-    console.log('EntryAbility onCreate.');
+    console.info('EntryAbility onCreate.');
     webview.WebviewController.initializeWebEngine();
     // 预获取时，需要将"https://www.example1.com/post?e=f&g=h"替换成为真实要访问的网站地址
     webview.WebviewController.prefetchResource(
@@ -388,7 +388,7 @@ export default class EntryAbility extends UIAbility {
       'KeyX', 500
     );
     AppStorage.setOrCreate('abilityWant', want);
-    console.log('EntryAbility onCreate done.');
+    console.info('EntryAbility onCreate done.');
   }
 }
 ```
@@ -425,7 +425,7 @@ xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
 xhr.setRequestHeader('ArkWebPostCacheKey', 'KeyX');
 xhr.onload = function () {
   if (xhr.status >= 200 && xhr.status < 300) {
-    console.log('成功', xhr.responseText);
+    console.info('成功', xhr.responseText);
   } else {
     console.error('请求失败');
   }
@@ -522,7 +522,7 @@ xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
 xhr.setRequestHeader('ArkWebPostCacheKey', 'KeyX');
 xhr.onload = function () {
   if (xhr.status >= 200 && xhr.status < 300) {
-    console.log('成功', xhr.responseText);
+    console.info('成功', xhr.responseText);
   } else {
     console.error('请求失败');
   }
@@ -569,7 +569,7 @@ struct WebComponent {
     Column() {
       Button('runJavaScript')
         .onClick(() => {
-          console.log('现在时间是:'+new Date().getTime())
+          console.info('现在时间是:'+new Date().getTime())
           // 前端页面函数无参时，将param删除。
           this.webviewController.runJavaScript('htmlTest(param)');
         })
@@ -597,7 +597,7 @@ struct WebComponent {
   function htmlTest(param) {
     document.getElementById('text').style.color = 'green';
     document.getElementById('text').innerHTML = '现在时间：'+new Date().getTime()
-    console.log(param);
+    console.info(param);
   }
   // 调用无参函数时实现。
   function htmlTest() {
@@ -630,16 +630,13 @@ import testNapi from 'libentry.so';
 import { webview } from '@kit.ArkWeb';
 
 class testObj {
-  constructor() {
-  }
-
   test(): string {
-    console.log('ArkUI Web Component');
+    console.info('ArkUI Web Component');
     return "ArkUI Web Component";
   }
 
   toString(): void {
-    console.log('Web Component toString');
+    console.info('Web Component toString');
   }
 }
 
@@ -662,7 +659,7 @@ struct Index {
         Button('runJS hello')
           .fontSize(12)
           .onClick(() => {
-            console.log(''+new Date().getTime())
+            console.info(`${new Date().getTime()}`);
             testNapi.runJavaScript(this.webTag, "runJSRetStr(\"" + "hello" + "\")");
           })
       }.height('20%')
@@ -672,7 +669,7 @@ struct Index {
           .javaScriptAccess(true)
           .fileAccess(true)
           .onControllerAttached(() => {
-            console.log(this.controller.getWebId());
+            console.info(this.controller.getWebId());
           })
       }.height('80%')
     }
@@ -875,13 +872,12 @@ JSBridge优化方案适用于ArkWeb应用侧与前端网页通信场景，开发
 import webview from '@ohos.web.webview';
 // 定义ETS侧对象及函数
 class TestObj {
-  constructor() {}
   test(testStr:string): string {
     let start = Date.now();
     // 模拟耗时操作
     for(let i = 0; i < 500000; i++) {}
     let end = Date.now();
-    console.log('objName.test start: ' + start);
+    console.info('objName.test start: ' + start);
     return 'objName.test Sync function took ' + (end - start) + 'ms';
   }
   asyncTestBool(testBol:boolean): Promise<string> {
@@ -891,7 +887,7 @@ class TestObj {
       setTimeout(() => {
         for(let i = 0; i < 500000; i++) {}
         let end = Date.now();
-        console.log('objAsyncName.asyncTestBool start: ' + start);
+        console.info('objAsyncName.asyncTestBool start: ' + start);
         resolve('objName.asyncTestBool Async function took ' + (end - start) + 'ms');
       }, 0); // 使用0毫秒延迟来模拟立即开始的异步操作
     });
@@ -899,13 +895,12 @@ class TestObj {
 }
 
 class WebObj {
-  constructor() {}
   webTest(): string {
     let start = Date.now();
     // 模拟耗时操作
     for(let i = 0; i < 500000; i++) {}
     let end = Date.now();
-    console.log('objTestName.webTest start: ' + start);
+    console.info('objTestName.webTest start: ' + start);
     return 'objTestName.webTest Sync function took ' + (end - start) + 'ms';
   }
   webString(): string {
@@ -913,14 +908,12 @@ class WebObj {
     // 模拟耗时操作
     for(let i = 0; i < 500000; i++) {}
     let end = Date.now();
-    console.log('objTestName.webString start: ' + start);
+    console.info('objTestName.webString start: ' + start);
     return 'objTestName.webString Sync function took ' + (end - start) + 'ms'
   }
 }
 
 class AsyncObj {
-  constructor() {
-  }
 
   asyncTest(): Promise<string> {
     return new Promise((resolve, reject) => {
@@ -930,7 +923,7 @@ class AsyncObj {
         for (let i = 0; i < 500000; i++) {
         }
         let end = Date.now();
-        console.log('objAsyncName.asyncTest start: ' + start);
+        console.info('objAsyncName.asyncTest start: ' + start);
         resolve('objAsyncName.asyncTest Async function took ' + (end - start) + 'ms');
       }, 0); // 使用0毫秒延迟来模拟立即开始的异步操作
     });
@@ -944,7 +937,7 @@ class AsyncObj {
         for (let i = 0; i < 500000; i++) {
         }
         let end = Date.now();
-        console.log('objAsyncName.asyncString start: ' + start);
+        console.info('objAsyncName.asyncString start: ' + start);
         resolve('objAsyncName.asyncString Async function took ' + (end - start) + 'ms');
       }, 0); // 使用0毫秒延迟来模拟立即开始的异步操作
     });
@@ -1196,12 +1189,12 @@ struct Index {
       Web({ src: 'https://www.example.com/a.html', controller: this.controller })
         .fileAccess(true)
         .onPageBegin((event) => {
-          console.log(`load page begin: ${event?.url}`);
+          console.info(`load page begin: ${event?.url}`);
         })
         .onPageEnd((event) => {
           // 性能打点
           hiTraceMeter.finishTrace('unPrecompileJavaScript', 1);
-          console.log(`load page end: ${event?.url}`);
+          console.info(`load page end: ${event?.url}`);
         })
     }
   }
@@ -1244,7 +1237,7 @@ struct Index {
       }
     }
   ]
-  ...
+  // ...
 }
 ```
 
@@ -1260,7 +1253,7 @@ Web({ src: 'https://www.example.com/a.html', controller: this.controller })
       try {
         this.controller.precompileJavaScript(config.url, content, config.options)
           .then((errCode: number) => {
-            console.log('precompile successfully!' );
+            console.info('precompile successfully!' );
           }).catch((errCode: number) => {
           console.error('precompile failed.' + errCode);
         })
@@ -1476,7 +1469,7 @@ static napi_value RegisterCustomSchemes(napi_env env, napi_callback_info info)
 ```c
 // 在worker线程中读取rawfile，并通过ResourceHandler返回给Web内核
 void RawfileRequest::ReadRawfileDataOnWorkerThread() {
-    ...
+    // ...
     if ('test-cc.js' == rawfilePath()) {
         OH_ArkWebResponse_SetHeaderByName(response(), "ResponseDataID", "0000000000001", true);
     }
@@ -1502,7 +1495,7 @@ export default class EntryAbility extends UIAbility {
     // 设置SchemeHandler
     testNapi.setSchemeHandler();
   }
-  ...
+  // ...
 }
 ```
 
@@ -1778,7 +1771,7 @@ struct Index {
 ```javascript
 // ../src/main/ets/pages/WebUninitialized.ets
 
-...
+// ...
 Button('进入网页')
   .onClick(() => {
     hilog.info(0x0001, "WebPerformance", "UnInitializedWeb");
@@ -1789,7 +1782,7 @@ Web页使用Web组件加载指定网页
 ```javascript
 // ../src/main/ets/pages/WebBrowser.ets
 
-...
+// ...
 Web({ src: 'https://www.example.com', controller: this.controller })
   .domStorageAccess(true)
   .onPageEnd((event) => {
@@ -1808,13 +1801,13 @@ Web({ src: 'https://www.example.com', controller: this.controller })
 
 import webview from '@ohos.web.webview';
 
-...
+// ...
 Button('进入网页')
   .onClick(() => {
      hilog.info(0x0001, "WebPerformance", "InitializedWeb");
      router.pushUrl({ url: 'pages/WebBrowser' });
   })
-...
+// ...
 aboutToAppear() {
   webview.WebviewController.initializeWebEngine();
   webview.WebviewController.prepareForPageLoad("https://www.example.com", true, 2);
@@ -1826,9 +1819,9 @@ Web页加载的同时使用prefetchPage预加载下一页
 
 import webview from '@ohos.web.webview';
 
-...
+  // ...
   controller: webview.WebviewController = new webview.WebviewController();
-    ...
+    // ...
     Web({ src: 'https://www.example.com', controller: this.controller })
       .domStorageAccess(true)
       .onPageEnd((event) => {
