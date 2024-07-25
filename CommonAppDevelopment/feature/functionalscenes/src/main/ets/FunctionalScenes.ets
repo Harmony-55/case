@@ -170,9 +170,9 @@ export struct FunctionalScenes {
       })
       .barWidth(0)
       .barHeight(0)
-      .onChange((index: number) => {
-        this.tabsIndex = index;
-        this.scrollController.scrollToIndex(index);
+      .onAnimationStart((index: number, targetIndex: number) => {
+        this.tabsIndex = targetIndex;
+        this.scrollController.scrollToIndex(targetIndex);
       })
     }
     .padding({ bottom: $r('app.integer.functional_scenes_water_flow_padding_bottom') })

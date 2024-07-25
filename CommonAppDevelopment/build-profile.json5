@@ -517,6 +517,14 @@
     {
       "name": "customreusablepool",
       "srcPath": "./feature/perfermance/customreusablepool"
+    },
+    {
+      "name": "operaterdbintaskpool",
+      "srcPath": "./feature/perfermance/operaterdbintaskpool"
+    },
+    {
+      "name": "sendmessage",
+      "srcPath": "./feature/sendmessage"
     }
   ]
 }

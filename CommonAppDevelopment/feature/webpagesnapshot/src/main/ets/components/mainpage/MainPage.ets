@@ -460,6 +460,8 @@ export struct WebPageSnapshot {
         })
         .backgroundColor($r('app.string.web_snap_button_backgrounp_color'))
         .width(Constants.BUTTON_WIDTH)
+        .padding(Constants.SAVE_BUTTON_BAR_PADDING)
+        .fontSize(Constants.BUTTON_BAR_FONTSIZE)
 
       Button($r('app.string.web_snap_cancel'))
         .backgroundColor($r('app.string.web_snap_button_backgrounp_color'))
@@ -468,6 +470,8 @@ export struct WebPageSnapshot {
           // 恢复一切状态
           this.closeSnapPopup();
         })
+        .fontSize(Constants.BUTTON_BAR_FONTSIZE)
+        .padding(Constants.BUTTON_BAR_PADDING)
     }
     .justifyContent(FlexAlign.SpaceEvenly)
     .width(this.snapPopupWidth)

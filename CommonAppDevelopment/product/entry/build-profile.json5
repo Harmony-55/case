@@ -137,7 +137,9 @@
           "@ohos/highlyloadedcomponentrender",
           "@ohos/videolinkagelist",
           "@ohos/customkeyboardtoh5",
-          "@ohos/customreusablepool"
+          "@ohos/customreusablepool",
+          "@ohos/operaterdbintaskpool",
+          "@ohos/sendmessage"
         ]
       }
     }
