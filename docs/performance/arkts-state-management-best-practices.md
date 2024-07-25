@@ -292,6 +292,23 @@ struct Page1 {
 }
 ```
 
+【性能对比】
+
+使用Profiler工具分别抓取优化前后点击move按钮后页面的脏节点更新耗时(H:FlushDirtyNodeUpdate)进行对比分析。
+
+优化前脏节点更新耗时：
+
+![](figures/control-components-count-1.png)
+
+优化后脏节点更新耗时：
+
+![](figures/control-components-count-2.png)
+
+|  | **脏节点更新耗时(局限不同设备和场景，数据仅供参考)**  | **说明** |
+| ------ | ------- | ------------------------------------- |
+| 优化前  | 2ms481μs | 状态变量关联的脏节点数量多，更新耗时久 |
+| 优化后  | 225μs | 减少了状态变量关联的脏节点数量，更新耗时短 |
+
 ## 合理控制对象类型状态变量关联的组件数量
 
 如果将一个复杂对象定义为状态变量，需要合理控制其关联的组件数。当对象中某一个成员属性发生变化时，会导致该对象关联的所有组件刷新，尽管这些组件可能并没有直接使用到该改变的属性。为了避免这种“冗余刷新”对性能产生影响，建议合理拆分该复杂对象，控制对象关联的组件数量。具体可参考[精准控制组件的更新范围](precisely-control-render-scope.md)和[状态管理合理使用开发指导](https://gitee.com/openharmony/docs/blob/master/zh-cn/application-dev/quick-start/properly-use-state-management-to-develope.md) 两篇文章。
