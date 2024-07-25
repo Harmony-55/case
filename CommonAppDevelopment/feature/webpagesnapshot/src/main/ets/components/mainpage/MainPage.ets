@@ -439,6 +439,7 @@ export struct WebPageSnapshot {
     }
     .width($r('app.string.web_snap_full_size'))
     .height($r('app.string.web_snap_full_size'))
+    .padding({bottom: Constants.BUTTON_BAR_HEIGHT})
     .onScroll(() => {
       this.previewerScrollYOffset = this.previewerScroller.currentOffset().yOffset;
     })
@@ -458,10 +459,12 @@ export struct WebPageSnapshot {
         .onClick(async (event, result) => {
           this.saveSnapshot(result);
         })
+        .padding({
+          left: Constants.BUTTON_BAR_PADDING,
+          right: Constants.BUTTON_BAR_PADDING
+        })
         .backgroundColor($r('app.string.web_snap_button_backgrounp_color'))
-        .width(Constants.BUTTON_WIDTH)
-        .padding(Constants.SAVE_BUTTON_BAR_PADDING)
-        .fontSize(Constants.BUTTON_BAR_FONTSIZE)
+        .width(Constants.SAVE_BUTTON_WIDTH)
 
       Button($r('app.string.web_snap_cancel'))
         .backgroundColor($r('app.string.web_snap_button_backgrounp_color'))
@@ -470,8 +473,6 @@ export struct WebPageSnapshot {
           // 恢复一切状态
           this.closeSnapPopup();
         })
-        .fontSize(Constants.BUTTON_BAR_FONTSIZE)
-        .padding(Constants.BUTTON_BAR_PADDING)
     }
     .justifyContent(FlexAlign.SpaceEvenly)
     .width(this.snapPopupWidth)
