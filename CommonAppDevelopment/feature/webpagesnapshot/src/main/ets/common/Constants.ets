@@ -56,6 +56,8 @@ export default class Constant {
   // 通用动画时长
   public static readonly ANIMATE_DURATION: number = 800;
   // 浮窗保存按钮的宽
+  public static readonly SAVE_BUTTON_WIDTH: number = 90;
+  // 浮窗取消按钮的宽
   public static readonly BUTTON_WIDTH: number = 80;
   // 浮窗保存按钮栏的高
   public static readonly BUTTON_BAR_HEIGHT: number = 45;
