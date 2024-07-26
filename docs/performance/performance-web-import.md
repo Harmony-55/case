@@ -277,7 +277,7 @@ import webview from '@ohos.web.webview';
       // 创建NodeController
       let baseNode = new myNodeController();
       let controller = new webview.WebviewController() ;
-      // 初始化自定义web组件
+      // 初始化自定义Web组件
       baseNode.initWeb(url, uiContext, controller);
       controllerMap.set(url, controller)
       NodeMap.set(url, baseNode);
@@ -313,33 +313,33 @@ import webview from '@ohos.web.webview';
     ```
 
 
-### 预取post请求优化
+### 预取POST请求优化
 
 #### 原理介绍
 
-预取post请求适用于Web页面启动和跳转场景，当即将加载的页面中存在post请求，可以选择不同时机对post请求进行预取，具体有以下两种场景可供参考：
+预取POST请求适用于Web页面启动和跳转场景，当即将加载的Web页面中存在POST请求且POST请求耗时较长时，会导致页面加载时间增加，可以选择不同时机对POST请求进行预取，消除等待POST请求数据下载完成的耗时，具体有以下两种场景可供参考：
 
-1. 如果是应用首页，推荐在ArkWeb组件创建后或者提前初始化web内核后，对首页的post请求进行预取，如onCreate、aboutToAppear。
-2. 当前页面完成加载后，可以对用户下一步可能点击页面的post请求进行预取，推荐在onPageEnd及后继时机进行。
+1. 如果是应用首页，推荐在ArkWeb组件创建后或者提前初始化web内核后，对首页的POST请求进行预取，如onCreate、aboutToAppear。
+2. 当前页面完成加载后，可以对用户下一步可能点击页面的POST请求进行预取，推荐在Web组件的生命周期函数onPageEnd及后继时机进行。
 
 注意事项：
 
-1. 本方案能消除post请求下载耗时，预计收益可在百毫秒（依赖post请求的数据内容和当前网络环境）。
-2. 预取post请求行为包括连接和资源下载，连接和资源加载耗时可能达到百毫秒（依赖post请求的数据内容和当前网络环境），建议开发者为预下载留出足够的时间。
-3. 预取post请求行为相比于预连接会消耗额外的流量、内存，建议针对高频页面使用。
-4. post请求具有一定的即时性，预取post请求需要指定恰当的有效期。
-5. 目前仅支持预取Context-Type为application/x-www-form-urlencoded的post请求。最多可以预获取6个post请求。如果要预获取第7个，会自动清除最早预获取的post缓存。开发者也可以通过clearPrefetchedResource()接口主动清除后续不再使用的预获取资源缓存。
-6. 如果要使用预获取的资源缓存，开发者需要在正式发起的post请求的请求头中增加键值“ArkWebPostCacheKey”，其内容为对应缓存的cacheKey。
+1. 本方案能消除POST请求下载耗时，预计收益可能在百毫秒（依赖POST请求的数据内容和当前网络环境）。
+2. 预取POST请求行为包括连接和资源下载，连接和资源加载耗时可能达到百毫秒（依赖POST请求的数据内容和当前网络环境），建议开发者为预下载留出足够的时间。
+3. 预取POST请求行为相比于预连接会消耗额外的流量、内存，建议针对高频页面使用。
+4. POST请求具有一定的即时性，预取POST请求需要指定恰当的有效期。
+5. 目前仅支持预取Context-Type为application/x-www-form-urlencoded的POST请求。最多可以预获取6个POST请求。如果要预获取第7个，会自动清除最早预获取的POST缓存。开发者也可以通过clearPrefetchedResource()接口主动清除后续不再使用的预获取资源缓存。
+6. 如果要使用预获取的资源缓存，开发者需要在正式发起的POST请求的请求头中增加键值“ArkWebPostCacheKey”，其内容为对应缓存的cacheKey。
 
 
 #### 案例实践
 
 
-##### 场景一：加载包含post请求的首页
+##### 场景一：加载包含POST请求的首页
 
-【反例】
+【不推荐用法】
 
-直接加载页面
+当首页中包含POST请求，且POST请求耗时较长时，不推荐直接加载Web页面
 
 ```typescript
 // xxx.ets
@@ -359,11 +359,11 @@ struct WebComponent {
 ```
 
 
-【正例】
+【推荐用法】
 
-通过预取post加载包含post请求的首页，具体步骤如下：
+通过预取POST加载包含POST请求的首页，具体步骤如下：
 
-1. 通过initializeWebEngine()来提前初始化Web组件的内核，然后在初始化内核后调用prefetchResource()预获取将要加载页面中的post请求。
+1. 通过initializeWebEngine()来提前初始化Web组件的内核，然后在初始化内核后调用prefetchResource()预获取将要加载页面中的POST请求。
 
 ```typescript
 // EntryAbility.ets
@@ -374,10 +374,10 @@ export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
     console.info('EntryAbility onCreate.');
     webview.WebviewController.initializeWebEngine();
-    // 预获取时，需要将"https://www.example1.com/post?e=f&g=h"替换成为真实要访问的网站地址
+    // 预获取时，需要将"https://www.example1.com/POST?e=f&g=h"替换成为真实要访问的网站地址
     webview.WebviewController.prefetchResource(
       {
-        url: 'https://www.example.com/post?e=f&g=h',
+        url: 'https://www.example.com/POST?e=f&g=h',
         method: 'POST',
         formData: 'a=x&b=y'
       },
@@ -393,7 +393,7 @@ export default class EntryAbility extends UIAbility {
 }
 ```
 
-2. 通过Web组件，加载包含post请求的Web页面
+2. 通过Web组件，加载包含POST请求的Web页面
 
 ```typescript
 // xxx.ets
@@ -416,11 +416,11 @@ struct WebComponent {
 }
 ```
 
-3. 在页面将要加载的JavaScript文件中，发起post请求，设置请求响应头ArkWebPostCacheKey为对应预取时设置的cachekey值'KeyX'
+3. 在页面将要加载的JavaScript文件中，发起POST请求，设置请求响应头ArkWebPostCacheKey为对应预取时设置的cachekey值'KeyX'
 
 ```typescript
 const xhr = new XMLHttpRequest();
-xhr.open('POST', 'https://www.example.com/post?e=f&g=h', true);
+xhr.open('POST', 'https://www.example.com/POST?e=f&g=h', true);
 xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
 xhr.setRequestHeader('ArkWebPostCacheKey', 'KeyX');
 xhr.onload = function () {
@@ -437,11 +437,11 @@ xhr.send(formData);
 ```
 
 
-##### 场景二：加载包含post请求的下一页
+##### 场景二：加载包含POST请求的下一页
 
-【反例】
+【不推荐用法】
 
-直接加载页面
+当即将加载的Web页面中包含POST请求，且POST请求耗时较长时，不推荐直接加载Web页面
 
 ```typescript
 // xxx.ets
@@ -467,11 +467,11 @@ struct WebComponent {
 ```
 
 
-【正例】
+【推荐用法】
 
-通过预取post加载包含post请求的下一个跳转页面，具体步骤如下：
+通过预取POST加载包含POST请求的下一个跳转页面，具体步骤如下：
 
-1. 当前页面完成显示后，使用onPageEnd()对即将要加载页面中的post请求进行预获取。
+1. 当前页面完成显示后，使用onPageEnd()对即将要加载页面中的POST请求进行预获取。
 
 ```typescript
 // xxx.ets
@@ -487,17 +487,15 @@ struct WebComponent {
       // 在适当的时机加载业务用Web组件，本例以Button点击触发为例
       Button('加载页面')
         .onClick(() => {
-          // 性能打点
-          hiTraceMeter.startTrace('unPrecompileJavaScript', 1);
           // url请替换为真实地址
           this.controller.loadUrl('https://www.example1.com/');
         })
       Web({ src: 'https://www.example.com/', controller: this.webviewController })
         .onPageEnd(() => {
-          // 预获取时，需要将"https://www.example1.com/post?e=f&g=h"替换成为真实要访问的网站地址
+          // 预获取时，需要将"https://www.example1.com/POST?e=f&g=h"替换成为真实要访问的网站地址
           webview.WebviewController.prefetchResource(
             {
-              url: 'https://www.example1.com/post?e=f&g=h',
+              url: 'https://www.example1.com/POST?e=f&g=h',
               method: 'POST',
               formData: 'a=x&b=y'
             },
@@ -513,11 +511,11 @@ struct WebComponent {
 }
 ```
 
-2. 将要加载的页面中，js正式发起post请求，设置请求响应头ArkWebPostCacheKey为对应预取时设置的cachekey值'KeyX'
+2. 将要加载的页面中，js正式发起POST请求，设置请求响应头ArkWebPostCacheKey为对应预取时设置的cachekey值'KeyX'
 
 ```typescript
 const xhr = new XMLHttpRequest();
-xhr.open('POST', 'https://www.example1.com/post?e=f&g=h', true);
+xhr.open('POST', 'https://www.example1.com/POST?e=f&g=h', true);
 xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
 xhr.setRequestHeader('ArkWebPostCacheKey', 'KeyX');
 xhr.onload = function () {
@@ -659,7 +657,7 @@ struct Index {
         Button('runJS hello')
           .fontSize(12)
           .onClick(() => {
-            console.info(`${new Date().getTime()}`);
+            console.info('start:---->'+new Date().getTime());
             testNapi.runJavaScript(this.webTag, "runJSRetStr(\"" + "hello" + "\")");
           })
       }.height('20%')
@@ -832,15 +830,15 @@ runJS.html作为应用前端页面：
 
 ![img.png](images/web_jsbridge_ndk_h5_screen.png)
 
-经过多轮测试，可以得出从点击原生button到h5触发runJSRetStr方法，耗时约2ms~4ms。
+经过多轮测试，可以得出从点击原生button到h5触发runJSRetStr方法，耗时约2ms~6ms。
 
 
 #### 总结
 
 | **通信方式**            | **耗时(局限不同设备和场景，数据仅供参考)** | **说明**            |
-|---------------------|------------------|-------------------|
-| ArkWeb实现与前端页面通信     | 7ms~9ms   | ArkTS环境冗余切换,耗时较长  |
-| ArkWeb、c++实现与前端页面通信 | 2ms~4ms    | 避免ArkTS环境冗余切换，耗时短 |
+|---------------------|--------------------------|-------------------|
+| ArkWeb实现与前端页面通信     | 7ms~9ms                  | ArkTS环境冗余切换,耗时较长  |
+| ArkWeb、c++实现与前端页面通信 | 2ms~6ms                  | 避免ArkTS环境冗余切换，耗时短 |
 
 JSBridge优化方案适用于ArkWeb应用侧与前端网页通信场景，开发者可根据应用架构选择合适的业务通信机制：
 
@@ -849,7 +847,7 @@ JSBridge优化方案适用于ArkWeb应用侧与前端网页通信场景，开发
 2.应用使用ArkTS、C++语言混合开发，或本身应用结构较贴近于小程序架构，自带C++侧环境，推荐使用ArkWeb在NDK侧提供的OH_NativeArkWeb_RunJavaScript及OH_NativeArkWeb_RegisterJavaScriptProxy接口实现JSBridge功能。
 
 > 说明
-> 开发者需根据当前业务区分是否存在C++侧环境（较为显著标志点为当前应用是否使用了NAPI技术进行开发，若是则该应用具备C++侧环境）。
+> 开发者需根据当前业务区分是否存在C++侧环境（较为显著标志点为当前应用是否使用了Node API技术进行开发，若是则该应用具备C++侧环境）。
 > 具备C++侧环境的应用开发，可使用ArkWeb提供的NDK侧JSBridge接口。
 > 不具备C++侧环境的应用开发，可使用ArkWeb侧JSBridge接口。
 
@@ -858,16 +856,16 @@ JSBridge优化方案适用于ArkWeb应用侧与前端网页通信场景，开发
 
 #### 原理介绍
 
-异步JSBridge调用适用于H5侧调用Native函数场景下，将用户指定的JSBridge接口的调用抛出后，不等待执行结果，
+异步JSBridge调用适用于H5侧调用原生或C++侧注册得JSBridge函数场景下，将用户指定的JSBridge接口的调用抛出后，不等待执行结果，
 以避免在ArkUI主线程负载重时JSBridge同步调用可能导致Web线程等待IPC时间过长，从而造成阻塞的问题。
 
 #### 实践案例
 
 使用ArkTS接口实现JSBridge通信
 
-【反例】
+【案例一】
 
-1.只注册同步函数
+步骤1.只注册同步函数
 ```typescript
 import webview from '@ohos.web.webview';
 // 定义ETS侧对象及函数
@@ -976,7 +974,7 @@ struct Index {
 }
 ```
 
-2.H5侧调用JSBridge函数
+步骤2.H5侧调用JSBridge函数
 ```html
 <!DOCTYPE html>
 <html lang="en">
@@ -1027,9 +1025,9 @@ struct Index {
 </html>
 ```
 
-【正例】
+【案例二】
 
-1.使用registerJavaScriptProxy或javaScriptProxy注册异步函数或异步同步共存
+步骤1.使用registerJavaScriptProxy或javaScriptProxy注册异步函数或异步同步共存
 ```typescript
 //registerJavaScriptProxy方式注册
 Button('refresh')
@@ -1059,16 +1057,16 @@ Web({src: $rawfile('index.html'),controller: this.controller}).javaScriptAccess(
 Web({src: $rawfile('index.html'),controller: this.controller})
   .javaScriptAccess(true)
   .javaScriptProxy({
-    object: this.testObj,
+    object: this.testObjtest,
     name:"objName",
     methodList: ["test","toString"],
     //指定异步函数列表
-    asynvMethodList: ["test","toString"],
+    asyncMethodList: ["test","toString"],
     controller: this.controller
   })
 ```
 
-2.H5侧调用JSBridge函数与反例中一致
+步骤2.H5侧调用JSBridge函数与反例中一致
 
 #### 总结
 
@@ -1147,7 +1145,7 @@ void RegisterCallback(const char *webTag) {
 ```
 
 
-### 预编译JavaScript生成字节码缓存
+### 预编译JavaScript生成字节码缓存（Code Cache）
 
 #### 原理介绍
 
@@ -1160,16 +1158,16 @@ void RegisterCallback(const char *webTag) {
 1. 仅使用HTTP或HTTPS协议请求的JavaScript文件可以进行预编译操作。
 2. 不支持使用了ES6 Module的语法的JavaScript文件生成预编译字节码缓存。
 3. 通过配置参数中响应头中的E-Tag、Last-Modified对应的值标记JavaScript对应的缓存版本，对应的值发生变动则更新字节码缓存。
+4. 不支持本地JavaScript文件预编译缓存。
 
 #### 实践案例
 
-【反例】
+【不推荐用法】
 
 在未使用预编译JavaScript前提下，启动加载Web页面
 
 ```typescript
 import web_webview from '@ohos.web.webview';
-import { hiTraceMeter } from '@kit.PerformanceAnalysisKit';
 
 @Entry
 @Component
@@ -1181,8 +1179,6 @@ struct Index {
       // 在适当的时机加载业务用Web组件，本例以Button点击触发为例
       Button('加载页面')
         .onClick(() => {
-          // 性能打点
-          hiTraceMeter.startTrace('unPrecompileJavaScript', 1);
           // url请替换为真实地址
           this.controller.loadUrl('https://www.example.com/b.html');
         })
@@ -1192,8 +1188,6 @@ struct Index {
           console.info(`load page begin: ${event?.url}`);
         })
         .onPageEnd((event) => {
-          // 性能打点
-          hiTraceMeter.finishTrace('unPrecompileJavaScript', 1);
           console.info(`load page end: ${event?.url}`);
         })
     }
@@ -1201,12 +1195,12 @@ struct Index {
 }
 ```
 
-点击“加载页面”按钮，性能打点数据如下，unPrecompileJavaScript进程中的Duration为加载页面开始到结束的耗时：
+点击“加载页面”按钮，性能打点数据如下，getMessageData进程中的Duration为加载页面开始到结束的耗时：
 
 ![](images/web_js_un_pre_compile.png)
 
 
-【正例】
+【推荐用法】
 
 使用预编译JavaScript生成字节码缓存，具体步骤如下：
 
@@ -1265,7 +1259,7 @@ Web({ src: 'https://www.example.com/a.html', controller: this.controller })
 ```
 
 
-点击“加载页面”按钮，性能打点数据如下，precompileJavaScript进程中的Duration为加载页面开始到结束的耗时：
+点击“加载页面”按钮，性能打点数据如下，getMessageData进程中的Duration为加载页面开始到结束的耗时：
 
 ![](images/web_js_pre_compile.png)
 
@@ -1280,8 +1274,8 @@ Web({ src: 'https://www.example.com/a.html', controller: this.controller })
 
 | **页面加载方式** | **耗时(局限不同设备和场景，数据仅供参考)**  | **说明** |
 | ------ | ------- | ------------------------------------- |
-| 直接加载Web页面  | 2192ms | 在触发页面加载时才进行JavaScript编译，增加加载时间 |
-| 预编译JavaScript生成字节码缓存  | 221ms | 加载页面前完成预编译JavaScript，节省了跳转页面首次加载的编译时间 |
+| 直接加载Web页面  | 3183ms | 在触发页面加载时才进行JavaScript编译，增加加载时间 |
+| 预编译JavaScript生成字节码缓存  | 268ms | 加载页面前完成预编译JavaScript，节省了跳转页面首次加载的编译时间 |
 
 
 
@@ -1300,7 +1294,7 @@ Web({ src: 'https://www.example.com/a.html', controller: this.controller })
 
 ##### 场景一 调用ArkTS接口， webview.WebviewController.customizeSchemes(schemes: Array<WebCustomScheme>): void
 
-【反例】
+【不推荐用法】
 
 直接加载包含自定义协议的JavaScript的Web页面
 
@@ -1367,14 +1361,13 @@ struct Index {
 ![](images/web_schemes_un_customize.png)
 
 
-【正例】
+【推荐用法】
 
-支持自定义协议js生成字节码缓存，具体步骤如下：
+支持自定义协议JS生成字节码缓存，具体步骤如下：
 
 1. 将scheme对象属性isCodeCacheSupported设置为true，支持自定义协议的JavaScript生成字节码缓存。
 
 ```typescript
-// xxx.ets
 scheme: webview.WebCustomScheme = { schemeName: 'scheme', isSupportCORS: true, isSupportFetch: true, isCodeCacheSupported: true };
 ```
 
@@ -1438,7 +1431,7 @@ Web({
 
 ##### 场景二 调用Native接口，int32_t OH_ArkWeb_RegisterCustomSchemes(const char * scheme, int32_t option)
 
-【反例】
+【不推荐用法】
 
 通过网络拦截接口对Web组件发出的请求进行拦截，Demo工程构建请参考[拦截Web组件发起的网络请求](https://gitee.com/openharmony/docs/blob/master/zh-cn/application-dev/web/web-scheme-handler.md)
 
@@ -1448,9 +1441,9 @@ Web({
 ![](images/web_schemes_un_registe.png)
 
 
-【正例】
+【推荐用法】
 
-支持将scheme的JavaScript资源生成code cache，具体步骤如下：
+支持将自定义协议的JavaScript资源生成code cache，具体步骤如下：
 
 1. 注册三方协议配置时，传入ARKWEB_SCHEME_OPTION_CODE_CACHE_ENABLED参数。
 
@@ -1506,12 +1499,12 @@ export default class EntryAbility extends UIAbility {
 
 
 
-#### 总结(以ArkTS性能数据举例)
+#### 总结(以Native接口性能数据举例)
 
 | **页面加载方式** | **耗时(局限不同设备和场景，数据仅供参考)**  | **说明** |
 | ------ | ------- | ------------------------------------- |
-| 直接加载Web页面  | 37ms | 在触发页面加载时才进行JavaScript编译，增加加载时间 |
-| 自定义协议的JavaScript生成字节码缓存  | 34ms | 支持自定义协议头的JS文件在第二次加载JS时生成code cache,节约了第三次及之后的页面加载或跳转的自定义协议JS文件的编译时间，提升了页面加载和跳转的性能 |
+| 直接加载Web页面  | 8ms | 在触发页面加载时才进行JavaScript编译，增加加载时间 |
+| 自定义协议的JavaScript生成字节码缓存  | 4ms | 支持自定义协议头的JS文件在第二次加载JS时生成code cache,节约了第三次及之后的页面加载或跳转的自定义协议JS文件的编译时间，提升了页面加载和跳转的性能 |
 
 
 
@@ -1531,11 +1524,12 @@ export default class EntryAbility extends UIAbility {
 6. 仅支持通过HTML中的标签加载。
 7. 如果业务网页中的script标签使用了crossorigin属性，则必须在接口的responseHeaders参数中设置Cross-Origin响应头的值为anoymous或use-credentials。
 8. 当调用web_webview.WebviewController.SetRenderProcessMode(web_webview.RenderProcessMode.MULTIPLE)接口后，应用会启动多渲染进程模式，此方案在此场景下不会生效。
+9. 单次调用最大支持注入30个资源，单个资源最大支持10Mb。
 
 
 #### 实践案例
 
-【反例】
+【不推荐用法】
 
 直接加载Web页面
 
@@ -1566,11 +1560,11 @@ struct Index {
 ![](images/web_resource_un_offline.png)
 
 
-【正例】
+【推荐用法】
 
 使用资源免拦截注入加载Web页面，请参考以下步骤：
 
-1. 创建资源对象
+1. 创建资源配置
 
 ```typescript
 interface ResourceConfig {
@@ -1644,8 +1638,8 @@ Web({ src: 'https://www.example.com/a.html', controller: this.controller })
 
 | **页面加载方式** | **耗时(局限不同设备和场景，数据仅供参考)**  | **说明** |
 | ------ | ------- | ------------------------------------- |
-| 直接加载Web页面  | 380ms | 在触发页面加载时才发起资源请求，增加页面加载时间 |
-| 使用离线资源免拦截注入加载Web页面  | 123ms | 提前完成了离线资源的加载与注入，节省了网络请求时间 |
+| 直接加载Web页面  | 1312ms | 在触发页面加载时才发起资源请求，增加页面加载时间 |
+| 使用离线资源免拦截注入加载Web页面  | 74ms | 将资源预置在内存中，节省了网络请求时间 |
 
 
 
@@ -1662,7 +1656,7 @@ Web({ src: 'https://www.example.com/a.html', controller: this.controller })
 
 #### 实践案例
 
-【反例】
+【不推荐用法】
 
 使用字符串格式的数据做拦截替换
 
@@ -1700,12 +1694,12 @@ struct Index {
 }
 ```
 
-资源替换耗时如图所示，getMessageData william someFunction took后的时间页面加载资源的耗时：
+资源替换耗时如图所示，getMessageData ... someFunction took后的时间页面加载资源的耗时：
 
 ![](images/web_send_response_data_string.png)
 
 
-【正例】
+【推荐用法】
 
 使用ArrayBuffer格式的数据做拦截替换
 
@@ -1755,7 +1749,7 @@ struct Index {
 | **页面加载方式** | **耗时(局限不同设备和场景，数据仅供参考)**  | **说明** |
 | ------ | ------- | ------------------------------------- |
 | 使用string格式的数据做拦截替换  | 34ms | Web组件内部数据传输仍需要转换为ArrayBuffer，增加数据处理步骤，增加启动耗时 |
-| 使用ArrayBuffer格式的数据做拦截替换  | 13ms | Web组件内部对ArrayBuff格式数据传输方式进行优化，减少启动耗时 |
+| 使用ArrayBuffer格式的数据做拦截替换  | 13ms | 接口直接支持ArrayBuffer格式，节省了转换时间，同时对ArrayBuffer格式的数据传输方式进行了优化，进一步减少耗时 |
 
 
 
