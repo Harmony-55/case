@@ -1,20 +1,20 @@
-# ArrayBuffer的线程间数据传输方法实现
+# ArrayBuffer序列化和转移
 
 ## 简介
 
-在应用开发中，为了避免主线程阻塞，提高应用性能，需要将一些耗时操作放在子线程中执行。此时，子线程就需要访问主线程中的数据。ArkTS采用了基于[消息通信的Actor并发模型](https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/arkts-utils/actor-model-development-samples.md/#actor模型)，不需要开发者去面对锁带来的一系列复杂偶发问题，同时并发度也相对较高。由于Actor并发模型具有内存隔离的特性，所以跨线程传输[普通对象](https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/arkts-utils/serialization-support-types.md/&E6%99%AE%E9%80%9A%E5%AF%B9%E8%B1%A1)时是使用拷贝的方式进行传递，就会导致这样一种现象：同一份数据，在主线程和子线程内分别占用一份内存。在数据量较小时，对应用性能不会有明显的影响；但是如果数据量较大时（比如传递一个音频或者视频数据），就可能会因为占用内存较多，内存资源不足，影响其他任务的执行。
+在应用开发中，为了避免主线程阻塞，提高应用性能，需要将一些耗时操作放在子线程中执行。此时，子线程就需要访问主线程中的数据。ArkTS采用了基于[消息通信的Actor并发模型](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/actor-model-development-samples-V5#actor模型)，不需要开发者去面对锁带来的一系列复杂偶发问题，同时并发度也相对较高。由于Actor并发模型具有内存隔离的特性，所以跨线程传输[普通对象](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/serialization-support-types-V5#普通对象)时是使用拷贝的方式进行传递，就会导致这样一种现象：同一份数据，在主线程和子线程内分别占用一份内存。在数据量较小时，对应用性能不会有明显的影响；但是如果数据量较大时（比如传递一个音频或者视频数据），就可能会因为占用内存较多，内存资源不足，影响其他任务的执行。
 
-除了普通对象，ArkTS还支持在线程间传递ArrayBuffer对象。这是一种[可转移对象](https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/arkts-utils/serialization-support-types.md/&E5%8F%AF%E8%BD%AC%E7%A7%BB%E5%AF%B9%E8%B1%A1)，传递时不需要进行拷贝，所以不会出现同一份数据占用两份内存的情况。本篇文章将通过示例代码，对比两种数据对象在线程间传递时的性能数据，同时给出优化建议，使开发者可以更好的实现线程间大数据的传输。
+除了普通对象，ArkTS还支持在线程间传递ArrayBuffer对象。这是一种[可转移对象](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/serialization-support-types-V5#普通对象)，传递时不需要进行拷贝，所以不会出现同一份数据占用两份内存的情况。本篇文章将通过示例代码，对比两种数据对象在线程间传递时的性能数据，同时给出优化建议，使开发者可以更好地实现线程间大数据的传输。
 
-关于多线程的使用和原理，可参考[OpenHarmony多线程能力场景化示例实践](https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/performance/multi_thread_capability.md/)，本文将不再详细讲述。
+关于多线程的使用和原理，可参考[OpenHarmony多线程能力场景化示例实践](multi_thread_capability.md)，本文将不再详细讲述。
 
 ## 场景示例
 
-在应用开发中，会遇到需要进行图片处理的场景（比如需要调整一张图片的亮度、饱和度、大小等），为了避免阻塞主线程，可以将图片传递到子线程中执行这些操作。下面将分别通过复制和转移的方式，将图片传递到子线程中，并对比两种方式的性能数据。
+在应用开发中，会遇到需要进行图片处理的场景（比如需要调整一张图片的亮度、饱和度、大小等），为了避免阻塞主线程，可以将图片传递到子线程中执行这些操作。下面将分别通过拷贝和转移的方式，将图片传递到子线程中，并对比两种方式的性能数据。
 
 ### 使用拷贝方式传递
 
-在ArkTS中，TaskPool传递ArrayBuffer数据时，默认使用转移的方式，通过调用task.setTransferList([])接口，可以切换成拷贝的方式。详细代码请参考[ThreadDataTransfer](https://gitee.com/openharmony/applications_app_samples/tree/master/code/Performance/PerformanceLibrary/feature/ThreadDataTransfer)。
+在ArkTS中，TaskPool传递ArrayBuffer数据时，默认使用转移的方式，通过调用task.setTransferList([])接口，可以切换成拷贝的方式。
 
 首先，实现一个需要在Task中执行的用于调整饱和度的接口。
 
@@ -38,11 +38,11 @@ function createImageTask(arrayBuffer: ArrayBuffer, lastAdjustData: number, curre
   }
   return task;
 }
-......
+// ...
 // 创建taskNum个Task
 for (let i: number = 0; i < taskNum; i++) {
   let arrayBufferSlice: ArrayBuffer = arrayBuffer.slice(arrayBuffer.byteLength / taskNum * i, arrayBuffer.byteLength / taskNum * (i + 1));
-  // 使用复制方式传入ArrayBuffer，所以isParamsByTransfer是false
+  // 使用拷贝方式传入ArrayBuffer，所以isParamsByTransfer是false
   taskPoolGroup.addTask(createImageTask(arrayBufferSlice, lastAdjustData, currentAdjustData, isParamsByTransfer));
 }
 let start: number = new Date().getTime();
@@ -56,13 +56,13 @@ taskpool.execute(taskPoolGroup).then((data: ArrayBuffer[]) => {
 }).catch((e: BusinessError) => {
   Logger.error(e.message);
 })
-......
+// ...
 ```
 
 最后，主线程接收到Task执行完毕后返回的ArrayBuffer数据，转换为PixelMap后在Image组件上显示。
 ```typescript
 // code/Performance/PerformanceLibrary/feature/ThreadDataTransfer/src/main/ets/view/AdjustImageView.ets
-......
+// ...
 // 将处理后的ArrayBuffer转换为PixelMap，并在Image组件上显示
 pixelMapProcessByTaskPool(this.pixelMap, this.lastAdjustData, this.currentAdjustData, this.currentTaskNum, 
   this.isParamsByTransfer, (data: ArrayBuffer) => {
@@ -77,7 +77,7 @@ pixelMapProcessByTaskPool(this.pixelMap, this.lastAdjustData, this.currentAdjust
     });
   }
 });
-......
+// ...
 ```
 编译运行后，通过脚本工具抓取Trace并在SmartPerf Host中查看，如图1所示。其中，All Heap表示应用占用的内存，BeforePassParameter表示ArrayBuffer开始从主线程传递到子线程，AfterPassParameter表示子线程收到完整的ArrayBuffer数据。
 
@@ -89,7 +89,7 @@ pixelMapProcessByTaskPool(this.pixelMap, this.lastAdjustData, this.currentAdjust
 
 ### 使用转移方式传递
 
-在TaskPool中，传递ArrayBuffer数据，是默认使用转移方式的，所以在上面示例的基础上，去除task.setTransferList([])接口就可以实现。详细代码请参考[ThreadDataTransfer](https://gitee.com/openharmony/applications_app_samples/tree/master/code/Performance/PerformanceLibrary/feature/ThreadDataTransfer)。
+在TaskPool中，传递ArrayBuffer数据，是默认使用转移方式的，所以在上面示例的基础上，去除task.setTransferList([])接口就可以实现。
 ```typescript
 // code/Performance/PerformanceLibrary/feature/ThreadDataTransfer/src/main/ets/utils/TreadUtil.ets
 // 创建Task，传入数据
@@ -100,7 +100,7 @@ function createImageTask(arrayBuffer: ArrayBuffer, lastAdjustData: number, curre
   }
   return task;
 }
-......
+// ...
 // 创建taskNum个Task
 for (let i: number = 0; i < taskNum; i++) {
   let arrayBufferSlice: ArrayBuffer = arrayBuffer.slice(arrayBuffer.byteLength / taskNum * i, arrayBuffer.byteLength / taskNum * (i + 1));
@@ -118,20 +118,24 @@ taskpool.execute(taskPoolGroup).then((data: ArrayBuffer[]) => {
 }).catch((e: BusinessError) => {
   Logger.error(e.message);
 })
-......
+// ...
 ```
 
 编译运行后，通过脚本工具抓取Trace并在SmartPerf Host中查看，如图2所示。
 
 图2 转移方式Trace泳道图
 
-![img](figures/thread_data_transfer_image_02.jpg)
+![image-20240726120720219](figures/thread_data_transfer_image_02.jpg)
 
 在图2中可以看到，ArrayBuffer传递到TaskPool时，内存并没有明显的变化，耗时只有5.2ms。
 
 ### 性能对比
 
-通过对比上面两个场景中的Trace数据可以发现，转移方式相对于复制方式，内存占用明显变少，耗时也减少了72%。这是因为通过拷贝方式传递数据时，会将ArrayBuffer对象复制一次，不仅会多占用了一部分内存，还会消耗一定的时间进行复制对象的序列化操作；而通过转移的方式传递数据时，并不需要将传递的对象复制一次，而是通过地址转移进行序列化，将ArrayBuffer的内存资源从原始的缓冲区分离出来，附加到子线程TaskPool创建的缓冲区对象中，也就是将ArrayBuffer的所有权从主线程移交给了子线程TaskPool。所以使用转移方式，可以减少线程间传递数据时的内存占用和CPU耗时。
+通过对比上面两个场景中的Trace数据可以发现，相对于拷贝，转移的内存占用明显变少，耗时也减少了72%。
+
+使用拷贝方式传递数据时，会将ArrayBuffer对象拷贝一次。不仅会多占用了一部分内存，还会消耗一定的时间进行拷贝对象的序列化操作。而通过转移的方式传递数据时，并不需要将传递的对象拷贝一次，而是通过地址转移进行序列化，将ArrayBuffer的内存资源从原始的缓冲区分离出来，附加到子线程TaskPool创建的缓冲区对象中，也就是将ArrayBuffer的所有权从主线程移交给了子线程。
+
+所以，使用转移方式，可以减少线程间传递数据时的内存占用和CPU耗时。
 
 ## 使用建议
 
@@ -144,7 +148,7 @@ taskpool.execute(taskPoolGroup).then((data: ArrayBuffer[]) => {
 下面将通过示例代码说明如何进一步优化图片处理的时间。详细代码请参考[ThreadDataTransfer](https://gitee.com/openharmony/applications_app_samples/tree/master/code/Performance/PerformanceLibrary/feature/ThreadDataTransfer)。
 ```typescript
 // code/Performance/PerformanceLibrary/feature/ThreadDataTransfer/src/main/ets/utils/TreadUtil.ets
-......
+// ...
 // 根据传入的taskNum，创建对应数量的Task
 export async function pixelMapProcessByTaskPool(pixelMap: image.PixelMap, lastAdjustData: number, currentAdjustData: number, taskNum: number, isParamsByTransfer: boolean, callback?: Callback<ArrayBuffer>): Promise<void> {
   let arrayBuffer: ArrayBuffer = await convertPixelMapToArrayBuffer(pixelMap);
@@ -190,3 +194,7 @@ export async function pixelMapProcessByTaskPool(pixelMap: image.PixelMap, lastAd
 | 20         | 5                | 3.526                | 2.015             |
 
 因此，在分段传输大数据时，需要合理调整子线程的数量和传入子线程的数据量，加快子线程处理速度，同时减少对其他功能的影响，提升用户的应用体验。
+
+## 相关示例
+
+[ArrayBuffer序列化和转移示例代码](https://gitee.com/openharmony/applications_app_samples/tree/master/code/Performance/PerformanceLibrary/feature/ThreadDataTransfer)
