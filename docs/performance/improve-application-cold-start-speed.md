@@ -14,7 +14,7 @@
 
 ### 设置合适分辨率的startWindowIcon
 
-如果启动页图标分辨率过大，解码耗时会影响应用的启动速度，建议启动页图标分辨率不超过256像素*256像素，如下所示：
+该优化场景仅支持rk3568开发板。如果启动页图标分辨率过大，解码耗时会影响应用的启动速度，建议启动页图标分辨率不超过256像素*256像素，如下所示：
 
 ```json
     "abilities": [
@@ -41,12 +41,14 @@
     ]
 ```
 
-下面使用DevEco Studio内置的Profiler中的启动分析工具Launch，对使用优化前的启动页图标（4096像素\*4096像素）及使用优化后的启动页图标（144像素\*144像素）的启动性能进行对比分析。下面是Launch工具抓取的Process Creating（应用进程创建）耗时，对比数据如下（性能耗时数据因设备型号版本而异，以实测为准）：
+下面使用[SmartPerf](https://gitee.com/openharmony/developtools_smartperf_host)工具，对使用优化前的启动页图标（4096像素\*4096像素）及使用优化后的启动页图标（144像素\*144像素）的启动性能进行对比分析。分析阶段的起点为点击应用图标打开应用时触发的触摸事件（即`ProcessTouchEvent`的结束点），阶段终点为应用第一次接到vsync（即`H:ReceiveVsync dataCount:24Bytes now:timestamp expectedEnd:timestamp vsyncId:int`的开始点）。
 
-|                        | Process Creating阶段时长（ms） |
-| ---------------------- | ------------------------------ |
-| 使用优化前的启动页图标 |              97                |
-| 使用优化后的启动页图标 |              87                |
+对比数据如下（性能耗时数据因设备版本而异，以实测为准）：
+
+|                        | 阶段时长（ms） |
+| ---------------------- | -------------- |
+| 使用优化前的启动页图标 |      998.6     |
+| 使用优化后的启动页图标 |      722.5     |
 
 可见阶段时长已缩短，故设置合适分辨率的startWindowIcon对缩短应用进程创建&初始化阶段耗时是有效的。
 
@@ -62,28 +64,15 @@
 
 ```ts
 // 优化减少import的模块
-// import ability from '@ohos.ability.ability';
-// import dataUriUtils from '@ohos.ability.dataUriUtils';
-// import errorCode from '@ohos.ability.errorCode';
-// import featureAbility from '@ohos.ability.featureAbility';
-// import particleAbility from '@ohos.ability.particleAbility';
-// import wantConstant from '@ohos.ability.wantConstant';
-// import common from '@ohos.app.ability.common';
-// import Configuration from '@ohos.app.ability.Configuration';
-// import contextConstant from '@ohos.app.ability.contextConstant';
-// import ConfigurationConstant from '@ohos.app.ability.ConfigurationConstant';
-// import FormExtensionAbility from '@ohos.app.form.FormExtensionAbility';
-// import GesturePath from '@ohos.accessibility.GesturePath';
-// import GesturePoint from '@ohos.accessibility.GesturePoint';
-// import distributedAccount from '@ohos.account.distributedAccount';
-// import osAccount from '@ohos.account.osAccount';
-// import webview from '@ohos.web.webview';
+// import { particleAbility, featureAbility, wantConstant } from '@kit.AbilityKit';
+// import { FormExtensionAbility } from '@kit.FormKit';
+// import { GesturePath, GesturePoint } from '@kit.AccessibilityKit';
+// import { distributedAccount, BusinessError, osAccount } from '@kit.BasicServicesKit';
+// import { webview } from '@kit.ArkWeb';
 
-import AbilityConstant from '@ohos.app.ability.AbilityConstant';
-import UIAbility from '@ohos.app.ability.UIAbility';
-import Want from '@ohos.app.ability.Want';
-import window from '@ohos.window';
-import logger from '../common/Logger';
+import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
+import { window } from '@kit.ArkUI';
+import { hilog } from '@kit.PerformanceAnalysisKit';
 
 export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
@@ -176,25 +165,25 @@ const DELAYED_TIME = 1000;
 
 export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
-    logger.info('Ability onCreate');
+    hilog.info(0x0000, 'testTag', 'Ability onCreate');
     // 耗时操作
     // this.computeTask();
     this.computeTaskAsync(); // 异步任务
   }
 
   onDestroy(): void {
-    logger.info('Ability onDestroy');
+    hilog.info(0x0000, 'testTag', 'Ability onDestroy');
   }
 
   onWindowStageCreate(windowStage: window.WindowStage): void {
-    logger.info('Ability onWindowStageCreate');
+    hilog.info(0x0000, 'testTag', 'Ability onWindowStageCreate');
 
     windowStage.loadContent('pages/Index', (err, data) => {
       if (err.code) {
-        logger.error('Failed to load the content. Cause: ' + JSON.stringify(err) ?? '');
+        hilog.error(0x0000, 'testTag', 'Failed to load the content. Cause: ' + JSON.stringify(err) ?? '');
         return;
       }
-      logger.info('Succeeded in loading the content. Data: ' + JSON.stringify(data) ?? '');
+      hilog.info(0x0000, 'testTag', 'Succeeded in loading the content. Data: ' + JSON.stringify(data) ?? '');
     });
 
     // 耗时操作
@@ -203,18 +192,18 @@ export default class EntryAbility extends UIAbility {
   }
 
   onWindowStageDestroy(): void {
-    logger.info('Ability onWindowStageDestroy');
+    hilog.info(0x0000, 'testTag', 'Ability onWindowStageDestroy');
   }
 
   onForeground(): void {
-    logger.info('Ability onForeground');
+    hilog.info(0x0000, 'testTag', 'Ability onForeground');
     // 耗时操作
     // this.computeTask();
     this.computeTaskAsync(); // 异步任务
   }
 
   onBackground(): void {
-    logger.info('Ability onBackground');
+    hilog.info(0x0000, 'testTag', 'Ability onBackground');
   }
 
   computeTask(): void {
