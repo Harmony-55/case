@@ -407,3 +407,28 @@ struct Reuse {
 ```
 
 上述正例操作中，通过耗时函数count生成的结果不变，可以将其放到页面初始渲染时执行一次，将结果赋值给this.sum。在复用组件的参数传递时，通过this.sum来进行。
+
+7.在状态更新下，建议使用状态变量更新值，而非使用普通变量，@reusable将对非状态变量裁剪，引发失效；诸如黑白模式切换等建议使用@State更新状态更新值，或者$r 直接取值，其他
+业务场景同样适用：
+反例：
+// 示意代码   黑白模式切换颜色不跟随系统
+style:BigPicCardStyle=new BigPicCardStyle()
+// 示意代码 
+  build() {
+    Column() {
+      Text('子组件' + this.desc)
+        .fontSize(30)
+        .forntColor(this.style.titleStyle.frontColor)
+    }
+  }
+正例：
+// 示意代码   使用@State 黑白模式切换颜色跟随系统 $r亦可
+@State style:BigPicCardStyle=new BigPicCardStyle()
+// 示意代码 
+  build() {
+    Column() {
+      Text('子组件' + this.desc)
+        .fontSize(30)
+        .forntColor(this.style.titleStyle.frontColor)
+    }
+  }
