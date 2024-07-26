@@ -659,7 +659,7 @@ struct Index {
         Button('runJS hello')
           .fontSize(12)
           .onClick(() => {
-            console.info(`${new Date().getTime()}`);
+            console.info('start:---->'+new Date().getTime());
             testNapi.runJavaScript(this.webTag, "runJSRetStr(\"" + "hello" + "\")");
           })
       }.height('20%')
@@ -832,15 +832,15 @@ runJS.html作为应用前端页面：
 
 ![img.png](images/web_jsbridge_ndk_h5_screen.png)
 
-经过多轮测试，可以得出从点击原生button到h5触发runJSRetStr方法，耗时约2ms~4ms。
+经过多轮测试，可以得出从点击原生button到h5触发runJSRetStr方法，耗时约2ms~6ms。
 
 
 #### 总结
 
 | **通信方式**            | **耗时(局限不同设备和场景，数据仅供参考)** | **说明**            |
-|---------------------|------------------|-------------------|
-| ArkWeb实现与前端页面通信     | 7ms~9ms   | ArkTS环境冗余切换,耗时较长  |
-| ArkWeb、c++实现与前端页面通信 | 2ms~4ms    | 避免ArkTS环境冗余切换，耗时短 |
+|---------------------|--------------------------|-------------------|
+| ArkWeb实现与前端页面通信     | 7ms~9ms                  | ArkTS环境冗余切换,耗时较长  |
+| ArkWeb、c++实现与前端页面通信 | 2ms~6ms                  | 避免ArkTS环境冗余切换，耗时短 |
 
 JSBridge优化方案适用于ArkWeb应用侧与前端网页通信场景，开发者可根据应用架构选择合适的业务通信机制：
 
@@ -849,7 +849,7 @@ JSBridge优化方案适用于ArkWeb应用侧与前端网页通信场景，开发
 2.应用使用ArkTS、C++语言混合开发，或本身应用结构较贴近于小程序架构，自带C++侧环境，推荐使用ArkWeb在NDK侧提供的OH_NativeArkWeb_RunJavaScript及OH_NativeArkWeb_RegisterJavaScriptProxy接口实现JSBridge功能。
 
 > 说明
-> 开发者需根据当前业务区分是否存在C++侧环境（较为显著标志点为当前应用是否使用了NAPI技术进行开发，若是则该应用具备C++侧环境）。
+> 开发者需根据当前业务区分是否存在C++侧环境（较为显著标志点为当前应用是否使用了Node API技术进行开发，若是则该应用具备C++侧环境）。
 > 具备C++侧环境的应用开发，可使用ArkWeb提供的NDK侧JSBridge接口。
 > 不具备C++侧环境的应用开发，可使用ArkWeb侧JSBridge接口。
 
@@ -858,16 +858,16 @@ JSBridge优化方案适用于ArkWeb应用侧与前端网页通信场景，开发
 
 #### 原理介绍
 
-异步JSBridge调用适用于H5侧调用Native函数场景下，将用户指定的JSBridge接口的调用抛出后，不等待执行结果，
+异步JSBridge调用适用于H5侧调用原生或C++侧注册得JSBridge函数场景下，将用户指定的JSBridge接口的调用抛出后，不等待执行结果，
 以避免在ArkUI主线程负载重时JSBridge同步调用可能导致Web线程等待IPC时间过长，从而造成阻塞的问题。
 
 #### 实践案例
 
 使用ArkTS接口实现JSBridge通信
 
-【反例】
+【案例一】
 
-1.只注册同步函数
+步骤1.只注册同步函数
 ```typescript
 import webview from '@ohos.web.webview';
 // 定义ETS侧对象及函数
@@ -976,7 +976,7 @@ struct Index {
 }
 ```
 
-2.H5侧调用JSBridge函数
+步骤2.H5侧调用JSBridge函数
 ```html
 <!DOCTYPE html>
 <html lang="en">
@@ -1027,9 +1027,9 @@ struct Index {
 </html>
 ```
 
-【正例】
+【案例二】
 
-1.使用registerJavaScriptProxy或javaScriptProxy注册异步函数或异步同步共存
+步骤11.使用registerJavaScriptProxy或javaScriptProxy注册异步函数或异步同步共存
 ```typescript
 //registerJavaScriptProxy方式注册
 Button('refresh')
@@ -1059,11 +1059,11 @@ Web({src: $rawfile('index.html'),controller: this.controller}).javaScriptAccess(
 Web({src: $rawfile('index.html'),controller: this.controller})
   .javaScriptAccess(true)
   .javaScriptProxy({
-    object: this.testObj,
+    object: this.testObjtest,
     name:"objName",
     methodList: ["test","toString"],
     //指定异步函数列表
-    asynvMethodList: ["test","toString"],
+    asyncMethodList: ["test","toString"],
     controller: this.controller
   })
 ```
