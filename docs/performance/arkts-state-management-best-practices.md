@@ -89,6 +89,23 @@ struct Parent {
 }
 ```
 
+【性能对比】
+
+使用Profiler工具分别抓取优化前后耗时(H:FlushLayoutTask)进行对比分析。
+
+**优化前@Prop耗时：**
+
+![](figures/arkts_state_management_Prop.png)
+
+**优化后@ObjectLink耗时：**
+
+![](figures/arkts_state_management_ObjectLink.png)
+
+|  | **组件创建耗时**  | **说明** |
+| ------ | ------- | ------------------------------------- |
+| 优化前  | 24ms273μs | @Prop进行了深拷贝，耗时久 |
+| 优化后  | 16ms566μs | @ObjectLink不会进行深拷贝，耗时短 |
+
 
 ## 不使用状态变量强行更新非状态变量关联组件
 
