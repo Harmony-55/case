@@ -21,6 +21,8 @@ import { HelperConstants } from '../constants/HelperConstants';
 import { waterFlowData } from '../data/WaterFlowData';
 import { SceneModuleInfo } from '@ohos/functionalscenes';
 
+const MPCHARTS_HEALTH: string = 'barchart/MpCharts';
+
 @Component
 export struct HelperView {
   windowSize: window.Size = { width: 0, height: 0 };
@@ -49,6 +51,8 @@ export struct HelperView {
     let moduleName: string = this.pageStack.getAllPathName()[size-1].split('/')[0];
     if (this.currentSceneModuleInfo?.category.includes('性能示例')) {
       this.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE_PERFERMANCE.replace("{placeholder}", moduleName);
+    } else if(this.pageStack.getAllPathName()[size-1] === MPCHARTS_HEALTH){
+      this.helperUrl = HelperConstants.HELPER_URL_MPCHARTS_HEALTH;
     } else {
       this.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE.replace("{placeholder}", moduleName);
     }
