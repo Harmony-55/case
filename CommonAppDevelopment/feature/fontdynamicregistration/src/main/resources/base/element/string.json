@@ -41,6 +41,10 @@
       "value": "下载成功！"
     },
     {
+      "name": "fontdynamicregistration_downloading",
+      "value": "下载中..."
+    },
+    {
       "name": "fontdynamicregistration_text_dialog_width",
       "value": "70%"
     },
