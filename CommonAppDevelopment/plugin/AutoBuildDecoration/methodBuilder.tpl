@@ -1,3 +1,3 @@
-  {{functionName}}() : void{
+  {{functionName}}(): void {
     console.log('This is {{functionName}}');
   }
