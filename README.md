@@ -200,7 +200,7 @@
 
 基础特性层为上层的产品定制层提供稳健且丰富的基础功能支持，包括UI组件、基础服务等。同时依赖于下层的公共能力层为其提供通用功能和服务。
 
-首页以[Navigation组件](./CommonAppDevelopment/product/entry/README.md)为基础，通过[路由管理](./CommonAppDevelopment/feature/routermodule/README.md)实现了页面或者模块间的跳转，嵌套了搜索、精品案例轮播、案例瀑布流列表等模块，预览效果如下：
+首页以[Navigation组件](./CommonAppDevelopment/product/entry/README.md)为基础，通过[路由管理](./CommonAppDevelopment/common/routermodule/README.md)实现了页面或者模块间的跳转，嵌套了搜索、精品案例轮播、案例瀑布流列表等模块，预览效果如下：
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/functional_scenes.gif" width="200">
 
@@ -256,7 +256,7 @@
 
 #### 119.自动生成动态路由（0523更新）
 
-本示例将介绍如何使用装饰器和插件，自动生成动态路由表，并通过动态路由跳转到模块中的页面，以及如何使用动态import的方式加载模块。[详细说明文档](./CommonAppDevelopment/feature/routermodule/README_AUTO_GENERATE.md)
+本示例将介绍如何使用装饰器和插件，自动生成动态路由表，并通过动态路由跳转到模块中的页面，以及如何使用动态import的方式加载模块。[详细说明文档](./CommonAppDevelopment/common/routermodule/README_AUTO_GENERATE.md)
 
 #### 118.使用GTest测试C++案例（0521更新）
 
@@ -613,7 +613,7 @@ OhosVideoCache是一个支持边播放边缓存的库，只需要将音视频的
 
 #### 59.自定义路由栈管理（0312更新）
 
-本案例将介绍如何使用路由跳转返回时获取到来源页的模块名以及路径名，在实际场景中同一页面通常会根据不同来源页展示不同的UI。[详细说明文档](./CommonAppDevelopment/feature/routermodule/README_ROUTER_REFERRER.md)
+本案例将介绍如何使用路由跳转返回时获取到来源页的模块名以及路径名，在实际场景中同一页面通常会根据不同来源页展示不同的UI。[详细说明文档](./CommonAppDevelopment/common/routermodule/README_ROUTER_REFERRER.md)
 
 #### 58.左右拖动切换图片效果案例（0304更新）
 
@@ -725,7 +725,7 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
 
 #### 40.短视频切换实现案例（0222更新）
 
-短视频切换在应用开发中是一种常见场景，上下滑动可以切换视频，十分方便。本模块基于Swiper组件和Video组件实现短视频切换功能。[详细说明文档](./CommonAppDevelopment/feature/shortvideo/README_VIDEO_SWITCH.md)
+短视频切换在应用开发中是一种常见场景，上下滑动可以切换视频，十分方便。本模块基于Swiper组件和Video组件实现短视频切换功能。[详细说明文档](./CommonAppDevelopment/feature/shortvideo/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/short_video.gif" width="200">
 
@@ -809,7 +809,7 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
 
 #### 26.动态路由（0219更新）
 
-当前已有新的自动生成动态路由模块，此篇文档后续将不再维护，请移步至新的路由模块文档。详情说明请参考[自动生成动态路由](./CommonAppDevelopment/feature/routermodule/README_AUTO_GENERATE.md)。
+当前已有新的自动生成动态路由模块，此篇文档后续将不再维护，请移步至新的路由模块文档。详情说明请参考[自动生成动态路由](./CommonAppDevelopment/common/routermodule/README_AUTO_GENERATE.md)。
 
 #### 25.状态栏显隐变化案例（0204更新）
 
