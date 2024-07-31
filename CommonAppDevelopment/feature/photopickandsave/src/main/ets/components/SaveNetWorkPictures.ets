@@ -25,10 +25,6 @@ import fs from '@ohos.file.fs';
 import promptAction from '@ohos.promptAction';
 import picker from '@ohos.file.picker';
 
-const PERMISSIONS: Array<Permissions> = [
-  'ohos.permission.READ_MEDIA',
-  'ohos.permission.WRITE_MEDIA'
-];
 
 /**
  * 实现步骤：
@@ -132,9 +128,6 @@ export struct SaveNetWorkPictures {
   }
 
   async aboutToAppear(): Promise<void> {
-    const context = getContext(this) as common.UIAbilityContext;
-    const atManager = abilityAccessCtrl.createAtManager();
-    await atManager.requestPermissionsFromUser(context, PERMISSIONS);
     this.getPicture();
   }
 
