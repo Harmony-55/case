@@ -174,8 +174,37 @@ hvigor/hvigor-config.json5文件中修改配置如下图：
 可参考如下链接：
 https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/arkts-dynamic-import-V5
 
+### 如何快速移植Feature模块
 
+#### 通用场景移植方法
 
+1. 首先需将Feature模块复制粘贴到目标工程子目录下。
+
+   ![img](./Transfer-Feature-1.PNG)
+
+2. 在工程子目录的**build-profile.json**文件内**modules**数组中添加Feature模块名称和路径。
+
+   ![img](./Transfer-Feature-2.PNG)
+
+3. 改变**build-profile.json**文件后，会弹出同步提示，请点击右上角的**Sync Now**按钮。
+
+   ![img](./Transfer-Feature-3.PNG)
+
+4. 可观察项目文件中Feature模块的图标是否变成图中样式，若是则迁移Feature模块成功。
+
+   ![img](./Transfer-Feature-4.PNG)
+
+#### Case案例移植方法
+
+Case案例中很多Feature模块使用了基础库中的场景介绍模块和路由模块，使用上述方法移植后会出现因缺少引用文件导致编译报错的问题，需要开发者手动删除对基础库的引用。
+
+1. 删除模块中基础库相关组件代码。
+
+   ![img](./Transfer-Feature-5.PNG)
+
+2. 删除模块根目录**oh-package.json5**文件**dependencies**字段对基础库的引用。
+
+   ![img](./Transfer-Feature-6.PNG)
 
 
 
