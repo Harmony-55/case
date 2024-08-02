@@ -1,0 +1,56 @@
+{
+  "color": [
+    {
+      "name": "secondarylinkage_white",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "secondarylinkage_lineColor",
+      "value": "#ffcf9861"
+    },
+    {
+      "name": "secondarylinkage_contentItemBcColor",
+      "value": "#ff355ac8"
+    },
+    {
+      "name": "secondarylinkage_contentTextFontColor",
+      "value": "#ff3cc824"
+    },
+    {
+      "name": "secondarylinkage_categorySelectedColor",
+      "value": "#108ee9"
+    },
+    {
+      "name": "secondarylinkage_pageContainerBcColor",
+      "value": "#f1f3f5"
+    },
+    {
+      "name": "secondarylinkage_itemBcColor",
+      "value": "#ccc"
+    },
+    {
+      "name": "font_color_shallow",
+      "value": "#182431"
+    },
+    {
+      "name": "font_color_dark",
+      "value": "#000000"
+    },
+    {
+      "name": "tab_bar_select",
+      "value": "#007DFF"
+    },
+    {
+      "name": "tab_bar_unselect",
+      "value": "#66182431"
+    },
+    {
+      "name": "background_shallow_grey",
+      "value": "#F1F3F5"
+    },
+    {
+      "name": "helper_bindsheet_bgc",
+      "value": "#303643"
+    }
+  ]
+}

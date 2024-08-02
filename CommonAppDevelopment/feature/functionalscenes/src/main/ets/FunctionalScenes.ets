@@ -18,6 +18,7 @@ import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 import { SceneModuleInfo } from './model/SceneModuleInfo';
 import { WaterFlowDataSource } from './model/WaterFlowDataSource';
 import { TAB_DATA, TabDataModel } from './model/TabsData';
+import TabContentNavigation from './model/TabContentNavigation'
 
 /**
  * 主页瀑布流列表
@@ -35,7 +36,8 @@ export struct FunctionalScenes {
     Stack() {
       Column() {
       }
-      .width(this.tabsIndex === index ? $r('app.integer.functional_scenes_tab_bar_background_width1') : $r('app.integer.functional_scenes_tab_bar_background_width2'))
+      .width(this.tabsIndex === index ? $r('app.integer.functional_scenes_tab_bar_background_width1') :
+      $r('app.integer.functional_scenes_tab_bar_background_width2'))
       .backgroundColor(this.tabsIndex === index ? '#0A59F7' : '#000000')
       .opacity(this.tabsIndex === index ? 1 : 0.05)
       .height($r('app.integer.functional_scenes_tab_bar_background_height'))
@@ -127,25 +129,37 @@ export struct FunctionalScenes {
       Tabs({ controller: this.tabsController }) {
         ForEach(TAB_DATA, (tabItem: TabDataModel) => {
           TabContent() {
-            WaterFlow() {
-              LazyForEach(this.dataSource, (waterFlowItem: SceneModuleInfo) => {
-                FlowItem() {
-                  if (tabItem.navData === '全部' || tabItem.navData === waterFlowItem.category) {
-                    methodPoints({ listData: waterFlowItem })
+            if (tabItem.navData !== '性能文章') {
+              WaterFlow() {
+                LazyForEach(this.dataSource, (waterFlowItem: SceneModuleInfo) => {
+                  FlowItem() {
+                    if (tabItem.navData === '全部' || tabItem.navData === waterFlowItem.category) {
+                      methodPoints({ listData: waterFlowItem })
+                    }
                   }
-                }
-              }, (waterFlowItem: SceneModuleInfo) => JSON.stringify(waterFlowItem))
+                }, (waterFlowItem: SceneModuleInfo) => JSON.stringify(waterFlowItem))
+              }
+              .nestedScroll({
+                scrollForward: NestedScrollMode.PARENT_FIRST,
+                scrollBackward: NestedScrollMode.SELF_FIRST
+              })
+              .cachedCount(1)
+              .columnsTemplate('1fr 1fr')
+              .columnsGap($r('app.string.functional_scenes_main_page_water_flow_gap'))
+              .width('100%')
+            } else {
+              Scroll(){
+                TabContentNavigation()
+              }
+              .nestedScroll({
+                scrollForward: NestedScrollMode.PARENT_FIRST,
+                scrollBackward: NestedScrollMode.SELF_FIRST
+              })
             }
-            .nestedScroll({
-              scrollForward: NestedScrollMode.PARENT_FIRST,
-              scrollBackward: NestedScrollMode.SELF_FIRST
-            })
-            .cachedCount(1)
-            .columnsTemplate('1fr 1fr')
-            .columnsGap($r('app.string.functional_scenes_main_page_water_flow_gap'))
-            .width('100%')
           }
           .backgroundColor("#F1F1F1")
+          .align(Alignment.TopStart)
+          .alignSelf(ItemAlign.Start)
         })
       }
       .margin({ top: $r('app.integer.functional_scenes_tab_bar_image_more_row_margin') })
@@ -178,7 +192,9 @@ export struct FunctionalScenes {
 @Reusable
 @Component
 struct methodPoints {
-  @State listData: SceneModuleInfo = new SceneModuleInfo($r("app.media.functional_scenes_address_exchange"), '地址交换动画', 'addressexchange/AddressExchangeView', '动效')
+  @State listData: SceneModuleInfo =
+    new SceneModuleInfo($r("app.media.functional_scenes_address_exchange"), '地址交换动画',
+      'addressexchange/AddressExchangeView', '动效')
   @State screenW: number = px2vp(display.getDefaultDisplaySync().width);
   @State isNeedClear: boolean = false;
   private deviceSize: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
@@ -297,7 +313,7 @@ struct methodPoints {
       }
       if (this.listData !== undefined) {
         // 点击瀑布流Item时，根据点击的模块信息，将页面放入路由栈
-        DynamicsRouter.pushUri(this.listData.appUri,this.listData.param);
+        DynamicsRouter.pushUri(this.listData.appUri, this.listData.param);
       }
     })
   }
