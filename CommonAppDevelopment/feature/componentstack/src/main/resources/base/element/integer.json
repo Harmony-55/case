@@ -166,15 +166,11 @@
     },
     {
       "name": "component_stack_water_flow_column_height",
-      "value": 250
+      "value": 245
     },
     {
       "name": "component_stack_water_flow_column_border_radius",
       "value": 10
-    },
-    {
-      "name": "component_stack_water_flow_padding_bottom",
-      "value": 80
     }
   ]
 }

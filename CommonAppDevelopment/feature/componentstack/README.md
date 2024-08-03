@@ -14,52 +14,48 @@
 
 ### 实现思路
 
-1. 在向上滑动过程中观察到头部组件是处于层级底部，而其他组件覆盖在其上方，为此，选择[Stack组件](src/main/ets/view/ComponentStack.ets)来获取堆叠效果。
+1. 在向上滑动过程中观察到头部组件（头像和二维码布局界面）是处于层级底部，而其他组件覆盖在其上方，为此，选择[Stack组件](src/main/ets/view/ComponentStack.ets)来获取堆叠效果。
 ```javascript
 Stack({ alignContent: Alignment.Top }) {
+  Flex({ justifyContent: FlexAlign.SpaceBetween }) { 
+    // 头像和二维码页面布局代码
+    // ...
+  }
   Scroll(this.scroller) {
-    ...
+    // ...
   }
 }
 ```
-2. 在顶部的可滚动区域，通过使用[Scroll组件](src/main/ets/view/ComponentStack.ets)来获取堆叠效果。
+2. 在搜索栏下方的快捷功能区，向上滑动时，快捷功能区会逐渐隐藏，出现一个横向的新布局的快捷功能区，此处也通过使用[Stack组件](src/main/ets/view/ComponentStack.ets)来获取堆叠效果。
 ```javascript
-Scroll(this.scroller) {
-  Column() {
-    ...
+Stack({ alignContent: Alignment.Top }) { 
+  // 图标背景为白色快捷功能区
+  IconView({
+    isChange: this.isChange,
+    marginSpace: this.marginSpace,
+    opacity1: this.opacity1
+  })
+
+  // Scroll滚动子组件
+  Scroll(this.scroller2) { 
+    // 向上滑动透明的横向快捷区逐渐显示的布局代码
+    // 上图下文字透明背景样式布局代码
+    // 商品列表组件布局代码
+    // ...
   }
 }
 ```
-3. 实现滚动过程中动态调整文本框高度的功能时，运用Scroll组件滚动事件[回调函数onScroll](src/main/ets/view/ComponentStack.ets)在滚动时修改文本框的高度及组件的透明度。
+3. 实现滚动过程中动态调整文本框高度的功能时，运用Scroll组件滚动事件[回调函数onDidScroll](src/main/ets/view/ComponentStack.ets)在滚动时修改文本框的高度及组件的透明度。
 ```javascript   
-.onScroll(() => {
-  let yOffset: number = this.scroller2.currentOffset().yOffset;
-  this.Height2 = this.Height2_raw - yOffset * 0.5;
-  // 根据yOffset的偏移量来设置IconList2的透明度，当偏移量大于等于IconList2原始高度就是透明的。
-  if (1 - yOffset / this.IconList2_raw >= 0) {
-    this.Opacity2 = 1 - yOffset / this.IconList2_raw; // IconList2的透明度
-  } else {
-    this.Opacity2 = 0;
-  }
-  // 巧妙利用IconList2的透明度的值Opacity2来设置IconList2的缩放。
-  this.ratio = this.Opacity2;
-  // 根据yOffset的偏移量来设置IconList1的透明度和IconList3的间距，当偏移量大于等于IconList1原始高度就是透明的同时IconList3的间距也是最小的。
-  if (1 - yOffset / this.IconList1_raw > 0) {
-    this.isChange = false;
-    this.Opacity = 1 - yOffset / this.IconList1_raw; // IconList1的透明度
-    this.marginSpace = this.maxMarginSpace; // IconList3默认间距
-  } else {
-    this.isChange = true;
-    this.Opacity = (yOffset - this.IconList1_raw) / this.maxMarginSpace; // IconList1的透明度
-    this.marginSpace = this.IconList3_raw - yOffset > this.minMarginSpace ?
-    (this.IconList3_raw - yOffset) : this.minMarginSpace; // IconList3的间距
-  }
+.onDidScroll(() => {
+  // 通过Scroll的偏移量来动态修改透明度、尺寸和颜色等属性
+  // ...
 })
 ```
 4. 存在多层嵌套滚动的情况时，应该先滚动父组件，再滚动自身。只需要在内层的Scroll组件的[属性nestedScroll](src/main/ets/view/ComponentStack.ets)设置向前向后两个方向上的嵌套滚动模式，实现与父组件的滚动联动。
 ```javascript  
 Scroll(this.scroller2){
-  ...
+  // ...
 }
 .width('100%')
 .scrollBar(BarState.Off)
@@ -73,7 +69,7 @@ Scroll(this.scroller2){
 WaterFlow() {
   LazyForEach(this.productData, (item: ProductDataModel) => {
     FlowItem() {
-      ...
+      // ...
   }, (item: ProductDataModel) => item.id.toString())
 }
 .nestedScroll({
@@ -115,5 +111,7 @@ componentstack                                   // har类型
 [Stack](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V4/ts-container-stack-0000001815767840-V4?catalogVersion=V4)
 
 [Z序控制](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V4/ts-universal-attributes-z-order-0000001862687545-V4?catalogVersion=V4)
+
+[触摸测试控制](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-universal-attributes-hit-test-behavior-V5)
 
 [组件可见区域变化事件](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V4/ts-universal-component-visible-area-change-event-0000001815767708-V4?catalogVersion=V4)
