@@ -92,6 +92,5 @@ export struct ProductList {
     .columnsTemplate("1fr 1fr")
     .columnsGap(COLUMNSGAP)
     .rowsGap(ROWSGAP)
-    .padding({ bottom: $r("app.integer.component_stack_water_flow_padding_bottom") })
   }
 }
