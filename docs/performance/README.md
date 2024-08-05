@@ -1359,7 +1359,8 @@ struct PositiveOfOnClick {
     - [多线程能力场景化](multi_thread_capability.md)
     - [利用native的方式实现跨线程调用](native-threads-call-js.md)
     - [避免开发过程中的冗余操作](avoiding-redundant-operations.md)
-	- [使用AOT进行性能优化](performance-optimization-using-aot.md)
+    - [使用AOT进行性能优化](performance-optimization-using-aot.md) 
+    - [高负载场景下线程优先级设置防止关键线程被打断](qos-protect-critical-threads.md)
   - 减少卡顿丢帧
     - [正确使用LazyForEach优化](lazyforeach_optimization.md)
     - [组件复用实践](component-recycle.md)
@@ -1382,7 +1383,6 @@ struct PositiveOfOnClick {
     - [合理使用系统接口](reasonable_using_system_interfaces.md)
     - [模糊场景性能优化](fuzzy_scene_performance_optimization.md)
     - [复杂绘制场景下使用Native Drawing自绘制能力替代Canvas提升性能](native_drawing_substitute_canvas.md)
-    - [高负载场景下线程优先级设置防止关键线程被打断](qos-protect-critical-threads.md)
   - 提升应用启动和响应速度
     - [提升应用冷启动速度](improve-application-cold-start-speed.md)
     - [提升应用响应速度](improve-application-response.md)
