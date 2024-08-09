@@ -97,6 +97,9 @@ export struct BarChartPage {
     },
     onChartTranslate: (isTouchEvent: boolean, me: TouchEvent | GestureEvent, dX: number, dY: number) => {
       console.info("-----------------chartGestureListener onChartTranslate dx: " + dX + "  dy: " + dY);
+    },
+    onChartMove: (isTouchEvent: boolean, me: TouchEvent | GestureEvent) => {
+      console.info("-----------------chartGestureListener onChartTranslate moved ");
     }
   }
 
