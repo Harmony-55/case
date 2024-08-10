@@ -525,6 +525,10 @@
     {
       "name": "sendmessage",
       "srcPath": "./feature/sendmessage"
+    },
+    {
+      "name": "customDrawTabbar",
+      "srcPath": "./feature/customDrawTabbar",
     }
   ]
 }
