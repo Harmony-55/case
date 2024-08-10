@@ -1,13 +1,18 @@
-# nu-tabs (基于API12 - V1状态管理器)
+# 基于API12 - V1状态管理器 开发
 
 ---
 
 ## 🔊 简介
 
-`nu-tabs` 是一个 个性化 的tab栏，用来展示一些好玩的tabs。
+是一个 个性化 的tab栏，用来展示一些好玩的tabs。
 <br/>
 <br/>
 目前抛出俩个组件样式 `nu_tabs_raisedCircle`、`nu_tabs_concaveCircle` 一个凸圆选中和一个凹圆选中
+
+## 🔊 效果图
+![效果图](Picture/example.gif)
+
+
 
 ## 🔊 开放性字段
 
