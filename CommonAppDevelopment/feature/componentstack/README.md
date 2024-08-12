@@ -80,10 +80,42 @@ WaterFlow() {
 }
 ```
 
+6. 在商品列表（[ProductList.ets](src/main/ets/view/ProductList.ets)）中，由于进入页面时只显示前两条数据，所以使用分帧加载的方式，在第一帧中将前两条数据放入到列表中，在第二帧中放入剩余数据。
+
+```typescript
+aboutToAppear() {
+    // 创建DisplaySync对象
+    this.displaySync = displaySync.create();
+    // 设置期望帧率
+    const range: ExpectedFrameRateRange = {
+      expected: 120,
+      min: 60,
+      max: 120
+    };
+    this.displaySync.setExpectedFrameRateRange(range);
+    // 添加帧回调
+    this.displaySync.on("frame", () => {
+      // 第一帧中加载前两条数据
+      if (this.frame === 1) {
+        this.productData.pushData(PRODUCT_DATA.slice(0, 2))
+        this.frame += 1;
+      } else if (this.frame === 2) {
+        // 第二帧中放入剩余数据
+        this.productData.pushData(PRODUCT_DATA.slice(2, PRODUCT_DATA.length));
+        this.frame += 1;
+        this.displaySync?.stop();
+      }
+    });
+    // 开启帧回调监听
+    this.displaySync.start();
+  }
+```
+
 ### 高性能知识点
 
 本示例使用了LazyForEach进行数据懒加载，[WaterFlow布局](src/main/ets/view/ProductList.ets)时会根据可视区域按需创建FlowItem组件，并在FlowItem滑出可视区域外时销毁以降低内存占用。
 本例中Scroll组件绑定onScroll滚动事件回调，onScroll属于频繁回调，在回调中需要尽量减少耗时和冗余操作，例如减少不必要的日志打印。
+本例中使用DisplaySync分帧加载数据，减少动画首帧响应时间，降低加载数据的完成时延。
 
 ### 工程结构&模块类型
 
@@ -115,3 +147,5 @@ componentstack                                   // har类型
 [触摸测试控制](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-universal-attributes-hit-test-behavior-V5)
 
 [组件可见区域变化事件](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V4/ts-universal-component-visible-area-change-event-0000001815767708-V4?catalogVersion=V4)
+
+[DisplaySync](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-graphics-displaysync-V5)

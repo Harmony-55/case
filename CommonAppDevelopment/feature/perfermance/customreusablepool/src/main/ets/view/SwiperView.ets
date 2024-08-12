@@ -12,19 +12,57 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import { NodeItem, NodePool } from '../utils/BuilderNodePool';
 
 // 瀑布流中的轮播图
 @Builder
-export function SwiperBuilder(data: ESObject) {
-  Swiper() {
-    ForEach(data.images, (res: Resource) => {
-      Image(res)
-        .width($r('app.string.customreusablepool_percent_100'))
-        .height($r('app.string.customreusablepool_percent_100'))
-    })
+export function swiperBuilder(data: ESObject) {
+  SubSwiper({
+    images: data.data
+  })
+}
+
+// 自定义组件复用池瀑布流子组件
+@Reusable
+@Component
+export struct SwiperNode {
+  @State type: string = '';
+  @State images:Resource[]=[];
+  @State builder: WrappedBuilder<ESObject> | null = null;
+  private nodeItem: NodeItem = new NodeItem();
+
+  aboutToAppear(): void {
+    this.nodeItem = NodePool.getInstance().getNode(this.type, this.images, 0, this.builder!)!;
   }
-  .loop(true)
-  .width($r('app.string.customreusablepool_percent_100'))
-  .height($r('app.integer.customreusablepool_flow_swiper_height'))
-  .nestedScroll(SwiperNestedScrollMode.SELF_FIRST)
+
+  aboutToRecycle(): void {
+    this.nodeItem?.node?.recycle();
+  }
+
+  aboutToReuse(params: ESObject): void {
+    this.nodeItem?.node?.reuse(params);
+  }
+
+  build() {
+    NodeContainer(this.nodeItem)
+  }
+}
+
+@Component
+export struct SubSwiper {
+  @State images: Resource[] = [];
+
+  build() {
+    Swiper() {
+      ForEach(this.images, (res: Resource) => {
+        Image(res)
+          .width($r('app.string.customreusablepool_percent_100'))
+          .height($r('app.string.customreusablepool_percent_100'))
+      })
+    }
+    .loop(true)
+    .width($r('app.string.customreusablepool_percent_100'))
+    .height($r('app.integer.customreusablepool_flow_swiper_height'))
+    .nestedScroll(SwiperNestedScrollMode.SELF_FIRST)
+  }
 }
