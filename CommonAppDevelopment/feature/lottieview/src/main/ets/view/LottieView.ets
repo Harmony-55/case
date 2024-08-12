@@ -59,7 +59,7 @@ struct LottieAnimation {
   @State times: number = 0; // 初始化点击次数
 
   // 页面隐藏销毁动画
-  onPageHide(): void {
+  aboutToDisappear(): void {
     // TODO:知识点:页面销毁时需要调用lottie的资源回收
     lottie.destroy();
   }
