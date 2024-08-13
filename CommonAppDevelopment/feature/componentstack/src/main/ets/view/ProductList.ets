@@ -44,10 +44,10 @@ export struct ProductList {
     // 添加帧回调
     this.displaySync.on("frame", () => {
       if (this.frame === 1) {
-        this.productData.pushData(PRODUCT_DATA.slice(0, 2))
+        this.productData.pushData(PRODUCT_DATA.slice(0, 4))
         this.frame += 1;
       } else if (this.frame === 2) {
-        this.productData.pushData(PRODUCT_DATA.slice(2, PRODUCT_DATA.length));
+        this.productData.pushData(PRODUCT_DATA.slice(4, PRODUCT_DATA.length));
         this.frame += 1;
         this.displaySync?.stop();
       }

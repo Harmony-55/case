@@ -23,7 +23,7 @@ export struct HomePageSwiper {
   @State swiperData: SceneModuleInfo[] = [
     new SceneModuleInfo($r("app.media.swipercomponent_mp_chart"), 'MpChart图表实现案例', "barchart/BarChartPage", '三方库', 1),
     new SceneModuleInfo($r("app.media.swipercomponent_lottie"), 'Lottie动画', "lottieview/LottieView", '三方库', 1),
-    new SceneModuleInfo($r("app.media.swipercomponent_component_tack"), '组件堆叠', "componentstack/ComponentStack", 'UI'),
+    new SceneModuleInfo($r("app.media.swipercomponent_component_tack"), '滚动吸顶效果实现案例', "componentstack/ComponentStack", 'UI'),
   ];
   // 从AppStorage中获取设别类别，判断是否为折叠屏
   isFoldable: boolean | undefined = AppStorage.get('isFoldable');
