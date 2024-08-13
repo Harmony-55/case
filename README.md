@@ -89,7 +89,7 @@
    |   |---customview                        // 基础特性层-自定义视图实现Tab效果
    |   |---waterripples                      // 基础特性层-听歌识曲水波纹特效案例
    |   |---citysearch                        // 城市选择案例
-   |   |---componentstack                    // 组件堆叠案例
+   |   |---componentstack                    // 滚动吸顶效果实现案例
    |   |---dragandexchange                   // Grid和List内拖拽交换子组件位置案例
    |   |---foldablescreencases               // 折叠屏音乐播放器案例
    |   |---imagecomment                      // 发布图片评论案例
@@ -765,9 +765,9 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_calendar_picker_dialog.gif" width="200">
 
-#### 33.组件堆叠案例（0219更新）
+#### 33.滚动吸顶效果实现案例（0219更新）
 
-本示例介绍运用Stack组件以构建多层次堆叠的视觉效果。通过绑定Scroll组件的onScroll滚动事件回调函数，精准捕获滚动动作的发生。当滚动时，实时地调节组件的透明度、高度等属性，从而成功实现了嵌套滚动效果、透明度动态变化以及平滑的组件切换。[详细说明文档](./CommonAppDevelopment/feature/componentstack/README.md)
+本示例介绍运用Stack组件以构建多层次堆叠的视觉效果。通过绑定Scroll组件的onScroll滚动事件回调函数，精准捕获滚动动作的发生。当滚动时，实时地调节组件的透明度、高度等属性，从而成功实现了嵌套滚动效果、透明度动态变化以及平滑的组件切换。其中，搜索框能够实现“吸顶”效果，在用户滚动页面时始终保持在顶部。[详细说明文档](./CommonAppDevelopment/feature/componentstack/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/component_stack.gif" width="200">
 
