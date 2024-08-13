@@ -80,7 +80,7 @@
 应用冷启动过程中，会在**HandleLaunchAbility**中执行冷启动相关.ets文件，所有被主页面import的.ets文件均会被执行，包括数据结构、变量、全局函数的初始化等。首页需要用到的变量及函数等可能来源于其他ets文件，通过export的形式提供给首页使用。  
 例：Numbers文件导出`export One`，需要在MainPage.ets中使用，尽量直接导入或者只嵌套一层Index文件，即在MainPage.ets中直接`import { One } from './Numbers'`。避免在Utils文件`export * from './Numbers'`，在SecondPage文件再次`export * from './Utils'`，最后在A文件中`import * from './SecondPage'`。  
 以下为示例代码：  
-【优化前】存在多层嵌套export *的方式全量导出
+【优化前】存在多层嵌套export *的方式全量导出。[源码参考](../../test/performance/app_cold_start/RedundantExport/entry/src/main/ets/pages)
 ```ts
 // Numbers.ets
 export const One: number = 1;
@@ -97,7 +97,7 @@ export * from './Utils';
 // Index.ets
 import * from './SecondPage';
 ```
-【优化后】不存在嵌套export *，从目标文件中直接import
+【优化后】不存在嵌套export *，从目标文件中直接import。[源码参考](../../test/performance/app_cold_start/NormalExport/entry/src/main/ets/pages)
 ```ts
 // 去掉冗余嵌套的export，即在Index.ets中直接import { One } from './Numbers'。
 
@@ -105,7 +105,7 @@ import * from './SecondPage';
 export const  One: number = 1;
 
 // Index.ets
-import * from './Numbers';
+import { One } from './Numbers';
 ```
 由于依赖模块解析采用深度优先遍历的方式来遍历模块依赖关系图中每一个模块记录，会先从入口文件的第一个导入语句开始一层层往更深层查找，直到最后一个没有导入语句的模块为止，连接好这个模块的导出变量之后会回到上一级的模块继续这个步骤，因此多层export *的使用会导致依赖模块解析、文件执行阶段耗时增长。  
 针对上述示例代码关注该阶段耗时差异，对优化前后启动性能进行对比分析。分析阶段的起点为开始加载abc文件（即`H:JSPandaFileExecutor::ExecuteFromAbcFile`），阶段终点为`abc文件`加载完成。
@@ -132,7 +132,7 @@ import * from './Numbers';
 ### 减少import *的方式全量引用
 应用程序加载过程中，需要使用不同模块中的变量或函数，通常应用开发者会将相同类型的变量或函数放在同一个工具类文件当中，使用时通过import的方式引入对应的模块，当工具类中存在较多暴露函数或变量时，推荐直接import对应的变量，可以减少该阶段中.ets文件执行耗时，即减少文件中所有export变量的初始化过程。  
 以下为示例代码：  
-【优化前】Index.ets中使用 import * as nm from '../utils/Numbers'。
+【优化前】Index.ets中使用 import * as nm from '../utils/Numbers'。[源码参考](../../test/performance/app_cold_start/RedudantImport/entry/src/main/ets)
 ```ts
 // Index.ets
 import * as nm from '../utils/Numbers'; // 不推荐import *的方式
@@ -145,7 +145,7 @@ export const Two: number = 2;
 // 此处省略2000条数据
 ```
 
-【优化后】Index.ets中使用 import { One } from '../utils/Numbers'。
+【优化后】Index.ets中使用 import { One } from '../utils/Numbers'。[源码参考](../../test/performance/app_cold_start/NormalImport/entry/src/main/ets)
 ```ts
 // Index.ets
 import { One } as nm from '../utils/Numbers'; // 推荐按需引用变量
@@ -222,7 +222,7 @@ export default class EntryAbility extends UIAbility {
 **场景示例：**  
 应用存在两个页面，首页Index展示为HAR包中**MainPage.ets**的Text组件，该文件中不包含耗时操作；首页点击Text跳转至**SecondPage**，其中引用了HAR包中的**SubPage.ets**，该文件存在全局函数的耗时操作，会在模块加载时执行。但是HAR包中的导出文件Index.ets同时导出了**MainPage.ets和SubPage.ets**，而首页直接import { MainPage } from 'library/Index'的方式会导致应用在冷启动过程中执行了非冷启动强相关文件**SubPage.ets**，增加了冷启动耗时。
 
-【优化前】加载模块时执行了非冷启动相关文件SubPage.ets  
+【优化前】加载模块时执行了非冷启动相关文件SubPage.ets。[源码参考](../../test/performance/app_cold_start/ImportIndexFromHar)
 
 ![](./figures/application_coldstart5.png)
 
@@ -309,14 +309,14 @@ export { SubPage } from './src/main/ets/components/mainpage/SubPage'; // 非冷�
 ![](./figures/application_coldstart6.png)
 
 以下为示例代码：
-1. 将HAR包的导出文件Index.ets进行拆分，IndexAppStart.ets文件仅导出首页相关文件，IndexOthers.ets文件导出非首页相关文件。
+1. 将HAR包的导出文件Index.ets进行拆分，IndexAppStart.ets文件仅导出首页相关文件，IndexOthers.ets文件导出非首页相关文件。[源码参考](../../test/performance/app_cold_start/ImportIndexAppStartFromHar/library)
 ```ts
 // library/IndexAppStart.ets
 export { MainPage } from './src/main/ets/components/mainpage/MainPage';
 // library/IndexOthers.ets
 export { SubPage } from './src/main/ets/components/mainpage/SubPage';
 ```
-2. 首页Index从IndexAppStart.ets导入MainPage。
+2. 首页Index从IndexAppStart.ets导入MainPage。[源码参考](../../test/performance/app_cold_start/ImportIndexAppStartFromHar/entry/src/main/ets/pages/Index.ets)
 ```ts
 // Index.ets
 import { MainPage } from 'library/IndexAppStart';
@@ -338,7 +338,7 @@ struct Index {
   }
 }
 ```
-3. 跳转后的页面SecondPage从IndexOthers.ets导入SubPage。
+3. 跳转后的页面SecondPage从IndexOthers.ets导入SubPage。[源码参考](../../test/performance/app_cold_start/ImportIndexAppStartFromHar/entry/src/main/ets/pages/SecondPage.ets)
 ```ts
 // SecondPage.ets
 import { SubPage } from 'library/IndexOthers';
@@ -368,7 +368,7 @@ struct SecondPage {
 }
 ```
 **【优化方案二】**  
-在首页的**Index.ets**文件中导入**MainPage.ets**时使用全路径展开。  
+在首页的**Index.ets**文件中导入**MainPage.ets**时使用全路径展开。
 **优点**：不需要新增文件来汇总导出所有冷启阶段文件。  
 **缺点**：引用时需要对所有冷启阶段文件进行路径展开，增加开发和维护成本。
 
@@ -376,7 +376,7 @@ struct SecondPage {
 
 ![](./figures/application_coldstart7.png)
 
-以下为示例代码：
+以下为示例代码，[源码参考](../../test/performance/app_cold_start/ImportExpandPathFromHar/library/src/main/ets/components/mainpage/MainPage.ets) ：
 ```ts
 // Index.ets
 import { MainPage } from 'library/src/main/ets/components/mainpage/MainPage';
@@ -448,7 +448,7 @@ struct Index {
 > 2. 若使用的HSP为集成态HSP，可跳过该优化方案。
 
 以下为示例代码：
-1. 在被引用HAR_COMMON包中写入功能示例。
+1. 在被引用HAR_COMMON包中写入功能示例。[源码参考](../../test/performance/app_cold_start/HapAndHspDependHar/har_common/src/main/ets/utils/Utils.ets)
 ```ts
 // har_common/src/main/ets/utils/Utils.ets
 const LARGE_NUMBER = 100000000;
@@ -463,26 +463,26 @@ export let funcResult = func();
 ```
 2. 分别通过使用HSP包和HAR包来引用该HAR_COMMON包中的功能进行性能对比实验。  
 - 使用HAP包和HSP包引用该HAR_COMMON包中的功能。  
-  HAP包引用HAR_COMMON包中的功能。
+  HAP包引用HAR_COMMON包中的功能。[源码参考](../../test/performance/app_cold_start/HapAndHspDependHar/entry/src/main/ets/pages/Index.ets)
   
   ```ts
   // entry/src/main/ets/pages/Index.ets
   import { MainPage } from 'hsp_library';
   import { funcResult } from 'har_common';
   ```
-  HSP包引用HAR_COMMON包中的功能。
+  HSP包引用HAR_COMMON包中的功能。[源码参考](../../test/performance/app_cold_start/HapAndHspDependHar/hsp_library/src/main/ets/pages/MainPage.ets)
   ```ts
   // hsp_library/src/main/ets/pages/MainPage.ets
   import { funcResult } from 'har_common';
   ```
-- 使用HAP包和HAR包引用该HAR_COMMON包中的功能。  
-  HAP包引用HAR_COMMON包中的功能。
+- 使用HAP包和HAR包引用该HAR_COMMON包中的功能。
+  HAP包引用HAR_COMMON包中的功能。[源码参考](../../test/performance/app_cold_start/HapAndHarDependHar/entry/src/main/ets/pages/Index.ets)
   ```ts
   // entry/src/main/ets/pages/Index.ets
   import { MainPage } from 'har_library';
   import { funcResult } from 'har_common';
   ```
-  HAR包引用HAR_COMMON包中的功能。
+  HAR包引用HAR_COMMON包中的功能。[源码参考](../../test/performance/app_cold_start/HapAndHarDependHar/har_library/src/main/ets/pages/MainPage.ets)
   ```ts
   // har_library/src/main/ets/pages/MainPage.ets
   import { funcResult } from 'har_common';
@@ -736,7 +736,7 @@ struct Index {
 ![](./figures/application_coldstart16.png)
 
 以下为示例代码：  
-【优化前】：在首页根组件的onAppear()生命周期回调中发起网络请求。
+【优化前】：在首页根组件的onAppear()生命周期回调中发起网络请求。[源码参考](../../test/performance/app_cold_start/HttpRequest/entry/src/main/ets)
 ```ts
 // entry/src/main/ets/pages/Index.ets
 import { httpRequest } from '../utils/NetRequest';
@@ -815,7 +815,7 @@ export let number = computeTask();
 ```
 
 【优化后】
-1. 在NetRequest.ets中进行Http请求以及数据处理。
+1. 在NetRequest.ets中进行Http请求以及数据处理。[源码参考](../../test/performance/app_cold_start/PreHttpRequest/entry/src/main/ets/utils/NetRequest.ets)
 ```ts
 // NetRequest.ets
 import { hiTraceMeter } from '@kit.PerformanceAnalysisKit';
@@ -860,7 +860,7 @@ function transcodePixelMap(data: http.HttpResponse) {
   }
 }
 ```
-2. 在AbilityStage的onCreate()生命周期回调中发起网络请求。
+2. 在AbilityStage的onCreate()生命周期回调中发起网络请求。[源码参考](../../test/performance/app_cold_start/PreHttpRequest/entry/src/main/ets/myabilitystage/MyAbilityStage.ets)
 ```ts
 // MyAbilityStage.ets
 import { AbilityStage, Want } from '@kit.AbilityKit';
@@ -877,7 +877,7 @@ export default class MyAbilityStage extends AbilityStage {
   }
 }
 ```
-3. 在首页Index.ets中展示请求获取的图片。
+3. 在首页Index.ets中展示请求获取的图片。[源码参考](../../test/performance/app_cold_start/PreHttpRequest/entry/src/main/ets/pages/Index.ets)
 ```ts
 // Index.ets
 import { number } from '../utils/Calculator';
