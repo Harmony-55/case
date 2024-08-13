@@ -206,6 +206,14 @@
 
 **下面是详细的案例列表：**
 
+#### 128.组件集合案例（08012更新）
+
+本示例是展开收起的长列表为外层，内层是ArkUI中组件、通用、动画、全局方法的示例代码，主要展示长列表展开收起的使用和多种ArkUI的示例。[详细说明文档](https://gitee.com/openharmony/applications_app_samples/tree/master/code/UI/ArkTsComponentCollection/ComponentCollection)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/component_collection.gif" width="200">
+
+
+
 #### 127.发短信案例（0709更新）
 
 本示例介绍如何在应用中调起系统短信，通过startAbility接口中的指定号码并调起系统的发送短信页面。[详细说明文档](./CommonAppDevelopment/feature/sendmessage/README.md)
