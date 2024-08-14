@@ -45,7 +45,7 @@
 
 下面是一个缓存网络数据的场景示例。示例中应用首页需展示一张从网站获取的图片信息，在aboutToAppear()中发起网络请求，待数据返回解析后展示在首页上。之后将图片信息缓存至本地应用沙箱内，再次冷启动时首先从沙箱内获取图片信息。若存在，即可解析并展示，在网络请求返回时再次更新图片信息。
 
-以下为关键示例代码：
+以下为关键示例代码，[源码参考](./../../test/performance/reasonable_using_cache_improve_performance/LocalCacheHttpData/entry/src/main/ets/pages/Index.ets)：
 
 ```ts
 import { http } from '@kit.NetworkKit';
@@ -186,7 +186,7 @@ struct Index {
 
 ### 场景2缓存地址数据
 
-下面是一个使用[PersistentStorage（持久化存储UI状态）](https://gitee.com/openharmony/docs/blob/master/zh-cn/application-dev/quick-start/arkts-persiststorage.md)缓存地址数据的场景示例。主要步骤如下：
+下面是一个使用[PersistentStorage（持久化存储UI状态）](https://gitee.com/openharmony/docs/blob/master/zh-cn/application-dev/quick-start/arkts-persiststorage.md)缓存地址数据的场景示例，[源码参考](./../../test/performance/reasonable_using_cache_improve_performance/UseCacheInsteadAddressInquiry/entry/src/main/ets/pages/Index.ets)。主要步骤如下：
 
 1.通过persistProp初始化PersistentStorage。
 
