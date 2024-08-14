@@ -95,6 +95,6 @@ export class ProductDataSource extends BasicDataSource<ProductDataModel> {
   // 存储数据到懒加载数据源中
   pushData(data: ProductDataModel[]): void {
     this.ProductList.push(...data);
-    this.notifyDataAdd(this.ProductList.length - 1);
+    this.notifyDataReload();
   }
 }

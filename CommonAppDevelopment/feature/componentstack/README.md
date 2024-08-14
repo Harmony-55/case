@@ -1,8 +1,8 @@
-# 组件堆叠
+# 滚动吸顶效果实现案例
 
 ### 介绍
 
-本示例介绍运用Stack组件以构建多层次堆叠的视觉效果。通过绑定Scroll组件的onScroll滚动事件回调函数，精准捕获滚动动作的发生。当滚动时，实时地调节组件的透明度、高度等属性，从而成功实现了嵌套滚动效果、透明度动态变化以及平滑的组件切换。
+本示例介绍运用Stack组件以构建多层次堆叠的视觉效果。通过绑定Scroll组件的onScroll滚动事件回调函数，精准捕获滚动动作的发生。当滚动时，实时地调节组件的透明度、高度等属性，从而成功实现了嵌套滚动效果、透明度动态变化以及平滑的组件切换。其中，搜索框能够实现“吸顶”效果，在用户滚动页面时始终保持在顶部。
 
 ### 效果图预览
 
@@ -10,11 +10,12 @@
 
 **使用说明**
 
-1. 加载完成后显示整个界面，超过一屏可以上下滑动可见堆叠效果。
+1. 加载完成后显示整个界面，超过一屏可以上下滑动可见嵌套滚动效果。
+2. 当滚动页面时，搜索框的位置会随着父级Scroll组件的滚动而变化。当父级Scroll组件滚动到底部时，搜索框恰好位于屏幕顶部。此时，父级Scroll组件停止滚动，子级Scroll组件开始滚动，实现嵌套滚动效果，从而实现搜索框的“吸顶”功能。
 
 ### 实现思路
 
-1. 在向上滑动过程中观察到头部组件（头像和二维码布局界面）是处于层级底部，而其他组件覆盖在其上方，为此，选择[Stack组件](src/main/ets/view/ComponentStack.ets)来获取堆叠效果。
+1. 在向上滑动过程中观察到头部组件（头像和二维码布局界面）是处于层级底部，而其他组件覆盖在其上方，为此，选择[Stack组件](src/main/ets/view/ComponentStack.ets)来获取堆叠效果。搜索框的“吸顶”效果，通过监听onDidScroll事件来捕捉父级Scroll组件沿Y轴滚动的距离，并实时调整搜索框的高度。当用户滚动页面时，搜索框的位置会随着父级Scroll组件的滚动而变化。当父级Scroll组件滚动到底部时，搜索框恰好位于屏幕顶部，此时通过设置.nestedScroll属性（参考下面第4点）来控制父级与子级Scroll组件之间的嵌套滚动效果，进而实现搜索框的“吸顶”功能。
 ```javascript
 Stack({ alignContent: Alignment.Top }) {
   Flex({ justifyContent: FlexAlign.SpaceBetween }) { 
@@ -24,6 +25,12 @@ Stack({ alignContent: Alignment.Top }) {
   Scroll(this.scroller) {
     // ...
   }
+  .onDidScroll(() => {
+    // 获取滑动距离
+    const yOffset: number = this.scroller.currentOffset().yOffset;
+    // this.searchHeight 随 yOffset变化的公式。按需调整。
+    this.searchHeight = this.searchHeightRaw - yOffset * 0.6;
+  })
 }
 ```
 2. 在搜索栏下方的快捷功能区，向上滑动时，快捷功能区会逐渐隐藏，出现一个横向的新布局的快捷功能区，此处也通过使用[Stack组件](src/main/ets/view/ComponentStack.ets)来获取堆叠效果。
@@ -127,7 +134,7 @@ componentstack                                   // har类型
 |   |---DataSource.ets                           // 列表数据模型
 |   |---IconModel.ets                            // 数据类型定义 
 |---view
-|   |---ComponentStack.ets                       // 组件堆叠主页面 
+|   |---ComponentStack.ets                       // 滚动吸顶效果实现案例主页面 
 |   |---IconView.ets                             // 按钮快捷入口自定义组件 
 |   |---ProductList.ets                          // 商品列表自定义组件
 ```
