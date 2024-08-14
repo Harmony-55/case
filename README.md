@@ -206,9 +206,9 @@
 
 **下面是详细的案例列表：**
 
-#### 128.组件集合案例（08012更新）
+#### 128.组件集合案例（0812更新）
 
-本示例是展开收起的长列表为外层，内层是ArkUI中组件、通用、动画、全局方法的示例代码，主要展示长列表展开收起的使用和多种ArkUI的示例。[详细说明文档](https://gitee.com/openharmony/applications_app_samples/tree/master/code/UI/ArkTsComponentCollection/ComponentCollection)
+本示例外层为展开收起的长列表，内层是ArkUI中组件、通用、动画、全局方法的示例代码，主要展示长列表展开收起的使用和多种ArkUI的示例。[详细说明文档](https://gitee.com/openharmony/applications_app_samples/tree/master/code/UI/ArkTsComponentCollection/ComponentCollection)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/component_collection.gif" width="200">
 
