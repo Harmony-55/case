@@ -47,19 +47,23 @@
    Flex(){
       //...
    }.onClick(() => {
-      this.attach();
+      this.attachAndListen();
    })
    ```
-1. 当组件的可视面积变化的时候进行绑定与解绑
+1. 当组件失焦的时候解除监听
    ```typescript
-    .onVisibleAreaChange([0.0, 1, 0], async (isVisible: boolean, currentRatio: number) => {
-      if (isVisible && currentRatio >= 1.0) {
-        await this.attach();
-        this.listen();
-      }
-      if (!isVisible && currentRatio <= 0.0) {
-        this.dettach();
-      }
+    off(): void {
+      this.inputController.off("insertText");
+      this.inputController.off("deleteLeft");
+      this.isListen = false;
+      logger.info("detached");
+    }
+   
+    Flex(){
+      //...
+    }
+    .onBlur(() => {
+      this.off();
     })
    ```
 
