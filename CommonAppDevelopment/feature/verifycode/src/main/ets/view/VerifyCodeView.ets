@@ -14,7 +14,6 @@
  */
 
 import { inputMethod } from '@kit.IMEKit';
-import { BusinessError } from '@kit.BasicServicesKit';
 import { VerifyCodeConstants } from '../constants/VerifyCodeConstants';
 import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { logger } from '@ohos/common';
@@ -26,7 +25,10 @@ function verifyCodeUnitStyle() {
   .textAlign(TextAlign.Center)
   .width($r("app.integer.verify_code_code_unit_with"))
   .height('100%')
-  .margin({ left: $r("app.integer.verify_code_code_unit_margin"), right: $r("app.integer.verify_code_code_unit_margin") })
+  .margin({
+    left: $r("app.integer.verify_code_code_unit_margin"),
+    right: $r("app.integer.verify_code_code_unit_margin")
+  })
   .border({
     width: { bottom: $r("app.integer.verify_code_code_border_width") },
     color: { bottom: Color.Grey },
@@ -37,8 +39,10 @@ function verifyCodeUnitStyle() {
 @Component
 struct VerifyCodeComponentWithoutCursor {
   @State codeText: string = "";
+  private readonly verifyID: string = "verifyCodeComponent";
   private inputController: inputMethod.InputMethodController = inputMethod.getController();
   private verifyCodeLength: number = 6;
+  private isListen: boolean = false;
   private textConfig: inputMethod.TextConfig = {
     inputAttribute: {
       textInputType: inputMethod.TextInputType.NUMBER,
@@ -47,12 +51,15 @@ struct VerifyCodeComponentWithoutCursor {
   };
   private codeIndexArray: Array<number> = Array.from([0, 1, 2, 3, 4, 5]);
 
-  aboutToDisappear(): void {
-    this.dettach();
+  async attachAndListen(): Promise<void> {
+    focusControl.requestFocus(this.verifyID);
+    await this.inputController.attach(true, this.textConfig);
+    logger.info("attached");
+    this.listen();
   }
 
   /**
-   * TODO 知识点：绑定输入法并订阅输入法相关事件
+   * TODO 知识点：绑定输入法
    */
   async attach() {
     await this.inputController.attach(true, this.textConfig);
@@ -60,9 +67,22 @@ struct VerifyCodeComponentWithoutCursor {
   }
 
   /**
+   * TODO：知识点：解绑
+   */
+  off(): void {
+    this.inputController.off("insertText");
+    this.inputController.off("deleteLeft");
+    this.isListen = false;
+    logger.info("detached");
+  }
+
+  /**
    * TODO 知识点：订阅输入法代插入、向左删除事件，从而获得键盘输入内容
    */
   listen() {
+    if (this.isListen) {
+      return;
+    }
     this.inputController.on("insertText", (text: string) => {
       if (this.codeText.length >= this.verifyCodeLength || isNaN(Number(text)) || text === ' ') {
         return;
@@ -73,25 +93,13 @@ struct VerifyCodeComponentWithoutCursor {
       }
       logger.info("VerifyCode [insert]: %{public}s", this.codeText);
     })
+
     this.inputController.on("deleteLeft", (length: number) => {
       this.codeText = this.codeText.substring(0, this.codeText.length - 1);
       logger.info("VerifyCode [delete left]: %{public}s", this.codeText);
     })
+    this.isListen = true;
     logger.info("listener added");
-  }
-
-  /**
-   * TODO：知识点：解绑
-   */
-  dettach(): void {
-    this.inputController.off("insertText");
-    this.inputController.off("deleteLeft");
-    this.inputController.detach((err: BusinessError) => {
-      if (err) {
-        logger.error(err.message);
-      }
-    })
-    logger.info("dettached");
   }
 
   /**
@@ -105,17 +113,12 @@ struct VerifyCodeComponentWithoutCursor {
           .verifyCodeUnitStyle()
       }, (item: number, index: number) => item.toString())
     }
+    .id(this.verifyID)
     /**
      * TODO：知识点：当可视面积变化时进行绑定注册与解绑
      */
-    .onVisibleAreaChange([0.0, 1, 0], async (isVisible: boolean, currentRatio: number) => {
-      if (isVisible && currentRatio >= 1.0) {
-        await this.attach();
-        this.listen();
-      }
-      if (!isVisible && currentRatio <= 0.0) {
-        this.dettach();
-      }
+    .onBlur(() => {
+      this.off();
     })
     .backgroundColor(Color.Transparent)
     .height($r("app.integer.verify_code_verify_code_height"))
@@ -123,8 +126,7 @@ struct VerifyCodeComponentWithoutCursor {
     .defaultFocus(true)
     .onClick(() => {
       // TODO 知识点：点击本组件时弹出输入法，因为这里使用的是Text组件，因此需要重新attach，而不能直接使用showSoftKeyboard
-      this.attach();
-      logger.info("reattached");
+      this.attachAndListen();
     })
   }
 
