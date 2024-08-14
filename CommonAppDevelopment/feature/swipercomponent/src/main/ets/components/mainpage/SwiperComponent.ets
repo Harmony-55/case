@@ -27,7 +27,7 @@ export struct SwiperComponent {
   @State swiperData: SwiperData[] = [
     new SwiperData($r("app.media.swipercomponent_mp_chart"), 'MpChart图表实现案例', "barchart/BarChartPage"),
     new SwiperData($r("app.media.swipercomponent_lottie"), 'Lottie动画', "lottieview/LottieView"),
-    new SwiperData($r("app.media.swipercomponent_component_tack"), '组件堆叠', "componentstack/ComponentStack"),
+    new SwiperData($r("app.media.swipercomponent_component_tack"), '滚动吸顶效果实现案例', "componentstack/ComponentStack"),
   ];
   private halfCount: number = Math.floor(3 / 2);
   private manualSlidingDuration: number = 800;
