@@ -50,11 +50,9 @@ export class NodePool {
   private static instance: NodePool;
   private idGen: number;
   private nodePool: HashMap<string, Array<NodeItem>>;
-  private nodeHook: HashSet<NodeItem>;
 
   private constructor() {
     this.nodePool = new HashMap();
-    this.nodeHook = new HashSet();
     this.idGen = 0;
   }
 
@@ -82,7 +80,6 @@ export class NodePool {
       node.data.data = data;
       node.type = type;
       node.data.itemColor = itemColor;
-      this.nodeHook.add(node);
     } else {
       node.data.data = data;
       node.data.itemColor = itemColor;
