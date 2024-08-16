@@ -34,9 +34,7 @@ export struct HelperView {
   private currentSceneModuleInfo: SceneModuleInfo | undefined;
 
   onPageStackChange(): void {
-    if (!this.pageStack.size()) {
-      this.helperUrl = HelperConstants.HELPER_URL_HOME;
-    } else {
+    if (this.pageStack.size()) {
       this.changeHelpUrl();
     }
   }
