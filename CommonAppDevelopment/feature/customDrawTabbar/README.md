@@ -1,93 +1,196 @@
-# 基于API12 - V1状态管理器 开发
+# 自定义TabBar
 
----
+### 介绍
 
-## 🔊 简介
-
-是一个 个性化 的tab栏，用来展示一些好玩的tabs。
-<br/>
-<br/>
-目前抛出俩个组件样式 `nu_tabs_raisedCircle`、`nu_tabs_concaveCircle` 一个凸圆选中和一个凹圆选中
+本文基于已有的模块[自定义TabBar](https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/customtabbar/README.md)
+思路，完善了凸起的选择时凸起点交界处的圆滑过度，并扩展了一个 凹陷选择时不遮挡原本内容。
 
 ## 🔊 效果图
+
 ![效果图](Picture/example.gif)
 
+**使用说明**：
 
+1. 依次点击tabBar页面，凸起和凹陷的选择样式移动到指定位置并且图标移动到圆球中心。
 
-## 🔊 开放性字段
+### 实现思路
 
-| 字段                   | 是否必填 | 类型                                                  | 默认值                  | 说明                 |
-|----------------------|------|-----------------------------------------------------|----------------------|--------------------|
-| selectIndex          | 是    | number                                              | 无                    | 用来控制 tabs 的当前选项。   |
-| TabsMenu             | 是    | TabMenusInterface_IRequired[]                       | 无                    | 用来展示 tabs 中的数据菜单集合 |
-| TabHeight            | 否    | number                                              | 60                   | 用来控制 tabs 渲染的高度    |
-| TabAnimationDuration | 否    | number                                              | 1000 / ms            | 用来控制 tabs 切换动画的时长  |
-| TabsBgColor          | 否    | string \| number \| CanvasGradient \| CanvasPattern | Color.White          | 用来控制 tabs 渲染的背景颜色  |
-| TabsSelectBgColor    | 否    | Color \| number \| string \| Resource               | rgba(92, 187, 183,1) | 用来控制 tabs 选中球的渲染颜色 |
-| TabsFontColor        | 否    | Color \| number \| string \| Resource               | Color.Black          | 用来控制 tabs 菜单字体颜色   |
-| TabsSelectFontColor  | 否    | Color \| number \| string \| Resource               | Color.Black;         | 用来控制 tabs 选中时字体的颜色 |
+**场景1：TabBar页面实现有一圈圆弧外轮廓**
 
-## 🔊 `注意：`
+单独绘制一个圆，然后将圆向上偏移1/3。通过 `radialGradient` 设置选中的圆心的背景色，然后在单独绘制左右俩边的圆角过渡。</br>
+具体代码可参考[TabsRaisedCircleSelect.ets](src/main/ets/Components/TabsRaisedCircle/TabsRaisedCircleSelect.ets)
 
-- `nu_tabs_raisedCircle`、`nu_tabs_concaveCircle` 皆无法运行在预览器`Previewer`中目前最低支持模拟器
-
-## 🔊 使用案例：
-- 具体示例代码可参考 `example/index.ets`
-```ArkTs
-@Component
-export struct nu_tabs_view {
-  @State currentIndex: number = 0
-  @State TabsMenu: TabMenusInterface_IRequired[] = [
-    {
-      text: "首页",
-      image: $r("app.media.tab_home"),
-      selectImage: $r("app.media.tab_community")
-    },
-    {
-      text: "商城",
-      image: $r("app.media.tab_cart"),
-      selectImage: $r("app.media.tab_community")
-    },
-    {
-      text: "推荐",
-      image: $r("app.media.tab_new"),
-      selectImage: $r("app.media.tab_community")
-    },
-    {
-      text: "我的",
-      image: $r("app.media.tab_user"),
-      selectImage: $r("app.media.tab_community")
-    },
-  ]
-
-  build() {
-      Column() {
-        nu_tabs_raisedCircle({
-          TabsMenu: this.TabsMenu,
-          TabHeight: 60,
-          selectIndex: this.currentIndex,
-        })
-        
-        Divider()
-          .margin(30)
-
-        nu_tabs_concaveCircle({
-          TabsMenu: this.TabsMenu,
-          TabHeight: 60,
-          selectIndex: this.currentIndex,
-        });
-      }
-      .width('100%')
-      .height("100%")
-      .justifyContent(FlexAlign.Center)
-      .backgroundImage($r("app.media.img"))
-      .backgroundImageSize(ImageSize.FILL)
+```typescript
+RelativeContainer()
+{
+  // 选中时凸起的圆
+  Column()
+    .aspectRatio(1)
+    .height(TabItemSelectOptions.Chamfer.CircleDiameter)
+    .borderRadius(TabItemSelectOptions.Chamfer.CircleDiameter / 2)
+    .borderWidth(TabItemSelectOptions.Chamfer.CircleDiameter * 0.1)
+    .borderColor(TabItemSelectOptions.tabsBgColor)// .backgroundColor(Color.Blue)
+    .radialGradient({
+      center: [TabItemSelectOptions.Chamfer.CircleDiameter / 2, TabItemSelectOptions.Chamfer.CircleDiameter / 2],
+      radius: TabItemSelectOptions.Chamfer.CircleDiameter / 2,
+      colors: [[TabItemSelectOptions.tabsSelectBgColor,
+        (TabItemSelectOptions.Chamfer.CircleDiameter - 10) / TabItemSelectOptions.Chamfer.CircleDiameter],
+        [Color.Transparent,
+          (TabItemSelectOptions.Chamfer.CircleDiameter - 10) / TabItemSelectOptions.Chamfer.CircleDiameter]]
+    })
+    .id(TabItemSelectOptions.selectBodyId)
+  if (TabItemSelectOptions.Chamfer) {
+    // 俩边平滑处理 -- 左边
+    Column()
+      .width(TabItemSelectOptions.Chamfer.ChamferXY[0])
+      .height(TabItemSelectOptions.Chamfer.ChamferXY[1])
+      .radialGradient({
+        center: [0, 0],
+        radius: TabItemSelectOptions.Chamfer.ChamferRadius,
+        colors: [[Color.Transparent, 0.0], [Color.Transparent, 1], [TabItemSelectOptions.tabsBgColor, 1]]
+      })
+      .clipShape(new PathShape({
+        commands: `M0 0 L0 ${vp2px(TabItemSelectOptions.Chamfer.ChamferXY[1])}   L${vp2px(TabItemSelectOptions.Chamfer.ChamferXY[0])} ${vp2px(TabItemSelectOptions.Chamfer.ChamferXY[1])} Z`
+      }))
+      .zIndex(-1)
+      .alignRules({
+        'right': { 'anchor': TabItemSelectOptions.selectBodyId, 'align': HorizontalAlign.Center },
+        "bottom": { 'anchor': TabItemSelectOptions.selectBodyId, 'align': VerticalAlign.Center }
+      })
+    // 俩边平滑处理 -- 右边
+    Column()
+      .width(TabItemSelectOptions.Chamfer.ChamferXY[0])
+      .height(TabItemSelectOptions.Chamfer.ChamferXY[1])
+      .radialGradient({
+        center: [TabItemSelectOptions.Chamfer.ChamferXY[0], 0],
+        radius: TabItemSelectOptions.Chamfer.ChamferRadius,
+        colors: [[Color.Transparent, 0.0], [Color.Transparent, 1], [TabItemSelectOptions.tabsBgColor, 1]]
+      })
+      .clipShape(new PathShape({
+        commands: `M0 ${vp2px(TabItemSelectOptions.Chamfer.ChamferXY[1])}  L${vp2px(TabItemSelectOptions.Chamfer.ChamferXY[0])} 0 L${vp2px(TabItemSelectOptions.Chamfer.ChamferXY[0])} ${vp2px(TabItemSelectOptions.Chamfer.ChamferXY[1])} Z`
+      }))
+      .zIndex(-1)
+      .alignRules({
+        'left': { 'anchor': TabItemSelectOptions.selectBodyId, 'align': HorizontalAlign.Center },
+        "bottom": { 'anchor': TabItemSelectOptions.selectBodyId, 'align': VerticalAlign.Center }
+      })
   }
 }
+.
+width("auto")
+  .offset({
+    x: -(TabItemSelectOptions.Chamfer.CircleDiameter / 2),
+    y: -(TabItemSelectOptions.Chamfer.CircleDiameter / 3)
+  })
+  .zIndex(-1)
+  .alignRules({
+    'left': {
+      'anchor': `${TabItemSelectOptions.tabItemId}${TabItemSelectOptions.selectIndex}`,
+      'align': HorizontalAlign.Center
+    }
+  })
 ```
 
+**场景2：TabBar页面实现有一圈凹陷的轮廓**
 
-## 🔊 开源协议
+通过 `canvas` 来绘制 TabBar 的背景和凹槽部分，然后通过 `Stack` 来将 球体 和 菜单层叠在一起组合成一个完整的 TabBar </br>
+具体代码可参考[TabsConcaveCircle.ets](src/main/ets/Components/TabsConcaveCircle/TabsConcaveCircle.ets)
 
-本项目基于 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0.html) ，请自由地享受和参与开源。
+```typescript
+Stack()
+{
+  /**
+   * 背景 - 实现 凹槽 部分
+   */
+  Canvas(this.context)
+    .width('100%')
+    .height('100%')
+    .onReady(() => this.initCanvas())
+  /**
+   * 凹槽 上方球体部分
+   */
+  if (this.RaisedCircleInfo) {
+    Column()
+      .width(this.RaisedCircleInfo.CircleRadius * 2)
+      .height(this.RaisedCircleInfo.CircleRadius * 2)
+      .borderRadius(this.RaisedCircleInfo.CircleRadius)
+      .backgroundColor(this.TabsSelectBgColor)
+      .position({
+        x: this.RaisedCircleInfo.positionX,
+        y: this.RaisedCircleInfo.positionY
+      })
+  }
+  /**
+   * 菜单选项
+   */
+  Row()
+  {
+    ForEach(this.TabsMenu || [], (item: TabMenusInterface_IRequired, index: number) => {
+      this.TabItem(item, index)
+    })
+  }
+  .
+  width("100%")
+    .height("100%")
+}
+.
+width("100%")
+  .height(this.TabHeight)
+```
+
+**场景3：TabBar页签点击之后会改变图标显示，并有一小段动画效果**
+
+改变图标显示功能可以先声明一个变量selectedIndex，此变量代表被选定的tabBar下标，点击的时候将当前tabBar的下标值进行赋值。 </br>
+通过当前被选中的tabBar下标值和tabBar自己的下标值进行判断来达到点击之后改变图标显示的效果。 </br>
+动画效果使用[animateTo](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-explicit-animation-V5)
+来触发动画 
+具体代码分别参考</br>
+[1.凸起 TabsRaisedCircle.ets](src/main/ets/Components/TabsRaisedCircle/TabsRaisedCircle.ets) </br>
+[2. 凹槽 TabsConcaveCircle.ets](src/main/ets/Components/TabsConcaveCircle/TabsConcaveCircle.ets) </br>
+两个文件中 `animateTo` 的地方
+
+```typescript
+onClick(() => {
+  animateTo({
+    duration: 1000
+  }, () => {
+    this.selectIndex = index;
+  })
+})
+```
+
+### 高性能知识点
+
+不涉及。
+
+### 工程结构&模块类型
+
+```
+customtabbar                                   // har类型
+|---Components
+|   |---TabsConcaveCircle
+|   |   |---TabsConcaveCircle.ets              // 视图层 - 凹槽自定义TabBar页面
+|   |---TabsRaisedCircle
+|   |   |---TabsRaisedCircle.ets               // 视图层 - 凸起自定义TabBar页面
+|   |   |---TabsRaisedCircleSelect.ets         // 视图层 - 凸起选中时圆形样式
+|---Types
+|   |---ConcaveCircleType.ets                  // 数据结构层-凹槽所需要的数据结构
+|   |---RaisedCircleTypes.ets                  // 数据结构层-凸起所需要的数据结构
+|   |---TabMenusInterface.ets                  // 数据结构层-TabBar所需要的数据结构
+|---Utils
+|   |---Functions.ets                          // 处理层-公共方法
+|   |---CircleClass.ets                        // 处理层-数据类-class
+```
+
+### 模块依赖
+
+不涉及。
+
+### 参考资料
+
+[显式动画 (animateTo)](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-explicit-animation-V5)
+
+[Tabs组件](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-container-tabs-V5)
+
+[Canvas组件](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-components-canvas-canvas-V5)
 

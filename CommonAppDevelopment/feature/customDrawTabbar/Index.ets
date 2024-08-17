@@ -1,8 +1,8 @@
-export { TabMenusInterface_IRequired } from './src/main/ets/Types/TabMenusInterface'
+export { TabMenusInterfaceIRequired } from './src/main/ets/Types/TabMenusInterface';
 
-export { nu_tabs_view } from "./example/index"
+export { TabsView } from "./example/index";
 
-export { nu_tabs_concaveCircle } from "./src/main/ets/components/nu_tabs_concaveCircle/nu_tabs_concaveCircle"
+export { TabsConcaveCircle } from "./src/main/ets/Components/TabsConcaveCircle/TabsConcaveCircle";
 
-export { nu_tabs_raisedCircle } from "./src/main/ets/components/nu_tabs_raisedCircle/nu_tabs_raisedCircle"
+export { TabsRaisedCircle } from "./src/main/ets/Components/TabsRaisedCircle/TabsRaisedCircle";
 

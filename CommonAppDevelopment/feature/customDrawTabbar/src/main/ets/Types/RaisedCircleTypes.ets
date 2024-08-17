@@ -1,9 +1,24 @@
+/*
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+import { ChamferInfo } from '../Utils/CircleClass';
+
 /**
  * 修改 定位的x和y
  */
-import { ChamferInfo } from '../Utils/CirclClass';
-
-export interface RaisedCircle_setPostionXY_type {
+export interface RaisedCircleSetPostionXYType {
   x?: number;
   y?: number
 }
@@ -11,25 +26,39 @@ export interface RaisedCircle_setPostionXY_type {
 /**
  * 凸圆的类型
  */
-export interface TabItemSelect_type {
-  // tabBar 高度
-  TabHeight: number,
+export interface TabItemSelectType {
+  /**
+   * tabBar 高度
+   */
+  tabHeight: number,
 
-  // 选中的下标
+  /**
+   * 选中的下标
+   */
   selectIndex: number,
 
-  // 圆和倒角信息
-  Chamfer: ChamferInfo,
+  /**
+   * 圆和倒角信息
+   */
+  chamfer: ChamferInfo,
 
-  // 选中的id
+  /**
+   * 选中的id
+   */
   selectBodyId: string,
 
-  // 每个tabBar 的id前缀
+  /**
+   * 每个tabBar 的id前缀
+   */
   tabItemId: string,
 
-  // tab背景色
+  /**
+   * tab背景色
+   */
   tabsBgColor: Color | number | string | Resource,
 
-  // 选中背景色
+  /**
+   * 选中背景色
+   */
   tabsSelectBgColor: Color | number | string | Resource
 }
