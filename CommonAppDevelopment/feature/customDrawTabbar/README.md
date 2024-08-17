@@ -5,7 +5,7 @@
 本文基于已有的模块[自定义TabBar](https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/customtabbar/README.md)
 思路，完善了凸起的选择时凸起点交界处的圆滑过度，并扩展了一个 凹陷选择时不遮挡原本内容。
 
-## 🔊 效果图
+### 效果图预览
 
 ![效果图](Picture/example.gif)
 
