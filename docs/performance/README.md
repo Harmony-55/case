@@ -1483,3 +1483,4 @@ struct PositiveOfOnClick {
     - [应用滑动场景帧率问题分析实践](long-frame-optimization.md)
     - [Web性能问题分析案例](web-analyse.md)
     - [时延类性能问题分析实践](delay_related_performance.md)
+    - [跨线程序列化耗时点分析工具使用指导](cross-thread-serialization-time-consumption-analysis.md)
