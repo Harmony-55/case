@@ -13,7 +13,7 @@ ResourceManager通过getXXXSync接口获取资源的方式有两种：通过reso
 通过resource对象的方式在获取过程中发生了一次拷贝，通过id的方式只是对原对象的引用。
 下面以[getStringSync](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-resource-manager-0000001774281590#ZH-CN_TOPIC_0000001857915357__getstringsync10)为例，测试一下这两种参数在方法中的使用是否会有耗时区别。
 
-### 通过resource对象获取
+### 通过resource对象获取([源码示例链接](/test/performance/reasonable_using_system_interfaces/entry/src/main/ets/pages/GetStringSync.ets))
 
 ```ts
 @Entry
@@ -44,7 +44,7 @@ struct Index {
 
 ![](images/reasonable_using_system_interfaces_getstringsync.png)
 
-### 通过id获取
+### 通过id获取([源码示例链接](/test/performance/reasonable_using_system_interfaces/entry/src/main/ets/pages/GetStringSyncAfter.ets))
 
 ```ts
 @Entry
@@ -87,7 +87,7 @@ struct Index {
 
 避免在文本组件内使用零宽空格(\u200b)的形式来设置断行规则，推荐使用[wordBreak](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-basic-components-text-V5#wordbreak11)，wordBreak在使用性能方面优于零宽空格。例如推荐用法为：Text(this.diskName).wordBreak(WordBreak.BREAK_ALL)。
 
-### 反例
+### 反例([源码示例链接](/test/performance/reasonable_using_system_interfaces/entry/src/main/ets/pages/UsingZeroWidthSpace.ets))
 
 ```ts
 @CustomDialog
@@ -106,7 +106,7 @@ export struct DiskFormatDialog {
 
 ![](images/reasonable_using_system_interfaces_2.PNG)
 
-### 正例
+### 正例([源码示例链接](/test/performance/reasonable_using_system_interfaces/entry/src/main/ets/pages/UsingWordBreak.ets))
 
 ```ts
 @CustomDialog
