@@ -315,11 +315,11 @@ struct CounterOfOnDidScroll {
     .width('100%')
     .height('100%')
     .onDidScroll(() => {
-      hitrace.startTrace("ScrollSlide", 1002);
+      hiTraceMeter.startTrace("ScrollSlide", 1002);
       // 业务逻辑
       // ...
       // 在高频接口中不建议打印Trace和日志
-      hitrace.finishTrace("ScrollSlide", 1002);
+      hiTraceMeter.finishTrace("ScrollSlide", 1002);
     })
   }
 }

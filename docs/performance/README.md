@@ -1181,10 +1181,10 @@ struct NegativeOfOnDidScroll {
     .width('100%')
     .height('100%')
     .onDidScroll(() => {
-      hitrace.startTrace("ScrollSlide", 1002);
+      hiTraceMeter.startTrace("ScrollSlide", 1002);
       // 业务逻辑
       // ...
-      hitrace.finishTrace("ScrollSlide", 1002);
+      hiTraceMeter.finishTrace("ScrollSlide", 1002);
     })
   }
 }
@@ -1223,7 +1223,7 @@ build() {
 
 ```typescript
 // 反例
-import { hiTraceMeter } from '@kit.PerformanceAnalysisKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
 
 @Component
 struct NegativeOfOnDidScroll {
