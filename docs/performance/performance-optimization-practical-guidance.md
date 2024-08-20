@@ -301,7 +301,7 @@ onActionUpdate、animator的onFrame、组件复用场景下的aboutToReuse，不
 import { hiTraceMeter } from '@kit.PerformanceAnalysisKit';
 
 @Component
-struct CounterOfOnScroll {
+struct CounterOfOnDidScroll {
   private arr: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
   build() {
@@ -313,20 +313,21 @@ struct CounterOfOnScroll {
       }, (item: number) => item.toString())
     }
     .width('100%')
-      .height('100%')
-      .onDidScroll(() => {
-        hitrace.startTrace("ScrollSlide", 1002);
-        // 业务逻辑
-        // ...
-        // 在高频接口中不建议打印Trace和日志
-        hitrace.finishTrace("ScrollSlide", 1002);
-      })
+    .height('100%')
+    .onDidScroll(() => {
+      hitrace.startTrace("ScrollSlide", 1002);
+      // 业务逻辑
+      // ...
+      // 在高频接口中不建议打印Trace和日志
+      hitrace.finishTrace("ScrollSlide", 1002);
+    })
   }
+}
 ```
 #### 正例
 ```typescript
 @Component
-struct PositiveOfOnScroll {
+struct PositiveOfOnDidScroll {
   private arr: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
   build() {
@@ -341,12 +342,12 @@ struct PositiveOfOnScroll {
       }
       .divider({ strokeWidth: 3, color: Color.Gray })
     }
-      .width('100%')
-      .height('100%')
-      .onDidScroll(() => {
-        // 业务逻辑
-        // ...
-      })
+    .width('100%')
+    .height('100%')
+    .onDidScroll(() => {
+      // 业务逻辑
+      // ...
+    })
   }
 }
 ```
