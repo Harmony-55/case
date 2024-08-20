@@ -33,11 +33,11 @@
 下面代码示例演示了在Scroll组件绑定了onDidScroll()滚动事件，是一个高频触发接口。添加冗余的Trace、日志打印和耗时操作。
 
 ```typescript
+// onDidScroll高频回调场景反例
 import { hilog, hiTraceMeter } from '@kit.PerformanceAnalysisKit';
 
-// onDidScroll高频回调场景反例
 @Component
-struct NegativeOfOnScroll {
+struct NegativeOfOnDidScroll {
   private arr: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
   build() {
@@ -75,7 +75,7 @@ struct NegativeOfOnScroll {
 ```typescript
 // onDidScroll高频回调场景正例
 @Component
-struct PositiveOfOnScroll {
+struct PositiveOfOnDidScroll {
   private arr: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
   build() {
