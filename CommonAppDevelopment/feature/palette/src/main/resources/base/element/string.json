@@ -1,0 +1,20 @@
+{
+  "string": [
+    {
+      "name": "palette_toast",
+      "value": "仅用于UX展示，开发者自行实现功能"
+    },
+    {
+      "name": "palette_full_size",
+      "value": "100%"
+    },
+    {
+      "name": "palette_pen_shape_text",
+      "value": "涂鸦"
+    },
+    {
+      "name": "palette_hsl_palette_container_width",
+      "value": "90%"
+    }
+  ]
+}
