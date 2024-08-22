@@ -11,7 +11,7 @@ if/else条件渲染是ArkUI应用开发框架提供的渲染控制的能力之�
 - 页面初始构建时，会评估条件语句，构建适用分支的组件，若缺少适用分支，则不构建任何内容。
 - 应用状态变化时，会重新评估条件语句，删除不适用分支的组件，构建适用分支的组件，若缺少适用分支，则不构建任何内容。
 
-关于条件渲染的详细说明，可以参考[if/else：条件渲染](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/quick-start/arkts-rendering-control-ifelse.md)。
+关于条件渲染的详细说明，可以参考[if/else：条件渲染](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/arkts-rendering-control-ifelse-V5)。
 
 ### 显隐控制
 
@@ -23,7 +23,7 @@ if/else条件渲染是ArkUI应用开发框架提供的渲染控制的能力之�
 | Hidden  | 组件状态为不可见，但参与布局、进行占位   |
 | None    | 组件状态为不可见，不参与布局、不进行占位 |
 
-关于显隐控制的详细说明，可以参考[显隐控制](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/arkui-ts/ts-universal-attributes-visibility.md)。
+关于显隐控制的详细说明，可以参考[显隐控制](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-universal-attributes-visibility-V5)。
 
 ### 机制区别
 
@@ -75,11 +75,11 @@ struct WorseUseIf {
 
   build() {
     Column() {
-      Button("Switch visible and hidden").onClick(() => {
-        this.isVisible = !(this.isVisible);
+      Button('Switch visible and hidden').onClick(() => {
+        this.isVisible = !this.isVisible;
       }).width('100%')
       Stack() {
-        if (this.isVisible) {// 使用条件渲染切换，会频繁创建与销毁组件
+        if (this.isVisible) { // 使用条件渲染切换，会频繁创建与销毁组件
           Column() {
             ForEach(this.data, (item: number) => {
               Image($r('app.media.icon')).width('25%').height('12.5%')
@@ -111,8 +111,8 @@ struct BetterUseVisibility {
 
   build() {
     Column() {
-      Button("Switch visible and hidden").onClick(() => {
-        this.isVisible = !(this.isVisible);
+      Button('Switch visible and hidden').onClick(() => {
+        this.isVisible = !this.isVisible;
       }).width('100%')
       Scroll() {
         Column() {
@@ -120,7 +120,7 @@ struct BetterUseVisibility {
             Image($r('app.media.icon')).width('25%').height('12.5%')
           }, (item: number) => item.toString())
         }
-      }.visibility(this.isVisible ? Visibility.Visible : Visibility.None)// 使用显隐控制切换，不会频繁创建与销毁组件
+      }.visibility(this.isVisible ? Visibility.Visible : Visibility.None) // 使用显隐控制切换，不会频繁创建与销毁组件
     }
   }
 }
@@ -163,8 +163,8 @@ struct WorseUseVisibility {
 
   build() {
     Column() {
-      Button("Show the Hidden on start").onClick(() => {
-        this.isVisible = !(this.isVisible);
+      Button('Show the Hidden on start').onClick(() => {
+        this.isVisible = !this.isVisible;
       }).width('100%')
       Stack() {
         Image($r('app.media.icon')).objectFit(ImageFit.Contain).width('50%').height('50%')
@@ -174,7 +174,7 @@ struct WorseUseVisibility {
               Text(`Item value: ${item}`).fontSize(20).width('100%').textAlign(TextAlign.Center)
             }, (item: number) => item.toString())
           }
-        }.visibility(this.isVisible ? Visibility.Visible : Visibility.None)// 使用显隐控制，启动时即使组件处于隐藏状态，也会创建
+        }.visibility(this.isVisible ? Visibility.Visible : Visibility.None) // 使用显隐控制，启动时即使组件处于隐藏状态，也会创建
       }
     }
   }
@@ -200,8 +200,8 @@ struct BetterUseIf {
 
   build() {
     Column() {
-      Button("Show the Hidden on start").onClick(() => {
-        this.isVisible = !(this.isVisible);
+      Button('Show the Hidden on start').onClick(() => {
+        this.isVisible = !this.isVisible;
       }).width('100%')
       Stack() {
         Image($r('app.media.icon')).objectFit(ImageFit.Contain).width('50%').height('50%')
@@ -250,14 +250,14 @@ struct IfWithoutReusable {
 
   build() {
     Column() {
-      Button("Change FlexAlign").onClick(() => {
+      Button('Change FlexAlign').onClick(() => {
         this.isAlignStyleStart = !this.isAlignStyleStart;
       })
       Stack() {
         if (this.isAlignStyleStart) {
-          MockComplexSubBranch({ alignStyle: FlexAlign.Start }); // 未使用组件复用机制实现的MockComplexSubBranch
+          MockComplexSubBranch({ alignStyle: FlexAlign.Start }) // 未使用组件复用机制实现的MockComplexSubBranch
         } else {
-          MockComplexSubBranch({ alignStyle: FlexAlign.End });
+          MockComplexSubBranch({ alignStyle: FlexAlign.End })
         }
       }
     }
@@ -276,9 +276,9 @@ export struct MockComplexSubBranch {
     Column() {
       Column({ space: 5 }) {
         Text('ComplexSubBranch not reusable').fontSize(9).fontColor(0xCCCCCC).width('90%')
-        AlignContentFlex({ alignStyle: this.alignStyle });
-        AlignContentFlex({ alignStyle: this.alignStyle });
-        AlignContentFlex({ alignStyle: this.alignStyle });
+        AlignContentFlex({ alignStyle: this.alignStyle })
+        AlignContentFlex({ alignStyle: this.alignStyle })
+        AlignContentFlex({ alignStyle: this.alignStyle })
       }
     }
   }
@@ -317,14 +317,14 @@ struct IfWithReusable {
 
   build() {
     Column() {
-      Button("Change FlexAlign").onClick(() => {
+      Button('Change FlexAlign').onClick(() => {
         this.isAlignStyleStart = !this.isAlignStyleStart;
       })
       Stack() {
         if (this.isAlignStyleStart) {
-          MockComplexSubBranch({ alignStyle: FlexAlign.Start }); // 使用组件复用机制实现的MockComplexSubBranch
+          MockComplexSubBranch({ alignStyle: FlexAlign.Start }) // 使用组件复用机制实现的MockComplexSubBranch
         } else {
-          MockComplexSubBranch({ alignStyle: FlexAlign.End });
+          MockComplexSubBranch({ alignStyle: FlexAlign.End })
         }
       }
     }
@@ -348,9 +348,9 @@ export struct MockComplexSubBranch {
     Column() {
       Column({ space: 5 }) {
         Text('ComplexSubBranch reusable').fontSize(9).fontColor(0xCCCCCC).width('90%')
-        AlignContentFlex({ alignStyle: this.alignStyle });
-        AlignContentFlex({ alignStyle: this.alignStyle });
-        AlignContentFlex({ alignStyle: this.alignStyle });
+        AlignContentFlex({ alignStyle: this.alignStyle })
+        AlignContentFlex({ alignStyle: this.alignStyle })
+        AlignContentFlex({ alignStyle: this.alignStyle })
       }
     }
   }
