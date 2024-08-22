@@ -43,7 +43,6 @@ interface WebKeyboardObj {
 @Component
 export struct TabletTitle {
   @Link browser: Browser;
-  @State inputValue: string = ''; // 网址输入框内容
   @State arrayIndex: number = 0; // 工具栏按钮索引
   private addr: string = ''; // 地址栏地址
   // 工具栏按钮列表
@@ -204,9 +203,7 @@ export struct WebTab {
     openDialog: (value: string) => {
       this.dialogOpen = true;
       this.dialogClose = false;
-      if (value?.length) {
-        this.inputValue = value;
-      }
+      this.inputValue = value;
     }
   }
 
