@@ -532,7 +532,7 @@ static JSVM_Value CreateAndUseSnapshot(JSVM_Env env, JSVM_CallbackInfo info)
 | 渲染层  | FP | First Paint | 首次绘制 | Webview页面首个像素点开始绘制的时刻，无论是否绘制了文本、图片。 |
 | 渲染层  | FR | First Render | 首帧渲染耗时 | 从接收到第一帧渲染数据到渲染完成时间的耗时。 |
 | 渲染层  | LCP | Largest Contentful Paint | 最大有内容绘制 | Webview渲染面积最大的文本/图片的时刻。 |
-| 渲染层  | FMP | First Meaningful Paint | 首次有意义绘制 | 从小程序启动到首屏元素铺满的耗时，页面加载结束前最后一次渲染。 |
+| 渲染层  | FFSP | First Full Screen Paint | 首次全屏完整绘制 | 从小程序启动到首屏元素铺满的耗时，页面加载结束前最后一次渲染。 |
 | JSAPI  | SIW | Sync Invoke Wait | 同步调用等待耗时 | 同步调用等待，如getSystemInfoSync等待线程处理的时间。 |
 | JSAPI  | SIE | Sync Invoke Execute | 同步调用执行耗时 | 同步调用执行耗时，如getSystemInfoSync API的执行时间。 |
 | JSAPI  | AIW | Async Invoke Wait | 异步调用等待耗时 | 如request请求等待线程处理的时间。 |
