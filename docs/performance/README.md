@@ -1478,7 +1478,8 @@ struct PositiveOfOnClick {
     - [主线程和子线程的通信](thread_communication.md)
     - [在线短视频流畅切换](performance-quick-switch-short-video.md)
     - [合理使用缓存提升性能](reasonable_using_cache_improve_performance.md)
-    - [ 滑动白块问题解决指导](resolve_sliding_white_blocks.md)
+    - [滑动白块问题解决指导](resolve_sliding_white_blocks.md)
+    - [相机分段式拍照性能提升实践](performance-camera-shot2see.md)
   - 性能工具
     - [性能分析工具CPU Profiler](application-performance-analysis.md)
     - [页面布局检查器ArkUI Inspector](arkUI-inspector.md)
