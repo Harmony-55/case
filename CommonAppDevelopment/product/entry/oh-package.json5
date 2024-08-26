@@ -246,6 +246,8 @@
     // 发短信案例
     "@ohos/sendmessage": "file:../../feature/sendmessage",
     // 画笔调色板案例
-    "@ohos/palette": "file:../../feature/palette"
+    "@ohos/palette": "file:../../feature/palette",
+    // 骨架屏案例
+    "@ohos/skeletondiagram": "file:../../feature/skeletondiagram"
   }
 }
