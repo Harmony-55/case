@@ -139,7 +139,8 @@
           "@ohos/customreusablepool",
           "@ohos/operaterdbintaskpool",
           "@ohos/sendmessage",
-          "@ohos/palette"
+          "@ohos/palette",
+          "@ohos/skeletondiagram"
         ]
       }
     }

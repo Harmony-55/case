@@ -174,6 +174,7 @@
    |   |---navdestinationdialog              // NavDestination弹窗
    |   |---customkeyboardtoh5                // H5页面调用自定义输入法案例
    |   |---sendmessage                       // 发短信案例
+   |   |---skeletondiagram                   // 骨架屏案例
    |---libs
    |---product 
    |   |---entry                             // 产品定制层-应用入口
@@ -206,13 +207,17 @@
 
 **下面是详细的案例列表：**
 
+#### 129.骨架屏案例（0824更新）
+
+本示例介绍通过骨架屏提升加载时用户体验的方法。利用网络接口返回的状态改变loadingCollectedStatus值，动态切换页面内容：初始显示骨架屏（LoadingView）；成功且有数据则显示列表页（ListView）；数据为空显示无数据页（NoneContentView）；加载失败则显示失败页（LoadingFailedView）。[详细说明文档](./CommonAppDevelopment/feature/skeletondiagram/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/skeleton_diagram.gif" width="200">
+
 #### 128.组件集合案例（0812更新）
 
 本示例外层为展开收起的长列表，内层是ArkUI中组件、通用、动画、全局方法的示例代码，主要展示长列表展开收起的使用和多种ArkUI的示例。[详细说明文档](https://gitee.com/openharmony/applications_app_samples/tree/master/code/UI/ArkTsComponentCollection/ComponentCollection)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/component_collection.gif" width="200">
-
-
 
 #### 127.发短信案例（0709更新）
 
