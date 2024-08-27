@@ -175,6 +175,7 @@
    |   |---customkeyboardtoh5                // H5页面调用自定义输入法案例
    |   |---sendmessage                       // 发短信案例
    |   |---skeletondiagram                   // 骨架屏案例
+   |   |---palette                           // 画笔调色板案例
    |---libs
    |---product 
    |   |---entry                             // 产品定制层-应用入口
@@ -206,6 +207,12 @@
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/functional_scenes.gif" width="200">
 
 **下面是详细的案例列表：**
+
+#### 130.画笔调色板案例（0827更新）
+
+本示例实现了一个网格渐变的画笔调色板，能够根据给定的 HSL 类型颜色和色阶数，按亮度生成渐变色，用户可以通过调色板选择颜色并在画布上绘制路径。[详细说明文档](./CommonAppDevelopment/feature/palette/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/palette.gif" width="200">
 
 #### 129.骨架屏案例（0824更新）
 
