@@ -20,16 +20,18 @@ import { SwiperData } from '../model/SwiperData';
  * 主页轮播图组件
  * 通过stack组件堆叠图片，实现多层级效果，配合手势滑动和显式动画实现切换的动画效果。同时通过改变数据中间值currentIndex来改变组件zIndex层级和高度来实现切换的效果。该场景多用于购物、资讯类应用。
  */
-@AppRouter({ name: "swipercomponent/SwiperComponent" })
+@AppRouter({ name: 'swipercomponent/SwiperComponent' })
 @Component
 export struct SwiperComponent {
   @State currentIndex: number = 0;
+  // 轮播模块列表
   @State swiperData: SwiperData[] = [
-    new SwiperData($r("app.media.swipercomponent_mp_chart"), 'MpChart图表实现案例', "barchart/BarChartPage"),
-    new SwiperData($r("app.media.swipercomponent_lottie"), 'Lottie动画', "lottieview/LottieView"),
-    new SwiperData($r("app.media.swipercomponent_component_tack"), '滚动吸顶效果实现案例', "componentstack/ComponentStack"),
+    new SwiperData($r('app.media.swipercomponent_mp_chart'), $r('app.string.swipercomponent_swiper_data1'), 'barchart/BarChartPage'),
+    new SwiperData($r('app.media.swipercomponent_lottie'), $r('app.string.swipercomponent_swiper_data2'), 'lottieview/LottieView'),
+    new SwiperData($r('app.media.swipercomponent_component_tack'), $r('app.string.swipercomponent_swiper_data3'), 'componentstack/ComponentStack'),
   ];
-  private halfCount: number = Math.floor(3 / 2);
+  private dataLength: number = this.swiperData.length;
+  private halfCount: number = Math.floor(this.dataLength / 2);
   private manualSlidingDuration: number = 800;
   private automaticSlidingDuration: number = 300;
   private automaticSwitchTime: number = 5000;
@@ -40,6 +42,13 @@ export struct SwiperComponent {
     this.swiperInterval = setInterval(() => {
       this.startAnimation(true, this.manualSlidingDuration);
     }, this.automaticSwitchTime);
+  }
+
+  aboutToDisappear(): void {
+    if (this.swiperInterval) {
+      // 页面销毁时，清除定时器
+      clearInterval(this.swiperInterval);
+    }
   }
 
   /**
@@ -53,8 +62,7 @@ export struct SwiperComponent {
     if (tempCoefficient <= this.halfCount) {
       return coefficient;
     }
-    const dataLength: number = this.swiperData.length;
-    let tempOffset: number = dataLength - tempCoefficient; // 判断图片位于左右层级位置
+    let tempOffset: number = this.dataLength - tempCoefficient; // 判断图片位于左右层级位置
     if (tempOffset <= this.halfCount) {
       if (coefficient > 0) {
         return -tempOffset;
@@ -85,9 +93,8 @@ export struct SwiperComponent {
     animateTo({
       duration: duration,
     }, () => {
-      const dataLength: number = this.swiperData.length;
-      const tempIndex: number = isLeft ? this.currentIndex + 1 : this.currentIndex - 1 + dataLength;
-      this.currentIndex = tempIndex % dataLength;
+      const tempIndex: number = isLeft ? this.currentIndex + 1 : this.currentIndex - 1 + this.dataLength;
+      this.currentIndex = tempIndex % this.dataLength;
     })
   }
 
@@ -136,8 +143,7 @@ export struct SwiperComponent {
           })
           .blur(index !== this.currentIndex ? 12 : 0)
           // TODO: 知识点:通过animateTo实现动画并且同时改变currentIndex数据中间值来判断组件zIndex实现切换动画
-          .zIndex(index !== this.currentIndex && this.getImgCoefficients(index) === 0 ?
-            0 : 2 - Math.abs(this.getImgCoefficients(index)))
+          .zIndex(this.halfCount + 1 - Math.abs(this.getImgCoefficients(index)))
           .width($r('app.string.swipercomponent_swiper_stack_width'))
           .height(index !== this.currentIndex ? $r('app.string.swipercomponent_swiper_stack_height1') : $r('app.string.swipercomponent_swiper_stack_height2'))
           .onClick(() => {
