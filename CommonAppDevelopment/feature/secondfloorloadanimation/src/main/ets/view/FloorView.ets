@@ -14,6 +14,7 @@
  */
 
 import { display, promptAction, Scale } from '@kit.ArkUI';
+import { Animator as animator, AnimatorResult } from '@kit.ArkUI';
 import { logger } from '@ohos/base';
 import { AppInfo } from '../model/AppInfo';
 
@@ -44,6 +45,7 @@ export struct FloorView {
   @State topRectHeight: number | undefined = AppStorage.get('statusHeight'); // 顶部系统导航栏高度
   @State appInfoList: AppInfo[] = []; // 实用小程序数组
   @State miniAppInfoList: AppInfo[] = []; // 最近使用小程序数组
+  private backAnimator: AnimatorResult | undefined = undefined;
 
   aboutToAppear() {
     // 将实用小程序图片、名称推入空数组
@@ -134,8 +136,7 @@ export struct FloorView {
         this.mainPageOffsetY = this.mainPageOffsetY + px2vp(deltaY) * FLING_FACTOR;
       }
       this.lastY = currentY;
-    }
-    else {
+    } else {
       if (Math.abs(deltaY) > TOUCH_SLOP) {
         if (deltaY < 0) {
           this.dragging = true;
@@ -149,20 +150,25 @@ export struct FloorView {
    * 回收二楼，回收动画
    */
   private packUpFloor(): void {
-    let intervalId = setInterval(() => {
-      if (this.mainPageOffsetY <= -this.floorHeight) {
-        // 二楼已经被正常回收
-        if (this.mainPageOffsetY < -this.floorHeight) {
-          this.mainPageOffsetY = -this.floorHeight;
-        }
-        clearInterval(intervalId);
-      } else {
-        // 回收的速度
-        this.mainPageOffsetY = (this.mainPageOffsetY - OFFSET_STEP) > (-this.floorHeight) ? (this.mainPageOffsetY - OFFSET_STEP) : -this.floorHeight;
-      }
+    this.backAnimator = animator.create({
+      duration: 1500,
+      easing: "linear",
+      // 动画延时播放
+      delay: 0,
+      // 动画结束后保持结束状态
+      fill: "forwards",
+      direction: "normal",
+      // 播放次数
+      iterations: 1,
+      begin: this.mainPageOffsetY,
+      end: -this.floorHeight
+    })
+    this.backAnimator.onFrame = (value: number) => {
+      this.mainPageOffsetY = value;
       this.roundSize = 20;
       // 三点动效展示的范围是在60到TRIGGER_HEIGHT之间
-      if ((this.floorHeight - Math.abs(this.mainPageOffsetY)) <= TRIGGER_HEIGHT && this.floorHeight - Math.abs(this.mainPageOffsetY) > 60) {
+      if ((this.floorHeight - Math.abs(this.mainPageOffsetY)) <= TRIGGER_HEIGHT &&
+        this.floorHeight - Math.abs(this.mainPageOffsetY) > 60) {
         this.animationXLeft = 0;
         this.animationXRight = 0;
         // (this.floorHeight - Math.abs(this.mainPageOffsetY))除以TRIGGER_HEIGHT 获取上拉百分比，使得最后获animationXLeft的值为60，animationXRight的值为-60
@@ -181,7 +187,8 @@ export struct FloorView {
           y: 0
         };
       }
-    }, EXPAND_FLOOR_INTERVAL_TIME);
+    }
+    this.backAnimator.play()
   }
 
   /**
@@ -452,7 +459,16 @@ export struct FloorView {
         }) {
           // 性能关注点：本例首次进入页面就需要全部加载且数据不大就不需要使用LazyForeach懒加载。如果是数据过大超过可视区域就需要使用LazyForEach进行数据懒加载，List布局时会根据可视区域按需创建组件，并在组件滑出可视区域外时销毁以降低内存占用。
           ForEach(this.miniAppInfoList, (item: AppInfo) => {
-            GridCol({ span: { xs: 1, sm: 1, md: 1, lg: 1 }, offset: 0, order: 0 }) {
+            GridCol({
+              span: {
+                xs: 1,
+                sm: 1,
+                md: 1,
+                lg: 1
+              },
+              offset: 0,
+              order: 0
+            }) {
               this.secondFloorComp(item);
             }
           })
