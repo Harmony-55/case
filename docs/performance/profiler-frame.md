@@ -42,8 +42,6 @@ struct Index {
 
 - 已通过USB连接设备
 
-- 仅支持OpenHarmony API 10及以上版本的Stage工程
-
 ## **如何使用Frame Profiler录制数据**
 
 1. 首先打开Profiler，以DevEco Studio 4.0.0.400版本为例，可以通过如下三种方式打开Profiler：
@@ -56,7 +54,7 @@ struct Index {
 
 2. 创建Frame分析任务并录制相关数据
 
-![img](./images/profiler_frame.jpg)
+![img](./images/profiler_frame.png)
 
 ① 打开Profiler性能分析器；
 
@@ -74,7 +72,7 @@ struct Index {
 
 结束录制任务后，找到Frame泳道并展开，如下图：
 
-![img](./images/profiler_frame_analysis.jpg)
+![img](./images/profiler_frame_analysis.png)
 
 - Frame泳道展开之后的子泳道对应录制过程中各个进程的帧数据，在RS Frame和App Frame标签的泳道中绿色帧为正常帧，红色帧为卡顿帧。点击相关的帧提交数据，如果有关联的App侧帧/RS侧帧，则会进行连线表示提交关系。
 
@@ -90,11 +88,11 @@ struct Index {
 
 后者可以借助ArkUI Inspector等工具进一步分析，具体参考页面布局检查器ArkUI Inspector工具使用指导。上述案例中的场景明显属于前者中App侧的发送帧卡顿，针对前一种现象可以点击查看卡顿帧的Details信息，点击![img](./images/profiler_turn.jpg)以跳转到此帧对应的trace数据。如下所示，卡顿帧对应Trace中的FlushLayoutTask为重新测量和布局所有的Item。
 
-![img](./images/profiler_frame_trace.jpg)
+![img](./images/profiler_frame_trace.png)
 
 去除3层stack容器后，得到的Frame泳道数据如下，可以看到滑动页面无丢帧现象。
 
-![img](./images/profiler_frame_lane.jpg)
+![img](./images/profiler_frame_lane.png)
 
 开发者在使用Frame Profiler分析工具时需要结合应用代码进行相关信息的分析，确定需要优化的代码，避免造成视图嵌套层次过多。
 
