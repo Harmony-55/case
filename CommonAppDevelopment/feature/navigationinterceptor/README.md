@@ -4,6 +4,8 @@
 
 本示例介绍在Navigation中如何完成路由拦截：首次登录时记录登录状态，再次登录时可以直接访问主页无需重复登录，当退出登录时，下次需重新登录。
 
+目前，已有三方库[HMRouter](https://ohpm.openharmony.cn/#/cn/detail/@hadss%2Fhmrouter)封装了完整的路由拦截功能，添加了生命周期回调、内置转场动画等功能，如有需要，可直接使用。
+
 ### 效果图预览
 
 <img src="../../product/entry/src/main/resources/base/media/navigation_interceptor.gif" width="300">
