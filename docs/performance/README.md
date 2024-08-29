@@ -1480,6 +1480,7 @@ struct PositiveOfOnClick {
     - [合理使用缓存提升性能](reasonable_using_cache_improve_performance.md)
     - [滑动白块问题解决指导](resolve_sliding_white_blocks.md)
     - [相机分段式拍照性能提升实践](performance-camera-shot2see.md)
+    - [小程序场景性能优化开发指导](performance-optimization-miniapp.md)
   - 性能工具
     - [性能分析工具CPU Profiler](application-performance-analysis.md)
     - [页面布局检查器ArkUI Inspector](arkUI-inspector.md)
