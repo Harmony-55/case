@@ -8,8 +8,6 @@ DevEco Studio内置ArkUI Inspector工具，开发者可以使用ArkUI Inspector�
 
 仅在应用为debug编译模式时使用。
 
-仅支持OpenHarmony API 9及以上版本的Stage工程。
-
 ## 场景示例
 
 示例代码使用Grid组件来实现网格布局，在子组件Text组件的外层嵌套了3层Stack容器。
@@ -46,11 +44,11 @@ struct ArkUIInspectorExample {
 
 ## 如何使用页面布局检查器
 
-以DevEco Studio 4.0.0.400版本为例，在DevEco Studio菜单栏上单击***\*View\**** > ***\*Tool Windows\**** >***\*ArkUI Inspector\****，或者在DevEco Studio底部工具栏单击![img](./images/profiler_inspector_button.jpg)
+以DevEco Studio 4.0.0.400版本为例，在DevEco Studio菜单栏上单击**View** > **Tool Windows** >**ArkUI Inspector**，或者在DevEco Studio底部工具栏单击![img](./images/profiler_inspector_button.jpg)
 
 打开ArkUI Inspector工具，如下图所示：
 
-![img](./images/profiler_inspector.jpg)
+![img](./images/profiler_inspector.png)
 
 1. 进程选择栏，选择已经在设备上打开的应用进程。点击右侧![img](./images/profiler_refresh.jpg)“Refresh”按钮以刷新当前页面快照，请注意，设备需要处于亮屏状态并且应用需要处于前台运行。
 
@@ -64,7 +62,7 @@ struct ArkUIInspectorExample {
 
 从页面布局检查器中可以清晰看出，Text组件外部有3层冗余的Stack容器，属于嵌套过多场景。
 
-![img](./images/profiler_inspector_analysis.jpg)
+![img](./images/profiler_inspector_analysis.png)
 
 ## 代码优化
 
@@ -98,4 +96,4 @@ struct ArkUIInspectorExample {
 
 布局优化后，使用页面布局检查器可以看到页面上的冗余项已经去除。经过测试，页面滑动时刷新一帧的平均时间比优化前减少1ms。
 
-![img](./images/profiler_inspector_result.jpg)
+![img](./images/profiler_inspector_result.png)
