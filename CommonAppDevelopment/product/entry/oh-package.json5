@@ -248,6 +248,8 @@
     // 画笔调色板案例
     "@ohos/palette": "file:../../feature/palette",
     // 骨架屏案例
-    "@ohos/skeletondiagram": "file:../../feature/skeletondiagram"
+    "@ohos/skeletondiagram": "file:../../feature/skeletondiagram",
+    // 自定义tabBar-凸起和凹陷
+    "@ohos/customdrawtabbar": "file:../../feature/customdrawtabbar"
   }
 }

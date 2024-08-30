@@ -533,6 +533,10 @@
     {
       "name": "skeletondiagram",
       "srcPath": "./feature/skeletondiagram",
+    },
+    {
+      "name": "customdrawtabbar",
+      "srcPath": "./feature/customdrawtabbar"
     }
   ]
 }
