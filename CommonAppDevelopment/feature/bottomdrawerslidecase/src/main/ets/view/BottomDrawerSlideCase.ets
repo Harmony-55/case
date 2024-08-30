@@ -214,7 +214,7 @@ export struct BottomDrawerSlideCase {
               const height = Math.abs(Math.abs(yEnd) - Math.abs(this.yStart)); // 手指在屏幕上的滑动距离
               const maxHeight = this.windowHeight - this.statusBarHeight - CommonConstants.LIST_HEADER_HEIGHT; // 设置list最大高度
               // 判断上滑，且list跟随手势滑动
-              if (yEnd <= this.yStart) {
+              if (yEnd < this.yStart) {
                 this.isUp = true;
                 const temHeight = this.listHeight + height;
                 if (temHeight >= maxHeight) {

@@ -139,6 +139,9 @@
           "@ohos/customreusablepool",
           "@ohos/operaterdbintaskpool",
           "@ohos/sendmessage",
+          "@ohos/palette",
+          "@ohos/skeletondiagram"
+          "@ohos/sendmessage",
           "@ohos/customdrawtabbar"
         ]
       }

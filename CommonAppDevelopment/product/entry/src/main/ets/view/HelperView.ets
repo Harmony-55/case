@@ -15,7 +15,7 @@
 import { PanPositionModel } from '../model/PanPositionModel';
 import { connection } from '@kit.NetworkKit';
 import { promptAction, window } from '@kit.ArkUI';
-import { clearHelperWeb, createNWeb, getNWeb } from '../common/utils/NWebUtils';
+import { createNWeb, getNWeb, stopWebLoad } from '../common/utils/NWebUtils';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { HelperConstants } from '../constants/HelperConstants';
 import { waterFlowData } from '../data/WaterFlowData';
@@ -34,14 +34,13 @@ export struct HelperView {
   private currentSceneModuleInfo: SceneModuleInfo | undefined;
 
   onPageStackChange(): void {
-    if (!this.pageStack.size()) {
-      this.helperUrl = HelperConstants.HELPER_URL_HOME;
-    } else {
+    if (this.pageStack.size()) {
       this.changeHelpUrl();
     }
   }
 
   onHelperUrlChange(): void {
+    stopWebLoad();
     createNWeb(this.helperUrl, this.getUIContext());
     console.debug(`[onHelperUrlChange]${this.helperUrl}`);
   }
@@ -59,17 +58,13 @@ export struct HelperView {
   }
 
   aboutToAppear(): void {
-    createNWeb(this.helperUrl, this.getUIContext());
+    this.changeHelpUrl();
     window.getLastWindow(getContext(this), (err: BusinessError, data: window.Window) => {
       let rect: window.Rect = data.getWindowProperties().windowRect;
       this.windowSize.width = px2vp(rect.width);
       this.windowSize.height = px2vp(rect.height);
     })
     this.currentSceneModuleInfo = this.getModuleInfo(this.name)
-  }
-
-  aboutToDisappear(): void {
-    clearHelperWeb();
   }
 
   build() {

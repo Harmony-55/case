@@ -328,13 +328,13 @@ struct GridExample {
 
 下面将通过以上方式使用SmartPerf工具抓取 trace来分析正反例场景的性能差异。
 
-如图1所示，使用columnStart，columnEnd设置GridItem大小的布局方式，从自定义打点标签“H:useColumnStartColumnEndGrid”上可以看出从调用scrollToIndex到查找到指定Index准备构建GridItem节点耗时2974ms。
+如图1所示，使用columnStart，columnEnd设置GridItem大小的布局方式，从自定义打点标签“H:useColumnStartColumnEnd”上可以看出从调用scrollToIndex到查找到指定Index准备构建GridItem节点耗时2974ms。
 
 图1 使用columnStart，columnEnd的打点信息
 
 ![grid-columnStart-trace](./figures/grid-columnStart-trace.png)
 
-如图2所示，在“H:useColumnStartColumnEndGrid”打点标签时间段中存在大量的“H:Builder:BuildLazyItem”标签，可以发现Grid在查找指定的Index：1900是依次遍历Index来查找的。
+如图2所示，在“H:useColumnStartColumnEnd”打点标签时间段中存在大量的“H:Builder:BuildLazyItem”标签，可以发现Grid在查找指定的Index：1900是依次遍历Index来查找的。
 
 图2 使用columnStart，columnEnd的放大trace标签信息
 

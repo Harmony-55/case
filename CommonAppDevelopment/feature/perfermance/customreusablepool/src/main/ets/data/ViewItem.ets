@@ -14,6 +14,7 @@
  */
 
 // 瀑布流子组件数据结构
+@Observed
 export class ViewItem {
   id: string = "";
   // 名字

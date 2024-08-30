@@ -13,30 +13,20 @@
  * limitations under the License.
  */
 
-import { NodePool } from '../utils/BuilderNodePool';
-import { FlowItemNode } from './FlowItemNode';
+import { flowItemBuilder, FlowItemNode } from './FlowItemNode';
 import { ViewItem } from '../data/ViewItem';
 import { WaterFlowDataSource } from '../data/WaterFlowDataSource';
-import { SwiperBuilder } from './SwiperView';
-import { avatarData, banners1, banners2, furnitureData, goodsData, natureData, travelData } from '../data/MockData';
-
-@Builder
-function FlowItemBuilder(data: ESObject) {
-  FlowItemNode({
-    item: data.item,
-    itemColor: data.itemColor,
-    updater: data.updater,
-    callback: data.callback
-  })
-}
-
-// 瀑布流子组件WrappedBuilder对象
-let flowItemWrapper: WrappedBuilder<ESObject> = wrapBuilder<ESObject>(FlowItemBuilder);
-// 瀑布流轮播图WrappedBuilder对象
-let swiperWrapper: WrappedBuilder<ESObject> = wrapBuilder<ESObject>(SwiperBuilder);
+import { swiperBuilder, SwiperNode } from './SwiperView';
+import { banners1, banners2 } from '../data/MockData';
+import { avatarData, furnitureData, goodsData, natureData, travelData } from '../data/MockData';
 
 const REUSE_VIEW_TYPE_SWIPER: string = 'reuse_type_swiper_';
 const REUSE_VIEW_TYPE_ITEM: string = 'reuse_type_';
+
+// 瀑布流子组件WrappedBuilder对象
+let flowItemWrapper: WrappedBuilder<ESObject> = wrapBuilder<ESObject>(flowItemBuilder);
+// 瀑布流轮播图WrappedBuilder对象
+let swiperWrapper: WrappedBuilder<ESObject> = wrapBuilder<ESObject>(swiperBuilder);
 
 // 自定义组件复用池Swiper页面
 @Component
@@ -44,7 +34,7 @@ export struct TabNode {
   minSize: number = 80;
   maxSize: number = 180;
   fontSize: number = 24;
-  index: number = 0;
+  @State index: number = 0;
   scroller: Scroller = new Scroller();
   dataSource: WaterFlowDataSource = new WaterFlowDataSource();
   // FlowItem组件高度列表
@@ -96,20 +86,20 @@ export struct TabNode {
   build() {
     Scroll(this.scroller) {
       Column({ space: 2 }) {
-        NodeContainer(NodePool.getInstance().getNode(REUSE_VIEW_TYPE_SWIPER, {
-          images: this.index % 2 === 0 ? banners1 : banners2
-        }, swiperWrapper))
+        SwiperNode({
+          type: REUSE_VIEW_TYPE_SWIPER,
+          images: this.index % 2 === 0 ? banners1 : banners2,
+          builder: swiperWrapper
+        })
         WaterFlow() {
           LazyForEach(this.dataSource, (item: ViewItem, index: number) => {
             FlowItem() {
-              NodeContainer(NodePool.getInstance().getNode(REUSE_VIEW_TYPE_ITEM, {
+              FlowItemNode({
+                type: REUSE_VIEW_TYPE_ITEM,
                 item: item,
                 itemColor: Color.White,
-                updater: (item: ViewItem) => {
-                  this.fillNewData(item);
-                },
-                callback: null
-              }, flowItemWrapper))
+                builder: flowItemWrapper
+              })
             }
             .width($r('app.string.customreusablepool_percent_100'))
           }, (item: string) => item)

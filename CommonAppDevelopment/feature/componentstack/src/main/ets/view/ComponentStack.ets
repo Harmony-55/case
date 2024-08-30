@@ -164,7 +164,7 @@ struct ScrollView {
       }
       .height('100%')
       .width('100%')
-      .margin({ top: $r("app.integer.component_stack_margin_search_view") }) // 不遮挡搜索栏
+      .margin({ top: $r("app.integer.component_stack_margin_search_view") }) // 不遮挡头像和扫码按钮
     }
     .padding({
       left: $r("app.integer.component_stack_scroll_padding"),

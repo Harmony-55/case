@@ -23,7 +23,7 @@
 
 下面将在常见的“转场结合图片模糊”的应用场景下（全屏模态转场拉起一个图片设置模糊的模态页面)，分别采用动态模糊和静态模糊，进行性能分析对比。需要说明，由于静态模糊和动态模糊底层采用的算法不同，动态模糊blur和静态模糊blur设置的模糊半径数值并不等效。为了从效果一致性的维度来更准确的比较两者的性能差异，这里将动态模糊和静态模糊场景的模糊半径的数值尽可能的调整到类似的模糊效果来进行对比。动态模糊blur设置13，静态模糊blur设置3的图片模糊效果较为接近，作为本例中效果一致性较为近似的等效条件。
 
-下面是使用动态模糊对图片进行模糊处理的场景示例。通过直接对Image组件设置blur，为Image添加模糊效果。
+下面是使用动态模糊对图片进行模糊处理的场景示例。通过直接对Image组件设置blur，为Image添加模糊效果。[源码参考](./../../test/performance/fuzzy_scene_performance_optimization/MotionBlur/entry/src/main/ets/pages/Index.ets)
 
 ```ts
 @Entry
@@ -71,7 +71,9 @@ struct Index {
 
 ![fuzzy_scene_performance_optimization_countere](./figures/fuzzy_scene_performance_optimization_motion.gif)
 
-下面是使用静态模糊对图片进行模糊处理的场景示例。主要步骤如下：
+下面是使用静态模糊对图片进行模糊处理的场景示例。[源码参考](./../../test/performance/fuzzy_scene_performance_optimization/StaticBlur/entry/src/main/ets/pages/Index.ets)
+
+主要步骤如下：
 
 1.通过createPixelMap创建图片的PixelMap。
 

@@ -52,7 +52,7 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.water_ripples'), '听歌识曲水波纹案例', 'waterripples/WaterRipples', '动效', 1),
   new SceneModuleInfo($r('app.media.music_player'), '折叠屏适配音乐播放器', 'foldablescreencases/MusicPlayerPage', '动效', 3),
   new SceneModuleInfo($r('app.media.image_comment'), '发布图片评论', 'imagecomment/ImageCommentView', 'UI布局'),
-  new SceneModuleInfo($r('app.media.component_stack'), '组件堆叠', 'componentstack/ComponentStack', 'UI布局'),
+  new SceneModuleInfo($r('app.media.component_stack'), '滚动吸顶效果实现案例', 'componentstack/ComponentStack', 'UI布局'),
   new SceneModuleInfo($r('app.media.native_image2sandbox'), 'native保存图片到沙箱', 'nativesavepictosandbox/NativePictureToSandboxView', 'Native'),
   new SceneModuleInfo($r('app.media.custom_view'), '自定义视图实现Tab效果', 'customview/CustomView', 'UI布局'),
   new SceneModuleInfo($r('app.media.drag_and_exchange'), 'Grid和List内拖拽交换子组件位置', 'dragandexchange/Launcher', '动效'), // 此案例以升级成：网格元素交换案例 + 列表项交换案例
@@ -134,6 +134,9 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r("app.media.custom_reusable_pool"), '全局自定义组件复用实现案例', 'customreusablepool/BuilderNodePoolDemo', '性能示例', 5),
   new SceneModuleInfo($r("app.media.swiper_component"), '多层级轮播图方案', "swipercomponent/SwiperComponent", '动效', 2),
   new SceneModuleInfo($r("app.media.send_message"), '发短信案例', "sendmessage/MessageView", '其他', 2),
+  new SceneModuleInfo($r("app.media.operate_rdb_in_taskpool"), '在TaskPool线程中操作关系型数据库实现案例', "operaterdbintaskpool/OperateRDBInTaskPool", '性能示例', 3),
+  new SceneModuleInfo($r('app.media.palette'), '调色板案例', 'palette/PaletteMainPage', '其他', 2),
+  new SceneModuleInfo($r("app.media.skeleton_diagram"), '骨架屏实现案例', "skeletondiagram/SkeletonDiagram", 'UI布局', 2)
   new SceneModuleInfo($r("app.media.operate_rdb_in_taskpool"), '在TaskPool线程中操作关系型数据库实现案例', "operaterdbintaskpool/OperateRDBInTaskPool", '性能示例', 3),
   new SceneModuleInfo($r("app.media.custom_draw_tabbar"), '自定义TabBar页签凸起和凹陷案例', "customdrawtabbar/CustomDrawTabbar", 'UI布局', 2)
 ]

@@ -31,6 +31,7 @@ let videoIndex: number = 0;
 export struct VideoSwiper {
   private swiperController: SwiperController = new SwiperController();
   @State playBoo: boolean = true; // 是否为播放状态
+  @State changeVideo: boolean = false; // 是否在切换视频
   @State index: number = 0; // 当前视频下标
   @StorageProp('isShowGlobalStateDialog') isShowGlobalStateDialog: boolean = false; // 是否展示全局弹窗
   private data: VideoNew = new VideoNew();
@@ -161,6 +162,9 @@ export struct VideoSwiper {
                     logger.info(TAG, 'onStart index=' + item.index.toString() + ', isplay=' + item.play.toString() +
                       ', SwiperIndex = ' + videoIndex.toString());
                     item.play = true;
+                    if (this.changeVideo) {
+                      this.changeVideo = !this.changeVideo;
+                    }
                     this.playBoo = this.data.getData(this.index).play;
                   })
                   .onPause(() => {
@@ -282,7 +286,7 @@ export struct VideoSwiper {
 
             }.width('100%').height('100%').padding(0)
 
-            if (!this.playBoo) {
+            if (!this.playBoo && !this.changeVideo) {
               Image($r("app.media.shortvideo_pau"))
                 .height($r("app.integer.shortvideo_play_icon_size"))
                 .width($r("app.integer.shortvideo_play_icon_size"))
@@ -317,6 +321,7 @@ export struct VideoSwiper {
             ', new index=' + targetIndex.toString());
         // 跳转之前停止当前视频
         this.data.getData(index).controller.pause();
+        this.changeVideo = true;
       })
       .onChange(async (index) => {
         this.index = index;
