@@ -37,7 +37,7 @@ export struct HomePageSwiper {
           .objectFit(ImageFit.Auto)
           .borderRadius($r('app.integer.swiper_border_radius'))
           .onClick(() => {
-            // 点击轮播图Item时，根据点击的模块信息，将页面放入路由栈
+            // 点击轮播图 Item时，根据点击的模块信息，将页面放入路由栈
             DynamicsRouter.pushUri(dataItem.appUri, dataItem.param);
           })
           .padding(this.isFoldable ? { left: $r('app.integer.swiper_image_foldable_padding1'), right: $r('app.integer.swiper_image_foldable_padding1') } :

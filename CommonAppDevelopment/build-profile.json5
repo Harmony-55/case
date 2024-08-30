@@ -1,6 +1,20 @@
 {
   "app": {
-    "signingConfigs": [],
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\xieyu\\.ohos\\config\\default_CommonAppDevelopment_BIcRbRLjF_FD9A6EUdudMzrJ_RI3rqJ38oCZrFGMcv8=.cer",
+          "storePassword": "0000001B963C373638FDEABDF0045B3F1CBC7EB2C4F6F8608E88D92F76AB2378F0CB83EF1AE9ADF31356A7",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001B417EE32053BB01C717DE2D57AB4CD82F17B4D01E87D3B16DCFBA1EFD68A6BA67463FACDF6AD7E6",
+          "profile": "C:\\Users\\xieyu\\.ohos\\config\\default_CommonAppDevelopment_BIcRbRLjF_FD9A6EUdudMzrJ_RI3rqJ38oCZrFGMcv8=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\xieyu\\.ohos\\config\\default_CommonAppDevelopment_BIcRbRLjF_FD9A6EUdudMzrJ_RI3rqJ38oCZrFGMcv8=.p12"
+        }
+      }
+    ],
     "products": [
       {
         "name": "default",
@@ -527,8 +541,8 @@
       "srcPath": "./feature/sendmessage"
     },
     {
-      "name": "customDrawTabbar",
-      "srcPath": "./feature/customDrawTabbar",
+      "name": "customdrawtabbar",
+      "srcPath": "./feature/customdrawtabbar"
     }
   ]
 }

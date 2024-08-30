@@ -244,6 +244,8 @@
     // 在TaskPool线程中操作关系型数据库实现案例
     "@ohos/operaterdbintaskpool": "file:../../feature/perfermance/operaterdbintaskpool",
     // 发短信案例
-    "@ohos/sendmessage": "file:../../feature/sendmessage"
+    "@ohos/sendmessage": "file:../../feature/sendmessage",
+    // 自定义tabBar-凸起和凹陷
+    "@ohos/customdrawtabbar": "file:../../feature/customdrawtabbar",
   }
 }
