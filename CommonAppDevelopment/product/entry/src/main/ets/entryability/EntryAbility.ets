@@ -53,6 +53,7 @@ registryDocumentViewPickerFn(); // napi封装ets
 export default class EntryAbility extends UIAbility {
   // napi封装ets
   abilityID: string = generateAbilityID();
+  private mWindow!: window.Window;
 
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
     logger.info(TAG, '%{public}s', 'Ability onCreate');
@@ -89,6 +90,7 @@ export default class EntryAbility extends UIAbility {
   onWindowStageCreate(windowStage: window.WindowStage): void {
     // Main window is created, set main page for this ability
     logger.info(TAG, '%{public}s', 'Ability onWindowStageCreate');
+    this.mWindow = windowStage.getMainWindowSync();
 
     // 加载应用入口页面
     windowStage.loadContent('pages/EntryView', (err, data) => {
@@ -168,6 +170,17 @@ export default class EntryAbility extends UIAbility {
       AppStorage.setOrCreate("windowWidth", windowWidth);
     });
 
+    globalThis.setOrientation = async (orientation: window.Orientation): Promise<void> => {
+      // 设置导航栏、状态栏不显示，从而达到沉浸式效果
+      await this.mWindow.setWindowSystemBarEnable(['status', 'navigation']);
+      // 设置窗口的显示方向
+      await this.mWindow.setPreferredOrientation(orientation);
+    };
+    // 订阅窗口尺寸变化
+    this.mWindow.on('windowSizeChange', (size: window.Size) => {
+      console.info(`onWindowSizeChange: size = ${JSON.stringify(size)}`);
+      AppStorage.setOrCreate('windowSize', size);
+    });
     // 获取当前的颜色模式并保存
     AppStorage.setOrCreate('currentColorMode', this.context.config.colorMode);
     // 保存windowStage供fitfordarkmode的har包中FitForDarkPage.ets中setStatusBar方法修改状态栏颜色。
@@ -181,6 +194,11 @@ export default class EntryAbility extends UIAbility {
     // Main window is destroyed, release UI related resources
     logger.info(TAG, '%{public}s', 'Ability onWindowStageDestroy');
     removeUIContext(this.abilityID); // napi封装ets
+    // 取消订阅窗口尺寸变化
+    if (this.mWindow) {
+      this.mWindow.off('windowSizeChange');
+    }
+
     // 移除当前windowStage实例缓存
     AppStorage.delete('windowStage');
   }
