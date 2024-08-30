@@ -143,6 +143,21 @@ export struct SearchComponent {
     inputMethodController.stopInputSession()
   }
 
+  /**
+   * 增加搜索详情页第一条，显示固定文字
+   */
+  @Builder
+  searchSampleNumber() {
+    Column() {
+      Text() {
+        Span(this.searchNewListData.length.toString())
+        Span($r('app.string.search_component_search_item_fixed_words'))
+      }
+      .fontSize($r('app.integer.search_component_search_number_font_size'))
+      .fontColor($r("app.color.search_item_number_color"))
+    }
+  }
+
   @Builder
   searchPage() {
     Column() {
@@ -177,7 +192,8 @@ export struct SearchComponent {
           })
           .borderRadius($r('app.integer.search_component_search_border_radius'))
           .geometryTransition(this.geometryId, { follow: true })
-          .width(this.isFoldable ? $r('app.integer.search_component_search_foldable_width') : $r('app.integer.search_component_search_width'))
+          .width(this.isFoldable ? $r('app.integer.search_component_search_foldable_width') :
+          $r('app.integer.search_component_search_width'))
           .height($r('app.string.search_component_search_height'))
           .margin({ left: $r('app.integer.search_component_search_margin') })
           .backgroundColor($r('app.string.search_component_search_background_color'))
@@ -289,19 +305,31 @@ export struct SearchComponent {
 
       List() {
         // TODO：知识点：使用LazyForEach加载搜索结果列表，可以按需加载，解决一次性加载全部列表数据引起的卡顿问题，提高页面响应速度
-        ForEach(this.searchNewListData, (item: SceneModuleInfo) => {
+        ForEach(this.searchNewListData, (item: SceneModuleInfo, index: number) => {
           ListItem() {
             Column() {
               Row() {
-                Image($r('app.media.search_component_search'))
-                  .width($r('app.integer.search_component_list_size'))
-                  .height(16)
-                Text(item.name)
-                  .fontWeight(500)
-                  .fontSize($r('app.string.search_component_search_history_font_size2'))
-                  .opacity(0.9)
-                  .margin({ left: $r('app.string.search_component_search_history_text_padding_margin2') })
+                Row() {
+                  Image($r('app.media.search_component_search'))
+                    .width($r('app.integer.search_component_list_size'))
+                    .height($r('app.integer.search_component_search_icon_height'))
+                  Text(item.name)
+                    .maxLines(1)
+                    .width($r('app.integer.search_component_search_text_width'))
+                    .fontWeight(500)
+                    .fontSize($r('app.string.search_component_search_history_font_size2'))
+                    .opacity(0.9)
+                    .margin({ left: $r('app.string.search_component_search_history_text_padding_margin2') })
+                    .textOverflow({ overflow: TextOverflow.Ellipsis })
+                }
+
+                Column() {
+                  this.searchSampleNumber()
+                }
+                .visibility(index === 0 ? Visibility.Visible : Visibility.None)
               }
+              .alignItems(VerticalAlign.Center)
+              .justifyContent(FlexAlign.SpaceBetween)
             }
             .width('100%')
             .alignItems(HorizontalAlign.Start)
@@ -365,7 +393,8 @@ export struct SearchComponent {
         .focusable(false)
         .enableKeyboardOnFocus(false)
         .backgroundColor('#E7E9E8')
-        .width(this.isFoldable ? $r('app.string.search_component_search_foldable_width') : $r('app.integer.search_component_home_search_width'))
+        .width(this.isFoldable ? $r('app.string.search_component_search_foldable_width') :
+        $r('app.integer.search_component_home_search_width'))
         .height($r('app.integer.search_component_home_search_height'))
         .onClick(() => {
           this.onSearchClicked();
@@ -388,7 +417,13 @@ export struct SearchComponent {
       }
     })
     .alignItems(HorizontalAlign.Center)
-    .padding(this.isFoldable ? { left: $r('app.integer.search_component_search_foldable_padding1'), right: $r('app.integer.search_component_search_foldable_padding1') } :
-      { left: $r('app.integer.search_component_search_foldable_padding2'), right: $r('app.integer.search_component_search_foldable_padding2') })
+    .padding(this.isFoldable ? {
+      left: $r('app.integer.search_component_search_foldable_padding1'),
+      right: $r('app.integer.search_component_search_foldable_padding1')
+    } :
+      {
+        left: $r('app.integer.search_component_search_foldable_padding2'),
+        right: $r('app.integer.search_component_search_foldable_padding2')
+      })
   }
 }
