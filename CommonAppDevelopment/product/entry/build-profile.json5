@@ -140,7 +140,7 @@
           "@ohos/operaterdbintaskpool",
           "@ohos/sendmessage",
           "@ohos/palette",
-          "@ohos/skeletondiagram"
+          "@ohos/skeletondiagram",
           "@ohos/sendmessage",
           "@ohos/customdrawtabbar"
         ]
