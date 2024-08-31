@@ -176,6 +176,7 @@
    |   |---sendmessage                       // 发短信案例
    |   |---skeletondiagram                   // 骨架屏案例
    |   |---palette                           // 画笔调色板案例
+   |   |---imagemosaic                       // 图片编辑实现马赛克效果
    |---libs
    |---product 
    |   |---entry                             // 产品定制层-应用入口
@@ -207,6 +208,12 @@
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/functional_scenes.gif" width="200">
 
 **下面是详细的案例列表：**
+
+#### 131.图片编辑实现马赛克效果（0831更新）
+
+本示例介绍了图片编辑实现马赛克效果。手指在图片上移动，手指移动的图片区域进行马赛克化绘制。[详细说明文档](./CommonAppDevelopment/feature/imagemosaic/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/image_mosaic.gif" width="200">
 
 #### 130.画笔调色板案例（0827更新）
 
