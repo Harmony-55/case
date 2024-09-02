@@ -14,6 +14,7 @@
  */
 
 import { AppInfo } from '../model/AppInfo';
+import { DataSource } from '../model/DateSource';
 
 const ICON_NUM_IN_GRID: number = 15; // 示例Grid中子组件数目
 
@@ -23,12 +24,12 @@ const ICON_NUM_IN_GRID: number = 15; // 示例Grid中子组件数目
  */
 @Component
 export struct GridSceneView {
-  @State appInfoList: AppInfo[] = [];
   @State movedItem: AppInfo = new AppInfo();
+  @State dataSource: DataSource = new DataSource();
 
   aboutToAppear() {
     for (let index = 1; index <= ICON_NUM_IN_GRID; index++) {
-      this.appInfoList.push(new AppInfo($r(`app.media.drag_and_exchange_ic_public_app${index}`), `App${index}`));
+      this.dataSource.pushData(new AppInfo($r(`app.media.drag_and_exchange_ic_public_app${index}`), `App${index}`));
     }
   }
 
@@ -42,13 +43,13 @@ export struct GridSceneView {
         Grid() {
           // TODO: 性能知识点：图标一次性完全显示，且禁用滑动，无需懒加载。LazyForEach可以适用在动态添加数据的场景中，参考资料：
           //  https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/performance/lazyforeach_optimization.md/
-          ForEach(this.appInfoList, (item: AppInfo) => {
+          LazyForEach(this.dataSource, (item: AppInfo) => {
             GridItem() {
               IconWithNameView({ app: item });
             }
             .width($r("app.string.drag_and_exchange_icon_square_size"))
             .height($r("app.string.drag_and_exchange_layout_70"))
-          })
+          }, (item: AppInfo) => item.name.toString())
         }
         .columnsTemplate('1fr 1fr 1fr 1fr 1fr')
         .rowsTemplate('1fr 1fr 1fr')
@@ -56,13 +57,16 @@ export struct GridSceneView {
         .rowsGap($r("app.string.drag_and_exchange_layout_10"))
         .editMode(true) // TODO：知识点：设置Grid进入编辑模式，方可拖拽Grid组件内部GridItem
         .onItemDragStart((event: ItemDragInfo, itemIndex: number) => { // TODO：知识点：在Grid层，通过onItemDragStart实现拖拽开始时的回调行为
-          this.movedItem = this.appInfoList[itemIndex];
+          this.movedItem = this.dataSource.getData(itemIndex);
           return this.itemWhileDrag(); //设置拖拽过程中显示的图形
         })
-        .onItemDrop((event: ItemDragInfo, itemIndex: number, insertIndex: number, isSuccess: boolean) => { // TODO：知识点：在Grid层，通过onItemDrop实现拖拽结束后的回调行为
+        .onItemDrop((event: ItemDragInfo, itemIndex: number, insertIndex: number,
+          isSuccess: boolean) => { // TODO：知识点：在Grid层，通过onItemDrop实现拖拽结束后的回调行为
           // isSuccess=false时，说明drop的位置在grid外部；insertIndex > length时，说明有新增元素的事件发生
-          if (isSuccess && insertIndex < this.appInfoList.length) {
+          if (isSuccess && insertIndex < this.dataSource.totalCount()) {
             this.changeIndex(itemIndex, insertIndex);
+            this.dataSource.notifyDataChange(itemIndex);
+            this.dataSource.notifyDataChange(insertIndex);
           }
         })
         .padding({
@@ -91,9 +95,9 @@ export struct GridSceneView {
   }
 
   changeIndex(index1: number, index2: number) {
-    let temp: AppInfo = this.appInfoList[index1];
-    this.appInfoList[index1] = this.appInfoList[index2];
-    this.appInfoList[index2] = temp;
+    let temp: AppInfo = this.dataSource.getData(index1);
+    this.dataSource.setData(index1, this.dataSource.getData(index2));
+    this.dataSource.setData(index2, temp);
   }
 }
 
