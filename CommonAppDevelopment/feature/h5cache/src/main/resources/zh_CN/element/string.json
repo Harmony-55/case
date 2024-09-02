@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "模块描述"
+    },
+    {
+      "name": "H5cacheAbility_desc",
+      "value": "description"
+    },
+    {
+      "name": "H5cacheAbility_label",
+      "value": "label"
+    }
+  ]
+}

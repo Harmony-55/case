@@ -140,7 +140,8 @@
           "@ohos/operaterdbintaskpool",
           "@ohos/sendmessage",
           "@ohos/palette",
-          "@ohos/skeletondiagram"
+          "@ohos/skeletondiagram",
+          '@ohos/h5cache'
         ]
       }
     }
