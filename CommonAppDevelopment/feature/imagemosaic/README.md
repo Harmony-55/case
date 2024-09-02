@@ -49,7 +49,7 @@
       // 创建PixelMap
       this.pixelMapSrc = await this.imageSource.createPixelMap(decodingOptions);
     } catch (err) {
-      console.error("getImageContent: execute fail, err:" + (err as BusinessError).toString());
+      console.error("getSrcImageInfo: execute fail, err:" + (err as BusinessError).toString());
     }
    }
    ```
