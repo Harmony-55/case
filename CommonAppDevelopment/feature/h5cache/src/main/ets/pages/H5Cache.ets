@@ -14,12 +14,37 @@
  */
 
 import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { IWebParams } from './Common'
+import { SubWeb } from './SubWeb'
 
 @AppRouter({ name: "h5cache/H5Cache" })
 @Component
 export struct H5Cache {
+  pageInfos: NavPathStack = new NavPathStack();
+
+  @Builder
+  pagesMap(name: string, params: IWebParams) {
+    SubWeb(params)
+  }
+
   build() {
     Column() {
+      Row(){
+        Button('样例一')
+          .onClick(() => {
+            const params: IWebParams = {url:'example1'}
+            this.pageInfos.pushPathByName('subWeb', params)
+          })
+        Button('样例二')
+          .onClick(() => {
+            const params: IWebParams = {url:'example2'}
+            this.pageInfos.pushPathByName('subWeb', params)
+          })
+      }
+      Navigation(this.pageInfos) {
+      }
+      .mode(NavigationMode.Stack)
+      .navDestination(this.pagesMap)
     }
   }
 }
