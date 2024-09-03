@@ -533,6 +533,14 @@
     {
       "name": "skeletondiagram",
       "srcPath": "./feature/skeletondiagram",
+    },
+    {
+      "name": "imagemosaic",
+      "srcPath": "./feature/imagemosaic",
+    },
+    {
+      "name": "calendarswitch",
+      "srcPath": "./feature/calendarswitch",
     }
   ]
 }
