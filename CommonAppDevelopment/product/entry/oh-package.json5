@@ -250,6 +250,8 @@
     // 骨架屏案例
     "@ohos/skeletondiagram": "file:../../feature/skeletondiagram",
     // 图片编辑实现马赛克效果
-    "@ohos/imagemosaic": "file:../../feature/imagemosaic"
+    "@ohos/imagemosaic": "file:../../feature/imagemosaic",
+    // 日历切换案例
+    "@ohos/calendarswitch": "file:../../feature/calendarswitch"
   }
 }
