@@ -33,6 +33,14 @@
       "value": "首页应用"
     },
     {
+      "name": "grid_exchange_first_title_message",
+      "value": "应用类别1"
+    },
+    {
+      "name": "grid_exchange_second_title_message",
+      "value": "应用类别2"
+    },
+    {
       "name": "grid_exchange_color1",
       "value": "0x317aff"
     },
@@ -127,6 +135,30 @@
     {
       "name": "grid_exchange_builder_width",
       "value": "50"
+    },
+    {
+      "name": "grid_exchange_first_app_container_height",
+      "value": "19%"
+    },
+    {
+      "name": "grid_exchange_repeat_app_message",
+      "value": "重复APP"
+    },
+    {
+      "name": "grid_exchange_app_container_margin_top_size",
+      "value": "20"
+    },
+    {
+      "name": "grid_exchange_add_sign_x_size",
+      "value": "-40%"
+    },
+    {
+      "name": "grid_exchange_add_sign_y_size",
+      "value": "40%"
+    },
+    {
+      "name": "grid_exchange_app_name_margin_top_size",
+      "value": "1"
     }
   ]
 }
