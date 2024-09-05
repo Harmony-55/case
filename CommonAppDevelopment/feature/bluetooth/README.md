@@ -1,10 +1,10 @@
-# BLE通讯案例
+# 蓝牙实现服务端和客户端通讯
 
 ### 介绍
 
 本示例分为服务端和客户端两个功能模块。  
-服务端创建蓝牙服务实例，添加心率跳动服务。以心率跳动值作为特征值，通过notifyCharacteristicChanged接口将心率跳动特征值广播发送给连接到本服务端并订阅了该特征值变动通知的客户端蓝牙设备。    
-客户端以特定服务UUID作为过滤条件扫描服务端，连接到扫描的设备后通过setCharacteristicChangeNotification接口向服务端发送‘通知心率跳动特征值变动’的请求，以收到服务端该特征值变动的通知消息。  
+服务端创建蓝牙服务实例，添加心率跳动服务。以心率跳动值作为特征值，通过notifyCharacteristicChanged接口将心率跳动特征值广播发送给连接到本服务端并订阅了该特征值变动通知的蓝牙客户端设备。    
+客户端以特定服务UUID作为过滤条件扫描服务端，连接到扫描的设备后通过setCharacteristicChangeNotification接口向服务端发送‘通知心率跳动特征值变动’的请求，以便收到服务端该特征值变动的通知消息。  
 
 主要有以下几点功能：  
 1. 发现具有特定服务的设备。  
@@ -44,7 +44,7 @@
       let ret = advertiserBluetoothViewModel.startAdvertiser();
       if (ret) {
         this.localName = advertiserBluetoothViewModel.getLocalName();
-        // 模拟心率跳到
+        // 模拟心率跳动
         this.toggleHeartRate(true);
         this.startAdvertiserState = true;
       } else {
@@ -218,13 +218,10 @@
    ```typescript
    .onClick(() => {
      if (this.bluetoothDevice.connectionState === ConnectionState.STATE_DISCONNECTED) {
-       // 连接ble设备
-       const ret: boolean = bluetoothViewModel.connect(this.bluetoothDevice);
-       if (ret) {
-         promptAction.showToast({ message: $r('app.string.ble_toast_connecting'), duration: DurationConstants.DURATION_TIME });
-       }
+       // 连接蓝牙设备
+       bluetoothViewModel.connect(this.bluetoothDevice);
      } else if (this.bluetoothDevice.connectionState === ConnectionState.STATE_CONNECTED) { 
-       // 断开与bel设备的连接
+       // 断开与蓝牙设备的连接
        bluetoothViewModel.disconnect();
      }
    })
