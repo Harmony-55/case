@@ -49,6 +49,10 @@ export struct SearchComponent {
   @State avoidAreaHeight: number = 0;
   @State screenWidth: number = 0;
   @StorageLink('context') UIContext: common.UIAbilityContext | undefined = AppStorage.get('context');
+  @State classifyIndex: number = -1;
+  @State searchInput: string = '';
+  @State categoryName: string | undefined = '';
+  private searchClassifyData: String[] = ['UI布局', '动效', '三方库', 'Native', '性能示例', '其他'];
   // 从AppStorage中获取设别类别，判断是否为折叠屏
   isFoldable: boolean | undefined = AppStorage.get('isFoldable');
 
@@ -71,12 +75,17 @@ export struct SearchComponent {
    * 搜索逻辑
    * @param value:输入框输入的内容
    */
-  searchFunc(value: string) {
+  searchFunc(value: string, category: string | undefined) {
     let newListData: SceneModuleInfo[] = [];
     if (this.searchListData !== undefined) {
       for (let i = 0; i < this.searchListData.length; i++) {
-        // 通过includes对输入的字符进行查询
-        if (this.searchListData[i].name.toLowerCase().includes(value.toLowerCase())) {
+        // 通过传入的category与范例数据进行匹配，category为undefined和空时表示不进行分类查找
+        const isCategoryItem: boolean =
+          (category === undefined || category?.length === 0) ? true :
+            this.searchListData[i].category.toString() === category;
+
+        // 通过分类信息和includes对输入的字符进行查询
+        if (this.searchListData[i].name.toLowerCase().includes(value.toLowerCase()) && isCategoryItem) {
           newListData.push(this.searchListData[i]);
         }
       }
@@ -119,6 +128,9 @@ export struct SearchComponent {
     }, () => {
       this.searchNewListData = [];
       this.isSearchPageShow = false;
+      this.classifyIndex = -1;
+      this.searchInput = '';
+      this.categoryName = '';
     })
   }
 
@@ -141,6 +153,54 @@ export struct SearchComponent {
   private onTouchDown(event: TouchEvent): void {
     let inputMethodController = inputMethod.getController();
     inputMethodController.stopInputSession()
+  }
+
+  /**
+   * 搜索添加分类选项
+   * */
+  @Builder
+  searchClassificationSelection() {
+    Column() {
+      Column() {
+        Text($r('app.string.search_component_search_classify_fixed_words'))
+          .fontColor($r('app.color.search_classify_fixed_words_color'))
+      }
+      .width('100%')
+      .alignItems(HorizontalAlign.Start)
+      .margin({ bottom: $r('app.integer.search_component_classify_description_margin') })
+
+      Grid() {
+        // TODO：知识点：使用ForEach加载分类搜索列表数据
+        ForEach(this.searchClassifyData, (item: string, index: number) => {
+          GridItem() {
+            Text(item)
+              .fontColor(this.classifyIndex === index ? Color.White : Color.Black)
+              .opacity(this.classifyIndex === index ? 1 : 0.8)
+          }
+          .height($r('app.integer.search_component_classify_category_item_height'))
+          .width($r('app.integer.search_component_classify_category_item_weight'))
+          .backgroundColor(this.classifyIndex === index ? $r('app.color.search_classify_category_chosen_color') :
+          $r('app.color.search_classify_category_not_chosen_color'))
+          .borderRadius($r('app.integer.search_component_classify_category_border_radius'))
+          .onClick(() => {
+            this.classifyIndex = this.classifyIndex === index ? -1 : index;
+            this.categoryName = this.classifyIndex === index ? item : '';
+            this.searchFunc(this.searchInput, this.categoryName);
+          })
+        }, (item: string) => item.toString())
+      }
+      .height($r('app.integer.search_component_classify_category_height'))
+      .width('100%')
+      .columnsTemplate('1fr 1fr 1fr')
+      .rowsGap($r('app.integer.search_component_classify_category_rows_gap'))
+      .columnsGap($r('app.integer.search_component_classify_category_columns_gap'))
+    }
+    .width('100%')
+    .padding($r('app.integer.search_component_classify_category_padding'))
+    .border({
+      width: { bottom: $r('app.integer.search_component_classify_category_split_line') },
+      color: { bottom: $r('app.color.search_classify_split_line_color') }
+    })
   }
 
   /**
@@ -188,7 +248,8 @@ export struct SearchComponent {
           .defaultFocus(true)// 默认获取焦点拉起键盘
           .backgroundColor($r('app.string.search_component_search_background_color'))
           .onChange((value: string) => {
-            this.searchFunc(value);
+            this.searchFunc(value, this.categoryName);
+            this.searchInput = value;
           })
           .borderRadius($r('app.integer.search_component_search_border_radius'))
           .geometryTransition(this.geometryId, { follow: true })
@@ -203,6 +264,9 @@ export struct SearchComponent {
         right: $r('app.integer.search_component_search_padding')
       })
       .alignSelf(ItemAlign.Start)
+
+      // 搜索分类
+      this.searchClassificationSelection()
 
       // 搜索历史
       Column() {
