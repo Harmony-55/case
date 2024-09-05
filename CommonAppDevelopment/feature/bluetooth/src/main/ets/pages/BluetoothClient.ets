@@ -221,16 +221,10 @@ struct Item {
         Visibility.Visible)
         .onClick(() => {
           if (this.bluetoothDevice.connectionState === ConnectionState.STATE_DISCONNECTED) {
-            // 连接ble设备
-            const ret: boolean = bluetoothViewModel.connect(this.bluetoothDevice);
-            if (ret) {
-              promptAction.showToast({
-                message: $r('app.string.ble_toast_connecting'),
-                duration: DurationConstants.DURATION_TIME
-              });
-            }
+            // 连接蓝牙设备
+            bluetoothViewModel.connect(this.bluetoothDevice);
           } else if (this.bluetoothDevice.connectionState === ConnectionState.STATE_CONNECTED) {
-            // 断开与bel设备的连接
+            // 断开与蓝牙设备的连接
             bluetoothViewModel.disconnect();
           }
         })

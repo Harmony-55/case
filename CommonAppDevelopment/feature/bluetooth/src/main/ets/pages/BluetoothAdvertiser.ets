@@ -73,7 +73,7 @@ export struct BluetoothAdvertiser {
       let ret = advertiserBluetoothViewModel.startAdvertiser();
       if (ret) {
         this.localName = advertiserBluetoothViewModel.getLocalName();
-        // 模拟心率跳到
+        // 模拟心率跳动
         this.toggleHeartRate(true);
         this.startAdvertiserState = true;
       } else {
