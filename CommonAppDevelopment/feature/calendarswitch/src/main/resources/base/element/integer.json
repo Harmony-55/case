@@ -1,0 +1,40 @@
+{
+  "integer": [
+    {
+      "name": "calendar_switch_size_forty",
+      "value":40
+    },
+    {
+      "name": "calendar_switch_size_ten",
+      "value":10
+    },
+    {
+      "name": "calendar_switch_size_three",
+      "value":3
+    },
+    {
+      "name": "calendar_switch_size_seven",
+      "value":7
+    },
+    {
+      "name": "calendar_switch_offset",
+      "value":-4
+    },
+    {
+      "name": "calendar_switch_margin_left",
+      "value":6
+    },
+    {
+      "name": "calendar_switch_margin_bottom",
+      "value":5
+    },
+    {
+      "name": "calendar_switch_margin_size_twelve",
+      "value":12
+    },
+    {
+      "name": "calendar_switch_size_fifteen",
+      "value":15
+    }
+  ]
+}

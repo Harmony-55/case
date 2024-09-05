@@ -517,7 +517,7 @@ static JSVM_Value CreateAndUseSnapshot(JSVM_Env env, JSVM_CallbackInfo info)
 
 ### 小程序API背景介绍
 
-小程序API是各家大厂小程序生态控制点，通过JS框架解耦对系统的依赖，按照小程序的约束，开发者只能在worker中调用小程序API。
+小程序API是各家大厂小程序生态控制点，通过JS框架解耦对系统的依赖，按照小程序的约束，开发者只能在Worker中调用小程序API。
 
 
 ### 小程序API性能trace点建议
@@ -528,7 +528,7 @@ static JSVM_Value CreateAndUseSnapshot(JSVM_Env env, JSVM_CallbackInfo info)
 | 逻辑层  | JSS | JS engine Startup | JavaScript引擎启动耗时 | 执行JavaScript引擎创建的耗时。 |
 | 渲染层  | RS | Render Startup | Web引擎启动耗时 | Webview实例创建的耗时。 |
 | 逻辑层和渲染层  | PLT | Pkg Load Time | 包加载时间/资源准备耗时 | 把小程序包下载下来，再注入到JavaScript引擎和渲染引擎中的耗时。 |
-| 逻辑层  | FFC | First Frame Calculate | 首帧计算耗时 | 从开始执行小程序的逻辑到发送给webview第一帧数据之前的耗时。 |
+| 逻辑层  | FFC | First Frame Calculate | 首帧计算耗时 | 从开始执行小程序的逻辑到发送给Webview第一帧数据之前的耗时。 |
 | 渲染层  | FP | First Paint | 首次绘制 | Webview页面首个像素点开始绘制的时刻，无论是否绘制了文本、图片。 |
 | 渲染层  | FR | First Render | 首帧渲染耗时 | 从接收到第一帧渲染数据到渲染完成时间的耗时。 |
 | 渲染层  | LCP | Largest Contentful Paint | 最大有内容绘制 | Webview渲染面积最大的文本/图片的时刻。 |
@@ -537,11 +537,11 @@ static JSVM_Value CreateAndUseSnapshot(JSVM_Env env, JSVM_CallbackInfo info)
 | JSAPI  | SIE | Sync Invoke Execute | 同步调用执行耗时 | 同步调用执行耗时，如getSystemInfoSync API的执行时间。 |
 | JSAPI  | AIW | Async Invoke Wait | 异步调用等待耗时 | 如request请求等待线程处理的时间。 |
 | JSAPI  | AIC | ASync Invoke Complete | 异步调用完成耗时 | 如request API执行时间，从发送到接收完网络数据的时间。 |
-| 通信  | RJS | Run JavaScript | 执行JS时间 | 调用webview RunJavaScript接口的耗时。 |
-| 通信  | JSB | JSB Invoke | JSBridge 调用耗时 | webview通过JS Bridge调用ArkTS/Native API耗时。 |
+| 通信  | RJS | Run JavaScript | 执行JS时间 | 调用Webview RunJavaScript接口的耗时。 |
+| 通信  | JSB | JSB Invoke | JSBridge 调用耗时 | Webview通过JSBridge调用ArkTS/Native API耗时。 |
 
 
-通过上述Trace点，可以非常方便的查找出小程序性能的逻辑层、小程序API调用、和渲染层瓶颈点。
+通过上述Trace点，可以非常方便的查找出小程序性能的逻辑层、小程序API调用和渲染层瓶颈点。
 
 
 ### 小程序API架构建议
@@ -562,14 +562,14 @@ static JSVM_Value CreateAndUseSnapshot(JSVM_Env env, JSVM_CallbackInfo info)
 
 整理一下小程序API调用顺序：
 
-1. 定位getlocation#297异步API调用发起
+1. 定位getLocation#297异步API调用发起
 
 2. 网络Request#298请求异步API调用发起
 
 3. CanIUse#296同步API调用发起
 
 
-正常情况下， CanIUse接口耗时1ms，但是在主线程拥塞的情况下，同步调用等待了127ms，等待getlocation执行完成才有机会执行。
+正常情况下， CanIUse接口耗时1ms，但是在主线程拥塞的情况下，同步调用等待了127ms，等待getLocation执行完成才有机会执行。
 
 因此，建议JSAPI的架构设计如图10所示：
 

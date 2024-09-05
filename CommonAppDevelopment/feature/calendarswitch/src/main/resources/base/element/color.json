@@ -1,0 +1,12 @@
+{
+  "color": [
+    {
+      "name": "calendar_switch_border_color",
+      "value": "#24A844"
+    },
+    {
+      "name": "calendar_switch_segment_button_bgcolor",
+      "value": "#FFFEFEFE"
+    }
+  ]
+}
