@@ -79,6 +79,42 @@
     {
       "name": "search_component_search_number_font_size",
       "value": 12
+    },
+    {
+      "name": "search_component_classify_description_margin",
+      "value": 10
+    },
+    {
+      "name": "search_component_classify_category_item_height",
+      "value": 35
+    },
+    {
+      "name": "search_component_classify_category_item_weight",
+      "value": 90
+    },
+    {
+      "name": "search_component_classify_category_border_radius",
+      "value": 10
+    },
+    {
+      "name": "search_component_classify_category_height",
+      "value": 80
+    },
+    {
+      "name": "search_component_classify_category_rows_gap",
+      "value": 10
+    },
+    {
+      "name": "search_component_classify_category_columns_gap",
+      "value": 20
+    },
+    {
+      "name": "search_component_classify_category_padding",
+      "value": 12
+    },
+    {
+      "name": "search_component_classify_category_split_line",
+      "value": 2
     }
   ]
 }
