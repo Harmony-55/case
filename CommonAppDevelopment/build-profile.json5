@@ -541,6 +541,10 @@
     {
       "name": "calendarswitch",
       "srcPath": "./feature/calendarswitch",
-    }
+    },
+    {
+      "name": "videoscreendirectionswitching",
+      "srcPath": "./feature/videoscreendirectionswitching"
+    },
   ]
 }
