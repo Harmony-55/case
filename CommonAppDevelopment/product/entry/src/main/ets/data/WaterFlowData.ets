@@ -138,5 +138,6 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.palette'), '调色板案例', 'palette/PaletteMainPage', '其他', 2),
   new SceneModuleInfo($r("app.media.skeleton_diagram"), '骨架屏实现案例', "skeletondiagram/SkeletonDiagram", 'UI布局', 2),
   new SceneModuleInfo($r("app.media.image_mosaic"), '图片编辑实现马赛克效果', 'imagemosaic/ImageMosaicView', '其他', 2),
-  new SceneModuleInfo($r("app.media.calendar_switch"), '日历切换案例', "calendarswitch/CalendarSwitch", 'UI布局', 2)
+  new SceneModuleInfo($r("app.media.calendar_switch"), '日历切换案例', "calendarswitch/CalendarSwitch", 'UI布局', 2),
+  new SceneModuleInfo($r("app.media.video_screen_direction_switching"), '视频横竖屏切换案例', "videoscreendirectionswitching/VideoScreenDirectionSwitching", '动效'),
 ]
