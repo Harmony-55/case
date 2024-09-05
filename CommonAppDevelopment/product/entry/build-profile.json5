@@ -141,7 +141,8 @@
           "@ohos/sendmessage",
           "@ohos/palette",
           "@ohos/skeletondiagram",
-          "@ohos/imagemosaic"
+          "@ohos/imagemosaic",
+          "@ohos/calendarswitch"
         ]
       }
     }

@@ -209,6 +209,12 @@
 
 **下面是详细的案例列表：**
 
+#### 132.日历切换案例（0903更新）
+
+本示例介绍使用Swiper实现自定义日历月视图和周视图左右滑动切换月或周的效果。同时使用分段按钮和Tabs实现月视图和周视图的切换效果。[详细说明文档](./CommonAppDevelopment/feature/calendarswitch/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/calendar_switch.gif" width="200">
+
 #### 131.图片编辑实现马赛克效果（0831更新）
 
 本示例介绍了图片编辑实现马赛克效果。手指在图片上移动，手指移动的图片区域进行马赛克化绘制。[详细说明文档](./CommonAppDevelopment/feature/imagemosaic/README.md)
