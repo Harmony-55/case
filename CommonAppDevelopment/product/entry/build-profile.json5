@@ -142,7 +142,8 @@
           "@ohos/palette",
           "@ohos/skeletondiagram",
           "@ohos/imagemosaic",
-          "@ohos/calendarswitch"
+          "@ohos/calendarswitch",
+          "@ohos/customdrawtabbar"
         ]
       }
     }
