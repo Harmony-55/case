@@ -51,15 +51,18 @@ export struct TabsRaisedCircle {
   @State selectImageId: string = `nu_tabItemSelectImage_${new Date().getTime()}_`;
   tabsListener: inspector.ComponentObserver | undefined = undefined;
   selectImageListener: inspector.ComponentObserver | undefined = undefined;
-
+  // 动画执行时长
+  @State animateTime:number = 1000;
   /**
    * 获取动画控制的下标
    * 用于切换选项时，先让标签回到底部，然后让当前选项在上移
    */
   getAnimateSelectIndex() {
+    // 动画等待时间 - 用于等待上一个选项动画结束
+    let animateDelay = 500;
     animateTo({
-      duration: 800,
-      delay: 500
+      duration: this.animateTime,
+      delay: animateDelay
     }, () => {
       this.animateSelectIndex = this.selectIndex
     })
@@ -166,7 +169,7 @@ export struct TabsRaisedCircle {
     }
     .onClick(() => {
       animateTo({
-        duration: 1000,
+        duration: this.animateTime,
       }, () => {
         this.selectIndex = index
       })

@@ -19,7 +19,7 @@ import { ChamferInfo } from '../utils/CircleClass';
  * 修改 定位的x和y
  */
 export interface RaisedCircleSetPostionXYType {
-  x?: number;
+  x?: number,
   y?: number
 }
 

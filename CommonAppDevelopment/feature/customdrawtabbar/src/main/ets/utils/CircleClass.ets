@@ -21,7 +21,7 @@ import { getChamferXY as utilGetChamferXY, getMinWidth as utilGetMinWidth } from
  * 悬浮的球和凸起的球 选中时大小需要小于正常尺寸
  * 6 则是多余的尺寸
  */
-export  const SURPLUSRADIUS = 6;
+export const SURPLUSRADIUS = 6;
 
 interface CircleClassConstructorType {
   width: number;
@@ -67,7 +67,9 @@ class CircleClass {
   getMenuCenterX(index: number): number {
     let itemWidth = this.width / this.menuLength;
     let basicsX = itemWidth * index;
-    return basicsX + itemWidth / 2;
+    // 获取当前选项的中间点所以用 宽度 / 2
+    let centerWidth = itemWidth / 2;
+    return basicsX + centerWidth;
   }
 }
 
@@ -159,10 +161,9 @@ export class ChamferInfo extends CircleClass {
   circleRadius: number = 0;
   // 偏移量
   @Track
-  circleOffsetX:number = 0;
+  circleOffsetX: number = 0;
   @Track
-  circleOffsetY:number = 0;
-
+  circleOffsetY: number = 0;
   // 悬浮球左右俩边倒角坐标
   @Track
   chamferXY: [number, number] = [0, 0];

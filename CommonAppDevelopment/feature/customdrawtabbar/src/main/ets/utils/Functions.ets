@@ -24,7 +24,8 @@ import { TabMenusInterfaceIRequired } from '../types/TabMenusInterface';
  * @returns { PixelMap | ResourceStr | DrawableDescriptor }
  */
 
-export function getImageUrl(item: TabMenusInterfaceIRequired, index: number, selectIndex: number): PixelMap | ResourceStr | DrawableDescriptor {
+export function getImageUrl(item: TabMenusInterfaceIRequired, index: number,
+  selectIndex: number): PixelMap | ResourceStr | DrawableDescriptor {
   if (index === selectIndex) {
     if (item.selectImage) {
       return item.selectImage
@@ -53,12 +54,14 @@ export function getMinWidth(width: number, height: number, menuLength: number = 
 export function getChamferXY(itemHeight: number, r: number = 30): [number, number] {
   // 超出矩形高度 / 3 是因为偏移了 1/3
   let topH = itemHeight / 3;
+  // 获取圆心 - 高度 / 2
+  let center = itemHeight / 2
   // 圆心距离Tabs上边高度
-  let cenToTop = itemHeight / 2 - topH;
+  let cenToTop = center - topH;
   // 倒角圆中心高度 y
   let chamferY = cenToTop + r;
   // 三角形斜边
-  let sr = r + (itemHeight / 2)
+  let sr = r + center
   // 倒角圆水平坐标
   let chamferX = Math.sqrt(Math.pow(sr, 2) - Math.pow(chamferY, 2))
   return [chamferX, chamferY]
