@@ -34,7 +34,8 @@ export function TabsRaisedCircleSelect(TabItemSelectOptions: TabItemSelectType) 
         colors: [[TabItemSelectOptions.tabsSelectBgColor,
           (TabItemSelectOptions.chamfer.circleDiameter - SURPLUSRADIUS) / TabItemSelectOptions.chamfer.circleDiameter],
           [Color.Transparent,
-            (TabItemSelectOptions.chamfer.circleDiameter - SURPLUSRADIUS) / TabItemSelectOptions.chamfer.circleDiameter]]
+            (TabItemSelectOptions.chamfer.circleDiameter - SURPLUSRADIUS) /
+            TabItemSelectOptions.chamfer.circleDiameter]]
       })
       .id(TabItemSelectOptions.selectBodyId)
     if (TabItemSelectOptions.chamfer) {
@@ -56,8 +57,8 @@ export function TabsRaisedCircleSelect(TabItemSelectOptions: TabItemSelectType) 
           'right': { 'anchor': TabItemSelectOptions.selectBodyId, 'align': HorizontalAlign.Center },
           "bottom": { 'anchor': TabItemSelectOptions.selectBodyId, 'align': VerticalAlign.Center }
         })
-       // 凸起圆 右边 的圆滑过度
-       // TODO：知识点：通过裁切+渐变色制作一个平滑的过渡
+      // 凸起圆 右边 的圆滑过度
+      // TODO：知识点：通过裁切+渐变色制作一个平滑的过渡
       Column()
         .width(TabItemSelectOptions.chamfer.chamferXY[0])
         .height(TabItemSelectOptions.chamfer.chamferXY[1])

@@ -19,8 +19,10 @@
 export interface CanvasCreateRectangleType {
   // CanvasRenderingContext2D 控制器
   context: CanvasRenderingContext2D,
+
   // 整个 tabs 所占据的高度
-  tabsBgColor: string
+  tabsBgColor: string,
+
   /**
    * 左上和右上 是否有倒角  默认没有
    * - 暂时在 canvas 绘制时没有使用
@@ -34,7 +36,8 @@ export interface CanvasCreateRectangleType {
  */
 export interface CanvasClipGrooveType extends Omit<CanvasCreateRectangleType, "tabsBgColor"> {
   // 菜单数量
-  menuLength: number
+  menuLength: number,
+
   // 凹槽中心点
   center?: number
 }

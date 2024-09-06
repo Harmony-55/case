@@ -31,42 +31,48 @@ export struct TabsConcaveCircle {
   // 选项数据集合
   @Link tabsMenu: TabMenusInterfaceIRequired[];
   // 背景色
-  @Prop tabsBgColor: string  = "rgb(255, 255, 255)";
+  @Prop tabsBgColor: string = "rgb(255, 255, 255)";
   // 选中球填充色
   @Prop tabsSelectBgColor: Color | number | string | Resource = "rgba(92, 187, 183,1)";
   // 字体颜色
   @Prop tabsFontColor: Color = Color.Black;
   // 选中时字体颜色
-  @Prop tabsSelectFontColor: Color  = Color.Black;
+  @Prop tabsSelectFontColor: Color = Color.Black;
   // canvas 数据
-  private settings: RenderingContextSettings = new RenderingContextSettings(true)
-  private context: CanvasRenderingContext2D = new CanvasRenderingContext2D(this.settings)
+  private settings: RenderingContextSettings = new RenderingContextSettings(true);
+  private context: CanvasRenderingContext2D = new CanvasRenderingContext2D(this.settings);
   // 凹陷出凸起的悬浮球信息
   @State circleInfo: ConcaveCircle | undefined = undefined;
   // 动画
-  private canvasAnimator: AnimatorResult | undefined = undefined
+  private canvasAnimator: AnimatorResult | undefined = undefined;
   // 当前凹槽位置
-  @State animationPositionX: number = 0
+  @State animationPositionX: number = 0;
   // 图片选中偏移量
-  @State imageOffsetY: number = 0
-
+  @State imageOffsetY: number = 0;
   // 图片宽高
   @State imageWH: number = 0;
   // 获取第一份
   listener: inspector.ComponentObserver | undefined = undefined;
   @State concaveCircleId: string = `nu_concaveCircle_image_${new Date().getTime()}_`;
+  // 动画执行时长
+  @State animateTime: number = 1000;
 
   /**
    * 获取动画控制的下标
    * 用于切换选项时，先让标签回到底部，然后让当前选项在上移
    */
   getAnimateSelectIndex() {
+    // 动画等待时间 - 用于等待上一个选项动画结束
+    let animateDelay = 500;
     animateTo({
-      duration: 800,
-      delay: 500
+      duration: this.animateTime,
+      delay: animateDelay
     }, () => {
       this.animateSelectIndex = this.selectIndex
     })
+    // 绘制canvas 用于兼容点击 凸起时，canvas 同时移动
+    this.createAnimation()
+
   }
 
   /**
@@ -77,13 +83,17 @@ export struct TabsConcaveCircle {
     if (!this.circleInfo) {
       return;
     }
+    // 动画等待时长
+    let animateDelay = 0;
+    // 动画执行次数
+    let animateIterations = 1;
     this.canvasAnimator = animator.create({
-      duration: 1000,
+      duration: this.animateTime,
       easing: "ease",
-      delay: 0,
+      delay: animateDelay,
       fill: "forwards",
       direction: "normal",
-      iterations: 1,
+      iterations: animateIterations,
       begin: this.animationPositionX,
       end: this.circleInfo?.getMenuCenterX(this.selectIndex)
     })
@@ -94,6 +104,7 @@ export struct TabsConcaveCircle {
     }
     this.canvasAnimator.play()
   }
+
   /**
    * 创建canvas 背景 和 凹槽
    */
@@ -111,6 +122,7 @@ export struct TabsConcaveCircle {
       })
     }
   }
+
   /***
    * 初始化 canvas 数据
    */
@@ -121,6 +133,7 @@ export struct TabsConcaveCircle {
     this.imageWH = this.circleInfo.circleDiameter * ratio;
     this.createAnimation()
   }
+
   /**
    * 初始化获取 选中图片偏移量
    */
@@ -128,18 +141,22 @@ export struct TabsConcaveCircle {
     let onLayoutComplete: () => void = (): void => {
       let modePosition = componentUtils.getRectangleById(`${this.concaveCircleId}0`)
       if (modePosition.localOffset) {
-        this.imageOffsetY = px2vp(modePosition.localOffset.y) + px2vp(modePosition.size.height) / 2;
+        // 获取高度的一半
+        let halfHeight = px2vp(modePosition.size.height) / 2;
+        this.imageOffsetY = px2vp(modePosition.localOffset.y) + halfHeight;
         this.listener?.off('draw')
       }
     }
     let FuncDraw = onLayoutComplete;
     this.listener?.on('draw', FuncDraw)
   }
+
   aboutToAppear(): void {
     this.listener = inspector.createComponentObserver(`${this.concaveCircleId}0`)
     this.getImageOffsetY()
     this.animateSelectIndex = this.selectIndex;
   }
+
   @Builder
   TabItem(item: TabMenusInterfaceIRequired, index: number) {
     Column() {
@@ -167,7 +184,7 @@ export struct TabsConcaveCircle {
     }
     .onClick(() => {
       animateTo({
-        duration: 1000,
+        duration: this.animateTime,
       }, () => {
         this.selectIndex = index;
       })

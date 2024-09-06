@@ -1,12 +1,12 @@
-import { AppRouter } from '@ohos/dynamicsrouter'
-import { TabsConcaveCircle } from '../components/tabsConcaveCircle/TabsConcaveCircle'
-import { TabsRaisedCircle } from '../components/tabsRaisedCircle/TabsRaisedCircle'
-import { TabMenusInterfaceIRequired } from '../types/TabMenusInterface'
+import { AppRouter } from '@ohos/dynamicsrouter';
+import { TabsConcaveCircle } from '../components/tabsConcaveCircle/TabsConcaveCircle';
+import { TabsRaisedCircle } from '../components/tabsRaisedCircle/TabsRaisedCircle';
+import { TabMenusInterfaceIRequired } from '../types/TabMenusInterface';
 
 @AppRouter({ name: "customdrawtabbar/CustomDrawTabbar" })
 @Component
 export struct CustomDrawTabbar {
-  @State currentIndex: number = 0
+  @State currentIndex: number = 0;
   @State TabsMenu: TabMenusInterfaceIRequired[] = [
     {
       text: $r("app.string.custom_tab_home"),
@@ -28,7 +28,7 @@ export struct CustomDrawTabbar {
       image: $r("app.media.tab_user"),
       selectImage: $r("app.media.tab_community")
     }
-  ]
+  ];
 
   build() {
     Column() {
@@ -49,7 +49,7 @@ export struct CustomDrawTabbar {
     .linearGradient({
       direction: GradientDirection.Left,
       repeating: false,
-      colors: [[Color.White, 0.0],  [Color.Pink, 1]]
+      colors: [[Color.White, 0.0], [Color.Pink, 1]]
     })
   }
 }

@@ -14,13 +14,13 @@
  */
 
 export interface TabMenusInterface {
-  text: Resource;
-  image?: ResourceStr;
-  selectImage?: ResourceStr;
-  tabsSelectFontColor?: Color;
-  tabsFontColor?: Color;
+  text: Resource,
+  image?: ResourceStr,
+  selectImage?: ResourceStr,
+  tabsSelectFontColor?: Color,
+  tabsFontColor?: Color
 }
 
 export interface TabMenusInterfaceIRequired extends TabMenusInterface {
-  image: ResourceStr;
+  image: ResourceStr
 }
