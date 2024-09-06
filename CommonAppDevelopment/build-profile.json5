@@ -1,6 +1,20 @@
 {
   "app": {
-    "signingConfigs": [],
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\xieyu\\.ohos\\config\\default_CommonAppDevelopment_ga9gKalYkjfvz_xRRwpekCUDWLnRcpS-xFYaPa6a9dc=.cer",
+          "storePassword": "0000001B5D734231EC9ABE4A80CE5BB86F6177665BBBFEB5FE94BBE2ED4FBD2897478DD0707D094F0EA51B",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001B0B1AE11532C55C88640D068E44DD31D238B1F349C101D0CB8D4A6C05C152BF83296001133E7DBC",
+          "profile": "C:\\Users\\xieyu\\.ohos\\config\\default_CommonAppDevelopment_ga9gKalYkjfvz_xRRwpekCUDWLnRcpS-xFYaPa6a9dc=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\xieyu\\.ohos\\config\\default_CommonAppDevelopment_ga9gKalYkjfvz_xRRwpekCUDWLnRcpS-xFYaPa6a9dc=.p12"
+        }
+      }
+    ],
     "products": [
       {
         "name": "default",
@@ -541,6 +555,10 @@
     {
       "name": "calendarswitch",
       "srcPath": "./feature/calendarswitch",
+    },
+    {
+      "name": "customdrawtabbar",
+      "srcPath": "./feature/customdrawtabbar",
     }
   ]
 }
