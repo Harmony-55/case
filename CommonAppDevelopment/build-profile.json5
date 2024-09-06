@@ -541,6 +541,10 @@
     {
       "name": "calendarswitch",
       "srcPath": "./feature/calendarswitch",
+    },
+    {
+      "name": "customdrawtabbar",
+      "srcPath": "./feature/customdrawtabbar",
     }
   ]
 }

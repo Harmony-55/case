@@ -252,6 +252,8 @@
     // 图片编辑实现马赛克效果
     "@ohos/imagemosaic": "file:../../feature/imagemosaic",
     // 日历切换案例
-    "@ohos/calendarswitch": "file:../../feature/calendarswitch"
+    "@ohos/calendarswitch": "file:../../feature/calendarswitch",
+    // 自定义tabBar-凸起和凹陷
+    "@ohos/customdrawtabbar": "file:../../feature/customdrawtabbar"
   }
 }
