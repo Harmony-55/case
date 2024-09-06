@@ -8,8 +8,6 @@ DevEco Studio集成的DevEco Profiler性能调优工具（以下简称为Profile
 
 仅在应用为debug编译模式时使用。
 
-仅支持OpenHarmony API 9及以上版本的Stage工程。
-
 ## 场景示例
 
 本示例设置两个页面，通过内存快照来分析页面跳转场景下是否存在内存泄露问题。
@@ -119,7 +117,7 @@ struct SecondPage {
 
 ## 如何开始内存快照任务
 
-以DevEco Studio 4.0.0.400版本为例，在DevEco Studio菜单栏上单击***\*View\**** > ***\*Tool Windows\**** > ***\*Profiler\****，或者在DevEco Studio底部工具栏单击Profiler按钮，打开Profiler性能分析器。具体步骤如下：
+以DevEco Studio 4.0.0.400版本为例，在DevEco Studio菜单栏上单击**View > Tool Windows > Profiler**，或者在DevEco Studio底部工具栏单击Profiler按钮，打开Profiler性能分析器。具体步骤如下：
 ① 选择待分析的设备与进程；
 
 ② 点选Snapshot工具；
@@ -138,7 +136,7 @@ struct SecondPage {
 
 ## 如何录制内存快照
 
-![img](./images/profiler_snapshot_record.jpg)
+![img](./images/profiler_snapshot_record.png)
 
 开始录制后可观察Memory泳道的内存使用情况
 
@@ -152,7 +150,7 @@ struct SecondPage {
 
 ## 查看快照详情
 
-![img](./images/profiler_snapshot_detail.jpg)
+![img](./images/profiler_snapshot_detail.png)
 
 ArkTS Snapshot泳道的紫色色块代表抓取的内存快照，点击色块查看快照中的内存详情分析。“Statistic”页签中显示当前快照的详细信息，包括构造函数名称、从GC roots到这个对象的层级深度、自身内存大小、相关内存大小等。
 
@@ -166,7 +164,7 @@ ArkTS Snapshot泳道的紫色色块代表抓取的内存快照，点击色块查
 
 ## 比较快照差异
 
-![img](./images/profiler_snapshot_compare.jpg)
+![img](./images/profiler_snapshot_compare.png)
 
 在“Snapshot”的“Comparison”页签中，可进行两次快照的差异比较，比较内容包括新增数、删除数、个数增量、分配大小、释放大小、大小增量等等。通过不断对比，可快速分析和定位内存问题的具体位置。
 
