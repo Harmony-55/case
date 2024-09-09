@@ -177,6 +177,7 @@
    |   |---skeletondiagram                   // 骨架屏案例
    |   |---palette                           // 画笔调色板案例
    |   |---imagemosaic                       // 图片编辑实现马赛克效果
+   |   |---eraser                            // 橡皮擦案例
    |---libs
    |---product 
    |   |---entry                             // 产品定制层-应用入口
@@ -208,6 +209,12 @@
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/functional_scenes.gif" width="200">
 
 **下面是详细的案例列表：**
+
+#### 133.橡皮擦案例（0906更新）
+
+本示例通过@ohos.graphics.drawing库和blendMode颜色混合实现了橡皮擦功能，能够根据手指移动轨迹擦除之前绘制的内容，并且可以进行图案的撤销和恢复。[详细说明文档](./CommonAppDevelopment/feature/eraser/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/eraser.gif" width="200">
 
 #### 132.日历切换案例（0903更新）
 

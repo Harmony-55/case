@@ -545,6 +545,10 @@
     {
       "name": "customdrawtabbar",
       "srcPath": "./feature/customdrawtabbar",
+    },
+    {
+      "name": "eraser",
+      "srcPath": "./feature/eraser",
     }
   ]
 }
