@@ -254,6 +254,8 @@
     // 日历切换案例
     "@ohos/calendarswitch": "file:../../feature/calendarswitch",
     // 自定义tabBar-凸起和凹陷
-    "@ohos/customdrawtabbar": "file:../../feature/customdrawtabbar"
+    "@ohos/customdrawtabbar": "file:../../feature/customdrawtabbar",
+    // 橡皮擦案例
+    "@ohos/eraser": "file:../../feature/eraser"
   }
 }
