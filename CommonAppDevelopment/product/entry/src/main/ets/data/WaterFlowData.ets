@@ -139,5 +139,6 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r("app.media.skeleton_diagram"), '骨架屏实现案例', "skeletondiagram/SkeletonDiagram", 'UI布局', 2),
   new SceneModuleInfo($r("app.media.image_mosaic"), '图片编辑实现马赛克效果', 'imagemosaic/ImageMosaicView', '其他', 2),
   new SceneModuleInfo($r("app.media.calendar_switch"), '日历切换案例', "calendarswitch/CalendarSwitch", 'UI布局', 2),
-  new SceneModuleInfo($r("app.media.custom_draw_tabbar"), '自定义TabBar页签凸起和凹陷案例', "customdrawtabbar/CustomDrawTabbar", 'UI布局', 2)
+  new SceneModuleInfo($r("app.media.custom_draw_tabbar"), '自定义TabBar页签凸起和凹陷案例', "customdrawtabbar/CustomDrawTabbar", 'UI布局', 2),
+  new SceneModuleInfo($r("app.media.eraser"), '橡皮擦案例', "eraser/EraserMainPage", '其他', 2)
 ]
