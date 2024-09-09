@@ -20,52 +20,49 @@ export struct CardPage {
   @Prop cardData: CardData;
   onCardReadyExpand?: Function;
   onBack?: Function;
-  onAnimationFinish?: () => void;
+  onBackAnimationFinish?: () => void;
   @Prop @Watch('onExpandCardIdChange') expandCardId?: number = -1;
   @State isCardExpand: boolean = false;
 
   onExpandCardIdChange() {
     // expandCardId 发生变化时，意味着展开状态发生变化，从而改变this.isCardExpand值
-    animateTo({ duration: 200, onFinish: this.onAnimationFinish }, () => {
+    animateTo({ duration: 200, onFinish: this.onBackAnimationFinish }, () => {
       this.isCardExpand = this.expandCardId === this.cardData.id;
     })
   }
 
   @Builder
   topBar() {
-    if (this.isCardExpand) {
-      Row() {
-        Column() {
-          Image($r("app.media.transitionanimation_left"))
-            .width('100%')
-        }
-        .width(20)
-        .clip(true)
-        .margin({ left: 10 })
-        .onClick(() => {
-          if (this.onBack) {
-            this.onBack();
-          }
-        })
-
-        Column() {
-          Image(this.cardData.avatorSrc)
-            .width('100%')
-        }
-        .margin({ left: 10 })
-        .width(26)
-        .clip(true)
-
-        Text(this.cardData.authorName)
-          .padding({ left: 10 })
+    Row() {
+      Column() {
+        Image($r("app.media.transitionanimation_left"))
+          .width('100%')
       }
-      .margin({
-        top: 0,
-        bottom: 10
+      .width(20)
+      .clip(true)
+      .margin({ left: 10 })
+      .onClick(() => {
+        if (this.onBack) {
+          this.onBack();
+        }
       })
-      .height(40)
-      .alignSelf(ItemAlign.Start)
+      Column() {
+        Image(this.cardData.avatorSrc)
+          .width('100%')
+      }
+      .margin({ left: 10 })
+      .width(26)
+      .clip(true)
+
+      Text(this.cardData.authorName)
+        .padding({ left: 10 })
     }
+    .padding({
+      top: 0,
+      bottom: this.isCardExpand ? 10 : 0
+    })
+    .height(this.isCardExpand ? 40 : 0)
+    .alignSelf(ItemAlign.Start)
   }
 
   @Builder
@@ -136,29 +133,21 @@ export struct CardPage {
   }
 
   build() {
-    if (this.expandCardId === -1) {
-      List() {
+    Scroll() {
+      Column() {
         this.topBar();
         this.contentImage();
         this.title();
         this.bottomContent();
       }
-      .backgroundColor(Color.White)
-      .clip(true)
-    } else {
-      Scroll() {
-        Column() {
-          this.topBar();
-          this.contentImage();
-          this.title();
-          this.bottomContent();
-        }
-      }
-      .padding({ bottom: 20 })
-      .height('90%')
-      .scrollBar(BarState.Off)
-      .backgroundColor(Color.White)
-      .clip(true)
+      .alignItems(HorizontalAlign.Start)
+      .justifyContent(FlexAlign.Start)
     }
+    .align(Alignment.TopStart)
+    .scrollable(this.isCardExpand ? ScrollDirection.Vertical : ScrollDirection.None)
+    .scrollBar(BarState.Off)
+    .backgroundColor(Color.White)
+    .width('100%')
+    .height(this.isCardExpand ? '90%' : '')
   }
 }
