@@ -18,7 +18,7 @@ Render Service详细步骤如下：
 ## 使用约束
 - Windows 7及以上操作系统的电脑。
 - 工具需要使用华为账号登录，需要提前注册。
-- 工具下载地址：XXX。
+- 工具下载地址：[HiSmartPerf-Editor](https://developer.huawei.com/consumer/cn/doc/AppGallery-connect-Guides/smartperf-tool-download-0000001530830070)。
 - 支持OpenHarmony，HarmonyOS和Android操作系统（其中DrawingDoc功能目前仅支持OpenHarmony操作系统）。
 - USB连接或者WIFI连接。
 
