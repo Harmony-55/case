@@ -258,6 +258,12 @@
     // 自定义tabBar-凸起和凹陷
     "@ohos/customdrawtabbar": "file:../../feature/customdrawtabbar",
     // 橡皮擦案例
-    "@ohos/eraser": "file:../../feature/eraser"
+    "@ohos/eraser": "file:../../feature/eraser",
+    // 蓝牙实现服务端和客户端通讯
+    "@ohos/bluetooth": "file:../../feature/bluetooth",
+    // 使用ArkUI的FrameNode扩展实现动态布局类框架
+    "@ohos/imperativedynamiclayouts": "file:../../feature/perfermance/imperativedynamiclayouts",
+    // 使用ArkUI的FrameNode扩展实现动态布局类框架
+    "@ohos/customdecoration": "file:../../feature/customdecoration"
   }
 }
