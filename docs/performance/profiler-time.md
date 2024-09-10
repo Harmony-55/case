@@ -8,8 +8,6 @@ DevEco Studio集成的DevEco Profiler性能调优工具（以下简称为Profile
 
 仅在应用为debug编译模式时使用。
 
-仅支持OpenHarmony API 9及以上版本的Stage工程。
-
 ## 场景示例
 
 本示例设置两个页面，示例场景存在页面跳转时间过长的问题。
@@ -119,7 +117,7 @@ struct SecondPage { // 跳转后的页面
 
 ## 打开耗时分析器
 
-以DevEco Studio 4.0.0.400版本为例，在DevEco Studio菜单栏上单击***\*View\**** > ***\*Tool Windows\**** > ***\*Profiler\****，或者在DevEco Studio底部工具栏单击Profiler按钮，打开Profiler性能分析器，点选Time选项，再点击Create Session按钮创建耗时分析任务。
+以DevEco Studio 4.0.0.400版本为例，在DevEco Studio菜单栏上单击**View > Tool Windows > Profiler**，或者在DevEco Studio底部工具栏单击Profiler按钮，打开Profiler性能分析器，点选Time选项，再点击Create Session按钮创建耗时分析任务。
 
 ![img](./images/profiler_time.jpg)
 
