@@ -543,6 +543,10 @@
       "srcPath": "./feature/calendarswitch",
     },
     {
+      "name": "videoscreendirectionswitching",
+      "srcPath": "./feature/videoscreendirectionswitching"
+    },
+    {
       "name": "customdrawtabbar",
       "srcPath": "./feature/customdrawtabbar",
     },
