@@ -143,6 +143,7 @@
           "@ohos/skeletondiagram",
           "@ohos/imagemosaic",
           "@ohos/calendarswitch",
+          "@ohos/videoscreendirectionswitching",
           "@ohos/customdrawtabbar",
           "@ohos/eraser"
         ]
