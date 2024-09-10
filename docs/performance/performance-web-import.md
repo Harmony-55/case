@@ -2,7 +2,7 @@
 
 ## 简介
 
-开发者实现在应用中跳转显示网页需要分为两个方面：使用@ohos.web.webview提供Web控制能力；使用Web组件提供网页显示的能力。在实际应用中往往由于各种原因导致首次跳转Web网页或Web组件内跳转时出现白屏、卡顿等情况。本文介绍提升Web首页加载与Web网页间跳转速度的几种方法。
+开发者实现在应用中跳转显示网页需要分为两个方面：使用@ohos.web.webview提供Web控制能力；使用Web组件提供网页显示的能力。在实际应用中往往由于各种原因导致首次跳转Web网页或Web组件内跳转时出现白屏、卡顿等情况。本文介绍提升Web首页加载与Web网页间跳转速度的几种方法，并提供[示例源码](https://www.gitee.com/openharmony/applications_app_samples/tree/master/code/Performance/PerformanceLibrary/feature/webPerformance)。
 
 ## 优化思路
 
@@ -29,13 +29,13 @@
 
 ### 提前初始化内核
 
-#### 原理介绍
+**原理介绍**
 
 当应用首次打开时，默认不会初始化浏览器内核，只有当创建WebView实例的时候，才会开始初始化浏览器内核。  
-为了能提前初始化WebView实例，@ohos.web.webview提供了initializeWebEngine方法。该方法实现在Web组件初始化之前，通过接口加载Web引擎的动态库文件，从而提前进行Web组件动态库的加载和Web内核主进程的初始化，最终以提高启动性能，减少白屏时间。  
+为了能提前初始化WebView实例，@ohos.web.webview提供了initializeWebEngine方法。该方法实现在Web组件初始化之前，通过接口加载Web引擎的动态库文件，从而提前进行Web组件动态库的加载和Web内核主进程的初始化，最终以提高启动性能，减少白屏时间。
 
 
-#### 实践案例
+**实践案例**
 
 【反例】
 
@@ -43,7 +43,6 @@
 
 ```typescript
 import web_webview from '@ohos.web.webview';
-import { hiTraceMeter } from '@kit.PerformanceAnalysisKit';
 
 @Entry
 @Component
@@ -61,7 +60,7 @@ struct Index {
 
 性能打点数据如下，getMessageData进程中的Duration为加载页面开始到结束的耗时：
 
-![](images/web_enginee_un_init.png)
+![](./images/web_enginee_un_init.png)
 
 
 【正例】
@@ -87,7 +86,6 @@ export default class EntryAbility extends UIAbility {
 ```typescript
 // xxx.ets
 import web_webview from '@ohos.web.webview';
-import { hiTraceMeter } from '@kit.PerformanceAnalysisKit';
 
 @Entry
 @Component
@@ -105,10 +103,10 @@ struct Index {
 
 性能打点数据如下，getMessageData进程中的Duration为加载页面开始到结束的耗时：
 
-![](images/web_enginee_init.png)
+![](./images/web_enginee_init.png)
 
 
-#### 总结
+**总结**
 
 | **页面加载方式** | **耗时(局限不同设备和场景，数据仅供参考)**  | **说明** |
 | ------ | ------- | ------------------------------------- |
@@ -142,14 +140,14 @@ webview.WebviewController.prepareForPageLoad("https://www.example.com", true, 2)
 @ohos.web.webview提供prefetchPage方法实现在预测到将要加载的页面之前调用，提前下载页面所需的资源，包括主资源子资源，但不会执行网页JavaScript代码或呈现网页，以加快加载速度。  
 参数：
 
-| 参数名               | 类型               | 说明             |
-|-------------------|------------------|----------------|
-| url               | string           | 预加载的url。       |
-| additionalHeaders | Array<WebHeader> | url的附加HTTP请求头。 |
+| 参数名               | 类型                | 说明             |
+|-------------------|-------------------|----------------|
+| url               | string            | 预加载的url。       |
+| additionalHeaders | Array\<WebHeader> | url的附加HTTP请求头。 |
 
 使用方法如下：
 ```javascript
-// ../src/main/ets/pages/WebBrowser.ets
+// src/main/ets/pages/WebBrowser.ets
 
 import webview from '@ohos.web.webview';
   // ...
@@ -172,7 +170,7 @@ import webview from '@ohos.web.webview';
 
 ### 预渲染优化
 
-#### 原理介绍
+**原理介绍**
 
 预渲染优化适用于Web页面启动和跳转场景，例如，进入首页后，跳转到其他子页。与预连接、预下载不同的是，预渲染需要开发者额外创建一个新的ArkWeb组件，并在后台对其进行预渲染，此时该组件并不会立刻挂载到组件树上，即不会对用户呈现(组件状态为Hidden和InActive)，开发者可以在后续使用中按需动态挂载。
 
@@ -186,16 +184,17 @@ import webview from '@ohos.web.webview';
 
 ![](./figures/web-node-container.png)
 
-  > 说明  
-  > 预渲染相比于预下载、预连接方案，会消耗更多的内存、算力，仅建议针对高频页面使用，单应用后台创建的ArkWeb组件要求小于200个。
+> 说明  
+> 预渲染相比于预下载、预连接方案，会消耗更多的内存、算力，仅建议针对高频页面使用，单应用后台创建的ArkWeb组件要求小于200个。
 
-#### 实践案例
+**实践案例**
 
 1. 创建载体，并创建ArkWeb组件
     ```typescript
     // 载体Ability
     // EntryAbility.ets
     import {createNWeb} from "../pages/common"
+   
     onWindowStageCreate(windowStage: window.WindowStage): void {
       windowStage.loadContent('pages/Index', (err, data) => {
         // 创建ArkWeb动态组件（需传入UIContext），loadContent之后的任意时机均可创建
@@ -293,6 +292,7 @@ import webview from '@ohos.web.webview';
     // 使用NodeController的Page页
     // Index.ets
     import {createNWeb, getNWeb} from "./common"
+   
     @Entry
     @Component
     struct Index {
@@ -315,11 +315,11 @@ import webview from '@ohos.web.webview';
 
 ### 预取POST请求优化
 
-#### 原理介绍
+**原理介绍**
 
 预取POST请求适用于Web页面启动和跳转场景，当即将加载的Web页面中存在POST请求且POST请求耗时较长时，会导致页面加载时间增加，可以选择不同时机对POST请求进行预取，消除等待POST请求数据下载完成的耗时，具体有以下两种场景可供参考：
 
-1. 如果是应用首页，推荐在ArkWeb组件创建后或者提前初始化web内核后，对首页的POST请求进行预取，如onCreate、aboutToAppear。
+1. 如果是应用首页，推荐在ArkWeb组件创建后或者提前初始化Web内核后，对首页的POST请求进行预取，如onCreate、aboutToAppear。
 2. 当前页面完成加载后，可以对用户下一步可能点击页面的POST请求进行预取，推荐在Web组件的生命周期函数onPageEnd及后继时机进行。
 
 注意事项：
@@ -332,10 +332,10 @@ import webview from '@ohos.web.webview';
 6. 如果要使用预获取的资源缓存，开发者需要在正式发起的POST请求的请求头中增加键值“ArkWebPostCacheKey”，其内容为对应缓存的cacheKey。
 
 
-#### 案例实践
+**案例实践**
 
 
-##### 场景一：加载包含POST请求的首页
+**场景一：加载包含POST请求的首页**
 
 【不推荐用法】
 
@@ -437,7 +437,7 @@ xhr.send(formData);
 ```
 
 
-##### 场景二：加载包含POST请求的下一页
+**场景二：加载包含POST请求的下一页**
 
 【不推荐用法】
 
@@ -458,7 +458,7 @@ struct WebComponent {
       Button('加载页面')
         .onClick(() => {
           // url请替换为真实地址
-          this.controller.loadUrl('https://www.example1.com/');
+          this.webviewController.loadUrl('https://www.example1.com/');
         })
       Web({ src: 'https://www.example.com/', controller: this.webviewController })
     }
@@ -534,16 +534,17 @@ xhr.send(formData);
 
 ### JSBridge优化
 
-#### 适用场景
+**适用场景**
+
 应用使用ArkTS、C++语言混合开发，或本身应用架构较贴近于小程序架构，自带C++侧环境，
 推荐使用ArkWeb在native侧提供的ArkWeb_ControllerAPI、ArkWeb_ComponentAPI实现JSBridge功能。
-![img.png](images/web_jsbridge_ets_ndk_compare.png)
+![img.png](./images/web_jsbridge_ets_ndk_compare.png)
 
 上图为具有普适性的小程序一般架构，其中逻辑层需要应用自带JavaScript运行时，本身已存在C++环境，通过native接口可直接在C++环境中完成与视图层（ArkWeb作为渲染器）的通信，无需再返回ArkTS环境调用JSBridge相关接口。
-![img.png](images/web_jsbridge_ets_ndk_compare_new.png)
-native JSBridge方案可以解决ArkTS环境的冗余切换，同时允许回调在非UI线程上报，避免造成UI阻塞。
+![img.png](./images/web_jsbridge_ets_ndk_compare_new.png)
+Native JSBridge方案可以解决ArkTS环境的冗余切换，同时允许回调在非UI线程上报，避免造成UI阻塞。
 
-#### 案例实践
+**案例实践**
 
 【反例】
 
@@ -567,7 +568,7 @@ struct WebComponent {
     Column() {
       Button('runJavaScript')
         .onClick(() => {
-          console.info('现在时间是:'+new Date().getTime())
+          console.info(`现在时间是:${new Date().getTime()}`)
           // 前端页面函数无参时，将param删除。
           this.webviewController.runJavaScript('htmlTest(param)');
         })
@@ -594,7 +595,7 @@ struct WebComponent {
   var param = "param: JavaScript Hello World!";
   function htmlTest(param) {
     document.getElementById('text').style.color = 'green';
-    document.getElementById('text').innerHTML = '现在时间：'+new Date().getTime()
+    document.getElementById('text').innerHTML = `现在时间：${new Date().getTime()}`
     console.info(param);
   }
   // 调用无参函数时实现。
@@ -612,9 +613,9 @@ struct WebComponent {
 
 点击runJavaScript按钮后触发h5页面htmlTest方法，使得页面内容变更为当前时间戳，如下图所示：
 
-![img.png](images/web_jsbridge_h5_screen.png)
+![img.png](./images/web_jsbridge_h5_screen.png)
 
-![img.png](images/web_jsbridge_ets_screen.png)
+![img.png](./images/web_jsbridge_ets_screen.png)
 
 经过多轮测试，可以得出从点击原生button到h5触发htmlTest方法，耗时约7ms~9ms。
 
@@ -657,7 +658,7 @@ struct Index {
         Button('runJS hello')
           .fontSize(12)
           .onClick(() => {
-            console.info('start:---->'+new Date().getTime());
+            console.info(`start:---->new Date().getTime()`);
             testNapi.runJavaScript(this.webTag, "runJSRetStr(\"" + "hello" + "\")");
           })
       }.height('20%')
@@ -826,14 +827,14 @@ runJS.html作为应用前端页面：
 
 点击runJS hello按钮后触发h5页面runJSRetStr方法，使得页面内容变更为当前时间戳。
 
-![img.png](images/web_jsbridge_ndk_ets_screen.png)
+![img.png](./images/web_jsbridge_ndk_ets_screen.png)
 
-![img.png](images/web_jsbridge_ndk_h5_screen.png)
+![img.png](./images/web_jsbridge_ndk_h5_screen.png)
 
 经过多轮测试，可以得出从点击原生button到h5触发runJSRetStr方法，耗时约2ms~6ms。
 
 
-#### 总结
+**总结**
 
 | **通信方式**            | **耗时(局限不同设备和场景，数据仅供参考)** | **说明**            |
 |---------------------|--------------------------|-------------------|
@@ -854,12 +855,12 @@ JSBridge优化方案适用于ArkWeb应用侧与前端网页通信场景，开发
 
 ### 异步JSBridge调用
 
-#### 原理介绍
+**原理介绍**
 
 异步JSBridge调用适用于H5侧调用原生或C++侧注册得JSBridge函数场景下，将用户指定的JSBridge接口的调用抛出后，不等待执行结果，
 以避免在ArkUI主线程负载重时JSBridge同步调用可能导致Web线程等待IPC时间过长，从而造成阻塞的问题。
 
-#### 实践案例
+**实践案例**
 
 使用ArkTS接口实现JSBridge通信
 
@@ -991,7 +992,7 @@ struct Index {
 </body>
 <script type="text/javascript">
   async function htmlTest() {
-    document.getElementById("demo").innerHTML = '测试开始:' + new Date().getTime() + '\n';
+    document.getElementById("demo").innerHTML = `测试开始:${new Date().getTime()}\n`;
 
     const time1 = new Date().getTime()
     objTestName.webString();
@@ -1029,7 +1030,7 @@ struct Index {
 
 步骤1.使用registerJavaScriptProxy或javaScriptProxy注册异步函数或异步同步共存
 ```typescript
-//registerJavaScriptProxy方式注册
+// registerJavaScriptProxy方式注册
 Button('refresh')
   .onClick(()=>{
     try{
@@ -1068,16 +1069,16 @@ Web({src: $rawfile('index.html'),controller: this.controller})
 
 步骤2.H5侧调用JSBridge函数与反例中一致
 
-#### 总结
+**总结**
 
-![img.png](images/web_jsbridge_async_compare.png)
+![img.png](./images/web_jsbridge_async_compare.png)
 
 | **注册方法类型** | **耗时(局限不同设备和场景，数据仅供参考)** | **说明**        |
 |------------|--------------------------|---------------|
 | 同步方法       | 1398ms，2707ms，2705ms     | 同步函数调用会阻塞JS线程 |
 | 异步方法       | 2ms，2ms，4ms              | 异步函数调用不阻塞JS线程 |
 
-通过截图可看到async的异步方法不需要等待结果，所以在js单线程任务队列中不会长时间占用，同步任务需要等待原生主线程同步执行后返回结果。
+通过截图可看到async的异步方法不需要等待结果，所以在JS单线程任务队列中不会长时间占用，同步任务需要等待原生主线程同步执行后返回结果。
 
 >JSBridge接口在注册时，即会根据注册调用的接口决定其调用方式（同步/异步）。开发者需根据当前业务区分，
 > 是否将其注册为异步函数。
@@ -1147,7 +1148,7 @@ void RegisterCallback(const char *webTag) {
 
 ### 预编译JavaScript生成字节码缓存（Code Cache）
 
-#### 原理介绍
+**原理介绍**
 
 预编译JavaScript生成字节码缓存适用于在页面加载之前提前将即将使用到的JavaScript文件编译成字节码并缓存到本地，在页面首次加载时节省编译时间。
 
@@ -1160,7 +1161,7 @@ void RegisterCallback(const char *webTag) {
 3. 通过配置参数中响应头中的E-Tag、Last-Modified对应的值标记JavaScript对应的缓存版本，对应的值发生变动则更新字节码缓存。
 4. 不支持本地JavaScript文件预编译缓存。
 
-#### 实践案例
+**实践案例**
 
 【不推荐用法】
 
@@ -1197,7 +1198,7 @@ struct Index {
 
 点击“加载页面”按钮，性能打点数据如下，getMessageData进程中的Duration为加载页面开始到结束的耗时：
 
-![](images/web_js_un_pre_compile.png)
+![](./images/web_js_un_pre_compile.png)
 
 
 【推荐用法】
@@ -1261,16 +1262,16 @@ Web({ src: 'https://www.example.com/a.html', controller: this.controller })
 
 点击“加载页面”按钮，性能打点数据如下，getMessageData进程中的Duration为加载页面开始到结束的耗时：
 
-![](images/web_js_pre_compile.png)
+![](./images/web_js_pre_compile.png)
 
 
-  > 说明
-  >
-  > 当需要更新本地已经生成的编译字节码时，修改cacheOptions参数中的responseHeaders中的E-Tag或Last-Modified响应头对应的值，再次调用接口即可。
+> 说明
+>
+> 当需要更新本地已经生成的编译字节码时，修改cacheOptions参数中的responseHeaders中的E-Tag或Last-Modified响应头对应的值，再次调用接口即可。
 
 
 
-#### 总结
+**总结**
 
 | **页面加载方式** | **耗时(局限不同设备和场景，数据仅供参考)**  | **说明** |
 | ------ | ------- | ------------------------------------- |
@@ -1281,7 +1282,7 @@ Web({ src: 'https://www.example.com/a.html', controller: this.controller })
 
 ### 支持自定义协议的JavaScript生成字节码缓存（Code Cache）
 
-#### 原理介绍
+**原理介绍**
 
 支持自定义协议的JavaScript生成字节码缓存适用于在页面加载时存在自定义协议的JavaScript文件，支持其生成字节码缓存到本地，在页面非首次加载时节省编译时间。具体操作步骤如下：
 
@@ -1290,9 +1291,9 @@ Web({ src: 'https://www.example.com/a.html', controller: this.controller })
 2. 其次需要拦截自定义协议的JavaScript，设置ResponseData和ResponseDataID，ResponseData为JavaScript内容，ResponseDataID用于区分JavaScript内容是否发生变更。若JavaScript内容变更，ResponseDataID需要一起变更。
 
 
-#### 实践案例
+**实践案例**
 
-##### 场景一 调用ArkTS接口， webview.WebviewController.customizeSchemes(schemes: Array<WebCustomScheme>): void
+**场景一 调用ArkTS接口， webview.WebviewController.customizeSchemes(schemes: Array\<WebCustomScheme>): void**
 
 【不推荐用法】
 
@@ -1358,7 +1359,7 @@ struct Index {
 
 性能打点数据如下，getMessageData进程中的Duration为加载页面开始到结束的耗时：
 
-![](images/web_schemes_un_customize.png)
+![](./images/web_schemes_un_customize.png)
 
 
 【推荐用法】
@@ -1373,8 +1374,8 @@ scheme: webview.WebCustomScheme = { schemeName: 'scheme', isSupportCORS: true, i
 
 2. 在Web组件运行前，向Web组件注册自定义协议。
 
-  > 说明
-  > 不得与Web内核内置协议相同。
+> 说明
+> 不得与Web内核内置协议相同。
 
 ```typescript
 // xxx.ets
@@ -1390,8 +1391,8 @@ aboutToAppear(): void {
 
 3. 拦截自定义协议的JavaScript，设置ResponseData和ResponseDataID。ResponseData为JS内容，ResponseDataID用于区分JS内容是否发生变更。
 
-  > 说明
-  > 若JS内容变更，ResponseDataID需要一起变更。
+> 说明
+> 若JS内容变更，ResponseDataID需要一起变更。
 
 ```typescript
 // xxx.ets
@@ -1426,10 +1427,10 @@ Web({
 
 性能打点数据如下，getMessageData进程中的Duration为加载页面开始到结束的耗时：
 
-![](images/web_schemes_customize.png)
+![](./images/web_schemes_customize.png)
 
 
-##### 场景二 调用Native接口，int32_t OH_ArkWeb_RegisterCustomSchemes(const char * scheme, int32_t option)
+**场景二 调用Native接口，int32_t OH_ArkWeb_RegisterCustomSchemes(const char * scheme, int32_t option)**
 
 【不推荐用法】
 
@@ -1438,7 +1439,7 @@ Web({
 
 性能打点数据如下，getMessageData进程中的Avg Wall Duration为两次加载页面开始到结束的平均耗时：
 
-![](images/web_schemes_un_registe.png)
+![](./images/web_schemes_un_registe.png)
 
 
 【推荐用法】
@@ -1495,11 +1496,11 @@ export default class EntryAbility extends UIAbility {
 
 性能打点数据如下，getMessageData进程中的Avg Wall Duration为两次加载页面开始到结束的平均耗时：
 
-![](images/web_schemes_registe.png)
+![](./images/web_schemes_registe.png)
 
 
 
-#### 总结(以Native接口性能数据举例)
+**总结(以Native接口性能数据举例)**
 
 | **页面加载方式** | **耗时(局限不同设备和场景，数据仅供参考)**  | **说明** |
 | ------ | ------- | ------------------------------------- |
@@ -1510,7 +1511,7 @@ export default class EntryAbility extends UIAbility {
 
 ### 离线资源免拦截注入
 
-#### 原理介绍
+**原理介绍**
 
 离线资源免拦截注入适用于在页面加载之前提前将即将使用到的图片、样式表和脚本资源注入到内存缓存中，在页面首次加载时节省网络请求时间。
 
@@ -1527,7 +1528,7 @@ export default class EntryAbility extends UIAbility {
 9. 单次调用最大支持注入30个资源，单个资源最大支持10Mb。
 
 
-#### 实践案例
+**实践案例**
 
 【不推荐用法】
 
@@ -1557,7 +1558,7 @@ struct Index {
 
 性能打点数据如下，getMessageData进程中的Duration为加载页面开始到结束的耗时：
 
-![](images/web_resource_un_offline.png)
+![](./images/web_resource_un_offline.png)
 
 
 【推荐用法】
@@ -1632,9 +1633,9 @@ Web({ src: 'https://www.example.com/a.html', controller: this.controller })
 
 性能打点数据如下，getMessageData进程中的Duration为加载页面开始到结束的耗时：
 
-![](images/web_resource_offline.png)
+![](./images/web_resource_offline.png)
 
-#### 总结
+**总结**
 
 | **页面加载方式** | **耗时(局限不同设备和场景，数据仅供参考)**  | **说明** |
 | ------ | ------- | ------------------------------------- |
@@ -1645,16 +1646,16 @@ Web({ src: 'https://www.example.com/a.html', controller: this.controller })
 
 ### 资源拦截替换加速
 
-#### 原理介绍
+**原理介绍**
 
 资源拦截替换加速在原本的资源拦截替换接口基础上新增支持了ArrayBuffer格式的入参，开发者无需在应用侧进行ArrayBuffer到String格式的转换，可直接使用ArrayBuffer格式的数据进行拦截替换。
 
-  > 说明
-  >
-  > 本方案与原本的资源拦截替换接口在使用上没有任何区别，开发者仅需在调用WebResourceResponse.setResponseData()接口时传入ArrayBuffer格式的数据即可。
+> 说明
+>
+> 本方案与原本的资源拦截替换接口在使用上没有任何区别，开发者仅需在调用WebResourceResponse.setResponseData()接口时传入ArrayBuffer格式的数据即可。
 
 
-#### 实践案例
+**实践案例**
 
 【不推荐用法】
 
@@ -1696,7 +1697,7 @@ struct Index {
 
 资源替换耗时如图所示，getMessageData ... someFunction took后的时间页面加载资源的耗时：
 
-![](images/web_send_response_data_string.png)
+![](./images/web_send_response_data_string.png)
 
 
 【推荐用法】
@@ -1739,11 +1740,11 @@ struct Index {
 
 资源替换耗时如图所示，getMessageData william someFunction took后的时间页面加载资源的耗时：
 
-![](images/web_send_response_data_buffer.png)
+![](./images/web_send_response_data_buffer.png)
 
 
 
-#### 总结
+**总结**
 
 
 | **页面加载方式** | **耗时(局限不同设备和场景，数据仅供参考)**  | **说明** |
@@ -1755,13 +1756,13 @@ struct Index {
 
 Web场景应用在加载图片资源时，需要先发起请求，然后解析渲染到屏幕上。在列表滑动过程中，如果等屏幕可视区域出现新图片时才开始发起请求，会因上述加载资源的步骤出现时间差，导致列表中图片出现白块问题，在网络情况不良或应用渲染图片阻塞时，这种情况会更加严重。本章节针对Web场景，在HTML页面中使用预加载策略，使列表滑动前预先加载可视区域外的图片资源，解决可视区域白块问题，提高用户使用体验。
 
-#### 原理介绍
+**原理介绍**
 
 滑动白块的产生主要来源于页面滑动场景组件可见和组件上屏刷新之间的时间差，在这两个时间点间，由于网络图片未加载完成，该区域显示的是默认图片即图片白块。图片组件从可见到上屏刷新之间的耗时主要是由图片资源网络请求和解码渲染两部分组成，在这段时间内页面滑动距离是滑动速度(px/ms)*(下载耗时+解码耗时)(ms)，因此只要设置预加载的高度大于滑动距离，就可以保证页面基本无白块。开发者可根据`预加载高度(px)>滑动速度(px/ms)*(下载耗时+解码耗时)(ms)`这一计算公式对应用进行调整，计算出Web页面在设备视窗外需要预加载的图片个数，即可视窗口根元素超过屏幕的高度。
 
 开发者可以使用IntersectionObserver接口，将视窗作为根元素并对其进行观察，当图片滑动进入视窗时替换默认地址为真实地址，触发图片加载。此时适当的扩展视窗高度，就可以实现在图片进入视窗前提前开始加载图片，解决图片未及时加载导致出现白块的问题。
 
-#### 实践案例
+**实践案例**
 
 【不推荐用法】
 
@@ -1811,7 +1812,7 @@ Web场景应用在加载图片资源时，需要先发起请求，然后解析�
 
 【推荐用法】
 
-根据上方公式，优化案例设定在400mm/s的速度滑动屏幕，此时可计算应用需预加载0.5个屏幕高度的图片。在常规加载案例中，页面将可视窗口作为根元素，rootMargin属性均为0，可视窗口与设备屏幕高度相等。此时可通过设置`rootMargin`向下方向为50%（即0.5个屏幕高度），扩展可视窗口的高度，使图片在屏幕外提前进入可视窗口。当图片元素进入可视窗口时，会将<img>标签的data-src属性中保存的图片地址赋值给src属性，从而实现图片的预加载。应用会查询页面上所有具有data-src属性的<img>标签，并开始观察这些图片。当某张图片进入已拓展高度的可视窗口时，就会执行相应的加载操作，实现页面预渲染更多图片，解决滑动白块问题。
+根据上方公式，优化案例设定在400mm/s的速度滑动屏幕，此时可计算应用需预加载0.5个屏幕高度的图片。在常规加载案例中，页面将可视窗口作为根元素，rootMargin属性均为0，可视窗口与设备屏幕高度相等。此时可通过设置`rootMargin`向下方向为50%（即0.5个屏幕高度），扩展可视窗口的高度，使图片在屏幕外提前进入可视窗口。当图片元素进入可视窗口时，会将img标签的data-src属性中保存的图片地址赋值给src属性，从而实现图片的预加载。应用会查询页面上所有具有data-src属性的img标签，并开始观察这些图片。当某张图片进入已拓展高度的可视窗口时，就会执行相应的加载操作，实现页面预渲染更多图片，解决滑动白块问题。
 
 ```javascript
 // html结构与上方常规案例相同
@@ -1825,9 +1826,9 @@ const observer = new IntersectionObserver(function(entries,observer){
 document.querySelectorAll('img').forEach(img => {observer.observe(img)});
 ```
 
-![img](figures/web-sliding-white-block-optimization-2.gif)
+![img](./figures/web-sliding-white-block-optimization-2.gif)
 
-#### 总结
+**总结**
 
 | 图片加载方式      | 说明                                     |
 |-------------|----------------------------------------|
@@ -1836,17 +1837,18 @@ document.querySelectorAll('img').forEach(img => {observer.observe(img)});
 
 开发者可使用公式，根据设备屏幕高度和设置滑动屏幕速度预估值，计算出视窗根元素需要扩展的高度，解决滑动白块问题。
 
+
 ## 性能分析
 
 ### 场景示例
 
 构建通过点击按钮跳转Web网页和在网页内跳转页面的场景，在点击按钮触发跳转事件、Web组件触发OnPageEnd事件处使用Hilog打点记录时间戳。
 
-#### 反例
+**反例**
 
 入口页通过router实现跳转
 ```javascript
-// ../src/main/ets/pages/WebUninitialized.ets
+// src/main/ets/pages/WebUninitialized.ets
 
 // ...
 Button('进入网页')
@@ -1857,7 +1859,7 @@ Button('进入网页')
 ```
 Web页使用Web组件加载指定网页
 ```javascript
-// ../src/main/ets/pages/WebBrowser.ets
+// src/main/ets/pages/WebBrowser.ets
 
 // ...
 Web({ src: 'https://www.example.com', controller: this.controller })
@@ -1869,12 +1871,12 @@ Web({ src: 'https://www.example.com', controller: this.controller })
   })
 ```
 
-#### 正例
+**正例**
 
 入口页提前进行Web组件的初始化和预连接
 
 ```javascript
-// ../src/main/ets/pages/WebInitialized.ets
+// src/main/ets/pages/WebInitialized.ets
 
 import webview from '@ohos.web.webview';
 
@@ -1892,7 +1894,7 @@ aboutToAppear() {
 ```
 Web页加载的同时使用prefetchPage预加载下一页
 ```javascript
-// ../src/main/ets/pages/WebBrowser.ets
+// src/main/ets/pages/WebBrowser.ets
 
 import webview from '@ohos.web.webview';
 
@@ -1922,3 +1924,4 @@ import webview from '@ohos.web.webview';
 从Web首页内点击跳转下一页按钮到Web组件触发OnPageEnd事件，表示页面间跳转完成。对比优化前后时延可以得出，使用预加载下一页方法可以减少平均40~50ms左右的跳转时间。
 
 ![跳转完成时延](./figures/web-route-time-chart.png)
+
