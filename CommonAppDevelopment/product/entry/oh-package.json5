@@ -253,6 +253,8 @@
     "@ohos/imagemosaic": "file:../../feature/imagemosaic",
     // 日历切换案例
     "@ohos/calendarswitch": "file:../../feature/calendarswitch",
+    // 视频横竖屏切换案例
+    "@ohos/videoscreendirectionswitching": "file:../../feature/videoscreendirectionswitching",
     // 自定义tabBar-凸起和凹陷
     "@ohos/customdrawtabbar": "file:../../feature/customdrawtabbar",
     // 橡皮擦案例
