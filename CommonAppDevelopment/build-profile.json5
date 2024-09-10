@@ -553,6 +553,18 @@
     {
       "name": "eraser",
       "srcPath": "./feature/eraser",
+    },
+    {
+      "name": "bluetooth",
+      "srcPath": "./feature/bluetooth",
+    },
+    {
+      "name": "imperativedynamiclayouts",
+      "srcPath": "./feature/perfermance/imperativedynamiclayouts",
+    },
+    {
+      "name": "customdecoration",
+      "srcPath": "./feature/customdecoration",
     }
   ]
 }
