@@ -143,6 +143,7 @@
           "@ohos/skeletondiagram",
           "@ohos/imagemosaic",
           "@ohos/calendarswitch",
+          "@ohos/bluetooth",
           "@ohos/customdrawtabbar",
           "@ohos/eraser"
         ]

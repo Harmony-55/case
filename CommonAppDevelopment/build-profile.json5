@@ -543,6 +543,10 @@
       "srcPath": "./feature/calendarswitch",
     },
     {
+      "name": "bluetooth",
+      "srcPath": "./feature/bluetooth",
+    },
+    {
       "name": "customdrawtabbar",
       "srcPath": "./feature/customdrawtabbar",
     },
