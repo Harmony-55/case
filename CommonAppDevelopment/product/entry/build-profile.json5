@@ -144,7 +144,8 @@
           "@ohos/imagemosaic",
           "@ohos/calendarswitch",
           "@ohos/customdrawtabbar",
-          "@ohos/eraser"
+          "@ohos/eraser",
+          "@ohos/bluetooth"
         ]
       }
     }
