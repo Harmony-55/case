@@ -7,7 +7,6 @@
 <button type="button" onclick="loadImage2()">Click Me3!</button>
 <button type="button" onclick="loadJson()">loadJson</button>
 <button type="button" onclick="loadJson2()">loadJson2</button>
-<button type="button" onclick="loadVideo()">loadVideo</button>
 <p id="demo">tttttttttt</p>
 <script>
     var i =1;
@@ -39,7 +38,7 @@
 
     function loadJson(){
         var myscript = document.createElement('script');
-        myscript.src = "https://cdn.jsdelivr.net/npm/axios@1.6.7/dist/axios.min.js";
+        myscript.src = "https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.0/anime.min.js";
         myscript.type="text/javascript"
         document.querySelector('body').appendChild(myscript);
 
@@ -62,18 +61,6 @@
         setTimeout(() => {
             console.log(Vue)
         },5000)
-    }
-
-    // https://act-webstatic.mihoyo.com/puzzle/hk4e/pz_IjAnFt3hPR/resource/puzzle/2024/07/16/56f6a03103f771c25a4033c0a04f2cef_7072785555037385402.mp4
-
-    function loadVideo(){
-        var myvideo = document.createElement('video');
-        myvideo["x-webkit-airplay"]="allow";
-        myvideo.autoplay="autoplay";
-        myvideo.loop="loop";
-        myvideo.src = "https://act-webstatic.mihoyo.com/puzzle/hk4e/pz_IjAnFt3hPR/resource/puzzle/2024/07/16/56f6a03103f771c25a4033c0a04f2cef_7072785555037385402.mp4";
-        // myvideo.src = './test.mp4'
-        document.querySelector('body').appendChild(myvideo);
     }
 
 </script>

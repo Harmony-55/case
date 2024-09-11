@@ -14,7 +14,7 @@
  */
 
 import { AppRouter } from '@ohos/dynamicsrouter/Index';
-import { IWebParams } from './Common'
+import { IWebParams } from '../Common/WebParamsModel'
 import { SubWeb } from './SubWeb'
 
 @AppRouter({ name: "h5cache/H5Cache" })
@@ -30,14 +30,22 @@ export struct H5Cache {
   build() {
     Column() {
       Row(){
-        Button('样例一')
+        Button('加载样例一')
           .onClick(() => {
-            const params: IWebParams = {url:'example1'}
+            const params: IWebParams = {
+              url: $rawfile('example1.html'),
+              title: '样例一',
+              cacheableResourceUrls:['js']
+            }
             this.pageInfos.pushPathByName('subWeb', params)
           })
-        Button('样例二')
+        Button('加载样例二')
           .onClick(() => {
-            const params: IWebParams = {url:'example2'}
+            const params: IWebParams = {
+              url: $rawfile('example2.html'),
+              title: '样例二',
+              cacheableResourceUrls:['js']
+            }
             this.pageInfos.pushPathByName('subWeb', params)
           })
       }

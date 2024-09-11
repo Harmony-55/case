@@ -1,80 +1,20 @@
-<!-- index.html -->
-<!DOCTYPE html>
 <html>
+<head>
+    <script src= "https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.0/anime.min.js"></script>
+</head>
 <body>
-<button type="button" onclick="callArkTS()">Click Me!</button>
-<button type="button" onclick="loadImage()">Click Me2!</button>
-<button type="button" onclick="loadImage2()">Click Me3!</button>
-<button type="button" onclick="loadJson()">loadJson</button>
-<button type="button" onclick="loadJson2()">loadJson2</button>
-<button type="button" onclick="loadVideo()">loadVideo</button>
-<p id="demo">tttttttttt</p>
+<center>
+    <h1 style="color: red;">More Animation by anime.js</h1>
+    <b>
+        Here we will do animation on the border
+    </b>
+    <div style="background: blue;
+         width: 100px;
+         height: 100px;
+         padding-top: 10px; ">
+    </div>
+</center>
 <script>
-    var i =1;
-    var status = true;
-    webController.setTitle('1' + i);
-    function callArkTS() {
-        console.log(webController.url)
-        webController.setTitle('1' + i);
-        webController.setHideTitleBar(false);
-        var x = myproxy.test();
-        var y = test77.test()
-        document.getElementById('demo').innerHTML = x + ','+ y + i;
-        i = i + 1;
-
-        console.log('html', y, x)
-    }
-
-    function loadImage(){
-        var image = document.createElement('img');
-        image.src = "https://c-ssl.dtstatic.com/uploads/item/202007/17/20200717211519_sS3iS.thumb.1000_0.jpeg";
-        document.querySelector('body').appendChild(image)
-    }
-
-    function loadImage2(){
-        var image = document.createElement('img');
-        image.src = "https://pics0.baidu.com/feed/e61190ef76c6a7ef23461eba7959375cf2de667f.jpeg";
-        document.querySelector('body').appendChild(image)
-    }
-
-    function loadJson(){
-        var myscript = document.createElement('script');
-        myscript.src = "https://cdn.jsdelivr.net/npm/axios@1.6.7/dist/axios.min.js";
-        myscript.type="text/javascript"
-        document.querySelector('body').appendChild(myscript);
-
-        setTimeout(() => {
-            const instance = axios.create({
-              baseURL: 'https://some-domain.com/api/',
-              timeout: 1000,
-              headers: {'X-Custom-Header': 'foobar'}
-            });
-            console.log(instance)
-        },5000)
-    }
-
-    function loadJson2(){
-        var myscript = document.createElement('script');
-        myscript.type="text/javascript"
-        myscript.src = "https://cdn.staticfile.org/vue/2.2.2/vue.min.js";
-        document.querySelector('body').appendChild(myscript);
-
-        setTimeout(() => {
-            console.log(Vue)
-        },5000)
-    }
-
-    // https://act-webstatic.mihoyo.com/puzzle/hk4e/pz_IjAnFt3hPR/resource/puzzle/2024/07/16/56f6a03103f771c25a4033c0a04f2cef_7072785555037385402.mp4
-
-    function loadVideo(){
-        var myvideo = document.createElement('video');
-        myvideo["x-webkit-airplay"]="allow";
-        myvideo.autoplay="autoplay";
-        myvideo.loop="loop";
-        myvideo.src = "https://act-webstatic.mihoyo.com/puzzle/hk4e/pz_IjAnFt3hPR/resource/puzzle/2024/07/16/56f6a03103f771c25a4033c0a04f2cef_7072785555037385402.mp4";
-        // myvideo.src = './test.mp4'
-        document.querySelector('body').appendChild(myvideo);
-    }
 
 </script>
 </body>
