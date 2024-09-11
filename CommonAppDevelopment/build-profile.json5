@@ -553,6 +553,10 @@
     {
       "name": "eraser",
       "srcPath": "./feature/eraser",
+    },
+    {
+      "name": "bluetooth",
+      "srcPath": "./feature/bluetooth",
     }
   ]
 }

@@ -178,6 +178,7 @@
    |   |---palette                           // 画笔调色板案例
    |   |---imagemosaic                       // 图片编辑实现马赛克效果
    |   |---eraser                            // 橡皮擦案例
+   |   |---bluetooth                         // 蓝牙实现服务端和客户端通讯
    |---libs
    |---product 
    |   |---entry                             // 产品定制层-应用入口
@@ -209,6 +210,12 @@
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/functional_scenes.gif" width="200">
 
 **下面是详细的案例列表：**
+
+#### 134.蓝牙实现服务端和客户端通讯（0906更新）
+
+本示例分为服务端和客户端两个功能模块，需要两台设备。服务端创建蓝牙服务实例，添加心率跳动服务，将心率跳动特征值广播发送给连接到本服务端并订阅了该特征值变动通知的蓝牙客户端设备。客户端以特定服务UUID作为过滤条件扫描服务端，连接到扫描的设备后订阅特征值变动通知以接收到服务端的特征值变动通知消息。[详细说明文档](./CommonAppDevelopment/feature/bluetooth/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/bluetooth_client.gif" width="200">  
 
 #### 133.橡皮擦案例（0906更新）
 

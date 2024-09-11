@@ -258,6 +258,8 @@
     // 自定义tabBar-凸起和凹陷
     "@ohos/customdrawtabbar": "file:../../feature/customdrawtabbar",
     // 橡皮擦案例
-    "@ohos/eraser": "file:../../feature/eraser"
+    "@ohos/eraser": "file:../../feature/eraser",
+    // 蓝牙实现服务端和客户端通讯
+    "@ohos/bluetooth": "file:../../feature/bluetooth"
   }
 }

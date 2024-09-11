@@ -145,7 +145,8 @@
           "@ohos/calendarswitch",
           "@ohos/videoscreendirectionswitching",
           "@ohos/customdrawtabbar",
-          "@ohos/eraser"
+          "@ohos/eraser",
+          "@ohos/bluetooth"
         ]
       }
     }
