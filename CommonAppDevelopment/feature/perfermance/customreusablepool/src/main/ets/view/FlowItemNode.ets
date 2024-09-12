@@ -20,13 +20,12 @@ import { NodeItem, NodePool } from '../utils/BuilderNodePool';
 @Builder
 export function flowItemBuilder(data: ESObject) {
   SubFlowItem({
-    item: data.data,
+    data: data.data,
     itemColor: data.itemColor
   })
 }
 
 // 自定义组件复用池瀑布流子组件
-@Reusable
 @Component
 export struct FlowItemNode {
   @State type: string = '';
@@ -55,24 +54,29 @@ export struct FlowItemNode {
 
 @Component
 export struct SubFlowItem {
-  @ObjectLink item: ViewItem;
+  @Prop data: ViewItem;
   @Prop itemColor: Color = 0;
+
+  aboutToReuse(params: ESObject): void {
+    this.data = params.data;
+    this.itemColor = params.itemColor;
+  }
 
   build() {
     Column() {
-      Image(this.item.image)
+      Image(this.data.image)
         .width($r('app.string.customreusablepool_percent_100'))
         .borderRadius({
           topLeft: $r('app.integer.customreusablepool_flow_item_comp_border_radius'),
           topRight: $r('app.integer.customreusablepool_flow_item_comp_border_radius')
         })
-      Text(this.item.name)
+      Text(this.data.name)
         .fontSize($r('app.integer.customreusablepool_flow_item_comp_name_font_size'))
         .fontColor(Color.Black)
         .margin({
           top: $r('app.integer.customreusablepool_item_name_margin_top')
         })
-      Text(this.item.des)
+      Text(this.data.des)
         .fontSize($r('app.integer.customreusablepool_flow_item_comp_des_font_size'))
         .fontColor(Color.Grey)
     }

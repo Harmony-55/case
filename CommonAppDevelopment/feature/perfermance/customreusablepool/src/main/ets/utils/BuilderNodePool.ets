@@ -32,15 +32,19 @@ export class NodeItem extends NodeController {
     NodePool.getInstance().recycleNode(this.type, this);
   }
 
+  update(data: ESObject) {
+    this.data = data;
+    this.node?.reuse(data);
+  }
+
   // 创建节点
   makeNode(uiContext: UIContext): FrameNode | null {
     if (!this.node) {
       this.node = new BuilderNode(uiContext);
       this.node.build(this.builder, this.data);
     } else {
-      this.node.update(this.data);
+      this.update(this.data);
     }
-
     return this.node.getFrameNode();
   }
 }
@@ -71,20 +75,20 @@ export class NodePool {
   }
 
   // 根据type获取子组件，如果有则直接复用，如果没有则创建新的子组件
-  public getNode(type: string, data: ESObject, itemColor: Color,
+  public getNode(type: string, item: ESObject, itemColor: Color,
     builder: WrappedBuilder<ESObject>): NodeItem | undefined {
-    let node: NodeItem | undefined = this.nodePool.get(type)?.pop();
-    if (!node) {
-      node = new NodeItem();
-      node.builder = builder;
-      node.data.data = data;
-      node.type = type;
-      node.data.itemColor = itemColor;
+    let nodeItem: NodeItem | undefined = this.nodePool.get(type)?.pop();
+    if (!nodeItem) {
+      nodeItem = new NodeItem();
+      nodeItem.builder = builder;
+      nodeItem.data.data = item;
+      nodeItem.type = type;
+      nodeItem.data.itemColor = itemColor;
     } else {
-      node.data.data = data;
-      node.data.itemColor = itemColor;
+      nodeItem.data.data = item;
+      nodeItem.data.itemColor = itemColor;
     }
-    return node;
+    return nodeItem;
   }
 
   // 回收子组件到复用池中
