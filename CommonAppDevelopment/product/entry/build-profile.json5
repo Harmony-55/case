@@ -148,7 +148,8 @@
           "@ohos/eraser",
           "@ohos/bluetooth",
           "@ohos/imperativedynamiclayouts",
-          "@ohos/customdecoration"
+          "@ohos/customdecoration",
+          "@ohos/videolistautoplay"
         ]
       }
     }

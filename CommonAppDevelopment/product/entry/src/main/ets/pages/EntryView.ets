@@ -29,7 +29,8 @@ const CANCEL_ROUTE_TITLE: string[] =
     'secondfloorloadanimation/SecondFloorLoadAnimation', 'diggingholescreen/DiggingHoleScreen',
     'dynamicattributes/ShoppingCart', 'dynamicattributes/Details',
     'bottomdrawerslidecase/BottomDrawerSlideCase', 'danmakuplayer/DanmakuVideoDemo',
-    'effectKit/MainPage', 'videoscreendirectionswitching/VideoScreenDirectionSwitching']; // 取消相关页面路由标题的路由信息
+    'effectKit/MainPage', 'videoscreendirectionswitching/VideoScreenDirectionSwitching',
+    'videolistautoplay/VideoListAutoplay']; // 取消相关页面路由标题的路由信息
 
 const NO_NEED_PULL_UP_KEYBOARD: string[] = ['miniplayeranimation/MiniPlayerAnimation']; // 不需要拉起键盘，取消相关页面路由标题的路由信息
 
@@ -201,7 +202,8 @@ struct EntryView {
             .fontWeight(FontWeight.Bold)
             .fontSize($r('app.integer.nav_destination_title_text_size'))
             .margin({ left: $r('app.integer.nav_destination_title_text_margin') })
-            .width(AppStorage.get('isFoldable') ? $r('app.integer.nav_destination_title_text_foldable_width') : $r('app.integer.nav_destination_title_text_width'))
+            .width(AppStorage.get('isFoldable') ? $r('app.integer.nav_destination_title_text_foldable_width') :
+            $r('app.integer.nav_destination_title_text_width'))
             .textOverflow({ overflow: TextOverflow.Ellipsis })
         }
 
