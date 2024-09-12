@@ -1,9 +1,9 @@
-# 视频横竖屏切换案例
+# 视频横竖屏切换及进度条热区拖动案例
 
 ### 介绍
 
-本示例介绍了[@ohos.multimedia.media](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-media-V5)组件和[@ohos.window](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-window-V5)接口实现视频横竖屏切换的功能。
-该场景多用于短视频等媒体播放。
+本示例介绍了[@ohos.multimedia.media](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-media-V5)组件和[@ohos.window](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-window-V5)接口以及使用[触摸热区](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-universal-attributes-touch-target-V5)实现视频横竖屏切换及进度条热区拖动的功能。
+该场景多用于横竖屏视频等媒体播放。
 
 ### 效果图预览
 
@@ -13,6 +13,7 @@
 
 * 点击全屏观看按钮，切换横屏窗口。
 * 点击左上角返回按钮，恢复竖屏窗口。
+* 在进度条上方位置横向拖动可带动进度条移动。
 
 ## 实现步骤
 
@@ -101,6 +102,75 @@
     });
   }
   ```
+8. 对进度条整个组件设置[触摸热区](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-universal-attributes-touch-target-V5)。
+  ```ts
+  Row() {
+    // ...
+    Slider({
+      value: Math.round(this.currentTime / this.totalDuration * 100)
+    })
+      .onChange((value: number, mode: SliderChangeMode) => {
+        if (this.isCreate) {
+          this.currentTime = this.totalDuration * value / 100;
+          this.avPlayer.seek(this.currentTime);
+          if (mode === SliderChangeMode.Moving) {
+            if (this.avPlayer.state === 'playing') {
+              this.getPause();
+            }
+          } else if (mode === SliderChangeMode.End) {
+            if (this.avPlayer.state === 'paused' && this.isPlaying) {
+              this.getPlay();
+            }
+          }
+        }
+      })
+    // ...
+  }
+  .hitTestBehavior(HitTestMode.Transparent) // 将组件的触摸测试类型设置为自身和子节点都响应触摸测试，不会阻塞兄弟节点的触摸测试，不会影响祖先节点的触摸测试。
+  .responseRegion( // 设置多个触摸热区
+    [
+      {
+        x: 0,
+        y: 0,
+        width: $r('app.string.video_screen_direction_switching_layout_100'),
+        height: $r('app.string.video_screen_direction_switching_layout_100')
+      },
+      {
+        x: 0,
+        y: $r('app.string.video_screen_direction_switching_layout_negative_200'),
+        width: $r('app.string.video_screen_direction_switching_layout_100'),
+        height: $r('app.string.video_screen_direction_switching_layout_200')
+      }
+    ]
+  )
+  .gesture( // 设置拖动手势，将距离变量与进度条变量进行绑定计算
+    PanGesture(new PanGestureOptions({
+      direction: PanDirection.Left | PanDirection.Right
+    }))
+      .onActionStart(() => {
+        this.flagValue = this.currentTime;
+      })
+      .onActionUpdate((event?: GestureEvent) => {
+        if (event) {
+          if (this.isCreate) {
+            if (this.avPlayer.state === 'playing') {
+              this.getPause();
+            }
+            this.currentTime =  (this.flagValue + this.totalDuration * (event.offsetX / 3) / 100) > this.totalDuration ? this.totalDuration : (this.flagValue + this.totalDuration * (event.offsetX / 3) / 100);
+          }
+        }
+      })
+      .onActionEnd(() => {
+        if (this.isCreate) {
+          this.avPlayer.seek(this.currentTime);
+          if (this.avPlayer.state === 'paused' && this.isPlaying) {
+            this.getPlay();
+          }
+        }
+      })
+  )
+  ```
+
 ### 高性能知识点
 
 1. 本示例使用了[LazyForEach](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-rendering-control-lazyforeach-V5) 进行数据懒加载优化,以降低内存占用和渲染开销。
