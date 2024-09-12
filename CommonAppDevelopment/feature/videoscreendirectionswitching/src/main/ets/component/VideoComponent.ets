@@ -31,6 +31,8 @@ const LAYOUT_WEIGHT: number = 1; // 自动分配剩余空间
 const SPEED_POPUP_LIST_SPACE: number = 20;
 const FONT_WEIGHT: number = 500;
 const OPACITY: number = 0.6;
+const AVPLAYER_PLAYING_STATE: string = 'playing';
+const AVPLAYER_PAUSED_STATE: string = 'paused';
 
 class AVPlayerConstants {
   // 倍速
@@ -57,6 +59,7 @@ export struct VideoComponent {
   @State verticalVideo: boolean = true; // 是否是竖屏视频
   @State aspect_ratio: number = 1.77777778; // 元素宽高比
   @State currentTime: number = 0; // 视频当前时间
+  @State flagValue: number = 0; // 拖拽时时间
   @State totalDuration: number = 0; // 视频总时长
   @State @Watch('onChangePlay') isPlaying: boolean = false; // 是否播放状态
   @Link @Watch('changeOrientation') isLandscapeStart: boolean; // 是否横屏状态
@@ -482,10 +485,19 @@ export struct VideoComponent {
                 .selectedColor(Color.White)
                 .layoutWeight(LAYOUT_WEIGHT)
                 .trackColor(Color.Gray)
-                .onChange((value: number) => {
+                .onChange((value: number, mode: SliderChangeMode) => {
                   if (this.isCreate) {
                     this.currentTime = this.totalDuration * value / 100;
                     this.avPlayer.seek(this.currentTime);
+                    if (mode === SliderChangeMode.Moving) {
+                      if (this.avPlayer.state === AVPLAYER_PLAYING_STATE) {
+                        this.getPause();
+                      }
+                    } else if (mode === SliderChangeMode.End) {
+                      if (this.avPlayer.state === AVPLAYER_PAUSED_STATE && this.isPlaying) {
+                        this.getPlay();
+                      }
+                    }
                   }
                 })
               if (this.isLandscape) {
@@ -498,6 +510,51 @@ export struct VideoComponent {
             }
             .layoutWeight(LAYOUT_WEIGHT)
             .height($r('app.integer.video_screen_direction_switching_duration_row_height'))
+            .hitTestBehavior(HitTestMode.Transparent) // 将组件的触摸测试类型设置为自身和子节点都响应触摸测试，不会阻塞兄弟节点的触摸测试，不会影响祖先节点的触摸测试。
+            .responseRegion( // 设置多个触摸热区
+              [
+                {
+                  x: 0,
+                  y: 0,
+                  width: $r('app.string.video_screen_direction_switching_layout_100'),
+                  height: $r('app.string.video_screen_direction_switching_layout_100')
+                },
+                {
+                  x: 0,
+                  y: $r('app.string.video_screen_direction_switching_layout_negative_200'),
+                  width: $r('app.string.video_screen_direction_switching_layout_100'),
+                  height: $r('app.string.video_screen_direction_switching_layout_200')
+                }
+              ]
+            )
+            .gesture( // 设置拖动手势，将距离变量与进度条变量进行绑定计算
+              PanGesture(new PanGestureOptions({
+                direction: PanDirection.Left | PanDirection.Right
+              }))
+                .onActionStart(() => {
+                  this.flagValue = this.currentTime;
+                })
+                .onActionUpdate((event?: GestureEvent) => {
+                  if (event) {
+                    if (this.isCreate) {
+                      if (this.avPlayer.state === AVPLAYER_PLAYING_STATE) {
+                        this.getPause();
+                      }
+                      this.currentTime =
+                        (this.flagValue + this.totalDuration * (event.offsetX / 3) / 100) > this.totalDuration ?
+                        this.totalDuration : (this.flagValue + this.totalDuration * (event.offsetX / 3) / 100);
+                    }
+                  }
+                })
+                .onActionEnd(() => {
+                  if (this.isCreate) {
+                    this.avPlayer.seek(this.currentTime);
+                    if (this.avPlayer.state === AVPLAYER_PAUSED_STATE && this.isPlaying) {
+                      this.getPlay();
+                    }
+                  }
+                })
+            )
 
             // 倍速icon
             Text(this.speed)
