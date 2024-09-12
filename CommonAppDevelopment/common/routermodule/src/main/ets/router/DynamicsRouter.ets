@@ -96,6 +96,7 @@ export class DynamicsRouter {
           }
           // 跳转页面
           DynamicsRouter.navPathStack.pushPath({ name: name, param: param });
+          DynamicsRouter.pushRouterStack(routerInfo);
         })
         .catch((error: BusinessError) => {
           logger.error(`promise import module failed, error code:${error.code}, message:${error.message}`);
