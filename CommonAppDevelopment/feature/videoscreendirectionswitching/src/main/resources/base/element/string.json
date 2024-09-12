@@ -5,6 +5,14 @@
       "value": "100%"
     },
     {
+      "name": "video_screen_direction_switching_layout_200",
+      "value": "200%"
+    },
+    {
+      "name": "video_screen_direction_switching_layout_negative_200",
+      "value": "-200%"
+    },
+    {
       "name": "video_screen_direction_switching_video_width",
       "value": "100%"
     },
