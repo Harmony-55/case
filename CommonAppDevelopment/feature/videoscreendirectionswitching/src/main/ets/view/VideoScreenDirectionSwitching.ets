@@ -23,6 +23,7 @@
  * 5. 利用获取到的窗口对象，调用 setWindowSystemBarEnable 方法设置窗口是否显示导航栏和状态栏。
  * 6. 调用窗口对象的 setPreferredOrientation 方法设置窗口旋转方向以及是否应用重力感应。
  * 7. 调用窗口对象的setWindowLayoutFullScreen方法实现沉浸式布局。
+ * 8. 对进度条整个组件设置触摸热区。
  */
 
 import { AppRouter } from '@ohos/dynamicsrouter/Index';
@@ -49,6 +50,7 @@ export struct VideoScreenDirectionSwitching {
   }
 
   aboutToDisappear() {
+    this.isLandscapeStart = false;
     this.isLandscape = false;
   }
 
