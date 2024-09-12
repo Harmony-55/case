@@ -170,6 +170,7 @@
    |   |   |---highlyloadedcomponentrender   // 合理处理高负载组件的渲染文章示例代码
    |   |   |---customreusablepool            // 自定义组件复用池文章示例代码
    |   |   |---operaterdbintaskpool          // 在TaskPool线程中操作关系型数据库实现案例
+   |   |   |---imperativedynamiclayouts      // 使用ArkUI的FrameNode扩展实现动态布局类框架
    |   |---videolinkagelist                  // 视频卡片和列表区域的联动滚动
    |   |---navdestinationdialog              // NavDestination弹窗
    |   |---customkeyboardtoh5                // H5页面调用自定义输入法案例
@@ -178,6 +179,8 @@
    |   |---palette                           // 画笔调色板案例
    |   |---imagemosaic                       // 图片编辑实现马赛克效果
    |   |---eraser                            // 橡皮擦案例
+   |   |---bluetooth                         // 蓝牙实现服务端和客户端通讯
+   |   |---customdecoration                  // 自定义装饰器
    |---libs
    |---product 
    |   |---entry                             // 产品定制层-应用入口
@@ -209,6 +212,22 @@
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/functional_scenes.gif" width="200">
 
 **下面是详细的案例列表：**
+
+#### 136.自定义装饰器（0911更新）
+
+本示例介绍通过自定义装饰器在自定义组件中自动添加[inspector (布局回调)](https://gitee.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis-arkui/js-apis-arkui-inspector.md)方法并进行调用。[详细说明文档](./CommonAppDevelopment/feature/customdecoration/README.md)
+
+#### 135.使用ArkUI的FrameNode扩展实现动态布局类框架（0911更新）
+
+本示例是[使用ArkUI的FrameNode扩展实现动态布局类框架](./docs/performance/imperative_dynamic_layouts.md)的示例代码，主要讲解如何使用ArkUI的FrameNode扩展实现动态布局类框架。[详细说明文档](./CommonAppDevelopment/feature/perfermance/imperativedynamiclayouts/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/imperative_dynamic_layouts.gif" width="200">
+
+#### 134.蓝牙实现服务端和客户端通讯（0911更新）
+
+本示例分为服务端和客户端两个功能模块。服务端创建蓝牙服务实例，并添加心率跳动服务。客户端以特定服务UUID作为过滤条件扫描服务端，收到服务端该特征值变动的通知消息。[详细说明文档](./CommonAppDevelopment/feature/bluetooth/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/bluetooth_client.gif" width="200">
 
 #### 133.橡皮擦案例（0906更新）
 
