@@ -143,5 +143,6 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r("app.media.custom_draw_tabbar"), '自定义TabBar页签凸起和凹陷案例', "customdrawtabbar/CustomDrawTabbar", 'UI布局', 2),
   new SceneModuleInfo($r("app.media.eraser"), '橡皮擦案例', "eraser/EraserMainPage", '其他', 2),
   new SceneModuleInfo($r("app.media.bluetooth_client"), '蓝牙实现服务端和客户端通讯', "bluetooth/BluetoothView", '其他', 4),
-  new SceneModuleInfo($r("app.media.imperative_dynamic_layouts"), '使用ArkUI的FrameNode扩展实现动态布局类框架', "imperativedynamiclayouts/ImperativeView", '性能示例', 4)
+  new SceneModuleInfo($r("app.media.imperative_dynamic_layouts"), '使用ArkUI的FrameNode扩展实现动态布局类框架', "imperativedynamiclayouts/ImperativeView", '性能示例', 4),
+new SceneModuleInfo($r('app.media.video_list_autoplay'), '滑动视频自动播放', 'videolistautoplay/VideoListAutoplay', '其他', 2)
 ]
