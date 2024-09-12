@@ -103,6 +103,10 @@
     {
       "name": "search_component_search_item_fixed_words",
       "value": "篇范例"
+    },
+    {
+      "name": "search_component_search_classify_fixed_words",
+      "value": "搜索指定内容"
     }
   ]
 }

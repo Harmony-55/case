@@ -546,5 +546,13 @@
       "name": "videoscreendirectionswitching",
       "srcPath": "./feature/videoscreendirectionswitching"
     },
+    {
+      "name": "customdrawtabbar",
+      "srcPath": "./feature/customdrawtabbar",
+    },
+    {
+      "name": "eraser",
+      "srcPath": "./feature/eraser",
+    }
   ]
 }
