@@ -565,6 +565,10 @@
     {
       "name": "customdecoration",
       "srcPath": "./feature/customdecoration",
+    },
+    {
+      "name": "videolistautoplay",
+      "srcPath": "./feature/videolistautoplay",
     }
   ]
 }
