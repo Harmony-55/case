@@ -1,6 +1,7 @@
 import { FrameNode, NodeController, UIContext } from '@kit.ArkUI'
 import data from '../jsonpage/foo.json'
 import { typeNode } from '@ohos.arkui.node'
+import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 
 /**
  * 定义数据结构接收UI描述数据
@@ -121,8 +122,9 @@ class ImperativeController extends NodeController {
  *2. 定义DSL解析逻辑，使用FrameNode来创建对应组件。
  *3. 使用NodeContainer组件占位，将创建的组件加载到页面中。
  */
+@AppRouter({ name: "imperativedynamiclayouts/ImperativeView" })
 @Component
-struct ImperativeView {
+export struct ImperativeView {
   controller: ImperativeController = new ImperativeController();
 
   build() {
