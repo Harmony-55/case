@@ -17,12 +17,16 @@ import { util } from '@kit.ArkTS';
 import { buffer } from '@kit.ArkTS';
 import { fileIo as fs, ReadOptions, ListFileOptions } from '@kit.CoreFileKit';
 import { DiskLruCache } from '../cache/DiskLruCache'
+
 // js加密库
 import CryptoJS from "crypto-js"
 
+// 文本资源类型
 const textualData:Array<string> = ['js', 'json', 'css'];
 
+// 响应数据类型
 export type ResponseDataType = ArrayBuffer | string;
+
 export interface OfflineResourceManagerConfig{
   offlinePath?: string,
   // 内存缓存大小
@@ -31,24 +35,45 @@ export interface OfflineResourceManagerConfig{
   diskCacheCapacity?: number
 }
 
+// 内存管理器类型
 type MemoryCacheType = util.LRUCache<string, ResponseDataType>;
+
+// 磁盘管理器类型
 type DiskCacheType = DiskLruCache;
 
-function fetchFromMemory(url:string, cache: MemoryCacheType): null | ResponseDataType {
-  let res = cache.get(url);
+/**
+ * 从内存中取回数据
+ *
+ * @param key 键值
+ * @param cache 内存缓存管理器
+ */
+function fetchFromMemory(key:string, cache: MemoryCacheType): null | ResponseDataType {
+  let res = cache.get(key);
   if(!res) {
     return null;
   }
   return res;
 }
 
-function fetchFromDisk(url:string, cache:DiskCacheType): null | ResponseDataType {
-  let res = cache.get(url)
+/**
+ * 从磁盘中取回数据
+ *
+ * @param key 键值
+ * @param cache 磁盘缓存管理器
+ */
+function fetchFromDisk(key:string, cache:DiskCacheType): null | ResponseDataType {
+  let res = cache.get(key)
   if(!res)
     return null
   return res
 }
 
+/**
+ * 从离线包资源中取回数据
+ *
+ * @param url 文件名
+ * @param filesDir 离线包文件路径
+ */
 function fetchFromOfflineResource(url:string, filesDir:string): null| ResponseDataType{
   let srcFile = fs.openSync(filesDir + '/' + url, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
   let stat = fs.statSync(filesDir + '/' + url)
@@ -66,21 +91,43 @@ function fetchFromOfflineResource(url:string, filesDir:string): null| ResponseDa
   return arrayBuffer
 }
 
-function submitToMemory(url:string, data:ResponseDataType, cache: MemoryCacheType) {
-  cache.put(url, data);
+/**
+ * 保存数据到内存中
+ *
+ * @param key 键值
+ * @param data 数据
+ * @param cache 内存缓存管理器
+ */
+function submitToMemory(key:string, data:ResponseDataType, cache: MemoryCacheType) {
+  cache.put(key, data);
 }
 
+/**
+ * 保存数据到磁盘中
+ *
+ * @param key 键值
+ * @param data 数据
+ * @param cache 磁盘缓存管理器
+ */
 function submitToDisk(url:string, data:ResponseDataType, cache: DiskCacheType) {
   cache.set(url, data)
 }
 
-function shortenUrl(url:string):string{
+/**
+ * 生成键值
+ *
+ * @param url 资源请求url
+ */
+function transferUrlToKey(url:string):string{
   return CryptoJS.MD5(url).toString();
 }
 
 export class OfflineResourceManager{
-  public memoryCache: MemoryCacheType = new util.LRUCache();
+  // 内存缓存管理器
+  public memoryCache: MemoryCacheType;
+  // 磁盘缓存管理器
   public diskLruCache:DiskCacheType;
+  // 离线包路径
   public offlinePath: string = '';
 
   constructor(offlineResourceManagerConfig:OfflineResourceManagerConfig) {
@@ -93,25 +140,42 @@ export class OfflineResourceManager{
     this.offlinePath = offlinePath;
   }
 
+  /**
+   * 保存数据到内存和磁盘中
+   *
+   * @param url 资源请求url
+   * @param data url对应的响应数据
+   */
   submitToCache(url:string, data:ResponseDataType){
-    let shortUrl = shortenUrl(url)
-    submitToMemory(shortUrl, data, this.memoryCache)
-    submitToDisk(shortUrl, data, this.diskLruCache)
+    let key = transferUrlToKey(url)
+    submitToMemory(key, data, this.memoryCache)
+    submitToDisk(key, data, this.diskLruCache)
   }
 
+  /**
+   * 从内存缓存、磁盘缓存和离线包中取回数据，按照内存缓存、磁盘缓存、离线包顺序依次查找
+   * 如果是文本类型资源，需要将数据转化为字符串后返回
+   *
+   * @param url 资源请求url
+   * @param data 请求的数据类型，js、png、css、json等
+   */
   fetchFromCache(url:string, type:string):null|ResponseDataType{
-    let shortUrl = shortenUrl(url);
+    // 防止url过长或者包含非法字符导致意外错误，需要使用算法进行转化，这里使用md5算法
+    let key = transferUrlToKey(url);
 
-    let res = fetchFromMemory(shortUrl, this.memoryCache)
+    // 按照内存缓存、磁盘缓存、离线包顺序依次查找资源
+    let res = fetchFromMemory(key, this.memoryCache)
     if(!res) {
-      res = fetchFromDisk(shortUrl, this.diskLruCache)
+      res = fetchFromDisk(key, this.diskLruCache)
     }
     if(!res && this.offlinePath) {
       let resourceId = url.split('/').pop() as string;
       res = fetchFromOfflineResource(resourceId, this.offlinePath)
     }
+    // 不存在返回null
     if(!res) return null
 
+    // 如果是文本类型资源，数据转化成string后再返回
     if(textualData.indexOf(type)) {
       let len = (res as ArrayBuffer).byteLength;
       let buf = buffer.from(res, 0, len);
