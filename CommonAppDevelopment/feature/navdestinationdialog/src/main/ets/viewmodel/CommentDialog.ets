@@ -125,7 +125,7 @@ export struct CommentDialog {
       duration: Consts.COMMENT_DIALOG_CLOSE_DURATION,
       curve: Curve.FastOutLinearIn,
       onFinish: () => {
-        // DynamicsRouter.pop(); // TODO: 新路由没有pop方法
+        DynamicsRouter.popAppRouter();
       } }, () => {
         this.ndDialogHeight = 0;
       });
@@ -142,10 +142,4 @@ export struct CommentDialog {
       this.ndDialogHeight = this.initDialogHeight;
     })
   }
-}
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getCommentDialog(): void {
-  CommentDialog();
 }

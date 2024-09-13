@@ -99,6 +99,18 @@
     {
       "name": "swipercomponent_swiper_stack_width",
       "value": "310"
+    },
+    {
+      "name": "swipercomponent_swiper_data1",
+      "value": "MpChart图表实现案例"
+    },
+    {
+      "name": "swipercomponent_swiper_data2",
+      "value": "Lottie动画"
+    },
+    {
+      "name": "swipercomponent_swiper_data3",
+      "value": "滚动吸顶效果实现案例"
     }
   ]
 }

@@ -156,4 +156,3 @@ export function stopWebLoad(): void {
     currentNode.webController.stop();
   }
 }
-

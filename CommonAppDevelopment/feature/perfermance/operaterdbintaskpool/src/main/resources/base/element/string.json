@@ -1,0 +1,12 @@
+{
+  "string": [
+    {
+      "name": "page_show",
+      "value": "page from package"
+    },
+    {
+      "name": "operate_rdb_in_taskpool_list_name",
+      "value": "列表"
+    }
+  ]
+}

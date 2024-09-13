@@ -77,7 +77,7 @@ export struct CustomKeyboard {
           .width($r("app.string.customsafekeyboard_one_hundred_percent"))
           .height(this.itemHeight)
           .rowStart(item?.position?.[0])
-          .columnEnd(item?.position?.[1])
+          .rowEnd(item?.position?.[1])
           .columnStart(item?.position?.[2])
           .columnEnd(item?.position?.[3])
           .backgroundColor(item.backgroundColor)

@@ -58,7 +58,7 @@ fadingOverlay() {
     .hitTestBehavior(HitTestMode.Transparent)
 }
 ```
-3. 通过list组件的onReachStart和onReachEnd接口触发边缘渐变的改变。
+3. 通过list组件的onReachStart、onReachEnd和onDidScroll接口触发边缘渐变的改变。
 ```typescript
 .onReachStart(() => {
   this.linearGradientBeginColor = Const.BEGIN_COLOR;
@@ -67,6 +67,13 @@ fadingOverlay() {
 .onReachEnd(() => {
   this.linearGradientBeginColor = Const.END_COLOR;
   this.linearGradientEndColor = Const.BEGIN_COLOR;
+})
+.onDidScroll((scrollOffset: number, scrollState: ScrollState)=>{
+  // 列表滑动到于中间位置时，两侧都有边缘渐变效果
+  if(this.scroller.currentOffset().xOffset !== 0 && !this.scroller.isAtEnd()){
+    this.linearGradientBeginColor = Const.END_COLOR;
+    this.linearGradientEndColor = Const.END_COLOR;
+  }
 })
 ```
 

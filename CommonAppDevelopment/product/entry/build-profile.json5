@@ -134,7 +134,22 @@
           "@ohos/navdestinationdialog",
           "@ohos/searchswiper",
           "@ohos/highlyloadedcomponentrender",
-          "@ohos/videolinkagelist"
+          "@ohos/videolinkagelist",
+          "@ohos/customkeyboardtoh5",
+          "@ohos/customreusablepool",
+          "@ohos/operaterdbintaskpool",
+          "@ohos/sendmessage",
+          "@ohos/palette",
+          "@ohos/skeletondiagram",
+          "@ohos/imagemosaic",
+          "@ohos/calendarswitch",
+          "@ohos/videoscreendirectionswitching",
+          "@ohos/customdrawtabbar",
+          "@ohos/eraser",
+          "@ohos/bluetooth",
+          "@ohos/imperativedynamiclayouts",
+          "@ohos/customdecoration",
+          "@ohos/videolistautoplay"
         ]
       }
     }

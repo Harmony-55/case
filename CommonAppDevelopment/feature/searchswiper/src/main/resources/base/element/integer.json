@@ -63,6 +63,14 @@
     {
       "name": "search_swiper_stack_height",
       "value": 100
+    },
+    {
+      "name": "search_swiper_button_width",
+      "value": 60
+    },
+    {
+      "name": "search_swiper_button_size",
+      "value": 14
     }
   ]
 }

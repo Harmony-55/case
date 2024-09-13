@@ -13,28 +13,28 @@
  * limitations under the License.
  */
 
-import { curves, window } from '@kit.ArkUI';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { curves } from '@kit.ArkUI';
 import { AppRouter } from '@ohos/dynamicsrouter/Index';
-import { logger } from '@ohos/base';
 import { Constants } from '../common/Constants';
 
 /**
  * 实现步骤：
- *  1. 悬浮窗组件使用Stack嵌套video布局，使用属性position绝对定位使组件悬浮。
- *  2. 在悬浮窗组件的aboutToAppear中获取应用窗口尺寸，使用窗口宽度减去悬浮窗宽度和右边距让悬浮窗初始靠右。
- *  3. 使用getWindowAvoidArea获取顶部状态栏高度和底部导航栏高度。
- *  4. 悬浮窗组件添加onTouchEvent回调，在手指按下时保存触摸点与悬浮窗左上角的偏移量offsetX和offsetY，用于移动时悬浮窗位置的计算。
+ *  1. 悬浮窗组件使用Stack嵌套video布局，使用属性position绝对定位使组件悬浮，position使用Edges类型控制悬浮窗到父组件四条边的距离。
+ *  2. 初始化时悬浮窗的position属性设置top和right，让悬浮窗靠右。
+ *  3. 父组件添加onAreaChange回调，获取父组件的宽高。
+ *  4. 悬浮窗组件添加onTouchEvent回调，在手指按下时保存触摸点在窗口中的坐标，用于移动时悬浮窗位置的计算。
  *  5. 手指移动时，获取触摸点相对于应用窗口左上角的X和Y坐标，通过计算设置悬浮窗的position坐标实现拖拽，使用默认参数的弹性跟手动画曲线curves.responsiveSpringMotion结合animateTo实现跟手动画效果。
- *  6. 手指抬起时，通过判断悬浮窗中心在水平方向位于窗口中心的左侧或右侧设置悬浮窗靠左或靠右，如果悬浮窗超出内容区上下边界，则将悬浮窗设置在边界位置，使用curves.springMotion弹性动画曲线实现吸附边界时的弹性动画效果。
+ *  6. 手指抬起时，通过判断悬浮窗中心在水平方向位于父组件中心的左侧或右侧设置悬浮窗靠左或靠右，如果悬浮窗超出内容区上下边界，则将悬浮窗设置在边界位置，使用curves.springMotion弹性动画曲线实现吸附边界时的弹性动画效果。
  */
-
-const TAG = 'FloatWindow';
 
 @AppRouter({ name: "floatwindow/FloatWindowMainPage" })
 @Component
 export struct FloatWindowMainPage {
   private scroller: Scroller = new Scroller();
+  // 父组件宽度
+  @State containerWidth: number = 0;
+  // 父组件高度
+  @State containerHeight: number = 0;
 
   @Builder
   server(text: Resource) {
@@ -172,60 +172,33 @@ export struct FloatWindowMainPage {
       .padding(Constants.PAGE_PADDING)
 
       // 悬浮窗
-      FloatWindowView()
+      FloatWindowView({ containerWidth: this.containerWidth, containerHeight: this.containerHeight })
     }
     .width($r('app.string.float_window_full_size'))
     .height($r('app.string.float_window_full_size'))
     .backgroundColor($r('app.color.ohos_id_color_sub_background'))
+    .onAreaChange((oldValue: Area, newValue: Area) => {
+      // TODO：性能知识点：onAreaChange是高频回调，仅在父组件尺寸改变时获取新的父组件宽高，避免性能损耗
+      if (oldValue.width !== newValue.width) {
+        this.containerWidth = newValue.width as number;
+      }
+      if (oldValue.height !== newValue.height) {
+        this.containerHeight = newValue.height as number;
+      }
+    })
   }
 }
 
 @Component
 struct FloatWindowView {
-  // 悬浮窗左上角相对于父容器左上角的偏移位置
-  @State positionX: number = 0;
-  @State positionY: number = Constants.INIT_POSITION_Y;
-  // 触摸点相对于悬浮窗左上角的偏移位置
-  @State offsetX: number = 0;
-  @State offsetY: number = 0;
-  // 设备顶部状态栏高度
-  @State topRectHeight: number = 0;
-  // 设备底部导航栏高度
-  @State bottomRectHeight: number = 0;
-  // 应用窗口尺寸
-  private windowRectWidth: number = 0;
-  private windowRectHeight: number = 0;
+  // 悬浮窗相对于父组件四条边的距离，top和bottom同时设置时top生效，right和left同时设置时left生效
+  @State edge: Edges = { top: Constants.INIT_POSITION_Y, right: Constants.PAGE_PADDING };
+  @Link containerWidth: number;
+  @Link containerHeight: number;
+  // 拖拽移动开始时悬浮窗在窗口中的坐标，每次移动回调触发时更新
+  private windowStartX: number = 0;
+  private windowStartY: number = 0;
   private videoController: VideoController = new VideoController();
-
-  aboutToAppear(): void {
-    const type = window.AvoidAreaType.TYPE_SYSTEM;
-    window.getLastWindow(getContext(), (err: BusinessError, windowClass: window.Window) => {
-      if (err.code) {
-        logger.error(TAG, 'Failed to obtain the top window. Cause: ' + JSON.stringify(err));
-        return;
-      }
-      try {
-        const properties = windowClass.getWindowProperties();
-        // 获取应用窗口宽高
-        this.windowRectWidth = px2vp(properties.windowRect.width);
-        this.windowRectHeight = px2vp(properties.windowRect.height)
-        // 窗口宽度减去悬浮窗宽度和右边距让悬浮窗初始靠右
-        this.positionX = this.windowRectWidth - Constants.FLOAT_WINDOW_WIDTH - Constants.PAGE_PADDING;
-      } catch (exception) {
-        logger.error(TAG, 'Failed to obtain the window properties. Cause: ' + JSON.stringify(exception));
-      }
-      try {
-        const avoidArea = windowClass.getWindowAvoidArea(type);
-        // 获取顶部状态栏高度
-        this.topRectHeight = px2vp(avoidArea.topRect.height);
-        // 获取底部导航栏高度
-        this.bottomRectHeight = px2vp(avoidArea.bottomRect.height);
-      } catch (exception) {
-        logger.error(TAG, 'Failed to obtain the area. Cause:' + JSON.stringify(exception));
-      }
-      logger.info(TAG, 'Succeeded in obtaining the top window. Data: ' + JSON.stringify(windowClass));
-    });
-  }
 
   /**
    * 触摸回调，悬浮窗跟手和贴边动画
@@ -233,8 +206,9 @@ struct FloatWindowView {
   onTouchEvent(event: TouchEvent): void {
     switch (event.type) {
       case TouchType.Down: {
-        this.offsetX = event.touches[0].x;
-        this.offsetY = event.touches[0].y;
+        // 获取拖拽开始时悬浮窗在窗口中的坐标
+        this.windowStartX = event.touches[0].windowX;
+        this.windowStartY = event.touches[0].windowY;
         break;
       }
       case TouchType.Move: {
@@ -242,27 +216,42 @@ struct FloatWindowView {
         const windowY: number = event.touches[0].windowY;
         // TODO：知识点：跟手动画，推荐使用默认参数的弹性跟手动画曲线curves.responsiveSpringMotion。
         animateTo({ curve: curves.responsiveSpringMotion() }, () => {
-          this.positionX = windowX - this.offsetX - Constants.PAGE_PADDING;
-          this.positionY = windowY - this.offsetY - this.topRectHeight - Constants.PAGE_PADDING; // 减去手指位置到悬浮窗左上角的y轴偏移和设备顶部状态栏高度
+          // 判断当前edge中属性left和right哪个不为undefined，用于控制悬浮窗水平方向的位置
+          if (this.edge.left !== undefined) {
+            this.edge.left = this.edge.left as number + (windowX - this.windowStartX);
+          } else {
+            this.edge.right = this.edge.right as number - (windowX - this.windowStartX);
+          }
+          this.edge.top = this.edge.top as number + (windowY - this.windowStartY);
+          this.windowStartX = windowX;
+          this.windowStartY = windowY;
         })
         break;
       }
       case TouchType.Up: {
-        // TODO：知识点：通过判断悬浮窗在窗口中的位置，设置悬浮窗贴边，使用curves.springMotion()弹性动画曲线，可以实现阻尼动画效果
+        // 计算悬浮窗中心点在父组件中水平方向的坐标
+        let centerX: number;
+        if (this.edge.left !== undefined) {
+          centerX = this.edge.left as number + Constants.FLOAT_WINDOW_WIDTH / 2;
+        } else {
+          centerX = this.containerWidth - (this.edge.right as number) - Constants.FLOAT_WINDOW_WIDTH / 2;
+        }
+        // TODO：知识点：通过判断悬浮窗在父组件中的位置，设置悬浮窗贴边，使用curves.springMotion()弹性动画曲线，可以实现阻尼动画效果
         animateTo({ curve: curves.springMotion() }, () => {
-          // 判断悬浮窗中心在水平方向是否超过窗口宽度的一半，根据结果设置靠左或靠右
-          if (this.positionX > (this.windowRectWidth - Constants.FLOAT_WINDOW_WIDTH) / 2) {
-            this.positionX = this.windowRectWidth - Constants.FLOAT_WINDOW_WIDTH - Constants.PAGE_PADDING; // 悬浮窗靠右
+          // 判断悬浮窗中心在水平方向是否超过父组件宽度的一半，根据结果设置靠左或靠右
+          if (centerX > (this.containerWidth / 2)) {
+            this.edge.right = Constants.PAGE_PADDING;
+            this.edge.left = undefined;
           } else {
-            this.positionX = Constants.PAGE_PADDING; // 悬浮窗靠左
+            this.edge.right = undefined;
+            this.edge.left = Constants.PAGE_PADDING;
           }
-          // 页面高度
-          const pageHeight: number = this.windowRectHeight - this.topRectHeight - this.bottomRectHeight;
           // 判断悬浮窗是否超出内容区上下边界，根据结果将悬浮窗设置在边界位置
-          if (this.positionY < Constants.PAGE_PADDING) {
-            this.positionY = Constants.PAGE_PADDING;
-          } else if (this.positionY > pageHeight - Constants.FLOAT_WINDOW_HEIGHT - Constants.PAGE_PADDING) {
-            this.positionY = pageHeight - Constants.FLOAT_WINDOW_HEIGHT - Constants.PAGE_PADDING;
+          if (this.edge.top as number < Constants.PAGE_PADDING) {
+            this.edge.top = Constants.PAGE_PADDING;
+          } else if (this.edge.top as number >
+            this.containerHeight - Constants.FLOAT_WINDOW_HEIGHT - Constants.PAGE_PADDING) {
+            this.edge.top = this.containerHeight - Constants.FLOAT_WINDOW_HEIGHT - Constants.PAGE_PADDING;
           }
         })
         break;
@@ -308,7 +297,7 @@ struct FloatWindowView {
     .width(Constants.FLOAT_WINDOW_WIDTH)
     .height(Constants.FLOAT_WINDOW_HEIGHT)
     .backgroundColor($r('app.color.ohos_id_color_foreground'))
-    .position({ x: this.positionX, y: this.positionY })
+    .position(this.edge)
     .onTouch((event: TouchEvent) => {
       this.onTouchEvent(event);
     })

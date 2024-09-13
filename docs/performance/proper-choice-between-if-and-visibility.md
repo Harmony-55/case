@@ -11,7 +11,7 @@ if/else条件渲染是ArkUI应用开发框架提供的渲染控制的能力之�
 - 页面初始构建时，会评估条件语句，构建适用分支的组件，若缺少适用分支，则不构建任何内容。
 - 应用状态变化时，会重新评估条件语句，删除不适用分支的组件，构建适用分支的组件，若缺少适用分支，则不构建任何内容。
 
-关于条件渲染的详细说明，可以参考[if/else：条件渲染](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/quick-start/arkts-rendering-control-ifelse.md)。
+关于条件渲染的详细说明，可以参考[if/else：条件渲染](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/arkts-rendering-control-ifelse-V5)。
 
 ### 显隐控制
 
@@ -23,7 +23,7 @@ if/else条件渲染是ArkUI应用开发框架提供的渲染控制的能力之�
 | Hidden  | 组件状态为不可见，但参与布局、进行占位   |
 | None    | 组件状态为不可见，不参与布局、不进行占位 |
 
-关于显隐控制的详细说明，可以参考[显隐控制](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/arkui-ts/ts-universal-attributes-visibility.md)。
+关于显隐控制的详细说明，可以参考[显隐控制](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-universal-attributes-visibility-V5)。
 
 ### 机制区别
 
@@ -75,11 +75,11 @@ struct WorseUseIf {
 
   build() {
     Column() {
-      Button("Switch visible and hidden").onClick(() => {
-        this.isVisible = !(this.isVisible);
+      Button('Switch visible and hidden').onClick(() => {
+        this.isVisible = !this.isVisible;
       }).width('100%')
       Stack() {
-        if (this.isVisible) {// 使用条件渲染切换，会频繁创建与销毁组件
+        if (this.isVisible) { // 使用条件渲染切换，会频繁创建与销毁组件
           Column() {
             ForEach(this.data, (item: number) => {
               Image($r('app.media.icon')).width('25%').height('12.5%')
@@ -111,8 +111,8 @@ struct BetterUseVisibility {
 
   build() {
     Column() {
-      Button("Switch visible and hidden").onClick(() => {
-        this.isVisible = !(this.isVisible);
+      Button('Switch visible and hidden').onClick(() => {
+        this.isVisible = !this.isVisible;
       }).width('100%')
       Scroll() {
         Column() {
@@ -120,7 +120,7 @@ struct BetterUseVisibility {
             Image($r('app.media.icon')).width('25%').height('12.5%')
           }, (item: number) => item.toString())
         }
-      }.visibility(this.isVisible ? Visibility.Visible : Visibility.None)// 使用显隐控制切换，不会频繁创建与销毁组件
+      }.visibility(this.isVisible ? Visibility.Visible : Visibility.None) // 使用显隐控制切换，不会频繁创建与销毁组件
     }
   }
 }
@@ -163,8 +163,8 @@ struct WorseUseVisibility {
 
   build() {
     Column() {
-      Button("Show the Hidden on start").onClick(() => {
-        this.isVisible = !(this.isVisible);
+      Button('Show the Hidden on start').onClick(() => {
+        this.isVisible = !this.isVisible;
       }).width('100%')
       Stack() {
         Image($r('app.media.icon')).objectFit(ImageFit.Contain).width('50%').height('50%')
@@ -174,7 +174,7 @@ struct WorseUseVisibility {
               Text(`Item value: ${item}`).fontSize(20).width('100%').textAlign(TextAlign.Center)
             }, (item: number) => item.toString())
           }
-        }.visibility(this.isVisible ? Visibility.Visible : Visibility.None)// 使用显隐控制，启动时即使组件处于隐藏状态，也会创建
+        }.visibility(this.isVisible ? Visibility.Visible : Visibility.None) // 使用显隐控制，启动时即使组件处于隐藏状态，也会创建
       }
     }
   }
@@ -200,8 +200,8 @@ struct BetterUseIf {
 
   build() {
     Column() {
-      Button("Show the Hidden on start").onClick(() => {
-        this.isVisible = !(this.isVisible);
+      Button('Show the Hidden on start').onClick(() => {
+        this.isVisible = !this.isVisible;
       }).width('100%')
       Stack() {
         Image($r('app.media.icon')).objectFit(ImageFit.Contain).width('50%').height('50%')
@@ -234,111 +234,6 @@ struct BetterUseIf {
 
 可见，如果在应用冷启动阶段，应用加载绘制首页时，如果组件初始不需要显示，使用条件渲染替代显隐控制，可以减少渲染时间，加快启动速度。
 
-### 条件渲染和容器限制
-
-针对反复切换条件渲染的控制分支，但切换项仅涉及页面中少部分组件的场景，下面示例通过Column父组件下1000个Text组件，与1个受条件渲染控制的Text组件的组合来说明该场景，并对1个受条件渲染控制的Text组件的外面是否加上容器组件做包裹，做两种情况的正反例性能数据的对比。
-
-**反例**
-
-没有使用容器限制条件渲染组件的刷新范围，导致条件变化会触发创建和销毁该组件，影响该容器内所有组件都会刷新。
-
-```ts
-@Entry
-@Component
-struct RenderControlWithoutStack {
-  @State isVisible: boolean = true;
-  private data: number[] = [];
-
-  aboutToAppear() {
-    for (let i: number = 0; i < 1000; i++) {
-      this.data.push(i);
-    }
-  }
-
-  build() {
-    Column() {
-      Stack() {
-        Scroll() {
-          Column() { // 刷新范围会扩展到这一层
-            if (this.isVisible) { // 条件变化会触发创建和销毁该组件，影响到容器的布局，该容器内所有组件都会刷新
-              Text('New item').fontSize(20)
-            }
-            ForEach(this.data, (item: number) => {
-              Text(`Item value: ${item}`).fontSize(20).width('100%').textAlign(TextAlign.Center)
-            }, (item: number) => item.toString())
-          }
-        }
-      }.height('90%')
-
-      Button('Switch Hidden and Show').onClick(() => {
-        this.isVisible = !(this.isVisible);
-      })
-    }
-  }
-}
-```
-
-**正例**
-
-使用容器限制条件渲染组件的刷新范围。
-
-```ts
-@Entry
-@Component
-struct RenderControlWithStack {
-  @State isVisible: boolean = true;
-  private data: number[] = [];
-
-  aboutToAppear() {
-    for (let i: number = 0; i < 1000; i++) {
-      this.data.push(i);
-    }
-  }
-
-  build() {
-    Column() {
-      Stack() {
-        Scroll() {
-          Column() {
-            Stack() { // 在条件渲染外套一层容器，限制刷新范围
-              if (this.isVisible) {
-                Text('New item').fontSize(20)
-              }
-            }
-
-            ForEach(this.data, (item: number) => {
-              Text(`Item value: ${item}`).fontSize(20).width('100%').textAlign(TextAlign.Center)
-            }, (item: number) => item.toString())
-          }
-        }
-      }.height('90%')
-
-      Button('Switch Hidden and Show').onClick(() => {
-        this.isVisible = !(this.isVisible);
-      })
-    }
-  }
-}
-```
-
-**效果对比**
-
-正反例相同的操作步骤：通过点击按钮，将初始状态为显示的Text组件切换为隐藏状态，再次点击按钮，将隐藏状态切换为显示状态。两次切换间的时间间隔长度，需保证页面渲染完成。
-
-容器内有Text组件被if条件包含，if条件结果变更会触发创建和销毁该组件，此时影响到父组件Column容器的布局，该容器内所有组件都会刷新，包括模块ForEach，因此导致主线程UI刷新耗时过长。
-
-以下为未使用容器限制条件渲染组件的刷新范围的方式，Column组件被标记脏区，ForEach耗时13ms。
-
-![img](./figures/RenderControlWithoutStack.png) 
-
-基于上例，容器内有Text组件被if条件包含，if条件结果变更会触发创建和销毁该组件，此时对于这种受状态变量控制的组件，在if外套一层Stack容器，只局部刷新if条件包含的组件。因此减少了主线程UI刷新耗时。
-
-以下为使用容器限制条件渲染组件的刷新范围的方式，Column组件没有被标记脏区，没有ForEach耗时。
-
-![img](./figures/RenderControlWithStack.png) 
-
-可见，如果切换项仅涉及部分组件的情况，且反复切换条件渲染的控制分支，使用条件渲染配合容器限制，精准控制组件更新的范围，可以提升应用性能。
-
 ### 条件渲染和组件复用
 
 针对反复切换条件渲染的控制分支，且控制分支中的每种分支内，组件子树结构都比较复杂的场景，当有可以复用的组件情况时，可以用组件复用配合条件渲染的方式提升性能。下面示例通过定义一个自定义复杂子组件MockComplexSubBranch配合条件渲染，来展示两种场景的性能效果对比，并对该组件复用与否做正反例性能数据的对比。
@@ -355,14 +250,14 @@ struct IfWithoutReusable {
 
   build() {
     Column() {
-      Button("Change FlexAlign").onClick(() => {
+      Button('Change FlexAlign').onClick(() => {
         this.isAlignStyleStart = !this.isAlignStyleStart;
       })
       Stack() {
         if (this.isAlignStyleStart) {
-          MockComplexSubBranch({ alignStyle: FlexAlign.Start }); // 未使用组件复用机制实现的MockComplexSubBranch
+          MockComplexSubBranch({ alignStyle: FlexAlign.Start }) // 未使用组件复用机制实现的MockComplexSubBranch
         } else {
-          MockComplexSubBranch({ alignStyle: FlexAlign.End });
+          MockComplexSubBranch({ alignStyle: FlexAlign.End })
         }
       }
     }
@@ -381,9 +276,9 @@ export struct MockComplexSubBranch {
     Column() {
       Column({ space: 5 }) {
         Text('ComplexSubBranch not reusable').fontSize(9).fontColor(0xCCCCCC).width('90%')
-        AlignContentFlex({ alignStyle: this.alignStyle });
-        AlignContentFlex({ alignStyle: this.alignStyle });
-        AlignContentFlex({ alignStyle: this.alignStyle });
+        AlignContentFlex({ alignStyle: this.alignStyle })
+        AlignContentFlex({ alignStyle: this.alignStyle })
+        AlignContentFlex({ alignStyle: this.alignStyle })
       }
     }
   }
@@ -422,14 +317,14 @@ struct IfWithReusable {
 
   build() {
     Column() {
-      Button("Change FlexAlign").onClick(() => {
+      Button('Change FlexAlign').onClick(() => {
         this.isAlignStyleStart = !this.isAlignStyleStart;
       })
       Stack() {
         if (this.isAlignStyleStart) {
-          MockComplexSubBranch({ alignStyle: FlexAlign.Start }); // 使用组件复用机制实现的MockComplexSubBranch
+          MockComplexSubBranch({ alignStyle: FlexAlign.Start }) // 使用组件复用机制实现的MockComplexSubBranch
         } else {
-          MockComplexSubBranch({ alignStyle: FlexAlign.End });
+          MockComplexSubBranch({ alignStyle: FlexAlign.End })
         }
       }
     }
@@ -453,9 +348,9 @@ export struct MockComplexSubBranch {
     Column() {
       Column({ space: 5 }) {
         Text('ComplexSubBranch reusable').fontSize(9).fontColor(0xCCCCCC).width('90%')
-        AlignContentFlex({ alignStyle: this.alignStyle });
-        AlignContentFlex({ alignStyle: this.alignStyle });
-        AlignContentFlex({ alignStyle: this.alignStyle });
+        AlignContentFlex({ alignStyle: this.alignStyle })
+        AlignContentFlex({ alignStyle: this.alignStyle })
+        AlignContentFlex({ alignStyle: this.alignStyle })
       }
     }
   }

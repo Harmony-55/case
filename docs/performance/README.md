@@ -26,7 +26,7 @@
 
 在日常开发过程中经常会碰到这样的问题：主页的开发场景中有多个Tab页展示不同内容，在首次加载完主页后，切换到第二个Tab页时需要加载和处理网络数据，导致第二个Tab页的页面显示较慢，有较大的完成时延。
 
-碰到此类问题，我们可以在生命周期aboutToAppear中，使用多线程并发（详细介绍可参考文章：[高效并发编程](efficient-concurrent-programming.md)、[多线程能力场景化示例实践](multi_thread_capability.md)）的方法执行第二个Tab页的网络数据访问解析、数据加载等耗时操作，既可以提前完成数据加载，也不会影响主线程UI绘制和渲染。
+碰到此类问题，我们可以在生命周期aboutToAppear中，使用多线程并发、[高效并发编程](efficient-concurrent-programming.md)、[多线程能力场景化示例实践](multi_thread_capability.md)的方法执行第二个Tab页的网络数据访问解析、数据加载等耗时操作，既可以提前完成数据加载，也不会影响主线程UI绘制和渲染。
 
 使用TaskPool进行耗时操作的示例代码如下：
 
@@ -34,7 +34,6 @@
 import taskpool from '@ohos.taskpool';
 
 aboutToAppear() {
-  ...
   // 在生命周期中，使用TaskPool加载和解析网络数据
   this.requestByTaskPool();
 }
@@ -51,9 +50,9 @@ requestByTaskPool(): void {
   try {
     // 执行网络加载函数
     taskpool.execute(task, taskpool.Priority.HIGH).then((res: string[]) => {
-    });
+  });
   } catch (err) {
-     logger.error(TAG, "failed, " + (err as BusinessError).toString());
+    logger.error(TAG, "failed, " + (err as BusinessError).toString());
   }
 }
 ```
@@ -62,20 +61,15 @@ requestByTaskPool(): void {
 
 * [利用native的方式实现跨线程调用](native-threads-call-js.md)
 
-相关案例：
-
-* [预加载so并读取RawFile文件](../../CommonAppDevelopment/feature/nativerawfile/README.md)
-* [Worker子线程中解压文件](../../CommonAppDevelopment/feature/decompressfile/README.md)
 
 #### 使用异步执行耗时操作
 
 问题：在aboutToAppear生命周期函数中，运行了业务数据解析和处理等耗时操作，影响了上一页面点击跳转该页面的响应时延。
 
-可以把耗时操作的执行从同步执行改为异步或者延后执行（详细介绍可参考文章：[提升应用冷启动速度](improve-application-cold-start-speed.md)），比如使用setTimeOut执行耗时操作，示例如下：
+可以把耗时操作的执行从同步执行改为异步或者延后执行，[提升应用冷启动速度](improve-application-cold-start-speed.md)，比如使用setTimeOut执行耗时操作，示例如下：
 
 ```typescript
 aboutToAppear() {
-  ...
   // 在生命周期中，使用异步处理数据，延时大小视情况确定
   setTimeout(() => {
     this.workoutResult();
@@ -98,7 +92,7 @@ workoutResult(): string[] {
 
 #### 使用Web组件的预连接、预加载、预渲染能力
 
-当我们碰到Web页面加载慢的场景，我们可以使用Web组件的预连接、预加载、预渲染能力（详细介绍可参考文章：[Web组件开发性能提升指导](performance-web-import.md)），在应用空闲时间提前进行Web引擎初始化和页面加载，提升下一页面的启动和响应速度。
+当遇到Web页面加载慢的场景，可以使用Web组件的预连接、预加载、预渲染能力，使用[Web组件开发性能提升指导](performance-web-import.md)，在应用空闲时间提前进行Web引擎初始化和页面加载，提升下一页面的启动和响应速度。
 
 示例代码如下：
 
@@ -109,18 +103,13 @@ preload() {
   // Web组件引擎初始化
   webview.WebviewController.initializeWebEngine();
   // 启动预连接，连接地址为即将打开的网址
-  webview.WebviewController.prepareForPageLoad('https://gitee.com/harmonyos-cases/cases', true, 2);
+  webview.WebviewController.prepareForPageLoad('https://www.example.com', true, 2);
 }
-...
 ```
-
-相关案例：
-
-* [Web组件的动态加载实现案例](https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/product/entry/src/main/ets/view/HelperView.ets)
 
 #### 使用cachedCount属性实现预加载
 
-推荐在使用List、Swiper、Grid、WaterFlow等组件时，配合使用cachedCount属性实现预加载（详细介绍可参考文章：[WaterFlow高性能开发指导](waterflow_optimization.md)、[Swiper高性能开发指导](swiper_optimization.md)、[Grid高性能开发指导](grid_optimization.md)、[应用列表场景性能提升实践](list-perf-improvment.md)），示例代码如下所示：
+推荐在使用List、Swiper、Grid、WaterFlow等组件时，配合使用cachedCount属性实现预加载，详情指导在[WaterFlow高性能开发指导](waterflow_optimization.md)、[Swiper高性能开发指导](swiper_optimization.md)、[Grid高性能开发指导](grid_optimization.md)、[列表场景性能提升实践](list-perf-improvment.md)，示例代码如下所示：
 
 ```typescript
   private source: MyDataSource = new MyDataSource();
@@ -132,7 +121,7 @@ preload() {
           Text("Hello" + item)
             .fontSize(50)
             .onAppear(() => {
-              console.log("appear:" + item)
+              console.info("appear:" + item);
             })
         }
       })
@@ -144,15 +133,15 @@ preload() {
 
 问题：页面布局复杂度较高，导致跳转该页面的响应时延较高。
 
-可以使用条件渲染（详细介绍可参考文章：[合理选择条件渲染和显隐控制](proper-choice-between-if-and-visibility.md)）的方式，添加页面的简单骨架图作为默认展示页面，等数据加载完成后再显示最终的复杂布局，加快点击响应速度。
+可以使用条件渲染的方式进行[合理选择条件渲染和显隐控制](proper-choice-between-if-and-visibility.md)，添加页面的简单骨架图作为默认展示页面，等数据加载完成后再显示最终的复杂布局，加快点击响应速度。
 
 示例代码如下：
 
 ```typescript
-import skeletonComponent from "./skeletonComponent"
-import businessComponent from "./businessComponent"
+import skeletonComponent from "./skeletonComponent";
+import businessComponent from "./businessComponent";
 
-@State isInitialized: boolean = false
+@State isInitialized: boolean = false;
 
 build() {
   // 当数据未就位时展示骨架图，提升点击响应速度，减少页面渲染时间
@@ -168,13 +157,13 @@ build() {
 
 ### 使用缓存提升启动速度和滑动帧率
 
-在列表场景中，我们推荐使用LazyForEach+组件复用+缓存列表项的能力，替代Scroll/ForEach实现滚动列表场景的实现，加快页面启动速度，提升滑动帧率；在一些属性动画的场景下，我们可以使用renderGroup缓存提升属性动画性能；也可以使用显隐控制对页面进行缓存，加快页面的显示响应速度。
+在列表场景中，我们推荐使用LazyForEach+组件复用+缓存列表项的能力，替代Scroll/ForEach实现滚动列表场景的实现，加快页面启动速度，提升滑动帧率；在一些属性动画的场景下，可以使用renderGroup缓存提升属性动画性能；也可以使用显隐控制对页面进行缓存，加快页面的显示响应速度。
 
 #### 组件复用
 
 HarmonyOS应用框架提供了组件复用能力，可复用组件从组件树上移除时，会进入到一个回收缓存区。后续创建新组件节点时，会复用缓存区中的节点，节约组件重新创建的时间。
 
-若业务实现中存在以下场景，并成为UI线程的帧率瓶颈，推荐使用组件复用（详细介绍可参考文章：[组件复用实践](component-recycle.md)、[应用列表场景性能提升实践](list-perf-improvment.md)、[组件复用总览](component-reuse-overview.md)）：
+若业务实现中存在以下场景，并成为UI线程的帧率瓶颈，推荐使用组件复用，具体指导在[组件复用实践](component-recycle.md)、[列表场景性能提升实践](list-perf-improvment.md)、[组件复用总览](component-reuse-overview.md)：
 
 * 列表滚动（本例中的场景）：当应用需要展示大量数据的列表，并且用户进行滚动操作时，频繁创建和销毁列表项的视图可能导致卡顿和性能问题。在这种情况下，使用列表组件的组件复用机制可以重用已经创建的列表项视图，提高滚动的流畅度。
 * 动态布局更新：如果应用中的界面需要频繁地进行布局更新，例如根据用户的操作或数据变化动态改变视图结构和样式，重复创建和销毁视图可能导致频繁的布局计算，影响帧率。在这种情况下，使用组件复用可以避免不必要的视图创建和布局计算，提高性能。
@@ -187,7 +176,7 @@ HarmonyOS应用框架提供了组件复用能力，可复用组件从组件树�
 class MyDataSource implements IDataSource {
   private dataArray: string[] = [];
   private listener: DataChangeListener | undefined;
-  ...
+  // ...
 }
 
 @Entry
@@ -217,7 +206,7 @@ struct MyComponent {
 @Reusable
 @Component
 struct ReusableChildComponent {
-  @State item: string = ''
+  @State item: string = '';
   // 复用时触发的生命周期
   aboutToReuse(params: ESObject) {
     this.item = params.item;
@@ -235,7 +224,7 @@ struct ReusableChildComponent {
 
 #### 使用renderGroup缓存提升属性动画性能
 
-页面响应时，可能大量使用属性动画和转场动画，当复杂度达到一定程度之后，就有可能出现卡顿的情况。renderGroup(详细介绍可参考文章:[合理使用renderGroup](reasonable-using-renderGroup.md))是组件通用方法，它代表了渲染绘制的一个组合。
+页面响应时，可能大量使用属性动画和转场动画，当复杂度达到一定程度之后，就有可能出现卡顿的情况。[renderGroup](reasonable-using-renderGroup.md)是组件通用方法，它代表了渲染绘制的一个组合。
 
 具体原理是在首次绘制组件时，若组件被标记为启用renderGroup状态，将对组件及其子组件进行离屏绘制，将绘制结果合并保存到缓存中。此后当需要重新绘制相同组件时，就会优先使用缓存而不必重新绘制了，从而降低绘制负载，进而加快响应速度。
 
@@ -243,14 +232,13 @@ struct ReusableChildComponent {
 
 ```typescript
 // Index.ets
-
-import { IconItem } from './IconItem'
+import { IconItem } from './IconItem';
 
 // IconItem相关数据
 class IconItemSource {
   image: string | Resource = ''
   text: string | Resource = ''
-  ...
+  // ...
 }
 
 @Entry
@@ -263,22 +251,21 @@ struct Index {
     this.iconItemSourceList.push(
       new IconItemSource($r('app.media.img1'), `label1`),
       new IconItemSource($r('app.media.img2'), `label2`),
-      new IconItemSource($r('app.media.img3'), `label3`),
+      new IconItemSource($r('app.media.img3'), `label3`)
     );
   }
 
   build() {
     Column() {
       // IconItem放置在grid内
-      GridRow({}) {
+      GridRow() {
         ForEach(this.iconItemSourceList, (item: IconItemSource) => {
           GridCol() {
             IconItem({ image: item.image, text: item.text })
-              .transition(
-                TransitionEffect.scale({})
-                  .animation({})
-                  .combine(TransitionEffect.rotate({})
-                  .animation({ }))
+              .transition(TransitionEffect.scale({ x: 0, y: 0 })
+                  .animation({ delay: 1000, duration: 1000 })
+                  .combine(TransitionEffect.rotate({ z: 1, angle: 180 })
+                  .animation({ duration: 1000 }))
               )
           }
         })
@@ -288,10 +275,8 @@ struct Index {
 }
 
 // IconItem.ets
-
 @Component
 export struct IconItem {
-  ...
   build()  {
     Flex()  {
       Image(this.image)
@@ -305,8 +290,8 @@ export struct IconItem {
 
 #### 使用显隐控制进行页面缓存
 
-控制元素显示与隐藏是一种常见的场景，使用Visibility.None、if条件判断等都能够实现该效果。其中if条件判断控制的是组件的创建、布局阶段，visibility属性控制的是元素在布局阶段是否参与布局渲染。使用时如果使用的方式不当，将引起性能上的问题。
-如果会频繁响应显示与隐藏的交互效果，建议使用切换Visibility.None和Visibility.Visible来控制元素显示与隐藏(详细介绍可参考文章: [合理选择条件渲染和显隐控制](proper-choice-between-if-and-visibility.md))，在组件无需展示的时候进行缓存，提高性能。
+控制元素显示与隐藏是一种常见的场景，使用Visibility.None、if条件判断等都能够实现该效果。其中if条件判断控制的是组件的创建、布局阶段，Visibility属性控制的是元素在布局阶段是否参与布局渲染。使用时如果使用的方式不当，将引起性能上的问题。
+如果会频繁响应显示与隐藏的交互效果，建议使用切换Visibility.None和Visibility.Visible来[合理控制元素显示与隐藏](proper-choice-between-if-and-visibility.md)，在组件无需展示的时候进行缓存，提高性能。
 
 示例代码如下：
 
@@ -316,14 +301,14 @@ export struct IconItem {
 build() {
   Column() {
     Button("Switch visible and hidden").onClick(() => {
-        this.isVisible = !(this.isVisible);
+        this.isVisible = !this.isVisible;
     })
     Stack() {
       Scroll() {
         Column() {
           Image($r('app.media.icon'))
         }
-      }.visibility(this.isVisible ? Visibility.Visible : Visibility.None)// 使用显隐控制切换，不会频繁创建与销毁组件
+      }.visibility(this.isVisible ? Visibility.Visible : Visibility.None) // 使用显隐控制切换，不会频繁创建与销毁组件
     }  
   }  
 }
@@ -331,7 +316,7 @@ build() {
 
 ## 第二板斧：尽量减少布局的嵌套层数
 
-在进行页面布局开发时，应该去除冗余的布局嵌套，使用相对布局、绝对定位、自定义布局、Grid、GridRow等扁平化布局，减少布局的嵌套层数，避免系统绘制更多的布局组件，达到优化性能(详细介绍可参考文章: [优化布局性能](reduce-view-nesting-levels.md))、减少内存占用的目的。
+在进行页面布局开发时，应该去除冗余的布局嵌套，使用相对布局、绝对定位、自定义布局、Grid、GridRow等扁平化布局，减少布局的嵌套层数，避免系统绘制更多的布局组件，达到[优化布局性能](reduce-view-nesting-levels.md)、减少内存占用的目的。
 
 ### 移除冗余节点
 
@@ -411,7 +396,7 @@ struct ComponentB {
 
 #### 使用Column/Row替代Flex构建线性布局
 
-由于Flex本身带来的二次布局的影响，Flex的性能明显低于Column和Row容器，因此推荐使用Column/Row替代Flex构建线性布局(详细介绍可参考文章: [Flex布局性能提升使用指导](flex-development-performance-boost.md))。
+由于Flex本身带来的二次布局的影响，Flex的性能明显低于Column和Row容器，因此推荐使用Column/Row替代Flex构建线性布局，具体指导在[Flex布局性能提升使用指导](flex-development-performance-boost.md)。
 
 反例代码如下：
 
@@ -447,12 +432,12 @@ struct MyComponent {
 
 #### 使用Flex、List、Grid、RelativeContainer、绝对布局和自定义布局等构建复杂布局
 
-复杂布局提供了场景化的能力(详细介绍可参考文章: [优化布局性能](reduce-view-nesting-levels.md))，解决一种或者多种布局场景：
+复杂布局提供了场景化的能力，[优化布局性能](reduce-view-nesting-levels.md)可解决一种或者多种布局场景：
 
 * 使用Flex构建弹性布局；
 * List既具备线性布局的特点，同时支持懒加载和滑动的能力；
 * Grid/GridItem提供了宫格布局的能力，同时也支持懒加载和滑动能力；
-* RelativeContainer是一种相对布局，通过描述各个内容组件间相互关系来指导内容元素的布局过程，可从横纵两个方面进行布局描述，是一种二维布局算法；
+* RelativeContainer是一种相对布局，通过描述各个内容组件间相互关系来指导内容元素的布局过程，可从横纵两个方面进行布局描述，是一种二维布局算法。
 
 反例代码如下：
 
@@ -464,23 +449,23 @@ struct AspectRatioExample12 {
 
     build() {
       Scroll() {
-      Grid() {
-        ForEach(this.children, (item: Number[]) => {
-          GridItem() {
-            Stack() {  
+        Grid() {
+          ForEach(this.children, (item: Number[]) => {
+            GridItem() {
               Stack() {  
                 Stack() {  
-                  Text(item.toString())  
-                }.size({ width: "100%"})  
-              }.backgroundColor(Color.Yellow)  
-            }.backgroundColor(Color.Pink)  
-          }  
-        }, (item: string) => item)  
-      }  
-      .columnsTemplate('1fr 1fr 1fr 1fr')  
-      .columnsGap(0)  
-      .rowsGap(0)  
-      .size({ width: "100%", height: "100%" })  
+                  Stack() {  
+                    Text(item.toString())  
+                  }.size({ width: "100%"})  
+                }.backgroundColor(Color.Yellow)  
+              }.backgroundColor(Color.Pink)  
+            }  
+          }, (item: string) => item)  
+        }  
+        .columnsTemplate('1fr 1fr 1fr 1fr')  
+        .columnsGap(0)  
+        .rowsGap(0)  
+        .size({ width: "100%", height: "100%" })  
     }  
   }  
 }
@@ -514,35 +499,48 @@ struct AspectRatioExample11 {
 
 ## 第三板斧：合理管理状态变量
 
-应该合理地使用状态变量，精准控制组件的更新范围(详细介绍可参考文章: [精准控制组件的更新范围](precisely-control-render-scope.md))，控制状态变量关联组件数量上限，控制对象级状态变量的成员变量关联组件数，减少系统的组件渲染负载，提升应用流畅度。
+应该合理地使用状态变量，[精准控制组件的更新范围](precisely-control-render-scope.md)，控制状态变量关联组件数量上限，控制对象级状态变量的成员变量关联组件数，减少系统的组件渲染负载，提升应用流畅度。
 
 ### 精准控制组件的更新范围
 
-在复杂页面开发的场景下，精准控制组件更新的范围对提高应用运行性能尤为重要。我们应该避免状态变量的滥用引起的容器组件的刷新，进而影响帧率。
+在复杂页面开发的场景下，精准控制组件更新的范围对提高应用运行性能尤为重要。应该避免状态变量的滥用引起的容器组件的刷新，进而影响帧率。
 
-#### 使用Stack包裹条件渲染组件，减小更新范围
+#### 使用指定宽高的容器限制刷新范围
 
-用条件渲染的方式控制组件的显示，在条件发生变化时会引起父组件的重新渲染。如果在同个父组件下存在复杂组件，在高频操作场景会产生性能问题。因此，对于该场景，我们应该用父容器组件包裹可能会频繁条件变化的组件
+当在一个同时指定宽高的容器里改变容器内部的布局，那么只会在该容器内部做布局和测量更新，不会扩散影响到容器外面的组件。
 
 反例代码如下：
 
 ```typescript
-@State isVisible: boolean;
-@State realData: Data[] = [];
+struct StackExample {
+  @State isVisible: boolean = true;
+  private data: number[] = [];
 
-aboutToAppear() {
-  // 更新状态变量
-  this.realData = [...]
-}
-
-build() {
-  Column() {
-    if(this.isVisible) {
-      Text()
+  aboutToAppear() {
+    for (let i: number = 0; i < Constants.IMAGE_TOTAL_NUM; i++) {
+      this.data.push(i);
     }
-    ForEach(this.realData,(item: Data) => {
-      Text(`${item.label}`)
-    })
+  }
+
+  build() {
+    Column() {
+      Button('Switch Hidden and Show').onClick(() => {
+        this.isVisible = !this.isVisible;
+      })
+
+      Stack() {
+        if (this.isVisible) {
+          Text('New Page').width(100).height(30).backgroundColor(0xd2cab3)
+        }
+      }.width(100) // 本案例以Stack容器为例，只指定了宽，会触发父容器组件重新布局计算，引起ForEach中文本测量。
+
+      ForEach(this.data, (item: number) => { // 由于Stack容器没有同时指定宽高，会扩散影响到这一层，引起Text的测量更新。
+        Text(`Item value: ${item}`)
+          .fontSize($r('app.integer.font_size_20'))
+          .width($r('app.string.layout_100_percent'))
+          .textAlign(TextAlign.Center)
+      }, (item: number) => item.toString())
+    }
   }
 }
 ```
@@ -550,28 +548,37 @@ build() {
 正例代码如下：
 
 ```typescript
-@State isVisible: boolean;
-@State realData: Data[] = [];
+struct StackExample2 {
+  @State isVisible: boolean = true;
+  private data: number[] = [];
 
-aboutToAppear() {
-  // 更新状态变量
-  this.realData = [...]
-}
-
-build() {
-  Column() {
-    Stack() {
-      if(this.isVisible) {
-        Text()
-      }
+  aboutToAppear() {
+    for (let i: number = 0; i < Constants.IMAGE_TOTAL_NUM; i++) {
+      this.data.push(i);
     }
-    ForEach(this.realData,(item: Data) => {
-      Text(`${item.label}`)
-    })
   }
-}
-```
 
+  build() {
+    Column() { // 父容器
+      Button('Switch Hidden and Show').onClick(() => {
+        this.isVisible = !this.isVisible;
+      })
+
+      Stack() {
+        if (this.isVisible) {
+          Text('New Page').width(100).height(30).backgroundColor(0xd2cab3)
+        }
+      }.width(100).height(30) // 在指定宽高的Stack容器内，内部的Text组件变化只会在容器内部做布局和测量更新，不会影响到容器外ForEach中的Text组件。
+
+      ForEach(this.data, (item: number) => { // Stack容器指定了宽高，不会影响到这一层兄弟节点
+        Text(`Item value: ${item}`)
+          .fontSize($r('app.integer.font_size_20'))
+          .width($r('app.string.layout_100_percent'))
+          .textAlign(TextAlign.Center)
+      }, (item: number) => item.toString())
+    }
+  }
+```
 #### 减少不必要的参数层次传递
 
 @State+@Prop、@State+@Link、@State+@Observed+@ObjectLink三种方案的实现方式是逐级向下传递状态，当共享状态的组件间层级相差较大时，会出现状态层层传递的现象。对于没有使用该状态的中间组件而言，这是“额外的消耗”。因此，对于跨越多层的状态变量传递，使用@Provide+@Consume方案更为合理。
@@ -582,16 +589,16 @@ build() {
 // 父组件
 @Component
 struct componentParent{
-  @State data: Data = {}
+  @State data: Data = {};
 
   aboutToAppear() {
     // 获取子组件数据
-    this.data = getData()
+    this.data = getData();
   }
 
   build() {
     Column() {
-      componentSon({data: this.data})
+      componentSon({ data: this.data })
     }
   }
 }
@@ -605,7 +612,7 @@ struct componentSon{
   build() {
     Column() {
       Text(data.text)
-      componentGrandSon({data: this.data})
+      componentGrandSon({ data: this.data })
     }
   }
 }
@@ -633,12 +640,12 @@ struct componentParent{
 
   aboutToAppear() {
     // 获取子组件数据
-    this.data = getData()
+    this.data = getData();
   }
 
   build() {
     Column() {
-      componentSon({data: this.data})
+      componentSon({ data: this.data })
     }
   }
 }
@@ -652,7 +659,7 @@ struct componentSon{
   build() {
     Column() {
       Text(data.text)
-      componentGrandSon({data: this.data})
+      componentGrandSon({ data: this.data })
     }
   }
 }
@@ -723,7 +730,7 @@ struct componentParent{
 
   build() {
     Column() {
-      componentSon({data: this.data})
+      componentSon({ data: this.data })
     }
   }
 }
@@ -744,7 +751,7 @@ struct componentSon{
 
 ### 精准控制状态变量关联组件数量
 
-应该控制状态变量关联的组件数量，如果一个状态关联过多的组件，当这个变量更新时会引起过多的组件重新绘制渲染，建议关联数量限制在20个以内(详细介绍可参考文章: [精准控制组件的更新范围](precisely-control-render-scope.md))。
+应该控制状态变量关联的组件数量，如果一个状态关联过多的组件，当这个变量更新时会引起过多的组件重新绘制渲染，建议关联数量限制在20个以内，达到[精准控制组件的更新范围](precisely-control-render-scope.md)。
 
 #### 控制状态变量关联组件数量
 
@@ -762,7 +769,7 @@ struct Title {
     Row() {
       Image($r('app.media.icon'))
         .translate({
-          x:this.translateObj.translateX // this.translateObj.translateX used in two component both in Row
+          x: this.translateObj.translateX // this.translateObj.translateX used in two component both in Row
         })
       Text("Title")
         .translate({
@@ -783,16 +790,16 @@ struct Page {
       Stack() {
       }
       .translate({
-        x:this.translateObj.translateX //this.translateObj.translateX used in two components both in Column
+        x:this.translateObj.translateX // this.translateObj.translateX used in two components both in Column
       })
       Button("move")
         .translate({
-          x:this.translateObj.translateX
+          x: this.translateObj.translateX
         })
         .onClick(() => {
           animateTo({
             duration: 50
-          },()=>{
+          }, () => {
             this.translateObj.translateX = (this.translateObj.translateX + 50) % 150
           })
         })
@@ -830,7 +837,7 @@ struct Page1 {
         .onClick(() => {
           animateTo({
             duration: 50
-          },()=>{
+          }, () => {
             this.translateObj.translateX = (this.translateObj.translateX + 50) % 150
           })
         })
@@ -1010,31 +1017,77 @@ struct Page {
 
 状态变量的管理有一定的开销，应在合理场景使用，普通的变量用状态变量标记可能会导致性能劣化
 
-反例代码如下：
-
+反例1
 ```typescript
+@Observed
+class Translate {
+  translateX: number = 20;
+}
+
+@Entry
 @Component
-struct component {
-  @State bgcolor: string | Color = '#ffffff';
-  @State selectColor: string | Color = '#007DFF';
+struct UnnecessaryState1 {
+  @State translateObj: Translate = new Translate(); // 变量translateObj没有关联任何UI组件，不应该定义为状态变量
+  @State buttonMsg: string = 'I am button'; // 变量buttonMsg没有关联任何UI组件，不应该定义为状态变量
 
   build() {
   }
 }
 ```
+以上示例中变量translateObj、buttonMsg没有关联任何UI组件，不应该定义为状态变量，否则读写状态变量都会影响性能。
+
+反例2
+```typescript
+@Observed
+class Translate {
+  translateX: number = 20;
+}
+
+@Entry
+@Component
+struct UnnecessaryState2 {
+  @State buttonMsg: string = 'I am button';
+
+  build() {
+    Column() {
+      Button(this.buttonMsg) // 这里只是读取变量buttonMsg的值，没有任何写的操作
+    }
+  }
+}
+```
+以上示例中变量buttonMsg仅有读取操作，没有修改过，没有修改过的状态变量不应该定义为状态变量，否则读状态变量会影响性能。
 
 正例代码如下：
-
 ```typescript
+@Observed
+class Translate {
+  translateX: number = 20;
+}
+
+@Entry
 @Component
-struct component {
-  bgcolor: string | Color = '#ffffff';
-  selectColor: string | Color = '#007DFF';
+struct NecessaryState {
+  @State translateObj: Translate = new Translate(); // 同时存在读写操作，并关联了Button组件，推荐使用状态变量
+  buttonMsg: string = 'I am button'; // 仅读取变量buttonMsg的值，没有任何写的操作，直接使用一般变量即可
 
   build() {
+    Column() {
+      Button(this.buttonMsg)
+        .onClick(() => {
+          animateTo(
+            {
+              duration: 50
+            }, () => {
+            this.translateObj.translateX = (this.translateObj.translateX + 50) % 150; // 点击时给变量translateObj重新赋值
+          })
+        })
+    }.translate({
+      x:this.translateObj.translateX // 读取translateObj中的值
+    })
   }
 }
 ```
+没有关联任何UI组件的状态变量和没有修改过的状态变量不应该定义为状态变量，直接使用一般变量即可，否则会影响性能。
 
 #### 避免在For/while等循环函数中重复读取状态变量
 
@@ -1043,6 +1096,9 @@ struct component {
 反例代码如下：
 
 ```typescript
+import hiTraceMeter from '@ohos.hiTraceMeter';
+
+@Entry
 @Component
 struct Page {
   @State message: string = '';
@@ -1051,18 +1107,25 @@ struct Page {
     Column() {
       Button('点击打印日志')
         .onClick(() => {
+          hiTraceMeter.startTrace('print', 1);
           for (let i = 0; i < 10; i++) {
-            console.debug(this.message);
+            console.info(this.message);
           }
+          hiTraceMeter.finishTrace('print', 1);
         })
     }
   }
 }
 ```
+抓取Trace图如下：    
+![](./figures/unnecessarystate.png)  
 
 正例代码如下：
 
 ```typescript
+import hiTraceMeter from '@ohos.hiTraceMeter';
+
+@Entry
 @Component
 struct Page {
   @State message: string = '';
@@ -1071,23 +1134,29 @@ struct Page {
     Column() {
       Button('点击打印日志')
         .onClick(() => {
+          hiTraceMeter.startTrace('print', 1);
           let logMessage: string = this.message;
           for (let i = 0; i < 10; i++) {
-            console.debug(logMessage);
+            console.info(logMessage);
           }
+          hiTraceMeter.finishTrace('print', 1);
         })
     }
   }
 }
 ```
+抓取Trace图如下：  
+![](./figures/necessarystate.png)
+
+由此可见，使用普通变量代替状态变量在For/while循环中读取，可以减少耗时，因此在For/while循环中频繁读取变量时，可使用普通变量代替状态变量。
 
 ## 第四板斧：合理使用系统接口，避免冗余操作
 
-应该合理使用系统的高频回调接口，删除不必要的Trace和日志打印，避免冗余操作，减少系统开销（详细介绍可参考文章: [避免开发过程中的冗余操作](avoiding-redundant-operations.md)）。
+应该合理使用系统的高频回调接口，删除不必要的Trace和日志打印，避免冗余操作，减少系统开销，[避免开发过程中的冗余操作](avoiding-redundant-operations.md)。
 
 ### 避免在系统高频回调用进行冗余和耗时操作
 
-应该避免在onScroll、onAreaChange等系统高频的回调接口中进行冗余和耗时操作，这些接口在系统的每一帧绘制中都会执行回调操作，因此在这些接口中进行冗余和耗时操作会大量消耗系统资源，影响应用运行性能。
+应该避免在onDidScroll、onAreaChange等系统高频的回调接口中进行冗余和耗时操作，这些接口在系统的每一帧绘制中都会执行回调操作，因此在这些接口中进行冗余和耗时操作会大量消耗系统资源，影响应用运行性能。
 
 #### 避免在系统高频回调用打印Trace
 
@@ -1095,45 +1164,54 @@ Trace的打印是会额外消耗系统性能的，因此应该避免在这些系
 
 ```typescript
 // 反例
-Scroll() {
-  ForEach(this.arr, (item: number) => {
-    Text("ListItem" + item)
-    .width("100%")
-    .height("100%")
-  }, (item: number) => item.toString())
-}
-.width('100%')
-.height('100%')
-.onScroll(() => {
-  hitrace.startTrace("ScrollSlide", 1002);
-  // 业务逻辑
-  // ...
-  hitrace.finishTrace("ScrollSlide", 1002);
-})
+import { hiTraceMeter } from '@kit.PerformanceAnalysisKit';
 
-// 正例
 @Component
-struct PositiveOfOnScroll {
+struct NegativeOfOnDidScroll {
   private arr: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
   build() {
     Scroll() {
-      List() {
-        ForEach(this.arr, (item: number) => {
-          ListItem() {
-            Text("TextItem" + item)
+      ForEach(this.arr, (item: number) => {
+        Text("ListItem" + item)
+          .width("100%")
+          .height("100%")
+      }, (item: number) => item.toString())
+    }
+    .width('100%')
+    .height('100%')
+    .onDidScroll(() => {
+      hiTraceMeter.startTrace("ScrollSlide", 1002);
+      // 业务逻辑
+      // ...
+      hiTraceMeter.finishTrace("ScrollSlide", 1002);
+    })
+  }
+}
+
+// 正例
+@Component
+struct PositiveOfOnDidScroll {
+private arr: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+build() {
+  Scroll() {
+    List() {
+      ForEach(this.arr, (item: number) => {
+        ListItem() {
+          Text("TextItem" + item)
           }
           .width("100%")
           .height(100)
         }, (item: number) => item.toString())
-      }
-      .divider({ strokeWidth: 3, color: Color.Gray })
+    }
+    .divider({ strokeWidth: 3, color: Color.Gray })
     }
     .width('100%')
     .height('100%')
-    .onScroll(() => {
-      // 业务逻辑
-      // ...
+    .onDidScroll(() => {
+    // 业务逻辑
+    // ...
     })
   }
 }
@@ -1145,8 +1223,10 @@ struct PositiveOfOnScroll {
 
 ```typescript
 // 反例
+import { hilog } from '@kit.PerformanceAnalysisKit';
+
 @Component
-struct NegativeOfOnScroll {
+struct NegativeOfOnDidScroll {
   private arr: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
   build() {
@@ -1164,7 +1244,7 @@ struct NegativeOfOnScroll {
     }
     .width('100%')
     .height('100%')
-    .onScroll(() => {
+    .onDidScroll(() => {
       hilog.info(1002, 'Scroll', 'TextItem');
       // 业务逻辑
       // ...
@@ -1174,7 +1254,7 @@ struct NegativeOfOnScroll {
 
 // 正例
 @Component
-struct PositiveOfOnScroll {
+struct PositiveOfOnDidScroll {
   private arr: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
   build() {
@@ -1192,7 +1272,7 @@ struct PositiveOfOnScroll {
     }
     .width('100%')
     .height('100%')
-    .onScroll(() => {
+    .onDidScroll(() => {
       // 业务逻辑
       // ...
     })
@@ -1202,7 +1282,7 @@ struct PositiveOfOnScroll {
 
 ### 删除冗余Trace和日志打印
 
-Trace和日志打印会比较消耗系统性能，因此我们应该避免冗余的Trace和日志打印。推荐在Release版本中，尽量删除所有Trace信息，删除Debug日志，减少额外的系统开销。
+Trace和日志打印会比较消耗系统性能，因此应该避免冗余的Trace和日志打印。推荐在Release版本中，尽量删除所有Trace信息，删除Debug日志，减少额外的系统开销。
 
 #### 在Release版本中删除Trace
 
@@ -1221,6 +1301,7 @@ struct NegativeOfTrace {
   }
   build() {
     // 业务代码
+    // ...
   }
 }
 ```
@@ -1234,15 +1315,16 @@ struct PositiveOfTrace {
     // 业务代码
     // ...
   }
-   build() {
+  build() {
     // 业务代码
+    // ...
   }
 }
 ```
 
 #### 在Release版本中删除Debug日志
 
-虽然在Release版本中不会打印debug级别日志，但是如果在日志的入参中进行了参数拼接，字符串拼接的逻辑还是会执行（详细介绍可参考文章: [避免开发过程中的冗余操作](avoiding-redundant-operations.md)），会有冗余开销，因此建议在Release版本删除Debug日志打印。
+虽然在Release版本中不会打印debug级别日志，但是如果在日志的入参中进行了参数拼接，字符串拼接的逻辑还会执行，会有冗余开销，因此为了[避免开发过程中的冗余操作](avoiding-redundant-operations.md)，建议在Release版本删除Debug日志打印。
 
 反例代码如下：
 
@@ -1294,7 +1376,7 @@ struct NegativeOfOnClick {
     Button('Click', { type: ButtonType.Normal, stateEffect: true })
       .onClick(() => {
         hitrace.startTrace("ButtonClick", 1004);
-        hilog.info(1004, 'Click', 'ButtonType.Normal')
+        hilog.info(1004, 'Click', 'ButtonType.Normal');
         hitrace.finishTrace("ButtonClick", 1004);
         // 业务代码
         // ...
@@ -1302,7 +1384,7 @@ struct NegativeOfOnClick {
       .onAreaChange((oldValue: Area, newValue: Area) => {
         // 无任何代码
       })
-   }
+  }
 }
 ```
 
@@ -1316,8 +1398,8 @@ struct PositiveOfOnClick {
       .onClick(() => {
         // 业务代码
         // ...
-    })
-}
+      })
+  }
 ```
 
 ## 使用性能工具分析和定位问题
@@ -1326,19 +1408,19 @@ struct PositiveOfOnClick {
 
 ### 学会使用IDE的Profier工具定位问题
 
-通过使用Profier工具，定位应用开发过程中的各种性能问题，详细的使用方法可以参考下列文章：[性能分析工具CPU Profiler](application-performance-analysis.md)、[页面布局检查器ArkUI Inspector](arkUI-inspector.md)、[内存分析器Allocation Profiler](profiler-allocation.md)、 [帧率分析工具 Frame Profiler](profiler-frame.md)、 [启动分析工具Launch Profiler](profiler-launch.md)、[内存快照Snapshot Profiler](profiler-snapshot.md)、[耗时分析器Time Profiler](profiler-time.md)。
+通过使用Profier工具，定位应用开发过程中的各种性能问题，详细的使用方法可以参考文章：[性能分析工具CPU Profiler](application-performance-analysis.md)。
 
-### 使用[SmartPerf-Host](performance-optimization-using-smartperf-host.md)分析应用性能
+### 使用SmartPerf-Host分析应用性能
 
-SmartPerf-Host是一款深入挖掘数据、细粒度展示数据的性能功耗调优工具，可采集CPU调度、频点、进程线程时间片、堆内存、帧率等数据，采集的数据通过泳道图清晰地呈现给开发者，同时通过GUI以可视化的方式进行分析。工具当前为开发者提供了五个分析模板，分别是帧率分析、CPU/线程调度分析、应用启动分析、TaskPool分析、动效分析。
+[SmartPerf-Host](performance-optimization-using-smartperf-host.md)是一款深入挖掘数据、细粒度展示数据的性能功耗调优工具，可采集CPU调度、频点、进程线程时间片、堆内存、帧率等数据，采集的数据通过泳道图清晰地呈现给开发者，同时通过GUI以可视化的方式进行分析。工具当前为开发者提供了五个分析模板，分别是帧率分析、CPU/线程调度分析、应用启动分析、TaskPool分析、动效分析。
 
-### 使用[状态变量组件定位工具](state_variable_dfx_pratice.md)分析状态变量关联信息
+### 使用状态变量组件定位工具分析状态变量关联信息
 
-开发者可以使用状态变量组件定位工具获取状态管理相关信息，例如自定义组件拥有的状态变量、状态变量的同步对象和关联组件等，了解状态变量影响UI的范围，写出高性能应用代码。
+开发者可以使用[状态变量组件定位工具](state_variable_dfx_pratice.md)获取状态管理相关信息，例如自定义组件拥有的状态变量、状态变量的同步对象和关联组件等，了解状态变量影响UI的范围，写出高性能应用代码。
 
-### 使用[常用trace使用指导](common-trace-using-instructions.md)协助定位性能问题
+### 使用常用trace使用指导协助定位性能问题
 
-本文旨在介绍OpenHarmony中常用的Trace，解释它们的含义和用途，并阐述如何通过这些Trace来识别潜在的性能问题。同时，我们还将详细介绍Trace的工作原理，帮助读者更好地理解这些Trace及如何实现性能数据的采集和分析。通过本文的阅读，读者将对OpenHarmony中的Trace有一个深入的了解，为应用程序性能优化提供有力支持。
+本文旨在介绍[常用trace使用指导](common-trace-using-instructions.md)，解释它们的含义和用途，并阐述如何通过这些Trace来识别潜在的性能问题。同时，还将详细介绍Trace的工作原理，帮助开发者更好地理解这些Trace及如何实现性能数据的采集和分析。通过本文的阅读，开发者将对Trace有一个深入的了解，为应用程序性能优化提供有力支持。
 
 ## 性能文章总览
 
@@ -1350,23 +1432,30 @@ SmartPerf-Host是一款深入挖掘数据、细粒度展示数据的性能功耗
     - [多线程能力场景化](multi_thread_capability.md)
     - [利用native的方式实现跨线程调用](native-threads-call-js.md)
     - [避免开发过程中的冗余操作](avoiding-redundant-operations.md)
+    - [使用AOT进行性能优化](performance-optimization-using-aot.md) 
+    - [高负载场景下线程优先级设置防止关键线程被打断](qos-protect-critical-threads.md)
   - 减少卡顿丢帧
     - [正确使用LazyForEach优化](lazyforeach_optimization.md)
-    - [组件复用使用指导](component-recycle.md)
+    - [组件复用实践](component-recycle.md)
     - [组件复用四板斧](component_recycle_case.md)
     - [组件复用总览](component-reuse-overview.md)
     - [WaterFlow高性能开发指导](waterflow_optimization.md)
     - [Swiper高性能开发指导](swiper_optimization.md)
+    - [状态管理合理使用开发指导](properly-use-state-management-to-develope.md)
     - [合理进行状态管理](proper_state_management.md)
     - [精准控制组件的更新范围](precisely-control-render-scope.md)
     - [合理使用renderGroup](reasonable-using-renderGroup.md)
-    - [减少动画丢帧](reduce-animation-frame-loss.md)
+    - [合理使用动画](reasonable-using-animation.md)
     - [合理使用多线程共享内存](thread_memory_shared.md)
     - [Grid高性能开发指导](grid_optimization.md)
     - [状态管理优秀实践](arkts-state-management-best-practices.md)
     - [合理处理高负载组件的渲染](reasonably-dispose-highly-loaded-component-render.md)
     - [合理使用自定义组件冻结功能](custom_component_freeze.md)
     - [避免在滑动场景的高频回调接口中处理耗时操作](avoid_high_frequency_callback_execute_lengthy_operation.md)
+    - [避免在主线程中执行耗时操作](avoid_time_consuming_operations_in_mainthread.md)
+    - [合理使用系统接口](reasonable_using_system_interfaces.md)
+    - [模糊场景性能优化](fuzzy_scene_performance_optimization.md)
+    - [复杂绘制场景下使用Native Drawing自绘制能力替代Canvas提升性能](native_drawing_substitute_canvas.md)
   - 提升应用启动和响应速度
     - [提升应用冷启动速度](improve-application-cold-start-speed.md)
     - [提升应用响应速度](improve-application-response.md)
@@ -1383,7 +1472,15 @@ SmartPerf-Host是一款深入挖掘数据、细粒度展示数据的性能功耗
     - [合理运行后台任务](reasonable-running-backgroundTask.md)
     - [Web组件开发性能提升指导](performance-web-import.md)
     - [使用同层渲染在Web上渲染原生组件](webview-render-app-components.md)
-  - [减小应用包大小](reduce-package-size.md)
+    - [减小应用包大小](reduce-package-size.md)
+    - [全局自定义组件复用实现](node_custom_component_reusable_pool.md)
+    - [ArrayBuffer的线程间数据传输方法实现](thread_data_transfer.md)
+    - [主线程和子线程的通信](thread_communication.md)
+    - [在线短视频流畅切换](performance-quick-switch-short-video.md)
+    - [合理使用缓存提升性能](reasonable_using_cache_improve_performance.md)
+    - [滑动白块问题解决指导](resolve_sliding_white_blocks.md)
+    - [相机分段式拍照性能提升实践](performance-camera-shot2see.md)
+    - [小程序场景性能优化开发指导](performance-optimization-miniapp.md)
   - 性能工具
     - [性能分析工具CPU Profiler](application-performance-analysis.md)
     - [页面布局检查器ArkUI Inspector](arkUI-inspector.md)
@@ -1399,3 +1496,5 @@ SmartPerf-Host是一款深入挖掘数据、细粒度展示数据的性能功耗
     - [状态变量组件定位工具实践](state_variable_dfx_pratice.md)
     - [应用滑动场景帧率问题分析实践](long-frame-optimization.md)
     - [Web性能问题分析案例](web-analyse.md)
+    - [时延类性能问题分析实践](delay_related_performance.md)
+    - [跨线程序列化耗时点分析工具使用指导](cross-thread-serialization-time-consumption-analysis.md)

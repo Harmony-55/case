@@ -56,8 +56,8 @@
 | param set persist.ace.debug.enabled 1             | 一些调试的Trace开关，包括状态变更更新的Trace |
 | param set persist.ace.trace.enabled 1             | ArkUI全局的Trace开关                         |
 | param set persist.ace.layout.enabled true         | 节点树布局的详细过程的Trace                  |
-| param set persist.ace.property.build.enabled      | 属性设置构建的开关                           |
-| param set const.security.developermode.state true | 开发者模式的开关                             |
+| param set persist.ace.property.build.enabled      | 属性设置构建的开关（仅限root镜像）          |
+| param set const.security.developermode.state true | 开发者模式的开关（仅限root镜像）           |
 
 在设备相关debug开关打开后，通过Frame或SmartPerf Host等工具抓取场景Trace，开发者在抓取时，应结合问题现象，使Trace短小而有针对性，以方便后续问题定位。
 
@@ -157,11 +157,11 @@
 
 RS进程卡顿一般是由界面结构过于复杂或者GPU负载过大等原因导致的。如果应用侧没有卡顿且每帧耗时比较平均，则可以初步判断应用没有问题，同时也可以通过应用侧Trace中`H:SendCommands`下的`H:MarshRSTransactionData cmdCount`查看应用提交的绘制指令树是否过多。
 
-如下图RS侧卡顿原因是由RS的`H:RSUniRender:FlushFrame`阶段耗时较长，此时可以找图形系统进一步确认耗时原因。
+如下图RS侧卡顿原因是由RS的`H:RSUniRender:FlushFrame`阶段耗时较长，此时可能是系统绘制机制引起的丢帧。
 
 ![image-20240525201203384](./pic/long-frame-optimization/cmdCountTooMany.png)
 
-**经验总结**：RenderService侧卡顿通常是应用UI线程阻塞提交绘制指令较慢导致，此时应当初步定位应用侧耗时长原因。如果应用侧无阻塞情况，绘制指令正常提交，则可以找图形系统协助进一步分析卡顿原因。
+**经验总结**：RenderService侧卡顿通常是应用UI线程阻塞提交绘制指令较慢导致，此时应当初步定位应用侧耗时长原因。如果应用侧无阻塞情况，绘制指令正常提交，则可能是系统绘制机制引起的丢帧，并不是应用问题。
 
 ## 典型问题
 
@@ -183,9 +183,11 @@ Stage模型中的线程主要有三类：主线程、TaskPool、Worker。主线�
 
 #### 优化方案
 
-在List滑动过程中对数据进行处理耗时较长，占用大量CPU资源，导致主线程被阻塞，这部分数据处理的相关业务逻辑与UI绘制无关，但却长时间占用CPU资源，导致UI线程被阻塞丢帧。可以将该数据处理逻辑放到TaskPool中利用多核并行化处理优化。
+在List滑动过程中对数据进行处理耗时较长，占用大量CPU资源，导致主线程被阻塞，这部分数据处理的相关业务逻辑与UI绘制无关，但却长时间占用CPU资源，导致UI线程被阻塞丢帧。可以将该数据处理逻辑放到TaskPool中利用多核并行化处理优化。从图中可以看到，getRawFileContent运行在TaskWorker线程中，耗时极大缩短，并且不会影响到UI线程的绘制。
 
-除应用侧的耗时逻辑外，某些与UI绘制无关的耗时系统接口调用也可以放到TaskPool中优化。
+![image-20240803161709937](images/long_frame_taskpool.png)
+
+除应用侧的耗时逻辑外，某些与UI绘制无关的耗时系统接口调用也可以放到TaskPool中优化。详细可参考[其他主线程优化思路-使用多线程能力](https://developer.huawei.com/consumer/cn/doc/best-practices-V5/bpta-time-optimization-of-the-main-thread-V5#section32971936174416)。
 
 ### @Prop传参深层拷贝耗时长
 
@@ -205,7 +207,7 @@ Stage模型中的线程主要有三类：主线程、TaskPool、Worker。主线�
 
 @Prop装饰器存在性能问题，@Prop装饰的变量会对父组件传入状态值进行深拷贝，如果@Prop装饰器装饰的变量为复杂Object、class或其类型数组时，会增加 状态创建时间以及占用大量内存。
 
-如果需要观察某个对象的深层次属性变化，推荐选择@State+@Observed+@ObjectLink组合方案。
+如果需要观察某个对象的深层次属性变化，推荐选择@State+@Observed+@ObjectLink组合方案。详细可参考[使用@Link/@ObjectLink替代@Prop减少深拷贝，提升组件创建速度](component_recycle_case.md#2使用linkobjectlink替代prop减少深拷贝提升组件创建速度)。
 
 ### UI复杂导致单帧超长
 
@@ -215,6 +217,8 @@ Stage模型中的线程主要有三类：主线程、TaskPool、Worker。主线�
 
 追踪该帧并筛选Trace点：H:ViewPU.ViewPropertyHasChanged，该Trace点表示状态变量发生了更新，其中后三个参数分别为自定义组件名、自定义的状态变量名、该状态变量更新后影响的组件数量。可以发现这里有大量为"0"的TracePoint，表示该状态变量更新时未触发任何组件刷新，即该状态变量未绑定UI组件，因此可以将其替换为普通变量。
 
+![image-20240803160804914](images/long_frame_state_var.png)
+
 ##### 组件复用失效
 
 可以观察Trace发现，在ListItem的Measure阶段，出现了大量的H:CustomNode:BuildItem，说明此时发生了大量自定义组件重新创建，而没有被复用。
@@ -223,160 +227,29 @@ Stage模型中的线程主要有三类：主线程、TaskPool、Worker。主线�
 
 ##### 嵌套层级深
 
-通过ArkUI Inspector观察组件结构，排查自定义组件的Common节点，与容器之间组件冗余嵌套的情况。冗余的嵌套会带来不必要的组件节点，加深组件树的层级，在创建和布局阶段会产生较大的性能开销。
+通过DevEco Studio中的ArkUI Inspector观察组件结构，可以排查自定义组件的\__Common__节点、容器之间组件冗余嵌套的情况。冗余的嵌套会带来不必要的组件节点，加深组件树的层级，在创建和布局阶段会产生较大的性能开销。
+
+![image-20240803161259380](images/long_frame_custom_component.png)
 
 #### 优化方案
 
 ##### 冗余的状态变量优化
 
-将没有UI组件绑定的状态变量改为普通变量。@State、@Prop等装饰器修饰的状态变量在创建、Set时都会产生耗时，因此应该尽量减少冗余的状态变量，避免性能损耗。
-
-```ts
-@Component
-struct Child {
-  // 优化前
-  // @Prop text: string;
-  // @State Loading: boolean = false;
-    
-  // 优化后
-  private text: string = '';
-  private loading: boolean = false;
-
-  aboutToAppear(): void {
-    if (this.loading) {
-      this.text = 'loading'
-    }
-    console.log(this.text)
-  }
-
-  build() {
-    Column({
-      // 业务代码
-      // ...
-    })
-      .width('100%')
-      .height('100%')
-      .backgroundColor('#000000')
-  }
-}
-```
+将没有UI组件绑定的状态变量改为普通变量。@State、@Prop等装饰器修饰的状态变量在创建、Set时都会产生耗时，因此应该尽量减少冗余的状态变量，避免性能损耗。详细可参考[删除冗余的状态变量标记](https://developer.huawei.com/consumer/cn/doc/best-practices-V5/bpta-status-management-V5#section2674939304)。
 
 ##### 组件复用失败优化
 
-细化组件复用的颗粒度，将原来对ListItem的复用改为对ListItem中各分子组件复用，提高组件复用成功率。
-
-![builderApply](./pic/long-frame-optimization/builderApply.png)
-
-
+根据[组件复用的约束和限制](https://developer.huawei.com/consumer/cn/doc/best-practices-V5/bpta-component-reuse-V5#section1048675564013)，正确使用组件复用，如给需要复用的自定义组件添加@Reusable装饰器、设置正确的reuseId等。详细可参考[[长列表加载性能优化-组件复用性能分析]](https://developer.huawei.com/consumer/cn/doc/best-practices-V5/bpta-best-practices-long-list-V5#section36781044162218)。
 
 ##### 嵌套层级优化
 
-**方案一**：当自定义组件设置通用属性后，UI组件树就会产生Common节点，可以通过属性内解决。将自定义组件上设置的属性移至自定义组件的第一层系统组件中。
+**方案一**：当自定义组件设置通用属性后，UI组件树就会产生Common节点，可以通过动态属性设置（Modifier）解决。详细可参考[自定义组件引起新增节点](reduce-view-nesting-levels.md#自定义组件引起新增节点)。
 
-```ts
-@Entry
-@Component
-struct Index1 {
-  private data: MyDataSource = new MyDataSource();
+**方案二**：避免多余的联套，对于这类多余的容器，应尽量优化，减少联套深度。建议采用相对布局`RelativeContainer`进行扁平化布局，有效减少容器的联套层次，减少组件的创建时间。详细可参考[优化布局时间](reduce-view-nesting-levels.md#优化布局时间)。
 
-  aboutToAppear() {...}
+**方案三**：使用`Builder`代替`Component`定义组件。通过`@Component`声明的组件在创建时会产生额外耗时，建议尽量使用`@Builder`声明组件。详细可参考[优先使用@Builder方法代替自定义组件](https://developer.huawei.com/consumer/cn/doc/best-practices-V5/bpta-ui-component-performance-optimization-V5#section18773182614502)。
 
-  build() {
-    Column({
-      List() {
-        LazyForEach(this.data, (item: string) => {
-          ListItem() {
-            Child()
-            // 优化前
-            // .backgroundColor('#000')
-          }
-        })
-      }
-    })
-      .width('100%')
-      .height('100%')
-  }
-}
 
-@Component
-struct Child {
-  build() {
-    Column() {
-      // 业务代码
-    }
-    .width('100%')
-    .height('100%')
-     // 优化后
-    .backgroundColor('#000')
-  }
-}
-```
-
-**方案二**：避免多余的联套，对于这类多余的容器，应尽量优化，减少联套深度。建议采用相对布局`RelativeContainer`进行扁平化布局，有效减少容器的联套层次，减少组件的创建时间。
-
-```ts
-// 优化前
-@Component
-struct Child {
-  build() {
-    Column() {
-      Column() {
-        Column() {
-          // 业务代码
-        }
-      }
-    }
-    .width('100%')
-    .height('100%')
-    .backgroundColor('#000')
-  }
-}
-```
-
-```ts
-// 优化后
-@Component
-struct Child {
-  build() {
-    Column() {
-      // 业务代码
-    }
-    .width('100%')
-    .height('100%')
-    .backgroundColor('#000')
-  }
-}
-```
-
-**方案三**：使用`Builder`代替`Component`定义组件。通过`@Component`声明的组件在创建时会产生额外耗时，建议尽量使用`@Builder`声明组件。
-
-```ts
-// 优化前
-@Component
-struct Child {
-  build() {
-    Column() {
-      // 业务代码
-    }
-    .width('100%')
-    .height('100%')
-    .backgroundColor('#000000')
-  }
-}
-```
-
-```ts
-// 优化后
-@Builder
-function Child() {
-  Column() {
-    // 业务代码
-  }
-  .width('100%')
-  .height('100%')
-  .backgroundColor('#000000')
-}
-```
 
 ## 总结回顾 
 

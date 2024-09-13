@@ -50,7 +50,7 @@ export struct WordRecognition {
     // 设定预设信息内容
     this.textDetailData.pushData(new MessageBase($r('app.string.recognition_text_content_one')));
     this.textDetailData.pushData(new MessageBase($r('app.string.recognition_text_content_two')));
-    focusControl.requestFocus('searchInput')
+    focusControl.requestFocus('searchInput');
   }
 
   build() {
@@ -79,7 +79,7 @@ export struct WordRecognition {
       }
       .onAreaChange(() => {
         // 控制列表滚动条到底部
-        this.scroller.scrollEdge(Edge.Bottom)
+        this.scroller.scrollEdge(Edge.Bottom);
       })
       .listDirection(Axis.Vertical)
       .divider({
@@ -139,7 +139,7 @@ export struct WordRecognition {
               this.textDetailData.pushData(msgBody);
               this.msgLength = this.textDetailData.totalCount();
               // 控制列表滚动条到底部
-              this.scroller.scrollEdge(Edge.Bottom)
+              this.scroller.scrollEdge(Edge.Bottom);
               this.keyboardStr = '';
               // 退出编辑态
               this.textAreaController.stopEditing();
@@ -156,10 +156,8 @@ export struct WordRecognition {
       .width($r('app.string.recognition_layout_100'))
       .height($r('app.integer.recognition_outline_height'))
     }
-    // 通过获取的键盘高度设置底部高度
+    // TODO: 知识点：通过获取的键盘高度设置底部高度
     .padding({ bottom: px2vp((this.keyboardHeight)) })
-    // TODO: 知识点：开启键盘安全区域
-    .expandSafeArea([SafeAreaType.KEYBOARD])
     .backgroundColor($r('app.color.recognition_message_body_background'))
     .height($r('app.string.recognition_layout_100'))
   }
@@ -177,7 +175,7 @@ export struct MessageItemView {
   }
 
   build() {
-    // 聊天列
+    // 聊天列表
     Row() {
       Text(this.msg.msgBody)
         .lineHeight($r('app.integer.recognition_message_text_height'))

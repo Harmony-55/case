@@ -43,7 +43,6 @@ interface WebKeyboardObj {
 @Component
 export struct TabletTitle {
   @Link browser: Browser;
-  @State inputValue: string = ''; // 网址输入框内容
   @State arrayIndex: number = 0; // 工具栏按钮索引
   private addr: string = ''; // 地址栏地址
   // 工具栏按钮列表
@@ -168,6 +167,7 @@ export struct TabletTitle {
 @Component
 export struct WebTab {
   @State @Watch('changeDialogClose') dialogClose: boolean = true; // 输入法弹窗是否关闭
+  @State @Watch('changeDialogOpen') dialogOpen: boolean = false; // 输入法弹窗是否开启
   @State @Watch('setInput') inputValue: string = ''; // 输入框内容
   @Link browser: Browser;
   @State curKeyboardType: EKeyboardType = EKeyboardType.NUMERIC; // 当前键盘类型，默认为数字键盘
@@ -175,12 +175,17 @@ export struct WebTab {
   dialogController: CustomDialogController | null = new CustomDialogController({
     builder: CustomKeyboard({
       dialogClose: this.dialogClose,
+      dialogOpen: this.dialogOpen,
       items: this.items,
       inputValue: this.inputValue,
       curKeyboardType: this.curKeyboardType,
       onKeyboardEvent: this.onKeyboardEvent,
-      closeDialog: this.closeDialog
+      closeDialog: this.closeDialog,
     }),
+    cancel: () => {
+      this.dialogClose = true;
+      this.dialogOpen = false;
+    },
     isModal: false,
     alignment: DialogAlignment.Bottom,
     customStyle: true
@@ -196,23 +201,29 @@ export struct WebTab {
     },
     // 输入法弹窗弹出事件
     openDialog: (value: string) => {
-      this.dialogController?.open();
+      this.dialogOpen = true;
       this.dialogClose = false;
-      if (value?.length) {
-        this.inputValue = value;
-      }
+      this.inputValue = value;
     }
   }
 
   // 关闭弹窗
   closeDialog() {
     this.dialogClose = true;
+    this.dialogOpen = false;
   }
 
   // 监听dialogClose触发关闭弹窗事件
   changeDialogClose() {
     if (this.dialogClose) {
       this.dialogController?.close();
+    }
+  }
+
+  // 监听dialogOpen触发开启弹窗事件
+  changeDialogOpen() {
+    if (this.dialogOpen) {
+      this.dialogController?.open();
     }
   }
 

@@ -32,6 +32,7 @@ const THURSDAY = '四';
 const FRIDAY = '五';
 const SATURDAY = '六';
 const SUNDAY = '日';
+const TRANSITION_DURATION = 200;
 
 @CustomDialog
 export struct CustomCalendarPickerDialog {
@@ -41,14 +42,28 @@ export struct CustomCalendarPickerDialog {
   @State nextMonthDay: number[] = []; // 初始化下一个月的日期排列数组
   @State currentMonthDay: number[] = []; // 初始化当前月的日期排列数组
   @State initialIndex: number = 0; // List初次加载时视口起始位置
+  @State playCloseAnimation: boolean = false; //关闭日期选择dialog
   @Link currentMonth: number; // 当前月份
   @Link currentDay: number; // 当前日
   @Link currentYear: number; // 当前年份
   @StorageLink('selectedDate') dateModel: DateModel = new DateModel(0, 0, 0, 0); // 初始化dateModel数据
+  @Link @Watch('readyToClose') readyCloseDialog: boolean;
   controller: CustomDialogController; // 通过CustomDialogController类显示自定义弹窗
   cancel: () => void = () => {
   }; //点击遮障层退出时的回调
   private week: string[] = [SUNDAY, MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY]; // 设置日历周，从周日开始
+  @State customY: number = 0;
+
+  readyToClose() {
+    setTimeout(() => {
+      this.controller.close();
+    }, TRANSITION_DURATION)
+    animateTo({
+      duration: TRANSITION_DURATION,
+    }, () => {
+      this.customY = 800;
+    })
+  }
 
   // 获取当前月和下个月的日期数据
   aboutToAppear() {
@@ -93,7 +108,7 @@ export struct CustomCalendarPickerDialog {
 
   // 自定义日历选取器内容
   build() {
-    Column({space: ELEMENTS_MARGIN}) {
+    Column({ space: ELEMENTS_MARGIN }) {
       // 显示'出发日期'
       Text($r('app.string.customcalendarpickerdialog_departure_date'))
         .fontSize($r('app.string.ohos_id_text_size_headline'))
@@ -107,7 +122,8 @@ export struct CustomCalendarPickerDialog {
               .textAlign(TextAlign.Center)
               .width('100%')
               .height($r('app.string.ohos_id_text_size_headline'))
-              .fontColor(weekInformation === SUNDAY || weekInformation === SATURDAY ? $r('app.color.ohos_id_color_warning') : $r('app.color.ohos_id_color_text_primary'))
+              .fontColor(weekInformation === SUNDAY || weekInformation === SATURDAY ?
+              $r('app.color.ohos_id_color_warning') : $r('app.color.ohos_id_color_text_primary'))
           }
           .width($r('app.string.customcalendarpickerdialog_week_width'))
         })
@@ -118,7 +134,7 @@ export struct CustomCalendarPickerDialog {
       .scrollBar(BarState.Off)
 
       // 每个月的日期
-      List({initialIndex: this.initialIndex}) {
+      List({ initialIndex: this.initialIndex }) {
         /**
          * 性能知识点：列表中数据较多且不确定的情况下，使用LazyForEach进行数据循环渲染。
          * 当组件滑出可视区域外时，框架会进行组件销毁回收以降低内存占用。
@@ -135,11 +151,13 @@ export struct CustomCalendarPickerDialog {
                     Text(day.toString())
                       .fontSize($r('app.string.ohos_id_text_size_headline'))
                       .fontColor(day < this.currentDay && monthItem.num ===
-                      this.currentMonth ? $r('app.color.ohos_id_color_text_secondary') : $r('app.color.ohos_id_color_text_primary'))
+                      this.currentMonth ? $r('app.color.ohos_id_color_text_secondary') :
+                      $r('app.color.ohos_id_color_text_primary'))
                   }
                   .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
                   .backgroundColor(day === this.dateModel.day && monthItem.num ===
-                  this.dateModel.month ? $r('app.color.ohos_id_color_palette9') : $r('app.color.ohos_id_color_background'))
+                  this.dateModel.month ? $r('app.color.ohos_id_color_palette9') :
+                  $r('app.color.ohos_id_color_background'))
                   .opacity(day === 0 ? 0 : 1) // 将日期数组中为0的都设置为不显示，即不显示上个月和下个月的内容
                   // 点击选定的日期后，关闭日历弹窗，显示日期改变为选择的日期
                   .onClick(() => {
@@ -148,8 +166,17 @@ export struct CustomCalendarPickerDialog {
                       this.dateModel.day = day;
                       this.dateModel.week = weekIndex;
                       this.dateModel.month = monthItem.num;
-                      DataManager.setDate(getContext(this), this.dateModel, () => {});
-                      this.controller.close(); // 关闭自定义弹窗
+                      DataManager.setDate(getContext(this), this.dateModel, () => {
+                      });
+                      // 关闭自定义弹窗,延迟200以达到播放完转场动画后关闭
+                      setTimeout(() => {
+                        this.controller.close();
+                      }, TRANSITION_DURATION)
+                      animateTo({
+                        duration: TRANSITION_DURATION,
+                      }, () => {
+                        this.customY = 800;
+                      })
                     }
                   })
                 })
@@ -172,7 +199,13 @@ export struct CustomCalendarPickerDialog {
     .padding({ top: ELEMENTS_MARGIN })
     .width('100%')
     .height('85%')
-    .borderRadius({topLeft: $r('app.string.ohos_id_corner_radius_default_l'), topRight: $r('app.string.ohos_id_corner_radius_default_l')})
+    .translate({ x: 0, y: this.customY })
+    .transition(TransitionEffect.translate({ x: 0, y: 800 })
+      .animation({ duration: TRANSITION_DURATION }))
+    .borderRadius({
+      topLeft: $r('app.string.ohos_id_corner_radius_default_l'),
+      topRight: $r('app.string.ohos_id_corner_radius_default_l')
+    })
     .backgroundColor($r('app.color.ohos_id_color_background'))
     .alignItems(HorizontalAlign.Center)
   }

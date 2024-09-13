@@ -14,8 +14,9 @@
  */
 
 import { STYLE_CONFIGURATION } from '../model/constantsData';
+import { promptAction } from '@kit.ArkUI';
 
-const MAX_SHEET_COUNT = 5; // 最大页签数量
+const MAX_SHEET_COUNT = 6; // 最大页签数量
 const HIDE_CLOSE_SHEET_COUNT = 4; // 隐藏关闭按钮时页签数量
 
 @Component
@@ -24,6 +25,7 @@ export struct TabSheets {
   @Link @Watch('onFocusIndexChange') focusIndex: number; // Tabs组件当前显示的页签下标
   controller: TabsController = new TabsController(); // Tabs控制器
   @State middleIndex: number = this.focusIndex; // 中间变量
+  private toastDuration: number = 2000; // toast弹窗时长
 
   /**
    * 更新中间变量
@@ -106,6 +108,11 @@ export struct TabSheets {
             animateTo({ duration: 200 }, () => {
               this.focusIndex = newTabIndex;
             })
+          } else {
+            promptAction.showToast({
+              message: $r("app.string.handletabs_handle_toast"),
+              duration: this.toastDuration
+            });
           }
         })
     }

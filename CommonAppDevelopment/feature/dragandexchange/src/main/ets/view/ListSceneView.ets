@@ -14,6 +14,7 @@
  */
 
 import { AppInfo } from '../model/AppInfo';
+import { DataSource } from '../model/DateSource';
 
 const ICON_NUM_IN_LIST: number = 4; // 示例List中子组件数目
 const LIST_SPACE: number = 30; // 列表默认间隔
@@ -23,19 +24,20 @@ const LIST_SPACE: number = 30; // 列表默认间隔
  */
 @Component
 export struct ListSceneView {
-  @State appInfoList: AppInfo[] = [];
+  @State dataSource: DataSource = new DataSource();
   @State dragIndex: number = 0;
 
   aboutToAppear() {
     for (let index = 0; index < ICON_NUM_IN_LIST; index++) {
-      this.appInfoList.push(new AppInfo($r(`app.media.drag_and_exchange_ic_public_game${index + 1}`), `item${index + 1}`, true));
+      this.dataSource.pushData(new AppInfo($r(`app.media.drag_and_exchange_ic_public_game${index + 1}`),
+        `item${index + 1}`, true));
     }
   }
 
   changeIndex(index1: number, index2: number) {
-    let temp: AppInfo = this.appInfoList[index1];
-    this.appInfoList[index1] = this.appInfoList[index2];
-    this.appInfoList[index2] = temp;
+    let temp: AppInfo = this.dataSource.getData(index1);
+    this.dataSource.setData(index1, this.dataSource.getData(index2));
+    this.dataSource.setData(index2, temp);
   }
 
   build() {
@@ -48,34 +50,42 @@ export struct ListSceneView {
         List({ space: LIST_SPACE }) {
           // TODO: 性能知识点：图标一次性完全显示，且禁用滑动，无需懒加载。LazyForEach可以适用在动态添加数据的场景中，参考资料：
           //  https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/performance/lazyforeach_optimization.md/
-          ForEach(this.appInfoList, (item: AppInfo, index) => {
+          LazyForEach(this.dataSource, (item: AppInfo, index) => {
             ListItem() {
               Column() {
                 IconNoNameView({ app: item })
               }
             }
-            .onDragStart(() => { // TODO：知识点：在ListItem层，通过onDragStart实现拖拽开始时的回调行为
+            .onDragStart((event: DragEvent, extraParams: string) => { // TODO：知识点：在ListItem层，通过onDragStart实现拖拽开始时的回调行为
               item.visible = false; // 拖拽时，设置子组件原位置图标不可见
+              // 记录目标位置子组件index值
+              this.dragIndex = (JSON.parse(extraParams) as JsonObjType).selectedIndex;
             })
-            .onTouch((event: TouchEvent) => { // 拖拽释放时，记录目标位置子组件index值
-              if (event.type === TouchType.Down) {
-                this.dragIndex = index;
-              }
+            .onDragEnd(() => {
+              item.visible = true;
             })
-          })
+          }, (item: AppInfo) => item.name.toString())
         }
         .scrollBar(BarState.Off)
         .height($r("app.string.drag_and_exchange_layout_70"))
         .listDirection(Axis.Horizontal)
         .alignListItem(ListItemAlign.Center)
         .onDrop((event: DragEvent, extraParams: string) => { // TODO：知识点：在List层，通过onDrop实现拖拽结束后的回调行为
-          let jsonString: JsonObjType = JSON.parse(extraParams) as JsonObjType; // 通过参数extraParams获取原位置子组件index值
-          this.changeIndex(this.dragIndex, jsonString.insertIndex); // 互换子组件index值
-          this.appInfoList[jsonString.insertIndex].visible = true; // 完成互换后，设置子组件原位置图标不可见
+          let insertIndex: number = (JSON.parse(extraParams) as JsonObjType).insertIndex; // 通过参数extraParams获取原位置子组件index值
+          if (insertIndex >= this.dataSource.totalCount()) {
+            return;
+          }
+          this.changeIndex(this.dragIndex, insertIndex); // 互换子组件index值
+          this.dataSource.notifyDataReload();
         })
         .enableScrollInteraction(false) // 禁用滑动
         .alignListItem(ListItemAlign.Center)
-        .padding({top: $r("app.string.drag_and_exchange_layout_10"), bottom: $r("app.string.drag_and_exchange_layout_10"), left: $r("app.string.drag_and_exchange_layout_15"), right: $r("app.string.drag_and_exchange_layout_15")})
+        .padding({
+          top: $r("app.string.drag_and_exchange_layout_10"),
+          bottom: $r("app.string.drag_and_exchange_layout_10"),
+          left: $r("app.string.drag_and_exchange_layout_15"),
+          right: $r("app.string.drag_and_exchange_layout_15")
+        })
       }
       .justifyContent(FlexAlign.Center)
       .height($r("app.string.drag_and_exchange_layout_70"))
@@ -84,7 +94,7 @@ export struct ListSceneView {
       .opacity($r("app.string.drag_and_exchange_background_opacity"))
       .backgroundColor($r('app.color.drag_and_exchange_background_color'))
     }
-    .margin({top: $r("app.string.drag_and_exchange_layout_20")})
+    .margin({ top: $r("app.string.drag_and_exchange_layout_20") })
   }
 }
 
@@ -103,7 +113,9 @@ struct IconNoNameView {
         .objectFit(ImageFit.Cover)
         .borderRadius($r("app.string.drag_and_exchange_layout_10"))
         .draggable(false) // TODO：知识点：保持默认值true时，图片有默认拖拽效果，会影响List子组件拖拽动效，所以修改为false
-    }.visibility(this.app.visible ? Visibility.Visible : Visibility.Hidden) // 消失时需要占位，所以使用显隐控制而非条件渲染。（条件渲染与显隐控制区别，参考资料：https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/performance/proper-choice-between-if-and-visibility.md/）
+    }
+    .visibility(this.app.visible ? Visibility.Visible :
+    Visibility.Hidden) // 消失时需要占位，所以使用显隐控制而非条件渲染。（条件渲染与显隐控制区别，参考资料：https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/performance/proper-choice-between-if-and-visibility.md/）
   }
 }
 
@@ -112,8 +124,10 @@ struct IconNoNameView {
  */
 class JsonObjType {
   public insertIndex: number;
+  public selectedIndex: number;
 
-  constructor(insertIndex: number) {
+  constructor(insertIndex: number, selectedIndex: number) {
     this.insertIndex = insertIndex;
+    this.selectedIndex = selectedIndex;
   }
 }

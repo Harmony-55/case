@@ -17,6 +17,7 @@ import { PRODUCT_DATA } from '../mock/IconMock';
 import { ProductDataModel } from '../model/IconModel';
 import { ProductDataSource } from '../model/DataSource';
 import { promptAction } from '@kit.ArkUI';
+import { displaySync } from '@kit.ArkGraphics2D';
 
 const COLUMNSPACE: number = 5; // column各子组件间距
 const ASPECT_RATIO: number = 1; // 图片的宽高比
@@ -27,9 +28,37 @@ const ROWSGAP: number = 12; // WaterFlow组件横向间距
 @Component
 export struct ProductList {
   private productData: ProductDataSource = new ProductDataSource();
+  private displaySync: displaySync.DisplaySync | undefined = undefined;
+  private frame: number = 1;
 
   aboutToAppear() {
-    this.productData.pushData(PRODUCT_DATA)
+    // 创建DisplaySync对象
+    this.displaySync = displaySync.create();
+    // 设置期望帧率
+    const range: ExpectedFrameRateRange = {
+      expected: 120,
+      min: 60,
+      max: 120
+    };
+    this.displaySync.setExpectedFrameRateRange(range);
+    // 添加帧回调
+    this.displaySync.on("frame", () => {
+      if (this.frame === 1) {
+        this.productData.pushData(PRODUCT_DATA.slice(0, 4))
+        this.frame += 1;
+      } else if (this.frame === 2) {
+        this.productData.pushData(PRODUCT_DATA.slice(4, PRODUCT_DATA.length));
+        this.frame += 1;
+        this.displaySync?.stop();
+      }
+    });
+    // 开启帧回调监听
+    this.displaySync.start();
+  }
+
+  aboutToDisappear(): void {
+    // 页面销毁时需要停止帧回调
+    this.displaySync?.stop();
   }
 
   build() {
@@ -37,51 +66,7 @@ export struct ProductList {
     WaterFlow() {
       LazyForEach(this.productData, (item: ProductDataModel) => {
         FlowItem() {
-          Column({ space: COLUMNSPACE }) {
-            Image(item.uri)
-              .width($r("app.integer.component_stack_icon_view_image_width"))
-              .aspectRatio(ASPECT_RATIO)
-              .objectFit(ImageFit.Contain)
-              .margin({ top: $r("app.integer.component_stack_water_flow_image_margin_top") })
-              .alignSelf(ItemAlign.Center)
-              .padding({ right: $r("app.integer.component_stack_icon_view_padding_right") })
-
-            Text(item.title)
-              .width('100%')
-              .fontSize($r("app.integer.component_stack_water_flow_title_font_size"))
-              .fontWeight(FontWeight.Bold)
-              .fontColor(Color.Black)
-
-            Text(item.price)
-              .width('100%')
-              .fontSize($r("app.integer.component_stack_water_flow_price_font_size"))
-              .offset({ x: OFFSET })// 因为￥是中文字符，上面的是中文字符，占的宽度不一样，所以需要对齐，添加offset
-              .fontWeight(FontWeight.Bold)
-              .fontColor($r('app.color.ohos_id_color_warning'))
-
-            Text(item.insurance)
-              .fontSize($r("app.integer.component_stack_water_flow_insurance_font_size"))
-              .fontColor($r('app.color.ohos_id_color_list_alert'))
-              .borderColor($r('app.color.ohos_id_color_list_alert'))
-              .borderWidth($r("app.integer.component_stack_water_flow_insurance_border_width"))
-              .borderRadius($r("app.integer.component_stack_water_flow_insurance_border_radius"))
-              .padding({
-                left: $r("app.integer.component_stack_water_flow_insurance_padding_horizontal"),
-                right: $r("app.integer.component_stack_water_flow_insurance_padding_horizontal"),
-                top: $r("app.integer.component_stack_water_flow_insurance_padding_vertical"),
-                bottom: $r("app.integer.component_stack_water_flow_insurance_padding_vertical")
-              })
-              .margin({ top: $r("app.integer.component_stack_water_flow_insurance_margin_top") })
-          }
-          .alignItems(HorizontalAlign.Start)
-          .padding({ left: $r("app.integer.component_stack_water_flow_column_padding_left") })
-          .width('100%')
-          .height($r("app.integer.component_stack_water_flow_column_height"))
-          .backgroundColor(Color.White)
-          .borderRadius($r("app.integer.component_stack_water_flow_column_border_radius"))
-          .onClick(() => {
-            promptAction.showToast({ message: $r('app.string.component_stack_other_function') });
-          });
+          ItemView({ item: item })
         }
       }, (item: ProductDataModel) => item.id.toString())
     }
@@ -92,6 +77,59 @@ export struct ProductList {
     .columnsTemplate("1fr 1fr")
     .columnsGap(COLUMNSGAP)
     .rowsGap(ROWSGAP)
-    .padding({ bottom: $r("app.integer.component_stack_water_flow_padding_bottom") })
+  }
+}
+
+@Reusable
+@Component
+struct ItemView {
+  @Require item: ProductDataModel = new ProductDataModel(0, "", "", "", "");
+
+  build() {
+    Column({ space: COLUMNSPACE }) {
+      Image(this.item.uri)
+        .width($r("app.integer.component_stack_icon_view_image_width"))
+        .aspectRatio(ASPECT_RATIO)
+        .objectFit(ImageFit.Contain)
+        .margin({ top: $r("app.integer.component_stack_water_flow_image_margin_top") })
+        .alignSelf(ItemAlign.Center)
+        .padding({ right: $r("app.integer.component_stack_icon_view_padding_right") })
+
+      Text(this.item.title)
+        .width('100%')
+        .fontSize($r("app.integer.component_stack_water_flow_title_font_size"))
+        .fontWeight(FontWeight.Bold)
+        .fontColor(Color.Black)
+
+      Text(this.item.price)
+        .width('100%')
+        .fontSize($r("app.integer.component_stack_water_flow_price_font_size"))
+        .offset({ x: OFFSET })// 因为￥是中文字符，上面的是中文字符，占的宽度不一样，所以需要对齐，添加offset
+        .fontWeight(FontWeight.Bold)
+        .fontColor($r('app.color.ohos_id_color_warning'))
+
+      Text(this.item.insurance)
+        .fontSize($r("app.integer.component_stack_water_flow_insurance_font_size"))
+        .fontColor($r('app.color.ohos_id_color_list_alert'))
+        .borderColor($r('app.color.ohos_id_color_list_alert'))
+        .borderWidth($r("app.integer.component_stack_water_flow_insurance_border_width"))
+        .borderRadius($r("app.integer.component_stack_water_flow_insurance_border_radius"))
+        .padding({
+          left: $r("app.integer.component_stack_water_flow_insurance_padding_horizontal"),
+          right: $r("app.integer.component_stack_water_flow_insurance_padding_horizontal"),
+          top: $r("app.integer.component_stack_water_flow_insurance_padding_vertical"),
+          bottom: $r("app.integer.component_stack_water_flow_insurance_padding_vertical")
+        })
+        .margin({ top: $r("app.integer.component_stack_water_flow_insurance_margin_top") })
+    }
+    .alignItems(HorizontalAlign.Start)
+    .padding({ left: $r("app.integer.component_stack_water_flow_column_padding_left") })
+    .width('100%')
+    .height($r("app.integer.component_stack_water_flow_column_height"))
+    .backgroundColor(Color.White)
+    .borderRadius($r("app.integer.component_stack_water_flow_column_border_radius"))
+    .onClick(() => {
+      promptAction.showToast({ message: $r('app.string.component_stack_other_function') });
+    });
   }
 }

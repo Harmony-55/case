@@ -17,6 +17,10 @@
       "value": 200
     },
     {
+      "name": "event_propagation_button_click_event_area_height_fold",
+      "value": 180
+    },
+    {
       "name": "event_propagation_response_text_font_size",
       "value": 14
     },

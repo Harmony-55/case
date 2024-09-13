@@ -30,3 +30,19 @@ export const APP_LIST_DATA: AppInfo[] = [
   new AppInfo($r("app.media.grid_exchange_ic_public_app12"), 'APP12'),
   new AppInfo($r("app.media.grid_exchange_ic_public_app13"), 'APP13')
 ]
+
+export const FIRST_APP_LIST_DATA: AppInfo[] = [
+  new AppInfo($r("app.media.grid_exchange_ic_public_app1"), 'APP1'),
+  new AppInfo($r("app.media.grid_exchange_ic_public_app2"), 'APP2'),
+  new AppInfo($r("app.media.grid_exchange_ic_public_app3"), 'APP3'),
+  new AppInfo($r("app.media.grid_exchange_ic_public_app4"), 'APP4'),
+  new AppInfo($r("app.media.grid_exchange_ic_public_app5"), 'APP5'),
+]
+
+export const SECOND_APP_LIST_DATA: AppInfo[] = [
+  new AppInfo($r("app.media.grid_exchange_ic_public_app11"), 'APP11'),
+  new AppInfo($r("app.media.grid_exchange_ic_public_app12"), 'APP12'),
+  new AppInfo($r("app.media.grid_exchange_ic_public_app13"), 'APP13'),
+  new AppInfo($r("app.media.grid_exchange_ic_public_app14"), 'APP14'),
+  new AppInfo($r("app.media.grid_exchange_ic_public_app15"), 'APP15'),
+]

@@ -19,7 +19,7 @@
 
 响应时延类问题首先确认响应起止点，确定这一段区域在哪里，大概是在干什么。
 
-1. 确认起点：如果为点击触发，则首先先找到应用侧的ispatchTouchEvent Type = 1，如图二红线所示：  
+1. 确认起点：如果为点击触发，则首先先找到应用侧的dispatchTouchEvent Type = 1，如图二红线所示：  
     图二 Trace起点
     ![alt text](./figures/web-analyse-1.png)
 2. 确认终点：一般以render_service侧的第一帧为终点，如图三蓝线所示：  
