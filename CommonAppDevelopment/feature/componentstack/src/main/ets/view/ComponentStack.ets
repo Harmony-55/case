@@ -38,7 +38,7 @@ const ASPECTRATIO: number = 1; // 图片的宽高比
 const OPACITY: number = 0.6; // 字体设置透明度
 const ZINDEX: number = 1; // 快截图标区域3放在最上层
 const LAYOUT_WEIGHT: number = 1; // 分配剩余空间
-const USED_HEIGHT: number = 110; // 已占用高度
+const SCROLL_OFFSET: number = 90; // 向上偏移的距离
 
 @AppRouter({ name: "componentstack/ComponentStack" })
 @Component
@@ -51,11 +51,16 @@ export struct ComponentStack {
           .width($r("app.integer.component_stack_user_portrait_width"))
           .aspectRatio(ASPECTRATIO)
           .borderRadius($r("app.integer.component_stack_user_portrait_border_radius"))
-
+          .onClick(() => {
+            promptAction.showToast({ message: $r('app.string.component_stack_other_function') });
+          });
 
         Image($r("app.media.component_stack_stack_scan"))
           .width($r("app.integer.component_stack_scan_width"))
           .aspectRatio(ASPECTRATIO)
+          .onClick(() => {
+            promptAction.showToast({ message: $r('app.string.component_stack_other_function') });
+          });
       }
       .padding({
         left: $r("app.integer.component_stack_flex_padding_left"),
@@ -65,11 +70,12 @@ export struct ComponentStack {
       .width('100%').height($r("app.integer.component_stack_flex_height"))
 
       ScrollView()
+        // 自身和子节点都响应触摸测试，不会阻塞兄弟节点的触摸测试。
+        .hitTestBehavior(HitTestMode.Transparent)
     }
     .width('100%')
-    .layoutWeight(LAYOUT_WEIGHT)
+    .height('100%')
     .backgroundColor($r('app.color.ohos_id_color_sub_background'))
-    .padding({ top: $r("app.integer.component_stack_stack_padding_top") })
   }
 }
 
@@ -117,6 +123,8 @@ struct ScrollView {
               marginTop: this.marginTop
             })
           }
+          // 自身和子节点都响应触摸测试，不会阻塞兄弟节点的触摸测试。
+          .hitTestBehavior(HitTestMode.Transparent)
           .width('100%')
           .scrollBar(BarState.Off)
           // TODO: 知识点：嵌套滚动选项。设置向前向后两个方向上的嵌套滚动模式，实现与父组件的滚动联动。
@@ -125,7 +133,7 @@ struct ScrollView {
             scrollBackward: NestedScrollMode.SELF_FIRST // 可滚动组件往起始端滚动时的嵌套滚动选项,自身先滚动，自身滚动到边缘以后父组件滚动。
           })
           // Scroll滚动子组件函数回调
-          .onScroll(() => {
+          .onDidScroll(() => {
             // TODO: 知识点: Scroll组件绑定onScroll事件，然后在此方法里改变该组件的margin和opacity属性值的大小实现组件移动和隐显
             // 性能知识点: onScroll属于频繁回调，不建议在onScroll做耗时和冗余操作
             const yOffset: number = this.scroller2.currentOffset().yOffset;
@@ -152,17 +160,21 @@ struct ScrollView {
             }
           })
         }
+        .layoutWeight(LAYOUT_WEIGHT)
       }
       .height('100%')
       .width('100%')
-      .margin({ top: $r("app.integer.component_stack_margin_search_view") }) // 不遮挡搜索栏
+      .margin({ top: $r("app.integer.component_stack_margin_search_view") }) // 不遮挡头像和扫码按钮
     }
-    .padding({ left: $r("app.integer.component_stack_scroll_padding"), right: $r("app.integer.component_stack_scroll_padding") })
+    .padding({
+      left: $r("app.integer.component_stack_scroll_padding"),
+      right: $r("app.integer.component_stack_scroll_padding")
+    })
     .width('100%')
     .height('100%')
     .scrollBar(BarState.Off)
     // Scroll滚动父组件函数回调
-    .onScroll(() => {
+    .onDidScroll(() => {
       // 获取滑动距离
       const yOffset: number = this.scroller.currentOffset().yOffset;
       // this.searchHeight 随 yOffset变化的公式。按需调整。
@@ -232,13 +244,11 @@ struct BottomView {
   @Prop ratio: number; // 快截图标区域2 缩小比例
   @Prop height2: number; // 快截图标区域2 高度
   @Prop marginTop: number; // 快截图标区域2 顶部偏移量
-  @StorageLink('statusHeight') statusHeight: number = 0; // 状态栏的高度
-  @StorageLink('bottomHeight') bottomHeight: number = 0; // 底部安全区高度
-  @StorageLink('screenHeight') screenHeight: number = 0; // 当前窗口高度
 
   build() {
     Column() {
       Row() {
+        // 上图下文字透明背景样式
         IconList2({ ratio: this.ratio })
       }
       .width('100%')
@@ -248,7 +258,7 @@ struct BottomView {
       // 商品列表组件
       ProductList()
         .width('100%')
-        .height(px2vp(this.screenHeight - this.statusHeight - this.bottomHeight) - USED_HEIGHT)
+        .height(`calc((100% + ${SCROLL_OFFSET}vp ))`)
     }
     .margin({ top: this.marginTop }) // 防止遮挡IconList1
   }

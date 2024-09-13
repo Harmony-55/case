@@ -115,7 +115,7 @@ analogclock                             // har类型
 
 ### 模块依赖
 
-[路由管理模块](../../feature/routermodule)
+[路由管理模块](../../common/routermodule)
 
 [utils](../../common/utils)
 

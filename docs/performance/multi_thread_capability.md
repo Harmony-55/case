@@ -398,7 +398,7 @@ workerPort.onmessage = (e: MessageEvents): void => {
 
 在应用程序运行过程中，由于主线程执行数据库查询操作耗时过长，且频繁进行多次此类查询，导致主线程负担加重，无法及时完成界面渲染任务。由此引发的后果是，界面的更新与展示严重受阻，出现明显的卡顿现象，严重影响了用户交互体验与应用程序的整体性能表现。
 
-如下图所示，在对3000条数据进行查询的过程中，整个任务总耗时接近8秒。其中，“getListFromResultSet”函数负责查询结果数据格式化，其执行时间超过1秒；而用于检测数据库元素是否存在重复的“includes”方法，其运行时间超过5秒，这两项操作的显著耗时，成为导致滑动操作卡顿的关键因素。
+如下图所示，在对3000条数据进行查询的过程中，整个任务总耗时接近8秒。其中，`getListFromResultSet`函数负责查询结果数据格式化，其执行时间超过1秒；而用于检测数据库元素是否存在重复的`includes`方法，其运行时间超过5秒，这两项操作的显著耗时，成为导致滑动操作卡顿的关键因素。
 
 ![数据库查询耗时图](figures/multi_thread_capability_search_rdb.PNG)
 
@@ -429,7 +429,7 @@ export async function taskPoolExecuteInsert(context: common.Context, contact: Co
     let task: taskPool.Task = new taskPool.Task(insert, context, contact); // insert函数调用 需使用装饰器@Concurrent
     await taskPool.execute(task);
   } catch (err) {
-    Logger.error(TAG, 'insert error:' + JSON.stringify(err));
+    Logger.error(TAG, 'insert error:' + `${err}`);
   }
 }
 ```
@@ -444,7 +444,7 @@ export async function taskPoolExecuteBatchInsert(context: common.Context, array:
     let task: taskPool.Task = new taskPool.Task(batchInsert, context, array); // batchInsert函数调用 需使用装饰器@Concurrent
     await taskPool.execute(task);
   } catch (err) {
-    Logger.error(TAG, 'batch insert error:' + JSON.stringify(err));
+    Logger.error(TAG, 'batch insert error:' + `${err}`);
   }
 }
 ```
@@ -463,7 +463,7 @@ export async function taskPoolExecuteQuery(context: common.Context): Promise<Arr
     let result: Array<Contact> = await taskPool.execute(task) as Array<Contact>;
     return result;
   } catch (err) {
-    Logger.error(TAG, 'query error:' + JSON.stringify(err));
+    Logger.error(TAG, 'query error:' + `${err}`);
     return [];
   }
 }

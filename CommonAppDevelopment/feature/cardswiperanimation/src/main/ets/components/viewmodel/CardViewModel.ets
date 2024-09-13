@@ -68,7 +68,6 @@ export default struct CardComponent {
         })
         // TODO 知识点：geometryTransition通过id参数绑定两个组件转场关系，实现一镜到底动画
         .geometryTransition(this.cardIndex.toString(), { follow: true })
-        .transition(TransitionEffect.OPACITY.animation({ duration: Constants.DURATION, curve: Curve.Friction }))
         .margin({ left: this.cardOffset })
         .animation({
           curve: Curve.Friction,
@@ -85,7 +84,13 @@ export default struct CardComponent {
         .bindContentCover(
           this.isPhotoShow,
           this.photoShowBuilder(this.cardInfo.src, this.cardIndex.toString()),
-          { backgroundColor: $r('app.color.photo_preview_build_background'), modalTransition: ModalTransition.ALPHA }
+          {
+            backgroundColor: $r('app.color.photo_preview_build_background'),
+            modalTransition: ModalTransition.ALPHA,
+            transition: TransitionEffect.OPACITY.animation({
+              duration: Constants.DURATION, curve: Curve.Friction
+            })
+          }
         )
         .onTouch((event) => {
           if (event) {
@@ -119,10 +124,9 @@ export default struct CardComponent {
     .onClick(() => {
       this.animateFunc();
     })
-    .transition(TransitionEffect.asymmetric(
-      TransitionEffect.opacity(Constants.OPACITY),
-      TransitionEffect.OPACITY
-    ))
+    .transition(TransitionEffect.OPACITY.animation({
+      duration: Constants.DURATION, curve: Curve.Friction
+    }))
   }
 
   animateFunc() {

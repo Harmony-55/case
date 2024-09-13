@@ -2,21 +2,132 @@
 
 ## 简介
 
-在应用开发中，有的页面需要在列表中加载大量的数据，就会导致组件数量较多或者嵌套层级较深，从而引起组件负载加重，绘制耗时增长。虽然可以通过组件复用避免组件重复创建，但是如果每个列表项中包含的组件较多，在滑动的时候列表项就会一次性加载大量的数据，可能引起卡顿掉帧等性能问题。
+在应用开发中，有的页面需要在列表中加载大量的数据，就会导致组件数量较多或者嵌套层级较深，从而引起组件负载加重，绘制耗时增长。虽然可以通过组件复用避免组件重复创建，但是如果每个列表项中包含的组件较多，在转场或者列表滑动的时候列表项就会一次性加载大量的数据，可能引起卡顿掉帧等性能问题。
 
-## 问题场景
+## 转场场景
+
+由于业务需求，从当前页面进入一个新页面时，会有转场动画播放，并且在动画首帧中加载新页面所需要的数据。如果数据量较多，那么动画首帧的响应时延就会变长，导致后面的动画帧延迟播放，产生卡顿的情况。
+
+![动画](images/highly-loaded-component-render-1.gif)
+
+### 解决思路
+
+既然转场时一次性加载大量的数据会导致卡顿情况，那么将数据拆分成多份并分批次进行加载就是一种解决思路。ArkTS中提供了[DisplaySync（可变帧率）](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-graphics-displaysync-0000001813575980)，可以设置帧回调监听，让开发者在不同的帧中进行一些操作，这样就可以将本来在一帧中加载的数据分到多帧中加载，减少动画首帧的响应时间，降低完成时延。
+
+### 常规代码
+
+在自定义列表组件中一次性加载全部数据，可参考[组件堆叠场景](../../CommonAppDevelopment/feature/componentstack)中的具体实现。
+
+```
+// CommonAppDevelopment/feature/componentstack/src/main/ets/view/ProductList.ets
+@Component
+export struct ProductList {
+  private productData: ProductDataSource = new ProductDataSource();
+
+  aboutToAppear(): void {
+    this.productData.pushData(PRODUCT_DATA)
+  }
+
+  build() {
+    WaterFlow() {
+      LazyForEach(this.productData, (item: ProductDataModel) => {
+        FlowItem() {
+          ItemView({ item: item })
+        }
+      }, (item: ProductDataModel) => item.id.toString())
+    }
+    ...
+  }
+}
+```
+
+这段代码里，在aboutToAppear()接口中，将数据放入productData中，并通过瀑布流加载。编译运行后，可以通过Trace图看到，转场动画的首帧（235970）耗时21ms左右，这是因为在点击进入页面时将6条数据全部放入瀑布流，在235970帧中需要计算6个子组件的尺寸，导致了响应时间增长。如果数据量更大，那么这个时间会变得更长，动画的卡顿效果就会更加明显。
+
+![image-20240717183013984](images/highly_loaded_component_transition_normal.png)
+
+### 优化代码
+
+在aboutToAppear()接口中添加DisplaySync的帧回调，并将数据拆分进行加载。
+
+```
+@Component
+export struct ProductList {
+  private productData: ProductDataSource = new ProductDataSource();
+  private displaySync: displaySync.DisplaySync | undefined = undefined;
+  private frame: number = 1;
+
+  aboutToAppear(): void {
+    // 创建DisplaySync对象
+    this.displaySync = displaySync.create();
+    // 设置期望帧率
+    const range: ExpectedFrameRateRange = {
+      expected: 120,
+      min: 60,
+      max: 120
+    };
+    this.displaySync.setExpectedFrameRateRange(range);
+    // 添加帧回调
+    this.displaySync.on("frame", () => {
+      if (this.frame === 1) {
+        hiTraceMeter.startTrace('firstFrame', 1);
+        this.productData.pushData(PRODUCT_DATA.slice(0, 2))
+        this.frame += 1;
+        hiTraceMeter.finishTrace('firstFrame', 1);
+      } else if (this.frame === 2) {
+        hiTraceMeter.startTrace('secondFrame', 2);
+        this.productData.pushData(PRODUCT_DATA.slice(2, PRODUCT_DATA.length));
+        hiTraceMeter.finishTrace('secondFrame', 2);
+        this.frame += 1;
+        this.displaySync?.stop();
+      }
+    });
+    // 开启帧回调监听
+    this.displaySync.start();
+  }
+
+  aboutToDisappear(): void {
+    // 页面销毁时需要停止帧回调
+    this.displaySync?.stop();
+  }
+
+  build() {
+    // TODO: 知识点：瀑布流容器，由“行”和“列”分割的单元格所组成，通过容器自身的排列规则，将不同大小的“项目”自上而下，如瀑布般紧密布局。
+    WaterFlow() {
+      LazyForEach(this.productData, (item: ProductDataModel) => {
+        FlowItem() {
+          ItemView({ item: item })
+        }
+      }, (item: ProductDataModel) => item.id.toString())
+    }
+    .nestedScroll({
+      scrollForward: NestedScrollMode.PARENT_FIRST,
+      scrollBackward: NestedScrollMode.SELF_FIRST
+    })
+    .columnsTemplate("1fr 1fr")
+    .columnsGap(COLUMNSGAP)
+    .rowsGap(ROWSGAP)
+    .padding({ bottom: $r("app.integer.component_stack_water_flow_padding_bottom") })
+  }
+}
+```
+
+在这段代码中，aboutToAppear()接口中并没有一次性加载全部数据，而是将数据拆分，在帧回调中分成2次进行加载。编译运行后，通过Trace图可以看到，动画首帧（232011）的耗时是12ms。相较于优化前的代码，不再是首帧占据大量的时间，而是将耗时分摊到了后面的动画帧中。在点击进入页面时，只放入了2条数据，所以232011帧的Measure[WaterFlow]只需要计算2个子组件的尺寸，并将剩余的4条数据放入productData，让后面的一帧（232013）计算剩余子组件的尺寸。当数据量更大时，可以将数据进行更多次拆分，将不会直接出现在屏幕上的数据放到第二帧或者第三帧中进行加载，降低首帧的响应时延，进而减少转场动画的卡顿现象。
+
+![image-20240717183924458](images/highly_loaded_component_transition_displaysync.png)
+
+## 滑动场景
 
 在日历应用中，需要在一个List里面加载每个月的全部天数，包括公历和农历日期，这样在一个Item中就会有最少58条数据加载，也就相当于需要58个组件。当列表滑动的时候，通过[组件复用](component-recycle.md)的aboutToReuse()接口设置新的数据，就会导致可能有58个组件一起刷新，可能会引起掉帧卡顿现象。
 
 ![image-20240507183126622](figures/highly_loaded_component_render_0.gif)
 
-## 解决思路
+### 解决思路
 
 由于一次性加载大量数据、刷新大量组件会导致卡顿丢帧，那么减少一次性加载的数据量就是一种解决方法。但是由于业务需求，需要加载的数据总量和绘制的组件数量是不能减少的，那么只能想办法将数据进行拆分，将和数据相关的组件分成多次进行绘制。ArkTS中提供了[DisplaySync（可变帧率）](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-graphics-displaysync-0000001813575980)，支持开发者设置回调监听，可以在回调里做一些数据的处理，在每一帧中加载少量的数据，减少卡顿或者滑动动画的掉帧现象。
 
-## 优化示例
+### 优化示例
 
-### 常规代码
+#### 常规代码
 
 通常情况下，会在aboutToReuse()中设置新的数据，并一次性绘制所有的组件。
 
@@ -98,7 +209,7 @@ struct ItemView {
 
 ![image-20240507184557969](figures/highly_loaded_component_render_3.png)
 
-### 优化代码
+#### 优化代码
 
 通过DisplaySync中的帧回调方法，将数据拆分到每一帧中进行加载和绘制。此处只需要修改自定义子组件ItemView中加载数据的方式，所以与常规代码中相同的部分进行了省略。
 
@@ -208,6 +319,36 @@ aboutToReuse(params: Record<string, Object>): void {
 图7
 
 ![image-20240507200236522](figures/highly_loaded_component_render_7.png)
+
+#### 不建议锁定最高帧率运行
+
+不建议将ExpectedFrameRateRange中的expected、min、max都设置为120，否则会干扰系统的可变帧率机制运行，产生不必要的负载，进而影响到整机的性能和功耗。
+
+**反例**
+
+```ts
+let sync = displaySync.create();
+sync.setExpectedFrameRateRange({
+  expected: 120,
+  min: 120,
+  max: 120
+})
+```
+**正例**
+```ts
+let sync = displaySync.create();
+sync.setExpectedFrameRateRange({
+  expected: 60,
+  min: 0,
+  max: 60
+})
+```
+
+主要原因有以下三点：
+
+1. ExpectedFrameRateRange中关键参数是expected（期望帧率），系统会优先按照expected设置的帧率执行。当系统难以满足expected帧率诉求时，会在min和max之间选一个更合适的帧率给到应用。
+2. 如果应用锁定120HZ，系统会优先满足应用的显式设置，按照120帧运行。此时手机功耗会显著增加，长时间运行会引起手机过热等严重影响用户体验的问题。同时也由于不必要的高帧率，会额外占据更多的算力，可能导致其他场景的响应受到不必要的延迟。
+3. 如果系统持续按照120HZ运行，从某种意义上来说此时系统的可变帧率能力已失效，这显然与可变帧率的设计原则不相符。
 
 ## 总结
 

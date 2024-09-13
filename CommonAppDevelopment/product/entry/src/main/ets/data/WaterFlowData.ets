@@ -52,7 +52,7 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.water_ripples'), '听歌识曲水波纹案例', 'waterripples/WaterRipples', '动效', 1),
   new SceneModuleInfo($r('app.media.music_player'), '折叠屏适配音乐播放器', 'foldablescreencases/MusicPlayerPage', '动效', 3),
   new SceneModuleInfo($r('app.media.image_comment'), '发布图片评论', 'imagecomment/ImageCommentView', 'UI布局'),
-  new SceneModuleInfo($r('app.media.component_stack'), '组件堆叠', 'componentstack/ComponentStack', 'UI布局'),
+  new SceneModuleInfo($r('app.media.component_stack'), '滚动吸顶效果实现案例', 'componentstack/ComponentStack', 'UI布局'),
   new SceneModuleInfo($r('app.media.native_image2sandbox'), 'native保存图片到沙箱', 'nativesavepictosandbox/NativePictureToSandboxView', 'Native'),
   new SceneModuleInfo($r('app.media.custom_view'), '自定义视图实现Tab效果', 'customview/CustomView', 'UI布局'),
   new SceneModuleInfo($r('app.media.drag_and_exchange'), 'Grid和List内拖拽交换子组件位置', 'dragandexchange/Launcher', '动效'), // 此案例以升级成：网格元素交换案例 + 列表项交换案例
@@ -128,5 +128,21 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r("app.media.custom_stepper"), '自定义Stepper', 'customstepper/CustomStepperView', 'UI布局', 2),
   new SceneModuleInfo($r("app.media.search_swiper"), '搜索框热搜词自动滚动', 'searchswiper/SearchSwiper', '动效', 2),
   new SceneModuleInfo($r("app.media.highly_loaded_component_render"), '合理处理高负载组件的渲染文章示例代码', 'highlyloadedcomponentrender/MainPage', '性能示例', 5),
-  new SceneModuleInfo($r("app.media.video_linkage_list"), '视频卡片和列表区域的联动滚动', 'videolinkagelist/VideoLinkageListView', 'UI布局', 4)
+  new SceneModuleInfo($r("app.media.video_linkage_list"), '视频卡片和列表区域的联动滚动', 'videolinkagelist/VideoLinkageListView', 'UI布局', 4),
+  new SceneModuleInfo($r("app.media.navdestination_dialog"), 'NavDestination弹窗', "navdestinationdialog/NavDestinationDialog", 'UI布局', 2),
+  new SceneModuleInfo($r("app.media.custom_keyboard_to_h5"), 'H5页面调用自定义输入法案例', "customkeyboardtoh5/CustomKeyboardToH5", '其他', 2),
+  new SceneModuleInfo($r("app.media.custom_reusable_pool"), '全局自定义组件复用实现案例', 'customreusablepool/BuilderNodePoolDemo', '性能示例', 5),
+  new SceneModuleInfo($r("app.media.swiper_component"), '多层级轮播图方案', "swipercomponent/SwiperComponent", '动效', 2),
+  new SceneModuleInfo($r("app.media.send_message"), '发短信案例', "sendmessage/MessageView", '其他', 2),
+  new SceneModuleInfo($r("app.media.operate_rdb_in_taskpool"), '在TaskPool线程中操作关系型数据库实现案例', "operaterdbintaskpool/OperateRDBInTaskPool", '性能示例', 3),
+  new SceneModuleInfo($r('app.media.palette'), '调色板案例', 'palette/PaletteMainPage', '其他', 2),
+  new SceneModuleInfo($r("app.media.skeleton_diagram"), '骨架屏实现案例', "skeletondiagram/SkeletonDiagram", 'UI布局', 2),
+  new SceneModuleInfo($r("app.media.image_mosaic"), '图片编辑实现马赛克效果', 'imagemosaic/ImageMosaicView', '其他', 2),
+  new SceneModuleInfo($r("app.media.calendar_switch"), '日历切换案例', "calendarswitch/CalendarSwitch", 'UI布局', 2),
+  new SceneModuleInfo($r("app.media.video_screen_direction_switching"), '视频横竖屏切换案例', "videoscreendirectionswitching/VideoScreenDirectionSwitching", '动效'),
+  new SceneModuleInfo($r("app.media.custom_draw_tabbar"), '自定义TabBar页签凸起和凹陷案例', "customdrawtabbar/CustomDrawTabbar", 'UI布局', 2),
+  new SceneModuleInfo($r("app.media.eraser"), '橡皮擦案例', "eraser/EraserMainPage", '其他', 2),
+  new SceneModuleInfo($r("app.media.bluetooth_client"), '蓝牙实现服务端和客户端通讯', "bluetooth/BluetoothView", '其他', 4),
+  new SceneModuleInfo($r("app.media.imperative_dynamic_layouts"), '使用ArkUI的FrameNode扩展实现动态布局类框架', "imperativedynamiclayouts/ImperativeView", '性能示例', 4),
+new SceneModuleInfo($r('app.media.video_list_autoplay'), '滑动视频自动播放', 'videolistautoplay/VideoListAutoplay', '其他', 2)
 ]

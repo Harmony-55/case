@@ -22,7 +22,7 @@
   "license": "Apache-2.0",
   "dependencies": {
     // 路由管理模块
-    "@ohos/dynamicsrouter": "file:../../feature/routermodule",
+    "@ohos/dynamicsrouter": "file:../../common/routermodule",
     // 公共模块
     "@ohos/base": "file:../../common/utils"
   }

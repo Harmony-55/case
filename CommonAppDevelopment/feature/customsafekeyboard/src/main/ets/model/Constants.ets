@@ -744,6 +744,7 @@ export const specialKeyData: IKeyAttribute[] = [
     value: '@',
     fontSize: 16,
     fontColor: Color.White,
+    type: EKeyType.INPUT,
     backgroundColor: Color.Gray,
     position: [0, 0, 2, 3],
   },

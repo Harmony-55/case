@@ -30,7 +30,7 @@
 
 ```html
 <!-- nativeembed_view.html -->
-...
+<!-- ... -->
   <body>
     <div>
       <div id="bodyId">
@@ -65,14 +65,14 @@
     </script>
 
   </body>
-...
+<!-- ... -->
 ```
 
 上图中，搜索框+下方列表的原生商城组件如下：
 
 ```typescript
 // SearchComponent.ets
-...
+// ...
 @Component
 export struct SearchComponent {
   @Prop params: Params;
@@ -136,7 +136,7 @@ export struct SearchComponent {
   }
 }
 
-...
+// ...
 ```
 
 ### Web加载原生组件三种方案的对比 
@@ -215,9 +215,9 @@ export struct SearchComponent {
         postStringToApp('shop_search_click')
     })
 
-    ...
+    // ...
     // 其余相关节点
-    ...
+    // ...
 
     let imageNodeList = []; // 商城node节点列表
     imageNodeData.forEach(item => {
@@ -255,9 +255,9 @@ export struct SearchComponent {
           .backgroundColor('#F1F3F5')
           .zoomAccess(false)// 不允许执行缩放
           .onPageEnd(() => { 
-            ...
+            // ...
             // 里面放下一步的内容
-            ...
+            // ...
           })
         if (this.isWebInit) {
           Column() {
@@ -371,9 +371,9 @@ export struct SearchComponent {
       .zoomAccess(false)// 不允许执行缩放
       .enableNativeEmbedMode(true) // 开启同层渲染模式
       .onNativeEmbedLifecycleChange((embed) => {
-        ...
+        // ...
         // 此处进行下一步
-        ...
+        // ...
       })
       .onNativeEmbedGestureEvent((touch) => { 
         // 获取同层渲染组件触摸事件信息

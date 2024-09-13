@@ -18,11 +18,11 @@
  */
 export class SwiperData {
   imageSrc: Resource;
-  name: string;
+  name: ResourceStr;
   appUri: string;;
   param: string;
 
-  constructor(imageSrc: Resource, name: string, appUri: string, param?: string) {
+  constructor(imageSrc: Resource, name: ResourceStr, appUri: string, param?: string) {
     this.imageSrc = imageSrc;
     this.name = name;
     this.appUri = appUri;

@@ -31,6 +31,7 @@ let videoIndex: number = 0;
 export struct VideoSwiper {
   private swiperController: SwiperController = new SwiperController();
   @State playBoo: boolean = true; // 是否为播放状态
+  @State changeVideo: boolean = false; // 是否在切换视频
   @State index: number = 0; // 当前视频下标
   @StorageProp('isShowGlobalStateDialog') isShowGlobalStateDialog: boolean = false; // 是否展示全局弹窗
   private data: VideoNew = new VideoNew();
@@ -59,7 +60,7 @@ export struct VideoSwiper {
       description: '#栈桥',
       time: '2024-1-2 10:52',
       controller: new VideoController(),
-      auto: false,
+      auto: true,
       duration: 0,
       head: $r("app.media.shortvideo_photo35"),
       likeCount: '7890',
@@ -77,7 +78,7 @@ export struct VideoSwiper {
       description: '生活不止眼前的苟且，还有诗和远方',
       time: '2024-1-2 16:03',
       controller: new VideoController(),
-      auto: false,
+      auto: true,
       duration: 0,
       head: $r("app.media.shortvideo_photo37"),
       likeCount: '4567',
@@ -145,7 +146,8 @@ export struct VideoSwiper {
                   controller: item.controller
                 })
                   .width($r('app.string.shortvideo_hundred_percent'))
-                  .height(this.isShowGlobalStateDialog ? $r('app.string.shortvideo_fifty_percent') : $r('app.string.shortvideo_hundred_percent'))
+                  .height(this.isShowGlobalStateDialog ? $r('app.string.shortvideo_fifty_percent') :
+                  $r('app.string.shortvideo_hundred_percent'))
                   .animation({ duration: Constants.NUMBER_200 })
                   .objectFit(ImageFit.Contain)// 保持宽高比进行缩小或者放大，使得图片完全显示在显示边界内
                   .loop(true)
@@ -153,15 +155,21 @@ export struct VideoSwiper {
                   .controls(false)// 控制视频播放的控制栏是否显示
                   .onPrepared((e) => { // 准备事件回调
                     item.duration = e.duration;
-                    logger.info(TAG, 'onPrepared index=' + item.index.toString() + ', isplay=' + item.play.toString() + ', SwiperIndex=' + videoIndex.toString() + ', duration=' + e.duration.toString());
+                    logger.info(TAG, 'onPrepared index=' + item.index.toString() + ', isplay=' + item.play.toString() +
+                      ', SwiperIndex=' + videoIndex.toString() + ', duration=' + e.duration.toString());
                   })
                   .onStart(() => {
-                    logger.info(TAG, 'onStart index=' + item.index.toString() + ', isplay=' + item.play.toString() + ', SwiperIndex = ' + videoIndex.toString());
+                    logger.info(TAG, 'onStart index=' + item.index.toString() + ', isplay=' + item.play.toString() +
+                      ', SwiperIndex = ' + videoIndex.toString());
                     item.play = true;
+                    if (this.changeVideo) {
+                      this.changeVideo = !this.changeVideo;
+                    }
                     this.playBoo = this.data.getData(this.index).play;
                   })
                   .onPause(() => {
-                    logger.info(TAG, 'onPause index=' + item.index.toString() + ', isplay=' + item.play.toString() + ', SwiperIndex = ' + videoIndex.toString());
+                    logger.info(TAG, 'onPause index=' + item.index.toString() + ', isplay=' + item.play.toString() +
+                      ', SwiperIndex = ' + videoIndex.toString());
                     item.play = false;
                     this.playBoo = this.data.getData(this.index).play;
                   })
@@ -169,15 +177,19 @@ export struct VideoSwiper {
                     if (e !== undefined) {
                       const isPlayFinish: boolean = ((e.time === item.duration) ? true : false);
                       if (isPlayFinish) {
-                        logger.debug(TAG, 'onUpdate index=' + item.index.toString() + ', isplay=' + item.play.toString() + ', SwiperIndex=' + videoIndex.toString() + ' duration=' + e.time.toString());
+                        logger.debug(TAG,
+                          'onUpdate index=' + item.index.toString() + ', isplay=' + item.play.toString() +
+                            ', SwiperIndex=' + videoIndex.toString() + ' duration=' + e.time.toString());
                       }
                     }
                   })
                   .onFinish(() => {
-                    logger.info(TAG, 'onFinish index=' + item.index.toString() + ', isplay=' + item.play.toString() + ', SwiperIndex=' + videoIndex.toString());
+                    logger.info(TAG, 'onFinish index=' + item.index.toString() + ', isplay=' + item.play.toString() +
+                      ', SwiperIndex=' + videoIndex.toString());
                   })
                   .onError(() => {
-                    logger.error(TAG, 'onError, index=' + item.index.toString() + ', isplay=' + item.play.toString() + ', SwiperIndex=' + videoIndex.toString());
+                    logger.error(TAG, 'onError, index=' + item.index.toString() + ', isplay=' + item.play.toString() +
+                      ', SwiperIndex=' + videoIndex.toString());
                   })
                   .onClick(() => {
                     if (this.isShowGlobalStateDialog) {
@@ -192,7 +204,9 @@ export struct VideoSwiper {
                   })// 组件可见区域变化事件
                   .onVisibleAreaChange([0.0, 1.0], (isVisisble: boolean, currentRatio: number) => {
                     // 通过设置ratios为[0.0, 1.0]，实现当组件完全显示或完全消失在屏幕中时触发回调
-                    logger.info(TAG, 'onVisibleAreaChange index=' + item.index.toString() + ', isplay=' + item.play.toString() + ', SwiperIndex=' + videoIndex.toString() + ', visble=' + isVisisble.toString());
+                    logger.info(TAG,
+                      'onVisibleAreaChange index=' + item.index.toString() + ', isplay=' + item.play.toString() +
+                        ', SwiperIndex=' + videoIndex.toString() + ', visble=' + isVisisble.toString());
                     if (isVisisble && currentRatio >= 1.0 && item.index === videoIndex) {
                       item.controller.start();
                     }
@@ -210,7 +224,12 @@ export struct VideoSwiper {
               }.width('100%').height('100%').padding($r("app.integer.shortvideo_stack_padding"))
 
               // 展示视频播放界面左下角作者名字、作品描述等相关信息
-              VideoDes({ name: item.name, description: item.description, hotspot: item.hotspot, time: item.time })
+              VideoDes({
+                name: item.name,
+                description: item.description,
+                hotspot: item.hotspot,
+                time: item.time
+              })
                 .margin({ bottom: $r("app.integer.shortvideo_video_des_margin_bottom") })
               Row() {
                 Row() {
@@ -267,7 +286,7 @@ export struct VideoSwiper {
 
             }.width('100%').height('100%').padding(0)
 
-            if (!this.playBoo) {
+            if (!this.playBoo && !this.changeVideo) {
               Image($r("app.media.shortvideo_pau"))
                 .height($r("app.integer.shortvideo_play_icon_size"))
                 .width($r("app.integer.shortvideo_play_icon_size"))
@@ -297,9 +316,12 @@ export struct VideoSwiper {
        */
       .curve(curves.interpolatingSpring(-1, 1, 328, 34))
       .onAnimationStart((index: number, targetIndex: number, extraInfo: SwiperAnimationEvent) => {
-        logger.info(TAG, 'onAnimationStart old index=' + index.toString() + ', isplay=' + this.data.getData(index).play.toString() + ', new index=' + targetIndex.toString());
+        logger.info(TAG,
+          'onAnimationStart old index=' + index.toString() + ', isplay=' + this.data.getData(index).play.toString() +
+            ', new index=' + targetIndex.toString());
         // 跳转之前停止当前视频
         this.data.getData(index).controller.pause();
+        this.changeVideo = true;
       })
       .onChange(async (index) => {
         this.index = index;
@@ -307,7 +329,9 @@ export struct VideoSwiper {
         this.data.getData(this.index).controller.start();
         this.playBoo = true;
         videoIndex = index;
-        logger.info(TAG, 'onChange New index=' + this.index.toString() + ', isplay=' + this.data.getData(this.index).play.toString() + ', SwiperIndex=' + videoIndex.toString());
+        logger.info(TAG,
+          'onChange New index=' + this.index.toString() + ', isplay=' + this.data.getData(this.index).play.toString() +
+            ', SwiperIndex=' + videoIndex.toString());
       })
     }
     .width('100%')

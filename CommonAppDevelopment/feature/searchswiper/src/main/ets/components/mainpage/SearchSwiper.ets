@@ -131,13 +131,14 @@ export struct SearchSwiper {
             .width($r('app.string.search_swiper_full_width'))
             .height($r('app.integer.search_swiper_input_height'))
         }
-        .width($r('app.string.search_swiper_input_width'))
+        .layoutWeight(LAYOUT_WEIGHT)
         .height($r('app.integer.search_swiper_stack_height'))
 
         Button($r('app.string.search_swiper_button'))
-          .layoutWeight(LAYOUT_WEIGHT)
+          .width($r('app.integer.search_swiper_button_width'))
           .margin({ left: $r('app.integer.search_swiper_button_left') })
           .height($r('app.integer.search_swiper_input_height'))
+          .fontSize($r('app.integer.search_swiper_button_size'))
           .onClick(() => {
             // 可选择在此时通过判断搜索框是否有内容来选择提交搜索框内容或当前热搜关键字。
             if (!this.textData) {

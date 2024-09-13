@@ -120,7 +120,7 @@
     },
     {
       "name": "routermodule",
-      "srcPath": "./feature/routermodule"
+      "srcPath": "./common/routermodule"
     },
     {
       "name": "pageturninganimation",
@@ -509,6 +509,66 @@
     {
       "name": "videolinkagelist",
       "srcPath": "./feature/videolinkagelist"
+    },
+    {
+      "name": "customkeyboardtoh5",
+      "srcPath": "./feature/customkeyboardtoh5"
+    },
+    {
+      "name": "customreusablepool",
+      "srcPath": "./feature/perfermance/customreusablepool"
+    },
+    {
+      "name": "operaterdbintaskpool",
+      "srcPath": "./feature/perfermance/operaterdbintaskpool"
+    },
+    {
+      "name": "sendmessage",
+      "srcPath": "./feature/sendmessage"
+    },
+    {
+      "name": "palette",
+      "srcPath": "./feature/palette",
+    },
+    {
+      "name": "skeletondiagram",
+      "srcPath": "./feature/skeletondiagram",
+    },
+    {
+      "name": "imagemosaic",
+      "srcPath": "./feature/imagemosaic",
+    },
+    {
+      "name": "calendarswitch",
+      "srcPath": "./feature/calendarswitch",
+    },
+    {
+      "name": "videoscreendirectionswitching",
+      "srcPath": "./feature/videoscreendirectionswitching"
+    },
+    {
+      "name": "customdrawtabbar",
+      "srcPath": "./feature/customdrawtabbar",
+    },
+    {
+      "name": "eraser",
+      "srcPath": "./feature/eraser",
+    },
+    {
+      "name": "bluetooth",
+      "srcPath": "./feature/bluetooth",
+    },
+    {
+      "name": "imperativedynamiclayouts",
+      "srcPath": "./feature/perfermance/imperativedynamiclayouts",
+    },
+    {
+      "name": "customdecoration",
+      "srcPath": "./feature/customdecoration",
+    },
+    {
+      "name": "videolistautoplay",
+      "srcPath": "./feature/videolistautoplay",
     }
   ]
 }

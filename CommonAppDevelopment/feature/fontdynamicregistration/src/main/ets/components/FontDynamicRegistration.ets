@@ -15,7 +15,8 @@
 
 import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { request } from '@kit.BasicServicesKit';
-import { font } from '@kit.ArkUI';
+import { font, promptAction } from '@kit.ArkUI';
+import { connection } from '@kit.NetworkKit';
 import fs from '@ohos.file.fs';
 import { logger } from '@ohos/common';
 
@@ -24,29 +25,24 @@ import { logger } from '@ohos/common';
 const TAG: string = 'FontDynamicRegistration'
 
 // 字体下载链接
-const URL: string = "https://gitee.com/coufran/font-online/raw/master/fonts/SourceHanSerif/SourceHanSerif-ExtraLight.otf";
+const URL: string =
+  "https://gitee.com/coufran/font-online/raw/master/fonts/SourceHanSerif/SourceHanSerif-ExtraLight.otf";
 //字体文件名
 const FILE_NAME: string = '/font.TTF';
 // 字体下载目录
 const CACHE_DIR: string = getContext().cacheDir;
 // 下载文件头
 const DOWNLOAD_HEADER: string = 'file://';
-const PROGRESS_CONTENT: string = '思源宋体';
-const PROGRESS_CONTENT_START_DOWNLOADING: string = '准备中...';
 const DIVIDER_STROKEWIDTH: number = 1;
 
 @AppRouter({ name: "fontdynamicregistration/FontDynamicRegistration" })
 @Preview
 @Component
 export struct FontDynamicRegistration {
+  @State buttonEnabled :boolean = true;
+  @State buttonSelection :number = 0;
   @State targetFont: ResourceStr = $r('app.string.fontdynamicregistration_font_sans');
-  //进度条进度
-  @State downloadTotal: number = 0;
-  @State downloadNow: number = 0;
-  @State progressContent: string | undefined = PROGRESS_CONTENT;
-  @State progressColor: ResourceColor = $r('app.color.fontdynamicregistration_progress_normal');
-  @State progressFontColor: ResourceColor = $r('app.color.fontdynamicregistration_progress_font_normal');
-  @State progressBgColor: ResourceColor = $r('app.color.fontdynamicregistration_progress_bg_normal');
+  @State buttonContent: ResourceStr = $r('app.string.fontdynamicregistration_font_SourceHanSerif');
 
   build() {
     Column() {
@@ -94,21 +90,24 @@ export struct FontDynamicRegistration {
               .backgroundColor($r('app.color.fontdynamicregistration_global_bg'))
               .margin({ right: $r('app.integer.fontdynamicregistration_button_spacing') })
               .onClick(() => {
+                this.buttonSelection = 0;
                 this.targetFont = $r('app.string.fontdynamicregistration_font_sans');
               })
-            Progress({ value: this.downloadNow, total: this.downloadTotal, type: ProgressType.Capsule })
+            Button(this.buttonContent)
+              .enabled(this.buttonEnabled)
               .width($r('app.integer.fontdynamicregistration_bt_width'))
               .height($r('app.integer.fontdynamicregistration_bt_height'))
-              .style({
-                borderColor: $r('app.color.fontdynamicregistration_progress_bg_normal'),
-                content: this.progressContent,
-                showDefaultPercentage: true,
-                fontColor: this.progressFontColor
-              })
-              .color(this.progressColor)
-              .backgroundColor(this.progressBgColor)
+              .backgroundColor($r('app.color.fontdynamicregistration_global_bg'))
+              .margin({ right: $r('app.integer.fontdynamicregistration_button_spacing') })
               .onClick(() => {
-                this.downloadAndRegister();
+                this.buttonSelection = 1;
+                if (connection.hasDefaultNetSync()) {
+                  this.downloadAndRegister();
+                } else {
+                  promptAction.showToast({
+                    message: $r('app.string.fontdynamicregistration_not_connected_the_internet')
+                  });
+                }
               })
           }
         }
@@ -124,6 +123,11 @@ export struct FontDynamicRegistration {
   }
 
   downloadAndRegister() {
+    // 检查字体是否注册
+    if(font.getFontByName('思源宋体')){
+      this.targetFont = $r('app.string.fontdynamicregistration_font_SourceHanSerif');
+      return;
+    }
     // 检查文件是否存在
     const filePath = CACHE_DIR + FILE_NAME;
     let res = fs.accessSync(filePath);
@@ -140,10 +144,8 @@ export struct FontDynamicRegistration {
       return;
     }
     try {
-      this.progressContent = PROGRESS_CONTENT_START_DOWNLOADING;
-      this.progressColor = $r('app.color.fontdynamicregistration_progress_downloading');
-      this.progressFontColor = $r('app.color.fontdynamicregistration_progress_font_downloading');
-      this.progressBgColor = $r('app.color.fontdynamicregistration_progress_bg_downloading');
+      this.buttonEnabled = false;
+      this.buttonContent = $r('app.string.fontdynamicregistration_downloading')
       // TODO ：知识点：下载网络文件
       request.downloadFile(getContext(), {
         url: URL,
@@ -155,25 +157,22 @@ export struct FontDynamicRegistration {
         }
         // 监听下载进度，赋值到状态变量
         downloadTask.on('progress', (receivedSize, totalSize) => {
-          this.progressContent = undefined;
-          this.downloadNow = receivedSize;
-          this.downloadTotal = totalSize;
           logger.info(TAG, `Download receivedSize:${receivedSize},totalSize: ${totalSize}`);
         });
 
         // 监听下载完成事件
         downloadTask.on('complete', () => {
-          this.progressColor = $r('app.color.fontdynamicregistration_progress_normal');
-          this.progressFontColor = $r('app.color.fontdynamicregistration_progress_font_normal');
-          this.progressBgColor = $r('app.color.fontdynamicregistration_progress_bg_normal');
-          this.progressContent = PROGRESS_CONTENT;
           downloadTask.off('progress');
           downloadTask.off('fail');
           font.registerFont({
             familyName: $r('app.string.fontdynamicregistration_font_SourceHanSerif'),
             familySrc: DOWNLOAD_HEADER + filePath
           })
-          this.targetFont = $r('app.string.fontdynamicregistration_font_SourceHanSerif');
+          this.buttonEnabled = true;
+          this.buttonContent = $r('app.string.fontdynamicregistration_font_SourceHanSerif')
+          if(this.buttonSelection ===1){
+            this.targetFont = $r('app.string.fontdynamicregistration_font_SourceHanSerif');
+          }
         })
 
         // 监听下载失败事件

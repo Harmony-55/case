@@ -117,12 +117,12 @@ export struct ImageTheft {
       ImageKnifeComponent({
         imageKnifeOption: this.imageKnifeOption
       })
-        .height(IMAGE_THEFT_IMAGEKNIFE_COMPONENT_WIDTH)
         .width(IMAGE_THEFT_IMAGEKNIFE_COMPONENT_HEIGHT)
         .border({ width: $r("app.integer.image_theft_imageknife_component_border_width"), color: Color.Gray })
         .borderRadius($r('app.integer.image_theft_imageknife_component_border_radius'))
         .clip(true)
         .id('myImage')
+        .layoutWeight(1)
     }
     .padding($r('app.integer.image_theft_outer_column_padding'))
   }
@@ -133,46 +133,48 @@ export struct ImageTheft {
    * @param ref 图片来源
    */
   sendRequest(url: string, ref: string): void {
-    // TODO: 知识点：自定义RequestOption来获取image图片。
-    const request = new RequestOption();
-    // TODO: 知识点：使用addHeader添加请求头。
-    request.addHeader('Referer', ref);
-    request.skipMemoryCache(true)
-      .diskCacheStrategy(new NONE())// 取消磁盘缓存
-      .errorholder($r("app.media.image_theft_failed"), {
-        asyncSuccess: (data: ImageKnifeData) => {
-          if (data.isPixelMap()) {
-            this.imageKnifeOption.loadSrc = data.drawPixelMap?.imagePixelMap;
-          }
-        }
-      })
-      .load(url)// TODO: 知识点：添加请求url。
-      .addListener({
-        // TODO: 知识点：添加请求回调监听器。
-        callback: (err: BusinessError | string, data: ImageKnifeData) => {
-          if (data.isPixelMap()) {
-            if (data.drawPixelMap) {
-              // TODO: 知识点：在这里获取到请求返回的图片，将图片赋值给imageKnifeOption.loadSrc。
-              this.imageKnifeOption.loadSrc = data.drawPixelMap.imagePixelMap;
-            } else {
-              this.imageKnifeOption.loadSrc = $r("app.media.image_theft_failed");
-            }
-          }
-          return true;
-        }
-      })
-    const compSize: Size = {
-      width: IMAGE_THEFT_IMAGEKNIFE_COMPONENT_WIDTH,
-      height: IMAGE_THEFT_IMAGEKNIFE_COMPONENT_HEIGHT
-    };
-    // (必传)这里setImageViewSize函数必传初始组件大小，因为涉及到图片变换效果都需要适配图像源和组件大小。
-    // TODO: 知识点：如果是自适应组件等不确定初始图片宽高的情况，可以通过getInspectorByKey获取，参考https://developer.huawei.com/consumer/cn/doc/harmonyos-faqs/faqs-arkui-kit-0000001769732210#section10880155113412。
-    request.setImageViewSize(compSize);
-    // 最后使用ImageKnife的call函数调用request即可
     const imageKnife: ImageKnife | undefined = ImageKnifeGlobal.getInstance().getImageKnife();
     if (imageKnife !== undefined) {
+      imageKnife.removeAllMemoryCache() // 清理全部缓存
+      imageKnife.removeAllFileCache() // 清理全部缓存
+      // TODO: 知识点：自定义RequestOption来获取image图片。
+      const request = new RequestOption();
+      // TODO: 知识点：使用addHeader添加请求头。
+      request.addHeader('Referer', ref);
+      request.skipMemoryCache(true)
+        .diskCacheStrategy(new NONE())// 取消磁盘缓存
+        .errorholder($r("app.media.image_theft_failed"), {
+          asyncSuccess: (data: ImageKnifeData) => {
+            if (data.isPixelMap()) {
+              this.imageKnifeOption.loadSrc = data.drawPixelMap?.imagePixelMap;
+            }
+          }
+        })
+        .load(url)// TODO: 知识点：添加请求url。
+        .addListener({
+          // TODO: 知识点：添加请求回调监听器。
+          callback: (err: BusinessError | string, data: ImageKnifeData) => {
+            if (data.isPixelMap()) {
+              if (data.drawPixelMap) {
+                // TODO: 知识点：在这里获取到请求返回的图片，将图片赋值给imageKnifeOption.loadSrc。
+                this.imageKnifeOption.loadSrc = data.drawPixelMap.imagePixelMap;
+              } else {
+                this.imageKnifeOption.loadSrc = $r("app.media.image_theft_failed");
+              }
+            }
+            return true;
+          }
+        })
+      const compSize: Size = {
+        width: IMAGE_THEFT_IMAGEKNIFE_COMPONENT_WIDTH,
+        height: IMAGE_THEFT_IMAGEKNIFE_COMPONENT_HEIGHT
+      };
+      // (必传)这里setImageViewSize函数必传初始组件大小，因为涉及到图片变换效果都需要适配图像源和组件大小。
+      // TODO: 知识点：如果是自适应组件等不确定初始图片宽高的情况，可以通过getInspectorByKey获取，参考https://developer.huawei.com/consumer/cn/doc/harmonyos-faqs/faqs-arkui-kit-0000001769732210#section10880155113412。
+      request.setImageViewSize(compSize);
       // 磁盘Lru缓存数量设置成0张，0字节
       imageKnife.setLruCacheSize(0, 0);
+      // 最后使用ImageKnife的call函数调用request即可
       imageKnife.call(request);
     }
   }

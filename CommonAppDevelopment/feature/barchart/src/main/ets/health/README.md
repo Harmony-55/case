@@ -197,7 +197,7 @@ MpChart是一个包含各种类型图表的图表库，主要用于业务数据�
 
 ### 模块依赖
 
-[@ohos/routermodule(动态路由)](../../../../../../feature/routermodule)
+[@ohos/routermodule(动态路由)](../../../../../../common/routermodule)
 
 ### 参考资料
 

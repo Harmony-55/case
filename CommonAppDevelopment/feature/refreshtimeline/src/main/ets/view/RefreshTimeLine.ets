@@ -23,6 +23,9 @@ interface TimeLineInfo {
   text: string;
 }
 
+// 图片初始高度
+const IMAGE_TOP_INIT_VALUE = -100;
+
 /**
  * 实现步骤：
  * 1. 下拉刷新效果：通过 PullToRefresh 组件实现，通过onAreaChange接口计算图片下拉高度。
@@ -189,10 +192,10 @@ export struct RefreshTimeLine {
     }
     .width($r('app.string.refreshtimeline_one_hundred_percent'))
     .height($r('app.string.refreshtimeline_one_hundred_percent'))
-    // TODO: 性能知识点：onScroll属于频繁回调接口，应该避免在内部进行冗余和耗时操作，例如避免打印日志
-    .onScroll((scrollOffset: number) => {
+    // TODO: 性能知识点：onDidScroll属于频繁回调接口，应该避免在内部进行冗余和耗时操作，例如避免打印日志
+    .onDidScroll((scrollOffset: number) => {
       // 获取List上滑的高度，控制图片上滑的高度
-      this.imgMarginTop -= scrollOffset;
+      this.imgMarginTop = IMAGE_TOP_INIT_VALUE - this.scroller.currentOffset().yOffset;
     })
     // TODO: 性能知识点：onAreaChange回调监听接口: 组件位置变化时，每一帧都会触发回调，属于频繁回调接口，内部需要避免打印日志等耗时操作
     .onAreaChange((oldValue, newValue) => {
@@ -203,4 +206,3 @@ export struct RefreshTimeLine {
     .edgeEffect(EdgeEffect.None) // 必须设置列表为滑动到边缘无效果
   }
 }
-

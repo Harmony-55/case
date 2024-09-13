@@ -1,0 +1,52 @@
+{
+  "integer": [
+    {
+      "name": "operate_rdb_in_taskpool_head_font_size",
+      "value": 20
+    },
+    {
+      "name": "operate_rdb_in_taskpool_head_padding",
+      "value": 10
+    },
+    {
+      "name": "operate_rdb_in_taskpool_button_border_radius",
+      "value": 8
+    },
+    {
+      "name": "operate_rdb_in_taskpool_button_width",
+      "value": 110
+    },
+    {
+      "name": "operate_rdb_in_taskpool_button_height",
+      "value": 40
+    },
+    {
+      "name": "operate_rdb_in_taskpool_flex_padding",
+      "value": 10
+    },
+    {
+      "name": "operate_rdb_in_taskpool_flex_margin",
+      "value": 20
+    },
+    {
+      "name": "operate_rdb_in_taskpool_list_flex_padding",
+      "value": 20
+    },
+    {
+      "name": "operate_rdb_in_taskpool_list_item_height",
+      "value": 40
+    },
+    {
+      "name": "operate_rdb_in_taskpool_list_start_margin",
+      "value": 20
+    },
+    {
+      "name": "operate_rdb_in_taskpool_list_end_margin",
+      "value": 20
+    },
+    {
+      "name": "operate_rdb_in_taskpool_list_margin_top",
+      "value": 10
+    }
+  ]
+}

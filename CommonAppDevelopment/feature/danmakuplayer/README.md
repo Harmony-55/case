@@ -131,16 +131,19 @@ let videoPauseEvent: emitter.InnerEvent = {
 
 ```
 danmakuplayer                          // har类型
+|---/src/main/ets/common                        
+|   |---Constants.ets                  // 常量数据
 |---/src/main/ets/model                        
-|   |---DanmakuData.ets                // 数据模型层-列表数据模型 
-|   |---DanmakuParser.ets              // 数据模型层-列表项数据模型
+|   |---DanmakuData.ets                // 弹幕mock数据 
+|   |---DanmakuParser.ets              // 弹幕解析类
+|   |---DanmakuVideoPlayer.ets         // 视频弹幕播放器
 |---/src/main/ets/view                        
-|   |---VideoView.ets                  // 视图层-场景列表页面
+|   |---VideoView.ets                  // 视频弹幕播放页面
 ```
 
 ### 模块依赖
 
-[@ohos/routermodule(动态路由)](../../feature/routermodule)
+[@ohos/routermodule(动态路由)](../../common/routermodule)
 
 ### 参考资料
 

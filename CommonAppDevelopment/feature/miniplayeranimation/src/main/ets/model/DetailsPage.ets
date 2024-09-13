@@ -247,7 +247,6 @@ export struct DetailsPage {
                 // 全屏播放页下滑偏移量大于Mini条距离屏幕顶部的高度时，不再滑动。更新相关动画参数。
                 this.animationInfo.detailsPageOpacity = 0;
                 this.animationInfo.miniPlayerOpacity = 1;
-                this.animationInfo.miniImgOffsetY = 0;
               }
             }
             else {

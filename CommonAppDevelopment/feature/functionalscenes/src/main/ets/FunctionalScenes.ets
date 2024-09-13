@@ -156,9 +156,9 @@ export struct FunctionalScenes {
       })
       .barWidth(0)
       .barHeight(0)
-      .onChange((index: number) => {
-        this.tabsIndex = index;
-        this.scrollController.scrollToIndex(index);
+      .onAnimationStart((index: number, targetIndex: number) => {
+        this.tabsIndex = targetIndex;
+        this.scrollController.scrollToIndex(targetIndex);
       })
     }
     .padding({ bottom: $r('app.integer.functional_scenes_water_flow_padding_bottom') })
@@ -184,6 +184,8 @@ struct methodPoints {
   private deviceSize: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
   // 当前屏幕折叠态（仅折叠屏设备下有效）
   curFoldStatus: display.FoldStatus = display.FoldStatus.FOLD_STATUS_UNKNOWN;
+  // 从AppStorage中获取设别类别，判断是否为折叠屏
+  isFoldable: boolean | undefined = AppStorage.get('isFoldable');
 
   aboutToAppear(): void {
     if (display.isFoldable()) {
@@ -282,7 +284,7 @@ struct methodPoints {
       angle: 180,
       colors: [['#CCDFFF', 0], ['#F3F4F7', 1]]
     })
-    .width($r('app.integer.functional_scenes_item_width'))
+    .width(this.isFoldable ? $r('app.integer.functional_scenes_item_foldable_width') : $r('app.integer.functional_scenes_item_width'))
     .borderRadius($r('app.string.functional_scenes_main_page_list_borderRadius'))
     .margin({
       top: $r('app.string.functional_scenes_item_gap_half'),
