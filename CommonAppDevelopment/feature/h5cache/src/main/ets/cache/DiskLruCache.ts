@@ -72,7 +72,7 @@ export class DiskLruCache {
    * @param context 上下文
    * @param maxSize 缓存数据最大值，默认值为300M
    */
-  public static create(context, maxSize?: number): DiskLruCache {
+  public static create(context, maxSize?: number, name?:string): DiskLruCache {
     if (!!!context) {
       throw new Error('DiskLruCache create context is empty, checking the parameter');
     }
@@ -84,7 +84,7 @@ export class DiskLruCache {
     }
 
     // 使用默认应用在内部存储上的缓存路径，作为存储地址
-    let path = context.cacheDir + FileUtils.SEPARATOR + DiskLruCache.DEFAULT_NAME
+    let path = context.cacheDir + FileUtils.SEPARATOR + ( name ?? DiskLruCache.DEFAULT_NAME)
     if (!FileUtils.getInstance().existFolder(path)) {
       FileUtils.getInstance().createFolder(path, true)
     }

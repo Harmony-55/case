@@ -13,10 +13,11 @@
  * limitations under the License.
  */
 
-import { util } from '@kit.ArkTS';
 import { buffer } from '@kit.ArkTS';
-import { fileIo as fs, ReadOptions, ListFileOptions } from '@kit.CoreFileKit';
-import { DiskLruCache } from '../cache/DiskLruCache'
+import { fileIo as fs, ReadOptions } from '@kit.CoreFileKit';
+import { ResponseDataType } from './ResponseDataType'
+import { MemoryCacheManager } from './MemoryCacheManager'
+import { DiskCacheManager } from './DiskCacheManager'
 
 // js加密库
 import CryptoJS from "crypto-js"
@@ -24,48 +25,12 @@ import CryptoJS from "crypto-js"
 // 文本资源类型
 const textualData:Array<string> = ['js', 'json', 'css'];
 
-// 响应数据类型
-export type ResponseDataType = ArrayBuffer | string;
-
 export interface OfflineResourceManagerConfig{
   offlinePath?: string,
   // 内存缓存大小
   memoryCacheCapacity?: number,
   // 硬盘缓存大小
   diskCacheCapacity?: number
-}
-
-// 内存管理器类型
-type MemoryCacheType = util.LRUCache<string, ResponseDataType>;
-
-// 磁盘管理器类型
-type DiskCacheType = DiskLruCache;
-
-/**
- * 从内存中取回数据
- *
- * @param key 键值
- * @param cache 内存缓存管理器
- */
-function fetchFromMemory(key:string, cache: MemoryCacheType): null | ResponseDataType {
-  let res = cache.get(key);
-  if(!res) {
-    return null;
-  }
-  return res;
-}
-
-/**
- * 从磁盘中取回数据
- *
- * @param key 键值
- * @param cache 磁盘缓存管理器
- */
-function fetchFromDisk(key:string, cache:DiskCacheType): null | ResponseDataType {
-  let res = cache.get(key)
-  if(!res)
-    return null
-  return res
 }
 
 /**
@@ -92,28 +57,6 @@ function fetchFromOfflineResource(url:string, filesDir:string): null| ResponseDa
 }
 
 /**
- * 保存数据到内存中
- *
- * @param key 键值
- * @param data 数据
- * @param cache 内存缓存管理器
- */
-function submitToMemory(key:string, data:ResponseDataType, cache: MemoryCacheType) {
-  cache.put(key, data);
-}
-
-/**
- * 保存数据到磁盘中
- *
- * @param key 键值
- * @param data 数据
- * @param cache 磁盘缓存管理器
- */
-function submitToDisk(url:string, data:ResponseDataType, cache: DiskCacheType) {
-  cache.set(url, data)
-}
-
-/**
  * 生成键值
  *
  * @param url 资源请求url
@@ -124,9 +67,9 @@ function transferUrlToKey(url:string):string{
 
 export class OfflineResourceManager{
   // 内存缓存管理器
-  public memoryCache: MemoryCacheType;
+  public memoryCacheManager: MemoryCacheManager;
   // 磁盘缓存管理器
-  public diskLruCache:DiskCacheType;
+  public diskCacheManager:DiskCacheManager;
   // 离线包路径
   public offlinePath: string = '';
 
@@ -135,8 +78,8 @@ export class OfflineResourceManager{
     let diskCacheCapacity = offlineResourceManagerConfig.diskCacheCapacity ?? 0;
     let offlinePath = offlineResourceManagerConfig.offlinePath ?? '';
     let gloContext = getContext(this);
-    this.diskLruCache = DiskLruCache.create(gloContext, diskCacheCapacity);
-    this.memoryCache = new util.LRUCache();
+    this.diskCacheManager = new DiskCacheManager(gloContext, diskCacheCapacity);
+    this.memoryCacheManager = new MemoryCacheManager(memoryCacheCapacity);
     this.offlinePath = offlinePath;
   }
 
@@ -148,8 +91,8 @@ export class OfflineResourceManager{
    */
   submitToCache(url:string, data:ResponseDataType){
     let key = transferUrlToKey(url)
-    submitToMemory(key, data, this.memoryCache)
-    submitToDisk(key, data, this.diskLruCache)
+    this.memoryCacheManager.submitToMemory(key, data)
+    this.diskCacheManager.submitToDisk(key, data)
   }
 
   /**
@@ -164,9 +107,9 @@ export class OfflineResourceManager{
     let key = transferUrlToKey(url);
 
     // 按照内存缓存、磁盘缓存、离线包顺序依次查找资源
-    let res = fetchFromMemory(key, this.memoryCache)
+    let res = this.memoryCacheManager.fetchFromMemory(key)
     if(!res) {
-      res = fetchFromDisk(key, this.diskLruCache)
+      res = this.diskCacheManager.fetchFromDisk(key)
     }
     if(!res && this.offlinePath) {
       let resourceId = url.split('/').pop() as string;
