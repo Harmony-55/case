@@ -14,16 +14,12 @@
  */
 
 import { util } from '@kit.ArkTS';
-import { common, Context } from '@kit.AbilityKit';
 import { buffer } from '@kit.ArkTS';
 import { fileIo as fs, ReadOptions, ListFileOptions } from '@kit.CoreFileKit';
-import { DiskLruCache } from '../../../../oh_modules/@ohos/disklrucache'
+import { DiskLruCache } from '../cache/DiskLruCache'
 // js加密库
 import CryptoJS from "crypto-js"
 
-
-// const filesDir:string = context.getApplicationContext().filesDir;
-// const gloContext:Context = context
 const textualData:Array<string> = ['js', 'json', 'css'];
 
 export type ResponseDataType = ArrayBuffer | string;
