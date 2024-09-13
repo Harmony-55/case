@@ -20,13 +20,21 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 @Component
 export struct SubWeb {
+  // Web组件url
   @State url: ResourceStr = '';
+  // NavDestination组件title
   @State title?: string = '';
+
   controller: webview.WebviewController = new webview.WebviewController();
+  // 内存缓存容量
   memoryCacheCapacity?: number;
+  // 磁盘缓存容量
   diskCacheCapacity?: number;
+  // 需要被缓存的资源请求url，正则字符串数组
   cacheableResourceUrls?: Array<string>;
+  // 离线资源管理器
   offlineResourceManager?:OfflineResourceManager;
+  // 离线包路径
   offlinePath?: string;
 
   aboutToAppear(): void {
@@ -43,10 +51,13 @@ export struct SubWeb {
       Web({ src: this.url, controller: this.controller })
         .javaScriptAccess(true)
         .onInterceptRequest((event) => {
+          // 资源请求url
           let url:string = event.request.getRequestUrl();
+          // 资源类型：如https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.0/anime.min.js
+          // 处理后type值为js
           let type:string;
           type = (url.split('.').pop() as string);
-          // url匹配
+          // url匹配，是否为需要缓存的资源请求
           let matched:boolean = false;
           let cacheableResourceUrls:Array<string> = this.cacheableResourceUrls as Array<string>;
           for(let cacheableResourceUrl of cacheableResourceUrls) {
@@ -58,9 +69,10 @@ export struct SubWeb {
 
           if(matched) {
             // 查询缓存
-            let cacheResource = (this.offlineResourceManager as OfflineResourceManager).fetchFromCache(event.request.getRequestUrl(), type);
+            let cacheResource = (this.offlineResourceManager as OfflineResourceManager).fetchFromCache(url, type);
             // mp4类型且无缓存，走正常请求
-            if(!(type === 'mp4' && !cacheResource)) {
+            if(!cacheResource) {
+              // 构造请求响应
               let responseWeb: WebResourceResponse = new WebResourceResponse();
               const promise: Promise<String> = new Promise((resolve: Function, reject: Function) => {
                 if (cacheResource) {
@@ -79,7 +91,6 @@ export struct SubWeb {
                 }
               })
               promise.then(() => {
-                console.log("prepare response ready");
                 responseWeb.setResponseIsReady(true);
               })
               responseWeb.setResponseIsReady(false);
