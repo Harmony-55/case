@@ -151,7 +151,7 @@ export struct FloorView {
    */
   private packUpFloor(): void {
     this.backAnimator = animator.create({
-      duration: 1500,
+      duration: 500,
       easing: "linear",
       // 动画延时播放
       delay: 0,
@@ -165,28 +165,6 @@ export struct FloorView {
     })
     this.backAnimator.onFrame = (value: number) => {
       this.mainPageOffsetY = value;
-      this.roundSize = 20;
-      // 三点动效展示的范围是在60到TRIGGER_HEIGHT之间
-      if ((this.floorHeight - Math.abs(this.mainPageOffsetY)) <= TRIGGER_HEIGHT &&
-        this.floorHeight - Math.abs(this.mainPageOffsetY) > 60) {
-        this.animationXLeft = 0;
-        this.animationXRight = 0;
-        // (this.floorHeight - Math.abs(this.mainPageOffsetY))除以TRIGGER_HEIGHT 获取上拉百分比，使得最后获animationXLeft的值为60，animationXRight的值为-60
-        this.animationXLeft = 60 - ((this.floorHeight - Math.abs(this.mainPageOffsetY)) / TRIGGER_HEIGHT) * 60;
-        this.animationXRight = ((this.floorHeight - Math.abs(this.mainPageOffsetY)) / TRIGGER_HEIGHT) * 60 - 60;
-        this.immediatelyScale = {
-          x: (-(this.floorHeight - Math.abs(this.mainPageOffsetY)) / TRIGGER_HEIGHT),
-          y: (-(this.floorHeight - Math.abs(this.mainPageOffsetY)) / TRIGGER_HEIGHT)
-        };
-      } else if (this.floorHeight - Math.abs(this.mainPageOffsetY) < 60) {
-        // 当动效展示距离小于60，控制缩小中心圆的大小，左右圆的大小固定为0
-        this.roundSize = 0;
-        this.roundSize = 20 * ((this.floorHeight - Math.abs(this.mainPageOffsetY)) / 60);
-        this.immediatelyScale = {
-          x: 0,
-          y: 0
-        };
-      }
     }
     this.backAnimator.play()
   }
