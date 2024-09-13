@@ -39,7 +39,7 @@
           ...
         });
       },
-      customLoad: null,
+      customLoad: () => this.customLoad(),
       customRefresh: null,
     })
     ```
@@ -51,16 +51,127 @@
       }
     });
     ```
-
+3. 模拟列表总页数，加载完全部信息后提示已经到底部。源码参考[PullToRefreshNews.ets](./src/main/ets/pages/PullToRefreshNews.ets)
+   ```javascript
+   onLoadMore: () => {
+     return new Promise<string>((resolve, reject) => { 
+       // 模拟数据列表页超过4页后已到达底部，无法继续加载
+       if (this.newsDataListIndex < NEWS_MAX_LIST) {
+         // 模拟网络请求操作，请求网络1.5秒后得到数据，通知组件变更列表数据
+         setTimeout(() => {
+           let newsModelMockData: Array<NewsData> = getNews(MOCK_DATA_FILE_ONE_DIR)
+           for (let j = 0; j < NEWS_MOCK_DATA_COUNT; j++) {
+             this.newsData.pushData(newsModelMockData[j]);
+           }
+           this.newsDataListIndex++;
+           resolve('');
+         }, NEWS_REFRESH_TIME);
+       } else {
+           // 如果已满4页，更改上拉提示信息提示已经加载完所有数据
+           setTimeout(() => {
+           resolve('');
+         }, NEWS_REFRESH_TIME);
+       }
+     });
+   }
+   ```
+4. 自定义上拉加载动画。源码参考[PullToRefreshNews.ets](./src/main/ets/pages/PullToRefreshNews.ets)
+   ```typescript
+   @Builder
+   private customLoad() {
+     Row() {
+       Stack() {
+         // 上拉1阶段箭头图片
+         Image(pull_icon_up)
+           .width('100%')
+           .height('100%')
+           .objectFit(ImageFit.Contain)
+           .visibility(this.isPullUp ? Visibility.Visible : Visibility.Hidden)
+           .rotate({
+             z: 1,
+             angle: this.angle1 !== undefined ? this.angle1 : 0
+           })
+         // 加载时图片
+         Image(pull_icon_load)
+           .width('100%')
+           .height('100%')
+           .objectFit(ImageFit.Contain)
+           .visibility(this.isLoading ? Visibility.Visible : Visibility.Hidden)
+           .rotate({
+             z: 1,
+             angle: this.angle2 !== undefined ? this.angle2 : 0
+           })
+       }
+       // 最后一页加载时隐藏加载图片
+       .width(this.newsDataListIndex === NEWS_MAX_LIST && this.isLoading ? 0 :
+       this.refreshConfigurator.getLoadImgHeight())
+       .height(this.newsDataListIndex === NEWS_MAX_LIST && this.isLoading ? 0 :
+       this.refreshConfigurator.getLoadImgHeight())
+   
+       // 上拉过程与加载时提示文本
+       Text(this.loadText)
+         .height('100%')
+         .textAlign(TextAlign.Center)
+         .margin({ left: this.newsDataListIndex === NEWS_MAX_LIST && this.isLoading ? 0 : 8 })
+         .fontColor(this.refreshConfigurator !== undefined ? this.refreshConfigurator.getLoadTextColor() : 0)
+         .fontSize(this.refreshConfigurator !== undefined ? this.refreshConfigurator.getLoadTextSize() : 0)
+     }
+     .height('100%')
+   }
+   ```
+5. 设置上拉与加载时的动画回调。源码参考[PullToRefreshNews.ets](./src/main/ets/pages/PullToRefreshNews.ets)
+   ```typescript
+   onAnimPullUp: (value, width, height) => {
+     if (value !== undefined && width !== undefined && height !== undefined) {
+       if (value) {
+         this.isLoading = false;
+         this.isPullUp = true;
+         // 判断上拉拖拽过程中高度是否超过阶段临界值
+         if (value < LOAD_PULL_STATE_CHANGE) {
+           // 归零角度，保持箭头朝上
+            this.angle1 = 0;
+            // 改变提示文本为上拉1阶段
+            this.loadText = LOAD_TEXT_PULL_UP_1;
+         } else {
+           // 翻转角度，保持箭头朝下
+            this.angle1 = 180;
+            // 改变提示文本为上拉2阶段
+            this.loadText = LOAD_TEXT_PULL_UP_2;
+         }
+       }
+     }
+   },
+   
+   onAnimLoading: (value, width, height) => {
+     if (value !== undefined && width !== undefined && height !== undefined) {
+       if (value) {
+         this.isPullUp = false;
+         this.isLoading = true;
+         // 更改角度使加载图片保持旋转
+         this.angle2 = value * 360;
+         // 判读页码是否为最后一页
+         if (this.newsDataListIndex !== NEWS_MAX_LIST) {
+           this.loadText = LOAD_DEFAULT_TEXT;
+         } else {
+           // 最后一页更换文本提示已经到底了
+           this.loadText = LOAD_STOP_TEXT;
+         }
+       }
+     }
+   }
+   ```
 ### 高性能知识点
 
 不涉及
 
 ### 工程结构&模块类型
    ```
-   pulltorefreshnews                                  // har类型
-   |---pages
-   |---|---PullToRefreshNews.ets                      // 视图层-场景列表页面
+   pulltorefreshnews                     // har类型
+   |---model 
+   |---|---AppInfo.ets                   // App信息
+   |---|---UserInformation.ets           // 用户信息    
+   |---view                              
+   |---|---PullToRefreshNews.ets         // 视图层-场景列表页面
    ```
 
 ### 模块依赖
