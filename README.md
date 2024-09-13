@@ -761,7 +761,7 @@ MpChart是一个包含各种类型图表的图表库，主要用于业务数据�
 
 #### 45.图片压缩方案（0229更新）
 
-本示例介绍如何通过packing和scale实现图片压缩到指定大小以内。[详细说明文档](./CommonAppDevelopment/feature/imagecompression/README.md)
+本示例介绍如何通过packing和scale实现图片压缩，以及把图片压缩成不同格式并保存到图库。[详细说明文档](./CommonAppDevelopment/feature/imagecompression/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/image_compression.gif" width="200">
 
