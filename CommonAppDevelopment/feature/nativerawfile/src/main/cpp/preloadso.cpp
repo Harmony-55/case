@@ -24,7 +24,7 @@
 
 #include "napi/native_api.h"
 #include <dlfcn.h>           // 包含 dlopen 函数的头文件
-#include "global_handlers.h" // 包含全局对象global_handlers的头文件
+#include "./include/global_handlers.h" // 包含全局对象global_handlers的头文件
 // TODO：知识点：导入日志头文件。
 #include <hilog/log.h>
 
