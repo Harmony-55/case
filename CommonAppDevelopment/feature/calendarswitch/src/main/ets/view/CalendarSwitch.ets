@@ -32,10 +32,10 @@ import { AppRouter } from '@ohos/dynamicsrouter';
  * 的部分源码使用两个ForEach循环实现日历的月视图和周视图的日期布局效果。通过CalendarStateType条件渲染对应的月视图或周视图。
  * 2.为了实现月视图和周视图的左右切换月或周的效果，通过在Swiper里分别使用三个自定义日历组件CustomCalendar实现。以月视图为例，Swiper中索引0，1，2
  * 分别对应上个月，本月，下个月份的数据，通过yearMonthInfo进行指定。周视图类似，通过weekNum指定上一周，本周，下一周的数据。
- * 3.月视图和周视图都是根据Swiper的onChange事件（当前显示的子组件索引变化）进行月份或周的切换。以月视图为例，通过oldMonthViewIndex存储上一次
+ * 3.月视图和周视图都是根据Swiper的onAnimationStart事件（切换动画开始时触发该回调）进行月份或周的切换。以月视图为例，通过oldMonthViewIndex存储上一次
  * 的Swiper索引值，然后跟本次切换的索引进行比较，来识别月份是左滑还是右滑。然后根据当前切换后的索引值去刷新所需的月份。例如，假设swiper索引0（7月），
  * swiper索引1（8月），swiper索引2（9月），当前Swiper显示的索引为1。当Swiper右滑从索引1（8月）切换到索引0（7月）时，需要把Swiper里索引2（9月）
- * 的月份更新为6月的数据。周视图的onChange也是类似处理逻辑，这里不再赘述。
+ * 的月份更新为6月的数据。周视图的onAnimationStart也是类似处理逻辑，这里不再赘述。
  * 4.月视图和周视图之间的切换通过changeIndex控制Tabs切换到指定月视图或周视图的页签。从周视图切换到月视图时，月视图需要刷新的月份数据根据目前选中的
  * 日期currentSelectDay中的年月信息设置CustomCalendar的yearMonthInfo，然后通过触发yearMonthInfo的updateMonthViewData监听进行月份数据刷
  * 新（getMonthViewData）。从月视图切换到周视图时，周视图需要刷新的周数据，也是根据目前选中的日期currentSelectDay中的年月日信息。通过计算选中日期
@@ -401,33 +401,34 @@ export struct CalendarSwitch {
             .indicator(false)
             .loop(true)
             .index($$this.swiperMonthIndex)
-            .onChange((index: number) => {
-              // TODO 知识点：月视图和周视图都是根据Swiper的onChange事件（当前显示的子组件索引变化）进行月份或周的切换。以月视图为例，通过oldMonthViewIndex存储上一次的Swiper索引值，然后跟本次切换的索引进行比较，来识别月份是左滑还是右滑。然后根据当前切换后的索引值去刷新所需的月份。例如，假设swiper索引0（7月），swiper索引1（8月），swiper索引2（9月），当前Swiper显示的索引为1。当Swiper右滑从索引1（8月）切换到索引0（7月）时，需要把Swiper里索引2（9月）的月份更新为6月的数据。周视图的onChange也是类似处理逻辑，这里不再赘述。
-              if (this.oldMonthViewIndex === index) {
+            .onAnimationStart((index: number, targetIndex: number, extraInfo: SwiperAnimationEvent) => {
+              // TODO 知识点：月视图和周视图都是根据Swiper的onAnimationStart事件（切换动画开始时触发该回调）进行月份或周的切换。以月视图为例，通过oldMonthViewIndex存储上一次的Swiper索引值，然后跟本次切换的索引进行比较，来识别月份是左滑还是右滑。然后根据当前切换后的索引值去刷新所需的月份。例如，假设swiper索引0（7月），swiper索引1（8月），swiper索引2（9月），当前Swiper显示的索引为1。当Swiper右滑从索引1（8月）切换到索引0（7月）时，需要把Swiper里索引2（9月）的月份更新为6月的数据。周视图的onAnimationStart也是类似处理逻辑，这里不再赘述。
+              if (this.oldMonthViewIndex === targetIndex) {
                 return;
               }
               // 判断是否右滑切换月份
               const IS_RIGHT_SLIDE: boolean =
-                (this.oldMonthViewIndex === 1 && index === 0) || (this.oldMonthViewIndex === 0 && index === 2) ||
-                  (this.oldMonthViewIndex === 2 && index === 1);
-              this.oldMonthViewIndex = index;
+                (this.oldMonthViewIndex === 1 && targetIndex === 0) ||
+                  (this.oldMonthViewIndex === 0 && targetIndex === 2) ||
+                  (this.oldMonthViewIndex === 2 && targetIndex === 1);
+              this.oldMonthViewIndex = targetIndex;
               /**
                * TODO: 高性能知识点: 左右滑动切换日历月份时，每次切换月份只更新一个月数据，以优化月日历左右切换时的性能。
                */
               // 右滑切换月份
               if (IS_RIGHT_SLIDE) {
-                if (index === 0) {
+                if (targetIndex === 0) {
                   // swiper索引右滑到0时，修改swiper索引2的月份为当前月份（索引0）的上一个月。比如，假设swiper索引0（7月），swiper索引1（8月），swiper索引2（9月）。当右滑切换到索引0（7月）时，需要把索引2（9月）的月份改成6月。
                   this.setMonthViewRightSlide();
                   // 修改swiper索引2的月份为当前月份（索引0）的上一个月
                   this.nextYearMonth.year = this.getLastYear();
                   this.nextYearMonth.month = this.getLastMonth();
-                } else if (index === 1) {
+                } else if (targetIndex === 1) {
                   // swiper索引右滑到1时，修改swiper索引0的月份为当前月份（索引1）的上一个月。
                   this.setMonthViewRightSlide();
                   this.lastYearMonth.year = this.getLastYear();
                   this.lastYearMonth.month = this.getLastMonth();
-                } else if (index === 2) {
+                } else if (targetIndex === 2) {
                   // swiper索引右滑到2时，修改swiper索引1的月份为当前月份（索引2）的上一个月。
                   this.setMonthViewRightSlide();
                   this.currentYearMonth.year = this.getLastYear();
@@ -435,17 +436,17 @@ export struct CalendarSwitch {
                 }
               } else {
                 // 左滑切换月份
-                if (index === 0) {
+                if (targetIndex === 0) {
                   // swiper索引左滑到0时，修改swiper索引1的月份为当前月份（索引0）的下一个月。
                   this.setMonthViewLeftSlide();
                   this.currentYearMonth.year = this.getNextYear();
                   this.currentYearMonth.month = this.getNextMonth();
-                } else if (index === 1) {
+                } else if (targetIndex === 1) {
                   // swiper索引左滑到1时，修改swiper索引2的月份为当前月份（索引1）的下一个月。
                   this.setMonthViewLeftSlide();
                   this.nextYearMonth.year = this.getNextYear();
                   this.nextYearMonth.month = this.getNextMonth();
-                } else if (index === 2) {
+                } else if (targetIndex === 2) {
                   // swiper索引左滑到2时，修改swiper索引0的月份为当前月份（索引2）的下一个月。
                   this.setMonthViewLeftSlide();
                   this.lastYearMonth.year = this.getNextYear();
@@ -517,12 +518,13 @@ export struct CalendarSwitch {
             .indicator(false)
             .loop(true)
             .index($$this.swiperWeekIndex)
-            .onChange((index: number) => {
+            .onAnimationStart((index: number, targetIndex: number, extraInfo: SwiperAnimationEvent) => {
               // 判断是否右滑切换周
               const IS_RIGHT_SLIDE: boolean =
-                (this.oldWeekViewIndex === 1 && index === 0) || (this.oldWeekViewIndex === 0 && index === 2) ||
-                  (this.oldWeekViewIndex === 2 && index === 1);
-              this.oldWeekViewIndex = index;
+                (this.oldWeekViewIndex === 1 && targetIndex === 0) ||
+                  (this.oldWeekViewIndex === 0 && targetIndex === 2) ||
+                  (this.oldWeekViewIndex === 2 && targetIndex === 1);
+              this.oldWeekViewIndex = targetIndex;
               // 切换周时，刷新当前周视图第一天（周日）对应的年月信息
               this.selectYear =
                 (this.oldWeekViewIndex === 0) ? this.weekYearOne :
@@ -535,31 +537,31 @@ export struct CalendarSwitch {
                */
               // 右滑切换周
               if (IS_RIGHT_SLIDE) {
-                if (index === 0) {
+                if (targetIndex === 0) {
                   // 记录当前切换后的周
                   this.currentShowWeekNum = this.weekNumOne;
                   // swiper索引右滑到0时，修改swiper索引2的周为当前周（索引0）的上一周。
                   this.weekNumThree = this.currentShowWeekNum - 1;
-                } else if (index === 1) {
+                } else if (targetIndex === 1) {
                   this.currentShowWeekNum = this.weekNumTwo;
                   // swiper索引右滑到1时，修改swiper索引0的周为当前周（索引1）的上一周。
                   this.weekNumOne = this.currentShowWeekNum - 1;
-                } else if (index === 2) {
+                } else if (targetIndex === 2) {
                   this.currentShowWeekNum = this.weekNumThree;
                   // swiper索引右滑到2时，修改swiper索引1的周为当前周（索引2）的上一周。
                   this.weekNumTwo = this.currentShowWeekNum - 1;
                 }
               } else {
                 // 左滑切换周
-                if (index === 0) {
+                if (targetIndex === 0) {
                   this.currentShowWeekNum = this.weekNumOne;
                   // swiper索引左滑到0时，修改swiper索引1的周为当前周（索引0）的下一周。
                   this.weekNumTwo = this.currentShowWeekNum + 1;
-                } else if (index === 1) {
+                } else if (targetIndex === 1) {
                   this.currentShowWeekNum = this.weekNumTwo;
                   // swiper索引左滑到1时，修改swiper索引2的周为当前周（索引1）的下一周。
                   this.weekNumThree = this.currentShowWeekNum + 1;
-                } else if (index === 2) {
+                } else if (targetIndex === 2) {
                   this.currentShowWeekNum = this.weekNumThree;
                   // swiper索引右滑到2时，修改swiper索引0的周为当前周（索引2）的下一周。
                   this.weekNumOne = this.currentShowWeekNum + 1;
