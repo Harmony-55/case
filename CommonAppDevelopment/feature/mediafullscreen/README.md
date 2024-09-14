@@ -5,6 +5,8 @@
 本示例介绍了[@ohos.multimedia.media](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V4/js-apis-media-0000001821001557-V4)组件和[@ohos.window](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V4/js-apis-window-0000001820880785-V4?catalogVersion=V4)接口实现媒体全屏的功能。
 该场景多用于首页瀑布流媒体播放等。
 
+进阶案例：[视频横竖屏切换及进度条热区拖动案例](/CommonAppDevelopment/feature/videoscreendirectionswitching/README.md)
+
 ### 效果图预览
 
 <img src="./src/main/resources/base/media/media_fullscreen.gif" width="300">
