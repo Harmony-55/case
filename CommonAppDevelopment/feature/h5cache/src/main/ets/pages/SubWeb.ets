@@ -14,9 +14,11 @@
  */
 
 import { webview } from '@kit.ArkWeb';
-import { OfflineResourceManager, OfflineResourceManagerConfig, ResponseDataType } from '../Common/OfflineResourceManager';
+import { OfflineResourceManager, OfflineResourceManagerConfig } from '../Common/OfflineResourceManager';
 import { http } from '@kit.NetworkKit';
+import { ResponseDataType } from '../Common/ResponseDataType'
 import { BusinessError } from '@kit.BasicServicesKit';
+import { DiskLruCache } from '../diskLruCache/DiskLruCache'
 
 @Component
 export struct SubWeb {

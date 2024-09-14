@@ -24,7 +24,9 @@ export class CustomMap<K, V> {
         if (key == null) {
             throw new Error('key is null,checking the parameter');
         }
-        return this.map.get(key)
+        return this.map.get(key
+
+        )
     }
 
     /**

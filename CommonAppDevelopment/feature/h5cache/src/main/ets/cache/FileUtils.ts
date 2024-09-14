@@ -235,7 +235,6 @@ export class FileUtils {
     } catch (e) {
       console.log("createFolder err : " + e)
     }
-
   }
 
   /**

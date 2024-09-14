@@ -48,7 +48,6 @@ export class DiskCacheManager{
    *
    * @param key 键值
    * @param data 数据
-   * @param cache 磁盘缓存管理器
    */
   submitToDisk(url:string, data:ResponseDataType) {
     this.cache.set(url, data)

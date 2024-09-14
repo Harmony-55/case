@@ -33,28 +33,6 @@ export interface OfflineResourceManagerConfig{
   diskCacheCapacity?: number
 }
 
-/**
- * 从离线包资源中取回数据
- *
- * @param url 文件名
- * @param filesDir 离线包文件路径
- */
-function fetchFromOfflineResource(url:string, filesDir:string): null| ResponseDataType{
-  let srcFile = fs.openSync(filesDir + '/' + url, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-  let stat = fs.statSync(filesDir + '/' + url)
-  let bufSize = stat.size;
-  if(bufSize === 0) {
-    return null;
-  }
-  let readSize = 0;
-  let arrayBuffer = new ArrayBuffer(bufSize);
-  let readOptions: ReadOptions = {
-    offset: readSize,
-    length: bufSize
-  }
-  fs.readSync(srcFile.fd, arrayBuffer, readOptions);
-  return arrayBuffer
-}
 
 /**
  * 生成键值
@@ -113,7 +91,7 @@ export class OfflineResourceManager{
     }
     if(!res && this.offlinePath) {
       let resourceId = url.split('/').pop() as string;
-      res = fetchFromOfflineResource(resourceId, this.offlinePath)
+      res = this.fetchFromOfflineResource(resourceId, this.offlinePath)
     }
     // 不存在返回null
     if(!res) return null
@@ -125,5 +103,28 @@ export class OfflineResourceManager{
       return buf.toString();
     }
     return res
+  }
+
+  /**
+   * 从离线包资源中取回数据
+   *
+   * @param url 文件名
+   * @param filesDir 离线包文件路径
+   */
+   fetchFromOfflineResource(url:string, filesDir:string): null| ResponseDataType{
+    let srcFile = fs.openSync(filesDir + '/' + url, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+    let stat = fs.statSync(filesDir + '/' + url)
+    let bufSize = stat.size;
+    if(bufSize === 0) {
+      return null;
+    }
+    let readSize = 0;
+    let arrayBuffer = new ArrayBuffer(bufSize);
+    let readOptions: ReadOptions = {
+      offset: readSize,
+      length: bufSize
+    }
+    fs.readSync(srcFile.fd, arrayBuffer, readOptions);
+    return arrayBuffer
   }
 }
