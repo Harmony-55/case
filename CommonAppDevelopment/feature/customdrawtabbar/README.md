@@ -2,7 +2,7 @@
 
 ### 介绍
 
-本文基于已有的模块[自定义TabBar](https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/customtabbar/README.md)
+本文基于已有的模块[自定义TabBar](../customtabbar/README.md)
 思路，完善了凸起的选择时凸起点交界处的圆滑过度，并扩展了一个 凹陷选择时不遮挡原本内容。
 
 ### 效果图预览
@@ -137,31 +137,32 @@ Stack() {
 具体代码分别参考。
 [1.凸起 TabsRaisedCircle.ets](src/main/ets/components/tabsRaisedCircle/TabsRaisedCircle.ets)。
 [2. 凹槽 TabsConcaveCircle.ets](src/main/ets/components/tabsConcaveCircle/TabsConcaveCircle.ets)。
-两个文件中 `animateTo` 的地方
+动画触发地方参考两个文件中 `animateTo` 的地方。
+凹槽的样式在`animateTo`会有一个`createAnimation`用来重新绘制`canvas`。
+`getAnimateSelectIndex`方法是用来等待时间后图标上移。防止交叉动画。
 
 ```typescript
-    onClick(() => {
-        animateTo({
-            duration: this.animateTime,
-        }, () => {
-            this.selectIndex = index;
-        })
-            this.createAnimation()
-    })
-  /**
-   * 获取动画控制的下标
-   * 用于切换选项时，先让标签回到底部，然后让当前选项在上移
-   */
-  getAnimateSelectIndex() {
-    // 动画等待时间 - 用于等待上一个选项动画结束
-    let animateDelay = 500;
-    animateTo({
-      duration: this.animateTime,
-      delay: animateDelay
-    }, () => {
-      this.animateSelectIndex = this.selectIndex
-    })
-  }
+onClick(() => {
+  animateTo({
+    duration: this.animateTime,
+  }, () => {
+    this.selectIndex = index;
+  })
+})
+/**
+ * 获取动画控制的下标
+ * 用于切换选项时，先让标签回到底部，然后让当前选项在上移
+ */
+getAnimateSelectIndex() {
+  // 动画等待时间 - 用于等待上一个选项动画结束
+  let animateDelay = 500;
+  animateTo({
+    duration: this.animateTime,
+    delay: animateDelay
+  }, () => {
+    this.animateSelectIndex = this.selectIndex
+  })
+}
 ```
 
 ### 高性能知识点
@@ -185,6 +186,8 @@ customtabbar                                   // har类型
 |---utils
 |   |---Functions.ets                          // 处理层-公共方法
 |   |---CircleClass.ets                        // 处理层-数据类-class
+|---view
+|   |---index.ets                              // 示例代码
 ```
 
 ### 模块依赖
