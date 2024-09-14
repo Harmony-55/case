@@ -159,15 +159,15 @@
       "name": "default",
       "runtimeOS": "HarmonyOS",
       "source": {
-        // 定义stage模型中平板版本target的pages源码文件，可根据需求选择区别于默认版本的源码文件。
+        // 定义stage模型中tablet版本target的pages源码文件，可根据需求选择区别于默认版本的源码文件。
         "pages": [
           "pages/EntryView"
         ]
       }
     },
-    // TODO: 知识点：配置target为平板版本的打包规则
+    // TODO: 知识点：配置target为tablet版本的打包规则
     {
-      // 平板版本target名称。
+      // tablet版本target名称。
       "name": "tablet_target",
       "runtimeOS": "HarmonyOS",
       "config": {
@@ -182,7 +182,7 @@
         ]
       },
       "resource": {
-        // 定义平板版本版本使用的资源文件目录，该功能在API 9及以上版本的工程中生效，可根据需求选择区别于默认版本的资源文件。
+        // 定义tablet版本使用的资源文件目录，该功能在API 9及以上版本的工程中生效，可根据需求选择区别于默认版本的资源文件。
         "directories": [
           "./src/main/resources"
         ]
