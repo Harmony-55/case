@@ -178,6 +178,7 @@
    |   |---skeletondiagram                   // 骨架屏案例
    |   |---palette                           // 画笔调色板案例
    |   |---imagemosaic                       // 图片编辑实现马赛克效果
+   |   |---calendarswitch                    // 日历切换案例
    |   |---eraser                            // 橡皮擦案例
    |   |---bluetooth                         // 蓝牙实现服务端和客户端通讯
    |   |---customdecoration                  // 自定义装饰器

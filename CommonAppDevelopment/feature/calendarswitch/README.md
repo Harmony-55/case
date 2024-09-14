@@ -127,52 +127,53 @@ Swiper() {
 }
 ```
 
-3. 月视图和周视图都是根据Swiper的onChange事件（当前显示的子组件索引变化）进行月份或周的切换。以月视图为例，通过oldMonthViewIndex存储上一次的Swiper索引值，然后跟本次切换的索引进行比较，来识别月份是左滑还是右滑。然后根据当前切换后的索引值去刷新所需的月份。例如，假设swiper索引0（7月），swiper索引1（8月），swiper索引2（9月），当前Swiper显示的索引为1。当Swiper右滑从索引1（8月）切换到索引0（7月）时，需要把Swiper里索引2（9月）的月份更新为6月的数据。周视图的onChange也是类似处理逻辑，这里不再赘述。源码参考[CalendarSwitch.ets](./src/main/ets/view/CalendarSwitch.ets)。
+3. 月视图和周视图都是根据Swiper的onAnimationStart事件（切换动画开始时触发该回调）进行月份或周的切换。以月视图为例，通过oldMonthViewIndex存储上一次的Swiper索引值，然后跟本次切换的索引进行比较，来识别月份是左滑还是右滑。然后根据当前切换后的索引值去刷新所需的月份。例如，假设swiper索引0（7月），swiper索引1（8月），swiper索引2（9月），当前Swiper显示的索引为1。当Swiper右滑从索引1（8月）切换到索引0（7月）时，需要把Swiper里索引2（9月）的月份更新为6月的数据。周视图的onAnimationStart也是类似处理逻辑，这里不再赘述。源码参考[CalendarSwitch.ets](./src/main/ets/view/CalendarSwitch.ets)。
 
 ```typescript
-.onChange((index: number) => {
-  if (this.oldMonthViewIndex === index) {
+.onAnimationStart((index: number, targetIndex: number, extraInfo: SwiperAnimationEvent) => {
+  if (this.oldMonthViewIndex === targetIndex) {
     return;
   }
   // 判断是否右滑切换月份
   const IS_RIGHT_SLIDE: boolean =
-    (this.oldMonthViewIndex === 1 && index === 0) || (this.oldMonthViewIndex === 0 && index === 2) ||
-      (this.oldMonthViewIndex === 2 && index === 1);
-  this.oldMonthViewIndex = index;
+    (this.oldMonthViewIndex === 1 && targetIndex === 0) ||
+      (this.oldMonthViewIndex === 0 && targetIndex === 2) ||
+      (this.oldMonthViewIndex === 2 && targetIndex === 1);
+  this.oldMonthViewIndex = targetIndex;
   // 右滑切换月份
   if (IS_RIGHT_SLIDE) {
-    if (index === 0) {
-      // swiper索引右滑到0时，修改swiper索引2的月份为当前月份（索引0）的上一个月。比如，假设swiper索引0（7月），swiper索引1（8月），swiper索引2（9月）。当左滑切换到索引0（7月）时，需要把索引2（9月）的月份改成6月。
-      this.setMonthViewLeftSlide();
+    if (targetIndex === 0) {
+      // swiper索引右滑到0时，修改swiper索引2的月份为当前月份（索引0）的上一个月。比如，假设swiper索引0（7月），swiper索引1（8月），swiper索引2（9月）。当右滑切换到索引0（7月）时，需要把索引2（9月）的月份改成6月。
+      this.setMonthViewRightSlide();
       // 修改swiper索引2的月份为当前月份（索引0）的上一个月
       this.nextYearMonth.year = this.getLastYear();
       this.nextYearMonth.month = this.getLastMonth();
-    } else if (index === 1) {
+    } else if (targetIndex === 1) {
       // swiper索引右滑到1时，修改swiper索引0的月份为当前月份（索引1）的上一个月。
-      this.setMonthViewLeftSlide();
+      this.setMonthViewRightSlide();
       this.lastYearMonth.year = this.getLastYear();
       this.lastYearMonth.month = this.getLastMonth();
-    } else if (index === 2) {
+    } else if (targetIndex === 2) {
       // swiper索引右滑到2时，修改swiper索引1的月份为当前月份（索引2）的上一个月。
-      this.setMonthViewLeftSlide();
+      this.setMonthViewRightSlide();
       this.currentYearMonth.year = this.getLastYear();
       this.currentYearMonth.month = this.getLastMonth();
     }
   } else {
     // 左滑切换月份
-    if (index === 0) {
+    if (targetIndex === 0) {
       // swiper索引左滑到0时，修改swiper索引1的月份为当前月份（索引0）的下一个月。
-      this.setMonthViewRightSlide();
+      this.setMonthViewLeftSlide();
       this.currentYearMonth.year = this.getNextYear();
       this.currentYearMonth.month = this.getNextMonth();
-    } else if (index === 1) {
+    } else if (targetIndex === 1) {
       // swiper索引左滑到1时，修改swiper索引2的月份为当前月份（索引1）的下一个月。
-      this.setMonthViewRightSlide();
+      this.setMonthViewLeftSlide();
       this.nextYearMonth.year = this.getNextYear();
       this.nextYearMonth.month = this.getNextMonth();
-    } else if (index === 2) {
+    } else if (targetIndex === 2) {
       // swiper索引左滑到2时，修改swiper索引0的月份为当前月份（索引2）的下一个月。
-      this.setMonthViewRightSlide();
+      this.setMonthViewLeftSlide();
       this.lastYearMonth.year = this.getNextYear();
       this.lastYearMonth.month = this.getNextMonth();
     }
