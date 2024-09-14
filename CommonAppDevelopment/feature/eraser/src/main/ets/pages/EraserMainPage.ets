@@ -140,6 +140,8 @@ export struct EraserMainPage {
           Circle({ width: px2vp(strokeWidth), height: px2vp(strokeWidth) })
             .fill(strokeWidth === this.currentLineStrokeWidth ? $r('app.color.eraser_selected_color') :
             $r('app.color.eraser_unselected_color'))
+            // 为了避免线宽较小时无法点击，扩大触摸热区
+            .responseRegion(this.getResponRegion(px2vp(strokeWidth), Constants.THRESHOLD))
             .onClick(() => {
               // 点击切换选中的线宽
               this.currentLineStrokeWidth = strokeWidth;
@@ -348,5 +350,18 @@ export struct EraserMainPage {
       this.redoEnabled = this.currentImageNode.cacheStack.length !== 0 ? true : false;
       this.undoEnabled = this.currentImageNode.pixelMapHistory.length !== 0 ? true : false;
     }
+  }
+
+  /**
+   * 获取线宽列表项的触摸热区，尺寸小于阈值时扩大触摸热区
+   */
+  getResponRegion(size: number, threshold: number) {
+    const rectangle: Rectangle = {
+      x: size < threshold ? (size - threshold) / 2 : 0,
+      y: size < threshold ? (size - threshold) / 2 : 0,
+      width: size < threshold ? threshold : size,
+      height: size < threshold ? threshold : size
+    }
+    return rectangle;
   }
 }
