@@ -26,6 +26,7 @@ import abilityAccessCtrl, { Permissions } from '@ohos.abilityAccessCtrl';
 import { CommonConstants as Const } from '../common/CommonConstants';
 import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { VerifyModeEnum } from '../enums/VerifyModeEnum';
+import { promptAction } from '@kit.ArkUI';
 
 // 音频录制
 export class AudioRecorderDemo {
@@ -280,7 +281,7 @@ export struct GestureGroupExample {
   @State minNumber: number = Const.OPACITY_FALSE; // Column最小高度
   @State timeStart: number = Const.OPACITY_FALSE; // 初始时间戳
   @State timeEnd: number = Const.OPACITY_FALSE; // 结束时间戳
-  @State timeAv: number = Const.OPACITY_FALSE; // 首饰持续时间
+  @State timeAv: number = Const.OPACITY_FALSE; // 手势持续时间
   @State waterRipplesBg: Resource = $r("app.string.voice_record_water_ripples_bg");
   // 取消识别背景色
   @State backgroundCancel: Color = Color.Gray;
@@ -314,6 +315,8 @@ export struct GestureGroupExample {
     this.backgroundVoice = Color.White;
     this.fontColorVoice = Color.Black;
     this.waterRipplesBg = $r("app.string.voice_record_water_ripples_bg");
+    this.timeStart = Const.OPACITY_FALSE; // 初始时间戳
+    this.timeEnd = Const.OPACITY_FALSE;
   }
 
   updateStateByMode(): void {
@@ -557,11 +560,18 @@ export struct GestureGroupExample {
                     })
                 )
                   .onCancel(() => {
-                    // 重置状态
-                    this.resetState();
+                    if(this.timeStart === Const.OPACITY_FALSE){
+                      promptAction.showToast({
+                        message: $r("app.string.voice_record_verify_too_short"),
+                        duration: 1000
+                      })
+                      return;
+                    }
                     // 获取结束时间戳并计算出手势持续时间
                     this.timeEnd = Math.floor(new Date().getTime() / Const.ANIMATION_DURATION);
                     this.timeAv = this.timeEnd - this.timeStart;
+                    // 重置状态
+                    this.resetState();
                     clearInterval(this.count);
                     this.isListening = false;
                     // TODO：知识点：当不需要动画时设置duration为0打断动画。
