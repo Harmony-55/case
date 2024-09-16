@@ -107,6 +107,10 @@
     {
       "name": "voice_record_verify_message",
       "value": "这是模拟识别的文字"
+    },
+    {
+      "name": "voice_record_verify_too_short",
+      "value": "说话时间太短！"
     }
   ]
 }

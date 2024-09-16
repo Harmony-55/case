@@ -18,6 +18,7 @@ export class Constants {
   static readonly INIT_LINE_STROKE_WIDTH: number = 40; // 画笔初始线宽
   static readonly DIVIDER_STROKE_WIDTH: number = 1; // 分割线宽度
   static readonly LAYOUT_WEIGHT: number = 1; // 组件自动分配剩余空间的layoutWeight值
+  static readonly THRESHOLD: number = 30; // 线宽列表项扩大触摸热区的尺寸阈值
   // 组件id
   static readonly CONTAINER_ID: string = '__container__'; // 相对容器布局时父容器默认id
   static readonly TOP_BUTTON_LINE_ID: string = 'topButtonLine'; // 页面顶部按钮容器id
