@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "decode_heif_image_title",
+      "value": "HEIF图片软解码"
+    },
+    {
+      "name": "decode_heif_image_description",
+      "value": "点击按钮，开始网络下载HEIF图片资源，然后通过libheif软解码出HEIF图片数据，在WaterFlow中加载所有HEIF图片。"
+    },
+    {
+      "name": "decode_heif_image_button_label",
+      "value": "请求"
+    }
+  ]
+}
