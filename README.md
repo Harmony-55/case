@@ -215,6 +215,12 @@
 
 **下面是详细的案例列表：**
 
+#### 138.视频横竖屏切换及进度条热区拖动（0915更新）
+
+本示例介绍了@ohos.multimedia.media组件和@ohos.window接口以及使用触摸热区实现视频横竖屏切换及进度条热区拖动的功能。[详细说明文档](/CommonAppDevelopment/feature/videoscreendirectionswitching/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/video_screen_direction_switching.gif" width="200">
+
 #### 137.滑动视频自动播放（0912更新）
 
 本示例主要介绍视频列表滑动到屏幕中间自动播放场景，利用onScrollIndex获取List显示区域内中间子组件索引值的能力来判断播放，利用懒加载场景会预加载List显示区域外cachedCount的内容的能力来实现视频连续播放。[详细说明文档](./CommonAppDevelopment/feature/videolistautoplay/README.md)
