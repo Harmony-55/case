@@ -46,7 +46,8 @@ export struct H5Cache {
             const params: IWebParams = {
               url: $rawfile('example1.html'),
               title: '样例一',
-              cacheableResourceUrls:['js']
+              cacheableResourceUrls:['js'],
+              diskCacheCapacity: 3 * 1024 * 1024
             }
             this.pageInfos.pushPathByName('subWeb', params)
           })
@@ -55,7 +56,8 @@ export struct H5Cache {
             const params: IWebParams = {
               url: $rawfile('example2.html'),
               title: '样例二',
-              cacheableResourceUrls:['js']
+              cacheableResourceUrls:['js'],
+              diskCacheCapacity: 3 * 1024 * 1024
             }
             this.pageInfos.pushPathByName('subWeb', params)
           })

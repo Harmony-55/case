@@ -14,7 +14,8 @@
  */
 
 import { ResponseDataType } from './ResponseDataType'
-import { DiskLruCache } from '../cache/DiskLruCache'
+// import { DiskLruCache } from '../cache/DiskLruCache'
+import { DiskLruCache } from '../diskLruCache/DiskLruCache'
 
 // 磁盘管理器类型
 export type DiskCacheType = DiskLruCache;
@@ -28,7 +29,7 @@ export class DiskCacheManager{
    * @param diskCacheCapacity 磁盘缓存大小
    */
   constructor(gloContext: Context,diskCacheCapacity:number) {
-    this.cache = DiskLruCache.create(gloContext, diskCacheCapacity);
+    this.cache = new DiskLruCache('/data/storage/el2/base/haps/entry/cache/diskLruCache', diskCacheCapacity);
   }
 
   /**

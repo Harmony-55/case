@@ -87,8 +87,10 @@ export struct SubWeb {
                   httpRequest.request(url, (err: BusinessError, data: http.HttpResponse) => {
                     (this.offlineResourceManager as OfflineResourceManager).submitToCache(event.request.getRequestUrl(),
                       data.result as ResponseDataType)
-                    // 延迟调用promise的resolve方法
-                    resolve("success");
+                    // 延迟调用promise的resolve方法,模拟网络延迟
+                    setTimeout(() => {
+                      resolve("success");
+                    }, 3000)
                   })
                 }
               })

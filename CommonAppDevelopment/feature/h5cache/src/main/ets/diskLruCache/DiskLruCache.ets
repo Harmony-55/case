@@ -17,6 +17,8 @@ import CryptoJS from "crypto-js"
 import { DiskCacheEntry } from './DiskCacheEntry'
 import { FileUtils } from './FileUtils'
 
+const DEFAULT_MAX_SIZE = 300 * 1024 * 1024;
+
 export class DiskLruCache {
   // 缓存数据最大值
   private maxSize: number = 300 * 1024 * 1024;
@@ -30,26 +32,31 @@ export class DiskLruCache {
   // 缓存数据集合
   private cacheMap: Map<string, DiskCacheEntry> = new Map<string, DiskCacheEntry>();
 
-  private constructor(path: string, maxSize: number) {
+  constructor(path: string, maxSize?: number, ) {
     this.path = path;
-    this.maxSize = maxSize;
+    this.maxSize = maxSize ?? DEFAULT_MAX_SIZE;
     this.initStatus();
   }
 
   /**
-   * 初始化状态，如果
-   *
+   * 初始化状态，
+   * 如果不存在缓存文件，则创建文件
+   * 如果已经存在缓存文件，需要重新设置状态
    * @param context 上下文
    * @param maxSize 缓存数据最大值，默认值为300M
    */
   initStatus() {
+    if(!FileUtils.existFolder(this.path)) {
+      FileUtils.createFolder(this.path)
+      return
+    }
     let fileNameArr:Array<string> = FileUtils.getFilesInDir(this.path);
     let fileStatArr:Array<fs.Stat> = [];
-    let uidToNameMap:Map<number, string> = new Map();
+    let inoToNameMap:Map<bigint, string> = new Map();
 
     fileNameArr.forEach((fileName): void => {
-      let stat:fs.Stat = FileUtils.getFileStat(fileName);
-      uidToNameMap.set(stat.uid, fileName);
+      let stat:fs.Stat = FileUtils.getFileStat(`${this.path}/${fileName}`);
+      inoToNameMap.set(stat.ino, fileName);
       fileStatArr.push(stat);
       stat.uid
     })
@@ -60,14 +67,84 @@ export class DiskLruCache {
     // 计算缓存大小
     this.size = fileStatArr.reduce<number>((cacheSize:number, stat:fs.Stat):number => {
       // 按时间顺序设置cacheMap
-      let filename = uidToNameMap.get(stat.uid) as string;
+      let filename = inoToNameMap.get(stat.ino) as string;
       let diskCacheEntry:DiskCacheEntry = new DiskCacheEntry(filename, stat.size);
       this.cacheMap.set(filename, diskCacheEntry);
 
       return cacheSize + stat.size
     }, 0)
-
   }
 
+  /**
+   * 存储disk缓存数据
+   *
+   * @param key 键值
+   * @param content 文件内容
+   */
+  set(key: string, content: ArrayBuffer | string) {
+    let fileSize:number = 0;
+    if (content instanceof ArrayBuffer) {
+      fileSize = content.byteLength
+    } else {
+      fileSize = content.length;
+    }
+    if (fileSize > this.maxSize) {
+      return
+    }
+
+    key = CryptoJS.MD5(key).toString();
+    this.size = this.size + fileSize;
+    this.putCacheMap(key, fileSize);
+    this.trimToSize();
+    let tempPath = this.path + key;
+    FileUtils.writeNewFile(tempPath, content)
+  }
+
+  /**
+   * 缓存数据map集合
+   *
+   * @param key 键值
+   * @param length 缓存文件大小
+   */
+  putCacheMap(key: string, length: number) {
+    if (length > 0) {
+      this.cacheMap.set(key, new DiskCacheEntry(key, length))
+    } else {
+      this.cacheMap.set(key, new DiskCacheEntry(key))
+    }
+  }
+
+  /**
+   * 根据LRU算法删除多余缓存数据
+   */
+  private trimToSize() {
+    while (this.size > this.maxSize) {
+      let firstKey:string = this.cacheMap.keys().next().value;
+
+      let fileSize = FileUtils.getFileStat(`${this.path}/${firstKey}`).size;
+      if (fileSize > 0) {
+        this.size = this.size - fileSize
+      }
+      FileUtils.deleteFile(`${this.path}/${firstKey}`)
+      this.cacheMap.delete(firstKey)
+    }
+  }
+
+  /**
+   * 获取key缓存数据
+   *
+   * @param key key 键值
+   */
+  get(key: string): ArrayBuffer | null {
+    key = CryptoJS.MD5(key).toString()
+    let path = this.path + key;
+    if (FileUtils.exist(path)) {
+      let ab: ArrayBuffer = FileUtils.readFile(path)
+      this.putCacheMap(key, ab.byteLength)
+      return ab
+    } else {
+      return null;
+    }
+  }
 
 }
