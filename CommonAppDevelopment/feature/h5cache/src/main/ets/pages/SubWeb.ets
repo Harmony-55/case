@@ -18,7 +18,6 @@ import { OfflineResourceManager, OfflineResourceManagerConfig } from '../Common/
 import { http } from '@kit.NetworkKit';
 import { ResponseDataType } from '../Common/ResponseDataType'
 import { BusinessError } from '@kit.BasicServicesKit';
-import { DiskLruCache } from '../diskLruCache/DiskLruCache'
 
 @Component
 export struct SubWeb {
@@ -55,6 +54,7 @@ export struct SubWeb {
         .onInterceptRequest((event) => {
           // 资源请求url
           let url:string = event.request.getRequestUrl();
+          console.info('weburl', url)
           // 资源类型：如https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.0/anime.min.js
           // 处理后type值为js
           let type:string;
@@ -72,14 +72,15 @@ export struct SubWeb {
           if(matched) {
             // 查询缓存
             let cacheResource = (this.offlineResourceManager as OfflineResourceManager).fetchFromCache(url, type);
-            // mp4类型且无缓存，走正常请求
-            if(!cacheResource) {
               // 构造请求响应
               let responseWeb: WebResourceResponse = new WebResourceResponse();
+              responseWeb.setResponseCode(200)
               const promise: Promise<String> = new Promise((resolve: Function, reject: Function) => {
                 if (cacheResource) {
                   // 返回缓存
                   responseWeb.setResponseData(cacheResource as ArrayBuffer);
+                  // responseWeb.setResponseEncoding()
+                  // responseWeb.setResponseMimeType()
                   resolve("success");
                 } else {
                   // 发起请求
@@ -87,10 +88,11 @@ export struct SubWeb {
                   httpRequest.request(url, (err: BusinessError, data: http.HttpResponse) => {
                     (this.offlineResourceManager as OfflineResourceManager).submitToCache(event.request.getRequestUrl(),
                       data.result as ResponseDataType)
+                    responseWeb.setResponseData(data.result as ResponseDataType);
                     // 延迟调用promise的resolve方法,模拟网络延迟
-                    setTimeout(() => {
+                    // setTimeout(() => {
                       resolve("success");
-                    }, 3000)
+                    // }, 3000)
                   })
                 }
               })
@@ -100,7 +102,6 @@ export struct SubWeb {
               responseWeb.setResponseIsReady(false);
               return responseWeb;
             }
-          }
 
           return null
         })

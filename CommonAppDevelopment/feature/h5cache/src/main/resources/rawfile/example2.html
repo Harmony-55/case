@@ -1,68 +1,142 @@
-<!-- index.html -->
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>购物网站示例</title>
+    <!-- 引入Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        /* 基本样式 */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+        }
+        header {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+            overflow: hidden;
+            background-color: #333;
+        }
+        nav li {
+            display: inline-block; /* 移动端会变成块级 */
+        }
+        nav li a {
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+        }
+        .container {
+            width: 100%;
+            margin: auto;
+            overflow: hidden;
+            padding: 10px;
+        }
+        .product {
+            width: 100%; /* 移动端全宽 */
+            margin-bottom: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+        .product:hover {
+            box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+        }
+        .cart {
+            width: 100%; /* 移动端全宽 */
+            padding: 15px;
+            background-color: #fff;
+            border-top: 1px solid #ddd; /* 移动端顶部边框 */
+        }
+        .clear {
+            clear: both;
+        }
+
+        /* 媒体查询 */
+        @media (min-width: 768px) { /* 平板以上设备 */
+            .product {
+                width: 30%;
+                float: left;
+            }
+            .cart {
+                width: 20%;
+                float: right;
+                border-left: 1px solid #ddd;
+                border-top: none;
+            }
+        }
+    </style>
+</head>
+
 <body>
-<button type="button" onclick="callArkTS()">Click Me!</button>
-<button type="button" onclick="loadImage()">Click Me2!</button>
-<button type="button" onclick="loadImage2()">Click Me3!</button>
-<button type="button" onclick="loadJson()">loadJson</button>
-<button type="button" onclick="loadJson2()">loadJson2</button>
-<p id="demo">tttttttttt</p>
-<script>
-    var i =1;
-    var status = true;
-    webController.setTitle('1' + i);
-    function callArkTS() {
-        console.log(webController.url)
-        webController.setTitle('1' + i);
-        webController.setHideTitleBar(false);
-        var x = myproxy.test();
-        var y = test77.test()
-        document.getElementById('demo').innerHTML = x + ','+ y + i;
-        i = i + 1;
 
-        console.log('html', y, x)
-    }
+<header>
+    <h1 class="animate__animated animate__bounce">我的在线商店</h1>
+</header>
 
-    function loadImage(){
-        var image = document.createElement('img');
-        image.src = "https://c-ssl.dtstatic.com/uploads/item/202007/17/20200717211519_sS3iS.thumb.1000_0.jpeg";
-        document.querySelector('body').appendChild(image)
-    }
+<nav>
+    <ul>
+        <li><a href="#home" class="animate__animated animate__bounceIn">首页</a></li>
+        <li><a href="#products" class="animate__animated animate__bounceIn">产品</a></li>
+        <li><a href="#contact" class="animate__animated animate__bounceIn">联系我们</a></li>
+        <li><a href="#about" class="animate__animated animate__bounceIn">关于我们</a></li>
+    </ul>
+</nav>
 
-    function loadImage2(){
-        var image = document.createElement('img');
-        image.src = "https://pics0.baidu.com/feed/e61190ef76c6a7ef23461eba7959375cf2de667f.jpeg";
-        document.querySelector('body').appendChild(image)
-    }
+<div class="container">
+    <div id="products" class="animate__animated animate__fadeIn">
+        <h2 class="animate__animated animate__bounceInDown">最新产品</h2>
+        <div class="product animate__animated animate__bounceInUp">
+            <img src="https://via.placeholder.com/150" alt="Product Image">
+            <h3>产品 A</h3>
+            <p>描述：这是产品 A 的描述。</p>
+            <p>价格：$100</p>
+            <button class="animate__animated animate__fadeIn">Add to Cart</button>
+        </div>
+        <div class="product animate__animated animate__bounceInUp">
+            <img src="https://via.placeholder.com/150" alt="Product Image">
+            <h3>产品 B</h3>
+            <p>描述：这是产品 B 的描述。</p>
+            <p>价格：$200</p>
+            <button class="animate__animated animate__fadeIn">Add to Cart</button>
+        </div>
+        <div class="product animate__animated animate__bounceInUp">
+            <img src="https://via.placeholder.com/150" alt="Product Image">
+            <h3>产品 C</h3>
+            <p>描述：这是产品 C 的描述。</p>
+            <p>价格：$300</p>
+            <button class="animate__animated animate__fadeIn">Add to Cart</button>
+        </div>
+    </div>
 
-    function loadJson(){
-        var myscript = document.createElement('script');
-        myscript.src = "https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.0/anime.min.js";
-        myscript.type="text/javascript"
-        document.querySelector('body').appendChild(myscript);
+    <div class="cart animate__animated animate__fadeInRight">
+        <h3 class="animate__animated animate__bounceIn">购物车</h3>
+        <ul>
+            <li class="animate__animated animate__fadeIn">项目 1 - $100</li>
+            <li class="animate__animated animate__fadeIn">项目 2 - $200</li>
+            <li class="animate__animated animate__fadeIn">项目 3 - $300</li>
+        </ul>
+        <p class="animate__animated animate__fadeIn">Total: $600</p>
+        <button class="animate__animated animate__fadeIn">Checkout</button>
+    </div>
 
-        setTimeout(() => {
-            const instance = axios.create({
-              baseURL: 'https://some-domain.com/api/',
-              timeout: 1000,
-              headers: {'X-Custom-Header': 'foobar'}
-            });
-            console.log(instance)
-        },5000)
-    }
+    <div class="clear"></div>
+</div>
 
-    function loadJson2(){
-        var myscript = document.createElement('script');
-        myscript.type="text/javascript"
-        myscript.src = "https://cdn.staticfile.org/vue/2.2.2/vue.min.js";
-        document.querySelector('body').appendChild(myscript);
+<footer class="animate__animated animate__bounceInUp">
+    <p>版权所有 © 2024 我的在线商店</p>
+</footer>
 
-        setTimeout(() => {
-            console.log(Vue)
-        },5000)
-    }
-
-</script>
 </body>
 </html>

@@ -22,10 +22,9 @@ import { SubWeb } from './SubWeb'
  * 实现步骤：
  * 1.通过onInterceptRequest回调，拿到请求的url
  * 2.如果是需要缓存的资源，构造WebResourceResponse；否则，返回null，走正常的请求流程
- * 3.新建promise, 在promise回调中判断本地内存/硬盘中是否存在对应的数据
+ * 3.新建promise, 在promise回调中判断本地内存/硬盘缓存（本案例中内存缓存为LRUCache，磁盘缓存为手动实现的DiskLruCache）中是否存在对应的数据
  *    3.1 如果存在对应的数据，setResponseData给WebResourceResponse设置数据，调用resolve()使promise变成fulfilled状态
  *    3.2 如果不存在，手动创建http请求对应数据，在http回调中将数据保存到缓存中，同时通过setResponseData给WebResourceResponse设置数据，调用resolve()使promise变成fulfilled状态
- * 4.promise.then()中通过setResponseIsReady
  */
 
 @AppRouter({ name: "h5cache/H5Cache" })
@@ -44,10 +43,13 @@ export struct H5Cache {
         Button('加载样例一')
           .onClick(() => {
             const params: IWebParams = {
-              url: $rawfile('example1.html'),
+              // url: $rawfile('example1.html'),
+              url:'https://www.openharmony.cn/mainPlay',
               title: '样例一',
-              cacheableResourceUrls:['js'],
-              diskCacheCapacity: 3 * 1024 * 1024
+              cacheableResourceUrls:['js', 'png','html'],
+              // cacheableResourceUrls:[],
+              diskCacheCapacity: 3 * 1024 * 1024 * 1024,
+
             }
             this.pageInfos.pushPathByName('subWeb', params)
           })
@@ -57,7 +59,7 @@ export struct H5Cache {
               url: $rawfile('example2.html'),
               title: '样例二',
               cacheableResourceUrls:['js'],
-              diskCacheCapacity: 3 * 1024 * 1024
+              diskCacheCapacity: 3 * 1024 * 1024 * 1024
             }
             this.pageInfos.pushPathByName('subWeb', params)
           })

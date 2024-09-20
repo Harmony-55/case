@@ -1,21 +1,37 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <script src= "https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.0/anime.min.js"></script>
-</head>
-<body>
-<center>
-    <h1 style="color: red;">More Animation by anime.js</h1>
-    <b>
-        Here we will do animation on the border
-    </b>
-    <div style="background: blue;
-         width: 100px;
-         height: 100px;
-         padding-top: 10px; ">
-    </div>
-</center>
-<script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>使用animate.css创建简单动画</title>
+    <!-- 引入 animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
 
+</head>
+<style>
+#targetElement {
+    visibility: hidden;
+}
+</style>
+<body>
+<!-- 创建按钮 -->
+<button id="animateButton">Animate</button>
+
+<!-- 创建文本框 -->
+<div id="targetElement" class="animated fadeIn">Hello, World!</div>
+
+<!-- 引入本地 JavaScript 文件 -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var button = document.getElementById('animateButton');
+    var element = document.getElementById('targetElement');
+
+    button.addEventListener('click', function() {
+        // 显示元素并启动动画
+        element.style.visibility = 'visible';
+        element.classList.add('show'); // 如果需要显示动画效果，则添加 show 类
+    });
+});
 </script>
 </body>
 </html>
