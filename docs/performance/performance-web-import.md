@@ -27,6 +27,331 @@
 
 ## 优化方法
 
+### 预启动Web渲染进程
+
+**原理介绍**
+
+预启动Web渲染进程方案适用于Web页面启动场景，本方案需要开发者额外创建一个新的ArkWeb组件，此时该组件并不会对用户显示，但是会提前拉起渲染进程，且Web渲染进程在Web组件全部销毁前会一直存在，并于应用侧全局共用，节省了后续Web组件加载时用于启动Web渲染进程的耗时。
+
+建议开发者在Web页面启动前执行预启动Web渲染进程方案，如应用冷启动或者广告阶段，如果无法再冷启动期间进行Web渲染进程预启动，建议空闲时间预启动Web渲染进程。
+
+
+**Web渲染进程简介**
+
+Web渲染进程是用于Web页面渲染而拉起的进程，应用内部有且仅有一个Web渲染进程存活。Web页面渲染时会根据Web渲染进程的状态判断是否需要拉起Web渲染进程。当所有Web组件全部销毁时，Web渲染进程才会被杀掉。
+
+> 说明  
+> 
+> 1.该方案通过创建一个空白的ArkWeb组件来预启动Web渲染进程，额外创建ArkWeb组件会消耗内存、算力，预创建一个空白的ArkWeb组件约消耗200Mb内存，所以建议后续页面加载服用预创建的ArkWeb组件。
+> 
+> 2.应用侧全局共用一个Web渲染进程，仅在Web组件全部销毁时Web渲染进程才会被杀掉，因此建议应用至少保证一个Web组件存活。
+
+
+**实践案例**
+
+【不推荐用法】
+
+点击跳转下一页，直接加载Web页面
+
+```typescript
+// Index.ets
+@Entry
+@Component
+struct Index {
+  pageInfos: NavPathStack = new NavPathStack();
+
+  build() {
+    Navigation(this.pageInfos) {
+      Column() {
+        Button('加载下一页')
+          .onClick(() => {
+            this.pageInfos.pushPath({ name: 'pageOne' });
+          })
+      }
+      .width('100%')
+    }
+    .title('NavIndex')
+  }
+}
+
+// Second.ets
+import { webview } from '@kit.ArkWeb';
+
+@Builder
+export function PageTwoBuilder() {
+  Second();
+}
+
+@Component
+export struct Second {
+  webviewController: webview.WebviewController = new webview.WebviewController();
+
+  aboutToAppear(): void {
+    // 输出Web页面加载完成时间
+    console.info('load page start time: ', Date.now());
+  }
+
+  build() {
+    NavDestination() {
+      Row() {
+        Column() {
+          // url请替换为真实地址
+          Web({ src: 'https://www.example.com', controller: this.webviewController })
+            .height('100')
+            .width('100')
+            .onPageEnd(() => {
+              // 输出Web页面加载完成时间
+              console.info('load page end time: ', Date.now());
+            })
+        }
+        .width('100%')
+      }
+      .height('100%')
+    }
+  }
+}
+```
+
+点击“加载下一页”按钮，页面加载按成耗时如下图所示：
+
+![](./figures/performance-web-import-un-pre-startup.png)
+
+
+【推荐用法】
+
+在后台创建一个ArkWeb组件来预先启动用于渲染的Web渲染进程，具体步骤如下：
+
+1. 创建Node和对应的NodeController，在后台创建ArkWeb组件
+
+```typescript
+// 创建NodeController
+// common.ets
+import { UIContext } from '@kit.ArkUI';
+import { webview } from '@kit.ArkWeb';
+import { NodeController, BuilderNode, Size, FrameNode } from '@kit.ArkUI';
+
+// @Builder中为动态组件的具体组件内容
+// Data为入参封装类
+class Data {
+  url: string = 'https://www.example.com';
+  controller: WebviewController = new webview.WebviewController();
+}
+
+@Builder
+function webBuilder(data: Data) {
+  Column() {
+    Web({ src: data.url, controller: data.controller })
+      .domStorageAccess(true)
+      .zoomAccess(true)
+      .fileAccess(true)
+      .mixedMode(MixedMode.All)
+      .width('100%')
+      .height('100%')
+      .onPageEnd(() => {
+        // 输出Web页面加载完成时间
+        console.info('load page end time: ', Date.now());
+      })
+  }
+}
+
+let wrap = wrapBuilder<Data[]>(webBuilder);
+
+// 用于控制和反馈对应的NodeContainer上的节点的行为，需要与NodeContainer一起使用
+export class MyNodeController extends NodeController {
+  private rootnode: BuilderNode<Data[]> | null = null;
+  private root: FrameNode | null = null;
+  private rootWebviewController: webview.WebviewController | null = null;
+
+  // 必须要重写的方法，用于构建节点数、返回节点挂载在对应NodeContainer中
+  // 在对应NodeContainer创建的时候调用、或者通过rebuild方法调用刷新
+  makeNode(uiContext: UIContext): FrameNode | null {
+    console.log(' uicontext is undifined : ' + (uiContext === undefined));
+    if (this.rootnode !== null) {
+      const parent = this.rootnode.getFrameNode()?.getParent();
+      if (parent) {
+        console.info(JSON.stringify(parent.getInspectorInfo()));
+        parent.removeChild(this.rootnode.getFrameNode());
+        this.root = null;
+      }
+      this.root = new FrameNode(uiContext);
+      this.root.appendChild(this.rootnode.getFrameNode());
+      // 返回FrameNode节点
+      return this.root;
+    }
+    // 返回null控制动态组件脱离绑定节点
+    return null;
+  }
+
+  // 当布局大小发生变化时进行回调
+  aboutToResize(size: Size) {
+    console.log('aboutToResize width : ' + size.width + ' height : ' + size.height)
+  }
+
+  // 当controller对应的NodeContainer在Appear的时候进行回调
+  aboutToAppear() {
+    console.log('aboutToAppear')
+  }
+
+  // 当controller对应的NodeContainer在Disappear的时候进行回调
+  aboutToDisappear() {
+    console.log('aboutToDisappear')
+  }
+
+  // 此函数为自定义函数，可作为初始化函数使用
+  // 通过UIContext初始化BuilderNode，再通过BuilderNode中的build接口初始化@Builder中的内容
+  initWeb(url: string, uiContext: UIContext, control: WebviewController) {
+    if (this.rootnode !== null) {
+      return;
+    }
+    // 绑定预创建的WebviewController
+    this.rootWebviewController = control;
+    // 创建节点，需要uiContext
+    this.rootnode = new BuilderNode(uiContext)
+    // 创建动态Web组件
+    this.rootnode.build(wrap, { url: url, controller: control })
+  }
+
+  // 此函数为自定义函数，用于重新加载Web页面
+  loadUrl(url: string) {
+    if (this.rootWebviewController !== null) {
+      // 复用预创建组件，重新加载url
+      this.rootWebviewController.loadUrl(url);
+    }
+  }
+}
+
+// 创建Map保存所需要的NodeController
+let NodeMap: Map<string, MyNodeController | undefined> = new Map();
+// 创建Map保存所需要的WebViewController
+let controllerMap: Map<string, WebviewController | undefined> = new Map();
+
+// 初始化需要UIContext 需在Ability获取
+export const createNWeb = (url: string, uiContext: UIContext) => {
+  // 创建NodeController
+  let baseNode = new MyNodeController();
+  let controller = new webview.WebviewController();
+  // 初始化自定义web组件
+  baseNode.initWeb(url, uiContext, controller);
+  controllerMap.set(url, controller)
+  NodeMap.set(url, baseNode);
+}
+
+// 自定义获取NodeController接口
+export const getNWeb = (url: string): MyNodeController | undefined => {
+  if (!NodeMap.get(url) && NodeMap.get('about://blank')) {
+    // 获取预创建的空白组件
+    let webNode = NodeMap.get('about://blank') as MyNodeController;
+    // 重新加载url
+    webNode.loadUrl(url);
+    return webNode;
+  }
+  return NodeMap.get(url);
+}
+```
+
+2. 创建载体，并创建ArkWeb组件，加载一个blank页面即可
+
+```typescript
+// 载体Ability
+// EntryAbility.ets
+import { UIAbility } from '@kit.AbilityKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+import { window } from '@kit.ArkUI';
+import { createNWeb } from '../pages/common';
+
+export default class EntryAbility extends UIAbility {
+  onWindowStageCreate(windowStage: window.WindowStage): void {
+    windowStage.loadContent('pages/Index', (err) => {
+      if (err.code) {
+        hilog.error(0x0000, 'testTag', 'Failed to load the content. Cause: %{public}s', JSON.stringify(err) ?? '');
+        return;
+      }
+      // 预创建空白Web组件，拉起Web渲染进程
+      createNWeb('about://blank', windowStage.getMainWindowSync().getUIContext());
+      hilog.info(0x0000, 'testTag', 'Succeeded in loading the content.');
+    });
+  }
+}
+```
+
+3. 创建需要加载的ArkWeb组件
+
+```typescript
+// Index.ets
+@Entry
+@Component
+struct Index {
+  pageInfos: NavPathStack = new NavPathStack();
+
+  build() {
+    Navigation(this.pageInfos) {
+      Column() {
+        Button('加载下一页')
+          .width('80%')
+          .height(40)
+          .onClick(() => {
+            this.pageInfos.pushPath({ name: 'pageOne' });
+          })
+      }
+      .width('100%')
+    }
+    .title('NavIndex')
+  }
+}
+
+// Second.ets
+import { webview } from '@kit.ArkWeb';
+import { getNWeb } from './common';
+
+@Builder
+export function PageTwoBuilder() {
+  Second();
+}
+
+@Component
+export struct Second {
+  webviewController: webview.WebviewController = new webview.WebviewController();
+
+  aboutToAppear(): void {
+    // 输出Web页面加载开始时间
+    console.info('load page start time: ', Date.now());
+  }
+
+  build() {
+    NavDestination() {
+      Row() {
+        Column() {
+          // url请替换为真实地址
+          NodeContainer(getNWeb('https://www.example.com'))
+            .height('100')
+            .width('100')
+        }
+        .width('100%')
+      }
+      .height('100%')
+    }
+  }
+}
+```
+
+点击“加载下一页”按钮，页面加载按成耗时如下图所示：
+
+![](./figures/performance-web-import-pre-startup.png)
+
+> 说明
+> 建议开发者复用预创建的Web组件
+
+
+**总结**
+
+| **下一页加载方式** | **耗时(局限不同设备和场景，数据仅供参考)**  | **说明** |
+| ------ | ------- | ------------------------------------- |
+| 直接加载Web页面  | 1066ms | 在页面加载时才开始拉起渲染进程，增加加载时间 |
+| 使用预启动Web渲染进程方案  | 927ms | 在闲时提前拉起渲染进程，优化了Web渲染进程启动时间 |
+
+
+
+
 ### 提前初始化内核
 
 **原理介绍**
@@ -992,11 +1317,13 @@ Web({ src: 'https://www.example.com/a.html', controller: this.controller })
 
 
 
-### 支持自定义协议的JavaScript生成字节码缓存（Code Cache）
+### 资源拦截替换的JavaScript生成字节码缓存（Code Cache）
 
 **原理介绍**
 
-支持自定义协议的JavaScript生成字节码缓存适用于在页面加载时存在自定义协议的JavaScript文件，支持其生成字节码缓存到本地，在页面非首次加载时节省编译时间。具体操作步骤如下：
+资源拦截替换的JavaScript生成字节码缓存适用于在页面非首次加载时存在需要加载网络JavaScript文件并可以进行拦截替换的场景，支持其生成字节码缓存到本地，在页面非首次加载时节省编译时间。
+
+Web组件默认支持HTTP协议的JavaScript生成字节码缓存，也支持自定义协议的JavaScript生成字节码缓存。具体操作步骤如下：
 
 1. 开发者首先需要在Web组件运行前，向Web组件注册自定义协议。
 
@@ -1005,7 +1332,123 @@ Web({ src: 'https://www.example.com/a.html', controller: this.controller })
 
 **实践案例**
 
-**场景一 调用ArkTS接口， webview.WebviewController.customizeSchemes(schemes: Array\<WebCustomScheme>): void**
+**案例一：拦截替换HTTP协议的JavaScript文件生成字节码缓存**
+
+【不推荐用法】
+
+不设置ResponseDataID，直接加载Web页面，具体步骤如下：
+
+1. 构造前端H5页面
+
+```typescript
+// index.html
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+</head>
+<body>
+    <div id="div-1">this is a test div</div>
+    <div id="div-2">this is a test div</div>
+    <div id="div-3">this is a test div</div>
+    <div id="div-4">this is a test div</div>
+    <div id="div-5">this is a test div</div>
+    <div id="div-6">this is a test div</div>
+    <div id="div-7">this is a test div</div>
+    <div id="div-8">this is a test div</div>
+    <div id="div-9">this is a test div</div>
+    <div id="div-10">this is a test div</div>
+    <div id="div-11">this is a test div</div>
+</body>
+<script src="https://www.example.com/test.js"></script>
+</html>
+```
+
+2. 不设置ResponseDataID，进行页面请求拦截替换
+
+```typescript
+import { webview } from '@kit.ArkWeb';
+import { hiTraceMeter } from '@kit.PerformanceAnalysisKit';
+
+@Entry
+@Component
+struct Index {
+  webViewController: webview.WebviewController = new webview.WebviewController();
+  responseResource: WebResourceResponse = new WebResourceResponse();
+  // 开发者自定义响应数据，响应数据长度需大于等于1024才会生成CodeCache
+  @State jsData: string = 'JavaScript Data';
+
+  build() {
+    Column() {
+      Web({ src: $rawfile('index.html'), controller: this.webViewController })
+        .onInterceptRequest(event => {
+          // 拦截页面请求
+          if (event?.request.getRequestUrl() === 'https://www.example.com/test.js') {
+            // 构造响应数据
+            this.responseResource.setResponseData(this.jsData);
+            this.responseResource.setResponseEncoding('utf-8');
+            this.responseResource.setResponseMimeType('application/javascript');
+            this.responseResource.setResponseCode(200);
+            this.responseResource.setReasonMessage('OK');
+            return this.responseResource;
+          }
+          return null;
+        })
+        .onPageBegin(() => {
+          hiTraceMeter.startTrace('getMessageData', 0);
+        })
+        .onPageEnd(() => {
+          hiTraceMeter.finishTrace('getMessageData', 0);
+        })
+    }
+    .width('100%')
+  }
+}
+```
+
+打开应用后关闭，重复两次后查看第三次页面加载耗时，性能打点数据如下，getMessageData进程中的Duration为页面加载开始到结束的耗时：
+
+![](./figures/performance-web-import-un-set-response-id.png)
+
+
+【推荐用法】
+
+在进行资源拦截替换时，请求头中设置ResponseDataID
+
+```typescript
+Web({ src: $rawfile('index.html'), controller: this.webViewController })
+  .onInterceptRequest(event => {
+    // 拦截页面请求
+    if (event?.request.getRequestUrl() === 'https://www.example.com/test.js') {
+      // 构造响应数据
+      this.responseResource.setResponseHeader([
+        {
+          headerKey: 'ResponseDataID',
+          // 格式：不超过13位的纯数字。JS识别码，JS有更新时必须更新该字段
+          headerValue: '0000000000001'
+        }
+      ]);
+      this.responseResource.setResponseData(this.jsData);
+      this.responseResource.setResponseEncoding('utf-8');
+      this.responseResource.setResponseMimeType('application/javascript');
+      this.responseResource.setResponseCode(200);
+      this.responseResource.setReasonMessage('OK');
+      return this.responseResource;
+    }
+    return null;
+  })
+```
+
+打开应用后关闭，重复两次后查看第三次页面加载耗时，性能打点数据如下，getMessageData进程中的Duration为页面加载开始到结束的耗时：
+
+![](./figures/performance-web-import-set-response-id.png)
+
+
+**场景二 调用ArkTS接口， webview.WebviewController.customizeSchemes(schemes: Array\<WebCustomScheme>): void**
 
 【不推荐用法】
 
@@ -1142,7 +1585,7 @@ Web({
 ![](images/web_schemes_customize.png)
 
 
-**场景二 调用Native接口，int32_t OH_ArkWeb_RegisterCustomSchemes(const char * scheme, int32_t option)**
+**场景三 调用Native接口，int32_t OH_ArkWeb_RegisterCustomSchemes(const char * scheme, int32_t option)**
 
 【不推荐用法】
 
@@ -1211,13 +1654,14 @@ export default class EntryAbility extends UIAbility {
 ![](images/web_schemes_registe.png)
 
 
+**总结（以拦截HTTP协议的JavaScript生成字节码缓存场景性能数据举例）**
 
-**总结(以Native接口性能数据举例)**
+构造2.4Mb大小的JavaScript文件进行资源拦截替换，多次测试结果取平均耗时，具体数据如下：
 
-| **页面加载方式** | **耗时(局限不同设备和场景，数据仅供参考)**  | **说明** |
-| ------ | ------- | ------------------------------------- |
-| 直接加载Web页面  | 8ms | 在触发页面加载时才进行JavaScript编译，增加加载时间 |
-| 自定义协议的JavaScript生成字节码缓存  | 4ms | 支持自定义协议头的JS文件在第二次加载JS时生成code cache,节约了第三次及之后的页面加载或跳转的自定义协议JS文件的编译时间，提升了页面加载和跳转的性能 |
+| **资源拦截替换方式** | **耗时(局限不同设备和场景，数据仅供参考)** | **说明** |
+|---------------------|--------------------------|-------------------|
+| 资源拦截替换中不设置ResponseDataID | 1469.7ms | 每次页面加载时，都进行JavaScript资源编译缓存，增加加载时间 |
+| 资源拦截替换中设置ResponseDataID | 1402.9ms | 在页面加载时，将字节码缓存至本地并设置ResponseDataID，防止后续继续进行重复资源的缓存操作，节省了页面非首次加载时间 |
 
 
 
