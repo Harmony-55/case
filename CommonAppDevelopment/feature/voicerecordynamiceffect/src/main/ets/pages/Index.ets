@@ -271,6 +271,8 @@ export struct GestureGroupExample {
               }
             }, (item: Message) => item.id)
           }
+          .width($r('app.string.voice_record_dynamic_effect_width_full'))
+          .height($r('app.string.voice_record_dynamic_effect_width_full'))
         }
         .backgroundColor($r("app.color.voice_record_dynamic_effect_color_all"))
         .justifyContent(FlexAlign.Start)
