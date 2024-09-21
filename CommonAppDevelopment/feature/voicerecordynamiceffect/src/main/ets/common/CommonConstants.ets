@@ -33,4 +33,5 @@ export class CommonConstants{
   static readonly GESTURE_DISTANCE: number = -20;
   static readonly BOTTOM_AVOID_HEIGHT: number = 28;
   static readonly VERIFY_TEXT: string = "这是模拟识别的文字";
+  static readonly SENDER: string = "me";
 }
