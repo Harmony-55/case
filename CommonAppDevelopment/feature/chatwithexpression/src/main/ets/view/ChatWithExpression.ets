@@ -15,11 +15,12 @@
 
 /**
  * 实现步骤
- * 1. 通过Grid创建表情键盘，选中表情图片后，将表情通过imageSpan的方式加到RichEditor输入框中。
- * 2. 使用RichEditor组件接收表情文字输入。
- * 3. 通过RichEditorController的getSpans方法，将聊天信息中ImageSpan、Span分别push到要发送的信息的spanItems中。
- * 4. 在聊天对话框中通过LazyForEach循环加载聊天信息。
- * 5. 将聊天信息的SpanItems根据spanType在Text中分别包裹为ImageSpan跟Span。
+ * 1. 使用Grid创建表情键盘组件Emojikeyboard，选中表情图片后，将表情通过imageSpan的方式加到RichEditor输入框中。
+ * 2. 封装单个表情组件为EmojiDetail，通过LongPressGesture和bindPopup属性实现表情长按时弹窗显示表情明细效果。
+ * 3. 使用RichEditor组件接收表情文字输入。
+ * 4. 通过RichEditorController的getSpans方法，将聊天信息中ImageSpan、Span分别push到要发送的信息的spanItems中。
+ * 5. 在聊天对话框中通过LazyForEach循环加载聊天信息。
+ * 6. 将聊天信息的SpanItems根据spanType在Text中分别包裹为ImageSpan跟Span。
  */
 
 import window from '@ohos.window';
@@ -27,9 +28,10 @@ import { display } from '@kit.ArkUI';
 import { inputMethod } from '@kit.IMEKit';
 import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { logger } from '@ohos/base';
-import { FaceGridConstants, SpanType } from '../constants/ChatConstants';
+import { EmojiData, LastEmojiData } from '../model/Emoji';
+import { EmojiKeyboard } from './EmojiKeyboard'; // 表情键盘
+import { SpanType, FaceGridConstants } from '../constants/ChatConstants';
 import { MessageBase, SpanItem, TextDetailData } from '../model/Message'; // 聊天内容数据
-import { EmojiData, EmojiModel } from '../model/Emoji';
 
 const TAG = 'ChatWithExpression';
 const DESIGN_WIDTH: number = 640; // 设计宽度
@@ -68,8 +70,11 @@ export struct ChatWithExpression {
   @State isFaceDlgOpen: boolean = false; // 表情对话框打开状态
   private isFaceClick = false; // 表情按钮是否点击
   // 组件的控制器
-  private textDetailData = new TextDetailData();
   controllerRich: RichEditorController = new RichEditorController();
+  // 聊天信息数据
+  private textDetailData = new TextDetailData();
+  // 最近使用表情
+  @State lastEmojiData: LastEmojiData = new LastEmojiData();
   // 聊天输入框配置
   private start: number = -1;
   private end: number = -1;
@@ -327,30 +332,28 @@ export struct ChatWithExpression {
       // TODO 知识点：通过变量控制表情键盘的显示
       if (this.isFaceDlgOpen) {
         Column() {
-          Grid() {
-            // TODO: 性能知识点：使用ForEach组件循环渲染数据
-            ForEach(EmojiData, (item: EmojiModel) => {
-              GridItem() {
-                Image(item.imgSrc)
-                  .width(FaceGridConstants.EMOJI_IMAGE_SIZE)
-                  .height(FaceGridConstants.EMOJI_IMAGE_SIZE)
-                  .onClick(() => {
-                    // TODO 知识点：将表情热键添加到输入框中
-                    this.controllerRich.addImageSpan(item.imgSrc, {
-                      imageStyle: {
-                        size: [this.msgFontSize / 3.2, this.msgFontSize / 3.2],
-                        verticalAlign: ImageSpanAlignment.CENTER
-                      }
-                    });
-                  })
-              }
+          // 最近使用的表情
+          if (this.lastEmojiData.totalCount() > 0) {
+            Text($r('app.string.chat_with_expression_last_emoji')).alignSelf(ItemAlign.Start)
+              .margin($r('app.integer.chat_with_expression_chat_margin_top'))
+            // 表情键盘组件
+            EmojiKeyboard({
+              controllerRich: this.controllerRich,
+              msgFontSize: this.msgFontSize,
+              lastEmojiData: this.lastEmojiData,
+              emojiList: this.lastEmojiData.emojiList
             })
           }
-          .maxCount(FaceGridConstants.GRID_MAX_COUNT)
-          .columnsTemplate("1fr 1fr 1fr 1fr 1fr 1fr") // 分成6份
-          .rowsGap(FaceGridConstants.ROWS_GAP)
-          .margin($r('app.integer.chat_with_expression_grid_item_margin'))
-          .width($r('app.string.chat_with_expression_layout_100'))
+          // 全部表情
+          Text($r('app.string.chat_with_expression_all_emoji')).alignSelf(ItemAlign.Start)
+            .margin($r('app.integer.chat_with_expression_chat_margin_top'))
+          // 表情键盘组件
+          EmojiKeyboard({
+            controllerRich: this.controllerRich,
+            msgFontSize: this.msgFontSize,
+            lastEmojiData: this.lastEmojiData,
+            emojiList: EmojiData
+          })
         }
       }
     }
@@ -370,7 +373,6 @@ export struct MessageItemSelfView {
 
   aboutToReuse(params: Record<string, MessageBase>) {
     this.msg = params.msg;
-
   }
 
   build() {
@@ -385,7 +387,9 @@ export struct MessageItemSelfView {
               ImageSpan($rawfile(item.imgSrc as string))
                 .width($r('app.integer.chat_with_expression_chat_font_size'))
                 .height($r('app.integer.chat_with_expression_chat_font_size'))
-                .verticalAlign(ImageSpanAlignment.BOTTOM).objectFit(ImageFit.Cover)
+                .margin(FaceGridConstants.EMOJI_MARGIN)
+                .verticalAlign(ImageSpanAlignment.BOTTOM)
+                .objectFit(ImageFit.Cover)
             } else if (item.spanType === SpanType.TEXT) {
               Span(item.text)
             }
@@ -464,7 +468,9 @@ export struct MessageItemView {
               ImageSpan($rawfile(item.imgSrc as string))
                 .width($r('app.integer.chat_with_expression_chat_font_size'))
                 .height($r('app.integer.chat_with_expression_chat_font_size'))
-                .verticalAlign(ImageSpanAlignment.BOTTOM).objectFit(ImageFit.Cover)
+                .verticalAlign(ImageSpanAlignment.BOTTOM)
+                .margin(FaceGridConstants.EMOJI_MARGIN)
+                .objectFit(ImageFit.Cover)
             } else if (item.spanType === SpanType.TEXT) {
               Span(item.text)
             }
