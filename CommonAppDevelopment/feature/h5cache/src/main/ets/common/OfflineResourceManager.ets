@@ -26,6 +26,7 @@ import CryptoJS from "crypto-js"
 const textualData:Array<string> = ['js', 'json', 'css'];
 
 export interface OfflineResourceManagerConfig{
+  // 离线包资源路径
   offlinePath?: string,
   // 内存缓存大小
   memoryCacheCapacity?: number,
@@ -35,7 +36,7 @@ export interface OfflineResourceManagerConfig{
 
 
 /**
- * 生成键值
+ * 使用md5生成唯一键值
  *
  * @param url 资源请求url
  */
@@ -97,6 +98,7 @@ export class OfflineResourceManager{
     if(!res) return null
 
     // 如果是文本类型资源，数据转化成string后再返回
+    // TODO：知识点 buffer
     if(textualData.indexOf(type)) {
       let len = (res as ArrayBuffer).byteLength;
       let buf = buffer.from(res, 0, len);
@@ -115,6 +117,7 @@ export class OfflineResourceManager{
     let srcFile = fs.openSync(filesDir + '/' + url, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
     let stat = fs.statSync(filesDir + '/' + url)
     let bufSize = stat.size;
+    // 如果资源不存在，直接返回null
     if(bufSize === 0) {
       return null;
     }

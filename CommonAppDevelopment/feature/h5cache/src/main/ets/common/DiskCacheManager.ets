@@ -14,18 +14,19 @@
  */
 
 import { ResponseDataType } from './ResponseDataType'
-// import { DiskLruCache } from '../cache/DiskLruCache'
 import { DiskLruCache } from '../diskLruCache/DiskLruCache'
 
-// 磁盘管理器类型
+// 磁盘缓存类型
 export type DiskCacheType = DiskLruCache;
 
+// 磁盘管理器
 export class DiskCacheManager{
   private cache: DiskCacheType;
 
   /**
-   * 创建磁盘缓存管理
+   * 创建磁盘缓存
    *
+   * @param diskCachePath 磁盘缓存路径
    * @param diskCacheCapacity 磁盘缓存大小
    */
   constructor(gloContext: Context,diskCacheCapacity:number) {

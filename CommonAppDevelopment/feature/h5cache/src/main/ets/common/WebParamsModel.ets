@@ -24,5 +24,7 @@ export interface IWebParams {
   // 硬盘缓存大小
   diskCacheCapacity?: number,
   // 需要缓存的资源url数组，例如js、json、图片、css
-  cacheableResourceUrls?: Array<string>
+  cacheableResourceUrls?: Array<string>,
+  // 磁盘缓存路径
+  diskCachePath?: string
 }

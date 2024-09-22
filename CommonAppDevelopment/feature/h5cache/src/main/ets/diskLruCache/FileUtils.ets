@@ -15,18 +15,36 @@
 import fs from '@ohos.file.fs';
 import { BusinessError } from '@ohos.base';
 
+// 封装的文件操作工具类
 export class FileUtils {
+
+  // 文件路径分隔符
   static readonly SEPARATOR: string = '/'
 
+  /**
+   * 获取目录中的文件名列表
+   *
+   * @param path 文件绝对路径
+   */
   static getFilesInDir(path:string) {
     const fileNames = fs.listFileSync(path);
     return fileNames
   }
 
+  /**
+   * 获取文件状态
+   *
+   * @param path 文件绝对路径
+   */
   static getFileStat(path:string):fs.Stat {
     return fs.statSync(path)
   }
 
+  /**
+   * 删除文件
+   *
+   * @param path 文件绝对路径
+   */
   static deleteFile(path: string): void {
     fs.unlinkSync(path);
   }
@@ -97,7 +115,6 @@ export class FileUtils {
    * 创建文件夹
    *
    * @param path 文件夹绝对路径，只有是权限范围内的路径，可以生成
-   * @param recursive
    */
   static createFolder(path: string) {
       if (!FileUtils.existFolder(path)) {

@@ -40,37 +40,41 @@ export class DiskLruCache {
 
   /**
    * 初始化状态，
-   * 如果不存在缓存文件，则创建文件
-   * 如果已经存在缓存文件，需要重新设置状态
-   * @param context 上下文
-   * @param maxSize 缓存数据最大值，默认值为300M
+   * 如果不存在缓存路径，则创建
+   * 如果已经存在缓存路径，则需要重新设置状态
    */
   initStatus() {
+    // 如果不存在缓存文件夹，创建
     if(!FileUtils.existFolder(this.path)) {
       FileUtils.createFolder(this.path)
       return
     }
+    // 缓存文件路径内的缓存文件目录数组
     let fileNameArr:Array<string> = FileUtils.getFilesInDir(this.path);
+    // 缓存文件路径内的文件Stat数组
     let fileStatArr:Array<fs.Stat> = [];
+    // 文件ino和文件名映射字典
     let inoToNameMap:Map<bigint, string> = new Map();
 
+    // 遍历缓存文件，获取Stat，完成fileStatArr初始化
     fileNameArr.forEach((fileName): void => {
       let stat:fs.Stat = FileUtils.getFileStat(`${this.path}/${fileName}`);
       inoToNameMap.set(stat.ino, fileName);
       fileStatArr.push(stat);
       stat.uid
     })
-    // 按修改时间排序
+    // 按修改时间排序fileStatArr
     fileStatArr.sort((stat1, stat2): number => {
       return stat1.mtime - stat2.mtime
     })
-    // 计算缓存大小
+    // 遍历fileStatArr，计算已有的缓存文件大小，同时缓存文件的生成时间顺序设置cacheMap
     this.size = fileStatArr.reduce<number>((cacheSize:number, stat:fs.Stat):number => {
       // 按时间顺序设置cacheMap
       let filename = inoToNameMap.get(stat.ino) as string;
       let diskCacheEntry:DiskCacheEntry = new DiskCacheEntry(filename, stat.size);
       this.cacheMap.set(filename, diskCacheEntry);
 
+      // 累加缓存文件大小
       return cacheSize + stat.size
     }, 0)
   }
@@ -83,11 +87,13 @@ export class DiskLruCache {
    */
   set(key: string, content: ArrayBuffer | string) {
     let fileSize:number = 0;
+
     if (content instanceof ArrayBuffer) {
       fileSize = content.byteLength
     } else {
       fileSize = content.length;
     }
+
     if (fileSize > this.maxSize) {
       return
     }
@@ -106,7 +112,7 @@ export class DiskLruCache {
    * @param key 键值
    * @param length 缓存文件大小
    */
-  putCacheMap(key: string, length: number) {
+  putCacheMap(key: string, length?: number) {
     if (length > 0) {
       this.cacheMap.set(key, new DiskCacheEntry(key, length))
     } else {
@@ -119,12 +125,18 @@ export class DiskLruCache {
    */
   private trimToSize() {
     while (this.size > this.maxSize) {
+      // 获取cacheMap中最先设置的key
       let firstKey:string = this.cacheMap.keys().next().value;
 
-      let fileSize = FileUtils.getFileStat(`${this.path}/${firstKey}`).size;
+      // 获取文件大小
+      let fileSize = this.cacheMap.get(firstKey).getLength();
+
+      // 更新当前磁盘缓存大小
       if (fileSize > 0) {
         this.size = this.size - fileSize
       }
+
+      // 删除磁盘文件
       FileUtils.deleteFile(`${this.path}/${firstKey}`)
       this.cacheMap.delete(firstKey)
     }
@@ -133,15 +145,16 @@ export class DiskLruCache {
   /**
    * 获取key缓存数据
    *
-   * @param key key 键值
+   * @param key 键值
    */
   get(key: string): ArrayBuffer | null {
     key = CryptoJS.MD5(key).toString()
     let path = this.path + key;
     if (FileUtils.exist(path)) {
-      let ab: ArrayBuffer = FileUtils.readFile(path)
-      this.putCacheMap(key, ab.byteLength)
-      return ab
+      let content: ArrayBuffer = FileUtils.readFile(path);
+      // 重新设置key，更新key的设置时间
+      this.putCacheMap(key, content.byteLength);
+      return content;
     } else {
       return null;
     }

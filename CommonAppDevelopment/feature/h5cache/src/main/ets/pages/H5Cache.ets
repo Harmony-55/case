@@ -14,7 +14,7 @@
  */
 
 import { AppRouter } from '@ohos/dynamicsrouter/Index';
-import { IWebParams } from '../Common/WebParamsModel'
+import { IWebParams } from '../common/WebParamsModel'
 import { SubWeb } from './SubWeb'
 
 /**
@@ -31,6 +31,8 @@ import { SubWeb } from './SubWeb'
 @Component
 export struct H5Cache {
   pageInfos: NavPathStack = new NavPathStack();
+  // 项目cache文件夹路径
+  baseCacheDir: string = getContext(this).cacheDir;
 
   @Builder
   pagesMap(name: string, params: IWebParams) {
@@ -43,23 +45,22 @@ export struct H5Cache {
         Button('加载样例一')
           .onClick(() => {
             const params: IWebParams = {
-              // url: $rawfile('example1.html'),
               url:'https://www.openharmony.cn/mainPlay',
               title: '样例一',
               cacheableResourceUrls:['js', 'png','html'],
-              // cacheableResourceUrls:[],
               diskCacheCapacity: 3 * 1024 * 1024 * 1024,
-
+              disCachePath: this.baseCacheDir + '/' + 'example1'
             }
             this.pageInfos.pushPathByName('subWeb', params)
           })
         Button('加载样例二')
           .onClick(() => {
             const params: IWebParams = {
-              url: $rawfile('example2.html'),
+              url: $rawfile('example1.html'),
               title: '样例二',
-              cacheableResourceUrls:['js'],
-              diskCacheCapacity: 3 * 1024 * 1024 * 1024
+              cacheableResourceUrls:['css'],
+              diskCacheCapacity: 3 * 1024 * 1024 * 1024,
+              disCachePath: this.baseCacheDir + '/' + 'example2'
             }
             this.pageInfos.pushPathByName('subWeb', params)
           })

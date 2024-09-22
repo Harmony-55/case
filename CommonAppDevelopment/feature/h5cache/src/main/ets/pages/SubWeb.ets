@@ -14,9 +14,9 @@
  */
 
 import { webview } from '@kit.ArkWeb';
-import { OfflineResourceManager, OfflineResourceManagerConfig } from '../Common/OfflineResourceManager';
+import { OfflineResourceManager, OfflineResourceManagerConfig } from '../common/OfflineResourceManager';
 import { http } from '@kit.NetworkKit';
-import { ResponseDataType } from '../Common/ResponseDataType'
+import { ResponseDataType } from '../common/ResponseDataType'
 import { BusinessError } from '@kit.BasicServicesKit';
 
 @Component
@@ -89,10 +89,7 @@ export struct SubWeb {
                     (this.offlineResourceManager as OfflineResourceManager).submitToCache(event.request.getRequestUrl(),
                       data.result as ResponseDataType)
                     responseWeb.setResponseData(data.result as ResponseDataType);
-                    // 延迟调用promise的resolve方法,模拟网络延迟
-                    // setTimeout(() => {
                       resolve("success");
-                    // }, 3000)
                   })
                 }
               })
