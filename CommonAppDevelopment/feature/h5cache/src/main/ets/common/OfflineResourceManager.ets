@@ -18,9 +18,11 @@ import { fileIo as fs, ReadOptions } from '@kit.CoreFileKit';
 import { ResponseDataType } from './ResponseDataType'
 import { MemoryCacheManager } from './MemoryCacheManager'
 import { DiskCacheManager } from './DiskCacheManager'
+import { SparkMD5 } from '../thirdParty/spark-md5'
 
 // js加密库
 import CryptoJS from "crypto-js"
+
 
 // 文本资源类型
 const textualData:Array<string> = ['js', 'json', 'css'];
@@ -41,7 +43,7 @@ export interface OfflineResourceManagerConfig{
  * @param url 资源请求url
  */
 function transferUrlToKey(url:string):string{
-  return CryptoJS.MD5(url).toString();
+  return SparkMD5.hashBinary(url);
 }
 
 export class OfflineResourceManager{

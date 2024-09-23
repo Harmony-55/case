@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 import fs from '@ohos.file.fs';
-import CryptoJS from "crypto-js"
 import { DiskCacheEntry } from './DiskCacheEntry'
 import { FileUtils } from './FileUtils'
 
@@ -98,7 +97,6 @@ export class DiskLruCache {
       return
     }
 
-    key = CryptoJS.MD5(key).toString();
     this.size = this.size + fileSize;
     this.putCacheMap(key, fileSize);
     this.trimToSize();
@@ -112,7 +110,7 @@ export class DiskLruCache {
    * @param key 键值
    * @param length 缓存文件大小
    */
-  putCacheMap(key: string, length?: number) {
+  putCacheMap(key: string, length: number = 0) {
     if (length > 0) {
       this.cacheMap.set(key, new DiskCacheEntry(key, length))
     } else {
@@ -129,7 +127,7 @@ export class DiskLruCache {
       let firstKey:string = this.cacheMap.keys().next().value;
 
       // 获取文件大小
-      let fileSize = this.cacheMap.get(firstKey).getLength();
+      let fileSize = (this.cacheMap.get(firstKey) as DiskCacheEntry).getLength();
 
       // 更新当前磁盘缓存大小
       if (fileSize > 0) {
@@ -148,7 +146,6 @@ export class DiskLruCache {
    * @param key 键值
    */
   get(key: string): ArrayBuffer | null {
-    key = CryptoJS.MD5(key).toString()
     let path = this.path + key;
     if (FileUtils.exist(path)) {
       let content: ArrayBuffer = FileUtils.readFile(path);
