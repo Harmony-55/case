@@ -24,6 +24,8 @@
     // 基础工具类，需要使用日志打印
     "@ohos/base": "file:../../common/utils",
     // 动态路由模块，用于配置动态路由
-    "@ohos/dynamicsrouter": "file:../../common/routermodule"
+    "@ohos/dynamicsrouter": "file:../../common/routermodule",
+    // Lottie模块
+    "@ohos/lottie": "2.0.0"
   }
 }
