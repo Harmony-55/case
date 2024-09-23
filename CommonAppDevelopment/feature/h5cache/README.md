@@ -9,9 +9,9 @@
 
 **使用说明**
 
-1. 进入本案例页面后，点击可点击下方按钮加载页面，其中example1为加载网络页面，example2为加载本地页面。
+1. 进入本案例页面后，点击可点击下方按钮加载页面。
 2. 第一次进入页面时，页面资源加载时会将需要缓存的资源保存到内存和磁盘中。
-3. 后续重新进入页面时，因内存和磁盘中已经存在相应资源，会直接从内存/磁盘中读取。
+3. 后续重新进入页面时，因内存和磁盘中已经存在相应资源，会直接从内存/磁盘中读取，加速速度较首次加载快。
 
 ### 实现思路
 
@@ -46,7 +46,7 @@ Web({ src: this.url, controller: this.controller })
       const promise: Promise<String> = new Promise((resolve: Function, reject: Function) => {
         if (cacheResource) {
           // 返回缓存
-          responseWeb.setResponseData(cacheResource as ArrayBuffer);
+          responseWeb.setResponseData(cacheResource as ResponseDataType);
           resolve("success");
         } else {
           // 发起请求
@@ -82,7 +82,7 @@ fontdynamicregistration                             // har类型
 |---src/main/ets/pages
 |   |---SubWeb.ets                 // 主页面
 |---src/main/ets/common
-|   |---DiskCacheManager.ets                 // 磁盘资源缓存管理
+|   |---DiskCacheManager.ets      // 磁盘资源缓存管理
 |   |---MemoryCacheManager.ets                 // 内存资源缓存管理
 |   |---OfflineResourceManager.ets                 // 离线资源缓存管理
 |   |---ResponseDataType.ets                 // 响应数据类型
@@ -91,6 +91,8 @@ fontdynamicregistration                             // har类型
 |   |---DiskCacheEntry.ets 
 |   |---DiskLruCache.ets   
 |   |---FileUtils.ets   
+|---src/main/ets/thirdParty   // 三方文件
+|   |---spark-md5.JS            // md5算法
 ```
 
 ### 模块依赖

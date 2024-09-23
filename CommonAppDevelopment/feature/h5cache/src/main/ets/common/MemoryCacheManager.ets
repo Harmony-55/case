@@ -14,7 +14,7 @@
  */
 
 import { util } from '@kit.ArkTS';
-import { ResponseDataType } from './ResponseDataType'
+import { ResponseDataType } from './ResponseDataType';
 
 // 内存缓存类型
 export type MemoryCacheType = util.LRUCache<string, ResponseDataType>;

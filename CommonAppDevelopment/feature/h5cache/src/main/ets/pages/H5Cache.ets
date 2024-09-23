@@ -46,21 +46,10 @@ export struct H5Cache {
           .onClick(() => {
             const params: IWebParams = {
               url:'https://www.openharmony.cn/mainPlay',
-              title: '样例一',
-              cacheableResourceUrls:['js', 'png','html'],
+              title: 'OpenHarmony',
+              cacheableResourceUrls:['jpg','html','css'],
               diskCacheCapacity: 3 * 1024 * 1024 * 1024,
-              disCachePath: this.baseCacheDir + '/' + 'example1'
-            }
-            this.pageInfos.pushPathByName('subWeb', params)
-          })
-        Button('加载样例二')
-          .onClick(() => {
-            const params: IWebParams = {
-              url: $rawfile('example1.html'),
-              title: '样例二',
-              cacheableResourceUrls:['css'],
-              diskCacheCapacity: 3 * 1024 * 1024 * 1024,
-              disCachePath: this.baseCacheDir + '/' + 'example2'
+              diskCachePath: `${this.baseCacheDir}/example1`
             }
             this.pageInfos.pushPathByName('subWeb', params)
           })

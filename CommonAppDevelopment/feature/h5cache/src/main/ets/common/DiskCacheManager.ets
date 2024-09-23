@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-import { ResponseDataType } from './ResponseDataType'
-import { DiskLruCache } from '../diskLruCache/DiskLruCache'
+import { ResponseDataType } from './ResponseDataType';
+import { DiskLruCache } from '../diskLruCache/DiskLruCache';
 
 // 磁盘缓存类型
 export type DiskCacheType = DiskLruCache;
@@ -29,8 +29,8 @@ export class DiskCacheManager{
    * @param diskCachePath 磁盘缓存路径
    * @param diskCacheCapacity 磁盘缓存大小
    */
-  constructor(gloContext: Context,diskCacheCapacity:number) {
-    this.cache = new DiskLruCache('/data/storage/el2/base/haps/entry/cache/diskLruCache', diskCacheCapacity);
+  constructor(diskCachePath: string,diskCacheCapacity:number) {
+    this.cache = new DiskLruCache(diskCachePath, diskCacheCapacity);
   }
 
   /**
@@ -39,10 +39,11 @@ export class DiskCacheManager{
    * @param key 键值
    */
   fetchFromDisk(key:string): null | ResponseDataType {
-    let res = this.cache.get(key)
-    if(!res)
-      return null
-    return res
+    let res = this.cache.get(key);
+    if(!res) {
+      return null;
+    }
+    return res;
   }
 
   /**
@@ -52,7 +53,7 @@ export class DiskCacheManager{
    * @param data 数据
    */
   submitToDisk(url:string, data:ResponseDataType) {
-    this.cache.set(url, data)
+    this.cache.set(url, data);
   }
 }
 

@@ -31,7 +31,7 @@ export class DiskLruCache {
   // 缓存数据集合
   private cacheMap: Map<string, DiskCacheEntry> = new Map<string, DiskCacheEntry>();
 
-  constructor(path: string, maxSize?: number, ) {
+  constructor(path: string, maxSize?: number ) {
     this.path = path;
     this.maxSize = maxSize ?? DEFAULT_MAX_SIZE;
     this.initStatus();
@@ -62,10 +62,12 @@ export class DiskLruCache {
       fileStatArr.push(stat);
       stat.uid
     })
+
     // 按修改时间排序fileStatArr
     fileStatArr.sort((stat1, stat2): number => {
       return stat1.mtime - stat2.mtime
     })
+
     // 遍历fileStatArr，计算已有的缓存文件大小，同时缓存文件的生成时间顺序设置cacheMap
     this.size = fileStatArr.reduce<number>((cacheSize:number, stat:fs.Stat):number => {
       // 按时间顺序设置cacheMap
@@ -100,7 +102,7 @@ export class DiskLruCache {
     this.size = this.size + fileSize;
     this.putCacheMap(key, fileSize);
     this.trimToSize();
-    let tempPath = this.path + key;
+    let tempPath = this.path + '/' +key;
     FileUtils.writeNewFile(tempPath, content)
   }
 
@@ -108,11 +110,11 @@ export class DiskLruCache {
    * 缓存数据map集合
    *
    * @param key 键值
-   * @param length 缓存文件大小
+   * @param size 缓存文件大小
    */
-  putCacheMap(key: string, length: number = 0) {
-    if (length > 0) {
-      this.cacheMap.set(key, new DiskCacheEntry(key, length))
+  putCacheMap(key: string, size: number = 0) {
+    if (size > 0) {
+      this.cacheMap.set(key, new DiskCacheEntry(key, size))
     } else {
       this.cacheMap.set(key, new DiskCacheEntry(key))
     }
@@ -127,7 +129,7 @@ export class DiskLruCache {
       let firstKey:string = this.cacheMap.keys().next().value;
 
       // 获取文件大小
-      let fileSize = (this.cacheMap.get(firstKey) as DiskCacheEntry).getLength();
+      let fileSize = (this.cacheMap.get(firstKey) as DiskCacheEntry).getSize();
 
       // 更新当前磁盘缓存大小
       if (fileSize > 0) {
@@ -146,7 +148,7 @@ export class DiskLruCache {
    * @param key 键值
    */
   get(key: string): ArrayBuffer | null {
-    let path = this.path + key;
+    let path = this.path + '/' + key;
     if (FileUtils.exist(path)) {
       let content: ArrayBuffer = FileUtils.readFile(path);
       // 重新设置key，更新key的设置时间

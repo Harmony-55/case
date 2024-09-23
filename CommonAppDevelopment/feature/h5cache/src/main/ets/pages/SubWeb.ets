@@ -37,12 +37,15 @@ export struct SubWeb {
   offlineResourceManager?:OfflineResourceManager;
   // 离线包路径
   offlinePath?: string;
+  // 自盘缓存路径
+  diskCachePath?: string;
 
   aboutToAppear(): void {
     let offlineResourceManagerConfig:OfflineResourceManagerConfig = {
       offlinePath: this.offlinePath,
       memoryCacheCapacity: this.memoryCacheCapacity,
-      diskCacheCapacity: this.diskCacheCapacity
+      diskCacheCapacity: this.diskCacheCapacity,
+      diskCachePath: this.diskCachePath
     }
     this.offlineResourceManager = new OfflineResourceManager(offlineResourceManagerConfig)
   }
@@ -74,19 +77,16 @@ export struct SubWeb {
             let cacheResource = (this.offlineResourceManager as OfflineResourceManager).fetchFromCache(url, type);
               // 构造请求响应
               let responseWeb: WebResourceResponse = new WebResourceResponse();
-              responseWeb.setResponseCode(200)
               const promise: Promise<String> = new Promise((resolve: Function, reject: Function) => {
                 if (cacheResource) {
                   // 返回缓存
-                  responseWeb.setResponseData(cacheResource as ArrayBuffer);
-                  // responseWeb.setResponseEncoding()
-                  // responseWeb.setResponseMimeType()
+                  responseWeb.setResponseData(cacheResource as ResponseDataType);
                   resolve("success");
                 } else {
                   // 发起请求
                   let httpRequest: http.HttpRequest = http.createHttp();
                   httpRequest.request(url, (err: BusinessError, data: http.HttpResponse) => {
-                    (this.offlineResourceManager as OfflineResourceManager).submitToCache(event.request.getRequestUrl(),
+                    (this.offlineResourceManager as OfflineResourceManager).submitToCache(url,
                       data.result as ResponseDataType)
                     responseWeb.setResponseData(data.result as ResponseDataType);
                       resolve("success");

@@ -91,8 +91,8 @@ export class FileUtils {
    */
   static readFile(path: string): ArrayBuffer {
     let fd = fs.openSync(path, fs.OpenMode.READ_WRITE).fd;
-    let length = fs.statSync(path).size
-    let buf = new ArrayBuffer(length);
+    let size = fs.statSync(path).size
+    let buf = new ArrayBuffer(size);
     fs.readSync(fd, buf)
     return buf
   }

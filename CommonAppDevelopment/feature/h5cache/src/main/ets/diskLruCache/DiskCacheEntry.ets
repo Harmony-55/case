@@ -17,33 +17,42 @@
 
 export class DiskCacheEntry {
   // 缓存的key
-  private key: string = ''
+  private key: string = '';
 
   // 缓存文件大小
-  private length: number = 0
+  private size: number = 0;
 
-  constructor(key: string, length?: number) {
-    this.key = key
-    this.length = length ?? 0
+  constructor(key: string, size?: number) {
+    this.key = key;
+    this.size = size ?? 0;
   }
 
+  /**
+   * 设置缓存文件key值
+   */
   setKey(key: string) {
-    this.key = key
+    this.key = key;
   }
-
+  /**
+   * 返回缓存文件key值
+   */
   getKey(): string {
-    return this.key
+    return this.key;
   }
 
-  setLength(length: number) {
-    this.length = length
+  /**
+   * 设置缓存文件大小
+   * @param size 文件大小
+   */
+  setSize(size: number) {
+    this.size = size;
   }
 
-  getLength(): number {
-    return this.length
+  /**
+   * 返回缓存文件大小
+   */
+  getSize(): number {
+    return this.size;
   }
 
-  toString(): string {
-    return this.key + ' - ' + this.length
-  }
 }

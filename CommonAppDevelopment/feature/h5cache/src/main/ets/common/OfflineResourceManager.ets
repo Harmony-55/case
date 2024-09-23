@@ -14,18 +14,15 @@
  */
 
 import { buffer } from '@kit.ArkTS';
+
 import { fileIo as fs, ReadOptions } from '@kit.CoreFileKit';
-import { ResponseDataType } from './ResponseDataType'
-import { MemoryCacheManager } from './MemoryCacheManager'
-import { DiskCacheManager } from './DiskCacheManager'
-import { SparkMD5 } from '../thirdParty/spark-md5'
-
-// js加密库
-import CryptoJS from "crypto-js"
-
+import { ResponseDataType } from './ResponseDataType';
+import { MemoryCacheManager } from './MemoryCacheManager';
+import { DiskCacheManager } from './DiskCacheManager';
+import { SparkMD5 } from '../thirdParty/spark-md5';
 
 // 文本资源类型
-const textualData:Array<string> = ['js', 'json', 'css'];
+const textualData:Array<string> = ['js', 'json', 'css', 'html'];
 
 export interface OfflineResourceManagerConfig{
   // 离线包资源路径
@@ -33,7 +30,9 @@ export interface OfflineResourceManagerConfig{
   // 内存缓存大小
   memoryCacheCapacity?: number,
   // 硬盘缓存大小
-  diskCacheCapacity?: number
+  diskCacheCapacity?: number,
+  // 磁盘缓存路径
+  diskCachePath?: string
 }
 
 
@@ -53,13 +52,15 @@ export class OfflineResourceManager{
   public diskCacheManager:DiskCacheManager;
   // 离线包路径
   public offlinePath: string = '';
+  // 磁盘缓存路径
+  public diskCachePath: string = '';
 
   constructor(offlineResourceManagerConfig:OfflineResourceManagerConfig) {
     let memoryCacheCapacity = offlineResourceManagerConfig.memoryCacheCapacity ?? 0;
     let diskCacheCapacity = offlineResourceManagerConfig.diskCacheCapacity ?? 0;
     let offlinePath = offlineResourceManagerConfig.offlinePath ?? '';
-    let gloContext = getContext(this);
-    this.diskCacheManager = new DiskCacheManager(gloContext, diskCacheCapacity);
+    this.diskCachePath = offlineResourceManagerConfig.diskCachePath ?? '';
+    this.diskCacheManager = new DiskCacheManager(this.diskCachePath, diskCacheCapacity);
     this.memoryCacheManager = new MemoryCacheManager(memoryCacheCapacity);
     this.offlinePath = offlinePath;
   }
@@ -71,9 +72,9 @@ export class OfflineResourceManager{
    * @param data url对应的响应数据
    */
   submitToCache(url:string, data:ResponseDataType){
-    let key = transferUrlToKey(url)
-    this.memoryCacheManager.submitToMemory(key, data)
-    this.diskCacheManager.submitToDisk(key, data)
+    let key = transferUrlToKey(url);
+    this.memoryCacheManager.submitToMemory(key, data);
+    this.diskCacheManager.submitToDisk(key, data);
   }
 
   /**
@@ -88,25 +89,27 @@ export class OfflineResourceManager{
     let key = transferUrlToKey(url);
 
     // 按照内存缓存、磁盘缓存、离线包顺序依次查找资源
-    let res = this.memoryCacheManager.fetchFromMemory(key)
+    let res = this.memoryCacheManager.fetchFromMemory(key);
     if(!res) {
-      res = this.diskCacheManager.fetchFromDisk(key)
+      res = this.diskCacheManager.fetchFromDisk(key);
     }
     if(!res && this.offlinePath) {
       let resourceId = url.split('/').pop() as string;
-      res = this.fetchFromOfflineResource(resourceId, this.offlinePath)
+      res = this.fetchFromOfflineResource(resourceId, this.offlinePath);
     }
     // 不存在返回null
-    if(!res) return null
+    if(!res) {
+      return null;
+    }
 
     // 如果是文本类型资源，数据转化成string后再返回
     // TODO：知识点 buffer
-    if(textualData.indexOf(type)) {
+    if(textualData.indexOf(type) > -1) {
       let len = (res as ArrayBuffer).byteLength;
       let buf = buffer.from(res, 0, len);
       return buf.toString();
     }
-    return res
+    return res;
   }
 
   /**
@@ -117,7 +120,7 @@ export class OfflineResourceManager{
    */
    fetchFromOfflineResource(url:string, filesDir:string): null| ResponseDataType{
     let srcFile = fs.openSync(filesDir + '/' + url, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-    let stat = fs.statSync(filesDir + '/' + url)
+    let stat = fs.statSync(filesDir + '/' + url);
     let bufSize = stat.size;
     // 如果资源不存在，直接返回null
     if(bufSize === 0) {
@@ -130,6 +133,6 @@ export class OfflineResourceManager{
       length: bufSize
     }
     fs.readSync(srcFile.fd, arrayBuffer, readOptions);
-    return arrayBuffer
+    return arrayBuffer;
   }
 }
