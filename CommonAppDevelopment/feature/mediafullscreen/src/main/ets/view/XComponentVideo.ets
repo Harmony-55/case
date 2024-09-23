@@ -307,7 +307,7 @@ export struct XVideoComponent {
     window.getLastWindow(context).then((lastWindow) => {
       if (this.isLandscape) {
         // 设置窗口的布局是否为沉浸式布局
-        lastWindow.setWindowLayoutFullScreen(true, () => {
+        lastWindow.setWindowLayoutFullScreen(true).then(() => {
           // 设置窗口全屏模式时导航栏、状态栏的可见模式
           lastWindow.setWindowSystemBarEnable([]);
           // 设置窗口的显示方向属性，AUTO_ROTATION_LANDSCAPE表示传感器自动横向旋转模式
@@ -317,9 +317,9 @@ export struct XVideoComponent {
         // 设置窗口的显示方向属性，UNSPECIFIED表示未定义方向模式，由系统判定
         lastWindow.setPreferredOrientation(window.Orientation.UNSPECIFIED, () => {
           // 设置窗口全屏模式时导航栏、状态栏的可见模式
-          lastWindow.setWindowSystemBarEnable(WINDOW_SYSTEM_BAR, () => {
+          lastWindow.setWindowSystemBarEnable(WINDOW_SYSTEM_BAR).then(() => {
             // 设置窗口的布局是否为沉浸式布局
-            lastWindow.setWindowLayoutFullScreen(false, () => {
+            lastWindow.setWindowLayoutFullScreen(false).then(() => {
               setTimeout(() => {
                 // 设置退出全屏动画
                 animateTo({
@@ -406,7 +406,8 @@ export struct XVideoComponent {
 
         Row() {
           // 播放icon
-          Image(this.isPlaying ? $r("app.media.media_full_screen_icon_play") : $r("app.media.media_full_screen_icon_pause"))
+          Image(this.isPlaying ? $r("app.media.media_full_screen_icon_play") :
+          $r("app.media.media_full_screen_icon_pause"))
             .width($r('app.integer.media_full_screen_video_icon_play_width'))
             .height($r('app.integer.media_full_screen_video_icon_play_height'))
             .margin({
