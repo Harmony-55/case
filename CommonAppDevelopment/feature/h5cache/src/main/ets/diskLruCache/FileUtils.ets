@@ -19,7 +19,7 @@ import { BusinessError } from '@ohos.base';
 export class FileUtils {
 
   // 文件路径分隔符
-  static readonly SEPARATOR: string = '/'
+  static readonly SEPARATOR: string = '/';
 
   /**
    * 获取目录中的文件名列表
@@ -28,7 +28,7 @@ export class FileUtils {
    */
   static getFilesInDir(path:string) {
     const fileNames = fs.listFileSync(path);
-    return fileNames
+    return fileNames;
   }
 
   /**
@@ -37,7 +37,7 @@ export class FileUtils {
    * @param path 文件绝对路径
    */
   static getFileStat(path:string):fs.Stat {
-    return fs.statSync(path)
+    return fs.statSync(path);
   }
 
   /**
@@ -57,10 +57,10 @@ export class FileUtils {
    */
   static writeNewFile(path: string, content: ArrayBuffer | string) {
     let fd = -1;
-    fd = fs.openSync(path, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE).fd
+    fd = fs.openSync(path, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE).fd;
 
-    fs.truncateSync(fd)
-    fs.writeSync(fd, content)
+    fs.truncateSync(fd);
+    fs.writeSync(fd, content);
     fs.fsync(fd).then(() => {
       fs.close(fd).then(() => {
       }).catch((err: BusinessError) => {
@@ -77,10 +77,10 @@ export class FileUtils {
    */
   static exist(path: string): boolean {
     if (fs.accessSync(path)) {
-      let stat = fs.statSync(path)
-      return stat.isFile()
+      let stat = fs.statSync(path);
+      return stat.isFile();
     } else {
-      return false
+      return false;
     }
   }
 
@@ -91,10 +91,10 @@ export class FileUtils {
    */
   static readFile(path: string): ArrayBuffer {
     let fd = fs.openSync(path, fs.OpenMode.READ_WRITE).fd;
-    let size = fs.statSync(path).size
+    let size = fs.statSync(path).size;
     let buf = new ArrayBuffer(size);
-    fs.readSync(fd, buf)
-    return buf
+    fs.readSync(fd, buf);
+    return buf;
   }
 
   /**
@@ -104,10 +104,10 @@ export class FileUtils {
    */
    static existFolder(path: string): boolean {
       if (fs.accessSync(path)) {
-        let stat = fs.statSync(path)
-        return stat.isDirectory()
+        let stat = fs.statSync(path);
+        return stat.isDirectory();
       } else {
-        return false
+        return false;
       }
   }
 
@@ -118,14 +118,14 @@ export class FileUtils {
    */
   static createFolder(path: string) {
       if (!FileUtils.existFolder(path)) {
-          let lastInterval = path.lastIndexOf(FileUtils.SEPARATOR)
+          let lastInterval = path.lastIndexOf(FileUtils.SEPARATOR);
           if (lastInterval == 0) {
-            return
+            return;
           }
-          let newPath = path.substring(0, lastInterval)
-          FileUtils.createFolder(newPath)
+          let newPath = path.substring(0, lastInterval);
+          FileUtils.createFolder(newPath);
           if (!FileUtils.existFolder(path)) {
-              fs.mkdirSync(path)
+              fs.mkdirSync(path);
           }
       }
   }

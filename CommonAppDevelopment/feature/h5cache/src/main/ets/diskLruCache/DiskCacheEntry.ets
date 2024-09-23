@@ -13,8 +13,7 @@
  * limitations under the License.
  */
 
-// 缓存
-
+// 缓存记录对象
 export class DiskCacheEntry {
   // 缓存的key
   private key: string = '';

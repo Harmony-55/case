@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 import fs from '@ohos.file.fs';
-import { DiskCacheEntry } from './DiskCacheEntry'
-import { FileUtils } from './FileUtils'
+import { DiskCacheEntry } from './DiskCacheEntry';
+import { FileUtils } from './FileUtils';
 
 const DEFAULT_MAX_SIZE = 300 * 1024 * 1024;
 
@@ -45,8 +45,8 @@ export class DiskLruCache {
   initStatus() {
     // 如果不存在缓存文件夹，创建
     if(!FileUtils.existFolder(this.path)) {
-      FileUtils.createFolder(this.path)
-      return
+      FileUtils.createFolder(this.path);
+      return;
     }
     // 缓存文件路径内的缓存文件目录数组
     let fileNameArr:Array<string> = FileUtils.getFilesInDir(this.path);
@@ -60,12 +60,11 @@ export class DiskLruCache {
       let stat:fs.Stat = FileUtils.getFileStat(`${this.path}/${fileName}`);
       inoToNameMap.set(stat.ino, fileName);
       fileStatArr.push(stat);
-      stat.uid
     })
 
     // 按修改时间排序fileStatArr
     fileStatArr.sort((stat1, stat2): number => {
-      return stat1.mtime - stat2.mtime
+      return stat1.mtime - stat2.mtime;
     })
 
     // 遍历fileStatArr，计算已有的缓存文件大小，同时缓存文件的生成时间顺序设置cacheMap
@@ -76,7 +75,7 @@ export class DiskLruCache {
       this.cacheMap.set(filename, diskCacheEntry);
 
       // 累加缓存文件大小
-      return cacheSize + stat.size
+      return cacheSize + stat.size;
     }, 0)
   }
 
@@ -90,20 +89,20 @@ export class DiskLruCache {
     let fileSize:number = 0;
 
     if (content instanceof ArrayBuffer) {
-      fileSize = content.byteLength
+      fileSize = content.byteLength;
     } else {
       fileSize = content.length;
     }
 
     if (fileSize > this.maxSize) {
-      return
+      return;
     }
 
     this.size = this.size + fileSize;
     this.putCacheMap(key, fileSize);
     this.trimToSize();
     let tempPath = this.path + '/' +key;
-    FileUtils.writeNewFile(tempPath, content)
+    FileUtils.writeNewFile(tempPath, content);
   }
 
   /**
@@ -114,9 +113,9 @@ export class DiskLruCache {
    */
   putCacheMap(key: string, size: number = 0) {
     if (size > 0) {
-      this.cacheMap.set(key, new DiskCacheEntry(key, size))
+      this.cacheMap.set(key, new DiskCacheEntry(key, size));
     } else {
-      this.cacheMap.set(key, new DiskCacheEntry(key))
+      this.cacheMap.set(key, new DiskCacheEntry(key));
     }
   }
 
@@ -133,12 +132,12 @@ export class DiskLruCache {
 
       // 更新当前磁盘缓存大小
       if (fileSize > 0) {
-        this.size = this.size - fileSize
+        this.size = this.size - fileSize;
       }
 
       // 删除磁盘文件
-      FileUtils.deleteFile(`${this.path}/${firstKey}`)
-      this.cacheMap.delete(firstKey)
+      FileUtils.deleteFile(`${this.path}/${firstKey}`);
+      this.cacheMap.delete(firstKey);
     }
   }
 

@@ -16,7 +16,7 @@
 import { webview } from '@kit.ArkWeb';
 import { OfflineResourceManager, OfflineResourceManagerConfig } from '../common/OfflineResourceManager';
 import { http } from '@kit.NetworkKit';
-import { ResponseDataType } from '../common/ResponseDataType'
+import { ResponseDataType } from '../common/ResponseDataType';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 @Component
@@ -47,7 +47,7 @@ export struct SubWeb {
       diskCacheCapacity: this.diskCacheCapacity,
       diskCachePath: this.diskCachePath
     }
-    this.offlineResourceManager = new OfflineResourceManager(offlineResourceManagerConfig)
+    this.offlineResourceManager = new OfflineResourceManager(offlineResourceManagerConfig);
   }
 
   build() {
@@ -57,7 +57,7 @@ export struct SubWeb {
         .onInterceptRequest((event) => {
           // 资源请求url
           let url:string = event.request.getRequestUrl();
-          console.info('weburl', url)
+
           // 资源类型：如https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.0/anime.min.js
           // 处理后type值为js
           let type:string;
@@ -89,7 +89,7 @@ export struct SubWeb {
                     (this.offlineResourceManager as OfflineResourceManager).submitToCache(url,
                       data.result as ResponseDataType)
                     responseWeb.setResponseData(data.result as ResponseDataType);
-                      resolve("success");
+                    resolve("success");
                   })
                 }
               })
@@ -100,7 +100,7 @@ export struct SubWeb {
               return responseWeb;
             }
 
-          return null
+          return null;
         })
     }
     .title(this.title)
