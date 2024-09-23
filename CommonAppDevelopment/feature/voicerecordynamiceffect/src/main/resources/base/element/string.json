@@ -81,34 +81,6 @@
       "value": "文"
     },
     {
-      "name": "voice_record_dynamic_effect_talk_info",
-      "value": "你在干嘛"
-    },
-    {
-      "name": "voice_record_dynamic_effect_talk_message",
-      "value": "？？？"
-    },
-    {
-      "name": "voice_record_dynamic_effect_talk_message_one",
-      "value": "好多人一起"
-    },
-    {
-      "name": "voice_record_dynamic_effect_talk_message_two",
-      "value": "有时间吗"
-    },
-    {
-      "name": "voice_record_dynamic_effect_talk_message_thr",
-      "value": "去哪里玩"
-    },
-    {
-      "name": "voice_record_dynamic_effect_talk_message_four",
-      "value": "自驾周边游"
-    },
-    {
-      "name": "voice_record_verify_message",
-      "value": "这是模拟识别的文字"
-    },
-    {
       "name": "voice_record_verify_too_short",
       "value": "说话时间太短！"
     }
