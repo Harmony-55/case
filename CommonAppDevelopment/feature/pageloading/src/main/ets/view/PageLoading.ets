@@ -20,28 +20,33 @@ import { AppRouter } from '@ohos/dynamicsrouter';
 /**
  * 实现步骤：
  * 1.创建一个Stack组件，LoadingHUD是加载页，内部的GoodsList为商品列表页。
- * 2.进入页面首先展示LoadingHUD加载页，3秒后，LoadingHUD加载页消失且出现GoodsList商品列表页。
+ * 2.进入页面首先展示LoadingHUD加载页，5秒后，LoadingHUD加载页消失且出现GoodsList商品列表页。
  */
 
-const MILLISECONDS: number = 3000; // 毫秒数
+const MILLISECONDS: number = 5000; // 毫秒数
 
 @AppRouter({ name: "pageloading/PageLoading" })
 @Component
 export struct PageLoading {
   @State isLoading: Boolean = true;
+  @State nowProgress: number = 0;
 
   aboutToAppear(): void {
     // 模拟网络请求操作，请求网络3秒后得到数据，通知组件，变更列表数据
     setTimeout(() => {
       this.isLoading = false;
     }, MILLISECONDS);
+    //模拟进度，开发者可在实际业务中与服务端协调当前进度，自行实现
+    setInterval(()=>{
+      this.nowProgress += 10
+    },MILLISECONDS / 10)
   }
 
   build() {
     Stack() {
       if (this.isLoading) {
         // 加载页-HUD全称Heads-Up Display（抬头显示）
-        LoadingHUD();
+        LoadingHUD({nowProgress:this.nowProgress});
       } else {
         // 商品页
         CommodityList();

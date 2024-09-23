@@ -31,7 +31,7 @@ build() {
   .backgroundColor(Color.White)
 }
 ```
-2. 为了模拟真实的网络加载情景，设置了3秒的延迟加载机制。在页面初次加载后的3秒钟内，isLoading变量保持为true，保持加载页的展示。当3秒时限到达时，将isLoading变量的值更新为false，代表加载状态的loadingHUD将会消失，真正的加载结果CommodityList商品列表页面便会呈现出来。
+2. 为了模拟真实的网络加载情景，设置了5秒的延迟加载机制。在页面初次加载后的5秒钟内，isLoading变量保持为true，保持加载页的展示。当5秒时限到达时，将isLoading变量的值更新为false，代表加载状态的loadingHUD将会消失，真正的加载结果CommodityList商品列表页面便会呈现出来。
 ```javascript
 aboutToAppear(): void { 
   // 模拟网络请求操作，请求网络3秒后得到数据，通知组件，变更列表数据
@@ -115,7 +115,7 @@ pageloading                                      // har类型
 
 [Stack](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-container-stack-0000001815767840)
 
-[LoadingProgress](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-loadingprogress-0000001862607401)
+[Progress](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-basic-components-progress-V5)
 
 [RelativeContainer](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-container-relativecontainer-0000001862687657)
 
