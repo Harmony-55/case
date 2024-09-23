@@ -15,6 +15,10 @@
     {
       "name": "nav_destination_title_image_background_color",
       "value": "#E5E7E9"
+    },
+    {
+      "name": "advertising_backgroundColor",
+      "value": "#f1f3f5"
     }
   ]
 }
