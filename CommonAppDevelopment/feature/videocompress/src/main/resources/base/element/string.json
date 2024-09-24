@@ -1,0 +1,56 @@
+{
+  "string": [
+    {
+      "name": "videocompress_choice_video",
+      "value": "选择视频"
+    },
+    {
+      "name": "videocompress_pls_select_video",
+      "value": "请选择视频"
+    },
+    {
+      "name": "videocompress_begin_compress",
+      "value": "开始压缩"
+    },
+    {
+      "name": "videocompress_compress_fail",
+      "value": "压缩失败"
+    },
+    {
+      "name": "videocompress_compressing",
+      "value": "压缩中..."
+    },
+    {
+      "name": "videocompress_sandbox_path",
+      "value": "压缩后文件沙箱路径："
+    },
+    {
+      "name": "videocompress_size_input",
+      "value": "压缩前视频大小(kb): "
+    },
+    {
+      "name": "videocompress_size_output",
+      "value": "压缩后视频大小(kb): "
+    },
+    {
+      "name": "videocompress_resolving_power",
+      "value": "输入压缩分辨率百分比(10-99整数)："
+    },
+    {
+      "name": "videocompress_full_width",
+      "value": "100%"
+    },
+    {
+      "name": "videocompress_per95",
+      "value": "95%"
+    },
+    {
+      "name": "videocompress_video_height",
+      "value": "35%"
+    },
+    {
+      "name": "videocompress_input_width",
+      "value": "20%"
+    }
+  ]
+}

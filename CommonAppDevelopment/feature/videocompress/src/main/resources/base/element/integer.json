@@ -1,0 +1,16 @@
+{
+  "integer": [
+    {
+      "name": "videocompress_comm_fontsize",
+      "value": 20
+    },
+    {
+      "name": "videocompress_comm_margin",
+      "value": 5
+    },
+    {
+      "name": "videocompress_comm_padding",
+      "value": 5
+    }
+  ]
+}
