@@ -268,6 +268,8 @@
     // 滑动视频自动播放
     "@ohos/videolistautoplay": "file:../../feature/videolistautoplay",
     // 编辑收货地址案例
-    "@ohos/editaddress": "file:../../feature/editaddress"
+    "@ohos/editaddress": "file:../../feature/editaddress",
+    // 自定义动效tab
+    "@ohos/customanimationtab": "file:../../feature/customanimationtab"
   }
 }
