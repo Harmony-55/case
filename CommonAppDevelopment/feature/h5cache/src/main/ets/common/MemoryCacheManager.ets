@@ -28,8 +28,8 @@ export class MemoryCacheManager{
    *
    * @param memoryCacheCapacity 内存缓存大小
    */
-  constructor(memoryCacheCapacity:number) {
-    this.cache = new util.LRUCache();
+  constructor(memoryCacheCapacity:number = 0) {
+    this.cache = new util.LRUCache(memoryCacheCapacity);
   }
 
   /**

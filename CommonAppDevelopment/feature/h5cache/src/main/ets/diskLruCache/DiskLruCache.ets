@@ -34,6 +34,7 @@ export class DiskLruCache {
   constructor(path: string, maxSize?: number ) {
     this.path = path;
     this.maxSize = maxSize ?? DEFAULT_MAX_SIZE;
+    // 注意点，DiskLruCache需要初始化状态，记录已存在的缓存文件
     this.initStatus();
   }
 
@@ -99,7 +100,9 @@ export class DiskLruCache {
     }
 
     this.size = this.size + fileSize;
+    // 文件记录存到缓存数据集合中
     this.putCacheMap(key, fileSize);
+    // 删除多余缓存数据
     this.trimToSize();
     let tempPath = this.path + '/' +key;
     FileUtils.writeNewFile(tempPath, content);
@@ -112,11 +115,7 @@ export class DiskLruCache {
    * @param size 缓存文件大小
    */
   putCacheMap(key: string, size: number = 0) {
-    if (size > 0) {
       this.cacheMap.set(key, new DiskCacheEntry(key, size));
-    } else {
-      this.cacheMap.set(key, new DiskCacheEntry(key));
-    }
   }
 
   /**
