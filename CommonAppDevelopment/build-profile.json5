@@ -573,6 +573,10 @@
     {
       "name": "editaddress",
       "srcPath": "./feature/editaddress"
+    },
+    {
+      "name": "customanimationtab",
+      "srcPath": "./feature/customanimationtab"
     }
   ]
 }

@@ -150,7 +150,8 @@
           "@ohos/imperativedynamiclayouts",
           "@ohos/customdecoration",
           "@ohos/videolistautoplay",
-          "@ohos/editaddress"
+          "@ohos/editaddress",
+          "@ohos/customanimationtab"
         ]
       }
     }
