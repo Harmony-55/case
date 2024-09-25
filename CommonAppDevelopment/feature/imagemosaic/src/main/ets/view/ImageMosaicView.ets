@@ -14,21 +14,20 @@
  */
 
 import image from '@ohos.multimedia.image'; // 导入Image模块
-import { BusinessError } from '@kit.BasicServicesKit';
 import resourceManager from '@ohos.resourceManager'; // 导入资源管理模块
 import taskpool from '@ohos.taskpool';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { display } from '@kit.ArkUI';
 import { logger } from '@ohos/base';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { MosaicConstants } from '../constants/MosaicConstants';
 
 /**
  * PixelMap图片局部马赛克实现步骤：
  * 1.获取源图片PixelMap。从资源管理器获取图片，创建ImageSource实例，使用createPixelMap创建PixelMap图片对象，保存其宽高。
- * 2.调用马赛克处理函数applyMosaic。手势在图片上移动结束后，调用图片马赛克处理函数applyMosaic，并将手指按下跟弹起的两个坐标传入。
+ * 2.执行马赛克任务，调用马赛克处理函数applyMosaic。手势在图片上移动时，执行马赛克任务，并将手指移动的起始坐标传入。
  * 3.实现马赛克处理函数applyMosaic。将传入的起始坐标映射到图片原始位置，进行马赛克处理。
  */
-const TAG = 'IMAGE_MOSAIC';
 
 /**
  * 获取图片内容
@@ -42,6 +41,69 @@ async function getImageContent(imgPath: string, context: Context): Promise<Uint8
   return fileData;
 }
 
+/**
+ * 图片马赛克处理函数
+ */
+@Concurrent
+async function applyMosaic(dataArray: Uint8Array, imageWidth: number, imageHeight: number, blockSize: number,
+  offMinX: number, offMinY: number, offMaxX: number, offMaxY: number): Promise<Uint8Array | undefined> {
+  try {
+    // 计算横排和纵排的块数
+    let xBlocks = Math.floor((Math.abs(offMaxX - offMinX)) / blockSize);
+    let yBlocks = Math.floor((Math.abs(offMaxY - offMinY)) / blockSize);
+    logger.info(MosaicConstants.TAG, 'xBlocks: ' + xBlocks.toString() + ' ,yBlocks:' + yBlocks.toString());
+    // 不足一块的，按一块计算
+    if (xBlocks < 1) {
+      xBlocks = 1;
+      offMaxX = offMinX + blockSize;
+    }
+    if (yBlocks < 1) {
+      yBlocks = 1;
+      offMaxY = offMinY + blockSize;
+    }
+
+    // 遍历每个块
+    for (let y = 0; y < yBlocks; y++) {
+      for (let x = 0; x < xBlocks; x++) {
+        const startX = x * blockSize + offMinX;
+        const startY = y * blockSize + offMinY;
+
+        // 计算块内的平均颜色
+        let totalR = 0;
+        let totalG = 0;
+        let totalB = 0;
+        let pixelCount = 0;
+        for (let iy = startY; iy < startY + blockSize && iy < imageHeight && iy < offMaxY; iy++) {
+          for (let ix = startX; ix < startX + blockSize && ix < imageWidth && ix < offMaxX; ix++) {
+            // TODO 知识点：像素点数据包括RGB通道的分量值及图片透明度
+            const index = (iy * imageWidth + ix) * 4; // 4 像素点数据包括RGB通道的分量值及图片透明度
+            totalR += dataArray[index];
+            totalG += dataArray[index + 1];
+            totalB += dataArray[index + 2];
+            pixelCount++;
+          }
+        }
+        const averageR = Math.floor(totalR / pixelCount);
+        const averageG = Math.floor(totalG / pixelCount);
+        const averageB = Math.floor(totalB / pixelCount);
+        // TODO 知识点： 将块内平均颜色应用到块内的每个像素
+        for (let iy = startY; iy < startY + blockSize && iy < imageHeight && iy < offMaxY; iy++) {
+          for (let ix = startX; ix < startX + blockSize && ix < imageWidth && ix < offMaxX; ix++) {
+            const index = (iy * imageWidth + ix) * 4; // 4 像素点数据包括RGB通道的分量值及图片透明度
+            dataArray[index] = averageR;
+            dataArray[index + 1] = averageG;
+            dataArray[index + 2] = averageB;
+          }
+        }
+      }
+    }
+    return dataArray;
+  } catch (error) {
+    logger.error(MosaicConstants.TAG, 'applyMosaic fail,err:' + error);
+    return undefined;
+  }
+}
+
 @AppRouter({ name: "imagemosaic/ImageMosaicView" })
 @Component
 export struct ImageMosaicView {
@@ -49,7 +111,7 @@ export struct ImageMosaicView {
   private opts: image.InitializationOptions | undefined = undefined;
   @State pixelMapSrc: PixelMap | undefined | null = undefined; // 源PixelMap
   private displayWidth: number = 0; // 图片显示的宽度
-  private displayHeight: number = 0; // 图片显示的高度
+  @State displayHeight: number = 1; // 图片显示的高度,根据图片分辨率计算
   private imageWidth: number = 0; // 图片原始宽度
   private imageHeight: number = 0; // 图片原始高度
   // 手势移动位置
@@ -57,7 +119,7 @@ export struct ImageMosaicView {
   private startY: number = 0;
   private endX: number = 0;
   private endY: number = 0;
-  private isMocaic: boolean = false; // 当前图片是否马赛克
+  private isMosaic: boolean = false; // 当前图片是否马赛克
 
   /**
    * 获取原始图片信息
@@ -79,95 +141,46 @@ export struct ImageMosaicView {
       // 创建PixelMap
       this.pixelMapSrc = await this.imageSource.createPixelMap(decodingOptions);
     } catch (err) {
-      console.error("getImageContent: execute fail, err:" + (err as BusinessError).toString());
+      logger.error(MosaicConstants.TAG, "getSrcImageInfo: execute fail, err:" + (err as BusinessError).toString());
     }
   }
 
   /**
-   * 图片马赛克处理函数
+   * 执行马赛克任务
    */
-  async applyMosaic(blockSize: number, offMinX: number, offMinY: number, offMaxX: number,
-    offMaxY: number): Promise<void> {
+  async doMosaicTask(offMinX: number, offMinY: number, offMaxX: number, offMaxY: number): Promise<void> {
+    // TODO 知识点：将手势移动的起始坐标转换为原始图片中的坐标
+    offMinX = Math.round(offMinX * this.imageWidth / this.displayWidth);
+    offMinY = Math.round(offMinY * this.imageHeight / this.displayHeight);
+    offMaxX = Math.round(offMaxX * this.imageWidth / this.displayWidth);
+    offMaxY = Math.round(offMaxY * this.imageHeight / this.displayHeight);
+    // 处理起始坐标大于终点坐标的情况
+    if (offMinX > offMaxX) {
+      const temp = offMinX;
+      offMinX = offMaxX;
+      offMaxX = temp;
+    }
+    if (offMinY > offMaxY) {
+      const temp = offMinY;
+      offMinY = offMaxY;
+      offMaxY = temp;
+    }
+    // 获取像素数据的字节数
+    const bufferData = new ArrayBuffer(this.pixelMapSrc!.getPixelBytesNumber());
+    await this.pixelMapSrc!.readPixelsToBuffer(bufferData);
+    // 将像素数据转换为 Uint8Array 便于像素处理
+    let dataArray = new Uint8Array(bufferData);
+    // TODO: 性能知识点：使用new taskpool.Task()创建任务项，传入任务执行函数和所需参数
+    const task: taskpool.Task =
+      new taskpool.Task(applyMosaic, dataArray, this.imageWidth, this.imageHeight, MosaicConstants.BLOCK_SIZE,
+        offMinX, offMinY, offMaxX, offMaxY);
     try {
-      // TODO 知识点：将手势移动的起始坐标转换为原始图片中的坐标
-      offMinX = Math.round(offMinX * this.imageWidth / this.displayWidth);
-      offMinY = Math.round(offMinY * this.imageHeight / this.displayHeight);
-      offMaxX = Math.round(offMaxX * this.imageWidth / this.displayWidth);
-      offMaxY = Math.round(offMaxY * this.imageHeight / this.displayHeight);
-      // 处理起始坐标大于终点坐标的情况
-      if (offMinX > offMaxX) {
-        const temp = offMinX;
-        offMinX = offMaxX;
-        offMaxX = temp;
-      }
-      if (offMinY > offMaxY) {
-        const temp = offMinY;
-        offMinY = offMaxY;
-        offMaxY = temp;
-      }
-      // 获取像素数据的字节数
-      const bufferData = new ArrayBuffer(this.pixelMapSrc!.getPixelBytesNumber());
-      await this.pixelMapSrc!.readPixelsToBuffer(bufferData);
-      // 将像素数据转换为 Uint8Array 便于像素处理
-      let dataArray = new Uint8Array(bufferData);
-
-      // 计算横排和纵排的块数
-      let xBlocks = Math.floor((Math.abs(offMaxX - offMinX)) / blockSize);
-      let yBlocks = Math.floor((Math.abs(offMaxY - offMinY)) / blockSize);
-      logger.info(TAG, 'xBlocks: ' + xBlocks.toString() + ' ,yBlocks:' + yBlocks.toString());
-      // 不足一块的，按一块计算
-      if (xBlocks < 1) {
-        xBlocks = 1;
-        offMaxX = offMinX + blockSize;
-      }
-      if (yBlocks < 1) {
-        yBlocks = 1;
-        offMaxY = offMinY + blockSize;
-      }
-
-      // 遍历每个块
-      for (let y = 0; y < yBlocks; y++) {
-        for (let x = 0; x < xBlocks; x++) {
-          const startX = x * blockSize + offMinX;
-          const startY = y * blockSize + offMinY;
-
-          // 计算块内的平均颜色
-          let totalR = 0;
-          let totalG = 0;
-          let totalB = 0;
-          let pixelCount = 0;
-          for (let iy = startY; iy < startY + blockSize && iy < this.imageHeight && iy < offMaxY; iy++) {
-            for (let ix = startX; ix < startX + blockSize && ix < this.imageWidth && ix < offMaxX; ix++) {
-              // TODO 知识点：像素点数据包括RGB通道的分量值及图片透明度
-              const index = (iy * this.imageWidth + ix) * 4; // 4 像素点数据包括RGB通道的分量值及图片透明度
-              totalR += dataArray[index];
-              totalG += dataArray[index + 1];
-              totalB += dataArray[index + 2];
-              pixelCount++;
-            }
-          }
-          const averageR = Math.floor(totalR / pixelCount);
-          const averageG = Math.floor(totalG / pixelCount);
-          const averageB = Math.floor(totalB / pixelCount);
-
-          // TODO 知识点： 将块内平均颜色应用到块内的每个像素
-          for (let iy = startY; iy < startY + blockSize && iy < this.imageHeight && iy < offMaxY; iy++) {
-            for (let ix = startX; ix < startX + blockSize && ix < this.imageWidth && ix < offMaxX; ix++) {
-              const index = (iy * this.imageWidth + ix) * 4; // 4 像素点数据包括RGB通道的分量值及图片透明度
-              dataArray[index] = averageR;
-              dataArray[index + 1] = averageG;
-              dataArray[index + 2] = averageB;
-            }
-          }
-        }
-      }
-      // TODO 知识点：通过createPixelMapSync方法将处理后的像素数据写回图片
-      this.pixelMapSrc = image.createPixelMapSync(dataArray.buffer, this.opts);
-      // 修改变量
-      this.isMocaic = true;
-      logger.info(TAG, 'applyMosaic end ');
-    } catch (error) {
-      logger.error(TAG, 'applyMosaic fail,err:' + error);
+      taskpool.execute(task, taskpool.Priority.HIGH).then(async (res: Object) => {
+        this.pixelMapSrc = image.createPixelMapSync((res as Uint8Array).buffer, this.opts);
+        this.isMosaic = true;
+      })
+    } catch (err) {
+      console.error("doMosaicTask: execute fail, " + (err as BusinessError).toString());
     }
   }
 
@@ -194,7 +207,9 @@ export struct ImageMosaicView {
     const displayData: display.Display = display.getDefaultDisplaySync();
     // 计算图片的显示尺寸
     this.displayWidth = px2vp(displayData.width);
-    this.displayHeight = px2vp(displayData.height) * MosaicConstants.HEIGHT_PERCENT;
+    this.displayHeight = this.displayWidth * this.imageHeight / this.imageWidth;
+    logger.info(MosaicConstants.TAG,
+      'displayWidth: ' + this.displayWidth.toString() + ' ,displayHeight:' + this.displayHeight.toString());
   }
 
   build() {
@@ -202,7 +217,7 @@ export struct ImageMosaicView {
       Row() {
         Image(this.pixelMapSrc).objectFit(ImageFit.Fill)
       }.width($r('app.string.mosaic_percent_100'))
-      .height($r('app.string.mosaic_percent_50'))
+      .height(this.displayHeight)
       .backgroundColor(Color.White)
       .gesture(
         GestureGroup(GestureMode.Exclusive,
@@ -222,8 +237,8 @@ export struct ImageMosaicView {
               }
               this.endX = finger.localX;
               this.endY = finger.localY;
-              await this.applyMosaic(MosaicConstants.BLOCK_SIZE, this.startX, this.startY, this.endX,
-                this.endY);
+              // 执行马赛克任务
+              await this.doMosaicTask(this.startX, this.startY, this.endX, this.endY);
               this.startX = this.endX;
               this.startY = this.endY;
             })
@@ -234,9 +249,9 @@ export struct ImageMosaicView {
         .fontSize($r('app.integer.image_mosaic_font_size')).width($r('app.string.mosaic_percent_50'))
         .margin({ top: $r('app.integer.image_mosaic_padding') })
         .onClick(async () => {
-          if (this.isMocaic) {
+          if (this.isMosaic) {
             this.getSrcImageInfo();
-            this.isMocaic = false;
+            this.isMosaic = false;
           }
         })
     }

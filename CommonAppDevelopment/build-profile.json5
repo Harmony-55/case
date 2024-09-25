@@ -533,6 +533,54 @@
     {
       "name": "skeletondiagram",
       "srcPath": "./feature/skeletondiagram",
+    },
+    {
+      "name": "imagemosaic",
+      "srcPath": "./feature/imagemosaic",
+    },
+    {
+      "name": "calendarswitch",
+      "srcPath": "./feature/calendarswitch",
+    },
+    {
+      "name": "videoscreendirectionswitching",
+      "srcPath": "./feature/videoscreendirectionswitching"
+    },
+    {
+      "name": "customdrawtabbar",
+      "srcPath": "./feature/customdrawtabbar",
+    },
+    {
+      "name": "eraser",
+      "srcPath": "./feature/eraser",
+    },
+    {
+      "name": "bluetooth",
+      "srcPath": "./feature/bluetooth",
+    },
+    {
+      "name": "imperativedynamiclayouts",
+      "srcPath": "./feature/perfermance/imperativedynamiclayouts",
+    },
+    {
+      "name": "customdecoration",
+      "srcPath": "./feature/customdecoration",
+    },
+    {
+      "name": "videolistautoplay",
+      "srcPath": "./feature/videolistautoplay",
+    },
+    {
+      "name": "editaddress",
+      "srcPath": "./feature/editaddress"
+    },
+    {
+      "name": "customanimationtab",
+      "srcPath": "./feature/customanimationtab"
+    },
+    {
+      "name": "h5cache",
+      "srcPath": "./feature/h5cache"
     }
   ]
 }

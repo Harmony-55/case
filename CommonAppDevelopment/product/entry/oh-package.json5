@@ -250,6 +250,28 @@
     // 骨架屏案例
     "@ohos/skeletondiagram": "file:../../feature/skeletondiagram",
     // h5缓存案例
-    "@ohos/h5cache": "file:../../feature/h5cache"
+    "@ohos/h5cache": "file:../../feature/h5cache",
+    // 图片编辑实现马赛克效果
+    "@ohos/imagemosaic": "file:../../feature/imagemosaic",
+    // 日历切换案例
+    "@ohos/calendarswitch": "file:../../feature/calendarswitch",
+    // 视频横竖屏切换案例
+    "@ohos/videoscreendirectionswitching": "file:../../feature/videoscreendirectionswitching",
+    // 自定义tabBar-凸起和凹陷
+    "@ohos/customdrawtabbar": "file:../../feature/customdrawtabbar",
+    // 橡皮擦案例
+    "@ohos/eraser": "file:../../feature/eraser",
+    // 蓝牙实现服务端和客户端通讯
+    "@ohos/bluetooth": "file:../../feature/bluetooth",
+    // 使用ArkUI的FrameNode扩展实现动态布局类框架
+    "@ohos/imperativedynamiclayouts": "file:../../feature/perfermance/imperativedynamiclayouts",
+    // 使用ArkUI的FrameNode扩展实现动态布局类框架
+    "@ohos/customdecoration": "file:../../feature/customdecoration",
+    // 滑动视频自动播放
+    "@ohos/videolistautoplay": "file:../../feature/videolistautoplay",
+    // 编辑收货地址案例
+    "@ohos/editaddress": "file:../../feature/editaddress",
+    // 自定义动效tab
+    "@ohos/customanimationtab": "file:../../feature/customanimationtab"
   }
 }

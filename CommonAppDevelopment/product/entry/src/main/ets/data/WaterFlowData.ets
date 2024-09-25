@@ -137,5 +137,15 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r("app.media.operate_rdb_in_taskpool"), '在TaskPool线程中操作关系型数据库实现案例', "operaterdbintaskpool/OperateRDBInTaskPool", '性能示例', 3),
   new SceneModuleInfo($r('app.media.palette'), '调色板案例', 'palette/PaletteMainPage', '其他', 2),
   new SceneModuleInfo($r("app.media.skeleton_diagram"), '骨架屏实现案例', "skeletondiagram/SkeletonDiagram", 'UI布局', 2),
-  new SceneModuleInfo($r("app.media.h5_cache"), 'h5页面缓存案例', "h5cache/H5Cache", '其他', 2)
+  new SceneModuleInfo($r("app.media.h5_cache"), 'h5页面缓存案例', "h5cache/H5Cache", '其他', 2),
+  new SceneModuleInfo($r("app.media.image_mosaic"), '图片编辑实现马赛克效果', 'imagemosaic/ImageMosaicView', '其他', 2),
+  new SceneModuleInfo($r("app.media.calendar_switch"), '日历切换案例', "calendarswitch/CalendarSwitch", 'UI布局', 2),
+  new SceneModuleInfo($r("app.media.video_screen_direction_switching"), '视频横竖屏切换案例', "videoscreendirectionswitching/VideoScreenDirectionSwitching", '动效'),
+  new SceneModuleInfo($r("app.media.custom_draw_tabbar"), '自定义TabBar页签凸起和凹陷案例', "customdrawtabbar/CustomDrawTabbar", 'UI布局', 2),
+  new SceneModuleInfo($r("app.media.eraser"), '橡皮擦案例', "eraser/EraserMainPage", '其他', 2),
+  new SceneModuleInfo($r("app.media.bluetooth_client"), '蓝牙实现服务端和客户端通讯', "bluetooth/BluetoothView", '其他', 4),
+  new SceneModuleInfo($r("app.media.imperative_dynamic_layouts"), '使用ArkUI的FrameNode扩展实现动态布局类框架', "imperativedynamiclayouts/ImperativeView", '性能示例', 4),
+  new SceneModuleInfo($r('app.media.video_list_autoplay'), '滑动视频自动播放', 'videolistautoplay/VideoListAutoplay', '其他', 2),
+  new SceneModuleInfo($r("app.media.edit_address"), '编辑收货地址案例', "editaddress/EditAddressView", 'UI布局', 2),
+  new SceneModuleInfo($r("app.media.customanimationtabs"), '自定义动效tab', "customanimationtab/CustomAnimationTabView", 'UI布局', 4)
 ]

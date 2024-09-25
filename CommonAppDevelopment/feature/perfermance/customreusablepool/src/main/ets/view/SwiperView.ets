@@ -23,7 +23,6 @@ export function swiperBuilder(data: ESObject) {
 }
 
 // 自定义组件复用池瀑布流子组件
-@Reusable
 @Component
 export struct SwiperNode {
   @State type: string = '';

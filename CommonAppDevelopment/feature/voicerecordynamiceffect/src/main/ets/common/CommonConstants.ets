@@ -23,12 +23,15 @@ export class CommonConstants{
   static readonly COLUMN_WIDTH: number = 5;
   static readonly HEIGHT_MIN: number = 60;
   static readonly HEIGHT_ROW: number = 60;
-  static readonly  ANIMATION_DURATION: number = 500;
-  static  readonly  AUDIO_BITRATE: number = 100000;
-  static  readonly  AUDIO_CHANNELS: number = 2;
-  static  readonly  AUDIO_SAMPLE_RATE: number = 48000;
-  static  readonly  BLANK_COLUMN: number = 20;
-  static  readonly  BLANK_row: number = 10;
-  static  readonly  HEIGHT_ST: number = 70;
-  static  readonly  GESTURE_DISTANCE: number = -20;
+  static readonly ANIMATION_DURATION: number = 500;
+  static readonly AUDIO_BITRATE: number = 100000;
+  static readonly AUDIO_CHANNELS: number = 2;
+  static readonly AUDIO_SAMPLE_RATE: number = 48000;
+  static readonly BLANK_COLUMN: number = 20;
+  static readonly BLANK_row: number = 10;
+  static readonly HEIGHT_ST: number = 70;
+  static readonly GESTURE_DISTANCE: number = -20;
+  static readonly BOTTOM_AVOID_HEIGHT: number = 28;
+  static readonly VERIFY_TEXT: string = "这是模拟识别的文字";
+  static readonly SENDER: string = "me";
 }

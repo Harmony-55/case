@@ -2,7 +2,7 @@
 
 ## 简介
 
-开发者实现在应用中跳转显示网页需要分为两个方面：使用@ohos.web.webview提供Web控制能力；使用Web组件提供网页显示的能力。在实际应用中往往由于各种原因导致首次跳转Web网页或Web组件内跳转时出现白屏、卡顿等情况。本文介绍提升Web首页加载与Web网页间跳转速度的几种方法。
+开发者实现在应用中跳转显示网页需要分为两个方面：使用@ohos.web.webview提供Web控制能力；使用Web组件提供网页显示的能力。在实际应用中往往由于各种原因导致首次跳转Web网页或Web组件内跳转时出现白屏、卡顿等情况。本文介绍提升Web首页加载与Web网页间跳转速度的几种方法，并提供[示例源码](https://www.gitee.com/openharmony/applications_app_samples/tree/master/code/Performance/PerformanceLibrary/feature/webPerformance)。
 
 ## 优化思路
 
@@ -27,15 +27,340 @@
 
 ## 优化方法
 
+### 预启动Web渲染进程
+
+**原理介绍**
+
+预启动Web渲染进程方案适用于Web页面启动场景，本方案需要开发者额外创建一个新的ArkWeb组件，此时该组件并不会对用户显示，但是会提前拉起渲染进程，且Web渲染进程在Web组件全部销毁前会一直存在，并于应用侧全局共用，节省了后续Web组件加载时用于启动Web渲染进程的耗时。
+
+建议开发者在Web页面启动前执行预启动Web渲染进程方案，如应用冷启动或者广告阶段，如果无法再冷启动期间进行Web渲染进程预启动，建议空闲时间预启动Web渲染进程。
+
+
+**Web渲染进程简介**
+
+Web渲染进程是用于Web页面渲染而拉起的进程，应用内部有且仅有一个Web渲染进程存活。Web页面渲染时会根据Web渲染进程的状态判断是否需要拉起Web渲染进程。当所有Web组件全部销毁时，Web渲染进程才会被杀掉。
+
+> 说明  
+> 
+> 1.该方案通过创建一个空白的ArkWeb组件来预启动Web渲染进程，额外创建ArkWeb组件会消耗内存、算力，预创建一个空白的ArkWeb组件约消耗200Mb内存，所以建议后续页面加载服用预创建的ArkWeb组件。
+> 
+> 2.应用侧全局共用一个Web渲染进程，仅在Web组件全部销毁时Web渲染进程才会被杀掉，因此建议应用至少保证一个Web组件存活。
+
+
+**实践案例**
+
+【不推荐用法】
+
+点击跳转下一页，直接加载Web页面
+
+```typescript
+// Index.ets
+@Entry
+@Component
+struct Index {
+  pageInfos: NavPathStack = new NavPathStack();
+
+  build() {
+    Navigation(this.pageInfos) {
+      Column() {
+        Button('加载下一页')
+          .onClick(() => {
+            this.pageInfos.pushPath({ name: 'pageOne' });
+          })
+      }
+      .width('100%')
+    }
+    .title('NavIndex')
+  }
+}
+
+// Second.ets
+import { webview } from '@kit.ArkWeb';
+
+@Builder
+export function PageTwoBuilder() {
+  Second();
+}
+
+@Component
+export struct Second {
+  webviewController: webview.WebviewController = new webview.WebviewController();
+
+  aboutToAppear(): void {
+    // 输出Web页面加载完成时间
+    console.info('load page start time: ', Date.now());
+  }
+
+  build() {
+    NavDestination() {
+      Row() {
+        Column() {
+          // url请替换为真实地址
+          Web({ src: 'https://www.example.com', controller: this.webviewController })
+            .height('100')
+            .width('100')
+            .onPageEnd(() => {
+              // 输出Web页面加载完成时间
+              console.info('load page end time: ', Date.now());
+            })
+        }
+        .width('100%')
+      }
+      .height('100%')
+    }
+  }
+}
+```
+
+点击“加载下一页”按钮，页面加载按成耗时如下图所示：
+
+![](./figures/performance-web-import-un-pre-startup.png)
+
+
+【推荐用法】
+
+在后台创建一个ArkWeb组件来预先启动用于渲染的Web渲染进程，具体步骤如下：
+
+1. 创建Node和对应的NodeController，在后台创建ArkWeb组件
+
+```typescript
+// 创建NodeController
+// common.ets
+import { UIContext } from '@kit.ArkUI';
+import { webview } from '@kit.ArkWeb';
+import { NodeController, BuilderNode, Size, FrameNode } from '@kit.ArkUI';
+
+// @Builder中为动态组件的具体组件内容
+// Data为入参封装类
+class Data {
+  url: string = 'https://www.example.com';
+  controller: WebviewController = new webview.WebviewController();
+}
+
+@Builder
+function webBuilder(data: Data) {
+  Column() {
+    Web({ src: data.url, controller: data.controller })
+      .domStorageAccess(true)
+      .zoomAccess(true)
+      .fileAccess(true)
+      .mixedMode(MixedMode.All)
+      .width('100%')
+      .height('100%')
+      .onPageEnd(() => {
+        // 输出Web页面加载完成时间
+        console.info('load page end time: ', Date.now());
+      })
+  }
+}
+
+let wrap = wrapBuilder<Data[]>(webBuilder);
+
+// 用于控制和反馈对应的NodeContainer上的节点的行为，需要与NodeContainer一起使用
+export class MyNodeController extends NodeController {
+  private rootnode: BuilderNode<Data[]> | null = null;
+  private root: FrameNode | null = null;
+  private rootWebviewController: webview.WebviewController | null = null;
+
+  // 必须要重写的方法，用于构建节点数、返回节点挂载在对应NodeContainer中
+  // 在对应NodeContainer创建的时候调用、或者通过rebuild方法调用刷新
+  makeNode(uiContext: UIContext): FrameNode | null {
+    console.log(' uicontext is undifined : ' + (uiContext === undefined));
+    if (this.rootnode !== null) {
+      const parent = this.rootnode.getFrameNode()?.getParent();
+      if (parent) {
+        console.info(JSON.stringify(parent.getInspectorInfo()));
+        parent.removeChild(this.rootnode.getFrameNode());
+        this.root = null;
+      }
+      this.root = new FrameNode(uiContext);
+      this.root.appendChild(this.rootnode.getFrameNode());
+      // 返回FrameNode节点
+      return this.root;
+    }
+    // 返回null控制动态组件脱离绑定节点
+    return null;
+  }
+
+  // 当布局大小发生变化时进行回调
+  aboutToResize(size: Size) {
+    console.log('aboutToResize width : ' + size.width + ' height : ' + size.height)
+  }
+
+  // 当controller对应的NodeContainer在Appear的时候进行回调
+  aboutToAppear() {
+    console.log('aboutToAppear')
+  }
+
+  // 当controller对应的NodeContainer在Disappear的时候进行回调
+  aboutToDisappear() {
+    console.log('aboutToDisappear')
+  }
+
+  // 此函数为自定义函数，可作为初始化函数使用
+  // 通过UIContext初始化BuilderNode，再通过BuilderNode中的build接口初始化@Builder中的内容
+  initWeb(url: string, uiContext: UIContext, control: WebviewController) {
+    if (this.rootnode !== null) {
+      return;
+    }
+    // 绑定预创建的WebviewController
+    this.rootWebviewController = control;
+    // 创建节点，需要uiContext
+    this.rootnode = new BuilderNode(uiContext)
+    // 创建动态Web组件
+    this.rootnode.build(wrap, { url: url, controller: control })
+  }
+
+  // 此函数为自定义函数，用于重新加载Web页面
+  loadUrl(url: string) {
+    if (this.rootWebviewController !== null) {
+      // 复用预创建组件，重新加载url
+      this.rootWebviewController.loadUrl(url);
+    }
+  }
+}
+
+// 创建Map保存所需要的NodeController
+let NodeMap: Map<string, MyNodeController | undefined> = new Map();
+// 创建Map保存所需要的WebViewController
+let controllerMap: Map<string, WebviewController | undefined> = new Map();
+
+// 初始化需要UIContext 需在Ability获取
+export const createNWeb = (url: string, uiContext: UIContext) => {
+  // 创建NodeController
+  let baseNode = new MyNodeController();
+  let controller = new webview.WebviewController();
+  // 初始化自定义web组件
+  baseNode.initWeb(url, uiContext, controller);
+  controllerMap.set(url, controller)
+  NodeMap.set(url, baseNode);
+}
+
+// 自定义获取NodeController接口
+export const getNWeb = (url: string): MyNodeController | undefined => {
+  if (!NodeMap.get(url) && NodeMap.get('about://blank')) {
+    // 获取预创建的空白组件
+    let webNode = NodeMap.get('about://blank') as MyNodeController;
+    // 重新加载url
+    webNode.loadUrl(url);
+    return webNode;
+  }
+  return NodeMap.get(url);
+}
+```
+
+2. 创建载体，并创建ArkWeb组件，加载一个blank页面即可
+
+```typescript
+// 载体Ability
+// EntryAbility.ets
+import { UIAbility } from '@kit.AbilityKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+import { window } from '@kit.ArkUI';
+import { createNWeb } from '../pages/common';
+
+export default class EntryAbility extends UIAbility {
+  onWindowStageCreate(windowStage: window.WindowStage): void {
+    windowStage.loadContent('pages/Index', (err) => {
+      if (err.code) {
+        hilog.error(0x0000, 'testTag', 'Failed to load the content. Cause: %{public}s', JSON.stringify(err) ?? '');
+        return;
+      }
+      // 预创建空白Web组件，拉起Web渲染进程
+      createNWeb('about://blank', windowStage.getMainWindowSync().getUIContext());
+      hilog.info(0x0000, 'testTag', 'Succeeded in loading the content.');
+    });
+  }
+}
+```
+
+3. 创建需要加载的ArkWeb组件
+
+```typescript
+// Index.ets
+@Entry
+@Component
+struct Index {
+  pageInfos: NavPathStack = new NavPathStack();
+
+  build() {
+    Navigation(this.pageInfos) {
+      Column() {
+        Button('加载下一页')
+          .width('80%')
+          .height(40)
+          .onClick(() => {
+            this.pageInfos.pushPath({ name: 'pageOne' });
+          })
+      }
+      .width('100%')
+    }
+    .title('NavIndex')
+  }
+}
+
+// Second.ets
+import { webview } from '@kit.ArkWeb';
+import { getNWeb } from './common';
+
+@Builder
+export function PageTwoBuilder() {
+  Second();
+}
+
+@Component
+export struct Second {
+  webviewController: webview.WebviewController = new webview.WebviewController();
+
+  aboutToAppear(): void {
+    // 输出Web页面加载开始时间
+    console.info('load page start time: ', Date.now());
+  }
+
+  build() {
+    NavDestination() {
+      Row() {
+        Column() {
+          // url请替换为真实地址
+          NodeContainer(getNWeb('https://www.example.com'))
+            .height('100')
+            .width('100')
+        }
+        .width('100%')
+      }
+      .height('100%')
+    }
+  }
+}
+```
+
+点击“加载下一页”按钮，页面加载按成耗时如下图所示：
+
+![](./figures/performance-web-import-pre-startup.png)
+
+> 说明
+> 建议开发者复用预创建的Web组件
+
+
+**总结**
+
+| **下一页加载方式** | **耗时(局限不同设备和场景，数据仅供参考)**  | **说明** |
+| ------ | ------- | ------------------------------------- |
+| 直接加载Web页面  | 1066ms | 在页面加载时才开始拉起渲染进程，增加加载时间 |
+| 使用预启动Web渲染进程方案  | 927ms | 在闲时提前拉起渲染进程，优化了Web渲染进程启动时间 |
+
+
+
+
 ### 提前初始化内核
 
-#### 原理介绍
+**原理介绍**
 
 当应用首次打开时，默认不会初始化浏览器内核，只有当创建WebView实例的时候，才会开始初始化浏览器内核。  
-为了能提前初始化WebView实例，@ohos.web.webview提供了initializeWebEngine方法。该方法实现在Web组件初始化之前，通过接口加载Web引擎的动态库文件，从而提前进行Web组件动态库的加载和Web内核主进程的初始化，最终以提高启动性能，减少白屏时间。  
+为了能提前初始化WebView实例，@ohos.web.webview提供了initializeWebEngine方法。该方法实现在Web组件初始化之前，通过接口加载Web引擎的动态库文件，从而提前进行Web组件动态库的加载和Web内核主进程的初始化，最终以提高启动性能，减少白屏时间。
 
 
-#### 实践案例
+**实践案例**
 
 【反例】
 
@@ -43,7 +368,6 @@
 
 ```typescript
 import web_webview from '@ohos.web.webview';
-import { hiTraceMeter } from '@kit.PerformanceAnalysisKit';
 
 @Entry
 @Component
@@ -87,7 +411,6 @@ export default class EntryAbility extends UIAbility {
 ```typescript
 // xxx.ets
 import web_webview from '@ohos.web.webview';
-import { hiTraceMeter } from '@kit.PerformanceAnalysisKit';
 
 @Entry
 @Component
@@ -108,7 +431,7 @@ struct Index {
 ![](images/web_enginee_init.png)
 
 
-#### 总结
+**总结**
 
 | **页面加载方式** | **耗时(局限不同设备和场景，数据仅供参考)**  | **说明** |
 | ------ | ------- | ------------------------------------- |
@@ -142,37 +465,37 @@ webview.WebviewController.prepareForPageLoad("https://www.example.com", true, 2)
 @ohos.web.webview提供prefetchPage方法实现在预测到将要加载的页面之前调用，提前下载页面所需的资源，包括主资源子资源，但不会执行网页JavaScript代码或呈现网页，以加快加载速度。  
 参数：
 
-| 参数名               | 类型               | 说明             |
-|-------------------|------------------|----------------|
-| url               | string           | 预加载的url。       |
-| additionalHeaders | Array<WebHeader> | url的附加HTTP请求头。 |
+| 参数名               | 类型                | 说明             |
+|-------------------|-------------------|----------------|
+| url               | string            | 预加载的url。       |
+| additionalHeaders | Array\<WebHeader> | url的附加HTTP请求头。 |
 
 使用方法如下：
 ```javascript
-// ../src/main/ets/pages/WebBrowser.ets
+// src/main/ets/pages/WebBrowser.ets
 
 import webview from '@ohos.web.webview';
-  // ...
+// ...
 
-  controller: webview.WebviewController = new webview.WebviewController();
-    // ...
-    Web({ src: 'https://www.example.com', controller: this.controller })
-      .onPageEnd((event) => {
+controller: webview.WebviewController = new webview.WebviewController();
+// ...
+Web({ src: 'https://www.example.com', controller: this.controller })
+    .onPageEnd((event) => {
         //  ...
         // 在确定即将跳转的页面时开启预加载
         this.controller.prefetchPage('https://www.example.com/nextpage');
-      })
-    Button('下一页')
-      .onClick(() => {
+    })
+Button('下一页')
+    .onClick(() => {
         // ...
         // 跳转下一页
         this.controller.loadUrl('https://www.example.com/nextpage');
-      })
+    })
 ```
 
 ### 预渲染优化
 
-#### 原理介绍
+**原理介绍**
 
 预渲染优化适用于Web页面启动和跳转场景，例如，进入首页后，跳转到其他子页。与预连接、预下载不同的是，预渲染需要开发者额外创建一个新的ArkWeb组件，并在后台对其进行预渲染，此时该组件并不会立刻挂载到组件树上，即不会对用户呈现(组件状态为Hidden和InActive)，开发者可以在后续使用中按需动态挂载。
 
@@ -186,16 +509,17 @@ import webview from '@ohos.web.webview';
 
 ![](./figures/web-node-container.png)
 
-  > 说明  
-  > 预渲染相比于预下载、预连接方案，会消耗更多的内存、算力，仅建议针对高频页面使用，单应用后台创建的ArkWeb组件要求小于200个。
+> 说明  
+> 预渲染相比于预下载、预连接方案，会消耗更多的内存、算力，仅建议针对高频页面使用，单应用后台创建的ArkWeb组件要求小于200个。
 
-#### 实践案例
+**实践案例**
 
 1. 创建载体，并创建ArkWeb组件
     ```typescript
     // 载体Ability
     // EntryAbility.ets
     import {createNWeb} from "../pages/common"
+   
     onWindowStageCreate(windowStage: window.WindowStage): void {
       windowStage.loadContent('pages/Index', (err, data) => {
         // 创建ArkWeb动态组件（需传入UIContext），loadContent之后的任意时机均可创建
@@ -293,6 +617,7 @@ import webview from '@ohos.web.webview';
     // 使用NodeController的Page页
     // Index.ets
     import {createNWeb, getNWeb} from "./common"
+   
     @Entry
     @Component
     struct Index {
@@ -315,11 +640,11 @@ import webview from '@ohos.web.webview';
 
 ### 预取POST请求优化
 
-#### 原理介绍
+**原理介绍**
 
 预取POST请求适用于Web页面启动和跳转场景，当即将加载的Web页面中存在POST请求且POST请求耗时较长时，会导致页面加载时间增加，可以选择不同时机对POST请求进行预取，消除等待POST请求数据下载完成的耗时，具体有以下两种场景可供参考：
 
-1. 如果是应用首页，推荐在ArkWeb组件创建后或者提前初始化web内核后，对首页的POST请求进行预取，如onCreate、aboutToAppear。
+1. 如果是应用首页，推荐在ArkWeb组件创建后或者提前初始化Web内核后，对首页的POST请求进行预取，如onCreate、aboutToAppear。
 2. 当前页面完成加载后，可以对用户下一步可能点击页面的POST请求进行预取，推荐在Web组件的生命周期函数onPageEnd及后继时机进行。
 
 注意事项：
@@ -332,10 +657,10 @@ import webview from '@ohos.web.webview';
 6. 如果要使用预获取的资源缓存，开发者需要在正式发起的POST请求的请求头中增加键值“ArkWebPostCacheKey”，其内容为对应缓存的cacheKey。
 
 
-#### 案例实践
+**案例实践**
 
 
-##### 场景一：加载包含POST请求的首页
+**场景一：加载包含POST请求的首页**
 
 【不推荐用法】
 
@@ -349,7 +674,7 @@ import { webview } from '@kit.ArkWeb';
 @Component
 struct WebComponent {
   webviewController: webview.WebviewController = new webview.WebviewController();
-  
+
   build() {
     Column() {
       Web({ src: 'https://www.example.com/', controller: this.webviewController })
@@ -403,7 +728,7 @@ import { webview } from '@kit.ArkWeb';
 @Component
 struct WebComponent {
   webviewController: webview.WebviewController = new webview.WebviewController();
-  
+
   build() {
     Column() {
       Web({ src: 'https://www.example.com/', controller: this.webviewController })
@@ -437,7 +762,7 @@ xhr.send(formData);
 ```
 
 
-##### 场景二：加载包含POST请求的下一页
+**场景二：加载包含POST请求的下一页**
 
 【不推荐用法】
 
@@ -458,7 +783,7 @@ struct WebComponent {
       Button('加载页面')
         .onClick(() => {
           // url请替换为真实地址
-          this.controller.loadUrl('https://www.example1.com/');
+          this.webviewController.loadUrl('https://www.example1.com/');
         })
       Web({ src: 'https://www.example.com/', controller: this.webviewController })
     }
@@ -534,16 +859,20 @@ xhr.send(formData);
 
 ### JSBridge优化
 
-#### 适用场景
+**适用场景**
+
 应用使用ArkTS、C++语言混合开发，或本身应用架构较贴近于小程序架构，自带C++侧环境，
 推荐使用ArkWeb在native侧提供的ArkWeb_ControllerAPI、ArkWeb_ComponentAPI实现JSBridge功能。
+
 ![img.png](images/web_jsbridge_ets_ndk_compare.png)
 
 上图为具有普适性的小程序一般架构，其中逻辑层需要应用自带JavaScript运行时，本身已存在C++环境，通过native接口可直接在C++环境中完成与视图层（ArkWeb作为渲染器）的通信，无需再返回ArkTS环境调用JSBridge相关接口。
-![img.png](images/web_jsbridge_ets_ndk_compare_new.png)
-native JSBridge方案可以解决ArkTS环境的冗余切换，同时允许回调在非UI线程上报，避免造成UI阻塞。
 
-#### 案例实践
+![img.png](images/web_jsbridge_ets_ndk_compare_new.png)
+
+Native JSBridge方案可以解决ArkTS环境的冗余切换，同时允许回调在非UI线程上报，避免造成UI阻塞。
+
+**案例实践**
 
 【反例】
 
@@ -567,7 +896,7 @@ struct WebComponent {
     Column() {
       Button('runJavaScript')
         .onClick(() => {
-          console.info('现在时间是:'+new Date().getTime())
+          console.info('现在时间是:' + new Date().getTime());
           // 前端页面函数无参时，将param删除。
           this.webviewController.runJavaScript('htmlTest(param)');
         })
@@ -622,7 +951,8 @@ struct WebComponent {
 
 使用NDK接口实现JSBridge通信。
 
-应用侧代码：
+应用侧代码:
+
 ```typescript
 import testNapi from 'libentry.so';
 import { webview } from '@kit.ArkWeb';
@@ -736,7 +1066,7 @@ extern "C" __attribute__((constructor)) void RegisterEntryModule(void) { napi_mo
 ```
 
 Native侧业务代码entry/src/main/cpp/jsbridge_object.h、entry/src/main/cpp/jsbridge_object.cpp
-详见[应用侧与前端页面的相互调用(C/C++)](https://gitee.com/openharmony/docs/blob/master/zh-cn/application-dev/web/arkweb-ndk-jsbridge.md)
+详见[应用侧与前端页面的相互调用(C/C++)](../web/arkweb-ndk-jsbridge.md)
 
 runJS.html作为应用前端页面：
 
@@ -833,7 +1163,7 @@ runJS.html作为应用前端页面：
 经过多轮测试，可以得出从点击原生button到h5触发runJSRetStr方法，耗时约2ms~6ms。
 
 
-#### 总结
+**总结**
 
 | **通信方式**            | **耗时(局限不同设备和场景，数据仅供参考)** | **说明**            |
 |---------------------|--------------------------|-------------------|
@@ -852,302 +1182,10 @@ JSBridge优化方案适用于ArkWeb应用侧与前端网页通信场景，开发
 > 不具备C++侧环境的应用开发，可使用ArkWeb侧JSBridge接口。
 
 
-### 异步JSBridge调用
-
-#### 原理介绍
-
-异步JSBridge调用适用于H5侧调用原生或C++侧注册得JSBridge函数场景下，将用户指定的JSBridge接口的调用抛出后，不等待执行结果，
-以避免在ArkUI主线程负载重时JSBridge同步调用可能导致Web线程等待IPC时间过长，从而造成阻塞的问题。
-
-#### 实践案例
-
-使用ArkTS接口实现JSBridge通信
-
-【案例一】
-
-步骤1.只注册同步函数
-```typescript
-import webview from '@ohos.web.webview';
-// 定义ETS侧对象及函数
-class TestObj {
-  test(testStr:string): string {
-    let start = Date.now();
-    // 模拟耗时操作
-    for(let i = 0; i < 500000; i++) {}
-    let end = Date.now();
-    console.info('objName.test start: ' + start);
-    return 'objName.test Sync function took ' + (end - start) + 'ms';
-  }
-  asyncTestBool(testBol:boolean): Promise<string> {
-    return new Promise((resolve, reject) => {
-      let start = Date.now();
-      // 模拟耗时操作（异步）
-      setTimeout(() => {
-        for(let i = 0; i < 500000; i++) {}
-        let end = Date.now();
-        console.info('objAsyncName.asyncTestBool start: ' + start);
-        resolve('objName.asyncTestBool Async function took ' + (end - start) + 'ms');
-      }, 0); // 使用0毫秒延迟来模拟立即开始的异步操作
-    });
-  }
-}
-
-class WebObj {
-  webTest(): string {
-    let start = Date.now();
-    // 模拟耗时操作
-    for(let i = 0; i < 500000; i++) {}
-    let end = Date.now();
-    console.info('objTestName.webTest start: ' + start);
-    return 'objTestName.webTest Sync function took ' + (end - start) + 'ms';
-  }
-  webString(): string {
-    let start = Date.now();
-    // 模拟耗时操作
-    for(let i = 0; i < 500000; i++) {}
-    let end = Date.now();
-    console.info('objTestName.webString start: ' + start);
-    return 'objTestName.webString Sync function took ' + (end - start) + 'ms'
-  }
-}
-
-class AsyncObj {
-
-  asyncTest(): Promise<string> {
-    return new Promise((resolve, reject) => {
-      let start = Date.now();
-      // 模拟耗时操作（异步）
-      setTimeout(() => {
-        for (let i = 0; i < 500000; i++) {
-        }
-        let end = Date.now();
-        console.info('objAsyncName.asyncTest start: ' + start);
-        resolve('objAsyncName.asyncTest Async function took ' + (end - start) + 'ms');
-      }, 0); // 使用0毫秒延迟来模拟立即开始的异步操作
-    });
-  }
-
-  asyncString(testStr:string): Promise<string> {
-    return new Promise((resolve, reject) => {
-      let start = Date.now();
-      // 模拟耗时操作（异步）
-      setTimeout(() => {
-        for (let i = 0; i < 500000; i++) {
-        }
-        let end = Date.now();
-        console.info('objAsyncName.asyncString start: ' + start);
-        resolve('objAsyncName.asyncString Async function took ' + (end - start) + 'ms');
-      }, 0); // 使用0毫秒延迟来模拟立即开始的异步操作
-    });
-  }
-}
-
-@Entry
-@Component
-struct Index {
-  controller: webview.WebviewController = new webview.WebviewController();
-  @State testObjtest: TestObj = new TestObj();
-  @State webTestObj: WebObj = new WebObj();
-  @State asyncTestObj: AsyncObj = new AsyncObj();
-  build() {
-    Column() {
-      Button('refresh')
-        .onClick(()=>{
-          try{
-            this.controller.refresh();
-          } catch (error) {
-            console.error(`ErrorCode:${(error as BusinessError).code},Message:${(error as BusinessError).message}`)
-          }
-        })
-      Button('Register JavaScript To Window')
-        .onClick(()=>{
-          try {
-            //只注册同步函数
-            this.controller.registerJavaScriptProxy(this.webTestObj,"objTestName",["webTest","webString"]);
-          } catch (error) {
-            console.error(`ErrorCode:${(error as BusinessError).code},Message:${(error as BusinessError).message}`)
-          }
-        })
-      Web({src: $rawfile('index.html'),controller: this.controller}).javaScriptAccess(true)
-    }
-  }
-}
-```
-
-步骤2.H5侧调用JSBridge函数
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-</head>
-<body>
-<button type="button" onclick="htmlTest()"> Click Me!</button>
-<p id="demo"></p>
-<p id="webDemo"></p>
-<p id="asyncDemo"></p>
-</body>
-<script type="text/javascript">
-  async function htmlTest() {
-    document.getElementById("demo").innerHTML = '测试开始:' + new Date().getTime() + '\n';
-
-    const time1 = new Date().getTime()
-    objTestName.webString();
-    const time2 = new Date().getTime()
-
-    objAsyncName.asyncString()
-    const time3 = new Date().getTime()
-
-    objName.asyncTestBool()
-    const time4 = new Date().getTime()
-
-    objName.test();
-    const time5 = new Date().getTime()
-
-    objTestName.webTest();
-    const time6 = new Date().getTime()
-    objAsyncName.asyncTest()
-    const time7 = new Date().getTime()
-
-    const result = [
-      'objTestName.webString()耗时：'+ (time2 - time1),
-      'objAsyncName.asyncString()耗时：'+ (time3 - time2),
-      'objName.asyncTestBool()耗时：'+ (time4 - time3),
-      'objName.test()耗时：'+ (time5 - time4),
-      'objTestName.webTest()耗时：'+ (time6 - time5),
-      'objAsyncName.asyncTest()耗时：'+ (time7 - time6),
-    ]
-    document.getElementById("demo").innerHTML = document.getElementById("demo").innerHTML + '\n' + result.join('\n')
-  }
-</script>
-</html>
-```
-
-【案例二】
-
-步骤1.使用registerJavaScriptProxy或javaScriptProxy注册异步函数或异步同步共存
-```typescript
-//registerJavaScriptProxy方式注册
-Button('refresh')
-  .onClick(()=>{
-    try{
-      this.controller.refresh();
-    } catch (error) {
-      console.error(`ErrorCode:${(error as BusinessError).code},Message:${(error as BusinessError).message}`)
-    }
-  })
-Button('Register JavaScript To Window')
-  .onClick(()=>{
-    try {
-      //调用注册接口对象及成员函数，其中同步函数列表必填，空白则需要用[]占位；异步函数列表非必填
-      //同步、异步函数都注册
-      this.controller.registerJavaScriptProxy(this.testObjtest,"objName",["test"],["asyncTestBool"]);
-      //只注册异步函数，同步函数列表处留空
-      this.controller.registerJavaScriptProxy(this.asyncTestObj,"objAsyncName",[],["asyncTest","asyncString"]);
-    } catch (error) {
-      console.error(`ErrorCode:${(error as BusinessError).code},Message:${(error as BusinessError).message}`)
-    }
-  })
-Web({src: $rawfile('index.html'),controller: this.controller}).javaScriptAccess(true)
-
-//javaScriptProxy方式注册
-//javaScriptProxy只支持注册一个对象，若需要注册多个对象请使用registerJavaScriptProxy
-Web({src: $rawfile('index.html'),controller: this.controller})
-  .javaScriptAccess(true)
-  .javaScriptProxy({
-    object: this.testObjtest,
-    name:"objName",
-    methodList: ["test","toString"],
-    //指定异步函数列表
-    asyncMethodList: ["test","toString"],
-    controller: this.controller
-  })
-```
-
-步骤2.H5侧调用JSBridge函数与反例中一致
-
-#### 总结
-
-![img.png](images/web_jsbridge_async_compare.png)
-
-| **注册方法类型** | **耗时(局限不同设备和场景，数据仅供参考)** | **说明**        |
-|------------|--------------------------|---------------|
-| 同步方法       | 1398ms，2707ms，2705ms     | 同步函数调用会阻塞JS线程 |
-| 异步方法       | 2ms，2ms，4ms              | 异步函数调用不阻塞JS线程 |
-
-通过截图可看到async的异步方法不需要等待结果，所以在js单线程任务队列中不会长时间占用，同步任务需要等待原生主线程同步执行后返回结果。
-
->JSBridge接口在注册时，即会根据注册调用的接口决定其调用方式（同步/异步）。开发者需根据当前业务区分，
-> 是否将其注册为异步函数。
->- 同步函数调用将会阻塞JS的执行，等待调用的JSBridge函数执行结束，适用于需要返回值，或者有时序问题等场景。
->- 异步函数调用时不会等待JSBridge函数执行结束，后续JS可在短时间后继续执行。但JSBridge函数无法直接返回值。
->- 注册在ETS侧的JSBridge函数调用时需要在主线程上执行；NDK侧注册的函数将在其他线程中执行。
->- 异步JSBridge接口与同步接口在JS侧的调用方式一致，仅注册方式不同，本部分调用方式仅作简要示范。
-
-附NDK接口实现JSBridge通信(C++侧注册异步函数):
-```c
-// 定义JSBridge函数
-static void ProxyMethod1(const char* webTag, void* userData) {
-    OH_LOG_Print(LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "ArkWeb", "Method1 webTag :%{public}s",webTag);
-}
-
-static void ProxyMethod2(const char* webTag, void* userData) {
-    OH_LOG_Print(LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "ArkWeb", "Method2 webTag :%{public}s",webTag);
-}
-
-static void ProxyMethod3(const char* webTag, void* userData) {
-    OH_LOG_Print(LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "ArkWeb", "Method3 webTag :%{public}s",webTag);
-}
-
-void RegisterCallback(const char *webTag) {
-    int myUserData = 100;
-    //创建函数方法结构体
-    ArkWeb_ProxyMethod m1 = {
-        .methodName = "method1",
-        .callback = ProxyMethod1,
-        .userData = (void *)&myUserData
-    };
-    ArkWeb_ProxyMethod m2 = {
-        .methodName = "method2",
-        .callback = ProxyMethod2,
-        .userData = (void *)&myUserData
-    };
-    ArkWeb_ProxyMethod m3 = {
-        .methodName = "method3",
-        .callback = ProxyMethod3,
-        .userData = (void *)&myUserData
-    };
-    ArkWeb_ProxyMethod methodList[2] = {m1,m2};
-    
-    //创建JSBridge对象结构体
-    ArkWeb_ProxyObject obj = {
-        .objName = "ndkProxy",
-        .methodList = methodList,
-        .size = 2,
-    };
-    // 获取ArkWeb_Controller API结构体
-    ArkWeb_AnyNativeAPI* apis = OH_ArkWeb_GetNativeAPI(ArkWeb_NativeAPIVariantKind::ARKWEB_NATIVE_CONTROLLER);
-    ArkWeb_ControllerAPI* ctrlApi = reinterpret_cast<ArkWeb_ControllerAPI*>(apis);
-    
-        // 调用注册接口，注册函数
-        ctrlApi->registerJavaScriptProxy(webTag, &obj);
-    
-    ArkWeb_ProxyMethod asyncMethodList[1] = {m3};
-    ArkWeb_ProxyObject obj2 = {
-        .objName = "ndkProxy",
-    .methodList = asyncMethodList,
-    .size = 1,
-    };
-    ctrlApi->registerAsyncJavaScriptProxy(webTag, &obj2)
-}
-```
-
 
 ### 预编译JavaScript生成字节码缓存（Code Cache）
 
-#### 原理介绍
+**原理介绍**
 
 预编译JavaScript生成字节码缓存适用于在页面加载之前提前将即将使用到的JavaScript文件编译成字节码并缓存到本地，在页面首次加载时节省编译时间。
 
@@ -1160,7 +1198,7 @@ void RegisterCallback(const char *webTag) {
 3. 通过配置参数中响应头中的E-Tag、Last-Modified对应的值标记JavaScript对应的缓存版本，对应的值发生变动则更新字节码缓存。
 4. 不支持本地JavaScript文件预编译缓存。
 
-#### 实践案例
+**实践案例**
 
 【不推荐用法】
 
@@ -1185,10 +1223,10 @@ struct Index {
       Web({ src: 'https://www.example.com/a.html', controller: this.controller })
         .fileAccess(true)
         .onPageBegin((event) => {
-          console.info(`load page begin: ${event?.url}`);
+          console.info('load page begin:' + event?.url);
         })
         .onPageEnd((event) => {
-          console.info(`load page end: ${event?.url}`);
+          console.info('load page end:' + event?.url);
         })
     }
   }
@@ -1264,13 +1302,13 @@ Web({ src: 'https://www.example.com/a.html', controller: this.controller })
 ![](images/web_js_pre_compile.png)
 
 
-  > 说明
-  >
-  > 当需要更新本地已经生成的编译字节码时，修改cacheOptions参数中的responseHeaders中的E-Tag或Last-Modified响应头对应的值，再次调用接口即可。
+> 说明
+>
+> 当需要更新本地已经生成的编译字节码时，修改cacheOptions参数中的responseHeaders中的E-Tag或Last-Modified响应头对应的值，再次调用接口即可。
 
 
 
-#### 总结
+**总结**
 
 | **页面加载方式** | **耗时(局限不同设备和场景，数据仅供参考)**  | **说明** |
 | ------ | ------- | ------------------------------------- |
@@ -1279,20 +1317,138 @@ Web({ src: 'https://www.example.com/a.html', controller: this.controller })
 
 
 
-### 支持自定义协议的JavaScript生成字节码缓存（Code Cache）
+### 资源拦截替换的JavaScript生成字节码缓存（Code Cache）
 
-#### 原理介绍
+**原理介绍**
 
-支持自定义协议的JavaScript生成字节码缓存适用于在页面加载时存在自定义协议的JavaScript文件，支持其生成字节码缓存到本地，在页面非首次加载时节省编译时间。具体操作步骤如下：
+资源拦截替换的JavaScript生成字节码缓存适用于在页面非首次加载时存在需要加载网络JavaScript文件并可以进行拦截替换的场景，支持其生成字节码缓存到本地，在页面非首次加载时节省编译时间。
+
+Web组件默认支持HTTP协议的JavaScript生成字节码缓存，也支持自定义协议的JavaScript生成字节码缓存。具体操作步骤如下：
 
 1. 开发者首先需要在Web组件运行前，向Web组件注册自定义协议。
 
 2. 其次需要拦截自定义协议的JavaScript，设置ResponseData和ResponseDataID，ResponseData为JavaScript内容，ResponseDataID用于区分JavaScript内容是否发生变更。若JavaScript内容变更，ResponseDataID需要一起变更。
 
 
-#### 实践案例
+**实践案例**
 
-##### 场景一 调用ArkTS接口， webview.WebviewController.customizeSchemes(schemes: Array<WebCustomScheme>): void
+**案例一：拦截替换HTTP协议的JavaScript文件生成字节码缓存**
+
+【不推荐用法】
+
+不设置ResponseDataID，直接加载Web页面，具体步骤如下：
+
+1. 构造前端H5页面
+
+```typescript
+// index.html
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+</head>
+<body>
+    <div id="div-1">this is a test div</div>
+    <div id="div-2">this is a test div</div>
+    <div id="div-3">this is a test div</div>
+    <div id="div-4">this is a test div</div>
+    <div id="div-5">this is a test div</div>
+    <div id="div-6">this is a test div</div>
+    <div id="div-7">this is a test div</div>
+    <div id="div-8">this is a test div</div>
+    <div id="div-9">this is a test div</div>
+    <div id="div-10">this is a test div</div>
+    <div id="div-11">this is a test div</div>
+</body>
+<script src="https://www.example.com/test.js"></script>
+</html>
+```
+
+2. 不设置ResponseDataID，进行页面请求拦截替换
+
+```typescript
+import { webview } from '@kit.ArkWeb';
+import { hiTraceMeter } from '@kit.PerformanceAnalysisKit';
+
+@Entry
+@Component
+struct Index {
+  webViewController: webview.WebviewController = new webview.WebviewController();
+  responseResource: WebResourceResponse = new WebResourceResponse();
+  // 开发者自定义响应数据，响应数据长度需大于等于1024才会生成CodeCache
+  @State jsData: string = 'JavaScript Data';
+
+  build() {
+    Column() {
+      Web({ src: $rawfile('index.html'), controller: this.webViewController })
+        .onInterceptRequest(event => {
+          // 拦截页面请求
+          if (event?.request.getRequestUrl() === 'https://www.example.com/test.js') {
+            // 构造响应数据
+            this.responseResource.setResponseData(this.jsData);
+            this.responseResource.setResponseEncoding('utf-8');
+            this.responseResource.setResponseMimeType('application/javascript');
+            this.responseResource.setResponseCode(200);
+            this.responseResource.setReasonMessage('OK');
+            return this.responseResource;
+          }
+          return null;
+        })
+        .onPageBegin(() => {
+          hiTraceMeter.startTrace('getMessageData', 0);
+        })
+        .onPageEnd(() => {
+          hiTraceMeter.finishTrace('getMessageData', 0);
+        })
+    }
+    .width('100%')
+  }
+}
+```
+
+打开应用后关闭，重复两次后查看第三次页面加载耗时，性能打点数据如下，getMessageData进程中的Duration为页面加载开始到结束的耗时：
+
+![](./figures/performance-web-import-un-set-response-id.png)
+
+
+【推荐用法】
+
+在进行资源拦截替换时，请求头中设置ResponseDataID
+
+```typescript
+Web({ src: $rawfile('index.html'), controller: this.webViewController })
+  .onInterceptRequest(event => {
+    // 拦截页面请求
+    if (event?.request.getRequestUrl() === 'https://www.example.com/test.js') {
+      // 构造响应数据
+      this.responseResource.setResponseHeader([
+        {
+          headerKey: 'ResponseDataID',
+          // 格式：不超过13位的纯数字。JS识别码，JS有更新时必须更新该字段
+          headerValue: '0000000000001'
+        }
+      ]);
+      this.responseResource.setResponseData(this.jsData);
+      this.responseResource.setResponseEncoding('utf-8');
+      this.responseResource.setResponseMimeType('application/javascript');
+      this.responseResource.setResponseCode(200);
+      this.responseResource.setReasonMessage('OK');
+      return this.responseResource;
+    }
+    return null;
+  })
+```
+
+打开应用后关闭，重复两次后查看第三次页面加载耗时，性能打点数据如下，getMessageData进程中的Duration为页面加载开始到结束的耗时：
+
+![](./figures/performance-web-import-set-response-id.png)
+
+
+**场景二 调用ArkTS接口， webview.WebviewController.customizeSchemes(schemes: Array\<WebCustomScheme>): void**
 
 【不推荐用法】
 
@@ -1317,7 +1473,7 @@ struct Index {
       webview.WebviewController.customizeSchemes([this.scheme]);
     } catch (error) {
       const e: BusinessError = error as BusinessError;
-      console.error(`ErrorCode: ${e.code}, Message: ${e.message}`);
+      console.error('ErrorCode:' + e.code + ', Message:' + e.message);
     }
   }
   build() {
@@ -1373,8 +1529,8 @@ scheme: webview.WebCustomScheme = { schemeName: 'scheme', isSupportCORS: true, i
 
 2. 在Web组件运行前，向Web组件注册自定义协议。
 
-  > 说明
-  > 不得与Web内核内置协议相同。
+> 说明
+> 不得与Web内核内置协议相同。
 
 ```typescript
 // xxx.ets
@@ -1383,15 +1539,15 @@ aboutToAppear(): void {
     webview.WebviewController.customizeSchemes([this.scheme]);
   } catch (error) {
     const e: BusinessError = error as BusinessError;
-    console.error(`ErrorCode: ${e.code}, Message: ${e.message}`);
+    console.error('ErrorCode:' + e.code + ', Message:' + e.message);
   }
 }
 ```
 
 3. 拦截自定义协议的JavaScript，设置ResponseData和ResponseDataID。ResponseData为JS内容，ResponseDataID用于区分JS内容是否发生变更。
 
-  > 说明
-  > 若JS内容变更，ResponseDataID需要一起变更。
+> 说明
+> 若JS内容变更，ResponseDataID需要一起变更。
 
 ```typescript
 // xxx.ets
@@ -1429,11 +1585,11 @@ Web({
 ![](images/web_schemes_customize.png)
 
 
-##### 场景二 调用Native接口，int32_t OH_ArkWeb_RegisterCustomSchemes(const char * scheme, int32_t option)
+**场景三 调用Native接口，int32_t OH_ArkWeb_RegisterCustomSchemes(const char * scheme, int32_t option)**
 
 【不推荐用法】
 
-通过网络拦截接口对Web组件发出的请求进行拦截，Demo工程构建请参考[拦截Web组件发起的网络请求](https://gitee.com/openharmony/docs/blob/master/zh-cn/application-dev/web/web-scheme-handler.md)
+通过网络拦截接口对Web组件发出的请求进行拦截，Demo工程构建请参考[拦截Web组件发起的网络请求](../web/web-scheme-handler.md)
 
 
 性能打点数据如下，getMessageData进程中的Avg Wall Duration为两次加载页面开始到结束的平均耗时：
@@ -1498,19 +1654,20 @@ export default class EntryAbility extends UIAbility {
 ![](images/web_schemes_registe.png)
 
 
+**总结（以拦截HTTP协议的JavaScript生成字节码缓存场景性能数据举例）**
 
-#### 总结(以Native接口性能数据举例)
+构造2.4Mb大小的JavaScript文件进行资源拦截替换，多次测试结果取平均耗时，具体数据如下：
 
-| **页面加载方式** | **耗时(局限不同设备和场景，数据仅供参考)**  | **说明** |
-| ------ | ------- | ------------------------------------- |
-| 直接加载Web页面  | 8ms | 在触发页面加载时才进行JavaScript编译，增加加载时间 |
-| 自定义协议的JavaScript生成字节码缓存  | 4ms | 支持自定义协议头的JS文件在第二次加载JS时生成code cache,节约了第三次及之后的页面加载或跳转的自定义协议JS文件的编译时间，提升了页面加载和跳转的性能 |
+| **资源拦截替换方式** | **耗时(局限不同设备和场景，数据仅供参考)** | **说明** |
+|---------------------|--------------------------|-------------------|
+| 资源拦截替换中不设置ResponseDataID | 1469.7ms | 每次页面加载时，都进行JavaScript资源编译缓存，增加加载时间 |
+| 资源拦截替换中设置ResponseDataID | 1402.9ms | 在页面加载时，将字节码缓存至本地并设置ResponseDataID，防止后续继续进行重复资源的缓存操作，节省了页面非首次加载时间 |
 
 
 
 ### 离线资源免拦截注入
 
-#### 原理介绍
+**原理介绍**
 
 离线资源免拦截注入适用于在页面加载之前提前将即将使用到的图片、样式表和脚本资源注入到内存缓存中，在页面首次加载时节省网络请求时间。
 
@@ -1527,7 +1684,7 @@ export default class EntryAbility extends UIAbility {
 9. 单次调用最大支持注入30个资源，单个资源最大支持10Mb。
 
 
-#### 实践案例
+**实践案例**
 
 【不推荐用法】
 
@@ -1634,27 +1791,320 @@ Web({ src: 'https://www.example.com/a.html', controller: this.controller })
 
 ![](images/web_resource_offline.png)
 
-#### 总结
+**总结**
 
 | **页面加载方式** | **耗时(局限不同设备和场景，数据仅供参考)**  | **说明** |
 | ------ | ------- | ------------------------------------- |
 | 直接加载Web页面  | 1312ms | 在触发页面加载时才发起资源请求，增加页面加载时间 |
 | 使用离线资源免拦截注入加载Web页面  | 74ms | 将资源预置在内存中，节省了网络请求时间 |
 
+### 异步JSBridge调用
 
+**原理介绍**
+
+异步JSBridge调用适用于H5侧调用原生或C++侧注册得JSBridge函数场景下，将用户指定的JSBridge接口的调用抛出后，不等待执行结果，
+以避免在ArkUI主线程负载重时JSBridge同步调用可能导致Web线程等待IPC时间过长，从而造成阻塞的问题。
+
+**实践案例**
+
+使用ArkTS接口实现JSBridge通信
+
+【案例一】
+
+步骤1.只注册同步函数
+```typescript
+import webview from '@ohos.web.webview';
+// 定义ETS侧对象及函数
+class TestObj {
+  test(testStr:string): string {
+    let start = Date.now();
+    // 模拟耗时操作
+    for(let i = 0; i < 500000; i++) {}
+    let end = Date.now();
+    console.info('objName.test start: ' + start);
+    return 'objName.test Sync function took ' + (end - start) + 'ms';
+  }
+  asyncTestBool(testBol:boolean): Promise<string> {
+    return new Promise((resolve, reject) => {
+      let start = Date.now();
+      // 模拟耗时操作（异步）
+      setTimeout(() => {
+        for(let i = 0; i < 500000; i++) {}
+        let end = Date.now();
+        console.info('objAsyncName.asyncTestBool start: ' + start);
+        resolve('objName.asyncTestBool Async function took ' + (end - start) + 'ms');
+      }, 0); // 使用0毫秒延迟来模拟立即开始的异步操作
+    });
+  }
+}
+
+class WebObj {
+  webTest(): string {
+    let start = Date.now();
+    // 模拟耗时操作
+    for(let i = 0; i < 500000; i++) {}
+    let end = Date.now();
+    console.info('objTestName.webTest start: ' + start);
+    return 'objTestName.webTest Sync function took ' + (end - start) + 'ms';
+  }
+  webString(): string {
+    let start = Date.now();
+    // 模拟耗时操作
+    for(let i = 0; i < 500000; i++) {}
+    let end = Date.now();
+    console.info('objTestName.webString start: ' + start);
+    return 'objTestName.webString Sync function took ' + (end - start) + 'ms'
+  }
+}
+
+class AsyncObj {
+
+  asyncTest(): Promise<string> {
+    return new Promise((resolve, reject) => {
+      let start = Date.now();
+      // 模拟耗时操作（异步）
+      setTimeout(() => {
+        for (let i = 0; i < 500000; i++) {
+        }
+        let end = Date.now();
+        console.info('objAsyncName.asyncTest start: ' + start);
+        resolve('objAsyncName.asyncTest Async function took ' + (end - start) + 'ms');
+      }, 0); // 使用0毫秒延迟来模拟立即开始的异步操作
+    });
+  }
+
+  asyncString(testStr:string): Promise<string> {
+    return new Promise((resolve, reject) => {
+      let start = Date.now();
+      // 模拟耗时操作（异步）
+      setTimeout(() => {
+        for (let i = 0; i < 500000; i++) {
+        }
+        let end = Date.now();
+        console.info('objAsyncName.asyncString start: ' + start);
+        resolve('objAsyncName.asyncString Async function took ' + (end - start) + 'ms');
+      }, 0); // 使用0毫秒延迟来模拟立即开始的异步操作
+    });
+  }
+}
+
+@Entry
+@Component
+struct Index {
+  controller: webview.WebviewController = new webview.WebviewController();
+  @State testObjtest: TestObj = new TestObj();
+  @State webTestObj: WebObj = new WebObj();
+  @State asyncTestObj: AsyncObj = new AsyncObj();
+  build() {
+    Column() {
+      Button('refresh')
+        .onClick(()=>{
+          try{
+            this.controller.refresh();
+          } catch (error) {
+            console.error('ErrorCode:' + (error as BusinessError).code + ',Message:' + (error as BusinessError).message)
+          }
+        })
+      Button('Register JavaScript To Window')
+        .onClick(()=>{
+          try {
+            //只注册同步函数
+            this.controller.registerJavaScriptProxy(this.webTestObj,"objTestName",["webTest","webString"]);
+          } catch (error) {
+            console.error('ErrorCode:' + (error as BusinessError).code + ',Message:' + (error as BusinessError).message)
+          }
+        })
+      Web({src: $rawfile('index.html'),controller: this.controller})
+         .javaScriptAccess(true)
+    }
+  }
+}
+```
+
+
+步骤2.H5侧调用JSBridge函数
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+<button type="button" onclick="htmlTest()"> Click Me!</button>
+<p id="demo"></p>
+<p id="webDemo"></p>
+<p id="asyncDemo"></p>
+</body>
+<script type="text/javascript">
+  async function htmlTest() {
+    document.getElementById("demo").innerHTML = '测试开始:' + new Date().getTime() + '\n';
+
+    const time1 = new Date().getTime()
+    objTestName.webString();
+    const time2 = new Date().getTime()
+
+    objAsyncName.asyncString()
+    const time3 = new Date().getTime()
+
+    objName.asyncTestBool()
+    const time4 = new Date().getTime()
+
+    objName.test();
+    const time5 = new Date().getTime()
+
+    objTestName.webTest();
+    const time6 = new Date().getTime()
+    objAsyncName.asyncTest()
+    const time7 = new Date().getTime()
+
+    const result = [
+      'objTestName.webString()耗时：'+ (time2 - time1),
+      'objAsyncName.asyncString()耗时：'+ (time3 - time2),
+      'objName.asyncTestBool()耗时：'+ (time4 - time3),
+      'objName.test()耗时：'+ (time5 - time4),
+      'objTestName.webTest()耗时：'+ (time6 - time5),
+      'objAsyncName.asyncTest()耗时：'+ (time7 - time6),
+    ]
+    document.getElementById("demo").innerHTML = document.getElementById("demo").innerHTML + '\n' + result.join('\n')
+  }
+</script>
+</html>
+```
+
+【案例二】
+
+步骤1.使用registerJavaScriptProxy或javaScriptProxy注册异步函数或异步同步共存
+```typescript
+// registerJavaScriptProxy方式注册
+Button('refresh')
+  .onClick(()=>{
+    try{
+      this.controller.refresh();
+    } catch (error) {
+      console.error('ErrorCode:' + (error as BusinessError).code + ',Message:' + (error as BusinessError).message)
+    }
+  })
+Button('Register JavaScript To Window')
+  .onClick(()=>{
+    try {
+      //调用注册接口对象及成员函数，其中同步函数列表必填，空白则需要用[]占位；异步函数列表非必填
+      //同步、异步函数都注册
+      this.controller.registerJavaScriptProxy(this.testObjtest,"objName",["test"],["asyncTestBool"]);
+      //只注册异步函数，同步函数列表处留空
+      this.controller.registerJavaScriptProxy(this.asyncTestObj,"objAsyncName",[],["asyncTest","asyncString"]);
+    } catch (error) {
+      console.error('ErrorCode:' + (error as BusinessError).code + ',Message:' + (error as BusinessError).message);
+    }
+  })
+Web({src: $rawfile('index.html'),controller: this.controller}).javaScriptAccess(true)
+
+//javaScriptProxy方式注册
+//javaScriptProxy只支持注册一个对象，若需要注册多个对象请使用registerJavaScriptProxy
+Web({src: $rawfile('index.html'),controller: this.controller})
+  .javaScriptAccess(true)
+  .javaScriptProxy({
+    object: this.testObjtest,
+    name:"objName",
+    methodList: ["test","toString"],
+    //指定异步函数列表
+    asyncMethodList: ["test","toString"],
+    controller: this.controller
+  })
+```
+
+步骤2.H5侧调用JSBridge函数与反例中一致
+
+**总结**
+
+![img.png](images/web_jsbridge_async_compare.png)
+
+| **注册方法类型** | **耗时(局限不同设备和场景，数据仅供参考)** | **说明**        |
+|------------|--------------------------|---------------|
+| 同步方法       | 1398ms，2707ms，2705ms     | 同步函数调用会阻塞JS线程 |
+| 异步方法       | 2ms，2ms，4ms              | 异步函数调用不阻塞JS线程 |
+
+通过截图可看到async的异步方法不需要等待结果，所以在JS单线程任务队列中不会长时间占用，同步任务需要等待原生主线程同步执行后返回结果。
+
+>JSBridge接口在注册时，即会根据注册调用的接口决定其调用方式（同步/异步）。开发者需根据当前业务区分，
+> 是否将其注册为异步函数。
+>- 同步函数调用将会阻塞JS的执行，等待调用的JSBridge函数执行结束，适用于需要返回值，或者有时序问题等场景。
+>- 异步函数调用时不会等待JSBridge函数执行结束，后续JS可在短时间后继续执行。但JSBridge函数无法直接返回值。
+>- 注册在ETS侧的JSBridge函数调用时需要在主线程上执行；NDK侧注册的函数将在其他线程中执行。
+>- 异步JSBridge接口与同步接口在JS侧的调用方式一致，仅注册方式不同，本部分调用方式仅作简要示范。
+
+附NDK接口实现JSBridge通信(C++侧注册异步函数):
+```c
+// 定义JSBridge函数
+static void ProxyMethod1(const char* webTag, void* userData) {
+    OH_LOG_Print(LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "ArkWeb", "Method1 webTag :%{public}s",webTag);
+}
+
+static void ProxyMethod2(const char* webTag, void* userData) {
+    OH_LOG_Print(LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "ArkWeb", "Method2 webTag :%{public}s",webTag);
+}
+
+static void ProxyMethod3(const char* webTag, void* userData) {
+    OH_LOG_Print(LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "ArkWeb", "Method3 webTag :%{public}s",webTag);
+}
+
+void RegisterCallback(const char *webTag) {
+    int myUserData = 100;
+    //创建函数方法结构体
+    ArkWeb_ProxyMethod m1 = {
+        .methodName = "method1",
+        .callback = ProxyMethod1,
+        .userData = (void *)&myUserData
+    };
+    ArkWeb_ProxyMethod m2 = {
+        .methodName = "method2",
+        .callback = ProxyMethod2,
+        .userData = (void *)&myUserData
+    };
+    ArkWeb_ProxyMethod m3 = {
+        .methodName = "method3",
+        .callback = ProxyMethod3,
+        .userData = (void *)&myUserData
+    };
+    ArkWeb_ProxyMethod methodList[2] = {m1,m2};
+    
+    //创建JSBridge对象结构体
+    ArkWeb_ProxyObject obj = {
+        .objName = "ndkProxy",
+        .methodList = methodList,
+        .size = 2,
+    };
+    // 获取ArkWeb_Controller API结构体
+    ArkWeb_AnyNativeAPI* apis = OH_ArkWeb_GetNativeAPI(ArkWeb_NativeAPIVariantKind::ARKWEB_NATIVE_CONTROLLER);
+    ArkWeb_ControllerAPI* ctrlApi = reinterpret_cast<ArkWeb_ControllerAPI*>(apis);
+    
+        // 调用注册接口，注册函数
+        ctrlApi->registerJavaScriptProxy(webTag, &obj);
+    
+    ArkWeb_ProxyMethod asyncMethodList[1] = {m3};
+    ArkWeb_ProxyObject obj2 = {
+        .objName = "ndkProxy",
+    .methodList = asyncMethodList,
+    .size = 1,
+    };
+    ctrlApi->registerAsyncJavaScriptProxy(webTag, &obj2)
+}
+```
 
 ### 资源拦截替换加速
 
-#### 原理介绍
+**原理介绍**
 
 资源拦截替换加速在原本的资源拦截替换接口基础上新增支持了ArrayBuffer格式的入参，开发者无需在应用侧进行ArrayBuffer到String格式的转换，可直接使用ArrayBuffer格式的数据进行拦截替换。
 
-  > 说明
-  >
-  > 本方案与原本的资源拦截替换接口在使用上没有任何区别，开发者仅需在调用WebResourceResponse.setResponseData()接口时传入ArrayBuffer格式的数据即可。
+> 说明
+>
+> 本方案与原本的资源拦截替换接口在使用上没有任何区别，开发者仅需在调用WebResourceResponse.setResponseData()接口时传入ArrayBuffer格式的数据即可。
 
 
-#### 实践案例
+**实践案例**
 
 【不推荐用法】
 
@@ -1743,7 +2193,7 @@ struct Index {
 
 
 
-#### 总结
+**总结**
 
 
 | **页面加载方式** | **耗时(局限不同设备和场景，数据仅供参考)**  | **说明** |
@@ -1753,65 +2203,65 @@ struct Index {
 
 ### 预加载优化滑动白块
 
-应用在加载图片资源时，需要先发起请求，然后解析渲染到屏幕上。在列表滑动过程中，如果等屏幕可视区域出现新图片时才开始发起请求，会因上述加载资源的步骤出现时间差，导致列表中图片出现白块问题，在网络情况不良或应用渲染图片阻塞时，这种情况会更加严重。本文使用预加载策略，在滑动前预先加载可视区域外的图片资源，解决可视区域白块问题，提高用户使用体验。
+Web场景应用在加载图片资源时，需要先发起请求，然后解析渲染到屏幕上。在列表滑动过程中，如果等屏幕可视区域出现新图片时才开始发起请求，会因上述加载资源的步骤出现时间差，导致列表中图片出现白块问题，在网络情况不良或应用渲染图片阻塞时，这种情况会更加严重。本章节针对Web场景，在HTML页面中使用预加载策略，使列表滑动前预先加载可视区域外的图片资源，解决可视区域白块问题，提高用户使用体验。
 
-#### 原理介绍
+**原理介绍**
 
 滑动白块的产生主要来源于页面滑动场景组件可见和组件上屏刷新之间的时间差，在这两个时间点间，由于网络图片未加载完成，该区域显示的是默认图片即图片白块。图片组件从可见到上屏刷新之间的耗时主要是由图片资源网络请求和解码渲染两部分组成，在这段时间内页面滑动距离是滑动速度(px/ms)*(下载耗时+解码耗时)(ms)，因此只要设置预加载的高度大于滑动距离，就可以保证页面基本无白块。开发者可根据`预加载高度(px)>滑动速度(px/ms)*(下载耗时+解码耗时)(ms)`这一计算公式对应用进行调整，计算出Web页面在设备视窗外需要预加载的图片个数，即可视窗口根元素超过屏幕的高度。
 
-#### 实践案例
+开发者可以使用IntersectionObserver接口，将视窗作为根元素并对其进行观察，当图片滑动进入视窗时替换默认地址为真实地址，触发图片加载。此时适当的扩展视窗高度，就可以实现在图片进入视窗前提前开始加载图片，解决图片未及时加载导致出现白块的问题。
+
+**实践案例**
 
 【不推荐用法】
 
 常规案例使用懒加载的逻辑加载图片，图片组件进入可视区域后再执行加载，滑动过程中列表有大量图片未加载完成产生的白块。
 
-![img](./figures/web-sliding-white-block-optimization-3.gif)
+![img](figures/web-sliding-white-block-optimization-1.gif)
 
 ```html
 <!DOCTYPE html>
 <html>
-    <head>
-        <title>Image List</title>
-    </head>
-    <body>
-        <ul>
-            <li><img src="default.jpg" data-src="photo1.jpg" alt="Photo 1"></li>
-            <li><img src="default.jpg" data-src="photo2.jpg" alt="Photo 2"></li>
-            <li><img src="default.jpg" data-src="photo3.jpg" alt="Photo 3"></li>
-            <li><img src="default.jpg" data-src="photo4.jpg" alt="Photo 4"></li>
-            <li><img src="default.jpg" data-src="photo5.jpg" alt="Photo 5"></li>
-            <!-- 添加更多的图片只需要复制并修改src和alt属性即可 -->
-        </ul>
-    </body>
-    <script>
-        window.onload = function(){
-          // 可视窗口作为根元素，不进行扩展
-          const options = {root:document,rootMargin:'0% 0% 0% 0%'}
-          // 创建一个IntersectionObserver实例
-          const observer = new IntersectionObserver(function(entries,observer){
-            entries.forEach(function(entry){
-              // 检查图片是否进入可视区域
-              if(entry.isIntersecting){
-                const image = entry.target;
-                // 将数据源的src赋值给img的src
-                image.src = image.dataset.src;
-                // 停止观察该图片
-                observer.unobserve(image);
-              }
-            })
-          },options);
-          
-          document.querySelectorAll('img').forEach(img => { observer.observe(img) });
-        }
-    </script>
+<head>
+    <title>Image List</title>
+</head>
+<body>
+<ul>
+    <li><img src="default.jpg" data-src="photo1.jpg" alt="Photo 1"></li>
+    <li><img src="default.jpg" data-src="photo2.jpg" alt="Photo 2"></li>
+    <li><img src="default.jpg" data-src="photo3.jpg" alt="Photo 3"></li>
+    <li><img src="default.jpg" data-src="photo4.jpg" alt="Photo 4"></li>
+    <li><img src="default.jpg" data-src="photo5.jpg" alt="Photo 5"></li>
+    <!-- 添加更多的图片只需要复制并修改src和alt属性即可 -->
+</ul>
+</body>
+<script>
+    window.onload = function(){
+      // 可视窗口作为根元素，不进行扩展
+      const options = {root:document,rootMargin:'0% 0% 0% 0%'}
+      // 创建一个IntersectionObserver实例
+      const observer = new IntersectionObserver(function(entries,observer){
+        entries.forEach(function(entry){
+          // 检查图片是否进入可视区域
+          if(entry.isIntersecting){
+            const image = entry.target;
+            // 将数据源的src赋值给img的src
+            image.src = image.dataset.src;
+            // 停止观察该图片
+            observer.unobserve(image);
+          }
+        })
+      },options);
+      
+      document.querySelectorAll('img').forEach(img => { observer.observe(img) });
+    }
+</script>
 </html>
 ```
 
-![img](./figures/web-sliding-white-block-optimization-1.PNG)
-
 【推荐用法】
 
-根据上方公式，优化案例设定在400mm/s的速度滑动屏幕，此时可计算应用需预加载0.5个屏幕高度的图片。将可视区域作为根元素，使用`rootMargin`设置可视窗口向下拓展50%，即0.5个屏幕高度。当图片元素进入可视窗口时，会将<img>标签的data-src属性中保存的图片地址赋值给src属性，从而实现图片的预加载。应用会查询页面上所有具有data-src属性的<img>标签，并开始观察这些图片。当某张图片进入已拓展高度的可视窗口时，就会执行相应的加载操作，实现页面预渲染更多图片，解决滑动白块问题。
+根据上方公式，优化案例设定在400mm/s的速度滑动屏幕，此时可计算应用需预加载0.5个屏幕高度的图片。在常规加载案例中，页面将可视窗口作为根元素，rootMargin属性均为0，可视窗口与设备屏幕高度相等。此时可通过设置`rootMargin`向下方向为50%（即0.5个屏幕高度），扩展可视窗口的高度，使图片在屏幕外提前进入可视窗口。当图片元素进入可视窗口时，会将img标签的data-src属性中保存的图片地址赋值给src属性，从而实现图片的预加载。应用会查询页面上所有具有data-src属性的img标签，并开始观察这些图片。当某张图片进入已拓展高度的可视窗口时，就会执行相应的加载操作，实现页面预渲染更多图片，解决滑动白块问题。
 
 ```javascript
 // html结构与上方常规案例相同
@@ -1825,11 +2275,9 @@ const observer = new IntersectionObserver(function(entries,observer){
 document.querySelectorAll('img').forEach(img => {observer.observe(img)});
 ```
 
-![img](./figures/web-sliding-white-block-optimization-4.gif)
+![img](figures/web-sliding-white-block-optimization-2.gif)
 
-![img](./figures/web-sliding-white-block-optimization-2.PNG)
-
-#### 总结
+**总结**
 
 | 图片加载方式      | 说明                                     |
 |-------------|----------------------------------------|
@@ -1838,17 +2286,18 @@ document.querySelectorAll('img').forEach(img => {observer.observe(img)});
 
 开发者可使用公式，根据设备屏幕高度和设置滑动屏幕速度预估值，计算出视窗根元素需要扩展的高度，解决滑动白块问题。
 
+
 ## 性能分析
 
 ### 场景示例
 
 构建通过点击按钮跳转Web网页和在网页内跳转页面的场景，在点击按钮触发跳转事件、Web组件触发OnPageEnd事件处使用Hilog打点记录时间戳。
 
-#### 反例
+**反例**
 
 入口页通过router实现跳转
 ```javascript
-// ../src/main/ets/pages/WebUninitialized.ets
+// src/main/ets/pages/WebUninitialized.ets
 
 // ...
 Button('进入网页')
@@ -1859,7 +2308,7 @@ Button('进入网页')
 ```
 Web页使用Web组件加载指定网页
 ```javascript
-// ../src/main/ets/pages/WebBrowser.ets
+// src/main/ets/pages/WebBrowser.ets
 
 // ...
 Web({ src: 'https://www.example.com', controller: this.controller })
@@ -1871,12 +2320,12 @@ Web({ src: 'https://www.example.com', controller: this.controller })
   })
 ```
 
-#### 正例
+**正例**
 
 入口页提前进行Web组件的初始化和预连接
 
 ```javascript
-// ../src/main/ets/pages/WebInitialized.ets
+// src/main/ets/pages/WebInitialized.ets
 
 import webview from '@ohos.web.webview';
 
@@ -1894,7 +2343,7 @@ aboutToAppear() {
 ```
 Web页加载的同时使用prefetchPage预加载下一页
 ```javascript
-// ../src/main/ets/pages/WebBrowser.ets
+// src/main/ets/pages/WebBrowser.ets
 
 import webview from '@ohos.web.webview';
 

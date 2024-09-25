@@ -15,6 +15,6 @@
 
 export class MosaicConstants {
   static readonly BLOCK_SIZE: number = 16; // 马赛克分块每一块的大小
-  static readonly HEIGHT_PERCENT: number = 0.5; // 图片高度百分比
   static readonly RAWFILE_PICPATH: string = "mosaic_test.png"; // rawfile中的图片名
+  static readonly TAG: string = 'image_mosaic';
 }

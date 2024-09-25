@@ -211,6 +211,14 @@
     {
       "name": "second_floor_recently_used_mini_apps_margin",
       "value": 12
+    },
+    {
+      "name": "second_floor_user_loading_width",
+      "value": 41
+    },
+    {
+      "name": "second_floor_user_loading_height",
+      "value": 41
     }
   ]
 }
