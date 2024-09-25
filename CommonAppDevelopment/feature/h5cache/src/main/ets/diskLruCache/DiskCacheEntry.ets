@@ -17,7 +17,6 @@
 export class DiskCacheEntry {
   // 缓存的key
   private key: string = '';
-
   // 缓存文件大小
   private size: number = 0;
 
@@ -28,10 +27,13 @@ export class DiskCacheEntry {
 
   /**
    * 设置缓存文件key值
+   *
+   * @param key 键值
    */
   setKey(key: string) {
     this.key = key;
   }
+
   /**
    * 返回缓存文件key值
    */
@@ -41,6 +43,7 @@ export class DiskCacheEntry {
 
   /**
    * 设置缓存文件大小
+   *
    * @param size 文件大小
    */
   setSize(size: number) {
@@ -53,5 +56,4 @@ export class DiskCacheEntry {
   getSize(): number {
     return this.size;
   }
-
 }

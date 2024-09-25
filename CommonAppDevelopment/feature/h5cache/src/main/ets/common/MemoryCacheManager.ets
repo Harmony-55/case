@@ -33,7 +33,7 @@ export class MemoryCacheManager{
   }
 
   /**
-   * 从内存中取回数据
+   * 从内存中取回数据，如果数据不存在，返回null
    *
    * @param key 键值
    */

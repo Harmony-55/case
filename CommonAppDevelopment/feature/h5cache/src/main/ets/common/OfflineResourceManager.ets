@@ -97,6 +97,7 @@ export class OfflineResourceManager{
       let resourceId = url.split('/').pop() as string;
       res = this.fetchFromOfflineResource(resourceId, this.offlinePath);
     }
+
     // 不存在返回null
     if(!res) {
       return null;
@@ -122,6 +123,7 @@ export class OfflineResourceManager{
     let srcFile = fs.openSync(filesDir + '/' + url, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
     let stat = fs.statSync(filesDir + '/' + url);
     let bufSize = stat.size;
+
     // 如果资源不存在，直接返回null
     if(bufSize === 0) {
       return null;

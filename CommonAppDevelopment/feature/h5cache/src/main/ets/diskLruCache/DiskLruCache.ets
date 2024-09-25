@@ -50,6 +50,7 @@ export class DiskLruCache {
       FileUtils.createFolder(this.path);
       return;
     }
+
     // 缓存文件路径内的缓存文件目录数组
     let fileNameArr:Array<string> = FileUtils.getFilesInDir(this.path);
     // 缓存文件路径内的文件Stat数组
@@ -122,7 +123,7 @@ export class DiskLruCache {
   /**
    * 根据LRU算法删除多余缓存数据
    */
-  private trimToSize() {
+  trimToSize() {
     while (this.size > this.maxSize) {
       // 获取cacheMap中最先设置的key
       let firstKey:string = this.cacheMap.keys().next().value;
@@ -157,5 +158,4 @@ export class DiskLruCache {
       return null;
     }
   }
-
 }
