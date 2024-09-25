@@ -89,11 +89,11 @@ export struct SubWeb {
                     (this.offlineResourceManager as OfflineResourceManager).submitToCache(url,
                       data.result as ResponseDataType)
                     responseWeb.setResponseData(data.result as ResponseDataType);
-                    // 模拟http请求延迟3s
+                    // 模拟http请求延迟5s
                     setTimeout(() => {
                       // http响应返回后将promise设置成resolve状态
                       resolve("success");
-                    }, 3000)
+                    }, 5000)
                   })
                 }
               })

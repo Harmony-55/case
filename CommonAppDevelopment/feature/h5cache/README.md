@@ -6,6 +6,7 @@
 
 ### 效果图预览
 
+![](../../product/entry/src/main/resources/base/media/h5_cache.gif)
 
 **使用说明**
 
@@ -38,7 +39,7 @@ Web({ src: this.url, controller: this.controller })
     }
 
     if(matched) {
-      // 查询缓存
+      // 从内存/磁盘缓存中取回数据
       let cacheResource = (this.offlineResourceManager as OfflineResourceManager).fetchFromCache(url, type);
       // TODO：知识点：构造请求响应
       let responseWeb: WebResourceResponse = new WebResourceResponse();
@@ -55,11 +56,11 @@ Web({ src: this.url, controller: this.controller })
             (this.offlineResourceManager as OfflineResourceManager).submitToCache(event.request.getRequestUrl(),
               data.result as ResponseDataType)
             responseWeb.setResponseData(data.result as ResponseDataType);
-            // 模拟http请求延迟3s
+            // 模拟http请求延迟5s
             setTimeout(() => {
               // http响应返回后将promise设置成resolve状态
               resolve('success');
-            })
+            }, 5000)
           })
         }
       })
