@@ -141,6 +141,7 @@
           "@ohos/sendmessage",
           "@ohos/palette",
           "@ohos/skeletondiagram",
+          '@ohos/h5cache',
           "@ohos/imagemosaic",
           "@ohos/calendarswitch",
           "@ohos/videoscreendirectionswitching",

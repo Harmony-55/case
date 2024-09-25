@@ -577,6 +577,10 @@
     {
       "name": "customanimationtab",
       "srcPath": "./feature/customanimationtab"
+    },
+    {
+      "name": "h5cache",
+      "srcPath": "./feature/h5cache"
     }
   ]
 }
