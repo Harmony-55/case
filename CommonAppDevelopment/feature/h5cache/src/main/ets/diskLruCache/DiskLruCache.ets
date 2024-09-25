@@ -12,6 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 import fs from '@ohos.file.fs';
 import { DiskCacheEntry } from './DiskCacheEntry';
 import { FileUtils } from './FileUtils';

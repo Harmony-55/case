@@ -47,7 +47,7 @@ export struct H5Cache {
             const params: IWebParams = {
               url:'https://www.openharmony.cn/mainPlay',
               title: 'OpenHarmony',
-              // TODO: 目前只针对h5页面img、script等标签发起的资源类请求做缓存，尚未对作字体、音视频文件文件缓存
+              // 目前只针对h5页面img、script等标签发起的资源类请求做缓存，尚未对作字体、音视频文件文件缓存
               cacheableResourceUrls:['jpg','html','css','png', 'js'],
               diskCacheCapacity: 3 * 1024 * 1024 * 1024,
               memoryCacheCapacity: 1024 * 1024 * 1024,
