@@ -183,6 +183,8 @@
    |   |---bluetooth                         // 蓝牙实现服务端和客户端通讯
    |   |---customdecoration                  // 自定义装饰器
    |   |---videolistautoplay                 // 滑动视频自动播放
+   |   |---editaddress                       // 编辑收货地址案例
+   |   |---customdrawtabbar                  // 自定义TabBar页签凸起和凹陷案例
    |---libs
    |---product 
    |   |---entry                             // 产品定制层-应用入口
@@ -214,6 +216,18 @@
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/functional_scenes.gif" width="200">
 
 **下面是详细的案例列表：**
+
+#### 140.自定义TabBar页签凸起和凹陷案例（0923更新）
+
+本文基于已有的模块[自定义TabBar](../customtabbar/README.md)思路，完善了凸起的选择时凸起点交界处的圆滑过度，并扩展了一个凹陷选择时不遮挡原本内容。在此感谢社区贡献者[@NucleusUI](https://gitee.com/NucleusUI)，积极参与开源项目的建设，为大家提供此案例[详细说明文档](/CommonAppDevelopment/feature/customdrawtabbar/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_draw_tabbar.gif" width="200">
+
+#### 139.编辑收货地址案例（0923更新）
+
+本示例多用于表单填写场景：其中通过使用TextPicker滑动选择文本内容组件实现三级联动选择省市区，并回填到输入框。[详细说明文档](/CommonAppDevelopment/feature/editaddress/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/edit_address.gif" width="200">
 
 #### 138.视频横竖屏切换及进度条热区拖动（0915更新）
 
