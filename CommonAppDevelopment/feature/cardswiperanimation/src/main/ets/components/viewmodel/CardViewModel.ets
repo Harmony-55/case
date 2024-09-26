@@ -41,9 +41,12 @@ export default struct CardComponent {
   cardIndex: number = 0;
   // Swiper 当前显示的卡片序号
   @Prop showingCard: number = 0;
+  // 数据源对应的缩放数组
+  @Prop scaleList: number[] = [];
 
   aboutToAppear(): void {
-    if ((display.isFoldable() && display.getFoldStatus() === display.FoldStatus.FOLD_STATUS_EXPANDED) || this.screenW >= this.DEVICESIZE) {
+    if ((display.isFoldable() && display.getFoldStatus() === display.FoldStatus.FOLD_STATUS_EXPANDED) ||
+      this.screenW >= this.DEVICESIZE) {
       this.isTablet = true;
     } else {
       this.isTablet = false;
@@ -73,6 +76,7 @@ export default struct CardComponent {
           curve: Curve.Friction,
           duration: Constants.DURATION
         })
+        .scale({ x: this.scaleList[this.cardIndex], y: this.scaleList[this.cardIndex] })
         .onClick(() => {
           // 使点击Swiper两侧的图片无效
           if (this.cardIndex !== this.showingCard) {
