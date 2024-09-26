@@ -270,6 +270,10 @@
     // 编辑收货地址案例
     "@ohos/editaddress": "file:../../feature/editaddress",
     // 自定义动效tab
-    "@ohos/customanimationtab": "file:../../feature/customanimationtab"
+    "@ohos/customanimationtab": "file:../../feature/customanimationtab",
+    // 状态栏动画
+    "@ohos/statusbaranimation": "file:../../feature/statusbaranimation",
+    // 纵向横向列表联动
+    "@ohos/verticalhorizontallinkage": "file:../../feature/verticalhorizontallinkage"
   }
 }
