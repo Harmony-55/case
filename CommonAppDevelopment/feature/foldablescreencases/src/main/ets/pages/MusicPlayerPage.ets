@@ -52,7 +52,7 @@ export struct MusicPlayerPage {
   stackStyle() {
     .height("100%")
     .width("100%")
-    .backgroundImage(this.musicModel.cover)
+    .backgroundImage(this.musicModel.coverRes)
     .backgroundImageSize(ImageSize.Cover)
     .backgroundImagePosition(Alignment.Center)
     .backgroundBlurStyle(BlurStyle.BACKGROUND_THIN)
@@ -84,6 +84,9 @@ export struct MusicPlayerPage {
 
     // vm配置歌曲数据
     this.viewModel.musicModel = this.musicModel;
+
+    // vm初始化
+    this.viewModel.init(getContext(this));
   }
 
   aboutToDisappear(): void {

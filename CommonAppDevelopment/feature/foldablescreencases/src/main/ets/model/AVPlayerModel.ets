@@ -21,7 +21,7 @@ import CommonConstants from '../common/constants/CommonConstants';
 
 export class AVPlayerModel {
   // avPlayer播放器实例
-  private avPlayer?: media.AVPlayer = undefined;
+  private avPlayer?: media.AVPlayer;
 
   /**
    * 初始化AVPlayer
@@ -200,6 +200,19 @@ export class AVPlayerModel {
     }
 
     this.avPlayer.play();
+  }
+
+  /**
+   * 结束播放
+   * @returns {void}
+   */
+  stop(): void {
+    if (!this.avPlayer) {
+      logger.error('avPlayer no create.');
+      return;
+    }
+
+    this.avPlayer.stop();
   }
 
   /**
