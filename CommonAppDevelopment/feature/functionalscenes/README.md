@@ -38,4 +38,4 @@
 
 ### 参考资料
 
-[WaterFlow+LazyForEach详细用法可参考性能范例](https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/performance/waterflow_optimization.md/)
+[WaterFlow+LazyForEach详细用法可参考性能范例](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-container-waterflow-V5)
