@@ -41,21 +41,19 @@ export struct H5Cache {
 
   build() {
     Column() {
-      Row(){
-        Button('加载网页')
-          .onClick(() => {
-            const params: IWebParams = {
-              url:'https://www.openharmony.cn/mainPlay',
-              title: 'OpenHarmony',
-              // 目前只针对h5页面img、script等标签发起的资源类请求做缓存，尚未对作字体、音视频文件文件缓存
-              cacheableResourceUrls:['jpg','html','css','png', 'js'],
-              diskCacheCapacity: 3 * 1024 * 1024 * 1024,
-              memoryCacheCapacity: 1024 * 1024 * 1024,
-              diskCachePath: `${this.baseCacheDir}/example1`
-            }
-            this.pageInfos.pushPathByName('subWeb', params)
-          })
-      }
+      Button('加载网页')
+        .onClick(() => {
+          const params: IWebParams = {
+            url:$rawfile('example.html'),
+            title: '示例页面',
+            // 目前只针对h5页面img、script等标签发起的资源类请求做缓存，尚未对作字体、音视频文件文件缓存
+            cacheableResourceUrls:['jpg','html','css','png', 'js'],
+            diskCacheCapacity: 3 * 1024 * 1024 * 1024,
+            memoryCacheCapacity: 1024 * 1024 * 1024,
+            diskCachePath: `${this.baseCacheDir}/example1`
+          }
+          this.pageInfos.pushPathByName('subWeb', params)
+        })
       Navigation(this.pageInfos) {
       }
       .mode(NavigationMode.Stack)

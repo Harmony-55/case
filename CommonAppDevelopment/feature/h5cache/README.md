@@ -11,8 +11,8 @@
 **使用说明**
 
 1. 进入本案例页面后，点击可点击下方按钮加载页面。
-2. 第一次进入页面时，页面资源会从网络中加载（本案例中对资源网络请求做了5s延迟），加载时会将需要缓存的资源同步保存到内存和磁盘中。
-3. 后续重新进入页面时，因内存和磁盘中已经存在相应资源，会直接从内存/磁盘中读取，即使在网络不佳情况下也能快速加载页面。
+2. 第一次进入页面时，页面资源会从网络中加载，加载时会将需要缓存的资源同步保存到内存和磁盘中。
+3. 后续重新进入页面时，因内存和磁盘中已经存在相应资源，会直接从内存/磁盘中读取，即使在离线状态下也能快速加载页面。
 
 ### 实现思路
 
@@ -20,59 +20,68 @@ h5页面加载时，通过onInterceptRequest回调拦截资源加载请求，将
 
 ```typescript
 Web({ src: this.url, controller: this.controller })
-  .javaScriptAccess(true)
-  .onInterceptRequest((event) => {
-    // 资源请求url
-    let url:string = event.request.getRequestUrl();
-    // 资源类型：如https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.0/anime.min.js
-    // 处理后type值为js
-    let type:string;
-    type = (url.split('.').pop() as string);
-    // url匹配，是否为需要缓存的资源请求
-    let matched:boolean = false;
-    let cacheableResourceUrls:Array<string> = this.cacheableResourceUrls as Array<string>;
-    for(let cacheableResourceUrl of cacheableResourceUrls) {
-      if(new RegExp(cacheableResourceUrl, 'g').exec(url)) {
-        matched = true;
-        break;
-      }
-    }
+        .javaScriptAccess(true)
+        .onInterceptRequest((event) => {
+          // 资源请求url
+          let url:string = event.request.getRequestUrl();
 
-    if(matched) {
-      // 从内存/磁盘缓存中取回数据
-      let cacheResource = (this.offlineResourceManager as OfflineResourceManager).fetchFromCache(url, type);
-      // TODO：知识点：构造请求响应
-      let responseWeb: WebResourceResponse = new WebResourceResponse();
-      responseWeb.setResponseCode(200)
-      const promise: Promise<String> = new Promise((resolve: Function, reject: Function) => {
-        if (cacheResource) {
-          // 返回缓存
-          responseWeb.setResponseData(cacheResource as ResponseDataType);
-          resolve("success");
-        } else {
-          // 发起请求
-          let httpRequest: http.HttpRequest = http.createHttp();
-          httpRequest.request(url, (err: BusinessError, data: http.HttpResponse) => {
-            (this.offlineResourceManager as OfflineResourceManager).submitToCache(event.request.getRequestUrl(),
-              data.result as ResponseDataType)
-            responseWeb.setResponseData(data.result as ResponseDataType);
-            // 模拟http请求延迟5s
-            setTimeout(() => {
-              // http响应返回后将promise设置成resolve状态
-              resolve('success');
-            }, 5000)
-          })
-        }
-      })
-      promise.then(() => {
-        responseWeb.setResponseIsReady(true);
-      })
-      responseWeb.setResponseIsReady(false);
-      return responseWeb;
-    }
+          // 如果不是http/https请求，走原始逻辑
+          if(!url.startsWith('http')) {
+            return null;
+          }
 
-    return null
-  })
+          // 资源类型：如https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.0/anime.min.js
+          // 处理后type值为js
+          let type:string;
+          type = (url.split('.').pop() as string);
+          // url匹配，是否为需要缓存的资源请求
+          let matched:boolean = false;
+          let cacheableResourceUrls:Array<string> = this.cacheableResourceUrls as Array<string>;
+          for(let cacheableResourceUrl of cacheableResourceUrls) {
+            if(new RegExp(cacheableResourceUrl, 'g').exec(url)) {
+              matched = true;
+              break;
+            }
+          }
+
+          if(matched) {
+            // 查询缓存
+            let cacheResource = (this.offlineResourceManager as OfflineResourceManager).fetchFromCache(url, type);
+            // 构造请求响应
+            let responseWeb: WebResourceResponse = new WebResourceResponse();
+            const promise: Promise<String> = new Promise((resolve: Function, reject: Function) => {
+              if (cacheResource) {
+                // 返回缓存
+                responseWeb.setResponseData(cacheResource as ResponseDataType);
+                resolve("success");
+              } else {
+                // 发起请求
+                let httpRequest: http.HttpRequest = http.createHttp();
+
+                httpRequest.request(url, (err: BusinessError, data: http.HttpResponse) => {
+                  if(data) {
+                    // 数据正常返回
+                    (this.offlineResourceManager as OfflineResourceManager).submitToCache(url,
+                      data.result as ResponseDataType)
+                    responseWeb.setResponseData(data.result as ResponseDataType);
+                  } else {
+                    // 请求出错
+                    responseWeb.setResponseData(null);
+                  }
+                    // http响应返回后将promise设置成resolve状态
+                  resolve("success");
+                })
+              }
+            })
+            promise.then(() => {
+              responseWeb.setResponseIsReady(true);
+            })
+            responseWeb.setResponseIsReady(false);
+            return responseWeb;
+          }
+
+          return null;
+        })
 ```
 
 ### 高性能知识点

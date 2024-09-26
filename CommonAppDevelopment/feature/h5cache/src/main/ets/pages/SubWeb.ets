@@ -58,6 +58,11 @@ export struct SubWeb {
           // 资源请求url
           let url:string = event.request.getRequestUrl();
 
+          // 如果不是http/https请求，走原始逻辑
+          if(!url.startsWith('http')) {
+            return null;
+          }
+
           // 资源类型：如https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.0/anime.min.js
           // 处理后type值为js
           let type:string;
@@ -75,34 +80,38 @@ export struct SubWeb {
           if(matched) {
             // 查询缓存
             let cacheResource = (this.offlineResourceManager as OfflineResourceManager).fetchFromCache(url, type);
-              // 构造请求响应
-              let responseWeb: WebResourceResponse = new WebResourceResponse();
-              const promise: Promise<String> = new Promise((resolve: Function, reject: Function) => {
-                if (cacheResource) {
-                  // 返回缓存
-                  responseWeb.setResponseData(cacheResource as ResponseDataType);
-                  resolve("success");
-                } else {
-                  // 发起请求
-                  let httpRequest: http.HttpRequest = http.createHttp();
-                  httpRequest.request(url, (err: BusinessError, data: http.HttpResponse) => {
+            // 构造请求响应
+            let responseWeb: WebResourceResponse = new WebResourceResponse();
+            const promise: Promise<String> = new Promise((resolve: Function, reject: Function) => {
+              if (cacheResource) {
+                // 返回缓存
+                responseWeb.setResponseData(cacheResource as ResponseDataType);
+                resolve("success");
+              } else {
+                // 发起请求
+                let httpRequest: http.HttpRequest = http.createHttp();
+
+                httpRequest.request(url, (err: BusinessError, data: http.HttpResponse) => {
+                  if(data) {
+                    // 数据正常返回
                     (this.offlineResourceManager as OfflineResourceManager).submitToCache(url,
                       data.result as ResponseDataType)
                     responseWeb.setResponseData(data.result as ResponseDataType);
-                    // 模拟http请求延迟5s
-                    setTimeout(() => {
-                      // http响应返回后将promise设置成resolve状态
-                      resolve("success");
-                    }, 5000)
-                  })
-                }
-              })
-              promise.then(() => {
-                responseWeb.setResponseIsReady(true);
-              })
-              responseWeb.setResponseIsReady(false);
-              return responseWeb;
-            }
+                  } else {
+                    // 请求出错,返回null
+                    responseWeb.setResponseData(null);
+                  }
+                    // http响应返回后将promise设置成resolve状态
+                  resolve("success");
+                })
+              }
+            })
+            promise.then(() => {
+              responseWeb.setResponseIsReady(true);
+            })
+            responseWeb.setResponseIsReady(false);
+            return responseWeb;
+          }
 
           return null;
         })
