@@ -1,0 +1,36 @@
+{
+  "integer": [
+    {
+      "name": "column_row_space_margin_padding",
+      "value": 20
+    },
+    {
+      "name": "identify_patterns_padding",
+      "value": 16
+    },
+    {
+      "name": "facial_recognition_confirm_width",
+      "value": 200
+    },
+    {
+      "name": "facial_recognition_confirm_height",
+      "value": 40
+    },
+    {
+      "name": "facial_recognition_confirm_bind_sheet_height",
+      "value": 300
+    },
+    {
+      "name": "facial_recognition_result_font_size",
+      "value": 16
+    },
+    {
+      "name": "start_encrypt_facial_check_button_width",
+      "value": 150
+    },
+    {
+      "name": "start_encrypt_facial_check_button_height",
+      "value": 40
+    }
+  ]
+}

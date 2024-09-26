@@ -1,0 +1,64 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "module description"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "description"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "label"
+    },
+    {
+      "name": "facial_recognition_confirm",
+      "value": "确认"
+    },
+    {
+      "name": "facial_recognition_tab_bar_title",
+      "value": "活体检测"
+    },
+    {
+      "name": "encryption_tab_bar_title",
+      "value": "加解密"
+    },
+    {
+      "name": "facial_recognition_check_start",
+      "value": "开始检测"
+    },
+    {
+      "name": "encryption_result",
+      "value": "加密结果："
+    },
+    {
+      "name": "decryption_result_text",
+      "value": "文字解密结果："
+    },
+    {
+      "name": "decryption_result_image",
+      "value": "图片解密结果："
+    },
+    {
+      "name": "encryption_content_text_input",
+      "value": "请输入需要加密的内容"
+    },
+    {
+      "name": "start_encrypt_facial_check_image",
+      "value": "加密检测的图片"
+    },
+    {
+      "name": "start_encrypt_text_input_content",
+      "value": "加密输入的文字"
+    },
+    {
+      "name": "start_decrypt_image",
+      "value": "图片解密"
+    },
+    {
+      "name": "start_decrypt_text",
+      "value": "文字解密"
+    }
+  ]
+}

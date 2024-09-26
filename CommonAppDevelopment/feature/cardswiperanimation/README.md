@@ -1,7 +1,7 @@
 # 自定义Swiper卡片预览效果实现
 
 ### 介绍
-本方案做的是采用Swiper组件实现容器视图居中完全展示，两边等长露出，并且跟手滑动效果。
+本方案做的是采用Swiper组件实现容器视图居中完全展示，两边等长露出，并且跟手滑动缩放效果。
 
 ### 效果图预览
 ![效果图预览](../../product/entry/src/main/resources/base/media/card_swiper_animation.gif)
@@ -9,14 +9,14 @@
 ### 实现思路
 本解决方案通过维护所有卡片偏移的数组，实时更新卡片的偏移量，以实现swiper子组件内图片居中展示，两边等长露出。
 
-1. 左右露出效果静态实现。
+1.左右露出效果静态实现。
 
 Swiper组件基础视图效果如下。
 
 ![](./assets/card_swiper_1.png)
 
 如果所有子组件卡片大小一样，子组件内卡片居中展示即可实现效果。但是当子组件的卡片大小不一样时，无法通过简单的设置居中布局实现左右的等长露出。
-此时需要计算当前状态下的卡片的偏移量。
+此时需要计算当前缩放系数状态下的卡片的偏移量。
 
 ![](./assets/card_swiper_2.png)
 
@@ -33,7 +33,12 @@ Swiper组件基础视图效果如下。
      * 此值即为卡片可偏移的最大值，也就是卡片右对齐的状态值。
      * 如果居中，则将最大偏移量 / 2。
      */
-    return this.displayWidth - this.cardsList[index].width - 2 * this.swiperMargin;
+    // 原图时最大偏移量
+    let maxOffset: number = this.displayWidth - this.cardsList[index].width - 2 * this.swiperMargin;
+    // 缩放时最大偏移量
+    let maxOffsetScale: number = this.displayWidth - this.cardsList[index].width * this.MIN_SCALE - 2 * this.swiperMargin;
+    this.proportion = maxOffset / maxOffsetScale;
+    return maxOffsetScale;
   }
         
   /**
@@ -46,33 +51,34 @@ Swiper组件基础视图效果如下。
 
     // 计算上一张卡片的偏移值
     if (this.isIndexValid(left)) {
-      this.cardsOffset[left] = this.getMaxOffset(left);
+      this.cardsOffset[left] = this.getMaxOffset(left) - this.cardsList[left].width * (1 - this.MIN_SCALE) / 2;
     }
     // 计算当前卡片的偏移值
     if (this.isIndexValid(target)) {
-      this.cardsOffset[target] = this.getMaxOffset(target) / 2;
+      this.cardsOffset[target] = this.getMaxOffset(target) * this.proportion / 2;
     }
     // 下一张片的偏移值
     if (this.isIndexValid(right)) {
-      this.cardsOffset[right] = 0;
+      this.cardsOffset[right] = -this.cardsList[right].width * (1 - this.MIN_SCALE) / 2;
     }
   }
 ```
 
-2. 滑动跟手实现
+2.滑动跟手缩放实现
 
-滑动swiper组件动态位置更新原理和上一步静态位置获取原理一样，只不过在滑动过程通过相应的回调函数实时位置更新。
-在以下这三个swiper回调接口中，分别实现卡片跟手、离手、导航点切换时的卡片**偏移量更新**。
+滑动swiper组件动态位置更新原理和上一步静态位置获取原理一样，只不过在滑动过程通过相应的回调函数实时位置更新与缩放。
+在以下这四个swiper回调接口中，分别实现卡片跟手、离手、导航点切换时的卡片**偏移量与缩放系数更新**。
 
-| 接口名            | 基本功能              |
+| 接口名              | 基本功能                |
 |:-----------------|:--------------------|
 | onGestureSwipe   | 在页面跟手滑动过程中，逐帧触发该回调。 | 
 | onAnimationStart | 切换动画开始时触发该回调。       |
-| onChange         | 子组件索引变化时触发该事件。     |
+| onChange         | 子组件索引变化时触发该事件。      |
+| onAnimationEnd   | 切换动画结束时触发该函数。       |
 
-具体api接口信息查看：[Swiper事件](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-container-swiper-0000001774121298#ZH-CN_TOPIC_0000001774121298__事件)。
+具体api接口信息查看：[Swiper事件](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-container-swiper-V5)。
 
-- 在onGestureSwiper回调中，根据手指滑动的距离实时维护卡片的偏移量。
+- 在onGestureSwiper回调中，根据手指滑动的距离实时维护卡片的偏移量与缩放系数。
 
 ```typescript
 .onGestureSwipe((index, event) => {
@@ -112,33 +118,98 @@ Swiper组件基础视图效果如下。
       this.cardsOffset[index - 1] = 2 * maxOffset - (currentOffset / this.displayWidth) * maxOffset;
     }
   }
+  // 页面跟手滑动过程中触发回调，动态计算卡片滑动距离实时计算缩放系数。
+  this.calculateScaling(index, currentOffset);
 })
+/**
+ * 根据卡片滑动距离实时计算卡片缩放系数。
+ * @param index {number} target card's index.
+ * @param offset {number} current Offset distance.
+ */
+calculateScaling(index: number, offset: number) {
+  let currentScale: number = this.scaleList[index];
+  let nextIndex: number = (index === this.scaleList.length - 1 ? 0 : index + 1);
+  let preIndex: number = (index === 0 ? this.scaleList.length - 1 : index - 1);
+  let nextScale: number = this.scaleList[nextIndex];
+  let preScale: number = this.scaleList[preIndex];
+  if (this.startSwiperOffset === 0) {
+    this.startSwiperOffset = offset;
+  }
+  // 滑动距离
+  let distance: number = Math.abs(this.startSwiperOffset - offset);
+  currentScale = this.MAX_SCALE - Math.min(distance / this.displayWidth, this.MAX_SCALE - this.MIN_SCALE);
+  // 滑动时实时缩放的比例
+  if (this.startSwiperOffset > offset) {
+    nextScale = this.MIN_SCALE + Math.min(distance / this.displayWidth, this.MAX_SCALE - this.MIN_SCALE);
+    preScale = this.MIN_SCALE;
+  } else {
+    preScale = this.MIN_SCALE + Math.min(distance / this.displayWidth, this.MAX_SCALE - this.MIN_SCALE);
+    nextScale = this.MIN_SCALE;
+  }
+  this.scaleList[this.currentSwiperIndex] = currentScale;
+  this.scaleList[nextIndex] = nextScale;
+  this.scaleList[preIndex] = preScale;
+}
 ```
 
-- 在onAnimationStart回调中，计算手指离开屏幕时卡片的偏移量，避免产生突变的偏移量。
+- 在onAnimationStart回调中，计算手指离开屏幕时卡片的偏移量与缩放系数，避免产生突变的偏移量与缩放系数。
 
 ```typescript
-.onAnimationStart((_, targetIndex) => {
+.onAnimationStart((index, targetIndex) => {
   this.calculateOffset(targetIndex);
+  if (index === targetIndex) {
+    let nextIndex: number = (index === this.scaleList.length - 1 ? 0 : index + 1);
+    let preIndex: number = (index === 0 ? this.scaleList.length - 1 : index - 1);
+    this.scaleList[index] = this.MAX_SCALE;
+    this.scaleList[nextIndex] = this.MIN_SCALE;
+    this.scaleList[preIndex] = this.MIN_SCALE;
+  } else {
+    let nextIndex: number = (targetIndex === this.scaleList.length - 1 ? 0 : targetIndex + 1);
+    let preIndex: number = (targetIndex === 0 ? this.scaleList.length - 1 : targetIndex - 1);
+    this.scaleList[targetIndex] = this.MAX_SCALE;
+    this.scaleList[nextIndex] = this.MIN_SCALE;
+    this.scaleList[preIndex] = this.MIN_SCALE;
+  }
 })
 ```
 这里的 calculateOffset 函数即步骤1中维护卡片偏移量的函数。
 
-- 在onChange回调中提前计算Swiper滑动后卡片的位置。
+- 在onChange回调中提前计算Swiper滑动后卡片的位置与缩放系数。
 
 ```typescript
 .onChange((index) => {
-  logger.info(TAG, `Target index: ${index}`);
   this.calculateOffset(index);
+  // index发生变化时，修改数组中对应的缩放系数
+  this.currentSwiperIndex = index;
+  this.scaleList[this.currentSwiperIndex] = this.MAX_SCALE;
+  // 若index为第一张图时，最后一张图片缩放系数为MIN_SCALE，否则index-1缩放系数为MIN_SCALE
+  if (this.currentSwiperIndex === 0) {
+    this.scaleList[this.scaleList.length - 1] = this.MIN_SCALE;
+  } else {
+    this.scaleList[this.currentSwiperIndex - 1] = this.MIN_SCALE;
+  }
+  // 若index为最后一张图时，第一张图缩放系数为MIN_SCALE，否则index+1缩放系数为MIN_SCALE
+  if (this.currentSwiperIndex === this.scaleList.length - 1) {
+    this.scaleList[0] = this.MIN_SCALE;
+  } else {
+    this.scaleList[this.currentSwiperIndex + 1] = this.MIN_SCALE;
+  }
 })
 ```
 
 计算方式同上一步。
+- 在onAnimationEnd回调中，让startSwiperOffset归0。
+```typescript
+.onAnimationEnd(() => {
+  this.startSwiperOffset = 0;
+})
+```
 
-3. 图片预览效果实现
+3.图片预览效果实现
 
 图片预览动效是通过**共享元素转场**结合**全屏模态**实现的。
 通过geometryTransition属性绑定两个需要“一镜到底”的组件（本案例中的图片），结合模态窗口转场即可。
+图片缩放动效是通过设置scale属性，使用状态变量this.scaleList中的缩放系数。
 
 ```typescript
 // 以下代码仅展示关键部分，详请查看源码
@@ -149,6 +220,7 @@ Row() {
       // TODO 知识点：geometryTransition通过id参数绑定两个组件转场关系，实现一镜到底动画
     .geometryTransition(this.cardIndex.toString(), { follow: true })
     .transition(TransitionEffect.OPACITY.animation({ duration: Constants.DURATION, curve: Curve.Friction }))
+    .scale({ x: this.scaleList[this.cardIndex], y: this.scaleList[this.cardIndex] })
 }
 ...
 .bindContentCover(
