@@ -581,6 +581,10 @@
     {
       "name": "statusbaranimation",
       "srcPath": "./feature/statusbaranimation"
+    },
+    {
+      "name": "addressrecognize",
+      "srcPath": "./feature/addressrecognize"
     }
   ]
 }

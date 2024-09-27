@@ -1,0 +1,84 @@
+{
+  "integer": [
+    {
+      "name": "length_ten",
+      "value": 10
+    },
+    {
+      "name": "length_twenty",
+      "value": 20
+    },
+    {
+      "name": "length_thirty",
+      "value": 30
+    },
+    {
+      "name": "length_forty",
+      "value": 40
+    },
+    {
+      "name": "length_sixty",
+      "value": 60
+    },
+    {
+      "name": "recognize_button_height",
+      "value": 36
+    },
+    {
+      "name": "length_eighty",
+      "value": 80
+    },
+    {
+      "name": "length_ok_button",
+      "value": 120
+    },
+    {
+      "name": "input_address_height",
+      "value": 150
+    },
+    {
+      "name": "bind_sheet_height",
+      "value": 150
+    },
+    {
+      "name": "menu_height",
+      "value": 150
+    },
+    {
+      "name": "address_text_area_height",
+      "value": 100
+    },
+    {
+      "name": "address_detail_height",
+      "value": 400
+    },
+    {
+      "name": "contact_title_height",
+      "value": 64
+    },
+    {
+      "name": "font_size_10",
+      "value": 10
+    },
+    {
+      "name": "font_size_12",
+      "value": 12
+    },
+    {
+      "name": "font_size_16",
+      "value": 16
+    },
+    {
+      "name": "font_size_20",
+      "value": 20
+    },
+    {
+      "name": "bottom_button_width",
+      "value": 120
+    },
+    {
+      "name": "bottom_row_height",
+      "value": 80
+    }
+  ]
+}

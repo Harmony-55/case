@@ -272,6 +272,8 @@
     // 自定义动效tab
     "@ohos/customanimationtab": "file:../../feature/customanimationtab",
     // 状态栏动画
-    "@ohos/statusbaranimation": "file:../../feature/statusbaranimation"
+    "@ohos/statusbaranimation": "file:../../feature/statusbaranimation",
+    //AI图片文字智能识别
+    "@ohos/addressrecognize": "file:../../feature/addressrecognize"
   }
 }
