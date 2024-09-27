@@ -48,7 +48,7 @@ export struct StatusBarAnimation {
       return;
     }
     this.windowModel.setWindowStage(windowStage);
-    
+
     // 设置沉浸模式及状态栏白色
     this.windowModel.setImmersive();
 

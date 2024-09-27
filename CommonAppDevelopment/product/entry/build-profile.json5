@@ -151,7 +151,8 @@
           "@ohos/customdecoration",
           "@ohos/videolistautoplay",
           "@ohos/editaddress",
-          "@ohos/customanimationtab"
+          "@ohos/customanimationtab",
+          "@ohos/statusbaranimation"
         ]
       }
     }
