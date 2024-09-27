@@ -577,6 +577,10 @@
     {
       "name": "customanimationtab",
       "srcPath": "./feature/customanimationtab"
+    },
+    {
+      "name": "statusbaranimation",
+      "srcPath": "./feature/statusbaranimation"
     }
   ]
 }
