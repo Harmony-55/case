@@ -21,8 +21,10 @@ export function AppRouter(param: AppRouterParam) {
 // 装饰器参数
 export interface AppRouterParam {
   // 跳转的路由名
-  name: string;
+  name?: string;
   // 是否需要传递参数，需要的话设置为true，否则可不需要设置。
   hasParam?: boolean;
+  // 路由跳转的常量文件路径和常量名
+  routeLocation?: string;
 }
 
