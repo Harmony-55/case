@@ -40,7 +40,7 @@ export class AVSessionModel {
       elapsedTime: 0,
       updateTime: 0,
     }
-  }
+  };
   private isBackgroundTaskRunning: boolean = false;
 
   // AVPlayer状态同AVSession状态业务对应关系
