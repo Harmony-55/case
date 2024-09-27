@@ -30,7 +30,8 @@ const CANCEL_ROUTE_TITLE: string[] =
     'dynamicattributes/ShoppingCart', 'dynamicattributes/Details',
     'bottomdrawerslidecase/BottomDrawerSlideCase', 'danmakuplayer/DanmakuVideoDemo',
     'effectKit/MainPage', 'videoscreendirectionswitching/VideoScreenDirectionSwitching',
-    'videolistautoplay/VideoListAutoplay', 'imagecompression/ImageCompression']; // 取消相关页面路由标题的路由信息
+    'videolistautoplay/VideoListAutoplay', 'imagecompression/ImageCompression',
+    'keyboardAvoid/KeyboardAvoid']; // 取消相关页面路由标题的路由信息
 
 const NO_NEED_PULL_UP_KEYBOARD: string[] = ['miniplayeranimation/MiniPlayerAnimation']; // 不需要拉起键盘，取消相关页面路由标题的路由信息
 
@@ -111,7 +112,6 @@ struct EntryView {
       }
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
-      .expandSafeArea([SafeAreaType.KEYBOARD, SafeAreaType.SYSTEM])
       .onBackPressed(() => {
         if (this.pageFlipPage === name) {
           let innerEvent: emitter.InnerEvent = { eventId: 2 };

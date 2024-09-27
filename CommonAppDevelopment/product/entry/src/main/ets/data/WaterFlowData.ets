@@ -144,5 +144,6 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r("app.media.eraser"), '橡皮擦案例', "eraser/EraserMainPage", '其他', 2),
   new SceneModuleInfo($r("app.media.bluetooth_client"), '蓝牙实现服务端和客户端通讯', "bluetooth/BluetoothView", '其他', 4),
   new SceneModuleInfo($r("app.media.imperative_dynamic_layouts"), '使用ArkUI的FrameNode扩展实现动态布局类框架', "imperativedynamiclayouts/ImperativeView", '性能示例', 4),
-new SceneModuleInfo($r('app.media.video_list_autoplay'), '滑动视频自动播放', 'videolistautoplay/VideoListAutoplay', '其他', 2)
+  new SceneModuleInfo($r('app.media.video_list_autoplay'), '滑动视频自动播放', 'videolistautoplay/VideoListAutoplay', '其他', 2),
+  new SceneModuleInfo($r('app.media.keyboard_avoid'), '唤起软键盘组件上抬', 'keyboardAvoid/KeyboardAvoid', '其他', 2)
 ]

@@ -149,7 +149,8 @@
           "@ohos/bluetooth",
           "@ohos/imperativedynamiclayouts",
           "@ohos/customdecoration",
-          "@ohos/videolistautoplay"
+          "@ohos/videolistautoplay",
+          "@ohos/keyboardavoid"
         ]
       }
     }
