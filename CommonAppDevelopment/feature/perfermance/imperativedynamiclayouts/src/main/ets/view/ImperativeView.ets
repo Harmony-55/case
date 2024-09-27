@@ -113,6 +113,7 @@ function setRowNodeAttr(node: typeNode.Row, css: ESObject) {
  */
 class ImperativeController extends NodeController {
   makeNode(uiContext: UIContext): FrameNode | null {
+    carouselNodes = [];
     return FrameNodeFactory(data, uiContext);
   }
 }
