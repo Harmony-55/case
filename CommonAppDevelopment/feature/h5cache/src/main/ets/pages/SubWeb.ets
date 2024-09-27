@@ -18,6 +18,7 @@ import { OfflineResourceManager, OfflineResourceManagerConfig } from '../common/
 import { http } from '@kit.NetworkKit';
 import { ResponseDataType } from '../common/ResponseDataType';
 import { BusinessError } from '@kit.BasicServicesKit';
+import { MimeType } from '../common/MimeType'
 
 @Component
 export struct SubWeb {
@@ -41,6 +42,7 @@ export struct SubWeb {
   diskCachePath?: string;
 
   aboutToAppear(): void {
+    webview.WebviewController.setWebDebuggingAccess(true);
     let offlineResourceManagerConfig:OfflineResourceManagerConfig = {
       offlinePath: this.offlinePath,
       memoryCacheCapacity: this.memoryCacheCapacity,
@@ -77,6 +79,11 @@ export struct SubWeb {
             }
           }
 
+          // TODO： 开发者可以增加缓存策略，例如：
+          // 1、 网络优先还是缓存优先
+          // 2、 增加缓存生效时间
+          // 3、 优先使用缓存，保证页面快速加载，同时通过对比版本号等方法，发起请求更新缓存资源，后续重新加载页面时使用新的缓存
+
           if(matched) {
             // 查询缓存
             let cacheResource = (this.offlineResourceManager as OfflineResourceManager).fetchFromCache(url, type);
@@ -101,6 +108,10 @@ export struct SubWeb {
                     // 请求出错,返回null
                     responseWeb.setResponseData(null);
                   }
+
+                  responseWeb.setResponseMimeType(MimeType[type]);
+                  responseWeb.setReasonMessage('OK');
+                  responseWeb.setResponseCode(200);
                     // http响应返回后将promise设置成resolve状态
                   resolve("success");
                 })

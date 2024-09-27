@@ -13,8 +13,6 @@
  * limitations under the License.
  */
 
-import { buffer } from '@kit.ArkTS';
-
 import { fileIo as fs, ReadOptions } from '@kit.CoreFileKit';
 import { ResponseDataType } from './ResponseDataType';
 import { MemoryCacheManager } from './MemoryCacheManager';
@@ -24,7 +22,7 @@ import { SparkMD5 } from '../thirdParty/spark-md5';
 // 文本资源类型
 const textualData:Array<string> = ['js', 'json', 'css', 'html'];
 
-export interface OfflineResourceManagerConfig{
+export interface OfflineResourceManagerConfig {
   // 离线包资源路径
   offlinePath?: string,
   // 内存缓存大小
@@ -103,13 +101,6 @@ export class OfflineResourceManager{
       return null;
     }
 
-    // 如果是文本类型资源，数据转化成string后再返回
-    // TODO：知识点 buffer
-    if(textualData.indexOf(type) > -1) {
-      let len = (res as ArrayBuffer).byteLength;
-      let buf = buffer.from(res, 0, len);
-      return buf.toString();
-    }
     return res;
   }
 

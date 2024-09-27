@@ -23,7 +23,9 @@ import { SubWeb } from './SubWeb'
  * 1.通过onInterceptRequest回调，拿到请求的url
  * 2.如果是需要缓存的资源，构造WebResourceResponse；否则，返回null，走正常的请求流程
  * 3.新建promise, 在promise回调中判断本地内存/硬盘缓存（本案例中内存缓存为LRUCache，磁盘缓存为手动实现的DiskLruCache）中是否存在对应的数据
- *    3.1 如果存在对应的数据，setResponseData给WebResourceResponse设置数据，调用resolve()使promise变成fulfilled状态
+ *（可以配置缓存优化策略，例如资源增加版本号，页面加载时优先使用缓存，保证页面快速加载，不影响用户体验，同时通过对比版本号等方法判断资源是否需要更新，
+ * 如果需要，则发起请求更新缓存资源，后续重新加载页面时使用新的缓存）
+ *    3.1 如果存在对应的数据，setResponseData给WebResourceResponse设置数据，调用resolve()使promise变成fulfilled状态（开发者可以增加自定义缓存逻辑，例如增加版本对比来实现缓存资源更新）
  *    3.2 如果不存在，手动创建http请求对应数据，在http回调中将数据保存到缓存中，同时通过setResponseData给WebResourceResponse设置数据，调用resolve()使promise变成fulfilled状态
  */
 
