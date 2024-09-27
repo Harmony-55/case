@@ -1,5 +1,7 @@
 import buffer from '@ohos.buffer';
 
+// see https://github.com/satazor/js-spark-md5
+
 /*
  * Fastest md5 implementation around (JKM md5).
  * Credits: Joseph Myers
