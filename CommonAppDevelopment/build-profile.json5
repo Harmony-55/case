@@ -581,6 +581,10 @@
     {
       "name": "h5cache",
       "srcPath": "./feature/h5cache"
+    },
+    {
+      "name": "statusbaranimation",
+      "srcPath": "./feature/statusbaranimation"
     }
   ]
 }

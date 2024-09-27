@@ -66,9 +66,6 @@ export struct FunctionalScenes {
           .onClick(() => {
             this.tabsIndex = item.id;
             this.tabsController.changeIndex(item.id);
-            if (item.id > 2) {
-              this.scrollController.scrollToIndex(item.id);
-            }
           })
       })
     }
@@ -158,7 +155,7 @@ export struct FunctionalScenes {
       .barHeight(0)
       .onAnimationStart((index: number, targetIndex: number) => {
         this.tabsIndex = targetIndex;
-        this.scrollController.scrollToIndex(targetIndex);
+        this.scrollController.scrollToIndex(targetIndex, true, ScrollAlign.START);
       })
     }
     .padding({ bottom: $r('app.integer.functional_scenes_water_flow_padding_bottom') })

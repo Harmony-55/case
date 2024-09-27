@@ -21,7 +21,7 @@ import { MusicInfo } from '../../model/MusicModel';
 export default class CommonConstants {
   static readonly TEST_MUSIC_INFO = {
     title: '后来',
-    cover: $rawfile('cover.webp'),
+    cover: 'cover.webp',
     singer: '刘若英',
     duration: 341000,
     lyrics: ['歌词', 'coming soon...'],
@@ -144,6 +144,17 @@ export default class CommonConstants {
    * 歌曲进度条最大值
    */
   static readonly MUSIC_SLIDER_MAX = 100;
+  /**
+   * 导航条
+   */
   static readonly MUSIC_DURATION = 400;
+  /**
+   * 歌曲封面资源图宽度
+   */
+  static readonly MUSIC_MEDIA_IMAGE_WIDTH = 370;
+  /**
+   * 歌曲封面资源图高度
+   */
+  static readonly MUSIC_MEDIA_IMAGE_HEIGHT = 349;
 }
 
