@@ -153,7 +153,8 @@
           "@ohos/editaddress",
           "@ohos/customanimationtab",
           "@ohos/statusbaranimation",
-          "@ohos/verticalhorizontallinkage"
+          "@ohos/verticalhorizontallinkage",
+          "@ohos/groupavatar"
         ]
       }
     }

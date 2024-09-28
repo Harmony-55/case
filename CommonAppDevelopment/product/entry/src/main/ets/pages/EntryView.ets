@@ -31,7 +31,8 @@ const CANCEL_ROUTE_TITLE: string[] =
     'bottomdrawerslidecase/BottomDrawerSlideCase', 'danmakuplayer/DanmakuVideoDemo',
     'effectKit/MainPage', 'videoscreendirectionswitching/VideoScreenDirectionSwitching',
     'videolistautoplay/VideoListAutoplay', 'imagecompression/ImageCompression',
-    'statusbaranimation/StatusBarAnimation', 'statusbaranimation/StatusBarAnimation']; // 取消相关页面路由标题的路由信息
+    'statusbaranimation/StatusBarAnimation', 'statusbaranimation/StatusBarAnimation',
+    'groupavatar/GroupAvatarMainPage', 'groupavatar/GroupAvatarAddPage']; // 取消相关页面路由标题的路由信息
 
 const NO_NEED_PULL_UP_KEYBOARD: string[] = ['miniplayeranimation/MiniPlayerAnimation']; // 不需要拉起键盘，取消相关页面路由标题的路由信息
 
