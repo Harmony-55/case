@@ -152,7 +152,8 @@
           "@ohos/videolistautoplay",
           "@ohos/editaddress",
           "@ohos/customanimationtab",
-          "@ohos/statusbaranimation"
+          "@ohos/statusbaranimation",
+          "@ohos/verticalhorizontallinkage"
         ]
       }
     }

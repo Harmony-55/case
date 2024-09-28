@@ -272,6 +272,8 @@
     // 自定义动效tab
     "@ohos/customanimationtab": "file:../../feature/customanimationtab",
     // 状态栏动画
-    "@ohos/statusbaranimation": "file:../../feature/statusbaranimation"
+    "@ohos/statusbaranimation": "file:../../feature/statusbaranimation",
+    // 纵向横向列表联动
+    "@ohos/verticalhorizontallinkage": "file:../../feature/verticalhorizontallinkage"
   }
 }
