@@ -79,6 +79,12 @@
 
 **下面是详细的案例列表：**
 
+#### 141.状态栏动画实现案例（0928更新）
+
+本案例展示了状态栏的动态交互效果。通过监听页面滚动事件 `onDidScroll`，随着页面的上下滚动，实现状态栏颜色的变化。搜索框会在滚动时流畅地展开或收起，并伴有自然的透明度过渡效果。[详细说明文档](./CommonAppDevelopment/feature/statusbaranimation/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/status_bar_animation.gif" width="200">
+
 #### 140.自定义TabBar页签凸起和凹陷案例（0923更新）
 
 本文基于已有的模块[自定义TabBar](/CommonAppDevelopment/feature/customtabbar/README.md)思路，完善了凸起的选择时凸起点交界处的圆滑过度，并扩展了一个凹陷选择时不遮挡原本内容。在此感谢社区贡献者[@NucleusUI](https://gitee.com/NucleusUI)，积极参与开源项目的建设，为大家提供此案例[详细说明文档](/CommonAppDevelopment/feature/customdrawtabbar/README.md)
