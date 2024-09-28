@@ -15,12 +15,19 @@
 
 import { display, window } from '@kit.ArkUI'
 
-// 获取当前窗口
+/**
+ * 获取当前窗口
+ * @param context
+ * @returns
+ */
 export function getCurrentWindow(context: Context) {
   return window.getLastWindow(context)
 }
 
-// 获取窗口对象
+/**
+ * 获取窗口对象
+ * @returns
+ */
 export function getScreenWidth(): number{
   let displayClass: display.Display | null = display.getDefaultDisplaySync();
   return displayClass.width;

@@ -29,7 +29,11 @@ export function customDialogBuilder(content: string | Resource) {
   .justifyContent(FlexAlign.Center)
 }
 
-//加载loading
+/**
+ * 加载loading
+ * @param msg
+ * @returns number
+ */
 export function loading(msg: string | Resource): number {
   const that = GlobalContext.getContext().getObject('UIContext') as UIContext;
   if (that) {
@@ -45,7 +49,10 @@ export function loading(msg: string | Resource): number {
   return -1;
 }
 
-//消除loading
+/**
+ * 消除loading
+ * @param loadingId
+ */
 export function clearLoading(loadingId: number) {
   promptAction.closeCustomDialog(loadingId);
 }

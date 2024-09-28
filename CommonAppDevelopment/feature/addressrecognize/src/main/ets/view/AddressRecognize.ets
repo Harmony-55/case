@@ -103,7 +103,9 @@ export struct AddressRecognize {
     .height($r('app.integer.menu_height'))
   }
 
-  //识别文本
+  /**
+   * 识别文本
+   */
   recognizeAddress(): void {
     if (!this.recognizeText) {
       promptAction.showToast({
@@ -117,7 +119,9 @@ export struct AddressRecognize {
     this.doEntityRecognition();
   }
 
-  //智能识别
+  /**
+   * 智能识别
+   */
   doEntityRecognition(): void {
     textProcessing.getEntity(this.recognizeText, {
       entityTypes: [EntityType.NAME, EntityType.PHONE_NO, EntityType.LOCATION]
@@ -130,7 +134,10 @@ export struct AddressRecognize {
     })
   }
 
-  //格式化识别结果
+  /**
+   * 格式化识别结果
+   * @param entities
+   */
   formatEntityResult(entities: textProcessing.Entity[]): void {
     if (!entities || !entities.length) {
       promptAction.showToast({
@@ -158,7 +165,10 @@ export struct AddressRecognize {
     clearLoading(this.loadingId);
   }
 
-  //拍摄照片
+  /**
+   * 拍摄照片
+   * @returns
+   */
   async takePhoto(): Promise<void> {
     // 拉起拍照功能
     if (this.context) {
@@ -172,7 +182,9 @@ export struct AddressRecognize {
     }
   }
 
-  //选择图库照片
+  /**
+   * 选择图库照片
+   */
   imagePicker(): void {
     //选择选项
     const photoSelectOptions = new photoAccessHelper.PhotoSelectOptions();
@@ -192,7 +204,10 @@ export struct AddressRecognize {
     })
   }
 
-  //打开图片裁剪弹窗
+  /**
+   * 打开图片裁剪弹窗
+   * @param uri
+   */
   openSnapshotEditDialog(uri: string): void {
     DialogUtil.showCustomDialog({
       dialogId: this.dialogId,
@@ -218,7 +233,10 @@ export struct AddressRecognize {
     });
   }
 
-  //识别图片转文字
+  /**
+   * 识别图片转文字
+   * @param pixelMap
+   */
   recognizeImageToText(pixelMap: image.PixelMap) {
     if (!pixelMap) {
       promptAction.showToast({
@@ -250,7 +268,9 @@ export struct AddressRecognize {
     }, CommonConstants.TOAST_DURATION);
   }
 
-  //保存地址
+  /**
+   * 保存地址
+   */
   saveAddress(): void {
     if(!this.name || this.name === ''){
       promptAction.showToast({

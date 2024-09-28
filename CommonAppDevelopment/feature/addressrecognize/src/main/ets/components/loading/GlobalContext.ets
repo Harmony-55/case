@@ -20,7 +20,7 @@ export class GlobalContext {
 
   private static instance: GlobalContext;
 
-  private _objects = new Map<string, Object>();
+  private objectMap = new Map<string, Object>();
   
   public static getContext(): GlobalContext {
     if (!GlobalContext.instance) {
@@ -30,10 +30,10 @@ export class GlobalContext {
   }
 
   getObject(value: string): Object | undefined {
-    return this._objects.get(value);
+    return this.objectMap.get(value);
   }
 
   setObject(key: string, objectClass: Object): void {
-    this._objects.set(key, objectClass);
+    this.objectMap.set(key, objectClass);
   }
 }

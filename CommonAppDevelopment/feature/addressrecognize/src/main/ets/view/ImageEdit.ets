@@ -126,12 +126,18 @@ export struct ImageEdit {
     .backgroundColor($r('sys.color.black'))
   }
 
-  // 取消剪切
+  /**
+   * 取消剪切
+   */
   cancel() {
     this.param.closeDialog!();
   }
 
-  // 判断操作类型
+  /**
+   * 判断操作类型
+   * @param area
+   * @param touch
+   */
   isMove(area: Area, touch: TouchObject) {
     if (touch.x < 60 && touch.y < 60) {
       // 左上角
@@ -150,7 +156,9 @@ export struct ImageEdit {
     }
   }
 
-  // 绘制蒙层
+  /**
+   * 绘制蒙层
+   */
   drawMask() {
     this.canvasContext2.clearRect(0, 0, this.imageInfo?.size.width, this.imageInfo?.size.height);
     this.canvasContext2.fillStyle = 'rgba(0,0,0,0.7)';
@@ -159,7 +167,9 @@ export struct ImageEdit {
       this.clipRect.width, this.clipRect.height);
   }
 
-  // 绘制裁剪框
+  /**
+   * 绘制裁剪框
+   */
   drawClipImage() {
     this.canvasContext.clearRect(0, 0, this.clipRect.width, this.clipRect.height);
     this.canvasContext.lineWidth = 6;
@@ -200,7 +210,9 @@ export struct ImageEdit {
     this.canvasContext.stroke();
   }
 
-  // 获取pixelMap与imageInfo
+  /**
+   * 初始化裁剪图片
+   */
   async initData() {
     fs.open(this.param.data.uri, fs.OpenMode.READ_ONLY).then(async (file) => {
       const imageSource: image.ImageSource = image.createImageSource(file.fd);
@@ -224,7 +236,9 @@ export struct ImageEdit {
     });
   }
 
-  // 裁剪图片
+  /**
+   * 裁剪图片
+   */
   async clipImage() {
     let x = this.clipRect.x - this.initPosition.x;
     let y = this.clipRect.y - this.initPosition.y;
@@ -239,7 +253,11 @@ export struct ImageEdit {
     })
   }
 
-  // 裁剪框位置和大小变化 初始位置为图片的初始坐标 移动的坐标
+  /**
+   * 裁剪框位置和大小变化 初始位置为图片的初始坐标 移动的坐标
+   * @param moveX
+   * @param moveY
+   */
   moveClipCanvas(moveX: number, moveY: number) {
     let clipRect: RectPosition = {
       x: this.clipRect.x,
