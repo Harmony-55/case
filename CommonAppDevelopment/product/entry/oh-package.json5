@@ -273,6 +273,8 @@
     "@ohos/customanimationtab": "file:../../feature/customanimationtab",
     // 状态栏动画
     "@ohos/statusbaranimation": "file:../../feature/statusbaranimation",
+    // 纵向横向列表联动
+    "@ohos/verticalhorizontallinkage": "file:../../feature/verticalhorizontallinkage",
     //AI图片文字智能识别
     "@ohos/addressrecognize": "file:../../feature/addressrecognize"
   }
