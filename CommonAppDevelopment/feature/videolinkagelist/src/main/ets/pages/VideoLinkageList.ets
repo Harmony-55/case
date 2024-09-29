@@ -426,11 +426,9 @@ struct NewsListView {
       LazyForEach(this.newsList, (news: NewsItem, index: number) => {
         ListItem() {
           Row() {
-            Image($r('app.media.video_linkage_list_play'))
+            Image(this.currentIndex === index ? $r('app.media.video_linkage_list_play_selected') : $r('app.media.video_linkage_list_play'))
               .height($r('app.integer.video_linkage_list_item_name_height'))
               .margin({ right: $r('app.integer.video_linkage_list_item_icon_margin') })
-              .fillColor(this.currentIndex === index ? $r('app.color.video_linkage_list_item_selected') :
-              $r("app.color.video_linkage_list_default_color"))
             Text(news.newsName)
               .layoutWeight(Constants.LAYOUT_WEIGHT)// 内容超出文本宽度显示省略号，当前处于选中状态时在一行内滚动
               .maxLines(Constants.MAX_LINES)
