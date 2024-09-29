@@ -583,8 +583,8 @@
       "srcPath": "./feature/statusbaranimation"
     },
     {
-      "name": "verticalhorizontallinkage",
-      "srcPath": "./feature/verticalhorizontallinkage"
+      "name": "addressrecognize",
+      "srcPath": "./feature/addressrecognize"
     }
   ]
 }
