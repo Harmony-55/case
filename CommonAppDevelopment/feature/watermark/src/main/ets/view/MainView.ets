@@ -23,7 +23,9 @@ import { display } from '@kit.ArkUI';
 import { logger } from '@ohos/base';
 import { createWaterMarkView } from './WaterMarkView';
 import { FeatureData, ImageData } from '../model/MockData';
-import { FeatureDataType, ImageDataType } from '../model/DataType';
+import { DataType, FeatureDataType, ImageDataType, VideoDataType } from '../model/DataType';
+import {MP4Parser} from "@ohos/mp4parser";
+import {ICallBack} from "@ohos/mp4parser";
 
 const CONTEXT: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
 const DURATION: number = 300;
@@ -35,10 +37,10 @@ const DURATION: number = 300;
 @AppRouter({ name: "watermark/MainView" })
 @Component
 export struct MainView {
-  @State imageDataSource: ImageDataType[] = ImageData;
+  @State imageDataSource: DataType[] = ImageData;
   @State imageScale: number = 1; // 初始化放大比例
   @State pixelMap: image.PixelMap | undefined = undefined; // pixelMap对象
-  @State imageSource: Resource = $r("app.media.water_mark_image_1");
+  @State source: Resource = $r("app.media.water_mark_image_1");
   @State currentIndex: number = 0;
   @State isShow: boolean = false; // 控制班模态页面的显示
   @State translateY: number = 0;
@@ -66,7 +68,7 @@ export struct MainView {
    * 添加水印
    */
   addWaterMark() {
-    CONTEXT.resourceManager.getMediaContent(this.imageSource.id, (error, value) => {
+    CONTEXT.resourceManager.getMediaContent(this.source.id, (error, value) => {
       if (error) {
         return;
       }
@@ -122,6 +124,65 @@ export struct MainView {
         })
       })
     })
+  }
+
+  async addVideoWaterMark() {
+    let getLocalDirPath = getContext(this).cacheDir + "/";
+
+    let videoBuffer: ArrayBuffer = this.uint8ArrayToBuffer(getContext(this).resourceManager.getMediaContentSync($r("app.media.water_mark_video_1")))
+    let cacheVideoPath = getLocalDirPath + "testVideo.mp4"
+
+    let waterMarkBuffer: ArrayBuffer = this.uint8ArrayToBuffer(getContext(this).resourceManager.getMediaContentSync($r("app.media.water_mark_chat")))
+    let cacheWaterMarkPath = getLocalDirPath + "testWaterMark.png"
+
+    let cacheVideo = fs.openSync(cacheVideoPath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+    fs.truncateSync(cacheVideo.fd)
+    fs.writeSync(cacheVideo.fd, videoBuffer);
+    fs.closeSync(cacheVideo.fd);
+
+    let cacheWaterMark = fs.openSync(cacheWaterMarkPath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+    fs.truncateSync(cacheWaterMark.fd)
+    fs.writeSync(cacheWaterMark.fd, waterMarkBuffer);
+    fs.closeSync(cacheWaterMark.fd);
+
+    let outVideoPath: string = getLocalDirPath + "outVideo.mp4"
+    let outVideoFile = fs.openSync(outVideoPath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE)
+    fs.truncateSync(outVideoFile.fd)
+    fs.close(outVideoFile.fd)
+
+    let ffmpegCmd = `ffmpeg -y -i ${cacheVideoPath} -loop 1 -i ${cacheWaterMarkPath} -filter_complex [1:v]rotate=a='t*PI':ow='rotw(PI/4)':oh='roth(PI/4)':fillcolor='none'[out],[0:v][out]overlay=x=100:y=100:shortest=1 ${outVideoPath}`
+    let phAccessHelper = photoAccessHelper.getPhotoAccessHelper(CONTEXT);
+    let photoType: photoAccessHelper.PhotoType = photoAccessHelper.PhotoType.VIDEO
+    let uri = ""
+    uri = await phAccessHelper.createAsset(photoType, 'mp4')
+
+    let callBack: ICallBack = {
+      callBackResult: async(code: number) => {
+        let filet = fs.openSync(outVideoPath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE)
+        let stat = fs.statSync(outVideoPath)
+        let buf = new ArrayBuffer(stat.size)
+        fs.readSync(filet.fd, buf)
+        fs.close(filet.fd)
+        try {
+          let filett = fs.openSync(uri, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE)
+          fs.truncateSync(filett.fd)
+          fs.writeSync(filett.fd, buf);
+          fs.closeSync(filett.fd);
+        } catch (err) {
+          console.error(`createAsset failed, error: ${err.code}, ${err.message}`);
+        }
+      }
+    }
+
+    try {
+      MP4Parser.ffmpegCmd(ffmpegCmd, callBack)
+    } catch (e) {
+      console.log(JSON.stringify(e))
+    }
+  }
+
+  uint8ArrayToBuffer(array: Uint8Array): ArrayBuffer {
+    return array.buffer.slice(array.byteOffset, array.byteLength + array.byteOffset)
   }
 
   build() {
@@ -189,33 +250,51 @@ export struct MainView {
     Stack() {
       Column() {
         Swiper() {
-          ForEach(this.imageDataSource, (item: ImageDataType, index: number) => {
-            Image(item.imageSource)
-              .width('100%')
-              .height($r('app.integer.water_mark_show_image_height'))
-              .draggable(false)
-              .gesture(
-                LongPressGesture()
-                  .onAction(() => {
-                    this.isShow = true;
-                    animateTo({ curve: Curve.Friction, duration: DURATION }, () => {
-                      // 半模态页面向上偏移300
-                      this.translateY = -300;
+          ForEach(this.imageDataSource, (item: DataType, index: number) => {
+            if (item.type == 'image') {
+              Image(item.source)
+                .width('100%')
+                .height($r('app.integer.water_mark_show_image_height'))
+                .draggable(false)
+                .gesture(
+                  LongPressGesture()
+                    .onAction(() => {
+                      this.isShow = true;
+                      animateTo({ curve: Curve.Friction, duration: DURATION }, () => {
+                        // 半模态页面向上偏移300
+                        this.translateY = -300;
+                      })
                     })
-                  })
-              )
+                )
+            } else {
+              Video({
+                src: item.source,
+              })
+                .width('80%')
+                .height(200)
+                .gesture(
+                  LongPressGesture()
+                    .onAction(() => {
+                      this.isShow = true;
+                      animateTo({ curve: Curve.Friction, duration: DURATION }, () => {
+                        // 半模态页面向上偏移300
+                        this.translateY = -300;
+                      })
+                    })
+                )
+            }
           })
         }
         .height($r('app.integer.water_mark_show_image_height'))
         .indicator(false)
         .onChange((index: number) => {
-          this.imageSource = this.imageDataSource[index].imageSource;
+          this.source = this.imageDataSource[index].source;
           this.currentIndex = index;
         })
 
         // 自定义导航点
         Row() {
-          ForEach(this.imageDataSource, (item: ImageDataType, index: number) => {
+          ForEach(this.imageDataSource, (item: DataType, index: number) => {
             Text()
               .width($r('app.integer.water_mark_indicator_size'))
               .height($r('app.integer.water_mark_indicator_size'))
@@ -274,12 +353,16 @@ export struct MainView {
               .backgroundColor(Color.White)
               .layoutDirection(SecurityComponentLayoutDirection.VERTICAL)
               .borderRadius($r('app.integer.water_mark_save_button_border_radius'))
-              .onClick((event: ClickEvent, result: SaveButtonOnClickResult) => {
+              .onClick(async (event: ClickEvent, result: SaveButtonOnClickResult) => {
                 console.info(`mast SaveButtonOnClickResult.${JSON.stringify(result)}`); //符合条件则进入
                 this.isShow = false;
                 if (result === SaveButtonOnClickResult.SUCCESS) {
                   try {
-                    this.addWaterMark();
+                    if (this.imageDataSource[this.currentIndex].type == 'image') {
+                      this.addWaterMark();
+                    } else {
+                      this.addVideoWaterMark()
+                    }
                     this.hideHalfModule();
                   } catch (err) {
                     console.info(`mast the err is ${err.code},errMessage:${err.message}`);
