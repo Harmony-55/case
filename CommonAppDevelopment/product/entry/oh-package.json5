@@ -266,6 +266,16 @@
     // 使用ArkUI的FrameNode扩展实现动态布局类框架
     "@ohos/customdecoration": "file:../../feature/customdecoration",
     // 滑动视频自动播放
-    "@ohos/videolistautoplay": "file:../../feature/videolistautoplay"
+    "@ohos/videolistautoplay": "file:../../feature/videolistautoplay",
+    // 编辑收货地址案例
+    "@ohos/editaddress": "file:../../feature/editaddress",
+    // 自定义动效tab
+    "@ohos/customanimationtab": "file:../../feature/customanimationtab",
+    // 状态栏动画
+    "@ohos/statusbaranimation": "file:../../feature/statusbaranimation",
+    // 纵向横向列表联动
+    "@ohos/verticalhorizontallinkage": "file:../../feature/verticalhorizontallinkage",
+    // 群头像拼接案例
+    "@ohos/groupavatar": "file:../../feature/groupavatar"
   }
 }

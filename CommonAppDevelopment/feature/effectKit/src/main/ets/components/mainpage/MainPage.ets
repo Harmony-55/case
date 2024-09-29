@@ -108,7 +108,7 @@ export struct MainPage {
           const buffer = fileData.buffer as ArrayBuffer;
           // 创建imageSource
           const imageSource: image.ImageSource = image.createImageSource(buffer);
-          // 创建pixeMap
+          // 创建pixelMap
           const pixelMap: image.PixelMap = await imageSource.createPixelMap();
 
           effectKit.createColorPicker(pixelMap, (err, colorPicker) => {
