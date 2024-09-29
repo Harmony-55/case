@@ -585,6 +585,10 @@
     {
       "name": "verticalhorizontallinkage",
       "srcPath": "./feature/verticalhorizontallinkage"
+    },
+    {
+      "name": "collapsemenu",
+      "srcPath": "./feature/collapsemenu",
     }
   ]
 }

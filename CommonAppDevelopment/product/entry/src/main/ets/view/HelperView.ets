@@ -15,7 +15,7 @@
 import { PanPositionModel } from '../model/PanPositionModel';
 import { connection } from '@kit.NetworkKit';
 import { promptAction, window } from '@kit.ArkUI';
-import { createNWeb, getNWeb, stopWebLoad } from '../common/utils/NWebUtils';
+import { createNWeb, getNWeb, stopWebLoad } from '@ohos/base';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { HelperConstants } from '../constants/HelperConstants';
 import { waterFlowData } from '../data/WaterFlowData';
