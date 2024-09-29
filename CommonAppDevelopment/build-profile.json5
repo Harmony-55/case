@@ -584,7 +584,7 @@
     },
     {
       "name": "verticalhorizontallinkage",
-      "srcPath": "./feature/verticalhorizontallinkage",
+      "srcPath": "./feature/verticalhorizontallinkage"
     }
   ]
 }
