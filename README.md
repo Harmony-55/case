@@ -79,6 +79,12 @@
 
 **下面是详细的案例列表：**
 
+#### 142.横向纵向列表联动案例（0929更新）
+
+本案例展示了主要通过[List](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V2/ts-container-list-0000001477981213-V2)组件绑定[Scroller](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V2/ts-container-scroll-0000001427902480-V2)滚动控制器和[LazyForEach](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V2/arkts-rendering-control-lazyforeach-0000001524417213-V2)数据懒加载来实现纵向横向列表联动，多用于汽车参数对比，股票信息查看。[详细说明文档](./CommonAppDevelopment/feature/verticalhorizontallinkage/README.md)<br>
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/vertical_horizontal_linkage.gif" width="200">
+
 #### 141.状态栏动画实现案例（0928更新）
 
 本案例展示了状态栏的动态交互效果。通过监听页面滚动事件 `onDidScroll`，随着页面的上下滚动，实现状态栏颜色的变化。搜索框会在滚动时流畅地展开或收起，并伴有自然的透明度过渡效果。[详细说明文档](./CommonAppDevelopment/feature/statusbaranimation/README.md)
@@ -1054,6 +1060,7 @@ TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不�
    |   |---videolistautoplay                 // 滑动视频自动播放
    |   |---editaddress                       // 编辑收货地址案例
    |   |---customdrawtabbar                  // 自定义TabBar页签凸起和凹陷案例
+   |   |---verticalhorizontallinkage         // 横向纵向列表联动案例
    |---libs
    |---product 
    |   |---entry                             // 产品定制层-应用入口
