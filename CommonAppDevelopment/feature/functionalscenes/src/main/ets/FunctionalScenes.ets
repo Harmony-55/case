@@ -14,7 +14,7 @@
  */
 
 import { display } from '@kit.ArkUI';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 import { SceneModuleInfo } from './model/SceneModuleInfo';
 import { WaterFlowDataSource } from './model/WaterFlowDataSource';
 import { TAB_DATA, TabDataModel } from './model/TabsData';
@@ -66,9 +66,6 @@ export struct FunctionalScenes {
           .onClick(() => {
             this.tabsIndex = item.id;
             this.tabsController.changeIndex(item.id);
-            if (item.id > 2) {
-              this.scrollController.scrollToIndex(item.id);
-            }
           })
       })
     }
@@ -156,8 +153,9 @@ export struct FunctionalScenes {
       })
       .barWidth(0)
       .barHeight(0)
-      .onChange((index: number) => {
-        this.tabsIndex = index;
+      .onAnimationStart((index: number, targetIndex: number) => {
+        this.tabsIndex = targetIndex;
+        this.scrollController.scrollToIndex(targetIndex, true, ScrollAlign.START);
       })
     }
     .padding({ bottom: $r('app.integer.functional_scenes_water_flow_padding_bottom') })
@@ -177,12 +175,14 @@ export struct FunctionalScenes {
 @Reusable
 @Component
 struct methodPoints {
-  @State listData: SceneModuleInfo = new SceneModuleInfo($r("app.media.functional_scenes_address_exchange"), '地址交换动画', new RouterInfo('@ohos/addressexchange', 'AddressExchangeView'), '动效')
+  @State listData: SceneModuleInfo = new SceneModuleInfo($r("app.media.functional_scenes_address_exchange"), '地址交换动画', 'addressexchange/AddressExchangeView', '动效')
   @State screenW: number = px2vp(display.getDefaultDisplaySync().width);
   @State isNeedClear: boolean = false;
   private deviceSize: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
   // 当前屏幕折叠态（仅折叠屏设备下有效）
   curFoldStatus: display.FoldStatus = display.FoldStatus.FOLD_STATUS_UNKNOWN;
+  // 从AppStorage中获取设别类别，判断是否为折叠屏
+  isFoldable: boolean | undefined = AppStorage.get('isFoldable');
 
   aboutToAppear(): void {
     if (display.isFoldable()) {
@@ -281,7 +281,7 @@ struct methodPoints {
       angle: 180,
       colors: [['#CCDFFF', 0], ['#F3F4F7', 1]]
     })
-    .width($r('app.integer.functional_scenes_item_width'))
+    .width(this.isFoldable ? $r('app.integer.functional_scenes_item_foldable_width') : $r('app.integer.functional_scenes_item_width'))
     .borderRadius($r('app.string.functional_scenes_main_page_list_borderRadius'))
     .margin({
       top: $r('app.string.functional_scenes_item_gap_half'),
@@ -294,7 +294,7 @@ struct methodPoints {
       }
       if (this.listData !== undefined) {
         // 点击瀑布流Item时，根据点击的模块信息，将页面放入路由栈
-        DynamicsRouter.push(this.listData.routerInfo, this.listData.param);
+        DynamicsRouter.pushUri(this.listData.appUri,this.listData.param);
       }
     })
   }

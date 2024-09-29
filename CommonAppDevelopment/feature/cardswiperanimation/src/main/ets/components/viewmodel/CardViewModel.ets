@@ -41,9 +41,12 @@ export default struct CardComponent {
   cardIndex: number = 0;
   // Swiper 当前显示的卡片序号
   @Prop showingCard: number = 0;
+  // 数据源对应的缩放数组
+  @Prop scaleList: number[] = [];
 
   aboutToAppear(): void {
-    if ((display.isFoldable() && display.getFoldStatus() === display.FoldStatus.FOLD_STATUS_EXPANDED) || this.screenW >= this.DEVICESIZE) {
+    if ((display.isFoldable() && display.getFoldStatus() === display.FoldStatus.FOLD_STATUS_EXPANDED) ||
+      this.screenW >= this.DEVICESIZE) {
       this.isTablet = true;
     } else {
       this.isTablet = false;
@@ -68,12 +71,12 @@ export default struct CardComponent {
         })
         // TODO 知识点：geometryTransition通过id参数绑定两个组件转场关系，实现一镜到底动画
         .geometryTransition(this.cardIndex.toString(), { follow: true })
-        .transition(TransitionEffect.OPACITY.animation({ duration: Constants.DURATION, curve: Curve.Friction }))
         .margin({ left: this.cardOffset })
         .animation({
           curve: Curve.Friction,
           duration: Constants.DURATION
         })
+        .scale({ x: this.scaleList[this.cardIndex], y: this.scaleList[this.cardIndex] })
         .onClick(() => {
           // 使点击Swiper两侧的图片无效
           if (this.cardIndex !== this.showingCard) {
@@ -85,7 +88,13 @@ export default struct CardComponent {
         .bindContentCover(
           this.isPhotoShow,
           this.photoShowBuilder(this.cardInfo.src, this.cardIndex.toString()),
-          { backgroundColor: $r('app.color.photo_preview_build_background'), modalTransition: ModalTransition.ALPHA }
+          {
+            backgroundColor: $r('app.color.photo_preview_build_background'),
+            modalTransition: ModalTransition.ALPHA,
+            transition: TransitionEffect.OPACITY.animation({
+              duration: Constants.DURATION, curve: Curve.Friction
+            })
+          }
         )
         .onTouch((event) => {
           if (event) {
@@ -119,10 +128,9 @@ export default struct CardComponent {
     .onClick(() => {
       this.animateFunc();
     })
-    .transition(TransitionEffect.asymmetric(
-      TransitionEffect.opacity(Constants.OPACITY),
-      TransitionEffect.OPACITY
-    ))
+    .transition(TransitionEffect.OPACITY.animation({
+      duration: Constants.DURATION, curve: Curve.Friction
+    }))
   }
 
   animateFunc() {

@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
+import { AppRouter } from '@ohos/dynamicsrouter';
 import { PullToRefresh, PullToRefreshConfigurator } from '@ohos/pulltorefresh';
 
 // 定义时间轴类型
@@ -23,12 +23,15 @@ interface TimeLineInfo {
   text: string;
 }
 
+// 图片初始高度
+const IMAGE_TOP_INIT_VALUE = -100;
+
 /**
  * 实现步骤：
  * 1. 下拉刷新效果：通过 PullToRefresh 组件实现，通过onAreaChange接口计算图片下拉高度。
  * 2. 时间轴效果：时间轴部分：通过设置Column的bordier属性，只设置左边框实现。时间轴节点：样式通过设置borderRadius属性实现，位置通过设置margin的top实现偏移显示。
  */
-
+@AppRouter({ name: "refreshtimeline/RefreshTimeLine" })
 @Component
 export struct RefreshTimeLine {
   // PullToRefresh组件必需参数
@@ -189,10 +192,10 @@ export struct RefreshTimeLine {
     }
     .width($r('app.string.refreshtimeline_one_hundred_percent'))
     .height($r('app.string.refreshtimeline_one_hundred_percent'))
-    // TODO: 性能知识点：onScroll属于频繁回调接口，应该避免在内部进行冗余和耗时操作，例如避免打印日志
-    .onScroll((scrollOffset: number) => {
+    // TODO: 性能知识点：onDidScroll属于频繁回调接口，应该避免在内部进行冗余和耗时操作，例如避免打印日志
+    .onDidScroll((scrollOffset: number) => {
       // 获取List上滑的高度，控制图片上滑的高度
-      this.imgMarginTop -= scrollOffset;
+      this.imgMarginTop = IMAGE_TOP_INIT_VALUE - this.scroller.currentOffset().yOffset;
     })
     // TODO: 性能知识点：onAreaChange回调监听接口: 组件位置变化时，每一帧都会触发回调，属于频繁回调接口，内部需要避免打印日志等耗时操作
     .onAreaChange((oldValue, newValue) => {
@@ -203,12 +206,3 @@ export struct RefreshTimeLine {
     .edgeEffect(EdgeEffect.None) // 必须设置列表为滑动到边缘无效果
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getRefreshTimeLine(): void {
-  RefreshTimeLine();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.REFRESH_TIME_LINE, wrapBuilder(getRefreshTimeLine));

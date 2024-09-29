@@ -39,21 +39,27 @@ import {
 import { eventSubscription } from '@ohos/applicationexception/Index';
 import { preloadSOByTaskPool } from '@ohos/nativerawfile/Index';
 import { GlobalContext } from '@ohos/danmakuflamemaster';
+import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 
 const TAG = 'EntryAbility'
 // 资源异常枚举
 const RESOURCE_CONTROL: number = 7;
 // 网络PDF文件路径，其中“#toolbar=0”屏蔽Web组件的工具栏
-const REMOTE_URL: string = 'https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/webpdfviewer/src/main/resources/rawfile/sample.pdf#toolbar=0';
+const REMOTE_URL: string =
+  'https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/webpdfviewer/src/main/resources/rawfile/sample.pdf#toolbar=0';
 
 registryDocumentViewPickerFn(); // napi封装ets
 
 export default class EntryAbility extends UIAbility {
   // napi封装ets
   abilityID: string = generateAbilityID();
+  private mWindow!: window.Window;
 
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
     logger.info(TAG, '%{public}s', 'Ability onCreate');
+    DynamicsRouter.routerInit({
+      libPrefix: "@ohos", mapPath: "routerMap"
+    }, this.context);
     // TODO：需求：待系统查杀类型需求开发，补充查杀系统枚举类型
     if (launchParam.lastExitReason === RESOURCE_CONTROL) {
     }
@@ -84,6 +90,7 @@ export default class EntryAbility extends UIAbility {
   onWindowStageCreate(windowStage: window.WindowStage): void {
     // Main window is created, set main page for this ability
     logger.info(TAG, '%{public}s', 'Ability onWindowStageCreate');
+    this.mWindow = windowStage.getMainWindowSync();
 
     // 加载应用入口页面
     windowStage.loadContent('pages/EntryView', (err, data) => {
@@ -109,9 +116,9 @@ export default class EntryAbility extends UIAbility {
       // 窗口内容规避的底部安全区高度
       let bottomHeight = 0;
       // 获取窗口内容规避的区域在componentstack里使用
-      let type = window.AvoidAreaType.TYPE_SYSTEM;
+      const type = window.AvoidAreaType.TYPE_SYSTEM;
       try {
-        let avoidArea = windowClass.getWindowAvoidArea(type);
+        const avoidArea = windowClass.getWindowAvoidArea(type);
         console.info('Succeeded to obtain the area. Cause:' + JSON.stringify(avoidArea));
         statusHeight = avoidArea.topRect.height;
         bottomHeight = avoidArea.bottomRect.height
@@ -129,21 +136,51 @@ export default class EntryAbility extends UIAbility {
       let displayClass: display.Display | null = null;
       try {
         displayClass = display.getDefaultDisplaySync();
+        console.info('Succeeded to obtain the default display object. Code: ' + JSON.stringify(displayClass));
         screenHeight = displayClass.height;
       } catch (exception) {
         console.error('Failed to obtain the default display object. Code: ' + JSON.stringify(exception));
       }
-      console.error('Succeeded to obtain the default display object. Code: ' + JSON.stringify(displayClass));
       // 存储当前窗口高度
       AppStorage.setOrCreate('screenHeight', screenHeight);
 
       // TODO: 知识点：设置监听键盘变化，控制虚拟键盘抬起时页面避让
-      let bottomAvoidArea = windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR).bottomRect.height;
-      windowClass.on('keyboardHeightChange',(data)=>{
-        AppStorage.setOrCreate('keyboardHeight',data - bottomAvoidArea);
+      const bottomAvoidArea = windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR)
+        .bottomRect
+        .height;
+      windowClass.on('keyboardHeightChange', (data) => {
+        if (data > 0) {
+          AppStorage.setOrCreate('keyboardHeight', data - bottomAvoidArea);
+        } else {
+          AppStorage.setOrCreate('keyboardHeight', 0);
+        }
+        logger.info(TAG, 'keyboardHeight data:' + data.toString() + ',bottomAvoidArea:' +
+        bottomAvoidArea.toString());
       })
+
+      // window的宽度
+      let windowWidth: number = 0;
+      try {
+        const windowProperties = windowClass.getWindowProperties();
+        windowWidth = windowProperties.windowRect.width;
+        console.info("Succeeded to obtain the window properties. Window width: ", windowWidth)
+      } catch (exception) {
+        console.error('Failed to obtain the window properties. Code: ' + JSON.stringify(exception));
+      }
+      AppStorage.setOrCreate("windowWidth", windowWidth);
     });
 
+    globalThis.setOrientation = async (orientation: window.Orientation): Promise<void> => {
+      // 设置导航栏、状态栏不显示，从而达到沉浸式效果
+      await this.mWindow.setWindowSystemBarEnable(['status', 'navigation']);
+      // 设置窗口的显示方向
+      await this.mWindow.setPreferredOrientation(orientation);
+    };
+    // 订阅窗口尺寸变化
+    this.mWindow.on('windowSizeChange', (size: window.Size) => {
+      console.info(`onWindowSizeChange: size = ${JSON.stringify(size)}`);
+      AppStorage.setOrCreate('windowSize', size);
+    });
     // 获取当前的颜色模式并保存
     AppStorage.setOrCreate('currentColorMode', this.context.config.colorMode);
     // 保存windowStage供fitfordarkmode的har包中FitForDarkPage.ets中setStatusBar方法修改状态栏颜色。

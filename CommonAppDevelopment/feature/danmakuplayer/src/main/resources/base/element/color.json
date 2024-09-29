@@ -31,6 +31,10 @@
     {
       "name": "danmaku_player_switchPoint_color",
       "value": "#FFFFFF"
+    },
+    {
+      "name": "danmaku_player_seek_to_dialog_background",
+      "value": "#55bcbcbc"
     }
   ]
 }

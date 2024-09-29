@@ -15,6 +15,8 @@
 
 export class HelperConstants {
   static readonly HELPER_URL_PROTOTYPE: string = "https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/{placeholder}/README.md";
+  static readonly HELPER_URL_PROTOTYPE_PERFERMANCE: string = "https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/perfermance/{placeholder}/README.md";
+  static readonly HELPER_URL_MPCHARTS_HEALTH: string = "https://gitee.com/harmonyos-cases/cases/tree/master/CommonAppDevelopment/feature/barchart/src/main/ets/health/README.md";
   static readonly HELPER_URL_HOME: string = "https://gitee.com/harmonyos-cases/cases/blob/master/README.md";
   static readonly ANIMATION_DURATION: number = 300;
 }

@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
-import Constants from "../constants/Constants";
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import Constants from '../constants/Constants';
 
 /**
  * 投票组件，使用显示动画以及绘制组件实现
@@ -23,6 +23,7 @@ import Constants from "../constants/Constants";
  * 2、使用绘制组件中的Polygon实现胶囊块中间被分割的效果。中间的间隙有两个状态：1、未投票时是个宽度比较大的平行四边形，且有PK两字；2、投票后是个宽度很窄的平行四边形，且PK两字消失。
  * 3、计算投票比例作为左右图形宽度，且定义动画效果。
  */
+@AppRouter({ name: "votingcomponent/VotingComponent" })
 @Component
 export struct VotingComponent {
   // 投票组件下方提示的内容
@@ -175,8 +176,7 @@ export struct VotingComponent {
           // TODO：知识点3：使用绘制组件Polygon投票组件中间的平行四边形空隙效果
           Polygon()
             .points(this.points)
-            .fill(Color.White)
-            .stroke(Color.White)
+            .fill($r("app.color.voting_component_pk"))
             .antiAlias(true)
             .width($r("app.integer.voting_component_polygon_width"))
             .height($r("app.integer.voting_component_polygon_height"))
@@ -220,14 +220,3 @@ export struct VotingComponent {
     .justifyContent(FlexAlign.Center)
   }
 }
-
-/**
- * 创建WrappedBuilder对象，动态路由跳转时构建页面
- */
-@Builder
-export function getVotingComponent(): void {
-  VotingComponent();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.VOTING_COMPONENT, wrapBuilder(getVotingComponent));

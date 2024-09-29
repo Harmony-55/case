@@ -12,8 +12,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 
+@AppRouter({ name: "transitionanimation/SubDetailPage" })
 @Component
 export struct SubDetailPage {
   build() {
@@ -30,18 +31,7 @@ export struct SubDetailPage {
         DynamicsRouter.navPathStack.pop(true);
       })
 
-      Column() {
-        Text($r("app.string.transition_animation_sub_page_description"))
-      }
+      Text($r("app.string.transition_animation_sub_page_description"))
     }
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getSubDetailPageView(): void {
-  SubDetailPage();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.TRANSITION_ANIMATION_SUB_Detail, wrapBuilder(getSubDetailPageView));

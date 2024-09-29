@@ -16,7 +16,7 @@
 import { ToDo } from '../model/ToDo';
 import { ToDoListItem } from './ToDoListItem';
 import promptAction from '@ohos.promptAction';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { STYLE_CONFIG } from '../model/ConstData';
 
 /*
@@ -33,6 +33,7 @@ function imageStyle() {
   .margin(STYLE_CONFIG.IMAGE_MARGIN)
 }
 
+@AppRouter({ name: "pendingitems/ToDoList" })
 @Component
 export struct ToDoList {
   @State toDoData: ToDo[] = []; // 待办事项
@@ -153,12 +154,3 @@ export struct ToDoList {
     promptAction.showToast({ message: $r('app.string.pendingitems_deleted') });
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getToDoList(): void {
-  ToDoList();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.PENDING_ITEMS, wrapBuilder(getToDoList));

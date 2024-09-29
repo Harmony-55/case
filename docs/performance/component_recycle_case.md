@@ -32,266 +32,355 @@
 ```ts
 @Entry
 @Component
-struct ReduceLevel {
-  private data: BasicDateSource = new BasicDateSource();
-
+struct lessEmbeddedComponent {
   aboutToAppear(): void {
-    for (let index = 0; index < 30; index++) {
-      this.data.pushData(index.toString())
-    }
+    getFriendMomentFromRawfile();
   }
 
   build() {
     Column() {
-      List() {
-        LazyForEach(this.data, (item: string) => {
+      List({ space: ListConstants.LIST_SPACE }) {
+        LazyForEach(momentData, (moment: FriendMoment) => {
           ListItem() {
-            //反例 使用自定义组件
-            ComponentA({ desc: item })
+            OneMomentNoBuilder({moment: moment})
           }
-        }, (item: string) => item)
+        }, (moment: FriendMoment) => moment.id)
       }
+      .cachedCount(Constants.CACHED_COUNT)
     }
   }
 }
 
 @Reusable
 @Component
-struct ComponentA {
-  @State desc: string = '';
-
-  aboutToReuse(params: ESObject): void {
-    this.desc = params.desc as string;
-  }
-
+export struct OneMomentNoBuilder {
+  @Prop moment: FriendMoment;
+    
+  // 无需对@Prop修饰的变量进行aboutToReuse赋值，因为这些变量是由父组件传递给子组件的。如果在子组件中重新赋值这些变量，会导致重用的组件的内容重新触发状态刷新，从而降低组件的复用性能。
   build() {
+    ...
     // 在复用组件中嵌套使用自定义组件
-    ComponentB({ desc: this.desc })
+    Row() {
+        InteractiveButton({
+          imageStr: $r('app.media.ic_share'),
+          text: $r('app.string.friendMomentsPage_share')
+        })
+        Blank()
+        InteractiveButton({
+          imageStr: $r('app.media.ic_thumbsup'),
+          text: $r('app.string.friendMomentsPage_thumbsup')
+        })
+        Blank()
+        InteractiveButton({
+          imageStr: $r('app.media.ic_message'),
+          text: $r('app.string.friendMomentsPage_message')
+        })
+    }
+    ...
   }
 }
-
 
 @Component
-struct ComponentB {
-  @State desc: string = '';
+export struct InteractiveButton {
+  @State imageStr: ResourceStr;
+  @State text: ResourceStr;
+
   // 嵌套的组件中也需要实现aboutToReuse来进行UI的刷新
-  aboutToReuse(params: ESObject): void {
-    this.desc = params.desc as string;
+  aboutToReuse(params: Record<string, Object>): void {
+    this.imageStr = params.imageStr as ResourceStr;
+    this.text = params.text as ResourceStr;
   }
 
   build() {
-    Column() {
-      Text('子组件' + this.desc)
-        .fontSize(30)
-        .fontWeight(30)
+    Row() {
+      Image(this.imageStr)
+      Text(this.text)
     }
+    .alignItems(VerticalAlign.Center)
   }
 }
+
 ```
 
-上述反例的操作中，在复用的自定义组件中嵌套了新的自定义组件。ArkUI中使用自定义组件时，在build阶段将在在后端FrameNode树创建一个相应的CustomNode节点，在渲染阶段时也会创建对应的RenderNode节点。会造成组件复用下，CustomNode创建和和RenderNod渲染e的耗时。且嵌套的自定义组件ComponentB，也需要实现aboutToReuse来进行数据的刷新。
+上述反例的操作中，在复用的自定义组件中嵌套了新的自定义组件。ArkUI中使用自定义组件时，在build阶段将在在后端FrameNode树创建一个相应的CustomNode节点，在渲染阶段时也会创建对应的RenderNode节点。会造成组件复用下，CustomNode创建和和RenderNod渲染的耗时。且嵌套的自定义组件InteractiveButton，也需要实现aboutToReuse来进行数据的刷新。
+
+优化前，以11号列表项复用过程为例，观察Trace信息，看到该过程中需要逐个实现所有嵌套组件InteractiveButton中aboutToReuse回调，导致复用时间较长，BuildLazyItem耗时7ms。
+
+![noBuilder](./pic/component_recycle_case/noBuilder.png)
 
 正例：
 
 ```ts
 @Entry
 @Component
-struct ReduceLevel {
-  private data: BasicDateSource = new BasicDateSource();
-
+struct lessEmbeddedComponent {
   aboutToAppear(): void {
-    for (let index = 0; index < 30; index++) {
-      this.data.pushData(index.toString())
-    }
+    getFriendMomentFromRawfile();
   }
 
   build() {
     Column() {
-      List() {
-        LazyForEach(this.data, (item: string) => {
+      TopBar()
+      List({ space: ListConstants.LIST_SPACE }) {
+        LazyForEach(momentData, (moment: FriendMoment) => {
           ListItem() {
-            //  正例
-            ChildComponent({ desc: item })
+            OneMoment({moment: moment})
           }
-        }, (item: string) => item)
+        }, (moment: FriendMoment) => moment.id)
       }
+      .cachedCount(Constants.CACHED_COUNT)
     }
   }
 }
 
-// 正例 使用组件复用
 @Reusable
 @Component
-struct ChildComponent {
-  @State desc: string = '';
-
-  aboutToReuse(params: Record<string, Object>): void {
-    this.desc = params.desc as string;
-  }
+export struct OneMoment {
+  @Prop moment: FriendMoment;
 
   build() {
-    Column() {
-      // 使用@Builder，可以减少自定义组件创建和渲染的耗时
-      ChildComponentBuilder({ paramA: this.desc })
+    ...
+    // 使用@Builder，可以减少自定义组件创建和渲染的耗时
+    Row() {
+        interactiveButton({
+          imageStr: $r('app.media.ic_share'),
+          text: $r('app.string.friendMomentsPage_share')
+        })
+        Blank()
+        interactiveButton({
+          imageStr: $r('app.media.ic_thumbsup'),
+          text: $r('app.string.friendMomentsPage_thumbsup')
+        })
+        Blank()
+        interactiveButton({
+          imageStr: $r('app.media.ic_message'),
+          text: $r('app.string.friendMomentsPage_message')
+        })
     }
+    ...
   }
 }
 
 class Temp {
-  paramA: string = '';
+  imageStr: ResourceStr = '';
+  text: ResourceStr = '';
 }
 
 @Builder
-function ChildComponentBuilder($$: Temp) {
-  Column() {
-    // 此处使用`${}`来进行按引用传递，让@Builder感知到数据变化，进行UI刷新
-    Text(子组件 + ${$$.paramA})
-      .fontSize(30)
-      .fontWeight(30)
+export function interactiveButton($$: Temp) {
+  Row() {
+    // 此处使用$$来进行按引用传递，让@Builder感知到数据变化，进行UI刷新
+    Image($$.imageStr)
+    Text($$.text)
   }
 }
 ```
 
 上述正例的操作中，在复用的自定义组件中用@Builder来代替了自定义组件。避免了CustomNode节点创建和RenderNode渲染的耗时。
 
+**优化效果**
+
+在正反例中，针对列表滑动场景中单个列表项中的三个交互按钮，反例中采用了自定义组件方式实现，正例中采用了自定义构建函数方式实现。
+
+优化后，11号列表项复用时，不再需要需要逐个实现所有嵌套组件中aboutToReuse回调，BuildLazyItem耗时3ms。可见该示例中，BuildLazyItem优化大约4ms。
+
+![useBuilder](./pic/component_recycle_case/useBuilder.png)
+
+所以，Trace数据证明，优先使用@Builder替代自定义组件，减少嵌套层级，可以利于维护切能提升页面加载速度。
+
 ## 第二板斧，优化状态管理，精准控制组件刷新范围使用
 
-### 1.使用attributeModifier精准控制组件属性的刷新，避免组件不必要的属性刷新
+### 1.使用AttributeUpdater精准控制组件属性的刷新，避免组件不必要的属性刷新
 
 复用场景常用在高频的刷新场景，精准控制组件的刷新范围可以有效减少主线程渲染负载，提升滑动性能。正反例如下：
 
 反例：
 
 ```ts
-@Entry
 @Component
-struct PreciseRefreshing {
-  @State mainContentData: VideoDataSource = new VideoDataSource(); // 视频展示列表
+export struct LessEmbeddedComponent {
+  aboutToAppear(): void {
+    momentData.getFriendMomentFromRawfile();
+  }
 
   build() {
     Column() {
-      List() {
-        LazyForEach(this.mainContentData, (item: VideoDataType) => {
+      Text('use nothing')
+      List({ space: ListConstants.LIST_SPACE }) {
+        LazyForEach(momentData, (moment: FriendMoment) => {
           ListItem() {
-            MyComponent({ authorName: item.authorName, fontSize: item.fontWeight })
+            OneMomentNoModifier({ color: moment.color })
+              .onClick(() => {
+                console.log(`my id is ${moment.id}`)
+              })
           }
-        }, (item: VideoDataType) => item.desc + item.fontWeight)
+        }, (moment: FriendMoment) => moment.id)
       }
+      .width("100%")
+      .height("100%")
+      .cachedCount(5)
     }
   }
 }
 
 @Reusable
 @Component
-export struct MyComponent {
-  ...
-  @State fontSize: number = 0;
+export struct OneMomentNoModifier {
+  @State color: string | number | Resource = "";
 
-  aboutToReuse(params: ESObject): void {
-    this.authorName = params.authorName;
-    this.fontSize = params.fontSize;
+  aboutToReuse(params: Record<string, Object>): void {
+    this.color = params.color as number;
   }
 
   build() {
-    RelativeContainer() {
-      Text(this.videoDesc)
+    Column() {
+      Text('这是标题')
+        Text('这是内部文字')
+          .fontColor(this.color)// 此处使用属性直接进行刷新，会造成Text所有属性都刷新
+          .textAlign(TextAlign.Center)
+          .fontStyle(FontStyle.Normal)
+          .fontSize(13)
+          .lineHeight(30)
+          .opacity(0.6)
+          .margin({ top: 10 })
+          .fontWeight(30)
+          .clip(false)
+          .backgroundBlurStyle(BlurStyle.NONE)
+          .foregroundBlurStyle(BlurStyle.NONE)
+          .borderWidth(1)
+          .borderColor(Color.Pink)
+          .borderStyle(BorderStyle.Solid)
+          .alignRules({
+            'top': { 'anchor': '__container__', 'align': VerticalAlign.Top },
+            'left': { 'anchor': 'image', 'align': HorizontalAlign.End }
+          })
+    }
+  }
+}
+```
+
+上述反例的操作中，通过aboutToReuse对fontColor状态变量更新，进而导致组件的全部属性进行刷新，造成不必要的耗时。因此可以考虑对需要更新的组件的属性，进行精准刷新，避免不必要的重绘和渲染。
+
+![noModifier1](./pic/component_recycle_case/noModifier1.png)
+
+优化前，由`H:ViewPU.viewPropertyHasChanged OneMomentNoModifier color 1`标签可知，OneMomentNoModifier自定义组件下的状态变量color发生变化，与之相关联的子控件数量为1，即有一个子控件发生了标脏，之后Text全部属性会进行了刷新。
+
+此时，`H:CustomNode:BuildRecycle`耗时543μs，`Create[Text]`耗时为4μs。  
+
+![noModifier2](./pic/component_recycle_case/noModifier2.png)
+
+![noModifier3](./pic/component_recycle_case/noModifier3.png)
+
+正例：
+
+```typescript
+import { AttributeUpdater } from '@ohos.arkui.modifier';
+
+export class MyTextUpdater extends AttributeUpdater<TextAttribute> {
+  private color: string | number | Resource = "";
+
+  constructor(color: string | number | Resource) {
+    super();
+    this.color = color
+  }
+
+  initializeModifier(instance: TextAttribute): void {
+    instance.fontColor(this.color) // 差异化更新
+  }
+}
+
+@Component
+export struct UpdaterComponent {
+  aboutToAppear(): void {
+    momentData.getFriendMomentFromRawfile();
+  }
+
+  build() {
+    Column() {
+      Text('use MyTextUpdater')
+      List({ space: ListConstants.LIST_SPACE }) {
+        LazyForEach(momentData, (moment: FriendMoment) => {
+          ListItem() {
+            OneMomentNoModifier({ color: moment.color })
+              .onClick(() => {
+                console.log(`my id is ${moment.id}`)
+              })
+          }
+        }, (moment: FriendMoment) => moment.id)
+      }
+      .cachedCount(5)
+    }
+  }
+}
+
+@Reusable
+@Component
+export struct OneMomentNoModifier {
+  color: string | number | Resource = "";
+  textUpdater: MyTextUpdater | null = null;
+
+  aboutToAppear(): void {
+    this.textUpdater = new MyTextUpdater(this.color);
+  }
+
+  aboutToReuse(params: Record<string, Object>): void {
+    this.color = params.color as string;
+    this.textUpdater?.attribute?.fontColor(this.color);
+  }
+
+  build() {
+    Column() {
+      Text('这是标题')
+      Text('这是内部文字')
+        .attributeModifier(this.textUpdater) // 采用attributeUpdater来对需要更新的fontColor属性进行精准刷新，避免不必要的属性刷新。
         .textAlign(TextAlign.Center)
         .fontStyle(FontStyle.Normal)
-        .fontColor(Color.Pink)
-        .id('videoName')
-        .margin({ left: 10 })
+        .fontSize(13)
+        .lineHeight(30)
+        .opacity(0.6)
+        .margin({ top: 10 })
         .fontWeight(30)
+        .clip(false)
+        .backgroundBlurStyle(BlurStyle.NONE)
+        .foregroundBlurStyle(BlurStyle.NONE)
+        .borderWidth(1)
+        .borderColor(Color.Pink)
+        .borderStyle(BorderStyle.Solid)
         .alignRules({
           'top': { 'anchor': '__container__', 'align': VerticalAlign.Top },
           'left': { 'anchor': 'image', 'align': HorizontalAlign.End }
         })
-        // 此处使用属性直接进行刷新，会造成Text所有属性都刷新
-        .fontSize(this.fontSize)
-    }
-    .width('100%')
-    .height(100)
-  }
-}
-
-```
-
-上述反例的操作中，通过aboutToReuse对fontSize状态变量更新，进而导致组件的全部属性进行刷新，造成不必要的耗时。可以考虑对需要更新的组件的属性，进行精准刷新，避免不必要的重绘和渲染。
-
-正例：
-
-```ts
-export class MyTextModifier implements AttributeModifier<TextAttribute> {
-  private fontSize: number = 30;
-
-  constructor() {
-  }
-
-  setFontSize(instance: TextAttribute,fontSize: number) {
-    instance.fontSize = fontSize;
-    return this;
-  }
-
-  applyNormalAttribute(instance: TextAttribute): void {
-    instance.textAlign(TextAlign.Center)
-    instance.fontStyle(FontStyle.Normal)
-    instance.fontColor(Color.Pink)
-    instance.id('videoName')
-    instance.margin({ left: 10 })
-    instance.fontWeight(30)
-    instance.fontSize(10)
-    instance.alignRules({
-      'top': { 'anchor': '__container__', 'align': VerticalAlign.Top },
-      'left': { 'anchor': 'image', 'align': HorizontalAlign.End }
-    })
-  }
-}
-
-@Entry
-@Component
-struct PreciseRefreshing {
-  @State mainContentData: VideoDataSource = new VideoDataSource(); // 视频展示列表
-
-
-  build() {
-    Column() {
-      List() {
-        LazyForEach(this.mainContentData, (item: VideoDataType) => {
-          ListItem() {
-            MyComponent({... fontSize: item.fontWeight })
-          }
-        }, (item: VideoDataType) => item.desc + item.fontWeight)
-      }
-    }
-  }
-}
-
-
-@Reusable
-@Component
-export struct MyComponent {
-  ...
-  @State fontSize: number = 0;
-  textModifier:MyTextModifier=new MyTextModifier();
-
-  aboutToReuse(params: ESObject): void {
-    ...
-    this.fontSize = params.fontSize;
-    this.textModifier.setFontSize(this.textModifier,this.fontSize)
-  }
-
-  build() {
-    RelativeContainer() {
-        ...
-      Text(this.videoDesc)
-        // 采用attributeModifier来对需要更新的fontSize属性进行精准刷新，避免不必要的属性刷新。
-        .attributeModifier(this.textModifier)
-        ...
     }
   }
 }
 ```
 
-上述正例的操作中，通过attributeModifier属性来对text组件需要刷新的fontSize属性进行精准刷新，避免text其它不需要更改的属性的刷新。
+上述正例的操作中，通过AttributeUpdater来对Text组件需要刷新的属性进行精准刷新，避免Text其它不需要更改的属性的刷新。  
+
+![useUpdater1](./pic/component_recycle_case/useUpdater1.png)
+
+优化后，在`H:aboutToReuse`标签下没有`H:ViewPU.viewPropertyHasChanged`标签，后续也没有`Create[Text]`标签。此时，`H:CustomNode:BuildRecycle`耗时415μs
+
+**优化效果**
+
+在正反例中，针对列表滑动场景中，单个列表项中Text组件字体颜色属性的修改，反例中采用了普通组件属性刷新方式实现，正例中采用了AttributeUpdater动态属性设置方式实现。
+
+优化后的`H:CustomNode:BuildRecycle OneMomentNoModifier`的耗时，如下表所示：
+
+| 次数 | 反例：使用@State(单位μs) | 正例：使用AttributeUpdater(单位μs) |
+| --- | --- | --- |
+| 1 | 357 | 338 |
+| 2 | 903 | 494 |
+| 3 | 543 | 415 |
+| 4 | 543 | 451 |
+| 5 | 692 | 509 |
+| 平均 | 607 | 441 |
+
+> 不同设备和场景都会对数据有影响，该数据仅供参考。
+
+所以，Trace数据证明，精准控制组件的刷新范围可以有效减少主线程渲染负载，提升滑动性能。
+
+> 因为示例中仅涉及一个Text组件的属性更新，所以优化时间绝对值较小。如果涉及组件较多，性能提升会更明显。
 
 ### 2.使用@Link/@ObjectLink替代@Prop减少深拷贝，提升组件创建速度
 
@@ -300,67 +389,304 @@ export struct MyComponent {
 反例：
 
 ```ts
+@Entry
 @Component
-struct ChildComponent {
-  @Prop message: string;
+struct lessEmbeddedComponent {
+  aboutToAppear(): void {
+    getFriendMomentFromRawfile();
+  }
 
   build() {
     Column() {
-      Text(this.message)
-        .fontSize(50)
-        .fontWeight(FontWeight.Bold)
+      TopBar()
+      List({ space: ListConstants.LIST_SPACE }) {
+        LazyForEach(momentData, (moment: FriendMoment) => {
+          ListItem() {
+            OneMoment({moment: moment})
+          }
+        }, (moment: FriendMoment) => moment.id)
+      }
+      .cachedCount(Constants.CACHED_COUNT)
     }
   }
 }
 
-@Entry
+@Reusable
 @Component
-struct FatherComponent {
-  @State message: string = 'Hello World';
-
+export struct OneMoment {
+  @Prop moment: FriendMoment;
+    
   build() {
     Column() {
-      ChildComponent({ message: this.message })
+      ...
+      Text(`${this.moment.userName}`)
+      ...
+    }
+  }
+}
+
+export const momentData: FriendMomentsData = new FriendMomentsData(); 
+    
+export class FriendMoment {
+  id: string; 
+  userName: string; 
+  avatar: string; 
+  text: string; 
+  size: number; 
+  image?: string; 
+
+  constructor(id: string, userName: string, avatar: string, text: string, size: number, image?: string) {
+    this.id = id;
+    this.userName = userName;
+    this.avatar = avatar;
+    this.text = text;
+    this.size = size;
+    if (image !== undefined) {
+      this.image = image;
     }
   }
 }
 ```
 
-上述反例的操作中，父子组件之间的数据同步用了@Prop来进行，每个@Prop装饰的变量在初始化时都在本地拷贝了一份数据。会增加创建时间及内存的消耗，造成性能问题。
+上述反例的操作中，父子组件之间的数据同步用了@Prop来进行，各@Prop装饰的变量在初始化时都在本地拷贝了一份数据。会增加创建时间及内存的消耗，造成性能问题。
+
+优化前，子组件在初始化时都在本地拷贝了一份数据，BuildItem耗时7ms175μs。
+
+![useProp](./pic/component_recycle_case/useProp.png)
 
 正例：
 
 ```ts
+@Entry
 @Component
-struct ChildComponent {
-  @Link message: string;
+struct lessEmbeddedComponent {
+  @State momentData: FriendMomentsData = new FriendMomentsData();
+  aboutToAppear(): void {
+    getFriendMomentFromRawfile();
+  }
 
   build() {
     Column() {
-      Text(this.message)
-        .fontSize(50)
-        .fontWeight(FontWeight.Bold)
+      TopBar()
+      List({ space: ListConstants.LIST_SPACE }) {
+        LazyForEach(momentData, (moment: FriendMoment) => {
+          ListItem() {
+            OneMoment({moment: moment})
+          }
+        }, (moment: FriendMoment) => moment.id)
+      }
+      .cachedCount(Constants.CACHED_COUNT)
     }
   }
 }
 
-
-@Entry
+@Reusable
 @Component
-struct FatherComponent {
-  @State message: string = 'Hello World';
-
+export struct OneMoment {
+  @ObjectLink moment: FriendMoment;
+    
   build() {
     Column() {
-      ChildComponent({ message: this.message })
+      ...
+      Text(`${this.moment.userName}`)
+      ...
     }
-    .width('100%')
-    .height('100%')
+  }
+}
+    
+@Observed
+export class FriendMoment {
+  id: string; 
+  userName: string; 
+  avatar: string; 
+  text: string; 
+  size: number; 
+  image?: string; 
+
+  constructor(id: string, userName: string, avatar: string, text: string, size: number, image?: string) {
+    this.id = id;
+    this.userName = userName;
+    this.avatar = avatar;
+    this.text = text;
+    this.size = size;
+    if (image !== undefined) {
+      this.image = image;
+    }
   }
 }
 ```
 
-上述正例的操作中，父子组件之间的数据同步用了@Link来进行，子组件@Link包装类把当前this指针注册给父组件，会直接将父组件的数据同步给子组件，实现父子组件数据的双向同步，降低子组件创建时间和内存消耗。
+上述正例的操作中，父子组件之间的数据同步用了@ObjectLink来进行，子组件@ObjectLink包装类把当前this指针注册给父组件，会直接将父组件的数据同步给子组件，实现父子组件数据的双向同步，降低子组件创建时间和内存消耗。
+
+**优化效果**
+
+在正反例中，针对列表滑动场景，反例采用@Prop修饰的变量，来进行父子组件间的数据同步。子组件在初始化时@Prop修饰的变量，都在本地拷贝了一份数据，增加了组件创建的时间；正例采用@ObjectLink来进行父子组件间的数据同步，把当前this指针注册给父组件，减少了组件创建的时间。
+
+优化后，子组件直接同步父组件数据，无需深拷贝，BuildItem耗时缩短为7ms1μs。
+
+![useLink](./pic/component_recycle_case/useLink.png)
+
+所以，Trace数据证明，使用@Link/@ObjectLink替代@Prop减少深拷贝，可以提升组件创建速度。
+
+> 因为示例中仅涉及一个简单对象FriendMoment的深拷贝，所以优化时间绝对值较小。如果涉及变量较多、对象较复杂，性能提升会更明显。
+
+### 3.避免对@Link/@ObjectLink/@Prop等自动更新的状态变量，在aboutToReuse方法中再进行更新
+
+在父子组件数据同步时，如果子组件已经使用@Link/@ObjectLink/@Prop等会自动同步父子组件数据、且驱动组件刷新的状态变量。不需要再在boutToReuse方法中再进行数据更新，此操作会造成不必要的方法执行和变量更新的耗时。正反例如下：
+
+反例：
+
+```ts
+@Entry
+@Component
+struct LessEmbeddedComponent {
+  @State momentData: FriendMomentsData = new FriendMomentsData();
+  aboutToAppear(): void {
+    getFriendMomentFromRawfile();
+  }
+
+  build() {
+    Column() {
+      TopBar()
+      List({ space: ListConstants.LIST_SPACE }) {
+        LazyForEach(momentData, (moment: FriendMoment) => {
+          ListItem() {
+            OneMoment({moment: moment})
+          }
+        }, (moment: FriendMoment) => moment.id)
+      }
+      .cachedCount(Constants.CACHED_COUNT)
+    }
+  }
+}
+
+@Reusable
+@Component
+export struct OneMoment {
+  // 该类型的状态变量已包含自动刷新功能，不需要再重复进行刷新
+  @ObjectLink moment: FriendMoment;
+
+  // 此处aboutToReuse为多余刷新
+  aboutToReuse(params: Record<string, Object>): void {
+    this.moment.id = (params.moment as FriendMoment).id
+    this.moment.userName = (params.moment as FriendMoment).userName
+    this.moment.avatar = (params.moment as FriendMoment).avatar
+    this.moment.text = (params.moment as FriendMoment).text
+    this.moment.image = (params.moment as FriendMoment).image
+  }
+    
+  build() {
+    Column() {
+      ...
+      Text(`${this.moment.userName}`)
+      ...
+    }
+  }
+}
+    
+@Observed
+export class FriendMoment {
+  id: string; 
+  userName: string; 
+  avatar: string; 
+  text: string; 
+  size: number; 
+  image?: string; 
+
+  constructor(id: string, userName: string, avatar: string, text: string, size: number, image?: string) {
+    this.id = id;
+    this.userName = userName;
+    this.avatar = avatar;
+    this.text = text;
+    this.size = size;
+    if (image !== undefined) {
+      this.image = image;
+    }
+  }
+}
+```
+
+上述反例的操作中，子组件中moment变量被@ObjectLink修饰，把当前this指针注册给父组件，会直接将父组件的数据同步给子组件，实现数据刷新。重新在aboutToReuse中刷新，如果刷新涉及的变量较多、变量中成员变量复杂，可能会造成较大性能开销。
+
+优化前，由于在复用组件OneMoment的aboutToReuse方法中，对moment变量的各个成员变量进行了刷新，aboutToReuse耗时168μs。
+
+![refresh_auto_fresh_variable](./images/avoid_auto_variable_false_trace.png)
+
+正例：
+
+```ts
+@Entry
+@Component
+struct LessEmbeddedComponent {
+  @State momentData: FriendMomentsData = new FriendMomentsData();
+  aboutToAppear(): void {
+    getFriendMomentFromRawfile();
+  }
+
+  build() {
+    Column() {
+      TopBar()
+      List({ space: ListConstants.LIST_SPACE }) {
+        LazyForEach(momentData, (moment: FriendMoment) => {
+          ListItem() {
+            OneMoment({moment: moment})
+          }
+        }, (moment: FriendMoment) => moment.id)
+      }
+      .cachedCount(Constants.CACHED_COUNT)
+    }
+  }
+}
+
+@Reusable
+@Component
+export struct OneMoment {
+  @ObjectLink moment: FriendMoment;
+    
+  build() {
+    Column() {
+      ...
+      Text(`${this.moment.userName}`)
+      ...
+    }
+  }
+}
+    
+@Observed
+export class FriendMoment {
+  id: string; 
+  userName: string; 
+  avatar: string; 
+  text: string; 
+  size: number; 
+  image?: string; 
+
+  constructor(id: string, userName: string, avatar: string, text: string, size: number, image?: string) {
+    this.id = id;
+    this.userName = userName;
+    this.avatar = avatar;
+    this.text = text;
+    this.size = size;
+    if (image !== undefined) {
+      this.image = image;
+    }
+  }
+}
+```
+
+上述正例的操作中，子组件中moment变量被@ObjectLink修饰，把当前this指针注册给父组件，会直接将父组件的数据同步给子组件，实现数据刷新。
+
+**优化效果**
+
+在正反例中，针对列表滑动场景，反例中在aboutToReuse方法中，冗余刷新了自动刷新的变量moment中的各个成员变量。正例中，利用@ObjectLink修饰的变量moment自动同步数据的特性，直接进行刷新，不在aboutToReuse方法再进行刷新。
+
+优化后，避免在复用组件OneMoment的aboutToReuse方法中，重复刷新变量moment的各个成员变量，aboutToReuse耗时110μs。
+
+![aovid_refresh_auto_fresh_variable](./images/avoid_auto_vaiable_true_trace.png)
+
+所以，通过上述Trace数据证明，避免在复用组件中，对@Link/@ObjectLink/@Prop等自动更新的状态变量，在aboutToReuse方法中再进行更新。会减少aboutToReuse方法的时间，进而减少复用组件的创建时间。
+
+> 因为示例中仅涉及一个简单变量moment的各成员变量的冗余刷新，所以优化时间绝对值不大。如果涉及变量较多、变量中成员变量复杂，性能提升会更明显。
 
 ## 第三板斧，复用组件嵌套结构会变更的场景，使用reuseId标记不同结构的组件构成
 
@@ -371,219 +697,139 @@ struct FatherComponent {
 ```ts
 @Entry
 @Component
-struct ReuseID {
-  ...
+struct withoutReuseId {
+  aboutToAppear(): void {
+    getFriendMomentFromRawfile();
+  }
+
   build() {
     Column() {
-      List({ scroller: this.scroller }) {
-        LazyForEach(this.lazyChatList, (chatInfo: ChatSessionEntity | IChat.PublicChat, index: number) => {
+      TopBar()
+      List({ space: ListConstants.LIST_SPACE }) {
+        LazyForEach(momentData, (moment: FriendMoment) => {
           ListItem() {
-            Button({ type: ButtonType.Normal }) {
-              Row() {
-                if (chatInfo['isPublicChat']) {
-                  PublicChatItem({ chatInfo: chatInfo as IChat.PublicChat })
-                } else {
-                  ChatItem({ chatInfo: chatInfo as ChatSessionEntity })
-                    .onClick(() => {
-                      const sessionType = (chatInfo as ChatSessionEntity).sessionType
-                      autoOpenChat({ sessionId: chatInfo.sessionId, sessionType })
-                      imLogic.chat.chatSort()
-                    })
-                }
-              }.padding({ left: 16, right: 16 })
-            }
-            .type(ButtonType.Normal)
-            .width('100%')
-            .height('100%')
-            .backgroundColor('#fff')
-            .borderRadius(0)
+            // 此处的复用组件，只有一个reuseId，为组件的名称。但是该复用组件中又存在if else重新创建组件的逻辑
+            TrueOneMoment({ moment: moment, sum: this.sum, fontSize: moment.size })
           }
-          .height(72)
-          .swipeAction({
-            end: this.ChatSwiper(chatInfo, imHelper.chat.checkChatInvalid(chatInfo))
-          })
-        }, (item: IRenderChatType) => item.sessionId + !!item.unreadcount + item.isTop + item.priority)
-        )
+        }, (moment: FriendMoment) => moment.id)
       }
-      .cachedCount(3)
-      .backgroundColor('#fff')
-      .onScrollIndex(startIndex => {
-        this.listStartIndex = startIndex;
-      })
-      .width('100%')
-      .height('100%')
+      .cachedCount(Constants.CACHED_COUNT) 
     }
   }
 }
+
 @Reusable
 @Component
-struct PublicChatItem {
-  ...
+export struct TrueOneMoment {
+  @Prop moment: FriendMoment;
+  @State sum: number = 0;
+  @State fontSize: number | Resource = $r('app.integer.list_history_userText_fontSize');
+
   aboutToReuse(params: ESObject): void {
-    this.chatInfo = params.chatInfo
+    this.fontSize = params.fontSize as number;
+    this.sum = params.sum as number;
   }
+
   build() {
-    ...
-  }
-}
-    
-@Reusable
-@Component
-struct ChatItem {
-  aboutToReuse(params: ESObject): void {
-    this.chatInfo = params.chatInfo
-  }
-  build() {
-    ...
+    Column() {
+      if (this.moment.image) {
+        FalseOneMoment({ moment: this.moment, sum: this.sum, fontSize: this.moment.size })
+      } else {
+        OneMoment({ moment: this.moment, sum: this.sum, fontSize: this.moment.size })
+      }
+    }
+    .width('100%')
   }
 }
 ```
 
-上述反例的操作中，通过if else来控制组件树走不同的分支，分别复用PublicChatItem组件和ChatItem组件。导致更新if分支时仍然走删除重创的逻辑。考虑采用根据不同的分支设置不同的reuseId来提高复用的性能。
+上述反例的操作中，在一个reuseId标识的组件TrueOneMoment中，通过if来控制其中的组件走不同的分支，选择是否创建FalseOneMoment或OneMoment组件。导致更新if分支时仍然可能走删除重创的逻辑（此处BuildItem重新创建了OneMoment组件）。考虑采用根据不同的分支设置不同的reuseId来提高复用的性能。
+
+优化前，15号列表项复用时长为10ms左右，且存在自定义组件创建的情况。
+
+![noReuseId](./pic/component_recycle_case/noReuseId.png)
 
 正例：
 
 ```ts
 @Entry
 @Component
-struct ReuseID {
-  ...
+struct withoutReuseId {
+  aboutToAppear(): void {
+    getFriendMomentFromRawfile();
+  }
+
   build() {
     Column() {
-      List({ scroller: this.scroller }) {
-        LazyForEach(this.lazyChatList, (chatInfo: ChatSessionEntity | IChat.PublicChat, index: number) => {
+      TopBar()
+      List({ space: ListConstants.LIST_SPACE }) {
+        LazyForEach(momentData, (moment: FriendMoment) => {
           ListItem() {
-            // 使用reuseId进行组件复用的控制
-            InnerRecentChat({ chatInfo: chatInfo }).reuseId(this.lazyChatList.getReuseIdByIndex(index))
+            // 使用不同的reuseId标记，保证TrueOneMoment中各个子组件在复用时，不重新创建
+            TrueOneMoment({ moment: moment, sum: this.sum, fontSize: moment.size })
+              .reuseId((moment.image !=='' ?'withImage' : 'noImage'))
           }
-          .height(72)
-          .swipeAction({
-            end: this.ChatSwiper(chatInfo, imHelper.chat.checkChatInvalid(chatInfo))
-          })
-        }, (item: IRenderChatType) => item.sessionId + !!item.unreadcount + item.isTop + item.priority)
-        )
+        }, (moment: FriendMoment) => moment.id)
       }
-      .cachedCount(3)
-      .backgroundColor('#fff')
-      .onScrollIndex(startIndex => {
-        this.listStartIndex = startIndex;
-      })
-      .width('100%')
-      .height('100%')
+      .cachedCount(Constants.CACHED_COUNT) 
     }
   }
 }
 
 @Reusable
 @Component
-struct InnerRecentChat {
-  ...
-  aboutToReuse(params: ESObject): void {
-    this.chatInfo = params.chatInfo
-  }
-
-  build() {
-    Button({ type: ButtonType.Normal }) {
-      Row() {
-        if (this.chatInfo['isPublicChat']) {
-          PublicChatItem({ chatInfo: chatInfo as IChat.PublicChat })
-        } else {
-          ChatItem({ chatInfo: chatInfo as ChatSessionEntity })
-            .onClick(() => {
-              const sessionType = (chatInfo as ChatSessionEntity).sessionType
-              autoOpenChat({ sessionId: chatInfo.sessionId, sessionType })
-              imLogic.chat.chatSort()
-            })
-        }
-      }.padding({ left: 16, right: 16 })
-    }
-    .type(ButtonType.Normal)
-    .width('100%')
-    .height('100%')
-    .backgroundColor('#fff')
-    .borderRadius(0)
-  }
-}
-
-class MtDataSource extends BasicDataSource{
-  private chatList:Array<ChatSessionEntity|IChat.PublicChat>=[];
-  private reuseIds:Array<string>=[];
-
-  public totalCount():number{
-    return this.chatList.length;
-  }
-
-  public set (list:Array<ChatSessionEntity|IChat.PublicChat>){
-    this.chatList=list;
-    this.reuseIds=list.map((value:ChatSessionEntity|IChat.PublicChat)=>{
-      if (value['isPublicChat']) {
-        return "public";
-      }
-      else {
-        if ((value as ChatSessionEntity).target?.isEmployeeEntity()) {
-          return "employee"
-        }else {
-          return "group"
-        }
-      }
-    })
-    this.notifyDataReload();
-  }
-    pubilc getReuseIdByIndex(index:number):string{
-        return this.reuseIds
-    }
-}
-```
-
-上述正例的操作中，通过reuseId来标识需要复用的组件，省去走if else删除重创的逻辑，提高组件复用的效率和性能。
-
-## 第四板斧，避免使用函数/方法作为复用组件创建时的入参
-
-由于在组件复用的场景下，每次复用都需要重新创建组件关联的数据对象，导致重复执行入参中的函数来获取入参结果。如果函数中存在耗时操作，会严重影响性能。正反例如下：
-
-【反例】
-
-```ts
-// 下文中BasicDateSource是实现IDataSource接口的类，具体可参考LazyForEach用法指导
-// 此处为复用的自定义组件
-@Reusable
-@Component
-struct ChildComponent {
-  @State desc: string = '';
+export struct TrueOneMoment {
+  @Prop moment: FriendMoment;
   @State sum: number = 0;
+  @State fontSize: number | Resource = $r('app.integer.list_history_userText_fontSize');
 
-  aboutToReuse(params: Record<string, Object>): void {
-    this.desc = params.desc as string;
+  aboutToReuse(params: ESObject): void {
+    this.fontSize = params.fontSize as number;
     this.sum = params.sum as number;
   }
 
   build() {
     Column() {
-      Text('子组件' + this.desc)
-        .fontSize(30)
-        .fontWeight(30)
-      Text('结果' + this.sum)
-        .fontSize(30)
-        .fontWeight(30)
+      if (this.moment.image) {
+        FalseOneMoment({ moment: this.moment, sum: this.sum, fontSize: this.moment.size })
+      } else {
+        OneMoment({ moment: this.moment, sum: this.sum, fontSize: this.moment.size })
+      }
     }
+    .width('100%')
   }
-}
+}   
+```
 
+上述正例的操作中，通过不同的reuseId来标识需要复用的组件，省去走if删除重创的逻辑，提高组件复用的效率和性能。
+
+**优化效果**
+
+针对列表滑动场景中，复用的组件中又存在多个自定义组件。通过if进行条件渲染，存在不同逻辑创建不同布局结构的组件的情况。反例中多个复用组件使用相同的复用标识reuseId，正例中采用不同的复用标识reuseId区分不同结构的自定义组件。
+
+优化后，15号列表项复用时长缩短为3ms左右，不存在自定义组件的创建。
+
+![ReuseId](./pic/component_recycle_case/ReuseId.png)
+
+所以，Trace数据证明，针对不同逻辑创建不同布局结构嵌套的组件的情况，通过使用reuseId来区分不同结构的组件，能减少删除重创的逻辑，提高组件复用的效率和性能。
+
+## 第四板斧，避免使用函数/方法作为复用组件创建时的入参
+
+由于在组件复用的场景下，每次复用都需要重新创建组件关联的数据对象，导致重复执行入参中的函数来获取入参结果。如果函数中存在耗时操作，会严重影响性能。正反例如下：
+
+反例：
+
+```ts
 @Entry
 @Component
-struct Reuse {
-  private data: BasicDateSource = new BasicDateSource();
-
+struct withFuncParam {
   aboutToAppear(): void {
-    for (let index = 0; index < 20; index++) {
-      this.data.pushData(index.toString())
-    }
+    getFriendMomentFromRawfile();
   }
-    
   // 真实场景的函数中可能存在未知的耗时操作逻辑，此处用循环函数模拟耗时操作
-  count(): number {
+  countAndReturn(): number {
     let temp: number = 0;
-    for (let index = 0; index < 10000; index++) {
+    for (let index = 0; index < 100000; index++) {
       temp += index;
     }
     return temp;
@@ -591,16 +837,37 @@ struct Reuse {
 
   build() {
     Column() {
-      List() {
-        LazyForEach(this.data, (item: string) => {
+      TopBar()
+      List({ space: ListConstants.LIST_SPACE }) {
+        LazyForEach(momentData, (moment: FriendMoment) => {
           ListItem() {
-            // 此处sum参数是函数获取的，实际开发场景无法预料该函数可能出现的耗时操作，每次进行组件复用都会重复触发此函数的调用
-            ChildComponent({ desc: item, sum: this.count() })
+            OneMoment({
+              moment: moment,
+              sum: this.countAndReturn()
+            })
           }
-          .width('100%')
-          .height(100)
-        }, (item: string) => item)
+        }, (moment: FriendMoment) => moment.id)
       }
+      .cachedCount(Constants.CACHED_COUNT) 
+    }
+  }
+}
+
+@Reusable
+@Component
+export struct OneMoment {
+  @Prop moment: FriendMoment;
+  @State sum: number = 0;
+
+  aboutToReuse(params: Record<string, Object>): void {
+    this.sum = params.sum as number;
+  }
+
+  build() {
+    Column() {
+      ...
+      Text(`${this.moment.userName} （${this.moment.id} / ${this.sum}）`)
+      ...
     }
   }
 }
@@ -608,52 +875,27 @@ struct Reuse {
 
 上述反例的操作中，复用的子组件参数sum是通过耗时函数生成。该函数在每次组件复用时都需要执行，会造成性能问题，甚至是列表滑动过程中的卡顿丢帧现象。
 
-【正例】
+优化前，aboutToReuse中需要重复执行入参中的函数来获取入参结果，导致耗时较长为4ms。
+
+![FuncParam](./pic/component_recycle_case/FuncParam.png)
+
+正例：
 
 ```ts
-// 下文中BasicDateSource是实现IDataSource接口的类，具体可参考LazyForEach用法指导
-// 此处为复用的自定义组件
-@Reusable
-@Component
-struct ChildComponent {
-  @State desc: string = '';
-  @State sum: number = 0;
-
-  aboutToReuse(params: Record<string, Object>): void {
-    this.desc = params.desc as string;
-    this.sum = params.sum as number;
-  }
-
-  build() {
-    Column() {
-      Text('子组件' + this.desc)
-        .fontSize(30)
-        .fontWeight(30)
-      Text('结果' + this.sum)
-        .fontSize(30)
-        .fontWeight(30)
-    }
-  }
-}
-
 @Entry
 @Component
-struct Reuse {
-  private data: BasicDateSource = new BasicDateSource();
+struct withFuncParam {
   @State sum: number = 0;
-
+    
   aboutToAppear(): void {
-    for (let index = 0; index < 20; index++) {
-      this.data.pushData(index.toString())
-    }
+    getFriendMomentFromRawfile();
     // 执行该异步函数
-    this.count();
+    this.countAndRecord();
   }
-
-  // 模拟耗时操作逻辑
-  async count() {
+  // 真实场景的函数中可能存在未知的耗时操作逻辑，此处用循环函数模拟耗时操作
+  async countAndRecord() {
     let temp: number = 0;
-    for (let index = 0; index < 10000; index++) {
+    for (let index = 0; index < 100000; index++) {
       temp += index;
     }
     // 将结果放入状态变量中
@@ -662,19 +904,51 @@ struct Reuse {
 
   build() {
     Column() {
-      List() {
-        LazyForEach(this.data, (item: string) => {
+      TopBar()
+      List({ space: ListConstants.LIST_SPACE }) {
+        LazyForEach(momentData, (moment: FriendMoment) => {
           ListItem() {
             // 子组件的传参通过状态变量进行
-            ChildComponent({ desc: item, sum: this.sum })
+            OneMoment({
+              moment: moment,
+              sum: this.sum
+            })
           }
-          .width('100%')
-          .height(100)
-        }, (item: string) => item)
+        }, (moment: FriendMoment) => moment.id)
       }
+      .cachedCount(Constants.CACHED_COUNT) 
+    }
+  }
+}
+
+@Reusable
+@Component
+export struct OneMoment {
+  @Prop moment: FriendMoment;
+  @State sum: number = 0;
+
+  aboutToReuse(params: Record<string, Object>): void {
+    this.sum = params.sum as number;
+  }
+
+  build() {
+    Column() {
+      ...
+      Text(`${this.moment.userName} （${this.moment.id} / ${this.sum}）`)
+      ...
     }
   }
 }
 ```
 
-上述正例的操作中，通过耗时函数count生成的结果不变，可以将其放到页面初始渲染时执行一次，将结果赋值给this.sum。在复用组件的参数传递时，通过this.sum来进行。
+上述正例的操作中，通过耗时函数countAndRecord生成的结果不变，可以将其放到页面初始渲染时执行一次，将结果赋值给this.sum。在复用组件的参数传递时，通过this.sum来进行。
+
+**优化效果**
+
+针对列表滑动场景，单个列表项中的一个Text组件，需要依赖复用组件创建时的入参，反例中入参直接传入函数，正例中入参通过状态变量传递。
+
+优化后，aboutToReuse中只是通过变量传参，无需重复执行计算函数，耗时缩短为2ms。
+
+![noFuncParam](./pic/component_recycle_case/noFuncParam.png)
+
+所以，Trace数据证明，避免使用函数/方法作为复用组件创建时的入参，可以减少重复执行入参中的函数所带来的性能消耗。

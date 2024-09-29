@@ -8,7 +8,7 @@
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either expreIndexss or implied.
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
@@ -20,12 +20,13 @@
  *  3. 在自定义TabBar中修改focusIndex和tabArray的值时，Tab组件根据数据变化进行对应UI变更。
  */
 import util from '@ohos.util';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { FunctionDescription } from '@ohos/base/Index';
 import { STYLE_CONFIGURATION } from '../model/constantsData';
 import { MenuBar } from './MenuBar';
 import { TabSheets } from './TabSheetComponent';
 
+@AppRouter({ name: "handletabs/HandleTabs" })
 @Component
 export struct HandleTabs {
   @State tabArray: Array<number> = [0]; // 控制页签渲染的数组
@@ -113,12 +114,3 @@ export struct HandleTabs {
     }.width("100%")
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getHandleTabs(): void {
-  HandleTabs();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.HANDLE_TABS, wrapBuilder(getHandleTabs));

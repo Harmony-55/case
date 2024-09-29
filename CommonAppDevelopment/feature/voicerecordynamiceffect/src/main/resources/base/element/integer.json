@@ -5,8 +5,16 @@
       "value": 18
     },
     {
+      "name": "voice_record_verify_text_font_size",
+      "value": 64
+    },
+    {
+      "name": "voice_record_font_size_mode",
+      "value": 24
+    },
+    {
       "name": "voice_record_dynamic_effect_height_text",
-      "value": 50
+      "value": 64
     },
     {
       "name": "voice_record_dynamic_effect_height_image",
@@ -29,7 +37,7 @@
       "value": 8
     },
     {
-      "name": "voice_record_dynamic_effect_margin_left",
+      "name": "voice_record_dynamic_effect_margin",
       "value": 10
     },
     {
@@ -47,6 +55,18 @@
     {
       "name": "voice_record_dynamic_effect_width_button",
       "value": 250
+    },
+    {
+      "name": "voice_record_message_margin",
+      "value": 5
+    },
+    {
+      "name": "voice_record_border_radio",
+      "value": 5
+    },
+    {
+      "name": "voice_record_gesture_distance",
+      "value": -20
     }
   ]
 }

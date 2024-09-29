@@ -14,27 +14,64 @@
  */
 
 import { AppInfo } from '../model/AppInfo';
-import { APP_LIST_DATA } from '../model/MockData';
+import { APP_LIST_DATA, FIRST_APP_LIST_DATA, SECOND_APP_LIST_DATA } from '../model/MockData';
 import { GridItemDeletionCtrl } from '../model/GridItemDeletionCtrl';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import promptAction from '@ohos.promptAction';
 import { logger } from '@ohos/base/Index';
+import { curves } from '@kit.ArkUI';
+
+const SHOW_TIME: number = 2000; // 弹窗展示时间
 
 /**
  * 本示例主要通过attributeModifier、supportAnimation、animateTo等实现了删除动画以及长按拖拽动画。attributeModifier绑定自定义属性对象，
  * 控制每个网格元素的属性更新。执行删除操作时，通过animateTo去更新offset值以及opacity等属性。supportAnimation设置为true，支持GridItem
  * 拖拽动画，在onItemDragStart开始拖拽网格元素时触发，onItemDragStart可以返回一个@Builder修饰的自定义组件，这样在拖拽的时候，
  * 能够显示目标元素。onItemDrop在网格元素内停止拖拽时触发。此时执行元素位置的切换功能。
+ * 通过数组appNameList控制应用类别1和应用类别2里的应用是否展示添加标识，在应用类别1和应用类别2被点击时，通过将appInfo添加到appInfoList
+ *  实现添加功能， 通过transition实现应用被添加到首页应用时的动画效果。
  */
+
+@AppRouter({ name: 'gridexchange/GridExchange' })
 @Component
 export struct GridExchange {
   @Provide isEdit: boolean = false;
   @Provide @Watch('monitoringData') appInfoList: AppInfo[] = APP_LIST_DATA;
+  @Provide firstAppInfoList: AppInfo[] = FIRST_APP_LIST_DATA;
+  @Provide secondAppInfoList: AppInfo[] = SECOND_APP_LIST_DATA;
   @State movedItem: AppInfo = new AppInfo();
+  @Provide appNameList: Array<string> = []; // 存放首页应用的appName
+  @Provide originalAppNameList: Array<string> = []; // 存放首页应用的appName初始值
   private originAppInfoList: AppInfo[] = [];
   @Provide GridItemDeletion: GridItemDeletionCtrl<AppInfo> = new GridItemDeletionCtrl<AppInfo>(this.appInfoList);
+  @State isAddApp: boolean = false; // 应用被添加到首页应用时为true
   private itemAreaWidth: number = 0;
   private isChange: boolean = false;
+  /**
+   * 应用被添加到首页应用所展示的动画
+   */
+  private effect: TransitionEffect =
+    TransitionEffect.OPACITY.animation({
+      curve: curves.springMotion(0.6, 0.8)
+    })
+      // 通过combine方法,这里的动画参数会跟随上面的TransitionEffect，也就是springMotion(0.6, 0.8)
+      .combine(TransitionEffect.scale({
+        x: 0,
+        y: 0
+      }))
+       // 添加旋转转场效果，这里的动画参数会跟随上面带animation的TransitionEffect，也就是springMotion(0.6, 0.8)
+      .combine(TransitionEffect.rotate({ angle: 0 }))
+       // 添加平移转场效果，这里的动画参数使用指定的springMotion()
+      .combine(TransitionEffect.translate({ x: 150 })
+        .animation({ curve: curves.springMotion() }))
+       // 添加move转场效果，这里的动画参数会跟随上面的TransitionEffect，也就是springMotion()
+      .combine(TransitionEffect.move(TransitionEdge.END))
+
+  aboutToAppear(): void {
+    this.appInfoList.forEach((item: AppInfo) => {
+      this.appNameList.push(JSON.stringify(item.name));
+    });
+  }
 
   /**
    * 拖拽过程中展示的样式
@@ -43,6 +80,96 @@ export struct GridExchange {
   pixelMapBuilder() {
     IconWithNameView({ app: this.movedItem })
       .width($r('app.string.grid_exchange_builder_width'))
+  }
+
+  /**
+   * 应用类别中每一个GridItem元素模块
+   * @param data app信息和首页应用里的appName
+   */
+  @Builder
+  addedIconWithNameView(data: AddedIconWithNameViewMode) {
+    Column() {
+      Stack({ alignContent: Alignment.TopEnd }) {
+        Image(data.app.icon)
+          .width($r('app.string.grid_exchange_icon_size'))
+          .height($r('app.string.grid_exchange_icon_size'))
+          .interpolation(ImageInterpolation.High)
+          .syncLoad(true)
+          .draggable(false) // TODO：知识点：保持默认值true时，图片有默认拖拽效果，会影响Grid子组件拖拽判断，所以修改为false
+        // 不在首页应用里的app才会展示添加标识
+        if (this.isEdit && !data.homeAppNames.includes(JSON.stringify(data.app.name))) {
+          Image($r('app.media.ic_public_list_add_light'))
+            .width($r('app.string.grid_exchange_remove_icon_size'))
+            .height($r('app.string.grid_exchange_remove_icon_size'))
+            .markAnchor({ x: $r('app.string.grid_exchange_add_sign_x_size'), y: $r('app.string.grid_exchange_add_sign_y_size') })
+            .draggable(false)
+        }
+      }
+
+      Text(data.app.name)
+        .width($r('app.string.grid_exchange_app_name_width'))
+        .fontSize($r('app.string.grid_exchange_app_name_font_size'))
+        .maxLines(1)
+        .fontColor(Color.Black)
+        .textAlign(TextAlign.Center)
+        .margin({ top: $r('app.string.grid_exchange_app_name_margin_top_size') })
+    }
+    .width($r('app.string.grid_exchange_grid_item_width'))
+    .height($r('app.string.grid_exchange_grid_item_height'))
+    .justifyContent(FlexAlign.Center)
+  }
+
+  /**
+   * 用于展示应用类别1和应用类别2
+   * @param data app标题和appInfo所在数组
+   */
+  @Builder
+  sortIconWithNameView(data: SortIconWithNameView) {
+    Column() {
+      Text($r(data.title))
+        .textAlign(TextAlign.Start)
+        .width($r('app.string.grid_exchange_container_size'))
+        .height($r('app.string.grid_exchange_title_height'))
+        .padding({
+          left: $r('app.string.ohos_id_card_padding_start'),
+          right: $r('app.string.ohos_id_card_padding_start')
+        })
+      Grid() {
+        // TODO:性能知识点:动态加载数据场景可以使用LazyForEach遍历数据。https://developer.harmonyos.com/cn/docs/documentation/doc-guides-V3/arkts-rendering-control-lazyforeach-0000001524417213-V3
+        ForEach(data.appInfoList, (item: AppInfo) => {
+          GridItem() {
+            this.addedIconWithNameView({ app: item, homeAppNames: this.appNameList });
+          }
+          .onClick(() => {
+            if (!this.isEdit) {
+              return;
+            }
+            if (this.appNameList.includes(JSON.stringify(item.name))) {
+              promptAction.showToast({
+                message: $r('app.string.grid_exchange_repeat_app_message'),
+                duration: SHOW_TIME,
+              })
+            } else {
+              this.isAddApp = true;
+              this.appInfoList.push(item);
+              this.appNameList.push(JSON.stringify(item.name));
+            }
+          })
+        }, (item: AppInfo) => JSON.stringify(item))
+      }
+      .columnsTemplate('1fr 1fr 1fr 1fr 1fr')
+      .width($r('app.string.grid_exchange_container_size'))
+      .layoutWeight(1)
+      .editMode(this.isEdit)
+    }
+    .height($r('app.string.grid_exchange_first_app_container_height'))
+    .borderRadius($r('app.string.grid_exchange_app_container_border_radius'))
+    .margin({
+      left: $r('app.string.grid_exchange_app_container_margin_size'),
+      right: $r('app.string.grid_exchange_app_container_margin_size'),
+      top: $r('app.string.grid_exchange_app_container_margin_top_size')
+    })
+    .backgroundColor(Color.White)
   }
 
   /**
@@ -57,6 +184,7 @@ export struct GridExchange {
   // 监听数据变化函数
   monitoringData(): void {
     this.isChange = true;
+    this.GridItemDeletion = new GridItemDeletionCtrl<AppInfo>(this.appInfoList);
   }
 
   build() {
@@ -89,6 +217,8 @@ export struct GridExchange {
               .then(data => {
                 if (data.index === 0) {
                   this.appInfoList = [...this.originAppInfoList];
+                  // 将appName初始值数组赋值给appNameList
+                  this.appNameList = [...this.originalAppNameList];
                   this.GridItemDeletion = new GridItemDeletionCtrl(this.appInfoList);
                   this.isEdit = false;
                   this.isChange = false;
@@ -115,7 +245,9 @@ export struct GridExchange {
         .backgroundColor($r('app.string.grid_exchange_color1'))
         .onClick(() => {
           this.isEdit = !this.isEdit;
+          // 编辑和保存的情况下都会重新赋值初始值所在数组
           this.originAppInfoList = [...this.appInfoList];
+          this.originalAppNameList = [...this.appNameList];
         })
       }
       .padding({
@@ -151,13 +283,16 @@ export struct GridExchange {
             GridItem() {
               IconWithNameView({ app: item })
             }
+            // 使用isAddApp控制动画是否显示，只有app添加到首页应用里才显示
+            .transition(this.isAddApp ? this.effect : null, () => {
+              this.isAddApp = false;
+            })
             /**
              * 性能知识点:此函数在区域发生大小变化的时候会进行调用，由于删除操作或者网格元素的交互都能够触发区域函数的使用，操作频繁，
              * 建议此处减少日志的打印、复用函数逻辑来降低性能的内耗。
              * 参考链接:https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V2/ts-universal-component-area-change-event-0000001478061665-V2
              */
             .onAreaChange((oldValue: Area, newValue: Area) => {
-              console.info(`mast 333`)
               this.itemAreaWidth = Number(newValue.width);
             })
             /**
@@ -172,16 +307,18 @@ export struct GridExchange {
             // TODO:知识点:动态绑定属性信息
             .attributeModifier(this.GridItemDeletion.getModifier(item))
             .onClick(() => {
+              this.isAddApp = false;
               if (!this.isEdit) {
                 return;
               }
               this.GridItemDeletion.deleteGridItem(item, this.itemAreaWidth);
+              this.appNameList.splice(this.appNameList.indexOf(JSON.stringify(item.name)), 1);
             })
           }, (item: AppInfo) => JSON.stringify(item))
         }
         .columnsTemplate('1fr 1fr 1fr 1fr 1fr')
         .width($r('app.string.grid_exchange_container_size'))
-        .height($r('app.string.grid_exchange_grid_container_height'))
+        .layoutWeight(1)
         // TODO:知识点:支持GridItem拖拽动画。
         .supportAnimation(true)
         .editMode(this.isEdit)
@@ -203,6 +340,16 @@ export struct GridExchange {
         right: $r('app.string.grid_exchange_app_container_margin_size')
       })
       .backgroundColor(Color.White)
+
+      this.sortIconWithNameView({
+        title: 'app.string.grid_exchange_first_title_message',
+        appInfoList: this.firstAppInfoList
+      });
+
+      this.sortIconWithNameView({
+        title: 'app.string.grid_exchange_second_title_message',
+        appInfoList: this.secondAppInfoList
+      });
     }
     .height($r('app.string.grid_exchange_container_size'))
     .backgroundColor($r('app.color.grid_exchange_grid_background_color'))
@@ -250,11 +397,24 @@ struct IconWithNameView {
   }
 }
 
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getGridExchange(): void {
-  GridExchange();
+/**
+ * 应用类别中每一个GridItem元素模块传参所用类型
+ */
+interface AddedIconWithNameViewMode {
+  // app信息
+  app: AppInfo,
+
+  // 首页应用里的app名所在数组
+  homeAppNames: Array<string>,
 }
 
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.GRID_EXCHANGE, wrapBuilder(getGridExchange));
+/**
+ * 应用类别模块传参所用类型
+ */
+interface SortIconWithNameView {
+  // 标题
+  title: string,
+
+  // appInfo所在数组
+  appInfoList: Array<AppInfo>,
+}

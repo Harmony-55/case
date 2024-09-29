@@ -15,8 +15,9 @@
 
 import naitiveprogressnotify from 'libnativeprogressnotify.so';
 import { NativeProgressNotifyConstants } from '../constants/NativeProgressNotifyConstants';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
+@AppRouter({ name: "nativeprogressnotify/NativeProgressNotify" })
 @Component
 export struct NativeProgressNotify {
   private START_DOWNLOAD: string = "Start Download";
@@ -64,11 +65,3 @@ export struct NativeProgressNotify {
   }
 }
 
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getNativeProgressNotify(): void {
-  NativeProgressNotify();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.NATIVE_PROGRESS_NOTIFY, wrapBuilder(getNativeProgressNotify));

@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
-import Constants from "../constants/Constants";
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import Constants from '../constants/Constants';
 
 /**
  * 本示例介绍使用绘制组件中的Circle组件以及Path组件实现实时进度效果。该场景多用于手机电池电量、汽车油量、水位变化等动态变化中。
@@ -24,6 +24,7 @@ import Constants from "../constants/Constants";
  * 3. 计算封闭曲线。水位线的端点的纵坐标y与进度k的关系为：y=(1-k)*2r，而圆心坐标为(r,r)，以此确定水位线的坐标，然后拼接成绘制封闭曲线的commands。
  * 4. 绘制最上层的百分比显示。
  */
+@AppRouter({ name: "paintcomponent/PaintComponent" })
 @Component
 export struct PaintComponent {
   // 进度
@@ -237,14 +238,3 @@ export struct PaintComponent {
 
   }
 }
-
-/**
- * 创建WrappedBuilder对象，动态路由跳转时构建页面
- */
-@Builder
-export function getPaintComponentView(): void {
-  PaintComponent();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.PAINT_COMPONENT, wrapBuilder(getPaintComponentView));

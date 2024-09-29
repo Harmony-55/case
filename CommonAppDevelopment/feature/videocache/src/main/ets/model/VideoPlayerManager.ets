@@ -13,14 +13,15 @@
  * limitations under the License.
  */
 
-import { CacheListener } from '@ohos/video-cache';
-import media from '@ohos.multimedia.media';
-import { logger } from '@ohos/base';
 import common from '@ohos.app.ability.common';
 import fs from '@ohos.file.fs';
+import media from '@ohos.multimedia.media';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { CacheListener } from '@ohos/video-cache';
+import { logger } from '@ohos/base';
 import GlobalProxyServer from '../model/GlobalProxyServer';
 
-const ORIGIN_URL: string = 'https://assets.mixkit.co/videos/preview/mixkit-countryside-meadow-4075-large.mp4';
+const ORIGIN_URL: string =  'https://assets.mixkit.co/videos/4075/4075-720.mp4';
 const TAG: string = 'AVPlayManager';
 
 // 播放管理
@@ -92,7 +93,11 @@ export default class AvPlayManager {
           if (this.surfaceID) {
             this.avPlayer.surfaceId = this.surfaceID; // 设置显示画面，当播放的资源为纯音频时无需设置
             logger.info(TAG, `setAVPlayerCallback this.avPlayer.surfaceId = ${this.avPlayer.surfaceId}`);
-            this.avPlayer.prepare();
+            this.avPlayer.prepare().then(() => {
+              logger.info(TAG, 'prepare success');
+            }, (err: BusinessError) => {
+              logger.error(TAG, `Invoke prepare failed, code is ${err.code}, message is ${err.message}`);
+            })
           }
           break;
         case 'prepared': // prepare调用成功后上报该状态机
@@ -119,7 +124,7 @@ export default class AvPlayManager {
           logger.info(TAG, 'AVPlayer state released called.');
           break;
         default:
-          logger.info(TAG, 'AVPlayer state unknown called.');
+          logger.info(TAG, 'AVPlayer state unknown called.' + state);
           break;
       }
     })
@@ -145,6 +150,7 @@ export default class AvPlayManager {
     let proxyUrl: string | undefined = await GlobalProxyServer?.getInstance()?.getServer()?.getProxyUrl(ORIGIN_URL);
     // 由于avplayer不支持直接加载本地文件路径 这里需要转化为fd的路径
     if (proxyUrl.startsWith(context.cacheDir)) {
+      logger.info(TAG, `fd_proxyUrl ${proxyUrl}`);
       const file = fs.openSync(proxyUrl, fs.OpenMode.READ_ONLY);
       proxyUrl = `fd://${file.fd}`;
     }

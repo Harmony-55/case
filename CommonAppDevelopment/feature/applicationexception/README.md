@@ -79,7 +79,11 @@ struct FaultArea {
   async aboutToAppear() {
     logger.info(TAG, `aboutToAppear start`);
     // 获取Preferences实例
-    PreferencesManager.getPreferences(this.faultDataSource);
+    await PreferencesManager.getPreferences(this.faultDataSource);
+    // 先从持久化存储中获取数据，再获取上一次应用异常信息添加到列表头部，并更新持久化存储
+    this.getFaultMessage();
+    // 重置AppStorage中的appEventGroups，避免添加重复数据
+    AppStorage.setOrCreate('appEventGroups', []);
   }
 
   // 获取应用异常信息

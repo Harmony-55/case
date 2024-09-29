@@ -13,8 +13,10 @@
  * limitations under the License.
  */
 import { FunctionDescription } from '@ohos/base';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { display } from '@kit.ArkUI';
 
+@AppRouter({ name: "eventpropagation/EventPropagation" })
 @Component
 export struct EventPropagation {
   // 初始化控制使能开关变量
@@ -23,7 +25,10 @@ export struct EventPropagation {
   build() {
     Column() {
       // 场景描述组件
-      FunctionDescription({ title: $r('app.string.event_propagation'), content: $r('app.string.event_propagation_event_content') })
+      FunctionDescription({
+        title: $r('app.string.event_propagation'),
+        content: $r('app.string.event_propagation_event_content')
+      })
       Row() {
         // 阻塞事件冒泡使能开关
         Text($r('app.string.event_propagation_control_enable_toggle'))
@@ -63,6 +68,10 @@ struct ClickEvent {
   @Consume isEnabled: boolean;
   // 父组件响应次数
   @State parentCompResponseTimes: number = 0;
+  // 获取当前窗口的宽度
+  private screenW: number = px2vp(display.getDefaultDisplaySync().width);
+  // 当前窗口宽度>=600vp时更改相关组件高度
+  private readonly DEVICESIZE: number = 600;
 
   build() {
     Column() {
@@ -98,7 +107,7 @@ struct ClickEvent {
         .hitTestBehavior(this.isEnabled ? HitTestMode.Block : HitTestMode.Default)
       }
       .width($r('app.string.event_propagation_common_container_width'))
-      .height($r('app.integer.event_propagation_button_click_event_area_height'))
+      .height(this.screenW >= this.DEVICESIZE ? $r('app.integer.event_propagation_button_click_event_area_height_fold') : $r('app.integer.event_propagation_button_click_event_area_height'))
       .backgroundColor($r('app.color.ohos_id_color_sub_background'))
       .alignItems(HorizontalAlign.Center)
       .onClick(() => {
@@ -124,6 +133,10 @@ struct TouchEvent {
   @State parentCompResponseTimes: number = 0;
   // 子组件响应次数
   @State childCompResponseTimes: number = 0;
+  // 获取当前窗口的宽度
+  private screenW: number = px2vp(display.getDefaultDisplaySync().width);
+  // 当前窗口宽度>=600vp时更改相关组件高度
+  private readonly DEVICESIZE: number = 600;
 
   build() {
     Column() {
@@ -157,32 +170,28 @@ struct TouchEvent {
           .textAlign(TextAlign.Center)
           .backgroundColor($r('sys.color.ohos_id_color_focused_bg'))
           .onTouch((event) => {
-            if (this.isEnabled) {
-              // TODO：知识点：在onTouch事件里，通过调用event.stopPropagation()阻止事件冒泡(子组件向父组件透传Touch事件)
-              event.stopPropagation();
+            if (event.type === TouchType.Down) {
+              if (this.isEnabled) {
+                // TODO：知识点：在onTouch事件里，通过调用event.stopPropagation()阻止事件冒泡(子组件向父组件透传Touch事件)
+                event.stopPropagation();
+              }
+              this.childCompResponseTimes++;
             }
-            this.childCompResponseTimes++;
           })
       }
       .width($r('app.string.event_propagation_common_container_width'))
-      .height($r('app.integer.event_propagation_button_click_event_area_height'))
+      .height(this.screenW >= this.DEVICESIZE ? $r('app.integer.event_propagation_button_click_event_area_height_fold') : $r('app.integer.event_propagation_button_click_event_area_height'))
       .margin({ top: $r('app.string.ohos_id_elements_margin_vertical_m') })
       .backgroundColor($r('app.color.ohos_id_color_sub_background'))
       .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
       .alignItems(HorizontalAlign.Center)
-      .onTouch(() => {
-        // 冒泡事件发生时，该回调不会触发
-        this.parentCompResponseTimes++;
+      .onTouch((event) => {
+        if (event.type === TouchType.Down) {
+          // 冒泡事件发生时，该回调不会触发
+          this.parentCompResponseTimes++;
+        }
       })
     }.margin({ top: $r('app.string.ohos_id_elements_margin_vertical_l') })
   }
 }
 
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getEventPropagation(): void {
-  EventPropagation();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.EVENT_TRANSMISSION_SOLUTION, wrapBuilder(getEventPropagation));

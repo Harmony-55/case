@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 import curves from '@ohos.curves';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { promptAction } from '@kit.ArkUI';
 
 /**
@@ -21,6 +21,8 @@ import { promptAction } from '@kit.ArkUI';
  * 1. 创建左右两边Text组件显示地址。设置初始偏移量以及文本对齐方式。
  * 2. 点击中间的图标时，修改是否切换的状态变量值和通过animateTo修改偏移量的值，来实现动态更新左右两边地址的显示，完成动画效果。
  */
+
+@AppRouter({ name: "addressexchange/AddressExchangeView" })
 @Component
 export struct AddressExchangeView {
   // 旋转角度
@@ -136,12 +138,3 @@ export struct AddressExchangeView {
     .margin($r('app.string.ohos_id_card_margin_start'))
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getAddressExchangeView(): void {
-  AddressExchangeView();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.ADDRESS_EXCHANGE, wrapBuilder(getAddressExchangeView));

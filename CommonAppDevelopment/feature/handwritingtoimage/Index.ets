@@ -13,15 +13,4 @@
  * limitations under the License.
  */
 
-import { RouterInfo } from '@ohos/dynamicsrouter/Index';
-
-export { HandWritingToImageView } from './src/main/ets/view/HandWritingToImage';
-
-// 动态import时需要调用的接口，接口名请使用harInit，用于动态加载页面
-export function harInit(pageName: string) {
-  switch (pageName) {
-    case RouterInfo.HAND_WRITING_TO_IMAGE.pageName:
-      import('./src/main/ets/view/HandWritingToImage');
-      break;
-  }
-}
+export * from './src/main/ets/generated/RouterBuilder';

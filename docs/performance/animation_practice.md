@@ -60,6 +60,8 @@ struct MyComponent {
 }
 ```
 
+![](figures/animation_practice_1_1.gif)
+
 正例：直接使用转场动画，实现Text控件透明度的出现与消失。
 
 ```typescript
@@ -90,11 +92,13 @@ struct MyComponent {
 }
 ```
 
+![](figures/animation_practice_1_2.gif)
+
 ### 组件布局改动时使用图形变换属性动画
 改动组件的布局显示有两种方式：
 
-- 改动[布局属性](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/ui/arkts-attribute-animation-overview.md)。当布局属性发生改变时，界面将重新布局。常见的布局属性有width、height、layoutWeight等。
-- 改动[图形变换属性](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-universal-attributes-transformation.md)。图形变换是对组件布局结果的变换操作，如平移、旋转、缩放等操作。
+- 改动[布局属性](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/arkts-attribute-animation-overview-V5)。当布局属性发生改变时，界面将重新布局。常见的布局属性有width、height、layoutWeight等。
+- 改动[图形变换属性](https://developer.huawei.com/consumer/cn/doc/best-practices-V5/bpta-fair-use-animation-V5#section1723931117204)。图形变换是对组件布局结果的变换操作，如平移、旋转、缩放等操作。
 
 界面布局是非常耗时的操作，而当图形变换属性发生变化时，并不会重新触发布局。因此，优先推荐使用图形变换属性来实现组件布局的改动。接下来，采用上述两种方式分别对组件实现放大10倍的效果。
 
@@ -130,7 +134,7 @@ struct MyComponent {
           })
         })
     }
-}
+  }
 }
 ```
 
@@ -170,9 +174,26 @@ struct MyComponent {
           })
         })
     }
-}
+  }
 }
 ```
+
+【性能对比】
+
+使用Profiler工具分别抓取优化前后耗时(H:JSAnimateTo)进行对比分析。
+
+**优化前耗时：**
+
+![](figures/animation_practice_1.png)
+
+**优化后耗时：**
+
+![](figures/animation_practice_2.png)
+
+|  | **动画耗时**  | **说明** |
+| ------ | ------- | ------------------------------------- |
+| 优化前  | 2ms600μs | 改动布局属性将重新布局，耗时久 |
+| 优化后  | 1ms240μs | 改动图形变换属性不会重新布局，耗时短 |
 
 ### 动画参数相同时使用同一个animateTo
 每次animateTo都需要进行动画前后的对比，因此，减少animateTo的使用次数（例如使用同一个animateTo设置组件属性），可以减少该组件更新的次数，从而获得更好的性能。
@@ -250,6 +271,23 @@ struct MyComponent {
 }
 ```
 
+【性能对比】
+
+使用Profiler工具分别抓取优化前后耗时(H:JSAnimateTo)进行对比分析。
+
+**优化前耗时：**
+
+![](figures/animation_practice_3.png)
+
+**优化后耗时：**
+
+![](figures/animation_practice_4.png)
+
+|  | **动画耗时**  | **说明** |
+| ------ | ------- | ------------------------------------- |
+| 优化前  | 1ms379μs | 在不同的动画闭包中，耗时久 |
+| 优化后  | 999μs | 合并在一个动画闭包，耗时短 |
+
 ### 多次animateTo时统一更新状态变量
 animateTo会将执行动画闭包前后的状态进行对比，对差异部分进行动画。为了对比，会在执行animateTo的动画闭包之前，将所有变更的状态变量和脏节点都刷新。
 如果多个animateTo之间存在状态更新，会导致执行下一个animateTo之前又存在需要更新的脏节点，可能造成冗余更新。
@@ -295,6 +333,8 @@ struct MyComponent {
 }
 ```
 
+![](figures/animation_practice_4_1.gif)
+
 在第一个animateTo前，重新设置了textWidth属性，所以Row组件需要更新一次。在第一个animateTo的动画闭包中，改变了textWidth属性，所以Row组件又需要更新一次并对比产生宽高动画。第二个animateTo前，重新设置了color属性，所以Row组件又需要更新一次。在第二个animateTo的动画闭包中，改变了color属性，所以Row组件再更新一次并产生了背景色动画。Row组件总共更新了4次属性。
 此外还更改了与动画无关的状态textHeight，如果不需要改变无关状态，则不应改变造成冗余更新。
 
@@ -335,6 +375,8 @@ struct MyComponent {
 }
 ```
 
+![](figures/animation_practice_4_2.gif)
+
 在第一个animateTo之前，不存在需要更新的脏状态变量和脏节点，无需更新。在第一个animateTo的动画闭包中，改变了textWidth属性，所以Row组件需要更新一次并对比产生宽高动画。在第二个animateTo之前，由于也没有执行额外的语句，不存在需要更新的脏状态变量和脏节点，无需更新。在第二个animateTo的动画闭包中，改变了color属性，所以Row组件再更新一次并产生了背景色动画。Row组件总共更新了2次属性。
 
 正例2：在animateTo之前显式的指定所有需要动画的属性初值，统一更新到节点中，然后再做动画。
@@ -372,5 +414,7 @@ struct MyComponent {
   }
 }
 ```
+
+![](figures/animation_practice_4_3.gif)
 
 在第一个animateTo之前，重新设置了textWidth和color属性，所以Row需要更新一次。在第一个animateTo的动画闭包中，改变了textWidth属性，所以Row组件需要更新一次并对比产生宽高动画。在第二个animateTo之前，由于没有执行额外的语句，不存在需要更新的脏状态变量和脏节点，无需更新。在第二个animateTo的动画闭包中，改变了color属性，所以Row组件再更新一次并产生了背景色动画。Row组件总共更新了3次属性。

@@ -12,5 +12,4 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
-export { ProductWaterFlowPage } from './src/main/ets/pages/ProductWaterFlowPage';
+export * from './src/main/ets/generated/RouterBuilder';

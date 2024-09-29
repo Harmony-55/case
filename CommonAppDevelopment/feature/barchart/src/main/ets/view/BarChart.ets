@@ -37,10 +37,12 @@ import {
   YAxis, // 图表Y轴部件
   YAxisLabelPosition // 图表Y轴标签位置枚举类
 } from '@ohos/mpchart';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
+import { AppRouter } from '@ohos/dynamicsrouter';
 
-const SPACE_FIVE: number = 5; // 组件间距
+const TEXT_OPACITY: number = 0.6;
+const TEXT_FONT_WEIGHT: number = 500;
 
+@AppRouter({ name: "barchart/BarChartPage" })
 @Component
 export struct BarChartPage {
   private model: BarChartModel | null = null; // 柱状图配置构建类
@@ -55,11 +57,12 @@ export struct BarChartPage {
   @State isEnableXPosition: boolean = true; // 是否使能X轴位置
   @State isEnableLeftYAxis: boolean = true; // 是否使能左Y轴
   @State isEnableRightYAxis: boolean = false; // 是否使能右Y轴
-  @State xPosition: string[] = ['Top', 'Bottom', 'Both Side', 'Top InSide', 'Bottom InSide'];
-  @State xPositionIndex: number = 0;
-  @State dataTypeCheckbox: string = 'normal';
-  @State yAxisPosition: string = 'leftYAxisOutSide';
-  @State limitLinePosition: string = 'Both';
+  @State xPosition: string[] = ['Top', 'Bottom', 'Both Side', 'Top InSide', 'Bottom InSide']; // X轴位置
+  @State xPositionIndex: number = 1; // 初始X轴位置，这里指Bottom
+  @State yAxisLeftPosition: string = 'leftYAxisOutSide'; // 左Y轴当前设置的值
+  @State yAxisRightPosition: string = 'RightYAxisOutSide'; // 右Y轴当前设置的值
+  @State limitLinePosition: string = 'Both'; // 左Y轴LimitLine当前设置的值
+  @State toggleFlag: boolean = false; // 左Y轴LimitLine是否在数据后标志位
   // 构造数据选择监听器
   private valueSelectedListener: OnChartValueSelectedListener = {
     onValueSelected: (e: EntryOhos, h: Highlight) => {
@@ -94,6 +97,9 @@ export struct BarChartPage {
     },
     onChartTranslate: (isTouchEvent: boolean, me: TouchEvent | GestureEvent, dX: number, dY: number) => {
       console.info("-----------------chartGestureListener onChartTranslate dx: " + dX + "  dy: " + dY);
+    },
+    onChartMove: (isTouchEvent: boolean, me: TouchEvent | GestureEvent) => {
+      console.info("-----------------chartGestureListener onChartTranslate moved ");
     }
   }
 
@@ -146,7 +152,7 @@ export struct BarChartPage {
     // 设置图表左Y轴信息
     this.leftAxis = this.model.getAxisLeft();
     if (this.leftAxis) {
-      this.leftAxis.setAxisMinimum(0); // this replaces setStartAtZero(true);
+      this.leftAxis.setAxisMinimum(0);
       this.leftAxis.setDrawLimitLinesBehindData(false);
 
       // 添加LimitLines
@@ -322,7 +328,7 @@ export struct BarChartPage {
           }) {
             Text(item)
               .fontSize($r('app.integer.bar_chart_menu_text_size'))
-              .fontWeight(500)
+              .fontWeight(TEXT_FONT_WEIGHT)
             Image($r('app.media.bar_chart_ok'))
               .visibility(this.xPositionIndex === index ? Visibility.Visible : Visibility.Hidden)
               .width($r('app.integer.bar_chart_menu_image_size'))
@@ -368,35 +374,29 @@ export struct BarChartPage {
   }
 
   build() {
-    Scroll() {
-      Column() {
-        Column() {
-          // TODO 知识点：为组件设置配置构建类。可通过在事件中使用this.model.notifyDataSetChanged()触发坐标轴数据更新。通过在事件中使用this.model.invalidate()触发绘制更新。
-          BarChart({ model: this.model })
-            .width('100%')
-            .height($r('app.integer.bar_chart_height'))
-            .backgroundColor(Color.White)
-            .borderRadius($r('app.integer.bar_chart_border_radius'))
-        }
+    Column() {
+      // TODO 知识点：为组件设置配置构建类。可通过在事件中使用this.model.notifyDataSetChanged()触发坐标轴数据更新。通过在事件中使用this.model.invalidate()触发绘制更新。
+      BarChart({ model: this.model })
         .width('100%')
-        .padding({
-          left: $r('app.integer.bar_chart_border_padding'),
-          right: $r('app.integer.bar_chart_border_padding')
+        .height($r('app.integer.bar_chart_height'))
+        .backgroundColor(Color.White)
+        .margin({
+          top: $r('app.integer.bar_chart_border_padding'),
+          bottom: $r('app.integer.bar_chart_border_padding'),
         })
-        .backgroundColor($r('app.color.bar_chart_background_color'))
 
+      Scroll() {
         Column() {
           Column() {
             Text($r('app.string.bar_chart_control_data_type'))
               .fontSize($r('app.integer.bar_chart_list_small_text_size'))
-              .opacity(0.6)
+              .opacity(TEXT_OPACITY)
               .fontColor(Color.Black)
-              .fontWeight(500)
+              .fontWeight(TEXT_FONT_WEIGHT)
           }
           .justifyContent(FlexAlign.End)
           .margin({ left: $r('app.integer.bar_chart_list_small_text_margin') })
           .height($r('app.integer.bar_chart_list_small_text_height'))
-
 
           Column() {
             Column() {
@@ -407,15 +407,14 @@ export struct BarChartPage {
               }) {
                 Text($r('app.string.bar_chart_control_normal'))
                   .fontSize($r('app.integer.bar_chart_list_big_text_size'))
-                  .fontWeight(500)
+                  .fontWeight(TEXT_FONT_WEIGHT)
 
-                Checkbox({ name: 'normal', group: 'dataType' })
+                Radio({ value: 'normal', group: 'dataType' })
                   .width($r('app.integer.bar_chart_list_checkbox_size'))
                   .height($r('app.integer.bar_chart_list_checkbox_size'))
-                  .select(this.dataTypeCheckbox === 'normal' ? true : false)
+                  .checked(true)
                   .onChange((isChecked: boolean) => {
                     if (isChecked) {
-                      this.dataTypeCheckbox = 'normal';
                       this.data = this.getNormalData();
                       if (this.model) {
                         if (this.normalMarker) {
@@ -444,15 +443,14 @@ export struct BarChartPage {
               }) {
                 Text($r('app.string.bar_chart_control_gradient'))
                   .fontSize($r('app.integer.bar_chart_list_big_text_size'))
-                  .fontWeight(500)
+                  .fontWeight(TEXT_FONT_WEIGHT)
 
-                Checkbox({ name: 'gradient', group: 'dataType' })
+                Radio({ value: 'gradient', group: 'dataType' })
                   .width($r('app.integer.bar_chart_list_checkbox_size'))
                   .height($r('app.integer.bar_chart_list_checkbox_size'))
-                  .select(this.dataTypeCheckbox === 'gradient' ? true : false)
+                  .checked(false)
                   .onChange((isChecked: boolean) => {
                     if (isChecked) {
-                      this.dataTypeCheckbox = 'gradient';
                       this.data = this.getGradientData();
                       if (this.model) {
                         if (this.normalMarker) {
@@ -481,15 +479,14 @@ export struct BarChartPage {
               }) {
                 Text($r('app.string.bar_chart_control_stack'))
                   .fontSize($r('app.integer.bar_chart_list_big_text_size'))
-                  .fontWeight(500)
+                  .fontWeight(TEXT_FONT_WEIGHT)
 
-                Checkbox({ name: 'stack', group: 'dataType' })
+                Radio({ value: 'stack', group: 'dataType' })
                   .width($r('app.integer.bar_chart_list_checkbox_size'))
                   .height($r('app.integer.bar_chart_list_checkbox_size'))
-                  .select(this.dataTypeCheckbox === 'stack' ? true : false)
+                  .checked(false)
                   .onChange((isChecked: boolean) => {
                     if (isChecked) {
-                      this.dataTypeCheckbox = 'stack';
                       this.data = this.getStackData();
                       if (this.model) {
                         this.model.setData(this.data);
@@ -503,7 +500,6 @@ export struct BarChartPage {
               left: $r('app.integer.bar_chart_list_item_padding'),
               right: $r('app.integer.bar_chart_list_item_padding')
             })
-
           }
           .padding({
             top: $r('app.integer.bar_chart_list_card_padding'),
@@ -524,14 +520,14 @@ export struct BarChartPage {
               }) {
                 Text($r('app.string.bar_chart_control_XAxis_location'))
                   .fontSize($r('app.integer.bar_chart_list_big_text_size'))
-                  .fontWeight(500)
+                  .fontWeight(TEXT_FONT_WEIGHT)
 
                 Row() {
                   Text(this.xPosition[this.xPositionIndex])
                     .fontSize($r('app.integer.bar_chart_list_small_text_size'))
                     .fontWeight(400)
                     .fontColor(Color.Black)
-                    .opacity(0.6)
+                    .opacity(TEXT_OPACITY)
 
                   Image($r('app.media.bar_chart_spinner'))
                     .width($r('app.integer.bar_chart_spinner_width'))
@@ -547,7 +543,6 @@ export struct BarChartPage {
               left: $r('app.integer.bar_chart_list_item_padding'),
               right: $r('app.integer.bar_chart_list_item_padding')
             })
-
           }
           .padding({
             top: $r('app.integer.bar_chart_list_card_padding'),
@@ -568,7 +563,56 @@ export struct BarChartPage {
               }) {
                 Text($r('app.string.bar_chart_control_XAxis_is_display'))
                   .fontSize($r('app.integer.bar_chart_list_big_text_size'))
-                  .fontWeight(500)
+                  .fontWeight(TEXT_FONT_WEIGHT)
+
+                Toggle({ type: ToggleType.Switch, isOn: true })
+                  .selectedColor('#0A59F7')
+                  .onChange((isChecked: boolean) => {
+                    if (this.xAxis) {
+                      this.xAxis.setEnabled(isChecked);
+                      this.isEnableXPosition = isChecked;
+                      this.refresh();
+                    }
+                  })
+              }
+              .height($r('app.integer.bar_chart_list_item_height'))
+            }
+            .padding({
+              left: $r('app.integer.bar_chart_list_item_padding'),
+              right: $r('app.integer.bar_chart_list_item_padding')
+            })
+          }
+          .padding({
+            top: $r('app.integer.bar_chart_list_card_padding'),
+            bottom: $r('app.integer.bar_chart_list_card_padding')
+          })
+          .margin({ top: $r('app.integer.bar_chart_list_item_padding') })
+          .borderRadius($r('app.integer.bar_chart_list_card_border_radius'))
+          .backgroundColor(Color.White)
+          .alignItems(HorizontalAlign.Start)
+          .width('100%')
+
+          Column() {
+            Text($r('app.string.bar_chart_control_left_YAxis_sheet'))
+              .fontSize($r('app.integer.bar_chart_list_small_text_size'))
+              .opacity(TEXT_OPACITY)
+              .fontColor(Color.Black)
+              .fontWeight(TEXT_FONT_WEIGHT)
+          }
+          .justifyContent(FlexAlign.End)
+          .margin({ left: $r('app.integer.bar_chart_list_item_padding') })
+          .height($r('app.integer.bar_chart_list_small_text_height'))
+
+          Column() {
+            Column() {
+              Flex({
+                direction: FlexDirection.Row,
+                justifyContent: FlexAlign.SpaceBetween,
+                alignItems: ItemAlign.Center
+              }) {
+                Text($r('app.string.bar_chart_control_leftYAxis_is_display'))
+                  .fontSize($r('app.integer.bar_chart_list_big_text_size'))
+                  .fontWeight(TEXT_FONT_WEIGHT)
 
                 Toggle({ type: ToggleType.Switch, isOn: true })
                   .selectedColor('#0A59F7')
@@ -586,7 +630,6 @@ export struct BarChartPage {
               left: $r('app.integer.bar_chart_list_item_padding'),
               right: $r('app.integer.bar_chart_list_item_padding')
             })
-
           }
           .padding({
             top: $r('app.integer.bar_chart_list_card_padding'),
@@ -599,37 +642,23 @@ export struct BarChartPage {
           .width('100%')
 
           Column() {
-            Text($r('app.string.bar_chart_control_leftYAxis_is_display'))
-              .fontSize($r('app.integer.bar_chart_list_small_text_size'))
-              .opacity(0.6)
-              .fontColor(Color.Black)
-              .fontWeight(500)
-          }
-          .justifyContent(FlexAlign.End)
-          .margin({ left: $r('app.integer.bar_chart_list_item_padding') })
-          .height($r('app.integer.bar_chart_list_item_height'))
-
-          Column() {
             Column() {
               Flex({
                 direction: FlexDirection.Row,
                 justifyContent: FlexAlign.SpaceBetween,
                 alignItems: ItemAlign.Center
               }) {
-                Text($r('app.string.bar_chart_control_leftYAxis_is_display'))
+                Text($r('app.string.bar_chart_control_leftYAxis_sheet_outside'))
                   .fontSize($r('app.integer.bar_chart_list_big_text_size'))
-                  .fontWeight(500)
+                  .fontWeight(TEXT_FONT_WEIGHT)
 
-                Checkbox({ name: 'leftYAxisOutSide', group: 'axisLabelPosition' })
-                  .select(this.yAxisPosition === 'leftYAxisOutSide' ? true : false)
+                Radio({ value: 'outSideChart', group: 'leftYAxisLabelPosition' })
+                  .checked(this.yAxisLeftPosition === 'leftYAxisOutSide' ? true : false)
+                  .enabled(this.isEnableLeftYAxis)
                   .onChange((isChecked: boolean) => {
-                    if (isChecked) {
-                      this.yAxisPosition = 'leftYAxisOutSide';
-                    }
-                    if (this.leftAxis) {
-                      this.leftAxis.setEnabled(isChecked);
+                    if (this.leftAxis && isChecked) {
+                      this.yAxisLeftPosition = 'leftYAxisOutSide';
                       this.leftAxis.setPosition(YAxisLabelPosition.OUTSIDE_CHART);
-                      this.isEnableLeftYAxis = isChecked;
                       this.refresh();
                     }
                   })
@@ -650,89 +679,17 @@ export struct BarChartPage {
                 justifyContent: FlexAlign.SpaceBetween,
                 alignItems: ItemAlign.Center
               }) {
-                Text($r('app.string.bar_chart_control_leftYAxis'))
+                Text($r('app.string.bar_chart_control_leftYAxis_sheet_inside'))
                   .fontSize($r('app.integer.bar_chart_list_big_text_size'))
-                  .fontWeight(500)
+                  .fontWeight(TEXT_FONT_WEIGHT)
 
-                Checkbox({ name: 'leftYAxisInSide', group: 'axisLabelPosition' })
-                  .select(this.yAxisPosition === 'leftYAxisInSide' ? true : false)
+                Radio({ value: 'inSideChart', group: 'leftYAxisLabelPosition' })
+                  .checked(this.yAxisLeftPosition === 'leftYAxisInSide' ? true : false)
+                  .enabled(this.isEnableLeftYAxis)
                   .onChange((isChecked: boolean) => {
-                    if (isChecked) {
-                      this.yAxisPosition = 'leftYAxisInSide';
-                    }
-                    if (this.leftAxis) {
-                      this.leftAxis.setEnabled(isChecked);
+                    if (this.leftAxis && isChecked) {
+                      this.yAxisLeftPosition = 'leftYAxisInSide';
                       this.leftAxis.setPosition(YAxisLabelPosition.INSIDE_CHART);
-                      this.isEnableLeftYAxis = isChecked;
-                      this.refresh();
-                    }
-                  })
-              }
-              .height($r('app.integer.bar_chart_list_item_height'))
-
-              Divider()
-                .width('100%')
-            }
-            .padding({
-              left: $r('app.integer.bar_chart_list_item_padding'),
-              right: $r('app.integer.bar_chart_list_item_padding')
-            })
-
-            Column() {
-              Flex({
-                direction: FlexDirection.Row,
-                justifyContent: FlexAlign.SpaceBetween,
-                alignItems: ItemAlign.Center
-              }) {
-                Text($r('app.string.bar_chart_control_rightYAxis'))
-                  .fontSize($r('app.integer.bar_chart_list_big_text_size'))
-                  .fontWeight(500)
-
-                Checkbox({ name: 'RightYAxisOutSide', group: 'axisLabelPosition' })
-                  .select(this.yAxisPosition === 'RightYAxisOutSide' ? true : false)
-                  .onChange((isChecked: boolean) => {
-                    if (isChecked) {
-                      this.yAxisPosition = 'RightYAxisOutSide';
-                    }
-                    if (this.rightAxis) {
-                      this.rightAxis.setEnabled(isChecked);
-                      this.rightAxis.setPosition(YAxisLabelPosition.OUTSIDE_CHART);
-                      this.isEnableRightYAxis = isChecked;
-                      this.refresh();
-                    }
-                  })
-              }
-              .height($r('app.integer.bar_chart_list_item_height'))
-
-              Divider()
-                .width('100%')
-            }
-            .padding({
-              left: $r('app.integer.bar_chart_list_item_padding'),
-              right: $r('app.integer.bar_chart_list_item_padding')
-            })
-
-            Column() {
-              Flex({
-                direction: FlexDirection.Row,
-                justifyContent: FlexAlign.SpaceBetween,
-                alignItems: ItemAlign.Center
-              }) {
-                Text($r('app.string.bar_chart_control_leftYAxis_location'))
-                  .fontSize($r('app.integer.bar_chart_list_big_text_size'))
-                  .fontWeight(500)
-
-                Checkbox({ name: 'RightYAxisInSide', group: 'axisLabelPosition' })
-                  .select(this.yAxisPosition === 'RightYAxisInSide' ? true : false)
-                  .onChange((isChecked: boolean) => {
-                    if (isChecked) {
-                      this.yAxisPosition = 'RightYAxisInSide';
-                    }
-                    if (this.rightAxis) {
-                      this.yAxisPosition = 'RightYAxisInSide';
-                      this.rightAxis.setEnabled(isChecked);
-                      this.rightAxis.setPosition(YAxisLabelPosition.OUTSIDE_CHART);
-                      this.isEnableRightYAxis = isChecked;
                       this.refresh();
                     }
                   })
@@ -743,13 +700,12 @@ export struct BarChartPage {
               left: $r('app.integer.bar_chart_list_item_padding'),
               right: $r('app.integer.bar_chart_list_item_padding')
             })
-
           }
           .padding({
             top: $r('app.integer.bar_chart_list_card_padding'),
             bottom: $r('app.integer.bar_chart_list_card_padding')
           })
-          .margin({ top: $r('app.integer.bar_chart_list_card_margin') })
+          .margin({ top: $r('app.integer.bar_chart_list_item_padding') })
           .borderRadius($r('app.integer.bar_chart_list_card_border_radius'))
           .backgroundColor(Color.White)
           .alignItems(HorizontalAlign.Start)
@@ -764,10 +720,11 @@ export struct BarChartPage {
               }) {
                 Text($r('app.string.bar_chart_control_is_show_limitline_behinddata'))
                   .fontSize($r('app.integer.bar_chart_list_big_text_size'))
-                  .fontWeight(500)
+                  .fontWeight(TEXT_FONT_WEIGHT)
 
-                Toggle({ type: ToggleType.Switch, isOn: false })
+                Toggle({ type: ToggleType.Switch, isOn: $$this.toggleFlag })
                   .selectedColor('#007DFF')
+                  .enabled(this.isEnableLeftYAxis)
                   .onChange((isChecked: boolean) => {
                     if (this.leftAxis) {
                       this.leftAxis.setDrawLimitLinesBehindData(isChecked);
@@ -795,13 +752,13 @@ export struct BarChartPage {
           Column() {
             Text($r('app.string.bar_chart_control_leftYAxis_limitline_location'))
               .fontSize($r('app.integer.bar_chart_list_small_text_size'))
-              .opacity(0.6)
+              .opacity(TEXT_OPACITY)
               .fontColor(Color.Black)
-              .fontWeight(500)
+              .fontWeight(TEXT_FONT_WEIGHT)
           }
           .justifyContent(FlexAlign.End)
           .margin({ left: $r('app.integer.bar_chart_list_item_padding') })
-          .height($r('app.integer.bar_chart_list_item_height'))
+          .height($r('app.integer.bar_chart_list_small_text_height'))
 
           Column() {
             Column() {
@@ -812,19 +769,14 @@ export struct BarChartPage {
               }) {
                 Text('Both')
                   .fontSize($r('app.integer.bar_chart_list_big_text_size'))
-                  .fontWeight(500)
+                  .fontWeight(TEXT_FONT_WEIGHT)
 
-                Checkbox({ name: 'Both', group: 'limitLinePosition' })
-                  .width($r('app.integer.bar_chart_list_checkbox_size'))
-                  .height($r('app.integer.bar_chart_list_checkbox_size'))
-                  .select(this.limitLinePosition === 'Both' ? true : false)
+                Radio({ value: 'both', group: 'limitLinePosition' })
+                  .checked(this.limitLinePosition === 'Both' ? true : false)
+                  .enabled(this.isEnableLeftYAxis)
                   .onChange((isChecked: boolean) => {
-                    if (isChecked) {
+                    if (this.leftAxis && isChecked) {
                       this.limitLinePosition = 'Both';
-                    } else {
-                      return;
-                    }
-                    if (this.leftAxis) {
                       this.leftAxis.removeAllLimitLines();
                       if (this.limitLine1) {
                         this.leftAxis.addLimitLine(this.limitLine1);
@@ -854,19 +806,14 @@ export struct BarChartPage {
               }) {
                 Text('None')
                   .fontSize($r('app.integer.bar_chart_list_big_text_size'))
-                  .fontWeight(500)
+                  .fontWeight(TEXT_FONT_WEIGHT)
 
-                Checkbox({ name: 'None', group: 'limitLinePosition' })
-                  .width($r('app.integer.bar_chart_list_checkbox_size'))
-                  .height($r('app.integer.bar_chart_list_checkbox_size'))
-                  .select(this.limitLinePosition === 'None' ? true : false)
+                Radio({ value: 'none', group: 'limitLinePosition' })
+                  .checked(this.limitLinePosition === 'None' ? true : false)
+                  .enabled(this.isEnableLeftYAxis)
                   .onChange((isChecked: boolean) => {
-                    if (isChecked) {
+                    if (this.leftAxis && isChecked) {
                       this.limitLinePosition = 'None';
-                    } else {
-                      return;
-                    }
-                    if (this.leftAxis) {
                       this.leftAxis.removeAllLimitLines();
                       this.refresh();
                     }
@@ -890,19 +837,14 @@ export struct BarChartPage {
               }) {
                 Text('Upper')
                   .fontSize($r('app.integer.bar_chart_list_big_text_size'))
-                  .fontWeight(500)
+                  .fontWeight(TEXT_FONT_WEIGHT)
 
-                Checkbox({ name: 'Upper', group: 'limitLinePosition' })
-                  .width($r('app.integer.bar_chart_list_checkbox_size'))
-                  .height($r('app.integer.bar_chart_list_checkbox_size'))
-                  .select(this.limitLinePosition === 'Upper' ? true : false)
+                Radio({ value: 'upper', group: 'limitLinePosition' })
+                  .checked(this.limitLinePosition === 'Upper' ? true : false)
+                  .enabled(this.isEnableLeftYAxis)
                   .onChange((isChecked: boolean) => {
-                    if (isChecked) {
+                    if (this.leftAxis && isChecked) {
                       this.limitLinePosition = 'Upper';
-                    } else {
-                      return;
-                    }
-                    if (this.leftAxis) {
                       this.leftAxis.removeAllLimitLines();
                       if (this.limitLine1) {
                         this.leftAxis.addLimitLine(this.limitLine1);
@@ -912,6 +854,9 @@ export struct BarChartPage {
                   })
               }
               .height($r('app.integer.bar_chart_list_item_height'))
+
+              Divider()
+                .width('100%')
             }
             .padding({
               left: $r('app.integer.bar_chart_list_item_padding'),
@@ -926,19 +871,19 @@ export struct BarChartPage {
               }) {
                 Text('Lower')
                   .fontSize($r('app.integer.bar_chart_list_big_text_size'))
-                  .fontWeight(500)
+                  .fontWeight(TEXT_FONT_WEIGHT)
 
-                Checkbox({ name: 'Lower', group: 'limitLinePosition' })
-                  .width($r('app.integer.bar_chart_list_checkbox_size'))
-                  .height($r('app.integer.bar_chart_list_checkbox_size'))
-                  .select(this.limitLinePosition === 'Lower' ? true : false)
+                Radio({ value: 'lower', group: 'limitLinePosition' })
+                  .checked(this.limitLinePosition === 'Lower' ? true : false)
+                  .enabled(this.isEnableLeftYAxis)
                   .onChange((isChecked: boolean) => {
-                    if (isChecked) {
+                    if (this.leftAxis && isChecked) {
                       this.limitLinePosition = 'Lower';
-                      this.data = this.getStackData();
-                      if (this.model) {
-                        this.model.setData(this.data);
+                      this.leftAxis.removeAllLimitLines();
+                      if (this.limitLine2) {
+                        this.leftAxis.addLimitLine(this.limitLine2);
                       }
+                      this.refresh();
                     }
                   })
               }
@@ -948,13 +893,131 @@ export struct BarChartPage {
               left: $r('app.integer.bar_chart_list_item_padding'),
               right: $r('app.integer.bar_chart_list_item_padding')
             })
-
           }
           .padding({
             top: $r('app.integer.bar_chart_list_card_padding'),
             bottom: $r('app.integer.bar_chart_list_card_padding')
           })
           .margin({ top: $r('app.integer.bar_chart_list_card_margin') })
+          .borderRadius($r('app.integer.bar_chart_list_card_border_radius'))
+          .backgroundColor(Color.White)
+          .alignItems(HorizontalAlign.Start)
+          .width('100%')
+
+          Column() {
+            Text($r('app.string.bar_chart_control_right_YAxis_sheet'))
+              .fontSize($r('app.integer.bar_chart_list_small_text_size'))
+              .opacity(TEXT_OPACITY)
+              .fontColor(Color.Black)
+              .fontWeight(TEXT_FONT_WEIGHT)
+          }
+          .justifyContent(FlexAlign.End)
+          .margin({ left: $r('app.integer.bar_chart_list_item_padding') })
+          .height($r('app.integer.bar_chart_list_small_text_height'))
+
+          Column() {
+            Column() {
+              Flex({
+                direction: FlexDirection.Row,
+                justifyContent: FlexAlign.SpaceBetween,
+                alignItems: ItemAlign.Center
+              }) {
+                Text($r('app.string.bar_chart_control_rightYAxis_is_display'))
+                  .fontSize($r('app.integer.bar_chart_list_big_text_size'))
+                  .fontWeight(TEXT_FONT_WEIGHT)
+
+                Toggle({ type: ToggleType.Switch, isOn: false })
+                  .selectedColor('#0A59F7')
+                  .onChange((isChecked: boolean) => {
+                    if (this.rightAxis) {
+                      this.rightAxis.setEnabled(isChecked);
+                      this.isEnableRightYAxis = isChecked;
+                      this.refresh();
+                    }
+                  })
+              }
+              .height($r('app.integer.bar_chart_list_item_height'))
+            }
+            .padding({
+              left: $r('app.integer.bar_chart_list_item_padding'),
+              right: $r('app.integer.bar_chart_list_item_padding')
+            })
+          }
+          .padding({
+            top: $r('app.integer.bar_chart_list_card_padding'),
+            bottom: $r('app.integer.bar_chart_list_card_padding')
+          })
+          .margin({ top: $r('app.integer.bar_chart_list_item_padding') })
+          .borderRadius($r('app.integer.bar_chart_list_card_border_radius'))
+          .backgroundColor(Color.White)
+          .alignItems(HorizontalAlign.Start)
+          .width('100%')
+
+          Column() {
+            Column() {
+              Flex({
+                direction: FlexDirection.Row,
+                justifyContent: FlexAlign.SpaceBetween,
+                alignItems: ItemAlign.Center
+              }) {
+                Text($r('app.string.bar_chart_control_rightYAxis_sheet_outside'))
+                  .fontSize($r('app.integer.bar_chart_list_big_text_size'))
+                  .fontWeight(TEXT_FONT_WEIGHT)
+
+                Radio({ value: 'outSideChart', group: 'rightYAxisLabelPosition' })
+                  .checked(this.yAxisRightPosition === 'RightYAxisOutSide' ? true : false)
+                  .enabled(this.isEnableRightYAxis)
+                  .onChange((isChecked: boolean) => {
+                    if (this.rightAxis && isChecked) {
+                      this.yAxisRightPosition = 'RightYAxisOutSide';
+                      this.rightAxis.setPosition(YAxisLabelPosition.OUTSIDE_CHART);
+                      this.refresh();
+                    }
+                  })
+              }
+              .height($r('app.integer.bar_chart_list_item_height'))
+
+              Divider()
+                .width('100%')
+            }
+            .padding({
+              left: $r('app.integer.bar_chart_list_item_padding'),
+              right: $r('app.integer.bar_chart_list_item_padding')
+            })
+
+            Column() {
+              Flex({
+                direction: FlexDirection.Row,
+                justifyContent: FlexAlign.SpaceBetween,
+                alignItems: ItemAlign.Center
+              }) {
+                Text($r('app.string.bar_chart_control_rightYAxis_sheet_inside'))
+                  .fontSize($r('app.integer.bar_chart_list_big_text_size'))
+                  .fontWeight(TEXT_FONT_WEIGHT)
+
+                Radio({ value: 'inSideChart', group: 'rightYAxisLabelPosition' })
+                  .checked(this.yAxisRightPosition === 'RightYAxisInSide' ? true : false)
+                  .enabled(this.isEnableRightYAxis)
+                  .onChange((isChecked: boolean) => {
+                    if (this.rightAxis && isChecked) {
+                      this.yAxisRightPosition = 'RightYAxisInSide';
+                      this.rightAxis.setPosition(YAxisLabelPosition.INSIDE_CHART);
+                      this.refresh();
+                    }
+                  })
+              }
+              .height($r('app.integer.bar_chart_list_item_height'))
+            }
+            .padding({
+              left: $r('app.integer.bar_chart_list_item_padding'),
+              right: $r('app.integer.bar_chart_list_item_padding')
+            })
+          }
+          .padding({
+            top: $r('app.integer.bar_chart_list_card_padding'),
+            bottom: $r('app.integer.bar_chart_list_card_padding')
+          })
+          .margin({ top: $r('app.integer.bar_chart_list_item_padding') })
           .borderRadius($r('app.integer.bar_chart_list_card_border_radius'))
           .backgroundColor(Color.White)
           .alignItems(HorizontalAlign.Start)
@@ -969,7 +1032,7 @@ export struct BarChartPage {
               }) {
                 Text($r('app.string.bar_chart_control_is_draw_background'))
                   .fontSize($r('app.integer.bar_chart_list_big_text_size'))
-                  .fontWeight(500)
+                  .fontWeight(TEXT_FONT_WEIGHT)
 
                 Toggle({ type: ToggleType.Switch, isOn: false })
                   .selectedColor('#007DFF')
@@ -1007,9 +1070,9 @@ export struct BarChartPage {
               }) {
                 Text($r('app.string.bar_chart_control_is_show_markerview'))
                   .fontSize($r('app.integer.bar_chart_list_big_text_size'))
-                  .fontWeight(500)
+                  .fontWeight(TEXT_FONT_WEIGHT)
 
-                Toggle({ type: ToggleType.Switch, isOn: false })
+                Toggle({ type: ToggleType.Switch, isOn: true })
                   .selectedColor('#007DFF')
                   .onChange((isChecked: boolean) => {
                     if (this.model) {
@@ -1044,19 +1107,10 @@ export struct BarChartPage {
           right: $r('app.integer.bar_chart_border_padding')
         })
       }
-      .backgroundColor($r('app.color.bar_chart_background_color'))
     }
+    .backgroundColor($r('app.color.bar_chart_background_color'))
     .padding({ bottom: $r('app.integer.bar_chart_padding_bottom') })
     .width('100%')
     .height('100%')
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getBarChartPage(): void {
-  BarChartPage();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.BAR_CHAT, wrapBuilder(getBarChartPage));

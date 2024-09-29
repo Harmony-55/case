@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { window, display } from '@kit.ArkUI';
+import { display, window } from '@kit.ArkUI';
 
 import CommonConstants from '../common/constants/CommonConstants';
 
@@ -25,7 +25,7 @@ import { MusicPlayerCtrlComp } from '../components/MusicPlayerCtrlComp';
 import { MusicPlayerInfoComp } from '../components/MusicPlayerInfoComp';
 
 import { logger } from '@ohos/utils';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 /**
  * 音乐播放器页面
@@ -34,6 +34,8 @@ import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
  * 2.通过监听display的foldStatusChange，将折叠屏状态分发给各子组件
  * 3.折叠屏设备使用FolderStack容器组件实现，指定子组件在折叠屏悬停态，移到上屏的能力
  */
+
+@AppRouter({ name: "foldablescreencases/MusicPlayerPage" })
 @Component
 export struct MusicPlayerPage {
   // 窗口管理model
@@ -50,7 +52,7 @@ export struct MusicPlayerPage {
   stackStyle() {
     .height("100%")
     .width("100%")
-    .backgroundImage(this.musicModel.cover)
+    .backgroundImage(this.musicModel.coverRes)
     .backgroundImageSize(ImageSize.Cover)
     .backgroundImagePosition(Alignment.Center)
     .backgroundBlurStyle(BlurStyle.BACKGROUND_THIN)
@@ -82,6 +84,9 @@ export struct MusicPlayerPage {
 
     // vm配置歌曲数据
     this.viewModel.musicModel = this.musicModel;
+
+    // vm初始化
+    this.viewModel.init(getContext(this));
   }
 
   aboutToDisappear(): void {
@@ -117,12 +122,3 @@ export struct MusicPlayerPage {
     }
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getMusicPlayerPage(): void {
-  MusicPlayerPage();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.FOLDABLE_SCREEN_CASES, wrapBuilder(getMusicPlayerPage));

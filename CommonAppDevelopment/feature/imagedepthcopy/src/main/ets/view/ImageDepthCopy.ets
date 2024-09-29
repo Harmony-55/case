@@ -13,13 +13,13 @@
  * limitations under the License.
  */
 
-import image from '@ohos.multimedia.image';                  // 导入Image模块
-import resourceManager from '@ohos.resourceManager';         // 导入资源管理模块
+import image from '@ohos.multimedia.image'; // 导入Image模块
+import resourceManager from '@ohos.resourceManager'; // 导入资源管理模块
 import { promptAction } from '@kit.ArkUI';
 import { BusinessError } from '@ohos.base';
 import { logger } from '@ohos/base';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
-import { CropTasks, TaskData, cropTaskDatas } from '../model/AdjustData';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { cropTaskDatas, CropTasks, TaskData } from '../model/AdjustData';
 import { savePixelMap } from '../util/FileUtil';
 import { copyPixelMap } from '../util/CopyObj';
 import { ImageCropConstants } from '../constants/ImageCropConstants';
@@ -33,6 +33,7 @@ import { ImageCropConstants } from '../constants/ImageCropConstants';
  */
 const TAG = 'IMAGE_DEPTHCOPY';
 
+@AppRouter({ name: "imagedepthcopy/ImageDepthCopy" })
 @Component
 export struct ImageDepthCopy {
   private imageSource: image.ImageSource | undefined = undefined;
@@ -237,12 +238,3 @@ export struct ImageDepthCopy {
     .padding($r('app.integer.image_depthcopy_padding_12'))
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getImageDepthCopyView(): void {
-  ImageDepthCopy();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.IMAGE_DEPTH_COPY, wrapBuilder(getImageDepthCopyView));

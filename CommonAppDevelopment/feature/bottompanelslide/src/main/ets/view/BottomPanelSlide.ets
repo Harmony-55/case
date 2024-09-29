@@ -16,7 +16,7 @@
 import { VideoDataSource, VideoDataType, PanelDataType, PanelDataSource } from '../model/DataSource';
 import { PanelListItem, ListItemView } from '../components/Component'
 import promptAction from '@ohos.promptAction';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { Constants } from '../Constants/Constant'
 
 /**
@@ -27,6 +27,7 @@ import { Constants } from '../Constants/Constant'
  * 3.通过panel内嵌套列表的onTouch属性，来控制嵌套列表的滑动，和mode值的改变
  */
 
+@AppRouter({ name: "bottompanelslide/BottomPanelSlide" })
 @Component
 export struct BottomPanelSlide {
   private listScroller = new ListScroller(); // panel中的list滚动控制器
@@ -214,16 +215,3 @@ export struct BottomPanelSlide {
     .enabled(this.isOpen)
   }
 }
-
-/**
- * 创建WrappedBuilder对象，动态路由跳转时构建页面
- */
-@Builder
-export function getBottomPanelSlide(): void {
-  BottomPanelSlide();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.BOTTOM_PANEL_SLIDE, wrapBuilder(getBottomPanelSlide));
-
-

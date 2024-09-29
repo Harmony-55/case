@@ -14,7 +14,7 @@
  */
 
 import promptAction from '@ohos.promptAction';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { IconAndDescription, Size } from './model/Util';
 
 const Y_OFFSET130 = 130;
@@ -37,6 +37,7 @@ const HIT_TEST_BLOCK_THRESHOLD = 0.2;
  * 下滑页面，用户头像逐渐放大并向下移动，顶部用户名文本渐隐，下方用户名/选择身份/设置/客服的文本和图标渐显
  */
 
+@AppRouter({ name: "slidetohideanddisplace/SlideToHideAndDisplace" })
 @Component
 export struct SlideToHideAndDisplace {
   // 用户头像图片后方个人信息相关组件(用户名/选择身份/满意度调查)的透明度
@@ -271,14 +272,13 @@ export struct SlideToHideAndDisplace {
           Text($r('app.string.slidetohideanddisplace_in_the_end'))
             .fontColor(Color.Grey)
         }
-        .height($r('app.string.slidetohideanddisplace_size_full'))
         .width($r('app.string.slidetohideanddisplace_size_full'))
       }
-      .height($r("app.string.slidetohideanddisplace_size_one_hundred_and_twenty"))
+      .layoutWeight(1)
       .margin({ top: this.scrollMarginTop })
       .scrollBar(BarState.Off)
-      .onScroll(() => {
-        // TODO: 知识点: Scroll组件绑定onScroll事件，然后在此方法里改变该组件的margin和opacity属性值的大小实现组件移动和隐显
+      .onDidScroll(() => {
+        // TODO: 知识点: Scroll组件绑定onDidScroll事件，然后在此方法里改变该组件的margin和opacity属性值的大小实现组件移动和隐显
         // 性能知识点: onScroll属于频繁回调，不建议在onScroll做耗时和冗余操作
         const yOffset: number = this.scroller.currentOffset().yOffset;
         this.userRowOpacity = yOffset < Y_OFFSET60 ? 1 - yOffset / Y_OFFSET60 : 0;
@@ -308,12 +308,3 @@ export struct SlideToHideAndDisplace {
     })
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getSlideToHideAndDisplace(): void {
-  SlideToHideAndDisplace();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.SLIDE_TO_HIDE_AND_DISPLACE, wrapBuilder(getSlideToHideAndDisplace));

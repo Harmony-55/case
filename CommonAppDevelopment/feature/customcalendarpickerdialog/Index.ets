@@ -12,17 +12,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { RouterInfo } from '@ohos/dynamicsrouter/Index';
 
 export { DataManager } from './src/main/ets/components/DataManager';
 export { DateModel } from './src/main/ets/components/DateModel';
-export { CalendarView } from './src/main/ets/view/CalendarView';
 
-// 动态import时需要调用的接口，接口名请使用harInit，用于动态加载页面
-export function harInit(pageName: string) {
-  switch (pageName) {
-    case RouterInfo.CUSTOM_CALENDAR_PICKER_DIALOG.pageName:
-      import('./src/main/ets/view/CalendarView');
-      break;
-  }
-}
+
+export * from './src/main/ets/generated/RouterBuilder';

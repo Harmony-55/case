@@ -15,7 +15,7 @@
 
 import { display } from '@kit.ArkUI';
 import { Callback } from '@ohos.base';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import CustomScanViewModel from '../viewmodel/CustomScanViewModel';
 import CustomScanCameraComp from '../components/CustomScanCameraComp';
 import CustomScanCtrlComp from '../components/CustomScanCtrlComp';
@@ -27,6 +27,7 @@ import CommonConstants from '../common/constants/CommonConstants';
  * 1.用户授权相机后初始化页面内子组件
  * 2.进二维码扫描路由时监控折叠屏状态变化，实时重新初始化扫码服务和相机流尺寸
  */
+@AppRouter({ name: "customscan/CustomScanPage" })
 @Component
 export struct CustomScanPage {
   // 自定义扫码vm实例
@@ -119,14 +120,3 @@ export struct CustomScanPage {
     .backgroundColor(Color.Black)
   }
 }
-
-/**
- * 创建WrappedBuilder对象，动态路由跳转时构建页面
- */
-@Builder
-export function getCustomScanPage(): void {
-  CustomScanPage();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.CUSTOM_SCAN, wrapBuilder(getCustomScanPage));

@@ -16,12 +16,15 @@
 import CommonConstants from '../common/constants/CommonConstants';
 import { ProductItemComp } from '../components/ProductItemComp';
 import { Product, ProductsDataSource } from '../model/ProductModel';
+import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 
 /**
  * 商品瀑布流页面
  * 实现步骤：
  * 1.使用WaterFlow+LazyForEach+组件复用实现高性能瀑布流
  */
+
+@AppRouter({ name: "imageresizable/ProductWaterFlowPage" })
 @Component
 export struct ProductWaterFlowPage {
   @State productsDataSource: ProductsDataSource = new ProductsDataSource();

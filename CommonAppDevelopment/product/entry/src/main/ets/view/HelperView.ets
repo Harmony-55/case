@@ -15,10 +15,13 @@
 import { PanPositionModel } from '../model/PanPositionModel';
 import { connection } from '@kit.NetworkKit';
 import { promptAction, window } from '@kit.ArkUI';
-import { clearHelperWeb, createNWeb, getNWeb, stopWebLoad } from '../common/utils/NWebUtils';
+import { createNWeb, getNWeb, stopWebLoad } from '../common/utils/NWebUtils';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { HelperConstants } from '../constants/HelperConstants';
 import { waterFlowData } from '../data/WaterFlowData';
+import { SceneModuleInfo } from '@ohos/functionalscenes';
+
+const MPCHARTS_HEALTH: string = 'barchart/MpCharts';
 
 @Component
 export struct HelperView {
@@ -28,14 +31,11 @@ export struct HelperView {
   @State @Watch("onHelperUrlChange") helperUrl: string = HelperConstants.HELPER_URL_HOME;
   @State helperIconOffset: PanPositionModel = new PanPositionModel();
   private name: string = '';
+  private currentSceneModuleInfo: SceneModuleInfo | undefined;
 
   onPageStackChange(): void {
-    if (!this.pageStack.size()) {
-      this.helperUrl = HelperConstants.HELPER_URL_HOME;
-    } else {
-      const size: number = this.pageStack.size();
-      let moduleName: string = this.pageStack.getAllPathName()[size-1].split('/')[1];
-      this.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE.replace("{placeholder}", moduleName);
+    if (this.pageStack.size()) {
+      this.changeHelpUrl();
     }
   }
 
@@ -45,17 +45,26 @@ export struct HelperView {
     console.debug(`[onHelperUrlChange]${this.helperUrl}`);
   }
 
+  changeHelpUrl(): void {
+    const size: number = this.pageStack.size();
+    let moduleName: string = this.pageStack.getAllPathName()[size-1].split('/')[0];
+    if (this.currentSceneModuleInfo?.category.includes('性能示例')) {
+      this.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE_PERFERMANCE.replace("{placeholder}", moduleName);
+    } else if(this.pageStack.getAllPathName()[size-1] === MPCHARTS_HEALTH){
+      this.helperUrl = HelperConstants.HELPER_URL_MPCHARTS_HEALTH;
+    } else {
+      this.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE.replace("{placeholder}", moduleName);
+    }
+  }
+
   aboutToAppear(): void {
-    createNWeb(this.helperUrl, this.getUIContext());
+    this.changeHelpUrl();
     window.getLastWindow(getContext(this), (err: BusinessError, data: window.Window) => {
       let rect: window.Rect = data.getWindowProperties().windowRect;
       this.windowSize.width = px2vp(rect.width);
       this.windowSize.height = px2vp(rect.height);
     })
-  }
-
-  aboutToDisappear(): void {
-    clearHelperWeb();
+    this.currentSceneModuleInfo = this.getModuleInfo(this.name)
   }
 
   build() {
@@ -74,27 +83,6 @@ export struct HelperView {
                 } else {
                   promptAction.showToast({ message: $r("app.string.no_network_prompt_msg") });
                 }
-              }),
-            PanGesture({ fingers: 1 })
-              .onActionUpdate((event: GestureEvent) => {
-                const ICON_SIZE: number = 54;
-                this.helperIconOffset.currentX = event.offsetX + this.helperIconOffset.lastX;
-                this.helperIconOffset.currentY = event.offsetY + this.helperIconOffset.lastY;
-
-                // 限制icon的偏移：不能超出屏幕
-                if (this.helperIconOffset.currentX > 0) {
-                  this.helperIconOffset.currentX = 0;
-                } else if (this.helperIconOffset.currentX < -1 * (this.windowSize.width - ICON_SIZE)) {
-                  this.helperIconOffset.currentX = -1 * (this.windowSize.width - ICON_SIZE);
-                }
-                if (this.helperIconOffset.currentY > 0) {
-                  this.helperIconOffset.currentY = 0;
-                } else if (this.helperIconOffset.currentY < -1 * (this.windowSize.height - ICON_SIZE * 2)) {
-                  this.helperIconOffset.currentY = -1 * (this.windowSize.height - ICON_SIZE * 2);
-                }
-              })
-              .onActionEnd((event: GestureEvent) => {
-                this.helperIconOffset.stash();
               })
           )
         )
@@ -106,6 +94,8 @@ export struct HelperView {
           backgroundColor: $r("app.color.helper_bindsheet_bgc"),
           preferType: SheetType.CENTER,
           enableOutsideInteractive: true,
+          // 设置半模态高度变化过程中持续更新内容
+          scrollSizeMode: ScrollSizeMode.CONTINUOUS
         })
     }
     .width($r('app.integer.helper_width'))
@@ -113,14 +103,13 @@ export struct HelperView {
     .borderRadius($r('app.integer.helper_border_radius'))
   }
 
-  getModuleTitle(name: string): null | string {
-    let moduleName = name.split('/')[1];
+  getModuleInfo(name: string): SceneModuleInfo | undefined {
     for (let index = 0; index < waterFlowData.length; index++) {
-      if (waterFlowData[index].routerInfo.moduleName.split('/')[1] === moduleName) {
-        return waterFlowData[index].name;
+      if (waterFlowData[index].appUri === name) {
+        return waterFlowData[index];
       }
     }
-    return null;
+    return undefined;
   }
 
   // 帮助功能：半模态弹窗显示对应案例README
@@ -129,7 +118,7 @@ export struct HelperView {
     Column() {
       Row() {
         Row() {
-          Text(this.getModuleTitle(this.name))
+          Text(this.currentSceneModuleInfo?.name)
             .textOverflow({ overflow: TextOverflow.Clip })
             .fontColor(Color.White)
             .fontWeight(700)
@@ -168,6 +157,9 @@ export struct HelperView {
       NodeContainer(getNWeb(this.helperUrl))
         .width('100%')
         .height('100%')
+        .onAppear(() => {
+          this.changeHelpUrl();
+        })
     }
     .width('100%')
     .height('100%')

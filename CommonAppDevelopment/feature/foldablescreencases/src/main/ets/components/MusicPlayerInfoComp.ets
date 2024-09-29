@@ -133,7 +133,7 @@ export struct MusicPlayerInfoComp {
         .width(CommonConstants.MUSIC_PLAYER_CTRL_BTN_SIZE_COMMON)
         .height(CommonConstants.MUSIC_PLAYER_CTRL_BTN_SIZE_COMMON)
         .onClick(() => {
-          DynamicsRouter.pop();
+          DynamicsRouter.popAppRouter();
           this.navigationAnimation(false);
           if (display.isFoldable()) {
             display.off('foldStatusChange', this.callBack);
@@ -151,7 +151,7 @@ export struct MusicPlayerInfoComp {
         Text(this.musicModel.singer)
           .fontSize($r('app.integer.foldable_screen_cases_font_size_music_singer'))
           .fontColor(Color.White)
-        Image(this.musicModel.cover)
+        Image(this.musicModel.coverRes)
           .width(this.curImgSize)
           .height(this.curImgSize)
           .margin(20)

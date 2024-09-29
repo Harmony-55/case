@@ -15,7 +15,7 @@
 
 import window from '@ohos.window';
 import { FlowItemContentsData, FlowItemContent, JsonObject } from '../model/BasicDataSource';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 import { XVideoComponent } from './XComponentVideo';
 
 // window.setWindowSystemBarEnable方法的预设值，设置窗口全屏模式时状态栏和导航栏是否显示
@@ -33,6 +33,7 @@ const ASPECT_RATIO: number = 1.77777778; //元素宽高比
  * 5. 调用窗口对象的setWindowLayoutFullScreen方法实现沉浸式布局。
  */
 
+@AppRouter({ name: "mediafullscreen/MediaFullScreen" })
 @Component
 export struct MediaFullScreen {
   @State isLandscape: boolean = false; // 是否横屏状态
@@ -110,10 +111,10 @@ export struct MediaFullScreen {
       .layoutWeight(LAYOUT_WEIGHT)
     }
     .hideTitleBar(true)
-    // TODO：知识点：返回时通过弹窗拦截，点击弹窗不保存按钮直接返回主界面，点击保存按钮将数据写入到preferences实例中，持久化存储数据
+    // TODO：知识点：返回时进行判断，如果在非全屏状态则返回首页，否则仅退出全屏
     .onBackPressed(() => {
       if (this.selectedVideo === '') {
-        DynamicsRouter.pop();
+        DynamicsRouter.popAppRouter();
         return true;
       } else {
         this.isLandscape = !this.isLandscape;
@@ -185,12 +186,3 @@ struct ReusableComponent {
     .alignItems(HorizontalAlign.Start)
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getMediaFullScreen(): void {
-  MediaFullScreen();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.MEDIA_FULL_SCREEN, wrapBuilder(getMediaFullScreen));

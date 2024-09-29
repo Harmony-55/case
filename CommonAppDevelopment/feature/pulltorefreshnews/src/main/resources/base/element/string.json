@@ -81,8 +81,16 @@
       "value": "资讯"
     },
     {
-      "name": "pull_refresh_page_text_margin_left",
+      "name": "pull_refresh_page_text_padding_left",
       "value": "3.3%"
+    },
+    {
+      "name": "pull_refresh_load_width",
+      "value": "100%"
+    },
+    {
+      "name": "pull_refresh_load_height",
+      "value": "100%"
     },
     {
       "name": "pull_refresh_page_text_width",

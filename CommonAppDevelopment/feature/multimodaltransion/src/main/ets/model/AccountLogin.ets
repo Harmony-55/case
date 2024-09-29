@@ -15,7 +15,7 @@
 
 import promptAction from '@ohos.promptAction';
 
-const PHONE_NUMBER_LENGTH = 11; // 最大输入字符数
+const PHONE_NUMBER_LENGTH = 15; // 最大输入字符数
 const SPACE_TEN = 10; // 子元素的间距
 
 /**
@@ -31,41 +31,56 @@ export struct AccountLogin {
   @State userIsblank: boolean = true;
   // 密码输入校验
   @State pwdIsblank: boolean = true;
+  // 密码
+  @State passwordText: string = "";
+  // 账号
+  @State accountText: string = "";
   // 通过控制此变量来展示验证码登录或者账户登录，通过link和父组件双向绑定
   @Link isDefaultLogin: boolean;
   // 用于标识转场类型，从半模态跳转至手机验证码组件时为false，从账号密码组件跳转至手机验证码组件时为true
   @Link isShowTransition: boolean;
-
+ 
   build() {
     Column({ space: SPACE_TEN }) {
       Text($r('app.string.multimodaltransion_account_login_text'))
         .fontSize($r('app.integer.multimodaltransion_font_size_middle'))
         .fontWeight(70)
         .width($r('app.string.multimodaltransion_size_eighty_percent'))
-      TextInput({ placeholder: $r('app.string.multimodaltransion_place_holder') })
+      TextInput({ text: this.accountText, placeholder: $r('app.string.multimodaltransion_place_holder') })
         .showUnderline(true)
         .type(InputType.Normal)
         .backgroundColor(Color.Transparent)
         .caretColor(Color.Grey)
         .width($r('app.string.multimodaltransion_size_account_width'))
         .margin({ top: 12 })
-        .maxLength(PHONE_NUMBER_LENGTH) // 设置最大输入字符数
         .onChange((value: string) => {
           // 当用户有输入时，userIsblank为false
           this.userIsblank = value.length === 0;
+          this.accountText = value;
+          // 设置最大输入字符数,当超过最大输入，弹窗提示
+          if (value.length > PHONE_NUMBER_LENGTH) {
+            this.accountText = value.substring(0, PHONE_NUMBER_LENGTH)
+            promptAction.showToast({ message: $r('app.string.multimodaltransion_show_id_already_max') })
+          }
         })
-      TextInput({ placeholder: $r('app.string.multimodaltransion_text_input_place_holder') })
+      TextInput({ text: this.passwordText, placeholder: $r('app.string.multimodaltransion_text_input_place_holder') })
         .showUnderline(true) // 显示下划线
         .type(InputType.Password)
         .backgroundColor(Color.Transparent)
         .caretColor(Color.Grey)
-        .width("85%")
-        .margin({ top: 12 })
-        .maxLength(PHONE_NUMBER_LENGTH) // 设置最大输入字符数
+        .width("87%")
+        .margin({ top: 12 }) 
         .onChange((value: string) => {
           // 当用户有输入时，pwdIsblank为false
           this.pwdIsblank = value.length === 0;
+          this.passwordText = value;
+          // 设置最大输入字符数,当超过最大输入，弹窗提示
+          if (value.length > PHONE_NUMBER_LENGTH) {
+            this.passwordText = value.substring(0, PHONE_NUMBER_LENGTH)
+            promptAction.showToast({ message: $r('app.string.multimodaltransion_show_password_already_max') })
+          }
         })
+
       Row() {
         Text($r('app.string.multimodaltransion_row_text'))
           .fontSize($r('app.integer.multimodaltransion_row_text_font_size'))

@@ -17,8 +17,8 @@ import componentSnapshot from '@ohos.arkui.componentSnapshot';
 import { image } from '@kit.ImageKit';
 import fs from '@ohos.file.fs';
 import { logger } from '@ohos/base';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
-import { MyRenderNode, MyNodeController } from '../model/RenderNodeModel';
+import { AppRouter } from '@ohos/dynamicsrouter';
+import { MyNodeController, MyRenderNode } from '../model/RenderNodeModel';
 
 const TAG = 'HandWritingToImageView';
 const LAYOUT_WEIGHT: number = 1; // 属性layoutWeight设置为1，自动分配剩余空间
@@ -37,6 +37,7 @@ const NODE_CONTAINER_ID = 'root'; // 组件NodeContainer的id
  *  9. ImagePacker.packToFile()可直接将PixelMap对象写入为图片；ImagePacker.packing()可获取图片的ArrayBuffer数据，再使用fs将数据写入为图片。
  */
 
+@AppRouter({ name: "handwritingtoimage/HandWritingToImageView" })
 @Component
 export struct HandWritingToImageView {
   @State filePath: string = ''; // 保存图片后的文件路径
@@ -254,12 +255,3 @@ function getTimeStr(): string {
   const seconds: number = now.getSeconds();
   return `${year}${month}${day}_${hours}${minutes}${seconds}`;
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getHandWritingToImageView(): void {
-  HandWritingToImageView();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.HAND_WRITING_TO_IMAGE, wrapBuilder(getHandWritingToImageView));

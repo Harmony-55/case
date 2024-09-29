@@ -17,7 +17,7 @@ import image from '@ohos.multimedia.image';
 import effectKit from '@ohos.effectKit';
 import resourceManager from '@ohos.resourceManager';
 import window from '@ohos.window';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import FaultLogger from '@ohos.faultLogger';
 
 /**
@@ -27,7 +27,7 @@ import FaultLogger from '@ohos.faultLogger';
  * 3. 同时通过接口animateTo开启背景颜色渲染的属性动画。全局界面开启沉浸式状态栏。
  */
 
-
+@AppRouter({ name: "effectKit/MainPage" })
 @Component
 export struct MainPage {
   // 图片资源获取
@@ -136,12 +136,3 @@ export struct MainPage {
     .padding({ top: this.topSafeHeight })
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getMainPage(): void {
-  MainPage();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.EFFECT_KIT, wrapBuilder(getMainPage));

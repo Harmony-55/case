@@ -20,7 +20,7 @@
  */
 
 import { BasicDataSource } from '../viewModel/BasicDataSource';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 const STROKE_WIDTH: number = 2; // strokeWidth的宽度
 const LAYOUT_WEIGHT: number = 1; // layoutWeight参数
@@ -30,6 +30,7 @@ const EMAIL: number = 2; // 识别邮箱的枚举数
 const ADDRESS: number = 3; // 识别地址的枚举数
 const TYPES: TextDataDetectorType[] = [PHONE_NUMBER, URL, EMAIL, ADDRESS]; // 允许识别的文本类型
 
+@AppRouter({ name: "wordrecognition/WordRecognition" })
 @Preview
 @Component
 export struct WordRecognition {
@@ -49,6 +50,7 @@ export struct WordRecognition {
     // 设定预设信息内容
     this.textDetailData.pushData(new MessageBase($r('app.string.recognition_text_content_one')));
     this.textDetailData.pushData(new MessageBase($r('app.string.recognition_text_content_two')));
+    focusControl.requestFocus('searchInput');
   }
 
   build() {
@@ -77,7 +79,7 @@ export struct WordRecognition {
       }
       .onAreaChange(() => {
         // 控制列表滚动条到底部
-        this.scroller.scrollEdge(Edge.Bottom)
+        this.scroller.scrollEdge(Edge.Bottom);
       })
       .listDirection(Axis.Vertical)
       .divider({
@@ -101,6 +103,7 @@ export struct WordRecognition {
             right: $r('app.integer.recognition_search_font_size')
           })
         TextInput({ placeholder: '', text: this.keyboardStr })
+          .id('searchInput')
           .height($r('app.integer.recognition_input_height'))
           .layoutWeight(LAYOUT_WEIGHT)
           .borderRadius($r('app.integer.recognition_input_border_radius'))
@@ -109,6 +112,7 @@ export struct WordRecognition {
           .onChange((value: string) => {
             this.keyboardStr = value;
           })
+          .defaultFocus(false)
           .onSubmit(() => {
             if (this.keyboardStr) {
               let msgBody = new MessageBase(this.keyboardStr);
@@ -135,7 +139,7 @@ export struct WordRecognition {
               this.textDetailData.pushData(msgBody);
               this.msgLength = this.textDetailData.totalCount();
               // 控制列表滚动条到底部
-              this.scroller.scrollEdge(Edge.Bottom)
+              this.scroller.scrollEdge(Edge.Bottom);
               this.keyboardStr = '';
               // 退出编辑态
               this.textAreaController.stopEditing();
@@ -152,10 +156,8 @@ export struct WordRecognition {
       .width($r('app.string.recognition_layout_100'))
       .height($r('app.integer.recognition_outline_height'))
     }
-    // 通过获取的键盘高度设置底部高度
+    // TODO: 知识点：通过获取的键盘高度设置底部高度
     .padding({ bottom: px2vp((this.keyboardHeight)) })
-    // TODO: 知识点：开启键盘安全区域
-    .expandSafeArea([SafeAreaType.KEYBOARD])
     .backgroundColor($r('app.color.recognition_message_body_background'))
     .height($r('app.string.recognition_layout_100'))
   }
@@ -173,7 +175,7 @@ export struct MessageItemView {
   }
 
   build() {
-    // 聊天列
+    // 聊天列表
     Row() {
       Text(this.msg.msgBody)
         .lineHeight($r('app.integer.recognition_message_text_height'))
@@ -246,12 +248,3 @@ class TextDetailData extends BasicDataSource<MessageBase> {
     this.notifyDataAdd(this.msgList.length - 1);
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getWordRecognition(): void {
-  WordRecognition();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.WORD_RECOGNITION, wrapBuilder(getWordRecognition));

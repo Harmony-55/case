@@ -64,7 +64,7 @@ function getProductInfoMock(): Array<Product> {
     const product = new Product();
     product.id = (Math.random() * 1000).toString();
     product.type = mockData[0] as string;
-    product.logo = `app.media.ninepatchimage_product${index + 1}`;
+    product.logo = `app.media.imageresizable_product${index + 1}`;
     product.title = mockData[1] as string;
     product.discount = mockData[2] as string;
     product.price = mockData[3] as number;

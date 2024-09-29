@@ -15,12 +15,13 @@
 
 import { TABINFO } from '../model/TabBarData';
 import { TabBarDataType } from '../model/DataType';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 const HOME_TAB_BAR_INDEX: number = 0; // 初始化社区的tab下标
 const COMMUNITY_TAB_BAR_INDEX: number = 2; // 初始化社区的tab下标
 const ARC_MARGIN_TOP: number = -15; // 圆弧的上外间距为-15
 
+@AppRouter({ name: "customtabbar/TabView" })
 @Preview
 @Component
 export struct TabView {
@@ -188,12 +189,3 @@ struct TabItem {
     })
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getTabView(): void {
-  TabView();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.CUSTOM_TAB_BAR, wrapBuilder(getTabView));

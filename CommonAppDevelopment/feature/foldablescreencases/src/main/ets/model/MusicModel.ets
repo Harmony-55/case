@@ -43,7 +43,7 @@ export class LyricsDataSource implements IDataSource {
  */
 export interface MusicInfo {
   title: string,
-  cover: Resource,
+  cover: string,
   singer: string,
   duration: number,
   lyrics: Array<string>,
@@ -60,9 +60,13 @@ export class MusicModel {
     return this.titleRaw;
   }
 
-  private coverRaw: Resource;
+  private coverRaw: string;
 
-  public get cover(): Resource {
+  public get coverRes(): Resource {
+    return $rawfile(this.coverRaw);
+  }
+
+  public get cover(): string {
     return this.coverRaw;
   }
 

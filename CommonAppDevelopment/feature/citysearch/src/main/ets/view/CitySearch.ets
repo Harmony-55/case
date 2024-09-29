@@ -16,7 +16,7 @@
 import { ALL_CITY2, CITY_DATA } from '../model/DetailData';
 import { SearchView } from '../view/SearchView';
 import { CityView } from '../view/CityView';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 const SEARCH_BUTTON_TEXT = '搜索';
 
@@ -29,6 +29,7 @@ const SEARCH_BUTTON_TEXT = '搜索';
  * AlphabetIndexer参考文档：
  * https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V2/ts-container-alphabet-indexer-0000001427744828-V2
  */
+@AppRouter({ name: "citysearch/CitySearch" })
 @Component
 export struct CitySearch {
   // 搜索值
@@ -123,12 +124,3 @@ export struct CitySearch {
     this.searchList = cityNames;
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getCitySearch(): void {
-  CitySearch();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.CITY_SEARCH, wrapBuilder(getCitySearch));

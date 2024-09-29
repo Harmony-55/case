@@ -4,6 +4,8 @@
 
 本示例介绍在Navigation中如何完成路由拦截：首次登录时记录登录状态，再次登录时可以直接访问主页无需重复登录，当退出登录时，下次需重新登录。
 
+目前，已有三方库[HMRouter](https://ohpm.openharmony.cn/#/cn/detail/@hadss%2Fhmrouter)封装了完整的路由拦截功能，添加了生命周期回调、内置转场动画等功能，如有需要，可直接使用。
+
 ### 效果图预览
 
 <img src="../../product/entry/src/main/resources/base/media/navigation_interceptor.gif" width="300">
@@ -61,15 +63,28 @@ export class Interceptor {
 }
 
 ```
-2、当点击本案例时，触发在路由模块的动态路由.push()中的interceptor的公共拦截方法（此处需动态路由完成加载后执行否则首次路由拦截失败），[DynamcicsRouter.ets](../routermodule/src/main/ets/router/DynamicsRouter.ets)
+2、当点击本案例时，触发在路由模块的动态路由.pushUri()中的interceptor的公共拦截方法（此处需动态路由完成加载后执行否则首次路由拦截失败），[DynamcicsRouter.ets](../routermodule/src/main/ets/router/DynamicsRouter.ets)
 ```typescript
 // 通过获取页面栈跳转到指定页面
-public static async push(routerInfo: RouterInfo, param?: string): Promise<void> {
-  if (isImportSucceed) {
-    // TODO：知识点：在路由模块的动态路由.push()中调用拦截方法，此处必须等待动态路由加载完成后再进行拦截，否则页面加载不成功，导致无法注册拦截的函数，出现首次点进案例时拦截失效。
-    if (Interceptor.interceptor(routerInfo, param)) {
+public static pushUri(name: string, param?: ESObject) {
+  // 如果是第一次跳转，则需要动态引入模块
+  if (!DynamicsRouter.builderMap.has(name)) {
+    // 动态引用模块，如“@ohos/addressexchange”，和entry/oh-package.json中配置的模块名相同
+    import(`${DynamicsRouter.config.libPrefix}/${routerInfo.pageModule}`)
+      .then((module: ESObject) => {
+        // 通过路由注册方法注册路由
+        module[routerInfo.registerFunction!](routerInfo);
+        // TODO：知识点：在路由模块的动态路由.pushUri()中调用拦截方法，此处必须等待动态路由加载完成后再进行拦截，否则页面加载不成功，导致无法注册拦截的函数，出现首次拦截失效。
+        if (Interceptor.interceptor(name, param)) {
+          return;
+        }
+      })
+  } else {
+    // TODO：知识点：除首次跳转后，之后的每次跳转都需进行路由拦截。
+    if (Interceptor.interceptor(name, param)) {
       return;
     }
+  }
 }
 ```
 3、子模块中定义业务具体拦截逻辑，做具体的拦截实现：通过routerInfo判断目的地为"我的页面"时判断登录状态是"未登录"，此时执行跳转到登录页并返回true给拦截容器list（告知需拦截），已登录返回false，放行。并且注册到拦截器容器list中，[interceptorPage.ets](../navigationinterceptor/src/main/ets/view/InterceptorPage.ets)。
@@ -173,7 +188,7 @@ Button($r('app.string.naviagtion_interceptor_loginout'))
 ### 模块依赖
 
 [har包-common库中UX标准](../../common/utils/src/main/resources/base/element)  
-[@ohos/routermodule(动态路由)](../../feature/routermodule)
+[@ohos/routermodule(动态路由)](../../common/routermodule)
 
 ### 参考资料
 

@@ -17,6 +17,11 @@ import { AnimationInfo } from '../model/AnimationInfo';
 import Constants from '../model/Constants';
 import { AnimatorResult } from '@ohos.animator';
 
+// 表示需要设置渐变色的容器的开始处
+const GRADIENT_COLORS_START: number = 0.0;
+// 表示需要设置渐变色的容器的结尾处
+const GRADIENT_COLORS_END: number = 1.0;
+
 /**
  * 全屏播放页
  */
@@ -72,31 +77,31 @@ export struct DetailsPage {
           .size({
             width: $r('app.float.mini_player_animation_size'),
             height: $r('app.float.mini_player_animation_size')
-          }).syncLoad(true)
+          })
 
         Image($r('app.media.miniplayeranimation_play_previous'))
           .size({
             width: $r('app.float.mini_player_animation_play_size'),
             height: $r('app.float.mini_player_animation_play_size')
-          }).syncLoad(true)
+          })
 
         Image($r('app.media.miniplayeranimation_play'))
           .size({
             width: $r('app.float.mini_player_animation_big_play_size'),
             height: $r('app.float.mini_player_animation_big_play_size')
-          }).syncLoad(true)
+          })
 
         Image($r('app.media.miniplayeranimation_play_next'))
           .size({
             width: $r('app.float.mini_player_animation_play_size'),
             height: $r('app.float.mini_player_animation_play_size')
-          }).syncLoad(true)
+          })
 
         Image($r('app.media.miniplayeranimation_collect'))
           .size({
             width: $r('app.float.mini_player_animation_size'),
             height: $r('app.float.mini_player_animation_size')
-          }).syncLoad(true)
+          })
       }
       .justifyContent(FlexAlign.SpaceEvenly)
       .width($r('app.string.mini_player_animation_full_size'))
@@ -118,7 +123,7 @@ export struct DetailsPage {
         .linearGradient({
           direction: GradientDirection.Bottom, // 渐变方向
           repeating: true, // 渐变颜色是否重复
-          colors: [[$r('app.color.mini_player_animation_light_blue_color'), $r('app.float.mini_player_animation_gradient_zero')], [$r('app.color.mini_player_animation_light_gray_color'), $r('app.float.mini_player_animation_gradient_one')]] // 0.0表示需要设置渐变色的容器的开始处，1.0表示容器的结尾处
+          colors: [[$r('app.color.mini_player_animation_light_blue_color'), GRADIENT_COLORS_START], [$r('app.color.mini_player_animation_light_gray_color'), GRADIENT_COLORS_END]] // 0.0表示需要设置渐变色的容器的开始处，1.0表示容器的结尾处
         })
         .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM]) // 通过expandSafeArea属性支持组件不改变布局情况下扩展其绘制区域至安全区外。本例中设置全屏播放页背景图占满整个屏幕。
 
@@ -242,7 +247,6 @@ export struct DetailsPage {
                 // 全屏播放页下滑偏移量大于Mini条距离屏幕顶部的高度时，不再滑动。更新相关动画参数。
                 this.animationInfo.detailsPageOpacity = 0;
                 this.animationInfo.miniPlayerOpacity = 1;
-                this.animationInfo.miniImgOffsetY = 0;
               }
             }
             else {

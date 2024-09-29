@@ -32,7 +32,6 @@
          .setEverywhereCancelable(true)// 允许点击任意处关闭
          .addHighLightWithOptions('test', HighLightShape.CIRCLE, options)// 为id为test的组件绑定特定形状高光
          .setHighLightIndicator(this.firstIndicator.bind(this))
-         .setEnterAnimation(this.enterAnimatorParam)
          .setExitAnimation(this.exitAnimatorParam))
        .addGuidePage(GuidePage.newInstance()// 设定第二处提示
          .setHighLightIndicator(this.secondIndicator)
@@ -53,39 +52,50 @@
    }
    ```
    
-4. 计算id为test组件处于页面中的位置，为引导说明组件做位置控制。
+   4. 计算id为test组件处于页面中的位置，为引导说明组件做位置控制。
 
-   使用@Provide装饰器和@Consume装饰器：与后代组件双向同步，将基础页面布局中id为test组件的坐标传递给引导页。
+      使用@Provide装饰器和@Consume装饰器：与后代组件双向同步，将基础页面布局中id为test组件的坐标传递给引导页。
 
-   ```
-   @Provide PosX: number = 0;
-   @Provide PosY: number = 0;
-   @State firstIndicatorHeight: number = 0;
+      ```
+      @Provide PosX: number = 0;
+      @Provide PosY: number = 0;
+      @State firstIndicatorHeight: number = 0;
    
-   @Builder
-   private firstIndicator() {
-     ... // 引导层内容：提示文字等
-   }
-   .onAreaChange((oldValue: Area, newValue: Area) => {
-     this.firstIndicatorHeight = Number(newValue.height);// 获取此引导组件的高度
-   })
-   // 此案例x坐标为id为test组件宽度的一半
-   // y坐标为id为test组件相对于屏幕顶部的距离与自身高度的差值
-   .position({ x: this.PosX, y: this.PosY - this.firstIndicatorHeight })
-   ```
+      @Builder
+      private firstIndicator() {
+        ... // 引导层内容：提示文字等
+      }
+      .onAreaChange((oldValue: Area, newValue: Area) => {
+        this.firstIndicatorHeight = Number(newValue.height);// 获取此引导组件的高度
+      })
+      // position坐标是以页面顶部中心为原点，不包括系统状态栏
+      // 此案例x坐标为中心点到id为test组件宽度的一半的距离
+      // y坐标为id为test组件相对于页面顶部的距离减去Indicator自身高度的值
+       .position({ x: this.PosX, y: this.PosY - this.firstIndicatorHeight })
+      ```
 
-   ```
-   @Consume PosX: number;
-   @Consume PosY: number;
+      ```
+      @Consume PosX: number;
+      @Consume PosY: number;
    
-   GridItem() {
-     ...
-   }
-   .onAreaChange((oldValue: Area, newValue: Area) => {
-     this.PosX = Number(newValue.width) / RADIUS;// 此案例需获取此组件宽度的一半，作为演示
-     this.PosY = Number(newValue.globalPosition.y);
-   })
-   ```
+      Grid(){
+        GridItem() {
+          ...
+        }
+        .onAreaChange((oldValue: Area, newValue: Area) => {
+          this.PosX += Number(newValue.position.x) + Number(newValue.width) / RADIUS;
+          this.PosY += Number(newValue.position.y);
+        })
+      }
+      .onAreaChange((oldValue: Area, newValue: Area) => {
+        if (newValue.position.y !== oldValue.position.y) {
+          this.PosY += Number(newValue.position.y);
+        }
+        if (newValue.width !== oldValue.width) {
+          this.PosX -= (newValue.width as number / 2);
+        }
+      })
+      ```
 
 5. 添加引导页布局，通过HighLightGuideComponent的onReady回调参数controller控制引导层初始化显示。
 
@@ -144,7 +154,7 @@
 
 ### 模块依赖
 
-[动态路由模块](../../feature/routermodule/src/main/ets/router/DynamicsRouter.ets)实现页面动态加载
+[动态路由模块](../../common/routermodule/src/main/ets/router/DynamicsRouter.ets)实现页面动态加载
 [high_light_guide三方库](https://gitee.com/openharmony-sig/ohos_highlightguide/tree/master#high_light_guide)
 
 ### 参考资料

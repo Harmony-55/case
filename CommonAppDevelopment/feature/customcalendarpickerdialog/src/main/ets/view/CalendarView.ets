@@ -16,7 +16,7 @@
 import { CustomCalendarPickerDialog } from './CustomCalendarPickerDialog';
 import { DateModel } from '../components/DateModel';
 import { getRealTimeDate } from '../components/GetDate';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
+import { AppRouter } from '@ohos/dynamicsrouter';
 import promptAction from '@ohos.promptAction';
 
 /**
@@ -28,7 +28,9 @@ import promptAction from '@ohos.promptAction';
 
 const ELEMENTS_MARGIN_L = 24;
 const ELEMENTS_MARGIN_M = 8;
+const TRANSITION_DURATION = 200;
 
+@AppRouter({ name: "customcalendarpickerdialog/CalendarView" })
 @Component
 export struct CalendarView {
   private week: string[] = ['日', '一', '二', '三', '四', '五', '六']; // 设置日历周，从周日开始
@@ -36,6 +38,7 @@ export struct CalendarView {
   @State currentDay: number = 1; // 当前日
   @State currentYear: number = 1; // 当前年分
   @StorageLink('selectedDate') dateModel: DateModel = new DateModel(0, 0, 0, 0); // 初始化dateModel数据
+  @State readyCloseDialog: boolean = false;
 
   // 获取当前日期
   aboutToAppear(): void {
@@ -44,24 +47,34 @@ export struct CalendarView {
     this.currentDay = dateModel.day; // 获取当前日
     this.currentYear = dateModel.year; // 获取当前年份
   }
+
   // TODO: 知识点：通过CustomDialogController类显示自定义弹窗
   dialogController: CustomDialogController = new CustomDialogController({
     builder: CustomCalendarPickerDialog({
       currentMonth: this.currentMonth,
       currentDay: this.currentDay,
       currentYear: this.currentYear,
-      cancel: this.onCancel
+      cancel: this.onCancel,
+      readyCloseDialog: this.readyCloseDialog
     }),
     alignment: DialogAlignment.Bottom, // 自定义弹窗底端对齐
-    customStyle: true // 弹窗样式自定义
+    customStyle: true, // 弹窗样式自定义
+    onWillDismiss: (dismissDialogAction: DismissDialogAction) => {
+      this.readyCloseDialog = true
+      setTimeout(() => {
+        this.readyCloseDialog = false
+      }, TRANSITION_DURATION)
+    },
   })
 
   // 点击遮障层退出时的回调
-  onCancel() {}
+  onCancel() {
+  }
 
   // 应用主界面
-  @Builder calendarMainView() {
-    Column({space: ELEMENTS_MARGIN_L}) {
+  @Builder
+  calendarMainView() {
+    Column({ space: ELEMENTS_MARGIN_L }) {
       // 出发地和目的地显示
       Row() {
         Text($r('app.string.customcalendarpickerdialog_departure'))
@@ -74,8 +87,9 @@ export struct CalendarView {
       }
       .justifyContent(FlexAlign.SpaceBetween)
       .width('100%')
+
       // 当前日期显示
-      Row({space: ELEMENTS_MARGIN_M}) {
+      Row({ space: ELEMENTS_MARGIN_M }) {
         Text(`${this.dateModel.month}月${this.dateModel.day}日`)
           .fontSize($r('app.string.ohos_id_text_size_headline'))
         Text(`星期${this.week[this.dateModel.week]}`)
@@ -87,6 +101,7 @@ export struct CalendarView {
         // 点击当前日期后打开自定义弹窗显示日历
         this.dialogController.open()
       })
+
       // 查询车票按钮显示
       Button($r('app.string.customcalendarpickerdialog_check_ticket'))
         .fontSize($r('app.string.ohos_id_text_size_headline'))
@@ -116,12 +131,3 @@ export struct CalendarView {
     .padding($r('app.string.ohos_id_corner_radius_default_m'))
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getCalendarView(): void {
-  CalendarView();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.CUSTOM_CALENDAR_PICKER_DIALOG,wrapBuilder(getCalendarView));

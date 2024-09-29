@@ -22,7 +22,7 @@
 import { BigFileCopyConstants } from '../constants/BigFileCopyConstants';
 import { common } from '@kit.AbilityKit';
 import { resourceManager } from '@kit.LocalizationKit';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
+import { AppRouter } from '@ohos/dynamicsrouter';
 import fs from '@ohos.file.fs';
 
 
@@ -33,6 +33,7 @@ function customButtonStyle() {
   .margin({ top: $r("sys.float.ohos_id_elements_margin_vertical_m") })
 }
 
+@AppRouter({ name: "bigfilecopy/BigFileCopyView" })
 @Component
 export struct BigFileCopyView {
   @State progress: number = BigFileCopyConstants.PROGRESS_MIN;
@@ -124,12 +125,3 @@ export struct BigFileCopyView {
     .justifyContent(FlexAlign.Center)
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getBigFileCopyView(): void {
-  BigFileCopyView();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.BIG_FILE_COPY, wrapBuilder(getBigFileCopyView));

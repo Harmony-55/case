@@ -6,7 +6,7 @@
 
 ## 使用懒加载等方式提升Grid性能
 
-关于懒加载、cachedCount、组件复用的原理机制的介绍请参考[应用列表场景性能提升实践](./list-perf-improvment.md)。
+关于懒加载、cachedCount、组件复用的原理机制的介绍请参考[列表场景性能提升实践](./list-perf-improvment.md)。
 
 ### 使用场景
 
@@ -324,17 +324,17 @@ struct GridExample {
 
 ### 效果对比
 
-正反例相同的操作步骤：通过点击按钮，在调用scrollToIndex之前使用startTrace开始性能打点跟踪。当Grid查找到指定GridItem位置，准备渲染GridItem节点前，会进入GridItem自定义组件的生命周期回调aboutToAppear，在aboutToAppear里使用finishTrace停止性能打点跟踪。通过性能打点方式，使用startTrace标记调用scrollToIndex作为开始打点的位置，使用finishTrace标记查找到指定位置后准备渲染首个GridItem节点作为结束打点位置，来对比正反例场景下的耗时数据。关于本例中使用性能打点的介绍，请参考[性能打点](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/apis/js-apis-hitracemeter.md)。
+正反例相同的操作步骤：通过点击按钮，在调用scrollToIndex之前使用startTrace开始性能打点跟踪。当Grid查找到指定GridItem位置，准备渲染GridItem节点前，会进入GridItem自定义组件的生命周期回调aboutToAppear，在aboutToAppear里使用finishTrace停止性能打点跟踪。通过性能打点方式，使用startTrace标记调用scrollToIndex作为开始打点的位置，使用finishTrace标记查找到指定位置后准备渲染首个GridItem节点作为结束打点位置，来对比正反例场景下的耗时数据。关于本例中使用性能打点的介绍，请参考[性能打点](https://docs.openharmony.cn/pages/v4.1/zh-cn/application-dev/reference/apis-performance-analysis-kit/js-apis-hitracemeter.md)。
 
 下面将通过以上方式使用SmartPerf工具抓取 trace来分析正反例场景的性能差异。
 
-如图1所示，使用columnStart，columnEnd设置GridItem大小的布局方式，从自定义打点标签“H:useColumnStartColumnEndGrid”上可以看出从调用scrollToIndex到查找到指定Index准备构建GridItem节点耗时2974ms。
+如图1所示，使用columnStart，columnEnd设置GridItem大小的布局方式，从自定义打点标签“H:useColumnStartColumnEnd”上可以看出从调用scrollToIndex到查找到指定Index准备构建GridItem节点耗时2974ms。
 
 图1 使用columnStart，columnEnd的打点信息
 
 ![grid-columnStart-trace](./figures/grid-columnStart-trace.png)
 
-如图2所示，在“H:useColumnStartColumnEndGrid”打点标签时间段中存在大量的“H:Builder:BuildLazyItem”标签，可以发现Grid在查找指定的Index：1900是依次遍历Index来查找的。
+如图2所示，在“H:useColumnStartColumnEnd”打点标签时间段中存在大量的“H:Builder:BuildLazyItem”标签，可以发现Grid在查找指定的Index：1900是依次遍历Index来查找的。
 
 图2 使用columnStart，columnEnd的放大trace标签信息
 

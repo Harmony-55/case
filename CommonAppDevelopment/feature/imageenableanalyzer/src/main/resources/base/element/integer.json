@@ -10,7 +10,7 @@
     },
     {
       "name": "imageenableanalyzer_contain_line_height",
-      "value": 23
+      "value": 24
     },
     {
       "name": "imageenableanalyzer_indicator_selectedItemWidth",
@@ -70,7 +70,11 @@
     },
     {
       "name": "imageenableanalyzer_icon_width",
-      "value": 32
+      "value": 35
+    },
+    {
+      "name": "imageenableanalyzer_share_width",
+      "value": 35
     },
     {
       "name": "imageenableanalyzer_text_title_fontSize",
@@ -90,7 +94,7 @@
     },
     {
       "name": "imageenableanalyzer_text_padding_top",
-      "value": 5
+      "value": 8
     },
     {
       "name": "imageenableanalyzer_view_padding_top",
@@ -111,6 +115,10 @@
     {
       "name": "imageenableanalyzer_view_borderRadius",
       "value": 16
+    },
+    {
+      "name": "imageenableanalyzer_batman_margin_left",
+      "value": 13
     }
   ]
 }

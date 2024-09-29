@@ -14,7 +14,7 @@
  */
 
 import common from '@ohos.app.ability.common';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
+import { AppRouter } from '@ohos/dynamicsrouter';
 import { PendantData } from '../model/MockData';
 import { PendantType } from '../model/DataType';
 import { PendantDataSource } from '../model/DataSource';
@@ -24,6 +24,7 @@ import { PendantDataSource } from '../model/DataSource';
  * 首先将挂件Image组件绑定BlendMode属性，currentBlendMode控制混合模式更改的变量，初始化为BlendMode.NONE，不进行任何混合操作，
  * 点击挂件区域，切换不同的混合模式达到不同的混合效果。
  */
+@AppRouter({ name: "blendmode/BlendModeView" })
 @Component
 export struct BlendModeView {
   @Builder
@@ -143,12 +144,3 @@ struct PendantDisplay {
     }
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getBlendModeView(): void {
-  BlendModeView();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.BLEND_MODE, wrapBuilder(getBlendModeView));

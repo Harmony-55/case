@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { display, window } from '@kit.ArkUI';
 import { ConfigurationConstant } from '@kit.AbilityKit';
@@ -29,6 +29,7 @@ import { logger } from '@ohos/common';
  * 3.将Tabs组件的zIndex属性设置为2，tabContent的视图就可以堆叠在自定义tabBar之上。
  * 4.再设置hitTestBehavior属性使被覆盖的自定义的tabBar可以响应点击事件。
  */
+@AppRouter({ name: "tabcontentoverflow/TabContentOverFlow" })
 @Component
 export struct TabContentOverFlow {
   @State tabArray: string[] = ['app.string.tabcontentoverflow_homepage', 'app.string.tabcontentoverflow_video', 'app.string.tabcontentoverflow_mall', 'app.string.tabcontentoverflow_mine'];
@@ -40,8 +41,9 @@ export struct TabContentOverFlow {
   @State playTime: string = ''; // 用来记录现在播放的时间
   @State totalTime: number = 0; // 用来记录视频全部时长
   @State isPlay: boolean = false; // 用来控制播放状态
-  @State isTouch: boolean = false;
+  @State isTouch: boolean = false; // 是否处于拖动状态
   @State isTextButtonVisible: boolean = true;
+  private isSeek: boolean = false; // 是否拖拽跳转
   private tabsController: TabsController = new TabsController();
   private videoController: VideoController = new VideoController();
   private panOption: PanGestureOptions = new PanGestureOptions({
@@ -97,9 +99,14 @@ export struct TabContentOverFlow {
         .onUpdate((event) => {
           if (event !== undefined) {
             if (!this.isTouch) {
-              // 当没有进行拖动进度条时，进度条根据播放进度进行变化。
-              this.offsetX = event.time / this.totalTime * (this.screenW - CONFIGURATION.TABCONTENT_OVERFLOW_INTERVAL_NUMBER);
-              this.positionX = this.offsetX;
+              if (!this.isSeek) {
+                // 当没有进行拖动进度条时，进度条根据播放进度进行变化。
+                this.offsetX =
+                  event.time / this.totalTime * (this.screenW - CONFIGURATION.TABCONTENT_OVERFLOW_INTERVAL_NUMBER);
+                this.positionX = this.offsetX;
+              } else {
+                this.isSeek = false;
+              }
             }
           }
         })
@@ -251,6 +258,7 @@ export struct TabContentOverFlow {
           .onActionStart(() => {
             this.dragAnimation();
             this.isTextButtonVisible = false;
+            this.isSeek = true;
           })
           /**
            * TODO: 性能知识点: onActionUpdate是系统高频回调函数，避免在函数中进行冗余或耗时操作，例如应该减少或避免在函数打印日志，会有较大的性能损耗。
@@ -270,11 +278,16 @@ export struct TabContentOverFlow {
             } else {
               this.playTime = STRINGCONFIGURATION.TABCONTENT_OVERFLOW_TIME_ZERO + playTime.toString();
             }
-            // 拖动后通过this.videoController.setCurrentTime来精准定位视频现在播放位置。
-            this.videoController.setCurrentTime(this.offsetX / (this.screenW - CONFIGURATION.TABCONTENT_OVERFLOW_INTERVAL_NUMBER) * this.totalTime, SeekMode.Accurate);
           })
           .onActionEnd(() => {
-            this.positionX = this.offsetX;
+            if (this.positionX === this.offsetX) { // 进度条未发生改变
+              this.isSeek = false;
+            } else {
+              // 拖动进度条发生改变后通过this.videoController.setCurrentTime来精准定位视频现在播放位置。
+              this.videoController.setCurrentTime(Number((this.offsetX /
+                (this.screenW - CONFIGURATION.TABCONTENT_OVERFLOW_INTERVAL_NUMBER) * this.totalTime).toFixed(3)), SeekMode.Accurate);
+              this.positionX = this.offsetX;
+            }
             this.isTextButtonVisible = true;
             this.isTouch = false;
           })
@@ -401,12 +414,3 @@ async function setStatusBar(currentMode: number): Promise<void> {
     });
   })
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getTabContentOverFlow(): void {
-  TabContentOverFlow();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.TABCONTENT_OVERFLOW, wrapBuilder(getTabContentOverFlow));

@@ -10,7 +10,7 @@
 
 **使用说明**
 
-1. 从首页进入本页面时，会传递一个类对象UserBookingInfo。点击“提交”按钮会调用该类对象的getUserInfo()方法，该方法弹出一个窗体显示用户的信息。
+1. 从首页进入本页面时，会传递一个类对象UserBookingInfo。点击“换个座位”按钮会调用该类对象的generateRandSeatNo()方法，该方法随机生成一个座位号。
 
 ### 实现思路
 
@@ -33,18 +33,22 @@
    ```typescript
    // 定义一个用户类
    export class UserBookingInfo {
-       userName: string = '张山';                  // 姓名
-       userID: string = '332045199008120045';     // 证件号
-       seatNo: string = '6A';                     // 座位号
-       constructor(name: string, id: string, seatNo: string) {
-           this.userName = name;
-           this.userID = id;
-           this.seatNo = seatNo;
-       }
-       // 类的方法。
-       getUserInfo() {
-           AlertDialog.show({ message: `用户信息为 姓名: ${this.userName}, 身份证号： ${this.userID}, 座位号： ${this.seatNo}`, alignment: DialogAlignment.Center})
-       }
+     userName: string = '张山'; // 姓名
+     userID: string = '332045199008120045'; // 证件号
+     date: string = '1月1日' // 日期
+     seatNo: number = 0; // 座位号
+     price: number = 200; // 价格
+     constructor(name: string, id: string, date: string) {
+       this.userName = name;
+       this.userID = id;
+       this.date = date;
+     }
+   
+     // 获取随机座位号
+     generateRandSeatNo(): number {
+       this.seatNo = Math.floor(Math.random() * (200 - 1) + 1);  // 获取200以内随机号
+       return this.seatNo;
+     }
    }
    ```
 

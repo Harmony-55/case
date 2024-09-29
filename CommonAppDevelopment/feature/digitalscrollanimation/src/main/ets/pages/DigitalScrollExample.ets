@@ -13,10 +13,11 @@
  * limitations under the License.
  */
 
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { STYLE_CONFIG } from '../model/ConstData';
 import { DigitalScrollDetail } from './DigitalScrollDetail';
 
+@AppRouter({ name: "digitalscrollanimation/DigitalScrollExample" })
 @Component
 export struct DigitalScrollExample {
   private scroller: Scroller = new Scroller(); // Scroller对象
@@ -76,12 +77,3 @@ export struct DigitalScrollExample {
     .height($r('app.string.digital_scroll_animation_max_size'))
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getDigitalScrollDetail(): void {
-  DigitalScrollExample();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.DIGITAL_SCROLL_ANIMATION, wrapBuilder(getDigitalScrollDetail));
