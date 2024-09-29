@@ -1,0 +1,16 @@
+{
+  "color": [
+    {
+      "name": "start_window_background",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "divider_color",
+      "value": "#cccccc"
+    },
+    {
+      "name": "recognize_background",
+      "value": "#fff8f3f3"
+    }
+  ]
+}
