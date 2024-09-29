@@ -29,3 +29,34 @@ export function runWithAnimation(
     fn();
   })
 }
+
+/**
+ * 计算旋转角度
+ * @param angle {number} 旋转角度
+ * @returns {number} 最终需要旋转的角度
+ */
+export function simplestRotationQuarter(angle: number): number {
+  // 一个完整的圆的角度是360度
+  const FULL_CIRCLE = 360;
+  // 每个象限的角度是90度
+  const QUADRANT_DEGREES = 90;
+  // 为了正确处理角度在象限边界的情况，使用44.5作为偏移量。
+  // 这个值是为了确保当角度正好处于两个象限的边界上时（如45, 135, 225, 315度），它会被归入正确的象限。
+  const BOUNDARY_OFFSET = 44.5;
+
+  // 将角度限制在360度内
+  let normalizedAngle = angle % FULL_CIRCLE;
+
+  // 确定象限
+  const quadrant = Math.floor((Math.abs(normalizedAngle) + BOUNDARY_OFFSET) / QUADRANT_DEGREES) % 4;
+
+  // 根据象限确定旋转角度
+  const standardRotations = [0, 90, 180, 270];
+  let rotation = standardRotations[quadrant];
+
+  // 保持原始角度的方向
+  let finalRotation = rotation * (angle >= 0 ? 1 : -1);
+
+  // 返回最终的简化旋转角度
+  return finalRotation || 0;
+}

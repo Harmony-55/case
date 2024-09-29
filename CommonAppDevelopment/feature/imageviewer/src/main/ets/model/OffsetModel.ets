@@ -13,11 +13,16 @@
  * limitations under the License.
  */
 
+// 偏移位置信息
 @Observed
 export class OffsetModel {
+  // 当前移动偏移量 X
   public currentX: number;
+  // 当前移动偏移量 Y
   public currentY: number;
+  // 最后的偏移量 X
   public lastX: number = 0;
+  // 最后的偏移量 Y
   public lastY: number = 0;
 
   constructor(currentX: number = 0, currentY: number = 0) {
@@ -25,6 +30,7 @@ export class OffsetModel {
     this.currentY = currentY;
   }
 
+  // 重置
   reset(): void {
     this.currentX = 0;
     this.currentY = 0;
@@ -32,6 +38,7 @@ export class OffsetModel {
     this.lastY = 0;
   }
 
+  // 保存最后的值
   stash(): void {
     this.lastX = this.currentX;
     this.lastY = this.currentY;

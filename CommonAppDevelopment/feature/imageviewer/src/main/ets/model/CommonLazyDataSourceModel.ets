@@ -99,4 +99,10 @@ export class CommonLazyDataSourceModel<T> extends BasicDataSource<T> {
     this.dataArray.push(data);
     this.notifyDataAdd(this.dataArray.length - 1);
   }
+
+  public pushAll(data: T[]): void {
+    this.dataArray = [];
+    this.dataArray.push(...data);
+    this.notifyDataReload();
+  }
 }
