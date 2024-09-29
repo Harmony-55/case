@@ -129,9 +129,7 @@ h5cache                                             // har类型
 |---src/main/ets/diskLruCache                       // 手动实现的磁盘缓存
 |   |---DiskCacheEntry.ets 
 |   |---DiskLruCache.ets   
-|   |---FileUtils.ets   
-|---src/main/ets/thirdParty                         // 三方文件
-|   |---spark-md5.JS                                // md5算法
+|   |---FileUtils.ets
 ```
 
 ### 模块依赖
