@@ -18,7 +18,7 @@ import { OfflineResourceManager, OfflineResourceManagerConfig } from '../common/
 import { http } from '@kit.NetworkKit';
 import { ResponseDataType } from '../common/ResponseDataType';
 import { BusinessError } from '@kit.BasicServicesKit';
-import { MimeType } from '../common/MimeType'
+import { MimeType } from '../common/MimeType';
 
 @Component
 export struct SubWeb {
