@@ -255,16 +255,24 @@ export struct AddressRecognize {
       isDirectionDetectionSupported: false
     };
     setTimeout(() => {
-      textRecognition.recognizeText(visionInfo, textConfiguration,
-        (error: BusinessError, data: textRecognition.TextRecognitionResult) => {
-          // 识别成功，获取对应的结果
-          if (error.code == 0) {
-            // 将结果更新到Text中显示
-            this.recognizeText = data.value;
-          }
+      try {
+        textRecognition.recognizeText(visionInfo, textConfiguration,
+          (error: BusinessError, data: textRecognition.TextRecognitionResult) => {
+            // 识别成功，获取对应的结果
+            if (error.code == 0) {
+              // 将结果更新到Text中显示
+              this.recognizeText = data.value;
+            }
+          });
+      } catch (e) {
+        promptAction.showToast({
+          message: $r('app.string.recognize_fail_text'),
+          duration: CommonConstants.TOAST_DURATION
         });
-      // 清除loading
-      clearLoading(this.loadingId);
+      } finally {
+        // 清除loading
+        clearLoading(this.loadingId);
+      }
     }, CommonConstants.TOAST_DURATION);
   }
 
