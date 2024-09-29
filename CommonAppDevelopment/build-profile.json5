@@ -589,6 +589,10 @@
     {
       "name": "addressrecognize",
       "srcPath": "./feature/addressrecognize"
+    },
+    {
+      "name": "groupavatar",
+      "srcPath": "./feature/groupavatar"
     }
   ]
 }
