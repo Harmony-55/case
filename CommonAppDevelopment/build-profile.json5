@@ -1,6 +1,20 @@
 {
   "app": {
-    "signingConfigs": [],
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\meteor\\.ohos\\config\\default_CommonAppDevelopment_MWoE5kkKTEAaorbPHOF2MKcCG1FPPNvPam9euhkEsgg=.cer",
+          "storePassword": "0000001B4E063112C05CAD80CE6A6B5AEC366B23737C4F7F2A4625B058BB7B5944E7A419199A0FEB2FE9B1",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001BE734A7390CFC2C5F562B0D9DE46454E74F103947F82ADDAB7068E38550AAD97F8858772C9D9680",
+          "profile": "C:\\Users\\meteor\\.ohos\\config\\default_CommonAppDevelopment_MWoE5kkKTEAaorbPHOF2MKcCG1FPPNvPam9euhkEsgg=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\meteor\\.ohos\\config\\default_CommonAppDevelopment_MWoE5kkKTEAaorbPHOF2MKcCG1FPPNvPam9euhkEsgg=.p12"
+        }
+      }
+    ],
     "products": [
       {
         "name": "default",
@@ -583,8 +597,8 @@
       "srcPath": "./feature/statusbaranimation"
     },
     {
-      "name": "verticalhorizontallinkage",
-      "srcPath": "./feature/verticalhorizontallinkage"
+      "name": "addressrecognize",
+      "srcPath": "./feature/addressrecognize"
     }
   ]
 }

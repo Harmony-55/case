@@ -148,5 +148,5 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r("app.media.edit_address"), '编辑收货地址案例', "editaddress/EditAddressView", 'UI布局', 2),
   new SceneModuleInfo($r("app.media.customanimationtabs"), '自定义动效tab', "customanimationtab/CustomAnimationTabView", 'UI布局', 4),
   new SceneModuleInfo($r('app.media.status_bar_animation'), '状态栏动画', 'statusbaranimation/StatusBarAnimation', '动效', 3),
-  new SceneModuleInfo($r('app.media.vertical_horizontal_linkage'), '纵向横向列表联动', 'verticalhorizontallinkage/VerticalAndHorizontalList', 'UI布局', 2),
+  new SceneModuleInfo($r("app.media.address_recognize"), 'AI图片文字智能识别', "addressrecognize/AddressRecognize", '其他', 4)
 ]
