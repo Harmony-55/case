@@ -2,9 +2,7 @@
 
 ### 介绍
 
-本示例使用CoreVisionKit智能识别图片中的文字，并使用NaturalLanguageKit自然语言处理工具集将识别的文字智能转换为姓名、手机、地址等信息。
-[CoreVisionKit](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/core-vision-text-recognition-api-V5)
-[NaturalLanguageKit](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/natural-language-api-V5)
+本示例使用[CoreVisionKit](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/core-vision-text-recognition-api-V5)智能识别图片中的文字，并使用[NaturalLanguageKit](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/natural-language-api-V5)自然语言处理工具集将识别的文字智能转换为姓名、手机、地址等信息。
 
 ### 效果图预览
 
@@ -222,7 +220,7 @@ Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyCon
    .backgroundColor($r('sys.color.black'))
 
 ```
-4. 点击完成。调用pixelMap.crop完成图片裁剪，将裁剪后的调用pixelMap返回到主页面进行识别。
+4. 点击完成。调用pixelMap.crop完成图片裁剪，将裁剪后的pixelMap返回到主页面进行识别。
 
 ```typescript
 /**
