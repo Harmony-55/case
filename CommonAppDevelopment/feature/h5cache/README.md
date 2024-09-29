@@ -144,6 +144,6 @@ h5cache                                             // har类型
 
 [文件管理](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-file-fs-V5)
 
-[离线资源免拦截注入](https://gitee.com/harmonyos-cases/cases/blob/master/docs/performance/performance-web-import.md#%E8%B5%84%E6%BA%90%E6%8B%A6%E6%88%AA%E6%9B%BF%E6%8D%A2%E5%8A%A0%E9%80%9F)
+[离线资源免拦截注入](../../../docs/performance/performance-web-import.md#%E8%B5%84%E6%BA%90%E6%8B%A6%E6%88%AA%E6%9B%BF%E6%8D%A2%E5%8A%A0%E9%80%9F)
 
 
