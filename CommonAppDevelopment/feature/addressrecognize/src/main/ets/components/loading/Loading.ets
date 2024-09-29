@@ -20,10 +20,10 @@ import { GlobalContext } from './GlobalContext'
 export function customDialogBuilder(content: string | Resource) {
   Column() {
     LoadingProgress()
-      .width(80)
-      .height(80)
+      .width($r('app.integer.bottom_row_height'))
+      .height($r('app.integer.bottom_row_height'))
     Text(content)
-      .fontSize(16)
+      .fontSize($r('app.integer.font_size_16'))
   }
   .backgroundColor(Color.Transparent)
   .justifyContent(FlexAlign.Center)

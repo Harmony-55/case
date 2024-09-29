@@ -57,20 +57,12 @@
       "value": 64
     },
     {
-      "name": "font_size_10",
-      "value": 10
-    },
-    {
       "name": "font_size_12",
       "value": 12
     },
     {
       "name": "font_size_16",
       "value": 16
-    },
-    {
-      "name": "font_size_20",
-      "value": 20
     },
     {
       "name": "bottom_button_width",

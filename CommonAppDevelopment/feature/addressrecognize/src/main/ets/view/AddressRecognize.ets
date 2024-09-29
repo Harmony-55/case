@@ -72,7 +72,7 @@ export struct AddressRecognize {
     Column() {
       Text($r('app.string.take_photo_button'))
         .margin($r('app.integer.length_ten'))
-        .fontSize($r('app.integer.font_size_20'))
+        .fontSize($r('app.integer.font_size_16'))
         .onClick(() => {
           this.showMenu = false;
           this.takePhoto();
@@ -82,7 +82,7 @@ export struct AddressRecognize {
 
       Text($r('app.string.picker_button'))
         .margin($r('app.integer.length_ten'))
-        .fontSize($r('app.integer.font_size_20'))
+        .fontSize($r('app.integer.font_size_16'))
         .onClick(() => {
           this.showMenu = false;
           this.imagePicker();
@@ -92,7 +92,7 @@ export struct AddressRecognize {
 
       Text($r('app.string.cancel_button'))
         .margin($r('app.integer.length_ten'))
-        .fontSize($r('app.integer.font_size_20'))
+        .fontSize($r('app.integer.font_size_16'))
         .onClick(() => {
           this.showMenu = false;
         })
@@ -272,7 +272,7 @@ export struct AddressRecognize {
    * 保存地址
    */
   saveAddress(): void {
-    if(!this.name || this.name === ''){
+    if (!this.name || this.name === '') {
       promptAction.showToast({
         message: $r('app.string.name_null_msg'),
         duration: CommonConstants.TOAST_DURATION,
@@ -280,7 +280,7 @@ export struct AddressRecognize {
       });
       return;
     }
-    if(!this.phone || this.phone === ''){
+    if (!this.phone || this.phone === '') {
       promptAction.showToast({
         message: $r('app.string.tel_null_msg'),
         duration: CommonConstants.TOAST_DURATION,
@@ -288,7 +288,7 @@ export struct AddressRecognize {
       });
       return;
     }
-    if(!this.address || this.address === ''){
+    if (!this.address || this.address === '') {
       promptAction.showToast({
         message: $r('app.string.address_null_msg'),
         duration: CommonConstants.TOAST_DURATION,
@@ -321,7 +321,7 @@ export struct AddressRecognize {
           Row() {
             TextArea({ text: this.recognizeText, placeholder: $r('app.string.address_placeholder') })
               .placeholderFont({ size: $r('app.integer.font_size_12') })
-              .fontSize($r('app.integer.font_size_10'))
+              .fontSize($r('app.integer.font_size_12'))
               .maxLength(CommonConstants.ADDRESS_MAX_LENGTH)
               .height($r('app.integer.address_text_area_height'))
               .width($r('app.string.width_percent_full'))
@@ -331,7 +331,7 @@ export struct AddressRecognize {
           Row() {
             Button($r('app.string.recognize_image_button'))
               .height($r('app.integer.recognize_button_height'))
-              .fontSize($r('app.integer.font_size_10'))
+              .fontSize($r('app.integer.font_size_12'))
               .fontColor(Color.Black)
               .backgroundColor(Color.White)
               .borderWidth(CommonConstants.MIN_BORDER_WIDTH)
@@ -348,7 +348,7 @@ export struct AddressRecognize {
               })
             Button($r('app.string.transfer_address_button'))
               .height($r('app.integer.recognize_button_height'))
-              .fontSize($r('app.integer.font_size_10'))
+              .fontSize($r('app.integer.font_size_12'))
               .fontColor(Color.White)
               .backgroundColor(Color.Red)
               .borderRadius($r('app.integer.length_twenty'))
@@ -449,7 +449,7 @@ export struct AddressRecognize {
             .width($r('app.integer.bottom_button_width'))
             .backgroundColor(Color.Red)
             .onClick(() => {
-             this.saveAddress();
+              this.saveAddress();
             })
         }
         .width($r('app.string.width_percent_full'))

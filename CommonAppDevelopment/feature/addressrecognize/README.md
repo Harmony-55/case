@@ -22,7 +22,7 @@
 
 1. 点击图片识别，绑定一个bindSheet，弹出菜单半模态。
 ```typescript
-Button($r('app.string.recognize_image_button'))
+  Button($r('app.string.recognize_image_button'))
    .height($r('app.integer.recognize_button_height'))
    .fontSize($r('app.integer.font_size_10'))
    .fontColor(Color.Black)
@@ -31,44 +31,44 @@ Button($r('app.string.recognize_image_button'))
    .borderColor($r('app.color.recognize_background'))
    .borderRadius($r('app.integer.length_twenty'))
    .onClick(() => {
-      this.showMenu = true;
+     this.showMenu = true;
    })
    .bindSheet($$this.showMenu, this.builderMenus(), {
-      height: $r('app.integer.bind_sheet_height'),
-      borderStyle: {},
-      backgroundColor: Color.White,
-      showClose: false
+     height: $r('app.integer.bind_sheet_height'),
+     borderStyle: {},
+     backgroundColor: Color.White,
+     showClose: false
    })
 
-@Builder
-builderMenus() {
-   Column() {
+  @Builder
+  builderMenus() {
+    Column() {
       Text($r('app.string.take_photo_button'))
-         .margin($r('app.integer.length_ten'))
-         .fontSize($r('app.integer.font_size_20'))
-         .onClick(() => {
-            this.showMenu = false;
-            this.takePhoto();
-         })
+        .margin($r('app.integer.length_ten'))
+        .fontSize($r('app.integer.font_size_20'))
+        .onClick(() => {
+          this.showMenu = false;
+          this.takePhoto();
+        })
 
       Divider().height(CommonConstants.DIVIDER_HEIGHT).color($r('app.color.divider_color'));
 
       Text($r('app.string.picker_button'))
-         .margin($r('app.integer.length_ten'))
-         .fontSize($r('app.integer.font_size_20'))
-         .onClick(() => {
-            this.showMenu = false;
-            this.imagePicker();
-         })
+        .margin($r('app.integer.length_ten'))
+        .fontSize($r('app.integer.font_size_20'))
+        .onClick(() => {
+          this.showMenu = false;
+          this.imagePicker();
+        })
 
       Divider().height(CommonConstants.DIVIDER_HEIGHT).color($r('app.color.divider_color'));
 
       Text($r('app.string.cancel_button'))
-         .margin($r('app.integer.length_ten'))
-         .fontSize($r('app.integer.font_size_20'))
-         .onClick(() => {
-            this.showMenu = false;
-         })
+        .margin($r('app.integer.length_ten'))
+        .fontSize($r('app.integer.font_size_20'))
+        .onClick(() => {
+          this.showMenu = false;
+        })
 
       Divider().height(CommonConstants.DIVIDER_HEIGHT).color($r('app.color.divider_color'));
    }
@@ -78,7 +78,10 @@ builderMenus() {
 ```
 2. 点击【从相册选择】打开图库，选择一张带有地址信息的照片，选择完照片打开照片裁剪弹窗界面。也可以选择拍照获取带地址的图片。
 ```typescript
-//拍摄照片
+/**
+ * 拍摄照片
+ * @returns
+ */
 async takePhoto(): Promise<void> {
    // 拉起拍照功能
    if (this.context) {
@@ -92,7 +95,9 @@ async takePhoto(): Promise<void> {
 }
 }
 
-//选择图库照片
+/**
+ * 选择图库照片
+ */
 imagePicker(): void {
    //选择选项
    const photoSelectOptions = new photoAccessHelper.PhotoSelectOptions();
@@ -112,7 +117,10 @@ imagePicker(): void {
 })
 }
 
-//打开图片裁剪弹窗
+/**
+ * 打开图片裁剪弹窗
+ * @param uri
+ */
 openSnapshotEditDialog(uri: string): void {
    DialogUtil.showCustomDialog({
       dialogId: this.dialogId,
@@ -217,7 +225,9 @@ Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyCon
 4. 点击完成。调用pixelMap.crop完成图片裁剪，将裁剪后的调用pixelMap返回到主页面进行识别。
 
 ```typescript
-// 裁剪图片
+/**
+ * 裁剪图片
+ */
   async clipImage() {
     let x = this.clipRect.x - this.initPosition.x;
     let y = this.clipRect.y - this.initPosition.y;
@@ -232,7 +242,10 @@ Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyCon
     })
   }
 
-//识别图片转文字
+/**
+ * 识别图片转文字
+ * @param pixelMap
+ */
 recognizeImageToText(pixelMap: image.PixelMap) {
    if (!pixelMap) {
       promptAction.showToast({
@@ -267,7 +280,9 @@ recognizeImageToText(pixelMap: image.PixelMap) {
 5. 点击【地址转换】，调用AI接口智能将文本内容转换为姓名、电话、地址等信息，填充到联系人信息。
 
 ```typescript
-//识别文本
+/**
+ * 识别文本
+ */
 recognizeAddress(): void {
    if (!this.recognizeText) {
    promptAction.showToast({
@@ -281,7 +296,9 @@ this.loadingId = loading($r('app.string.recognize_text'));
 this.doEntityRecognition();
 }
 
-//智能识别
+/**
+ * 智能识别
+ */
 doEntityRecognition(): void {
    textProcessing.getEntity(this.recognizeText, {
    entityTypes: [EntityType.NAME, EntityType.PHONE_NO, EntityType.LOCATION]
@@ -294,7 +311,10 @@ doEntityRecognition(): void {
 })
 }
 
-//格式化识别结果
+/**
+ * 格式化识别结果
+ * @param entities
+ */
 formatEntityResult(entities: textProcessing.Entity[]): void {
    if (!entities || !entities.length) {
    promptAction.showToast({
