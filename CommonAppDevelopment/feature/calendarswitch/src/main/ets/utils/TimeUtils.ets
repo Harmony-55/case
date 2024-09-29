@@ -207,4 +207,52 @@ export class TimeUtils {
     // 返回计算后的日期，即本周的周日
     return LAST_SUNDAY;
   }
+
+  /**
+   * 获取每个月的天数
+   * @param year
+   * @param month
+   * @returns
+   */
+  static getMonthDays(year: number, month: number): number {
+    switch (month) {
+    // 1月、3月、5月、7月、8月、10月和12月各有31天。
+      case 1:
+      case 3:
+      case 5:
+      case 7:
+      case 8:
+      case 10:
+      case 12:
+        return 31;
+    // 4月、6月、9月和11月各有30天。
+      case 4:
+      case 6:
+      case 9:
+      case 11:
+        return 30;
+      case 2:
+        // 如果年份能被4整除但不能被100整除，或者能被400整除，则是闰年29天
+        if ((year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0)) {
+          return 29;
+        } else {
+          return 28;
+        }
+      default:
+        return 0;
+    }
+  }
+
+  /**
+   * 判断是否农历初一
+   * @param year
+   * @param month
+   * @param day
+   * @returns
+   */
+  static isLunarFirstDayOfMonth(year: number, month: number, day: number): boolean {
+    let i18nCalendar: i18n.Calendar = i18n.getCalendar("zh-Hans", "chinese");
+    i18nCalendar.setTime(new Date(year, month - 1, day));
+    return i18nCalendar.get("date") === 1 ? true : false;
+  }
 }

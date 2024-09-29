@@ -131,9 +131,9 @@
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/eraser.gif" width="200">
 
-#### 132.日历切换案例（0903更新）
+#### 132.日历切换案例（0929更新）
 
-本示例介绍使用Swiper实现自定义日历月视图和周视图左右滑动切换月或周的效果。同时使用分段按钮和Tabs实现月视图和周视图的切换效果。[详细说明文档](./CommonAppDevelopment/feature/calendarswitch/README.md)
+本示例介绍使用Swiper实现自定义日历年视图、月视图、周视图左右滑动切换年、月、周的效果。同时使用Tabs实现年视图、月视图、周视图之间的切换效果。[详细说明文档](./CommonAppDevelopment/feature/calendarswitch/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/calendar_switch.gif" width="200">
 
