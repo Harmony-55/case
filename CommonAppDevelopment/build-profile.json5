@@ -585,6 +585,10 @@
     {
       "name": "verticalhorizontallinkage",
       "srcPath": "./feature/verticalhorizontallinkage"
+    },
+    {
+      "name": "livedetectionandencryptiond",
+      "srcPath": "./feature/livedetectionandencryptiond",
     }
   ]
 }

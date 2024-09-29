@@ -274,6 +274,8 @@
     // 状态栏动画
     "@ohos/statusbaranimation": "file:../../feature/statusbaranimation",
     // 纵向横向列表联动
-    "@ohos/verticalhorizontallinkage": "file:../../feature/verticalhorizontallinkage"
+    "@ohos/verticalhorizontallinkage": "file:../../feature/verticalhorizontallinkage",
+    // 纵向横向列表联动
+    "@ohos/livedetectionandencryptiond": "file:../../feature/livedetectionandencryptiond"
   }
 }
