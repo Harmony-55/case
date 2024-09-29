@@ -20,7 +20,7 @@ import { DiskLruCache } from '../diskLruCache/DiskLruCache';
 export type DiskCacheType = DiskLruCache;
 
 // 磁盘管理器
-export class DiskCacheManager{
+export class DiskCacheManager {
   private cache: DiskCacheType;
 
   /**
@@ -29,7 +29,7 @@ export class DiskCacheManager{
    * @param diskCachePath 磁盘缓存路径
    * @param diskCacheCapacity 磁盘缓存大小
    */
-  constructor(diskCachePath: string,diskCacheCapacity:number) {
+  constructor(diskCachePath: string, diskCacheCapacity: number) {
     this.cache = new DiskLruCache(diskCachePath, diskCacheCapacity);
   }
 
@@ -38,9 +38,9 @@ export class DiskCacheManager{
    *
    * @param key 键值
    */
-  fetchFromDisk(key:string): null | ResponseDataType {
+  fetchFromDisk(key: string): null | ResponseDataType {
     let res = this.cache.get(key);
-    if(!res) {
+    if (!res) {
       return null;
     }
     return res;
@@ -52,7 +52,7 @@ export class DiskCacheManager{
    * @param key 键值
    * @param data 数据
    */
-  submitToDisk(url:string, data:ResponseDataType) {
+  submitToDisk(url: string, data: ResponseDataType) {
     this.cache.set(url, data);
   }
 }

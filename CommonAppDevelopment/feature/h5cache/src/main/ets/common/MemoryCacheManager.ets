@@ -20,7 +20,7 @@ import { ResponseDataType } from './ResponseDataType';
 export type MemoryCacheType = util.LRUCache<string, ResponseDataType>;
 
 // 内存缓存管理器
-export class MemoryCacheManager{
+export class MemoryCacheManager {
   private cache: MemoryCacheType;
 
   /**
@@ -28,7 +28,7 @@ export class MemoryCacheManager{
    *
    * @param memoryCacheCapacity 内存缓存大小
    */
-  constructor(memoryCacheCapacity:number = 64) {
+  constructor(memoryCacheCapacity: number = 64) {
     this.cache = new util.LRUCache(memoryCacheCapacity);
   }
 
@@ -37,9 +37,9 @@ export class MemoryCacheManager{
    *
    * @param key 键值
    */
-  fetchFromMemory( key:string ): null | ResponseDataType {
+  fetchFromMemory(key: string): null | ResponseDataType {
     let res = this.cache.get(key);
-    if(!res) {
+    if (!res) {
       return null;
     }
     return res;
@@ -51,8 +51,7 @@ export class MemoryCacheManager{
    * @param key 键值
    * @param data 数据
    */
-  submitToMemory(key:string, data:ResponseDataType) {
+  submitToMemory(key: string, data: ResponseDataType) {
     this.cache.put(key, data);
   }
-
 }

@@ -1,7 +1,6 @@
 # H5页面资源离线缓存案例
 
 ### 介绍
-相关文档[离线资源免拦截注入](https://gitee.com/revenge_r/cases/blob/master/docs/performance/performance-web-import.md#%E7%A6%BB%E7%BA%BF%E8%B5%84%E6%BA%90%E5%85%8D%E6%8B%A6%E6%88%AA%E6%B3%A8%E5%85%A5)
 
 在移动端 H5 应用中实现资源离线缓存是非常重要的，特别是在网络条件不稳定或用户可能在离线状态下使用应用的情况下：
 1. 用户的网络连接不稳定，经常断开，但应用仍需提供可用的功能。
@@ -118,7 +117,7 @@ Web({ src: this.url, controller: this.controller })
 ### 工程结构&模块类型
 
 ```
-fontdynamicregistration                             // har类型
+h5cache                                             // har类型
 |---src/main/ets/pages
 |   |---SubWeb.ets                                  // 主页面
 |---src/main/ets/common
@@ -144,5 +143,7 @@ fontdynamicregistration                             // har类型
 [util工具函数](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-util-V5)
 
 [文件管理](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-file-fs-V5)
+
+[离线资源免拦截注入](https://gitee.com/harmonyos-cases/cases/blob/master/docs/performance/performance-web-import.md#%E8%B5%84%E6%BA%90%E6%8B%A6%E6%88%AA%E6%9B%BF%E6%8D%A2%E5%8A%A0%E9%80%9F)
 
 

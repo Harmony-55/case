@@ -26,7 +26,6 @@ export struct SubWeb {
   @State url: ResourceStr = '';
   // NavDestination组件title
   @State title?: string = '';
-
   controller: webview.WebviewController = new webview.WebviewController();
   // 内存缓存容量
   memoryCacheCapacity?: number;
@@ -35,7 +34,7 @@ export struct SubWeb {
   // 需要被缓存的资源请求url，正则字符串数组
   cacheableResourceUrls?: Array<string>;
   // 离线资源管理器
-  offlineResourceManager?:OfflineResourceManager;
+  offlineResourceManager?: OfflineResourceManager;
   // 离线包路径
   offlinePath?: string;
   // 自盘缓存路径
@@ -43,7 +42,7 @@ export struct SubWeb {
 
   aboutToAppear(): void {
     webview.WebviewController.setWebDebuggingAccess(true);
-    let offlineResourceManagerConfig:OfflineResourceManagerConfig = {
+    let offlineResourceManagerConfig: OfflineResourceManagerConfig = {
       offlinePath: this.offlinePath,
       memoryCacheCapacity: this.memoryCacheCapacity,
       diskCacheCapacity: this.diskCacheCapacity,
@@ -58,22 +57,22 @@ export struct SubWeb {
         .javaScriptAccess(true)
         .onInterceptRequest((event) => {
           // 资源请求url
-          let url:string = event.request.getRequestUrl();
+          let url: string = event.request.getRequestUrl();
 
           // 如果不是http/https请求，走原始逻辑
-          if(!url.startsWith('http')) {
+          if (!url.startsWith('http')) {
             return null;
           }
 
           // 资源类型：如https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.0/anime.min.js
           // 处理后type值为js
-          let type:string;
+          let type: string;
           type = (url.split('.').pop() as string);
           // url匹配，是否为需要缓存的资源请求
-          let matched:boolean = false;
-          let cacheableResourceUrls:Array<string> = this.cacheableResourceUrls as Array<string>;
-          for(let cacheableResourceUrl of cacheableResourceUrls) {
-            if(new RegExp(cacheableResourceUrl, 'g').exec(url)) {
+          let matched: boolean = false;
+          let cacheableResourceUrls: Array<string> = this.cacheableResourceUrls as Array<string>;
+          for (let cacheableResourceUrl of cacheableResourceUrls) {
+            if (new RegExp(cacheableResourceUrl, 'g').exec(url)) {
               matched = true;
               break;
             }
@@ -84,7 +83,7 @@ export struct SubWeb {
           // 2、 增加缓存生效时间
           // 3、 优先使用缓存，保证页面快速加载，同时通过对比版本号等方法，发起请求更新缓存资源，后续重新加载页面时使用新的缓存
 
-          if(matched) {
+          if (matched) {
             // 查询缓存
             let cacheResource = (this.offlineResourceManager as OfflineResourceManager).fetchFromCache(url, type);
             // 构造请求响应
@@ -99,7 +98,7 @@ export struct SubWeb {
                 let httpRequest: http.HttpRequest = http.createHttp();
 
                 httpRequest.request(url, (err: BusinessError, data: http.HttpResponse) => {
-                  if(data) {
+                  if (data) {
                     // 数据正常返回
                     (this.offlineResourceManager as OfflineResourceManager).submitToCache(url,
                       data.result as ResponseDataType)
@@ -112,7 +111,7 @@ export struct SubWeb {
                   responseWeb.setResponseMimeType(MimeType[type]);
                   responseWeb.setReasonMessage('OK');
                   responseWeb.setResponseCode(200);
-                    // http响应返回后将promise设置成resolve状态
+                  // http响应返回后将promise设置成resolve状态
                   resolve("success");
                 })
               }

@@ -17,14 +17,19 @@
 export interface IWebParams {
   // 网页url
   url: ResourceStr,
+
   // 网页title
   title?: string,
+
   // 内存缓存大小
   memoryCacheCapacity?: number,
+
   // 硬盘缓存大小
   diskCacheCapacity?: number,
+
   // 需要缓存的资源url数组，例如js、json、图片、css
   cacheableResourceUrls?: Array<string>,
+
   // 磁盘缓存路径
   diskCachePath?: string
 }

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2022 Huawei Device Co., Ltd.
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -22,17 +22,14 @@ const DEFAULT_MAX_SIZE = 300 * 1024 * 1024;
 export class DiskLruCache {
   // 缓存数据最大值
   private maxSize: number = 300 * 1024 * 1024;
-
   // 缓存文件路径地址
   private path: string = '';
-
   // 当前缓存数据值
   private size: number = 0;
-
   // 缓存数据集合
   private cacheMap: Map<string, DiskCacheEntry> = new Map<string, DiskCacheEntry>();
 
-  constructor(path: string, maxSize?: number ) {
+  constructor(path: string, maxSize?: number) {
     this.path = path;
     this.maxSize = maxSize ?? DEFAULT_MAX_SIZE;
     // 注意点，DiskLruCache需要初始化状态，记录已存在的缓存文件
@@ -46,21 +43,21 @@ export class DiskLruCache {
    */
   initStatus() {
     // 如果不存在缓存文件夹，创建
-    if(!FileUtils.existFolder(this.path)) {
+    if (!FileUtils.existFolder(this.path)) {
       FileUtils.createFolder(this.path);
       return;
     }
 
     // 缓存文件路径内的缓存文件目录数组
-    let fileNameArr:Array<string> = FileUtils.getFilesInDir(this.path);
+    let fileNameArr: Array<string> = FileUtils.getFilesInDir(this.path);
     // 缓存文件路径内的文件Stat数组
-    let fileStatArr:Array<fs.Stat> = [];
+    let fileStatArr: Array<fs.Stat> = [];
     // 文件ino和文件名映射字典
-    let inoToNameMap:Map<bigint, string> = new Map();
+    let inoToNameMap: Map<bigint, string> = new Map();
 
     // 遍历缓存文件，获取Stat，完成fileStatArr初始化
     fileNameArr.forEach((fileName): void => {
-      let stat:fs.Stat = FileUtils.getFileStat(`${this.path}/${fileName}`);
+      let stat: fs.Stat = FileUtils.getFileStat(`${this.path}/${fileName}`);
       inoToNameMap.set(stat.ino, fileName);
       fileStatArr.push(stat);
     })
@@ -71,10 +68,10 @@ export class DiskLruCache {
     })
 
     // 遍历fileStatArr，计算已有的缓存文件大小，同时缓存文件的生成时间顺序设置cacheMap
-    this.size = fileStatArr.reduce<number>((cacheSize:number, stat:fs.Stat):number => {
+    this.size = fileStatArr.reduce<number>((cacheSize: number, stat: fs.Stat): number => {
       // 按时间顺序设置cacheMap
       let filename = inoToNameMap.get(stat.ino) as string;
-      let diskCacheEntry:DiskCacheEntry = new DiskCacheEntry(filename, stat.size);
+      let diskCacheEntry: DiskCacheEntry = new DiskCacheEntry(filename, stat.size);
       this.cacheMap.set(filename, diskCacheEntry);
 
       // 累加缓存文件大小
@@ -89,7 +86,7 @@ export class DiskLruCache {
    * @param content 文件内容
    */
   set(key: string, content: ArrayBuffer | string) {
-    let fileSize:number = 0;
+    let fileSize: number = 0;
 
     if (content instanceof ArrayBuffer) {
       fileSize = content.byteLength;
@@ -106,7 +103,7 @@ export class DiskLruCache {
     this.putCacheMap(key, fileSize);
     // 删除多余缓存数据
     this.trimToSize();
-    let tempPath = this.path + '/' +key;
+    let tempPath = this.path + '/' + key;
     FileUtils.writeNewFile(tempPath, content);
   }
 
@@ -117,7 +114,7 @@ export class DiskLruCache {
    * @param size 缓存文件大小
    */
   putCacheMap(key: string, size: number = 0) {
-      this.cacheMap.set(key, new DiskCacheEntry(key, size));
+    this.cacheMap.set(key, new DiskCacheEntry(key, size));
   }
 
   /**
@@ -126,7 +123,7 @@ export class DiskLruCache {
   trimToSize() {
     while (this.size > this.maxSize) {
       // 获取cacheMap中最先设置的key
-      let firstKey:string = this.cacheMap.keys().next().value;
+      let firstKey: string = this.cacheMap.keys().next().value;
 
       // 获取文件大小
       let fileSize = (this.cacheMap.get(firstKey) as DiskCacheEntry).getSize();

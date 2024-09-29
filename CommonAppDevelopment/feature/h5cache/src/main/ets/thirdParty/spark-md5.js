@@ -18,7 +18,7 @@ import buffer from '@ohos.buffer';
 
 var add32 = function (a, b) {
     return (a + b) & 0xFFFFFFFF;
-}, 
+},
     hex_chr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
 
 
@@ -177,7 +177,8 @@ function md5blk(s) {
         i; /* Andy King said do it this way. */
 
     for (i = 0; i < 64; i += 4) {
-        md5blks[i >> 2] = s.charCodeAt(i) + (s.charCodeAt(i + 1) << 8) + (s.charCodeAt(i + 2) << 16) + (s.charCodeAt(i + 3) << 24);
+        md5blks[i >> 2] =
+            s.charCodeAt(i) + (s.charCodeAt(i + 1) << 8) + (s.charCodeAt(i + 2) << 16) + (s.charCodeAt(i + 3) << 24);
     }
 
     return md5blks;
@@ -298,7 +299,7 @@ function hex(x) {
     for (i = 0; i < x.length; i += 1) {
         x[i] = rhex(x[i]);
     }
-    
+
     return x.join('');
 }
 
@@ -747,4 +748,4 @@ SparkMD5.ArrayBuffer.hash = function (arr, raw) {
     return raw ? hexToBinaryString(ret) : ret;
 };
 
-export  { SparkMD5 }
+export { SparkMD5 }

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2022 Huawei Device Co., Ltd.
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -18,7 +18,6 @@ import { BusinessError } from '@ohos.base';
 
 // 封装的文件操作工具类
 export class FileUtils {
-
   // 文件路径分隔符
   static readonly SEPARATOR: string = '/';
 
@@ -27,7 +26,7 @@ export class FileUtils {
    *
    * @param path 文件绝对路径
    */
-  static getFilesInDir(path:string) {
+  static getFilesInDir(path: string) {
     const fileNames = fs.listFileSync(path);
     return fileNames;
   }
@@ -37,7 +36,7 @@ export class FileUtils {
    *
    * @param path 文件绝对路径
    */
-  static getFileStat(path:string):fs.Stat {
+  static getFileStat(path: string): fs.Stat {
     return fs.statSync(path);
   }
 
@@ -103,13 +102,13 @@ export class FileUtils {
    *
    * @param path 文件夹绝对路径
    */
-   static existFolder(path: string): boolean {
-      if (fs.accessSync(path)) {
-        let stat = fs.statSync(path);
-        return stat.isDirectory();
-      } else {
-        return false;
-      }
+  static existFolder(path: string): boolean {
+    if (fs.accessSync(path)) {
+      let stat = fs.statSync(path);
+      return stat.isDirectory();
+    } else {
+      return false;
+    }
   }
 
   /**
@@ -118,16 +117,16 @@ export class FileUtils {
    * @param path 文件夹绝对路径，只有是权限范围内的路径，可以生成
    */
   static createFolder(path: string) {
-      if (!FileUtils.existFolder(path)) {
-          let lastInterval = path.lastIndexOf(FileUtils.SEPARATOR);
-          if (lastInterval == 0) {
-            return;
-          }
-          let newPath = path.substring(0, lastInterval);
-          FileUtils.createFolder(newPath);
-          if (!FileUtils.existFolder(path)) {
-              fs.mkdirSync(path);
-          }
+    if (!FileUtils.existFolder(path)) {
+      let lastInterval = path.lastIndexOf(FileUtils.SEPARATOR);
+      if (lastInterval == 0) {
+        return;
       }
+      let newPath = path.substring(0, lastInterval);
+      FileUtils.createFolder(newPath);
+      if (!FileUtils.existFolder(path)) {
+        fs.mkdirSync(path);
+      }
+    }
   }
 }
