@@ -177,7 +177,7 @@ export struct AddressRecognize {
       };
       let pickerResult: cameraPicker.PickerResult = await cameraPicker.pick(this.context,
         [cameraPicker.PickerMediaType.PHOTO, cameraPicker.PickerMediaType.VIDEO], pickerProfile);
-      //打开照片裁剪弹窗
+      // 打开照片裁剪弹窗
       this.openSnapshotEditDialog(pickerResult.resultUri);
     }
   }
@@ -186,7 +186,7 @@ export struct AddressRecognize {
    * 选择图库照片
    */
   imagePicker(): void {
-    //选择选项
+    // 选择选项
     const photoSelectOptions = new photoAccessHelper.PhotoSelectOptions();
     // 过滤选择媒体文件类型为IMAGE
     photoSelectOptions.MIMEType = photoAccessHelper.PhotoViewMIMETypes.IMAGE_TYPE;
@@ -196,7 +196,7 @@ export struct AddressRecognize {
     photoViewPicker.select(photoSelectOptions).then((photoSelectResult: photoAccessHelper.PhotoSelectResult) => {
       let uris = photoSelectResult.photoUris;
       if (uris.length > 0) {
-        //打开照片裁剪弹窗
+        // 打开照片裁剪弹窗
         this.openSnapshotEditDialog(uris[0]);
       }
     }).catch((err: BusinessError) => {
@@ -243,7 +243,7 @@ export struct AddressRecognize {
         message: $r('app.string.recognize_image_fail_text'),
         duration: CommonConstants.TOAST_DURATION
       });
-      //清除loading
+      // 清除loading
       clearLoading(this.loadingId);
       return;
     }
@@ -263,7 +263,7 @@ export struct AddressRecognize {
             this.recognizeText = data.value;
           }
         });
-      //清除loading
+      // 清除loading
       clearLoading(this.loadingId);
     }, CommonConstants.TOAST_DURATION);
   }
@@ -316,7 +316,7 @@ export struct AddressRecognize {
         .height($r('app.integer.length_sixty'))
         .backgroundColor(Color.White)
 
-        //输入、识别地址
+        // 输入、识别地址
         Column() {
           Row() {
             TextArea({ text: this.recognizeText, placeholder: $r('app.string.address_placeholder') })
@@ -368,7 +368,7 @@ export struct AddressRecognize {
         .borderRadius($r('app.integer.length_ten'))
         .backgroundColor(Color.White)
 
-        //地址详情
+        // 地址详情
         Column() {
           Row() {
             Text($r('app.string.contact_label'))
@@ -441,9 +441,9 @@ export struct AddressRecognize {
         .backgroundColor(Color.White)
       }
 
-      //底部
+      // 底部
       Column() {
-        //保存按钮
+        // 保存按钮
         Row() {
           Button($r('app.string.ok_button'))
             .width($r('app.integer.bottom_button_width'))

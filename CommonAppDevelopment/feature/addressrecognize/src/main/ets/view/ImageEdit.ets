@@ -254,7 +254,7 @@ export struct ImageEdit {
   }
 
   /**
-   * 裁剪框位置和大小变化 初始位置为图片的初始坐标 移动的坐标
+   * 裁剪框位置和大小变化，初始位置为图片的初始坐标，移动的坐标
    * @param moveX
    * @param moveY
    */
