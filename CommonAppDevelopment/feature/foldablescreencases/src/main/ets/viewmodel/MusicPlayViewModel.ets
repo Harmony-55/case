@@ -15,14 +15,19 @@
 
 import CommonConstants from '../common/constants/CommonConstants';
 import { AVPlayerModel } from '../model/AVPlayerModel';
+import { AVSessionEventListener, AVSessionModel, AVSessionUpdateState } from '../model/AVSessionModel';
 import { MusicModel } from '../model/MusicModel';
 import { promptAction } from '@kit.ArkUI';
+import { Context } from '@kit.AbilityKit';
+import { logger } from '@ohos/utils';
 
 export class MusicPlayerViewModel {
   constructor() {
   }
 
   private avplayerModel: AVPlayerModel = new AVPlayerModel();
+
+  private avsessionModel?: AVSessionModel;
 
   private musicModelRaw?: MusicModel = undefined;
 
@@ -76,11 +81,34 @@ export class MusicPlayerViewModel {
 
   /**
    * vm初始化
+   * @param timeMs 跳跃到歌曲的毫秒时间点
    * @returns {Promise<void>}
    */
-  async init(): Promise<void> {
+  async init(context: Context): Promise<void> {
+    // 初始化计时
     this.updateTotalTime();
     this.updateCurTime(0);
+
+    // 初始化AVSession
+    this.avsessionModel = new AVSessionModel(context);
+    const avSessionEventListener: AVSessionEventListener = {
+      onPlay: () => {
+        this.play();
+      },
+      onPause: () => {
+        this.pause();
+      },
+      onStop: () => {
+        this.stop();
+      },
+      onSeek: (timeMs: number) => {
+        this.seek(timeMs);
+      }
+    }
+    await this.avsessionModel.createSession(avSessionEventListener);
+    await this.avsessionModel.setSessionInfo(this.musicModelRaw);
+
+    // 初始化AVPlayer
     await this.avplayerModel.initAVPlayer(
       (newTime: number) => {
         // 如果slider进度正在被用户拖动或点击过程中，则不通过avplayer来同步进度
@@ -97,9 +125,33 @@ export class MusicPlayerViewModel {
       },
       (state: string) => {
         this.curPlayerStateRaw = state;
+        this.avsessionModel?.updateCurState({
+          playerState: state,
+          curTime: this.curTimeRaw
+        } as AVSessionUpdateState);
       }
     );
     this.prepare();
+
+    // 监听应用前后台切换，注册后台任务启动和停止
+    const applicationContext = context.getApplicationContext();
+    const _that = this;
+    applicationContext.on('applicationStateChange', {
+      onApplicationForeground() {
+        logger.info('applicationStateChangeCallback onApplicationForeground');
+        _that.avsessionModel!.stopContinuousTask();
+      },
+      onApplicationBackground() {
+        logger.info('applicationStateChangeCallback onApplicationBackground');
+        if (_that.avplayerModel.getAVPlayerState() === CommonConstants.AVPLAYER_STATE_PLAYING) {
+          _that.avsessionModel!.startContinuousTask();
+        }
+      }
+    })
+  }
+
+  initAVSession() {
+
   }
 
   /**
@@ -139,12 +191,24 @@ export class MusicPlayerViewModel {
   }
 
   /**
+   * 结束播放
+   * @returns {void}
+   */
+  stop(): void {
+    this.avplayerModel.stop();
+  }
+
+  /**
    * 跳跃播放
    * @param timeMs 跳跃到歌曲的毫秒时间点
    * @returns {void}
    */
   seek(timeMs: number): void {
     this.avplayerModel.seek(timeMs);
+    this.avsessionModel?.updateCurState({
+      playerState: this.curPlayerStateRaw,
+      curTime: timeMs
+    } as AVSessionUpdateState);
   }
 
   /**
@@ -153,6 +217,9 @@ export class MusicPlayerViewModel {
    */
   release(): void {
     this.avplayerModel.releaseAVPlayer();
+
+    this.avsessionModel!.stopContinuousTask();
+    this.avsessionModel!.destroySession();
   }
 
   /**

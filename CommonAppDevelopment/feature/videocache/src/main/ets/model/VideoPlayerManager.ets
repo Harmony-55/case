@@ -21,7 +21,7 @@ import { CacheListener } from '@ohos/video-cache';
 import { logger } from '@ohos/base';
 import GlobalProxyServer from '../model/GlobalProxyServer';
 
-const ORIGIN_URL: string = 'https://assets.mixkit.co/videos/preview/mixkit-countryside-meadow-4075-large.mp4';
+const ORIGIN_URL: string =  'https://assets.mixkit.co/videos/4075/4075-720.mp4';
 const TAG: string = 'AVPlayManager';
 
 // 播放管理
