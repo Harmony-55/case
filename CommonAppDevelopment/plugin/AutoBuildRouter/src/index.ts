@@ -45,7 +45,7 @@ class ViewInfo {
   // 组件注册方法名
   functionName?: string;
   // 方法是否有参数
-  param?:string;
+  param?: string;
 }
 
 class RouterInfo {
@@ -95,7 +95,7 @@ class AnalyzeResult {
   // 路由中配置的路径
   name?: string;
   // 路由中传递的参数
-  param?:string;
+  param?: string;
 }
 
 // ets文件解析
@@ -192,20 +192,49 @@ export class EtsAnalyzer {
           if (arg.kind === ts.SyntaxKind.ObjectLiteralExpression) {
             const properties = (arg as ts.ObjectLiteralExpression).properties;
             // 遍历装饰器中的所有参数
-            properties.forEach((propertie)=>{
+            properties.forEach((propertie) => {
               if (propertie.kind === ts.SyntaxKind.PropertyAssignment) {
                 // 参数是否是自定义装饰器中的变量名
                 if ((propertie.name as ts.Identifier).escapedText === "name") {
                   // 将装饰器中的变量的值赋值给解析结果中的变量
                   this.analyzeResult.name = (propertie.initializer as ts.StringLiteral).text;
-                }
-                if ((propertie.name as ts.Identifier).escapedText === "hasParam") {
+                } else if ((propertie.name as ts.Identifier).escapedText === "hasParam") {
                   // 将装饰器中的变量的值赋值给解析结果中的变量
-                  this.analyzeResult.param = propertie.initializer.kind === ts.SyntaxKind.TrueKeyword?"param: ESObject":"";
+                  this.analyzeResult.param =
+                    propertie.initializer.kind === ts.SyntaxKind.TrueKeyword ? "param: ESObject" : "";
+                } else if ((propertie.name as ts.Identifier).escapedText === "routeLocation") {
+                  //TODO:知识点： 新增routeLocation参数解析方法
+                  // 解析参数内容
+                  const routeLocationStr = (propertie.initializer as ts.StringLiteral).text;
+                  // 分隔字符串
+                  const routeLocationArray = routeLocationStr.split(",");
+                  // 使用path.resolve方法将参数中相对路径和当前入口文件绝对路径组合，获取常量文件的绝对路径
+                  const locationSrc = path.resolve(this.sourcePath, routeLocationArray[0]);
+                  // 读取文件，生成文件字符串
+                  const locationCode = readFileSync(locationSrc, "utf-8");
+                  // 解析文件，生成节点树信息
+                  const locationFile = ts.createSourceFile(locationSrc, locationCode, ts.ScriptTarget.ES2021, false);
+                  // 遍历节点信息
+                  ts.forEachChild(locationFile, (node: ts.Node) => {
+                    // 解析节点，通过node节点的kind属性对应常量文件表达式的方法获取常量名和值
+                    if (node.kind === ts.SyntaxKind.VariableStatement) {
+                      const locationDecorator = node as ts.VariableStatement;
+                      const variableStatement = locationDecorator.declarationList as ts.VariableDeclarationList
+                      variableStatement.declarations.forEach((value, index) => {
+                        const identifier = value.name as ts.Identifier
+                        // 判断循环中当前常量名是否等于传参内常量名
+                        if (identifier.escapedText === routeLocationArray[1][1]) {
+                          const routeName = value.initializer as StringLiteral
+                          // 将对应常量名的路由值传出
+                          this.analyzeResult.name = routeName.text
+                        }
+                      })
+                    }
+                  });
                 }
               }
             })
-            
+
           }
         }
       }
@@ -315,7 +344,8 @@ function pluginExec(config: PluginConfig) {
       sourcePath = sourcePath + '.ets';
     }
     // 获取文件相对路径
-    const importPath = path.relative(`${config.modulePath}/${config.builderDir}`, sourcePath).replaceAll("\\", "/").replaceAll(".ets", "");
+    const importPath = path.relative(`${config.modulePath}/${config.builderDir}`, sourcePath).replaceAll("\\", "/")
+      .replaceAll(".ets", "");
     const analyzer = new EtsAnalyzer(config, sourcePath);
     // 开始解析文件
     analyzer.start();
@@ -327,7 +357,7 @@ function pluginExec(config: PluginConfig) {
         viewName: analyzer.analyzeResult.viewName,
         importPath: importPath,
         functionName: analyzer.analyzeResult.functionName,
-        param:analyzer.analyzeResult.param===undefined?"":analyzer.analyzeResult.param
+        param: analyzer.analyzeResult.param === undefined ? "" : analyzer.analyzeResult.param
       });
       routerMap.routerMap.push({
         name: analyzer.analyzeResult.name,
@@ -376,8 +406,8 @@ function generateRouterMap(routerMap: RouterMap, config: PluginConfig) {
 // 生成Index.ets，导出路由方法
 function generateIndex(config: PluginConfig) {
   const indexPath = `${config.modulePath}/Index.ets`;
-  if(!existsSync(indexPath)){
-    writeFileSync(indexPath,'','utf-8');
+  if (!existsSync(indexPath)) {
+    writeFileSync(indexPath, '', 'utf-8');
   }
   let indexContent: string = readFileSync(indexPath, { encoding: "utf8" });
   if (!indexContent.includes(" * Copyright (c) 2024 Huawei Device Co., Ltd.\r")) {
