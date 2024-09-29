@@ -78,7 +78,7 @@ export struct SubWeb {
             }
           }
 
-          // TODO： 开发者可以增加缓存策略，例如：
+          // 开发者可以增加缓存策略，例如：
           // 1、 网络优先还是缓存优先
           // 2、 增加缓存生效时间
           // 3、 优先使用缓存，保证页面快速加载，同时通过对比版本号等方法，发起请求更新缓存资源，后续重新加载页面时使用新的缓存
@@ -92,7 +92,7 @@ export struct SubWeb {
               if (cacheResource) {
                 // 返回缓存
                 responseWeb.setResponseData(cacheResource as ResponseDataType);
-                resolve("success");
+                resolve('success');
               } else {
                 // 发起请求
                 let httpRequest: http.HttpRequest = http.createHttp();
@@ -112,7 +112,7 @@ export struct SubWeb {
                   responseWeb.setReasonMessage('OK');
                   responseWeb.setResponseCode(200);
                   // http响应返回后将promise设置成resolve状态
-                  resolve("success");
+                  resolve('success');
                 })
               }
             })

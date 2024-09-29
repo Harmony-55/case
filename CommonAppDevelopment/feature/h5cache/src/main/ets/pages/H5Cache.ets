@@ -14,8 +14,8 @@
  */
 
 import { AppRouter } from '@ohos/dynamicsrouter/Index';
-import { IWebParams } from '../common/WebParamsModel'
-import { SubWeb } from './SubWeb'
+import { IWebParams } from '../common/WebParamsModel';
+import { SubWeb } from './SubWeb';
 
 /**
  * H5资源缓存管理
@@ -29,7 +29,7 @@ import { SubWeb } from './SubWeb'
  *    3.2 如果不存在，手动创建http请求对应数据，在http回调中将数据保存到缓存中，同时通过setResponseData给WebResourceResponse设置数据，调用resolve()使promise变成fulfilled状态
  */
 
-@AppRouter({ name: "h5cache/H5Cache" })
+@AppRouter({ name: 'h5cache/H5Cache' })
 @Component
 export struct H5Cache {
   pageInfos: NavPathStack = new NavPathStack();

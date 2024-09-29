@@ -64,7 +64,7 @@ export class FileUtils {
     fs.fsync(fd).then(() => {
       fs.close(fd).then(() => {
       }).catch((err: BusinessError) => {
-        console.error("close file failed with error message: " + err.message + ", error code: " + err.code);
+        console.error('close file failed with error message: ' + err.message + ', error code: ' + err.code);
       })
     })
 
