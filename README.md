@@ -209,9 +209,9 @@
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/search_swiper.gif" width="200">
 
-#### 119.自动生成动态路由（0523更新）
+#### 119.自动生成动态路由（0929更新）
 
-本示例将介绍如何使用装饰器和插件，自动生成动态路由表，并通过动态路由跳转到模块中的页面，以及如何使用动态import的方式加载模块。[详细说明文档](./CommonAppDevelopment/common/routermodule/README_AUTO_GENERATE.md)
+本示例将介绍如何使用装饰器和插件，自动生成动态路由表，并通过动态路由跳转到模块中的页面，以及如何使用动态import的方式加载模块。同时将介绍如何自定义装饰器入参支撑常量写法，通过在装饰器中输入文件路径和常量名，实现固定文件管理路由路径常量。[详细说明文档](./CommonAppDevelopment/common/routermodule/README_AUTO_GENERATE.md)
 
 #### 118.使用GTest测试C++案例（0521更新）
 
