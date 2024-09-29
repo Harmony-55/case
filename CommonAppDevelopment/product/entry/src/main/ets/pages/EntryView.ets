@@ -30,7 +30,9 @@ const CANCEL_ROUTE_TITLE: string[] =
     'dynamicattributes/ShoppingCart', 'dynamicattributes/Details',
     'bottomdrawerslidecase/BottomDrawerSlideCase', 'danmakuplayer/DanmakuVideoDemo',
     'effectKit/MainPage', 'videoscreendirectionswitching/VideoScreenDirectionSwitching',
-    'videolistautoplay/VideoListAutoplay', 'imagecompression/ImageCompression']; // 取消相关页面路由标题的路由信息
+    'videolistautoplay/VideoListAutoplay', 'imagecompression/ImageCompression',
+    'statusbaranimation/StatusBarAnimation', 'statusbaranimation/StatusBarAnimation',
+    'groupavatar/GroupAvatarMainPage', 'groupavatar/GroupAvatarAddPage']; // 取消相关页面路由标题的路由信息
 
 const NO_NEED_PULL_UP_KEYBOARD: string[] = ['miniplayeranimation/MiniPlayerAnimation']; // 不需要拉起键盘，取消相关页面路由标题的路由信息
 
@@ -44,6 +46,7 @@ struct EntryView {
   @Provide('isFullScreen') isFullScreen: boolean = false;
   @State navigationMode: number = NavigationMode.Stack;
   @State curFoldStatus: number = 0;
+  private readonly statusBarAnimation: string = 'statusBarAnimation/StatusBarAnimation';
   private readonly pageFlipPage: string = 'pageflip/PageFlip';
   private readonly miniPlayerAnimationPage: string = 'miniplayeranimation/MiniPlayerAnimation';
   private readonly bottomDrawerSlideCase: string = 'bottomdrawerslidecase/BottomDrawerSlideCase';
@@ -113,7 +116,7 @@ struct EntryView {
       .hideTitleBar(true)
       .expandSafeArea([SafeAreaType.KEYBOARD, SafeAreaType.SYSTEM])
       .onBackPressed(() => {
-        if (this.pageFlipPage === name) {
+        if (this.pageFlipPage || this.statusBarAnimation === name) {
           let innerEvent: emitter.InnerEvent = { eventId: 2 };
           let eventData: emitter.EventData = {
             data: {

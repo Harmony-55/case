@@ -35,6 +35,14 @@
     {
       "name": "chat_with_expression_msg_3",
       "value": "江南好, resource://RAWFILE/14.png风景旧曾谙。日出江花resource://RAWFILE/01.png红胜火,春来江水绿如resource://RAWFILE/03.png蓝。"
+    },
+    {
+      "name": "chat_with_expression_last_emoji",
+      "value": "最近使用"
+    },
+    {
+      "name": "chat_with_expression_all_emoji",
+      "value": "全部表情"
     }
   ]
 }

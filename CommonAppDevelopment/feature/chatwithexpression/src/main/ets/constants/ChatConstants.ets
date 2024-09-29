@@ -29,4 +29,5 @@ export class FaceGridConstants {
   static readonly GRID_MAX_COUNT: number = 6;                 // 一行最大item数量
   static readonly ROWS_GAP: number = 20;                      // 行距
   static readonly GRID_HEIGHT: number = 288;                  // 高度
+  static readonly EMOJI_MARGIN: number = 2;                   // 表情之间间距
 }

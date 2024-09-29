@@ -109,7 +109,8 @@ export struct MainView {
           if (this.pixelMap !== undefined) {
             // 保存图片到本地
             const imagePacker = image.createImagePacker();
-            const imageBuffer = await imagePacker.packing(this.pixelMap, { format: 'image/png', quality: 100 });
+            // TODO:知识点:最终生成图片的占用空间大小会受到图片数据设置的宽高大小和质量影响，取值根据开发者实际需求决定
+            const imageBuffer = await imagePacker.packing(this.pixelMap, { format: 'image/png', quality: 80 });
             try {
               // 通过uri打开媒体库文件
               let file = fs.openSync(uri, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
@@ -118,7 +119,7 @@ export struct MainView {
               fs.writeSync(file.fd, imageBuffer);
               fs.closeSync(file.fd);
             } catch (err) {
-              logger.info(`fs failed ${err.code},errMessage:message`);
+              logger.error(`fs failed ${err.code},errMessage:message`);
             }
           }
         })
@@ -365,7 +366,7 @@ export struct MainView {
                     }
                     this.hideHalfModule();
                   } catch (err) {
-                    console.info(`mast the err is ${err.code},errMessage:${err.message}`);
+                    logger.error(`the err is ${err.code},errMessage:${err.message}`);
                   }
                 }
               })

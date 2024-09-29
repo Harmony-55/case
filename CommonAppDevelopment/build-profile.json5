@@ -569,6 +569,26 @@
     {
       "name": "videolistautoplay",
       "srcPath": "./feature/videolistautoplay",
+    },
+    {
+      "name": "editaddress",
+      "srcPath": "./feature/editaddress"
+    },
+    {
+      "name": "customanimationtab",
+      "srcPath": "./feature/customanimationtab"
+    },
+    {
+      "name": "statusbaranimation",
+      "srcPath": "./feature/statusbaranimation"
+    },
+    {
+      "name": "verticalhorizontallinkage",
+      "srcPath": "./feature/verticalhorizontallinkage"
+    },
+    {
+      "name": "groupavatar",
+      "srcPath": "./feature/groupavatar"
     }
   ]
 }

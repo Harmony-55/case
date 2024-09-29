@@ -149,7 +149,12 @@
           "@ohos/bluetooth",
           "@ohos/imperativedynamiclayouts",
           "@ohos/customdecoration",
-          "@ohos/videolistautoplay"
+          "@ohos/videolistautoplay",
+          "@ohos/editaddress",
+          "@ohos/customanimationtab",
+          "@ohos/statusbaranimation",
+          "@ohos/verticalhorizontallinkage",
+          "@ohos/groupavatar"
         ]
       }
     }

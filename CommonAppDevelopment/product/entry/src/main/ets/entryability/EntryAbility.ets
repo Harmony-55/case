@@ -194,11 +194,6 @@ export default class EntryAbility extends UIAbility {
     // Main window is destroyed, release UI related resources
     logger.info(TAG, '%{public}s', 'Ability onWindowStageDestroy');
     removeUIContext(this.abilityID); // napi封装ets
-    // 取消订阅窗口尺寸变化
-    if (this.mWindow) {
-      this.mWindow.off('windowSizeChange');
-    }
-
     // 移除当前windowStage实例缓存
     AppStorage.delete('windowStage');
   }
