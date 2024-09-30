@@ -275,6 +275,8 @@
     "@ohos/statusbaranimation": "file:../../feature/statusbaranimation",
     // 纵向横向列表联动
     "@ohos/verticalhorizontallinkage": "file:../../feature/verticalhorizontallinkage",
+    //AI图片文字智能识别
+    "@ohos/addressrecognize": "file:../../feature/addressrecognize",
     // 群头像拼接案例
     "@ohos/groupavatar": "file:../../feature/groupavatar"
   }
