@@ -174,29 +174,32 @@ if (res != IMAGE_RESULT_SUCCESS || pixel_map == nullptr) {
 
 ### 工程结构&模块类型
 
-```
+```txt
 ​```
 decodeheifimage                               // har类型
 |---libs\
-|   |---arm64-v8a\libde265.so      // arm64-v8a类型libde265库
-|   |---arm64-v8a\libheif.so.1     // arm64-v8a类型libheif库
+|   |---arm64-v8a\libde265.so                 // arm64-v8a类型libde265库
+|   |---arm64-v8a\libheif.so.1                // arm64-v8a类型libheif库
+|   |---arm64-v8a\libnativedownloadheif.so    // arm64-v8a类型基于libcurl的网络请求so
+|   |---arm64-v8a\libnativedecodeheif.so      // arm64-v8a类型基于libheif的HEIF解码so
 |---src\main\ets\components\
-|   |---ReusableFlowItem.ets               // 公共组件-瀑布流FlowItem组件
-|---src\main\ets\model\                    // 模型层
-|   |---WaterFlowData.ets                  // 瀑布流数据和操作类
-|   |---TaskPool.ets                       // TaskPool子线程加载so库
+|   |---ReusableFlowItem.ets                  // 公共组件-瀑布流FlowItem组件
+|---src\main\ets\model\                       // 模型层
+|   |---WaterFlowData.ets                     // 瀑布流数据和操作类
+|   |---TaskPool.ets                          // TaskPool子线程加载so库
 |---src\main\ets\
-|   |---DecodeHEIFImageView.ets            // 主页面
+|   |---DecodeHEIFImageView.ets               // 主页面
 |---src\main\cpp\
-|   |---thirdparty                         // 三方库头文件夹和链接库
-|   |---napi_init.cpp                      // native层-heif软解码实现
+|   |--- CMakeLists.txt                       // C++编译和链接配置成
+|   |--- decode_heif_image.cpp                // 基于libheif的HEIF软解码实现
+|   |--- download_heif_image.cpp              // 基于libcurl的网络请求实现
+|   |--- napi_init.cpp                        // native层HEIF软解码实现
 ​```
 ```
 
 ### 模块依赖
 
 1. 依赖[动态路由模块](../../feature/routermodule/src/main/ets/router/DynamicsRouter.ets)来实现页面的动态加载
-2. 依赖公共工具类中的[日志打印模块logger](../../common/utils/src/main/ets/log/Logger.ets)和[模块功能描述组件FunctionDescription](../../common/utils/src/main/ets/component/FunctionDescription.ets)
 3. 依赖公共libs库中的[libcurl.so](../../libs/arm64-v8a/libcurl.so)，进行Native侧的网络请求HEIF图片资源
 
 ### 参考资料
