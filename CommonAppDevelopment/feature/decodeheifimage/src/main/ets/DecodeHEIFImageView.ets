@@ -57,7 +57,7 @@ export struct DecodeHEIFImageView {
           })
         }, (item: ImageInfo, index: number) => index + JSON.stringify(item))
       }
-      .cachedCount(1)
+      .cachedCount(1)  // 当前案例数据量少设置为1，如果数据量较多可适当调整
       .columnsTemplate('1fr 1fr')
       .columnsGap($r("app.integer.decode_heif_image_water_flow_column_gap"))
     }
