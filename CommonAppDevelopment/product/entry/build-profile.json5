@@ -154,8 +154,9 @@
           "@ohos/editaddress",
           "@ohos/customanimationtab",
           "@ohos/statusbaranimation",
-          "@ohos/addressrecognize",
           "@ohos/verticalhorizontallinkage",
+          "@ohos/livedetectionandencryptiond",
+          "@ohos/addressrecognize",
           "@ohos/groupavatar",
           "@ohos/h5cache"
         ]
