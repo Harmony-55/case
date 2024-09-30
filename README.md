@@ -79,6 +79,36 @@
 
 **下面是详细的案例列表：**
 
+#### 149.折叠面板案例 （0930更新）
+
+本示例通过定义层级实现多层折叠面板，并在首页性能文章tab实际使用跳转到对应文章的web页面。[详细说明文档](./CommonAppDevelopment/feature/collapsemenu/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/collapse_menu_case.gif" width="200">
+
+#### 148.HEIF软解码器案例（0930更新）
+
+本示例介绍将[libheif](https://github.com/strukturag/libheif)编译移植到鸿蒙平台，通过网络库[curl](https://curl.se/)请求HEIF图片资源、libheif软解码HEIF图片，最后在瀑布流中加载解码后的HEIF图片的过程。[详细说明文档](./CommonAppDevelopment/feature/decodeheifimage/README.md)
+
+<img src="./CommonAppDevelopment/feature/decodeheifimage/src/main/resources/base/media/decode_heif_image.gif" width="200">
+
+#### 147.自定义性能脚本测试（0930更新）
+
+本模块通过HarmonyOS平台上的UI自动化测试框架DevEco Testing Hypium执行自定义性能测试脚本。[详细说明文档](./test/performance/custom_test_script_in_python/README.md)
+
+<img src="./test/performance/custom_test_script_in_python/image/test_preview.gif" width="200">
+
+#### 146.启动页实现案例（0930更新）
+
+本示例介绍了使用资源匹配规则实现不同分辨率冷启动应用图标适配和启动广告页的实现。[详细说明文档](./CommonAppDevelopment/doc/WINDOW_SATART_ICON.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/window_start_icon.gif" width="200">
+
+#### 145.H5页面资源离线缓存案例（0930更新）
+
+本模块通过Web组件的[oninterceptrequest](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-basic-components-web-V5#oninterceptrequest9)接口，结合内存缓存和磁盘缓存实现了一个H5页面资源离线缓存案例。[详细说明文档](./CommonAppDevelopment/feature/h5cache/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/h5_cache.gif" width="200">
+
 #### 144.AI图片文字智能识别案例（0930更新）
 
 本示例使用[CoreVisionKit](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/core-vision-text-recognition-api-V5)智能识别图片中的文字，并使用[NaturalLanguageKit](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/natural-language-api-V5)自然语言处理工具集将识别的文字智能转换为姓名、手机、地址等信息。[详细说明文档](./CommonAppDevelopment/feature/addressrecognize/README.md)
