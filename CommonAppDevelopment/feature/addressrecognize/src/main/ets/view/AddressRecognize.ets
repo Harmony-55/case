@@ -38,19 +38,19 @@ function imageEditDialogBuilder(param: DialogBuilderParam) {
 @AppRouter({ name: "addressrecognize/AddressRecognize" })
 @Component
 export struct AddressRecognize {
+  @State bottomHeight: number = 0; // 底部系统导航栏高度
   context: common.UIAbilityContext | undefined = (getContext(this) as common.UIAbilityContext);
   savePath: string = getContext().filesDir;
-  @State bottomHeight: number = 0; // 底部系统导航栏高度
+  dialogId: string = '1';
   //显示
   @State showMenu: boolean = false;
   loadingId: number = -1;
-  dialogId: string = '1';
+  @State phone: string = "";
   //识别文本
   @State recognizeText: string = "";
   @State name: string = "";
-  @State phone: string = "";
-  @State address: string = "";
   @State textError: string = ''
+  @State address: string = "";
 
   aboutToAppear(): void {
     DialogUtil.setUIContext(this.getUIContext());
@@ -104,19 +104,38 @@ export struct AddressRecognize {
   }
 
   /**
-   * 识别文本
+   * 保存地址
    */
-  recognizeAddress(): void {
-    if (!this.recognizeText) {
+  saveAddress(): void {
+    if (!this.name || this.name === '') {
       promptAction.showToast({
-        message: $r('app.string.address_recognize_toast'),
+        message: $r('app.string.name_null_msg'),
         duration: CommonConstants.TOAST_DURATION,
         textColor: Color.Red
       });
       return;
     }
-    this.loadingId = loading($r('app.string.recognize_text'));
-    this.doEntityRecognition();
+    if (!this.phone || this.phone === '') {
+      promptAction.showToast({
+        message: $r('app.string.tel_null_msg'),
+        duration: CommonConstants.TOAST_DURATION,
+        textColor: Color.Red
+      });
+      return;
+    }
+    if (!this.address || this.address === '') {
+      promptAction.showToast({
+        message: $r('app.string.address_null_msg'),
+        duration: CommonConstants.TOAST_DURATION,
+        textColor: Color.Red
+      });
+      return;
+    }
+    promptAction.showToast({
+      message: $r('app.string.save_success'),
+      duration: CommonConstants.TOAST_DURATION,
+      textColor: Color.Green
+    });
   }
 
   /**
@@ -132,105 +151,6 @@ export struct AddressRecognize {
       //清除loading
       clearLoading(this.loadingId);
     })
-  }
-
-  /**
-   * 格式化识别结果
-   * @param entities
-   */
-  formatEntityResult(entities: textProcessing.Entity[]): void {
-    if (!entities || !entities.length) {
-      promptAction.showToast({
-        message: $r('app.string.recognize_fail_text'),
-        duration: CommonConstants.TOAST_DURATION
-      });
-      // 清除loading
-      clearLoading(this.loadingId);
-      return;
-    }
-    for (let i = 0; i < entities.length; i++) {
-      let entity = entities[i];
-      if (entity.type === EntityType.NAME) {
-        // 姓名
-        this.name = entity.text;
-      } else if (entity.type === EntityType.PHONE_NO) {
-        // 电话
-        this.phone = entity.text;
-      } else if (entity.type === EntityType.LOCATION) {
-        // 地址
-        this.address = entity.text;
-      }
-    }
-    //清除loading
-    clearLoading(this.loadingId);
-  }
-
-  /**
-   * 拍摄照片
-   * @returns
-   */
-  async takePhoto(): Promise<void> {
-    // 拉起拍照功能
-    if (this.context) {
-      let pickerProfile: cameraPicker.PickerProfile = {
-        cameraPosition: camera.CameraPosition.CAMERA_POSITION_BACK
-      };
-      let pickerResult: cameraPicker.PickerResult = await cameraPicker.pick(this.context,
-        [cameraPicker.PickerMediaType.PHOTO, cameraPicker.PickerMediaType.VIDEO], pickerProfile);
-      // 打开照片裁剪弹窗
-      this.openSnapshotEditDialog(pickerResult.resultUri);
-    }
-  }
-
-  /**
-   * 选择图库照片
-   */
-  imagePicker(): void {
-    // 选择选项
-    const photoSelectOptions = new photoAccessHelper.PhotoSelectOptions();
-    // 过滤选择媒体文件类型为IMAGE
-    photoSelectOptions.MIMEType = photoAccessHelper.PhotoViewMIMETypes.IMAGE_TYPE;
-    // 选择媒体文件的最大数目
-    photoSelectOptions.maxSelectNumber = 1;
-    const photoViewPicker = new photoAccessHelper.PhotoViewPicker();
-    photoViewPicker.select(photoSelectOptions).then((photoSelectResult: photoAccessHelper.PhotoSelectResult) => {
-      let uris = photoSelectResult.photoUris;
-      if (uris.length > 0) {
-        // 打开照片裁剪弹窗
-        this.openSnapshotEditDialog(uris[0]);
-      }
-    }).catch((err: BusinessError) => {
-      console.error(`Invoke photoViewPicker.select failed, code is ${err.code}, message is ${err.message}`);
-    })
-  }
-
-  /**
-   * 打开图片裁剪弹窗
-   * @param uri
-   */
-  openSnapshotEditDialog(uri: string): void {
-    DialogUtil.showCustomDialog({
-      dialogId: this.dialogId,
-      builder: wrapBuilder(imageEditDialogBuilder),
-      dialogType: DialogTypeEnum.BOTTOM,
-      dialogBuilderParam: {
-        onConfirm: (isCloseDialog?: boolean, data?: ESObject) => {
-          if (isCloseDialog) {
-            DialogUtil.closeCustomDialogById(this.dialogId);
-            this.loadingId = loading($r('app.string.recognize_text'));
-            this.recognizeImageToText(data);
-          } else {
-            promptAction.showToast({
-              message: data,
-              duration: CommonConstants.TOAST_DURATION
-            });
-          }
-        },
-        data: new ImageEditParam(uri, this.bottomHeight)
-      },
-      isSlideToClose: false,
-      isModalClosedByOverlayClick: false
-    });
   }
 
   /**
@@ -277,38 +197,118 @@ export struct AddressRecognize {
   }
 
   /**
-   * 保存地址
+   * 打开图片裁剪弹窗
+   * @param uri
    */
-  saveAddress(): void {
-    if (!this.name || this.name === '') {
-      promptAction.showToast({
-        message: $r('app.string.name_null_msg'),
-        duration: CommonConstants.TOAST_DURATION,
-        textColor: Color.Red
-      });
-      return;
-    }
-    if (!this.phone || this.phone === '') {
-      promptAction.showToast({
-        message: $r('app.string.tel_null_msg'),
-        duration: CommonConstants.TOAST_DURATION,
-        textColor: Color.Red
-      });
-      return;
-    }
-    if (!this.address || this.address === '') {
-      promptAction.showToast({
-        message: $r('app.string.address_null_msg'),
-        duration: CommonConstants.TOAST_DURATION,
-        textColor: Color.Red
-      });
-      return;
-    }
-    promptAction.showToast({
-      message: $r('app.string.save_success'),
-      duration: CommonConstants.TOAST_DURATION,
-      textColor: Color.Green
+  openSnapshotEditDialog(uri: string): void {
+    DialogUtil.showCustomDialog({
+      dialogId: this.dialogId,
+      builder: wrapBuilder(imageEditDialogBuilder),
+      dialogType: DialogTypeEnum.BOTTOM,
+      dialogBuilderParam: {
+        onConfirm: (isCloseDialog?: boolean, data?: ESObject) => {
+          if (isCloseDialog) {
+            DialogUtil.closeCustomDialogById(this.dialogId);
+            this.loadingId = loading($r('app.string.recognize_text'));
+            this.recognizeImageToText(data);
+          } else {
+            promptAction.showToast({
+              message: data,
+              duration: CommonConstants.TOAST_DURATION
+            });
+          }
+        },
+        data: new ImageEditParam(uri, this.bottomHeight)
+      },
+      isSlideToClose: false,
+      isModalClosedByOverlayClick: false
     });
+  }
+
+  /**
+   * 拍摄照片
+   * @returns
+   */
+  async takePhoto(): Promise<void> {
+    // 拉起拍照功能
+    if (this.context) {
+      let pickerProfile: cameraPicker.PickerProfile = {
+        cameraPosition: camera.CameraPosition.CAMERA_POSITION_BACK
+      };
+      let pickerResult: cameraPicker.PickerResult = await cameraPicker.pick(this.context,
+        [cameraPicker.PickerMediaType.PHOTO, cameraPicker.PickerMediaType.VIDEO], pickerProfile);
+      // 打开照片裁剪弹窗
+      this.openSnapshotEditDialog(pickerResult.resultUri);
+    }
+  }
+
+  /**
+   * 格式化识别结果
+   * @param entities
+   */
+  formatEntityResult(entities: textProcessing.Entity[]): void {
+    if (!entities || !entities.length) {
+      promptAction.showToast({
+        message: $r('app.string.recognize_fail_text'),
+        duration: CommonConstants.TOAST_DURATION
+      });
+      // 清除loading
+      clearLoading(this.loadingId);
+      return;
+    }
+    for (let i = 0; i < entities.length; i++) {
+      let entity = entities[i];
+      if (entity.type === EntityType.NAME) {
+        // 姓名
+        this.name = entity.text;
+      } else if (entity.type === EntityType.PHONE_NO) {
+        // 电话
+        this.phone = entity.text;
+      } else if (entity.type === EntityType.LOCATION) {
+        // 地址
+        this.address = entity.text;
+      }
+    }
+    //清除loading
+    clearLoading(this.loadingId);
+  }
+
+  /**
+   * 选择图库照片
+   */
+  imagePicker(): void {
+    // 选择选项
+    const photoSelectOptions = new photoAccessHelper.PhotoSelectOptions();
+    // 过滤选择媒体文件类型为IMAGE
+    photoSelectOptions.MIMEType = photoAccessHelper.PhotoViewMIMETypes.IMAGE_TYPE;
+    // 选择媒体文件的最大数目
+    photoSelectOptions.maxSelectNumber = 1;
+    const photoViewPicker = new photoAccessHelper.PhotoViewPicker();
+    photoViewPicker.select(photoSelectOptions).then((photoSelectResult: photoAccessHelper.PhotoSelectResult) => {
+      let uris = photoSelectResult.photoUris;
+      if (uris.length > 0) {
+        // 打开照片裁剪弹窗
+        this.openSnapshotEditDialog(uris[0]);
+      }
+    }).catch((err: BusinessError) => {
+      console.error(`Invoke photoViewPicker.select failed, code is ${err.code}, message is ${err.message}`);
+    })
+  }
+
+  /**
+   * 识别文本
+   */
+  recognizeAddress(): void {
+    if (!this.recognizeText) {
+      promptAction.showToast({
+        message: $r('app.string.address_recognize_toast'),
+        duration: CommonConstants.TOAST_DURATION,
+        textColor: Color.Red
+      });
+      return;
+    }
+    this.loadingId = loading($r('app.string.recognize_text'));
+    this.doEntityRecognition();
   }
 
   build() {
