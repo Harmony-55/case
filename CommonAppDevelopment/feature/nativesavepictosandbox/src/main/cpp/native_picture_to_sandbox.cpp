@@ -25,6 +25,7 @@
 #include "hilog/log.h"
 #include "rawfile/raw_file_manager.h"
 #include "rawfile/raw_file.h"
+#include "dl_util.h"
 
 const int GLOBAL_RESMGR = 0xFF00;
 const char *TAG = "[pic2sandbox]";
@@ -54,7 +55,7 @@ struct CallbackInternetContext {
 static void InternetCallbackExecuteCB(napi_env env, void *data) {
     OH_LOG_Print(LOG_APP, LOG_INFO, GLOBAL_RESMGR, TAG, "saveImageOfInternet load libcurlDownload.so begin");
     // TODO：知识点：使用dlopen动态加载so库，返回so库的句柄
-    void *handler = dlopen(libCurlDownload, RTLD_LAZY);
+    void *handler = load_library(libCurlDownload);
     if (handler == nullptr) {
         // 抛出加载库失败的错误
         dlerror();
@@ -64,7 +65,7 @@ static void InternetCallbackExecuteCB(napi_env env, void *data) {
     // 声明函数指针类型
     typedef std::string (*DownloadInternetFileFunc)(char *, char *);
     DownloadInternetFileFunc downloadInternetWrapper =
-        reinterpret_cast<DownloadInternetFileFunc>(dlsym(handler, "DownloadInternetFileWrapper"));
+        reinterpret_cast<DownloadInternetFileFunc>(get_function(handler, "DownloadInternetFileWrapper"));
     if (downloadInternetWrapper) {
         // TODO：知识点：调用so的downloadInternetWrapper函数保存网路图片到沙箱
         CallbackInternetContext *internetContext = (CallbackInternetContext *)data;
@@ -80,10 +81,10 @@ static void InternetCallbackExecuteCB(napi_env env, void *data) {
         internetContext->result = downloadInternetWrapper((char *)internetContext->internetPicUrl.c_str(),
             (char *)targetSandboxPath.c_str());
         OH_LOG_Print(LOG_APP, LOG_INFO, GLOBAL_RESMGR, TAG, "saveImageOfInternet download finish");
-        dlclose(handler);
+        close_library(handler);
     } else {
         OH_LOG_Print(LOG_APP, LOG_ERROR, GLOBAL_RESMGR, TAG, "saveImageOfInternet download function is null");
-        dlclose(handler);
+        close_library(handler);
     }
 }
 

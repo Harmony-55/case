@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-import lottie from '@ohos/lottie';
+import lottie, { AnimationItem } from '@ohos/lottie';
 import { FunctionDescription } from '@ohos/base';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 const FRAME_START: number = 60; // 动画播放的起始帧
 const FRAME_END: number = 120; // 动画播放的终止帧
@@ -25,6 +25,7 @@ const TEXT_DATA_LENGTH: number = 3; // 可变文本数据的长度
  * 页面一进来，在onReady函数中执行lottie.loadAnimation来加载动画，默认不自动播放，
  * 点击加载的动画卡片，动画播放，并叠加点击的次数，最后根据(点击的次数%文本数据的数组长度)来更新响应动画的文本。
  */
+@AppRouter({ name: "lottieview/LottieView" })
 @Preview
 @Component
 export struct LottieView {
@@ -50,35 +51,33 @@ export struct LottieView {
 
 @Component
 struct LottieAnimation {
-  private politeChickyController: CanvasRenderingContext2D = new CanvasRenderingContext2D(); // CanvasRenderingContext2D对象
+  private politeChickyController: CanvasRenderingContext2D =
+    new CanvasRenderingContext2D(); // CanvasRenderingContext2D对象
   private politeChicky: string = 'politeChicky'; // 动画名称
   private politeChickyPath: string = 'common/lottie/politeChicky.json'; // hap包内动画资源文件路径，仅支持json格式
   private textArray: Array<string> = ['戳我呀', '幸福鸡', '坏了呀']; // 文本数据，用来点击更新文本
-  private animateItem: ESObject = null; // 初始化loadAnimation接口的返回对象
+  private animateItem: AnimationItem | undefined = undefined; // 初始化loadAnimation接口的返回对象
   @State times: number = 0; // 初始化点击次数
 
   // 页面隐藏销毁动画
-  onPageHide(): void {
+  aboutToDisappear(): void {
     // TODO:知识点:页面销毁时需要调用lottie的资源回收
-    lottie.destroy();
+    if (this.animateItem !== undefined) {
+      this.animateItem.destroy();
+    }
   }
 
   /**
    * 加载动画
    * @param autoplay 控制动画是否自动播放参数
    */
-  loadAnimation(autoplay: boolean) {
-    // 销毁动画，减少缓存
-    if (this.animateItem !== null) {
-      this.animateItem.destroy();
-      this.animateItem = null;
-    }
+  initAnimation() {
     // TODO:知识点:lottie.loadAnimation将json数据生成动画
     this.animateItem = lottie.loadAnimation({
       container: this.politeChickyController,
       renderer: 'canvas',
       loop: false,
-      autoplay: autoplay,
+      autoplay: false,
       name: this.politeChicky,
       path: this.politeChickyPath,
       initialSegment: [FRAME_START, FRAME_END]
@@ -94,10 +93,11 @@ struct LottieAnimation {
         .backgroundColor($r('app.color.ohos_id_color_palette2'))
         .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
         .onReady(() => {
-          this.loadAnimation(false);
+          // TODO:知识点:必须要Canvas组件初始化之后才能执行lottie.loadAnimation方法去加载动画。
+          this.initAnimation();
         })
         .onClick(() => {
-          this.loadAnimation(true);
+          this.animateItem?.goToAndPlay(0);
           this.times++;
         })
       // 响应动画的文本
@@ -108,12 +108,3 @@ struct LottieAnimation {
     }.margin({ top: $r('app.string.ohos_id_elements_margin_vertical_l') })
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getLottieView(): void {
-  LottieView();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.LOTTIE_VIEW, wrapBuilder(getLottieView));

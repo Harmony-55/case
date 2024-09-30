@@ -12,9 +12,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { RouterInfo } from '@ohos/dynamicsrouter/Index';
 import { ImageKnife, ImageKnifeGlobal } from '@ohos/imageknife';
-
+import { ImageKnifeDrawFactory } from './src/main/ets/utils/ImageKnifeDrawFactory'
 // 通过ImageKnifeGlobal.getInstance()获取唯一实例。如果此实例不存在，则将ImageKnife注入到当前context中。
 if (!ImageKnifeGlobal.getInstance().getImageKnife()) {
   const context: Context = getContext();
@@ -23,13 +22,5 @@ if (!ImageKnifeGlobal.getInstance().getImageKnife()) {
   }
 }
 
-export { ImageTheft } from './src/main/ets/view/ImageTheft';
 
-// 动态import时需要调用的接口，接口名请使用harInit，用于动态加载页面
-export function harInit(pageName: string) {
-  switch (pageName) {
-    case RouterInfo.IMAGE_THEFT.pageName:
-      import('./src/main/ets/view/ImageTheft');
-      break;
-  }
-}
+export * from './src/main/ets/generated/RouterBuilder';

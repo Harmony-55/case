@@ -12,7 +12,8 @@
 **使用说明**：
 
 1. 进入页面，点击编辑，长按网格元素，执行拖拽操作，拖拽过程中显示此网格元素，拖拽到一定的位置时，会进行网格元素的位置交换。
-2. 编辑模式下，点击网格元素，此元素会被删除。
+2. 编辑模式下，点击首页应用里的网格元素，此元素会被删除，下面对应元素右上角会出现添加标志。
+3. 编辑模式下，点击应用类别1/应用类别2里有添加标识的元素，该元素会在首页应用里出现。
 
 ### 实现思路
 
@@ -119,7 +120,40 @@ export class GridItemModifier implements AttributeModifier<GridItemAttribute> {
    }
  })
 ```
+5. 编辑模式下，点击有添加标识的网格元素，将其添加到首页应用中，添加过程使用transition来实现动画效果。
+
+```
+GridItem() {
+  IconWithNameView({ app: item })
+}
+// 使用isAddApp控制动画是否显示，只有app添加到首页应用里才显示
+.transition(this.isAddApp ? this.effect : null, () => {
+  this.isAddApp = false;
+})
+
+private effect: TransitionEffect =
+  TransitionEffect.OPACITY.animation({
+    curve: curves.springMotion(0.6, 0.8)
+  }) 
+    // 通过combine方法,这里的动画参数会跟随上面的TransitionEffect，也就是springMotion(0.6, 0.8)
+    .combine(TransitionEffect.scale({
+      x: 0,
+      y: 0
+    }))
+    // 添加旋转转场效果，这里的动画参数会跟随上面带animation的TransitionEffect，也就是springMotion(0.6, 0.8)
+    .combine(TransitionEffect.rotate({ angle: 0 }))
+      // 添加平移转场效果，这里的动画参数使用指定的springMotion()
+    .combine(TransitionEffect.translate({ x: 150 })
+      .animation({ curve: curves.springMotion() }))
+      // 添加move转场效果，这里的动画参数会跟随上面的TransitionEffect，也就是springMotion()
+    .combine(TransitionEffect.move(TransitionEdge.END))
+
+```
+
+
+
 ### 高性能知识点
+
 * 动态加载数据场景可以使用[LazyForEach](https://developer.harmonyos.com/cn/docs/documentation/doc-guides-V3/arkts-rendering-control-lazyforeach-0000001524417213-V3)遍历数据。
 * [onAreaChange](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V2/ts-universal-component-area-change-event-0000001478061665-V2)
 在区域发生大小变化的时候会进行调用，由于删除操作或者网格元素的交互都能够触发区域函数的使用，操作频繁，
@@ -142,7 +176,7 @@ gridexchange                                 // har类型
 
 ### 模块依赖
 
-本实例依赖[common模块](../../common/utils)来实现日志的打印、资源 的调用、依赖[动态路由模块](../../feature/routermodule/src/main/ets/router/DynamicsRouter.ets)来实现页面的动态加载。
+本实例依赖[common模块](../../common/utils)来实现日志的打印、资源 的调用、依赖[动态路由模块](../../common/routermodule/src/main/ets/router/DynamicsRouter.ets)来实现页面的动态加载。
 
 ### 参考资料
 

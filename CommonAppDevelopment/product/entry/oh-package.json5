@@ -27,7 +27,7 @@
     "@ohos/imageviewer": "file:../../feature/imageviewer",
     // 列表编辑实现方案
     "@ohos/pendingitems": "file:../../feature/pendingitems",
-    // GBK转码UTF-8方案
+    // Axios获取网络GBK数据转换UTF-8网络数据
     "@ohos/gbktranscoding": 'file:../../feature/gbktranscoding',
     // 自定义增删tab页签
     "@ohos/handletabs": "file:../../feature/handletabs",
@@ -68,7 +68,7 @@
     // 异常处理
     "@ohos/applicationexception": "file:../../feature/applicationexception",
     // 动态路由模块
-    "@ohos/dynamicsrouter": "file:../../feature/routermodule",
+    "@ohos/dynamicsrouter": "file:../../common/routermodule",
     // 状态栏显隐变化
     "@ohos/navigationbarchange": "file:../../feature/navigationbarchange",
     // 视频全屏切换案例
@@ -83,7 +83,7 @@
     "@ohos/imagecomment": "file:../../feature/imagecomment",
     // native保存图片到沙箱
     "@ohos/nativesavepictosandbox": "file:../../feature/nativesavepictosandbox",
-    // 组件堆叠案例
+    // 滚动吸顶效果实现案例案例
     "@ohos/componentstack": "file:../../feature/componentstack",
     // 自定义视图实现Tab效果案例
     "@ohos/customview": "file:../../feature/customview",
@@ -217,5 +217,63 @@
     "@ohos/styledtext": "file:../../feature/styledtext",
     // 全局弹窗封装案例
     "@ohos/customdialog": "file:../../feature/customdialog",
+    // 文字展开收起案例
+    "@ohos/textexpand": "file:../../feature/textexpand",
+    // 边框或背景图片拉伸案例
+    "@ohos/imageresizable": "file:../../feature/imageresizable",
+    // 边缘渐变实现
+    "@ohos/fadingedge": "file:../../feature/fadingedge",
+    // textOverflow长文本省略
+    "@ohos/textoverflow": "file:../../feature/textoverflow",
+    // 水印案例
+    "@ohos/watermark": "file:../../feature/watermark",
+    // 自定义Stepper
+    "@ohos/customstepper": "file:../../feature/customstepper",
+    // NavDestination弹窗
+    "@ohos/navdestinationdialog": "file:../../feature/navdestinationdialog",
+    // 搜索框热搜词自动滚动
+    "@ohos/searchswiper": "file:../../feature/searchswiper",
+    // 合理处理高负载组件的渲染文章示例代码
+    "@ohos/highlyloadedcomponentrender": "file:../../feature/perfermance/highlyloadedcomponentrender",
+    // 视频卡片和列表区域的联动滚动
+    "@ohos/videolinkagelist": "file:../../feature/videolinkagelist",
+    // 自定义安全键盘案例
+    "@ohos/customkeyboardtoh5": "file:../../feature/customkeyboardtoh5",
+    // 自定义组件复用池文章示例代码
+    "@ohos/customreusablepool": "file:../../feature/perfermance/customreusablepool",
+    // 在TaskPool线程中操作关系型数据库实现案例
+    "@ohos/operaterdbintaskpool": "file:../../feature/perfermance/operaterdbintaskpool",
+    // 发短信案例
+    "@ohos/sendmessage": "file:../../feature/sendmessage",
+    // 画笔调色板案例
+    "@ohos/palette": "file:../../feature/palette",
+    // 骨架屏案例
+    "@ohos/skeletondiagram": "file:../../feature/skeletondiagram",
+    // h5缓存案例
+    "@ohos/h5cache": "file:../../feature/h5cache",
+    // 图片编辑实现马赛克效果
+    "@ohos/imagemosaic": "file:../../feature/imagemosaic",
+    // 日历切换案例
+    "@ohos/calendarswitch": "file:../../feature/calendarswitch",
+    // 视频横竖屏切换案例
+    "@ohos/videoscreendirectionswitching": "file:../../feature/videoscreendirectionswitching",
+    // 自定义tabBar-凸起和凹陷
+    "@ohos/customdrawtabbar": "file:../../feature/customdrawtabbar",
+    // 橡皮擦案例
+    "@ohos/eraser": "file:../../feature/eraser",
+    // 蓝牙实现服务端和客户端通讯
+    "@ohos/bluetooth": "file:../../feature/bluetooth",
+    // 使用ArkUI的FrameNode扩展实现动态布局类框架
+    "@ohos/imperativedynamiclayouts": "file:../../feature/perfermance/imperativedynamiclayouts",
+    // 使用ArkUI的FrameNode扩展实现动态布局类框架
+    "@ohos/customdecoration": "file:../../feature/customdecoration",
+    // 滑动视频自动播放
+    "@ohos/videolistautoplay": "file:../../feature/videolistautoplay",
+    // 编辑收货地址案例
+    "@ohos/editaddress": "file:../../feature/editaddress",
+    // 自定义动效tab
+    "@ohos/customanimationtab": "file:../../feature/customanimationtab",
+    // 状态栏动画
+    "@ohos/statusbaranimation": "file:../../feature/statusbaranimation"
   }
 }

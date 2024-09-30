@@ -23,10 +23,11 @@
 
 import promptAction from '@ohos.promptAction';
 import nativeRawfileApi from 'libnativerawfileapi.so';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
-let rawfileTotalContent: string;
+let rawfileTotalContent: string = "";
 
+@AppRouter({ name: "nativerawfile/NativeRawfileDemo" })
 @Component
 export struct NativeRawfileDemo {
   @State ReadStartPos: number = 2;
@@ -162,12 +163,3 @@ export struct NativeRawfileDemo {
     .margin($r('app.string.nativerawfile_margin12'))
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getNativeRawfileDemo(): void {
-  NativeRawfileDemo();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.READ_RAW_FILE, wrapBuilder(getNativeRawfileDemo));

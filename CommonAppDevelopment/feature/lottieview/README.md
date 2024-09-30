@@ -35,17 +35,13 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
 
 ```typescript
   // 加载动画
-  loadAnimation(autoplay: boolean) {
-    if (this.animateItem !== null) {
-      this.animateItem.destroy();
-      this.animateItem = null;
-    }
+  initAnimation() {
     // TODO:知识点:lottie.loadAnimation将json数据生成动画
     this.animateItem = lottie.loadAnimation({
       container: this.politeChickyController,
       renderer: 'canvas',
       loop: false,
-      autoplay: autoplay,
+      autoplay: false,
       name: this.politeChicky,
       path: this.politeChickyPath,
       initialSegment: [FRAME_START, FRAME_END]
@@ -60,10 +56,10 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
         .backgroundColor($r('app.color.ohos_id_color_palette2'))
         .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
         .onReady(() => {
-          this.loadAnimation(false);
+          this.initAnimation();
         })
         .onClick(() => {
-          this.loadAnimation(true);
+          this.animateItem?.goToAndPlay(0);
           this.times++;
         })
       // 响应动画的文本
@@ -91,7 +87,7 @@ lottieview                                         // har类型
 ### 模块依赖
 
 本实例依赖common模块来实现[日志](../../common/utils/src/main/ets/log/Logger.ets)的打印、[资源](../../common/utils/src/main/resources/base/element)
-的调用、[动态路由模块](../../feature/routermodule/src/main/ets/router/DynamicsRouter.ets)来实现页面的动态加载以及[Lottie模块](oh-package.json5)，版本为2.0.0。
+的调用、[动态路由模块](../../common/routermodule/src/main/ets/router/DynamicsRouter.ets)来实现页面的动态加载以及[Lottie模块](oh-package.json5)，版本为2.0.0。
 
 ### 参考资料
 

@@ -143,7 +143,7 @@ switch (event.type) {
 ### 模块依赖
 
 - 依赖[har包-common库中日志打印模块](../../common/utils/src/main/ets/log/Logger.ets)
-- 依赖[路由管理模块](../../feature/routermodule)
+- 依赖[路由管理模块](../../common/routermodule)
 
 ### 参考资料
 

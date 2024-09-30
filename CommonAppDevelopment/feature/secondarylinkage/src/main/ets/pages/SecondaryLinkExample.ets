@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 import { CustomDataType, MyDataSource, ListIndexPosition, COMPONENT_STYLE } from './DataType';
 import { FunctionDescription } from '@ohos/base';
@@ -20,6 +20,7 @@ import { FunctionDescription } from '@ohos/base';
 const TAG_LIST_LENGTH = 12; // TagList长度
 const CONTENT_PER_TAG = 6; // 每个TAG对应多少个元素
 
+@AppRouter({ name: "secondarylinkage/SecondaryLinkExample" })
 @Component
 export struct SecondaryLinkExample {
   @State @Watch('onIndexChange') currentTagIndex: number = 0; // 一级列表焦点索引值
@@ -87,7 +88,6 @@ export struct SecondaryLinkExample {
         }
         .scrollBar(BarState.Off)
         .listDirection(Axis.Vertical) // 列表排列方向水平
-        .edgeEffect(EdgeEffect.None) // 不支持滑动效果
         .flexShrink(1)
         .divider({
           strokeWidth: 1,
@@ -121,17 +121,10 @@ export struct SecondaryLinkExample {
   @Builder
   contentListNoMoreBuilder() {
     ListItem() {
-      Column() {
-        Text($r('app.string.secondarylinkage_nomore'))
-          .fontColor($r('sys.color.ohos_fa_text_secondary'))
-        Row()
-          .width('100%')
-          .layoutWeight(1)
-          .constraintSize({ maxHeight: COMPONENT_STYLE.BOTTOM_TOAST_TEXT_MAX_HEIGHT })
-      }
+      Text($r('app.string.secondarylinkage_nomore'))
+        .fontColor($r('sys.color.ohos_fa_text_secondary'))
     }
     .width('100%')
-    .margin({ top: $r('sys.float.ohos_id_card_margin_middle') })
   }
 
   /**
@@ -187,7 +180,8 @@ export struct SecondaryLinkExample {
         .fontWeight(FontWeight.Regular)
         .fontColor($r('sys.color.ohos_fa_text_secondary'))
         .textAlign(TextAlign.Center)
-        .backgroundColor(this.currentTagIndex === index ? $r('sys.color.ohos_id_color_background') : $r('sys.color.ohos_id_color_component_normal'))
+        .backgroundColor(this.currentTagIndex === index ? $r('sys.color.ohos_id_color_background') :
+        $r('sys.color.ohos_id_color_component_normal'))
         .onTouch((event: TouchEvent) => {
           if (event.type === TouchType.Down) {
             this.isClickTagList = true; // 当前点击的是一级列表
@@ -236,7 +230,7 @@ export struct SecondaryLinkExample {
     const start = this.tagIndexPosition.start;
     const end = this.tagIndexPosition.end;
     if ((this.currentTagIndex === end || this.currentTagIndex === end - 1)) {
-      let leftScrollCount: number = this.currentTagIndex + 2;
+      let leftScrollCount: number = this.currentTagIndex + 1;
       leftScrollCount = leftScrollCount >= this.tagLists.length - 1 ? this.tagLists.length - 1 : leftScrollCount;
       /**
        * scrollToIndex(value: number, smooth?: boolean, align?: ScrollAlign)
@@ -245,18 +239,9 @@ export struct SecondaryLinkExample {
       this.classifyScroller.scrollToIndex(leftScrollCount, true); // 使获焦item向左滚动
     }
     if (this.currentTagIndex === start || this.currentTagIndex === start + 1) {
-      let rightScrollCount: number = this.currentTagIndex - 2;
+      let rightScrollCount: number = this.currentTagIndex - 1;
       rightScrollCount = rightScrollCount <= 0 ? 0 : rightScrollCount;
       this.classifyScroller.scrollToIndex(rightScrollCount, true); // 使获焦item向右滚动
     }
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getSecondaryLinkExample(): void {
-  SecondaryLinkExample();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.SECONDARY_LINKAGE, wrapBuilder(getSecondaryLinkExample));

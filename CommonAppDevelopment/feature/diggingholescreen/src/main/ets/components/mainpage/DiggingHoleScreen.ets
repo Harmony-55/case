@@ -18,8 +18,8 @@ import display from '@ohos.display';
 import batteryInfo from '@ohos.batteryInfo';
 import common from '@ohos.app.ability.common';
 import window from '@ohos.window';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
-import { logger, FunctionDescription } from '@ohos/base';
+import { AppRouter } from '@ohos/dynamicsrouter';
+import { logger } from '@ohos/base';
 import prompt from '@system.prompt';
 
 class TextMargin {
@@ -34,6 +34,7 @@ class TextMargin {
  * 3.通过getDefaultDisplaySync、getCutoutInfo获取窗口display对象和不可用区域的边界、宽高。
  * 4.使用获取到的信息进行计算偏移量实现对不可用区域的适配。
  */
+@AppRouter({ name: "diggingholescreen/DiggingHoleScreen" })
 @Component
 export struct DiggingHoleScreen {
   @State date: Date = new Date();
@@ -169,12 +170,3 @@ export struct DiggingHoleScreen {
     .alignContent(Alignment.TopStart)
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getDiggingHoleScreen(): void {
-  DiggingHoleScreen();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.DIGGING_HOLE_SCREEN, wrapBuilder(getDiggingHoleScreen));

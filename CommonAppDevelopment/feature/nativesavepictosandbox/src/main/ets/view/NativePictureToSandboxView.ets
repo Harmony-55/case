@@ -18,11 +18,12 @@
  * 2. 调用native侧saveImageOfRawfileCallback接口，将返回的沙箱路径转换为Uri路径后绑定到Image组件
  */
 
-import fileUri from "@ohos.file.fileuri";
+import fileUri from '@ohos.file.fileuri';
 import testNapi from 'libnativesavepictosandbox.so';
 import { logger } from '@ohos/base';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
+@AppRouter({ name: "nativesavepictosandbox/NativePictureToSandboxView" })
 @Component
 export struct NativePictureToSandboxView {
   private resMgr = getContext().resourceManager;                       // 获取js的资源对象
@@ -147,12 +148,3 @@ export struct NativePictureToSandboxView {
     .height('100%')
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function pic2sandboxView(): void {
-  NativePictureToSandboxView();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.NATIVE_PICTURE_SANDBOX,wrapBuilder(pic2sandboxView));

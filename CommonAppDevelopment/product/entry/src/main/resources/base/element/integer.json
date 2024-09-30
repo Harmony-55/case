@@ -91,6 +91,26 @@
     {
       "name": "nav_destination_padding_bottom",
       "value": 64
+    },
+    {
+      "name": "nav_destination_padding_bottom_no_title",
+      "value": 8
+    },
+    {
+      "name": "nav_destination_title_text_width",
+      "value": 250
+    },
+    {
+      "name": "swiper_image_foldable_padding1",
+      "value": 16
+    },
+    {
+      "name": "swiper_image_foldable_padding2",
+      "value": 0
+    },
+    {
+      "name": "nav_destination_title_text_foldable_width",
+      "value": 234
     }
   ]
 }

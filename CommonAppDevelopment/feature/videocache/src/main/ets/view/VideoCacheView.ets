@@ -16,13 +16,13 @@
 import media from '@ohos.multimedia.media';
 import common from '@ohos.app.ability.common';
 import display from '@ohos.display';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
-import { logger } from '@ohos/base/Index';
-import { HttpProxyCacheServer, HttpProxyCacheServerBuilder } from '@ohos/video-cache';
-import { handleTime } from '../utils/utils';
-import GlobalProxyServer from '../model/GlobalProxyServer';
-import AvPlayManager from '../model/VideoPlayerManager';
 import { Callback } from '@ohos.base';
+import { HttpProxyCacheServer, HttpProxyCacheServerBuilder } from '@ohos/video-cache';
+import { DynamicsRouter, AppRouter } from '@ohos/dynamicsrouter/Index';
+import { logger } from '@ohos/base/Index';
+import { handleTime } from '../utils/utils';
+import AvPlayManager from '../model/VideoPlayerManager';
+import GlobalProxyServer from '../model/GlobalProxyServer';
 
 const SURFACE_W = 0.9; // 表面宽比例
 const SURFACE_H = 1.78; // 表面高比例
@@ -41,6 +41,7 @@ const DURATION: number = 400;
  * 3.media.createAVPlayer()创建播放管理类，用于管理和播放媒体资源。
  * 4.边播放边缓存，MyCacheListener监听缓存进度，getProxyUrl(ORIGIN_URL)获取视频播放地址并设置给播放器。
  */
+@AppRouter({ name: "videocache/VideoCacheView" })
 @Component
 export struct VideoCacheView {
   @State isPlaying: boolean = true; // 是否处于播放中状态
@@ -81,6 +82,7 @@ export struct VideoCacheView {
     this.xComponentWidth = this.windowWidth * SURFACE_W;
     this.xComponentHeight = this.xComponentWidth / SURFACE_H;
     if (display.isFoldable()) {
+      logger.info(`AVPlayManager, regDisplayListener start`);
       this.regDisplayListener();
     } else {
       if (this.screenW >= this.DEVICESIZE) {
@@ -132,7 +134,7 @@ export struct VideoCacheView {
       iterations: -1, // 播放次数,-1为无限循环
       playMode: PlayMode.Normal, // 动画模式
       onFinish: () => {
-        logger.info('play end')
+        logger.info('AVPlayManager, play end')
       }
     }, () => {
       this.rotateAngle = ROTATE_ANGLE;
@@ -167,7 +169,7 @@ export struct VideoCacheView {
           .width($r('app.integer.video_cache_cases_back_image_size'))
           .height($r('app.integer.video_cache_cases_back_image_size'))
           .onClick(() => {
-            DynamicsRouter.pop();
+            DynamicsRouter.popAppRouter();
             this.navigationAnimation(false);
             if (display.isFoldable()) {
               display.off('foldStatusChange', this.callBack);
@@ -180,8 +182,7 @@ export struct VideoCacheView {
           .fillColor(Color.White)
           .zIndex(Z_INDEX)
         XComponent({
-          id: 'xcomponent',
-          type: 'surface',
+          type: XComponentType.SURFACE,
           controller: this.componentController
         })
           .height(`${this.xComponentHeight}px`)
@@ -256,12 +257,3 @@ export struct VideoCacheView {
     .padding($r('app.string.ohos_id_card_padding_start'))
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getVideoCacheView(): void {
-  VideoCacheView();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.VIDEO_CACHE, wrapBuilder(getVideoCacheView));

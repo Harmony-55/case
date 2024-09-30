@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { DynamicsRouter, RouterInfo, Interceptor,InterceptorExecute } from '@ohos/dynamicsrouter/Index';
+import { AppRouter, DynamicsRouter, Interceptor, InterceptorExecute } from '@ohos/dynamicsrouter/Index';
 import { IconList, IconList2, IconList3, IconListType, IconListsType, IconType } from '../model/DataModel';
 import promptAction from '@ohos.promptAction';
 
@@ -32,7 +32,7 @@ const SPACE_DISTANCE = 12; // 子元素的间距
  * Navigation参考文档:https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V2/arkts-navigation-navigation-0000001453365116-V2
  */
 
-
+@AppRouter({ name: "navigationinterceptor/InterceptorPage" })
 @Component
 export struct InterceptorPage {
   @StorageLink('login') hasLogin: boolean = true; // 记录登陆状态，true：已登录过。
@@ -274,7 +274,7 @@ export struct InterceptorPage {
         .backgroundColor($r('app.color.naviagtion_interceptor_red'))
         .onClick(() => {
           this.hasLogin = false; // 注销登录，登录状态置为false，退出登录。
-          DynamicsRouter.pop();
+          DynamicsRouter.popAppRouter();
           promptAction.showToast({ message: $r('app.string.naviagtion_interceptor_logout') });
         })
         .width($r('app.string.naviagtion_interceptor_row_width'))
@@ -292,20 +292,20 @@ export struct InterceptorPage {
 
 // 子模块实现拦截接口，做具体的拦截实现
 export class MyPageInterceptorExecute implements InterceptorExecute {
-  executeFunction(routerInfo: RouterInfo, param?: string): boolean {
+  executeFunction(appUri: string, param?: string): boolean {
     // 通过routerInfo判断目的地为"我的页面"时判断登录状态是"未登录"，此时执行跳转到登录页并返回true给拦截容器list（告知需拦截），已登录返回false，放行。
-    if (routerInfo !== undefined && routerInfo.pageName === RouterInfo.NAVIGATION_INTERCEPTOR.pageName) {
+    if (appUri !== undefined && appUri === "navigationinterceptor/InterceptorPage") {
       // 如果未登录
       if (!AppStorage.get("login")) {
         // 跳转登录页
-        DynamicsRouter.push(RouterInfo.MULTI_MODAL_TRANSITION, param);
+        DynamicsRouter.pushUri("multimodaltransion/HalfModalWindow", param);
         return true; // true：路由拦截
       } else {
         return false; // false：否则放行
       }
     }
     // 通过routerInfo判断目的地为"登录页面"时放行。
-    if (routerInfo !== undefined && routerInfo.pageName === RouterInfo.MULTI_MODAL_TRANSITION.pageName) {
+    if (appUri !== undefined && appUri === "multimodaltransion/HalfModalWindow") {
       return false;
     }
     return false; // false，路由放行
@@ -314,15 +314,6 @@ export class MyPageInterceptorExecute implements InterceptorExecute {
 
 // 拦截器注册拦截函数
 Interceptor.registerInterceptorPage(new MyPageInterceptorExecute());
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getInterceptorPageView(): void {
-  InterceptorPage();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.NAVIGATION_INTERCEPTOR, wrapBuilder(getInterceptorPageView));
 
 
 

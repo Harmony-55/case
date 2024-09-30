@@ -25,7 +25,7 @@ import {
   mockDocumentViewPickerSelectJSThread,
   mockDocumentViewPickerSelectPThread
 } from '../wrapper/wrapper';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
+import { AppRouter } from '@ohos/dynamicsrouter';
 import { FunctionDescription } from '@ohos/common/Index';
 import { emitter } from '@kit.BasicServicesKit';
 
@@ -36,6 +36,8 @@ import { emitter } from '@kit.BasicServicesKit';
  *               |->arkui->button事件触发
  * 时序上得不到保证
  */
+
+@AppRouter({ name: "etswrapper/MockNativeCallPickerView" })
 @Component
 export struct MockNativeCallPickerView {
   @State selectedContent: string = "";
@@ -98,12 +100,3 @@ export struct MockNativeCallPickerView {
     })
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getMockNativeCallPickerView(): void {
-  MockNativeCallPickerView();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.ETS_WRAPPER, wrapBuilder(getMockNativeCallPickerView));

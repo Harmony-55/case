@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 import { FistGoodsModel, SecondGoodsItemList, ThirdGoodsItem } from '../model/GoodsModel'
 import { loadSource, targetItemList, originItemList } from '../model/GoodsModel'
@@ -28,6 +28,7 @@ const OHOS_CARD_MARGIN = 16 // 各组件上下间距
  * 4. 触发点击更新第三层嵌套class ThirdGoodsItem的数据，UI刷新
  */
 
+@AppRouter({ name: "variablewatch/VariableWatchView" })
 @Component
 export struct VariableWatchView {
   @State itemList: Array<ThirdGoodsItem> = loadSource(); // 初始化第三层嵌套数组
@@ -88,12 +89,3 @@ export struct VariableWatchView {
     .padding($r('app.string.ohos_id_card_margin_start'))
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getVariableWatchView(): void {
-  VariableWatchView();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.VARIABLE_WATCH,wrapBuilder(getVariableWatchView));

@@ -77,7 +77,7 @@ OH_NativeVSync_RequestFrame(
 
 [**utils**](../../common/utils)
 
-[@ohos/routermodule(动态路由)](../../feature/routermodule)
+[@ohos/routermodule(动态路由)](../../common/routermodule)
 
 
 ### 参考资料

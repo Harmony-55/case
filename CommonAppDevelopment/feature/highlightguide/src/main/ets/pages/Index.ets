@@ -13,21 +13,21 @@
  * limitations under the License.
  */
 import {
-  Controller, // 引导页控制器
-  GuidePage, // 引导页配置
-  HighLightGuideBuilder, // 引导页通用配置项的构建类
-  HighLightGuideComponent, // 引导页组件
-  HighLightOptionsBuilder, // 高亮区域的额外配置构建类实例
-  HighLightShape, // 高亮区域的形状
-  OnGuideChangedListener, // 为引导页组件添加显示/移除监听
-  OnHighLightDrewListener, // 高亮区域的图形重绘事件
-  OnPageChangedListener, // 为引导页组件添加引导页页面切换监听
-  RectF // 形状类型
+  Controller,
+  GuidePage,
+  HighLightGuideBuilder,
+  HighLightGuideComponent,
+  HighLightOptionsBuilder,
+  HighLightShape,
+  OnGuideChangedListener,
+  OnHighLightDrewListener,
+  OnPageChangedListener,
+  RectF
 } from '@ohos/high_light_guide';
 import { AnimatorOptions } from '@ohos.animator';
 import { Tab } from '../model/Tabs';
 import promptAction from '@ohos.promptAction';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
+import { AppRouter } from '@ohos/dynamicsrouter';
 
 /**
  * 1.在需要使用的页面引入high_light_guide库中的引导页组件。
@@ -46,6 +46,7 @@ const DIFF = 10;
 const START_ANGLE = 0;
 const END_ANGLE = 360;
 
+@AppRouter({ name: "highlightguide/HighLightGuide" })
 @Component
 export struct HighLightGuide {
   private builder: HighLightGuideBuilder | null = null;
@@ -88,6 +89,7 @@ export struct HighLightGuide {
   @Provide PosX: number = 0;
   @Provide PosY: number = 0;
   @State firstIndicatorHeight: number = 0;
+  topRectHeight: number | undefined = AppStorage.get("statusHeight");
 
   aboutToAppear() {
     // 自定义高光形状
@@ -111,9 +113,9 @@ export struct HighLightGuide {
         .setEverywhereCancelable(true)// 允许点击任意处关闭
         .addHighLightWithOptions('test', HighLightShape.CIRCLE, options)
         .setHighLightIndicator(this.firstIndicator.bind(this))
-        .setEnterAnimation(this.enterAnimatorParam)
         .setExitAnimation(this.exitAnimatorParam))
       .addGuidePage(GuidePage.newInstance()// 设定第二处提示
+        .setEverywhereCancelable(false)// 要求用户点击"我知道了"才能关闭提示
         .setHighLightIndicator(this.secondIndicator)
         .setEnterAnimation(this.enterAnimatorParam)
         .setExitAnimation(this.exitAnimatorParam))
@@ -177,6 +179,7 @@ export struct HighLightGuide {
       this.firstIndicatorHeight = Number(newValue.height);
     })
     .width('100%')
+    // position坐标是以页面顶部中心为原点，不包括系统状态栏
     .position({ x: this.PosX, y: this.PosY - this.firstIndicatorHeight })
     .alignItems(HorizontalAlign.Center)
   }
@@ -225,6 +228,7 @@ export struct HighLightGuide {
               color: $r('app.color.highlightguide_toast_success_back_ground')
             }
           ],
+          isModal: false
         }).then(() => {
           if (this.controller) {
             this.controller.remove();
@@ -234,11 +238,3 @@ export struct HighLightGuide {
 
   }
 }
-
-@Builder
-export function getImageCommentView(): void {
-  HighLightGuide();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.HIGH_LIGHT_GUIDE, wrapBuilder(getImageCommentView));

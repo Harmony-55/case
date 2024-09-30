@@ -43,6 +43,10 @@
     {
       "name": "vibrateeffect_flex_shrink",
       "value": 1
+    },
+    {
+      "name": "vibrateeffect_flex_margin",
+      "value": 5
     }
   ]
 }

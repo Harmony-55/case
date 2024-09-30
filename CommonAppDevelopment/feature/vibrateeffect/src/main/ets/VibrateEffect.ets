@@ -19,7 +19,7 @@ import { BusinessError } from '@ohos.base';
 import { logger } from '@ohos/base';
 import { UIContext } from '@ohos.arkui.UIContext';
 import { CONFIGURATION } from './components/constantsData';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 /**
  * 抖动动画及手机振动效果
@@ -27,6 +27,7 @@ import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
  * 效果：手机产生振动效果，提示文本触发抖动动画
  */
 
+@AppRouter({ name: "vibrateeffect/VibrateEffectView" })
 @Component
 export struct VibrateEffectView {
   @State translateX: number = 0; // 初始化提示文本的偏移量
@@ -89,7 +90,6 @@ export struct VibrateEffectView {
       Row()
         .width($r('app.string.vibrateeffect_full_size'))
         .height($r('app.integer.vibrateeffect_elements_height'))
-        .backgroundColor($r('app.color.ohos_id_color_background'))
 
       Scroll() {
         // 应用图标
@@ -108,17 +108,13 @@ export struct VibrateEffectView {
           // 协议阅读与勾选
           Column() {
             Row() {
-              Button() {
-                Image(this.confirm ? $r("app.media.vibrateeffect_ic_ok") : $r("app.media.vibrateeffect_ic_default"))
-                  .height($r('app.integer.vibrateeffect_circle_icon_size'))
-                  .width($r('app.integer.vibrateeffect_circle_icon_size'))
-              }
-              .onClick(() => {
-                this.confirm = !this.confirm;
-              })
-              .height($r('app.integer.vibrateeffect_circle_elements_height'))
-              .width($r('app.integer.vibrateeffect_circle_elements_width'))
-              .backgroundColor($r('app.color.ohos_id_color_background'))
+              Image(this.confirm ? $r("app.media.vibrateeffect_ic_ok") : $r("app.media.vibrateeffect_ic_default"))
+                .height($r('app.integer.vibrateeffect_circle_icon_size'))
+                .width($r('app.integer.vibrateeffect_circle_icon_size'))
+                .margin({ right: $r('app.integer.vibrateeffect_flex_margin') })
+                .onClick(() => {
+                  this.confirm = !this.confirm;
+                })
 
               Text() {
                 Span($r('app.string.vibrateeffect_read_and_agreed'))
@@ -219,7 +215,6 @@ export struct VibrateEffectView {
           Text($r('app.string.vibrateeffect_other_login_methods'))
             .fontColor($r('app.color.ohos_id_color_palette8'))
             .fontSize($r('app.string.ohos_id_text_size_body2'))
-            .backgroundColor($r('app.color.ohos_id_color_background'))
             .onClick(() => {
               promptAction.showToast({
                 message: $r('app.string.vibrateeffect_prompt_text')
@@ -235,12 +230,3 @@ export struct VibrateEffectView {
     .padding(12)
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getVibrateEffectView(): void {
-  VibrateEffectView();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.VIBRATE_EFFECT, wrapBuilder(getVibrateEffectView));

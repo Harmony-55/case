@@ -13,12 +13,12 @@
  * limitations under the License.
  */
 
-import { HomeTop, SettingItemView, StatusHead, ImageMapView } from "../components/Component";
+import { HomeTop, ImageMapView, SettingItemView, StatusHead } from '../components/Component';
 import window from '@ohos.window';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import WindowModel from '../utils/WindowModel';
 import { logger } from '@ohos/utils/src/main/ets/log/Logger';
-import { SettingItem } from '../utils/dataSource'
+import { SettingItem } from '../utils/dataSource';
 import { CommonConstants } from '../constants/CommonConstants';
 import promptAction from '@ohos.promptAction';
 
@@ -29,7 +29,7 @@ import promptAction from '@ohos.promptAction';
  * 2.通过onTouch属性实现根据手指滑动距离，底部列表高度进行变化
  * 3.手指移开屏幕后，通过判断列表高度实现抽屉式滑动效果
  */
-
+@AppRouter({ name: "bottomdrawerslidecase/BottomDrawerSlideCase" })
 @Component
 export struct BottomDrawerSlideCase {
   @State bottomAvoidHeight: number = 0; //底部导航条高度
@@ -214,7 +214,7 @@ export struct BottomDrawerSlideCase {
               const height = Math.abs(Math.abs(yEnd) - Math.abs(this.yStart)); // 手指在屏幕上的滑动距离
               const maxHeight = this.windowHeight - this.statusBarHeight - CommonConstants.LIST_HEADER_HEIGHT; // 设置list最大高度
               // 判断上滑，且list跟随手势滑动
-              if (yEnd <= this.yStart) {
+              if (yEnd < this.yStart) {
                 this.isUp = true;
                 const temHeight = this.listHeight + height;
                 if (temHeight >= maxHeight) {
@@ -340,16 +340,3 @@ export struct BottomDrawerSlideCase {
     .borderRadius($r("app.integer.bottomdrawerslidecase_number_10"))
   }
 }
-
-
-/**
- * 创建WrappedBuilder对象，动态路由跳转时构建页面
- */
-@Builder
-export function getBottomDrawerSlideCase(): void {
-  BottomDrawerSlideCase();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.BOTTOM_DRAWER_SLIDE_CASE, wrapBuilder(getBottomDrawerSlideCase));
-

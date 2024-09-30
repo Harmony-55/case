@@ -17,7 +17,7 @@ import { PreferencesManager } from '../model/PreferencesManager';
 import { BUTTON_TEXT } from '../model/MockData';
 import { FaultDataSource } from '../model/DataSource';
 import { FunctionDescription, logger } from '@ohos/base';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 const TAG: string = 'FaultLogger'; // 应用异常页面标识
 const DELAY_TIME: number = 3000; // 延时时间
@@ -28,6 +28,8 @@ const DELAY_TIME: number = 3000; // 延时时间
  * 的事件组信息，调用getFaultMessage函数对信息进行处理，将处理后的信息通过this.faultDataSource.pushData(message)添加到懒加载数据源中
  * 并通过this.faultDataSource.persistenceStorage()执行持久化存储，最后通过使用LazyForEach将数据信息加载到页面上。
  */
+
+@AppRouter({ name: "applicationexception/ApplicationExceptionView" })
 @Component
 export struct ApplicationExceptionView {
   // 初始化被点击的异常事件下标
@@ -64,7 +66,11 @@ struct FaultArea {
   async aboutToAppear() {
     logger.info(TAG, `aboutToAppear start`);
     // 获取Preferences实例
-    PreferencesManager.getPreferences(this.faultDataSource);
+    await PreferencesManager.getPreferences(this.faultDataSource);
+    // 先从持久化存储中获取数据，再获取上一次应用异常信息添加到列表头部，并更新持久化存储
+    this.getFaultMessage();
+    // 重置AppStorage中的appEventGroups，避免添加重复数据
+    AppStorage.setOrCreate('appEventGroups', []);
   }
 
   // 获取应用异常信息
@@ -172,12 +178,3 @@ struct FaultConstruction {
     }.margin({ top: $r('app.string.ohos_id_elements_margin_vertical_l') })
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getApplicationExceptionView(): void {
-  ApplicationExceptionView();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.FAULT, wrapBuilder(getApplicationExceptionView));

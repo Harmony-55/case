@@ -15,16 +15,20 @@
 import { CardData } from '../../model/CardData';
 import { CardPage } from './CardPage';
 import { display } from '@kit.ArkUI';
+import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 import { WaterFlowDataSource } from '../../model/WaterFlowDataSource';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
-
+@AppRouter({ name: "transitionanimation/TransitionAnimationPage" })
 @Component
 export struct TransitionAnimationPage {
+  @Provide pageTransitionAnimation: NavPathStack = new NavPathStack();
   // 存储当前设备高度，用于计算详情页展开后高度
+  @State currentDisplayWidth: Length = 0;
   @State currentDisplayHeight: Length = 0;
   // 详情页是否显示标识
-  @State isDetailPageShow: boolean = false;
+  @State isCardListPageShow: boolean = true;
+  @State shouldDetailPageShow: boolean = false;
   @State myOpacity: number = 1;
   @State myZIndex: number = 1;
   // 记录被点击的Card索引
@@ -34,6 +38,7 @@ export struct TransitionAnimationPage {
   dataSource: WaterFlowDataSource = new WaterFlowDataSource();
 
   aboutToAppear() {
+    this.currentDisplayWidth = display.getDefaultDisplaySync().width;
     this.currentDisplayHeight = display.getDefaultDisplaySync().height;
   }
 
@@ -48,14 +53,6 @@ export struct TransitionAnimationPage {
                 this.clickedCardIndex = index;
               })
           }
-          .onAppear(() => {
-            // 即将触底时提前增加数据
-            for (let i = 0; i < 8; i++) {
-              let cardData = JSON.parse(JSON.stringify(this.dataSource.getData(Math.floor(Math.random() * 6)))) as CardData;
-              cardData.id = Date.now();
-              this.dataSource.addLastItem(cardData);
-            }
-          })
           .onAreaChange((oldValue, newValue) => {
             // 记录每个卡片点击时的位置尺寸数据，用于设置动画前后的数据
             this.dataSource.getData(index).cardArea = newValue;
@@ -63,6 +60,12 @@ export struct TransitionAnimationPage {
           .width('100%')
         })
       }
+      .onReachEnd(() => {
+        // 即将触底时提前增加数据
+        let cardData: CardData = JSON.parse(JSON.stringify(this.dataSource.getData(Math.floor(Math.random() * 6)))) as CardData;
+        cardData.id = Date.now();
+        this.dataSource.addLastItem(cardData);
+      })
       .columnsTemplate(getContext().resourceManager.getStringSync($r("app.string.transition_animation_two_fr").id))
       .columnsGap(8)
       .rowsGap(8)
@@ -82,29 +85,26 @@ export struct TransitionAnimationPage {
           cardData: this.dataSource.getData(this.clickedCardIndex),
           expandCardId: this.expandCardId,
           onCardReadyExpand: () => {
+            this.shouldDetailPageShow = true;
             // Card中Image加载渲染完成时触发
-            if (!this.isDetailPageShow) {
+            if (this.isCardListPageShow) {
+              // cardPage
               animateTo({
-                duration: 5, onFinish: () => {
-                  this.expandCardId = this.dataSource.getData(this.clickedCardIndex).id;
+                duration: 200,
+                onFinish: () => {
+                  this.isCardListPageShow = false
                 }
               }, () => {
-                this.isDetailPageShow = true;
+                this.expandCardId = this.dataSource.getData(this.clickedCardIndex).id;
               })
             }
           },
           onBack: () => {
-            this.expandCardId = -1;
+            this.onBack();
           },
-          onAnimationFinish: () => {
-            // Card内动画结束时调用，用于重置状态
-            if (this.expandCardId < 0) {
-              this.clickedCardIndex = -1;
-              this.isDetailPageShow = false;
-            }
-          }
+          onBackAnimationFinish: () => {}
         })
-          .width(this.expandCardId > -1 ? '100%' : this.dataSource.getData(this.clickedCardIndex).cardArea.width)
+          .width(this.expandCardId > -1 ? px2vp(this.currentDisplayWidth as number) : this.dataSource.getData(this.clickedCardIndex).cardArea.width)
           .height(this.expandCardId > -1 ? px2vp(this.currentDisplayHeight as number) : this.dataSource.getData(this.clickedCardIndex)
             .cardArea
             .height)
@@ -118,30 +118,62 @@ export struct TransitionAnimationPage {
               .position
               .y
           })
-          .animation({ duration: 200 })
           .backgroundColor(Color.White)
       }
     }
     .width('100%')
     .height('100%')
-    .zIndex(this.isDetailPageShow ? 2 : 0)
-    .animation({ duration: 100 })
+    .zIndex(this.shouldDetailPageShow ? 2 : 0)
     .backgroundColor(Color.Transparent)
   }
 
-  build() {
-    Stack() {
-      this.cardList();
-      this.detailPage();
+  @Builder
+  stuckComponent() {
+    // 性能知识点: 功能是以har的形式集成在主工程中，没有@Entry修饰的组件，无法使用@Entry组件的onBackPress生命周期函数。
+    NavDestination() {
+      Stack() {
+        this.cardList();
+        this.detailPage();
+      }
     }
+    .hideTitleBar(true)
+    // TODO：知识点：返回时进行判断,当前为详情页时仅退出详情页，否则返回首页
+    .onBackPressed(() => {
+      if (this.expandCardId === -1) {
+        DynamicsRouter.popAppRouter();
+        return true;
+      } else {
+        this.onBack();
+        return true;
+      }
+    })
+  }
+
+  build() {
+    // 应用主页用NavDestination承载，用于显示Navigation的内容区
+    Navigation(this.pageTransitionAnimation) {
+
+    }
+    .mode(NavigationMode.Stack)
+    .onAppear(() => {
+      this.pageTransitionAnimation.pushPathByName("TransitionAnimation", null, false);
+    })
+    // 创建NavDestination组件，需使用此组件的onBackPressed回调拦截返回事件
+    .navDestination(this.stuckComponent)
+
+  }
+
+  onBack() {
+    animateTo({
+      duration: 200,
+      onFinish: () => {
+        this.clickedCardIndex = -1;
+        this.isCardListPageShow = true;
+        this.shouldDetailPageShow = false;
+      }
+    }, () => {
+      this.expandCardId = -1;
+    })
+
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getTransitionAnimationPageView(): void {
-  TransitionAnimationPage();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.TRANSITION_ANIMATION, wrapBuilder(getTransitionAnimationPageView));

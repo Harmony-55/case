@@ -41,6 +41,10 @@
       "value": "下载成功！"
     },
     {
+      "name": "fontdynamicregistration_downloading",
+      "value": "下载中..."
+    },
+    {
       "name": "fontdynamicregistration_text_dialog_width",
       "value": "70%"
     },
@@ -58,6 +62,10 @@
     {
       "name": "fontdynamicregistration_second_wrapper_size",
       "value": "85%"
+    },
+    {
+      "name": "fontdynamicregistration_not_connected_the_internet",
+      "value": "网络未连接，请先连接网络"
     }
   ]
 }

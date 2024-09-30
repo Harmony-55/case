@@ -31,20 +31,29 @@ import webview from '@ohos.web.webview';
 import { eventSubscription } from '@ohos/applicationexception/Index';
 import { preloadSOByTaskPool } from '@ohos/nativerawfile/Index';
 
+import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+
+import { GlobalContext } from '@ohos/danmakuflamemaster';
+
 const TAG = 'EntryAbility'
 // 资源异常枚举
 const RESOURCE_CONTROL: number = 7;
 // 网络PDF文件路径，其中“#toolbar=0”屏蔽Web组件的工具栏
-const REMOTE_URL: string = 'https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/webpdfviewer/src/main/resources/rawfile/sample.pdf#toolbar=0';
+const REMOTE_URL: string =
+  'https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/webpdfviewer/src/main/resources/rawfile/sample.pdf#toolbar=0';
 
 // registryDocumentViewPickerFn(); // napi封装ets
 
 export default class EntryAbility extends UIAbility {
   // napi封装ets
   // abilityID: string = generateAbilityID();
+  private mWindow!: window.Window;
 
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
     logger.info(TAG, '%{public}s', 'Ability onCreate');
+    DynamicsRouter.routerInit({
+      libPrefix: "@ohos", mapPath: "routerMap"
+    }, this.context);
     // TODO：需求：待系统查杀类型需求开发，补充查杀系统枚举类型
     if (launchParam.lastExitReason === RESOURCE_CONTROL) {
     }
@@ -57,7 +66,7 @@ export default class EntryAbility extends UIAbility {
      * 此处在Ability的onCreate周期函数中使用TaskPool子线程预加载so库，加载完成后在nativerawfile模块中使用。
      */
     preloadSOByTaskPool();
-    // GlobalContext.getContext().setValue("path", this.context.filesDir);
+    GlobalContext.getContext().setValue("path", this.context.filesDir);
     // 全局设置为浅色模式
     let applicationContext = this.context.getApplicationContext();
     applicationContext.setColorMode(ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT);
@@ -75,6 +84,7 @@ export default class EntryAbility extends UIAbility {
   onWindowStageCreate(windowStage: window.WindowStage): void {
     // Main window is created, set main page for this ability
     logger.info(TAG, '%{public}s', 'Ability onWindowStageCreate');
+    this.mWindow = windowStage.getMainWindowSync();
 
     // 加载应用入口页面
     windowStage.loadContent('pages/tablet/TabletEntryView', (err, data) => {
@@ -100,12 +110,12 @@ export default class EntryAbility extends UIAbility {
       // 窗口内容规避的底部安全区高度
       let bottomHeight = 0;
       // 获取窗口内容规避的区域在componentstack里使用
-      let type = window.AvoidAreaType.TYPE_SYSTEM;
+      const type = window.AvoidAreaType.TYPE_SYSTEM;
       try {
-        let avoidArea = windowClass.getWindowAvoidArea(type);
+        const avoidArea = windowClass.getWindowAvoidArea(type);
         console.info('Succeeded to obtain the area. Cause:' + JSON.stringify(avoidArea));
         statusHeight = avoidArea.topRect.height;
-        bottomHeight = avoidArea.bottomRect.height
+        bottomHeight = avoidArea.bottomRect.height;
       } catch (exception) {
         console.error('Failed to obtain the area. Cause:' + JSON.stringify(exception));
       }
@@ -129,11 +139,30 @@ export default class EntryAbility extends UIAbility {
       AppStorage.setOrCreate('screenHeight', screenHeight);
 
       // TODO: 知识点：设置监听键盘变化，控制虚拟键盘抬起时页面的避让模式
-      let avoidArea = windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR)
-      let bottomRectHeight = avoidArea.bottomRect.height
-      windowClass.on('keyboardHeightChange',(data)=>{
-        AppStorage.setOrCreate('keyboardHeight',data - bottomRectHeight)
+      const avoidArea = windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR);
+      const bottomRectHeight = avoidArea.bottomRect.height;
+      windowClass.on('keyboardHeightChange', (data) => {
+        if (data > 0) {
+          AppStorage.setOrCreate('keyboardHeight', data - bottomRectHeight);
+        } else {
+          AppStorage.setOrCreate('keyboardHeight', 0);
+        }
+
+        logger.info(TAG,
+          'tablet keyboardHeight data:' + data.toString() + ',bottomAvoidArea:' + bottomRectHeight.toString());
       })
+    });
+
+    globalThis.setOrientation = async (orientation: window.Orientation): Promise<void> => {
+      // 设置导航栏、状态栏不显示，从而达到沉浸式效果
+      await this.mWindow.setWindowSystemBarEnable(['status', 'navigation']);
+      // 设置窗口的显示方向
+      await this.mWindow.setPreferredOrientation(orientation);
+    };
+    // 订阅窗口尺寸变化
+    this.mWindow.on('windowSizeChange', (size: window.Size) => {
+      console.info(`onWindowSizeChange: size = ${JSON.stringify(size)}`);
+      AppStorage.setOrCreate('windowSize', size);
     });
 
     // 获取当前的颜色模式并保存

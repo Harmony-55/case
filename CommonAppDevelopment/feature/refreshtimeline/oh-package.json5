@@ -21,9 +21,9 @@
   "author": "",
   "license": "Apache-2.0",
   "dependencies": {
-    // ¹«¹²ÌØĞÔÄ£¿é
+    // å…¬å…±ç‰¹æ€§æ¨¡å—
     "@ohos/base": "file:../../common/utils",
-    // ¶¯Ì¬Â·ÓÉÄ£¿é£¬ÓÃÓÚÅäÖÃ¶¯Ì¬Â·ÓÉ
-    "@ohos/dynamicsrouter": "file:../../feature/routermodule"
+    // åŠ¨æ€è·¯ç”±æ¨¡å—ï¼Œç”¨äºé…ç½®åŠ¨æ€è·¯ç”±
+    "@ohos/dynamicsrouter": "file:../../common/routermodule"
   }
 }

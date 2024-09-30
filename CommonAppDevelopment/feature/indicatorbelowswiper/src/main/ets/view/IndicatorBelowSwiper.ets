@@ -13,14 +13,14 @@
  * limitations under the License.
  */
 
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
+import { AppRouter } from '@ohos/dynamicsrouter';
 
 /**
  * 实现步骤：
  * 1. 将swiper区域分割为两块区域，上方为内容区域，下方为空白区域
  * 2. 通过indicator属性调整指示器位置，使其位于空白区域
  */
-
+@AppRouter({ name: "indicatorbelowswiper/IndicatorBelowSwiper" })
 @Component
 export struct IndicatorBelowSwiper {
   // 创建swiper组件控制器
@@ -61,12 +61,3 @@ export struct IndicatorBelowSwiper {
     .justifyContent(FlexAlign.Center)
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getIndicatorBelowSwiper(): void {
-  IndicatorBelowSwiper();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.INDICATOR_BELOW_SWIPER,wrapBuilder(getIndicatorBelowSwiper));

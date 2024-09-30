@@ -15,16 +15,20 @@
 
 // 定义一个用户类
 export class UserBookingInfo {
-  userName: string = '张山';                  // 姓名
-  userID: string = '332045199008120045';     // 证件号
-  seatNo: string = '6A';                     // 座位号
-  constructor(name: string, id: string, seatNo: string) {
+  userName: string = '张山'; // 姓名
+  userID: string = '332045199008120045'; // 证件号
+  date: string = '1月1日' // 日期
+  seatNo: number = 0; // 座位号
+  price: number = 200; // 价格
+  constructor(name: string, id: string, date: string) {
     this.userName = name;
     this.userID = id;
-    this.seatNo = seatNo;
+    this.date = date;
   }
-  // 类的方法。
-  getUserInfo(): void {
-    AlertDialog.show({ message: `用户信息:\n姓名：${this.userName}\n身份证号：${this.userID}\n座位号：${this.seatNo}`, alignment: DialogAlignment.Center})
+
+  // 获取随机座位号
+  generateRandSeatNo(): number {
+    this.seatNo = Math.floor(Math.random() * (200 - 1) + 1);  // 获取200以内随机号
+    return this.seatNo;
   }
 }

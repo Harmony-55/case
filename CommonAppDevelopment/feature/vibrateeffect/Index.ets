@@ -8,19 +8,9 @@
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either expreIndexss or implied.
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { RouterInfo } from '@ohos/dynamicsrouter/Index';
 
-export { VibrateEffectView } from './src/main/ets/VibrateEffect';
-
-// 动态import时需要调用的接口，接口名请使用harInit，用于动态加载页面
-export function harInit(pageName: string) {
-  switch (pageName) {
-    case RouterInfo.VIBRATE_EFFECT.pageName:
-      import('./src/main/ets/VibrateEffect');
-      break;
-  }
-}
+export * from './src/main/ets/generated/RouterBuilder';

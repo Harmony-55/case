@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import Constants from '../../utils/Constants';
 import CardComponent from '../viewmodel/CardViewModel';
 import { CardsSource, CardInfo } from '../model/CardModel';
@@ -21,6 +21,7 @@ import { logger } from '@ohos/base';
 
 const TAG: string = '[CardSwiper]:';
 
+@AppRouter({ name: "cardswiperanimation/CardSwiperAnimation" })
 @Component
 export struct CardSwiperAnimation {
   // 卡片数据源
@@ -36,19 +37,32 @@ export struct CardSwiperAnimation {
   // Swiper 当前索引值
   @State private currentSwiperIndex: number = 0;
   private readonly DEVICESIZE: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
+  // 数据源对应的缩放数组
+  @State scaleList: number[] = [];
+  // 最大缩放
+  private MAX_SCALE: number = 1;
+  // 最小缩放
+  private MIN_SCALE: number = 0.8;
+  // 手势触发时的offset
+  @State startSwiperOffset: number = 0;
+  // 图片缩放的比例
+  @State proportion: number = 0;
 
   aboutToAppear(): void {
     // 获取屏幕大小，用于后续计算卡片的偏移量
     const displayData: display.Display = display.getDefaultDisplaySync();
     this.displayWidth = px2vp(displayData.width);
-    if ((display.isFoldable() && display.getFoldStatus() === display.FoldStatus.FOLD_STATUS_EXPANDED) || this.displayWidth >= this.DEVICESIZE) {
+    if ((display.isFoldable() && display.getFoldStatus() === display.FoldStatus.FOLD_STATUS_EXPANDED) ||
+      this.displayWidth >= this.DEVICESIZE) {
       this.displayWidth = px2vp(displayData.width) / 2;
     }
     logger.info(TAG, `Display width ${this.displayWidth}`);
     // 添加卡片数据，来自预置用例，可根据实际情况自行修改。同时初始化偏移量列表。
-    Constants.CARD_TEST_CASE.forEach((item) => {
+    Constants.CARD_TEST_CASE.forEach((item, index) => {
       this.cardsList.push(item);
       this.cardsOffset.push(0);
+      // 初始化数据源对应缩放系数存入数组中
+      this.scaleList.push(index === 0 ? this.MAX_SCALE : this.MIN_SCALE);
     })
     // 初始化懒加载列表
     this.data = new CardsSource(this.cardsList);
@@ -64,7 +78,8 @@ export struct CardSwiperAnimation {
             cardInfo: item,
             cardOffset: this.cardsOffset[index],
             cardIndex: index,
-            showingCard: this.currentSwiperIndex
+            showingCard: this.currentSwiperIndex,
+            scaleList: this.scaleList
           })
         })
       }
@@ -75,13 +90,27 @@ export struct CardSwiperAnimation {
       .duration(Constants.DURATION)
       .curve(Curve.Friction)
       .onChange((index) => {
-        logger.info(TAG, `Target index: ${index}`);
         this.calculateOffset(index);
+        // index发生变化时，修改数组中对应的缩放系数
+        this.currentSwiperIndex = index;
+        this.scaleList[this.currentSwiperIndex] = this.MAX_SCALE;
+        // 若index为第一张图时，最后一张图片缩放系数为MIN_SCALE，否则index-1缩放系数为MIN_SCALE
+        if (this.currentSwiperIndex === 0) {
+          this.scaleList[this.scaleList.length - 1] = this.MIN_SCALE;
+        } else {
+          this.scaleList[this.currentSwiperIndex - 1] = this.MIN_SCALE;
+        }
+        // 若index为最后一张图时，第一张图缩放系数为MIN_SCALE，否则index+1缩放系数为MIN_SCALE
+        if (this.currentSwiperIndex === this.scaleList.length - 1) {
+          this.scaleList[0] = this.MIN_SCALE;
+        } else {
+          this.scaleList[this.currentSwiperIndex + 1] = this.MIN_SCALE;
+        }
       })
       .onGestureSwipe((index, event) => {
         const currentOffset = event.currentOffset;
         // 获取当前卡片（居中）的原始偏移量
-        const maxOffset = this.getMaxOffset(index) / 2;
+        const maxOffset = this.getMaxOffset(index) * this.proportion / 2;
         // 实时维护卡片的偏移量列表，做到跟手效果
         if (currentOffset < 0) {
           // 向左偏移
@@ -95,29 +124,48 @@ export struct CardSwiperAnimation {
           this.cardsOffset[index] = (-currentOffset / this.displayWidth) * maxOffset + maxOffset;
           if (this.isIndexValid(index + 1)) {
             // 下一个卡片的偏移量
-            const maxOffset = this.getMaxOffset(index + 1) / 2;
+            const maxOffset = this.getMaxOffset(index + 1) / 2 * this.proportion;
             this.cardsOffset[index + 1] = (-currentOffset / this.displayWidth) * maxOffset;
           }
           if (this.isIndexValid(index - 1)) {
             // 上一个卡片的偏移量
-            const maxOffset = this.getMaxOffset(index - 1) / 2;
+            const maxOffset = this.getMaxOffset(index - 1) / 2 * this.proportion;
             this.cardsOffset[index - 1] = (currentOffset / this.displayWidth) * maxOffset + 2 * maxOffset;
           }
         } else if (currentOffset > 0) {
           // 向右滑动
           this.cardsOffset[index] = maxOffset - (currentOffset / this.displayWidth) * maxOffset;
           if (this.isIndexValid(index + 1)) {
-            const maxOffset = this.getMaxOffset(index + 1) / 2;
+            const maxOffset = this.getMaxOffset(index + 1) / 2 * this.proportion;
             this.cardsOffset[index + 1] = (currentOffset / this.displayWidth) * maxOffset;
           }
           if (this.isIndexValid(index - 1)) {
-            const maxOffset = this.getMaxOffset(index - 1) / 2;
+            const maxOffset = this.getMaxOffset(index - 1) / 2 * this.proportion;
             this.cardsOffset[index - 1] = 2 * maxOffset - (currentOffset / this.displayWidth) * maxOffset;
           }
         }
+        // 页面跟手滑动过程中触发回调，动态计算卡片滑动距离实时计算缩放系数。
+        this.calculateScaling(index, currentOffset);
       })
       .onAnimationStart((index, targetIndex) => {
         this.calculateOffset(targetIndex);
+        // 计算手指离开屏幕时卡片的缩放系数
+        if (index === targetIndex) {
+          let nextIndex: number = (index === this.scaleList.length - 1 ? 0 : index + 1);
+          let preIndex: number = (index === 0 ? this.scaleList.length - 1 : index - 1);
+          this.scaleList[index] = this.MAX_SCALE;
+          this.scaleList[nextIndex] = this.MIN_SCALE;
+          this.scaleList[preIndex] = this.MIN_SCALE;
+        } else {
+          let nextIndex: number = (targetIndex === this.scaleList.length - 1 ? 0 : targetIndex + 1);
+          let preIndex: number = (targetIndex === 0 ? this.scaleList.length - 1 : targetIndex - 1);
+          this.scaleList[targetIndex] = this.MAX_SCALE;
+          this.scaleList[nextIndex] = this.MIN_SCALE;
+          this.scaleList[preIndex] = this.MIN_SCALE;
+        }
+      })
+      .onAnimationEnd(() => {
+        this.startSwiperOffset = 0;
       })
       .height($r('app.integer.card_swiper_swiper_height'))
     }
@@ -136,15 +184,15 @@ export struct CardSwiperAnimation {
 
     // 计算上一张卡片的偏移值
     if (this.isIndexValid(left)) {
-      this.cardsOffset[left] = this.getMaxOffset(left);
+      this.cardsOffset[left] = this.getMaxOffset(left) - this.cardsList[left].width * (1 - this.MIN_SCALE) / 2;
     }
     // 计算当前卡片的偏移值
     if (this.isIndexValid(target)) {
-      this.cardsOffset[target] = this.getMaxOffset(target) / 2;
+      this.cardsOffset[target] = this.getMaxOffset(target) * this.proportion / 2;
     }
     // 下一张片的偏移值
     if (this.isIndexValid(right)) {
-      this.cardsOffset[right] = 0;
+      this.cardsOffset[right] = -this.cardsList[right].width * (1 - this.MIN_SCALE) / 2;
     }
   }
 
@@ -169,15 +217,41 @@ export struct CardSwiperAnimation {
      * 此值即为卡片可偏移的最大值，也就是卡片右对齐的状态值。
      * 如果居中，则将最大偏移量 / 2。
      */
-    return this.displayWidth - this.cardsList[index].width - 2 * this.swiperMargin;
+    // 原图时最大偏移量
+    let maxOffset: number = this.displayWidth - this.cardsList[index].width - 2 * this.swiperMargin;
+    // 缩放时最大偏移量
+    let maxOffsetScale: number = this.displayWidth - this.cardsList[index].width * this.MIN_SCALE - 2 * this.swiperMargin;
+    this.proportion = maxOffset / maxOffsetScale;
+    return maxOffsetScale;
+  }
+
+  /**
+   * 根据卡片滑动距离实时计算卡片缩放系数。
+   * @param index {number} target card's index.
+   * @param offset {number} current Offset distance.
+   */
+  calculateScaling(index: number, offset: number) {
+    let currentScale: number = this.scaleList[index];
+    let nextIndex: number = (index === this.scaleList.length - 1 ? 0 : index + 1);
+    let preIndex: number = (index === 0 ? this.scaleList.length - 1 : index - 1);
+    let nextScale: number = this.scaleList[nextIndex];
+    let preScale: number = this.scaleList[preIndex];
+    if (this.startSwiperOffset === 0) {
+      this.startSwiperOffset = offset;
+    }
+    // 滑动距离
+    let distance: number = Math.abs(this.startSwiperOffset - offset);
+    currentScale = this.MAX_SCALE - Math.min(distance / this.displayWidth, this.MAX_SCALE - this.MIN_SCALE);
+    // 滑动时实时缩放的比例
+    if (this.startSwiperOffset > offset) {
+      nextScale = this.MIN_SCALE + Math.min(distance / this.displayWidth, this.MAX_SCALE - this.MIN_SCALE);
+      preScale = this.MIN_SCALE;
+    } else {
+      preScale = this.MIN_SCALE + Math.min(distance / this.displayWidth, this.MAX_SCALE - this.MIN_SCALE);
+      nextScale = this.MIN_SCALE;
+    }
+    this.scaleList[this.currentSwiperIndex] = currentScale;
+    this.scaleList[nextIndex] = nextScale;
+    this.scaleList[preIndex] = preScale;
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getEventPropagation(): void {
-  CardSwiperAnimation();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.CARD_SWIPER, wrapBuilder(getEventPropagation));

@@ -21,7 +21,8 @@ import display from '@ohos.display'; // 屏幕属性模块。本例用于获取�
 import window from '@ohos.window'; // 窗口模块。本例用于获取屏幕中顶部和底部非安全区域高度。
 import common from '@ohos.app.ability.common';
 import animator, { AnimatorResult } from '@ohos.animator'; // 动画模块
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { emitter } from '@kit.BasicServicesKit';
 
 /**
  * 实现步骤
@@ -43,60 +44,89 @@ import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
  * 播放页Y轴位置大于1/2屏幕高度时，做向下回弹动画。
  */
 
-// 顶部非安全区域高度（状态栏高度）
-let topUnsafeHeight: number = 0;
-// 底部非安全区域高度（导航栏高度）
-let bottomUnsafeHeight: number = 0;
 const context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
 
-// 获取顶部非安全区域高度（状态栏高度）
-async function getTopUnsafeHeight(): Promise<number> {
-  const windowHight: window.Window = await window.getLastWindow(context);
-  // 使用window.AvoidAreaType.TYPE_SYSTEM获取获取顶部非安全区域高度
-  topUnsafeHeight = px2vp(windowHight.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM).topRect.height);
-  return topUnsafeHeight;
-}
-
-// 获取底部非安全区域高度（导航栏高度）
-async function getBottomUnsafeHeight(): Promise<number> {
-  const windowHight: window.Window = await window.getLastWindow(context);
-  // 使用window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR获取底部非安全区域高度
-  bottomUnsafeHeight = px2vp(windowHight.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR).bottomRect.height);
-  return bottomUnsafeHeight;
-}
-
+@AppRouter({ name: "miniplayeranimation/MiniPlayerAnimation" })
 @Component
 export struct MiniPlayerAnimation {
   // 动画相关参数类
   @Provide animationData: AnimationInfo = new AnimationInfo();
   // 动画对象
   @State animatorObject: AnimatorResult | undefined = undefined;
+  // 依据cases工程Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
+  private readonly DEVICESIZE: number = 600;
+  // 检查设备是否可折叠
+  private isFoldable: boolean = false;
+  // 折叠设备屏幕显示模式回调
+  private callback: Callback<display.FoldDisplayMode> = (mode: display.FoldDisplayMode) => {
+    // 可折叠设备的显示模式改变时(如展开或者折叠)，重新获取屏幕宽度
+    this.animationData.screenWidth = this.getCurrentScreenWidth();
+  };
+
+  /**
+   * 获取当前屏幕宽度
+   */
+  getCurrentScreenWidth(): number {
+    let screenW: number = px2vp(display.getDefaultDisplaySync().width);
+    // 适配cases中Navigation在不同mode时，计算相对需要使用的屏幕宽度。当屏幕宽度大于600vp时，cases工程Navigation的mode采用Split模式显示，需要重新计算实际页面所需的屏幕宽度。
+    if (screenW >= this.DEVICESIZE) {
+      return screenW / 2;
+    } else {
+      return screenW;
+    }
+  }
 
   /**
    * 获取屏幕宽高，顶部和底部非安全区域高度
    */
-  aboutToAppear(): void {
+  async aboutToAppear() {
+    // 检查设备是否可折叠。false表示不可折叠，true表示可折叠。
+    this.isFoldable = display.isFoldable();
+    if (this.isFoldable) {
+      // 如果是可折叠设备，注册折叠设备屏幕显示模式变化监听
+      display.on('foldDisplayModeChange', this.callback);
+    }
     // 获取屏幕宽高
     this.animationData.screenHeight = px2vp(display.getDefaultDisplaySync().height);
-    this.animationData.screenWidth = px2vp(display.getDefaultDisplaySync().width);
+    this.animationData.screenWidth = this.getCurrentScreenWidth();
+    const windowHight: window.Window = await window.getLastWindow(context);
     // 获取顶部非安全区域高度（状态栏高度）
-    getTopUnsafeHeight().then((topUnsafeHeight: number) => {
-      this.animationData.topUnsafeHeight = topUnsafeHeight;
-      // 计算全屏播放页歌曲封面Y轴位置。全屏播放页歌曲封面Y轴位置=顶部非安全区域高度（状态栏高度）+全屏播放页左上角收起按钮父容器Row高度+全屏播放页左上角收起按钮父容器Row的底部外边距
-      this.animationData.detailsPageImgPositionY = this.animationData.topUnsafeHeight + Constants.DOWN_ARROW_ROW_HEIGHT +
-      Constants.ROW_MARGIN_BOTTOM;
-    })
+    const TOP_UNSAFE_HEIGHT: number =
+      px2vp(windowHight.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM).topRect.height);
     // 获取底部非安全区域高度（导航栏高度）
-    getBottomUnsafeHeight().then((bottomUnsafeHeight: number) => {
-      this.animationData.bottomUnsafeHeight = bottomUnsafeHeight;
-      // 创建动画
-      this.createAnimation();
+    const BOTTOM_UNSAFE_HEIGHT: number =
+      px2vp(windowHight.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR).bottomRect.height);
+    this.animationData.topUnsafeHeight = TOP_UNSAFE_HEIGHT;
+    // 计算全屏播放页歌曲封面Y轴位置。全屏播放页歌曲封面Y轴位置=顶部非安全区域高度（状态栏高度）+全屏播放页左上角收起按钮父容器Row高度+全屏播放页左上角收起按钮父容器Row的底部外边距
+    this.animationData.detailsPageImgPositionY =
+      this.animationData.topUnsafeHeight + Constants.DOWN_ARROW_ROW_HEIGHT + Constants.ROW_MARGIN_BOTTOM;
+    this.animationData.bottomUnsafeHeight = BOTTOM_UNSAFE_HEIGHT;
+    // 创建动画
+    this.createAnimation();
+    //定义事件ID
+    let innerEvent: emitter.InnerEvent = { eventId: 1 }
+    emitter.on(innerEvent, data => {
+      if(data?.data?.backPressed){
+        if (this.animatorObject) {
+          // 启动动画。这里为收起动画
+          if(this.animationData.isExpand){
+            this.animatorObject.play();
+            this.animationData.isAnimating = true;
+          }else{
+            DynamicsRouter.popAppRouter();
+          }
+        }
+      }
     })
   }
 
   aboutToDisappear() {
     // TODO 知识点：由于animatorObject在onframe中引用了this, this中保存了animatorObject，在自定义组件消失时应该将保存在组件中的animatorObject置空，避免内存泄漏。
     this.animatorObject = undefined;
+    if (this.isFoldable) {
+      // 关闭显示设备变化的监听
+      display.off('foldDisplayModeChange', this.callback);
+    }
   }
 
   /**
@@ -180,7 +210,7 @@ export struct MiniPlayerAnimation {
       end: this.animationData.miniImgToDetailsPageImgDistance
     });
     // onfinish动画完成时回调
-    this.animatorObject.onfinish = () => {
+    this.animatorObject.onFinish = () => {
       // 重置正在动画标志位
       this.animationData.isAnimating = false;
       if (!this.animationData.isExpand) {
@@ -197,7 +227,7 @@ export struct MiniPlayerAnimation {
       }
     }
     // onframe接收到动画帧时回调，value返回当前的动画进度。value的取值范围就是前面animatorOption中设定的动画插值起点begin到动画插值终点end。
-    this.animatorObject.onframe = (value: number) => {
+    this.animatorObject.onFrame = (value: number) => {
       // 展开动画
       if (!this.animationData.isExpand) {
         // 计算当前动画进度占比。
@@ -235,7 +265,7 @@ export struct MiniPlayerAnimation {
         })
         .position({
           x: Constants.MINI_POSITION_X + this.animationData.miniImgOffsetX,
-          y: this.animationData.miniImgPositionY - this.animationData.miniImgOffsetY
+          y: this.animationData.miniImgPositionY - this.animationData.miniImgOffsetY - this.animationData.topUnsafeHeight
         })
         .opacity(this.animationData.miniImgAnimateOpacity)
         .responseRegion({
@@ -251,12 +281,3 @@ export struct MiniPlayerAnimation {
     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM]) // 通过expandSafeArea属性支持组件不改变布局情况下扩展其绘制区域至安全区外。本例设置扩展安全区域上方和下方区域（即顶部和底部的非安全区域）。
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getMiniPlayerAnimation(): void {
-  MiniPlayerAnimation();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.MINI_PLAYER_ANIMATION, wrapBuilder(getMiniPlayerAnimation));

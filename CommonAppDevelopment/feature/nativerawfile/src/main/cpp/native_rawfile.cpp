@@ -18,6 +18,7 @@
 #include <js_native_api_types.h>
 #include <malloc.h>
 #include <unistd.h>
+#include <string>
 #include "napi/native_api.h"
 #include "rawfile/raw_file_manager.h"
 #include "rawfile/raw_file.h"

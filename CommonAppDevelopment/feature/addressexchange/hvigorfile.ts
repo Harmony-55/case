@@ -14,8 +14,14 @@
  */
 
 import { harTasks } from '@ohos/hvigor-ohos-plugin';
+import { PluginConfig, etsGeneratorPlugin } from '@app/ets-generator';
+// 配置路由信息
+const config: PluginConfig = {
+  // 扫描文件的路径
+  scanFiles: ["src/main/ets/view/AddressExchangeView"]
+}
 
 export default {
-    system: harTasks,  /* Built-in plugin of Hvigor. It cannot be modified. */
-    plugins:[]         /* Custom plugin to extend the functionality of Hvigor. */
+  system: harTasks, /* Built-in plugin of Hvigor. It cannot be modified. */
+  plugins: [etsGeneratorPlugin(config)]         /* Custom plugin to extend the functionality of Hvigor. */
 }

@@ -14,7 +14,7 @@
  */
 
 import { CustomMessage, CustomSpan, CustomSpanType } from '../model/TextModel';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { MessageListDataSource } from '../model/DataSource';
 import { MESSAGES_DATA } from '../mock/MockData';
 import { promptAction } from '@kit.ArkUI';
@@ -35,6 +35,7 @@ const CACHED_COUNT: number = 2; // 消息列表懒加载数量
 const LAYOUT_WEIGHT: number = 1; // 组件自动分配剩余空间
 const MAX_STRING_LENGTH: number = 140; // 正文内容最大字符长度
 
+@AppRouter({ name: "styledtext/StyledTextMainPage" })
 @Component
 export struct StyledTextMainPage {
   private mockMessages: MessageListDataSource = new MessageListDataSource(); // 消息列表数据
@@ -309,12 +310,3 @@ struct VideoLinkSpan {
     .textBackgroundStyle({ color: this.linkBackgroundColor })
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getStyledTextMainPage(): void {
-  StyledTextMainPage();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.STYLED_TEXT, wrapBuilder(getStyledTextMainPage));

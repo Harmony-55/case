@@ -12,14 +12,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { CommodityText, BarModifier, TextType, ImageModifier, ButtonModifier } from '../common/AttributeModifier';
+import { BarModifier, ButtonModifier, CommodityText, ImageModifier, TextType } from '../common/AttributeModifier';
 import { BarType, BottomBar, CommonText } from '../common/CommonText';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { promptAction } from '@kit.ArkUI';
 
 const COLUMN_SPACE = 20; // column间隙
 const TEXT_SIZE = 15; // 自定义组件中text大小
 
+@AppRouter({ name: "dynamicattributes/Details" })
 @Component
 export struct Details {
   // TODO：知识点：实例化自定义的样式类
@@ -108,11 +109,3 @@ struct ProductInfo {
     .width($r('app.string.dynamicattributes_max_size'))
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getDetails(): void {
-  Details();
-}
-
-DynamicsRouter.registerRouterPage(RouterInfo.DYNAMIC_ATTRIBUTES_DETAILS, wrapBuilder(getDetails))

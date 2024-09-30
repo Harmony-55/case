@@ -12,10 +12,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 import { CONFIGURATION, STRINGCONFIGURATION } from '../../common/Constants';
 import { BottomView } from '../../view/BottomView';
 import { CoverFlipPage } from '../../view/CoverFlipPage';
+import { emitter } from '@kit.BasicServicesKit';
 import { LeftRightPlipPage } from '../../view/LeftRightFlipPage';
 import { UpDownFlipPage } from '../../view/UpDownFlipPage';
 import { common } from '@kit.AbilityKit';
@@ -25,6 +26,7 @@ import { window } from '@kit.ArkUI';
  * 创建一个Stack组件，上下菜单通过zIndex在阅读页面之上。
  * 通过底部点击的按钮名来确定翻页方式，创建翻页组件。
  */
+@AppRouter({ name: "pageflip/PageFlip" })
 @Component
 export struct PageFlip {
   @State isMenuViewVisible: boolean = false; // 用来判断上下菜单视图是否显示。
@@ -33,26 +35,52 @@ export struct PageFlip {
   @State isVisible: boolean = false; // 用来判断翻页方式视图是否显示。
   @State isCommentVisible: boolean = false; // 用来判断评论视图是否显示。
   @State currentPageNum: number = 1; // 书籍在第几页。
-  private context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext
+  private context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
 
-  async setSystemBarHidden() {
-    let windowClass = await window.getLastWindow(this.context)
-    //设置导航栏，状态栏不可见
-    await windowClass.setWindowSystemBarEnable([])
+  setSystemBarHidden() {
+    window.getLastWindow(this.context).then((data: window.Window) => {
+      let windowClass = data;
+      // 设置沉浸式全屏
+      windowClass.setWindowLayoutFullScreen(true)
+        .then(() => {
+          // 设置导航栏，状态栏不可见
+          windowClass.setWindowSystemBarEnable([]);
+          this.registerEmitter(windowClass);
+        })
+    });
   }
 
-  async setSystemBarVisible() {
-    let windowClass = await window.getLastWindow(this.context)
-    //设置导航栏，状态栏可见
-    await windowClass.setWindowSystemBarEnable(['status'])
+  /*
+   * 添加事件订阅
+   */
+  registerEmitter(windowClass: window.Window) {
+    // 定义返回主页时发送的事件id
+    let innerEvent: emitter.InnerEvent = { eventId: 2 };
+    emitter.on(innerEvent, (data: emitter.EventData) => {
+      // 收到返回事件，显示状态栏和导航栏，退出全屏模式，再返回主页
+      if (data?.data?.backPressed) {
+        windowClass.setWindowSystemBarEnable(['status', 'navigation'])
+          .then(() => {
+            windowClass.setWindowLayoutFullScreen(false);
+            DynamicsRouter.popAppRouter();
+          });
+      }
+    })
+  }
+
+  /*
+   * 取消事件订阅
+   */
+  deleteEmitter() {
+    emitter.off(1);
   }
 
   aboutToAppear(): void {
-    this.setSystemBarHidden()
+    this.setSystemBarHidden();
   }
 
   aboutToDisappear(): void {
-    this.setSystemBarVisible()
+    this.deleteEmitter();
   }
 
   build() {
@@ -100,12 +128,3 @@ export struct PageFlip {
     }
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getEventPropagation(): void {
-  PageFlip();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.PAGE_FLIP, wrapBuilder(getEventPropagation));

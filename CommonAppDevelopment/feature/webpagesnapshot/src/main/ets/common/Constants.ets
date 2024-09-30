@@ -56,11 +56,17 @@ export default class Constant {
   // 通用动画时长
   public static readonly ANIMATE_DURATION: number = 800;
   // 浮窗保存按钮的宽
+  public static readonly SAVE_BUTTON_WIDTH: number = 90;
+  // 浮窗取消按钮的宽
   public static readonly BUTTON_WIDTH: number = 80;
   // 浮窗保存按钮栏的高
-  public static readonly BUTTON_BAR_HEIGHT: number = 30;
+  public static readonly BUTTON_BAR_HEIGHT: number = 45;
   // 浮窗保存按钮的上下内边距
+  public static readonly SAVE_BUTTON_BAR_PADDING: number = 8;
+  // 浮窗取消按钮的上下内边距
   public static readonly BUTTON_BAR_PADDING: number = 5;
+  // 浮窗保存按钮的字体大小
+  public static readonly BUTTON_BAR_FONTSIZE: number = 15;
   // 浮窗保存按钮的转场的缩放效果
   public static readonly BUTTON_BAR_SCALE: number = 0.4;
   // 浮窗右滑距离最大值（避免滑动生硬）

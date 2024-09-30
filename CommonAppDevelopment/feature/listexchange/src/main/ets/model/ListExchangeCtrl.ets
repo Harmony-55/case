@@ -95,11 +95,20 @@ export class ListExchangeCtrl<T> {
     }
     // TODO:知识点:处理列表项的切换操作
     if (Math.abs(this.offsetY) > ITEM_HEIGHT / 2) {
+      if (index === 0 && direction === -1) {
+        return;
+      }
+      if (index === this.deductionData.length - 1 && direction === 1) {
+        return;
+      }
       animateTo({ curve: Curve.Friction, duration: ANIMATE_DURATION }, () => {
         this.offsetY -= direction * ITEM_HEIGHT;
         this.dragRefOffset += direction * ITEM_HEIGHT;
         this.modifier[index].offsetY = this.offsetY;
-        this.changeItem(index, index + direction);
+        const target = index + direction // 目标位置索引
+        if (target !== -1 && target <= this.modifier.length) {
+          this.changeItem(index, target);
+        }
       })
     }
   }

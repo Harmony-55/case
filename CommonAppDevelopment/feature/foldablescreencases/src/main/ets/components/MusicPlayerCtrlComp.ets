@@ -66,7 +66,6 @@ export struct MusicPlayerCtrlComp {
   }
 
   aboutToAppear(): void {
-    this.viewModel.init();
   }
 
   build() {
@@ -135,11 +134,12 @@ export struct MusicPlayerCtrlComp {
           $r('app.media.foldable_screen_cases_pause') : $r('app.media.foldable_screen_cases_play'),
           btnSize: CommonConstants.MUSIC_PLAYER_CTRL_BTN_SIZE_BIG,
           callback: () => {
-            if (this.viewModel.curPlayerState === CommonConstants.AVPLAYER_STATE_IDLE) {
+            if (this.viewModel.curPlayerState === CommonConstants.AVPLAYER_STATE_IDLE
+              || this.viewModel.curPlayerState === CommonConstants.AVPLAYER_STATE_PREPARED) {
               this.viewModel.play();
             } else if (this.viewModel.curPlayerState === CommonConstants.AVPLAYER_STATE_PLAYING) {
               this.viewModel.pause();
-            } else {
+            } else if (this.viewModel.curPlayerState === CommonConstants.AVPLAYER_STATE_PAUSED) {
               this.viewModel.resume();
             }
           },

@@ -16,12 +16,13 @@
 import window from '@ohos.window';
 import * as api  from '../components/SubWindowApi'; // 导入命名路由页面
 import { showApiSubWindow } from '../components/SubWindowFunction';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
+import { AppRouter } from '@ohos/dynamicsrouter';
 import { common } from '@kit.AbilityKit';
 import { Dialog } from '../components/Dialog'
 
 const context = getContext(this) as common.UIAbilityContext; // 获取当前页面的上下文
 
+@AppRouter({ name: "customdialog/CustomDialog" })
 @Component
 export struct CustomDialog {
   @State visible: boolean = false;
@@ -140,12 +141,3 @@ export struct CustomDialog {
     .padding($r('app.integer.custom_dialog_padding'))
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getCustomDialog(): void {
-  CustomDialog();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.CUSTOM_DIALOG, wrapBuilder(getCustomDialog));

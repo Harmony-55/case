@@ -15,7 +15,7 @@
 
 import { display } from '@kit.ArkUI';
 import { CaptchaLogin } from '../model/CaptchaLogin';
-import { DynamicsRouter, RouterInfo, Interceptor } from '@ohos/dynamicsrouter/Index';
+import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 import promptAction from '@ohos.promptAction';
 
 const SPACE_THIRTY = 30;
@@ -37,6 +37,7 @@ const SPACE_THIRTY = 30;
  * 组件内转场transition:
  * https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-enter-exit-transition-0000001820879809
  */
+@AppRouter({ name: "multimodaltransion/HalfModalWindow" })
 @Component
 export struct HalfModalWindow {
   // 是否显示半屏模态页面
@@ -135,8 +136,8 @@ export struct HalfModalWindow {
             // 调用Toast显示登录成功提示
             promptAction.showToast({ message: $r('app.string.multimodaltransion_login_success') });
             AppStorage.set("login", true); // 登录状态置为已登录
-            DynamicsRouter.pop();
-            DynamicsRouter.push(RouterInfo.NAVIGATION_INTERCEPTOR); // 路由跳转
+            DynamicsRouter.popAppRouter();
+            DynamicsRouter.pushUri("navigationinterceptor/InterceptorPage"); // 路由跳转
           } else {
             // 调用Toast显示请先阅读并同意协议提示
             promptAction.showToast({ message: $r('app.string.multimodaltransion_please_read_and_agree') });
@@ -238,7 +239,7 @@ export struct HalfModalWindow {
           showClose: true, // 是否显示关闭图标
           shouldDismiss: ((sheetDismiss: SheetDismiss) => { // 半模态页面交互式关闭回调函数
             sheetDismiss.dismiss();
-            DynamicsRouter.pop();
+            DynamicsRouter.popAppRouter();
           })
         })
 
@@ -255,12 +256,3 @@ export struct HalfModalWindow {
     .padding($r('app.integer.multimodaltransion_padding_default'))
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getHalfModalWindow(): void {
-  HalfModalWindow();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.MULTI_MODAL_TRANSITION, wrapBuilder(getHalfModalWindow));

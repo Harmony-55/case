@@ -21,7 +21,7 @@
 
 // TODO: 知识点: 引入pinyin4js三方库
 import { pinyin4js } from '@ohos/pinyin4js';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsRouter/Index';
 import promptAction from '@ohos.promptAction';
 
 const LAYOUT_WEIGHT: number = 1; // 自动分配剩余空间
@@ -44,6 +44,7 @@ class ListConstruction {
   }
 }
 
+@AppRouter({ name: "chinesetopinyin/ChineseToPinyin" })
 @Component
 export struct ChineseToPinyin {
   @State userName: string | Resource = $r('app.string.pinyin_name_content');
@@ -209,12 +210,3 @@ export struct UserItemView {
     .alignSelf(ItemAlign.Center)
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getChineseToPinyin(): void {
-  ChineseToPinyin();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.CHINESE_TO_PINYIN, wrapBuilder(getChineseToPinyin));

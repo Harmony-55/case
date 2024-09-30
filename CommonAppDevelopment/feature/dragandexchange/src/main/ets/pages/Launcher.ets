@@ -15,11 +15,12 @@
 
 import { GridSceneView } from '../view/GridSceneView';
 import { ListSceneView } from '../view/ListSceneView';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
+import { AppRouter } from '@ohos/dynamicsrouter';
 
 /**
  * 模拟桌面背景，模块化Grid与List示图实现
  */
+@AppRouter({ name: "dragandexchange/Launcher" })
 @Component
 export struct Launcher {
   build() {
@@ -34,12 +35,3 @@ export struct Launcher {
     .backgroundImageSize(ImageSize.Cover)
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getLauncher(): void {
-  Launcher();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.DRAG_EXCHANGE, wrapBuilder(getLauncher));

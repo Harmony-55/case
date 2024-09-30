@@ -14,11 +14,9 @@
  */
 
 import web_webview from '@ohos.web.webview';
-import common from '@ohos.app.ability.common';
 import { BusinessError } from '@ohos.base';
-import Want from '@ohos.app.ability.Want';
-import { logger } from '@ohos/base/Index';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { camera, cameraPicker } from '@kit.CameraKit';
 
 /**
  * 实现思路：
@@ -28,8 +26,6 @@ import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
  * 4.在onShowFileSelector中调用invokeCamera接口，拍照完成后将图片返回到HTML网页
  */
 
-const ACTION_IMAGE_CAPTURE: string = "ohos.want.action.imageCapture";
-const TAG_CAMERA_ERROR: string = "Camera error : ";
 const LOCAL_HTML_PATH: string = "camera.html";
 
 // HTML页面中input标签调用ArkTS方法的返回结果
@@ -45,6 +41,7 @@ class FileResult {
   }
 }
 
+@AppRouter({ name: "webgetcameraimage/WebGetCameraImageView" })
 @Component
 export struct WebGetCameraImageView {
   controller: web_webview.WebviewController = new web_webview.WebviewController();
@@ -68,34 +65,20 @@ export struct WebGetCameraImageView {
    *
    * @param callback 回调接口，返回照片的路径
    */
-  invokeCamera(callback: (uri: string) => void) {
-    const context = getContext(this) as common.UIAbilityContext;
-    const want: Want = {
-      action: ACTION_IMAGE_CAPTURE,
-      parameters: {
-        "callBundleName": context.abilityInfo.bundleName,
+  async invokeCamera(callback: (uri: string) => void) {
+    try {
+      let pickerProfile: cameraPicker.PickerProfile = {
+        cameraPosition: camera.CameraPosition.CAMERA_POSITION_BACK
+      };
+      let pickerResult: cameraPicker.PickerResult = await cameraPicker.pick(getContext(),
+        [cameraPicker.PickerMediaType.PHOTO, cameraPicker.PickerMediaType.VIDEO], pickerProfile);
+      console.log("the pick pickerResult is:" + JSON.stringify(pickerResult));
+      if (callback && pickerResult) {
+        callback(pickerResult.resultUri);
       }
-    };
-    const result: (error: BusinessError, data: common.AbilityResult) => void = (error: BusinessError, data: common.AbilityResult) => {
-      if (error && error.code !== 0) {
-        logger.error(`${TAG_CAMERA_ERROR} ${JSON.stringify(error.message)}`);
-        return;
-      }
-      // 获取相机拍照后返回的图片地址
-      const resultUri: string = data.want?.parameters?.resourceUri as string;
-      if (callback && resultUri) {
-        callback(resultUri);
-      }
+    } catch (error) {
+      let err = error as BusinessError;
+      console.error(`the pick call failed. error code: ${err.code}`);
     }
-    context.startAbilityForResult(want, result);
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getWebView(): void {
-  WebGetCameraImageView();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.WEB_GET_CAMERA_IMAGE, wrapBuilder(getWebView));

@@ -13,15 +13,4 @@
  * limitations under the License.
  */
 
-import { RouterInfo } from '@ohos/dynamicsrouter/Index';
-
-export { MiniPlayerAnimation } from './src/main/ets/view/MiniPlayerAnimation';
-
-// 动态import时需要调用的接口，接口名请使用harInit，用于动态加载页面
-export function harInit(pageName: string) {
-  switch (pageName) {
-    case RouterInfo.MINI_PLAYER_ANIMATION.pageName:
-      import('./src/main/ets/view/MiniPlayerAnimation');
-      break;
-  }
-}
+export * from './src/main/ets/generated/RouterBuilder';

@@ -22,9 +22,10 @@
 import { SideBarView } from './SideBarView';
 import { SideBarContentView } from './SideBarContentView';
 import { SideBarAnimationViewConstants } from '../constants/SideBarAnimationViewConstants';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
+import { AppRouter } from '@ohos/dynamicsrouter';
 import { resourceManager } from '@kit.LocalizationKit';
 
+@AppRouter({ name: "sidebaranimation/SideBarAnimationView" })
 @Component
 export struct SideBarAnimationView {
   @State isShowSideBar: boolean = false;
@@ -69,12 +70,3 @@ export struct SideBarAnimationView {
     .padding($r('sys.float.ohos_id_card_margin_start'))
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getSideBarAnimationView(): void {
-  SideBarAnimationView();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.SIDE_BAR_ANIMATION, wrapBuilder(getSideBarAnimationView));

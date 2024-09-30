@@ -16,10 +16,11 @@
 import { MapComponent } from '../components/MapComponent';
 import { MainPageComponent } from './MainPage';
 import { TakeTaxiDetailPage } from './TakeTaxiDetailPage';
-import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 // 壳页面，Stack组件下层放地图组件，上层是navigation用来管理页面，页面中需要显示地图的区域设置透明
 // navigation是空的，在onAppear回调时直接跳转到主页面
+@AppRouter({ name: "componentinstancesharedinpages/ComponentSharedInPages" })
 @Component
 export struct ComponentSharedInPages {
   // 共享同一个地图组件实例的页面根据自己的布局修改地图区域高度，地图组件根据该状态变量响应该修改
@@ -54,12 +55,3 @@ export struct ComponentSharedInPages {
     .height('100%')
   }
 }
-
-// 创建WrappedBuilder对象，动态路由跳转时构建页面
-@Builder
-export function getComponentSharedInPages(): void {
-  ComponentSharedInPages();
-}
-
-// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
-DynamicsRouter.registerRouterPage(RouterInfo.COMPONENT_SHARED_IN_PAGES,wrapBuilder(getComponentSharedInPages));

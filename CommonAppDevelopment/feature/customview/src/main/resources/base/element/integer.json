@@ -37,6 +37,10 @@
       "value": 50
     },
     {
+      "name": "custom_view_width_and_height_three_hundred_and_twenty",
+      "value": 320
+    },
+    {
       "name": "custom_view_borderRadius_value",
       "value": 3
     }

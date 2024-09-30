@@ -16,9 +16,12 @@
 /**
  * Web预渲染
  */
+import { logger } from '@ohos/base';
 import { BuilderNode, FrameNode, NodeController, UIContext } from '@kit.ArkUI';
 import webview from '@ohos.web.webview';
 import { connection } from '@kit.NetworkKit';
+
+const TAG: string = 'NWebUtils'; // 应用异常页面标识
 
 interface Data {
   url: string;
@@ -86,12 +89,21 @@ interface CurrentNode {
 function loadUrl(url: string): void {
   if (currentNode.webController) {
     currentNode.url = url;
-    currentNode.webController.loadUrl(url);
+    try {
+      currentNode.webController.loadUrl(url);
+    } catch (err) {
+      logger.info(TAG, "currentNode.webController.loadUrl(url)  " + JSON.stringify(err));
+    }
   }
 }
 
 // 当前的Node
-const currentNode: CurrentNode = { url: null, nWebController: null, webController: null, lastNetAvailable: true };
+const currentNode: CurrentNode = {
+  url: null,
+  nWebController: null,
+  webController: null,
+  lastNetAvailable: true
+};
 
 /**
  * 销毁相关资源
@@ -108,7 +120,8 @@ export function clearHelperWeb() {
  * @param uiContext
  */
 export function createNWeb(url: string, uiContext: UIContext): void {
-  if (currentNode.webController && currentNode.nWebController && currentNode.url !== url || !currentNode.lastNetAvailable) {
+  if (currentNode.webController && currentNode.nWebController && currentNode.url !== url ||
+    !currentNode.lastNetAvailable) {
     loadUrl(url);
     currentNode.lastNetAvailable = connection.hasDefaultNetSync();
     return;
@@ -143,4 +156,3 @@ export function stopWebLoad(): void {
     currentNode.webController.stop();
   }
 }
-
