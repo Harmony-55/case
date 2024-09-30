@@ -87,6 +87,7 @@ export struct FunctionalScenes {
               }
             })
           }
+          .id("MainList")
           .margin({ top: $r('app.integer.functional_scenes_tab_bar_list_margin') })
           .height($r('app.integer.functional_scenes_tab_bar_list_height'))
           .listDirection(Axis.Horizontal)
