@@ -84,9 +84,9 @@ export class TimeUtils {
     const IS_LEAP_MONTH = month < 0;
     const LUNAR_MONTH = IS_LEAP_MONTH ? -month : month;
     // 转换月份
-    const CHINSES_MONTH_STR = `${Constants.CHINESE_MONTH[LUNAR_MONTH - 1]}月`;
+    const CHINESE_MONTH_STR = `${Constants.CHINESE_MONTH[LUNAR_MONTH - 1]}月`;
     // 如果是闰月，加上“闰”字
-    return IS_LEAP_MONTH ? `闰${CHINSES_MONTH_STR}` : CHINSES_MONTH_STR;
+    return IS_LEAP_MONTH ? `闰${CHINESE_MONTH_STR}` : CHINESE_MONTH_STR;
   }
 
   /**

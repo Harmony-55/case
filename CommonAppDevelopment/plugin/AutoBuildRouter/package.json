@@ -1,6 +1,6 @@
 {
   "name": "autobuildrouter",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "",
   "main": "lib/index.js",
   "scripts": {
@@ -11,8 +11,8 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@ohos/hvigor": "^4.1.2",
-    "@ohos/hvigor-ohos-plugin": "^4.1.2",
+    "@ohos/hvigor": "^5.7.3",
+    "@ohos/hvigor-ohos-plugin": "^5.7.3",
     "@types/node": "^20.12.12"
   },
   "dependencies": {
