@@ -5,12 +5,8 @@
       "value": "HEIF图片软解码"
     },
     {
-      "name": "decode_heif_image_description",
-      "value": "在Taskpool子线程中，通过libcurl网络请求HEIF图片资源，然后通过libheif软解码出HEIF图片数据，主线程获取图片软解码结果后在WaterFlow中加载所有HEIF图片。"
-    },
-    {
       "name": "decode_heif_image_button_label",
-      "value": "请求"
+      "value": "展示HEIF网络图片"
     }
   ]
 }

@@ -28,7 +28,6 @@
 
 import { heifUrls, ImageInfo, WaterFlowDataSource } from './model/WaterFlowData';
 import { ReusableFlowItem } from './components/ReusableFlowItem';
-import { FunctionDescription } from '@ohos/base';
 import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { executeTasks } from './model/Taskpool';
 
@@ -41,11 +40,6 @@ export struct DecodeHEIFImageView {
 
   build() {
     Column() {
-      FunctionDescription({
-        title: $r("app.string.decode_heif_image_title"),
-        content: $r("app.string.decode_heif_image_description")
-      })
-
       Button($r("app.string.decode_heif_image_button_label"))
         .type(ButtonType.Capsule)
         .width($r("app.integer.decode_heif_image_button_width"))
