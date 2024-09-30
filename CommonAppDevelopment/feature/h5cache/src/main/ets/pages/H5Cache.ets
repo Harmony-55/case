@@ -14,8 +14,8 @@
  */
 
 import { AppRouter } from '@ohos/dynamicsrouter/Index';
-import { IWebParams } from '../common/WebParamsModel'
-import { SubWeb } from './SubWeb'
+import { IWebParams } from '../common/WebParamsModel';
+import { SubWeb } from './SubWeb';
 
 /**
  * H5资源缓存管理
@@ -29,7 +29,7 @@ import { SubWeb } from './SubWeb'
  *    3.2 如果不存在，手动创建http请求对应数据，在http回调中将数据保存到缓存中，同时通过setResponseData给WebResourceResponse设置数据，调用resolve()使promise变成fulfilled状态
  */
 
-@AppRouter({ name: "h5cache/H5Cache" })
+@AppRouter({ name: 'h5cache/H5Cache' })
 @Component
 export struct H5Cache {
   pageInfos: NavPathStack = new NavPathStack();
@@ -47,11 +47,15 @@ export struct H5Cache {
         .onClick(() => {
           const params: IWebParams = {
             url: $rawfile('example.html'),
+            // WEB的title名
             title: '示例页面',
             // 目前只针对h5页面img、script等标签发起的资源类请求做缓存，尚未对作字体、音视频文件文件缓存
             cacheableResourceUrls: ['jpg', 'html', 'css', 'png', 'js'],
-            diskCacheCapacity: 3 * 1024 * 1024 * 1024,
-            memoryCacheCapacity: 1024 * 1024 * 1024,
+            // 磁盘缓存大小 3MB
+            diskCacheCapacity: 3 * 1024 * 1024,
+            // 内存缓存大小 1MB
+            memoryCacheCapacity: 1024 * 1024,
+            // 磁盘缓存路径
             diskCachePath: `${this.baseCacheDir}/example1`
           }
           this.pageInfos.pushPathByName('subWeb', params)
