@@ -12,6 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 
 import { DefaultLogin } from './model/DefaultLogin';
 
@@ -51,7 +52,7 @@ export struct ModalWindow {
          * isPresent：是否显示全屏模态页面
          * loginBuilder：配置全屏模态页面内容
          */
-        .bindContentCover(this.isPresent, this.loginBuilder)
+        .bindContentCover($$this.isPresent, this.loginBuilder)
         .onClick(() => {
           this.isPresent = true; // 当isPresent为true时显示模态页面，反之不显示
         })
@@ -61,3 +62,12 @@ export struct ModalWindow {
     .justifyContent(FlexAlign.Center)
   }
 }
+
+// 创建WrappedBuilder对象，动态路由跳转时构建页面
+@Builder
+export function getModalWindow(): void {
+  ModalWindow();
+}
+
+// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
+DynamicsRouter.registerRouterPage(RouterInfo.MODAL_WINDOW,wrapBuilder(getModalWindow));

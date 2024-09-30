@@ -14,6 +14,7 @@
  */
 
 import curves from '@ohos.curves';
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 
 /**
  * 实现步骤：
@@ -111,3 +112,12 @@ export struct AddressExchangeView {
     .margin($r('app.string.ohos_id_card_margin_start'))
   }
 }
+
+// 创建WrappedBuilder对象，动态路由跳转时构建页面
+@Builder
+export function getAddressExchangeView(): void {
+  AddressExchangeView();
+}
+
+// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
+DynamicsRouter.registerRouterPage(RouterInfo.ADDRESS_EXCHANGE,wrapBuilder(getAddressExchangeView));

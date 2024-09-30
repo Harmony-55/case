@@ -15,6 +15,7 @@
 
 import libaki from 'libaki_use_practice.so'; // 导入自定义AKI插件
 import { FunctionDescription } from '@ohos/base';
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter';
 
 /**
  * 本示例介绍使用AKI编写的C++函数实现跨线程调用JS函数场景。在ArkTS侧使用AKI的JSBind.bindFunction绑定
@@ -56,8 +57,18 @@ export struct AkiView {
             libaki.AkiThreadsCallJs(this.value);
           })
       }
+      .padding($r('app.string.ohos_id_card_padding_start'))
       .width($r('app.string.common_size'))
     }
     .height($r('app.string.common_size'))
   }
 }
+
+// 创建WrappedBuilder对象，动态路由跳转时构建页面
+@Builder
+export function getAkiView(): void {
+  AkiView();
+}
+
+// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
+DynamicsRouter.registerRouterPage(RouterInfo.AKI_USE_PRACTICE,wrapBuilder(getAkiView));

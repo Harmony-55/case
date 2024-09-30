@@ -19,6 +19,7 @@ import { ImageScaleModel } from '../model/ImageScaleModel';
 import { ImageContentView } from './ImageContentView';
 import window from '@ohos.window';
 import { BusinessError } from '@ohos.base';
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 
 @Preview
 @Component
@@ -29,38 +30,46 @@ export struct ImageViewerView {
   @State scaleInfo: ImageScaleModel = new ImageScaleModel(1, 1);
   image: Resource = $r("app.media.test1")
   controller: SwiperController = new SwiperController();
+  readonly componentsWindowWidth: number = 600;
 
   aboutToAppear() {
     window.getLastWindow(getContext(this), (err: BusinessError, data: window.Window) => {
       let rect: window.Rect = data.getWindowProperties().windowRect;
       this.windowWidth = px2vp(rect.width);
       this.windowHeight = px2vp(rect.height);
+      if (this.windowWidth > this.componentsWindowWidth) {
+        this.windowWidth = this.windowWidth / 2;
+      }
       data.on("windowSizeChange", (data: window.Size) => {
         this.windowWidth = px2vp(data.width);
         this.windowHeight = px2vp(data.height);
+        if (this.windowWidth > this.componentsWindowWidth) {
+          this.windowWidth = this.windowWidth / 2;
+        }
       })
     })
   }
 
   build() {
-    NavDestination() {
-      Stack() { // 如果需要放其他组件，可以使用Stack，让其他组件显示在图片的上方
-        Column() {
-          ImageContentView({
-            imageScale: this.scaleInfo,
-            image: this.image,
-            swiperController: this.controller
-          })
-        }
-        .alignItems(HorizontalAlign.Center)
-        .justifyContent(FlexAlign.Center)
-        .width(ImageViewerConstants.FULL_SIZE)
-        .height(ImageViewerConstants.FULL_SIZE)
-      }
+    Stack() {
+      ImageContentView({
+        imageScale: this.scaleInfo,
+        image: this.image,
+        swiperController: this.controller
+      })
     }
-    .hideTitleBar(true)
-    .expandSafeArea([SafeAreaType.SYSTEM, SafeAreaType.CUTOUT], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
-    .height(ImageViewerConstants.FULL_SIZE)
     .width(ImageViewerConstants.FULL_SIZE)
+    .height(ImageViewerConstants.FULL_SIZE)
+    .expandSafeArea([SafeAreaType.SYSTEM, SafeAreaType.CUTOUT], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
+
   }
 }
+
+// 创建WrappedBuilder对象，动态路由跳转时构建页面
+@Builder
+export function getImageViewerView(): void {
+  ImageViewerView();
+}
+
+// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
+DynamicsRouter.registerRouterPage(RouterInfo.IMAGE_VIEWER, wrapBuilder(getImageViewerView));

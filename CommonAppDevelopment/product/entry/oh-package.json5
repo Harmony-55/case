@@ -36,7 +36,7 @@
     // 滑动页面改变顶部个人信息栏显示效果方案
     "@ohos/slidetohideanddisplace": "file:../../feature/slidetohideanddisplace",
     // Navigation页面跳转对象传递案例
-    "@ohos/NavigationParameterTransferView": "file:../../feature/navigationparametertransfer",
+    "@ohos/navigationparametertransfer": "file:../../feature/navigationparametertransfer",
     // AKI使用实践
     "@ohos/akiusepractice": "file:../../feature/akiusepractice",
     // 多层嵌套类对象监听方案
@@ -45,8 +45,6 @@
     "@ohos/photopickandsave": "file:../../feature/photopickandsave",
     // 翻页动效案例
     "@ohos/pageturninganimation": "file:../../feature/pageturninganimation",
-    // 异常处理
-    "@ohos/applicationexception": "file:../../feature/applicationexception",
     // 深浅模式
     "@ohos/fitfordarkmode": "file:../../feature/fitfordarkmode",
     // 跑马灯
@@ -59,7 +57,87 @@
     "@ohos/nativeprogressnotify": "file:../../feature/nativeprogressnotify",
     // 抖动动画及手机振动效果
     "@ohos/vibrateeffect": "file:../../feature/vibrateeffect",
+    // 自定义日历选择器
+    "@ohos/customcalendarpickerdialog": "file:../../feature/customcalendarpickerdialog",
     // 页面随着swiper高度的变化而平滑变化案例
     "@ohos/swipersmoothvariation": "file:../../feature/swipersmoothvariation",
+    // 首页轮播图组件
+    "@ohos/swipercomponent": "file:../../feature/swipercomponent",
+    // 首页搜索组件
+    "@ohos/searchcomponent": "file:../../feature/searchcomponent",
+    // 异常处理
+    "@ohos/applicationexception": "file:../../feature/applicationexception",
+    // 动态路由模块
+    "@ohos/dynamicsrouter": "file:../../feature/routermodule",
+    // 状态栏显隐变化
+    "@ohos/navigationbarchange": "file:../../feature/navigationbarchange",
+    // 视频全屏切换案例
+    "@ohos/mediafullscreen": "file:../../feature/mediafullscreen",
+    // 城市选择案例
+    "@ohos/citysearch": "file:../../feature/citysearch",
+    // 听歌识曲水波纹案例
+    "@ohos/waterripples": "file:../../feature/waterripples",
+    // 折叠屏场景方案
+    "@ohos/foldablescreencases": "file:../../feature/foldablescreencases",
+    // 发布图片评论案例
+    "@ohos/imagecomment": "file:../../feature/imagecomment",
+    // native保存图片到沙箱
+    "@ohos/nativesavepictosandbox": "file:../../feature/nativesavepictosandbox",
+    // 组件堆叠案例
+    "@ohos/componentstack": "file:../../feature/componentstack",
+    // 自定义视图实现Tab效果案例
+    "@ohos/customview": "file:../../feature/customview",
+    // Grid和List内拖拽交换子组件位置案例
+    "@ohos/dragandexchange": "file:../../feature/dragandexchange",
+    // Worker子线程中解压文件
+    "@ohos/decompressfile": "file:../../feature/decompressfile",
+    // 使用绘制组件实现自定义进度动画
+    "@ohos/paintcomponent": "file:../../feature/paintcomponent",
+    // 短视频切换
+    "@ohos/shortvideo": "file:../../feature/shortvideo",
+    // 数字滚动动效
+    "@ohos/digitalscrollanimation": "file:../../feature/digitalscrollanimation",
+    // Lottie
+    "@ohos/lottieview": "file:../../feature/lottieview",
+    // 投票组件
+    "@ohos/votingcomponent": "file:../../feature/votingcomponent",
+    // WebView拉起原生相机案例
+    "@ohos/webgetcameraimage": "file:../../feature/webgetcameraimage",
+    // SideBarContainer侧边栏淡入淡出动效实现案例
+    "@ohos/sidebaranimation": "file:../../feature/sidebaranimation",
+    // 图片压缩方案
+    "@ohos/imagecompression": "file:../../feature/imagecompression",
+    // 图片拖拽AI抠图案例
+    "@ohos/imageenableanalyzer": "file:../../feature/imageenableanalyzer",
+    // 汉字转拼音案例
+    "@ohos/chinesetopinyin": "file:../../feature/chinesetopinyin",
+    // 底部抽屉滑动效果案例
+    "@ohos/bottomdrawerslidecase": "file:../../feature/bottomdrawerslidecase",
+    // 标题下拉缩放案例
+    "@ohos/expandtitle": "file:../../feature/expandtitle",
+    // 长列表滑动到指定列表项动效实现案例
+    "@ohos/listslidetohistory": "file:../../feature/listslidetohistory",
+    // 页面加载效果实现案例
+    "@ohos/pageloading": "file:../../feature/pageloading",
+    // 监听HiLog日志实现测试用例验证
+    "@ohos/hilogmonitormanagement": "file:../../feature/hilogmonitormanagement",
+    // 大文件拷贝案例
+    "@ohos/bigfilecopy": "file:../../feature/bigfilecopy",
+    // 适配挖孔屏案例
+    "@ohos/diggingholescreen": "file:../../feature/diggingholescreen",
+    // 左右拖动切换图片效果案例
+    "@ohos/dragtoswitchpictures": "file:../../feature/dragtoswitchpictures",
+    // 元素超出List区域
+    "@ohos/listitemoverflow": "file:../../feature/listitemoverflow",
+    // 页面间共享组件实例的案例
+    "@ohos/componentinstancesharedinpages": "file:../../feature/componentinstancesharedinpages",
+    // 自定义安全键盘案例
+    "@ohos/customsafekeyboard": "file:../../feature/customsafekeyboard",
+    // 数据库版本升级
+    "@ohos/databaseupgrade": "file:../../feature/databaseupgrade",
+    // 一镜到底“页面转场”动画案例
+    "@ohos/transitionanimation": "file:../../feature/transitionanimation",
+    // 图片九宫格布局案例
+    "@ohos/imagegridlayout": "file:../../feature/imagegridlayout",
   }
 }

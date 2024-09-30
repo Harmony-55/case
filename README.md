@@ -51,7 +51,33 @@
    |   |---variablewatch               // 多层嵌套类对象监听案例
    |   |---verifycode                  // 验证码布局
    |   |---vibrateeffect               // 基础特性层-抖动动画及手机振动效果
+   |   |---customcalendarpickerdialog  // 基础特性层-自定义日历选择器
    |   |---navigationbarchange         // 基础特性层-状态栏显隐变化案例
+   |   |---customview                  // 基础特性层-自定义视图实现Tab效果
+   |   |---waterripples                // 基础特性层-听歌识曲水波纹特效案例
+   |   |---citysearch                  // 城市选择案例
+   |   |---componentstack              // 组件堆叠案例
+   |   |---dragandexchange             // Grid和List内拖拽交换子组件位置案例
+   |   |---foldablescreencases         // 折叠屏音乐播放器案例
+   |   |---imagecomment                // 发布图片评论案例
+   |   |---mediafullscreen             // 视频全屏切换案例
+   |   |---swipercomponent             // 多层级轮播图案例
+   |   |---swipersmoothvariation       // Swiper高度可变化效果案例
+   |   |---decompressfile              // Worker子线程中解压文件案例
+   |   |---paintcomponent              // 使用绘制组件实现自定义进度动画案例
+   |   |---lottieview                  // Lottie
+   |   |---imagecompression            // 图片压缩方案
+   |   |---votingcomponent             // 投票组件
+   |   |---webgetcameraimage           // WebView拉起原生相机案例
+   |   |---sidebaranimation            // SideBarContainer侧边栏淡入淡出动效实现案例
+   |   |---imageenableanalyzer         // 图片拖拽AI抠图案例
+   |   |---indicatorbelowswiper        // swiper指示器导航点位于swiper下方
+   |   |---bigfilecopy                 // 大文件拷贝案例
+   |   |---diggingholescreen           // 适配挖孔屏案例
+   |   |---dragtoswitchpictures        // 左右拖动切换图片效果案例
+   |   |---listitemoverflow            // 元素超出List区域
+   |   |---multiplefilesdownload       // 多文件下载监听案例
+   |   |---searchcomponent             // 搜索页一镜到底案例
    |---libs
    |---product 
    |   |---entry                       // 产品定制层-应用入口
@@ -75,13 +101,13 @@
 
 基础特性层为上层的产品定制层提供稳健且丰富的基础功能支持，包括UI组件、基础服务等。同时依赖于下层的公共能力层为其提供通用功能和服务。
 
-首页[以Navigation组件为基础，实现了主要页面或模块的路由管理和跳转](./CommonAppDevelopment/product/entry/README.md)。
+首页以[Navigation组件](./CommonAppDevelopment/product/entry/README.md)为基础，通过[路由管理](./CommonAppDevelopment/feature/routermodule/README.md)实现了页面或者模块间的跳转。
 
 #### 主页瀑布流实现案例
 
 本示例使用WaterFlow+LazyForeEach实现了瀑布流场景。具体方案可以参考[详细说明文档](./CommonAppDevelopment/feature/functionalscenes/README.md)。
 
-<img src="./CommonAppDevelopment/screenshots/device/FunctionalScenes.gif" width="200">
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/functional_scenes.gif" width="200">
 
 #### 全屏登录页面案例
 
@@ -99,75 +125,75 @@
 
 在出行类订票软件中，一般都有此动画效果，点击交换后，起点和终点互换。地址交换动画的方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/addressexchange/README.md)。
 
-<img src="./CommonAppDevelopment/screenshots/device/AddressExchange.gif" width="200">
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/address_exchange.gif" width="200">
 
 #### 阻塞事件冒泡案例
 
 事件冒泡是指触发子组件事件的时候，事件会传递到父组件，这样会导致父组件的事件也会触发。阻塞事件冒泡的方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/eventpropagation/README.md)。
 
-<img src="./CommonAppDevelopment/screenshots/device/EventPropagation.gif" width="200">
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/event_propagation.gif" width="200">
 
 #### 自定义TabBar页签案例
 
 TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不一样的TabBar样式，Tab组件自带的TabBar属性对于部分效果无法满足，如页签中间显示一圈圆弧外轮廓等，
 因此我们需要去自己定义一个TabBar页签来满足开发的需要。自定义TabBar页签的方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/customtabbar/README.md)。
 
-<img src="./CommonAppDevelopment/screenshots/device/CustomTabBar.gif" width="200">
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_tabbar.gif" width="200">
 
 #### 二级联动实现案例
 
 二级联动是指一个列表（一级列表）的选择结果，来更新另一个列表（二级列表）的选项。二级联动的方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/secondarylinkage/README.md)。
 
-<img src="./CommonAppDevelopment/screenshots/device/SecondaryLinkage.gif" width="200">
+<img src="./CommonAppDevelopment//product/entry/src/main/resources/base/media/secondary_linkage.gif" width="200">
 
 #### 列表编辑实现案例
 
 列表的编辑模式用途十分广泛，常见于待办事项管理、文件管理、备忘录的记录管理等应用场景。列表编辑实现方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/pendingitems/README_zh.md)。
 
-<img src="./CommonAppDevelopment/screenshots/device/TodoList.gif" width="200">
+<img src="./CommonAppDevelopment//product/entry/src/main/resources/base/media/todo_list.gif" width="200">
 
 #### MpChart图表实现案例
 
 MpChart是一个包含各种类型图表的图表库，方便开发者快速实现图表UI。使用MpChart可以实现柱状图UI效果，具体方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/barchart/README.md)。
 
-<img src="./CommonAppDevelopment/screenshots/device/BarChart.gif" width="200">
+<img src="./CommonAppDevelopment//product/entry/src/main/resources/base/media/bar_chart.gif" width="200">
 
 #### 读取Rawfile中文件部分内容案例
 
 使用native从rawfile中文件读取部分内容。具体方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/nativerawfile/README.md)。
 
-<img src="./CommonAppDevelopment/screenshots/device/raw_file.gif" width="200">
+<img src="./CommonAppDevelopment//product/entry/src/main/resources/base/media/raw_file.gif" width="200">
 
 #### 图片缩放效果实现案例
 
 本模块基于Image组件实现了简单的图片预览功能，支持双指捏合等效果。图片预览方案可参考此[详细说明文档](./CommonAppDevelopment/feature/imageviewer/README.md)。
 
-<img src="./CommonAppDevelopment/screenshots/device/ImageViewer.gif" width="200">
+<img src="./CommonAppDevelopment//product/entry/src/main/resources/base/media/image_viewer.gif" width="200">
 
 #### Axios获取解析网络数据案例
 
 本示例介绍使用第三方库的Axios获取GBK格式的网络数据时，通过util实现GBK转换UTF-8格式。该场景多用于需要转换编码格式的应用。[详细说明文档](./CommonAppDevelopment/feature/gbktranscoding/README.md)。
 
-<img src="./CommonAppDevelopment/screenshots/device/FriendsBook.jpeg" width="200">
+<img src="./CommonAppDevelopment//product/entry/src/main/resources/base/media/friends_book.jpeg" width="200">
 
 #### Tab组件实现增删Tab标签方案案例
 
 本示例介绍使用了Tab组件实现自定义增删Tab页签的功能。该场景多用于浏览器等场景。[详细说明文档](./CommonAppDevelopment/feature/handletabs/README.md)。
 
-<img src="./CommonAppDevelopment/screenshots/device/HandleTabs.gif" width="200">
+<img src="./CommonAppDevelopment//product/entry/src/main/resources/base/media/handle_tabs.gif" width="200">
 
 #### 使用AKI轻松实现跨语言调用
 
 AKI提供了极简语法糖使用方式，一行代码完成JS与C/C++的无障碍跨语言互调，使用方便。本模块将介绍使用AKI编写C++跨线程调用JS函数场景，为开发者使用AKI提供参考。AKI使用实践可参考此[详细说明文档](./CommonAppDevelopment/feature/akiusepractice/README.md)。
 
-<img src="./CommonAppDevelopment/screenshots/device/AkiUsePractice.gif" width="200">
+<img src="./CommonAppDevelopment//product/entry/src/main/resources/base/media/aki_use_practice.gif" width="200">
 
 #### 多层嵌套类监听案例
 
 对于多层嵌套的情况，比如二维数组，或者数组项class，或者class的属性是class，他们的第二层的属性变化是无法观察到的。@Observed/@ObjectLink装饰器可以解决，
 多层嵌套类对象监听方案可以参考[详细说明文档](./CommonAppDevelopment/feature/variablewatch/README.md)。
 
-<img src="./CommonAppDevelopment/screenshots/device/VariableWatch.gif" width="200">
+<img src="./CommonAppDevelopment//product/entry/src/main/resources/base/media/variable_watch.gif" width="200">
 
 #### 图片选择和下载保存案例
 
@@ -181,7 +207,7 @@ AKI提供了极简语法糖使用方式，一行代码完成JS与C/C++的无障�
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/application_exception.gif" width="200">
 
-#### 深浅模式案例
+#### 深色模式案例
 
 本示例介绍在开发应用以适应深色模式时，对于深色和浅色模式的适配方案，采取了多种策略。[详细说明文档](./CommonAppDevelopment/feature/fitfordarkmode/README.md)。
 
@@ -223,11 +249,167 @@ AKI提供了极简语法糖使用方式，一行代码完成JS与C/C++的无障�
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/vibrate_effect.gif" width="200">
 
+#### 自定义日历选择器
+
+日历选择器是出行类应用常见模块。自定义日历选择器案例可以参考[详细说明文档](./CommonAppDevelopment/feature/customcalendarpickerdialog/README.md)。
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_calendar_picker_dialog.gif" width="200">
+
 #### 状态栏显隐变化案例
 
 本示例介绍使用Scroll组件的滚动事件 **onScroll** 实现状态栏显隐变化。该场景多用于各种软件的首页、我的等页面中。状态栏显隐变化的方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/navigationbarchange/README.md)。
 
-<img src="./CommonAppDevelopment/screenshots/device/NavigationBarChange.gif" width="200">
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/navigation_bar_change.gif" width="200">
+
+#### 自定义视图实现Tab效果
+
+本示例介绍使用Text、List等组件，添加点击、动画等事件 **onClick** **animateTo** 自定义视图实现类似Tab效果。自定义视图实现Tab效果的方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/customview/README.md)。
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_view.gif" width="200">
+
+#### 听歌识曲水波纹特效案例
+
+本示例介绍水波纹的特效。该场景多用于各种软件的按钮。听歌识曲水波纹特效案例可以参考此[详细说明文档](./CommonAppDevelopment/feature/waterripples/README.md)。
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/water_ripples.gif" width="200">
+
+#### 城市选择案例
+
+本示例介绍城市选择场景的使用：通过AlphabetIndexer实现首字母快速定位城市的索引条导航。[详细说明文档](./CommonAppDevelopment/feature/citysearch/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/city_search.gif" width="200">
+
+#### 组件堆叠案例
+
+本示例介绍运用Stack组件以构建多层次堆叠的视觉效果。通过绑定Scroll组件的onScroll滚动事件回调函数，精准捕获滚动动作的发生。当滚动时，实时地调节组件的透明度、高度等属性，从而成功实现了嵌套滚动效果、透明度动态变化以及平滑的组件切换。[详细说明文档](./CommonAppDevelopment/feature/componentstack/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/component_stack.gif" width="200">
+
+#### Grid和List内拖拽交换子组件位置案例
+
+本示例分别通过onItemDrop()和onDrop()回调，实现子组件在Grid和List中的子组件位置交换。[详细说明文档](./CommonAppDevelopment/feature/dragandexchange/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/drag_and_exchange.gif" width="200">
+
+#### 折叠屏音乐播放器案例
+
+本示例介绍使用ArkUI中的容器组件FolderStack在折叠屏设备中实现音乐播放器场景。[详细说明文档](./CommonAppDevelopment/feature/foldablescreencases/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/music_player.gif" width="200">
+
+#### 发布图片评论案例
+
+本示例将通过发布图片评论场景，介绍如何使用startAbilityForResult接口拉起相机拍照，并获取相机返回的数据。[详细说明文档](./CommonAppDevelopment/feature/imagecomment/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/image_comment.gif" width="200">
+
+#### 视频全屏切换案例
+
+本示例介绍了Video组件和@ohos.window接口实现媒体全屏的功能。该场景多用于首页瀑布流媒体播放等。。[详细说明文档](./CommonAppDevelopment/feature/mediafullscreen/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/media_fullscreen.gif" width="200">
+
+#### 多层级轮播图案例
+
+本示例介绍使用ArkUIstack组件实现多层级瀑布流。该场景多用于购物、资讯类应用。[详细说明文档](./CommonAppDevelopment/feature/swipercomponent/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/swiper_component.gif" width="200">
+
+#### Worker子线程中解压文件案例
+
+本示例介绍在Worker子线程使用@ohos.zlib提供的zlib.decompressfile接口对沙箱目录中的压缩文件进行解压操作，解压成功后将解压路径返回主线程，获取解压文件列表。[详细说明文档](./CommonAppDevelopment/feature/decompressfile/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/decompress_file.gif" width="200">
+
+#### 使用绘制组件实现自定义进度动画
+
+本示例介绍使用绘制组件中的Circle组件以及Path组件实现实时进度效果。该场景多用于手机电池电量、汽车油量、水位变化等动态变化中。[详细说明文档](./CommonAppDevelopment/feature/paintcomponent/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/paint_component.gif" width="200">
+
+#### Lottie
+
+Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Effects软件通过Bodymovin插件导出的json格式的动画，并在移动设备上进行本地渲染，可以在各种屏幕尺寸和分辨率上呈现，并且支持动画的交互性，通过添加触摸事件或其他用户交互操作，使动画更加生动和具有响应性。[详细说明文档](./CommonAppDevelopment/feature/lottieview/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/lottie_animation.gif" width="200">
+
+#### 图片压缩方案
+
+本示例介绍如何通过packing和scale实现图片压缩到指定大小以内。[详细说明文档](./CommonAppDevelopment/feature/imagecompression/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/image_compression.gif" width="200">
+
+#### 投票动效实现案例
+
+本示例介绍使用绘制组件中的Polygon组件配合使用显式动画以及borderRadius实现投票pk组件。[详细说明文档](./CommonAppDevelopment/feature/votingcomponent/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/voting_component.gif" width="200">
+
+#### Web获取相机拍照图片案例
+
+本示例介绍如何在HTML页面中拉起原生相机进行拍照，并获取返回的图片。[详细说明文档](./CommonAppDevelopment/feature/webgetcameraimage/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/web_get_camera_image.gif" width="200">
+
+#### SideBarContainer侧边栏淡入淡出动效实现案例
+
+在pc或平板上，群聊侧边栏是一种较为常用的功能，虽然HarmonyOS已经具备了基本的动效，但是部分情况下开发者可能有定制侧边栏动效的需求，本例主要介绍了如何基于显式动画实现侧边栏的淡入淡出动效。[详细说明文档](./CommonAppDevelopment/feature/sidebaranimation/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/side_bar_animation.gif" width="200">
+
+#### 图片拖拽AI抠图案例
+
+本示例介绍图片AI抠图案例的使用：通过Image.enableAnalyzer(true)实现长按图片抠图并拖拽/复制到其他应用中。[详细说明文档](./CommonAppDevelopment/feature/imageenableanalyzer/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/image_enableanalyzer.gif" width="200">
+
+#### swiper指示器导航点位于swiper下方
+
+本示例介绍通过分割swiper区域，实现指示器导航点位于swiper下方的效果。[详细说明文档](./CommonAppDevelopment/feature/indicatorbelowswiper/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/indicator_below_swiper.gif" width="200">
+
+#### 大文件拷贝案例
+
+文件拷贝是应用开发中的一个常见场景，通常有两种方式，一是直接读写文件的全部内容，二是使用buffer多次读写。前者的优点在于使用简单，但是在大文件场景下，内存占用较高，影响应用性能；后者的优点在于内存占用较小，但是编程稍显复杂。本例将展示如何使用buffer来将大文件的rawfile复制到应用沙箱。[详细说明文档](./CommonAppDevelopment/feature/bigfilecopy/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/big_file_copy.gif" width="200">
+
+#### 适配挖孔屏案例
+
+本示例介绍使用屏幕属性getDefaultDisplaySync、getCutoutInfo接口实现适配挖孔屏。该场景多用于沉浸式场景下。[详细说明文档](./CommonAppDevelopment/feature/diggingholescreen/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/digging_hole_screen.gif" width="200">
+
+#### 左右拖动切换图片效果案例
+
+本示例使用滑动手势监听，实时调整左右两侧内容显示区域大小和效果。通过绑定gesture事件中的PanGesture平移手势，实时获取拖动距离。当拖动时，实时地调节左右两个Image组件的宽度，从而成功实现左右拖动切换图片效果的功能。[详细说明文档](./CommonAppDevelopment/feature/dragtoswitchpictures/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/drag_to_switch_pictures.gif" width="200">
+
+#### 元素超出List区域
+
+本示例介绍在List组件内实现子组件超出容器边缘的布局样式的实现方法。[详细说明文档](./CommonAppDevelopment/feature/listitemoverflow/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/listitem_overflow.jpg" width="200">
+
+#### 多文件下载监听案例
+
+本示例介绍如何使用request上传下载模块实现多文件下载监听，如监听每个文件下载任务的进度，下载暂停，下载完成等文件下载情况。[详细说明文档](./CommonAppDevelopment/feature/multiplefilesdownload/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/multiple_files_download.gif" width="200">
+
+#### 搜索页一镜到底案例
+
+本示例介绍使用bindContentCover、transition、animateTo实现一镜到底转场动画，常用于首页搜索框点击进入搜索页场景。[详细说明文档](./CommonAppDevelopment/feature/searchcomponent/README_transition.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/search_trasition.gif" width="200">
+
+#### Navigation.Mode实现一多适配案例
+
+本示例介绍如何使用Navigation的mode属性实现一套代码多设备适配。[详细说明文档](./CommonAppDevelopment/doc/MULTIDEVICE_ADAPTATION.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/multi_device_adaptation.gif" width="200">
 
 ### 公共能力层
 
@@ -235,7 +417,7 @@ AKI提供了极简语法糖使用方式，一行代码完成JS与C/C++的无障�
 
 公共能力层为上层的基础特性层和产品定制层提供稳定可靠的功能支持，确保整个应用/元服务的稳定性和可维护性。
 
-应用通用开发范例App公共能力层包含一下模块：[**日志打印**](./CommonAppDevelopment/common/utils/src/main/ets/log/Logger.ets)
+应用通用开发范例App公共能力层包含以下模块：[**日志打印**](./CommonAppDevelopment/common/utils/src/main/ets/log/Logger.ets)、[**功能介绍布局**](./CommonAppDevelopment/common/utils/src/main/ets/component/FunctionDescription.ets)
 
 ## 配套平台
 

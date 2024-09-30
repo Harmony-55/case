@@ -1,0 +1,141 @@
+{
+  "integer": [
+    {
+      "name": "icon_default_height",
+      "value": 32
+    },
+    {
+      "name": "tabbar_text_fontsize",
+      "value": 16
+    },
+    {
+      "name": "borderradius",
+      "value": 10
+    },
+    {
+      "name": "decoration_width",
+      "value": 320
+    },
+    {
+      "name": "decoration_height",
+      "value": 160
+    },
+    {
+      "name": "decoration_text_width",
+      "value": 40
+    },
+    {
+      "name": "decoration_text_height",
+      "value": 15
+    },
+    {
+      "name": "decoration_text_fontsize",
+      "value": 10
+    },
+    {
+      "name": "decoration_text_borderradius",
+      "value": 5
+    },
+    {
+      "name": "margin_length",
+      "value": 10
+    },
+    {
+      "name": "drag_button_image_width",
+      "value": 30
+    },
+    {
+      "name": "drag_button_stack_width",
+      "value": 2
+    },
+    {
+      "name": "designcattleview_column_row_text_width",
+      "value": 50
+    },
+    {
+      "name": "designcattleview_designcattle_text_fontsize",
+      "value": 15
+    },
+    {
+      "name": "ai_design_fontsize",
+      "value": 10
+    },
+    {
+      "name": "ai_design_width",
+      "value": 40
+    },
+    {
+      "name": "ai_design_borderradius",
+      "value": 3
+    },
+    {
+      "name": "ai_design_margin_length",
+      "value": 5
+    },
+    {
+      "name": "10s_fontsize",
+      "value": 12
+    },
+    {
+      "name": "designcattleview_row_column_margin_length",
+      "value": -80
+    },
+    {
+      "name": "go_to_try_image_width",
+      "value": 20
+    },
+    {
+      "name": "go_to_try_image_height",
+      "value": 10
+    },
+    {
+      "name": "go_to_try_button_width",
+      "value": 90
+    },
+    {
+      "name": "go_to_try_button_height",
+      "value": 30
+    },
+    {
+      "name": "designcattleview_column_row_height",
+      "value": 80
+    },
+    {
+      "name": "swipercontentview_row_column_margin_length",
+      "value": 5
+    },
+    {
+      "name": "down_green_width",
+      "value": 10
+    },
+    {
+      "name": "waterflow_image_borderradius",
+      "value": 6
+    },
+    {
+      "name": "waterflow_column_margin_length",
+      "value": 3
+    },
+    {
+      "name": "padding_length",
+      "value": 10
+    },
+    {
+      "name": "waterflow_columnsgap",
+      "value": 12
+    },
+    {
+      "name": "dragtoswitchpictures_margin_right_170",
+      "value": 170
+    },
+    {
+      "name": "dragtoswitchpictures_margin_left_160",
+      "value": -160
+    },
+    {
+      "name": "dragtoswitchpictures_margin_left_20",
+      "value": 10
+    }
+
+  ]
+}

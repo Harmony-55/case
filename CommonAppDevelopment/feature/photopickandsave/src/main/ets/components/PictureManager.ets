@@ -15,6 +15,7 @@
 
 import { SelectPictures } from './SelectPictures';
 import { SaveNetWorkPictures } from './SaveNetWorkPictures';
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 
 @Component
 export struct PictureManager {
@@ -63,3 +64,12 @@ export struct PictureManager {
     .barHeight(40)
   }
 }
+
+// 创建WrappedBuilder对象，动态路由跳转时构建页面
+@Builder
+export function getPictureManager(): void {
+  PictureManager();
+}
+
+// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
+DynamicsRouter.registerRouterPage(RouterInfo.PHOTO_PICK_AND_SAVE,wrapBuilder(getPictureManager));

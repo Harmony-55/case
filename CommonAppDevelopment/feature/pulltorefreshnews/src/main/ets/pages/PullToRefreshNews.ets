@@ -20,6 +20,7 @@
  */
 
 import util from '@ohos.util';
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 import { PullToRefresh } from '@ohos/pulltorefresh/index';
 import { BasicDataSource } from '../viewModel/BasicDataSource';
 
@@ -161,7 +162,7 @@ struct newsItem {
         Image($r('app.media.news'))
           .width($r('app.string.news_title_image_width'))
           .height($r('app.string.news_title_image_height'))
-          .objectFit(ImageFit.Fill)
+          .objectFit(ImageFit.Contain)
         Text(this.newsTitle)
           .fontSize($r('app.integer.news_title_text_font_size'))
           .fontColor($r('app.color.news_title_fontColor'))
@@ -281,3 +282,12 @@ function getNews(mockFileDir: string): Array<NewsData> {
   let newsModelMockData: Array<NewsData> = jsonObj.getNewsData()
   return newsModelMockData
 }
+
+// 创建WrappedBuilder对象，动态路由跳转时构建页面
+@Builder
+export function getPullToRefreshNews(): void {
+  PullToRefreshNews();
+}
+
+// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
+DynamicsRouter.registerRouterPage(RouterInfo.PULL_TO_REFRESH,wrapBuilder(getPullToRefreshNews));

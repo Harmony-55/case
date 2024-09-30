@@ -12,6 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 
 import { FistGoodsModel, SecondGoodsItemList, ThirdGoodsItem } from '../model/GoodsModel'
 import { loadSource, targetItemList, originItemList } from '../model/GoodsModel'
@@ -87,3 +88,12 @@ export struct VariableWatchView {
     .padding($r('app.string.ohos_id_card_margin_start'))
   }
 }
+
+// 创建WrappedBuilder对象，动态路由跳转时构建页面
+@Builder
+export function getVariableWatchView(): void {
+  VariableWatchView();
+}
+
+// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
+DynamicsRouter.registerRouterPage(RouterInfo.VARIABLE_WATCH,wrapBuilder(getVariableWatchView));

@@ -13,6 +13,8 @@
  * limitations under the License.
  */
 
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
+
 // 功能模块结构
 interface ItemInfo {
   name: string
@@ -362,3 +364,12 @@ struct  Header{
     .backgroundColor(this.titleBackgroundColor)
   }
 }
+
+// 创建WrappedBuilder对象，动态路由跳转时构建页面
+@Builder
+export function getNavigationBarChangeView(): void {
+  NavigationBarChangeView();
+}
+
+// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
+DynamicsRouter.registerRouterPage(RouterInfo.NAVIGATION_BAR_CHANGE,wrapBuilder(getNavigationBarChangeView));

@@ -1,0 +1,56 @@
+{
+  "string": [
+    {
+      "name": "shared_desc",
+      "value": "description"
+    },
+    {
+      "name": "listitem_overflow_nickname",
+      "value": "请设置昵称"
+    },
+    {
+      "name": "listitem_overflow_signature",
+      "value": "这个人很懒，没有设置签名"
+    },
+    {
+      "name": "listitem_overflow_purse",
+      "value": "钱包"
+    },
+    {
+      "name": "listitem_overflow_favorite",
+      "value": "收藏"
+    },
+    {
+      "name": "listitem_overflow_settings",
+      "value": "设置"
+    },
+    {
+      "name": "listitem_overflow_about",
+      "value": "关于"
+    },
+    {
+      "name": "listitem_overflow_logout",
+      "value": "退出登录"
+    },
+    {
+      "name": "listitem_overflow_toast_no_edit",
+      "value": "编辑功能暂未开放"
+    },
+    {
+      "name": "listitem_overflow_toast_no_card",
+      "value": "未绑定银行卡"
+    },
+    {
+      "name": "listitem_overflow_toast_no_favorite",
+      "value": "没有收藏"
+    },
+    {
+      "name": "listitem_overflow_toast_no_settings",
+      "value": "无可设置的项目"
+    },
+    {
+      "name": "listitem_overflow_toast_about",
+      "value": "元素超出List区域案例"
+    }
+  ]
+}

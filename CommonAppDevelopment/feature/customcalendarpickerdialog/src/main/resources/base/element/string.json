@@ -1,0 +1,28 @@
+{
+  "string": [
+    {
+      "name": "departure",
+      "value": "北京"
+    },
+    {
+      "name": "destination",
+      "value": "上海"
+    },
+    {
+      "name": "check_ticket",
+      "value": "检查车票"
+    },
+    {
+      "name": "departure_date",
+      "value": "出发日期"
+    },
+    {
+      "name": "week_width",
+      "value": "14.3%"
+    },
+    {
+      "name": "calendar_height",
+      "value": "90%"
+    }
+  ]
+}

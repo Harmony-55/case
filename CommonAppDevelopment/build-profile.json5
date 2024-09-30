@@ -1,7 +1,6 @@
 {
   "app": {
-    "signingConfigs": [
-    ],
+    "signingConfigs": [],
     "products": [
       {
         "name": "default",
@@ -90,7 +89,7 @@
       "srcPath": "./feature/slidetohideanddisplace"
     },
     {
-      "name": "NavigationParameterTransferView",
+      "name": "navigationparametertransfer",
       "srcPath": "./feature/navigationparametertransfer"
     },
     {
@@ -100,6 +99,10 @@
     {
       "name": "variablewatch",
       "srcPath": "./feature/variablewatch"
+    },
+    {
+      "name": "routermodule",
+      "srcPath": "./feature/routermodule"
     },
     {
       "name": "pageturninganimation",
@@ -140,6 +143,158 @@
     {
       "name": "swipersmoothvariation",
       "srcPath": "./feature/swipersmoothvariation"
+    },
+    {
+      "name": "swipercomponent",
+      "srcPath": "./feature/swipercomponent"
+    },
+    {
+      "name": "searchcomponent",
+      "srcPath": "./feature/searchcomponent"
+    },
+    {
+      "name": "navigationbarchange",
+      "srcPath": "./feature/navigationbarchange"
+    },
+    {
+      "name": "mediafullscreen",
+      "srcPath": "./feature/mediafullscreen"
+    },
+    {
+      "name": "citysearch",
+      "srcPath": "./feature/citysearch"
+    },
+    {
+      "name": "imagecomment",
+      "srcPath": "./feature/imagecomment"
+    },
+    {
+      "name": "waterripples",
+      "srcPath": "./feature/waterripples",
+    },
+    {
+      "name": "foldablescreencases",
+      "srcPath": "./feature/foldablescreencases"
+    },
+    {
+      "name": "nativesavepictosandbox",
+      "srcPath": "./feature/nativesavepictosandbox"
+    },
+    {
+      "name": "componentstack",
+      "srcPath": "./feature/componentstack"
+    },
+    {
+      "name": "customcalendarpickerdialog",
+      "srcPath": "./feature/customcalendarpickerdialog"
+    },
+    {
+      "name": "customview",
+      "srcPath": "./feature/customview"
+    },
+    {
+      "name": "dragandexchange",
+      "srcPath": "./feature/dragandexchange"
+    },
+    {
+      "name": "decompressfile",
+      "srcPath": "./feature/decompressfile"
+    },
+    {
+      "name": "paintcomponent",
+      "srcPath": "./feature/paintcomponent"
+    },
+    {
+      "name": "shortvideo",
+      "srcPath": "./feature/shortvideo"
+    },
+    {
+      "name": "digitalscrollanimation",
+      "srcPath": "./feature/digitalscrollanimation"
+    },
+    {
+      "name": "lottieview",
+      "srcPath": "./feature/lottieview"
+    },
+    {
+      "name": "votingcomponent",
+      "srcPath": "./feature/votingcomponent"
+    },
+    {
+      "name": "webgetcameraimage",
+      "srcPath": "./feature/webgetcameraimage"
+    },
+    {
+      "name": "sidebaranimation",
+      "srcPath": "./feature/sidebaranimation"
+    },
+    {
+      "name": "imagecompression",
+      "srcPath": "./feature/imagecompression"
+    },
+    {
+      "name": "imageenableanalyzer",
+      "srcPath": "./feature/imageenableanalyzer"
+    },
+    {
+      "name": "chinesetopinyin",
+      "srcPath": "./feature/chinesetopinyin"
+    },
+    {
+      "name": "bottomdrawerslidecase",
+      "srcPath": "./feature/bottomdrawerslidecase"
+    },
+    {
+      "name": "expandtitle",
+      "srcPath": "./feature/expandtitle"
+    },
+    {
+      "name": "componentinstancesharedinpages",
+      "srcPath": "./feature/componentinstancesharedinpages"
+    },
+    {
+      "name": "listslidetohistory",
+      "srcPath": "./feature/listslidetohistory"
+    },
+    {
+      "name": "pageloading",
+      "srcPath": "./feature/pageloading"
+    },
+    {
+      "name": "hilogmonitormanagement",
+      "srcPath": "./feature/hilogmonitormanagement"
+    },
+    {
+      "name": "bigfilecopy",
+      "srcPath": "./feature/bigfilecopy"
+    },
+    {
+      "name": "diggingholescreen",
+      "srcPath": "./feature/diggingholescreen"
+    },
+    {
+      "name": "dragtoswitchpictures",
+      "srcPath": "./feature/dragtoswitchpictures"
+    },
+    {
+      "name": "listitemoverflow",
+      "srcPath": "./feature/listitemoverflow"
+    },
+    {
+      "name": "customsafekeyboard",
+      "srcPath": "./feature/customsafekeyboard"
+    },
+    {
+      "name": "databaseupgrade",
+      "srcPath": "./feature/databaseupgrade"
+    },
+    {
+      "name": "transitionanimation",
+      "srcPath": "./feature/transitionanimation"
+    },
+    {
+      "name": "imagegridlayout",
+      "srcPath": "./feature/imagegridlayout"
     }
   ]
 }

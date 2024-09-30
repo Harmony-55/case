@@ -15,6 +15,7 @@
 
 import { CommonConstants as Const } from '../common/CommonConstants';
 import { logger } from '@ohos/base';
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsrouter/Index';
 
 /**
  * 代表自定义类型数据的接口。
@@ -144,7 +145,7 @@ export struct SwiperSmoothVariation {
         })
       }
       .height(height)
-      .width($r('app.float.scroll_width'))
+      .width($r('app.string.width_full'))
       .borderRadius($r('app.float.border_radius'))
       .edgeEffect(EdgeEffect.None)
       .columnsTemplate(Const.COLUMN_TEMPLATE)
@@ -260,3 +261,12 @@ export struct SwiperSmoothVariation {
     .alignContent(Alignment.TopStart)
   }
 }
+
+// 创建WrappedBuilder对象，动态路由跳转时构建页面
+@Builder
+export function getSwiperSmoothVariation(): void {
+  SwiperSmoothVariation();
+}
+
+// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
+DynamicsRouter.registerRouterPage(RouterInfo.SWIPER_SMOOTH_VARIATION,wrapBuilder(getSwiperSmoothVariation));

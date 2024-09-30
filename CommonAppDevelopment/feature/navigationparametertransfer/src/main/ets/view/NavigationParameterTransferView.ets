@@ -24,6 +24,8 @@ import { UserBookingInfo } from '../components/UserBookingInfo'
 import { FunctionDescription } from '@ohos/base';
 // TODO: 导入第三方插件class-transformer
 import { plainToClass } from "class-transformer";
+import { DynamicsRouter, RouterInfo } from '@ohos/dynamicsRouter/Index';
+
 @Component
 export struct NavigationParameterTransferView {
   @State userName: string = '';
@@ -31,8 +33,9 @@ export struct NavigationParameterTransferView {
   @State seatNo: string = "";
   private userBooking: UserBookingInfo = new UserBookingInfo('', '', '');
   @Consume('pageStack') pageStack: NavPathStack;
+
   getParams() {
-    let bookingString:string = this.pageStack.getParamByName('NavigationParameterTransfer')[0] as string;
+    let bookingString: string = this.pageStack.getParamByName(RouterInfo.NAVIGATION_PARAMETER_TRANSFER.moduleName + '/' + RouterInfo.NAVIGATION_PARAMETER_TRANSFER.pageName)[0] as string;
     // 转化成普通对象
     let userBookingTmp: UserBookingInfo = JSON.parse(bookingString);
     // TODO：知识点：通过调用第三方插件class-transformer的plainToClass方法转换成类对象, 不进行转换直接使用userBookingTmp调用getUserInfo方法会造成crash
@@ -41,6 +44,7 @@ export struct NavigationParameterTransferView {
     this.userID = this.userBooking.userID;
     this.seatNo = this.userBooking.seatNo;
   }
+
   aboutToAppear(): void {
     this.getParams();
   }
@@ -55,44 +59,47 @@ export struct NavigationParameterTransferView {
 
       Column() {
         Row() {
-          Text($r('app.string.user_name'))
+          Text($r('app.string.navigationparametertransferview_user_name'))
             .fontSize($r('app.string.navigation_font_size_20'))
-            .width('30%')
+            .width('35%')
             .textAlign(TextAlign.End)
             .fontWeight(FontWeight.Normal)
             .margin($r('app.string.navigation_margin'))
             .align(Alignment.End)
           Text(this.userName)
-            .width('60%')
+            .width('55%')
             .margin($r('app.string.navigation_margin'))
             .fontSize($r('app.string.navigation_font_size_14'))
         }
+
         Row() {
           Text($r('app.string.user_id'))
             .fontSize($r('app.string.navigation_font_size_20'))
-            .width('30%')
+            .width('35%')
             .fontWeight(FontWeight.Normal)
             .margin($r('app.string.navigation_margin'))
             .textAlign(TextAlign.End)
             .align(Alignment.End)
           Text(this.userID)
-            .width('60%')
+            .width('55%')
             .margin($r('app.string.navigation_margin'))
             .fontSize($r('app.string.navigation_font_size_14'))
         }
+
         Row() {
           Text($r('app.string.user_seatNo'))
             .fontSize($r('app.string.navigation_font_size_20'))
-            .width('30%')
+            .width('35%')
             .fontWeight(FontWeight.Normal)
             .margin($r('app.string.navigation_margin'))
             .textAlign(TextAlign.End)
             .align(Alignment.End)
           Text(this.seatNo)
-            .width('60%')
+            .width('55%')
             .margin($r('app.string.navigation_margin'))
             .fontSize($r('app.string.navigation_font_size_14'))
         }
+
         Row() {
           Button($r('app.string.btn_submit'))
             .onClick(() => {
@@ -106,11 +113,25 @@ export struct NavigationParameterTransferView {
         }
       }
       .backgroundColor('#FFFFFF')
-      .border({ width: 1, color: $r('app.color.border_color'), radius: $r('app.string.navigation_radius'), style: BorderStyle.Solid })
-      .borderRadius($r('app.string.navigation_margin'))
-      .padding($r('app.string.navigation_padding'))
-      .margin($r('app.string.navigation_margin12'))
+      .border({
+        width: 1,
+        color: $r('app.color.border_color'),
+        radius: $r('app.string.navigation_radius'),
+        style: BorderStyle.Solid
+      })
+      .width('100%')
+      .margin($r('app.string.ohos_id_card_margin_start'))
     }
+    .padding($r('app.string.ohos_id_card_padding_start'))
   }
 }
 
+// 创建WrappedBuilder对象，动态路由跳转时构建页面
+// 当需要接收通过navigation传递的数据时，需要给接口添加参数
+@Builder
+export function getNavigationParameterTransferView(param: ESObject): void {
+  NavigationParameterTransferView();
+}
+
+// 动态路由第一次加载当前页面时调用，创建WrappedBuilder对象，并注册到路由中
+DynamicsRouter.registerRouterPage(RouterInfo.NAVIGATION_PARAMETER_TRANSFER, wrapBuilder(getNavigationParameterTransferView));

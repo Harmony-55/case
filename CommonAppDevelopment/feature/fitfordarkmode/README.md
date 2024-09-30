@@ -10,12 +10,11 @@
 
 ### 效果图预览
 
-![](../../screenshots/device/FitForDarkMode.gif)
+![](../../product/entry/src/main/resources/base/media/fit_for_dark_mode.gif)
 
 **使用说明**
 
-1. 返回主页，进入系统设置切换深浅颜色模式，再点击深色模式适配进入切换后的颜色模式试图。应用启动并加载至首页时，用户点击深色模式适配按钮后，系统将根据当前设备的颜色模式展示相应的视图效果。
-2. 用户在返回主页后，再进入系统设置界面调整颜色模式（切换为深色或浅色模式），完成切换后再次点击首页的深色模式适配按钮，应用程序响应更改后的颜色模式对应的视图界面。
+1. 在应用主页点击“深色模式”案例，将应用切至后台，系统颜色模式发生改变（如在系统设置中切换深浅色模式），当应用重新被激活至前台时，能够立即检测到系统颜色模式的变化，并自动更新为对应颜色主题的视图界面。
 
 ### 实现思路
 
@@ -128,7 +127,7 @@ fitfordarkmode                                   // har类型
 
 ### 模块依赖
 
-本实例依赖common模块来实现[资源](../../common/utils/src/main/resources/base/element)的调用以及[公共组件FunctionDescription](../../common/utils/src/main/ets/component/FunctionDescription.ets)的引用。 还需要依赖[EntryAbility.ets模块](../../common/utils/src/main/ets/component/FunctionDescription.ets)。
+本实例依赖common模块来实现[资源](../../common/utils/src/main/resources/base/element)的调用以及[公共组件FunctionDescription](../../common/utils/src/main/ets/component/FunctionDescription.ets)的引用。 还需要依赖[EntryAbility.ets模块](../../product/entry/src/main/ets/entryability/EntryAbility.ets)。
 
 ### 参考资料
 
