@@ -16,7 +16,7 @@
 /**
  * Web预渲染
  */
-import { logger } from '@ohos/base';
+import { logger } from '../log/Logger';
 import { BuilderNode, FrameNode, NodeController, UIContext } from '@kit.ArkUI';
 import webview from '@ohos.web.webview';
 import { connection } from '@kit.NetworkKit';

@@ -22,6 +22,7 @@
         "sources": [
         ],
         "packages": [
+          "@ohos/collapsemenu",
           "@ohos/eventpropagation",
           "@ohos/nativerawfile",
           "@ohos/customtabbar",
