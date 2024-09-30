@@ -154,7 +154,10 @@
           "@ohos/customanimationtab",
           "@ohos/statusbaranimation",
           "@ohos/verticalhorizontallinkage",
-          "@ohos/livedetectionandencryptiond"
+          "@ohos/livedetectionandencryptiond",
+          "@ohos/addressrecognize",
+          "@ohos/groupavatar",
+          "@ohos/h5cache"
         ]
       }
     }
