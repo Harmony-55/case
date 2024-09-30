@@ -275,6 +275,8 @@
     "@ohos/statusbaranimation": "file:../../feature/statusbaranimation",
     // 纵向横向列表联动
     "@ohos/verticalhorizontallinkage": "file:../../feature/verticalhorizontallinkage",
+    // 纵向横向列表联动
+    "@ohos/livedetectionandencryptiond": "file:../../feature/livedetectionandencryptiond",
     //折叠面板案例
     "@ohos/collapsemenu": "file:../../feature/collapsemenu",
     //AI图片文字智能识别

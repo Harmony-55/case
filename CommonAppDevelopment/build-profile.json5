@@ -587,6 +587,10 @@
       "srcPath": "./feature/verticalhorizontallinkage"
     },
     {
+      "name": "livedetectionandencryptiond",
+      "srcPath": "./feature/livedetectionandencryptiond",
+    },
+    {
       "name": "collapsemenu",
       "srcPath": "./feature/collapsemenu"
     },
