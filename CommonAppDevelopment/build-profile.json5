@@ -591,6 +591,10 @@
       "srcPath": "./feature/livedetectionandencryptiond",
     },
     {
+      "name": "collapsemenu",
+      "srcPath": "./feature/collapsemenu"
+    },
+    {
       "name": "addressrecognize",
       "srcPath": "./feature/addressrecognize"
     },
