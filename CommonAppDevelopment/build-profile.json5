@@ -588,7 +588,15 @@
     },
     {
       "name": "collapsemenu",
-      "srcPath": "./feature/collapsemenu",
+      "srcPath": "./feature/collapsemenu"
+    },
+    {
+      "name": "addressrecognize",
+      "srcPath": "./feature/addressrecognize"
+    },
+    {
+      "name": "groupavatar",
+      "srcPath": "./feature/groupavatar"
     }
   ]
 }
