@@ -19,7 +19,7 @@ import {
   ImageKnifeGlobal,
   ImageKnifeOption,
   NONE,
-  RequestOption
+  RequestOption,
 } from '@ohos/imageknife';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { Size } from '@kit.ArkUI';
@@ -34,6 +34,7 @@ import {
   IMAGE_THEFT_IMAGEKNIFE_COMPONENT_HEIGHT,
   IMAGE_THEFT_IMAGEKNIFE_COMPONENT_WIDTH
 } from '../constants/Constants';
+import { ImageKnifeDrawFactory } from '../utils/ImageKnifeDrawFactory'
 
 /**
  * 实现步骤：
@@ -50,7 +51,10 @@ export struct ImageTheft {
   @State imageKnifeOption: ImageKnifeOption = {
     // 图片组件ImageKnifeComponent的配置项
     loadSrc: '',
-    isCacheable: false,
+    placeholderSrc: $r('app.media.icon_loading'),
+    // TODO：自定义绘制方案
+    drawLifeCycle:ImageKnifeDrawFactory.createRoundLifeCycle(5,"#ff00ff",30),
+
   };
   emptyPixel: image.PixelMap | null = null; // 存储重置用的空白图片
 
@@ -132,6 +136,10 @@ export struct ImageTheft {
    * @param url 图片url
    * @param ref 图片来源
    */
+  // sendRequest(url: string, ref: string): void {
+  //   this.imageKnifeOption.loadSrc = 'https://img-blog.csdn.net/20140514114029140';
+  // }
+
   sendRequest(url: string, ref: string): void {
     const imageKnife: ImageKnife | undefined = ImageKnifeGlobal.getInstance().getImageKnife();
     if (imageKnife !== undefined) {
@@ -178,5 +186,6 @@ export struct ImageTheft {
       imageKnife.call(request);
     }
   }
+
 }
 
