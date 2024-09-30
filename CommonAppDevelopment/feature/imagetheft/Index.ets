@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 import { ImageKnife, ImageKnifeGlobal } from '@ohos/imageknife';
-
+import { ImageKnifeDrawFactory } from './src/main/ets/utils/ImageKnifeDrawFactory'
 // 通过ImageKnifeGlobal.getInstance()获取唯一实例。如果此实例不存在，则将ImageKnife注入到当前context中。
 if (!ImageKnifeGlobal.getInstance().getImageKnife()) {
   const context: Context = getContext();
