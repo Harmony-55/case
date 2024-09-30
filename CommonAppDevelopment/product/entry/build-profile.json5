@@ -153,6 +153,7 @@
           "@ohos/editaddress",
           "@ohos/customanimationtab",
           "@ohos/statusbaranimation",
+          "@ohos/addressrecognize",
           "@ohos/verticalhorizontallinkage",
           "@ohos/groupavatar"
         ]
