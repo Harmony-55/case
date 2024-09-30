@@ -249,6 +249,8 @@
     "@ohos/palette": "file:../../feature/palette",
     // 骨架屏案例
     "@ohos/skeletondiagram": "file:../../feature/skeletondiagram",
+    // h5缓存案例
+    "@ohos/h5cache": "file:../../feature/h5cache",
     // 图片编辑实现马赛克效果
     "@ohos/imagemosaic": "file:../../feature/imagemosaic",
     // 日历切换案例
