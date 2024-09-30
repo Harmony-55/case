@@ -79,6 +79,12 @@
 
 **下面是详细的案例列表：**
 
+#### 150.人脸识别验证案例 （0930更新）
+
+本示例介绍使用[VisionKit(视觉服务)](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/vision-arkts-V5)实现活体检测，使用[CryptoArchitectureKit(加解密算法框架服务)](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-cryptoframework-V5)实现加解密。[详细说明文档](./CommonAppDevelopment/feature/livedetectionandencryptiond/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/live_detection_encryption.gif" width="200">
+
 #### 149.折叠面板案例 （0930更新）
 
 本示例通过定义层级实现多层折叠面板，并在首页性能文章tab实际使用跳转到对应文章的web页面。[详细说明文档](./CommonAppDevelopment/feature/collapsemenu/README.md)
@@ -1103,6 +1109,12 @@ TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不�
    |   |---editaddress                       // 编辑收货地址案例
    |   |---customdrawtabbar                  // 自定义TabBar页签凸起和凹陷案例
    |   |---verticalhorizontallinkage         // 横向纵向列表联动案例
+   |   |---livedetectionandencryptiond       // 人脸识别验证案例
+   |   |---collapsemenu                      // 折叠面板案例
+   |   |---decodeheifimage                   // HEIF软解码器案例
+   |   |---h5cache                           // H5页面资源离线缓存案例
+   |   |---addressrecognize                  // AI图片文字智能识别案例
+   |   |---groupavatar                       // 群头像拼接案例
    |---libs
    |---product 
    |   |---entry                             // 产品定制层-应用入口
