@@ -133,7 +133,7 @@ export struct MainView {
     let videoBuffer: ArrayBuffer = this.uint8ArrayToBuffer(getContext(this).resourceManager.getMediaContentSync($r("app.media.water_mark_video_1")))
     let cacheVideoPath = getLocalDirPath + "testVideo.mp4"
 
-    let waterMarkBuffer: ArrayBuffer = this.uint8ArrayToBuffer(getContext(this).resourceManager.getMediaContentSync($r("app.media.water_mark_chat")))
+    let waterMarkBuffer: ArrayBuffer = this.uint8ArrayToBuffer(getContext(this).resourceManager.getMediaContentSync($r("app.media.water_mark")))
     let cacheWaterMarkPath = getLocalDirPath + "testWaterMark.png"
 
     let cacheVideo = fs.openSync(cacheVideoPath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
@@ -151,7 +151,7 @@ export struct MainView {
     fs.truncateSync(outVideoFile.fd)
     fs.close(outVideoFile.fd)
 
-    let ffmpegCmd = `ffmpeg -y -i ${cacheVideoPath} -loop 1 -i ${cacheWaterMarkPath} -filter_complex [1:v]rotate=a='t*PI':ow='rotw(PI/4)':oh='roth(PI/4)':fillcolor='none'[out],[0:v][out]overlay=x=100:y=100:shortest=1 ${outVideoPath}`
+    let ffmpegCmd = `ffmpeg -y -i ${cacheVideoPath} -loop 1 -i ${cacheWaterMarkPath} -filter_complex [1:v]rotate=a='t*PI*0.5':ow='rotw(PI/4)':oh='roth(PI/4)':fillcolor='none'[out],[0:v][out]overlay=x=50:y=50:shortest=1 ${outVideoPath}`
     let phAccessHelper = photoAccessHelper.getPhotoAccessHelper(CONTEXT);
     let photoType: photoAccessHelper.PhotoType = photoAccessHelper.PhotoType.VIDEO
     let uri = ""
@@ -252,7 +252,7 @@ export struct MainView {
       Column() {
         Swiper() {
           ForEach(this.imageDataSource, (item: DataType, index: number) => {
-            if (item.type == 'image') {
+            if (item.type === 'image') {
               Image(item.source)
                 .width('100%')
                 .height($r('app.integer.water_mark_show_image_height'))
@@ -359,7 +359,7 @@ export struct MainView {
                 this.isShow = false;
                 if (result === SaveButtonOnClickResult.SUCCESS) {
                   try {
-                    if (this.imageDataSource[this.currentIndex].type == 'image') {
+                    if (this.imageDataSource[this.currentIndex].type === 'image') {
                       this.addWaterMark();
                     } else {
                       this.addVideoWaterMark()
