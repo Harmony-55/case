@@ -597,6 +597,10 @@
     {
       "name": "groupavatar",
       "srcPath": "./feature/groupavatar"
+    },
+    {
+      "name": "h5cache",
+      "srcPath": "./feature/h5cache"
     }
   ]
 }

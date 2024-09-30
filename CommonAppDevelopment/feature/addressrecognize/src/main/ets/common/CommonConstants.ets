@@ -23,5 +23,4 @@ export class CommonConstants {
   //输入地址最大字数
   static readonly ADDRESS_MAX_LENGTH: number = 200;
   static readonly BOTTOM_MARGIN: number = 10;
-
 }
