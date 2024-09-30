@@ -7,17 +7,20 @@
 ### 效果图预览
 
 <img src="../../product/entry/src/main/resources/base/media/water_mark.gif" width="300"/>
+<img src="../../product/entry/src/main/resources/base/media/water_mark_video.gif" width="300"/>
 
 **使用说明**：
 
 1. 进入页面，页面背景显示水印效果。
 2. 长按轮播图片，弹出半模态弹窗，点击保存按钮，图片保存在图库中，查看图片，图片显示水印。
+3. 长按轮播视频，弹出半模态弹窗，点击保存按钮，视频保存在图库中，查看视频，视频显示移动旋转水印。
 
 ### 实现思路
 
 本示例使用两种方法添加水印
 方法一：Canvas组件绘制水印，然后将水印组件通过overlay属性将水印作为浮层放置在页面中
 方法二：获取初始图片的pixelMap对象， 通过OffscreenCanvas绘制水印，并生成一个新的pixelMap对象进行保存。
+方法三：获取视频和水印图片存到沙箱，使用@ohos/mp4parser三方库MP4Parser.ffmpegCmd API调用为视频添加动态水印
 
 **Canvas组件绘制水印**
 1. 自定义一个WaterMarkView组件，在Canvas组件的onReady函数中执行内容的填入逻辑。context.fillStyle、context.font、context.textAlign以及textBaseline
@@ -138,6 +141,45 @@ if (this.pixelMap !== undefined) {
    }
 }
 ```
+**@ohos/mp4parser给视频添加动态组件**
+1. 首先将视频和水印资源，存储到沙箱中并拿到路径
+```typescript
+let getLocalDirPath = getContext(this).cacheDir + "/";
+
+    let videoBuffer: ArrayBuffer = this.uint8ArrayToBuffer(getContext(this).resourceManager.getMediaContentSync($r("app.media.water_mark_video_1")))
+    let cacheVideoPath = getLocalDirPath + "testVideo.mp4"
+
+    let waterMarkBuffer: ArrayBuffer = this.uint8ArrayToBuffer(getContext(this).resourceManager.getMediaContentSync($r("app.media.water_mark_chat")))
+    let cacheWaterMarkPath = getLocalDirPath + "testWaterMark1.png"
+
+    let cacheVideo = fs.openSync(cacheVideoPath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+    fs.truncateSync(cacheVideo.fd)
+    fs.writeSync(cacheVideo.fd, videoBuffer);
+    fs.closeSync(cacheVideo.fd);
+
+    let cacheWaterMark = fs.openSync(cacheWaterMarkPath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+    fs.truncateSync(cacheWaterMark.fd)
+    fs.writeSync(cacheWaterMark.fd, waterMarkBuffer);
+    fs.closeSync(cacheWaterMark.fd);
+```
+
+2.创建输出视频文件路径，每次执行需要重新截断再写入
+```typescript
+let outVideoPath: string = getLocalDirPath + "outVideo.mp4"
+let outVideoFile = fs.openSync(outVideoPath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE)
+fs.truncateSync(outVideoFile.fd)
+fs.close(outVideoFile.fd)
+```
+3.生成将动态旋转水印添加到视频的ffmpegCmd命令，并执行
+```typescript
+let ffmpegCmd = `ffmpeg -y -i ${cacheVideoPath} -loop 1 -i ${cacheWaterMarkPath} -filter_complex [1:v]rotate=a='t*PI':ow='rotw(PI/4)':oh='roth(PI/4)':fillcolor='none'[out],[0:v][out]overlay=x=100:y=100:shortest=1 ${outVideoPath}`
+try {
+  MP4Parser.ffmpegCmd(ffmpegCmd, callBack)
+} catch (e) {
+  console.log(JSON.stringify(e))
+}
+```
+
 ### 高性能知识点
 
 **不涉及。**

@@ -16,13 +16,27 @@
 /**
  * 轮播图数据类
  */
-export class ImageDataType {
+export class DataType {
   id: string;
-  imageSource: Resource;
+  source: Resource;
+  type: string = 'image'
 
-  constructor(id: string, imageSource: Resource) {
+  constructor(id: string, source: Resource) {
     this.id = id;
-    this.imageSource = imageSource;
+    this.source = source;
+  }
+}
+export class ImageDataType extends DataType {
+  constructor(id: string, source: Resource) {
+    super(id, source);
+  }
+}
+
+export class VideoDataType extends DataType{
+
+  constructor(id: string, source: Resource) {
+    super(id, source);
+    this.type = 'video'
   }
 }
 
