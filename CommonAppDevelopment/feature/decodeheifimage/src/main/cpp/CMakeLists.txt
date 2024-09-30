@@ -19,7 +19,7 @@ include_directories(${NATIVERENDER_ROOT_PATH}
 set(BUILD_FLAG_SO 2)
 
 if(BUILD_FLAG_SO EQUAL 0)
-#     生成封装的libcurl库libnativedownloadheif.so
+    # 生成封装libcurl库的libnativedownloadheif.so
     add_library(nativedownloadheif SHARED download_heif_image.cpp)
 
     # 配置动态链接，将libcurl.so加入工程中
@@ -30,7 +30,7 @@ if(BUILD_FLAG_SO EQUAL 0)
     # 导入napi、ndk相关库
     target_link_libraries(nativedownloadheif PUBLIC libace_napi.z.so libhilog_ndk.z.so)
 elseif(BUILD_FLAG_SO EQUAL 1)
-#     生成封装的libheif库libnativedecodeheif.so
+    # 生成封装libheif库的libnativedecodeheif.so
     add_library(nativedecodeheif SHARED decode_heif_image.cpp)
     # 配置动态链接，将libheif.so加入工程中
     target_link_libraries(nativedecodeheif PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/libheif/${OHOS_ARCH}/lib/libheif.so)

@@ -36,46 +36,30 @@ import { executeTasks } from './model/Taskpool';
 @Component
 export struct DecodeHEIFImageView {
   private dataSource: WaterFlowDataSource = new WaterFlowDataSource();
-  private buttonClickEffectScale = 0.8;
+
+  aboutToAppear(): void {
+    // TODO：知识点：在Taskpool中执行异步并发任务（网络请求和图片软解码）
+    executeTasks(heifUrls, this.dataSource);
+  }
 
   build() {
     Column() {
-      Button($r("app.string.decode_heif_image_button_label"))
-        .type(ButtonType.Capsule)
-        .width($r("app.integer.decode_heif_image_button_width"))
-        .clickEffect({ level: ClickEffectLevel.HEAVY, scale: this.buttonClickEffectScale })
-        .margin({
-          top: $r("app.integer.decode_heif_image_button_margin_top"),
-          bottom: $r("app.integer.decode_heif_image_button_margin_bottom")
-        })
-        .onClick(() => {
-          this.dataSource.clearData();
-          // TODO：知识点：在Taskpool中执行异步并发任务（网络请求和图片软解码）
-          executeTasks(heifUrls, this.dataSource);
-        })
-
-      Scroll() {
-        WaterFlow() {
-          // TODO: 知识点: LazyForEach提供列表数据按需加载能力，解决一次性加载长列表数据耗时长、占用过多资源的问题，可以提升页面响应速度
-          LazyForEach(this.dataSource, (item: ImageInfo) => {
-            FlowItem() {
-              ReusableFlowItem({ item })
-            }
-            .width('100%')
-            .margin({
-              top: $r("app.integer.decode_heif_image_flow_item_margin_top"),
-              bottom: $r("app.integer.decode_heif_image_flow_item_margin_bottom")
-            })
-          }, (item: ImageInfo, index: number) => index + JSON.stringify(item))
-        }
-        .cachedCount(1)
-        .columnsTemplate('1fr 1fr')
-        .columnsGap($r("app.integer.decode_heif_image_water_flow_column_gap"))
+      WaterFlow() {
+        // TODO: 知识点: LazyForEach提供列表数据按需加载能力，解决一次性加载长列表数据耗时长、占用过多资源的问题，可以提升页面响应速度
+        LazyForEach(this.dataSource, (item: ImageInfo) => {
+          FlowItem() {
+            ReusableFlowItem({ item })
+          }
+          .width('100%')
+          .margin({
+            top: $r("app.integer.decode_heif_image_flow_item_margin_top"),
+            bottom: $r("app.integer.decode_heif_image_flow_item_margin_bottom")
+          })
+        }, (item: ImageInfo, index: number) => index + JSON.stringify(item))
       }
-      .width('100%')
-      .layoutWeight(1) // 自适应占满父容器Column剩余空间
-      .scrollBar(BarState.Off)
-      .align(Alignment.Top)
+      .cachedCount(1)
+      .columnsTemplate('1fr 1fr')
+      .columnsGap($r("app.integer.decode_heif_image_water_flow_column_gap"))
     }
     .width('100%')
     .height('100%')

@@ -16,7 +16,7 @@
 import { taskpool } from '@kit.ArkTS';
 import testNapi, { IHEIFInfo } from 'libdecodeheifimage.so';
 import { WaterFlowDataSource, ImageInfo } from './WaterFlowData';
-import { logger } from '@ohos/base';
+// import { logger } from '@ohos/base';
 
 @Concurrent
 export function decodeHeifImage(url: string): IHEIFInfo {
@@ -53,7 +53,7 @@ export function executeTasks(urls: string[], dataSource: WaterFlowDataSource) {
         }
       })
       .catch((err: Error) => {
-        logger.error(JSON.stringify(err))
+        console.error(JSON.stringify(err))
       })
   }
 }

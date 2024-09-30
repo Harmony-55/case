@@ -155,7 +155,7 @@
           "@ohos/statusbaranimation",
           "@ohos/addressrecognize",
           "@ohos/verticalhorizontallinkage",
-          "@ohos/groupavatar"
+          "@ohos/groupavatar",
         ]
       }
     }

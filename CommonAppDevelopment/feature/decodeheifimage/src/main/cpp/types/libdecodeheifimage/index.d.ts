@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import image from "@ohos.multimedia.image";
+import { image } from '@kit.ImageKit';
 export interface IHEIFInfo {
   data: image.PixelMap;
   width: number;
