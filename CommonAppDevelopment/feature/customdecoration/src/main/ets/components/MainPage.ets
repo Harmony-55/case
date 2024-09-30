@@ -36,4 +36,28 @@ export struct MainPage {
         .id('text')
     }
   }
+
+  textListener: inspector.ComponentObserver = inspector.createComponentObserver('text');
+
+  aboutToAppear(): void {
+    this.textListener.on('draw', this.onDraw);
+    this.textListener.on('layout', this.onLayout);
+  }
+
+  onDraw(): void {
+    console.log('This is onDraw');
+  }
+
+  onLayout(): void {
+    console.log('This is onLayout');
+  }
+
+  offDraw(): void {
+    console.log('This is offDraw');
+  }
+
+  offLayout(): void {
+    console.log('This is offLayout');
+  }
+
 }

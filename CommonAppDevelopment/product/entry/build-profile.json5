@@ -168,7 +168,8 @@
       "source": {
         // 定义stage模型中tablet版本target的pages源码文件，可根据需求选择区别于默认版本的源码文件。
         "pages": [
-          "pages/EntryView"
+          "pages/EntryView",
+          "pages/AdvertisingPage"
         ]
       }
     },
