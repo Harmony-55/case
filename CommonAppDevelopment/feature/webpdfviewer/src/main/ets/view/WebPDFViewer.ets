@@ -28,6 +28,7 @@ const START_VALUE: number = 0; // 指定当前进度值，初始化开始位置�
 const TOTAL_VALUE: number = 100; // 指定进度总长，进度条总长度为100
 const RESOURCE_URL: string = 'resource://rawfile/sample.pdf#toolbar=0'; // 本地PDF文件，其中“#toolbar=0”屏蔽Web组件的工具栏
 const REMOTE_URL: string = 'https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/webpdfviewer/src/main/resources/rawfile/sample.pdf#toolbar=0'; // 网络PDF文件路径，其中“#toolbar=0”屏蔽Web组件的工具栏
+const REMOTE_EXCEL_URL: string = `https://gitee.com/web_lxy/cases/blob/master/CommonAppDevelopment/feature/webpdfviewer/src/main/resources/rawfile/excel_sample.xlsx#toolbar=0`;
 
 @AppRouter({ name: "webpdfviewer/WebPDFViewer" })
 @Component
@@ -77,12 +78,42 @@ export struct WebPDFViewer {
 
         // 预览网络Excel文件
         TabContent() {
-          RemotePDFViewer()
+          RemoteExcelViewer()
         }
         .width($r("app.string.web_pdf_viewer_tab_content_width"))
         .backgroundColor(Color.White)
         .tabBar(
-          this.TabBuilder(1, $r("app.string.web_viewer_excel_online"))
+          this.TabBuilder(2, $r("app.string.web_viewer_excel_online"))
+        )
+
+        // 预览本地Excel文件
+        // TabContent() {
+        //   LocalExcelViewer()
+        // }
+        // .width($r("app.string.web_pdf_viewer_tab_content_width"))
+        // .backgroundColor(Color.White)
+        // .tabBar(
+        //   this.TabBuilder(2, $r("app.string.web_viewer_excel_online"))
+        // )
+
+        // 预览网络word文件
+        TabContent() {
+          RemoteWordViewer()
+        }
+        .width($r("app.string.web_pdf_viewer_tab_content_width"))
+        .backgroundColor(Color.White)
+        .tabBar(
+          this.TabBuilder(3, $r("app.string.web_viewer_docx_online"))
+        )
+
+        // 预览网络ppt文件
+        TabContent() {
+          RemotePPTViewer()
+        }
+        .width($r("app.string.web_pdf_viewer_tab_content_width"))
+        .backgroundColor(Color.White)
+        .tabBar(
+          this.TabBuilder(4, $r("app.string.web_viewer_ppt_online"))
         )
       }
       .barBackgroundColor(Color.White)
@@ -180,9 +211,134 @@ struct RemotePDFViewer {
 
 @Component
 struct RemoteExcelViewer {
+  @State remoteProgressValue: number = 0; // 设置加载网络进度，进度条初始值为0
+  @State isHiddenRemoteProgress: Boolean = true; // 记录加载网络进度条显隐，进入页面默认加载
+  controller: webview.WebviewController = new webview.WebviewController();
+
   build() {
     Column() {
-      c
+      Stack() {
+        if (this.isHiddenRemoteProgress) {
+          Progress({ value: START_VALUE, total: TOTAL_VALUE, type: ProgressType.Linear })
+            .width($r("app.string.web_pdf_viewer_progress_width"))
+            .height($r("app.integer.web_pdf_viewer_progress_height"))
+            .value(this.remoteProgressValue)
+            .color(Color.Green)
+        }
+      }
+
+      // TODO: 知识点：加载网络PDF文件，可以直接访问网络地址的方式。
+      Web({
+        src: $rawfile(`web_excel.html`),
+        controller: this.controller
+      })
+        .onProgressChange((event) => {
+          if (event) {
+            this.remoteProgressValue = event.newProgress;
+            if (this.remoteProgressValue >= TOTAL_VALUE) {
+              this.isHiddenRemoteProgress = false;
+            }
+          }
+        })
+        .domStorageAccess(true) // 设置是否开启文档对象模型存储接口（DOM Storage API）权限，默认未开启。
+        .onErrorReceive((event) => {
+          if (event) {
+            promptAction.showToast({ message: event.error.getErrorInfo() });
+          }
+        })
+    }
+  }
+
+}
+
+@Component
+struct LocalExcelViewer {
+  build() {
+    Column() {
+
+    }
+  }
+
+}
+@Component
+struct RemoteWordViewer {
+  @State remoteProgressValue: number = 0; // 设置加载网络进度，进度条初始值为0
+  @State isHiddenRemoteProgress: Boolean = true; // 记录加载网络进度条显隐，进入页面默认加载
+  controller: webview.WebviewController = new webview.WebviewController();
+
+  build() {
+    Column() {
+      Stack() {
+        if (this.isHiddenRemoteProgress) {
+          Progress({ value: START_VALUE, total: TOTAL_VALUE, type: ProgressType.Linear })
+            .width($r("app.string.web_pdf_viewer_progress_width"))
+            .height($r("app.integer.web_pdf_viewer_progress_height"))
+            .value(this.remoteProgressValue)
+            .color(Color.Green)
+        }
+      }
+
+      // TODO: 知识点：加载网络PDF文件，可以直接访问网络地址的方式。
+      Web({
+        src: $rawfile(`web_docx.html`),
+        controller: this.controller
+      })
+        .onProgressChange((event) => {
+          if (event) {
+            this.remoteProgressValue = event.newProgress;
+            if (this.remoteProgressValue >= TOTAL_VALUE) {
+              this.isHiddenRemoteProgress = false;
+            }
+          }
+        })
+        .domStorageAccess(true) // 设置是否开启文档对象模型存储接口（DOM Storage API）权限，默认未开启。
+        .onErrorReceive((event) => {
+          if (event) {
+            promptAction.showToast({ message: event.error.getErrorInfo() });
+          }
+        })
+    }
+  }
+
+}
+
+@Component
+struct RemotePPTViewer {
+  @State remoteProgressValue: number = 0; // 设置加载网络进度，进度条初始值为0
+  @State isHiddenRemoteProgress: Boolean = true; // 记录加载网络进度条显隐，进入页面默认加载
+  controller: webview.WebviewController = new webview.WebviewController();
+
+  build() {
+    Column() {
+      Stack() {
+        if (this.isHiddenRemoteProgress) {
+          Progress({ value: START_VALUE, total: TOTAL_VALUE, type: ProgressType.Linear })
+            .width($r("app.string.web_pdf_viewer_progress_width"))
+            .height($r("app.integer.web_pdf_viewer_progress_height"))
+            .value(this.remoteProgressValue)
+            .color(Color.Green)
+        }
+      }
+
+      // TODO: 知识点：加载网络PDF文件，可以直接访问网络地址的方式。
+      Web({
+        src: $rawfile(`web_ppt.html`),
+        controller: this.controller
+      })
+        .onProgressChange((event) => {
+          if (event) {
+            this.remoteProgressValue = event.newProgress;
+            if (this.remoteProgressValue >= TOTAL_VALUE) {
+              this.isHiddenRemoteProgress = false;
+            }
+          }
+        })
+        .domStorageAccess(true) // 设置是否开启文档对象模型存储接口（DOM Storage API）权限，默认未开启。
+        .onErrorReceive((event) => {
+          if (event) {
+            promptAction.showToast({ message: event.error.getErrorInfo() });
+          }
+        })
     }
   }
 
