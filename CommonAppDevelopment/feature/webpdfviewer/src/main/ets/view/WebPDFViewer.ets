@@ -74,6 +74,16 @@ export struct WebPDFViewer {
         .tabBar(
           this.TabBuilder(1, $r("app.string.web_pdf_viewer_tab_index_two_title"))
         )
+
+        // 预览网络Excel文件
+        TabContent() {
+          RemotePDFViewer()
+        }
+        .width($r("app.string.web_pdf_viewer_tab_content_width"))
+        .backgroundColor(Color.White)
+        .tabBar(
+          this.TabBuilder(1, $r("app.string.web_viewer_excel_online"))
+        )
       }
       .barBackgroundColor(Color.White)
       .barWidth($r("app.string.web_pdf_viewer_bar_width"))
@@ -166,4 +176,14 @@ struct RemotePDFViewer {
         })
     }
   }
+}
+
+@Component
+struct RemoteExcelViewer {
+  build() {
+    Column() {
+      c
+    }
+  }
+
 }
