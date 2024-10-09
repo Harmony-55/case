@@ -44,4 +44,45 @@ export default class Constants {
   public static readonly SELECT_DATE_BORDER_WIDTH: number = 1;
   // 默认值
   public static readonly DEFAULT: number = 0;
+  // 一年12个月
+  public static readonly MONTHS_NUM: number = 12;
+  // 年视图月份字体大小，粗细
+  public static readonly YEAR_VIEW_MONTH_FONT: string = '60px 500';
+  // 年视图星期字体大小
+  public static readonly YEAR_VIEW_WEEK_FONT: string = '35px';
+  // 年视图日期字体大小，粗细
+  public static readonly YEAR_VIEW_DAY_FONT: string = '30px 400';
+  // 年视图下滑线
+  public static readonly YEAR_VIEW_UNDERLINE: string = '80px';
+  // 年视图字体颜色灰色
+  public static readonly YEAR_VIEW_FONT_COLOR: string = '#7e7e7e';
+  // 年视图月份高度
+  public static readonly YEAR_VIEW_MONTH_HEIGHT: number = 20;
+  // 年视图星期，日期水平绘制偏移量
+  public static readonly YEAR_VIEW_HORIZONTAL_OFFSET: number = 15;
+  // 年视图日期垂直绘制偏移量
+  public static readonly YEAR_VIEW_VERTICAL_OFFSET: number = 18;
+  // 年视图星期初始高度
+  public static readonly YEAR_VIEW_WEEK_HEIGHT: number = 40;
+  // 年视图日期初始垂直绘制高度
+  public static readonly YEAR_VIEW_DAY_HEIGHT: number = 58;
+  // 年视图今天日期的圆半径
+  public static readonly YEAR_VIEW_TODAY_RADIUS: number = 6;
+  // 年视图今天日期的圆的弧线的终止弧度
+  public static readonly YEAR_VIEW_TODAY_END_ANGLE: number = 6.28;
+  // 字体缩放倍数
+  public static readonly TEXT_SCALE: number = 0.95;
+  // layoutWeight设置
+  public static readonly LAYOUT_WEIGHT: number = 1;
+  // layoutWeight设置
+  public static readonly LAYOUT_WEIGHT_THREE: number = 3;
+  // padding设置
+  public static readonly PADDING: number = 15;
+  // 字体粗细设置
+  public static readonly FONT_WEIGHT_FIVE_HUNDRED: number = 500;
+  public static readonly FONT_WEIGHT_FOUR_HUNDRED: number = 400;
+  // 年视图月数据的x轴初始值
+  public static readonly YEAR_VIEW_INIT_THREE: number = 3;
+  // 自定义分段按钮'月'Text的宽度
+  public static readonly CUSTOM_SEGMENT_Button_MONTH_WIDTH: number = 30;
 }
