@@ -1456,6 +1456,7 @@ struct PositiveOfOnClick {
     - [合理使用系统接口](reasonable_using_system_interfaces.md)
     - [模糊场景性能优化](fuzzy_scene_performance_optimization.md)
     - [复杂绘制场景下使用Native Drawing自绘制能力替代Canvas提升性能](native_drawing_substitute_canvas.md)
+    - [视频通话横竖屏切换黑屏优化](horizontal-vertical-black-screen-optimize)
   - 提升应用启动和响应速度
     - [提升应用冷启动速度](improve-application-cold-start-speed.md)
     - [提升应用响应速度](improve-application-response.md)
