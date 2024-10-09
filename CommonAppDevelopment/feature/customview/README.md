@@ -4,6 +4,8 @@
 
 本示例介绍使用Text、List等组件，添加点击事件onclick,动画，animationTo实现自定义Tab效果。
 
+**此案例有新升级，可以参考[自定义动效tab](../customanimationtab/README.md)**
+
 ### 效果预览图
 
 ![](../../product/entry/src/main/resources/base/media/custom_view.gif)
