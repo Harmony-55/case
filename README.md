@@ -79,6 +79,12 @@
 
 **下面是详细的案例列表：**
 
+#### 151.自定义动效tab （1009更新）
+
+本示例介绍使用List、Text等组件，以及animateTo等接口实现自定义Tab效果。[详细说明文档](./CommonAppDevelopment/feature/customanimationtab/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/customanimationtabs.gif" width="200">
+
 #### 150.人脸识别验证案例 （0930更新）
 
 本示例介绍使用[VisionKit(视觉服务)](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/vision-arkts-V5)实现活体检测，使用[CryptoArchitectureKit(加解密算法框架服务)](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-cryptoframework-V5)实现加解密。[详细说明文档](./CommonAppDevelopment/feature/livedetectionandencryptiond/README.md)
@@ -782,7 +788,7 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
 
 #### 32.自定义视图实现Tab效果（0219更新）
 
-本示例介绍使用Text、List等组件，添加点击、动画等事件 **onClick** **animateTo** 自定义视图实现类似Tab效果。自定义视图实现Tab效果的方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/customview/README.md)。
+本示例介绍使用Text、List等组件，添加点击、动画等事件 **onClick** **animateTo** 自定义视图实现类似Tab效果。自定义视图实现Tab效果的方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/customview/README.md)。**此案例有新升级，可以参考[自定义动效tab](./CommonAppDevelopment/feature/customanimationtab/README.md)**
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_view.gif" width="200">
 
