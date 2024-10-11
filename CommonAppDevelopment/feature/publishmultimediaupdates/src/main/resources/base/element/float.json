@@ -1,0 +1,11 @@
+{
+  "float": [
+    {
+      "name": "publish_multimedia_updates_opacity",
+      "value": "0.6"
+    },{
+      "name": "publish_multimedia_updates_jump_button_opacity",
+      "value": "0.8"
+    }
+  ]
+}
