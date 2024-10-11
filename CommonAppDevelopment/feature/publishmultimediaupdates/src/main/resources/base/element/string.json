@@ -5,14 +5,6 @@
       "value": "module description"
     },
     {
-      "name": "Photo",
-      "value": "拍照"
-    },
-    {
-      "name": "Video",
-      "value": "录像"
-    },
-    {
       "name": "publish_multimedia_updates_share",
       "value": "分享"
     },
@@ -77,10 +69,6 @@
       "value": "94%"
     },
     {
-      "name": "text",
-      "value": "text"
-    },
-    {
       "name": "publish_multimedia_updates_following",
       "value": "Following"
     },
@@ -115,6 +103,10 @@
     {
       "name": "publish_multimedia_updates_post",
       "value": "Post "
+    },
+    {
+      "name": "publish_multimedia_updates_input_comment",
+      "value": "请输入评论内容"
     }
   ]
 }

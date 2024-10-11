@@ -77,24 +77,23 @@ export class FriendMoment {
   avatar: ResourceStr; // 头像
   text: string; // 文字
   image?: ResourceStr; // 发布动态图片
-  video?:ResourceStr; // 发布动态视频
+  video?: ResourceStr; // 发布动态视频
 
-  constructor(id: string, userName: string, avatar: ResourceStr, text: string, image?: ResourceStr, video?: ResourceStr) {
+  constructor(id: string, userName: string, avatar: ResourceStr, text: string, image?: ResourceStr,
+    video?: ResourceStr) {
     this.id = id;
     this.userName = userName;
     this.avatar = avatar;
     this.text = text;
     if (image !== undefined) {
       this.image = image;
-    };
+    }
+    ;
     if (video !== undefined) {
       this.video = video;
     }
   }
 }
-
-
-
 
 
 export class CommentData extends BasicDataSource<FriendMoment> {

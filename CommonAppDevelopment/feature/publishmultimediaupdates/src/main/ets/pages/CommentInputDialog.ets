@@ -33,18 +33,18 @@ const typeImage: string = 'image';
 @CustomDialog
 export struct CommentInputDialog {
   // 选择的照片
-  @State selectedImages: ResourceStr= $r('app.media.add');
+  @State selectedImages: ResourceStr = $r('app.media.add');
   // 选择的视频
-  @State selectedVideo: ResourceStr= $r("app.media.add_video");
+  @State selectedVideo: ResourceStr = $r("app.media.add_video");
   // 输入的文字
   @State text: string = "";
-  //使用@Link将CustomDialog内的数据进行链接
+  // 使用@Link将CustomDialog内的数据进行链接
   @Link textInComment: string;
   @Link imagesInComment: ResourceStr;
   @Link videoInComment: ResourceStr;
-  //设置自定义弹窗类型
+  // 设置自定义弹窗类型
   @Link dialogType: string;
-  maxSelectMedia:number = 1;
+  maxSelectMedia: number = 1;
   videoController: VideoController = new VideoController()
   controller?: CustomDialogController;
   // 发布接口，用于主页面更新评论数据
@@ -54,15 +54,15 @@ export struct CommentInputDialog {
   async getPictureFromAlbum() {
     // 拉起相册，选择图片
     let PhotoSelectOptions = new photoAccessHelper.PhotoSelectOptions();
-    //选择图库内媒体资源种类
+    // 选择图库内媒体资源种类
     PhotoSelectOptions.MIMEType = photoAccessHelper.PhotoViewMIMETypes.IMAGE_TYPE;
-    //设置最大媒体文件选择数量
+    // 设置最大媒体文件选择数量
     PhotoSelectOptions.maxSelectNumber = this.maxSelectMedia;
-    //创建photoPicker
+    // 创建photoPicker
     let photoPicker = new photoAccessHelper.PhotoViewPicker();
-    //使用photoAccessHelper获取媒体资源信息
+    // 使用photoAccessHelper获取媒体资源信息
     let photoSelectResult: photoAccessHelper.PhotoSelectResult = await photoPicker.select(PhotoSelectOptions);
-    //获取对应资源文件uri地址
+    // 获取对应资源文件uri地址
     this.selectedImages = photoSelectResult.photoUris[0];
 
   }
@@ -77,7 +77,6 @@ export struct CommentInputDialog {
     this.selectedVideo = photoSelectResult.photoUris[0];
 
   }
-
 
   build() {
     Column() {
@@ -132,19 +131,19 @@ export struct CommentInputDialog {
       }
       .height($r('app.integer.image_comment_relative_container_input_height'))
 
-      if (this.dialogType == typeImage){
+      if (this.dialogType == typeImage) {
         Image(this.selectedImages)
           .width($r('app.integer.publish_multimedia_updates_single_image_width'))
           .height($r('app.integer.publish_multimedia_updates_single_image_height'))
           .borderRadius($r('app.integer.publish_multimedia_updates_single_image_radius'))
-          .offset({right:$r('app.integer.media_offset_to_right')})
-          .onClick(()=>{
-            ///选取照片
+          .offset({ right: $r('app.integer.media_offset_to_right') })
+          .onClick(() => {
+            // 选取照片
             this.getPictureFromAlbum()
           })
       }
 
-      if(this.dialogType == typeVideo){
+      if (this.dialogType == typeVideo) {
         Video({
           src: this.selectedVideo,
           controller: this.videoController
@@ -153,11 +152,11 @@ export struct CommentInputDialog {
           .height($r('app.integer.publish_multimedia_updates_single_image_height'))
           .borderRadius($r('app.integer.publish_multimedia_updates_single_image_radius'))
           .controls(false)
-          .offset({right:$r('app.integer.media_offset_to_right')})
+          .offset({ right: $r('app.integer.media_offset_to_right') })
           .autoPlay(true)
           .objectFit(ImageFit.Cover)
           .muted(true)
-          .onClick(()=>{
+          .onClick(() => {
             ///选取视频
             this.getVideoFromAlbum()
           })
@@ -167,8 +166,9 @@ export struct CommentInputDialog {
     }
     .padding($r('app.integer.image_comment_column_input_padding'))
     .backgroundColor(Color.White)
+    // 添加y轴偏移量，否则弹窗和输入法间会有空白
     .offset({
       y: $r('app.integer.image_comment_column_input_dialog_offset_y')
-    }) // 添加y轴偏移量，否则弹窗和输入法间会有空白
+    })
   }
 }
