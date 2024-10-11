@@ -605,6 +605,18 @@
     {
       "name": "h5cache",
       "srcPath": "./feature/h5cache"
+    },
+    {
+      "name": "publishmultimediaupdates",
+      "srcPath": "./feature/publishmultimediaupdates",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
     }
   ]
 }
