@@ -285,7 +285,7 @@
     "@ohos/groupavatar": "file:../../feature/groupavatar",
     // h5缓存案例
     "@ohos/h5cache": "file:../../feature/h5cache",
-    // '自定义相机及多媒体发布'
+    // 多媒体发布
     "@ohos/publishmultimediaupdates": "file:../../feature/publishmultimediaupdates"
   }
 }

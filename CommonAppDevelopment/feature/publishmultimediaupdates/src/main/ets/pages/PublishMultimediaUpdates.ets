@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { FriendMoment,CommentData } from '../model/BasicDataSource';
+import { FriendMoment, CommentData } from '../model/BasicDataSource';
 import { OneMoment } from '../components/OneMoment';
 import { ListConstants } from '../constants/ListConstants';
 import { promptAction } from '@kit.ArkUI';
@@ -27,6 +27,7 @@ import { AppRouter } from '@ohos/dynamicsrouter/Index';
 const typeVideo: string = 'video';
 const typeText: string = 'text';
 const typeImage: string = 'image';
+
 /** 发布页面
  * 实现步骤：
  * 1.使用LazyForEach+cacheCount+@Reusable实现懒加载列表。
@@ -41,11 +42,11 @@ export struct PublishMultimediaUpdates {
   @State toolbarList: ToolBarOptions = new ToolBarOptions()
   private controller1: TabsController = new TabsController()
   listScroller: ListScroller = new ListScroller(); // scroller控制器
-  @State commentList: CommentData = new CommentData();// 评论列表
-  @State textInComment: string = "";// 评论中的文字
-  @State imageInComment: ResourceStr = '';// 评论中的图片列表
-  @State videoInComment: ResourceStr = ''//评论中的视频列表
-  @State dialogType: string= typeText;//弹窗类型
+  @State commentList: CommentData = new CommentData(); // 评论列表
+  @State textInComment: string = ""; // 评论中的文字
+  @State imageInComment: ResourceStr = ''; // 评论中的图片列表
+  @State videoInComment: ResourceStr = '' // 评论中的视频列表
+  @State dialogType: string = typeText; // 弹窗类型
   private scroller: ListScroller = new ListScroller();
   // 评论输入弹窗
   dialogController: CustomDialogController | null = new CustomDialogController({
@@ -65,11 +66,10 @@ export struct PublishMultimediaUpdates {
     }
   });
 
-
   aboutToAppear(): void {
     // 加载初始数据
     this.commentList = mockData();
-    //加载toolbar数据
+    // 加载toolbar数据
     this.toolbarList.push({
       content: $r('app.string.toolbarList_home'),
       icon: $r('sys.media.return_home_fill'),
@@ -123,17 +123,29 @@ export struct PublishMultimediaUpdates {
   }
 
   publishComment(): void {
-    if (this.dialogType == typeText ) {
-      const comment: FriendMoment = new FriendMoment(this.getCurrentDate(), "我的", $r("app.media.publish_multimedia_updates_photo0"), this.textInComment);
-      this.commentList.addDataFirst(comment);
-    }
-    if (this.dialogType == typeImage) {
-      const comment: FriendMoment = new FriendMoment(this.getCurrentDate(), "我的", $r("app.media.publish_multimedia_updates_photo0"), this.textInComment, this.imageInComment);
-      this.commentList.addDataFirst(comment);
-    }
-    if (this.dialogType == typeVideo) {
-      const comment: FriendMoment = new FriendMoment(this.getCurrentDate(), "我的", $r("app.media.publish_multimedia_updates_photo0"), this.textInComment, '', this.videoInComment);
-      this.commentList.addDataFirst(comment);
+    if (this.textInComment) {
+      if (this.dialogType == typeText) {
+        const comment: FriendMoment =
+          new FriendMoment(this.getCurrentDate(), "我的", $r("app.media.publish_multimedia_updates_photo0"),
+            this.textInComment);
+        this.commentList.addDataFirst(comment);
+      }
+      if (this.dialogType == typeImage) {
+        const comment: FriendMoment =
+          new FriendMoment(this.getCurrentDate(), "我的", $r("app.media.publish_multimedia_updates_photo0"),
+            this.textInComment, this.imageInComment);
+        this.commentList.addDataFirst(comment);
+      }
+      if (this.dialogType == typeVideo) {
+        const comment: FriendMoment =
+          new FriendMoment(this.getCurrentDate(), "我的", $r("app.media.publish_multimedia_updates_photo0"),
+            this.textInComment, '', this.videoInComment);
+        this.commentList.addDataFirst(comment);
+      }
+    } else {
+      promptAction.showToast({
+        message: $r('app.string.publish_multimedia_updates_input_comment'),
+      });
     }
 
     this.scroller.scrollToIndex(0, true, ScrollAlign.START);
@@ -147,15 +159,21 @@ export struct PublishMultimediaUpdates {
   @Builder
   MyMenu() {
     Menu() {
-      MenuItem({ startIcon: $r("sys.media.ohos_ic_public_text"), content: $r('app.string.publish_multimedia_updates_post') })
+      MenuItem({
+        startIcon: $r("sys.media.ohos_ic_public_text"),
+        content: $r('app.string.publish_multimedia_updates_post')
+      })
         .onClick(() => {
           this.dialogType = typeText
-        if (this.dialogController !== null) {
-          // 打开评论输入弹窗
-          this.dialogController.open();
-        }
+          if (this.dialogController !== null) {
+            // 打开评论输入弹窗
+            this.dialogController.open();
+          }
+        })
+      MenuItem({
+        startIcon: $r("sys.media.save_button_picture"),
+        content: $r('app.string.publish_multimedia_updates_photo')
       })
-      MenuItem({ startIcon: $r("sys.media.save_button_picture"), content: $r('app.string.publish_multimedia_updates_photo') })
         .onClick(() => {
           this.dialogType = typeImage
           if (this.dialogController !== null) {
@@ -163,7 +181,10 @@ export struct PublishMultimediaUpdates {
             this.dialogController.open();
           }
         })
-      MenuItem({ startIcon: $r("sys.media.ohos_ic_public_video"), content: $r('app.string.publish_multimedia_updates_video') })
+      MenuItem({
+        startIcon: $r("sys.media.ohos_ic_public_video"),
+        content: $r('app.string.publish_multimedia_updates_video')
+      })
         .onClick(() => {
           this.dialogType = typeVideo
           if (this.dialogController !== null) {
@@ -171,13 +192,19 @@ export struct PublishMultimediaUpdates {
             this.dialogController.open();
           }
         })
-      MenuItem({ startIcon: $r("sys.media.AI_screenshot"), content: $r('app.string.publish_multimedia_updates_review') })
+      MenuItem({
+        startIcon: $r("sys.media.AI_screenshot"),
+        content: $r('app.string.publish_multimedia_updates_review')
+      })
         .onClick(() => {
           promptAction.showToast({
             message: $r('app.string.publish_multimedia_updates_other_function'),
           });
         })
-      MenuItem({ startIcon: $r("sys.media.ohos_ic_public_camera"), content: $r('app.string.publish_multimedia_updates_live') })
+      MenuItem({
+        startIcon: $r("sys.media.ohos_ic_public_camera"),
+        content: $r('app.string.publish_multimedia_updates_live')
+      })
         .onClick(() => {
           promptAction.showToast({
             message: $r('app.string.publish_multimedia_updates_other_function'),
@@ -193,11 +220,11 @@ export struct PublishMultimediaUpdates {
       .bindMenu(this.MyMenu())
       .width($r('app.string.publish_multimedia_updates_layout_40'))
       .height($r('app.string.publish_multimedia_updates_layout_40'))
-      .position({ top:20, right: 5 })
+      .position({ top: 20, right: 5 })
   }
 
   @Builder
-  Camera(){
+  Camera() {
     Image($r('sys.media.ohos_ic_public_camera'))
       .width($r('app.string.publish_multimedia_updates_layout_30'))
       .position({ top: 15, left: 10 })
@@ -241,7 +268,10 @@ export struct PublishMultimediaUpdates {
 
 
           }
-          .padding({ top: $r('app.integer.publish_multimedia_updates_toolbar_padding_top'), bottom: $r('app.integer.publish_multimedia_updates_toolbar_padding_bottom') })
+          .padding({
+            top: $r('app.integer.publish_multimedia_updates_toolbar_padding_top'),
+            bottom: $r('app.integer.publish_multimedia_updates_toolbar_padding_bottom')
+          })
           .height($r('app.string.publish_multimedia_updates_layout_100'))
           .width($r('app.string.publish_multimedia_updates_layout_100'))
         }.tabBar($r('app.string.publish_multimedia_updates_following'))
@@ -278,15 +308,14 @@ export struct PublishMultimediaUpdates {
       .width($r('app.string.publish_multimedia_updates_layout_100'))
       .barWidth($r('app.integer.publish_multimedia_updates_list_barwidth'))
       .barHeight($r('app.integer.publish_multimedia_updates_list_barheight'))
-      .padding({top:$r('app.integer.publish_multimedia_updates_list_bar_padding_top')})
-
+      .padding({ top: $r('app.integer.publish_multimedia_updates_list_bar_padding_top') })
 
     }
     .alignItems(VerticalAlign.Center)
     .height($r('app.string.publish_multimedia_updates_layout_100'))
     .width($r('app.string.publish_multimedia_updates_layout_100'))
 
-    }
   }
+}
 
 

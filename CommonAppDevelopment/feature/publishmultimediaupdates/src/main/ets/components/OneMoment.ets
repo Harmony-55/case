@@ -84,14 +84,12 @@ export struct OneMoment {
           })
         }
 
-        if (this.moment.video && JSON.stringify(this.moment.video) !== JSON.stringify($r("app.media.add_video")))
-
-        {
+        if (this.moment.video && JSON.stringify(this.moment.video) !== JSON.stringify($r("app.media.add_video"))) {
           Column() {
             Video({
               src: this.moment.video,
               controller: this.controller
-              })
+            })
               .width($r('app.integer.publish_multimedia_updates_single_image_width'))
               .height($r('app.integer.publish_multimedia_updates_single_image_height'))
               .borderRadius($r('app.integer.publish_multimedia_updates_single_image_radius'))

@@ -5,52 +5,8 @@
       "value": 1
     },
     {
-      "name": "publish_multimedia_updates_title_fontSize",
-      "value": 20
-    },
-    {
-      "name": "publish_multimedia_updates_title_height",
-      "value": 50
-    },
-    {
-      "name": "publish_multimedia_updates_title_margin_left",
-      "value": 16
-    },
-    {
-      "name": "publish_multimedia_updates_title_line_height",
-      "value": 24
-    },
-    {
-      "name": "publish_multimedia_updates_title_padding_left",
-      "value": 24
-    },
-    {
-      "name": "publish_multimedia_updates_title_padding_right",
-      "value": 24
-    },
-    {
-      "name": "publish_multimedia_updates_title_padding_top",
-      "value": 13
-    },
-    {
-      "name": "publish_multimedia_updates_title_padding_bottom",
-      "value": 9
-    },
-    {
-      "name": "publish_multimedia_updates_name_fontSize",
-      "value": 20
-    },
-    {
       "name": "publish_multimedia_updates_list_divider_margin",
       "value": 12
-    },
-    {
-      "name": "publish_multimedia_updates_name_margin_left",
-      "value": -15
-    },
-    {
-      "name": "publish_multimedia_updates_name_margin_right",
-      "value": 15
     },
     {
       "name": "publish_multimedia_updates_image_group_padding_left",
