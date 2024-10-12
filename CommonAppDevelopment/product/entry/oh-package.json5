@@ -285,5 +285,7 @@
     "@ohos/groupavatar": "file:../../feature/groupavatar",
     // h5缓存案例
     "@ohos/h5cache": "file:../../feature/h5cache",
+    // 组件动态避让
+    "@ohos/keyboardavoid": "file:../../feature/keyboardavoid"
   }
 }

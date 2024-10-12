@@ -604,7 +604,11 @@
     },
     {
       "name": "h5cache",
-      "srcPath": "./feature/h5cache"
+      "srcPath": "./feature/h5cache",
+    },
+    {
+      "name": "keyboardavoid",
+      "srcPath": "./feature/keyboardavoid",
     }
   ]
 }
