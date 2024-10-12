@@ -1363,7 +1363,7 @@ Web({ src: 'https://www.example.com/a.html', controller: this.controller })
 >
 > 当需要更新本地已经生成的编译字节码时，修改cacheOptions参数中的responseHeaders中的E-Tag或Last-Modified响应头对应的值，再次调用接口即可。
 
-[预编译JavaScript生成字节码缓存Demo工程]（../../test/performance/web_import/WebImportPreCompileJS）
+[预编译JavaScript生成字节码缓存Demo工程](../../test/performance/web_import/WebImportPreCompileJS)
 
 **总结**
 
@@ -1710,7 +1710,7 @@ export default class EntryAbility extends UIAbility {
 
 ![](images/web_schemes_registe.png)
 
-[资源拦截替换的JavaScript生成字节码缓存Demo工程]（../../test/performance/web_import/WebImportInterCustomerJS）
+[资源拦截替换的JavaScript生成字节码缓存Demo工程](../../test/performance/web_import/WebImportInterCustomerJS)
 
 **总结（以拦截HTTP协议的JavaScript生成字节码缓存场景性能数据举例）**
 
