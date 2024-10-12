@@ -956,7 +956,7 @@ struct WebComponent {
         .onClick(() => {
           console.info('现在时间是:' + new Date().getTime());
           // 前端页面函数无参时，将param删除。
-          this.webviewController.runJavaScript('htmlTest(param)');
+          this.webviewController.runJavaScript('htmlTestWithParam(param)');
         })
       Button('runJavaScriptCodePassed')
         .onClick(() => {
@@ -971,6 +971,7 @@ struct WebComponent {
 
 前端页面代码：
 ```html
+// html文件路径：src/main/resources/rawfile/index.html
 <!DOCTYPE html>
 <html>
 <body>
@@ -979,7 +980,7 @@ struct WebComponent {
 <script>
   // 调用有参函数时实现。
   var param = "param: JavaScript Hello World!";
-  function htmlTest(param) {
+  function htmlTestWithParam(param) {
     document.getElementById('text').style.color = 'green';
     document.getElementById('text').innerHTML = '现在时间：'+new Date().getTime()
     console.info(param);
@@ -1055,7 +1056,7 @@ struct Index {
           .javaScriptAccess(true)
           .fileAccess(true)
           .onControllerAttached(() => {
-            console.info(this.controller.getWebId());
+            console.info("ndk onControllerAttached webId: " + this.controller.getWebId());
           })
       }.height('80%')
     }
@@ -1065,6 +1066,7 @@ struct Index {
 
 hello.cpp作为应用C++侧业务逻辑代码：
 ```C
+// hello.cpp文件路径：/src/main/cpp/hello.cpp
 //注册对象及方法，发送脚本到H5执行后的回调，解析存储应用侧传过来的实例等代码逻辑这里不进行展示，开发者根据自身业务场景自行实现。
 
 // 发送JS脚本到H5侧执行
@@ -1129,6 +1131,7 @@ Native侧业务代码entry/src/main/cpp/jsbridge_object.h、entry/src/main/cpp/j
 runJS.html作为应用前端页面：
 
 ```html
+// html文件路径：src/main/resources/rawfile/runJS.html
 <!DOCTYPE html>
 <html lang="en-gb">
 <head>
@@ -1866,7 +1869,7 @@ Web({ src: 'https://www.example.com/a.html', controller: this.controller })
 
 使用ArkTS接口实现JSBridge通信
 
-【案例一】
+【反例】
 
 步骤1.只注册同步函数
 ```typescript
@@ -2031,7 +2034,7 @@ struct Index {
 </html>
 ```
 
-【案例二】
+【正例】
 
 步骤1.使用registerJavaScriptProxy或javaScriptProxy注册异步函数或异步同步共存
 ```typescript
@@ -2050,6 +2053,8 @@ Button('Register JavaScript To Window')
       //调用注册接口对象及成员函数，其中同步函数列表必填，空白则需要用[]占位；异步函数列表非必填
       //同步、异步函数都注册
       this.controller.registerJavaScriptProxy(this.testObjtest,"objName",["test"],["asyncTestBool"]);
+       //只注册同步函数
+       this.controller.registerJavaScriptProxy(this.webTestObj,"objTestName",["webTest","webString"]);
       //只注册异步函数，同步函数列表处留空
       this.controller.registerJavaScriptProxy(this.asyncTestObj,"objAsyncName",[],["asyncTest","asyncString"]);
     } catch (error) {
