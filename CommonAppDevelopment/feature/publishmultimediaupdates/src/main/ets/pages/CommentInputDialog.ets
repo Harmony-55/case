@@ -15,7 +15,7 @@
 
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
 
-//  TODO：扁平化ID设置
+// TODO：扁平化ID设置
 const ID_TEXT_INPUT: string = "id_text_input";
 const ID_TEXT_PUSH: string = "id_text_publish";
 
@@ -97,7 +97,7 @@ export struct CommentInputDialog {
           })
           .defaultFocus(true)
           .alignRules({
-            //  TODO：高性能知识点：使用相对布局组件RelativeContainer，子组件通过alignRules接口将父组件或者其他组件设为锚点，可使布局扁平化，有利于性能提升
+            // TODO：高性能知识点：使用相对布局组件RelativeContainer，子组件通过alignRules接口将父组件或者其他组件设为锚点，可使布局扁平化，有利于性能提升
             top: { anchor: "__container__", align: VerticalAlign.Top },
             bottom: { anchor: "__container__", align: VerticalAlign.Bottom },
             left: { anchor: "__container__", align: HorizontalAlign.Start },

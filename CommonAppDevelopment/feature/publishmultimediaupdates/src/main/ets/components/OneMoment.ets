@@ -22,7 +22,7 @@ import resourceManager from '@ohos.resourceManager';
 /**
  * 列表子组件
  */
-//  TODO: 性能知识点：@Reusable复用组件优化，详情请见：https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/best-practices-long-list-0000001728333749#section36781044162218
+// TODO: 性能知识点：@Reusable复用组件优化，详情请见：https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/best-practices-long-list-0000001728333749#section36781044162218
 @Reusable
 @Component
 export struct OneMoment {
