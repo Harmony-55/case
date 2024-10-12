@@ -79,6 +79,12 @@
 
 **下面是详细的案例列表：**
 
+#### 152.自定义动效tab （1010更新）
+
+本示例介绍使用TextInput组件和LazyForEach实现拉起软键盘组件动态避让场景。[详细说明文档](./CommonAppDevelopment/feature/keyboardavoid/README.md)
+
+<img src="E:/sample/cases_1/CommonAppDevelopment/product/entry/src/main/resources/base/media/keyboard_avoid.gif" width="200">
+
 #### 151.自定义动效tab （1009更新）
 
 本示例介绍使用List、Text等组件，以及animateTo等接口实现自定义Tab效果。[详细说明文档](./CommonAppDevelopment/feature/customanimationtab/README.md)
