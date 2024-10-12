@@ -6,6 +6,8 @@
     "pages/UsingWordBreak",
     "pages/UsingZeroWidthSpace",
     "pages/GetAnonymousIdSync",
-    "pages/GetAnonymousId"
+    "pages/GetAnonymousId",
+    "pages/RuntimeInterface",
+    "pages/LocalizationKitInterface"
   ]
 }
