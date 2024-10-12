@@ -351,6 +351,8 @@ LazyForEach数据懒加载可以通过设置cachedCount属性来指定缓存数�
      releaseVideo(this.avPlayer, this.curIndex, this.index);
    }
    ```
+## 完整示例
+[在线短视频流畅切换](../../test/performance/quick_switch_short_video)
 
 ## 参考文档
 
