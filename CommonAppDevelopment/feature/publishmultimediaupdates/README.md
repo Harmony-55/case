@@ -46,15 +46,15 @@
       async getPictureFromAlbum() {
         // 拉起相册，选择图片
         let PhotoSelectOptions = new photoAccessHelper.PhotoSelectOptions();
-        //选择图库内媒体资源种类
+        // 选择图库内媒体资源种类
         PhotoSelectOptions.MIMEType = photoAccessHelper.PhotoViewMIMETypes.IMAGE_TYPE;
-        //设置最大媒体文件选择数量
+        // 设置最大媒体文件选择数量
         PhotoSelectOptions.maxSelectNumber = this.maxSelectMedia;
-        //创建photoPicker
+        // 创建photoPicker
         let photoPicker = new photoAccessHelper.PhotoViewPicker();
-        //使用photoAccessHelper获取媒体资源信息
+        // 使用photoAccessHelper获取媒体资源信息
         let photoSelectResult: photoAccessHelper.PhotoSelectResult = await photoPicker.select(PhotoSelectOptions);
-        //获取对应资源文件uri地址
+        // 获取对应资源文件uri地址
         this.selectedImages = photoSelectResult.photoUris[0];
     
       } 
