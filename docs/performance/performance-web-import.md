@@ -578,7 +578,7 @@ struct Index {
       url: string = 'https://www.example.com';
       controller: WebviewController = new webview.WebviewController();
     }
-
+    
     // 调用onActive，开启渲染
     @Builder
     function WebBuilder(data:Data) {
@@ -595,9 +595,9 @@ struct Index {
           })
       }
     }
-
+    
     let wrap = wrapBuilder<Data[]>(WebBuilder);
-
+    
     // 用于控制和反馈对应的NodeContainer上的节点的行为，需要与NodeContainer一起使用
     export class myNodeController extends NodeController {
       private rootnode: BuilderNode<Data[]> | null = null;
@@ -625,17 +625,17 @@ struct Index {
       aboutToResize(size: Size) {
         console.log('aboutToResize width : ' + size.width  +  ' height : ' + size.height )
       }
-
+    
       // 当controller对应的NodeContainer在Appear的时候进行回调
       aboutToAppear() {
         console.log('aboutToAppear')
       }
-
+    
       // 当controller对应的NodeContainer在Disappear的时候进行回调
       aboutToDisappear() {
         console.log('aboutToDisappear')
       }
-
+    
       // 此函数为自定义函数，可作为初始化函数使用
       // 通过UIContext初始化BuilderNode，再通过BuilderNode中的build接口初始化@Builder中的内容
       initWeb(url:string, uiContext:UIContext, control:WebviewController) {
@@ -653,7 +653,7 @@ struct Index {
     let NodeMap:Map<string, myNodeController | undefined> = new Map();
     // 创建Map保存所需要的WebViewController
     let controllerMap:Map<string, WebviewController | undefined> = new Map();
-
+    
     // 初始化需要UIContext 需在Ability获取
     export const createNWeb = (url: string, uiContext: UIContext) => {
       // 创建NodeController
@@ -675,7 +675,7 @@ struct Index {
     // 使用NodeController的Page页
     // Index.ets
     import {createNWeb, getNWeb} from './common';
-
+    
     @Entry
     @Component
     struct Index {
@@ -1363,7 +1363,7 @@ Web({ src: 'https://www.example.com/a.html', controller: this.controller })
 >
 > 当需要更新本地已经生成的编译字节码时，修改cacheOptions参数中的responseHeaders中的E-Tag或Last-Modified响应头对应的值，再次调用接口即可。
 
-
+[预编译JavaScript生成字节码缓存Demo工程]（../../test/performance/web_import/WebImportPreCompileJS）
 
 **总结**
 
@@ -1710,6 +1710,7 @@ export default class EntryAbility extends UIAbility {
 
 ![](images/web_schemes_registe.png)
 
+[资源拦截替换的JavaScript生成字节码缓存Demo工程]（../../test/performance/web_import/WebImportInterCustomerJS）
 
 **总结（以拦截HTTP协议的JavaScript生成字节码缓存场景性能数据举例）**
 
