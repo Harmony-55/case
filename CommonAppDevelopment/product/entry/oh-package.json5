@@ -286,6 +286,8 @@
     // h5缓存案例
     "@ohos/h5cache": "file:../../feature/h5cache",
     // 多媒体发布
-    "@ohos/publishmultimediaupdates": "file:../../feature/publishmultimediaupdates"
+    "@ohos/publishmultimediaupdates": "file:../../feature/publishmultimediaupdates",
+    // 组件随软键盘弹出避让案例
+    "@ohos/keyboardavoid": "file:../../feature/keyboardavoid"
   }
 }
