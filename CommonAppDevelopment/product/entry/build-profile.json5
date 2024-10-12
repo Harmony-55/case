@@ -159,7 +159,8 @@
           "@ohos/addressrecognize",
           "@ohos/groupavatar",
           "@ohos/h5cache",
-          "@ohos/publishmultimediaupdates"
+          "@ohos/publishmultimediaupdates",
+          "@ohos/keyboardavoid"
         ]
       }
     }
