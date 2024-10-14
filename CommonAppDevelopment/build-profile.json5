@@ -1,6 +1,5 @@
 {
   "app": {
-    "signingConfigs": [],
     "products": [
       {
         "name": "default",
@@ -621,6 +620,10 @@
     {
       "name": "keyboardavoid",
       "srcPath": "./feature/keyboardavoid",
+    },
+    {
+      "name": "mapthumbtack",
+      "srcPath": "./feature/mapthumbtack"
     }
   ]
 }
