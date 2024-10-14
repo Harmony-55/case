@@ -132,8 +132,8 @@
             "codeInfo": {
               "casePath": "CommonAppDevelopment/feature/customanimationtab/",
               "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
-              "insertCode": "CustomAnimationTabViewComponent()",
-              "importCode": "import { CustomAnimationTabViewComponent } from 'customanimationtab';",
+              "insertCode": "CustomAnimationTabView()",
+              "importCode": "import { CustomAnimationTabView } from 'customanimationtab';",
               "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用List、Text等组件，以及animateTo等接口实现自定义Tab效果。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/customanimationtab/README.md\n       */",
               "napi": false
             }
