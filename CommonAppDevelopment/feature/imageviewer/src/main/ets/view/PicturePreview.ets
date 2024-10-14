@@ -26,17 +26,26 @@ import { PicturePreviewImage } from './PicturePreviewImage';
  */
 @Component
 export struct PicturePreview {
-  context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
+  // 滑动方向
   @Prop listDirection: Axis = Axis.Vertical;
-  listIndex: number = 0;
-  listMaxLength: number = 0;
-  listScroll: ListScroller = new ListScroller();
-  listSpace: number = 10;
-  @State listBGColor: Color = Color.White;
+  // 外部传入的图片数据
   @Link @Watch('getListMaxLength') imageList: string[];
+  // 背景颜色
+  @State listBGColor: Color = Color.White;
+  // 图片懒加载数据源
   @State lazyImageList:CommonLazyDataSourceModel<string> = new CommonLazyDataSourceModel();
-  listAnimationDuration:number = 500;
+  // 当前视图下标
+  private listIndex: number = 0;
+  // 图片数量
+  private listMaxLength: number = 0;
+  // list 滑动控制器
+  private listScroll: ListScroller = new ListScroller();
+  // list间距
+  private listSpace: number = 10;
+  // list滑动动画时长
+  private listAnimationDuration:number = 500;
 
+  // 获取图片数量和设置懒加载图片数据
   getListMaxLength() {
     this.listMaxLength = this.imageList.length;
     this.lazyImageList.pushAll(this.imageList)
@@ -48,11 +57,6 @@ export struct PicturePreview {
     let principalAxisSize = this.listDirection === Axis.Horizontal ? WIN_SIZE.width : WIN_SIZE.height
     let principalAxisOffset = principalAxisSize * this.listIndex;
     let calculatedOffset = offset + principalAxisOffset;
-    // if(offset>0){
-    //   calculatedOffset -= this.listSpace
-    // }else{
-    //   calculatedOffset += this.listSpace
-    // }
     this.listScroll.scrollTo({
       yOffset: this.listDirection === Axis.Horizontal ? 0 : calculatedOffset,
       xOffset: this.listDirection === Axis.Horizontal ? calculatedOffset : 0,
@@ -107,7 +111,9 @@ export struct PicturePreview {
           .width("100%")
         })
       }
+      .width("100%")
       .height("100%")
+      .cachedCount(1)
       .listDirection(this.listDirection)
       .scrollBar(BarState.Off)
       .backgroundColor(this.listBGColor)
@@ -115,7 +121,7 @@ export struct PicturePreview {
         this.listBGColor = this.listBGColor === Color.White ? Color.Black : Color.White;
       })
       .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
-      // TODO：注意：边框不可去除,这一步是为了防止鸿蒙定位Y轴上移,等待华为修复
+      // 注意：边框不可去除,这一步是为了防止鸿蒙定位Y轴上移,等待华为修复
       .borderWidth(1)
       .borderColor(Color.Transparent)
     }

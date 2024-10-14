@@ -19,7 +19,6 @@ import { OffsetModel } from '../model/OffsetModel';
 import { ScaleModel } from '../model/ScaleModel';
 import { runWithAnimation, simplestRotationQuarter } from '../utils/FuncUtils';
 import { windowSizeManager } from '../utils/Managers';
-import { BusinessError } from '@kit.BasicServicesKit';
 import { RotateModel } from '../model/RotateModel';
 import { constrainOffsetAndAnimation, getImgSize, getMaxAllowedOffset, ImageWH } from '../utils/Constrain';
 
@@ -27,6 +26,23 @@ import { constrainOffsetAndAnimation, getImgSize, getMaxAllowedOffset, ImageWH }
 @Reusable
 @Component
 export struct PicturePreviewImage {
+  // 图片滑动多大距离需要切换图片
+  @Prop TogglePercent: number = 0.2;
+  // 图片滑动从哪个方向判断是否需要切换
+  @Require @Prop listDirection: Axis;
+  // 当前图片下标
+  @Prop imageIndex: number = 0;
+  // 最多几张图片
+  @Prop imageMaxLength: number = 0;
+  // 当前背景色
+  @Link listBGColor: Color;
+  // 图片显示的地址
+  @Prop imageUrl: string = '';
+  // 设置偏移尺寸
+  setListOffset: (offset: number, animationDuration?: number) => void =
+    (offset: number, animationDuration?: number) => {};
+  // 切换图片
+  setListToIndex: (index: number) => void = (index: number) => {};
   // 图片旋转信息
   @State imageRotateInfo: RotateModel = new RotateModel();
   // 图片缩放信息
@@ -41,29 +57,13 @@ export struct PicturePreviewImage {
   @State imageOffsetInfo: OffsetModel = new OffsetModel(0, 0);
   // 记录偏移时控制list的偏移量
   @State imageListOffset: number = 0;
-  // 图片滑动多大距离需要切换图片
-  @Prop TogglePercent: number = 0.2;
-  // 图片滑动从哪个方向判断是否需要切换
-  @Require @Prop listDirection: Axis;
   // 图片原始宽高比
-  imageWHRatio: number = 0;
-  // 当前图片下标
-  @Prop imageIndex: number = 0;
-  // 最多几张图片
-  @Prop imageMaxLength: number = 0;
-  // 当前背景色
-  @Link listBGColor: Color;
-  @Prop imageUrl: string = '';
-  setListOffset: (offset: number, animationDuration?: number) => void =
-    (offset: number, animationDuration?: number) => {
-    };
-  setListToIndex: (index: number) => void = (index: number) => {
-  };
+  private imageWHRatio: number = 0;
   // 保存手指移动位置 -- 减少重复触发计算
-  eventOffsetX: string = '';
-  eventOffsetY: string = '';
-  restImageAnimation:number = 300;
-
+  private eventOffsetX: string = '';
+  private eventOffsetY: string = '';
+  // 图片恢复的动画时长
+  private restImageAnimation: number = 300;
 
   /**
    * 根据图片宽高比及窗口大小计算图片的默认宽高，即，图片最适配屏幕的大小
@@ -105,7 +105,7 @@ export struct PicturePreviewImage {
    * 设置当前图片的相关信息：uri、whRatio、pixelMap、fitWH、defaultSize、maxScaleValue
    * TODO：知识点：提前获取图片的信息，以进行Image组件的尺寸设置及后续的相关计算
    */
-  initCurrentImageInfo(event:ImageLoadResult): void {
+  initCurrentImageInfo(event: ImageLoadResult): void {
     let imageW = event.width;
     let imageH = event.height;
     let windowSize = windowSizeManager.get();
@@ -202,7 +202,6 @@ export struct PicturePreviewImage {
       }
     }
     this.imageListOffset = 0;
-    // return [false, false, false, false];
   }
 
   // 设置交叉轴位置
@@ -210,28 +209,28 @@ export struct PicturePreviewImage {
     // list当前没有在移动 &&  交叉轴时候如果没有放大也不移动
     let isScale = this.imageScaleInfo.scaleValue !== this.imageScaleInfo.defaultScaleValue;
     if (this.imageListOffset === 0 && isScale) {
-      //  获取交叉轴方向
+      // 获取交叉轴方向
       let direction: "X" | "Y" = this.listDirection === Axis.Horizontal ? "Y" : "X";
       // 获取交叉轴中对应的是 width 还是 height
       let imageWH = this.listDirection === Axis.Horizontal ? ImageWH.height : ImageWH.width;
-      //   获取手指在主轴移动偏移量
+      // 获取手指在主轴移动偏移量
       let offset = event[`offset${direction}`];
       // 获取图片最后一次在主轴移动的数据
       let lastOffset = imageWH === ImageWH.width ? this.imageOffsetInfo.lastX : this.imageOffsetInfo.lastY;
       // 计算当前移动后偏移量结果
       let calculatedOffset = lastOffset + offset;
-      //  设置交叉轴数据
+      // 设置交叉轴数据
       this.setCurrentOffsetXY(imageWH, calculatedOffset)
     }
   }
 
   // 设置主轴位置
   setPrincipalAxis(event: GestureEvent) {
-    //  获取主轴方向
+    // 获取主轴方向
     let direction: "X" | "Y" = this.listDirection === Axis.Horizontal ? "X" : "Y";
     // 获取主轴中对应的是 width 还是 height
     let imageWH = this.listDirection === Axis.Horizontal ? ImageWH.width : ImageWH.height;
-    //   获取手指在主轴移动偏移量
+    // 获取手指在主轴移动偏移量
     let offset = event[`offset${direction}`];
     // 获取图片最后一次在主轴移动的数据
     let lastOffset = imageWH === ImageWH.width ? this.imageOffsetInfo.lastX : this.imageOffsetInfo.lastY;
@@ -245,13 +244,13 @@ export struct PicturePreviewImage {
     // 计算当前移动后偏移量结果
     let calculatedOffset = lastOffset + offset;
     if (offset < 0) {
-      //  左滑
+      // 左滑
       if ((this.imageIndex >= this.imageMaxLength - 1) || (calculatedOffset >= -maxAllowedOffset)) {
         // 当是最后一个元素 或者 当前移动没有抵达边缘时候触发
         this.setCurrentOffsetXY(imageWH, calculatedOffset)
       }
     } else if (offset > 0) {
-      //  右滑
+      // 右滑
       if ((this.imageIndex === 0) || (calculatedOffset <= maxAllowedOffset)) {
         // 当是第一个元素 或者 当前移动没有抵达边缘时候触发
         this.setCurrentOffsetXY(imageWH, calculatedOffset)
@@ -260,12 +259,12 @@ export struct PicturePreviewImage {
 
 
     if ((calculatedOffset > maxAllowedOffset) && (this.imageIndex !== 0)) {
-      //  右滑 -- 当前滑动超过最大值时 并且 不是第一个元素去设置list偏移量显“下一张”图片
+      // 右滑 -- 当前滑动超过最大值时 并且 不是第一个元素去设置list偏移量显“下一张”图片
       let listOffset = calculatedOffset - maxAllowedOffset;
       this.setListOffset(-listOffset)
       this.imageListOffset = listOffset;
     } else if ((calculatedOffset < -maxAllowedOffset) && (this.imageIndex < this.imageMaxLength - 1)) {
-      //   左滑 -- 当前滑动超过最大值时 并且 不是最后一个元素去设置list偏移量显“下一张”图片
+      // 左滑 -- 当前滑动超过最大值时 并且 不是最后一个元素去设置list偏移量显“下一张”图片
       let listOffset = calculatedOffset + maxAllowedOffset;
       this.setListOffset(Math.abs(listOffset))
       this.imageListOffset = listOffset;
@@ -281,7 +280,6 @@ export struct PicturePreviewImage {
       this.imageOffsetInfo.currentY = offset;
     }
   }
-
 
   build() {
     Stack() {
@@ -299,7 +297,7 @@ export struct PicturePreviewImage {
           x: this.imageOffsetInfo.currentX,
           y: this.imageOffsetInfo.currentY
         })
-        .onComplete((event:ImageLoadResult) => {
+        .onComplete((event: ImageLoadResult) => {
           if (event) {
             this.initCurrentImageInfo(event)
           }
@@ -312,7 +310,7 @@ export struct PicturePreviewImage {
     .gesture(
       GestureGroup(
         GestureMode.Exclusive,
-        // TODO：知识点：双击切换图片大小
+        // 双击切换图片大小
         TapGesture({ count: 2 })
           .onAction(() => {
             let fn: Function;
@@ -331,14 +329,14 @@ export struct PicturePreviewImage {
               }
             } else {
               fn = () => {
-                //   这里是正常状态 -- 需要放大
-                //   获取放大倍数
+                // 这里是正常状态 -- 需要放大
+                // 获取放大倍数
                 const ratio: number = this.calcFitScaleRatio(this.imageDefaultSize, windowSizeManager.get());
-                //   设置当前放大倍数
+                // 设置当前放大倍数
                 this.imageScaleInfo.scaleValue = ratio;
-                //   重置偏移量
+                // 重置偏移量
                 this.imageOffsetInfo.reset();
-                //  设置矩阵元素
+                // 设置矩阵元素
                 this.matrix = matrix4.identity().scale({
                   x: ratio,
                   y: ratio,
@@ -352,15 +350,8 @@ export struct PicturePreviewImage {
             }
             runWithAnimation(fn);
           }),
-        // // 单击切换背景色
-        // TapGesture({ count: 1 }).onAction(() => {
-        //   // 点击图片区域切换
-        //   runWithAnimation(() => {
-        //     this.listBGColor = this.listBGColor === Color.White ? Color.Black : Color.White;
-        //   });
-        // }),
-        // TODO：知识点：滑动图片
-        PanGesture({ fingers: 1 })// TODO：需求：默认大小下左右滑动应当是切换图片
+        // 滑动图片
+        PanGesture({ fingers: 1 })
           .onActionUpdate((event: GestureEvent) => {
             if (this.imageWH != ImageWH.default) {
               this.setCrossAxis(event)
@@ -373,11 +364,11 @@ export struct PicturePreviewImage {
           })
       ),
     )
-  //   两根手指操作
+    // 两根手指操作
     .gesture(
       GestureGroup(
         GestureMode.Parallel,
-        // TODO：知识点：双指旋转图片
+        // 双指旋转图片
         RotationGesture({ angle: this.imageRotateInfo.startAngle })
           .onActionUpdate((event: GestureEvent) => {
             let angle = this.imageRotateInfo.lastRotate + event.angle
@@ -419,8 +410,7 @@ export struct PicturePreviewImage {
         PinchGesture({ fingers: 2, distance: 1 })
           .onActionUpdate((event: GestureEvent) => {
             let scale = this.imageScaleInfo.lastValue * event.scale;
-            // TODO：知识点：缩放时不允许大于最大缩放因子+额外缩放因子，不允许小于默认大小-额外缩放因子，额外缩放因子用于提升用户体验
-            // 问题： 额外缩放因子为什么要 +1 ？
+            // TODO：知识点：缩放时不允许大于最大缩放因子+额外缩放因子，不允许小于默认大小-额外缩放因子，额外缩放因子用于提升用户体验4
             if (scale > this.imageScaleInfo.maxScaleValue *
               (1 + this.imageScaleInfo.extraScaleValue)
             ) {
@@ -447,9 +437,7 @@ export struct PicturePreviewImage {
 
           })
           .onActionEnd((event: GestureEvent) => {
-            /**
-             * TODO：知识点：当小于默认大小时，恢复为默认大小
-             */
+            // TODO：知识点：当小于默认大小时，恢复为默认大小4
             if (this.imageScaleInfo.scaleValue < this.imageScaleInfo.defaultScaleValue) {
               runWithAnimation(() => {
                 this.imageScaleInfo.reset();
@@ -480,7 +468,6 @@ export struct PicturePreviewImage {
             }
             this.imageScaleInfo.stash();
           })
-
       )
     )
   }

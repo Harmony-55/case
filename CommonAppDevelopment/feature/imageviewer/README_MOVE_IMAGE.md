@@ -22,62 +22,62 @@
     ```typescript
     @State matrix: matrix4.Matrix4Transit = matrix4.identity().copy();
     Image(this.imageUrl)
-        .transform(this.matrix)
+      .transform(this.matrix)
     ```
 2. 使用offset属性对图片进行偏移。详情见[PicturePreviewImage.ets](./src/main/ets/view/PicturePreviewImage.ets)。
     ```typescript
     @State imageOffsetInfo: OffsetModel = new OffsetModel(0, 0);
     Image(this.imageUrl)
-        .offset({
-            x: this.imageOffsetInfo.currentX,
-            y: this.imageOffsetInfo.currentY
-        })
+      .offset({
+          x: this.imageOffsetInfo.currentX,
+          y: this.imageOffsetInfo.currentY
+      })
     ```
 3. Image的objectFit属性设置为Cover，锁定图片宽高比，并使其能够超出父组件边界显示。详情见[PicturePreviewImage.ets](./src/main/ets/view/PicturePreviewImage.ets)。
    ```typescript
    Image(this.imageUrl)
-       .objectFit(ImageFit.Cover)
+     .objectFit(ImageFit.Cover)
    ```
 4. 提前计算图片信息，并通过Image的宽或高配合aspectRatio设置默认尺寸。详情见[PicturePreviewImage.ets](./src/main/ets/view/PicturePreviewImage.ets)。
    ```typescript
    Image(this.imageUrl)
-      .width(this.fitWH === "width" ? $r("app.string.image_default_width") : undefined)
-      .height(this.fitWH === "height" ? $r("app.string.image_default_height") : undefined)
-      .aspectRatio(this.imageWHRatio)
-      .onComplete((event) => {
-          if (event) {
-            let imageW = event.width;
-            let imageH = event.height;
-            let windowSize = windowSizeManager.get();
-            // 图片宽高比
-            this.imageWHRatio = imageW / imageH;
-            // 图片默认大小
-            this.imageDefaultSize = this.calcImageDefaultSize(this.imageWHRatio, windowSize);
-            // 图片宽度 等于 视口宽度 则图片使用宽度适配 否则 使用 高度适配
-            if (this.imageDefaultSize.width === windowSize.width) {
-              this.imageWH = ImageWH.width;
-            } else {
-              this.imageWH = ImageWH.height;
-            }
-            /**
-             * 1.5 的基本倍数上添加 撑满全屏需要多少倍数
-             * 1.5 是初始化时候给的值
-             *      在1.5上面加是为了让图片可以放的更大
-             */
-            this.imageScaleInfo.maxScaleValue += this.imageWH === ImageWH.width ?
-              (windowSize.height / this.imageDefaultSize.height) :
-              (windowSize.width / this.imageDefaultSize.width);
+    .width(this.fitWH === "width" ? $r("app.string.image_default_width") : undefined)
+    .height(this.fitWH === "height" ? $r("app.string.image_default_height") : undefined)
+    .aspectRatio(this.imageWHRatio)
+    .onComplete((event) => {
+        if (event) {
+          let imageW = event.width;
+          let imageH = event.height;
+          let windowSize = windowSizeManager.get();
+          // 图片宽高比
+          this.imageWHRatio = imageW / imageH;
+          // 图片默认大小
+          this.imageDefaultSize = this.calcImageDefaultSize(this.imageWHRatio, windowSize);
+          // 图片宽度 等于 视口宽度 则图片使用宽度适配 否则 使用 高度适配
+          if (this.imageDefaultSize.width === windowSize.width) {
+            this.imageWH = ImageWH.width;
+          } else {
+            this.imageWH = ImageWH.height;
           }
-     })
+          /**
+           * 1.5 的基本倍数上添加 撑满全屏需要多少倍数
+           * 1.5 是初始化时候给的值
+           *      在1.5上面加是为了让图片可以放的更大
+           */
+          this.imageScaleInfo.maxScaleValue += this.imageWH === ImageWH.width ?
+            (windowSize.height / this.imageDefaultSize.height) :
+            (windowSize.width / this.imageDefaultSize.width);
+        }
+    })
    ```
 5. 通过滑动手势来处理图片位置和边界判定。详情见[PicturePreviewImage.ets](./src/main/ets/view/PicturePreviewImage.ets)。
    ```typescript
    Image(this.imageUrl)
-      .gesture(
+    .gesture(
       GestureGroup(
         GestureMode.Exclusive,
         // TODO：知识点：滑动图片
-        PanGesture({ fingers: 1 })// TODO：需求：默认大小下左右滑动应当是切换图片
+        PanGesture({ fingers: 1 })
           .onActionUpdate((event: GestureEvent) => {
             if (this.imageWH != ImageWH.default) {
               this.setCrossAxis(event)
@@ -95,7 +95,7 @@
 6. 通过旋转手势来处理图片旋转方向。详情见[PicturePreviewImage.ets](./src/main/ets/view/PicturePreviewImage.ets)。
    ```typescript
    Image(this.imageUrl)
-      .gesture(
+    .gesture(
       GestureGroup(
         GestureMode.Exclusive,
         // TODO：知识点：双指旋转图片
@@ -163,9 +163,9 @@ imageviewer                                     // har类型
 |---|---PicturePreviewImage.ets                 // 视图层-单张图片的显示组件
 ```
 
-### 其他
+### 待优化
 
-1. TODO：增强需求：旋转后 y 轴移动，在某些时刻会卡顿一下，推测是边界判断有问题
+1. 旋转后 y 轴移动，在某些时刻会卡顿一下，推测是边界判断有问题
 
 
 ### 参考资料
