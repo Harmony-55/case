@@ -79,11 +79,11 @@
 
 **下面是详细的案例列表：**
 
-#### 152.自定义动效tab （1010更新）
+#### 152.组件随软键盘弹出避让案例 （1011更新）
 
 本示例介绍使用TextInput组件和LazyForEach实现拉起软键盘组件动态避让场景。[详细说明文档](./CommonAppDevelopment/feature/keyboardavoid/README.md)
 
-<img src="E:/sample/cases_1/CommonAppDevelopment/product/entry/src/main/resources/base/media/keyboard_avoid.gif" width="200">
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/keyboard_avoid.gif" width="200">
 
 #### 151.自定义动效tab （1009更新）
 
@@ -1127,6 +1127,7 @@ TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不�
    |   |---h5cache                           // H5页面资源离线缓存案例
    |   |---addressrecognize                  // AI图片文字智能识别案例
    |   |---groupavatar                       // 群头像拼接案例
+   |   |---keyboardavoid                     // 组件随软键盘弹出避让案例
    |---libs
    |---product 
    |   |---entry                             // 产品定制层-应用入口
