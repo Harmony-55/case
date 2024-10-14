@@ -16,7 +16,6 @@
 /**
  * 基础接口
  *
- * @since 1.0
  */
 export interface BaseInterface {
   // 当前选中的页签索引

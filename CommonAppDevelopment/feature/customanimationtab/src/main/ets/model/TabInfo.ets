@@ -17,7 +17,6 @@ import { TabBarItemInterface } from './TabBarItemInterface';
 /**
  * 构建一个Tab项所需要的信息
  *
- * @since 1.0
  */
 export class TabInfo {
   // tab项标题(页签内容)
