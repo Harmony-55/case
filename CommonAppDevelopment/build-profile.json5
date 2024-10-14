@@ -621,6 +621,10 @@
     {
       "name": "keyboardavoid",
       "srcPath": "./feature/keyboardavoid",
+    },
+    {
+      "name": "patternlock",
+      "srcPath": "./feature/patternlock"
     }
   ]
 }
