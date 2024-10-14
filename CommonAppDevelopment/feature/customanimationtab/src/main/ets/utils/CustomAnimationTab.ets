@@ -415,9 +415,9 @@ export struct CustomAnimationTab {
       .alignRules({
         top: this.tabBarAttribute!.barVertical === BarPosition.Start ?
           { anchor: "__container__", align: VerticalAlign.Top } :
-          null,
+          undefined ,
         bottom: this.tabBarAttribute!.barVertical === BarPosition.Start ?
-          null :
+          undefined :
           { anchor: "__container__", align: VerticalAlign.Bottom},
         right: { anchor: "__container__", align: HorizontalAlign.End },
         left: { anchor: "__container__", align: HorizontalAlign.Start }
