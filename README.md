@@ -79,6 +79,12 @@
 
 **下面是详细的案例列表：**
 
+#### 153.图形锁屏案例 （1015更新）
+
+本示例介绍使用[图案密码锁组件](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-basic-components-patternlock-V5)与[振动接口](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-vibrator-V5)实现图形锁屏场景。该场景多用于桌面及系统类应用。[详细说明文档](./CommonAppDevelopment/feature/patternlock/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/pattern_lock.gif" width="200">
+
 #### 152.组件随软键盘弹出避让案例 （1011更新）
 
 本示例介绍使用TextInput组件和LazyForEach实现拉起软键盘组件动态避让场景。[详细说明文档](./CommonAppDevelopment/feature/keyboardavoid/README.md)
@@ -1128,6 +1134,7 @@ TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不�
    |   |---addressrecognize                  // AI图片文字智能识别案例
    |   |---groupavatar                       // 群头像拼接案例
    |   |---keyboardavoid                     // 组件随软键盘弹出避让案例
+   |   |---patternlock                       // 图形锁屏案例
    |---libs
    |---product 
    |   |---entry                             // 产品定制层-应用入口
