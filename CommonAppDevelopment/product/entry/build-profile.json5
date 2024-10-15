@@ -160,7 +160,8 @@
           "@ohos/groupavatar",
           "@ohos/h5cache",
           "@ohos/publishmultimediaupdates",
-          "@ohos/keyboardavoid"
+          "@ohos/keyboardavoid",
+          "@ohos/patternlock"
         ]
       }
     }
