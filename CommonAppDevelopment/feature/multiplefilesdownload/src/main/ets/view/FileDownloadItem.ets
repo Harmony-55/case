@@ -17,16 +17,29 @@ import { logger } from '@ohos/base';
 import { BusinessError } from '@ohos.base';
 import common from '@ohos.app.ability.common'; // 导入依赖资源context模块
 import request from '@ohos.request'; // 导入上传下载模块
+import { downloadFilesData } from '../datasource/dataType';
+import { getFileNameFromUrl } from '../datasource/commonUtils';
 
 const TAG = 'Multiple_Files_Download';
 const BYTE_CONVERSION: number = 1024; // 字节转换
 const INIT_PROGRESS: number = 0; // 进度条初始值
 const context = getContext(this) as common.UIAbilityContext; // 获取当前页面的上下文
 
-// 从下载链接获取文件名。这里以简单包含文件名的下载链接为例。
-function getFileNameFromUrl(url: string): string {
-  const segments = url.split('/'); // 将URL字符串按照'/'字符进行分割,返回一个数组。
-  return segments.pop() || '未知文件名'; // 使用pop方法从数组的末尾返回最后一个元素。
+
+// 配置下载参数，这里以简单配置url为例
+function downloadConfig(downloadUrl: string): request.agent.Config {
+  // TODO 知识点：配置下载参数。一个下载任务需要配置对应一套下载参数request.agent.Config。本例中使用downloadConfig方法简单配置了下载文件的url，实际业务中请按实际情况按需配置。
+  const config: request.agent.Config = {
+    action: request.agent.Action.DOWNLOAD, // 配置任务选项，这里配置为下载任务
+    url: downloadUrl, // 配置下载任务url
+    overwrite: true, // 下载过程中路径已存在时的解决方案选择。true表示覆盖已存在的文件
+    method: 'GET', // HTTP标准方法。下载时，使用GET或POST。
+    saveas: './', // 这里'./'表示下载至应用当前缓存路径下。
+    mode: request.agent.Mode.BACKGROUND, // 任务模式设置后台任务。
+    gauge: true, // 后台任务的过程进度通知策略，仅应用于后台任务。true表示发出每个进度已完成或失败的通知。
+    retry: false, // 默认为true，如果没有网络或者网络不满足时，会自动暂停waiting，等网络满足时进行一次重试。设置为false时，没网直接走失败回调
+  };
+  return config;
 }
 
 // 单个下载任务
@@ -58,23 +71,38 @@ export struct FileDownloadItem {
   @State sCurrentDownloadSize: string = "-";
   // 当前已下载数据量。类型数值
   @State nCurrentDownloadSize: number = 0;
+  // 下载文件数据
+  @ObjectLink fileDataInfo: downloadFilesData;
+  // 下载历史列表
+  @Link historyArray: downloadFilesData[];
+  // 下载列表
+  @Link downloadFileArray: downloadFilesData[];
   // 下载任务完成回调
   private completedCallback = (progress: request.agent.Progress) => {
     // 下载状态设置为下载完成
     this.state = "下载完成";
+    // 获取下载完成的时间
+    const downloadTime = new Date().getTime();
+    // 下载完成时更改对应数据源中的下载状态与下载时间
+    this.getFileStatusAndTime(1, downloadTime);
+
     if (this.sFileSize === '未知大小') {
       // 如果下载url文件的服务器采用chunk分块传输文件数据，是获取不到下载文件总大小的。对于这种下载文件大小无法获取到的情况，
       // 本例中下载进度条展示效果是初始未下载时进度为0，总进度为1，当文件下载完成时下载进度值改成1，表示下载完成，同步更新显示到进度条上。
       this.nCurrentDownloadSize = 1;
     }
     // 文件下载完成，待下载任务数量减1
-    this.downloadCount--;
+    if(this.downloadCount > 0) {
+      this.downloadCount--;
+    }
     // 隐藏下载状态图标
     this.isShow = false;
   }
   // 下载任务失败回调。任务下载失败一般是由于网络不好，底层重试也失败后进入该下载失败回调。如果网络没问题，建议重新下载再试。
   private failedCallback = (progress: request.agent.Progress) => {
     this.state = "下载失败";
+    // 下载失败时更改对应数据源中的下载状态
+    this.getFileStatusAndTime(2);
     // 当所有任务下载失败时，"全部暂停"状态重置为"全部开始"。
     this.downloadFailCount++;
     if (this.downloadFailCount === this.downloadCount) {
@@ -142,8 +170,27 @@ export struct FileDownloadItem {
   }
 
   aboutToAppear(): void {
+    // 初始化下载配置
+    this.downloadConfig = downloadConfig(this.fileDataInfo.url)
+
     // 从下载链接获取文件名
-    this.fileName = getFileNameFromUrl(this.downloadConfig.url);
+    this.fileName = getFileNameFromUrl(this.fileDataInfo.url);
+
+    console.log(`data: ${this.downloadConfig.data}`);
+  }
+
+  // 文件下载成功时更改文件状态与时间；下载失败时更改文件的状态
+  getFileStatusAndTime(status: number, time?: number) {
+    this.fileDataInfo.fileStatus = status;
+    if(time) {
+      this.fileDataInfo.downloadTime = time;
+      // 下载成功加入到下载历史列表
+      this.historyArray.push(this.fileDataInfo);
+      // 下载列表删除下载成功的数据
+      this.downloadFileArray = this.downloadFileArray.filter((item:downloadFilesData) => {
+        return item.id !== this.fileDataInfo.id;
+      });
+    }
   }
 
   // 监听是否开始下载/暂停下载
