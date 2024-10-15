@@ -67,6 +67,34 @@
     {
       "name": "multiple_files_download_margin_top_thirty",
       "value": 30
+    },
+    {
+      "name": "multiple_files_download_margin_left_four",
+      "value": 4
+    },
+    {
+      "name": "multiple_files_download_padding_zero",
+      "value": 0
+    },
+    {
+      "name": "multiple_files_download_padding_five",
+      "value": 5
+    },
+    {
+      "name": "multiple_files_download_height_twenty_six",
+      "value": 26
+    },
+    {
+      "name": "multiple_files_download_borderRadius_eight",
+      "value": 8
+    },
+    {
+      "name": "multiple_files_download_borderRadius_twelve",
+      "value": 12
+    },
+    {
+      "name": "multiple_files_download_history_percentage_fifty",
+      "value": 50
     }
   ]
 }
