@@ -1454,7 +1454,7 @@ struct PositiveOfOnClick {
     - [避免在滑动场景的高频回调接口中处理耗时操作](avoid_high_frequency_callback_execute_lengthy_operation.md)
     - [避免在主线程中执行耗时操作](avoid_time_consuming_operations_in_mainthread.md)
     - [合理使用系统接口](reasonable_using_system_interfaces.md)
-    - [模糊场景性能优化](fuzzy_scene_performance_optimization.md)
+    - [图像模糊动效优化：静态模糊与动态模糊的性能对比解析](fuzzy_scene_performance_optimization.md)
     - [复杂绘制场景下使用Native Drawing自绘制能力替代Canvas提升性能](native_drawing_substitute_canvas.md)
     - [视频通话横竖屏切换黑屏优化](horizontal-vertical-black-screen-optimize)
   - 提升应用启动和响应速度

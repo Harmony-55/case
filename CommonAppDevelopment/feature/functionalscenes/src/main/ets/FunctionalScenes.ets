@@ -18,6 +18,7 @@ import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 import { SceneModuleInfo } from './model/SceneModuleInfo';
 import { WaterFlowDataSource } from './model/WaterFlowDataSource';
 import { TAB_DATA, TabDataModel } from './model/TabsData';
+import { CollapseMenu } from '@ohos/collapseMenu'
 
 /**
  * 主页瀑布流列表
@@ -66,9 +67,6 @@ export struct FunctionalScenes {
           .onClick(() => {
             this.tabsIndex = item.id;
             this.tabsController.changeIndex(item.id);
-            if (item.id > 2) {
-              this.scrollController.scrollToIndex(item.id);
-            }
           })
       })
     }
@@ -90,6 +88,7 @@ export struct FunctionalScenes {
               }
             })
           }
+          .id("MainList")
           .margin({ top: $r('app.integer.functional_scenes_tab_bar_list_margin') })
           .height($r('app.integer.functional_scenes_tab_bar_list_height'))
           .listDirection(Axis.Horizontal)
@@ -127,25 +126,38 @@ export struct FunctionalScenes {
       Tabs({ controller: this.tabsController }) {
         ForEach(TAB_DATA, (tabItem: TabDataModel) => {
           TabContent() {
-            WaterFlow() {
-              LazyForEach(this.dataSource, (waterFlowItem: SceneModuleInfo) => {
-                FlowItem() {
-                  if (tabItem.navData === '全部' || tabItem.navData === waterFlowItem.category) {
-                    methodPoints({ listData: waterFlowItem })
+            if (tabItem.navData !== '性能文章') {
+              WaterFlow() {
+                LazyForEach(this.dataSource, (waterFlowItem: SceneModuleInfo) => {
+                  FlowItem() {
+                    if (tabItem.navData === '全部' || tabItem.navData === waterFlowItem.category) {
+                      methodPoints({ listData: waterFlowItem })
+                    }
                   }
-                }
-              }, (waterFlowItem: SceneModuleInfo) => JSON.stringify(waterFlowItem))
+                }, (waterFlowItem: SceneModuleInfo) => JSON.stringify(waterFlowItem))
+              }
+              .nestedScroll({
+                scrollForward: NestedScrollMode.PARENT_FIRST,
+                scrollBackward: NestedScrollMode.SELF_FIRST
+              })
+              .cachedCount(1)
+              .columnsTemplate('1fr 1fr')
+              .columnsGap($r('app.string.functional_scenes_main_page_water_flow_gap'))
+              .width('100%')
+            } else {
+              Scroll(){
+                CollapseMenu()
+              }
+              .nestedScroll({
+                scrollForward: NestedScrollMode.PARENT_FIRST,
+                scrollBackward: NestedScrollMode.SELF_FIRST
+              })
+              .scrollBar(BarState.Off)
             }
-            .nestedScroll({
-              scrollForward: NestedScrollMode.PARENT_FIRST,
-              scrollBackward: NestedScrollMode.SELF_FIRST
-            })
-            .cachedCount(1)
-            .columnsTemplate('1fr 1fr')
-            .columnsGap($r('app.string.functional_scenes_main_page_water_flow_gap'))
-            .width('100%')
           }
           .backgroundColor("#F1F1F1")
+          .align(Alignment.TopStart)
+          .alignSelf(ItemAlign.Start)
         })
       }
       .margin({ top: $r('app.integer.functional_scenes_tab_bar_image_more_row_margin') })
@@ -158,7 +170,7 @@ export struct FunctionalScenes {
       .barHeight(0)
       .onAnimationStart((index: number, targetIndex: number) => {
         this.tabsIndex = targetIndex;
-        this.scrollController.scrollToIndex(targetIndex);
+        this.scrollController.scrollToIndex(targetIndex, true, ScrollAlign.START);
       })
     }
     .padding({ bottom: $r('app.integer.functional_scenes_water_flow_padding_bottom') })

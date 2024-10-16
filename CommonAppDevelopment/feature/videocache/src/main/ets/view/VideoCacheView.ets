@@ -182,8 +182,7 @@ export struct VideoCacheView {
           .fillColor(Color.White)
           .zIndex(Z_INDEX)
         XComponent({
-          id: 'xcomponent',
-          type: 'surface',
+          type: XComponentType.SURFACE,
           controller: this.componentController
         })
           .height(`${this.xComponentHeight}px`)

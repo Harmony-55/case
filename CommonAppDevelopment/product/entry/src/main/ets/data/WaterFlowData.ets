@@ -144,5 +144,16 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r("app.media.eraser"), '橡皮擦案例', "eraser/EraserMainPage", '其他', 2),
   new SceneModuleInfo($r("app.media.bluetooth_client"), '蓝牙实现服务端和客户端通讯', "bluetooth/BluetoothView", '其他', 4),
   new SceneModuleInfo($r("app.media.imperative_dynamic_layouts"), '使用ArkUI的FrameNode扩展实现动态布局类框架', "imperativedynamiclayouts/ImperativeView", '性能示例', 4),
-new SceneModuleInfo($r('app.media.video_list_autoplay'), '滑动视频自动播放', 'videolistautoplay/VideoListAutoplay', '其他', 2)
+  new SceneModuleInfo($r('app.media.video_list_autoplay'), '滑动视频自动播放', 'videolistautoplay/VideoListAutoplay', '其他', 2),
+  new SceneModuleInfo($r("app.media.edit_address"), '编辑收货地址案例', "editaddress/EditAddressView", 'UI布局', 2),
+  new SceneModuleInfo($r("app.media.customanimationtabs"), '自定义动效tab', "customanimationtab/CustomAnimationTabView", 'UI布局', 4),
+  new SceneModuleInfo($r('app.media.status_bar_animation'), '状态栏动画', 'statusbaranimation/StatusBarAnimation', '动效', 3),
+  new SceneModuleInfo($r('app.media.vertical_horizontal_linkage'), '纵向横向列表联动', 'verticalhorizontallinkage/VerticalAndHorizontalList', 'UI布局', 2),
+  new SceneModuleInfo($r('app.media.live_detection_encryption'), '人脸识别检测案例', 'livedetectionandencryptiond/LiveDetectionAndEncryptionPage', '其他', 3),
+  new SceneModuleInfo($r("app.media.address_recognize"), 'AI图片文字智能识别', "addressrecognize/AddressRecognize", '其他', 4),
+  new SceneModuleInfo($r("app.media.group_avatar"), '群头像拼接案例', "groupavatar/GroupAvatarMainPage", '其他', 2),
+  new SceneModuleInfo($r("app.media.h5_cache"), 'h5页面缓存案例', "h5cache/H5Cache", '其他', 2),
+  new SceneModuleInfo($r("app.media.publish_multimedia_updates"), '多媒体发布', "publishmultimediaupdates/PublishMultimediaUpdates", '其他', 2),
+  new SceneModuleInfo($r('app.media.keyboard_avoid'), '组件随软键盘弹出避让案例', 'keyboardAvoid/KeyboardAvoid', 'UI布局', 2),
+  new SceneModuleInfo($r('app.media.pattern_lock'), '图形锁屏案例', 'patternlock/PatternLockMainPage', 'UI布局', 1)
 ]

@@ -27,20 +27,21 @@ export interface ColorType {
  * 日历配置
  */
 export interface CalendarStyle {
-  textScaling?: number; // 公历农历文字缩放比例
+  textScaling?: number; // 月视图和周视图的公历农历文字缩放比例
 }
 
 /**
- * 日历类型。0月视图,1周视图
+ * 日历类型。0年视图,1月视图，2周视图
  */
 export interface CalendarType {
-  calendarStateType?: number // 日历类型枚举
+  calendarStateType?: number; // 日历类型枚举
 }
 
 /**
  * 切换月份枚举
  */
 export enum CalendarStateType {
+  YEAR, // 年视图
   MONTH, // 月视图
   WEEK, // 周视图
 }
@@ -60,7 +61,7 @@ export interface Day {
 export interface CalendarData {
   year: number,
   month: number,
-  date: number,
+  date: number
 }
 
 /**
@@ -78,19 +79,5 @@ export class DayInfo {
     this.month = month;
     this.date = date;
     this.week = week;
-  }
-}
-
-/**
- * 年月信息
- */
-@Observed
-export class YearMonthInfo {
-  year: number;
-  month: number;
-
-  constructor(year: number, month: number) {
-    this.year = year;
-    this.month = month;
   }
 }

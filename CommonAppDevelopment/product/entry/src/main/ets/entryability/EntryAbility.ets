@@ -93,7 +93,7 @@ export default class EntryAbility extends UIAbility {
     this.mWindow = windowStage.getMainWindowSync();
 
     // 加载应用入口页面
-    windowStage.loadContent('pages/EntryView', (err, data) => {
+    windowStage.loadContent('pages/AdvertisingPage', (err, data) => {
       if (err.code) {
         logger.info(TAG, 'Failed to load the content. Cause:', JSON.stringify(err));
         return;
