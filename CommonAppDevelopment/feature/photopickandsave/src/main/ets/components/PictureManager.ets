@@ -15,11 +15,9 @@
 
 import { SelectPictures } from './SelectPictures';
 import { SaveNetWorkPictures } from './SaveNetWorkPictures';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
-@AppRouter({ name: "photopickandsave/PictureManager" })
 @Component
-export struct PictureManager {
+export struct PictureManagerComponent {
   @State currentIndex: number = 0;
   private controller: TabsController = new TabsController();
 

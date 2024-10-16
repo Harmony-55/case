@@ -26,12 +26,11 @@
 import window from '@ohos.window';
 import { display } from '@kit.ArkUI';
 import { inputMethod } from '@kit.IMEKit';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
-import { logger } from '@ohos/base';
 import { EmojiData, LastEmojiData } from '../model/Emoji';
 import { EmojiKeyboard } from './EmojiKeyboard'; // 表情键盘
-import { SpanType, FaceGridConstants } from '../constants/ChatConstants';
+import { FaceGridConstants, SpanType } from '../constants/ChatConstants';
 import { MessageBase, SpanItem, TextDetailData } from '../model/Message'; // 聊天内容数据
+import { logger } from '../utils/Logger';
 
 const TAG = 'ChatWithExpression';
 const DESIGN_WIDTH: number = 640; // 设计宽度
@@ -58,9 +57,8 @@ const EMOJI_FILENAME_LEN: number = 2; // 图片名长度
 
 const DELAY_TIME: number = 200; // 延时时间
 
-@AppRouter({ name: "chatwithexpression/ChatWithExpression" })
 @Component
-export struct ChatWithExpression {
+export struct ChatWithExpressionComponent {
   // 滚动条组件
   private scroller: Scroller = new Scroller();
   // 键盘安全高度

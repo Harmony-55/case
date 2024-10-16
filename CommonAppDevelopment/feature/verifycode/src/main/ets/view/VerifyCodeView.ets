@@ -15,8 +15,7 @@
 
 import { inputMethod } from '@kit.IMEKit';
 import { VerifyCodeConstants } from '../constants/VerifyCodeConstants';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
-import { logger } from '@ohos/common';
+import { logger } from '../utils/Logger';
 
 @Extend(Text)
 function verifyCodeUnitStyle() {
@@ -140,9 +139,8 @@ struct VerifyCodeComponentWithoutCursor {
 /**
  * 验证码组件：禁用选中、复制、光标
  */
-@AppRouter({ name: "verifycode/VerifyCodeView" })
 @Component
-export struct VerifyCodeView {
+export struct VerifyCodeViewComponent {
   build() {
     Column() {
       VerifyCodeComponentWithoutCursor()

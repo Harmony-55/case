@@ -15,7 +15,6 @@
 
 import { promptAction, Scale } from '@kit.ArkUI';
 import { Animator as animator, AnimatorResult } from '@kit.ArkUI';
-import { logger } from '@ohos/base';
 import { FloorView } from './FloorView'; // 二楼视图、动画、时长
 import { UserInformation } from '../model/UserInformation';
 import { http } from '@kit.NetworkKit';
