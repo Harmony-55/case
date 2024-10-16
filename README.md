@@ -79,6 +79,18 @@
 
 **下面是详细的案例列表：**
 
+#### 155.多媒体发布案例 （1016更新）
+
+本示例主要介绍使用[@ohos.file.photoAccessHelper](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-photoaccesshelper-V5#photoaccesshelpergetphotoaccesshelper)实现访问系统相册获取媒体资源的多媒体发布场景。 该场景多用于社交软件朋友圈、评论动态发布的场景。[详细说明文档](./CommonAppDevelopment/feature/publishmultimediaupdates/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/publish_multimedia_updates.gif" width="200">
+
+#### 154.地图大头针弹窗案例 （1016更新）
+
+本示例提供组件实例在页面间共享的解决方案，通过[Stack](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-container-stack-0000001774280970)容器，下层放地图组件，上层放[Navigation](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-navigation-0000001821000861)组件来管理页面。[详细说明文档](./CommonAppDevelopment/feature/componentinstancesharedinpages/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/component_instance_shared_in_pages.gif" width="200">
+
 #### 153.图形锁屏案例 （1015更新）
 
 本示例介绍使用[图案密码锁组件](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-basic-components-patternlock-V5)与[振动接口](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-vibrator-V5)实现图形锁屏场景。该场景多用于桌面及系统类应用。[详细说明文档](./CommonAppDevelopment/feature/patternlock/README.md)
@@ -1135,6 +1147,8 @@ TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不�
    |   |---groupavatar                       // 群头像拼接案例
    |   |---keyboardavoid                     // 组件随软键盘弹出避让案例
    |   |---patternlock                       // 图形锁屏案例
+   |   |---componentinstancesharedinpages    // 地图大头针弹窗案例
+   |   |---publishmultimediaupdates          // 多媒体发布案例
    |---libs
    |---product 
    |   |---entry                             // 产品定制层-应用入口
