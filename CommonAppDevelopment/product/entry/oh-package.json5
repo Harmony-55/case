@@ -266,6 +266,30 @@
     // 使用ArkUI的FrameNode扩展实现动态布局类框架
     "@ohos/customdecoration": "file:../../feature/customdecoration",
     // 滑动视频自动播放
-    "@ohos/videolistautoplay": "file:../../feature/videolistautoplay"
+    "@ohos/videolistautoplay": "file:../../feature/videolistautoplay",
+    // 编辑收货地址案例
+    "@ohos/editaddress": "file:../../feature/editaddress",
+    // 自定义动效tab
+    "@ohos/customanimationtab": "file:../../feature/customanimationtab",
+    // 状态栏动画
+    "@ohos/statusbaranimation": "file:../../feature/statusbaranimation",
+    // 纵向横向列表联动
+    "@ohos/verticalhorizontallinkage": "file:../../feature/verticalhorizontallinkage",
+    // 纵向横向列表联动
+    "@ohos/livedetectionandencryptiond": "file:../../feature/livedetectionandencryptiond",
+    //折叠面板案例
+    "@ohos/collapsemenu": "file:../../feature/collapsemenu",
+    //AI图片文字智能识别
+    "@ohos/addressrecognize": "file:../../feature/addressrecognize",
+    // 群头像拼接案例
+    "@ohos/groupavatar": "file:../../feature/groupavatar",
+    // h5缓存案例
+    "@ohos/h5cache": "file:../../feature/h5cache",
+    // 多媒体发布
+    "@ohos/publishmultimediaupdates": "file:../../feature/publishmultimediaupdates",
+    // 组件随软键盘弹出避让案例
+    "@ohos/keyboardavoid": "file:../../feature/keyboardavoid",
+    // 图形锁屏案例
+    "@ohos/patternlock": "file:../../feature/patternlock"
   }
 }

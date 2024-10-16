@@ -509,8 +509,14 @@ static JSVM_Value CreateAndUseSnapshot(JSVM_Env env, JSVM_CallbackInfo info)
 
 ### JSVM CodeCache
 
-见JSVM支持JavaScript生成字节码缓存（Code Cache）章节
+见**JSVM支持JavaScript生成字节码缓存（Code Cache）**章节
 
+
+## 小程序运行时优化
+
+### 小程序核心线程接入QoS
+
+为了避免小程序核心线程被其他线程打断或者强占，可以通过接入QoS来提高小程序线程的优先级，具体参考[QoS 开发指导](https://docs.openharmony.cn/pages/v5.0/zh-cn/application-dev/napi/qos-guidelines.md)
 
 
 ## 小程序API性能优化
