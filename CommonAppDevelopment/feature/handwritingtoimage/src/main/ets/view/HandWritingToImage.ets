@@ -16,8 +16,6 @@
 import componentSnapshot from '@ohos.arkui.componentSnapshot';
 import { image } from '@kit.ImageKit';
 import fs from '@ohos.file.fs';
-import { logger } from '@ohos/base';
-import { AppRouter } from '@ohos/dynamicsrouter';
 import { MyNodeController, MyRenderNode } from '../model/RenderNodeModel';
 
 const TAG = 'HandWritingToImageView';
@@ -37,7 +35,6 @@ const NODE_CONTAINER_ID = 'root'; // 组件NodeContainer的id
  *  9. ImagePacker.packToFile()可直接将PixelMap对象写入为图片；ImagePacker.packing()可获取图片的ArrayBuffer数据，再使用fs将数据写入为图片。
  */
 
-@AppRouter({ name: "handwritingtoimage/HandWritingToImageView" })
 @Component
 export struct HandWritingToImageView {
   @State filePath: string = ''; // 保存图片后的文件路径
@@ -90,7 +87,6 @@ export struct HandWritingToImageView {
               if (pixelMap !== null) {
                 // 图片写入文件
                 this.filePath = await this.packToFile(getContext(), pixelMap);
-                logger.info(TAG, `Images saved using the packToFile method are located in : ${this.filePath}`);
               }
             })
           })
@@ -102,7 +98,6 @@ export struct HandWritingToImageView {
               if (pixelMap !== null) {
                 // 图片写入文件
                 this.filePath = await this.saveFile(getContext(), pixelMap);
-                logger.info(TAG, `Images saved using the packing method are located in : ${this.filePath}`);
               }
             })
           })
@@ -133,7 +128,7 @@ export struct HandWritingToImageView {
     .height('100%')
     .alignItems(HorizontalAlign.Center)
     .padding($r('app.integer.hand_writing_view_padding'))
-    .backgroundColor($r('app.color.ohos_id_color_background'))
+    .backgroundColor($r('app.color.hand_writing_color_background'))
   }
 
   /**
@@ -144,7 +139,6 @@ export struct HandWritingToImageView {
     // 获取手指触摸位置的坐标点
     const positionX: number = vp2px(event.touches[0].x);
     const positionY: number = vp2px(event.touches[0].y);
-    logger.info(TAG, `Touch positionX: ${positionX}, Touch positionY: ${positionY}`);
     switch (event.type) {
       case TouchType.Down: {
         // 每次手指按下，创建一个MyRenderNode对象，用于记录和绘制手指移动的轨迹

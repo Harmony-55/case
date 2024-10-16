@@ -14,7 +14,6 @@
  */
 
 import promptAction from '@ohos.promptAction';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { ItemPart } from '../components/ItemPart';
 import { ItemPartWithIcon } from '../components/ItemPartWithIcon';
 
@@ -55,7 +54,6 @@ class TabData {
   }
 }
 
-@AppRouter({ name: "textexpand/TextExpand" })
 @Component
 export struct TextExpand {
   @State currentIndex: number = 0; // 当前索引

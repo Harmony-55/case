@@ -15,7 +15,6 @@
 
 import web_webview from '@ohos.web.webview';
 import { BusinessError } from '@ohos.base';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { camera, cameraPicker } from '@kit.CameraKit';
 
 /**
@@ -41,7 +40,6 @@ class FileResult {
   }
 }
 
-@AppRouter({ name: "webgetcameraimage/WebGetCameraImageView" })
 @Component
 export struct WebGetCameraImageView {
   controller: web_webview.WebviewController = new web_webview.WebviewController();

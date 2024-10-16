@@ -21,7 +21,6 @@
 import common from '@ohos.app.ability.common';
 import { Permissions } from '@ohos.abilityAccessCtrl';
 import { CommonConstants as Const } from '../common/CommonConstants';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { VerifyModeEnum } from '../enums/VerifyModeEnum';
 import { promptAction, window } from '@kit.ArkUI';
 import { Message, messageList } from '../models/Message';
@@ -35,7 +34,6 @@ import { getMode, reqPermissionsFromUser } from '../utils/RecordUtil';
 const permissions: Array<Permissions> = ['ohos.permission.MICROPHONE'];
 
 
-@AppRouter({ name: "voicerecordynamiceffect/GestureGroupExample" })
 @Component
 export struct GestureGroupExample {
   @State bottomHeight: number = 0; // 底部系统导航栏高度

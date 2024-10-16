@@ -19,10 +19,25 @@
     ],
     "buildModeSet": [
       {
-        "name": "debug",
+        "name": "debug"
       },
       {
         "name": "release"
+      }
+    ],
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\k00588419\\.ohos\\config\\default_CommonAppDevelopment_wyG7DfW-JVhpeRaozC6NXL87JhqdEXfbora0LLBdWeY=.cer",
+          "storePassword": "0000001B88AC234B8FD8F315813CFA11228567A5AAACA32651930F59CD68E156EF9D9B048C8CFE80393EA7",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001B3716530EDA1C7663F9313767BA16FBE6D79DC21FE4BF7561451B4851FE462E6910DE4A98820C96",
+          "profile": "C:\\Users\\k00588419\\.ohos\\config\\default_CommonAppDevelopment_wyG7DfW-JVhpeRaozC6NXL87JhqdEXfbora0LLBdWeY=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\k00588419\\.ohos\\config\\default_CommonAppDevelopment_wyG7DfW-JVhpeRaozC6NXL87JhqdEXfbora0LLBdWeY=.p12"
+        }
       }
     ]
   },

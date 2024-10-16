@@ -18,8 +18,6 @@ import common from '@ohos.app.ability.common';
 import display from '@ohos.display';
 import { Callback } from '@ohos.base';
 import { HttpProxyCacheServer, HttpProxyCacheServerBuilder } from '@ohos/video-cache';
-import { DynamicsRouter, AppRouter } from '@ohos/dynamicsrouter/Index';
-import { logger } from '@ohos/base/Index';
 import { handleTime } from '../utils/utils';
 import AvPlayManager from '../model/VideoPlayerManager';
 import GlobalProxyServer from '../model/GlobalProxyServer';
@@ -41,7 +39,6 @@ const DURATION: number = 400;
  * 3.media.createAVPlayer()创建播放管理类，用于管理和播放媒体资源。
  * 4.边播放边缓存，MyCacheListener监听缓存进度，getProxyUrl(ORIGIN_URL)获取视频播放地址并设置给播放器。
  */
-@AppRouter({ name: "videocache/VideoCacheView" })
 @Component
 export struct VideoCacheView {
   @State isPlaying: boolean = true; // 是否处于播放中状态
@@ -82,7 +79,6 @@ export struct VideoCacheView {
     this.xComponentWidth = this.windowWidth * SURFACE_W;
     this.xComponentHeight = this.xComponentWidth / SURFACE_H;
     if (display.isFoldable()) {
-      logger.info(`AVPlayManager, regDisplayListener start`);
       this.regDisplayListener();
     } else {
       if (this.screenW >= this.DEVICESIZE) {
@@ -127,14 +123,12 @@ export struct VideoCacheView {
    * 旋转动画
    */
   rotateAnimation() {
-    logger.info(`AVPlayManager, rotateAnimation start`);
     animateTo({
       duration: ANIMATION_DURATION, // 动画时长
       curve: Curve.Ease, // 动画曲线
       iterations: -1, // 播放次数,-1为无限循环
       playMode: PlayMode.Normal, // 动画模式
       onFinish: () => {
-        logger.info('AVPlayManager, play end')
       }
     }, () => {
       this.rotateAngle = ROTATE_ANGLE;
@@ -155,7 +149,6 @@ export struct VideoCacheView {
    * 视频播放完成后,更新播放图片状态
    */
   updateImageStatus() {
-    logger.info(`AVPlayManager, updateImageStatus start`);
     if (this.playStatus !== 'completed') {
       return;
     }
@@ -169,11 +162,6 @@ export struct VideoCacheView {
           .width($r('app.integer.video_cache_cases_back_image_size'))
           .height($r('app.integer.video_cache_cases_back_image_size'))
           .onClick(() => {
-            DynamicsRouter.popAppRouter();
-            this.navigationAnimation(false);
-            if (display.isFoldable()) {
-              display.off('foldStatusChange', this.callBack);
-            }
           })
           .position({
             x: $r('app.integer.video_cache_cases_back_image_position'),
@@ -182,6 +170,7 @@ export struct VideoCacheView {
           .fillColor(Color.White)
           .zIndex(Z_INDEX)
         XComponent({
+          id: "1",
           type: XComponentType.SURFACE,
           controller: this.componentController
         })

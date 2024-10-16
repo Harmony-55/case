@@ -15,12 +15,10 @@
 
 import { GridSceneView } from '../view/GridSceneView';
 import { ListSceneView } from '../view/ListSceneView';
-import { AppRouter } from '@ohos/dynamicsrouter';
 
 /**
  * 模拟桌面背景，模块化Grid与List示图实现
  */
-@AppRouter({ name: "dragandexchange/Launcher" })
 @Component
 export struct Launcher {
   build() {

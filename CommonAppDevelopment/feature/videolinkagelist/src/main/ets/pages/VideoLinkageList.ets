@@ -12,7 +12,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { AppRouter } from '@ohos/dynamicsrouter';
 import { Constants } from '../common/Constants';
 import { NEWS_LIST_DATA } from '../mock/NewsListData';
 import { NewsItem } from '../model/NewsItemModel';
@@ -31,7 +30,6 @@ import { display, promptAction, window } from '@kit.ArkUI';
  * 8.在新闻列表组件中监听状态变量currentIndex，根据选中项的索引值计算列表的滚动偏移。
  */
 
-@AppRouter({ name: "videolinkagelist/VideoLinkageListView" })
 @Component
 export struct VideoLinkageListView {
   // 当前播放的新闻
@@ -189,7 +187,7 @@ export struct VideoLinkageListView {
     .width($r('app.string.video_linkage_list_full_size'))
     .height($r('app.string.video_linkage_list_full_size'))
     .divider({ strokeWidth: Constants.STROKE_WIDTH })
-    .barBackgroundColor($r('app.color.ohos_id_color_background'))
+    .barBackgroundColor($r('app.color.video_linkage_color_background'))
   }
 }
 
@@ -235,8 +233,8 @@ struct NewsVideoView {
           .autoPlay(true)
           .height($r('app.string.video_linkage_list_full_size'))
           .borderRadius({
-            topLeft: $r('app.string.ohos_id_corner_radius_default_l'),
-            topRight: $r('app.string.ohos_id_corner_radius_default_l')
+            topLeft: $r('app.string.video_linkage_corner_radius_default_l'),
+            topRight: $r('app.string.video_linkage_corner_radius_default_l')
           })
           .onPrepared((event: Record<string, number>) => {
             this.videoDuration = event.duration;
@@ -252,28 +250,28 @@ struct NewsVideoView {
           })
         Row() {
           Text(this.timeFormat(this.currentTime))
-            .fontColor($r('app.color.ohos_id_color_background'))
+            .fontColor($r('app.color.video_linkage_color_background'))
           Progress({ value: this.currentTime, total: this.videoDuration, type: ProgressType.Linear })
             .style({
               strokeWidth: $r('app.integer.video_linkage_list_progress_stroke_width'),
               enableSmoothEffect: false
             })
             .layoutWeight(Constants.LAYOUT_WEIGHT)
-            .color($r('app.color.ohos_id_color_background'))
+            .color($r('app.color.video_linkage_color_background'))
             .backgroundColor($r('app.color.video_linkage_list_progress_background'))
             .padding({
-              left: $r('app.string.ohos_id_card_padding_start'),
-              right: $r('app.string.ohos_id_card_padding_start')
+              left: $r('app.string.video_linkage_card_padding_start'),
+              right: $r('app.string.video_linkage_card_padding_start')
             })
           Text(this.timeFormat(this.videoDuration))
-            .fontColor($r('app.color.ohos_id_color_background'))
+            .fontColor($r('app.color.video_linkage_color_background'))
         }
         .width($r('app.string.video_linkage_list_full_size'))
         .padding({
-          left: $r('app.string.ohos_id_card_padding_start'),
-          right: $r('app.string.ohos_id_card_padding_start')
+          left: $r('app.string.video_linkage_card_padding_start'),
+          right: $r('app.string.video_linkage_card_padding_start')
         })
-        .margin({ bottom: $r('app.string.ohos_id_card_margin_start') })
+        .margin({ bottom: $r('app.string.video_linkage_card_margin_start') })
       }
       .width($r('app.string.video_linkage_list_full_size'))
       // 修改视频的高度实现显隐控制
@@ -282,7 +280,7 @@ struct NewsVideoView {
       // 新闻标题
       Text(this.currentPlayNews.newsName)
         .width($r('app.string.video_linkage_list_full_size'))
-        .fontSize($r('app.string.ohos_id_text_size_headline'))
+        .fontSize($r('app.string.video_linkage_text_size_headline'))
         .fontWeight(FontWeight.Bolder)
         .padding($r('app.integer.video_linkage_list_news_name_padding'))// TODO: 性能知识点：onAreaChange属于频繁回调接口，应该避免在内部进行冗余和耗时操作，例如避免打印日志
         .onAreaChange((oldValue: Area, newValue: Area) => {
@@ -387,8 +385,8 @@ struct NewsVideoView {
       .justifyContent(FlexAlign.SpaceBetween)
     }
     .width($r('app.string.video_linkage_list_video_card_width'))
-    .borderRadius($r('app.string.ohos_id_corner_radius_default_l'))
-    .backgroundColor($r('app.color.ohos_id_color_background'))
+    .borderRadius($r('app.string.video_linkage_corner_radius_default_l'))
+    .backgroundColor($r('app.color.video_linkage_color_background'))
   }
 }
 
@@ -434,7 +432,7 @@ struct NewsListView {
               .maxLines(Constants.MAX_LINES)
               .textOverflow({ overflow: this.currentIndex === index ? TextOverflow.MARQUEE : TextOverflow.Ellipsis })
               .fontColor(this.currentIndex === index ? $r('app.color.video_linkage_list_item_selected') :
-              $r('app.color.ohos_id_color_foreground'))
+              $r('app.color.video_linkage_color_foreground'))
           }
           .alignSelf(ItemAlign.Center)
           .onClick(() => {
@@ -451,7 +449,7 @@ struct NewsListView {
     .scrollBar(BarState.Off)
     // 去除回弹效果，避免回弹时重复触发onReachEnd
     .edgeEffect(EdgeEffect.None)
-    .backgroundColor($r('app.color.ohos_id_color_background'))
+    .backgroundColor($r('app.color.video_linkage_color_background'))
     .nestedScroll({
       scrollForward: NestedScrollMode.PARENT_FIRST, // 可滚动组件往末尾端滚动时的嵌套滚动选项,父组件先滚动，父组件滚动到边缘以后自身滚动。
       scrollBackward: NestedScrollMode.SELF_FIRST // 可滚动组件往起始端滚动时的嵌套滚动选项,自身先滚动，自身滚动到边缘以后父组件滚动。

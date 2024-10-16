@@ -16,7 +16,6 @@
 import { ALL_CITY2, CITY_DATA } from '../model/DetailData';
 import { SearchView } from '../view/SearchView';
 import { CityView } from '../view/CityView';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 const SEARCH_BUTTON_TEXT = '搜索';
 
@@ -29,7 +28,6 @@ const SEARCH_BUTTON_TEXT = '搜索';
  * AlphabetIndexer参考文档：
  * https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V2/ts-container-alphabet-indexer-0000001427744828-V2
  */
-@AppRouter({ name: "citysearch/CitySearch" })
 @Component
 export struct CitySearch {
   // 搜索值
