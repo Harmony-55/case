@@ -37,12 +37,20 @@
       "value": "仅演示，可自行实现跳转视频功能"
     },
     {
-      "name": "styled_text_layout_100",
+      "name": "styled_text_layout_full_size",
       "value": "100%"
     },
     {
       "name": "styled_text_other_function_text_opacity",
       "value": "0.6"
+    },
+    {
+      "name": "styled_text_tab_bar1",
+      "value": "Text&Span"
+    },
+    {
+      "name": "styled_text_tab_bar2",
+      "value": "StyledString"
     }
   ]
 }
