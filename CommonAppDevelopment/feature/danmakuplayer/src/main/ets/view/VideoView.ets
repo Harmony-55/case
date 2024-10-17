@@ -61,7 +61,8 @@ export struct DanmakuVideoDemo {
       DanmakuVideoPlayer({
         videoModel: this.videoModel,
         curDirection: this.curDirection,
-        windowClass: this.windowClass
+        windowClass: this.windowClass,
+        getDirection: this.getDirection
       })
         .height(this.screenHeight)
     }
