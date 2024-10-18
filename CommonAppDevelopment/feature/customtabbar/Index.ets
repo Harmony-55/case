@@ -12,4 +12,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+export { TabViewComponent } from './src/main/ets/view/TabView';
+
 export * from './src/main/ets/generated/RouterBuilder';

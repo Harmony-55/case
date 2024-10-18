@@ -16,6 +16,7 @@
 import promptAction from '@ohos.promptAction';
 import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { ItemPart } from '../components/ItemPart';
+import { ItemPartWithIcon } from '../components/ItemPartWithIcon';
 
 const SEARCH_BUTTON: string = '搜索'; // 搜索按钮文字
 
@@ -120,17 +121,23 @@ export struct TextExpand {
           TabContent() {
             Column() {
               List({ space: 20, initialIndex: 0 }) {
-                ForEach(item.ItemList, (itemData: ItemData) => {
-                  // 自定义 ItemPart 组件
-                  ItemPart({
-                    profileImg: itemData.profileImg,
-                    imgUrlList: itemData.imgUrlList,
-                    rawTitle: itemData.rawTitle
-                  })
-                })
+                ForEach(item.ItemList, (itemData: ItemData, index2: number) => {
+                  if (index % 2 === 0) {
+                    ItemPart({
+                      profileImg: itemData.profileImg,
+                      imgUrlList: itemData.imgUrlList,
+                      rawTitle: itemData.rawTitle
+                    })
+                  } else {
+                    ItemPartWithIcon({
+                      profileImg: itemData.profileImg,
+                      imgUrlList: itemData.imgUrlList,
+                      rawTitle: itemData.rawTitle
+                    })
+                  }
+                }, (itemData: ItemData, index2: number) => index2.toString())
               }
-              .width($r('app.string.text_expand_layout_100'))
-              .height($r('app.string.text_expand_layout_100'))
+              .layoutWeight(1)
               .divider({
                 strokeWidth: $r('app.integer.text_expand_divider_stroke_width'),
                 color: $r('app.color.text_expand_divider_0c_color')
@@ -140,7 +147,7 @@ export struct TextExpand {
             .height($r('app.string.text_expand_layout_100'))
           }
           .tabBar(this.tabBuilder(item.id, item.name))
-        })
+        }, (item: TabData, index: number) => index.toString())
       }
       .vertical(false)
       .barMode(BarMode.Fixed)
@@ -152,9 +159,10 @@ export struct TextExpand {
         this.currentIndex = index;
       })
       .width($r('app.string.text_expand_layout_100'))
-      .height($r('app.string.text_expand_layout_100'))
+      .layoutWeight(1)
       .backgroundColor($r('app.color.text_expand_bar_background_color'))
     }
     .width($r('app.string.text_expand_layout_100'))
+    .height($r('app.string.text_expand_layout_100'))
   }
 }

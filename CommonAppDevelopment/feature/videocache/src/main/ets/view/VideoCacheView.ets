@@ -18,11 +18,10 @@ import common from '@ohos.app.ability.common';
 import display from '@ohos.display';
 import { Callback } from '@ohos.base';
 import { HttpProxyCacheServer, HttpProxyCacheServerBuilder } from '@ohos/video-cache';
-import { DynamicsRouter, AppRouter } from '@ohos/dynamicsrouter/Index';
-import { logger } from '@ohos/base/Index';
 import { handleTime } from '../utils/utils';
 import AvPlayManager from '../model/VideoPlayerManager';
 import GlobalProxyServer from '../model/GlobalProxyServer';
+import { logger } from '../utils/Logger';
 
 const SURFACE_W = 0.9; // 表面宽比例
 const SURFACE_H = 1.78; // 表面高比例
@@ -41,9 +40,9 @@ const DURATION: number = 400;
  * 3.media.createAVPlayer()创建播放管理类，用于管理和播放媒体资源。
  * 4.边播放边缓存，MyCacheListener监听缓存进度，getProxyUrl(ORIGIN_URL)获取视频播放地址并设置给播放器。
  */
-@AppRouter({ name: "videocache/VideoCacheView" })
+
 @Component
-export struct VideoCacheView {
+export struct VideoCacheViewComponent {
   @State isPlaying: boolean = true; // 是否处于播放中状态
   @State videoDuration: string = '00:00'; // 视频时长
   @State windowWidth: number = 300; // 初始化窗口宽度
@@ -169,7 +168,7 @@ export struct VideoCacheView {
           .width($r('app.integer.video_cache_cases_back_image_size'))
           .height($r('app.integer.video_cache_cases_back_image_size'))
           .onClick(() => {
-            DynamicsRouter.popAppRouter();
+
             this.navigationAnimation(false);
             if (display.isFoldable()) {
               display.off('foldStatusChange', this.callBack);
@@ -182,8 +181,7 @@ export struct VideoCacheView {
           .fillColor(Color.White)
           .zIndex(Z_INDEX)
         XComponent({
-          id: 'xcomponent',
-          type: 'surface',
+          type: XComponentType.SURFACE,
           controller: this.componentController
         })
           .height(`${this.xComponentHeight}px`)

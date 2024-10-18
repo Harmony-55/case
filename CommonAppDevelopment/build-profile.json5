@@ -1,6 +1,5 @@
 {
   "app": {
-    "signingConfigs": [],
     "products": [
       {
         "name": "default",
@@ -569,6 +568,66 @@
     {
       "name": "videolistautoplay",
       "srcPath": "./feature/videolistautoplay",
+    },
+    {
+      "name": "editaddress",
+      "srcPath": "./feature/editaddress"
+    },
+    {
+      "name": "customanimationtab",
+      "srcPath": "./feature/customanimationtab"
+    },
+    {
+      "name": "statusbaranimation",
+      "srcPath": "./feature/statusbaranimation"
+    },
+    {
+      "name": "verticalhorizontallinkage",
+      "srcPath": "./feature/verticalhorizontallinkage"
+    },
+    {
+      "name": "livedetectionandencryptiond",
+      "srcPath": "./feature/livedetectionandencryptiond",
+    },
+    {
+      "name": "collapsemenu",
+      "srcPath": "./feature/collapsemenu"
+    },
+    {
+      "name": "addressrecognize",
+      "srcPath": "./feature/addressrecognize"
+    },
+    {
+      "name": "groupavatar",
+      "srcPath": "./feature/groupavatar"
+    },
+    {
+      "name": "h5cache",
+      "srcPath": "./feature/h5cache"
+    },
+    {
+      "name": "publishmultimediaupdates",
+      "srcPath": "./feature/publishmultimediaupdates",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "keyboardavoid",
+      "srcPath": "./feature/keyboardavoid",
+    },
+    {
+      "name": "mapthumbtack",
+      "srcPath": "./feature/mapthumbtack"
+    },
+    {
+      "name": "patternlock",
+      "srcPath": "./feature/patternlock"
     }
   ]
 }

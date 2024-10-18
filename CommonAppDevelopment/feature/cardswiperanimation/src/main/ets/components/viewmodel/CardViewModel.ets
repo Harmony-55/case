@@ -32,7 +32,8 @@ export default struct CardComponent {
   @State cardHeight: number = this.cardInfo.height;
   @State isTablet: boolean = false;
   @State screenW: number = px2vp(display.getDefaultDisplaySync().width);
-  private readonly DEVICESIZE: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
+  private readonly DEVICESIZE: number =
+    600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
   // 卡片偏移量
   @Prop cardOffset: number = 0;
   // 图片预览窗口是否出现的标志位
@@ -41,9 +42,12 @@ export default struct CardComponent {
   cardIndex: number = 0;
   // Swiper 当前显示的卡片序号
   @Prop showingCard: number = 0;
+  // 数据源对应的缩放数组
+  @Prop scaleList: number[] = [];
 
   aboutToAppear(): void {
-    if ((display.isFoldable() && display.getFoldStatus() === display.FoldStatus.FOLD_STATUS_EXPANDED) || this.screenW >= this.DEVICESIZE) {
+    if ((display.isFoldable() && display.getFoldStatus() === display.FoldStatus.FOLD_STATUS_EXPANDED) ||
+      this.screenW >= this.DEVICESIZE) {
       this.isTablet = true;
     } else {
       this.isTablet = false;
@@ -65,14 +69,14 @@ export default struct CardComponent {
           color: $r('app.color.card_shadow_color'),
           offsetX: $r('app.integer.card_swiper_card_shadow_offsetx'),
           offsetY: $r('app.integer.card_swiper_card_shadow_offsety')
-        })
-        // TODO 知识点：geometryTransition通过id参数绑定两个组件转场关系，实现一镜到底动画
+        })// TODO 知识点：geometryTransition通过id参数绑定两个组件转场关系，实现一镜到底动画
         .geometryTransition(this.cardIndex.toString(), { follow: true })
         .margin({ left: this.cardOffset })
         .animation({
           curve: Curve.Friction,
           duration: Constants.DURATION
         })
+        .scale({ x: this.scaleList[this.cardIndex], y: this.scaleList[this.cardIndex] })
         .onClick(() => {
           // 使点击Swiper两侧的图片无效
           if (this.cardIndex !== this.showingCard) {
@@ -115,7 +119,8 @@ export default struct CardComponent {
       Image(img)
         .borderRadius($r('app.integer.card_swiper_photo_radius'))
         .geometryTransition(id, { follow: true })
-        .width(this.isTablet ? $r('app.string.card_swiper_tablet_preview_width') : $r('app.string.card_swiper_photo_preview_width'))
+        .width(this.isTablet ? $r('app.string.card_swiper_tablet_preview_width') :
+        $r('app.string.card_swiper_photo_preview_width'))
         .transition(TransitionEffect.opacity(Constants.OPACITY))
     }
     .width($r('app.string.card_swiper_full_size'))

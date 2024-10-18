@@ -57,7 +57,7 @@ ohosPlugin.getNeedExecTargetServiceList().forEach(targetServices => {
   if (curTargetName.startsWith('tablet')) {
     mainPagesJson.src = ["tablet/pages/EntryView"];
   } else {
-    mainPagesJson.src = ["pages/EntryView"];
+    mainPagesJson.src = ["pages/EntryView", "pages/AdvertisingPage"];
   }
   let pagesData = JSON.stringify(mainPagesJson, null, 2);
   fs.writeFileSync(mainPagesPath, pagesData);

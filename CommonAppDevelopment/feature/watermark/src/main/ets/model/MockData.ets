@@ -13,13 +13,14 @@
  * limitations under the License.
  */
 
-import { ImageDataType, FeatureDataType } from './DataType';
+import { ImageDataType, VideoDataType, FeatureDataType } from './DataType';
 
-export const ImageData: ImageDataType[] = [
+export const ImageData: (ImageDataType | VideoDataType)[] = [
   new ImageDataType('0', $r("app.media.water_mark_image_1")),
   new ImageDataType('1', $r("app.media.water_mark_image_2")),
   new ImageDataType('2', $r("app.media.water_mark_image_3")),
-  new ImageDataType('3', $r("app.media.water_mark_image_4"))
+  new ImageDataType('3', $r("app.media.water_mark_image_4")),
+  new VideoDataType('4', $r("app.media.water_mark_video_1"))
 ]
 
 export const FeatureData: FeatureDataType[] = [
