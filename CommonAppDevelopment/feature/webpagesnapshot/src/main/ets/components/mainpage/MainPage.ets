@@ -456,7 +456,8 @@ export struct WebPageSnapshotComponent {
     .width($r('app.string.web_snap_full_size'))
     .height($r('app.string.web_snap_full_size'))
     .padding({bottom: Constants.BUTTON_BAR_HEIGHT})
-    .onScroll(() => {
+    .scrollBar(BarState.Off)
+    .onWillScroll(() => {
       this.previewerScrollYOffset = this.previewerScroller.currentOffset().yOffset;
     })
   }
