@@ -17,8 +17,6 @@ import image from '@ohos.multimedia.image';
 import effectKit from '@ohos.effectKit';
 import resourceManager from '@ohos.resourceManager';
 import window from '@ohos.window';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
-import FaultLogger from '@ohos.faultLogger';
 
 /**
  * 实现步骤：
@@ -27,9 +25,8 @@ import FaultLogger from '@ohos.faultLogger';
  * 3. 同时通过接口animateTo开启背景颜色渲染的属性动画。全局界面开启沉浸式状态栏。
  */
 
-@AppRouter({ name: "effectKit/MainPage" })
 @Component
-export struct MainPage {
+export struct MainPageComponent {
   // 图片资源获取
   @State imgData: Resource[] = [
     $r('app.media.image4'),

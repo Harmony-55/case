@@ -15,7 +15,6 @@
 
 import webview from '@ohos.web.webview';
 import { promptAction } from '@kit.ArkUI';
-import { AppRouter } from '@ohos/dynamicsrouter';
 
 /**
  * 实现步骤：
@@ -29,9 +28,8 @@ const TOTAL_VALUE: number = 100; // 指定进度总长，进度条总长度为10
 const RESOURCE_URL: string = 'resource://rawfile/sample.pdf#toolbar=0'; // 本地PDF文件，其中“#toolbar=0”屏蔽Web组件的工具栏
 const REMOTE_URL: string = 'https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/webpdfviewer/src/main/resources/rawfile/sample.pdf#toolbar=0'; // 网络PDF文件路径，其中“#toolbar=0”屏蔽Web组件的工具栏
 
-@AppRouter({ name: "webpdfviewer/WebPDFViewer" })
 @Component
-export struct WebPDFViewer {
+export struct WebPDFViewerComponent {
   @State tabsIndex: number = 0; // tabs组件选中的初始位置
   @State fontColor: ResourceColor = $r("app.color.web_pdf_viewer_font_color") //未选中字体颜色
   @State selectedFontColor: ResourceColor = $r("app.color.web_pdf_viewer_selected_font_color") //选中字体的颜色
