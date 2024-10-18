@@ -38,6 +38,9 @@ function WebBuilder(data: Data) {
     .onPageBegin(() => {
       data.controller.onActive();
     })
+    .onPageEnd(() => {
+      data.controller.clearHistory();
+    })
     .width('100%')
     .height('100%')
 }
