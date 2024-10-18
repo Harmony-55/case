@@ -10,6 +10,16 @@
 
 同时欢迎各位HarmonyOS Next开发者加入[**微信交流群**](https://wj.qq.com/s2/14902222/p87a/)🔥🔥，群里有应用开发专家、各种Top应用开发者等等，提出的问题可以得到及时交流和解答。👉[**群二维码在上方问卷的最后方**](https://wj.qq.com/s2/14902222/p87a/)👈。感谢大家加入。
 
+# HarmonyOS NEXT组件市场
+
+[HarmonyOS NEXT组件市场](plugin/case_plugin-1.0.0-Alpha.zip)，是一个辅助开发者进行应用开发的工具，提供了丰富的ArkUI开发组件，可以帮助开发者快速进行功能开发，提升开发效率。案例中的场景会逐步上架到组件市场中，目前已提供包括下拉进入二楼效果、地址交换动画、图片选择和下载保存等共计30个案例的源码下载，开发者可通过组件市场直接下载到本地使用。使用方法如下图所示：
+
+![](plugin/doc/image/pull_code.gif)
+
+HarmonyOS NEXT组件市场可通过DevEco Studio进行安装，具体安装和使用方法可参考[HarmonyOS NEXT组件市场使用说明](plugin/README.md)。
+
+在HarmonyOS NEXT组件市场的使用过程中，如果遇到问题或者改进意见，可通过[调查问卷](https://wj.qq.com/s2/15658343/4734)进行反馈，也可通过问卷最后方的二维码加入微信群，参与讨论~
+
 # HarmonyOS NEXT应用开发性能指导
 在开发HarmonyOS NEXT应用时，优化应用性能是至关重要的。本文将介绍应用开发过程中常见的一些性能问题，并提供相应的解决方案，配合相关参考示例，帮助开发者解决大部分性能问题。我们把应用性能分析的方法划分为了**性能分析四板斧**，详细介绍可以参考文章[HarmonyOS NEXT应用开发性能优化入门指导](docs/performance/README.md)，
 另外我们提供一个应用性能优化实操宝典，开发者可以按照宝典指引，排查并解决常见的性能问题，详见[性能优化实操宝典](docs/performance/performance-optimization-practical-guidance.md)：

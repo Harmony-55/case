@@ -20,6 +20,17 @@ const HOME_TAB_BAR_INDEX: number = 0; // 初始化社区的tab下标
 const COMMUNITY_TAB_BAR_INDEX: number = 2; // 初始化社区的tab下标
 const ARC_MARGIN_TOP: number = -15; // 圆弧的上外间距为-15
 
+/**
+ * 使用自定义tab组件样例
+ *
+ * 核心组件:
+ * 1. CustomTabBar
+ *
+ * 实现步骤:
+ * 1. 将Image组件外层包裹一层容器组件，通过设置borderRadius以及margin的top值实现圆弧外轮廓效果
+ * 2. 通过当前被选中的tabBar下标值和tabBar自己的下标值进行判断来达到点击之后改变图标显示的效果
+ */
+
 @Preview
 @Component
 export struct TabViewComponent {
