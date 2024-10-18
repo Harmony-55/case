@@ -12,5 +12,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+export { VerifyCodeViewComponent } from './src/main/ets/view/VerifyCodeView';
 
 export * from './src/main/ets/generated/RouterBuilder';

@@ -31,9 +31,11 @@ export class CardsSource implements IDataSource {
     return this.list[index];
   }
 
-  registerDataChangeListener(): void {}
+  registerDataChangeListener(): void {
+  }
 
-  unregisterDataChangeListener(): void {}
+  unregisterDataChangeListener(): void {
+  }
 }
 
 /**

@@ -15,9 +15,8 @@
 
 import window from '@ohos.window';
 import { BusinessError } from '@kit.BasicServicesKit';
-import { logger } from '@ohos/base';
 import { SecondFloor } from './SecondFloor';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { logger } from '../utils/Logger';
 
 // 初始化窗口管理model
 const windowStage: window.WindowStage | undefined = AppStorage.get('windowStage');
@@ -29,9 +28,8 @@ const windowStage: window.WindowStage | undefined = AppStorage.get('windowStage'
  * 3.用移动距离除以动效展示或消失高度获得相应的百分比，该百分比可用来展示动效缩放，用百分比乘以动效之间的距离，可以达到在X轴上移动效果
  */
 
-@AppRouter({ name: "secondfloorloadanimation/SecondFloorLoadAnimation" })
 @Component
-export struct SecondFloorLoadAnimation {
+export struct SecondFloorLoadAnimationComponent {
   aboutToAppear() {
     if (!windowStage) {
       return;

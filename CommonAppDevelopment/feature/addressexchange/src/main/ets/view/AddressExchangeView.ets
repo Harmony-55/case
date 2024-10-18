@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 import curves from '@ohos.curves';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { promptAction } from '@kit.ArkUI';
 
 /**
@@ -22,9 +21,8 @@ import { promptAction } from '@kit.ArkUI';
  * 2. 点击中间的图标时，修改是否切换的状态变量值和通过animateTo修改偏移量的值，来实现动态更新左右两边地址的显示，完成动画效果。
  */
 
-@AppRouter({ name: "addressexchange/AddressExchangeView" })
 @Component
-export struct AddressExchangeView {
+export struct AddressExchangeViewComponent {
   // 旋转角度
   @State rotateAngle: number = 0;
   // 偏移量
@@ -131,7 +129,7 @@ export struct AddressExchangeView {
           });
         })
     }
-    .backgroundColor($r('app.color.ohos_id_color_sub_background'))
+    .backgroundColor($r('app.string.ohos_id_color_sub_background'))
     .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
     .width($r('app.string.address_exchange_content_size'))
     .height($r('app.integer.address_exchange_total_height'))

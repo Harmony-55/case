@@ -14,7 +14,6 @@
  */
 
 import { CustomMessage, CustomSpan, CustomSpanType } from '../model/TextModel';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { MessageListDataSource } from '../model/DataSource';
 import { MESSAGES_DATA } from '../mock/MockData';
 import { promptAction } from '@kit.ArkUI';
@@ -35,9 +34,8 @@ const CACHED_COUNT: number = 2; // 消息列表懒加载数量
 const LAYOUT_WEIGHT: number = 1; // 组件自动分配剩余空间
 const MAX_STRING_LENGTH: number = 140; // 正文内容最大字符长度
 
-@AppRouter({ name: "styledtext/StyledTextMainPage" })
 @Component
-export struct StyledTextMainPage {
+export struct StyledTextMainPageComponent {
   private mockMessages: MessageListDataSource = new MessageListDataSource(); // 消息列表数据
 
   aboutToAppear(): void {

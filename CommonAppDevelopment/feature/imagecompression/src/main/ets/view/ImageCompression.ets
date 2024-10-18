@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { HelpDescription } from './HelpDescription';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
@@ -56,9 +55,8 @@ const SLIDER_ONE: number = 1;
 const SLIDER_THIRTY: number = 30;
 const SLIDER_ONE_HUNDRED: number = 100;
 
-@AppRouter({ name: "imagecompression/ImageCompression" })
 @Component
-export struct ImageCompression {
+export struct ImageCompressionComponent {
   @State uris: Array<string> = []; // 保存图库选择的结果uri
   @State photoCount: number = 0; // 选择图片的个数
   @State beforeCompressFmt: string = ''; // 压缩前图片格式
