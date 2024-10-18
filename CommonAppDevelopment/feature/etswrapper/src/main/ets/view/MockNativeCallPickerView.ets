@@ -14,7 +14,13 @@
  */
 
 /**
- * 思路：
+ * 使用napi封装arkTS组件样例
+ *
+ * 核心组件:
+ * 1. mockDocumentViewPickerSelectJSThread
+ * 2. mockDocumentViewPickerSelectPThread
+ *
+ * 实现步骤:
  * 1. 将封装后的ets方法注册到Native侧，并创建线程安全函数
  * 2. 将Native侧调用时传入的参数封装为一个完整的对象，并通过callJSSelect的data参数传入，通过对象包装将该对象实例封装为对应的js对象
  * 3. 通过UIContext.runScopedTask确保cpp侧调用的方法在正确的窗口内执行

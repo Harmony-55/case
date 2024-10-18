@@ -14,7 +14,12 @@
  */
 
 /**
- * 实现步骤
+ * 使用pullToRefresh组件样例
+ *
+ * 核心组件:
+ * 1. pullToRefresh
+ *
+ * 实现步骤:
  * 1. 使用一个@Builder修饰的方法实现LazyForEach列表懒加载。
  * 2. 使用pullToRefresh组件实现上拉下滑加载数据，将UI方法传入组件中。
  */

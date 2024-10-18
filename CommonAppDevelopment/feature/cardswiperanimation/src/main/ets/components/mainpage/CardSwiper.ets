@@ -20,6 +20,20 @@ import { logger } from '../../utils/Logger';
 
 const TAG: string = '[CardSwiper]:';
 
+/**
+ * 使用自定义swiper组件样例
+ *
+ * 核心组件:
+ * 1. calculateOffset
+ *
+ * 实现步骤:
+ * 1. 根据onGestureSwiper回调中，根据手指滑动实时计算卡片偏移量
+ * 2. 在onAnimationStart回调中，计算手指离开屏幕时卡片的偏移量与缩放系数，避免产生突变的偏移量与缩放系数
+ * 3. 在onChange回调中提前计算Swiper滑动后卡片的位置与缩放系数
+ * 4. 在onAnimationEnd回调中，让startSwiperOffset归0
+ * 5. 通过geometryTransition属性绑定两个需要“一镜到底”的组件（本案例中的图片），结合模态窗口转场即可
+ */
+
 @Component
 export struct CardSwiperAnimationComponent {
   // 卡片数据源
