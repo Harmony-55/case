@@ -43,6 +43,21 @@
     {
       "name": "styled_text_other_function_text_opacity",
       "value": "0.6"
+    },{
+      "name": "ohos_id_card_margin_start",
+      "value": "12"
+    },{
+      "name": "ohos_id_text_size_body2",
+      "value": "14"
+    },{
+      "name": "ohos_id_text_size_headline",
+      "value": "20"
+    },{
+      "name": "ohos_id_text_size_body1",
+      "value": "14"
+    },{
+      "name": "ohos_id_card_padding_start",
+      "value": "12"
     }
   ]
 }

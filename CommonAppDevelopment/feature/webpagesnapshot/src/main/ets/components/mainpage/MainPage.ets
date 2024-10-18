@@ -12,7 +12,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { logger } from '@ohos/base';
 import Constants from '../../common/Constants';
 import { sleep } from '../../common/Utils';
 import webview from '@ohos.web.webview';
@@ -21,7 +20,7 @@ import { componentSnapshot, display, promptAction } from '@kit.ArkUI';
 import { image } from '@kit.ImageKit';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
 import fs from '@ohos.file.fs';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { logger } from '../../utils/Logger';
 
 /**
  * 实现思路：
@@ -32,9 +31,8 @@ import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 const TAG: string = '[WebPageSnapshot]:';
 
-@AppRouter({ name: "webpagesnapshot/WebPageSnapshot" })
 @Component
-export struct WebPageSnapshot {
+export struct WebPageSnapshotComponent {
   private context: Context = getContext(this);
   private webPageUrl: string = Constants.EXAMPLE_URL;
   private webviewController: webview.WebviewController = new webview.WebviewController();

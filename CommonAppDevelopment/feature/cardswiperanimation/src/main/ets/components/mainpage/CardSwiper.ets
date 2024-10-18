@@ -12,18 +12,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import Constants from '../../utils/Constants';
 import CardComponent from '../viewmodel/CardViewModel';
-import { CardsSource, CardInfo } from '../model/CardModel';
+import { CardInfo, CardsSource } from '../model/CardModel';
 import { display } from '@kit.ArkUI';
-import { logger } from '@ohos/base';
+import { logger } from '../../utils/Logger';
 
 const TAG: string = '[CardSwiper]:';
 
-@AppRouter({ name: "cardswiperanimation/CardSwiperAnimation" })
 @Component
-export struct CardSwiperAnimation {
+export struct CardSwiperAnimationComponent {
   // 卡片数据源
   private data: CardsSource = new CardsSource([]);
   // 卡片数据列表
@@ -36,7 +34,8 @@ export struct CardSwiperAnimation {
   private swiperMargin: number = Constants.SWIPER_MARGIN;
   // Swiper 当前索引值
   @State private currentSwiperIndex: number = 0;
-  private readonly DEVICESIZE: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
+  private readonly DEVICESIZE: number =
+    600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
   // 数据源对应的缩放数组
   @State scaleList: number[] = [];
   // 最大缩放
@@ -220,7 +219,8 @@ export struct CardSwiperAnimation {
     // 原图时最大偏移量
     let maxOffset: number = this.displayWidth - this.cardsList[index].width - 2 * this.swiperMargin;
     // 缩放时最大偏移量
-    let maxOffsetScale: number = this.displayWidth - this.cardsList[index].width * this.MIN_SCALE - 2 * this.swiperMargin;
+    let maxOffsetScale: number =
+      this.displayWidth - this.cardsList[index].width * this.MIN_SCALE - 2 * this.swiperMargin;
     this.proportion = maxOffset / maxOffsetScale;
     return maxOffsetScale;
   }
