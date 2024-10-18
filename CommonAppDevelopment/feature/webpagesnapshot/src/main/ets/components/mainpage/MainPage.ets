@@ -104,7 +104,7 @@ export struct WebPageSnapshotComponent {
         Button($r('app.string.print'))
           .width(Constants.BUTTON_WIDTH)
           .onClick(() => {
-            this.webPrint()
+            this.webPrint();
           })
       }
       .width($r('app.string.web_snap_full_size'))
@@ -380,7 +380,7 @@ export struct WebPageSnapshotComponent {
       let webPrintDocadapter = this.webviewController.createWebPrintDocumentAdapter('example.pdf');
       print.print('example_jobid', webPrintDocadapter, null, getContext());
     } catch (error) {
-      logger.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`)
+      logger.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
     }
   }
 

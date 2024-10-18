@@ -240,5 +240,5 @@ webpagesnapshot                // har类型
 - [**WebviewController**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-webview-0000001813416660#ZH-CN_TOPIC_0000001813416660__webviewcontroller)
 - [**@ohos.arkui.componentSnapshot (组件截图)**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-arkui-componentsnapshot-0000001774121118)
 - [**SaveButton**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-security-components-savebutton-0000001815767892)
-- [**PanGesture**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-gestures-pangesture-0000001815767760)
+- [**PanGesture**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-basic-gestures-pangesture-V5)
 - [**使用Web组件打印前端页面**](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/web-print-V5#%E9%80%9A%E8%BF%87%E8%B0%83%E7%94%A8%E5%BA%94%E7%94%A8%E4%BE%A7%E6%8E%A5%E5%8F%A3%E6%8B%89%E8%B5%B7%E6%89%93%E5%8D%B0)
