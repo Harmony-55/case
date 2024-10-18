@@ -2,159 +2,250 @@
 
 ### 介绍
 
-本实例通过列表场景实例讲解，介绍在TaskPool线程中操作关系型数据库的方法，涵盖单条插入、批量插入、删除和查询操作。
+本示例通过通讯录场景实例进行讲解，介绍了在 TaskPool 线程中操作关系型数据库的方法，涵盖了单条插入（新增联系人）、批量插入（通讯录同步）、删除（删除联系人）、修改（更新联系人信息）和查询等基本操作。
+
 ### 效果图预览
 
 ![](../../../product/entry/src/main/resources/base/media/operate_rdb_in_taskpool.gif)
 
 **使用说明**
 
-1. 进入页面有insert(单条数据插入)、batch insert(批量数据插入)、query(查询操作)三个按钮，点击query按钮后列表数据会从数据库更新，列表每条后面都有删除按钮，可以从数据库删除数据。
+1. 首次进入页面，出现“点击同步通讯录数据”按钮。点击按钮后，将本地 JSON 数据分批插入数据库中。
+
+2. 同步完成后，页面显示通讯录列表。点击列表项进入联系人的详情页面，点击加号按钮进入新增联系人页面。
+
+3. 在详情页面，可以对联系人信息进行修改和删除操作。
 
 ### 实现思路
 
 1. **首先，构建一个关系型数据库并封装数据库操作方法涉及几个关键步骤。**
 
 - 通过getRdbStore方法初始化一个关系型数据库，用户可以根据STORE_CONFIG配置RdbStore的参数，使用Promise异步回调。
-```javascript
-// 初始化数据库 
- public async initRdbStore(context: common.Context): Promise<void> {
+  ```javascript
+  // 初始化数据库 
+  public async initRdbStore(context: common.Context): Promise<void> {
     this.rdbStore = await rdb.getRdbStore(context, STORE_CONFIG);
     await this.createTable();
- }
-```
+  }
+  ```
 - 使用executeSql接口初始化数据库表结构和相关数据。
-```javascript
-// 创建数据库表
-  private async createTable(): Promise<void> { 
-  await this.rdbStore.executeSql(SQL_CREATE_TABLE)
-}
-```
-- 封装数据库操作方法分别为数据插入、数据删除和数据查询。
-```javascript
-// 单条数据插入数据库
-public async insertData(context: common.Context, Contact: Contact): Promise<void> {
-  let value1 = Contact.name;
-  let value2 = Contact.phone;
-  const valueBucket: ValuesBucket = {
-    'name': value1,
-    'phone': value2
+  ```javascript
+  // 创建数据库表
+    private async createTable(): Promise<void> { 
+    await this.rdbStore.executeSql(SQL_CREATE_TABLE)
   }
-  if (this.rdbStore != undefined) {
-    let ret = await this.rdbStore.insert(TABLE_NAME, valueBucket, rdb.ConflictResolution.ON_CONFLICT_REPLACE)
-  }
-}
-
-// 批量插入数据库
-public async batchInsertData(context: common.Context, array: Array<Contact>): Promise<void> {
-  let valueBuckets: Array<ValuesBucket> = [];
-  for (let index = 0; index < array.length; index++) {
-    let Contact = array[index] as Contact;
+  ```
+- 封装数据库操作方法分别为数据插入、数据删除、数据查询和数据查询。
+  ```javascript
+  // 单条数据插入数据库
+  public async insertData(context: common.Context, Contact: Contact): Promise<void> {
     let value1 = Contact.name;
     let value2 = Contact.phone;
+    let value3 = Contact.email;
+    let value4 = Contact.address;
+    let value5 = Contact.avatar;
+    let value6 = Contact.category;
+
     const valueBucket: ValuesBucket = {
-      'name': value1, 
-      'phone': value2
+      'name': value1,
+      'phone': value2,
+      'email': value3,
+      'address': value4,
+      'avatar': value5,
+      'category': value6
     }
-    valueBuckets.push(valueBucket);
+    if (this.rdbStore != undefined) {
+      let ret = await this.rdbStore.insert(TABLE_NAME, valueBucket, rdb.ConflictResolution.ON_CONFLICT_REPLACE)
+    }
   }
-  if (this.rdbStore != undefined) {
-    let ret = await this.rdbStore.batchInsert(TABLE_NAME, valueBuckets)
-  }
-}
 
-// 删除操作
-public async deleteData(context: common.Context, Contact: Contact): Promise<boolean> { 
-  try {
-    predicates.or().equalTo('id', Contact.id)
-    let row = await this.rdbStore.delete(predicates);
-    logger.info(TAG, `delete contact success:${row}`)
-  } catch (e) {
-    logger.error(TAG, 'delete failed:', JSON.stringify(e));
-    promptAction.showToast({
-      message: JSON.stringify(e),
-      duration: 2000
+  // 批量插入数据库
+  public async batchInsertData(context: common.Context, array: Array<Contact>): Promise<void> {
+    let valueBuckets: Array<ValuesBucket> = [];
+    for (let index = 0; index < array.length; index++) {
+      let contactItem = array[index] as Contact;
+      let value1 = contactItem.name;
+      let value2 = contactItem.phone;
+      let value3 = contactItem.email;
+      let value4 = contactItem.address;
+      let value5 = contactItem.avatar;
+      let value6 = contactItem.category;
+
+      const valueBucket: ValuesBucket = {
+        'name': value1,
+        'phone': value2,
+        'email': value3,
+        'address': value4,
+        'avatar': value5,
+        'category': value6
+      }
+      valueBuckets.push(valueBucket);
+    }
+    if (this.rdbStore != undefined) {
+      let ret = await this.rdbStore.batchInsert(TABLE_NAME, valueBuckets)
+    }
+  }
+
+  // 删除操作
+  public async deleteData(context: common.Context, Contact: Contact): Promise<void> { 
+    this.rdbStore = await rdb.getRdbStore(context, STORE_CONFIG);
+
+    predicates.or().equalTo('id', Contact.id);
+    this.rdbStore.delete(predicates, (err: BusinessError, row: number) => {
+      if (err) {
+        logger.info(TAG, "delete failed, err: " + err)
+        return;
+      }
+      logger.info(TAG, `delete contact success:${row}`);
+      promptAction.showToast({
+        message: $r('app.string.operate_rdb_in_taskpool_delete_prompt_text', Contact.name),
+        duration: CommonConstants.PROMPT_DURATION_TIME
+      });
     });
-    return false;
   }
-  return true;
-}
 
- // 查询数据库
-public async query(context: common.Context): Promise<Array<Contact>> {
+  // 更新数据库
+  public async updateData(context: common.Context, Contact: Contact): Promise<void> {
+    const predicates = new rdb.RdbPredicates(TABLE_NAME);
     if (!this.rdbStore) {
-    logger.info(TAG, 'query rdbStore is null')
-    await this.initRdbStore(context);
-  } else {
+      logger.info(TAG, 'update rdbStore is null');
+      await this.initRdbStore(context);
+    }
+    let value1 = Contact.name;
+    let value2 = Contact.phone;
+    let value3 = Contact.email;
+    let value4 = Contact.address;
+    let value5 = Contact.avatar;
+    let value6 = Contact.category;
+  
+    const valueBucket: ValuesBucket = {
+      'name': value1,
+      'phone': value2,
+      'email': value3,
+      'address': value4,
+      'avatar': value5,
+      'category': value6
+    }
+    predicates.equalTo("id", Contact.id)
+
+    if (this.rdbStore != undefined) {
+      this.rdbStore.update(valueBucket, predicates, rdb.ConflictResolution.ON_CONFLICT_REPLACE,
+        (err: BusinessError, row: number) => {
+          if (err) {
+            logger.info(TAG, "updated failed, err: " + err)
+            return
+          }
+          logger.info(TAG, `update done:${row}`);
+          promptAction.showToast({
+            message: $r('app.string.operate_rdb_in_taskpool_update_prompt_text', Contact.name),
+            duration: CommonConstants.PROMPT_DURATION_TIME
+          });
+        })
+    }
+  }
+  
+  // 查询数据库
+  public async query(context: common.Context): Promise<Array<Contact>> {
+    if (!context) {
+      logger.info(TAG, 'context is null or undefined');
+      return [];
+    }
+
+    let predicates = new rdb.RdbPredicates(TABLE_NAME);
+    predicates.orderByAsc("category")
+    if (predicates === null || predicates === undefined) {
+      logger.info(TAG, 'predicates is null or undefined');
+      return [];
+    }
+
     try {
       this.rdbStore = await rdb.getRdbStore(context, STORE_CONFIG);
-      // 默认查询所有列
-      let resultSet: rdb.ResultSet = await this.rdbStore.query(predicates);
-      logger.info(TAG, 'result is ' + JSON.stringify(resultSet.rowCount))
+      const resultSet: rdb.ResultSet =
+        await this.rdbStore.query(predicates);
+      logger.info(TAG, 'result is ' + JSON.stringify(resultSet.rowCount));
       // 处理查询到的结果数组
-      return this.getListFromResultSet(resultSet)
-    } catch (e) {
-      logger.error(TAG, 'query result error:' + JSON.stringify(e))
+      return this.getListFromResultSet(resultSet);
+    } catch (err) {
+      logger.error(TAG, 'query result error:' + JSON.stringify(err));
+      return [];
     }
   }
-  return [];
-}
 
-```
+  ```
 
 2. **创建任务池（taskpool）为数据库操作提供一个多线程的运行环境。**
 
 - 将创建好的任务放入taskpool内部任务队列。（注：任务不会立即执行，而是等待分发到工作线程执行。）
-```javascript
-export async function taskPoolExecuteQuery(context: common.Context): Promise<Array<Contact>> {
-  let task: taskPool.Task = new taskPool.Task(query, context); // query函数调用 需使用装饰器@Concurrent
-  let result: Array<Contact> = await taskPool.execute(task) as Array<Contact>;
-}
-```
-- 在使用TaskPool时，执行的并发函数需要使用@Concurrent装饰器修饰，通过相关校验。
-```javascript
-export async function taskPoolExecuteQuery(context: common.Context): Promise<Array<Contact>> {
-  try {
+  ```javascript
+  export async function taskPoolExecuteQuery(context: common.Context): Promise<Array<Contact>> {
     let task: taskPool.Task = new taskPool.Task(query, context); // query函数调用 需使用装饰器@Concurrent
     let result: Array<Contact> = await taskPool.execute(task) as Array<Contact>;
-    return result;
-  } catch (err) {
-    logger.error(TAG, 'query error:' + JSON.stringify(err));
-    return [];
   }
-}
-```
+  ```
+- 在使用TaskPool时，执行的并发函数需要使用@Concurrent装饰器修饰，通过相关校验。
+  ```javascript
+  export async function taskPoolExecuteQuery(context: common.Context): Promise<Array<Contact>> {
+    try {
+      let task: taskPool.Task = new taskPool.Task(query, context); // query函数调用 需使用装饰器@Concurrent
+      let result: Array<Contact> = await taskPool.execute(task) as Array<Contact>;
+      return result;
+    } catch (err) {
+      logger.error(TAG, 'query error:' + JSON.stringify(err));
+      return [];
+    }
+  }
+  ```
 
 3. **在taskpool线程中操作关系型数据库方法的调用。**
-```javascript
-// 单条数据插入按钮
-Button('insert', { type: ButtonType.Normal, stateEffect: true })
-  .borderRadius($r('app.integer.operate_rdb_in_taskpool_button_border_radius'))
-  .backgroundColor($r('app.color.operate_rdb_in_taskpool_button_background_color'))
-  .width($r('app.integer.operate_rdb_in_taskpool_button_width'))
-  .height($r('app.integer.operate_rdb_in_taskpool_button_height'))
-  .onClick(async () => {
+   
+    ```javascript
     // 单条数据插入操作
-    taskPoolExecuteInsert(context, originalContact);
-})
+    taskPoolExecuteInsert(context, this.result).then(() => {
+        DynamicsRouter.popAppRouter()
+        // 数据库插入成功后 操作列表数据源回调
+        this.addCallback(this.result)
+    });
 
-// 批量数据插入操作
-taskPoolExecuteBatchInsert(context, this.sourceData);
+    // 数据删除操作
+    taskPoolExecuteDelete(context, this.contact).then(() => {
+        if (this.sourceData) {
+            // 数据库删除成功后 操作列表数据源
+            DynamicsRouter.popAppRouter()
+            this.deleteCallback(this.sourceData)
+        }
 
-// 数据查询操作
-taskPoolExecuteQuery(context).then((contact: Array<Contact>) => {
-  this.dataArray.clear()
-  this.dataArray.pushData(contact)
-});
+    // 更新数据操作
+    taskPoolExecuteUpdate(context, this.result).then(() => {
+        DynamicsRouter.popAppRouter()
+        // 数据库更新成功后 操作列表数据源回调
+        this.editCallback(this.result)
+    });
 
-// 数据删除操作
-taskPoolExecuteDelete(context, item).then((isDelete: boolean) => {
-  if (isDelete) {
-    // 数据库删除成功后 操作列表数据源
-    this.dataArray.deleteData(item)
-  }
-});
-```
+    // 数据查询操作
+    queryRDB() {
+        taskPoolExecuteQuery(context).then((contact: Array<Contact>) => {
+            this.dataArray = contact.reduce((accumulator, item) => {
+                // 如果类别不存在，则创建一个新的数组
+                if (!accumulator[item.category]) {
+                    accumulator[item.category] = [];
+                }
+                // 将当前项添加到相应类别的数组中
+                accumulator[item.category].push(item);
+                return accumulator;
+            }, {} as Record<string, Contact[]>);
+
+            // 清空类别数组
+            this.categoryArray = [];
+
+            // 使用 Object.entries() 遍历键值对
+            Object.entries(this.dataArray).forEach(data => {
+                let categoryContact: CategoryContact = { category: data[0], itemsContact: data[1] }
+                this.categoryArray.push(data[0]);
+                this.sourceArray.pushData(categoryContact);
+            });
+        });
+    }
+    ```
 
 ### 高性能知识点
 
@@ -165,11 +256,16 @@ taskPoolExecuteDelete(context, item).then((isDelete: boolean) => {
 ```
 operaterdbintaskpool                             // har类型
 |---constant
-|   |---RdbConst.ets                             // Rdb常量
+|   |---CommonConstant.ets                       // 常量
+|   |---RdbConstant.ets                          // Rdb常量
 |---model
-|   |---Contact.ets                              // Contact数据结构 
+|   |---Contact.ets                              // Contact数据结构
+|   |---DataSource.ets                           // 解析JSON数据 
 |   |---DataSource.ets                           // 列表数据模型
 |---view
+|   |---AddressBookDetail.ets                    // 通讯录详情页
+|   |---AddressBookEdit.ets                      // 通讯录编辑和新增页
+|   |---AddressBookList.ets                      // 通讯录列表页
 |   |---DatabaseConnection.ets                   // 数据库相关操作
 |   |---OpetateRDBTaskPool.ets                   // 主页面
 |   |---TaskPool.ets                             // TaskPool线程
@@ -180,6 +276,10 @@ operaterdbintaskpool                             // har类型
 本实例依赖common模块来实现[资源](../../../common/utils/src/main/resources/base/element)的调用以及路由模块来[注册路由](../routermodule/src/main/ets/router/DynamicsRouter.ets)。
 
 ### 参考资料
+
+[AlphabetIndexer](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-container-alphabet-indexer-V5)
+
+[@ohos.i18n (国际化-I18n)](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-i18n-V5)
 
 [@ohos.taskpool（启动任务池）](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-taskpool-V5#taskpoolexecute)
 

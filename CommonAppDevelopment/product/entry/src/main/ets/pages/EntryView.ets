@@ -30,7 +30,11 @@ const CANCEL_ROUTE_TITLE: string[] =
     'dynamicattributes/ShoppingCart', 'dynamicattributes/Details',
     'bottomdrawerslidecase/BottomDrawerSlideCase', 'danmakuplayer/DanmakuVideoDemo',
     'effectKit/MainPage', 'videoscreendirectionswitching/VideoScreenDirectionSwitching',
-    'videolistautoplay/VideoListAutoplay', 'imagecompression/ImageCompression']; // 取消相关页面路由标题的路由信息
+    'operaterdbintaskpool/AddressBookDetail', 'operaterdbintaskpool/AddressBookEdit',
+    'videolistautoplay/VideoListAutoplay', 'imagecompression/ImageCompression',
+    'statusbaranimation/StatusBarAnimation', 'statusbaranimation/StatusBarAnimation',
+    'collapsemenu/ArticleWebComponent',
+    'groupavatar/GroupAvatarMainPage', 'groupavatar/GroupAvatarAddPage']; // 取消相关页面路由标题的路由信息
 
 const NO_NEED_PULL_UP_KEYBOARD: string[] = ['miniplayeranimation/MiniPlayerAnimation']; // 不需要拉起键盘，取消相关页面路由标题的路由信息
 
@@ -186,7 +190,7 @@ struct EntryView {
       Row() {
         Row() {
           Column() {
-            Image($r('app.media.ic_public_arrow_left'))
+            Image($r("app.media.operate_rdb_in_taskpool_arrow_left"))
               .width($r('app.integer.nav_destination_title_image_size'))
           }
           .onClick(() => {
