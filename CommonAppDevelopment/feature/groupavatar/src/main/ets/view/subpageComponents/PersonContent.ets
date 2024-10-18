@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 import { PERSON_LIST } from '../../datasource/DataSource';
-import { PersonData } from '../../datasource/GroupAvatarModel';
+import { PersonData } from '../../datasource/DataModel';
 
 /**
  * 好友选择列表，包含顶部搜索栏（仅实现添加图片效果）和好友列表
@@ -23,6 +23,7 @@ export struct PersonContent {
   private personList: PersonData[] = [...PERSON_LIST];
   @State searchHeight: number = 30;
   @Link selectPersonList: PersonData[];
+  @Link selectGroupAvatars: Array<PixelMap | ResourceStr>;
 
   build() {
     Column() {
@@ -153,9 +154,11 @@ export struct PersonContent {
                 .onChange((value: boolean) => {
                   if (value) {
                     this.selectPersonList.push(item);
+                    this.selectGroupAvatars.push(item.headImg);
                     this.searchHeight = 50;
                   } else {
                     this.selectPersonList.splice(this.selectPersonList.indexOf(item), 1);
+                    this.selectGroupAvatars.splice(this.selectGroupAvatars.indexOf(item.headImg), 1);
                     if (this.selectPersonList.length === 0) {
                       this.searchHeight = 30;
                     }

@@ -16,7 +16,7 @@
  * 底部Tab栏
  */
 import { promptAction } from '@kit.ArkUI';
-import { TabItem } from '../../datasource/GroupAvatarModel';
+import { TabItem } from '../../datasource/DataModel';
 
 @Component
 export struct BottomBarContent {
@@ -24,19 +24,19 @@ export struct BottomBarContent {
   @Link bottomTabIndex: number;
   private tabItemArray: Array<TabItem> = [
     {
-      imgSrcNomral: $r("app.media.group_avatar_message_normal"),
+      imgSrcNormal: $r("app.media.group_avatar_message_normal"),
       imgSrcPress: $r("app.media.group_avatar_message_pressed"),
       tabText: $r('app.string.group_avatar_bottom_tab_wechat')
     }, {
-    imgSrcNomral: $r("app.media.group_avatar_contacts_group_normal"),
+    imgSrcNormal: $r("app.media.group_avatar_contacts_group_normal"),
     imgSrcPress: $r("app.media.group_avatar_contacts_group_pressed"),
     tabText: $r('app.string.group_avatar_bottom_tab_contact')
   }, {
-    imgSrcNomral: $r("app.media.group_avatar_discover_normal"),
+    imgSrcNormal: $r("app.media.group_avatar_discover_normal"),
     imgSrcPress: $r("app.media.group_avatar_discover_pressed"),
     tabText: $r('app.string.group_avatar_bottom_tab_discovery')
   }, {
-    imgSrcNomral: $r("app.media.group_avatar_contacts_normal"),
+    imgSrcNormal: $r("app.media.group_avatar_contacts_normal"),
     imgSrcPress: $r("app.media.group_avatar_contacts_pressed"),
     tabText: $r('app.string.group_avatar_bottom_tab_me')
   }
@@ -47,7 +47,7 @@ export struct BottomBarContent {
       ForEach(this.tabSrc, (item: number) => {
         Column() {
           Image((this.bottomTabIndex == item) ? this.tabItemArray[item].imgSrcPress :
-          this.tabItemArray[item].imgSrcNomral)
+          this.tabItemArray[item].imgSrcNormal)
             .objectFit(ImageFit.Contain)
             .width($r('app.integer.group_avatar_bottom_icon_size'))
             .height($r('app.integer.group_avatar_bottom_icon_size'))

@@ -12,13 +12,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { CustomLoadingComponent } from './components/CustomLoadingComponent';
-import { NavigationBarContent } from './components/NavigationBarContent';
-import { PersonContent } from './components/PersonContent';
+import { CustomLoadingComponent } from './subpageComponents/CustomLoadingComponent';
+import { NavigationBarContent } from './subpageComponents/NavigationBarContent';
+import { PersonContent } from './subpageComponents/PersonContent';
 import { image } from '@kit.ImageKit';
-import { PersonData, SessionData } from '../datasource/GroupAvatarModel';
+import { PersonData, SessionData } from '../datasource/DataModel';
 import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
-import { logger } from '@ohos/base/src/main/ets/log/Logger';
+import { GroupAvatarComponent } from './GroupAvatarComponent/GroupAvatarComponent';
 
 /**
  * 发起群聊页面，包含导航栏、搜索组件（包含群成员列表）、好友列表、底部自定义按钮
@@ -27,13 +27,14 @@ import { logger } from '@ohos/base/src/main/ets/log/Logger';
 @Component
 export struct GroupAvatarAddPage {
   @State selectPersonGroup: PersonData[] = [];
+  @State selectGroupAvatars: Array<PixelMap | ResourceStr> = [];
   @State isLoading: boolean = false;
   sessionGroup: SessionData[] = AppStorage.get('sessionList') as SessionData[];
 
   build() {
     Stack() {
       if (this.isLoading) {
-        CustomLoadingComponent({ selectPersonGroup: this.selectPersonGroup })
+        CustomLoadingComponent({ selectGroupAvatars: this.selectGroupAvatars })
       }
       Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.End, justifyContent: FlexAlign.End }) {
         // 顶部导航栏
@@ -44,7 +45,7 @@ export struct GroupAvatarAddPage {
         })
 
         // 好友列表
-        PersonContent({ selectPersonList: this.selectPersonGroup })
+        PersonContent({ selectPersonList: this.selectPersonGroup, selectGroupAvatars: this.selectGroupAvatars })
 
         // 自定义按钮
         Row() {
@@ -68,51 +69,49 @@ export struct GroupAvatarAddPage {
               // 模拟网络请求操作，请求网络1500毫秒后得到数据，通知组件，变更列表数据
               setTimeout(() => {
                 try {
-                  // TODO: 知识点：根据组件的id属性获取组件截图。仅真机或模拟器可用，当组件visibility属性值为Visibility.Hidden时不生效
-                  this.getUIContext()
-                    .getComponentSnapshot()
-                    .get('avatar_group', (error: Error, pixelMap: image.PixelMap) => {
-                      // 获取wid
-                      let wid: string = '';
-                      const lastSessionData: SessionData | undefined = this.sessionGroup[0];
-                      if (lastSessionData) {
-                        wid = Number.parseInt(lastSessionData.wid) + 1 + '';
+                  // 调用截图封装函数进行左键截图
+                  GroupAvatarComponent.screenshotComponent(this.getUIContext(), 'avatar_group', (pixelMap: image.PixelMap) => {
+                    // 获取wid
+                    let wid: string = '';
+                    const lastSessionData: SessionData | undefined = this.sessionGroup[0];
+                    if (lastSessionData) {
+                      wid = Number.parseInt(lastSessionData.wid) + 1 + '';
+                    } else {
+                      wid = '10001';
+                    }
+
+                    // 获取组件名称
+                    let groupName: string = '';
+                    this.selectPersonGroup.forEach((item: PersonData) => {
+                      if (groupName === '') {
+                        groupName += item.name;
                       } else {
-                        wid = '10001';
+                        groupName += '、' + item.name;
                       }
+                    });
 
-                      // 获取组件名称
-                      let groupName: string = '';
-                      this.selectPersonGroup.forEach((item: PersonData) => {
-                        if (groupName === '') {
-                          groupName += item.name;
-                        } else {
-                          groupName += '、' + item.name;
-                        }
-                      });
+                    // 获取最后一条信息
+                    const lastMessage: string = `你邀请${groupName}加入了群聊`;
 
-                      // 获取最后一条信息
-                      const lastMessage: string = `你邀请${groupName}加入了群聊`;
+                    // 增加一条会话记录
+                    this.sessionGroup.unshift({
+                      wid: wid,
+                      headImg: pixelMap,
+                      name: groupName,
+                      lastMsg: lastMessage
+                    });
 
-                      // 增加一条会话记录
-                      this.sessionGroup.unshift({
-                        wid: wid,
-                        headImg: pixelMap,
-                        name: groupName,
-                        lastMsg: lastMessage
-                      });
+                    // 存储会话信息
+                    AppStorage.setOrCreate('sessionList', this.sessionGroup);
 
-                      // 存储会话信息
-                      AppStorage.setOrCreate('sessionList', this.sessionGroup);
-
-                      // 关闭loading组件
-                      this.isLoading = false;
-                      // 返回会话首页
-                      DynamicsRouter.popAppRouter();
-                    })
+                    // 关闭loading组件
+                    this.isLoading = false;
+                    // 返回会话首页
+                    DynamicsRouter.popAppRouter();
+                  })
                 } catch (error) {
                   if (error) {
-                    logger.error(`the err is ${error.code},errMessage: ${error.message}`);
+                    console.error(`the err is ${error.code},errMessage: ${error.message}`);
                     // 当组件截图报错时，直接关闭弹框，避免loading动画无法关闭
                     this.isLoading = false;
                   }
