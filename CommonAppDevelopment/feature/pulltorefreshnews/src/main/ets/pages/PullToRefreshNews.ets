@@ -20,7 +20,6 @@
  */
 
 import util from '@ohos.util';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { PullToRefresh, PullToRefreshConfigurator } from '@ohos/pulltorefresh/index';
 import { BasicDataSource } from '../viewModel/BasicDataSource';
 
@@ -39,11 +38,10 @@ const LOAD_STOP_TEXT: string = '已经到底啦'; // 上拉加载到底提示文
 const LOAD_TEXT_PULL_UP_1: string = '正在上拉刷新...'; // 上拉1阶段文本
 const LOAD_TEXT_PULL_UP_2: string = '放开刷新'; // 上拉2阶段文本
 const NEWS_MAX_LIST: number = 4; // 数据列表总页数
-const LOAD_PULL_STATE_CHANGE:number = 0.75;// 根据组件动画配置的上拉阶段改变临界值
+const LOAD_PULL_STATE_CHANGE: number = 0.75; // 根据组件动画配置的上拉阶段改变临界值
 
-@AppRouter({ name: "pulltorefreshnews/PullToRefreshNews" })
 @Component
-export struct PullToRefreshNews {
+export struct PullToRefreshNewsComponent {
   // 创建用于懒加载的数据对象
   @State newsData: NewsDataSource = new NewsDataSource();
   private mockFlag: boolean = true;
@@ -182,47 +180,47 @@ export struct PullToRefreshNews {
     .height($r('app.string.pull_refresh_page_height'))
   }
 
-@Builder
-private customLoad() {
-  Row() {
-    Stack() {
-      // 上拉1阶段箭头图片
-      Image($r('app.media.pull_icon_up'))
-        .width($r('app.string.pull_refresh_load_width'))
-        .height($r('app.string.pull_refresh_load_height'))
-        .objectFit(ImageFit.Contain)
-        .visibility(this.isPullUp ? Visibility.Visible : Visibility.Hidden)
-        .rotate({
-          z: 1,
-          angle: this.angle1 !== undefined ? this.angle1 : 0
-        })
-      // 加载时图片
-      Image($r('app.media.pull_icon_load'))
-        .width($r('app.string.pull_refresh_load_width'))
-        .height($r('app.string.pull_refresh_load_height'))
-        .objectFit(ImageFit.Contain)
-        .visibility(this.isLoading ? Visibility.Visible : Visibility.Hidden)
-        .rotate({
-          z: 1,
-          angle: this.angle2 !== undefined ? this.angle2 : 0
-        })
-    }
-    // 最后一页加载时隐藏加载图片
-    .width(this.newsDataListIndex === NEWS_MAX_LIST && this.isLoading ? 0 :
-    this.refreshConfigurator.getLoadImgHeight())
-    .height(this.newsDataListIndex === NEWS_MAX_LIST && this.isLoading ? 0 :
-    this.refreshConfigurator.getLoadImgHeight())
+  @Builder
+  private customLoad() {
+    Row() {
+      Stack() {
+        // 上拉1阶段箭头图片
+        Image($r('app.media.pull_icon_up'))
+          .width($r('app.string.pull_refresh_load_width'))
+          .height($r('app.string.pull_refresh_load_height'))
+          .objectFit(ImageFit.Contain)
+          .visibility(this.isPullUp ? Visibility.Visible : Visibility.Hidden)
+          .rotate({
+            z: 1,
+            angle: this.angle1 !== undefined ? this.angle1 : 0
+          })
+        // 加载时图片
+        Image($r('app.media.pull_icon_load'))
+          .width($r('app.string.pull_refresh_load_width'))
+          .height($r('app.string.pull_refresh_load_height'))
+          .objectFit(ImageFit.Contain)
+          .visibility(this.isLoading ? Visibility.Visible : Visibility.Hidden)
+          .rotate({
+            z: 1,
+            angle: this.angle2 !== undefined ? this.angle2 : 0
+          })
+      }
+      // 最后一页加载时隐藏加载图片
+      .width(this.newsDataListIndex === NEWS_MAX_LIST && this.isLoading ? 0 :
+      this.refreshConfigurator.getLoadImgHeight())
+      .height(this.newsDataListIndex === NEWS_MAX_LIST && this.isLoading ? 0 :
+      this.refreshConfigurator.getLoadImgHeight())
 
-    // 上拉过程与加载时提示文本
-    Text(this.loadText)
-      .height($r('app.string.pull_refresh_load_height'))
-      .textAlign(TextAlign.Center)
-      .margin({ left: this.newsDataListIndex === NEWS_MAX_LIST && this.isLoading ? 0 : 8 })
-      .fontColor(this.refreshConfigurator !== undefined ? this.refreshConfigurator.getLoadTextColor() : 0)
-      .fontSize(this.refreshConfigurator !== undefined ? this.refreshConfigurator.getLoadTextSize() : 0)
+      // 上拉过程与加载时提示文本
+      Text(this.loadText)
+        .height($r('app.string.pull_refresh_load_height'))
+        .textAlign(TextAlign.Center)
+        .margin({ left: this.newsDataListIndex === NEWS_MAX_LIST && this.isLoading ? 0 : 8 })
+        .fontColor(this.refreshConfigurator !== undefined ? this.refreshConfigurator.getLoadTextColor() : 0)
+        .fontSize(this.refreshConfigurator !== undefined ? this.refreshConfigurator.getLoadTextSize() : 0)
+    }
+    .height($r('app.string.pull_refresh_load_height'))
   }
-  .height($r('app.string.pull_refresh_load_height'))
-}
 
   // 必须使用@Builder修饰方法
   @Builder

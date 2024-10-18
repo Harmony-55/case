@@ -22,22 +22,20 @@
  *  5. 在子组件中，必须定义inputValue且使用@Link装饰器，这样能保证子组件调用时onKeyboardEvent时inputValue不为空，父子组件数据双向更新
  */
 
-import { CustomKeyboard } from './components/CustomKeyboard';
-import { logger } from 'utils';
+import { CustomKeyboard } from '../components/CustomKeyboard';
 import {
-  EKeyType,
   EKeyboardType,
+  EKeyType,
   IKeyAttribute,
   lowerCaseKeyData,
   numericKeyData,
   specialKeyData,
   upperCaseKeyData
-} from './model/Constants';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+} from '../model/Constants';
+import { logger } from '../utils/Logger';
 
-@AppRouter({ name: "customsafekeyboard/CustomSafeKeyboardView" })
 @Component
-export struct CustomSafeKeyboardView {
+export struct CustomSafeKeyboardViewComponent {
   // TextInput输入的值
   @State inputValue: string = '';
   // 当前键盘类型，默认为数字键盘

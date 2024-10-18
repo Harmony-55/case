@@ -19,4 +19,7 @@ export {
   setTopAbilityID,
   removeUIContext
 } from './src/main/ets/wrapper/wrapper';
+
+export { MockNativeCallPickerViewComponent } from './src/main/ets/view/MockNativeCallPickerView';
+
 export * from './src/main/ets/generated/RouterBuilder';

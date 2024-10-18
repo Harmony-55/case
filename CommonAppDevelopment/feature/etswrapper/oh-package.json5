@@ -7,7 +7,6 @@
   "license": "Apache-2.0",
   "dependencies": {
     "@ohos/dynamicsrouter": "file:../../common/routermodule",
-    "@ohos/common": "file:../../common/utils",
     "libetswrapper.so": "file:./src/main/cpp/types/libetswrapper"
   }
 }

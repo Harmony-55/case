@@ -13,5 +13,6 @@
  * limitations under the License.
  */
 
+export { SecondFloorLoadAnimationComponent } from './src/main/ets/view/SecondFloorLoadAnimation';
 
 export * from './src/main/ets/generated/RouterBuilder';

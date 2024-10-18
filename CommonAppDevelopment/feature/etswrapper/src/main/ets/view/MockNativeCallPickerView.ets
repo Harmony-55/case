@@ -21,13 +21,12 @@
  */
 
 import {
-  EVENT_ID,
-  mockDocumentViewPickerSelectJSThread,
-  mockDocumentViewPickerSelectPThread
+    EVENT_ID,
+    mockDocumentViewPickerSelectJSThread,
+    mockDocumentViewPickerSelectPThread
 } from '../wrapper/wrapper';
-import { AppRouter } from '@ohos/dynamicsrouter';
-import { FunctionDescription } from '@ohos/common/Index';
 import { emitter } from '@kit.BasicServicesKit';
+import { FunctionDescription } from './FunctionDescription';
 
 /**
  * TODO：需求：
@@ -37,9 +36,8 @@ import { emitter } from '@kit.BasicServicesKit';
  * 时序上得不到保证
  */
 
-@AppRouter({ name: "etswrapper/MockNativeCallPickerView" })
 @Component
-export struct MockNativeCallPickerView {
+export struct MockNativeCallPickerViewComponent {
   @State selectedContent: string = "";
   @State clickedBtnTitle: Resource = $r("app.string.etswrapper_mock_btn_js_info")
 
