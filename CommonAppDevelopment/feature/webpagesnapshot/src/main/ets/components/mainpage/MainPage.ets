@@ -15,7 +15,7 @@
 import Constants from '../../common/Constants';
 import { sleep } from '../../common/Utils';
 import webview from '@ohos.web.webview';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { BusinessError, print } from '@kit.BasicServicesKit';
 import { componentSnapshot, display, promptAction } from '@kit.ArkUI';
 import { image } from '@kit.ImageKit';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
@@ -100,6 +100,16 @@ export struct WebPageSnapshotComponent {
           .width(Constants.BUTTON_WIDTH)
           .onClick(() => {
             this.snapShot();
+          })
+        Button($r('app.string.print'))
+          .width(Constants.BUTTON_WIDTH)
+          .onClick(() => {
+            try {
+              let webPrintDocadapter = this.webviewController.createWebPrintDocumentAdapter('example.pdf');
+              print.print('example_jobid', webPrintDocadapter, null, getContext());
+            } catch (error) {
+              console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            }
           })
       }
       .width($r('app.string.web_snap_full_size'))

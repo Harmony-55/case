@@ -49,6 +49,14 @@
       "value": "取消"
     },
     {
+      "name": "print_permission",
+      "value": "打印需要申请权限"
+    },
+    {
+      "name": "print",
+      "value": "打印"
+    },
+    {
       "name": "ohos_id_text_size_headline",
       "value": "20"
     },
