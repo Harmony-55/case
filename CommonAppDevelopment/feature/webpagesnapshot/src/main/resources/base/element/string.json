@@ -47,6 +47,14 @@
     {
       "name": "web_snap_cancel",
       "value": "取消"
+    },
+    {
+      "name": "print_permission",
+      "value": "打印需要申请权限"
+    },
+    {
+      "name": "print",
+      "value": "打印"
     }
   ]
 }
