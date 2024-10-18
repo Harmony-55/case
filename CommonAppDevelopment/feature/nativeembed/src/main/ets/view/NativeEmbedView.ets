@@ -21,11 +21,15 @@ import { ProductDataModel } from '../model/GoodsModel';
 import promptAction from '@ohos.promptAction';
 
 /**
- * 关键流程
- * 在H5界面上通过embed标签标识同层元素，在应用侧将原生组件渲染到H5页面embed标签所在位置
- * 1.web内核识别到前端页面使用同层embed标签，基于embed标签创建独立surface绘制环境，web内核将surface和embed标签创建信息上报到应用侧
- * 2.应用侧收到embed标签创建消息后，根据业务需要，创建离屏节点数
- * 3.web内核识别embed标签事件将转发给应用侧，通过应用根据业务需要转发给对应的离屏节点数
+ * 使用arkweb同层渲染组件样例
+ *
+ * 核心组件:
+ * 1. SearchNodeController
+ *
+ * 实现步骤:
+ * 1. web内核识别到前端页面使用同层embed标签，基于embed标签创建独立surface绘制环境，web内核将surface和embed标签创建信息上报到应用侧
+ * 2. 应用侧收到embed标签创建消息后，根据业务需要，创建离屏节点数
+ * 3. web内核识别embed标签事件将转发给应用侧，通过应用根据业务需要转发给对应的离屏节点数
  */
 
 const MARGIN_VERTICAL: number = 8; // 组件间距离
