@@ -15,16 +15,14 @@
 
 import { TABINFO } from '../model/TabBarData';
 import { TabBarDataType } from '../model/DataType';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 const HOME_TAB_BAR_INDEX: number = 0; // 初始化社区的tab下标
 const COMMUNITY_TAB_BAR_INDEX: number = 2; // 初始化社区的tab下标
 const ARC_MARGIN_TOP: number = -15; // 圆弧的上外间距为-15
 
-@AppRouter({ name: "customtabbar/TabView" })
 @Preview
 @Component
-export struct TabView {
+export struct TabViewComponent {
   @Provide selectedIndex: number = 0; // 初始化被选定的tabBar下标
   private controller: TabsController = new TabsController(); // 初始化Tab控制器
 
@@ -127,7 +125,7 @@ struct TabItem {
         if (this.tabBarIndex === COMMUNITY_TAB_BAR_INDEX) {
           Column() {
             Image(this.selectedIndex === this.tabBarIndex ? TABINFO[this.tabBarIndex].selectedIcon :
-                  TABINFO[this.tabBarIndex].defaultIcon)
+            TABINFO[this.tabBarIndex].defaultIcon)
               .size({
                 width: $r('app.integer.custom_tab_community_image_size'),
                 height: $r('app.integer.custom_tab_community_image_size')
@@ -145,21 +143,21 @@ struct TabItem {
           Column() {
             // 通过被选中的tabBar下标值和tabBar的默认下标值来改变图片显示
             Image(this.selectedIndex === this.tabBarIndex ? TABINFO[this.tabBarIndex].selectedIcon :
-                  TABINFO[this.tabBarIndex].defaultIcon)
-              // TODO：知识点：使用interpolation属性对图片进行插值，使图片显示得更清晰
+            TABINFO[this.tabBarIndex].defaultIcon)// TODO：知识点：使用interpolation属性对图片进行插值，使图片显示得更清晰
               .interpolation(ImageInterpolation.High)
               .size(this.selectedIndex === HOME_TAB_BAR_INDEX && this.selectedIndex === this.tabBarIndex ?
-                { width: $r('app.integer.custom_tab_community_image_size'), height: $r('app.integer.custom_tab_community_image_size') } :
+                {
+                  width: $r('app.integer.custom_tab_community_image_size'),
+                  height: $r('app.integer.custom_tab_community_image_size')
+                } :
                 {
                   width: $r('app.integer.custom_tab_image_size'),
                   height: $r('app.integer.custom_tab_image_size')
-                })
-              // TODO：知识点：通过offset控制图片的纵向偏移。
+                })// TODO：知识点：通过offset控制图片的纵向偏移。
               .offset({
                 y: (this.selectedIndex === this.tabBarIndex && this.selectedIndex !== COMMUNITY_TAB_BAR_INDEX) ?
                 this.iconOffset : $r('app.integer.custom_tab_common_size_0')
-              })
-              // TODO：知识点：组件的某些通用属性变化时，可以通过属性动画animation实现过渡效果。本示例的动画效果是tabBar的图片向上偏移一小段距离
+              })// TODO：知识点：组件的某些通用属性变化时，可以通过属性动画animation实现过渡效果。本示例的动画效果是tabBar的图片向上偏移一小段距离
               .animation({
                 duration: 400,
                 curve: Curve.Ease,
@@ -177,8 +175,10 @@ struct TabItem {
 
       Text(TABINFO[this.tabBarIndex].title)
         .fontSize($r('app.integer.custom_tab_text_font_size'))
-        .fontColor(this.selectedIndex === this.tabBarIndex ? $r('app.color.custom_tab_selected_text_color') : Color.Black)
-        .visibility(this.selectedIndex === HOME_TAB_BAR_INDEX && this.selectedIndex === this.tabBarIndex ? Visibility.None : Visibility.Visible)
+        .fontColor(this.selectedIndex === this.tabBarIndex ? $r('app.color.custom_tab_selected_text_color') :
+        Color.Black)
+        .visibility(this.selectedIndex === HOME_TAB_BAR_INDEX && this.selectedIndex === this.tabBarIndex ?
+        Visibility.None : Visibility.Visible)
     }
     .width($r('app.integer.custom_tab_height_size'))
     .onClick(() => {

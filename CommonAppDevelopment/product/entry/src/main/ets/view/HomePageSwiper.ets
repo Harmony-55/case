@@ -44,6 +44,7 @@ export struct HomePageSwiper {
             { left: $r('app.integer.swiper_image_foldable_padding2'), right: $r('app.integer.swiper_image_foldable_padding2') })
       })
     }
+    .id("MainSwiper")
     .autoPlay(true)
     .margin({ top: $r('app.integer.swiper_margin_top'), bottom: $r('app.integer.swiper_margin_bottom') })
   }

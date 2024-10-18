@@ -36,7 +36,6 @@
       "name": "photopickandsave_choice_video",
       "value": "选视频"
     },
-
     {
       "name": "photopickandsave_photograph",
       "value": "拍照"
@@ -80,6 +79,26 @@
     {
       "name": "photopickandsave_request_permissions_reason",
       "value": "user_grant"
+    },
+    {
+      "name": "ohos_id_text_size_headline",
+      "value": "20"
+    },
+    {
+      "name": "ohos_id_elements_margin_vertical_m",
+      "value": "8"
+    },
+    {
+      "name": "ohos_id_corner_radius_default_m",
+      "value": "12"
+    },
+    {
+      "name": "ohos_id_card_padding_start",
+      "value": "12"
+    },
+    {
+      "name": "ohos_id_card_margin_start",
+      "value": "12"
     }
   ]
 }
