@@ -34,19 +34,15 @@ export function customDialogBuilder(content: string | Resource) {
  * @param msg
  * @returns number
  */
-export function loading(msg: string | Resource): number {
+export function loading(msg: string | Resource): Promise<number> {
   const that = GlobalContext.getContext().getObject('UIContext') as UIContext;
-  if (that) {
-     promptAction.openCustomDialog({
-      backgroundColor: Color.Transparent,
-      maskColor: '#00000000',
-      autoCancel: false,
-      builder: customDialogBuilder.bind(that, msg),
-    }).then((dialogId: number) => {
-      return dialogId;
-    })
-  }
-  return -1;
+  let result = promptAction.openCustomDialog({
+    backgroundColor: Color.Transparent,
+    maskColor: '#00000000',
+    autoCancel: false,
+    builder: customDialogBuilder.bind(that, msg),
+  })
+  return result;
 }
 
 /**
