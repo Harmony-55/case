@@ -14,10 +14,10 @@
  */
 
 /**
- * 常量类
+ * 常量
  */
 export default class Constants {
-  // 月份
+  // 月份数组
   public static readonly MONTHS: string[] =
     ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"];
   // 星期
@@ -38,6 +38,10 @@ export default class Constants {
   public static readonly DAY_FONT_SIZE: number = 16;
   // 农历字体大小
   public static readonly LUNAR_DAY_FONT_SIZE: number = 10;
+  // 星期字体大小
+  public static readonly WEEK_FONT_SIZE: number = 10;
+  // 年月信息字体大小
+  public static readonly YEAR_MONTH_FONT_SIZE: number = 18;
   // 字体倍数
   public static readonly FONT_MULTIPLIER: number = 1;
   // 选中日期边框宽度
@@ -46,6 +50,9 @@ export default class Constants {
   public static readonly DEFAULT: number = 0;
   // 一年12个月
   public static readonly MONTHS_NUM: number = 12;
+  // 字体粗细设置
+  public static readonly FONT_WEIGHT_FIVE_HUNDRED: number = 500;
+  public static readonly FONT_WEIGHT_EIGHT_HUNDRED: number = 800;
   // 年视图月份字体大小，粗细
   public static readonly YEAR_VIEW_MONTH_FONT: string = '60px 500';
   // 年视图星期字体大小
@@ -70,19 +77,24 @@ export default class Constants {
   public static readonly YEAR_VIEW_TODAY_RADIUS: number = 6;
   // 年视图今天日期的圆的弧线的终止弧度
   public static readonly YEAR_VIEW_TODAY_END_ANGLE: number = 6.28;
-  // 字体缩放倍数
-  public static readonly TEXT_SCALE: number = 0.95;
-  // layoutWeight设置
-  public static readonly LAYOUT_WEIGHT: number = 1;
-  // layoutWeight设置
-  public static readonly LAYOUT_WEIGHT_THREE: number = 3;
-  // padding设置
-  public static readonly PADDING: number = 15;
-  // 字体粗细设置
-  public static readonly FONT_WEIGHT_FIVE_HUNDRED: number = 500;
-  public static readonly FONT_WEIGHT_FOUR_HUNDRED: number = 400;
   // 年视图月数据的x轴初始值
   public static readonly YEAR_VIEW_INIT_THREE: number = 3;
-  // 自定义分段按钮'月'Text的宽度
-  public static readonly CUSTOM_SEGMENT_Button_MONTH_WIDTH: number = 30;
+  // 今天日期
+  public static readonly TODAY: number = new Date().getDate();
+  // 本月
+  public static readonly TODAY_MONTH: number = new Date().getMonth() + 1;
+  // 本年
+  public static readonly TODAY_YEAR: number = new Date().getFullYear();
+  // 年视图宽度
+  public static readonly YEAR_VIEW_WIDTH: number | string = '100%';
+  // 年视图高度
+  public static readonly YEAR_VIEW_HEIGHT: number | string = 600;
+  // 月视图宽度
+  public static readonly MONTH_VIEW_WIDTH: number | string = '100%';
+  // 月视图高度
+  public static readonly MONTH_VIEW_HEIGHT: number | string = 400;
+  // 周视图宽度
+  public static readonly WEEK_VIEW_WIDTH: number | string = '100%';
+  // 周视图高度
+  public static readonly WEEK_VIEW_HEIGHT: number | string = 120;
 }

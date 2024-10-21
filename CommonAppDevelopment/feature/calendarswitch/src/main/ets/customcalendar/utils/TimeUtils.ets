@@ -14,8 +14,9 @@
  */
 
 import Constants from '../constant/Constants';
-import { Day, CalendarData, DayInfo } from '../model/CalendarModel';
+import { Day, CalendarData } from '../model/CalendarModel';
 import { i18n } from '@kit.LocalizationKit'; // 提供系统相关的或者增强的国际化能力。本例使用日历相关能力
+import { DayInfo } from '../components/CustomCalendar';
 
 /**
  * 日期计算工具类
@@ -84,9 +85,9 @@ export class TimeUtils {
     const IS_LEAP_MONTH = month < 0;
     const LUNAR_MONTH = IS_LEAP_MONTH ? -month : month;
     // 转换月份
-    const CHINESE_MONTH_STR = `${Constants.CHINESE_MONTH[LUNAR_MONTH - 1]}月`;
+    const CHINSES_MONTH_STR = `${Constants.CHINESE_MONTH[LUNAR_MONTH - 1]}月`;
     // 如果是闰月，加上“闰”字
-    return IS_LEAP_MONTH ? `闰${CHINESE_MONTH_STR}` : CHINESE_MONTH_STR;
+    return IS_LEAP_MONTH ? `闰${CHINSES_MONTH_STR}` : CHINSES_MONTH_STR;
   }
 
   /**
@@ -119,7 +120,7 @@ export class TimeUtils {
         dayNum: PREVIOUS_MONTH_DAYS[i],
         lunarDay: TimeUtils.lunarDayToChinese(i18nCalendar.get("date")),
         dayInfo: new DayInfo((month - 1 < 1) ? year - 1 : year, (month - 1 < 1) ? 12 : month - 1,
-          PREVIOUS_MONTH_DAYS[i], -1)
+          PREVIOUS_MONTH_DAYS[i], 0)
       });
     }
 
@@ -130,7 +131,7 @@ export class TimeUtils {
         dayNum: day,
         lunarDay: i18nCalendar.get("date") === 1 ? TimeUtils.lunarMonthToChinese(i18nCalendar.get("month") + 1) :
         TimeUtils.lunarDayToChinese(i18nCalendar.get("date")),
-        dayInfo: new DayInfo(year, month, day, 0)
+        dayInfo: new DayInfo(year, month, day, 1)
       });
       if (week.length === Constants.DAYS_IN_WEEK) {
         CALENDAR.push(week);
@@ -147,7 +148,7 @@ export class TimeUtils {
           dayNum: index,
           lunarDay: index === 0 ? TimeUtils.lunarMonthToChinese(i18nCalendar.get("month") + 1) :
           TimeUtils.lunarDayToChinese(i18nCalendar.get("date")),
-          dayInfo: new DayInfo((month + 1 > 12) ? year + 1 : year, (month + 1 > 12) ? 1 : month + 1, index, 1)
+          dayInfo: new DayInfo((month + 1 > 12) ? year + 1 : year, (month + 1 > 12) ? 1 : month + 1, index, 2)
         })
       }
       CALENDAR.push(week);
@@ -158,7 +159,7 @@ export class TimeUtils {
   /**
    * 获取某周的所有日期
    * @param weekNum 距离本周的周数。本周用0表示，负数表示过去周，正数表示未来周，以此类推。
-   * @returns
+   * @returns 返回某周的所有日期
    */
   static getWeekDays(weekNum: number): Day[][] {
     // 获取当前日期
@@ -195,7 +196,7 @@ export class TimeUtils {
   /**
    * 用于获取给定日期所在周的第一天（上周日）
    * @param date 给定日期
-   * @returns
+   * @returns 返回给定日期所在周的第一天
    */
   static getLastSunday(date: Date): Date {
     // 获取当前日期是本周的周几（0-6，其中0代表周日，1代表周一，以此类推）
@@ -210,9 +211,9 @@ export class TimeUtils {
 
   /**
    * 获取每个月的天数
-   * @param year
-   * @param month
-   * @returns
+   * @param year 年
+   * @param month 月
+   * @returns 返回对应天数
    */
   static getMonthDays(year: number, month: number): number {
     switch (month) {
@@ -245,14 +246,98 @@ export class TimeUtils {
 
   /**
    * 判断是否农历初一
-   * @param year
-   * @param month
-   * @param day
-   * @returns
+   * @param year 年
+   * @param month 月
+   * @param day 日
+   * @returns 返回是否农历初一
    */
   static isLunarFirstDayOfMonth(year: number, month: number, day: number): boolean {
     let i18nCalendar: i18n.Calendar = i18n.getCalendar("zh-Hans", "chinese");
     i18nCalendar.setTime(new Date(year, month - 1, day));
     return i18nCalendar.get("date") === 1 ? true : false;
+  }
+
+  /**
+   * 获取上个月的年份和月份
+   * @param year 年
+   * @param month 月
+   * @returns 返回上个月的年份和月份
+   */
+  static getLastYearMonth(year: number, month: number): string {
+    year = (month - 1 < 1) ? year - 1 : year;
+    month = (month - 1 < 1) ? 12 : month - 1;
+    return year + '-' + month;
+  }
+
+  /**
+   * 获取下个月的年份和月份
+   * @param year 年
+   * @param month 月
+   * @returns 返回下个月的年份和月份
+   */
+  static getNextYearMonth(year: number, month: number): string {
+    year = (month + 1 > 12) ? year + 1 : year;
+    month = (month + 1 > 12) ? 1 : month + 1;
+    return year + '-' + month;
+  }
+
+  /**
+   * 获取上个月的年份
+   * @param year 年
+   * @param month 月
+   * @returns
+   */
+  static getLastYear(year: number, month: number): number {
+    return (month - 1 < 1) ? year - 1 : year;
+  }
+
+  /**
+   * 获取上个月的月份
+   * @param year 年
+   * @param month 月
+   * @returns 返回上个月的月份
+   */
+  static getLastMonth(year: number, month: number): number {
+    return (month - 1 < 1) ? 12 : month - 1;
+  }
+
+  /**
+   * 获取下个月的年份
+   * @param year 年
+   * @param month 月
+   * @returns 下个月的年份
+   */
+  static getNextYear(year: number, month: number): number {
+    return (month + 1 > 12) ? year + 1 : year;
+  }
+
+  /**
+   * 获取下个月的月份
+   * @param year 年
+   * @param month 月
+   * @returns 返回下个月的月份
+   */
+  static getNextMonth(year: number, month: number): number {
+    return (month + 1 > 12) ? 1 : month + 1;
+  }
+
+  /**
+   * 计算某个日期距离今天相差的周数，过去周用负数表示，未来周用正数表示
+   * @param selectDay 日期
+   * @returns 返回某个日期距离今天相差的周数
+   */
+  static weeksBetweenDates(selectDay: Date): number {
+    const TODAY = new Date();
+    // 周视图中选中日期所属周的第一天（周日）
+    let selectLastSunday: Date = TimeUtils.getLastSunday(selectDay);
+    // 周视图中今天所属周的第一天（周日）
+    let todayLastSunday: Date = TimeUtils.getLastSunday(TODAY);
+    // 计算两个日期之间的毫秒差
+    const DIFF = todayLastSunday.getTime() - selectLastSunday.getTime();
+    // 将毫秒差转换为天数
+    const DIFF_DAYS = DIFF / Constants.TOTAL_MILLISECONDS_IN_DAY;
+    // 将天数差转换为周数，向下取整得到完整的周数
+    const DIFF_WEEKS = Math.floor(DIFF_DAYS / Constants.DAYS_IN_WEEK);
+    return -DIFF_WEEKS;
   }
 }
