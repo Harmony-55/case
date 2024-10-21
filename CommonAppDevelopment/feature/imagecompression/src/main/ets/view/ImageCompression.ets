@@ -881,7 +881,7 @@ export struct ImageCompressionComponent {
               break;
           }
         })
-      })
+      }, (item: string) => item)
     }
     .borderRadius($r('app.integer.image_compression_ten'))
     .backgroundColor(Color.White)
@@ -909,7 +909,7 @@ export struct ImageCompressionComponent {
           if (this.isAutoMode) {
             if (this.strMaxCompressedImageSize === '') {
               AlertDialog.show({
-                message: $r('app.string.image_compression_compress_output_format_first_try_again'),
+                message: $r('app.string.image_compression_input_max_compressed_image_size'),
                 alignment: DialogAlignment.Center
               });
               return;
