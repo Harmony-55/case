@@ -619,6 +619,30 @@
     {
       "name": "h5cache",
       "srcPath": "./feature/h5cache"
+    },
+    {
+      "name": "publishmultimediaupdates",
+      "srcPath": "./feature/publishmultimediaupdates",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "keyboardavoid",
+      "srcPath": "./feature/keyboardavoid",
+    },
+    {
+      "name": "mapthumbtack",
+      "srcPath": "./feature/mapthumbtack"
+    },
+    {
+      "name": "patternlock",
+      "srcPath": "./feature/patternlock"
     }
   ]
 }

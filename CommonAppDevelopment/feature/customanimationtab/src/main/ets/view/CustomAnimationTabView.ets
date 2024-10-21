@@ -13,12 +13,11 @@
  * limitations under the License.
  */
 import { AnimationAttribute } from '../model/AnimationAttribute';
-import { AppRouter } from '@ohos/dynamicsrouter';
 import { BaseInterface } from '../model/BaseInterface';
 import { baseBuilder } from './BasePage';
 import { CustomAnimationTab } from '../utils/CustomAnimationTab';
 import { CustomAnimationController } from '../model/CustomAniamtionTabController';
-import { CustomAnimationTabConfigure } from './CustomAnimationTabConfigure'
+import { CustomAnimationTabConfigure } from './CustomAnimationTabConfigure';
 import { dyEffectBuilder } from './DyEffectPage';
 import { IndicatorBarAttribute } from '../model/IndicatorBarAttribute';
 import { nativeBuilder } from './NativePage';
@@ -40,9 +39,8 @@ function tabBar($$: TabBarItemInterface) {
     .width("100%")
 }
 
-@AppRouter({ name: "customanimationtab/CustomAnimationTabView" })
 @Component
-export struct CustomAnimationTabView {
+export struct CustomAnimationTabViewComponent {
   // 动效属性
   @State animationAttribute: AnimationAttribute = new AnimationAttribute(CustomAnimationTabConfigure.INDICATOR_WIDTH);
   // tab数据

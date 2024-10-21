@@ -18,13 +18,12 @@ import photoAccessHelper from '@ohos.file.photoAccessHelper';
 import fs from '@ohos.file.fs';
 import promptAction from '@ohos.promptAction';
 import common from '@ohos.app.ability.common';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { display } from '@kit.ArkUI';
-import { logger } from '@ohos/base';
 import { createWaterMarkView } from './WaterMarkView';
 import { FeatureData, ImageData } from '../model/MockData';
 import { DataType, FeatureDataType } from '../model/DataType';
-import {MP4Parser, ICallBack} from "@ohos/mp4parser";
+import { ICallBack, MP4Parser } from '@ohos/mp4parser';
+import { logger } from '../utils/Logger';
 
 const CONTEXT: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
 const DURATION: number = 300;
@@ -33,9 +32,9 @@ const DURATION: number = 300;
  * 本示例主要从两个方面添加水印，一方面Canvas组件绘制水印，然后将水印组件通过overlay属性将水印作为浮层放置在页面中，另一方面获取初始图片的pixelMap对象，
  * 通过OffscreenCanvas绘制水印，并生成一个新的pixelMap对象进行保存。
  */
-@AppRouter({ name: "watermark/MainView" })
+
 @Component
-export struct MainView {
+export struct MainViewComponent {
   @State imageDataSource: DataType[] = ImageData;
   @State imageScale: number = 1; // 初始化放大比例
   @State pixelMap: image.PixelMap | undefined = undefined; // pixelMap对象

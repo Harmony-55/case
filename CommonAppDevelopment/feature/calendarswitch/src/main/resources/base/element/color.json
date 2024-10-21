@@ -7,6 +7,14 @@
     {
       "name": "calendar_switch_segment_button_bgcolor",
       "value": "#FFFEFEFE"
+    },
+    {
+      "name": "calendar_switch_segment_button_font_color",
+      "value": "#4e4e4e"
+    },
+    {
+      "name": "calendar_switch_segment_button_row_bgcolor",
+      "value": "#e7e7e7"
     }
   ]
 }

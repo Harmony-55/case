@@ -6,7 +6,8 @@
 
 - [ResourceManager](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-resource-manager-V5#resourcemanager)的getXXXSync接口
 - [wordBreak](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-basic-components-text-V5#wordbreak11)属性
-- [IFAA](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/onlineauthentication-ifaa-api-V5#section107341055618)免密认证获取匿名化ID
+- [IFAA](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/onlineauthentication-ifaa-api-V5)免密认证获取匿名化ID
+- 国际化使用[Localization Kit](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-intl-V5)接口替换ArkTS运行时接口
 
 ## ResourceManager的getXXXSync接口
 
@@ -211,3 +212,148 @@ export struct GetAnonymousIdSync {
 
 对比获取到的测试数据可以看出，异步接口getAnonymousId的调用耗时（11.988ms）远小于同步接口getAnonymousIdSync的调用耗时（150.695ms），因此建议开发者在主线程中获取IFAA免密认证的匿名化ID时，使用异步接口getAnonymousId获取。
 
+## 国际化使用Localization Kit接口替换ArkTS运行时接口
+
+在应用国际化处理时，由于ArkTS运行时兼容TS/JS，所以开发者可以直接使用国际化接口Intl实现包括时间日期格式化、数字格式化、排序格式化等国际化处理，而不需要导入额外模块。此外，开发者也可以使用Localization Kit接口intl实现相同功能。
+
+但是，在分别使用Localization Kit接口intl和ArkTS运行时接口Intl创建同类对象时，Localization Kit接口的耗时更短，性能更优。并且在多次创建时，随着创建次数的增加，二者的耗时差异会更加明显。因此建议开发者在进行国际化开发时，使用Localization Kit模块提供的接口替换ArkTS运行时接口，减少执行耗时。
+
+### 使用ArkTS运行时接口Intl([源码示例链接](/test/performance/reasonable_using_system_interfaces/entry/src/main/ets/pages/RuntimeInterface.ets))
+
+下面使用ArkTS运行时接口Intl执行100次对象创建，此时Intl不需要import导入，可以直接使用。
+
+```ts
+// 导入自定义打点模块
+import { hiTraceMeter } from '@kit.PerformanceAnalysisKit';
+
+// 循环创建100次RelativeTimeFormat对象，记录每次创建的耗时和总执行耗时
+hiTraceMeter.startTrace('RelativeTimeFormat-100', 1);
+for (let i = 0; i < 100; i++) {
+  hiTraceMeter.startTrace('RelativeTimeFormat-single', 2);
+  let relativeTimeFormat = new Intl.RelativeTimeFormat('zh-CN', { numeric: 'auto' });
+  hiTraceMeter.finishTrace('RelativeTimeFormat-single', 2);
+}
+hiTraceMeter.finishTrace('RelativeTimeFormat-100', 1);
+
+// 同样的过程创建DateTimeFormat、NumberFormat等其他类的实例
+```
+
+### 使用Localization Kit接口intl([源码示例链接](/test/performance/reasonable_using_system_interfaces/entry/src/main/ets/pages/LocalizationKitInterface.ets))
+
+使用Localization Kit接口替换ArkTS运行时接口创建100次同类对象，使用前需要先从Localization Kit导入intl。示例代码如下:
+
+```ts
+// 导入自定义打点模块
+import { hiTraceMeter } from '@kit.PerformanceAnalysisKit';
+// 导入国际化接口intl
+import { intl } from '@kit.LocalizationKit';
+
+// 循环创建100次RelativeTimeFormat对象，记录每次创建的耗时和总执行耗时
+hiTraceMeter.startTrace('RelativeTimeFormat-100', 1);
+for (let i = 0; i < 100; i++) {
+  hiTraceMeter.startTrace('RelativeTimeFormat-single', 2);
+  let relativeTimeFormat = new intl.RelativeTimeFormat('zh-CN', { numeric: 'auto' });
+  hiTraceMeter.finishTrace('RelativeTimeFormat-single', 2);
+}
+hiTraceMeter.finishTrace('RelativeTimeFormat-100', 1);
+
+// 同样的过程创建DateTimeFormat、NumberFormat等其他类的实例
+```
+
+### 性能对比
+
+使用IDE的[Profiler](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-insight-description-V5)工具，分别获取使用ArkTS运行时接口和使用Localization Kit接口创建100次同类对象的耗时数据，从首次创建耗时、首次创建之后单次平均耗时和100次创建总耗时三个维度进行对比分析：
+
+<table>
+  <tr>
+    <th>接口名</th>
+    <th>接口来源</th>
+    <th>首次创建耗时</th>
+    <th>首次创建之后单次平均耗时</th>
+    <th>100次创建总耗时</th>
+  </tr>
+  <tr>
+    <td rowspan="2"><b>RelativeTimeFormat</b></td>
+    <td>ArkTS运行时</td>
+    <td>29ms 960μs</td>
+    <td>4ms 244.1μs</td>
+    <td>452ms 826.6μs</td>
+  </tr>
+  <tr>
+    <td>Localization Kit</td>
+    <td>18ms 323μs</td>
+    <td>16μs</td>
+    <td>20ms 285μs</td>
+  </tr>
+  <tr>
+    <td rowspan="2"><b>Locale</b></td>
+    <td>ArkTS运行时</td>
+    <td>55μs</td>
+    <td>8μs</td>
+    <td>1ms 65μs</td>
+  </tr>
+  <tr>
+    <td>Localization Kit</td>
+    <td>26μs</td>
+    <td>5μs</td>
+    <td>744μs</td>
+  </tr>
+  <tr>
+    <td rowspan="2"><b>DateTimeFormat</b></td>
+    <td>ArkTS运行时</td>
+    <td>5ms 982μs</td>
+    <td>719μs</td>
+    <td>77ms 866μs</td>
+  </tr>
+  <tr>
+    <td>Localization Kit</td>
+    <td>2ms 823μs</td>
+    <td>250μs</td>
+    <td>28ms 33μs</td>
+  </tr>
+  <tr>
+    <td rowspan="2"><b>NumberFormat</b></td>
+    <td>ArkTS运行时</td>
+    <td>5ms 579μs</td>
+    <td>61μs</td>
+    <td>11ms 950μs</td>
+  </tr>
+  <tr>
+    <td>Localization Kit</td>
+    <td>200μs</td>
+    <td>28μs</td>
+    <td>3ms 209μs</td>
+  </tr>
+  <tr>
+    <td rowspan="2"><b>Collator</b></td>
+    <td>ArkTS运行时</td>
+    <td>13ms 141μs</td>
+    <td>6ms 483.8μs</td>
+    <td>656ms 828μs</td>
+  </tr>
+  <tr>
+    <td>Localization Kit</td>
+    <td>657μs</td>
+    <td>19μs</td>
+    <td>2ms 823μs</td>
+  </tr>
+  <tr>
+    <td rowspan="2"><b>PluralRules</b></td>
+    <td>ArkTS运行时</td>
+    <td>355μs</td>
+    <td>133μs</td>
+    <td>13ms 901μs</td>
+  </tr>
+  <tr>
+    <td>Localization Kit</td>
+    <td>254μs</td>
+    <td>21μs</td>
+    <td>2ms 609μs</td>
+  </tr>
+</table>
+
+> **说明：** 以上数据来源均为版本DevEco Studio 5.0.3.706、HarmonyOS NEXT Developer Beta6 SDK条件下测试得到，不同设备类型数据可能存在差异，测试数据旨在体现性能优化趋势，仅供参考。
+
+从测试数据可以看出，无论是在首次创建还是在后续创建过程中，使用Localization Kit接口创建同类对象的耗时均少于使用ArkTS运行时接口，并且随着创建次数增加，总耗时差异也会逐渐增大，其中RelativeTimeFormat和Collator的收益更为明显。
+
+因此在应用国际化时，建议开发者选择使用Localization Kit接口替换ArkTS运行时接口，提升应用性能。

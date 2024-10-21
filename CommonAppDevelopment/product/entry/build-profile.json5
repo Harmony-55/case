@@ -158,7 +158,10 @@
           "@ohos/livedetectionandencryptiond",
           "@ohos/addressrecognize",
           "@ohos/groupavatar",
-          "@ohos/h5cache"
+          "@ohos/h5cache",
+          "@ohos/publishmultimediaupdates",
+          "@ohos/keyboardavoid",
+          "@ohos/patternlock"
         ]
       }
     }
