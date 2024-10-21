@@ -98,7 +98,6 @@ export struct FloorView {
       }
       event.stopPropagation(); // 阻止冒泡
     })
-
   }
 
   /**
