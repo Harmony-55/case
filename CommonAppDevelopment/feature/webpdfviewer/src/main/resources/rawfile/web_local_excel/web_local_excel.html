@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>web预览本地excel案例</title>
+    <style>
+        .excel-demo {
+            width: 650px;
+            height: 600px;
+            overflow: scroll;
+            margin-left: 0;
+            margin-top: 0;
+            padding: 0;
+        }
+
+        .select-button {
+            margin-top: 4px;
+            margin-left: 20px;
+            cursor: pointer;
+        }
+        .select-button:hover {
+            cursor: pointer;
+        }
+
+        #container {
+            margin-top: 8px;
+            margin-left: 8px;
+        }
+
+        #container td {
+            border-left: 1px solid #000;
+            border-top: 1px solid #000;
+        }
+
+         #container tr td:last-child {
+            border-right: 1px solid #000;
+         }
+
+         #container table tbody tr:last-child td {
+            border-bottom: 1px solid #000;
+         }
+
+        #container table {
+            border-collapse: separate;
+            text-indent: initial;
+            border-spacing: 0px;
+        }
+    </style>
+</head>
+<body class="excel-demo">
+<input id="files" type="file" class="select-button">
+<div id="container"></div>
+</body>
+<!--依赖sheetjs插件实现excel在页面端的渲染， 部分样式需要自行补充-->
+<script lang="javascript" src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="./index.js"></script>
+</html>
+
