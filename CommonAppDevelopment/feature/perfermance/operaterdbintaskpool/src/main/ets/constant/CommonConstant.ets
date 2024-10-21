@@ -23,14 +23,14 @@ export class CommonConstants {
   static readonly FULL_PERCENT: string = '100%';
   static readonly HALF_PERCENT: string = '50%';
   // border radius
-  static readonly BORDER_RADIUS_2: number = 2;
-  static readonly BORDER_RADIUS_15: number = 15;
-  static readonly BORDER_RADIUS_18: number = 18;
-  static readonly BORDER_RADIUS_20: number = 20;
-  static readonly BORDER_RADIUS_50: number = 50;
+  static readonly BORDER_RADIUS_SLIGHT: number = 2;
+  static readonly BORDER_RADIUS_SOFT: number = 14;
+  static readonly BORDER_RADIUS_MODERATE: number = 15;
+  static readonly BORDER_RADIUS_PROMINENT: number = 20;
+  static readonly BORDER_RADIUS_FULLY: number = 50;
   // border width
-  static readonly BORDER_WIDTH_1: number = 1;
-  static readonly BORDER_WIDTH_5: number = 5;
+  static readonly BORDER_WIDTH_FINE: number = 1;
+  static readonly BORDER_WIDTH_BOLD: number = 5;
   // divider
   static readonly STROKE_WIDTH_LIST: number = 1;
   static readonly STROKE_WIDTH: number = 2;
@@ -46,10 +46,10 @@ export class CommonConstants {
   static readonly LIST_SPACE: number = 12;
   static readonly SYNC_COLUMN_SPACE: number = 50;
   // max length
-  static readonly MAX_LENGTH_7: number = 7;
-  static readonly MAX_LENGTH_12: number = 12;
-  static readonly MAX_LENGTH_25: number = 25;
-  static readonly MAX_LENGTH_100: number = 100;
+  static readonly MAX_LENGTH_SHORT: number = 7;
+  static readonly MAX_LENGTH_MODERATE: number = 12;
+  static readonly MAX_LENGTH_LONG: number = 25;
+  static readonly MAX_LENGTH_VERY_LONG: number = 100;
   // list
   static readonly CACHE_COUNT: number = 5;
   static readonly LAYOUT_WEIGHT: number = 1;

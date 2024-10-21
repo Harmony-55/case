@@ -284,13 +284,13 @@ class DatabaseConnection {
       'category': value6
     }
 
-    predicates.equalTo("id", Contact.id)
+    predicates.equalTo("id", Contact.id);
 
     if (this.rdbStore != undefined) {
       this.rdbStore.update(valueBucket, predicates, rdb.ConflictResolution.ON_CONFLICT_REPLACE,
         (err: BusinessError, row: number) => {
           if (err) {
-            logger.info(TAG, "updated failed, err: " + err)
+            logger.info(TAG, "updated failed, err: " + err);
             return
           }
           logger.info(TAG, `update done:${row}`);
@@ -337,7 +337,7 @@ class DatabaseConnection {
       message: $r('app.string.operate_rdb_in_taskpool_query_prompt_text', contacts.length),
       duration: CommonConstants.PROMPT_DURATION_TIME
     });
-    return contacts
+    return contacts;
   }
 }
 

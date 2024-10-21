@@ -176,8 +176,8 @@ export struct OperateRDBInTaskPool {
             .borderColor(Color.Green)
             .backgroundColor($r('app.color.operate_rdb_in_taskpool_progress_background_color'))
             .borderColor(Color.Green)
-            .borderWidth(CommonConstants.BORDER_WIDTH_1)
-            .borderRadius(CommonConstants.BORDER_RADIUS_2)
+            .borderWidth(CommonConstants.BORDER_WIDTH_FINE)
+            .borderRadius(CommonConstants.BORDER_RADIUS_SLIGHT)
             .margin({
               left: $r('app.integer.operate_rdb_in_taskpool_progress_margin_left'),
               right: $r('app.integer.operate_rdb_in_taskpool_progress_margin_right')
