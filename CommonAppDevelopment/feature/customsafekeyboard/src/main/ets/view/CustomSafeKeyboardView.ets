@@ -14,6 +14,11 @@
  */
 
 /**
+ * 使用自定义安全键盘组件的样例
+ *
+ * 核心组件:
+ * 1. CustomKeyboard
+ *
  * 实现步骤：
  *  1. 通过TextInput.customKeyboard绑定自定义键盘
  *  2. 自定义键盘使用网格布局，定义数组保存每个按键的值、UI属性和位置，并循环渲染数组完成键盘布局
@@ -22,22 +27,20 @@
  *  5. 在子组件中，必须定义inputValue且使用@Link装饰器，这样能保证子组件调用时onKeyboardEvent时inputValue不为空，父子组件数据双向更新
  */
 
-import { CustomKeyboard } from './components/CustomKeyboard';
-import { logger } from 'utils';
+import { CustomKeyboard } from '../components/CustomKeyboard';
 import {
-  EKeyType,
   EKeyboardType,
+  EKeyType,
   IKeyAttribute,
   lowerCaseKeyData,
   numericKeyData,
   specialKeyData,
   upperCaseKeyData
-} from './model/Constants';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+} from '../model/Constants';
+import { logger } from '../utils/Logger';
 
-@AppRouter({ name: "customsafekeyboard/CustomSafeKeyboardView" })
 @Component
-export struct CustomSafeKeyboardView {
+export struct CustomSafeKeyboardViewComponent {
   // TextInput输入的值
   @State inputValue: string = '';
   // 当前键盘类型，默认为数字键盘

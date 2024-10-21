@@ -578,7 +578,7 @@ struct Index {
       url: string = 'https://www.example.com';
       controller: WebviewController = new webview.WebviewController();
     }
-
+    
     // 调用onActive，开启渲染
     @Builder
     function WebBuilder(data:Data) {
@@ -595,9 +595,9 @@ struct Index {
           })
       }
     }
-
+    
     let wrap = wrapBuilder<Data[]>(WebBuilder);
-
+    
     // 用于控制和反馈对应的NodeContainer上的节点的行为，需要与NodeContainer一起使用
     export class myNodeController extends NodeController {
       private rootnode: BuilderNode<Data[]> | null = null;
@@ -625,17 +625,17 @@ struct Index {
       aboutToResize(size: Size) {
         console.log('aboutToResize width : ' + size.width  +  ' height : ' + size.height )
       }
-
+    
       // 当controller对应的NodeContainer在Appear的时候进行回调
       aboutToAppear() {
         console.log('aboutToAppear')
       }
-
+    
       // 当controller对应的NodeContainer在Disappear的时候进行回调
       aboutToDisappear() {
         console.log('aboutToDisappear')
       }
-
+    
       // 此函数为自定义函数，可作为初始化函数使用
       // 通过UIContext初始化BuilderNode，再通过BuilderNode中的build接口初始化@Builder中的内容
       initWeb(url:string, uiContext:UIContext, control:WebviewController) {
@@ -653,7 +653,7 @@ struct Index {
     let NodeMap:Map<string, myNodeController | undefined> = new Map();
     // 创建Map保存所需要的WebViewController
     let controllerMap:Map<string, WebviewController | undefined> = new Map();
-
+    
     // 初始化需要UIContext 需在Ability获取
     export const createNWeb = (url: string, uiContext: UIContext) => {
       // 创建NodeController
@@ -675,7 +675,7 @@ struct Index {
     // 使用NodeController的Page页
     // Index.ets
     import {createNWeb, getNWeb} from './common';
-
+    
     @Entry
     @Component
     struct Index {
@@ -956,7 +956,7 @@ struct WebComponent {
         .onClick(() => {
           console.info('现在时间是:' + new Date().getTime());
           // 前端页面函数无参时，将param删除。
-          this.webviewController.runJavaScript('htmlTest(param)');
+          this.webviewController.runJavaScript('htmlTestWithParam(param)');
         })
       Button('runJavaScriptCodePassed')
         .onClick(() => {
@@ -971,6 +971,7 @@ struct WebComponent {
 
 前端页面代码：
 ```html
+// html文件路径：src/main/resources/rawfile/index.html
 <!DOCTYPE html>
 <html>
 <body>
@@ -979,7 +980,7 @@ struct WebComponent {
 <script>
   // 调用有参函数时实现。
   var param = "param: JavaScript Hello World!";
-  function htmlTest(param) {
+  function htmlTestWithParam(param) {
     document.getElementById('text').style.color = 'green';
     document.getElementById('text').innerHTML = '现在时间：'+new Date().getTime()
     console.info(param);
@@ -1055,7 +1056,7 @@ struct Index {
           .javaScriptAccess(true)
           .fileAccess(true)
           .onControllerAttached(() => {
-            console.info(this.controller.getWebId());
+            console.info("ndk onControllerAttached webId: " + this.controller.getWebId());
           })
       }.height('80%')
     }
@@ -1065,6 +1066,7 @@ struct Index {
 
 hello.cpp作为应用C++侧业务逻辑代码：
 ```C
+// hello.cpp文件路径：/src/main/cpp/hello.cpp
 //注册对象及方法，发送脚本到H5执行后的回调，解析存储应用侧传过来的实例等代码逻辑这里不进行展示，开发者根据自身业务场景自行实现。
 
 // 发送JS脚本到H5侧执行
@@ -1129,6 +1131,7 @@ Native侧业务代码entry/src/main/cpp/jsbridge_object.h、entry/src/main/cpp/j
 runJS.html作为应用前端页面：
 
 ```html
+// html文件路径：src/main/resources/rawfile/runJS.html
 <!DOCTYPE html>
 <html lang="en-gb">
 <head>
@@ -1363,7 +1366,7 @@ Web({ src: 'https://www.example.com/a.html', controller: this.controller })
 >
 > 当需要更新本地已经生成的编译字节码时，修改cacheOptions参数中的responseHeaders中的E-Tag或Last-Modified响应头对应的值，再次调用接口即可。
 
-
+[预编译JavaScript生成字节码缓存Demo工程](../../test/performance/web_import/WebImportPreCompileJS)
 
 **总结**
 
@@ -1710,6 +1713,7 @@ export default class EntryAbility extends UIAbility {
 
 ![](images/web_schemes_registe.png)
 
+[资源拦截替换的JavaScript生成字节码缓存Demo工程](../../test/performance/web_import/WebImportInterCustomerJS)
 
 **总结（以拦截HTTP协议的JavaScript生成字节码缓存场景性能数据举例）**
 
@@ -1866,7 +1870,7 @@ Web({ src: 'https://www.example.com/a.html', controller: this.controller })
 
 使用ArkTS接口实现JSBridge通信
 
-【案例一】
+【反例】
 
 步骤1.只注册同步函数
 ```typescript
@@ -2031,7 +2035,7 @@ struct Index {
 </html>
 ```
 
-【案例二】
+【正例】
 
 步骤1.使用registerJavaScriptProxy或javaScriptProxy注册异步函数或异步同步共存
 ```typescript
@@ -2050,6 +2054,8 @@ Button('Register JavaScript To Window')
       //调用注册接口对象及成员函数，其中同步函数列表必填，空白则需要用[]占位；异步函数列表非必填
       //同步、异步函数都注册
       this.controller.registerJavaScriptProxy(this.testObjtest,"objName",["test"],["asyncTestBool"]);
+       //只注册同步函数
+       this.controller.registerJavaScriptProxy(this.webTestObj,"objTestName",["webTest","webString"]);
       //只注册异步函数，同步函数列表处留空
       this.controller.registerJavaScriptProxy(this.asyncTestObj,"objAsyncName",[],["asyncTest","asyncString"]);
     } catch (error) {

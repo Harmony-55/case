@@ -13,8 +13,9 @@
  * limitations under the License.
  */
 
-import measure from '@ohos.measure';
-import { BusinessError } from '@ohos.base';
+import { TextUtils } from '../utils/TextUtils';
+import { MeasureText } from '@kit.ArkUI';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 const MAX_LINES: number = 2; // 收起时文本最大行数
 const MEASURE_ELLIPSIS: string = '...'; // 省略符
@@ -55,14 +56,14 @@ export struct ItemPart {
       let clipTitle: string = this.getStringFromResource(this.rawTitle);
       // 计算接收文字的高度
       // TODO：知识点：使用 measure.measureTextSize 方法计算全部文字占用的高度
-      let titleSize: SizeOptions = measure.measureTextSize({
+      let titleSize: SizeOptions = MeasureText.measureTextSize({
         textContent: this.rawTitle, // 被计算文本内容
         constraintWidth: $r('app.string.text_expand_item_main_body_title_width'), // 被计算文本布局宽度
         fontSize: $r('app.string.text_expand_measure_font_size') // 被计算文本字体大小
       })
       // 计算文字加'收起'时的高度
       // TODO：知识点：使用 measure.measureTextSize 方法计算文字加'收起'时占用的高度
-      let twoLineSize: SizeOptions = measure.measureTextSize({
+      let twoLineSize: SizeOptions = MeasureText.measureTextSize({
         textContent: clipTitle + `  ${this.lastSpan}`, // 被计算文本内容
         constraintWidth: $r('app.string.text_expand_item_main_body_title_width'), // 被计算文本布局宽度
         fontSize: $r('app.string.text_expand_measure_font_size'), // 被计算文本字体大小
@@ -82,41 +83,12 @@ export struct ItemPart {
     if (!this.needProcess) {
       return;
     }
-    // 计算接收文字的高度
-    // TODO：知识点：使用 measure.measureTextSize 方法计算全部文字占用的高度
-    let titleSize: SizeOptions = measure.measureTextSize({
-      textContent: this.rawTitle, // 被计算文本内容
-      constraintWidth: $r('app.string.text_expand_item_main_body_title_width'), // 被计算文本布局宽度
-      fontSize: $r('app.string.text_expand_measure_font_size') // 被计算文本字体大小
-    })
-    // 计算指定行数文字的高度
-    // TODO：知识点：使用 measure.measureTextSize 方法计算文本最大行数(maxLines参数)文字占用的高度
-    let twoLineSize: SizeOptions = measure.measureTextSize({
-      textContent: this.rawTitle, // 被计算文本内容
-      constraintWidth: $r('app.string.text_expand_item_main_body_title_width'), // 被计算文本布局宽度
-      fontSize: $r('app.string.text_expand_measure_font_size'), // 被计算文本字体大小
-      maxLines: MAX_LINES // 被计算文本最大行数
-    })
-    // 判断接收文字高度是否大于指定行数文字高度，若不大于则返回不执行收起
-    if (Number(titleSize.height) <= Number(twoLineSize.height)) {
-      this.title = this.rawTitle;
-      this.needProcess = false;
-      return;
-    }
-    let clipTitle: string = this.getStringFromResource(this.rawTitle);
     this.lastSpan = this.getStringFromResource($r('app.string.text_expand_expand_title'));
-    // 计算在指定行数内的字符数
-    while (Number(titleSize.height) > Number(twoLineSize.height)) {
-      this.expanded = true;
-      clipTitle = clipTitle.substring(0, clipTitle.length - 1); // 每次减少一个字符长度，再进行比较计算，直到符合高度要求
-      titleSize = measure.measureTextSize({
-        textContent: clipTitle + MEASURE_ELLIPSIS + `  ${this.lastSpan}`, // 按钮文字也要放入进行计算
-        constraintWidth: $r('app.string.text_expand_item_main_body_title_width'), // 被计算文本布局宽度
-        fontSize: $r('app.string.text_expand_measure_font_size') // 被计算文本字体大小
-      });
-    }
+    this.title =
+      TextUtils.getShortText(this.getStringFromResource(this.rawTitle), $r('app.string.text_expand_measure_font_size'),
+        MAX_LINES,
+        $r('app.string.text_expand_item_main_body_title_width'), MEASURE_ELLIPSIS, `  ${this.lastSpan}`);
     this.exceedOneLine = false;
-    this.title = clipTitle + MEASURE_ELLIPSIS;
     this.expanded = false;
   }
 
@@ -190,9 +162,10 @@ export struct ItemPart {
               .width($r('app.integer.text_expand_item_main_body_image_width'))
               .height($r('app.integer.text_expand_item_main_body_image_height'))
               .margin({
-                right: index === this.imgUrlList.length - 1 ? 0 : $r('app.integer.text_expand_item_main_body_image_margin')
+                right: index === this.imgUrlList.length - 1 ? 0 :
+                $r('app.integer.text_expand_item_main_body_image_margin')
               })
-          })
+          }, (item: string, index: number) => index.toString())
         }
         .margin({ left: $r('app.integer.text_expand_item_row_margin') })
       }

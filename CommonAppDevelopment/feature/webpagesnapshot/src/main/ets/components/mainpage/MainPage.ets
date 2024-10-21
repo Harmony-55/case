@@ -12,7 +12,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { logger } from '@ohos/base';
 import Constants from '../../common/Constants';
 import { sleep } from '../../common/Utils';
 import webview from '@ohos.web.webview';
@@ -21,20 +20,24 @@ import { componentSnapshot, display, promptAction } from '@kit.ArkUI';
 import { image } from '@kit.ImageKit';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
 import fs from '@ohos.file.fs';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { logger } from '../../utils/Logger';
 
 /**
- * 实现思路：
- *  1. 创建Web组件加载指定的网页，获取Web组件和网页的实际尺寸，并给Web组件绑定自定义的id。
- *  2. 创建截图函数，执行滚动截图并拼接。
- *  3. 截图后弹出预览窗口，可以滚动查看完整的截图，并保存图片到用户相册中。
+ * 使用web长截图组件的样例
+ *
+ * 核心组件:
+ * 1.snapShot
+ *
+ * 实现步骤：
+ *  1. 创建Web组件加载指定的网页，获取Web组件和网页的实际尺寸，并给Web组件绑定自定义的id
+ *  2. 创建截图函数，执行滚动截图并拼接
+ *  3. 截图后弹出预览窗口，可以滚动查看完整的截图，并保存图片到用户相册中
  */
 
 const TAG: string = '[WebPageSnapshot]:';
 
-@AppRouter({ name: "webpagesnapshot/WebPageSnapshot" })
 @Component
-export struct WebPageSnapshot {
+export struct WebPageSnapshotComponent {
   private context: Context = getContext(this);
   private webPageUrl: string = Constants.EXAMPLE_URL;
   private webviewController: webview.WebviewController = new webview.WebviewController();

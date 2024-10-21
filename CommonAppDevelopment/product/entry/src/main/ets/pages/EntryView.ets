@@ -31,7 +31,8 @@ const CANCEL_ROUTE_TITLE: string[] =
     'bottomdrawerslidecase/BottomDrawerSlideCase', 'danmakuplayer/DanmakuVideoDemo',
     'effectKit/MainPage', 'videoscreendirectionswitching/VideoScreenDirectionSwitching',
     'videolistautoplay/VideoListAutoplay', 'imagecompression/ImageCompression',
-    'statusbaranimation/StatusBarAnimation', 'statusbaranimation/StatusBarAnimation','collapsemenu/ArticleWebComponent',
+    'statusbaranimation/StatusBarAnimation', 'statusbaranimation/StatusBarAnimation',
+    'collapsemenu/ArticleWebComponent',
     'groupavatar/GroupAvatarMainPage', 'groupavatar/GroupAvatarAddPage']; // 取消相关页面路由标题的路由信息
 
 const NO_NEED_PULL_UP_KEYBOARD: string[] = ['miniplayeranimation/MiniPlayerAnimation']; // 不需要拉起键盘，取消相关页面路由标题的路由信息
@@ -52,6 +53,7 @@ struct EntryView {
   private readonly bottomDrawerSlideCase: string = 'bottomdrawerslidecase/BottomDrawerSlideCase';
   private readonly loginPage: string = 'multimodaltransion/HalfModalWindow';
   private readonly navdestinationdialog: string = "navdestinationdialog/CommentDialog";
+  private readonly keyboardAvoid: string = 'keyboardAvoid/KeyboardAvoid';
   private screenW: number = px2vp(display.getDefaultDisplaySync().width);
   private readonly DEVICESIZE: number =
     600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
@@ -167,6 +169,18 @@ struct EntryView {
       .mode(NavDestinationMode.DIALOG)
       .hideTitleBar(true)
       .expandSafeArea([SafeAreaType.KEYBOARD, SafeAreaType.SYSTEM])
+    } else if (name === this.keyboardAvoid) {
+      // 显示标题
+      NavDestination() {
+        this.navDestinationTitle(name);
+        // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
+        DynamicsRouter.getBuilder(name).builder(param);
+      }
+      .padding({
+        bottom: $r('app.integer.nav_destination_padding_bottom')
+      })
+      .backgroundColor($r('app.color.main_background_color'))
+      .hideTitleBar(true)
     } else {
       // 显示标题
       NavDestination() {

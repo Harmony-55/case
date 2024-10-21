@@ -18,8 +18,8 @@ import fs from '@ohos.file.fs';
 import media from '@ohos.multimedia.media';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { CacheListener } from '@ohos/video-cache';
-import { logger } from '@ohos/base';
 import GlobalProxyServer from '../model/GlobalProxyServer';
+import { logger } from '../utils/Logger';
 
 const ORIGIN_URL: string =  'https://assets.mixkit.co/videos/4075/4075-720.mp4';
 const TAG: string = 'AVPlayManager';
