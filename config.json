@@ -437,11 +437,11 @@
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/color_picker.gif",
             "description": "本示例介绍使用image库以及effectKit库中的colorPicker对目标图片进行取色，将获取的颜色作为背景渐变色，通过swiper组件对图片进行轮播。",
             "codeInfo": {
-              "casePath": "CommonAppDevelopment/feature/effectKit/",
+              "casePath": "CommonAppDevelopment/feature/effectkit/",
               "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
               "insertCode": "MainPageComponent()",
-              "importCode": "import { MainPageComponent } from 'effectKit';",
-              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用image库以及effectKit库中的colorPicker对目标图片进行取色，将获取的颜色作为背景渐变色，通过swiper组件对图片进行轮播。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/effectKit/README.md\n       */",
+              "importCode": "import { MainPageComponent } from 'effectkit';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用image库以及effectKit库中的colorPicker对目标图片进行取色，将获取的颜色作为背景渐变色，通过swiper组件对图片进行轮播。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/effectkit/README.md\n       */",
               "napi": false
             }
           },
