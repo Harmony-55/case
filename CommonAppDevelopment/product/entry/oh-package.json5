@@ -290,6 +290,8 @@
     // 组件随软键盘弹出避让案例
     "@ohos/keyboardavoid": "file:../../feature/keyboardavoid",
     // 图形锁屏案例
-    "@ohos/patternlock": "file:../../feature/patternlock"
+    "@ohos/patternlock": "file:../../feature/patternlock",
+    // 容器嵌套滚动案例
+    "@ohos/containernestedslide": "file:../../feature/containernestedslide"
   }
 }
