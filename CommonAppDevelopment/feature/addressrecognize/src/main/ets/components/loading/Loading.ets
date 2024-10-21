@@ -38,7 +38,7 @@ export function loading(msg: string | Resource): Promise<number> {
   const that = GlobalContext.getContext().getObject('UIContext') as UIContext;
   let result = promptAction.openCustomDialog({
     backgroundColor: Color.Transparent,
-    maskColor: '#00000000',
+    maskColor: $r('app.color.loading_mask_color'),
     autoCancel: false,
     builder: customDialogBuilder.bind(that, msg),
   })
