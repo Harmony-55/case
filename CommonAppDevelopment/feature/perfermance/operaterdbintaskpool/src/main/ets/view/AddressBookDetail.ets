@@ -84,7 +84,7 @@ export struct AddressBookDetail {
       .justifyContent(FlexAlign.Center)
       .width($r("app.integer.operate_rdb_in_taskpool_arrow_left_background_width"))
       .height($r("app.integer.operate_rdb_in_taskpool_arrow_left_background_height"))
-      .borderRadius(CommonConstants.BORDER_RADIUS_20)
+      .borderRadius(CommonConstants.BORDER_RADIUS_PROMINENT)
       .backgroundColor($r("app.color.operate_rdb_in_taskpool_navigation_button_background_color"))
       .onClick(() => {
         DynamicsRouter.popAppRouter();
@@ -151,7 +151,7 @@ export struct AddressBookDetail {
       .backgroundColor($r("app.color.operate_rdb_in_taskpool_button_background_color_green"))
       .width($r("app.integer.operate_rdb_in_taskpool_detail_icon_button_width"))
       .height($r("app.integer.operate_rdb_in_taskpool_detail_item_button_height"))
-      .borderRadius(CommonConstants.BORDER_RADIUS_18)
+      .borderRadius(CommonConstants.BORDER_RADIUS_SOFT)
       .onClick(() => {
         promptAction.showToast({
           message: $r('app.string.operate_rdb_in_taskpool_prompt_text')
@@ -166,7 +166,7 @@ export struct AddressBookDetail {
       .backgroundColor($r('app.color.operate_rdb_in_taskpool_button_background_color_blue'))
       .width($r("app.integer.operate_rdb_in_taskpool_detail_icon_button_width"))
       .height($r("app.integer.operate_rdb_in_taskpool_detail_item_button_height"))
-      .borderRadius(CommonConstants.BORDER_RADIUS_18)
+      .borderRadius(CommonConstants.BORDER_RADIUS_SOFT)
       .onClick(() => {
         promptAction.showToast({
           message: $r('app.string.operate_rdb_in_taskpool_prompt_text')
@@ -197,7 +197,7 @@ export struct AddressBookDetail {
       .backgroundColor($r('app.color.operate_rdb_in_taskpool_button_background_color_red'))
       .width($r("app.integer.operate_rdb_in_taskpool_detail_icon_button_width"))
       .height($r("app.integer.operate_rdb_in_taskpool_detail_item_button_height"))
-      .borderRadius(CommonConstants.BORDER_RADIUS_18)
+      .borderRadius(CommonConstants.BORDER_RADIUS_SOFT)
       .onClick(() => {
         promptAction.showToast({
           message: $r('app.string.operate_rdb_in_taskpool_prompt_text')
@@ -325,9 +325,9 @@ export struct AddressBookDetail {
           .height($r('app.integer.operate_rdb_in_taskpool_avatar_height'))
           .backgroundColor($r('app.color.operate_rdb_in_taskpool_avatar_background_color'))
           .border({
-            width: CommonConstants.BORDER_WIDTH_5,
+            width: CommonConstants.BORDER_WIDTH_BOLD,
             color: Color.White,
-            radius: CommonConstants.BORDER_RADIUS_50
+            radius: CommonConstants.BORDER_RADIUS_FULLY
           })
       } else {
         // 无头像
@@ -340,9 +340,9 @@ export struct AddressBookDetail {
           .width($r('app.integer.operate_rdb_in_taskpool_avatar_width'))
           .height($r('app.integer.operate_rdb_in_taskpool_avatar_height'))
           .border({
-            width: CommonConstants.BORDER_WIDTH_5,
+            width: CommonConstants.BORDER_WIDTH_BOLD,
             color: Color.White,
-            radius: CommonConstants.BORDER_RADIUS_50
+            radius: CommonConstants.BORDER_RADIUS_FULLY
           })
       }
       // 姓名

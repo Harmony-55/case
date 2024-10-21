@@ -88,7 +88,7 @@ export struct AddressBookEdit {
       .justifyContent(FlexAlign.Center)
       .width($r("app.integer.operate_rdb_in_taskpool_arrow_left_background_width"))
       .height($r("app.integer.operate_rdb_in_taskpool_arrow_left_background_height"))
-      .borderRadius(CommonConstants.BORDER_RADIUS_20)
+      .borderRadius(CommonConstants.BORDER_RADIUS_PROMINENT)
       .backgroundColor($r("app.color.operate_rdb_in_taskpool_navigation_button_background_color"))
 
       Text(name)
@@ -162,7 +162,7 @@ export struct AddressBookEdit {
       .justifyContent(FlexAlign.Center)
       .width($r("app.integer.operate_rdb_in_taskpool_confirm_buttom_background_width"))
       .height($r("app.integer.operate_rdb_in_taskpool_confirm_buttom_background_height"))
-      .borderRadius(CommonConstants.BORDER_RADIUS_20)
+      .borderRadius(CommonConstants.BORDER_RADIUS_PROMINENT)
       .backgroundColor($r("app.color.operate_rdb_in_taskpool_navigation_button_background_color"))
     }
     .justifyContent(FlexAlign.SpaceBetween)
@@ -187,9 +187,9 @@ export struct AddressBookEdit {
         .margin({ top: $r('app.integer.operate_rdb_in_taskpool_avatar_edit_view_margin_top') })
         .backgroundColor($r('app.color.operate_rdb_in_taskpool_avatar_background_color'))
         .border({
-          width: CommonConstants.BORDER_WIDTH_5,
+          width: CommonConstants.BORDER_WIDTH_BOLD,
           color: Color.White,
-          radius: CommonConstants.BORDER_RADIUS_50
+          radius: CommonConstants.BORDER_RADIUS_FULLY
         })
         .onClick(() => {
           promptAction.showToast({
@@ -207,18 +207,17 @@ export struct AddressBookEdit {
         .fontWeight(FontWeight.Bold)
         .fontColor($r('app.color.operate_rdb_in_taskpool_text_input_font_color'))
         .height($r('app.integer.operate_rdb_in_taskpool_text_input_height'))
-        .borderRadius(CommonConstants.BORDER_RADIUS_15)
+        .borderRadius(CommonConstants.BORDER_RADIUS_MODERATE)
         .margin({
           left: $r('app.integer.operate_rdb_in_taskpool_text_input_margin_left'),
           right: $r('app.integer.operate_rdb_in_taskpool_text_input_margin_right'),
           top: $r('app.integer.operate_rdb_in_taskpool_text_input_margin_top')
         })
-        .maxLength(CommonConstants.MAX_LENGTH_7)
+        .maxLength(CommonConstants.MAX_LENGTH_SHORT)
         .backgroundColor($r('app.color.operate_rdb_in_taskpool_text_input_background_color'))
         .onChange((value: string) => {
           this.result.name = value;
         })
-
 
       Column() {
         TextInput({ placeholder: $r('app.string.operate_rdb_in_taskpool_text_input_phone'), text: this.contact?.phone })
@@ -231,8 +230,8 @@ export struct AddressBookEdit {
           .fontWeight(FontWeight.Bold)
           .fontColor($r('app.color.operate_rdb_in_taskpool_text_input_font_color'))
           .height($r('app.integer.operate_rdb_in_taskpool_text_input_height'))
-          .maxLength(CommonConstants.MAX_LENGTH_12)
-          .borderRadius(CommonConstants.BORDER_RADIUS_15)
+          .maxLength(CommonConstants.MAX_LENGTH_MODERATE)
+          .borderRadius(CommonConstants.BORDER_RADIUS_MODERATE)
           .backgroundColor($r('app.color.operate_rdb_in_taskpool_text_input_background_color'))
           .onChange((value: string) => {
             this.result.phone = value;
@@ -256,8 +255,8 @@ export struct AddressBookEdit {
           .fontWeight(FontWeight.Bold)
           .fontColor($r('app.color.operate_rdb_in_taskpool_text_input_font_color'))
           .height($r('app.integer.operate_rdb_in_taskpool_text_input_height'))
-          .maxLength(CommonConstants.MAX_LENGTH_25)
-          .borderRadius(CommonConstants.BORDER_RADIUS_15)
+          .maxLength(CommonConstants.MAX_LENGTH_LONG)
+          .borderRadius(CommonConstants.BORDER_RADIUS_MODERATE)
           .backgroundColor($r('app.color.operate_rdb_in_taskpool_text_input_background_color'))
           .onChange((value: string) => {
             this.result.email = value;
@@ -284,8 +283,8 @@ export struct AddressBookEdit {
           .fontWeight(FontWeight.Bold)
           .fontColor($r('app.color.operate_rdb_in_taskpool_text_input_font_color'))
           .height($r('app.integer.operate_rdb_in_taskpool_text_input_height'))
-          .maxLength(CommonConstants.MAX_LENGTH_100)
-          .borderRadius(CommonConstants.BORDER_RADIUS_15)
+          .maxLength(CommonConstants.MAX_LENGTH_VERY_LONG)
+          .borderRadius(CommonConstants.BORDER_RADIUS_MODERATE)
           .backgroundColor($r('app.color.operate_rdb_in_taskpool_text_input_background_color'))
           .onChange((value: string) => {
             this.result.address = value;
@@ -299,7 +298,7 @@ export struct AddressBookEdit {
         top: $r('app.integer.operate_rdb_in_taskpool_text_input_padding_top'),
         bottom: $r('app.integer.operate_rdb_in_taskpool_text_input_padding_bottom')
       })
-      .borderRadius(CommonConstants.BORDER_RADIUS_15)
+      .borderRadius(CommonConstants.BORDER_RADIUS_MODERATE)
       .backgroundColor($r('app.color.operate_rdb_in_taskpool_text_input_background_color'))
     }
   }

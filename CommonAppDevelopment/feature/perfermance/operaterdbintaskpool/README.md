@@ -32,7 +32,7 @@
   ```javascript
   // 创建数据库表
     private async createTable(): Promise<void> { 
-    await this.rdbStore.executeSql(SQL_CREATE_TABLE)
+    await this.rdbStore.executeSql(SQL_CREATE_TABLE);
   }
   ```
 - 封装数据库操作方法分别为数据插入、数据删除、数据查询和数据查询。
@@ -55,7 +55,7 @@
       'category': value6
     }
     if (this.rdbStore != undefined) {
-      let ret = await this.rdbStore.insert(TABLE_NAME, valueBucket, rdb.ConflictResolution.ON_CONFLICT_REPLACE)
+      let ret = await this.rdbStore.insert(TABLE_NAME, valueBucket, rdb.ConflictResolution.ON_CONFLICT_REPLACE);
     }
   }
 
@@ -82,7 +82,7 @@
       valueBuckets.push(valueBucket);
     }
     if (this.rdbStore != undefined) {
-      let ret = await this.rdbStore.batchInsert(TABLE_NAME, valueBuckets)
+      let ret = await this.rdbStore.batchInsert(TABLE_NAME, valueBuckets);
     }
   }
 
@@ -93,7 +93,7 @@
     predicates.or().equalTo('id', Contact.id);
     this.rdbStore.delete(predicates, (err: BusinessError, row: number) => {
       if (err) {
-        logger.info(TAG, "delete failed, err: " + err)
+        logger.info(TAG, "delete failed, err: " + err);
         return;
       }
       logger.info(TAG, `delete contact success:${row}`);
@@ -102,11 +102,21 @@
         duration: CommonConstants.PROMPT_DURATION_TIME
       });
     });
+
   }
 
   // 更新数据库
   public async updateData(context: common.Context, Contact: Contact): Promise<void> {
+    logger.info(TAG, 'update begin');
+    if (!context) {
+      logger.info(TAG, 'context is null or undefined');
+    }
+
     const predicates = new rdb.RdbPredicates(TABLE_NAME);
+    if (predicates === null || predicates === undefined) {
+      logger.info(TAG, 'predicates is null or undefined');
+    }
+
     if (!this.rdbStore) {
       logger.info(TAG, 'update rdbStore is null');
       await this.initRdbStore(context);
@@ -117,7 +127,7 @@
     let value4 = Contact.address;
     let value5 = Contact.avatar;
     let value6 = Contact.category;
-  
+
     const valueBucket: ValuesBucket = {
       'name': value1,
       'phone': value2,
@@ -126,7 +136,8 @@
       'avatar': value5,
       'category': value6
     }
-    predicates.equalTo("id", Contact.id)
+
+    predicates.equalTo("id", Contact.id);
 
     if (this.rdbStore != undefined) {
       this.rdbStore.update(valueBucket, predicates, rdb.ConflictResolution.ON_CONFLICT_REPLACE,
@@ -170,23 +181,20 @@
       return [];
     }
   }
-
   ```
 
-2. **创建任务池（taskpool）为数据库操作提供一个多线程的运行环境。**
+2. **创建任务池（taskpool）为数据库操作提供一个多线程的运行环境，将创建好的任务(新增、删除、修改、查询操作)放入taskpool内部任务队列，在子线程中实现数据库增删改查的任务，以此防止阻塞主线程。执行完成后，将结果回调至主线程，从而在主线程中更新数据源和用户界面。这样做不仅提升了应用的响应速度，还确保了用户交互的流畅性。以下代码以查询为例：（注：任务不会立即执行，而是等待分发到工作线程执行。）**[源码参考](./src/main/ets/view/TaskPool.ets)
 
-- 将创建好的任务放入taskpool内部任务队列。（注：任务不会立即执行，而是等待分发到工作线程执行。）
   ```javascript
-  export async function taskPoolExecuteQuery(context: common.Context): Promise<Array<Contact>> {
-    let task: taskPool.Task = new taskPool.Task(query, context); // query函数调用 需使用装饰器@Concurrent
-    let result: Array<Contact> = await taskPool.execute(task) as Array<Contact>;
+  // queryItem函数调用 需使用装饰器@Concurrent
+  @Concurrent
+  async function queryItem(context: common.Context): Promise<Array<Contact>> {
+    return await DatabaseConnection.getInstance().query(context);
   }
-  ```
-- 在使用TaskPool时，执行的并发函数需要使用@Concurrent装饰器修饰，通过相关校验。
-  ```javascript
+ 
   export async function taskPoolExecuteQuery(context: common.Context): Promise<Array<Contact>> {
     try {
-      let task: taskPool.Task = new taskPool.Task(query, context); // query函数调用 需使用装饰器@Concurrent
+      let task: taskPool.Task = new taskPool.Task(queryItem, context); // queryItem函数调用 需使用装饰器@Concurrent
       let result: Array<Contact> = await taskPool.execute(task) as Array<Contact>;
       return result;
     } catch (err) {
@@ -196,29 +204,29 @@
   }
   ```
 
-3. **在taskpool线程中操作关系型数据库方法的调用。**
-   
+3. **在taskpool线程中操作关系型数据库方法的调用，将结果回调至主线程，在回调中来操作数据源。**[源码参考](./src/main/ets/view/AddressBookEdit.ets)
+
     ```javascript
     // 单条数据插入操作
     taskPoolExecuteInsert(context, this.result).then(() => {
-        DynamicsRouter.popAppRouter()
+        DynamicsRouter.popAppRouter();
         // 数据库插入成功后 操作列表数据源回调
-        this.addCallback(this.result)
+        this.addCallback(this.result);
     });
 
     // 数据删除操作
     taskPoolExecuteDelete(context, this.contact).then(() => {
         if (this.sourceData) {
             // 数据库删除成功后 操作列表数据源
-            DynamicsRouter.popAppRouter()
-            this.deleteCallback(this.sourceData)
+            DynamicsRouter.popAppRouter();
+            this.deleteCallback(this.sourceData);
         }
 
     // 更新数据操作
     taskPoolExecuteUpdate(context, this.result).then(() => {
-        DynamicsRouter.popAppRouter()
+        DynamicsRouter.popAppRouter();
         // 数据库更新成功后 操作列表数据源回调
-        this.editCallback(this.result)
+        this.editCallback(this.result);
     });
 
     // 数据查询操作
@@ -249,7 +257,9 @@
 
 ### 高性能知识点
 
-本示例使用了[LazyForEach](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-rendering-control-lazyforeach-0000001820879609)进行数据懒加载，LazyForEach懒加载可以通过设置cachedCount属性来指定缓存数量，同时搭配[组件复用](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/best-practices-long-list-0000001728333749#section36781044162218)能力以达到性能最优效果。
+本示例使用了[LazyForEach](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/arkts-rendering-control-lazyforeach-V5)
+进行数据懒加载，LazyForEach懒加载可以通过设置cachedCount属性来指定缓存数量，同时搭配[组件复用](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/best-practices-long-list-0000001728333749#section36781044162218)
+能力以达到性能最优效果。
 
 ### 工程结构&模块类型
 
@@ -273,7 +283,8 @@ operaterdbintaskpool                             // har类型
 
 ### 模块依赖
 
-本实例依赖common模块来实现[资源](../../../common/utils/src/main/resources/base/element)的调用以及路由模块来[注册路由](../routermodule/src/main/ets/router/DynamicsRouter.ets)。
+本实例依赖common模块来实现[资源](../../../common/utils/src/main/resources/base/element)
+的调用以及路由模块来[注册路由](../../../common/routermodule/src/main/ets/router/DynamicsRouter.ets)。
 
 ### 参考资料
 

@@ -134,19 +134,19 @@
     },
     {
       "name": "operate_rdb_in_taskpool_detail_icon_width",
-      "value": 30
+      "value": 25
     },
     {
       "name": "operate_rdb_in_taskpool_detail_icon_height",
-      "value": 30
+      "value": 25
     },
     {
       "name": "operate_rdb_in_taskpool_detail_icon_button_width",
-      "value": 50
+      "value": 45
     },
     {
       "name": "operate_rdb_in_taskpool_detail_item_button_height",
-      "value": 50
+      "value": 45
     },
     {
       "name": "operate_rdb_in_taskpool_detail_item_height",
