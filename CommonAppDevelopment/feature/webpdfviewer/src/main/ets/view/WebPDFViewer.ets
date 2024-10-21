@@ -16,21 +16,26 @@
 import webview from '@ohos.web.webview';
 import { promptAction } from '@kit.ArkUI';
 import { AppRouter } from '@ohos/dynamicsrouter';
+import { LocalExcelViewer } from './LocalExcelViewer';
+import { LocalDocxViewer } from './LocalDocxViewer';
+import { RemotePPTViewer } from './RemotePPTViewer';
+import { RemoteExcelViewer } from './RemoteExcelViewer';
 
 /**
  * 实现步骤：
- * 1.创建一个Tabs容器组件，其中包含两个TabContent子组件，分别是预览本地PDF文件和预览网络PDF文件。
+ * 1.创建一个Tabs容器组件，其中包含多个TabContent子组件，分别是预览本地PDF文件和预览网络PDF文件。
  * 2.在第一个TabContent子组件中创建一个Web组件，通过 resource 协议来预览本地PDF资源并通过.onProgressChange方法监听加载进度。
  * 3.在第二个TabContent子组件中创建一个Web组件，通过网络链接属性来加载并预览网络PDF资源并通过.onProgressChange方法监听加载进度。
+ *
  */
 
 const START_VALUE: number = 0; // 指定当前进度值，初始化开始位置为0
 const TOTAL_VALUE: number = 100; // 指定进度总长，进度条总长度为100
 const RESOURCE_URL: string = 'resource://rawfile/sample.pdf#toolbar=0'; // 本地PDF文件，其中“#toolbar=0”屏蔽Web组件的工具栏
 const REMOTE_URL: string = 'https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/webpdfviewer/src/main/resources/rawfile/sample.pdf#toolbar=0'; // 网络PDF文件路径，其中“#toolbar=0”屏蔽Web组件的工具栏
-const REMOTE_EXCEL_URL: string = `https://gitee.com/web_lxy/cases/blob/master/CommonAppDevelopment/feature/webpdfviewer/src/main/resources/rawfile/excel_sample.xlsx#toolbar=0`;
 
 @AppRouter({ name: "webpdfviewer/WebPDFViewer" })
+
 @Component
 export struct WebPDFViewer {
   @State tabsIndex: number = 0; // tabs组件选中的初始位置
@@ -87,23 +92,33 @@ export struct WebPDFViewer {
         )
 
         // 预览本地Excel文件
-        // TabContent() {
-        //   LocalExcelViewer()
-        // }
-        // .width($r("app.string.web_pdf_viewer_tab_content_width"))
-        // .backgroundColor(Color.White)
-        // .tabBar(
-        //   this.TabBuilder(2, $r("app.string.web_viewer_excel_online"))
-        // )
-
-        // 预览网络word文件
         TabContent() {
-          RemoteWordViewer()
+          LocalExcelViewer()
         }
         .width($r("app.string.web_pdf_viewer_tab_content_width"))
         .backgroundColor(Color.White)
         .tabBar(
-          this.TabBuilder(3, $r("app.string.web_viewer_docx_online"))
+          this.TabBuilder(3, $r("app.string.web_viewer_excel_local"))
+        )
+
+        // 预览网络word文件
+        // TabContent() {
+        //   RemoteWordViewer()
+        // }
+        // .width($r("app.string.web_pdf_viewer_tab_content_width"))
+        // .backgroundColor(Color.White)
+        // .tabBar(
+        //   this.TabBuilder(3, $r("app.string.web_viewer_docx_online"))
+        // )
+
+        //预览本地word文件
+        TabContent() {
+          LocalDocxViewer()
+        }
+        .width($r("app.string.web_pdf_viewer_tab_content_width"))
+        .backgroundColor(Color.White)
+        .tabBar(
+          this.TabBuilder(4, $r("app.string.web_viewer_docx_local"))
         )
 
         // 预览网络ppt文件
@@ -111,9 +126,10 @@ export struct WebPDFViewer {
           RemotePPTViewer()
         }
         .width($r("app.string.web_pdf_viewer_tab_content_width"))
+        .height('95%')
         .backgroundColor(Color.White)
         .tabBar(
-          this.TabBuilder(4, $r("app.string.web_viewer_ppt_online"))
+          this.TabBuilder(5, $r("app.string.web_viewer_ppt_online"))
         )
       }
       .barBackgroundColor(Color.White)
@@ -209,137 +225,6 @@ struct RemotePDFViewer {
   }
 }
 
-@Component
-struct RemoteExcelViewer {
-  @State remoteProgressValue: number = 0; // 设置加载网络进度，进度条初始值为0
-  @State isHiddenRemoteProgress: Boolean = true; // 记录加载网络进度条显隐，进入页面默认加载
-  controller: webview.WebviewController = new webview.WebviewController();
 
-  build() {
-    Column() {
-      Stack() {
-        if (this.isHiddenRemoteProgress) {
-          Progress({ value: START_VALUE, total: TOTAL_VALUE, type: ProgressType.Linear })
-            .width($r("app.string.web_pdf_viewer_progress_width"))
-            .height($r("app.integer.web_pdf_viewer_progress_height"))
-            .value(this.remoteProgressValue)
-            .color(Color.Green)
-        }
-      }
 
-      // TODO: 知识点：加载网络PDF文件，可以直接访问网络地址的方式。
-      Web({
-        src: $rawfile(`web_excel.html`),
-        controller: this.controller
-      })
-        .onProgressChange((event) => {
-          if (event) {
-            this.remoteProgressValue = event.newProgress;
-            if (this.remoteProgressValue >= TOTAL_VALUE) {
-              this.isHiddenRemoteProgress = false;
-            }
-          }
-        })
-        .domStorageAccess(true) // 设置是否开启文档对象模型存储接口（DOM Storage API）权限，默认未开启。
-        .onErrorReceive((event) => {
-          if (event) {
-            promptAction.showToast({ message: event.error.getErrorInfo() });
-          }
-        })
-    }
-  }
 
-}
-
-@Component
-struct LocalExcelViewer {
-  build() {
-    Column() {
-
-    }
-  }
-
-}
-@Component
-struct RemoteWordViewer {
-  @State remoteProgressValue: number = 0; // 设置加载网络进度，进度条初始值为0
-  @State isHiddenRemoteProgress: Boolean = true; // 记录加载网络进度条显隐，进入页面默认加载
-  controller: webview.WebviewController = new webview.WebviewController();
-
-  build() {
-    Column() {
-      Stack() {
-        if (this.isHiddenRemoteProgress) {
-          Progress({ value: START_VALUE, total: TOTAL_VALUE, type: ProgressType.Linear })
-            .width($r("app.string.web_pdf_viewer_progress_width"))
-            .height($r("app.integer.web_pdf_viewer_progress_height"))
-            .value(this.remoteProgressValue)
-            .color(Color.Green)
-        }
-      }
-
-      // TODO: 知识点：加载网络PDF文件，可以直接访问网络地址的方式。
-      Web({
-        src: $rawfile(`web_docx.html`),
-        controller: this.controller
-      })
-        .onProgressChange((event) => {
-          if (event) {
-            this.remoteProgressValue = event.newProgress;
-            if (this.remoteProgressValue >= TOTAL_VALUE) {
-              this.isHiddenRemoteProgress = false;
-            }
-          }
-        })
-        .domStorageAccess(true) // 设置是否开启文档对象模型存储接口（DOM Storage API）权限，默认未开启。
-        .onErrorReceive((event) => {
-          if (event) {
-            promptAction.showToast({ message: event.error.getErrorInfo() });
-          }
-        })
-    }
-  }
-
-}
-
-@Component
-struct RemotePPTViewer {
-  @State remoteProgressValue: number = 0; // 设置加载网络进度，进度条初始值为0
-  @State isHiddenRemoteProgress: Boolean = true; // 记录加载网络进度条显隐，进入页面默认加载
-  controller: webview.WebviewController = new webview.WebviewController();
-
-  build() {
-    Column() {
-      Stack() {
-        if (this.isHiddenRemoteProgress) {
-          Progress({ value: START_VALUE, total: TOTAL_VALUE, type: ProgressType.Linear })
-            .width($r("app.string.web_pdf_viewer_progress_width"))
-            .height($r("app.integer.web_pdf_viewer_progress_height"))
-            .value(this.remoteProgressValue)
-            .color(Color.Green)
-        }
-      }
-
-      // TODO: 知识点：加载网络PDF文件，可以直接访问网络地址的方式。
-      Web({
-        src: $rawfile(`web_ppt.html`),
-        controller: this.controller
-      })
-        .onProgressChange((event) => {
-          if (event) {
-            this.remoteProgressValue = event.newProgress;
-            if (this.remoteProgressValue >= TOTAL_VALUE) {
-              this.isHiddenRemoteProgress = false;
-            }
-          }
-        })
-        .domStorageAccess(true) // 设置是否开启文档对象模型存储接口（DOM Storage API）权限，默认未开启。
-        .onErrorReceive((event) => {
-          if (event) {
-            promptAction.showToast({ message: event.error.getErrorInfo() });
-          }
-        })
-    }
-  }
-
-}
