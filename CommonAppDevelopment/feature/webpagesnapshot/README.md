@@ -202,7 +202,7 @@ async webPrint() {
     let webPrintDocadapter = this.webviewController.createWebPrintDocumentAdapter('example.pdf');
     print.print('example_jobid', webPrintDocadapter, null, getContext());
   } catch (error) {
-    logger.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`)
+    logger.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
   }
 }
 ```
