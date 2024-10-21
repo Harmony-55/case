@@ -15,7 +15,7 @@
 import Constants from '../../common/Constants';
 import { sleep } from '../../common/Utils';
 import webview from '@ohos.web.webview';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { BusinessError, print } from '@kit.BasicServicesKit';
 import { componentSnapshot, display, promptAction } from '@kit.ArkUI';
 import { image } from '@kit.ImageKit';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
@@ -93,22 +93,24 @@ export struct WebPageSnapshotComponent {
   }
 
   build() {
-    Column({
-      space: Constants.CARD_MARGIN_START
-    }) {
+    Column() {
       // 标题Header栏
       Row() {
-        Text($r('app.string.web_snap_page_title'))
-          .fontSize($r('app.string.ohos_id_text_size_headline'))
-          .fontWeight(FontWeight.Medium)
         Button($r('app.string.web_snap_snapshot_button_title'))
           .width(Constants.BUTTON_WIDTH)
+          .height(Constants.BUTTON_HEIGHT)
           .onClick(() => {
             this.snapShot();
           })
+        Button($r('app.string.print'))
+          .width(Constants.BUTTON_WIDTH)
+          .height(Constants.BUTTON_HEIGHT)
+          .onClick(() => {
+            this.webPrint();
+          })
       }
       .width($r('app.string.web_snap_full_size'))
-      .justifyContent(FlexAlign.SpaceBetween)
+      .justifyContent(FlexAlign.SpaceEvenly)
 
       Stack() {
         // 截图过程的遮罩层，避免用户察觉屏幕快速滑动，提高用户体验
@@ -171,10 +173,9 @@ export struct WebPageSnapshotComponent {
       .width($r('app.string.web_snap_full_size'))
       .layoutWeight(1)
       .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
+      .margin({top:$r('app.string.ohos_id_corner_radius_default_m')})
       .bindContentCover($$this.isShowSnapPopup, this.screenShotPopup(), { modalTransition: ModalTransition.NONE })
     }
-    .margin($r('app.string.ohos_id_card_margin_start'))
-    .padding($r('app.string.ohos_id_card_padding_start'))
     .width($r('app.string.web_snap_full_size'))
     .height($r('app.string.web_snap_full_size'))
   }
@@ -372,6 +373,19 @@ export struct WebPageSnapshotComponent {
   }
 
   /**
+   * 通过print模块调起系统弹窗，与打印机交互进行打印。
+   */
+  async webPrint() {
+    // TODO: 知识点：通过print模块调起系统弹窗，与打印机交互进行打印。
+    try {
+      let webPrintDocadapter = this.webviewController.createWebPrintDocumentAdapter('example.pdf');
+      print.print('example_jobid', webPrintDocadapter, null, getContext());
+    } catch (error) {
+      logger.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+    }
+  }
+
+  /**
    * 截图时的弹窗。
    */
   @Builder
@@ -443,7 +457,8 @@ export struct WebPageSnapshotComponent {
     .width($r('app.string.web_snap_full_size'))
     .height($r('app.string.web_snap_full_size'))
     .padding({bottom: Constants.BUTTON_BAR_HEIGHT})
-    .onScroll(() => {
+    .scrollBar(BarState.Off)
+    .onWillScroll(() => {
       this.previewerScrollYOffset = this.previewerScroller.currentOffset().yOffset;
     })
   }

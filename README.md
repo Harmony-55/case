@@ -411,7 +411,7 @@ HarmonyOS上不支持.9资源文件进行安全拉伸。作为替代方案，本
 
 #### 101.Web页面长截图（0419更新）
 
-本案例实现了Web组件中网页长截图的方案。支持截图后展示大小浮窗预览、保存图片到相册、手势左滑关闭等功能。[详细说明文档](./CommonAppDevelopment/feature/webpagesnapshot/README.md)
+本案例实现了Web组件中网页长截图的方案。支持截图后展示大小浮窗预览、保存图片到相册、手势左滑关闭等功能。新增使用web组件打印前端页面的功能，可以通过print模块调起系统弹窗，与打印机交互进行打印。[详细说明文档](./CommonAppDevelopment/feature/webpagesnapshot/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/web_snapshot.gif" width="200">
 
