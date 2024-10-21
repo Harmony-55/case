@@ -12,7 +12,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { AppRouter } from '@ohos/dynamicsrouter';
 import { Constants } from '../common/Constants';
 import { NEWS_LIST_DATA } from '../mock/NewsListData';
 import { NewsItem } from '../model/NewsItemModel';
@@ -20,18 +19,23 @@ import { NewsListDataSource } from '../model/NewsListDataSource';
 import { display, promptAction, window } from '@kit.ArkUI';
 
 /**
+ * 功能描述: 本示例使用Scroll和List组件嵌套，通过List组件的滚动控制器和nestedScroll属性实现了视频卡片和列表区域的联动滚动场景
+ *
+ * 推荐场景: 视频与列表联动场景
+ *
+ * 核心组件:
+ * 1. Scroll
+ *
  * 实现步骤：
- * 1.初始化新闻列表数据 NEWS_LIST_DATA，通过状态变量currentPlayNews和currentIndex跟踪当前播放的新闻。
- * 2.为了解决新闻列表与外层Scroll容器嵌套时的滚动冲突问题，给新闻列表List设置 nestedScroll 属性，指定列表向末尾端和起始端滚动时与外层Scroll的嵌套滚动方式。
- * 3.为了实现视频卡片的吸顶效果，需要根据 Scroll 容器高度和隐藏视频后视频卡片的高度计算新闻列表的高度，使 Scroll 滚动到尾部边缘时，视频隐藏，视频卡片吸顶，新闻列表 List 完全显示。
- * 4.由于视频卡片中不同新闻标题的行数可能不同，因此使用onAreaChange事件监听新闻标题高度变化，动态计算新闻列表高度，当标题的行数变化时改变列表的高度，保证滚动效果不发生改变。
- * 5.通过状态变量isHideVideo修改视频的高度实现显隐，Scroll滚动到末尾时隐藏视频，视频已隐藏情况下, Scroll向下滚动时显示视频。
- * 6.在状态变量isHideVideo的监听回调中，根据视频的显隐状态修改视频卡片的上边距保持Scroll内容高度不变，避免滚动混乱。
- * 7.在视频卡片中上一条、下一条按钮的点击回调中修改currentIndex和currentPlayNews。
- * 8.在新闻列表组件中监听状态变量currentIndex，根据选中项的索引值计算列表的滚动偏移。
+ * 1.初始化新闻列表数据 NEWS_LIST_DATA，通过状态变量currentPlayNews和currentIndex跟踪当前播放的新闻
+ * 2.为了解决新闻列表与外层Scroll容器嵌套时的滚动冲突问题，给新闻列表List设置 nestedScroll 属性，指定列表向末尾端和起始端滚动时与外层Scroll的嵌套滚动方式
+ * 3.为了实现视频卡片的吸顶效果，需要根据 Scroll 容器高度和隐藏视频后视频卡片的高度计算新闻列表的高度，使 Scroll 滚动到尾部边缘时，视频隐藏，视频卡片吸顶，新闻列表 List 完全显示
+ * 4.由于视频卡片中不同新闻标题的行数可能不同，因此使用onAreaChange事件监听新闻标题高度变化，动态计算新闻列表高度，当标题的行数变化时改变列表的高度，保证滚动效果不发生改变
+ * 5.通过状态变量isHideVideo修改视频的高度实现显隐，Scroll滚动到末尾时隐藏视频，视频已隐藏情况下, Scroll向下滚动时显示视频
+ * 6.在状态变量isHideVideo的监听回调中，根据视频的显隐状态修改视频卡片的上边距保持Scroll内容高度不变，避免滚动混乱
+ * 7.在视频卡片中上一条、下一条按钮的点击回调中修改currentIndex和currentPlayNews
+ * 8.在新闻列表组件中监听状态变量currentIndex，根据选中项的索引值计算列表的滚动偏移
  */
-
-@AppRouter({ name: "videolinkagelist/VideoLinkageListView" })
 @Component
 export struct VideoLinkageListView {
   // 当前播放的新闻
@@ -189,7 +193,7 @@ export struct VideoLinkageListView {
     .width($r('app.string.video_linkage_list_full_size'))
     .height($r('app.string.video_linkage_list_full_size'))
     .divider({ strokeWidth: Constants.STROKE_WIDTH })
-    .barBackgroundColor($r('app.color.ohos_id_color_background'))
+    .barBackgroundColor($r('app.color.video_linkage_color_background'))
   }
 }
 
@@ -235,8 +239,8 @@ struct NewsVideoView {
           .autoPlay(true)
           .height($r('app.string.video_linkage_list_full_size'))
           .borderRadius({
-            topLeft: $r('app.string.ohos_id_corner_radius_default_l'),
-            topRight: $r('app.string.ohos_id_corner_radius_default_l')
+            topLeft: $r('app.string.video_linkage_corner_radius_default_l'),
+            topRight: $r('app.string.video_linkage_corner_radius_default_l')
           })
           .onPrepared((event: Record<string, number>) => {
             this.videoDuration = event.duration;
@@ -252,28 +256,28 @@ struct NewsVideoView {
           })
         Row() {
           Text(this.timeFormat(this.currentTime))
-            .fontColor($r('app.color.ohos_id_color_background'))
+            .fontColor($r('app.color.video_linkage_color_background'))
           Progress({ value: this.currentTime, total: this.videoDuration, type: ProgressType.Linear })
             .style({
               strokeWidth: $r('app.integer.video_linkage_list_progress_stroke_width'),
               enableSmoothEffect: false
             })
             .layoutWeight(Constants.LAYOUT_WEIGHT)
-            .color($r('app.color.ohos_id_color_background'))
+            .color($r('app.color.video_linkage_color_background'))
             .backgroundColor($r('app.color.video_linkage_list_progress_background'))
             .padding({
-              left: $r('app.string.ohos_id_card_padding_start'),
-              right: $r('app.string.ohos_id_card_padding_start')
+              left: $r('app.string.video_linkage_card_padding_start'),
+              right: $r('app.string.video_linkage_card_padding_start')
             })
           Text(this.timeFormat(this.videoDuration))
-            .fontColor($r('app.color.ohos_id_color_background'))
+            .fontColor($r('app.color.video_linkage_color_background'))
         }
         .width($r('app.string.video_linkage_list_full_size'))
         .padding({
-          left: $r('app.string.ohos_id_card_padding_start'),
-          right: $r('app.string.ohos_id_card_padding_start')
+          left: $r('app.string.video_linkage_card_padding_start'),
+          right: $r('app.string.video_linkage_card_padding_start')
         })
-        .margin({ bottom: $r('app.string.ohos_id_card_margin_start') })
+        .margin({ bottom: $r('app.string.video_linkage_card_margin_start') })
       }
       .width($r('app.string.video_linkage_list_full_size'))
       // 修改视频的高度实现显隐控制
@@ -282,7 +286,7 @@ struct NewsVideoView {
       // 新闻标题
       Text(this.currentPlayNews.newsName)
         .width($r('app.string.video_linkage_list_full_size'))
-        .fontSize($r('app.string.ohos_id_text_size_headline'))
+        .fontSize($r('app.string.video_linkage_text_size_headline'))
         .fontWeight(FontWeight.Bolder)
         .padding($r('app.integer.video_linkage_list_news_name_padding'))// TODO: 性能知识点：onAreaChange属于频繁回调接口，应该避免在内部进行冗余和耗时操作，例如避免打印日志
         .onAreaChange((oldValue: Area, newValue: Area) => {
@@ -387,8 +391,8 @@ struct NewsVideoView {
       .justifyContent(FlexAlign.SpaceBetween)
     }
     .width($r('app.string.video_linkage_list_video_card_width'))
-    .borderRadius($r('app.string.ohos_id_corner_radius_default_l'))
-    .backgroundColor($r('app.color.ohos_id_color_background'))
+    .borderRadius($r('app.string.video_linkage_corner_radius_default_l'))
+    .backgroundColor($r('app.color.video_linkage_color_background'))
   }
 }
 
@@ -434,7 +438,7 @@ struct NewsListView {
               .maxLines(Constants.MAX_LINES)
               .textOverflow({ overflow: this.currentIndex === index ? TextOverflow.MARQUEE : TextOverflow.Ellipsis })
               .fontColor(this.currentIndex === index ? $r('app.color.video_linkage_list_item_selected') :
-              $r('app.color.ohos_id_color_foreground'))
+              $r('app.color.video_linkage_color_foreground'))
           }
           .alignSelf(ItemAlign.Center)
           .onClick(() => {
@@ -451,7 +455,7 @@ struct NewsListView {
     .scrollBar(BarState.Off)
     // 去除回弹效果，避免回弹时重复触发onReachEnd
     .edgeEffect(EdgeEffect.None)
-    .backgroundColor($r('app.color.ohos_id_color_background'))
+    .backgroundColor($r('app.color.video_linkage_color_background'))
     .nestedScroll({
       scrollForward: NestedScrollMode.PARENT_FIRST, // 可滚动组件往末尾端滚动时的嵌套滚动选项,父组件先滚动，父组件滚动到边缘以后自身滚动。
       scrollBackward: NestedScrollMode.SELF_FIRST // 可滚动组件往起始端滚动时的嵌套滚动选项,自身先滚动，自身滚动到边缘以后父组件滚动。
