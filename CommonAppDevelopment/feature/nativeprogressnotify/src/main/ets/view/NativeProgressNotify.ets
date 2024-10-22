@@ -14,12 +14,14 @@
  */
 
 import naitiveprogressnotify from 'libnativeprogressnotify.so';
+import { logger } from '../utils/Logger';
 import { NativeProgressNotifyConstants } from '../constants/NativeProgressNotifyConstants';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
-@AppRouter({ name: "nativeprogressnotify/NativeProgressNotify" })
+const TAG = 'nativeprogressnotify';
+const COLUMN_SPACE: number = 10;
+
 @Component
-export struct NativeProgressNotify {
+export struct ProgressNotifyComponent {
   private START_DOWNLOAD: string = "Start Download";
   private DOWNING: string = "Downloading";
   private PROGRESS_START: number = 0;
@@ -29,13 +31,13 @@ export struct NativeProgressNotify {
   @State buttonText: string = this.START_DOWNLOAD;
 
   build() {
-    Column({ space: 10 }) {
+    Column({ space: COLUMN_SPACE }) {
       // TODO 知识点：进度信息使用Progress组件进行显示
       Progress({ value: this.progress, total: 100, type: ProgressType.Ring })
-        .width($r("app.integer.nativeprogressnotify_progress_size"))
-        .height($r("app.integer.nativeprogressnotify_progress_size"))
+        .width($r('app.integer.nativeprogressnotify_progress_size'))
+        .height($r('app.integer.nativeprogressnotify_progress_size'))
         .animation({ duration: NativeProgressNotifyConstants.PROGRESS_ANIMATION_DURATION, curve: Curve.Ease })
-        .style({ strokeWidth: 15 })
+        .style({ strokeWidth: $r('app.integer.nativeprogressnotify_strokeWidth') })
       Text(`当前下载进度：${this.progress}%`)
       Button(this.buttonText)
         .onClick(() => {
@@ -44,8 +46,7 @@ export struct NativeProgressNotify {
             if (data === this.PROGRESS_START || data === this.PROGRESS_END) {
               this.buttonEnabled = true;
               this.buttonText = this.START_DOWNLOAD;
-            }
-            else {
+            } else {
               if (this.buttonEnabled) {
                 this.buttonEnabled = false;
               }
@@ -54,7 +55,7 @@ export struct NativeProgressNotify {
               }
             }
             this.progress = data;
-            console.info("[NativeProgressNotify]progress:" + this.progress);
+            logger.info(TAG, '[NativeProgressNotify]progress:' + this.progress);
           })
         })
         .enabled(this.buttonEnabled)
@@ -64,4 +65,3 @@ export struct NativeProgressNotify {
     .height('100%')
   }
 }
-

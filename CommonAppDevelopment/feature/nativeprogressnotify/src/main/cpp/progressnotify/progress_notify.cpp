@@ -14,20 +14,16 @@
  */
 
 #include <thread>
-#include <uv.h>
 #include "hilog/log.h"
-#include "napi/native_api.h"
+#include "progress_notify.h"
 
 const int GLOBAL_RESMGR = 0xFF00;
 const char *TAG = "[nativeprogressnotify]";
-typedef struct CallbackContext {
-    napi_env env = nullptr;
-    napi_threadsafe_function tsfn = nullptr; // 线程安全函数
-    int progress = 0;
-} CallbackContext;
+const int NOTIFY_INTERVAL = 100; // 通知时间间隔
 
-// TODO：知识点：回调ts侧函数，将进度信息通知到ts侧
-static void callTS(napi_env env, napi_value jsCb, void *context, void *data) {
+ProgressNotify ProgressNotify::instance;
+void ProgressNotify::CallTS(napi_env env, napi_value jsCb, void *context, void *data) {
+    OH_LOG_Print(LOG_APP, LOG_ERROR, GLOBAL_RESMGR, TAG, "begin callTS");
     CallbackContext *arg = (CallbackContext *)data;
     napi_value progress;
     napi_create_int32(arg->env, arg->progress, &progress);
@@ -37,18 +33,19 @@ static void callTS(napi_env env, napi_value jsCb, void *context, void *data) {
 /**
  * TODO 知识点：模拟下载任务，这里因为调用了ts侧函数，所以要使用线程安全函数
  */
-void downloadTask(CallbackContext *context) {
+void ProgressNotify::DownloadTask(CallbackContext *context) {
     while (context && context->progress < 100) {
         context->progress += 1;
         napi_acquire_threadsafe_function(context->tsfn);
         napi_call_threadsafe_function(context->tsfn, (void *)context, napi_tsfn_blocking);
-        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        std::this_thread::sleep_for(std::chrono::milliseconds(NOTIFY_INTERVAL));
     }
     OH_LOG_Print(LOG_APP, LOG_ERROR, GLOBAL_RESMGR, TAG, "downloadTask finish");
     delete context;
 };
 
-static napi_value startDownload(napi_env env, napi_callback_info info) {
+napi_value ProgressNotify::StartDownload(napi_env env, napi_callback_info info) {
+    OH_LOG_Print(LOG_APP, LOG_ERROR, GLOBAL_RESMGR, TAG, "begin startDownload");
     size_t argc = 1;
     napi_value args[1] = {nullptr};
     napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
@@ -59,33 +56,25 @@ static napi_value startDownload(napi_env env, napi_callback_info info) {
     napi_value workName;
     napi_create_string_utf8(env, "nativeprogressdownload", NAPI_AUTO_LENGTH, &workName);
     napi_threadsafe_function tsfn;
-    napi_create_threadsafe_function(env, args[0], nullptr, workName, 0, 1, nullptr, nullptr, nullptr, callTS, &tsfn);
+    napi_create_threadsafe_function(env, args[0], nullptr, workName, 0, 1, nullptr, nullptr, nullptr,
+                                    ProgressNotify::CallTS, &tsfn);
     asyncContext->tsfn = tsfn;
     // TODO 知识点：启动下载线程，在子线程中执行下载任务并实时将进度通知到arkts线程
-    std::thread downloadThread(downloadTask, asyncContext);
+    std::thread downloadThread(DownloadTask, asyncContext);
     downloadThread.detach();
     return nullptr;
 }
 
-EXTERN_C_START
-static napi_value Init(napi_env env, napi_value exports) {
+// 导出下载接口。
+bool ProgressNotify::Export(napi_env env, napi_value exports) {
+    if ((env == nullptr) || (exports == nullptr)) {
+        OH_LOG_Print(LOG_APP, LOG_ERROR, GLOBAL_RESMGR, TAG, "Export: env or exports is null");
+        return false;
+    }
     napi_property_descriptor desc[] = {
-        {"startDownload", nullptr, startDownload, nullptr, nullptr, nullptr, napi_default, nullptr}};
-    napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc);
-    return exports;
-}
-EXTERN_C_END
-
-static napi_module demoModule = {
-    .nm_version = 1,
-    .nm_flags = 0,
-    .nm_filename = nullptr,
-    .nm_register_func = Init,
-    .nm_modname = "nativeprogressnotify",
-    .nm_priv = ((void *)0),
-    .reserved = {0},
-};
-
-extern "C" __attribute__((constructor)) void RegisterNativeprocessnotifyModule(void) {
-    napi_module_register(&demoModule);
+        {"startDownload", nullptr, ProgressNotify::StartDownload, nullptr, nullptr, nullptr, napi_default, nullptr}};
+    if (napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc) != napi_ok) {
+        OH_LOG_Print(LOG_APP, LOG_ERROR, GLOBAL_RESMGR, TAG, "Export: napi_define_properties failed");
+    }
+    return true;
 }
