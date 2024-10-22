@@ -624,6 +624,10 @@
     {
       "name": "mapthumbtack",
       "srcPath": "./feature/mapthumbtack"
+    },
+    {
+      "name": "shareimagepage",
+      "srcPath": "./feature/shareimagepage",
     }
   ]
 }

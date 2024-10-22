@@ -22,6 +22,8 @@ import { HomePageSwiper } from '../view/HomePageSwiper';
 import { display, promptAction } from '@kit.ArkUI';
 import { emitter } from '@kit.BasicServicesKit';
 import { deviceInfo } from '@kit.BasicServicesKit';
+import { systemShare } from '@kit.ShareKit';
+import { Want } from '@kit.AbilityKit';
 
 const CANCEL_ROUTE_TITLE: string[] =
   ['mediafullscreen/MediaFullScreen', 'fitfordarkmode/FitForDarkMode',
@@ -61,6 +63,13 @@ struct EntryView {
   private readonly EXIT_TOAST_DURATION: number = 1800; // 侧滑拦截toast提示时长
   private readonly EXIT_PRESS_BACK_DURATION: number = 1000; // 两次侧滑事件间隔时长
   private readonly OPEN_EMULATOR_TOAST_DURATION: number = 2000; // 模拟器打开应用toast提示时长
+
+  onPageShow(): void {
+    let shareImageUri: string | undefined = AppStorage.get('imageUri')
+    if (shareImageUri !== '' && shareImageUri !== undefined) {
+      DynamicsRouter.pushUri('shareimagepage/ShareImagePage')
+    }
+  }
 
   aboutToAppear(): void {
     // 存储初始数据用于搜索筛选

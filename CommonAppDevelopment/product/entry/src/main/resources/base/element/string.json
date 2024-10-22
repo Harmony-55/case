@@ -51,6 +51,14 @@
     {
       "name": "advertising_description_backgroundColor",
       "value": "rgba(0,0,0,0.3)"
+    },
+    {
+      "name": "share_image_page_close",
+      "value": "关闭"
+    },
+    {
+      "name": "share_image_page_share",
+      "value": "分享给朋友"
     }
   ]
 }

@@ -288,6 +288,8 @@
     // 多媒体发布
     "@ohos/publishmultimediaupdates": "file:../../feature/publishmultimediaupdates",
     // 组件随软键盘弹出避让案例
-    "@ohos/keyboardavoid": "file:../../feature/keyboardavoid"
+    "@ohos/keyboardavoid": "file:../../feature/keyboardavoid",
+    // 图片分享案例
+    "@ohos/shareimagepage": "file:../../feature/shareimagepage"
   }
 }
