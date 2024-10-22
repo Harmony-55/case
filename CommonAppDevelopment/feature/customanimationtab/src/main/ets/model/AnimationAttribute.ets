@@ -16,7 +16,6 @@
 /**
  * 动效属性，提供了必需的动效属性，后续添加属性可通过继承该类实现
  *
- * @since 1.0
  */
 export class AnimationAttribute {
   // 背景条位置(无需设置)

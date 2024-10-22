@@ -18,7 +18,6 @@ import { TabInfo } from './TabInfo';
 /**
  * 组件工厂，可以注册TabInfo对象并使用
  *
- * @since 1.0
  */
 export class ComponentFactory {
 
