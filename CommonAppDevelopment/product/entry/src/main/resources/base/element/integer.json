@@ -155,6 +155,26 @@
     {
       "name": "advertising_description_skip_borderRadius",
       "value": 18
+    },
+    {
+      "name": "share_image_page_image_height",
+      "value": 300
+    },
+    {
+      "name": "share_image_page_image_margin_top",
+      "value": 20
+    },
+    {
+      "name": "share_image_page_image_width_height",
+      "value": 24
+    },
+    {
+      "name": "share_image_page_share_text_margin",
+      "value": 12
+    },
+    {
+      "name": "share_image_page_share_button_margin_padding",
+      "value": 16
     }
   ]
 }
