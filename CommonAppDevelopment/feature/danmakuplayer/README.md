@@ -122,6 +122,12 @@ let videoPauseEvent: emitter.InnerEvent = {
   eventId: 3
 };
 ```
+7. 设置可变弹幕高度变量，在设置不同高度时能同步更新弹幕占比高度。
+```typescript
+changeDanmukuHeight() {
+  this.model.setHeight(vp2px(changeHeight - 1) * (this.danmukuHeightSelectedIndexes[0] + 1) / 3);
+} 
+```
 
 ### 高性能知识点
 
