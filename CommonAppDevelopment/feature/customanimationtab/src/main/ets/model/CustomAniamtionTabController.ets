@@ -14,10 +14,9 @@
  */
 
 /**
- * 自定义动效tab控制器
+ * 自定义动效tab控制器，控制自定义动效Tab组件进行页签切换
  *
- * @since 1.0
  */
-export class CustomAnimationController extends SwiperController {
+export class CustomAnimationTabController extends SwiperController {
 
 }
