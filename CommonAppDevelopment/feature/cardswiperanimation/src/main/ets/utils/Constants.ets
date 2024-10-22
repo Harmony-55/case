@@ -29,10 +29,14 @@ export default class Constants {
     // 卡片比例 2 x 2
     { src: $r('app.media.parrot'), width: 2 * this.CARD_UNIT_LENGTH, height: 2 * this.CARD_UNIT_LENGTH },
   ];
+  // 卡片懒加载的预加载数量
+  public static readonly SWIPER_CACHE_COUNT: number = 4;
   // Swiper 的偏移量
   public static readonly SWIPER_MARGIN: number = 25;
   // 图片动画透明度值
   public static readonly OPACITY: number = 0.99;
   // 图片动画时长
   public static readonly DURATION: number = 280;
+  // 所有动画默认曲线，Friction(阻尼曲线)
+  public static readonly DEFAULT_ANIMATION_CURVE = Curve.Friction;
 }
