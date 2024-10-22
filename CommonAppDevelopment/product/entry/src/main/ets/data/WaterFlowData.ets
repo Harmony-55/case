@@ -146,7 +146,7 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r("app.media.imperative_dynamic_layouts"), '使用ArkUI的FrameNode扩展实现动态布局类框架', "imperativedynamiclayouts/ImperativeView", '性能示例', 4),
   new SceneModuleInfo($r('app.media.video_list_autoplay'), '滑动视频自动播放', 'videolistautoplay/VideoListAutoplay', '其他', 2),
   new SceneModuleInfo($r("app.media.edit_address"), '编辑收货地址案例', "editaddress/EditAddressView", 'UI布局', 2),
-  new SceneModuleInfo($r("app.media.customanimationtabs"), '自定义动效tab', "customanimationtab/CustomAnimationTabView", 'UI布局', 4),
+  new SceneModuleInfo($r("app.media.customanimationtabs"), '自定义动效tab', "customanimationtab/CustomAnimationTabPage", 'UI布局', 4),
   new SceneModuleInfo($r('app.media.status_bar_animation'), '状态栏动画', 'statusbaranimation/StatusBarAnimation', '动效', 3),
   new SceneModuleInfo($r('app.media.vertical_horizontal_linkage'), '纵向横向列表联动', 'verticalhorizontallinkage/VerticalAndHorizontalList', 'UI布局', 2),
   new SceneModuleInfo($r('app.media.live_detection_encryption'), '人脸识别检测案例', 'livedetectionandencryptiond/LiveDetectionAndEncryptionPage', '其他', 3),
