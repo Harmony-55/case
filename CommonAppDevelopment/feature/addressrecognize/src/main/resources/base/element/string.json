@@ -38,7 +38,7 @@
     },
     {
       "name": "address_placeholder",
-      "value": "『粘贴识别』或输入文本，智能拆分姓名、电话和地址"
+      "value": "粘贴文本到此处，将自动识别收货信息 例：涛涛，139********，浙江省杭州市西湖区某小区"
     },
     {
       "name": "recognize_image_button",
@@ -46,7 +46,7 @@
     },
     {
       "name": "transfer_address_button",
-      "value": "地址转换"
+      "value": "识别"
     },
     {
       "name": "contact_label",
@@ -74,7 +74,7 @@
     },
     {
       "name": "ok_button",
-      "value": "确定"
+      "value": "保存地址"
     },
     {
       "name": "complete_button",
@@ -99,6 +99,22 @@
     {
       "name": "size_percent_ninety",
       "value": "90%"
+    },
+    {
+      "name": "editAddress",
+      "value": "管理"
+    },
+    {
+      "name": "addAddress",
+      "value": "新增地址"
+    },
+    {
+      "name": "deliveryAddress",
+      "value": "收货地址"
+    },
+    {
+      "name": "copy",
+      "value": "智能粘贴"
     }
   ]
 }
