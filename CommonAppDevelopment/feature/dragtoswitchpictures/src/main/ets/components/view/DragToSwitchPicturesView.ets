@@ -16,12 +16,20 @@
 import { CONFIGURATION } from '../common/Constants';
 
 /**
- * 实现思路：
+ * 功能描述: 本示例使用滑动手势监听，实时调整左右两侧内容显示区域大小和效果。通过绑定gesture事件中的PanGesture平移手势，实时获取拖动距离。当拖动时，实时地调节左右两个Image组件的宽度，从而成功实现左右拖动切换图片效果的功能
+ *
+ * 推荐场景: 调整左右两侧内容显示区域大小和效果
+ *
+ * 核心组件:
+ * 1. onActionUpdate
+ *
+ * 实现步骤：
  * 1.创建三个Stack组件，用来展示装修前后对比图，第一个和第三个Stack分别存放装修前的图片和装修后的图片，zIndex设置为1。第二个Stack存放按钮的图片，zIndex设置为2，这样按钮的图片就会覆盖在两张装修图片之上。
  * 2.将Image组件放在Row容器里，将Row容器的宽度设置为状态变量，再利用clip属性对于Row容器进行裁剪。
  * 3.右边的Image组件与左边同样的操作，但是新增了一个direction属性，使元素从右至左进行布局，为的是让Row从左侧开始裁剪。
  * 4.中间的Image组件通过手势事件中的滑动手势对Image组件滑动进行监听，对左右Image组件的宽度进行计算从而重新布局渲染。
  */
+
 @Component
 export struct DecorationComparisonView {
   @State dragRefOffset: number = 0; // 用来记录每次图标拖动的距离
