@@ -89,12 +89,6 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 **下面是详细的案例列表：**
 
-#### 156.AI图片文字智能识别 （1022更新）
-
-本示例使用[CoreVisionKit](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/core-vision-text-recognition-api-V5)智能识别图片中的文字，并使用[NaturalLanguageKit](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/natural-language-api-V5)自然语言处理工具集将识别的文字智能转换为姓名、手机、地址等信息。多用于购物快递等填写地址场景。[详细说明文档](./CommonAppDevelopment/feature/addressrecognize/README.md)
-
-<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/address_recognize.gif" width="200">
-
 #### 155.多媒体发布案例 （1016更新）
 
 本示例主要介绍使用[@ohos.file.photoAccessHelper](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-photoaccesshelper-V5#photoaccesshelpergetphotoaccesshelper)实现访问系统相册获取媒体资源的多媒体发布场景。 该场景多用于社交软件朋友圈、评论动态发布的场景。[详细说明文档](./CommonAppDevelopment/feature/publishmultimediaupdates/README.md)
@@ -163,7 +157,7 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 #### 144.AI图片文字智能识别案例（0930更新）
 
-本示例使用[CoreVisionKit](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/core-vision-text-recognition-api-V5)智能识别图片中的文字，并使用[NaturalLanguageKit](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/natural-language-api-V5)自然语言处理工具集将识别的文字智能转换为姓名、手机、地址等信息。[详细说明文档](./CommonAppDevelopment/feature/addressrecognize/README.md)
+本示例使用智能识别图片中的文字，并使用[NaturalLanguageKit](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/natural-language-api-V5)自然语言处理工具集将识别的文字智能转换为姓名、手机、地址等信息。多用于购物快递等填写地址场景。[详细说明文档](./CommonAppDevelopment/feature/addressrecognize/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/address_recognize.gif" width="200">
 
