@@ -18,7 +18,7 @@ import { harTasks } from '@ohos/hvigor-ohos-plugin';
 import { PluginConfig, etsGeneratorPlugin } from '@app/ets-generator';
 
 const config: PluginConfig = {
-    scanFiles: ["src/main/ets/view/OperateRDBInTaskPool","src/main/ets/view/AddressBookDetail","src/main/ets/view/AddressBookEdit"],
+    scanFiles: ["src/main/ets/view/OperateRDBInTaskPool"],
 }
 export default {
     system: harTasks,  /* Built-in plugin of Hvigor. It cannot be modified. */

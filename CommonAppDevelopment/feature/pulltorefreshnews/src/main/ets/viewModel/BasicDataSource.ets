@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-export class BasicDataSource implements IDataSource {
+export  class BasicDataSource implements IDataSource {
   private listeners: DataChangeListener[] = [];
 
   public totalCount(): number {

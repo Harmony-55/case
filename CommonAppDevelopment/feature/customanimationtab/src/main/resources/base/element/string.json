@@ -13,24 +13,16 @@
       "value": "label"
     },
     {
-      "name": "custom_animation_tab_one_hundred_percent",
+      "name": "custom_animation_tab_inner_tab_height",
       "value": "100%"
     },
     {
-      "name": "custom_animation_tab_ninety_percent",
+      "name": "custom_animation_tab_inner_tab_width",
+      "value": "100%"
+    },
+    {
+      "name": "custom_animation_tab_search_width",
       "value": "90%"
-    },
-    {
-      "name": "custom_animation_tab_ten_percent",
-      "value": "10%"
-    },
-    {
-      "name": "custom_animation_tab_sixty_percent",
-      "value": "60%"
-    },
-    {
-      "name": "custom_animation_tab_button_text",
-      "value": "修改背景条颜色"
     }
   ]
 }

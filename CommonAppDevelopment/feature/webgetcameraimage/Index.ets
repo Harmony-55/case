@@ -13,6 +13,4 @@
  * limitations under the License.
  */
 
-export { WebGetCameraImageView } from './src/main/ets/components/mainpage/MainPage'
-
 export * from './src/main/ets/generated/RouterBuilder';

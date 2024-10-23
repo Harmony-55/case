@@ -27,9 +27,6 @@
     {
       "name": "styled_text_link_clicked_background_color",
       "value": "#85bce5"
-    },{
-      "name": "ohos_id_color_background",
-      "value": "#FFFFFF"
     }
   ]
 }

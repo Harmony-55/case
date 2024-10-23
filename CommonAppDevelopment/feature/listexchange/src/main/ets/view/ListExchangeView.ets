@@ -16,6 +16,7 @@
 import { ListInfo } from '../model/ListInfo';
 import { MEMO_DATA } from '../model/MockData';
 import { ListExchangeCtrl } from '../model/ListExchangeCtrl';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 const ITEM_HEIGHT: number = 50; // 列表项高度
 
@@ -23,9 +24,9 @@ const ITEM_HEIGHT: number = 50; // 列表项高度
  * 首先创建一个数组modifier来添加自定义属性对象，根据组合手势GestureGroup来控制自定义属性的值并通过attributeModifier绑定自定义属性对象来动态加载属性。
  * 然后swipeAction属性绑定删除组件，左滑显示此喊出组件，点击实现列表项的删除。
  */
-
+@AppRouter({ name: "listexchange/ListExchangeView" })
 @Component
-export struct ListExchangeViewComponent {
+export struct ListExchangeView {
   @Provide appInfoList: ListInfo[] = MEMO_DATA; // 列表数据
   @Provide currentData: ListInfo = new ListInfo();
   @State listExchangeCtrl: ListExchangeCtrl<ListInfo> = new ListExchangeCtrl<ListInfo>(this.appInfoList); // 初始化列表排序管理

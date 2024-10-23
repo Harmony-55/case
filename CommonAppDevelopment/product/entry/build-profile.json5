@@ -161,7 +161,6 @@
           "@ohos/h5cache",
           "@ohos/publishmultimediaupdates",
           "@ohos/keyboardavoid",
-          "@ohos/patternlock",
           "@ohos/shareimagepage"
         ]
       }

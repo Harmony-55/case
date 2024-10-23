@@ -7,231 +7,17 @@
 
 ![](../../product/entry/src/main/resources/base/media/customanimationtabs.gif)
 
+
 **使用说明**
 
-1.选中页签，字体放大加粗且后面有背景条，起到强调作用。
+1.左右滑动tab，背景条跟随手势一起滑动，并且长度逐渐变长然后减小。当tab滑动距离不足一半时，会自动回弹，而当tab滑动距离大于一半时，背景条则会移动到下一个页签。当背景条达到一定距离以后
+通过移动列表进行滑动，目的是使页签始终能够保持在可视范围内。
 
-2.手势触摸tab内容滑动，背景条跟随手势一起滑动。抬手时，当tab内容滑动距离不足一半时，会自动回弹，而当tab内容滑动距离大于一半时，背景条则会移动到下一个页签。当背景条滑动到一定距离后开始滑动页签条，使背景条始终能够保持在可视范围内。
+2.选中页签字体放大加粗，起到强调作用。
 
-3.点击页签，可以进行页签切换。
+3.点击页签进行页签切换。
 
-4.滑动页签条，背景条也会随之一起滑动，然后滑动tab内容，页签条会滑动到原处，使背景条处于可视范围内，之后背景条开始跟随手势滑动。
-
-5.动画承接，背景条滑动过程中，触摸屏幕，背景条动画停止，松开手势，背景条继续滑动
-
-### 下载安装
-```typescript
-ohpm install @ohos-cases/custom_animation_tab
-```
-
-
-### 快速使用
-1.数据准备(以tab单个页面为例)
-
-首先构建一个TabInfo数组，然后向其中传入对应的内容。以base页面为例，首先创建一个@Builder函数，在该函数中填入struct组件，在struct组件的build的函数中编写对应页面。然后，实现对应的tabBar界面，其中传入了一个TabBarItemInterface匿名类，包括了一些必要属性，可以自定义动态属性修改。
-```typescript
-// tab数据
-tabsInfo: TabInfo[] = [];
-
-this.tabsInfo = [
-  new TabInfo(CustomAnimationTabConfigure.DEFAULT_BASE_TAB, wrapBuilder(baseBuilder), wrapBuilder(tabBar)),
-  new TabInfo(CustomAnimationTabConfigure.DEFAULT_UI_TAB, wrapBuilder(uiBuilder), wrapBuilder(tabBar)),
-  new TabInfo(CustomAnimationTabConfigure.DEFAULT_DYEFFECT_TAB, wrapBuilder(dyEffectBuilder), wrapBuilder(tabBar)),
-  new TabInfo(CustomAnimationTabConfigure.DEFAULT_THIRTYPARTY_TAB, wrapBuilder(thirdPartyBuilder), wrapBuilder(tabBar)),
-  new TabInfo(CustomAnimationTabConfigure.DEFAULT_NATIVE_TAB, wrapBuilder(nativeBuilder), wrapBuilder(tabBar)),
-  new TabInfo(CustomAnimationTabConfigure.DEFAULT_OTHER_TAB, wrapBuilder(otherBuilder), wrapBuilder(tabBar))
-]
-  
-// baseBuilder页面
-import LazyDataSource from './LazyDataSource';
-import { SkeletonLayout } from './SkeletonLayout';
-
-@Builder
-export function baseBuilder() {
-  BasePage();
-}
-
-@Component
-struct BasePage {
-  @State data: LazyDataSource<string> = new LazyDataSource<string>();
-
-  aboutToAppear(): void {
-    for (let i = 0; i < 100; i++) {
-      this.data.pushData(`${i}`);
-    }
-  }
-
-  build() {
-    Column() {
-      List() {
-        LazyForEach(this.data, (data: string) => {
-          ListItem() {
-            SkeletonLayout({isMine: false})
-          }
-        })
-      }
-      .cachedCount(1)
-      .width("100%")
-      .height("100%")
-    }
-    .width("100%")
-    .height("100%")
-  }
-}
-
-// tabBar样式
-@Builder
-function tabBar($$: TabBarItemInterface) {
-  Text($$.title)
-    .fontSize($$.curIndex === $$.index ? $r("app.float.custom_animation_tab_list_select_font_size") : $r("app.float.custom_animation_tab_list_unselect_font_size"))
-    .fontColor($r("app.color.custom_animation_tab_list_font_color"))
-    .fontWeight($$.curIndex === $$.index ? FontWeight.Bold : FontWeight.Medium)
-    .textAlign(TextAlign.Center)
-    .height($r("app.string.custom_animation_tab_one_hundred_percent"))
-    .width($r("app.string.custom_animation_tab_one_hundred_percent"))
-}
-```
-
-2.动效属性准备
-
-动效属性父类为AnimationAttribute，其中提供了tab动效必备的属性，开发者后续可以通过继承方式添加自定义动效。（注意class对象属性级更新的正确使用）
-```typescript
-import { AnimationAttribute } from '@ohos/customanimationtab';
-
-// 定义自定义动效属性
-export class MyAnimationAttribute extends AnimationAttribute {
-  indicatorBarColor: ResourceColor;
-
-  constructor(indicatorBarWidth: number, indicatorBarColor: ResourceColor) {
-    super(indicatorBarWidth);
-    this.indicatorBarColor = indicatorBarColor;
-  }
-}
-```
-```typescript
-@Builder
-indicatorBar($$: BaseInterface) {
-  Column()
-    .height($r("app.float.custom_animation_tab_indicator_height"))
-    .width($r("app.string.custom_animation_tab_one_hundred_percent"))
-    .backgroundColor(this.animationAttribute.indicatorBarColor)
-    .borderRadius($r("app.float.custom_animation_tab_indicator_border_radius"))
-}
-
-// 更新动效变量
-Column() {
-  Button($r("app.string.custom_animation_tab_button_text"))
-    .height($r("app.string.custom_animation_tab_ninety_percent"))
-    .type(ButtonType.Capsule)
-    .onClick(() => {
-      if ((this.animationAttribute.indicatorBarColor as Resource).id ===
-      $r("app.color.custom_animation_tab_indicator_color").id) {
-        this.animationAttribute.indicatorBarColor = Color.Yellow;
-      } else if (this.animationAttribute.indicatorBarColor === Color.Yellow) {
-        this.animationAttribute.indicatorBarColor = $r("app.color.custom_animation_tab_indicator_color");
-      }
-    })
-}
-.justifyContent(FlexAlign.Center)
-.height($r("app.string.custom_animation_tab_ten_percent"))
-.width($r("app.string.custom_animation_tab_one_hundred_percent"))
-```
-
-3.背景条配置
-
-背景条可以自行new IndicatorBarAttribute配置，也可以使用已有的背景条配置（目前支持两种: IndicatorBarAttribute.BACKGROUNDBAR和IndicatorBarAttribute.THINSTRIP）
-```typescript
-indicatorBarAttribute: IndicatorBarAttribute = new IndicatorBarAttribute(this.indicatorBar);
-```
-
-4.页签条配置
-
-```typescript
-tabBarAttribute: TabBarAttribute = new TabBarAttribute(CustomAnimationTabConfigure.LIST_ITEM_WIDTH)
-```
-
-5.tab及页签条控制器配置
-
-```typescript
-// tabController
-tabController: CustomAnimationTabController = new CustomAnimationTabController();
-// scroller
-scroller: Scroller = new Scroller();
-```
-
-6.构建Tab
-
-```typescript
-/**
- * 构建自定义动效Tab
- * tabsInfo: tab基本信息
- * indicatorBarAttribute: 背景条属性
- * tabBarAttribute: 页签条属性
- * animationAttribute: 动效属性
- * tabController: 自定义动效tab控制器
- * scroller: 页签条滚动控制器
- */
-CustomAnimationTab({
-  animationAttribute: this.animationAttribute,
-  tabsInfo: this.tabsInfo,
-  indicatorBarAttribute: this.indicatorBarAttribute,
-  tabBarAttribute: this.tabBarAttribute,
-  tabController: this.tabController,
-  scroller: this.scroller
-})
-```
-
-### 属性(接口)说明
-
-CustomAnimationTab组件属性
-
-|          属性           |                                                                             类型                                                                             |         释义          |    默认值    |
-|:---------------------:|:----------------------------------------------------------------------------------------------------------------------------------------------------------:|:-------------------:|:---------:|
-|  animationAttribute   |                                                                     AnimationAttribute                                                                     |      动效属性(必需)       | undefined |
-|       tabsInfo        |                                                                         TabInfo[]                                                                          |        tab信息        |     -     |
-| indicatorBarAttribute |                                                                   IndicatorBarAttribute                                                                    |        背景条属性        |     -     |
-|    tabBarAttribute    |                                                                     AnimationAttribute                                                                     |        页签条属性        |     -     |
-|     tabController     |                                                                 CustomAnimationController                                                                  |       tab控制器        |     -     |
-|       scroller        |                                                                          Scroller                                                                          |       页签条控制器        |     -     |
-|   animationDuration   |                                                                           number                                                                           |       页签切换时长        |   240ms   |
-|      startIndex       |                                                                           number                                                                           |       起始页签索引        |     0     |
-|   gestureAnimation    |                               (index: number, targetIndex: number, elementsInfo: [number, number][], ratio: number) => void                                |       手势滑动动效        |     -     |
-|     autoAnimation     |                               (index: number, targetIndex: number, elementsInfo: [number, number][], ratio: number) => void                                |       自动滑动动效        |     -     |
-|    clickAnimation     | (index: number, targetIndex: number, indexInfo: Record<string, number>, targetIndexInfo: Record<string, number>, elementsInfo: [number, number][]) => void |       点击页签动效        |     -     |
-|     getScrollInfo     |                                                    (center: number, width: number) => [number, number]                                                     | 获取页签对应的背景条位置以及页签条偏移 |     -     |
-
-AnimationAttribute类属性
-
-|属性| 类型 | 释义 | 默认值 |
-| --------   |---:|:-:|:---:|
-| indicatorBarWidth|number|背景条宽度|  -  |
-
-TabInfo类属性
-
-|       属性        |                  类型                   | 释义 |    默认值    |
-|:---------------:|:-------------------------------------:|:-:|:---------:|
-|      title      |                string                 |tab项标题|     -     |
-| contentbuilder  |          WrappedBuilder<[]>           |tab项内容|     -     |
-|   barBuilder    | WrappedBuilder<[TabBarItemInterface]> |tabBar(页签样式)| undefined |
-
-IndicatorBarAttribute类属性
-
-|         属性          |               类型               | 释义 | 默认值 |
-|:-------------------:|:------------------------------:|:-:|:---:|
-|    indicatorBar     | (index: BaseInterface) => void |自定义背景条|  -  |
-| maxIndicatorBarLeft |             number             |背景条最大偏移(<0: 无上限, >=0: innerMaxIndicatorBarLeft)| -1  |
-|      barAlign       |         VerticalAlign          |背景条垂直布局|VerticalAlign.Center|
-
-TabBarAttribute类属性
-
-|         属性         |      类型       | 释义 | 默认值 |
-|:------------------:|:-------------:|:-:|:---:|
-|    barItemWidth    |    Length     |页签宽度| 70  |
-|   barEdgeEffect    |  EdgeEffect   |页签条边缘滑动效果|EdgeEffect.Spring|
-|     barHeight      |    Length     |页签条高度|40|
-|     scrollable     |    boolean    |是否可以滚动页签条(等分所有页签宽度，barItemWidth失效)|true|
-|    barVertical     |  BarPosition  |页签条位置|BarPosition.Start|
-| barBackgroundColor | ResourceColor |页签条背景颜色| Color.Transparent |
+4.滑动列表，背景条也会随之一起滑动，然后滑动tab，列表会滑动回背景条所处的位置一起滑动。
 
 ### 实现思路
 本案例的功能实现主要可以分为两个部分：第一个是点击页签的切换，第二个是滑动tab的切换。在后续两小节将对以上两个部分进行详细介绍。然后，我们展示了一些重要的变量名及其含义。
@@ -250,7 +36,7 @@ TabBarAttribute类属性
 （1）背景条最大偏移距离：背景条滑动到该处时不再向后滑动，此时页签条接管滑动。
 
 （2）页签条最大偏移距离：当页签条接管滑动以后，当滑动到末尾时，无法向后滑动，此时背景条再次接管滑动。
-![](src/main/resources/base/media/customanimationtabs_example1.jpg)
+![](../../product/entry/src/main/resources/base/media/customanimationtabs_example1.jpg)
 
 1.2 三个阶段
 
@@ -290,7 +76,11 @@ TabBarAttribute类属性
 ```typescript
 // tab
 Swiper(this.swiperController) {
-  // 布局实现
+  ForEach(this.innerBarData, (item: InnerBarItem) => {
+    NodeContainer(item.nodeController)
+    // TODO: 知识点: InnerBarItem为自定义组件，使用默认的键值生成规则可能会导致JSON.stringify()无法字符串化自定义类
+    // TODO(接上): 知识点: 1.可以自定义键值生成规则；2.在自定义类中引入toString或者toJSON自定义字符串化形式。
+  }, (item: InnerBarItem) => item.text)
 }
 .onChange((index: number) => {
   // 点击事件且发生页签切换
@@ -313,7 +103,7 @@ Swiper(this.swiperController) {
   };
 ```
 
-- 在页签点击事件中触发页签切换事件，后续就会触发tab的onChange事件实现切换动画。
+- 在菜单栏以及页签点击事件中触发页签切换事件，后续就会触发tab的onChange事件实现切换动画。
 
 ```typescript
 // 页签点击事件
@@ -334,7 +124,11 @@ ListItem() {
 
 ```typescript
 Swiper(this.swiperController) {
-  // 布局实现
+  ForEach(this.barTitles, (item: string) => {
+    this.factory.getContent(item)?.builder();
+    // TODO: 知识点: InnerBarItem为自定义组件，使用默认的键值生成规则可能会导致JSON.stringify()无法字符串化自定义类
+    // TODO(接上): 知识点: 1.可以自定义键值生成规则；2.在自定义类中引入toString或者toJSON自定义字符串化形式。
+  }, (item: InnerBarItem) => item.text)
 }
 .onGestureSwipe((index: number, event: TabsAnimationEvent) => {
   this.listTouchState = 0;
@@ -378,13 +172,17 @@ Swiper(this.swiperController) {
 ```
 
 具体思路： 手势跟踪滑动主要存在两种情况：1）背景条到达边界；2）背景条未到达边界。首先判断tab是否滑动到边界，若滑动到边界，则目标页签等于当前页签。否则，则根据当前的偏移情况来判断目标页签相对于当前页签的位置。然后，分别获取当前页签以及目标页签对应的背景条位置以及页签条偏移作为背景条和页签条的起始状态和最终状态。之后，可以通过计算tab滑动比例，获取当前背景条位置以及页签条偏移，公式如下所示：
-![](src/main/resources/base/media/customanimationtabs_eq.jpg)
+![](../../product/entry/src/main/resources/base/media/customanimationtabs_eq4.jpg)
 
 2.2 动画效果
 
 ```typescript
 Swiper(this.swiperController) {
-  // 布局实现
+  ForEach(this.barTitles, (item: string) => {
+    this.factory.getContent(item)?.builder();
+    // TODO: 知识点: InnerBarItem为自定义组件，使用默认的键值生成规则可能会导致JSON.stringify()无法字符串化自定义类
+    // TODO(接上): 知识点: 1.可以自定义键值生成规则；2.在自定义类中引入toString或者toJSON自定义字符串化形式。
+  }, (item: InnerBarItem) => item.text)
 }
 .onContentDidScroll((selectedIndex: number, index: number, position: number, mainAxisLength: number) => {
   // 动画启动，选取当前index索引页签的属性来执行背景条和页签条滑动
@@ -435,12 +233,12 @@ Swiper(this.swiperController) {
 
 具体思路：首先在动画开始时，我们在onAnimationStart回调中只进行动画开始状态的改变(i.e. this.isAnimationStart = true)。然后，在onContentDidScroll回调中进行绘制动画。具体来说，在每一次回调onContentDidScroll接口时通过起始页签index、目标页签targetIndex以及滑动比例来判断当前背景条位置以及页签条的偏移，如公式(1)所示。 因此，动画函数中最重要的就是判断index、targetIndex以及滑动比例。由于页签条的滑动等价于背景条滑动，因此我们只需要判断背景条的滑动情况就可以覆盖所有情况。如下图所示，这里主要存在以下三种情况的判断：1）背景条未回弹且滑动比例小于0.5；2）背景条未回弹且滑动比例大于等于0.5；3）背景条回弹。
 - 背景条未回弹且滑动比例小于0.5。这时候起始页签index应该等于curIndex，而目标页签targetIndex则可以根据滑动比例正负判断index+1(index-1)。当tab不断向左(右)滑动时，index页签滑动比例不断增加，背景条也不断向右(左)滑动。
-![](src/main/resources/base/media/customanimationtabs_example2.jpg)
+![](../../product/entry/src/main/resources/base/media/customanimationtabs_example2.jpg)
 - 背景条回弹。这时候起始页签应该等于curIndex，而目标页签targetIndex则可以根据滑动比例正负判断index+1(index-1)。当tab回弹时，index页签滑动比例不断减少，背景条也不断向左(右)滑动，直至回弹到原位置。
-![](src/main/resources/base/media/customanimationtabs_example3.jpg)
+![](../../product/entry/src/main/resources/base/media/customanimationtabs_example3.jpg)
 - 背景条未回弹且滑动比例大于等于0.5。这时候目标页签应该等于curIndex，起始页签index应该则可以根据滑动比例正负判断targetIndex+1(targetIndex-1)。但是，仔细观察我们可以发现，其实这种情况与背景条回弹情况基本一致。可以将其看作是黄色页签开始向左滑动，也可以将其看作是绿色页签开始进行回弹。因此，我们可以将其转化为绿色页签回弹，如后续第二张图所示。这时候起始页签应该等于curIndex，而目标页签targetIndex则可以根据滑动比例正负判断index+1(index-1)。当index页签内容回弹时，tab滑动比例不断减少，背景条也不断向右(左)滑动，直至回弹到原位置。
-![](src/main/resources/base/media/customanimationtabs_example4.jpg)
-![](src/main/resources/base/media/customanimationtabs_example5.jpg)
+![](../../product/entry/src/main/resources/base/media/customanimationtabs_example4.jpg)
+![](../../product/entry/src/main/resources/base/media/customanimationtabs_example5.jpg)
 
 ### 高性能知识点
 
@@ -454,7 +252,6 @@ customAnimationTabs                          // har类型
 |   |---CommonConstants.ets                  // 内置常量定义 
 |---model
 |   |---AnimationAttribute.ets               // 动效属性
-|   |---BaseInterface.test                   // 基础信息接口
 |   |---ComponentFactory.ets                 // 组件工厂
 |   |---CustomAniamtionTabController.ets     // 自定义tab控制器
 |   |---IndicatorBarAttribute.ets            // 背景条属性
@@ -466,15 +263,14 @@ customAnimationTabs                          // har类型
 |---view
 |   |---BasePage.ets                         // tab页面内容及页签
 |   |---CustomAnimationTabConfigure.ets      // 用户配置
-|   |---CustomAnimationTabView.ets           // 样例页面
 |   |---DyEffectPage.ets                     // tab页面内容及页签
+|   |---CustomAnimationTabView.ets           // 主页面
 |   |---LazyDataSource.ets                   // 懒加载数据
 |   |---NativePage.ets                       // tab页面内容及页签
 |   |---OtherPage.ets                        // tab页面内容及页签 
 |   |---SkeletonLayout.ets                   // 骨架页面
 |   |---ThirdPartyPage.ets                   // tab页面内容及页签
 |   |---UIPage.ets                           // tab页面内容及页签
-|---FeatureComponent.ets                     // AppRouter入口文件
 ```
 
 ### 参考资料

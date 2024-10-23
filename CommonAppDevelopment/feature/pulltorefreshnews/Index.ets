@@ -13,6 +13,5 @@
  * limitations under the License.
  */
 
-export { PullToRefreshNewsComponent } from './src/main/ets/pages/PullToRefreshNews';
 
 export * from './src/main/ets/generated/RouterBuilder';

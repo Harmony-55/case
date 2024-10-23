@@ -17,9 +17,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 import { picker } from '@kit.CoreFileKit';
 import { window } from '@kit.ArkUI';
 import { util } from '@kit.ArkTS';
+import { logger } from '@ohos/common';
 import emitter from '@ohos.events.emitter';
 import etswrapper from 'libetswrapper.so';
-import { logger } from '../utils/Logger';
 
 /**
  * 类型声明：处理参数为string[]的回调

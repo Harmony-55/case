@@ -15,21 +15,18 @@
 
 import webview from '@ohos.web.webview';
 import { UIContext } from '@ohos.arkui.UIContext';
-import { BuilderNode, FrameNode, NodeController, NodeRenderType } from '@ohos.arkui.node';
+import { NodeController, BuilderNode, NodeRenderType, FrameNode } from "@ohos.arkui.node";
 import { PRODUCT_DATA } from '../mock/GoodsMock';
 import { ProductDataModel } from '../model/GoodsModel';
+import { AppRouter } from '@ohos/dynamicsrouter';
 import promptAction from '@ohos.promptAction';
 
 /**
- * 使用arkweb同层渲染组件样例
- *
- * 核心组件:
- * 1. SearchNodeController
- *
- * 实现步骤:
- * 1. web内核识别到前端页面使用同层embed标签，基于embed标签创建独立surface绘制环境，web内核将surface和embed标签创建信息上报到应用侧
- * 2. 应用侧收到embed标签创建消息后，根据业务需要，创建离屏节点数
- * 3. web内核识别embed标签事件将转发给应用侧，通过应用根据业务需要转发给对应的离屏节点数
+ * 关键流程
+ * 在H5界面上通过embed标签标识同层元素，在应用侧将原生组件渲染到H5页面embed标签所在位置
+ * 1.web内核识别到前端页面使用同层embed标签，基于embed标签创建独立surface绘制环境，web内核将surface和embed标签创建信息上报到应用侧
+ * 2.应用侧收到embed标签创建消息后，根据业务需要，创建离屏节点数
+ * 3.web内核识别embed标签事件将转发给应用侧，通过应用根据业务需要转发给对应的离屏节点数
  */
 
 const MARGIN_VERTICAL: number = 8; // 组件间距离
@@ -75,53 +72,47 @@ class SearchNodeController extends NodeController {
     this.componentHeight = params.height;
     this.componentType = params.type;
   }
-
   /**
    * 在对应NodeContainer创建的时候调用、或者通过rebuild方法调用刷新
    */
   makeNode(uiContext: UIContext): FrameNode | null {
-    this.rootNode = new BuilderNode(uiContext, { surfaceId: this.surfaceId, type: this.renderType });
+    this.rootNode = new BuilderNode(uiContext, { surfaceId: this.surfaceId, type: this.renderType});
     if (this.componentType === 'native/component') {
       // 创建组件树
       // TODO: 知识点：wrapBuilde封装全局@Builder
-      this.rootNode.build(wrapBuilder(searchBuilder), { width: this.componentWidth, height: this.componentHeight });
+      this.rootNode.build(wrapBuilder(searchBuilder), { width: this.componentWidth, height: this.componentHeight});
     }
     // 返回FrameNode节点
     return this.rootNode.getFrameNode();
   }
-
   /**
    * 设置BuilderNode节点
    */
   setBuilderNode(rootNode: BuilderNode<Params[]> | null): void {
     this.rootNode = rootNode;
   }
-
   /**
    * 获取BuilderNode节点
    */
   getBuilderNode(): BuilderNode<[Params]> | undefined | null {
     return this.rootNode;
   }
-
   /**
    * 更新BuilderNode节点
    */
   updateNode(arg: Object): void {
     this.rootNode?.update(arg);
   }
-
   /**
    * 获取EmbedId
    */
   getEmbedId(): string {
     return this.embedId;
   }
-
   /**
    * 将触摸事件派发到rootNode创建出的FrameNode上
    */
-  postEvent(event: TouchEvent | undefined): boolean {
+  postEvent(event: TouchEvent | undefined) : boolean {
     return this.rootNode?.postTouchEvent(event) as boolean;
   }
 }
@@ -156,7 +147,6 @@ struct SearchComponent {
           message: $r("app.string.nativeembed_prompt_text")
         });
       })
-
       Grid() {
         // 性能知识点：此处仅演示，数据量确定且数量较少，使用了ForEach，在数据量多的情况下，推荐使用LazyForeEach。[LazyForeEach](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-rendering-control-lazyforeach-0000001820879609)
         ForEach(PRODUCT_DATA, (item: ProductDataModel, index: number) => {
@@ -195,12 +185,12 @@ function searchBuilder(params: Params) {
     .backgroundColor($r('app.color.ohos_id_color_sub_background'))
 }
 
+@AppRouter({ name: "nativeembed/WebViewDemo" })
 @Component
-export struct WebViewDemoComponent {
+export struct WebViewDemo {
   browserTabController: WebviewController = new webview.WebviewController(); // WebviewController控制器
   @State componentIdArr: Array<string> = []; // 存放componentId的数组
-  private nodeControllerMap: Map<string, SearchNodeController> =
-    new Map(); // map对象，key为componentId，value为SearchNodeController
+  private nodeControllerMap: Map<string, SearchNodeController> = new Map(); // map对象，key为componentId，value为SearchNodeController
 
   build() {
     Stack() {
@@ -211,9 +201,9 @@ export struct WebViewDemoComponent {
       // web组件加载本地test.html页面
       Web({ src: $rawfile("nativeembed_view.html"), controller: this.browserTabController })
         .backgroundColor($r('app.color.ohos_id_color_sub_background'))
-        .zoomAccess(false)// 不允许执行缩放
-        .enableNativeEmbedMode(true)// TODO: 知识点：通过enableNativeEmbedMode（）配置同层渲染开关
-        .onNativeEmbedLifecycleChange((embed) => { // TODO: 知识点：通过onNativeEmbedLifecycleChange获取embed标签的生命周期变化数据
+        .zoomAccess(false) // 不允许执行缩放
+        .enableNativeEmbedMode(true) // TODO: 知识点：通过enableNativeEmbedMode（）配置同层渲染开关
+        .onNativeEmbedLifecycleChange((embed) => {  // TODO: 知识点：通过onNativeEmbedLifecycleChange获取embed标签的生命周期变化数据
           // 获取web侧embed元素的id
           const componentId = embed.info?.id?.toString() as string
           if (embed.status === NativeEmbedStatus.CREATE) {

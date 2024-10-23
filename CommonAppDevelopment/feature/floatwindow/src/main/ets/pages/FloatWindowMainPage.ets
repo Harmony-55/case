@@ -14,22 +14,20 @@
  */
 
 import { curves } from '@kit.ArkUI';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { Constants } from '../common/Constants';
 
 /**
- * 使用悬浮窗组件样例
- *
- * 核心组件:
- * 1. FloatWindowView
- *
  * 实现步骤：
- *  1. 悬浮窗组件使用Stack嵌套video布局，使用属性position绝对定位使组件悬浮，position使用Edges类型控制悬浮窗到父组件四条边的距离
- *  2. 初始化时悬浮窗的position属性设置top和right，让悬浮窗靠右
- *  3. 父组件添加onAreaChange回调，获取父组件的宽高
- *  4. 悬浮窗组件添加onTouchEvent回调，在手指按下时保存触摸点在窗口中的坐标，用于移动时悬浮窗位置的计算
- *  5. 手指移动时，获取触摸点相对于应用窗口左上角的X和Y坐标，通过计算设置悬浮窗的position坐标实现拖拽，使用默认参数的弹性跟手动画曲线curves.responsiveSpringMotion结合animateTo实现跟手动画效果
- *  6. 手指抬起时，通过判断悬浮窗中心在水平方向位于父组件中心的左侧或右侧设置悬浮窗靠左或靠右，如果悬浮窗超出内容区上下边界，则将悬浮窗设置在边界位置，使用curves.springMotion弹性动画曲线实现吸附边界时的弹性动画效果
+ *  1. 悬浮窗组件使用Stack嵌套video布局，使用属性position绝对定位使组件悬浮，position使用Edges类型控制悬浮窗到父组件四条边的距离。
+ *  2. 初始化时悬浮窗的position属性设置top和right，让悬浮窗靠右。
+ *  3. 父组件添加onAreaChange回调，获取父组件的宽高。
+ *  4. 悬浮窗组件添加onTouchEvent回调，在手指按下时保存触摸点在窗口中的坐标，用于移动时悬浮窗位置的计算。
+ *  5. 手指移动时，获取触摸点相对于应用窗口左上角的X和Y坐标，通过计算设置悬浮窗的position坐标实现拖拽，使用默认参数的弹性跟手动画曲线curves.responsiveSpringMotion结合animateTo实现跟手动画效果。
+ *  6. 手指抬起时，通过判断悬浮窗中心在水平方向位于父组件中心的左侧或右侧设置悬浮窗靠左或靠右，如果悬浮窗超出内容区上下边界，则将悬浮窗设置在边界位置，使用curves.springMotion弹性动画曲线实现吸附边界时的弹性动画效果。
  */
+
+@AppRouter({ name: "floatwindow/FloatWindowMainPage" })
 @Component
 export struct FloatWindowMainPage {
   private scroller: Scroller = new Scroller();
@@ -45,11 +43,11 @@ export struct FloatWindowMainPage {
         .objectFit(ImageFit.Contain)
         .width($r('app.integer.float_window_icon_width'))
         .aspectRatio(Constants.ASPECT_RATIO)
-        .margin({ right: $r('app.string.float_window_elements_margin_vertical_m') })
+        .margin({ right: $r('app.string.ohos_id_elements_margin_vertical_m') })
       Span(text)
     }
-    .fontSize($r('app.string.float_window_text_size_body2'))
-    .fontColor($r('app.color.float_window_color_foreground'))
+    .fontSize($r('app.string.ohos_id_text_size_body2'))
+    .fontColor($r('app.color.ohos_id_color_foreground'))
   }
 
   @Builder
@@ -57,40 +55,40 @@ export struct FloatWindowMainPage {
     // 配送地址
     Row() {
       Text($r('app.string.float_window_send_to'))
-        .fontSize($r('app.string.float_window_text_size_body2'))
-        .fontColor($r('app.color.float_window_color_foreground'))
+        .fontSize($r('app.string.ohos_id_text_size_body2'))
+        .fontColor($r('app.color.ohos_id_color_foreground'))
         .fontWeight(FontWeight.Bold)
-        .margin({ right: $r('app.string.float_window_elements_margin_vertical_l') })
+        .margin({ right: $r('app.string.ohos_id_elements_margin_vertical_l') })
       Image($r('app.media.float_window_local'))
         .width($r('app.integer.float_window_icon_width'))
         .aspectRatio(Constants.ASPECT_RATIO)
-        .margin({ right: $r('app.string.float_window_elements_margin_vertical_m') })
+        .margin({ right: $r('app.string.ohos_id_elements_margin_vertical_m') })
       Text($r('app.string.float_window_address'))
-        .fontSize($r('app.string.float_window_text_size_body2'))
-        .fontColor($r('app.color.float_window_color_foreground'))
+        .fontSize($r('app.string.ohos_id_text_size_body2'))
+        .fontColor($r('app.color.ohos_id_color_foreground'))
         .opacity($r('app.string.float_window_opacity'))
     }
     .alignItems(VerticalAlign.Top)
     .width($r('app.string.float_window_full_size'))
-    .margin({ top: $r('app.string.float_window_card_margin_start') })
+    .margin({ top: $r('app.string.ohos_id_card_margin_start') })
     .padding({
-      top: $r('app.string.float_window_card_padding_start'),
-      left: $r('app.string.float_window_card_padding_start'),
-      right: $r('app.string.float_window_card_padding_start')
+      top: $r('app.string.ohos_id_card_padding_start'),
+      left: $r('app.string.ohos_id_card_padding_start'),
+      right: $r('app.string.ohos_id_card_padding_start')
     })
-    .backgroundColor($r('app.color.float_window_color_background'))
+    .backgroundColor($r('app.color.ohos_id_color_background'))
     .borderRadius({
-      topLeft: $r('app.string.float_window_corner_radius_default_l'),
-      topRight: $r('app.string.float_window_corner_radius_default_l')
+      topLeft: $r('app.string.ohos_id_corner_radius_default_l'),
+      topRight: $r('app.string.ohos_id_corner_radius_default_l')
     })
 
     // 服务
     Row() {
       Text($r('app.string.float_window_service'))
-        .fontSize($r('app.string.float_window_text_size_body2'))
-        .fontColor($r('app.color.float_window_color_foreground'))
+        .fontSize($r('app.string.ohos_id_text_size_body2'))
+        .fontColor($r('app.color.ohos_id_color_foreground'))
         .fontWeight(FontWeight.Bold)
-        .margin({ right: $r('app.string.float_window_elements_margin_vertical_l') })
+        .margin({ right: $r('app.string.ohos_id_elements_margin_vertical_l') })
       Column({ space: Constants.PRODUCT_SERVICE_SPACE }) {
         this.server($r('app.string.float_window_free_hipping'))
         this.server($r('app.string.float_window_store_delivery'))
@@ -100,12 +98,12 @@ export struct FloatWindowMainPage {
     }
     .width($r('app.string.float_window_full_size'))
     .alignItems(VerticalAlign.Top)
-    .padding($r('app.string.float_window_card_padding_start'))
-    .backgroundColor($r('app.color.float_window_color_background'))
-    .borderRadius($r('app.string.float_window_corner_radius_default_l'))
+    .padding($r('app.string.ohos_id_card_padding_start'))
+    .backgroundColor($r('app.color.ohos_id_color_background'))
+    .borderRadius($r('app.string.ohos_id_corner_radius_default_l'))
     .borderRadius({
-      bottomLeft: $r('app.string.float_window_corner_radius_default_l'),
-      bottomRight: $r('app.string.float_window_corner_radius_default_l')
+      bottomLeft: $r('app.string.ohos_id_corner_radius_default_l'),
+      bottomRight: $r('app.string.ohos_id_corner_radius_default_l')
     })
   }
 
@@ -113,40 +111,40 @@ export struct FloatWindowMainPage {
   choice() {
     Row() {
       Text($r('app.string.float_window_selected'))
-        .fontSize($r('app.string.float_window_text_size_body2'))
-        .fontColor($r('app.color.float_window_color_foreground'))
+        .fontSize($r('app.string.ohos_id_text_size_body2'))
+        .fontColor($r('app.color.ohos_id_color_foreground'))
       Text($r('app.string.float_window_select_configuration'))
-        .fontSize($r('app.string.float_window_text_size_body2'))
+        .fontSize($r('app.string.ohos_id_text_size_body2'))
         .padding({ left: $r('app.integer.float_window_selected_padding') })
         .layoutWeight(Constants.LAYOUT_WEIGHT)
     }
     .width($r('app.string.float_window_full_size'))
-    .padding($r('app.string.float_window_card_padding_start'))
+    .padding($r('app.string.ohos_id_card_padding_start'))
     .justifyContent(FlexAlign.SpaceBetween)
     .alignItems(VerticalAlign.Top)
-    .backgroundColor($r('app.color.float_window_color_background'))
-    .borderRadius($r('app.string.float_window_corner_radius_default_l'))
-    .margin({ top: $r('app.string.float_window_card_margin_start') })
+    .backgroundColor($r('app.color.ohos_id_color_background'))
+    .borderRadius($r('app.string.ohos_id_corner_radius_default_l'))
+    .margin({ top: $r('app.string.ohos_id_card_margin_start') })
   }
 
   @Builder
   information() {
     Column() {
       Text($r('app.string.float_window_price'))
-        .fontSize($r('app.string.float_window_text_size_headline'))
-        .fontColor($r('app.color.float_window_color_warning'))
+        .fontSize($r('app.string.ohos_id_text_size_headline'))
+        .fontColor($r('app.color.ohos_id_color_warning'))
         .fontWeight(FontWeight.Bold)
 
       Text($r('app.string.float_window_product'))
-        .fontSize($r('app.string.float_window_text_size_body1'))
-        .margin({ top: $r('app.string.float_window_elements_margin_vertical_m') })
+        .fontSize($r('app.string.ohos_id_text_size_body1'))
+        .margin({ top: $r('app.string.ohos_id_elements_margin_vertical_m') })
     }
-    .padding($r('app.string.float_window_card_padding_start'))
+    .padding($r('app.string.ohos_id_card_padding_start'))
     .width($r('app.string.float_window_full_size'))
     .alignItems(HorizontalAlign.Start)
-    .backgroundColor($r('app.color.float_window_color_background'))
-    .borderRadius($r('app.string.float_window_corner_radius_default_l'))
-    .margin({ top: $r('app.string.float_window_card_margin_start') })
+    .backgroundColor($r('app.color.ohos_id_color_background'))
+    .borderRadius($r('app.string.ohos_id_corner_radius_default_l'))
+    .margin({ top: $r('app.string.ohos_id_card_margin_start') })
   }
 
   build() {
@@ -156,9 +154,9 @@ export struct FloatWindowMainPage {
         Column() {
           Image($r('app.media.float_window_product'))
             .objectFit(ImageFit.Contain)
-            .backgroundColor($r('app.color.float_window_color_background'))
+            .backgroundColor($r('app.color.ohos_id_color_background'))
             .width($r('app.string.float_window_full_size'))
-            .borderRadius($r('app.string.float_window_corner_radius_default_l'))
+            .borderRadius($r('app.string.ohos_id_corner_radius_default_l'))
           // 商品信息
           this.information()
           // 商品型号
@@ -178,7 +176,7 @@ export struct FloatWindowMainPage {
     }
     .width($r('app.string.float_window_full_size'))
     .height($r('app.string.float_window_full_size'))
-    .backgroundColor($r('app.color.float_window_color_sub_background'))
+    .backgroundColor($r('app.color.ohos_id_color_sub_background'))
     .onAreaChange((oldValue: Area, newValue: Area) => {
       // TODO：性能知识点：onAreaChange是高频回调，仅在父组件尺寸改变时获取新的父组件宽高，避免性能损耗
       if (oldValue.width !== newValue.width) {
@@ -281,10 +279,10 @@ struct FloatWindowView {
         .borderRadius($r('app.integer.float_window_content_border_radius'))
       Text($r('app.string.float_window_live_text'))
         .width($r('app.string.float_window_full_size'))
-        .fontSize($r('app.string.float_window_text_size_body1'))
-        .fontColor($r('app.color.float_window_color_background'))
+        .fontSize($r('app.string.ohos_id_text_size_body1'))
+        .fontColor($r('app.color.ohos_id_color_background'))
         .textAlign(TextAlign.Center)
-        .backgroundColor($r('app.color.float_window_color_list_alert'))
+        .backgroundColor($r('app.color.ohos_id_color_list_alert'))
         .borderRadius({
           bottomLeft: $r('app.integer.float_window_content_border_radius'),
           bottomRight: $r('app.integer.float_window_content_border_radius')
@@ -293,12 +291,12 @@ struct FloatWindowView {
     .clip(true)
     .border({
       width: $r('app.integer.float_window_border_width'),
-      color: $r('app.color.float_window_color_background')
+      color: $r('app.color.ohos_id_color_background')
     })
-    .borderRadius($r('app.string.float_window_corner_radius_default_l'))
+    .borderRadius($r('app.string.ohos_id_corner_radius_default_l'))
     .width(Constants.FLOAT_WINDOW_WIDTH)
     .height(Constants.FLOAT_WINDOW_HEIGHT)
-    .backgroundColor($r('app.color.float_window_color_foreground'))
+    .backgroundColor($r('app.color.ohos_id_color_foreground'))
     .position(this.edge)
     .onTouch((event: TouchEvent) => {
       this.onTouchEvent(event);

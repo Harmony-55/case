@@ -1,14 +1,6 @@
 {
   "string": [
     {
-      "name": "danmaku_player_popup_color",
-      "value": "rgba(0,0,0,0.6)"
-    },
-    {
-      "name": "danmaku_player_height",
-      "value": "弹幕高度"
-    },
-    {
       "name": "danmaku_player_video_url",
       "value": "https://v.oh4k.com/muhou/2022/07/20220704-RIUq3Z.mp4"
     },
@@ -23,18 +15,6 @@
     {
       "name": "danmaku_player_full_size",
       "value": "100%"
-    },
-    {
-      "name": "danmaku_player_setting_popup_width",
-      "value": "50%"
-    },
-    {
-      "name": "danmaku_player_setting_popup_little_height",
-      "value": "10%"
-    },
-    {
-      "name": "danmaku_player_setting_popup_big_height",
-      "value": "30%"
     },
     {
       "name": "danmaku_player_video_title_fontsize",

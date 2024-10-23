@@ -20,9 +20,7 @@ import type common from '@ohos.app.ability.common';
 import { logger } from '@ohos/common';
 import { Contact } from '../model/Contact';
 import { ValuesBucket } from '@ohos.data.ValuesBucket';
-import { STORE_CONFIG, SQL_CREATE_TABLE, TABLE_NAME } from '../constant/RdbConstant';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { CommonConstants } from '../constant/CommonConstant';
+import { STORE_CONFIG, SQL_CREATE_TABLE, TABLE_NAME } from '../constant/RdbConst';
 
 
 const TAG = 'Database';
@@ -64,10 +62,10 @@ class DatabaseConnection {
     try {
       this.rdbStore = await rdb.getRdbStore(context, STORE_CONFIG);
       logger.info(TAG, 'getRdbStore succeed');
+
       await this.createTable();
     } catch (err) {
       logger.info(TAG, `getRdbStore failed, err: ${err}`);
-      return;
     }
   }
 
@@ -76,21 +74,20 @@ class DatabaseConnection {
    */
   private async createTable(): Promise<void> {
     logger.info(TAG, 'create table begin');
+
     try {
       // 执行sql语句，联系人个各个属性设定
       if (this.rdbStore != undefined) {
         await this.rdbStore.executeSql(SQL_CREATE_TABLE)
         logger.info(TAG, 'create table succeed');
-        return;
       }
-    } catch (err) {
-      logger.error(TAG, `create table failed,  err: ${err}`);
-      return;
+    } catch (e) {
+      logger.error(TAG, `create table failed,  err: ${e}`);
     }
   }
 
   /**
-   * 查询数据库
+   * 单表查询数据库
    *
    * @param context 上下文
    * @param predicates predicates
@@ -104,30 +101,35 @@ class DatabaseConnection {
       return [];
     }
 
-    let predicates = new rdb.RdbPredicates(TABLE_NAME);
-    predicates.orderByAsc("category")
+    const predicates = new rdb.RdbPredicates(TABLE_NAME);
     if (predicates === null || predicates === undefined) {
       logger.info(TAG, 'predicates is null or undefined');
       return [];
     }
 
-    try {
-      this.rdbStore = await rdb.getRdbStore(context, STORE_CONFIG);
-      const resultSet: rdb.ResultSet =
-        await this.rdbStore.query(predicates);
-      logger.info(TAG, 'result is ' + JSON.stringify(resultSet.rowCount));
-      // 处理查询到的结果数组
-      return this.getListFromResultSet(resultSet);
-    } catch (err) {
-      logger.error(TAG, 'query result error:' + JSON.stringify(err));
-      return [];
+    if (!this.rdbStore) {
+      logger.info(TAG, 'query rdbStore is null');
+      await this.initRdbStore(context);
+    } else {
+      try {
+        this.rdbStore = await rdb.getRdbStore(context, STORE_CONFIG);
+        // 默认查询所有列
+        let resultSet: rdb.ResultSet = await this.rdbStore.query(predicates);
+        logger.info(TAG, 'result is ' + JSON.stringify(resultSet.rowCount));
+        // 处理查询到的结果数组
+        return this.getListFromResultSet(resultSet);
+      } catch (e) {
+        logger.error(TAG, 'query result error:' + JSON.stringify(e));
+      }
+
     }
+    return [];
   }
 
   /**
    * 批量插入数据库
    */
-  public async batchInsertData(context: common.Context, array: Array<Contact>): Promise<number> {
+  public async batchInsertData(context: common.Context, array: Array<Contact>): Promise<void> {
     logger.info(TAG, 'batch insert begin');
     if (!context) {
       logger.info(TAG, 'context is null or undefined');
@@ -149,26 +151,22 @@ class DatabaseConnection {
       let contactItem = array[index] as Contact;
       let value1 = contactItem.name;
       let value2 = contactItem.phone;
-      let value3 = contactItem.email;
-      let value4 = contactItem.address;
-      let value5 = contactItem.avatar;
-      let value6 = contactItem.category;
 
       const valueBucket: ValuesBucket = {
         'name': value1,
-        'phone': value2,
-        'email': value3,
-        'address': value4,
-        'avatar': value5,
-        'category': value6
+        'phone': value2
       }
       valueBuckets.push(valueBucket);
     }
 
     if (this.rdbStore != undefined) {
-      return await this.rdbStore.batchInsert(TABLE_NAME, valueBuckets);
+      let ret = await this.rdbStore.batchInsert(TABLE_NAME, valueBuckets)
+      logger.info(TAG, `batch insert done:${ret}`);
+      promptAction.showToast({
+        message: '批量数据100条插入成功',
+        duration: 2000
+      });
     }
-    return 0;
   }
 
   /**
@@ -185,44 +183,33 @@ class DatabaseConnection {
       logger.info(TAG, 'predicates is null or undefined');
     }
 
-    this.rdbStore = await rdb.getRdbStore(context, STORE_CONFIG);
+    if (!this.rdbStore) {
+      logger.info(TAG, 'insert rdbStore is null');
+      await this.initRdbStore(context);
+    }
 
     let value1 = Contact.name;
     let value2 = Contact.phone;
-    let value3 = Contact.email;
-    let value4 = Contact.address;
-    let value5 = Contact.avatar;
-    let value6 = Contact.category;
 
     const valueBucket: ValuesBucket = {
       'name': value1,
-      'phone': value2,
-      'email': value3,
-      'address': value4,
-      'avatar': value5,
-      'category': value6
+      'phone': value2
     }
 
     if (this.rdbStore != undefined) {
-      this.rdbStore.insert(TABLE_NAME, valueBucket, rdb.ConflictResolution.ON_CONFLICT_REPLACE,
-        (err: BusinessError, rows: number) => {
-          if (err) {
-            logger.info(TAG, "Insert failed, err: " + err)
-            return
-          }
-          logger.info(TAG, `insert done:${rows}`);
-          promptAction.showToast({
-            message: $r('app.string.operate_rdb_in_taskpool_add_prompt_text', Contact.name),
-            duration: CommonConstants.PROMPT_DURATION_TIME
-          });
-        })
+      let ret = await this.rdbStore.insert(TABLE_NAME, valueBucket, rdb.ConflictResolution.ON_CONFLICT_REPLACE)
+      logger.info(TAG, `insert done:${ret}`);
+      promptAction.showToast({
+        message: '单条数据插入成功',
+        duration: 2000
+      });
     }
   }
 
   /**
    * 删除操作
    */
-  public async deleteData(context: common.Context, Contact: Contact): Promise<void> {
+  public async deleteData(context: common.Context, Contact: Contact): Promise<boolean> {
     logger.info(TAG, 'delete begin');
     if (!context) {
       logger.info(TAG, 'context is null or undefined');
@@ -233,78 +220,32 @@ class DatabaseConnection {
       logger.info(TAG, 'predicates is null or undefined');
     }
 
-    this.rdbStore = await rdb.getRdbStore(context, STORE_CONFIG);
-
-    predicates.or().equalTo('id', Contact.id);
-    this.rdbStore.delete(predicates, (err: BusinessError, row: number) => {
-      if (err) {
-        logger.info(TAG, "delete failed, err: " + err)
-        return;
-      }
-      logger.info(TAG, `delete contact success:${row}`);
-      promptAction.showToast({
-        message: $r('app.string.operate_rdb_in_taskpool_delete_prompt_text', Contact.name),
-        duration: CommonConstants.PROMPT_DURATION_TIME
-      });
-    });
-
-  }
-
-  /**
-   * 更新数据库
-   */
-  public async updateData(context: common.Context, Contact: Contact): Promise<void> {
-    logger.info(TAG, 'update begin');
-    if (!context) {
-      logger.info(TAG, 'context is null or undefined');
-    }
-
-    const predicates = new rdb.RdbPredicates(TABLE_NAME);
-    if (predicates === null || predicates === undefined) {
-      logger.info(TAG, 'predicates is null or undefined');
-    }
-
     if (!this.rdbStore) {
-      logger.info(TAG, 'update rdbStore is null');
+      logger.info(TAG, 'delete rdbStore is null');
       await this.initRdbStore(context);
+    } else {
+      try {
+        predicates.or().equalTo('id', Contact.id);
+        let row = await this.rdbStore.delete(predicates);
+        logger.info(TAG, `delete contact success:${row}`);
+      } catch (e) {
+        logger.error(TAG, 'delete failed:', JSON.stringify(e));
+        promptAction.showToast({
+          message: JSON.stringify(e),
+          duration: 2000
+        });
+        return false;
+      }
+      promptAction.showToast({
+        message: '删除数据库id：' + Contact.id,
+        duration: 2000
+      });
+      return true;
     }
-    let value1 = Contact.name;
-    let value2 = Contact.phone;
-    let value3 = Contact.email;
-    let value4 = Contact.address;
-    let value5 = Contact.avatar;
-    let value6 = Contact.category;
-
-    const valueBucket: ValuesBucket = {
-      'name': value1,
-      'phone': value2,
-      'email': value3,
-      'address': value4,
-      'avatar': value5,
-      'category': value6
-    }
-
-    predicates.equalTo("id", Contact.id);
-
-    if (this.rdbStore != undefined) {
-      this.rdbStore.update(valueBucket, predicates, rdb.ConflictResolution.ON_CONFLICT_REPLACE,
-        (err: BusinessError, row: number) => {
-          if (err) {
-            logger.info(TAG, "updated failed, err: " + err);
-            return
-          }
-          logger.info(TAG, `update done:${row}`);
-          promptAction.showToast({
-            message: $r('app.string.operate_rdb_in_taskpool_update_prompt_text', Contact.name),
-            duration: CommonConstants.PROMPT_DURATION_TIME
-          });
-        })
-    }
+    return false;
   }
 
-  /**
-   * 处理数据格式
-   */
+  // 处理数据格式
   getListFromResultSet(resultSet: rdb.ResultSet): Array<Contact> {
     // 声明结果变量
     let contacts: Array<Contact> = [];
@@ -313,15 +254,11 @@ class DatabaseConnection {
     // 如果没有结束就继续遍历
     while (!resultSet.isEnded) {
       // 读取各个属性，初始化临时变量contact
-      let contact: Contact = new Contact(
-        resultSet.getDouble(resultSet.getColumnIndex('id')),
-        resultSet.getString(resultSet.getColumnIndex('name')),
-        resultSet.getString(resultSet.getColumnIndex('phone')),
-        resultSet.getString(resultSet.getColumnIndex('email')),
-        resultSet.getString(resultSet.getColumnIndex('address')),
-        resultSet.getString(resultSet.getColumnIndex('avatar')),
-        resultSet.getString(resultSet.getColumnIndex('category'))
-      )
+      let contact: Contact = {
+        'id': resultSet.getDouble(resultSet.getColumnIndex('id')),
+        'name': resultSet.getString(resultSet.getColumnIndex('name')),
+        'phone': resultSet.getString(resultSet.getColumnIndex('phone'))
+      }
       if (!contacts.includes(contact)) {
         // 如果数据集合中没有这条数据就添加进去
         contacts.push(contact);
@@ -334,10 +271,10 @@ class DatabaseConnection {
     logger.info(TAG, 'contacts number is ' + contacts.length);
     // 返回整合的联系人数据
     promptAction.showToast({
-      message: $r('app.string.operate_rdb_in_taskpool_query_prompt_text', contacts.length),
-      duration: CommonConstants.PROMPT_DURATION_TIME
+      message: '数据库查询结束共' + contacts.length + '条',
+      duration: 2000
     });
-    return contacts;
+    return contacts
   }
 }
 

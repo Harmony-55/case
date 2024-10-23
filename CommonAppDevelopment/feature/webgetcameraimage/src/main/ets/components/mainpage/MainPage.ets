@@ -15,22 +15,17 @@
 
 import web_webview from '@ohos.web.webview';
 import { BusinessError } from '@ohos.base';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { camera, cameraPicker } from '@kit.CameraKit';
 
 /**
- * 功能描述: 本示例介绍如何在HTML页面中拉起原生相机进行拍照，并获取返回的图片
- *
- * 推荐场景: 需要web侧拉起系统相机
- *
- * 核心组件:
- * 1. invokeCamera
- *
- * 实现步骤:
- * 1. 添加Web组件，加载HTML网页
- * 2. 实现invokeCamera接口，拉起相机拍照
- * 3. 对Web组件设置onShowFileSelector属性，处理具有“文件”输入类型的HTML表单，以响应用户按下的“选择文件”按钮
- * 4. 在onShowFileSelector中调用invokeCamera接口，拍照完成后将图片返回到HTML网页
+ * 实现思路：
+ * 1.添加Web组件，加载HTML网页
+ * 2.实现invokeCamera接口，拉起相机拍照
+ * 3.对Web组件设置onShowFileSelector属性，处理具有“文件”输入类型的HTML表单，以响应用户按下的“选择文件”按钮
+ * 4.在onShowFileSelector中调用invokeCamera接口，拍照完成后将图片返回到HTML网页
  */
+
 const LOCAL_HTML_PATH: string = "camera.html";
 
 // HTML页面中input标签调用ArkTS方法的返回结果
@@ -46,6 +41,7 @@ class FileResult {
   }
 }
 
+@AppRouter({ name: "webgetcameraimage/WebGetCameraImageView" })
 @Component
 export struct WebGetCameraImageView {
   controller: web_webview.WebviewController = new web_webview.WebviewController();

@@ -32,7 +32,7 @@ export struct NavigationBarContent {
         content: $r('app.string.group_avatar_menu_title_session')
       })
         .onClick(() => {
-          DynamicsRouter.pushUri('groupavatar/GroupAvatarAddPage');
+          DynamicsRouter.pushUri('groupavatar/GroupAvatarAddPage',);
         })
       MenuItem({
         startIcon: $r("app.media.group_avatar_contacts_addcontact_filled"),

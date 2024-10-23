@@ -2,7 +2,7 @@
 
 ### 介绍
 
-本案例实现了Web组件中网页长截图的方案。支持截图后展示大小浮窗预览、保存图片到相册、手势左滑关闭等功能。新增使用web组件打印前端页面的功能，可以通过print模块调起系统弹窗，与打印机交互进行打印。
+本案例实现了Web组件中网页长截图的方案。支持截图后展示大小浮窗预览、保存图片到相册、手势左滑关闭等功能。
 
 ### 效果图预览
 
@@ -192,21 +192,6 @@ async saveSnapshot(result: SaveButtonOnClickResult) {
 )
 ```
 
-本案例新增使用web组件打印前端页面的功能，可以通过print模块调起系统弹窗，与打印机交互进行打印。
-要点：print模块需要申请ohos.permission.PRINT权限。
-
-```typescript
-async webPrint() {
-  // TODO: 知识点：通过print模块调起系统弹窗，与打印机交互进行打印。
-  try {
-    let webPrintDocadapter = this.webviewController.createWebPrintDocumentAdapter('example.pdf');
-    print.print('example_jobid', webPrintDocadapter, null, getContext());
-  } catch (error) {
-    logger.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
-  }
-}
-```
-
 其他窗口UI及效果详见代码。
 
 ### 高性能知识点
@@ -240,5 +225,4 @@ webpagesnapshot                // har类型
 - [**WebviewController**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-webview-0000001813416660#ZH-CN_TOPIC_0000001813416660__webviewcontroller)
 - [**@ohos.arkui.componentSnapshot (组件截图)**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-arkui-componentsnapshot-0000001774121118)
 - [**SaveButton**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-security-components-savebutton-0000001815767892)
-- [**PanGesture**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-basic-gestures-pangesture-V5)
-- [**使用Web组件打印前端页面**](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/web-print-V5#%E9%80%9A%E8%BF%87%E8%B0%83%E7%94%A8%E5%BA%94%E7%94%A8%E4%BE%A7%E6%8E%A5%E5%8F%A3%E6%8B%89%E8%B5%B7%E6%89%93%E5%8D%B0)
+- [**PanGesture**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-gestures-pangesture-0000001815767760)

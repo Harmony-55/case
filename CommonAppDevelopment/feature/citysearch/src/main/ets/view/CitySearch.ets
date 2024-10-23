@@ -16,21 +16,20 @@
 import { ALL_CITY2, CITY_DATA } from '../model/DetailData';
 import { SearchView } from '../view/SearchView';
 import { CityView } from '../view/CityView';
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 const SEARCH_BUTTON_TEXT = '搜索';
 
 /**
- * 功能描述: 本示例介绍城市选择场景的使用：通过AlphabetIndexer实现首字母快速定位城市的索引条导航
- *
- * 推荐场景: 首字母快速定位的列表场景
- *
- * 核心组件:
- * 1. CityView
- *
  * 实现步骤：
- * 1. 当用户滑动List组件，list组件onScrollIndex监听到firstIndex的改变，绑定赋值给AlphabetIndexer的selected属性，从而定位到字母索引
- * 2. 当点击AlphabetIndexer的字母索引时，通过scrollToIndex触发list组件滑动并指定firstIndex，从而实现List列表与AlphabetIndexer组件首字母联动吸顶展示
+ * 通过AlphabetIndexer组件实现通过城市首字母快速定位城市的索引条导航：
+ * 1. 当用户滑动List组件，list组件onScrollIndex监听到firstIndex的改变，绑定赋值给AlphabetIndexer的selected属性，从而定位到字母索引。
+ * 2. 当点击AlphabetIndexer的字母索引时，通过scrollToIndex触发list组件滑动并指定firstIndex，从而实现List列表与AlphabetIndexer组件
+ * 首字母联动吸顶展示。
+ * AlphabetIndexer参考文档：
+ * https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V2/ts-container-alphabet-indexer-0000001427744828-V2
  */
+@AppRouter({ name: "citysearch/CitySearch" })
 @Component
 export struct CitySearch {
   // 搜索值

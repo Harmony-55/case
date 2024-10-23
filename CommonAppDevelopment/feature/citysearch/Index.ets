@@ -13,6 +13,4 @@
  * limitations under the License.
  */
 
-export { CitySearch } from './src/main/ets/view/CitySearch'
-
 export * from './src/main/ets/generated/RouterBuilder';

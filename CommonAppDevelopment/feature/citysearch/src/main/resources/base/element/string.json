@@ -27,10 +27,6 @@
     {
       "name": "citysearch_only_show_ui",
       "value": "此样式仅为案例展示"
-    },
-    {
-      "name": "citysearch_one_percent",
-      "value": "100%"
     }
   ]
 }

@@ -14,6 +14,7 @@
  */
 
 import { BusinessError } from '@ohos.base';
+import picker from '@ohos.file.picker';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
 
 /**
@@ -41,7 +42,7 @@ export struct SelectPictures {
         // select返回的uri权限是只读权限，需要将uri写入全局变量@State中即可进行读取文件数据操作。
         this.uris = photoSelectResult.photoUris;
         this.photoCount = this.uris.length;
-      }).catch((err: BusinessError) => {
+      }).catch((err:BusinessError)=>{
       return;
     })
   }

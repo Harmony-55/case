@@ -12,6 +12,5 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-export { ListExchangeViewComponent } from './src/main/ets/view/ListExchangeView';
 
 export * from './src/main/ets/generated/RouterBuilder';

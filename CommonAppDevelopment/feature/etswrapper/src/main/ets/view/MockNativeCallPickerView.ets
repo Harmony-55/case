@@ -14,25 +14,20 @@
  */
 
 /**
- * 使用napi封装arkTS组件样例
- *
- * 核心组件:
- * 1. mockDocumentViewPickerSelectJSThread
- * 2. mockDocumentViewPickerSelectPThread
- *
- * 实现步骤:
+ * 思路：
  * 1. 将封装后的ets方法注册到Native侧，并创建线程安全函数
  * 2. 将Native侧调用时传入的参数封装为一个完整的对象，并通过callJSSelect的data参数传入，通过对象包装将该对象实例封装为对应的js对象
  * 3. 通过UIContext.runScopedTask确保cpp侧调用的方法在正确的窗口内执行
  */
 
 import {
-    EVENT_ID,
-    mockDocumentViewPickerSelectJSThread,
-    mockDocumentViewPickerSelectPThread
+  EVENT_ID,
+  mockDocumentViewPickerSelectJSThread,
+  mockDocumentViewPickerSelectPThread
 } from '../wrapper/wrapper';
+import { AppRouter } from '@ohos/dynamicsrouter';
+import { FunctionDescription } from '@ohos/common/Index';
 import { emitter } from '@kit.BasicServicesKit';
-import { FunctionDescription } from './FunctionDescription';
 
 /**
  * TODO：需求：
@@ -42,8 +37,9 @@ import { FunctionDescription } from './FunctionDescription';
  * 时序上得不到保证
  */
 
+@AppRouter({ name: "etswrapper/MockNativeCallPickerView" })
 @Component
-export struct MockNativeCallPickerViewComponent {
+export struct MockNativeCallPickerView {
   @State selectedContent: string = "";
   @State clickedBtnTitle: Resource = $r("app.string.etswrapper_mock_btn_js_info")
 

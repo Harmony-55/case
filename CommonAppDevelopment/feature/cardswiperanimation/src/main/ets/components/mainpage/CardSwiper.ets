@@ -12,30 +12,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import Constants from '../../utils/Constants';
 import CardComponent from '../viewmodel/CardViewModel';
-import { CardInfo, CardsSource } from '../model/CardModel';
+import { CardsSource, CardInfo } from '../model/CardModel';
 import { display } from '@kit.ArkUI';
-import { logger } from '../../utils/Logger';
+import { logger } from '@ohos/base';
 
 const TAG: string = '[CardSwiper]:';
 
-/**
- * 使用自定义swiper组件样例
- *
- * 核心组件:
- * 1. calculateOffset
- *
- * 实现步骤:
- * 1. 根据onGestureSwiper回调中，根据手指滑动实时计算卡片偏移量
- * 2. 在onAnimationStart回调中，计算手指离开屏幕时卡片的偏移量与缩放系数，避免产生突变的偏移量与缩放系数
- * 3. 在onChange回调中提前计算Swiper滑动后卡片的位置与缩放系数
- * 4. 在onAnimationEnd回调中，让startSwiperOffset归0
- * 5. 通过geometryTransition属性绑定两个需要“一镜到底”的组件（本案例中的图片），结合模态窗口转场即可
- */
-
+@AppRouter({ name: "cardswiperanimation/CardSwiperAnimation" })
 @Component
-export struct CardSwiperAnimationComponent {
+export struct CardSwiperAnimation {
   // 卡片数据源
   private data: CardsSource = new CardsSource([]);
   // 卡片数据列表
@@ -48,8 +36,7 @@ export struct CardSwiperAnimationComponent {
   private swiperMargin: number = Constants.SWIPER_MARGIN;
   // Swiper 当前索引值
   @State private currentSwiperIndex: number = 0;
-  private readonly DEVICESIZE: number =
-    600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
+  private readonly DEVICESIZE: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
   // 数据源对应的缩放数组
   @State scaleList: number[] = [];
   // 最大缩放
@@ -233,8 +220,7 @@ export struct CardSwiperAnimationComponent {
     // 原图时最大偏移量
     let maxOffset: number = this.displayWidth - this.cardsList[index].width - 2 * this.swiperMargin;
     // 缩放时最大偏移量
-    let maxOffsetScale: number =
-      this.displayWidth - this.cardsList[index].width * this.MIN_SCALE - 2 * this.swiperMargin;
+    let maxOffsetScale: number = this.displayWidth - this.cardsList[index].width * this.MIN_SCALE - 2 * this.swiperMargin;
     this.proportion = maxOffset / maxOffsetScale;
     return maxOffsetScale;
   }

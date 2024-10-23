@@ -6,7 +6,7 @@
     },
     {
       "name": "custom_animation_tab_indicator_height",
-      "value": "40"
+      "value": "34"
     },
     {
       "name": "custom_animation_tab_indicator_border_radius",
@@ -26,11 +26,11 @@
     },
     {
       "name": "custom_animation_tab_list_select_font_size",
-      "value": "18"
+      "value": "14"
     },
     {
       "name": "custom_animation_tab_list_unselect_font_size",
-      "value": "17"
+      "value": "13"
     },
     {
       "name": "custom_animation_tab_inner_tab_divider_width",

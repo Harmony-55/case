@@ -13,6 +13,4 @@
  * limitations under the License.
  */
 
-export { HandWritingToImageView } from './src/main/ets/view/HandWritingToImage';
-
 export * from './src/main/ets/generated/RouterBuilder';

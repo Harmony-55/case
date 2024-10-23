@@ -45,7 +45,7 @@ export struct SkeletonLayout {
           }
           .padding({ top: $r("app.float.custom_animation_tab_ske_md_padding_margin") })
           .height($r("app.float.custom_animation_tab_ske_row_height"))
-          .width($r("app.string.custom_animation_tab_one_hundred_percent"))
+          .width("100%")
           .justifyContent(FlexAlign.SpaceBetween)
         } else {
           Row({ space: 12 }) {
@@ -60,12 +60,12 @@ export struct SkeletonLayout {
           }
           .padding({ top: $r("app.float.custom_animation_tab_ske_md_padding_margin") })
           .height($r("app.float.custom_animation_tab_ske_row_height"))
-          .width($r("app.string.custom_animation_tab_one_hundred_percent"))
+          .width("100%")
           .justifyContent(FlexAlign.Start)
         }
       }
       .layoutWeight(1)
-      .height($r("app.string.custom_animation_tab_one_hundred_percent"))
+      .height("100%")
 
       Row()
         .backgroundColor($r('app.color.custom_animation_tab_skeleton_color_light'))
@@ -79,7 +79,7 @@ export struct SkeletonLayout {
     .backgroundColor(Color.White)
     .alignItems(VerticalAlign.Top)
     .justifyContent(FlexAlign.SpaceAround)
-    .width($r("app.string.custom_animation_tab_one_hundred_percent"))
+    .width("100%")
     .height($r("app.float.custom_animation_tab_ske_card_height"))
   }
 }
@@ -102,7 +102,7 @@ function topicStyle() {
 @Builder
 function textArea(height: Length) {
   Row()
-    .width($r("app.string.custom_animation_tab_one_hundred_percent"))
+    .width("100%")
     .height(height)
     .backgroundColor($r('app.color.custom_animation_tab_skeleton_color_medium'))
 }

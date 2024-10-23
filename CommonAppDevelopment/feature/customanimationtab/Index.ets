@@ -12,15 +12,5 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-export { CustomAnimationTabViewComponent } from './src/main/ets/view/CustomAnimationTabView';
 
-export { CustomAnimationTab } from './src/main/ets/utils/CustomAnimationTab'
-export { AnimationAttribute } from './src/main/ets/model/AnimationAttribute'
-export { CustomAnimationTabController } from './src/main/ets/model/CustomAniamtionTabController'
-export { IndicatorBarAttribute } from './src/main/ets/model/IndicatorBarAttribute'
-export { TabBarAttribute } from './src/main/ets/model/TabBarAttribute'
-export { TabBarItemInterface } from './src/main/ets/model/TabBarItemInterface'
-export { TabInfo } from './src/main/ets/model/TabInfo'
-export { BaseInterface } from './src/main/ets/model/BaseInterface'
-export { CustomAnimationTabView } from './src/main/ets/view/CustomAnimationTabView'
 export * from './src/main/ets/generated/RouterBuilder';

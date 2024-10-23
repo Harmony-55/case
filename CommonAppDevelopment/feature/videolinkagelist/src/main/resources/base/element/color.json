@@ -31,14 +31,6 @@
     {
       "name": "video_linkage_list_item_selected",
       "value": "#E02020"
-    },
-    {
-      "name": "video_linkage_color_background",
-      "value": "#FFFFFF"
-    },
-    {
-      "name": "video_linkage_color_foreground",
-      "value": "#000000"
     }
   ]
 }

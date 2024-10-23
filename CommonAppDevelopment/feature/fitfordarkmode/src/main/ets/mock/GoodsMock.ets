@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { ProductDataModel } from '../model/GoodsModel';
+import { ProductDataModel } from '../model/GoodsModel'
 
 // 商品列表数据源
 export const PRODUCT_DATA: Array<ProductDataModel> = [

@@ -12,6 +12,4 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-export { WebViewDemoComponent } from "./src/main/ets/view/NativeEmbedView";
-
 export * from './src/main/ets/generated/RouterBuilder';

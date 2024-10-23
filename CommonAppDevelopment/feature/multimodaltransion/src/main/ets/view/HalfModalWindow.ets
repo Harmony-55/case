@@ -15,7 +15,7 @@
 
 import { display } from '@kit.ArkUI';
 import { CaptchaLogin } from '../model/CaptchaLogin';
-import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 import promptAction from '@ohos.promptAction';
 
 const SPACE_THIRTY = 30;
@@ -37,9 +37,9 @@ const SPACE_THIRTY = 30;
  * 组件内转场transition:
  * https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-enter-exit-transition-0000001820879809
  */
-
+@AppRouter({ name: "multimodaltransion/HalfModalWindow" })
 @Component
-export struct HalfModalWindowComponent {
+export struct HalfModalWindow {
   // 是否显示半屏模态页面
   @State isPresent: boolean = false;
   // 半模态高度
@@ -89,7 +89,6 @@ export struct HalfModalWindowComponent {
       this.changePreferType(this.curFoldStatus);
     })
   }
-
   // 更改PreferType
   changePreferType(status: number): void {
     if (status === display.FoldStatus.FOLD_STATUS_FOLDED) {
@@ -224,11 +223,12 @@ export struct HalfModalWindowComponent {
   build() {
     Column() {
       // TODO：需求：增加其他登录方式，如全模态窗口
-      Text()/**
-       * TODO: 知识点: 通过bindSheet属性为组件绑定半模态页面，由于半模态必须绑定组件，
-       * 此处绑定无样式的Text组件作为开屏半模态展示。
-       * isPresent：是否显示半模态页面
-       */
+      Text()
+        /**
+         * TODO: 知识点: 通过bindSheet属性为组件绑定半模态页面，由于半模态必须绑定组件，
+         * 此处绑定无样式的Text组件作为开屏半模态展示。
+         * isPresent：是否显示半模态页面
+         */
         .bindSheet($$this.isPresent, this.halfModalLogin(), {
           // Text绑定半模态转场
           height: this.sheetHeight, // 半模态高度
@@ -243,18 +243,16 @@ export struct HalfModalWindowComponent {
           })
         })
 
-      Text()/**
-       * TODO: 知识点: 通过bindContentCover属性为组件绑定全屏模态页面，由于全屏模态必须绑定组件，
-       * 此处绑定无样式的Text组件作为手机验证码组件和账号密码组件的全屏模态展示。
-       * isPresentInLoginView：是否显示全屏模态页面
-       */
+      Text()
+        /**
+         * TODO: 知识点: 通过bindContentCover属性为组件绑定全屏模态页面，由于全屏模态必须绑定组件，
+         * 此处绑定无样式的Text组件作为手机验证码组件和账号密码组件的全屏模态展示。
+         * isPresentInLoginView：是否显示全屏模态页面
+         */
         .bindContentCover($$this.isPresentInLoginView, this.defaultLogin())
     }
     .justifyContent(FlexAlign.Center)
-    .size({
-      width: $r('app.string.multimodaltransion_size_full'),
-      height: $r('app.string.multimodaltransion_size_full')
-    })
+    .size({ width: $r('app.string.multimodaltransion_size_full'), height: $r('app.string.multimodaltransion_size_full') })
     .padding($r('app.integer.multimodaltransion_padding_default'))
   }
 }

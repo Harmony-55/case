@@ -18,6 +18,7 @@ import { CommonConstants } from '../common/CommonConstants';
 /**
  * 自定义背景条属性
  *
+ * @since 1.0
  */
 export class IndicatorBarAttribute {
   // background模式背景条
@@ -25,7 +26,7 @@ export class IndicatorBarAttribute {
   // thinstrip模式背景条
   static readonly THINSTRIP: IndicatorBarAttribute = new IndicatorBarAttribute(thinStrip, -1, VerticalAlign.Bottom);
 
-  // 自定义背景条样式
+  // 自定义背景条
   private innerIndicatorBar: (index: BaseInterface) => void;
   // 背景条最大偏移(<0: 无上限, >=0: innerMaxIndicatorBarLeft)
   private innerMaxIndicatorBarLeft: number;

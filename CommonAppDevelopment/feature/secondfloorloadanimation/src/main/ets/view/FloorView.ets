@@ -15,8 +15,8 @@
 
 import { display, promptAction, Scale } from '@kit.ArkUI';
 import { Animator as animator, AnimatorResult } from '@kit.ArkUI';
+import { logger } from '@ohos/base';
 import { AppInfo } from '../model/AppInfo';
-import { logger } from '../utils/Logger';
 
 const ICON_NUM_IN_RECENTLY: number = 8; // 示例中最近使用小程序数目
 const ICON_NUM_IN_USEFULNESS: number = 2; // 示例中实用小程序数目
@@ -98,6 +98,7 @@ export struct FloorView {
       }
       event.stopPropagation(); // 阻止冒泡
     })
+
   }
 
   /**

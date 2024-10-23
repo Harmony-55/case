@@ -15,7 +15,7 @@
 
 import { ListItemModifier } from '../model/AttributeModifier';
 import curves from '@ohos.curves';
-import { logger } from '../utils/Logger';
+import { logger } from '@ohos/base/Index';
 
 const ITEM_HEIGHT: number = 50; // 行高
 const ANIMATE_DURATION: number = 300; // 动画时间

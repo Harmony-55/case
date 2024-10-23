@@ -148,10 +148,6 @@ export struct AddressRecognize {
       this.formatEntityResult(result);
     }).catch((err: BusinessError) => {
       console.error(`getEntity errorCode: ${err.code} errorMessage: ${err.message}`);
-      promptAction.showToast({
-        message: $r('app.string.recognize_fail_text'),
-        duration: CommonConstants.TOAST_DURATION
-      });
       //清除loading
       clearLoading(this.loadingId);
     })
@@ -213,10 +209,8 @@ export struct AddressRecognize {
         onConfirm: (isCloseDialog?: boolean, data?: ESObject) => {
           if (isCloseDialog) {
             DialogUtil.closeCustomDialogById(this.dialogId);
-            loading($r('app.string.recognize_text')).then((loadingId) => {
-              this.loadingId = loadingId;
-              this.recognizeImageToText(data);
-            });
+            this.loadingId = loading($r('app.string.recognize_text'));
+            this.recognizeImageToText(data);
           } else {
             promptAction.showToast({
               message: data,
@@ -254,14 +248,12 @@ export struct AddressRecognize {
    */
   formatEntityResult(entities: textProcessing.Entity[]): void {
     if (!entities || !entities.length) {
+      promptAction.showToast({
+        message: $r('app.string.recognize_fail_text'),
+        duration: CommonConstants.TOAST_DURATION
+      });
       // 清除loading
-      setTimeout(() => {
-        promptAction.showToast({
-          message: $r('app.string.recognize_fail_text'),
-          duration: CommonConstants.TOAST_DURATION
-        });
-        clearLoading(this.loadingId);
-      }, CommonConstants.TOAST_DURATION)
+      clearLoading(this.loadingId);
       return;
     }
     for (let i = 0; i < entities.length; i++) {
@@ -277,10 +269,8 @@ export struct AddressRecognize {
         this.address = entity.text;
       }
     }
-    //定时2秒清除loading，模拟下识别等待，不然刷新loading太快
-    setTimeout(() => {
-      clearLoading(this.loadingId);
-    }, CommonConstants.TOAST_DURATION)
+    //清除loading
+    clearLoading(this.loadingId);
   }
 
   /**
@@ -317,10 +307,8 @@ export struct AddressRecognize {
       });
       return;
     }
-    loading($r('app.string.recognize_text')).then((loadingId) => {
-      this.loadingId = loadingId;
-      this.doEntityRecognition();
-    });
+    this.loadingId = loading($r('app.string.recognize_text'));
+    this.doEntityRecognition();
   }
 
   build() {
@@ -346,9 +334,6 @@ export struct AddressRecognize {
               .height($r('app.integer.address_text_area_height'))
               .width($r('app.string.width_percent_full'))
               .backgroundColor(Color.White)
-              .onChange((value) => {
-                this.recognizeText = value;
-              })
           }
 
           Row() {

@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 
+import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { HelpDescription } from './HelpDescription';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
@@ -20,30 +21,21 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 import { image } from '@kit.ImageKit';
 import { photoAccessHelper } from '@kit.MediaLibraryKit'; // 相册管理模块
 import { promptAction } from '@kit.ArkUI';
-import { window, KeyboardAvoidMode } from '@kit.ArkUI';
-import { inputMethod } from '@kit.IMEKit';
-import { common } from '@kit.AbilityKit';
 
 /**
- * 使用图片压缩组件样例
- *
- * 核心组件:
- * 1. autoCompression
- * 2. manualCompression
- *
- * 实现步骤:
- * 1. 拉起图库选择要压缩的图片。使用photoAccessHelper.PhotoViewPicker创建图库选择器实例photoViewPicker，调用photoViewPicker.select()
+ * 图片压缩实现步骤
+ * 1.拉起图库选择要压缩的图片。使用photoAccessHelper.PhotoViewPicker创建图库选择器实例photoViewPicker，调用photoViewPicker.select()
  * 接口拉起图库界面进行图片选择。图片选择成功后，返回photoSelectResult结果集。从photoSelectResult.photoUris中获取返回图库选择后的媒体文件
  * 的uri数组，从而获取图片大小，并在页面上显示选择的图片。
- * 2. 手动模式压缩图片。先获取从图库选择的图片uris，然后将图片数据读取到buffer。通过createImageSource(buffer)创建图片源实例，设置解码参数
+ * 2.手动模式压缩图片。先获取从图库选择的图片uris，然后将图片数据读取到buffer。通过createImageSource(buffer)创建图片源实例，设置解码参数
  * DecodingOptions，传入createPixelMap创建PixelMap图片对象originalPixelMap。使用scale进行图片尺寸压缩，使用packing进行图片质量压缩。
- * 3. 自动模式（指定压缩目标大小）优先压缩图片尺寸。优先使用scale对图片进行尺寸缩放，采用while循环每次递减reduceScaleVal倍数（对应‘scale每次
+ * 3.自动模式（指定压缩目标大小）优先压缩图片尺寸。优先使用scale对图片进行尺寸缩放，采用while循环每次递减reduceScaleVal倍数（对应‘scale每次
  * 缩小倍数’）进行尺寸缩放，再用packing（其中图片质量参数quality根据‘最低图片质量’设置）获取压缩后的图片大小，最终查找压缩到最接近指定图片压缩
  * 目标的大小，并获取图片压缩数据用于后续图片保存。
- * 4. 自动模式（指定压缩目标大小）优先压缩图片质量。先判断设置图片质量参数为0时，packing能压缩到的图片最小字节大小compressedImageData.byteLength
+ * 4.自动模式（指定压缩目标大小）优先压缩图片质量。先判断设置图片质量参数为0时，packing能压缩到的图片最小字节大小compressedImageData.byteLength
  * 是否满足指定的图片压缩大小。如果满足，则使用packing方式二分查找最接近指定图片压缩目标大小的quality来压缩图片。如果不满足，则图片质量按最低0进
  * 行设置，并调用scalePriorityCompress进行scale尺寸压缩。
- * 5. 压缩后的图片数据保存到相册。通过photoAccessHelper.getPhotoAccessHelper获取相册管理模块的实例，使用createAsset创建图片资源，然后使用
+ * 5.压缩后的图片数据保存到相册。通过photoAccessHelper.getPhotoAccessHelper获取相册管理模块的实例，使用createAsset创建图片资源，然后使用
  * createImagePacker创建ImagePacker实例。最后调用imagePacker.packToFile传入压缩后的PixelMap图片源，对应的图片格式和质量参数packOpts，
  * 编码后打包进图片文件，图片将自动保存到相册。需要说明packToFile内部会进行packing操作，所以传入packToFile的PixelMap对象只是scale尺寸缩放
  * 后的图片数据，最终需要压缩的图片质量通过packOpts进行设置。
@@ -64,8 +56,9 @@ const SLIDER_ONE: number = 1;
 const SLIDER_THIRTY: number = 30;
 const SLIDER_ONE_HUNDRED: number = 100;
 
+@AppRouter({ name: "imagecompression/ImageCompression" })
 @Component
-export struct ImageCompressionComponent {
+export struct ImageCompression {
   @State uris: Array<string> = []; // 保存图库选择的结果uri
   @State photoCount: number = 0; // 选择图片的个数
   @State beforeCompressFmt: string = ''; // 压缩前图片格式
@@ -87,22 +80,9 @@ export struct ImageCompressionComponent {
   @State minQuality: number = 100; // 最低图片质量
   @State beforeCompressImgSize: string = ''; // 压缩前图片宽高
   @State afterCompressImgSize: string = ''; // 压缩后图片宽高
-  @State keyboardHeight: number = 0; // 软键盘高度
-  private scrollerForLiftUp: Scroller = new Scroller();
   private maxCompressedImageSize: number = 0; // 指定图片压缩目标大小，单位kb
   private outputFormat: string[] = ['原格式', 'PNG', 'JPG', 'WEBP']; // 图片输出格式
   private context: Context = getContext(this); // 获取getPhotoAccessHelper需要的context
-
-  aboutToAppear(): void {
-    // 虚拟键盘抬起时，页面的避让模式设置为RESIZE模式
-    let context = getContext(this) as common.UIAbilityContext;
-    context.windowStage.getMainWindowSync().getUIContext().setKeyboardAvoidMode(KeyboardAvoidMode.RESIZE);
-    window.getLastWindow(getContext(this)).then(currentWindow => {
-      currentWindow.on('keyboardHeightChange', (data: number) => {
-        this.keyboardHeight = px2vp(data);
-      })
-    })
-  }
 
   /**
    * 自动压缩
@@ -446,7 +426,6 @@ export struct ImageCompressionComponent {
       left: $r('app.integer.image_compression_fifteen'),
       right: $r('app.integer.image_compression_fifteen')
     })
-    .margin({ bottom: $r('app.integer.image_compression_five') })
 
     Column() {
       if (this.photoCount > 0) {
@@ -506,7 +485,6 @@ export struct ImageCompressionComponent {
       left: $r('app.integer.image_compression_fifteen'),
       right: $r('app.integer.image_compression_fifteen')
     })
-    .margin({ top: $r('app.integer.image_compression_ten'), bottom: $r('app.integer.image_compression_five') })
 
     Column() {
       if (this.afterCompressionSize !== '') {
@@ -527,7 +505,7 @@ export struct ImageCompressionComponent {
     .height($r('app.integer.image_compression_hundred_fifty'))
     .backgroundColor(Color.White)
     .padding($r('app.integer.image_compression_five'))
-    .margin({ bottom: $r('app.integer.image_compression_twenty') })
+    .margin({ bottom: $r('app.integer.image_compression_fifteen') })
     .borderRadius($r('app.integer.image_compression_five'))
   }
 
@@ -815,7 +793,7 @@ export struct ImageCompressionComponent {
       }
     }
     .scrollBar(BarState.Off)
-    .height($r('app.integer.image_compression_one_hundred_eighty'))
+    .layoutWeight(LAYOUT_WEIGHT)
   }
 
   /**
@@ -839,7 +817,7 @@ export struct ImageCompressionComponent {
           .opacity($r('app.float.image_compression_opacity_zero_point_five'))
           .margin({ left: $r('app.integer.image_compression_eight'), right: $r('app.integer.image_compression_eight') })
       }
-      .bindMenu(this.outputFormatMenu(), { placement: Placement.Top })
+      .bindMenu(this.outputFormatMenu())
 
       HelpDescription({ info: $r('app.string.image_compression_info_output_format_set') })
     }
@@ -899,12 +877,11 @@ export struct ImageCompressionComponent {
               break;
           }
         })
-      }, (item: string) => item)
+      })
     }
     .borderRadius($r('app.integer.image_compression_ten'))
     .backgroundColor(Color.White)
     .width($r('app.integer.image_compression_hundred'))
-    .focusable(false)
   }
 
   /**
@@ -928,7 +905,7 @@ export struct ImageCompressionComponent {
           if (this.isAutoMode) {
             if (this.strMaxCompressedImageSize === '') {
               AlertDialog.show({
-                message: $r('app.string.image_compression_input_max_compressed_image_size'),
+                message: $r('app.string.image_compression_compress_output_format_first_try_again'),
                 alignment: DialogAlignment.Center
               });
               return;
@@ -960,8 +937,6 @@ export struct ImageCompressionComponent {
             // 手动压缩图片
             this.manualCompression();
           }
-          // 点击收起键盘
-          inputMethod.getController().stopInputSession();
         })
 
       SaveButton({ text: SaveDescription.SAVE_TO_GALLERY, buttonType: ButtonType.Normal })
@@ -990,15 +965,8 @@ export struct ImageCompressionComponent {
 
   build() {
     Column({ space: SPACE_TEN }) {
-      Scroll(this.scrollerForLiftUp) {
-        Column() {
-          // 显示压缩前和压缩后图片
-          this.displayImage()
-        }
-      }
-      .scrollBar(BarState.Off)
-      .layoutWeight(LAYOUT_WEIGHT)
-
+      // 显示压缩前和压缩后图片
+      this.displayImage()
       // 压缩模式
       this.compressMode()
       // 压缩相关设置
@@ -1008,16 +976,11 @@ export struct ImageCompressionComponent {
       // 压缩和保存到相册
       this.compressAndSave()
     }
-    .onClick(() => {
-      // 点击收起键盘
-      inputMethod.getController().stopInputSession();
-    })
     .width($r('app.string.image_compression_full_size'))
     .height($r('app.string.image_compression_full_size'))
     .padding({
       left: $r('app.integer.image_compression_padding_twenty'),
-      right: $r('app.integer.image_compression_padding_twenty'),
-      bottom: $r('app.integer.image_compression_ten')
+      right: $r('app.integer.image_compression_padding_twenty')
     })
     .backgroundColor($r('app.color.image_compression_bg_color'))
     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])

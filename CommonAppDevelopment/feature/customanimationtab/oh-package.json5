@@ -1,20 +1,13 @@
 {
-  "name": "@ohos-cases/custom_animation_tab",
-  "version": "1.0.3",
-  "description": "CustomAnimationTab实现自定义动效Tab，背景条跟随手势移动、点击等交互产生动效",
-  "keywords": [
-    "跟手滑动",
-    "自定义动效",
-    "点击跳转",
-    "Harmony",
-    "OpenHarmony"
-  ],
+  "name": "customanimationtab",
+  "version": "1.0.0",
+  "description": "Please describe the basic information.",
   "main": "Index.ets",
-  "author": "ohos-cases",
-  "license": "Apache License 2.0",
-  "homepage": "https://gitee.com/harmonyos-cases/cases",
-  "repository": "https://gitee.com/harmonyos-cases/cases/tree/master/CommonAppDevelopment/feature/customanimationtab",
+  "author": "",
+  "license": "Apache-2.0",
   "dependencies": {
-    "@ohos/dynamicsrouter": "file:../../common/routermodule"
+    "@ohos/dynamicsrouter": "file:../../common/routermodule",
+    // 公共特性模块
+    "@ohos/base": "file:../../common/utils"
   }
 }

@@ -12,6 +12,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-export { StyledTextMainPageComponent } from './src/main/ets/pages/StyledText';
+
 
 export * from './src/main/ets/generated/RouterBuilder';

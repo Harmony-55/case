@@ -3,7 +3,7 @@ import { harTasks } from '@ohos/hvigor-ohos-plugin';
 import { PluginConfig, etsGeneratorPlugin } from '@app/ets-generator';
 
 const config: PluginConfig = {
-  scanFiles: ["src/main/ets/FeatureComponent"],
+  scanFiles: ["src/main/ets/components/mainpage/MainPage"],
 }
 
 export default {

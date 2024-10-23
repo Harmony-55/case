@@ -15,6 +15,7 @@
 
 import { promptAction, Scale } from '@kit.ArkUI';
 import { Animator as animator, AnimatorResult } from '@kit.ArkUI';
+import { logger } from '@ohos/base';
 import { FloorView } from './FloorView'; // 二楼视图、动画、时长
 import { UserInformation } from '../model/UserInformation';
 import { http } from '@kit.NetworkKit';
@@ -30,9 +31,6 @@ const ROTATE_ANGLE: number = 360; // 初始化角度
 const UPDATE_HEIGHT: number = 150; // 更新数据时悬停的高度
 const BACK_HEIGHT: number = 100; // 回弹回一楼的高度
 const UPDATE_TIME: number = 2000; // 模拟加载数据耗时2s
-const EXPAND_SECOND_FLOOR_TIME: number = 500; // 展开二楼动效时间
-const SCROLL_BY_TOP: number = 500; // 回弹一楼动效时间
-const SCROLL_BY_UPDATE: number = 300; // 回弹固定高度动效时间
 
 @Component
 export struct SecondFloor {
@@ -146,7 +144,7 @@ export struct SecondFloor {
         Blank()
           .width($r('app.string.second_floor_full_size'))
           .height(px2vp(this.bottomRectHeight))
-          .position({ x: 0, y: px2vp(this.screenHeight - this.bottomRectHeight) })// 使用屏幕高度减去下导航键高度获得Y轴的值
+          .position({ x: 0, y: px2vp(this.screenHeight - this.bottomRectHeight) }) // 使用屏幕高度减去下导航键高度获得Y轴的值
           .backgroundColor(Color.White)
       }
     }
@@ -226,7 +224,7 @@ export struct SecondFloor {
   private expandSecondFloor(): void {
     if (this.offsetY < 0) {
       animateTo({
-        duration: EXPAND_SECOND_FLOOR_TIME,
+        duration: 500,
         curve: Curve.EaseOut,
         iterations: 1,
         playMode: PlayMode.Normal,
@@ -247,7 +245,7 @@ export struct SecondFloor {
    */
   private scrollByUpdate(): void {
     this.backAnimator = animator.create({
-      duration: SCROLL_BY_UPDATE,
+      duration: 300,
       easing: "linear",
       // 动画延时播放
       delay: 0,
@@ -289,10 +287,8 @@ export struct SecondFloor {
             `User${Math.floor((Math.random() * 6) + 1)}`,
             `lastMsg${Math.floor((Math.random() * 6) + 1)}`);
       })
-      if ((this.floorHeight - Math.abs(this.offsetY)) <= this.expandFloorTriggerDistance) {
-        // 加载完成后回弹到一楼
-        this.scrollByTop();
-      }
+      // 加载完成后回弹到一楼
+      this.scrollByTop();
     }, UPDATE_TIME)
   }
 
@@ -301,7 +297,7 @@ export struct SecondFloor {
    */
   private scrollByTop(): void {
     this.backAnimator = animator.create({
-      duration: SCROLL_BY_TOP,
+      duration: 1000,
       easing: "linear",
       // 动画延时播放
       delay: 0,
