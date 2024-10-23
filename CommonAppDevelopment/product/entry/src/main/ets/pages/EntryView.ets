@@ -63,6 +63,13 @@ struct EntryView {
   private readonly EXIT_PRESS_BACK_DURATION: number = 1000; // 两次侧滑事件间隔时长
   private readonly OPEN_EMULATOR_TOAST_DURATION: number = 2000; // 模拟器打开应用toast提示时长
 
+  onPageShow(): void {
+    let shareImageUri: string | undefined = AppStorage.get('imageUri')
+    if (shareImageUri !== '' && shareImageUri !== undefined) {
+      DynamicsRouter.pushUri('shareimagepage/ShareImagePage')
+    }
+  }
+
   aboutToAppear(): void {
     // 存储初始数据用于搜索筛选
     AppStorage.setOrCreate('listData', this.listData);
