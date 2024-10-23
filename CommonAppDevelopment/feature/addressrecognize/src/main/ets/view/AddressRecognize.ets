@@ -52,19 +52,14 @@ export struct AddressRecognize {
   @State name: string = "";
   @State textError: string = ''
   @State address: string = "";
+  avoidAreaType: number = window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR;
   @State isShowPanel: boolean = false;
 
   aboutToAppear(): void {
     DialogUtil.setUIContext(this.getUIContext());
     GlobalContext.getContext().setObject('UIContext', this);
-    // 初始化窗口管理model
-    const windowStage: window.WindowStage | undefined = AppStorage.get('windowStage');
-    // 获取底部导航条高度
-    if (!windowStage) {
-      return;
-    }
-    windowStage.getMainWindow((_err, windowClass: window.Window) => {
-      const avoidArea = windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR);
+    window.getLastWindow(getContext(this)).then((window) => {
+      const avoidArea = window.getWindowAvoidArea(this.avoidAreaType);
       this.bottomHeight = px2vp(avoidArea.bottomRect.height);
     });
   }
