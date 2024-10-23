@@ -12,12 +12,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { MEMO_DATA } from '../model/MockData';
-import { MemoInfo } from '../model/MemoInfo';
+import { MEMO_DATA } from './MockData';
+import { MemoInfo } from './MemoInfo';
 import Constants from '../model/Constants';
 
 /**
  * 笔记内容视图
+ *
  */
 @Component
 export default struct MemoItem {
