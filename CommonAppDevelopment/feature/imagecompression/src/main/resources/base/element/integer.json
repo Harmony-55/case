@@ -107,6 +107,10 @@
     {
       "name": "image_compression_forty",
       "value": 40
+    },
+    {
+      "name": "image_compression_one_hundred_eighty",
+      "value": 180
     }
   ]
 }

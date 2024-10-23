@@ -14,143 +14,193 @@
  * limitations under the License.
  */
 
+import dataPreferences from '@ohos.data.preferences';
 import common from '@ohos.app.ability.common';
-import { JSON } from '@kit.ArkTS';
 import { logger } from '@ohos/common';
-import { Contact } from '../model/Contact';
+import { CategoryContact, Contact } from '../model/Contact';
 import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { promptAction } from '@kit.ArkUI';
 import { ContactDataSource } from '../model/DataSource';
-import {
-  taskPoolExecuteQuery,
-  taskPoolExecuteBatchInsert,
-  taskPoolExecuteInsert,
-  taskPoolExecuteDelete
-} from './TaskPool';
+import { getJsonData } from '../model/DataJson';
+import { taskPoolExecuteQuery, taskPoolExecuteBatchInsert } from './TaskPool';
+import { AddressBookList } from './AddressBookList';
+import { CommonConstants } from '../constant/CommonConstant';
 
 const context: common.Context = getContext(this).getApplicationContext();
-const TAG = '[index] Database';
-const DIVIDER_STROKE_WIDTH: number = 0.5; // 列表分割线宽度
-const LAYOUT_WEIGHT: number = 1; // 列表分配多余空间
 
-// 初始化通讯录数据
-let originalContact: Contact = {
-  'id': 1,
-  'name': 'Jack',
-  'phone': '18888888888'
-};
 
 @AppRouter({ name: "operaterdbintaskpool/OperateRDBInTaskPool" })
 @Component
 export struct OperateRDBInTaskPool {
-  @State dataArray: ContactDataSource = new ContactDataSource(); // 列表数据源
-  sourceData: Array<Contact> = []; // 批量插入数组
-  phoneNum: number = 18888888888; // 初始电话号码
+  // 搜索值
+  @State changeValue: string = '';
+  // 通讯录同步进度，进度条初始值为0
+  @State syncProgressValue: number = 0;
+  // 通讯录同步进度，进入页面默认同步
+  @State isHiddenProgress: Boolean = true;
+  // 通讯录同步进度，进入页面默认同步
+  @State isSyncAddressBookList: Boolean = true;
+  @State syncButtonEnable: boolean = true;
+  @State syncButtonString: ResourceStr = $r('app.string.operate_rdb_in_taskpool_sync_book');
+  // 搜索控制器
+  private controller: SearchController = new SearchController();
+  // 数据库
+  @State dataArray: Record<string, Contact[]> = {};
+  // 数据源
+  @State sourceArray: ContactDataSource = new ContactDataSource();
+  // A-Z索引数据
+  @StorageLink('categoryArray') categoryArray: Array<string> = [];
+  // 数据同步进度
+  @State currentValue: number = 0;
+  // 数据同步总数
+  private totalValue: number = 0;
 
   aboutToAppear(): void {
-    // 创建100条数据，供批量插入使用
-    for (let index = 0; index < 100; index++) {
-      this.sourceData.push({
-        'id': 1,
-        'name': 'Jack',
-        'phone': (this.phoneNum++).toString()
+    // 判断数据库是否同步当前json通讯录数据
+    dataPreferences.getPreferences(context, 'operateRDBInTaskPoolStore')
+      .then((preferences: dataPreferences.Preferences) => {
+        preferences.get('isSyncAddressBookList', false)
+          .then((isSyncAddressBookList: dataPreferences.ValueType) => {
+            if (isSyncAddressBookList) {
+              this.queryRDB()
+            } else {
+              this.isSyncAddressBookList = false
+            }
+          })
       });
-    }
   }
 
-  // 列表头部视图
-  @Builder
-  itemHead(text: ResourceStr) {
-    Text(text)
-      .fontSize($r('app.integer.operate_rdb_in_taskpool_head_font_size'))
-      .backgroundColor($r('app.color.operate_rdb_in_taskpool_head_background_color'))
-      .width('100%')
-      .padding($r('app.integer.operate_rdb_in_taskpool_head_padding'))
+  /*
+   * 查询数据库数据组装数据源
+   */
+  queryRDB() {
+    taskPoolExecuteQuery(context).then((contact: Array<Contact>) => {
+      this.dataArray = contact.reduce((accumulator, item) => {
+        // 如果类别不存在，则创建一个新的数组
+        if (!accumulator[item.category]) {
+          accumulator[item.category] = [];
+        }
+        // 将当前项添加到相应类别的数组中
+        accumulator[item.category].push(item);
+        return accumulator;
+      }, {} as Record<string, Contact[]>);
+
+      // 清空类别数组
+      this.categoryArray = [];
+
+      // 使用 Object.entries() 遍历键值对
+      Object.entries(this.dataArray).forEach(data => {
+        let categoryContact: CategoryContact = { category: data[0], itemsContact: data[1] }
+        this.categoryArray.push(data[0]);
+        this.sourceArray.pushData(categoryContact);
+      });
+    });
+  }
+
+  /*
+   * 从json文件同步数据到数据库（数据库批量插入，模仿大量数据分批插入）
+   */
+  syncAddressBookListData() {
+    this.totalValue = getJsonData('addressbook.json').length;
+    for (let i = 0; i < this.totalValue; i += 10) {
+      // 批量数据插入操作 （分批每10条为一个单位）
+      taskPoolExecuteBatchInsert(context, getJsonData('addressbook.json').slice(i, i + 10))
+        .then((insertNum: number) => {
+          if (insertNum === 0 || undefined) {
+            this.isHiddenProgress = true;
+            promptAction.showToast({ message: $r('app.string.operate_rdb_in_taskpool_sync_book_fail') });
+            return;
+          }
+          this.currentValue += insertNum;
+          if (this.currentValue === this.totalValue) {
+            this.syncButtonString = $r('app.string.operate_rdb_in_taskpool_sync_book_done');
+            setTimeout(() => {
+              this.isHiddenProgress = true;
+              this.isSyncAddressBookList = true;
+              this.syncButtonEnable = false;
+              this.queryRDB();
+              dataPreferences.getPreferences(context, 'operateRDBInTaskPoolStore')
+                .then((preferences: dataPreferences.Preferences) => {
+                  preferences.put('isSyncAddressBookList', true)
+                    .then(() => {
+                      preferences.flush()
+                    })
+                });
+            }, 1000);
+          }
+        });
+    }
   }
 
   build() {
-    Column() {
-      Flex({ justifyContent: FlexAlign.SpaceBetween }) {
-        // 单条数据插入按钮
-        Button('insert', { type: ButtonType.Normal, stateEffect: true })
-          .borderRadius($r('app.integer.operate_rdb_in_taskpool_button_border_radius'))
-          .backgroundColor($r('app.color.operate_rdb_in_taskpool_button_background_color'))
-          .width($r('app.integer.operate_rdb_in_taskpool_button_width'))
-          .height($r('app.integer.operate_rdb_in_taskpool_button_height'))
-          .onClick(async () => {
-            // 单条数据插入操作
-            taskPoolExecuteInsert(context, originalContact);
-          })
-        // 批量数据插入按钮
-        Button('batch insert', { type: ButtonType.Normal, stateEffect: true })
-          .borderRadius($r('app.integer.operate_rdb_in_taskpool_button_border_radius'))
-          .backgroundColor($r('app.color.operate_rdb_in_taskpool_button_background_color'))
-          .width($r('app.integer.operate_rdb_in_taskpool_button_width'))
-          .height($r('app.integer.operate_rdb_in_taskpool_button_height'))
-          .onClick(async () => {
-            // 批量数据插入操作
-            taskPoolExecuteBatchInsert(context, this.sourceData);
-          })
-        // 查询数据按钮
-        Button('query', { type: ButtonType.Normal, stateEffect: true })
-          .borderRadius($r('app.integer.operate_rdb_in_taskpool_button_border_radius'))
-          .backgroundColor($r('app.color.operate_rdb_in_taskpool_button_background_color'))
-          .width($r('app.integer.operate_rdb_in_taskpool_button_width'))
-          .height($r('app.integer.operate_rdb_in_taskpool_button_height'))
-          .onClick(async () => {
-            // 数据查询操作
-            taskPoolExecuteQuery(context).then((contact: Array<Contact>) => {
-              logger.info(TAG, 'then_result' + JSON.stringify(contact));
-              this.dataArray.clear();
-              this.dataArray.pushData(contact);
-            });
-          })
-      }
-      .width('100%')
-      .margin({ top: $r('app.integer.operate_rdb_in_taskpool_flex_margin') })
-      .padding({
-        left: $r('app.integer.operate_rdb_in_taskpool_flex_padding'),
-        right: $r('app.integer.operate_rdb_in_taskpool_flex_padding')
-      })
-
-      // 数据列表
-      List() {
-        ListItemGroup({ header: this.itemHead($r('app.string.operate_rdb_in_taskpool_list_name')) }) {
-          LazyForEach(this.dataArray, (item: Contact) => {
-            ListItem() {
-              Flex({ justifyContent: FlexAlign.SpaceBetween, alignItems: ItemAlign.Center }) {
-                Text("Id:" + item.id + '  Name:' + item.name + '  Phone:' + item.phone)
-                Image($r('app.media.operate_rdb_in_taskpool_close')).width(25).aspectRatio(1)
-                  .onClick(() => {
-                    // 数据删除操作
-                    taskPoolExecuteDelete(context, item).then((isDelete: boolean) => {
-                      if (isDelete) {
-                        // 数据库删除成功后 操作列表数据源
-                        this.dataArray.deleteData(item)
-                      }
-                    });
-                  })
-              }
-              .padding({
-                left: $r('app.integer.operate_rdb_in_taskpool_list_flex_padding'),
-                right: $r('app.integer.operate_rdb_in_taskpool_list_flex_padding')
-              })
-            }
-            .width('100%')
-            .height($r('app.integer.operate_rdb_in_taskpool_list_item_height'))
-          }, (item: Contact) => item.id.toString())
-        }
-        .divider({
-          strokeWidth: DIVIDER_STROKE_WIDTH,
-          color: $r('app.color.operate_rdb_in_taskpool_divider_color'),
-          startMargin: $r('app.integer.operate_rdb_in_taskpool_list_start_margin'),
-          endMargin: $r('app.integer.operate_rdb_in_taskpool_list_end_margin')
+    Stack() {
+      Column() {
+        // 搜索框
+        Search({
+          value: this.changeValue,
+          placeholder: $r('app.string.operate_rdb_in_taskpool_search_text'),
+          controller: this.controller
         })
+          .searchButton(CommonConstants.SEARCH_TEXT,
+            { fontColor: $r('app.color.operate_rdb_in_taskpool_search_button_color') })
+          .height($r('app.integer.operate_rdb_in_taskpool_search_height'))
+          .margin({
+            left: $r('app.integer.operate_rdb_in_taskpool_search_margin_left'),
+            right: $r('app.integer.operate_rdb_in_taskpool_search_margin_right')
+          })
+          .backgroundColor($r('app.color.operate_rdb_in_taskpool_search_background_color'))
+          .placeholderColor(Color.Grey)
+          .placeholderFont({ size: CommonConstants.SEARCH_TEXT_SIZE, weight: CommonConstants.SEARCH_TEXT_WEIGHT })
+          .textFont({ size: CommonConstants.SEARCH_TEXT_SIZE, weight: CommonConstants.SEARCH_TEXT_WEIGHT })
+          .visibility(this.isSyncAddressBookList ? Visibility.Visible : Visibility.Hidden)
+          .onSubmit((value: string) => {
+            // 如果没有输入数据，就使用占位符作为默认数据
+            promptAction.showToast({ message: $r('app.string.operate_rdb_in_taskpool_prompt_text') });
+            return;
+          })
+        // 通讯录列表
+        AddressBookList({ sourceArray: this.sourceArray })
+          .visibility(this.isSyncAddressBookList ? Visibility.Visible : Visibility.Hidden)
       }
-      .margin({ top: $r('app.integer.operate_rdb_in_taskpool_list_margin_top') })
-      .layoutWeight(LAYOUT_WEIGHT)
-      .sticky(StickyStyle.Header)
+      .width(CommonConstants.FULL_PERCENT)
+      .height(CommonConstants.FULL_PERCENT)
+
+      // 未同步数据的页面布局
+      if (!this.isSyncAddressBookList) {
+        Column({ space: CommonConstants.SYNC_COLUMN_SPACE }) {
+          // 同步进度条
+          Progress({ value: CommonConstants.PROGRESS_ORIGIN_VALUE, total: this.totalValue, type: ProgressType.Linear })
+            .height(CommonConstants.PROGRESS_HEIGHT)
+            .value(this.currentValue)
+            .color(Color.Green)
+            .borderColor(Color.Green)
+            .backgroundColor($r('app.color.operate_rdb_in_taskpool_progress_background_color'))
+            .borderColor(Color.Green)
+            .borderWidth(CommonConstants.BORDER_WIDTH_FINE)
+            .borderRadius(CommonConstants.BORDER_RADIUS_SLIGHT)
+            .margin({
+              left: $r('app.integer.operate_rdb_in_taskpool_progress_margin_left'),
+              right: $r('app.integer.operate_rdb_in_taskpool_progress_margin_right')
+            })
+            .visibility(this.isHiddenProgress ? Visibility.Hidden : Visibility.Visible)
+          // 同步按钮
+          Button(this.syncButtonString, { type: ButtonType.Capsule })
+            .backgroundColor($r('app.color.operate_rdb_in_taskpool_sync_button_color'))
+            .width($r('app.integer.operate_rdb_in_taskpool_sync_button_width'))
+            .height($r('app.integer.operate_rdb_in_taskpool_sync_button_height'))
+            .enabled(this.syncButtonEnable)
+            .visibility(this.isSyncAddressBookList ? Visibility.Hidden : Visibility.Visible)
+            .onClick(() => {
+              this.syncButtonEnable = false;
+              this.syncButtonString = $r('app.string.operate_rdb_in_taskpool_sync_book_loading');
+              this.isHiddenProgress = false;
+              this.syncAddressBookListData();
+            })
+        }
+        .zIndex(CommonConstants.Z_INDEX)
+        .width(CommonConstants.FULL_PERCENT)
+        .height($r('app.integer.operate_rdb_in_taskpool_sync_height'))
+      }
     }
-    .width('100%')
-    .height('100%')
   }
 }

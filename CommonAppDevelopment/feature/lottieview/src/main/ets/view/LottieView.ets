@@ -14,27 +14,29 @@
  */
 
 import lottie, { AnimationItem } from '@ohos/lottie';
-import { FunctionDescription } from '@ohos/base';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 const FRAME_START: number = 60; // 动画播放的起始帧
 const FRAME_END: number = 120; // 动画播放的终止帧
 const TEXT_DATA_LENGTH: number = 3; // 可变文本数据的长度
 
 /**
- * 页面一进来，在onReady函数中执行lottie.loadAnimation来加载动画，默认不自动播放，
- * 点击加载的动画卡片，动画播放，并叠加点击的次数，最后根据(点击的次数%文本数据的数组长度)来更新响应动画的文本。
+ * 功能描述: Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Effects软件通过Bodymovin插件导出的json格式的动画，
+ * 并在移动设备上进行本地渲染， 可以在各种屏幕尺寸和分辨率上呈现，并且支持动画的交互性，通过添加触摸事件或其他用户交互操作，使动画更加生
+ * 动和具有响应性
+ *
+ * 推荐场景: 使用lottie组件的场景
+ *
+ * 核心组件:
+ * 1. lottie
+ *
+ * 实现步骤:
+ * 1. 加载lottie模块，通过Canvas的onReady函数加载动画
  */
-@AppRouter({ name: "lottieview/LottieView" })
 @Preview
 @Component
 export struct LottieView {
   build() {
     Column() {
-      FunctionDescription({
-        title: $r('app.string.lottie_view_lottie_title'),
-        content: $r('app.string.lottie_view_lottie_content')
-      })
       // Lottie动画
       LottieAnimation()
     }
@@ -45,7 +47,7 @@ export struct LottieView {
     // 扩展至所有非安全区域
     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
     .backgroundImageSize(ImageSize.Cover)
-    .padding($r('app.string.ohos_id_card_padding_start'))
+    .padding($r('app.string.lottie_view_card_padding_start'))
   }
 }
 
@@ -90,8 +92,8 @@ struct LottieAnimation {
       Canvas(this.politeChickyController)
         .width($r('app.integer.lottie_view_canvas_size'))
         .height($r('app.integer.lottie_view_canvas_size'))
-        .backgroundColor($r('app.color.ohos_id_color_palette2'))
-        .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
+        .backgroundColor($r('app.color.lottie_view_color_palette2'))
+        .borderRadius($r('app.string.lottie_view_corner_radius_default_m'))
         .onReady(() => {
           // TODO:知识点:必须要Canvas组件初始化之后才能执行lottie.loadAnimation方法去加载动画。
           this.initAnimation();
@@ -102,9 +104,9 @@ struct LottieAnimation {
         })
       // 响应动画的文本
       Text(this.textArray[this.times % TEXT_DATA_LENGTH])
-        .fontSize($r('app.string.ohos_id_text_size_headline'))
-        .margin($r('app.string.ohos_id_elements_margin_vertical_m'))
+        .fontSize($r('app.string.lottie_view_text_size_headline'))
+        .margin($r('app.string.lottie_view_elements_margin_vertical_m'))
         .fontColor(Color.White)
-    }.margin({ top: $r('app.string.ohos_id_elements_margin_vertical_l') })
+    }.margin({ top: $r('app.string.lottie_view_elements_margin_vertical_l') })
   }
 }

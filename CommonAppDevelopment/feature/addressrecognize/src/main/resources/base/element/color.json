@@ -11,6 +11,18 @@
     {
       "name": "recognize_background",
       "value": "#fff8f3f3"
+    },
+    {
+      "name": "loading_mask_color",
+      "value": "#00000000"
+    },
+    {
+      "name": "orange",
+      "value": "#ff5000"
+    },
+    {
+      "name": "secondary",
+      "value": "#f1f3f5"
     }
   ]
 }

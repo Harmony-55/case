@@ -16,28 +16,33 @@
 import componentSnapshot from '@ohos.arkui.componentSnapshot';
 import { image } from '@kit.ImageKit';
 import fs from '@ohos.file.fs';
-import { logger } from '@ohos/base';
-import { AppRouter } from '@ohos/dynamicsrouter';
 import { MyNodeController, MyRenderNode } from '../model/RenderNodeModel';
+import { logger } from '../util/Logger';
 
 const TAG = 'HandWritingToImageView';
 const LAYOUT_WEIGHT: number = 1; // 属性layoutWeight设置为1，自动分配剩余空间
 const NODE_CONTAINER_ID = 'root'; // 组件NodeContainer的id
 
 /**
+ * 功能描述: 本示例使用drawing库的Pen和Path结合NodeContainer组件实现手写绘制功能。手写板上完成绘制后，通过调用image库的
+ * packToFile和packing接口将手写板的绘制内容保存为图片，并将图片文件保存在应用沙箱路径中
+ *
+ * 推荐场景: 手写签名、绘画
+ *
+ * 核心组件:
+ * 1. MyNodeController
+ *
  * 实现步骤：
- *  1. 创建NodeController的子类MyNodeController，用于获取根节点的RenderNode和绑定的NodeContainer组件宽高。
- *  2. 创建RenderNode的子类MyRenderNode，初始化画笔和绘制path路径。
- *  3. 创建变量currentNode用于存储当前正在绘制的节点，变量nodeCount用来记录已挂载的节点数量。
- *  4. 创建自定义节点容器组件NodeContainer，接收MyNodeController的实例，将自定义的渲染节点挂载到组件上，实现自定义绘制。
- *  5. 在NodeContainer组件的onTouch回调函数中，手指按下创建新的节点并挂载到rootRenderNode，nodeCount加一，手指移动更新节点中的path对象，绘制移动轨迹，并将节点重新渲染。
- *  6. rootRenderNode调用getChild方法获取最后一个挂载的子节点，再使用removeChild方法移除，实现撤销上一笔的效果。
- *  7. 使用clearChildren清除当前rootRenderNode的所有子节点，实现画布重置，nodeCount清零。
- *  8. 使用componentSnapshot.get获取组件NodeContainer的PixelMap对象，用于保存图片。
- *  9. ImagePacker.packToFile()可直接将PixelMap对象写入为图片；ImagePacker.packing()可获取图片的ArrayBuffer数据，再使用fs将数据写入为图片。
+ *  1. 创建NodeController的子类MyNodeController，用于获取根节点的RenderNode和绑定的NodeContainer组件宽高
+ *  2. 创建RenderNode的子类MyRenderNode，初始化画笔和绘制path路径
+ *  3. 创建变量currentNode用于存储当前正在绘制的节点，变量nodeCount用来记录已挂载的节点数量
+ *  4. 创建自定义节点容器组件NodeContainer，接收MyNodeController的实例，将自定义的渲染节点挂载到组件上，实现自定义绘制
+ *  5. 在NodeContainer组件的onTouch回调函数中，手指按下创建新的节点并挂载到rootRenderNode，nodeCount加一，手指移动更新节点中的path对象，绘制移动轨迹，并将节点重新渲染
+ *  6. rootRenderNode调用getChild方法获取最后一个挂载的子节点，再使用removeChild方法移除，实现撤销上一笔的效果
+ *  7. 使用clearChildren清除当前rootRenderNode的所有子节点，实现画布重置，nodeCount清零
+ *  8. 使用componentSnapshot.get获取组件NodeContainer的PixelMap对象，用于保存图片
+ *  9. ImagePacker.packToFile()可直接将PixelMap对象写入为图片；ImagePacker.packing()可获取图片的ArrayBuffer数据，再使用fs将数据写入为图片
  */
-
-@AppRouter({ name: "handwritingtoimage/HandWritingToImageView" })
 @Component
 export struct HandWritingToImageView {
   @State filePath: string = ''; // 保存图片后的文件路径
@@ -133,7 +138,7 @@ export struct HandWritingToImageView {
     .height('100%')
     .alignItems(HorizontalAlign.Center)
     .padding($r('app.integer.hand_writing_view_padding'))
-    .backgroundColor($r('app.color.ohos_id_color_background'))
+    .backgroundColor($r('app.color.hand_writing_color_background'))
   }
 
   /**

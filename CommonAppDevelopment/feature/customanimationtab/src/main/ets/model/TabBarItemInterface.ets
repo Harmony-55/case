@@ -17,7 +17,6 @@ import { BaseInterface } from './BaseInterface';
 /**
  * 页签信息接口
  *
- * @since 1.0
  */
 export interface TabBarItemInterface extends BaseInterface {
   // 页签自身索引

@@ -12,16 +12,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
-/** 实现步骤
- 1.利用AVrecord录制音频病获取音频振幅
- 2.利用振幅的变化，换算出column的height并加上动画效果。
- 3.使用AVplayer播放录制的音频文件。
- */
 import common from '@ohos.app.ability.common';
 import { Permissions } from '@ohos.abilityAccessCtrl';
 import { CommonConstants as Const } from '../common/CommonConstants';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { VerifyModeEnum } from '../enums/VerifyModeEnum';
 import { promptAction, window } from '@kit.ArkUI';
 import { Message, messageList } from '../models/Message';
@@ -34,8 +27,19 @@ import { getMode, reqPermissionsFromUser } from '../utils/RecordUtil';
 // 获取麦克风权限
 const permissions: Array<Permissions> = ['ohos.permission.MICROPHONE'];
 
-
-@AppRouter({ name: "voicerecordynamiceffect/GestureGroupExample" })
+/**
+ * 功能描述: 本示例使用AVrecord录制音频和AVrecord的getAudioCapturerMaxAmplitude接口获取振幅实现UI动效;使用AVplayer播放音频
+ *
+ * 推荐场景: 语音录制场景
+ *
+ * 核心组件:
+ * 1. AudioRecorder
+ *
+ * 实现步骤:
+ * 1. 利用AVrecord录制音频病获取音频振幅
+ * 2. 利用振幅的变化，换算出column的height并加上动画效果
+ * 3. 使用AVplayer播放录制的音频文件
+ */
 @Component
 export struct GestureGroupExample {
   @State bottomHeight: number = 0; // 底部系统导航栏高度

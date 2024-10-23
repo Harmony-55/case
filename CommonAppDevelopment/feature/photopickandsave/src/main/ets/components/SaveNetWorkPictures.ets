@@ -16,10 +16,8 @@
 import http from '@ohos.net.http';
 import ResponseCode from '@ohos.net.http';
 import image from '@ohos.multimedia.image';
-import { BusinessError } from '@ohos.base'
+import { BusinessError } from '@ohos.base';
 import common from '@ohos.app.ability.common';
-import abilityAccessCtrl from '@ohos.abilityAccessCtrl';
-import type { Permissions } from '@ohos.abilityAccessCtrl';
 import photoAccessHelper from '@ohos.file.photoAccessHelper';
 import fs from '@ohos.file.fs';
 import promptAction from '@ohos.promptAction';
@@ -46,8 +44,7 @@ export struct SaveNetWorkPictures {
    * 通过http的request方法从网络下载图片资源
    */
   async getPicture() {
-    http.createHttp()
-      // 显示网络图片的地址
+    http.createHttp()// 显示网络图片的地址
       .request('https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/variablewatch/src/main/resources/base/media/variablewatch_grape.png',
         (error: BusinessError, data: http.HttpResponse) => {
           if (error) {

@@ -10,69 +10,78 @@
 
 **使用说明**
 
-1. 点击图片识别，选择拍照或者从相册选择照片。
+1. 点击【新增地址】后，再点击【图片识别】，选择拍照或者从相册选择照片。
 2. 选择照片后，拖动裁剪框，截取带有地址信息的图片区域。
-3. 点击完成，自动调用recognizeText方法，识别图片中的文本。
-4. 点击【地址转换】，调用textProcessing进行文字智能转换并填充到联系人信息中。
+3. 点击【完成】，自动调用recognizeText方法，识别图片中的文本。
+4. 点击【识别】，调用textProcessing进行文字智能转换并填充到联系人信息中。
 
 
 ### 实现思路
 
 1. 点击图片识别，绑定一个bindSheet，弹出菜单半模态。
 ```typescript
-  Button($r('app.string.recognize_image_button'))
-   .height($r('app.integer.recognize_button_height'))
-   .fontSize($r('app.integer.font_size_10'))
-   .fontColor(Color.Black)
-   .backgroundColor(Color.White)
-   .borderWidth(CommonConstants.MIN_BORDER_WIDTH)
-   .borderColor($r('app.color.recognize_background'))
-   .borderRadius($r('app.integer.length_twenty'))
-   .onClick(() => {
-     this.showMenu = true;
-   })
-   .bindSheet($$this.showMenu, this.builderMenus(), {
-     height: $r('app.integer.bind_sheet_height'),
-     borderStyle: {},
-     backgroundColor: Color.White,
-     showClose: false
-   })
+  Button() {
+    Row({ space: CommonConstants.SPACE_GAP_2 }) {
+      Image($r('app.media.ic_public_camera'))
+        .width($r('app.integer.icon_size_md'))
+        .aspectRatio(1)
+      Text($r('app.string.recognize_image_button'))
+        .fontSize($r('app.integer.font_size_12'))
+        .fontColor(Color.Black)
+    }
+    .padding({ left: $r('app.integer.padding_6'), right: $r('app.integer.padding_6') })
+    .height($r('app.integer.recognize_button_height'))
+  }
+  .type(ButtonType.Normal)
+  .backgroundColor($r('app.color.secondary'))
+  .borderColor($r('app.color.recognize_background'))
+  .onClick(() => {
+    this.showMenu = true;
+  })
+  .borderWidth(CommonConstants.MIN_BORDER_WIDTH)
+  .borderRadius($r('app.integer.border_radius_sm'))
+  .bindSheet($$this.showMenu, this.builderMenus(), {
+    height: $r('app.integer.bind_sheet_height'),
+    backgroundColor: Color.White,
+    showClose: false
+  })
+  
+@Builder
+builderMenus() {
+  Column() {
+    Text($r('app.string.take_photo_button'))
+      .margin($r('app.integer.length_ten'))
+      .fontSize($r('app.integer.font_size_16'))
+      .onClick(() => {
+        this.showMenu = false;
+        this.takePhoto();
+      })
 
-  @Builder
-  builderMenus() {
-    Column() {
-      Text($r('app.string.take_photo_button'))
-        .margin($r('app.integer.length_ten'))
-        .fontSize($r('app.integer.font_size_20'))
-        .onClick(() => {
-          this.showMenu = false;
-          this.takePhoto();
-        })
+    Divider().height(CommonConstants.DIVIDER_HEIGHT).color($r('app.color.divider_color'));
 
-      Divider().height(CommonConstants.DIVIDER_HEIGHT).color($r('app.color.divider_color'));
+    Text($r('app.string.picker_button'))
+      .margin($r('app.integer.length_ten'))
+      .fontSize($r('app.integer.font_size_16'))
+      .onClick(() => {
+        this.showMenu = false;
+        this.imagePicker();
+      })
 
-      Text($r('app.string.picker_button'))
-        .margin($r('app.integer.length_ten'))
-        .fontSize($r('app.integer.font_size_20'))
-        .onClick(() => {
-          this.showMenu = false;
-          this.imagePicker();
-        })
+    Divider().height(CommonConstants.DIVIDER_HEIGHT).color($r('app.color.divider_color'));
 
-      Divider().height(CommonConstants.DIVIDER_HEIGHT).color($r('app.color.divider_color'));
+    Text($r('app.string.cancel_button'))
+      .margin($r('app.integer.length_ten'))
+      .fontSize($r('app.integer.font_size_16'))
+      .onClick(() => {
+        this.showMenu = false;
+      })
 
-      Text($r('app.string.cancel_button'))
-        .margin($r('app.integer.length_ten'))
-        .fontSize($r('app.integer.font_size_20'))
-        .onClick(() => {
-          this.showMenu = false;
-        })
-
-      Divider().height(CommonConstants.DIVIDER_HEIGHT).color($r('app.color.divider_color'));
-   }
-   .width($r('app.string.width_percent_full'))
-      .height($r('app.integer.menu_height'))
+    Divider().height(CommonConstants.DIVIDER_HEIGHT).color($r('app.color.divider_color'));
+  }
+  .width($r('app.string.width_percent_full'))
+    .height($r('app.integer.menu_height'))
 }
+
 ```
 2. 点击【从相册选择】打开图库，选择一张带有地址信息的照片，选择完照片打开照片裁剪弹窗界面。也可以选择拍照获取带地址的图片。
 ```typescript
@@ -275,7 +284,7 @@ recognizeImageToText(pixelMap: image.PixelMap) {
    }, CommonConstants.TOAST_DURATION);
 }  
 ```
-5. 点击【地址转换】，调用AI接口智能将文本内容转换为姓名、电话、地址等信息，填充到联系人信息。
+5. 点击【识别】，调用AI接口智能将文本内容转换为姓名、电话、地址等信息，填充到联系人信息。
 
 ```typescript
 /**

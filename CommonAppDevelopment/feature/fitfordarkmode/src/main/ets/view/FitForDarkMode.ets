@@ -15,9 +15,8 @@
 import { GoodsList } from './GoodsList';
 import ConfigurationConstant from '@ohos.app.ability.ConfigurationConstant';
 import window from '@ohos.window';
-import { logger } from '@ohos/base';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { promptAction } from '@kit.ArkUI';
+import { logger } from '../utils/Logger';
 
 /**
  * 实现步骤：
@@ -37,10 +36,9 @@ const IMAGE_ASPECT_RATIO: number = 1; // 图片的宽高比
 const LAYOUT_WEIGHT: number = 1; // 自适应占满父容器Column剩余空间
 const OPACITY: number = 0.6; // 字体设置透明度
 
-@AppRouter({ name: "fitfordarkmode/FitForDarkMode" })
 @Preview
 @Component
-export struct FitForDarkMode {
+export struct FitForDarkModeComponent {
   @State banner: ResourceStr = '';
   // @StorageProp + @Watch 获取并监听当前颜色模式
   @StorageProp('currentColorMode') @Watch('onColorModeChange') currentMode: number = 0;

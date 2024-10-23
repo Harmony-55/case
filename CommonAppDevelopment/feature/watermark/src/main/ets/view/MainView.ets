@@ -18,13 +18,12 @@ import photoAccessHelper from '@ohos.file.photoAccessHelper';
 import fs from '@ohos.file.fs';
 import promptAction from '@ohos.promptAction';
 import common from '@ohos.app.ability.common';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { display } from '@kit.ArkUI';
-import { logger } from '@ohos/base';
 import { createWaterMarkView } from './WaterMarkView';
 import { FeatureData, ImageData } from '../model/MockData';
 import { DataType, FeatureDataType } from '../model/DataType';
-import {MP4Parser, ICallBack} from "@ohos/mp4parser";
+import { ICallBack, MP4Parser } from '@ohos/mp4parser';
+import { logger } from '../utils/Logger';
 
 const CONTEXT: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
 const DURATION: number = 300;
@@ -33,13 +32,12 @@ const DURATION: number = 300;
  * 本示例主要从两个方面添加水印，一方面Canvas组件绘制水印，然后将水印组件通过overlay属性将水印作为浮层放置在页面中，另一方面获取初始图片的pixelMap对象，
  * 通过OffscreenCanvas绘制水印，并生成一个新的pixelMap对象进行保存。
  */
-@AppRouter({ name: "watermark/MainView" })
 @Component
-export struct MainView {
+export struct MainViewComponent {
   @State imageDataSource: DataType[] = ImageData;
   @State imageScale: number = 1; // 初始化放大比例
   @State pixelMap: image.PixelMap | undefined = undefined; // pixelMap对象
-  @State source: Resource = $r("app.media.water_mark_image_1");
+  @State source: Resource = $r('app.media.water_mark_image_1');
   @State currentIndex: number = 0;
   @State isShow: boolean = false; // 控制班模态页面的显示
   @State translateY: number = 0;
@@ -126,34 +124,33 @@ export struct MainView {
     })
   }
 
+  writeFile(filePath: string, buffer: ArrayBuffer | string) {
+    let file = fs.openSync(filePath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+    fs.truncateSync(file.fd);
+    fs.writeSync(file.fd, buffer);
+    fs.closeSync(file.fd);
+  }
+
   async addVideoWaterMark() {
-    let getLocalDirPath = getContext(this).cacheDir + "/";
+    let getLocalDirPath = getContext(this).cacheDir + '/';
 
-    let videoBuffer: ArrayBuffer = this.uint8ArrayToBuffer(getContext(this).resourceManager.getMediaContentSync($r("app.media.water_mark_video_1")));
-    let cacheVideoPath = getLocalDirPath + "testVideo.mp4";
+    let videoBuffer: ArrayBuffer = this.uint8ArrayToBuffer(getContext(this).resourceManager.getMediaContentSync($r('app.media.water_mark_video_1')));
+    let cacheVideoPath = getLocalDirPath + 'testVideo.mp4';
 
-    let waterMarkBuffer: ArrayBuffer = this.uint8ArrayToBuffer(getContext(this).resourceManager.getMediaContentSync($r("app.media.water_mark")));
-    let cacheWaterMarkPath = getLocalDirPath + "testWaterMark.png";
+    let waterMarkBuffer: ArrayBuffer = this.uint8ArrayToBuffer(getContext(this).resourceManager.getMediaContentSync($r('app.media.water_mark')));
+    let cacheWaterMarkPath = getLocalDirPath + 'testWaterMark.png';
+    let outVideoPath: string = getLocalDirPath + 'outVideo.mp4';
 
-    let cacheVideo = fs.openSync(cacheVideoPath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-    fs.truncateSync(cacheVideo.fd);
-    fs.writeSync(cacheVideo.fd, videoBuffer);
-    fs.closeSync(cacheVideo.fd);
+    this.writeFile(cacheVideoPath, videoBuffer);
 
-    let cacheWaterMark = fs.openSync(cacheWaterMarkPath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-    fs.truncateSync(cacheWaterMark.fd);
-    fs.writeSync(cacheWaterMark.fd, waterMarkBuffer);
-    fs.closeSync(cacheWaterMark.fd);
+    this.writeFile(cacheWaterMarkPath, waterMarkBuffer);
 
-    let outVideoPath: string = getLocalDirPath + "outVideo.mp4";
-    let outVideoFile = fs.openSync(outVideoPath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-    fs.truncateSync(outVideoFile.fd);
-    fs.close(outVideoFile.fd);
+    this.writeFile(outVideoPath, '');
 
     let ffmpegCmd = `ffmpeg -y -i ${cacheVideoPath} -loop 1 -i ${cacheWaterMarkPath} -filter_complex [1:v]rotate=a='t*PI*0.5':ow='rotw(PI/4)':oh='roth(PI/4)':fillcolor='none'[out],[0:v][out]overlay=x=50:y=50:shortest=1 ${outVideoPath}`;
     let phAccessHelper = photoAccessHelper.getPhotoAccessHelper(CONTEXT);
     let photoType: photoAccessHelper.PhotoType = photoAccessHelper.PhotoType.VIDEO;
-    let uri = "";
+    let uri = '';
     uri = await phAccessHelper.createAsset(photoType, 'mp4');
 
     let callBack: ICallBack = {
@@ -164,10 +161,7 @@ export struct MainView {
         fs.readSync(filet.fd, buf);
         fs.close(filet.fd);
         try {
-          let filett = fs.openSync(uri, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-          fs.truncateSync(filett.fd);
-          fs.writeSync(filett.fd, buf);
-          fs.closeSync(filett.fd);
+          this.writeFile(uri, buf);
         } catch (err) {
           console.error(`createAsset failed, error: ${err.code}, ${err.message}`);
         }
@@ -375,7 +369,7 @@ export struct MainView {
       .justifyContent(FlexAlign.SpaceBetween)
 
       Row() {
-        Image($r("app.media.water_mark_chat"))
+        Image($r('app.media.water_mark_chat'))
           .width($r('app.integer.water_mark_share_image_size'))
           .height($r('app.integer.water_mark_share_image_size'))
           .borderRadius($r('app.integer.water_mark_share_image_border_radius'))

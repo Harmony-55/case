@@ -19,7 +19,7 @@
     ],
     "buildModeSet": [
       {
-        "name": "debug",
+        "name": "debug"
       },
       {
         "name": "release"
@@ -624,6 +624,10 @@
     {
       "name": "mapthumbtack",
       "srcPath": "./feature/mapthumbtack"
+    },
+    {
+      "name": "patternlock",
+      "srcPath": "./feature/patternlock"
     }
   ]
 }

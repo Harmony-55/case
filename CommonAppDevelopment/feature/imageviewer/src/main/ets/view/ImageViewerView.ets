@@ -15,22 +15,25 @@
 
 
 /**
- * 思路：
+ * 使用缩放图片组件样例
+ *
+ * 核心组件:
+ * 1. ImageItemView
+ *
+ * 实现步骤:
  * 1. 使用matrix实现图片的缩放
  * 2. 使用offset实现组件的偏移
  * 3. 提前计算图片属性以便对组件属性进行设置
  * 4. Image.objectFile使用Cover以便图片能够超出其父组件显示（而不撑大父组件）——供增强需求：多张图片切换使用
  */
 
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { common } from '@kit.AbilityKit';
 import { ImageViewerConstants } from '../constants/ImageViewerConstants';
 import { CommonLazyDataSourceModel } from '../model/CommonLazyDataSourceModel';
 import { ImageItemView } from './ImageItemView';
 
-@AppRouter({ name: "imageviewer/ImageViewerView" })
 @Component
-export struct ImageViewerView {
+export struct ImageViewerViewComponent {
   @State isEnableSwipe: boolean = true;
   @Provide bgc: Color = Color.White;
   imageDataSource: CommonLazyDataSourceModel<string> = new CommonLazyDataSourceModel();

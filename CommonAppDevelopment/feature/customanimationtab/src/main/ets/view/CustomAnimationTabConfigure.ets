@@ -20,9 +20,9 @@ export class CustomAnimationTabConfigure {
   // 背景条最大偏移距离(单位: px)
   static readonly INDICATOR_MAX_LEFT = 90;
   // 页签宽度
-  static readonly LIST_ITEM_WIDTH = 70;
+  static readonly LIST_ITEM_WIDTH = 100;
   // 背景条宽度
-  static readonly INDICATOR_WIDTH = 70;
+  static readonly INDICATOR_WIDTH = 100;
   // tab标题
   static readonly DEFAULT_BASE_TAB = "全部";
   // tab标题

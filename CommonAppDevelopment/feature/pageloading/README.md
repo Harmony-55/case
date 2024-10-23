@@ -31,7 +31,25 @@ build() {
   .backgroundColor(Color.White)
 }
 ```
-2. 为了模拟真实的网络加载情景，设置了5秒的延迟加载机制。在页面初次加载后的5秒钟内，isLoading变量保持为true，保持加载页的展示。当5秒时限到达时，将isLoading变量的值更新为false，代表加载状态的loadingHUD将会消失，真正的加载结果CommodityList商品列表页面便会呈现出来。
+2. 使用Canvas播放lottie动画以及Progress组件实现进度条
+```javascript
+Canvas(this.politeChickyController)
+  .width($r('app.integer.lottie_view_canvas_size'))
+  .height($r('app.integer.lottie_view_canvas_size'))
+  .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
+  .onReady(() => {
+    // TODO:知识点:必须要Canvas组件初始化之后才能执行lottie.loadAnimation方法去加载动画。
+    this.initAnimation();
+  })
+Row() {
+  Progress({ value: this.nowProgress, total: 100, type: ProgressType.Linear })
+    .style({ strokeWidth: 10, enableSmoothEffect: true })
+    .color(this.gradientColor)
+}
+.width('60%')
+.margin({ top: $r('app.integer.lottie_view_canvas_height') })
+```
+3. 为了模拟真实的网络加载情景，设置了5秒的延迟加载机制。在页面初次加载后的5秒钟内，isLoading变量保持为true，保持加载页的展示。当5秒时限到达时，将isLoading变量的值更新为false，代表加载状态的loadingHUD将会消失，真正的加载结果CommodityList商品列表页面便会呈现出来。
 ```javascript
 aboutToAppear(): void { 
   // 模拟网络请求操作，请求网络3秒后得到数据，通知组件，变更列表数据
@@ -40,7 +58,7 @@ aboutToAppear(): void {
   }, MILLISECONDS);
 }
 ```
-3. CommodityList商品列表页面采用[RelativeContainer](src/main/ets/view/CommodityList.ets)相对布局组件，容器内子组件区分水平方向，垂直方向，子组件可以将容器或者其他子组件设为锚点。
+4. CommodityList商品列表页面采用[RelativeContainer](src/main/ets/view/CommodityList.ets)相对布局组件，容器内子组件区分水平方向，垂直方向，子组件可以将容器或者其他子组件设为锚点。
 ```javascript
 RelativeContainer() {
   // 商品图片

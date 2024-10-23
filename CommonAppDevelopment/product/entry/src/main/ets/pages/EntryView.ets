@@ -30,6 +30,7 @@ const CANCEL_ROUTE_TITLE: string[] =
     'dynamicattributes/ShoppingCart', 'dynamicattributes/Details',
     'bottomdrawerslidecase/BottomDrawerSlideCase', 'danmakuplayer/DanmakuVideoDemo',
     'effectKit/MainPage', 'videoscreendirectionswitching/VideoScreenDirectionSwitching',
+    'operaterdbintaskpool/AddressBookDetail', 'operaterdbintaskpool/AddressBookEdit',
     'videolistautoplay/VideoListAutoplay', 'imagecompression/ImageCompression',
     'statusbaranimation/StatusBarAnimation', 'statusbaranimation/StatusBarAnimation',
     'collapsemenu/ArticleWebComponent',
@@ -203,7 +204,7 @@ struct EntryView {
       Row() {
         Row() {
           Column() {
-            Image($r('app.media.ic_public_arrow_left'))
+            Image($r("app.media.operate_rdb_in_taskpool_arrow_left"))
               .width($r('app.integer.nav_destination_title_image_size'))
           }
           .onClick(() => {
