@@ -13,11 +13,11 @@
  * limitations under the License.
  */
 
-import { NavigationBarContent } from './components/NavigationBarContent';
-import { BottomBarContent } from './components/BottomBarContent';
-import { SessionTabContent } from './components/SessionContent';
+import { NavigationBarContent } from './subpageComponents/NavigationBarContent';
+import { BottomBarContent } from './subpageComponents/BottomBarContent';
+import { SessionTabContent } from './subpageComponents/SessionContent';
 import { SESSION_LIST } from '../datasource/DataSource';
-import { SessionData } from '../datasource/GroupAvatarModel';
+import { SessionData } from '../datasource/DataModel';
 import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 /**

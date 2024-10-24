@@ -12,42 +12,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { image } from '@kit.ImageKit';
+import { image } from "@kit.ImageKit";
 
 /**
- * 群头像数据结构
+ * 群头像数据源
  */
 export interface GroupAvatarModel {
+  // 图片资源
   src: ResourceStr | image.PixelMap;
+  // 图片宽度
   width: number;
+  // 图片高度
   height: number;
-}
-
-/**
- * 好友数据结构
- */
-export interface PersonData {
-  wid: string; // 用户wid
-  headImg: ResourceStr | image.PixelMap // 头像
-  name: string // 用户昵称
-}
-
-
-/**
- * 会话数据结构
- */
-export interface SessionData {
-  wid: string; // 用户wid
-  headImg: ResourceStr | image.PixelMap; // 头像
-  name: string; // 用户昵称
-  lastMsg: string; // 最后一条消息简要内容
-}
-
-/**
- * 底部Tab栏数据结构
- */
-export interface TabItem{
-  imgSrcNomral: ResourceStr;
-  imgSrcPress: ResourceStr;
-  tabText: ResourceStr;
 }

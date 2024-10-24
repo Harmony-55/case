@@ -19,7 +19,7 @@
 
 利用组件截图能力获取群头像绘制组件图像。当组件的visibility属性不为None时，均可进行组件截图。
 
-1. 通过选择的数据，组装群头像布局组件数据。源码参考[CustomLoadingComponent.ets](./src/main/ets/view/components/CustomLoadingComponent.ets)
+1. 通过选择的数据，组装群头像布局组件数据。源码参考[GroupAvatarComponent.ets](src/main/ets/view/GroupAvatarComponent/GroupAvatarComponent.ets)
 
 ```typescript
 /**
@@ -103,7 +103,7 @@ function divideGroupBySize(personData: PersonData[], rowSize: number): GroupAvat
 }
 ```
 
-2. 通过嵌套两层ForEach组件，实现纵向与横向的线性布局。源码参考[CustomLoadingComponent.ets](./src/main/ets/view/components/CustomLoadingComponent.ets)
+2. 通过嵌套两层ForEach组件，实现纵向与横向的线性布局。源码参考[GroupAvatarComponent.ets](src/main/ets/view/GroupAvatarComponent/GroupAvatarComponent.ets)
 
 ```typescript
 // 绘制组件，用于绘制群组头像
@@ -138,7 +138,7 @@ function RowComponent(imageArray: GroupAvatarModel[]) {
 }
 ```
 
-3. 使用Stack组件与visibility属性控制组件不显示，设置id属性，用于后续的组件截图操作。源码参考[CustomLoadingComponent.ets](./src/main/ets/view/components/CustomLoadingComponent.ets)
+3. 使用Stack组件与visibility属性控制组件不显示，设置id属性，用于后续的组件截图操作。源码参考[GroupAvatarComponent.ets](src/main/ets/view/GroupAvatarComponent/GroupAvatarComponent.ets)
 
 ```typescript
 // 使用堆叠组件，实现绘制组件在loading动画后执行
@@ -160,14 +160,25 @@ Stack() {
 }
 ```
 
-4. 使用[@ohos.arkui.componentSnapshot](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-arkui-componentsnapshot-V5)接口实现组件截图，并获取群头像资源。源码参考[GroupAvatarAddPage.ets](./src/main/ets/view/GroupAvatarAddPage.ets)
+4. 使用[@ohos.arkui.componentSnapshot](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-arkui-componentsnapshot-V5)接口实现组件截图，并获取群头像资源。源码参考[GroupAvatarComponent.ets](src/main/ets/view/GroupAvatarComponent/GroupAvatarComponent.ets)
 
 ```typescript
-this.getUIContext()
-  .getComponentSnapshot()
-  .get('avatar_group', (error: Error, pixelMap: image.PixelMap) => {
-    ...
+/**
+ * 截图封装接口
+ *
+ * @param { UIContext } uiContext - UIContext对象
+ * @param { string } componentId - 需要截图的组件ID
+ * @param { function } callback - 用户自定义数据处理回调函数
+ */
+function screenshotComponent(uiContext: UIContext, componentId: string, callback: (image: image.PixelMap) => void): void {
+  // TODO: 知识点：根据组件的id属性获取组件截图。仅真机或模拟器可用，当组件visibility属性值为Visibility.Hidden时不生效
+  uiContext.getComponentSnapshot().get(componentId, (error: Error, pixelMap: image.PixelMap) => {
+    if (error) {
+      console.error(`Failed screenshot, errMessage: ${error.message}`);
+    }
+    callback(pixelMap);
   })
+}
 ```
 
 ### 高性能知识点
@@ -182,9 +193,12 @@ this.getUIContext()
    |   |---DataSource.ets                          // 本地数据 
    |   |---GroupAvatarModel.ets                    // 数据模型
    |---view
-   |   |---components
+   |   |---GroupAvatarComponent
+   |   |   |---GroupAvatarComponent.ets            // 群头像绘制组件
+   |   |   |---GroupAvatarModel.ets                // 群头像绘制组件数据模型
+   |   |---subpageComponents
    |   |   |---BottomBarContent.ets                // 底部Tab组件
-   |   |   |---CustomLoadingComponent.ets          // loading弹框&群头像绘制组件
+   |   |   |---CustomLoadingComponent.ets          // loading弹框
    |   |   |---NavigationBarContent.ets            // 顶部导航栏
    |   |   |---PersonContent.ets                   // 用户列表页面
    |   |   |---SessionContent.ets                  // 会话列表页面
@@ -194,7 +208,7 @@ this.getUIContext()
 
 ### 模块依赖
 
-本实例依赖[common模块](../../common/utils)来实现日志的打印、依赖[动态路由模块](../../common/routermodule/src/main/ets/router/DynamicsRouter.ets)来实现页面的动态加载。
+本实例依赖[动态路由模块](../../common/routermodule/src/main/ets/router/DynamicsRouter.ets)来实现页面的动态加载。
 
 ### 参考资料
 

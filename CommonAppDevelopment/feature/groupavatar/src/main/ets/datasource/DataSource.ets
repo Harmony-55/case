@@ -16,7 +16,7 @@
 /**
  * 模拟数据
  */
-import { PersonData, SessionData } from './GroupAvatarModel';
+import { PersonData, SessionData } from './DataModel';
 
 /**
  * 好友数据

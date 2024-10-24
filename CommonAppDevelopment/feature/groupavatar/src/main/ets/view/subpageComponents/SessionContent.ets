@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 import { image } from '@kit.ImageKit';
-import { SessionData } from '../../datasource/GroupAvatarModel';
+import { SessionData } from '../../datasource/DataModel';
 
 /**
  * 会话展示列表
