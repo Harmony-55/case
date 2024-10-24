@@ -15,7 +15,6 @@
 
 import LazyDataSource from '../model/LazyDataSource';
 import { http } from '@kit.NetworkKit';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { LoadingView } from './LoadingView';
 import { LoadingStatus } from '../common/CommonEnums';
 import { Model } from '../model/Model';
@@ -28,9 +27,21 @@ import { CommonConstants } from '../common/CommonConstants';
 const REQUEST_URL: string =
   "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/skeletondiagram/src/main/resources/rawfile/skeletondiagram.json";
 
-@AppRouter({ name: "skeletondiagram/SkeletonDiagram" })
+/**
+ * 功能描述: 提供一个在页面数据加载完成前，先给用户展示出页面的大致结构的骨架屏（通常以灰色或其他浅色系的占位图形式呈现），待接口数据加载完成后，再渲染出实际页面内容并替换掉骨架屏，以此来提升加载时用户体验的骨架屏功能。
+ *
+ * 推荐场景: 页面数据加载慢需要用户等待时，需要提升用户体验的场景
+ *
+ * 核心组件:
+ * 1. 自定义骨架屏布局ArticleLoadingSkeleton
+ *
+ * 实现步骤：
+ * 1. 首先自行构造一个网络JSON数据供请求使用（此处不详述具体过程）。在aboutToAppear生命周期方法中加载网络数据，并根据返回结果改变状态变量loadingCollectedStatus的值。
+ * 2. 根据LoadingStatus的值渲染不同的页面内容：当LoadingStatus为LOADING时，显示骨架屏（LoadingView）；若LoadingStatus为SUCCESS且dataSource.totalCount大于零，则显示列表页（ListView）；若数据为空，则显示无数据页面（NoneContentView）；若LoadingStatus为FAILED，则显示加载失败页面（LoadingFailedView）。
+ * 3. 实现与真实列表布局一致的骨架屏效果，采用如下步骤：首先，使用Row控件并设置灰色背景还原ListItem上所有的控件位置和大小，通过ForEach循环创建列表项，以此形成骨架屏的基本结构；接着，为骨架屏列表添加animateTo显示动画，这样在加载过程中，骨架屏就会呈现出闪烁的效果，从而提升用户体验。
+ */
 @Component
-export struct SkeletonDiagram {
+export struct SkeletonDiagramComponent {
   @State loadingCollectedStatus: LoadingStatus = LoadingStatus.OFF;
   @State dataSource: LazyDataSource<Model> = new LazyDataSource();
 

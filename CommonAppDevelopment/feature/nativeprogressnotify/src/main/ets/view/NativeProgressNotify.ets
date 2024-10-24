@@ -15,11 +15,24 @@
 
 import naitiveprogressnotify from 'libnativeprogressnotify.so';
 import { NativeProgressNotifyConstants } from '../constants/NativeProgressNotifyConstants';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
-@AppRouter({ name: "nativeprogressnotify/NativeProgressNotify" })
+/**
+ * 功能描述: 本示例介绍如何通过自定义native侧下载方法startDownload将Native的进度信息实时同步到ArkTS侧的功能。
+ *
+ * 推荐场景: Native侧进度信息需要实时同步到ArkTS侧的场景
+ *
+ * 核心组件:
+ * 1. 自定义native侧下载方法startDownload
+ *
+ * 实现步骤：
+ * 1. 前端进度条使用Progress绘制。
+ * 2. JS侧调用Native侧方法，并传入用于接收下载进度的回调函数，在该回调函数中更改状态变量。
+ * 3. Naitive侧使用std::thread创建子线程执行模拟下载的任务。
+ * 4. Native侧模拟下载的线程中，每100ms执行一次uv_queue_work；向eventloop事件堆栈push异步任务。
+ * 5. 在模拟下载任务的子线程中，调用napi_call_function来执行Arkts回调，向Arkts侧传递进度信息。
+ */
 @Component
-export struct NativeProgressNotify {
+export struct NativeProgressNotifyComponent {
   private START_DOWNLOAD: string = "Start Download";
   private DOWNING: string = "Downloading";
   private PROGRESS_START: number = 0;

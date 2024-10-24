@@ -15,7 +15,6 @@
 
 import promptAction from '@ohos.promptAction';
 import util from '@ohos.util';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { curUser, mockData } from '../mock/DetailData';
 import { CommentData, CommentModel } from '../model/TextFlowMode';
 import { CommentInputDialog } from './CommentInputDialog';
@@ -25,7 +24,14 @@ const FONT_WEIGHT_FIVE_HUNDRED = 500; // 字体粗细
 const FONT_WEIGHT_FOUR_HUNDRED = 400; // 字体粗细
 
 /**
- * textoverflow长文本省略：
+ * 功能描述: 本示例实现了回复评论时，当回复人的昵称与被回复人的昵称长度都过长时，使用textOverflow和maxLines()实现昵称的长文本省略展示的功能。
+ *
+ * 推荐场景: 长文本需要省略展示的场景
+ *
+ * 核心组件:
+ * 1. textOverflow
+ * 2. maxLines()
+ *
  * 实现步骤：
  * 1、定义评论数据结构CommentModel，其中有id该条评论标识，url该评论用户头像，user该评论的用户，replyId该条评论回复的id，replyUser该条评论回复的人，text该条评论回复的文本，replyList该条评分被回复的列表;
  * 2、定义CommentData继承BasicDataSource，因为BasicDataSource实现了IDataSource,在BasicDataSources设定需要动态监听的model,以便于添加评论时，实现数据的动态监听从而进行lazyForeach懒加载。
@@ -36,10 +42,8 @@ const FONT_WEIGHT_FOUR_HUNDRED = 400; // 字体粗细
  * 7、当点击父评论下的回复时，此时弹出评论框，并显示父评论的用户，该条回复将作为父评论下的子评论进行展示。
  * 8、子回复列表的展示样式xxxxxx>xxxxx，设定回复人和被回复人昵称的文本属性.maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }),如果回复人和被回复人的昵称超出设定的长度则会以省略号展示。从而实现长文本overflow。
  */
-
-@AppRouter({ name: "textoverflow/TextOverflowPage" })
 @Component
-export struct TextOverflowPage {
+export struct TextOverflowPageComponent {
   private scroller: Scroller = new Scroller();
   // 评论列表
   @State commentList: CommentData = new CommentData();
