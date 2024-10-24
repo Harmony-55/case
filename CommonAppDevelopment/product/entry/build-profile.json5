@@ -104,7 +104,7 @@
           "@ohos/pageflip",
           "@ohos/videocache",
           "@ohos/iconmaincolor",
-          "@ohos/effectKit",
+          "@ohos/effectkit",
           "@ohos/highlightguide",
           "@ohos/wordrecognition",
           "@ohos/analogclock",
