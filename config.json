@@ -14,7 +14,7 @@
         "repositoriesInfoList": [
           {
             "name": "自定义TabBar",
-            "id": "9",
+            "id": "2",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/tab_bar.gif",
             "description": "本示例主要介绍了TabBar中间页面如何实现有一圈圆弧外轮廓以及TabBar页签被点击之后会改变图标显示，并有一小段动画效果。",
             "codeInfo": {
@@ -28,7 +28,7 @@
           },
           {
             "name": "ArkWeb同层渲染",
-            "id": "66",
+            "id": "64",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/native_embed.jpg",
             "description": "该方案展示了ArkWeb同层渲染：将系统原生组件直接渲染到前端H5页面上，原生组件不仅可以提供H5组件无法实现的一些功能，还能提升用户体验的流畅度。",
             "codeInfo": {
@@ -56,7 +56,7 @@
           },
           {
             "name": "手写绘制及保存图片",
-            "id": "75",
+            "id": "70",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/hand_wring_to_image.gif",
             "description": "本示例使用drawing库的Pen和Path结合NodeContainer组件实现手写绘制功能。手写板上完成绘制后，通过调用image库的packToFile和packing接口将手写板的绘制内容保存为图片，并将图片文件保存在应用沙箱路径中。",
             "codeInfo": {
@@ -70,7 +70,7 @@
           },
           {
             "name": "视频卡片和列表区域的联动滚动",
-            "id": "124",
+            "id": "122",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/video_linkage_list.gif",
             "description": "本示例使用Scroll和List组件嵌套，通过List组件的滚动控制器和nestedScroll属性实现了视频卡片和列表区域的联动滚动场景。",
             "codeInfo": {
@@ -84,7 +84,7 @@
           },
           {
             "name": "城市选择案例",
-            "id": "6",
+            "id": "39",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/city_search.gif",
             "description": "本示例介绍城市选择场景的使用：通过AlphabetIndexer实现首字母快速定位城市的索引条导航。",
             "codeInfo": {
@@ -98,7 +98,7 @@
           },
           {
             "name": "文字展开收起案例",
-            "id": "114",
+            "id": "112",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/text_expand.gif",
             "description": "本示例介绍了使用@ohos.measure 组件接口实现文字段落展开收起的功能，且同时介绍了如何解决图文混排的问题。 该场景多用于图文列表展示等。",
             "codeInfo": {
@@ -112,7 +112,7 @@
           },
           {
             "name": "验证码布局",
-            "id": "46",
+            "id": "23",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/verify_code.gif",
             "description": "本示例介绍如何使用Text组件实现验证码场景，并禁用对内容的选中、复制、光标。",
             "codeInfo": {
@@ -126,7 +126,7 @@
           },
           {
             "name": "自定义视图实现Tab效果",
-            "id": "10",
+            "id": "32",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/customanimationtabs.gif",
             "description": "本示例介绍使用List、Text等组件，以及animateTo等接口实现自定义Tab效果。",
             "codeInfo": {
@@ -163,7 +163,7 @@
           },
           {
             "name": "下拉刷新与上滑加载案例",
-            "id": "36",
+            "id": "20",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/pull_to_refresh_news.gif",
             "description": "本示例介绍使用第三方库的PullToRefresh组件实现列表的下拉刷新数据和上滑加载后续数据。",
             "codeInfo": {
@@ -191,7 +191,7 @@
           },
           {
             "name": "自定义Swiper卡片预览效果实现",
-            "id": "82",
+            "id": "80",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/card_swiper_animation.gif",
             "description": "本方案做的是采用Swiper组件实现容器视图居中完全展示，两边等长露出，并且跟手滑动缩放效果。",
             "codeInfo": {
@@ -205,7 +205,7 @@
           },
           {
             "name": "Grid和List内拖拽交换子组件位置",
-            "id": "13",
+            "id": "95",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/drag_and_exchange.gif",
             "description": "本示例分别通过onItemDrop()和onDrop()回调，实现子组件在Grid和List中的子组件位置交换。\n\n此案例目前已有动效升级版，请参考：列表项交换案例、网格元素交换案例。",
             "codeInfo": {
@@ -219,7 +219,7 @@
           },
           {
             "name": "悬浮窗拖拽和吸附动画",
-            "id": "95",
+            "id": "93",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/float_window.gif",
             "description": "本示例使用position绝对定位实现应用内悬浮窗，并且通过animateTo结合curves动画曲线实现悬浮窗拖拽跟手和松手吸附边缘的弹性动画效果。",
             "codeInfo": {
@@ -233,7 +233,7 @@
           },
           {
             "name": "语音录制和声音动效实现",
-            "id": "92",
+            "id": "90",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/normal_AV_record2.gif",
             "description": "本示例使用AVrecord录制音频和AVrecord的getAudioCapturerMaxAmplitude接口获取振幅实现UI动效;使用AVplayer播放音频。",
             "codeInfo": {
@@ -247,7 +247,7 @@
           },
           {
             "name": "列表项交换案例",
-            "id": "94",
+            "id": "88",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/list_exchange.gif",
             "description": "本案例通过List组件、组合手势GestureGroup、swipeAction属性以及attributeModifier属性等实现了列表项的交换和删除。",
             "codeInfo": {
@@ -261,7 +261,7 @@
           },
           {
             "name": "滑动页面信息隐藏与组件位移效果",
-            "id": "42",
+            "id": "5",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/slide_to_hide_and_displace.gif",
             "description": "在很多应用中，向上滑动\"我的\"页面，页面顶部会有如下变化效果：一部分信息逐渐隐藏，另一部分信息逐渐显示，同时一些组件会进行缩放或者位置移动。向下滑动时则相反。",
             "codeInfo": {
@@ -270,6 +270,20 @@
               "insertCode": "SlideToHideAndDisplaceComponent()",
               "importCode": "import { SlideToHideAndDisplaceComponent } from 'slidetohideanddisplace';",
               "codeAnnotation": "/**\n       * 功能描述：在很多应用中，向上滑动\"我的\"页面，页面顶部会有如下变化效果：一部分信息逐渐隐藏，另一部分信息逐渐显示，同时一些组件会进行缩放或者位置移动。向下滑动时则相反。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/slidetohideanddisplace/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "视频横竖屏切换案例",
+            "id": "138",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/video_screen_direction_switching.gif",
+            "description": "本示例介绍了@ohos.multimedia.media组件和@ohos.window接口以及使用触摸热区实现视频横竖屏切换及进度条热区拖动的功能。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/videoscreendirectionswitching/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "VideoScreenDirectionSwitching()",
+              "importCode": "import { VideoScreenDirectionSwitching } from '@ohos-cases/video_screen_direction_switching';",
+              "codeAnnotation": "/**  * 功能描述: 本示例介绍了@ohos.multimedia.media组件和@ohos.window接口以及使用触摸热区实现视频横竖屏切换及进度条热区拖动的功能  *  * 推荐场景: 横竖屏视频等媒体播放场景  *  * 核心组件:  * 1. AVPlayer  *  * 实现步骤:  * 1. 初始化@ohos.multimedia.media的AVPlayer。  * 2. 当AVPlayer初始化完毕进入initialized状态时，将XComponent和AVPlayer通过surfaceId绑定。  * 3. 使用AVPlayer中的width和height属性判断是横屏视频还是竖屏视频，方便判断是否需要展示全屏观看按钮。  * 4. 调用@ohos.window的 getLastWindow 方法获取当前应用内最上层的子窗口  * 5. 利用获取到的窗口对象，调用 setWindowSystemBarEnable 方法设置窗口是否显示导航栏和状态栏。  * 6. 调用窗口对象的 setPreferredOrientation 方法设置窗口旋转方向以及是否应用重力感应。  * 7. 调用窗口对象的setWindowLayoutFullScreen方法实现沉浸式布局。  * 8. 对进度条整个组件设置触摸热区。  */",
               "napi": false
             }
           }
@@ -284,7 +298,7 @@
         "repositoriesInfoList": [
           {
             "name": "NAPI封装ArkTS接口案例",
-            "id": "67",
+            "id": "65",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/ets_wrapper.gif",
             "description": "部分应用的主要开发语言为C/C++，但是HarmonyOS的部分接口仅以ArkTS的形式暴露，因此需要将ArkTS的接口封装为Native接口。本例以DocumentViewPicker的Select方法为例，提供了Napi封装ArkTS API的通用方法，本例包含内容如下：\nNative侧与ArkTS侧的相互调用\nNative对象转换为ArkTS对象（包括如何在ArkTS侧调用一般形式的Native方法）\n线程安全函数的使用\n等待线程安全函数的执行结果\n多实例情况下，如何在正确的窗口内执行方法",
             "codeInfo": {
@@ -307,7 +321,7 @@
         "repositoriesInfoList": [
           {
             "name": "图片选择和下载保存案例",
-            "id": "35",
+            "id": "16",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/photo_pick_and_save.gif",
             "description": "本示例介绍图片相关场景的使用：包含访问手机相册图片、选择预览图片并显示选择的图片到当前页面，下载并保存网络图片到手机相册或到指定用户目录两个场景。",
             "codeInfo": {
@@ -321,7 +335,7 @@
           },
           {
             "name": "图片压缩方案",
-            "id": "59",
+            "id": "45",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/image_compression.gif",
             "description": "图片压缩在应用开发中是一个非常常见的需求，比如在处理用户上传图片时，需要上传指定大小以内的图片。目前图片压缩支持jpeg、webp、png格式。本例将介绍如何通过packing和scale实现图片压缩（如自动压缩到目标大小以内，手动调整图片质量和尺寸进行压缩等），以及把图片压缩成不同格式后保存到图库。",
             "codeInfo": {
@@ -335,7 +349,7 @@
           },
           {
             "name": "图片缩放效果实现",
-            "id": "22",
+            "id": "7",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/image_viewer.gif",
             "description": "图片预览在应用开发中是一种常见场景，在诸如QQ、微信、微博等应用中均被广泛使用。本模块基于Image组件实现了简单的图片预览功能。",
             "codeInfo": {
@@ -349,7 +363,7 @@
           },
           {
             "name": "Web页面长截图",
-            "id": "99",
+            "id": "101",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/web_snapshot.gif",
             "description": "本案例实现了Web组件中网页长截图的方案。支持截图后展示大小浮窗预览、保存图片到相册、手势左滑关闭等功能。",
             "codeInfo": {
@@ -363,7 +377,7 @@
           },
           {
             "name": "Web组件预览PDF文件实现案例",
-            "id": "81",
+            "id": "79",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/web_pdf_viewer.gif",
             "description": "本案例通过Web组件实现预览本地PDF文件和预览网络PDF文件，代码为Tabs容器组件包含了两个独立的TabContent子组件，分别标示为预览本地PDF文件和预览网络PDF文件。每个子组件内部构建一个Web组件。第一个Web组件利用resource协议关联本地PDF文件路径以预览本地存储的PDF资源；第二个Web组件则通过配置网络链接属性，实现从互联网加载并预览远程PDF文件内容。",
             "codeInfo": {
@@ -377,7 +391,7 @@
           },
           {
             "name": "表情聊天案例",
-            "id": "101",
+            "id": "102",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/chat_with_expression.gif",
             "description": "本示例主要介绍如何在聊天信息中加入表情图片。通过变量控制表情键盘的显示与否，使用RichEdit接收所选表情的ImageSpan。在发送信息时将图片和文字消息分别通过ImageSpan、Span加入到消息列表中，显示的时候将消息列表中的ImageSpan、Span包裹在Text中进行显示，同时实现了最近使用表情和长按表情图片弹窗显示表情明细的效果。",
             "codeInfo": {
@@ -391,7 +405,7 @@
           },
           {
             "name": "Web获取相机拍照图片案例",
-            "id": "53",
+            "id": "52",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/web_get_camera_image.gif",
             "description": "本示例介绍如何在HTML页面中拉起原生相机进行拍照，并获取返回的图片。",
             "codeInfo": {
@@ -405,7 +419,7 @@
           },
           {
             "name": "水印案例",
-            "id": "117",
+            "id": "114",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/water_mark.gif",
             "description": "在很多的场景中，如保存图片以及容器封面都能够见到水印，本案例通过Canvas组件以及OffscreenCanvas实现了页面添加水印以及保存图片时添加水印的功能。",
             "codeInfo": {
@@ -419,7 +433,7 @@
           },
           {
             "name": "Axios获取网络GBK数据转换UTF-8网络数据",
-            "id": "18",
+            "id": "12",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/gbk_friends_book.jpeg",
             "description": "本示例介绍使用第三方库的Axios获取GBK格式的网络数据时，通过util实现GBK转换UTF-8格式。该场景多用于需要转换编码格式的应用。",
             "codeInfo": {
@@ -433,7 +447,7 @@
           },
           {
             "name": "使用colorPicker实现背景跟随主题颜色转换",
-            "id": "87",
+            "id": "85",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/color_picker.gif",
             "description": "本示例介绍使用image库以及effectKit库中的colorPicker对目标图片进行取色，将获取的颜色作为背景渐变色，通过swiper组件对图片进行轮播。",
             "codeInfo": {
@@ -477,8 +491,8 @@
         },
         "repositoriesInfoList": [
           {
-            "name": "CustomAnimationTab",
-            "id": "0",
+            "name": "自定义视图实现Tab效果",
+            "id": "151",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/customanimationtabs.gif",
             "description": "CustomAnimationTab 实现自定义动效tab组件，跟随手势滑动、点击等交互事件产生对应动效。",
             "codeInfo": {
