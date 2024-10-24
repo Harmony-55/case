@@ -137,6 +137,20 @@
               "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用List、Text等组件，以及animateTo等接口实现自定义Tab效果。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/customanimationtab/README.md\n       */",
               "napi": false
             }
+          },
+		  {
+            "name": "左右拖动切换图片效果案例",
+            "id": "51",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/drag_to_switch_pictures.gif",
+            "description": "本示例使用滑动手势监听，实时调整左右两侧内容显示区域大小和效果。通过绑定gesture事件中的PanGesture平移手势，实时获取拖动距离。当拖动时，实时地调节左右两个Image组件的宽度，从而成功实现左右拖动切换图片效果的功能。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/dragtoswitchpictures/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "DragToSwitchPicturesComponent()",
+              "importCode": "import { DragToSwitchPicturesComponent } from 'dragtoswitchpictures';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例使用滑动手势监听，实时调整左右两侧内容显示区域大小和效果。通过绑定gesture事件中的PanGesture平移手势，实时获取拖动距离。当拖动时，实时地调节左右两个Image组件的宽度，从而成功实现左右拖动切换图片效果的功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/dragtoswitchpictures/README.md\n       */",
+              "napi": false
+            }
           }
         ]
       },
