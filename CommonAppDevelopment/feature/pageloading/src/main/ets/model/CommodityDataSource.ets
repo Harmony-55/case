@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { logger } from '@ohos/base/Index';
+import { logger } from '../utils/logger';
 
 import { CommodityDataModel } from './CommodityDataModel';
 
