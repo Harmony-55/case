@@ -159,6 +159,18 @@
     {
       "name": "grid_exchange_app_name_margin_top_size",
       "value": "1"
+    },
+    {
+      "name": "ohos_id_card_padding_start",
+      "value": "12"
+    },
+    {
+      "name": "ohos_id_elements_margin_vertical_l",
+      "value": "16"
+    },
+    {
+      "name": "ohos_id_elements_margin_vertical_m",
+      "value": "8"
     }
   ]
 }
