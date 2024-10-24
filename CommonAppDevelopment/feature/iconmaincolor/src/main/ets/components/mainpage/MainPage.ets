@@ -14,11 +14,11 @@
  */
 
 import image from '@ohos.multimedia.image';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { ColorHsv, ColorRgb, ColorUtils } from '../utils/ColorUtils';
 import { findMaxPixel, image2PixelMap, modifySVValue, traverseAllPixel } from '../utils/ImageUtils';
 
 /**
+ * 功能描述：本示例将介绍如何根据图片设置自适应的背景色。
  * 实现步骤：
  * 1.将模拟数据放入列表中
  * 2.遍历模拟数据
@@ -31,10 +31,12 @@ import { findMaxPixel, image2PixelMap, modifySVValue, traverseAllPixel } from '.
  * 9.将HSV颜色格式转换为RGB格式
  * 10.将RGB颜色格式转换为数字，放入模拟数据中
  * 11.在ListItem组件中，设置子组件的背景色
+ * 推荐场景：list列表项需要高亮区分时使用
+ * 核心组件：List，IconItem
+ *
  */
-@AppRouter({ name: "iconmaincolor/MainPage" })
 @Component
-export struct MainPage {
+export struct MainPageComponent  {
   // 模拟数据列表
   arrayAppInfo: Array<AppInfo> = [];
 
