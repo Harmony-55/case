@@ -16,9 +16,7 @@
 
 import dataPreferences from '@ohos.data.preferences';
 import common from '@ohos.app.ability.common';
-import { logger } from '@ohos/common';
 import { CategoryContact, Contact } from '../model/Contact';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { promptAction } from '@kit.ArkUI';
 import { ContactDataSource } from '../model/DataSource';
 import { getJsonData } from '../model/DataJson';
@@ -28,8 +26,22 @@ import { CommonConstants } from '../constant/CommonConstant';
 
 const context: common.Context = getContext(this).getApplicationContext();
 
-
-@AppRouter({ name: "operaterdbintaskpool/OperateRDBInTaskPool" })
+/**
+ * 功能描述: 本示例通过通讯录场景实例进行讲解，介绍了在 TaskPool 线程中操作关系型数据库的方法，涵盖了单条插入（新增联系人）、批量插入（通讯录同步）、删除（删除联系人）、修改（更新联系人信息）和查询等基本操作
+ *
+ * 推荐场景: 需要持久化存储数据的场景，如：通讯录、记事本等
+ *
+ * 核心组件:
+ * 1. OperateRDBInTaskPool.queryRDB
+ * 2. ContactDataSource
+ *
+ * 实现步骤:
+ * 1. 首先，构建一个关系型数据库并封装数据库操作方法
+ * 2. 创建任务池（taskpool）为数据库操作提供一个多线程的运行环境，将创建好的任务(新增、删除、修改、查询操作)
+ * 放入taskpool内部任务队列，在子线程中实现数据库增删改查的任务，以此防止阻塞主线程。执行完成后，将结果回调至
+ * 主线程，从而在主线程中更新数据源和用户界面
+ * 3. 在taskpool线程中操作关系型数据库方法的调用，将结果回调至主线程，在回调中来操作数据源
+ */
 @Component
 export struct OperateRDBInTaskPool {
   // 搜索值

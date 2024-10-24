@@ -2,7 +2,7 @@
 
 ### 介绍
 
-本示例介绍了通过应用事件打点[hiAppEvent](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V1/js-apis-hiviewdfx-hiappevent-0000001580345558-V1)获取上一次应用异常信息的方法，主要分为应用崩溃、应用卡死以及系统查杀三种。
+本示例介绍了通过应用事件打点[hiAppEvent](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/_hi_app_event-V5)获取上一次应用异常信息的方法，主要分为应用崩溃、应用卡死以及系统查杀三种。
 
 ### 效果图预览
 
@@ -249,8 +249,8 @@ aplicationexception                             // har类型
 
 ### 参考资料
 
-[应用事件打点HiAppEvent](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V1/js-apis-hiviewdfx-hiappevent-0000001580345558-V1)
+[应用事件打点HiAppEvent](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/_hi_app_event-V5)
 
-[数据懒加载LazyForEach](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V4/arkts-rendering-control-lazyforeach-0000001820879609-V4?catalogVersion=V4)
+[数据懒加载LazyForEach](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-rendering-control-lazyforeach-V5)
 
 

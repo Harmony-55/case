@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { Cascade } from '../model/Cascade';
 import { Address, Label } from '../model/Address';
 import { promptAction } from '@kit.ArkUI';
@@ -25,33 +24,19 @@ const SPACE_THIRTY = 70; // 标题字体间距值
 const PHONE_NUMBER_LENGTH = 11; // 最大输入字符数
 
 /**
- * 地址信息模块每条输入框的标签名
- * 格式：收件人*,手机号*
- */
-@Builder
-function label(params: Label) {
-  Text() {
-    Span(params.labelName)
-      .fontColor(Color.Black)
-      .fontSize(CommonConstants.LABEL_NAME_FONTSIZE)
-      .fontWeight(CommonConstants.LABEL_FONT_WEIGHT)
-    Span("*")
-      .fontColor($r('app.color.editaddress_editaddress_save_bgc_color'))
-      .fontSize(CommonConstants.LABEL_FONTSIZE)
-  }.textAlign(TextAlign.Start)
-}
-
-/**
+ * 功能描述: 本示例通过使用TextPicker滑动选择文本内容组件实现三级联动选择省市区，并回填到输入框
+ *
+ * 推荐场景: 需要填写地址的场景，如：快递收获地址选择等
+ *
+ * 核心组件:
+ * 1. EditAddressView.halfModalLogin
+ *
  * 实现步骤：
- * 通过使用TextPicker滑动选择文本内容组件实现三级联动选择省市区，并回填到输入框。
- * 1. 通过给TextInput组件绑定半模态转场，与TextPicker组件结合，实现点击所在地区的输入框时，弹出半模态页面里选择省市区的样式。
- * 2. 定义省市区的json格式数据存放在文件中，通过在aboutToAppear()中调用loadRegion()，从文件中读取省市区json数据。
+ * 1. 通过给TextInput组件绑定半模态转场，与TextPicker组件结合，实现点击所在地区的输入框时，弹出半模态页面里选择省市区的样式
+ * 2. 定义省市区的json格式数据存放在文件中，通过在aboutToAppear()中调用loadRegion()，从文件中读取省市区json数据
  * 3. 当滑动选中TextPicker文本内容后，通过.onChange((value: string | string[])触发回调，通过返回的当前选中项的索引值Index选中项数组对象进行循环处理，
- *    得到处理好的省市区字符串，点击"确认"时赋值给TextInput，完成回填。
- * TextPicker参考文档：
- * https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-basic-components-textpicker-V5
+ *    得到处理好的省市区字符串，点击"确认"时赋值给TextInput，完成回填
  */
-@AppRouter({ name: "editaddress/EditAddressView" })
 @Component
 export struct EditAddressView {
   @StorageLink('keyboardHeight') keyboardHeight: number = 0;
@@ -561,4 +546,21 @@ export struct EditAddressView {
     .height($r('app.string.editaddress_column_height'))
     .backgroundColor($r('app.color.editaddress_column_bgc_color'))
   }
+}
+
+/**
+ * 地址信息模块每条输入框的标签名
+ * 格式：收件人*,手机号*
+ */
+@Builder
+function label(params: Label) {
+  Text() {
+    Span(params.labelName)
+      .fontColor(Color.Black)
+      .fontSize(CommonConstants.LABEL_NAME_FONTSIZE)
+      .fontWeight(CommonConstants.LABEL_FONT_WEIGHT)
+    Span("*")
+      .fontColor($r('app.color.editaddress_editaddress_save_bgc_color'))
+      .fontSize(CommonConstants.LABEL_FONTSIZE)
+  }.textAlign(TextAlign.Start)
 }
