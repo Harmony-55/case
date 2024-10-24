@@ -12,5 +12,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+export { TitleExpansionView } from './src/main/ets/page/TitleExpansionView';
+export { TitleExpansion } from './src/main/ets/utils/TitleExpansion';
+export { AnimationAttribute } from './src/main/ets/model/AnimationAttribute';
+export { TitleAttribute } from './src/main/ets/model/TitleAttribute';
 
 export * from './src/main/ets/generated/RouterBuilder';
