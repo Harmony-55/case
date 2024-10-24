@@ -16,7 +16,6 @@
 import { display } from '@kit.ArkUI';
 import { CardInfo } from '../model/CardModel';
 import Constants from '../../utils/Constants';
-import CommonConstants from '../common/CommonConstants';
 
 /**
  * 卡片子组件的实现
@@ -63,7 +62,7 @@ export default struct CardComponent {
 
   aboutToAppear(): void {
     if ((display.isFoldable() && display.getFoldStatus() === display.FoldStatus.FOLD_STATUS_EXPANDED) ||
-      this.screenW >= CommonConstants.DEVICESIZE) {
+      this.screenW >= Constants.DEVICESIZE) {
       this.isTablet = true;
     } else {
       this.isTablet = false;
