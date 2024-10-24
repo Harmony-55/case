@@ -474,6 +474,20 @@
             }
           },
           {
+            "name": "根据icon自适应背景颜色",
+            "id": "83",
+            "image": "https://gitee.com/fanjiaojiaoar/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/icon_main_color.png",
+            "description": "本示例将介绍如何根据图片设置自适应的背景色。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/iconmaincolor/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "IconMainColorComponent()",
+              "importCode": "import { IconMainColorComponent } from 'iconmaincolor';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例将介绍如何根据图片设置自适应的背景色。\n       * 参数介绍：无\n       * README：https://gitee.com/fanjiaojiaoar/cases/blob/master/CommonAppDevelopment/feature/iconmaincolor/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
             "name": "使用colorPicker实现背景跟随主题颜色转换",
             "id": "85",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/color_picker.gif",

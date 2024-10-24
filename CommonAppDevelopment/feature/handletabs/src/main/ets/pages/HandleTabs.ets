@@ -13,22 +13,26 @@
  * limitations under the License.
  */
 
+import util from '@ohos.util';
+import { STYLE_CONFIGURATION } from '../model/constantsData';
+import { MenuBar } from './MenuBar';
+import { TabSheets } from './TabSheetComponent';
+
 /**
+ * 功能描述: 本示例介绍使用了Tab组件实现自定义增删Tab页签的功能。
+ *
+ * 推荐场景: 多用于浏览器等场景。
+ *
+ * 核心组件:
+ * 1. 自定义TabBar
+ *
  * 实现步骤：
  *  1. 设置Tab组件的barHeight为0，隐藏组件自带的TabBar。
  *  2. 使用@Link修饰符，将自定义TabBar组件和Tab组件通过focusIndex和tabArray进行双向绑定。
  *  3. 在自定义TabBar中修改focusIndex和tabArray的值时，Tab组件根据数据变化进行对应UI变更。
  */
-import util from '@ohos.util';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
-import { FunctionDescription } from '@ohos/base/Index';
-import { STYLE_CONFIGURATION } from '../model/constantsData';
-import { MenuBar } from './MenuBar';
-import { TabSheets } from './TabSheetComponent';
-
-@AppRouter({ name: "handletabs/HandleTabs" })
 @Component
-export struct HandleTabs {
+export struct HandleTabsComponent {
   @State tabArray: Array<number> = [0]; // 控制页签渲染的数组
   @State focusIndex: number = 0; // Tabs组件当前显示的页签下标
   private addressList: Array<number> = new Array(8).fill(0) // 快捷方式集合
@@ -112,5 +116,38 @@ export struct HandleTabs {
         this.focusIndex = index;
       })
     }.width("100%")
+  }
+}
+
+/**
+ * 模块功能描述组件
+ * @param title 标题
+ * @param context 内容
+ */
+@Component
+struct FunctionDescription {
+  private title: ResourceStr = '';
+  private content: ResourceStr = '';
+
+  build() {
+    Column() {
+      Row() {
+        Text(this.title)
+          .fontSize($r('app.string.handletabs_text_size_headline'))
+          .fontWeight(FontWeight.Medium)
+          .textOverflow({overflow:TextOverflow.Ellipsis})
+          .maxLines(1)
+      }
+      .margin({ bottom: $r('app.string.handletabs_elements_margin_vertical_m') })
+      Row(){
+        Text(this.content)
+          .wordBreak(WordBreak.BREAK_ALL)
+      }
+      .width('100%')
+    }
+    .width('100%')
+    .backgroundColor($r('app.color.handletabs_color_sub_background'))
+    .borderRadius($r('app.string.handletabs_corner_radius_default_m'))
+    .padding($r('app.string.handletabs_card_padding_start'))
   }
 }
