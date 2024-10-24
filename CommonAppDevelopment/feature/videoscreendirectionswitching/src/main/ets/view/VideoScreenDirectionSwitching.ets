@@ -14,10 +14,22 @@
  */
 
 
+import { VideoComponent } from '../component/VideoComponent';
+import { FlowItemContent, FlowItemContentsData, JsonObject } from '../model/BasicDataSource';
+
+const JSON_URI: string = 'video_screen_direction_switching_mockData.json'; // 获取mock数据的json名称
+
 /**
- * 实现步骤：
+ * 功能描述: 本示例介绍了@ohos.multimedia.media组件和@ohos.window接口以及使用触摸热区实现视频横竖屏切换及进度条热区拖动的功能
+ *
+ * 推荐场景: 横竖屏视频等媒体播放场景
+ *
+ * 核心组件:
+ * 1. AVPlayer
+ *
+ * 实现步骤:
  * 1. 初始化@ohos.multimedia.media的AVPlayer。
- * 2. 当AVPlayer初始化完毕进入initialized状态时，将XComponent和AVPlayer通过surfaceId绑定
+ * 2. 当AVPlayer初始化完毕进入initialized状态时，将XComponent和AVPlayer通过surfaceId绑定。
  * 3. 使用AVPlayer中的width和height属性判断是横屏视频还是竖屏视频，方便判断是否需要展示全屏观看按钮。
  * 4. 调用@ohos.window的 getLastWindow 方法获取当前应用内最上层的子窗口
  * 5. 利用获取到的窗口对象，调用 setWindowSystemBarEnable 方法设置窗口是否显示导航栏和状态栏。
@@ -25,16 +37,8 @@
  * 7. 调用窗口对象的setWindowLayoutFullScreen方法实现沉浸式布局。
  * 8. 对进度条整个组件设置触摸热区。
  */
-
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
-import { VideoComponent } from '../component/VideoComponent';
-import { FlowItemContent, FlowItemContentsData, JsonObject } from '../model/BasicDataSource';
-
-const JSON_URI: string = 'video_screen_direction_switching_mockData.json'; // 获取mock数据的json名称
-
-@AppRouter({ name: "videoscreendirectionswitching/VideoScreenDirectionSwitching" })
 @Component
-export struct VideoScreenDirectionSwitching {
+export struct VideoScreenDirectionSwitchingComponent {
   @State contentData: FlowItemContentsData = new FlowItemContentsData(); // 瀑布流内容
   @State selectedVideo: string = ''; // 选择的视频名称
   @State selectedIndex: number = 0; // 选择的视频index
