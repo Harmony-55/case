@@ -13,12 +13,19 @@
  * limitations under the License.
  */
 
-import { router, window } from '@kit.ArkUI';
+import { display, router, window } from '@kit.ArkUI';
+import { DEFAULT_WINDOW_SIZE } from '@ohos/dynamicsrouter';
+
+const OFFSET_RIGHT_LEN = 320; // 按键靠近右侧屏幕距离
 
 @Entry
 @Component
 struct TransitionsAnimation {
   @State pageCountDown: number = 6; // 进场动画总用时6s
+  @StorageProp('windowSize') windowSize: window.Size = {
+    width: display.getDefaultDisplaySync().width,
+    height: display.getDefaultDisplaySync().height
+  };
   private timer: number = 0;
 
   // 页面显示时打开定时器
@@ -82,7 +89,7 @@ struct TransitionsAnimation {
           .margin({ left: $r('app.integer.advertising_description_pageCountDown_margin') })
       }
       .position({
-        x: $r('app.integer.advertising_description_skip_position_x'),
+        x: px2vp(this.windowSize.width - OFFSET_RIGHT_LEN),
         y: $r('app.integer.advertising_description_skip_position_y')
       })
       .width($r('app.integer.advertising_description_skip_width'))
