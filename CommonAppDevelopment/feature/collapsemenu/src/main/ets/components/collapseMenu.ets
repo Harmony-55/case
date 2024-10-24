@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { FoldableRouter } from '@ohos/dynamicsrouter/Index';
 import { ARTICLE_TYPE, ArticleList } from '../model/articleList';
 import { ThirdLevelCategory, FourthLevelCategory } from '../model/categoricalDataType';
 
@@ -118,8 +118,8 @@ struct ThirdLevelNavigation {
       .width('100%')
       .onClick(() => {
         if (this.thirdLevelCategory.childNodes?.length === 0) {
-          DynamicsRouter.pushUri('collapsemenu/ArticleWebComponent', this.thirdLevelCategory);
-          AppStorage.setOrCreate('articleWebUrl', this.thirdLevelCategory.url)
+          FoldableRouter.pushUri('collapsemenu/ArticleWebComponent', this.thirdLevelCategory);
+          AppStorage.setOrCreate('articleWebUrl', this.thirdLevelCategory.url);
         } else {
           this.isUnfold = !this.isUnfold;
         }
@@ -175,7 +175,7 @@ struct FourthLevelNavigation {
       enableOutsideInteractive: true,
     })
     .onClick(() => {
-      DynamicsRouter.pushUri('collapsemenu/ArticleWebComponent', this.fourthLevelCategory);
+      FoldableRouter.pushUri('collapsemenu/ArticleWebComponent', this.fourthLevelCategory);
       AppStorage.setOrCreate('articleWebUrl', this.fourthLevelCategory.url)
     })
   }
