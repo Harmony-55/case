@@ -147,6 +147,20 @@
           "typeDetail": ""
         },
         "repositoriesInfoList": [
+		  {
+            "name": "使用弹簧曲线实现抖动动画及手机振动效果案例",
+            "id": "24",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/vibrate_effect.gif",
+            "description": "本示例介绍使用vibrator.startVibration方法实现手机振动效果，用keyframeAnimateTo关键帧动画实现点击后的抖动动画。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/vibrateeffect/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "VibrateEffectViewComponent()",
+              "importCode": "import { VibrateEffectViewComponent } from 'vibrateeffect';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用vibrator.startVibration方法实现手机振动效果，用keyframeAnimateTo关键帧动画实现点击后的抖动动画。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/vibrateeffect/README.md\n       */",
+              "napi": false
+            }
+          },
           {
             "name": "首页下拉进入二楼效果案例",
             "id": "108",

@@ -51,6 +51,50 @@
     {
       "name": "vibrateeffect_prompt_text",
       "value": "仅演示，可自行实现业务功能"
+    },
+    {
+      "name": "ohos_id_color_palette8",
+      "value": "#0A59F7"
+    },
+    {
+      "name": "ohos_id_color_text_secondary",
+      "value": "#99000000"
+    },
+    {
+      "name": "ohos_id_color_background",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "ohos_id_color_foreground",
+      "value": "#000000"
+    },
+    {
+      "name": "ohos_id_corner_radius_default_m",
+      "value": "12"
+    },
+    {
+      "name": "ohos_id_text_size_headline",
+      "value": "20"
+    },
+    {
+      "name": "ohos_id_text_size_caption",
+      "value": "10"
+    },
+    {
+      "name": "ohos_id_corner_radius_subtab",
+      "value": "4"
+    },
+    {
+      "name": "ohos_id_text_size_body1",
+      "value": "14"
+    },
+    {
+      "name": "ohos_id_text_size_body2",
+      "value": "14"
+    },
+    {
+      "name": "ohos_id_text_size_body3",
+      "value": "12"
     }
   ]
 }
