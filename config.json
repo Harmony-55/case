@@ -272,6 +272,20 @@
               "codeAnnotation": "/**\n       * 功能描述：在很多应用中，向上滑动\"我的\"页面，页面顶部会有如下变化效果：一部分信息逐渐隐藏，另一部分信息逐渐显示，同时一些组件会进行缩放或者位置移动。向下滑动时则相反。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/slidetohideanddisplace/README.md\n       */",
               "napi": false
             }
+          },
+		  {
+            "name": "数字滚动动效实现",
+            "id": "50",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/number_scroll.gif",
+            "description": "本示例主要介绍了数字滚动动效的实现方案。 该方案多用于数字刷新，例如页面刷新抢票数量等场景。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/digitalscrollanimation/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "DigitalScrollExampleComponent()",
+              "importCode": "import { DigitalScrollExampleComponent } from 'digitalscrollanimation';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍了数字滚动动效的实现方案。 该方案多用于数字刷新，例如页面刷新抢票数量等场景。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/digitalscrollanimation/README.md\n       */",
+              "napi": false
+            }
           }
         ]
       },
