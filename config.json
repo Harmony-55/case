@@ -472,6 +472,20 @@
               "codeAnnotation": "/**\n       * 功能描述：本示例通过自定义Span类型，在Text组件中使用ForEach遍历，根据不同的Span类型生成不同样式和功能的Span组件，实现部分文本高亮和超链接。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/styledtext/README.md\n       */",
               "napi": false
             }
+          },
+          {
+            "name": "根据icon自适应背景颜色",
+            "id": "83",
+            "image": "https://gitee.com/fanjiaojiaoar/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/icon_main_color.png",
+            "description": "本示例将介绍如何根据图片设置自适应的背景色。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/iconmaincolor/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "MainPageComponent()",
+              "importCode": "import { MainPageComponent } from 'iconmaincolor';",
+              "codeAnnotation": "/**\n       * 本示例将介绍如何根据图片设置自适应的背景色。\n       * 参数介绍：无\n       * README：https://gitee.com/fanjiaojiaoar/cases/blob/master/CommonAppDevelopment/feature/iconmaincolor/README.md\n       */",
+              "napi": false
+            }
           }
         ]
       }
