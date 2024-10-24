@@ -17,8 +17,8 @@
 import taskPool from '@ohos.taskpool';
 import common from '@ohos.app.ability.common';
 import DatabaseConnection from './DatabaseConnection';
-import { logger } from '@ohos/common';
 import { Contact } from '../model/Contact';
+import { logger } from '../utils/Logger';
 
 const TAG = '[taskpool] Database';
 

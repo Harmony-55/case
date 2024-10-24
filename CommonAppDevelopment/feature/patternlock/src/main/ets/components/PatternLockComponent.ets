@@ -15,17 +15,7 @@
 import { LengthUnit, promptAction } from "@kit.ArkUI";
 import { BusinessError } from "@kit.BasicServicesKit";
 import { vibrator } from "@kit.SensorServiceKit";
-import { DynamicsRouter } from "@ohos/dynamicsrouter";
 
-/**
- * 图形锁屏案例，功能包含PatternLock组件使用及振动效果实现
- *
- * 实现逻辑：
- *  1.使用PatternLock组件展示图形密码锁界面
- *  2.在onPatternComplete事件中进行图形密码设置与验证
- *  3.使用startVibration接口实现振动效果
- *
- */
 @Component
 export struct PatternLockComponent {
   patternLockController: PatternLockController | undefined = undefined;

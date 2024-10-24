@@ -27,6 +27,10 @@
     {
       "name": "secondarylinkage_itemBcColor",
       "value": "#ccc"
+    },
+    {
+      "name": "secondarylinkage_color_sub_background",
+      "value": "#F1F3F5"
     }
   ]
 }
