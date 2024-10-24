@@ -124,6 +124,20 @@
               "napi": false
             }
           },
+		  {
+            "name": "底部面板嵌套列表滑动案例",
+            "id": "89",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/bottom_panel_slide.gif",
+            "description": "本示例主要介绍了利用panel实现底部面板内嵌套列表，分阶段滑动效果场景。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/bottompanelslide/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "BottomPanelSlideComponent()",
+              "importCode": "import { BottomPanelSlideComponent } from 'bottompanelslide';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍了利用panel实现底部面板内嵌套列表，分阶段滑动效果场景。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/bottompanelslide/README.md\n       */",
+              "napi": false
+            }
+          },
           {
             "name": "自定义视图实现Tab效果",
             "id": "10",
