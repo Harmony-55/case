@@ -72,6 +72,7 @@ export struct GestureGroupExample {
   textSize: Resource = $r("app.integer.voice_record_verify_text_font_size");
   // 当前模式
   @State mode: number = VerifyModeEnum.VOICE;
+  avoidAreaType: number = window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR;
   // 创建音频录制与播放实例
   AVRecord = new AudioRecorder();
   AVPlayer = new AVPlayer();
@@ -79,15 +80,9 @@ export struct GestureGroupExample {
   aboutToAppear() {
     const context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
     reqPermissionsFromUser(permissions, context);
-    // 初始化窗口管理model
-    const windowStage: window.WindowStage | undefined = AppStorage.get('windowStage');
-    // 获取底部导航条高度
-    if (!windowStage) {
-      return;
-    }
-    windowStage.getMainWindow((err, windowClass: window.Window) => {
-      const avoidArea = windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR);
-      this.bottomHeight = avoidArea.bottomRect.height === 0 ? Const.BOTTOM_AVOID_HEIGHT : px2vp(avoidArea.bottomRect.height);
+    window.getLastWindow(getContext(this)).then((window) => {
+      const avoidArea = window.getWindowAvoidArea(this.avoidAreaType);
+      this.bottomHeight = px2vp(avoidArea.bottomRect.height);
     });
   }
 
