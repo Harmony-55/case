@@ -26,6 +26,20 @@
               "napi": false
             }
           },
+		  {
+            "name": "swiper指示器导航点位于swiper下方",
+            "id": "67",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/indicator_below_swiper.gif",
+            "description": "本示例介绍通过分割swiper区域，实现指示器导航点位于swiper下方的效果。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/indicatorbelowswiper/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "IndicatorBelowSwiperComponent()",
+              "importCode": "import { IndicatorBelowSwiperComponent } from 'indicatorbelowswiper';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍通过分割swiper区域，实现指示器导航点位于swiper下方的效果。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/indicatorbelowswiper/README.md\n       */",
+              "napi": false
+            }
+          },
           {
             "name": "ArkWeb同层渲染",
             "id": "66",
