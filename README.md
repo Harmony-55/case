@@ -16,7 +16,7 @@
 
 ![](plugin/doc/image/pull_code.gif)
 
-HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studio进行安装，可以[点击下载](plugin/case_plugin-1.0.0-Alpha.zip)，具体安装和使用方法可参考[HarmonyOS NEXT组件市场使用说明](plugin/README.md)。
+HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studio进行安装，可以[点击下载](plugin/case_plugin-1.0.1-Alpha.zip)，具体安装和使用方法可参考[HarmonyOS NEXT组件市场使用说明](plugin/README.md)。
 
 在HarmonyOS NEXT组件市场的使用过程中，如果遇到问题或者改进意见，可通过[调查问卷](https://wj.qq.com/s2/15658343/4734)进行反馈~
 
