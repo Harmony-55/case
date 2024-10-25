@@ -357,6 +357,20 @@
               "napi": false
             }
           },
+		  {
+            "name": "使用绘制组件实现自定义进度动画",
+            "id": "46",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/paint_component.gif",
+            "description": "本示例介绍使用绘制组件中的Circle组件以及Path组件实现实时进度效果。该场景多用于手机电池电量、汽车油量、水位变化等动态变化中。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/paintcomponent/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "PaintComponentComponent()",
+              "importCode": "import { PaintComponentComponent } from 'paintcomponent';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用绘制组件中的Circle组件以及Path组件实现实时进度效果。该场景多用于手机电池电量、汽车油量、水位变化等动态变化中。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/paintcomponent/README.md\n       */",
+              "napi": false
+            }
+          },
           {
             "name": "滑动页面信息隐藏与组件位移效果",
             "id": "42",
