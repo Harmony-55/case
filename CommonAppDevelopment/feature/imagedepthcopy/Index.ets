@@ -13,4 +13,6 @@
  * limitations under the License.
  */
 
+
+export { ImageDepthCopyComponent } from './src/main/ets/view/ImageDepthCopy';
 export * from './src/main/ets/generated/RouterBuilder';
