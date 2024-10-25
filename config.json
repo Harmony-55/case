@@ -259,6 +259,20 @@
               "napi": false
             }
           },
+		  {
+            "name": "Swiper高度可变化效果实现",
+            "id": "36",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/swiper_smooth_variation.gif",
+            "description": "在很多应用中，swiper组件每一个page的高度是不一致的，所以需要swiper组件下方页面的高度跟着一起变化。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/swipersmoothvariation/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "SwiperSmoothVariationComponent()",
+              "importCode": "import { SwiperSmoothVariationComponent } from 'swipersmoothvariation';",
+              "codeAnnotation": "/**\n       * 功能描述：在很多应用中，swiper组件每一个page的高度是不一致的，所以需要swiper组件下方页面的高度跟着一起变化。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/swipersmoothvariation/README.md\n       */",
+              "napi": false
+            }
+          },
           {
             "name": "自定义Swiper卡片预览效果实现",
             "id": "82",
