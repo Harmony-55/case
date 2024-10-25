@@ -16,20 +16,25 @@
 import vibrator from '@ohos.vibrator';
 import promptAction from '@ohos.promptAction';
 import { BusinessError } from '@ohos.base';
-import { logger } from '@ohos/base';
 import { UIContext } from '@ohos.arkui.UIContext';
 import { CONFIGURATION } from './components/constantsData';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { logger } from './utils/Logger';
 
 /**
- * 抖动动画及手机振动效果
- * 场景：未勾选服务协议和隐私政策时点击登录
- * 效果：手机产生振动效果，提示文本触发抖动动画
+ * 功能描述: 本示例介绍使用vibrator.startVibration方法实现手机振动效果，用keyframeAnimateTo关键帧动画实现点击后的抖动动画。
+ *
+ * 推荐场景: 未勾选服务协议和隐私政策时点击登录
+ *
+ * 核心组件:
+ * 1.startVibrate()、startAnimation()
+ *
+ * 实现步骤：
+ * 1. 创建一个函数startVibrate()调用vibrator.startVibration方法实现手机振动效果（需要权限：ohos.permission.VIBRATE）。
+ * 2. 创建一个函数startAnimation()使用keyframeAnimateTo关键帧动画实现提示文本的抖动动画。
  */
 
-@AppRouter({ name: "vibrateeffect/VibrateEffectView" })
 @Component
-export struct VibrateEffectView {
+export struct VibrateEffectViewComponent {
   @State translateX: number = 0; // 初始化提示文本的偏移量
   @State confirm: boolean = false; // 是否勾选协议
   uiContext: UIContext | undefined = undefined; // UIContext实例对象
@@ -97,7 +102,7 @@ export struct VibrateEffectView {
           Image($r("app.media.vibrateeffect_speed_train"))
             .width($r('app.integer.vibrateeffect_image_size'))
             .height($r('app.integer.vibrateeffect_image_size'))
-            .backgroundColor($r('app.color.ohos_id_color_palette8'))
+            .backgroundColor($r('app.string.ohos_id_color_palette8'))
             .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
 
           // 手机号
@@ -118,10 +123,10 @@ export struct VibrateEffectView {
 
               Text() {
                 Span($r('app.string.vibrateeffect_read_and_agreed'))
-                  .fontColor($r('app.color.ohos_id_color_text_secondary'))
+                  .fontColor($r('app.string.ohos_id_color_text_secondary'))
                   .fontSize($r('app.string.ohos_id_text_size_body3'))
                 Span($r('app.string.vibrateeffect_services_and_policies'))
-                  .fontColor($r('app.color.ohos_id_color_palette8'))
+                  .fontColor($r('app.string.ohos_id_color_palette8'))
                   .fontSize($r('app.string.ohos_id_text_size_body3'))
                   .onClick(() => {
                     promptAction.showToast({
@@ -129,10 +134,10 @@ export struct VibrateEffectView {
                     });
                   })
                 Span($r('app.string.vibrateeffect_and'))
-                  .fontColor($r('app.color.ohos_id_color_text_secondary'))
+                  .fontColor($r('app.string.ohos_id_color_text_secondary'))
                   .fontSize($r('app.string.ohos_id_text_size_body3'))
                 Span($r('app.string.vibrateeffect_service_agreement'))
-                  .fontColor($r('app.color.ohos_id_color_palette8'))
+                  .fontColor($r('app.string.ohos_id_color_palette8'))
                   .fontSize($r('app.string.ohos_id_text_size_body3'))
                   .onClick(() => {
                     promptAction.showToast({
@@ -140,7 +145,7 @@ export struct VibrateEffectView {
                     });
                   })
                 Span($r('app.string.vibrateeffect_privacy_policy'))
-                  .fontColor($r('app.color.ohos_id_color_palette8'))
+                  .fontColor($r('app.string.ohos_id_color_palette8'))
                   .fontSize($r('app.string.ohos_id_text_size_body3'))
                   .onClick(() => {
                     promptAction.showToast({
@@ -167,10 +172,10 @@ export struct VibrateEffectView {
                     .opacity(CONFIGURATION.OPACITY_VALUE)
 
                   Text($r('app.string.vibrateeffect_read_and_check'))
-                    .fontColor($r('app.color.ohos_id_color_background'))
+                    .fontColor($r('app.string.ohos_id_color_background'))
                     .fontSize($r('app.string.ohos_id_text_size_caption'))
                     .textAlign(TextAlign.Center)
-                    .backgroundColor($r('app.color.ohos_id_color_foreground'))
+                    .backgroundColor($r('app.string.ohos_id_color_foreground'))
                     .width($r('app.integer.vibrateeffect_text_width'))
                     .height($r('app.integer.vibrateeffect_mark_height'))
                     .position({
@@ -197,7 +202,7 @@ export struct VibrateEffectView {
           Button($r('app.string.vibrateeffect_login_in'))
             .type(ButtonType.Normal)
             .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
-            .fontColor($r('app.color.ohos_id_color_background'))
+            .fontColor($r('app.string.ohos_id_color_background'))
             .fontSize($r('app.string.ohos_id_text_size_body1'))
             .width($r('app.string.vibrateeffect_full_size'))
             .onClick(() => {
@@ -213,7 +218,7 @@ export struct VibrateEffectView {
             })
 
           Text($r('app.string.vibrateeffect_other_login_methods'))
-            .fontColor($r('app.color.ohos_id_color_palette8'))
+            .fontColor($r('app.string.ohos_id_color_palette8'))
             .fontSize($r('app.string.ohos_id_text_size_body2'))
             .onClick(() => {
               promptAction.showToast({
