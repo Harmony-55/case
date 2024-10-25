@@ -189,6 +189,20 @@
               "napi": false
             }
           },
+		  {
+            "name": "翻页动效案例",
+            "id": "21",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/page_turning_animation.gif",
+            "description": "翻页动效是应用开发中常见的动效场景，常见的有书籍翻页，日历翻页等。本例将介绍如何通过ArkUI提供的显示动画接口animateTo实现翻页的效果。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/pageturninganimation/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "PageTurningAnimationComponent()",
+              "importCode": "import { PageTurningAnimationComponent } from 'pageturninganimation';",
+              "codeAnnotation": "/**\n       * 功能描述：翻页动效是应用开发中常见的动效场景，常见的有书籍翻页，日历翻页等。本例将介绍如何通过ArkUI提供的显示动画接口animateTo实现翻页的效果。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/pageturninganimation/README.md\n       */",
+              "napi": false
+            }
+          },
           {
             "name": "自定义Swiper卡片预览效果实现",
             "id": "82",
