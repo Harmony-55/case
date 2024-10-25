@@ -300,6 +300,20 @@
               "codeAnnotation": "/**\n       * 功能描述：直接进行交换和删除元素会给用户带来不好的体验效果，因此需要在此过程中注入一些特色的动画来提升体验效果，本案例通过Grid组件、attributeModifier、以 及animateTo函数实现了拖拽动画和删除动画。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/gridexchange/README.md\n       */",
               "napi": false
             }
+          },
+          {
+            "name": "数字滚动动效实现",
+            "id": "50",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/number_scroll.gif",
+            "description": "本示例主要介绍了数字滚动动效的实现方案。 该方案多用于数字刷新，例如页面刷新抢票数量等场景。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/digitalscrollanimation/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "DigitalScrollExampleComponent()",
+              "importCode": "import { DigitalScrollExampleComponent } from 'digitalscrollanimation';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍了数字滚动动效的实现方案。 该方案多用于数字刷新，例如页面刷新抢票数量等场景。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/digitalscrollanimation/README.md\n       */",
+              "napi": false
+            }
           }
         ]
       },
