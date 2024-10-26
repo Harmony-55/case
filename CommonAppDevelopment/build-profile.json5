@@ -636,6 +636,10 @@
     {
       "name": "shareimagepage",
       "srcPath": "./feature/shareimagepage",
+    },
+    {
+      "name": "immersive",
+      "srcPath": "./feature/immersive",
     }
   ]
 }
