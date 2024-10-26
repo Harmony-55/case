@@ -12,11 +12,11 @@
 
 # HarmonyOS NEXT开源组件市场
 
-[HarmonyOS NEXT开源组件市场](plugin/case_plugin-1.0.1-Alpha.zip)，是一个辅助开发者进行应用开发的工具，提供了丰富的鸿蒙开发组件，可以帮助开发者快速进行功能开发，提升开发效率。**HarmonyOS NEXT应用开发案例集**中的组件会逐步上架到组件市场中，开发者可通过组件市场获取鸿蒙组件，添加到业务代码中可以直接编译运行。预览效果如下：
+[HarmonyOS NEXT开源组件市场](plugin/case_plugin-1.0.2-Alpha.zip)，是一个辅助开发者进行应用开发的工具，提供了丰富的鸿蒙开发组件，可以帮助开发者快速进行功能开发，提升开发效率。**HarmonyOS NEXT应用开发案例集**中的组件会逐步上架到组件市场中，开发者可通过组件市场获取鸿蒙组件，添加到业务代码中可以直接编译运行。预览效果如下：
 
 ![](plugin/doc/image/pull_code.gif)
 
-HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studio进行安装，可以[点击下载](plugin/case_plugin-1.0.1-Alpha.zip)，具体安装和使用方法可参考[HarmonyOS NEXT组件市场使用说明](plugin/README.md)。
+HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studio进行安装，可以[点击下载](plugin/case_plugin-1.0.2-Alpha.zip)，无需解压，直接通过zip进行安装，具体安装和使用方法可参考[HarmonyOS NEXT组件市场使用说明](plugin/README.md)。
 
 在HarmonyOS NEXT组件市场的使用过程中，如果遇到问题或者改进意见，可通过[调查问卷](https://wj.qq.com/s2/15658343/4734)进行反馈~
 
