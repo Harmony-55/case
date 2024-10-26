@@ -22,5 +22,5 @@ if (!ImageKnifeGlobal.getInstance().getImageKnife()) {
   }
 }
 
-
+export { ImageTheftComponent } from './src/main/ets/view/ImageTheft';
 export * from './src/main/ets/generated/RouterBuilder';
