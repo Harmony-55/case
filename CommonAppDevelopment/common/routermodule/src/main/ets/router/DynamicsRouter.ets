@@ -19,6 +19,7 @@ import { Context } from '@kit.AbilityKit';
 import { RouterLoader } from '../util/RouterLoader';
 import { BusinessError, emitter } from '@kit.BasicServicesKit';
 import { logger } from '@ohos/base/Index';
+import { display, window } from '@kit.ArkUI';
 
 /**
  * 动态路由
@@ -32,6 +33,8 @@ const LOGGER_TAG: string = 'Dynamics import failed , reason : ';
 
 // 路由跳转延时
 const DELAY_TIME: number = 20;
+// 默认手机窗口尺寸
+export const DEFAULT_WINDOW_SIZE: window.Size = { width: 1280, height: 2580 };
 
 export class DynamicsRouter {
   static config: RouterConfig;
@@ -153,8 +156,10 @@ export class DynamicsRouter {
     };
     // 查找到对应的路由栈进行pop
     if(!DynamicsRouter.fullScreenRoutes.includes(DynamicsRouter.referrer[1]) && DynamicsRouter.getNavPathStack().size() === 1) {
-      // 非全屏子路由回到首页，Navigation的mode属性修改默认动画会与过场动画冲突，需关闭过场动画
-      DynamicsRouter.getNavPathStack().disableAnimation(true);
+      // 非全屏子路由宽屏条件下回到首页，Navigation的mode属性修改默认动画会与过场动画冲突，需关闭过场动画
+      if (display.getDefaultDisplaySync().width > DEFAULT_WINDOW_SIZE.width) {
+        DynamicsRouter.getNavPathStack().disableAnimation(true);
+      }
       DynamicsRouter.timer = setTimeout(() => {
         // 触发EntryView下navMode改变
         emitter.emit(innerEvent, eventData);
