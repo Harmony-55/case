@@ -7,6 +7,10 @@
     {
       "name": "nativeprogressnotify_column_space",
       "value": 10
+    },
+    {
+      "name": "nativeprogressnotify_strokeWidth",
+      "value": 15
     }
   ]
 }
