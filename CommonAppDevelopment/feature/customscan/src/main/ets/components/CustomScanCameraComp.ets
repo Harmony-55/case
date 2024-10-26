@@ -55,7 +55,7 @@ export default struct CustomScanCameraComp {
       // TODO：知识点：相机流显示依赖XComponent
       XComponent({
         id: CommonConstants.CAMERA_XCOMPONENT_ID,
-        type: CommonConstants.CAMERA_XCOMPONENT_TYPE,
+        type: XComponentType.SURFACE,
         controller: this.cameraSurfaceController
       })
         .onLoad(() => {
@@ -91,7 +91,7 @@ export default struct CustomScanCameraComp {
    * @returns {void}
    */
   updateCameraSurfaceSize(width: number, height: number): void {
-    this.cameraSurfaceController.setXComponentSurfaceSize({
+    this.cameraSurfaceController.setXComponentSurfaceRect({
       surfaceWidth: width,
       surfaceHeight: height,
     })
