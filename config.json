@@ -487,6 +487,20 @@
           "typeDetail": ""
         },
         "repositoriesInfoList": [
+		{
+            "name": "数据库版本升级案例",
+            "id": "74",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/database_upgrade.gif",
+            "description": "本示例介绍使用关系型数据库的接口来进行数据库升降级场景实现",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/databaseupgrade/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "DatabaseUpgradeComponent()",
+              "importCode": "import { DatabaseUpgradeComponent } from 'databaseupgrade';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用关系型数据库的接口来进行数据库升降级场景实现\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/databaseupgrade/README.md\n       */",
+              "napi": false
+            }
+          },
           {
             "name": "图片选择和下载保存案例",
             "id": "16",
