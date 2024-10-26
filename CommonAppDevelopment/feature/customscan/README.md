@@ -32,7 +32,7 @@ const grantStatus = grantStatusArr.authResults[0];
 // TODO：知识点：相机流显示依赖XComponent
 XComponent({
   id: CommonConstants.CAMERA_XCOMPONENT_ID,
-  type: CommonConstants.CAMERA_XCOMPONENT_TYPE,
+  type: XComponentType.SURFACE,
   controller: this.cameraSurfaceController
 })
   .onLoad(() => {
