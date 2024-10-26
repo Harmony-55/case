@@ -271,6 +271,10 @@ struct EntryView {
       })
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
+      .onBackPressed(() => {
+        DynamicsRouter.popAppRouter();
+        return true;
+      })
     } else {
       // 显示标题
       NavDestination() {
@@ -284,6 +288,10 @@ struct EntryView {
       })
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
+      .onBackPressed(() => {
+        DynamicsRouter.popAppRouter();
+        return true;
+      })
     }
   }
 
