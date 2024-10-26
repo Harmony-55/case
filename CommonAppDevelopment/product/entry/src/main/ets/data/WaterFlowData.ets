@@ -155,5 +155,6 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r("app.media.h5_cache"), 'h5页面缓存案例', "h5cache/H5Cache", '其他', 2),
   new SceneModuleInfo($r("app.media.publish_multimedia_updates"), '多媒体发布', "publishmultimediaupdates/PublishMultimediaUpdates", '其他', 2),
   new SceneModuleInfo($r('app.media.keyboard_avoid'), '组件随软键盘弹出避让案例', 'keyboardAvoid/KeyboardAvoid', 'UI布局', 2),
-  new SceneModuleInfo($r('app.media.pattern_lock'), '图形锁屏案例', 'patternlock/PatternLockMainPage', 'UI布局', 1)
+  new SceneModuleInfo($r('app.media.pattern_lock'), '图形锁屏案例', 'patternlock/PatternLockMainPage', 'UI布局', 1),
+  new SceneModuleInfo($r('app.media.pip_window'), '视频悬浮窗', 'pipwindow/PipWindowView', '其他', 2)
 ]
