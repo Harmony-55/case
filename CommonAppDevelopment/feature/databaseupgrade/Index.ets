@@ -13,4 +13,5 @@
  * limitations under the License.
  */
 
+export { DatabaseUpgradeComponent } from './src/main/ets/view/DatabaseUpgrade';
 export * from './src/main/ets/generated/RouterBuilder';

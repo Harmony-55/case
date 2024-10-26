@@ -13,4 +13,5 @@
  * limitations under the License.
  */
 
+export { SwiperSmoothVariationComponent } from './src/main/ets/pages/MainPage';
 export * from './src/main/ets/generated/RouterBuilder';
