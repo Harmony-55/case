@@ -189,7 +189,7 @@ export struct VideoCacheView {
           .width(`${this.xComponentWidth}px`)
           .onLoad(() => {
             // 设置XComponent持有Surface的宽度和高度
-            this.componentController.setXComponentSurfaceSize({
+            this.componentController.setXComponentSurfaceRect({
               surfaceWidth: SURFACE_WIDTH,
               surfaceHeight: SURFACE_HEIGHT
             });

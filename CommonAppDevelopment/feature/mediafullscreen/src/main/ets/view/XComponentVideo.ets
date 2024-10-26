@@ -373,7 +373,7 @@ export struct XVideoComponent {
       Column() {
         XComponent({
           id: '',
-          type: 'surface',
+          type: XComponentType.SURFACE,
           controller: this.xComponentController
         })
           .width($r('app.string.media_full_screen_layout_100'))
