@@ -14,4 +14,6 @@
  */
 
 
+
+export { TabContentOverFlowComponent } from './src/main/ets/mainpage/TabContentOverFlow';
 export * from './src/main/ets/generated/RouterBuilder';

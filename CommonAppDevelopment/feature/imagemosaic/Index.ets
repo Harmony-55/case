@@ -13,4 +13,5 @@
  * limitations under the License.
  */
 
+export { ImageMosaicViewComponent } from './src/main/ets/view/ImageMosaicView';
 export * from './src/main/ets/generated/RouterBuilder';
