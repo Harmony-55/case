@@ -124,12 +124,15 @@ export default class EntryAbility extends UIAbility {
       // 窗口内容规避的底部安全区高度
       let bottomHeight = 0;
       // 获取窗口内容规避的区域在componentstack里使用
-      const type = window.AvoidAreaType.TYPE_SYSTEM;
       try {
-        const avoidArea = windowClass.getWindowAvoidArea(type);
-        console.info('Succeeded to obtain the area. Cause:' + JSON.stringify(avoidArea));
-        statusHeight = avoidArea.topRect.height;
-        bottomHeight = avoidArea.bottomRect.height
+        // 获取状态栏的高度
+        const avoidAreaTop = windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM);
+        console.info('Succeeded to obtain the area. Cause:' + JSON.stringify(avoidAreaTop));
+        statusHeight = avoidAreaTop.topRect.height;
+        // 获取导航条的高度
+        const avoidAreaBottom = windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR);
+        console.info('Succeeded to obtain the area. Cause:' + JSON.stringify(avoidAreaBottom));
+        bottomHeight = avoidAreaBottom.bottomRect.height
       } catch (exception) {
         console.error('Failed to obtain the area. Cause:' + JSON.stringify(exception));
       }
