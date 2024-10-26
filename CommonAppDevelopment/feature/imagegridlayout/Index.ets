@@ -14,4 +14,6 @@
  */
 
 
+
+export { ImageGridLayoutComponent } from './src/main/ets/components/mainpage/ImageGridLayout';
 export * from './src/main/ets/generated/RouterBuilder';
