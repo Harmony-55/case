@@ -26,6 +26,20 @@
               "napi": false
             }
           },
+		  {
+            "name": "swiper指示器导航点位于swiper下方",
+            "id": "67",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/indicator_below_swiper.gif",
+            "description": "本示例介绍通过分割swiper区域，实现指示器导航点位于swiper下方的效果。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/indicatorbelowswiper/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "IndicatorBelowSwiperComponent()",
+              "importCode": "import { IndicatorBelowSwiperComponent } from 'indicatorbelowswiper';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍通过分割swiper区域，实现指示器导航点位于swiper下方的效果。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/indicatorbelowswiper/README.md\n       */",
+              "napi": false
+            }
+          },
           {
             "name": "ArkWeb同层渲染",
             "id": "64",
@@ -124,6 +138,20 @@
               "napi": false
             }
           },
+		  {
+            "name": "底部面板嵌套列表滑动案例",
+            "id": "89",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/bottom_panel_slide.gif",
+            "description": "本示例主要介绍了利用panel实现底部面板内嵌套列表，分阶段滑动效果场景。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/bottompanelslide/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "BottomPanelSlideComponent()",
+              "importCode": "import { BottomPanelSlideComponent } from 'bottompanelslide';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍了利用panel实现底部面板内嵌套列表，分阶段滑动效果场景。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/bottompanelslide/README.md\n       */",
+              "napi": false
+            }
+          },
           {
             "name": "自定义视图实现Tab效果",
             "id": "32",
@@ -151,6 +179,20 @@
               "codeAnnotation": "/**\n       * 功能描述：本示例介绍了通过对List数据源修改实现列表项新增/删除/编辑的功能。该场景多用于待办事项管理、文件管理、备忘录的记录管理等。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/pendingitems/README.md\n       */",
               "napi": false
             }
+          },
+		  {
+            "name": "左右拖动切换图片效果案例",
+            "id": "51",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/drag_to_switch_pictures.gif",
+            "description": "本示例使用滑动手势监听，实时调整左右两侧内容显示区域大小和效果。通过绑定gesture事件中的PanGesture平移手势，实时获取拖动距离。当拖动时，实时地调节左右两个Image组件的宽度，从而成功实现左右拖动切换图片效果的功能。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/dragtoswitchpictures/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "DragToSwitchPicturesComponent()",
+              "importCode": "import { DragToSwitchPicturesComponent } from 'dragtoswitchpictures';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例使用滑动手势监听，实时调整左右两侧内容显示区域大小和效果。通过绑定gesture事件中的PanGesture平移手势，实时获取拖动距离。当拖动时，实时地调节左右两个Image组件的宽度，从而成功实现左右拖动切换图片效果的功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/dragtoswitchpictures/README.md\n       */",
+              "napi": false
+            }
           }
         ]
       },
@@ -161,6 +203,20 @@
           "typeDetail": ""
         },
         "repositoriesInfoList": [
+		  {
+            "name": "使用弹簧曲线实现抖动动画及手机振动效果案例",
+            "id": "24",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/vibrate_effect.gif",
+            "description": "本示例介绍使用vibrator.startVibration方法实现手机振动效果，用keyframeAnimateTo关键帧动画实现点击后的抖动动画。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/vibrateeffect/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "VibrateEffectViewComponent()",
+              "importCode": "import { VibrateEffectViewComponent } from 'vibrateeffect';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用vibrator.startVibration方法实现手机振动效果，用keyframeAnimateTo关键帧动画实现点击后的抖动动画。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/vibrateeffect/README.md\n       */",
+              "napi": false
+            }
+          },
           {
             "name": "首页下拉进入二楼效果案例",
             "id": "108",
@@ -172,6 +228,20 @@
               "insertCode": "SecondFloorLoadAnimationComponent()",
               "importCode": "import { SecondFloorLoadAnimationComponent } from 'secondfloorloadanimation';",
               "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍了利用position和onTouch来实现首页下拉进入二楼、二楼上划进入首页的效果场景，利用translate和opacity实现动效的移动和缩放，并将界面沉浸式（全屏）显示。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/secondfloorloadanimation/README.md\n       */",
+              "napi": false
+            }
+          },
+		  {
+            "name": "长列表滑动到指定列表项动效实现案例",
+            "id": "48",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/list_slide_to_history.gif",
+            "description": "在长列表场景时，当用户在浏览过程中打断时，列表会从第一项开始重新加载，此时我们使用scrollToIndex跳转到某个列表项时，当开启smooth动效时，会对经过的所有item进行加载和布局计算，当大量加载item时会导致性能问题，影响用户体验。因此我们使用currentOffset方法获取并记录偏移量，然后使用scrollTo方法跳转到上次浏览记录功能，可以流畅滑动到上次列表的位置。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/listslidetohistory/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "ListSlideToHistoryComponent()",
+              "importCode": "import { ListSlideToHistoryComponent } from 'listslidetohistory';",
+              "codeAnnotation": "/**\n       * 功能描述：在长列表场景时，当用户在浏览过程中打断时，列表会从第一项开始重新加载，此时我们使用scrollToIndex跳转到某个列表项时，当开启smooth动效时，会对经过的所有item进行加载和布局计算，当大量加载item时会导致性能问题，影响用户体验。因此我们使用currentOffset方法获取并记录偏移量，然后使用scrollTo方法跳转到上次浏览记录功能，可以流畅滑动到上次列表的位置。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/listslidetohistory/README.md\n       */",
               "napi": false
             }
           },
@@ -200,6 +270,34 @@
               "insertCode": "AddressExchangeViewComponent()",
               "importCode": "import { AddressExchangeViewComponent } from 'addressexchange';",
               "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用显式动画 animateTo 实现左右地址交换动画。该场景多用于机票、火车票购买等出行类订票软件中。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/addressexchange/README.md\n       */",
+              "napi": false
+            }
+          },
+		      {
+            "name": "Swiper高度可变化效果实现",
+            "id": "36",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/swiper_smooth_variation.gif",
+            "description": "在很多应用中，swiper组件每一个page的高度是不一致的，所以需要swiper组件下方页面的高度跟着一起变化。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/swipersmoothvariation/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "SwiperSmoothVariationComponent()",
+              "importCode": "import { SwiperSmoothVariationComponent } from 'swipersmoothvariation';",
+              "codeAnnotation": "/**\n       * 功能描述：在很多应用中，swiper组件每一个page的高度是不一致的，所以需要swiper组件下方页面的高度跟着一起变化。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/swipersmoothvariation/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "翻页动效案例",
+            "id": "21",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/page_turning_animation.gif",
+            "description": "翻页动效是应用开发中常见的动效场景，常见的有书籍翻页，日历翻页等。本例将介绍如何通过ArkUI提供的显示动画接口animateTo实现翻页的效果。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/pageturninganimation/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "PageTurningAnimationComponent()",
+              "importCode": "import { PageTurningAnimationComponent } from 'pageturninganimation';",
+              "codeAnnotation": "/**\n       * 功能描述：翻页动效是应用开发中常见的动效场景，常见的有书籍翻页，日历翻页等。本例将介绍如何通过ArkUI提供的显示动画接口animateTo实现翻页的效果。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/pageturninganimation/README.md\n       */",
               "napi": false
             }
           },
@@ -273,6 +371,20 @@
               "napi": false
             }
           },
+		  {
+            "name": "使用绘制组件实现自定义进度动画",
+            "id": "46",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/paint_component.gif",
+            "description": "本示例介绍使用绘制组件中的Circle组件以及Path组件实现实时进度效果。该场景多用于手机电池电量、汽车油量、水位变化等动态变化中。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/paintcomponent/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "PaintComponentComponent()",
+              "importCode": "import { PaintComponentComponent } from 'paintcomponent';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用绘制组件中的Circle组件以及Path组件实现实时进度效果。该场景多用于手机电池电量、汽车油量、水位变化等动态变化中。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/paintcomponent/README.md\n       */",
+              "napi": false
+            }
+          },
           {
             "name": "滑动页面信息隐藏与组件位移效果",
             "id": "5",
@@ -314,6 +426,34 @@
               "codeAnnotation": "/**\n       * 功能描述：在2in1或平板上，群聊侧边栏是一种较为常用的功能，虽然HarmonyOS已经具备了基本的动效，但是部分情况下开发者可能有定制侧边栏动效的需求，本例主要介绍了如何基于显式动画实现侧边栏的淡入淡出动效。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/sidebaranimation/README.md\n       */",
               "napi": false
             }
+          },
+		  {
+            "name": "网格元素交换案例",
+            "id": "105",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/grid_exchange.gif",
+            "description": "直接进行交换和删除元素会给用户带来不好的体验效果，因此需要在此过程中注入一些特色的动画来提升体验效果，本案例通过Grid组件、attributeModifier、以 及animateTo函数实现了拖拽动画和删除动画。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/gridexchange/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "GridExchangeComponent()",
+              "importCode": "import { GridExchangeComponent } from 'gridexchange';",
+              "codeAnnotation": "/**\n       * 功能描述：直接进行交换和删除元素会给用户带来不好的体验效果，因此需要在此过程中注入一些特色的动画来提升体验效果，本案例通过Grid组件、attributeModifier、以 及animateTo函数实现了拖拽动画和删除动画。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/gridexchange/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "数字滚动动效实现",
+            "id": "50",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/number_scroll.gif",
+            "description": "本示例主要介绍了数字滚动动效的实现方案。 该方案多用于数字刷新，例如页面刷新抢票数量等场景。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/digitalscrollanimation/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "DigitalScrollExampleComponent()",
+              "importCode": "import { DigitalScrollExampleComponent } from 'digitalscrollanimation';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍了数字滚动动效的实现方案。 该方案多用于数字刷新，例如页面刷新抢票数量等场景。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/digitalscrollanimation/README.md\n       */",
+              "napi": false
+            }
           }
         ]
       },
@@ -347,6 +487,20 @@
           "typeDetail": ""
         },
         "repositoriesInfoList": [
+		{
+            "name": "数据库版本升级案例",
+            "id": "74",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/database_upgrade.gif",
+            "description": "本示例介绍使用关系型数据库的接口来进行数据库升降级场景实现",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/databaseupgrade/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "DatabaseUpgradeComponent()",
+              "importCode": "import { DatabaseUpgradeComponent } from 'databaseupgrade';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用关系型数据库的接口来进行数据库升降级场景实现\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/databaseupgrade/README.md\n       */",
+              "napi": false
+            }
+          },
           {
             "name": "图片选择和下载保存案例",
             "id": "16",
