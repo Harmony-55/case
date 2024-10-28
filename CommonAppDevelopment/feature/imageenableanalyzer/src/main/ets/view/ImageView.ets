@@ -14,21 +14,25 @@
  */
 
 import image from '@ohos.multimedia.image';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import promptAction from '@ohos.promptAction';
 
 /**
+ * 功能描述：本示例介绍图片AI抠图案例的使用：通过Image.enableAnalyzer(true)实现长按图片抠图并拖拽/复制到其他应用中。
+ *
+ * 推荐场景：相册，美图软件
+ *
+ * 核心组件：
+ * 1.ImageViewComponent
+ *
  * 实现步骤：
  * 通过Image.enableAnalyzer(true)实现Image组件长摁拖拽元素并AI抠图：
  * 1. 目前AI分析支持传入的图片类型为PixelMap且为RGBA_8888类型的图片，因此定义方法使图片转成PixelMap且为RGBA_8888类型。
  * 2. 将需要AI抠图的Image组件添加.enableAnalyzer(true)方法，并传入PixelMap且为RGBA_8888类型的图片，即可开启AI抠图能力。
- * Image.enableAnalyzer()参考文档：
- * https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-image-0000001815927572
+ * 3.Image.enableAnalyzer()参考文档：https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-image-0000001815927572
  */
 
-@AppRouter({ name: "imageenableanalyzer/ImageView" })
 @Component
-export struct ImageView {
+export struct ImageViewComponent  {
   @State swiperIndex: number = 0;
   @State imagePixelMapList: Array<image.PixelMap> = []; // 定义转化过类型的图片数组
   scroller: Scroller = new Scroller();
@@ -94,7 +98,7 @@ export struct ImageView {
         })
     }
     .width('100%')
-    .padding($r('app.string.ohos_id_card_padding_start'))
+    .padding($r('app.integer.imageenableanalyzer_only_show_ui_padding_start'))
   }
 
   @Builder
