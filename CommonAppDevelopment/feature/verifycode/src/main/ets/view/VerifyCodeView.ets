@@ -57,6 +57,10 @@ struct VerifyCodeComponentWithoutCursor {
     this.listen();
   }
 
+  aboutToDisappear(): void {
+    this.off();
+  }
+
   /**
    * TODO 知识点：绑定输入法
    */
@@ -73,6 +77,8 @@ struct VerifyCodeComponentWithoutCursor {
     this.inputController.off("deleteLeft");
     this.isListen = false;
     logger.info("detached");
+    // 退出文本编辑状态
+    this.inputController.hideTextInput();
   }
 
   /**
