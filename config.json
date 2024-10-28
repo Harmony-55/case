@@ -13,6 +13,20 @@
         },
         "repositoriesInfoList": [
           {
+            "name": "自定义Stepper",
+            "id": "117",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_stepper.gif",
+            "description": "在许多场景下，我们都需要引导用户按照步骤完成任务，此功能在HarmonyOS Next中可以使用Stepper来实现，但是Stepper的定制化能力较弱，开发者无法定制上下页切换按钮的样式、位置，因此本例介绍了如何基于Swiper实现Stepper的能力。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/customstepper/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "CustomStepperViewComponent()",
+              "importCode": "import { CustomStepperViewComponent } from 'customstepper';",
+              "codeAnnotation": "/**\n       * 功能描述：在许多场景下，我们都需要引导用户按照步骤完成任务，此功能在HarmonyOS Next中可以使用Stepper来实现，但是Stepper的定制化能力较弱，开发者无法定制上下页切换按钮的样式、位置，因此本例介绍了如何基于Swiper实现Stepper的能力。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/customstepper/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
             "name": "自定义TabBar",
             "id": "2",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/tab_bar.gif",
