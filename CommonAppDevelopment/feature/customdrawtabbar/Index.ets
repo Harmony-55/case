@@ -13,4 +13,5 @@
  * limitations under the License.
  */
 
+export { CustomDrawTabbarComponent } from './src/main/ets/view/Index';
 export * from './src/main/ets/generated/RouterBuilder';

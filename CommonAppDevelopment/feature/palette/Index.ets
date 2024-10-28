@@ -14,4 +14,5 @@
  */
 
 
+export { PaletteComponent } from './src/main/ets/pages/PaletteMainPage';
 export * from './src/main/ets/generated/RouterBuilder';
