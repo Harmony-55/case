@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { logger } from '@ohos/base';
+import { logger } from '../utils/Logger';
 import { BusinessError } from '@ohos.base';
 import common from '@ohos.app.ability.common'; // 导入依赖资源context模块
 import request from '@ohos.request'; // 导入上传下载模块

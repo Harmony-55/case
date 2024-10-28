@@ -15,7 +15,6 @@
 
 import { FileDownloadItem } from './FileDownloadItem';
 import request from '@ohos.request'; // 导入上传下载模块。需要配置ohos.permission.INTERNET权限
-import { AppRouter } from '@ohos/dynamicsRouter/Index';
 import {
   ItemRestriction,
   SegmentButton,
@@ -23,19 +22,6 @@ import {
   SegmentButtonTextItem
 } from '@ohos.arkui.advanced.SegmentButton'; // 分段按钮,仅用于ux展示
 
-/**
- * 实现步骤
- * 1.配置下载参数。一个下载任务需要配置对应一套下载参数request.agent.Config。本例中使用downloadConfig方法简单配置了下载文件的url，实际业务
- * 中请按实际情况按需配置。
- * 2.创建多个文件下载监听实例。单个文件下载监听只需要配置下载参数，创建下载任务，注册下载任务相关监听，启动下载任务即可实现。而要实现多文件下载监听，
- * 需要每个下载任务注册独立的下载监听回调。本例通过封装自定义组件FileDownloadItem，在每个FileDownloadItem中创建各自的下载任务和监听回调，从
- * 而实现多文件下载监听。
- * 3.创建下载任务，并注册下载任务相关监听。本例在每个FileDownloadItem中使用request.agent.create创建下载任务。然后在下载任务创建成功后，注
- * 册各自下载任务相关监听。本例中注册了下载任务完成回调，下载任务失败回调，下载进度更新回调，暂停任务回调，重新启动任务回调。
- * 4.启动下载任务。本例在每个FileDownloadItem中使用task.start方法启动各自的下载任务。
- * 5.本例中下载任务用到的其他操作：使用request.agent.show，根据任务id可查询任务的详细信息。使用task.pause可以暂停正在等待WAITING/正在运行
- * RUNNING/正在重试RETRYING的后台下载任务。使用task.resume可以重新启动任务，可恢复暂停的后台任务。
- */
 
 const NO_TASK: number = 0; // 0个下载任务
 
@@ -54,10 +40,30 @@ function downloadConfig(downloadUrl: string): request.agent.Config {
   };
   return config;
 }
+/**
+ * 功能描述: 多文件下载监听在应用开发中是一个非常常见的需求。本示例将介绍如何使用request上传下载模块实现多文件下载监听，如监听每个文件下载任务的进度，任务暂停，下载完成等下载情况。
+ *         每个应用最多支持创建10个未完成的任务，相关规格说明请参考request.agent.create。
+ *
+ * 推荐场景: 多文件下载
+ *
+ * 核心组件:
+ * 1. FileDownloadItem
+ *
+ * 实现步骤：
+ * 1.配置下载参数。一个下载任务需要配置对应一套下载参数request.agent.Config。本例中使用downloadConfig方法简单配置了下载文件的url，实际业务
+ * 中请按实际情况按需配置。
+ * 2.创建多个文件下载监听实例。单个文件下载监听只需要配置下载参数，创建下载任务，注册下载任务相关监听，启动下载任务即可实现。而要实现多文件下载监听，
+ * 需要每个下载任务注册独立的下载监听回调。本例通过封装自定义组件FileDownloadItem，在每个FileDownloadItem中创建各自的下载任务和监听回调，从
+ * 而实现多文件下载监听。
+ * 3.创建下载任务，并注册下载任务相关监听。本例在每个FileDownloadItem中使用request.agent.create创建下载任务。然后在下载任务创建成功后，注
+ * 册各自下载任务相关监听。本例中注册了下载任务完成回调，下载任务失败回调，下载进度更新回调，暂停任务回调，重新启动任务回调。
+ * 4.启动下载任务。本例在每个FileDownloadItem中使用task.start方法启动各自的下载任务。
+ * 5.本例中下载任务用到的其他操作：使用request.agent.show，根据任务id可查询任务的详细信息。使用task.pause可以暂停正在等待WAITING/正在运行
+ * RUNNING/正在重试RETRYING的后台下载任务。使用task.resume可以重新启动任务，可恢复暂停的后台任务。
+ */
 
-@AppRouter({ name: "multiplefilesdownload/MultipleFilesDownload" })
 @Component
-export struct MultipleFilesDownload {
+export struct MultipleFilesDownloadComponent {
   // 文件下载链接数组
   private downloadUrlArray: string[] = ['https://gitee.com/openharmony/applications_app_samples/raw/master/code/Solutions/Shopping/OrangeShopping/feature/navigationHome/src/main/resources/base/media/favor_list_tea.png', 'https://gitee.com/openharmony/applications_app_samples/raw/master/code/Solutions/Shopping/OrangeShopping/feature/navigationHome/src/main/resources/base/media/favor_list_tree.png'];
   // 文件下载配置数组
