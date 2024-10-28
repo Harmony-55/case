@@ -165,6 +165,20 @@
               "codeAnnotation": "/**\n       * 功能描述：本示例介绍了通过对List数据源修改实现列表项新增/删除/编辑的功能。该场景多用于待办事项管理、文件管理、备忘录的记录管理等。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/pendingitems/README.md\n       */",
               "napi": false
             }
+          },
+          {
+            "name": "全屏登录页面",
+            "id": "3",
+            "image": "https://gitee.com/fanjiaojiaoar/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/modal_window.gif",
+            "description": "本例介绍各种应用登录页面。全屏登录页面：在主页面点击跳转到全屏登录页后，显示全屏模态页面，全屏模态页面从下方滑出并覆盖整个屏幕，模态页面内容自定义，此处分为默认一键登录方式和其他登录方式。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/modalwindow/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "ModalWindowComponent()",
+              "importCode": "import { ModalWindowComponent } from 'modalwindow';",
+              "codeAnnotation": "/**\n       * 功能描述：本例介绍各种应用登录页面。全屏登录页面：在主页面点击跳转到全屏登录页后，显示全屏模态页面，全屏模态页面从下方滑出并覆盖整个屏幕，模态页面内容自定义，此处分为默认一键登录方式和其他登录方式。\n       * 参数介绍：无\n       * README：https://gitee.com/fanjiaojiaoar/cases/blob/master/CommonAppDevelopment/feature/modalwindow/README.md\n       */",
+              "napi": false
+            }
           }
         ]
       },
