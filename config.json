@@ -2,7 +2,7 @@
   {
     "category": {
       "categoryName": "case",
-      "categoryDesc": "源代码"
+      "categoryDesc": "源码引入"
     },
     "categoryDetailList": [
       {
@@ -179,6 +179,132 @@
               "codeAnnotation": "/**\n       * 功能描述：本例介绍各种应用登录页面。全屏登录页面：在主页面点击跳转到全屏登录页后，显示全屏模态页面，全屏模态页面从下方滑出并覆盖整个屏幕，模态页面内容自定义，此处分为默认一键登录方式和其他登录方式。\n       * 参数介绍：无\n       * README：https://gitee.com/fanjiaojiaoar/cases/blob/master/CommonAppDevelopment/feature/modalwindow/README.md\n       */",
               "napi": false
             }
+          },
+          {
+            "name": "图片九宫格封装案例",
+            "id": "75",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/images_aligned.gif",
+            "description": "本示例介绍使用Flex组件实现图片在不同个数情况下的布局效果(默认布局和自定义布局)。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/imagegridlayout/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "ImageGridLayoutComponent()",
+              "importCode": "import { ImageGridLayoutComponent } from 'imagegridlayout';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用Flex组件实现图片在不同个数情况下的布局效果(默认布局和自定义布局)。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/imagegridlayout/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "tabContent内容可以在tabBar上显示并响应滑动事件案例",
+            "id": "99",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/tabcontentoverflow.gif",
+            "description": "本示例实现了tabContent内容可以在tabBar上显示并且tabBar可以响应滑动事件的功能。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/tabcontentoverflow/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "TabContentOverFlowComponent()",
+              "importCode": "import { TabContentOverFlowComponent } from 'tabcontentoverflow';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用Flex组件实现图片在不同个数情况下的布局效果(默认布局和自定义布局)。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/tabcontentoverflow/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "纵向横向列表联动案例",
+            "id": "142",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/vertical_horizontal_linkage.gif",
+            "description": "本示例主要通过List组件绑定Scroller滚动控制器和LazyForEach数据懒加载来实现纵向横向列表联动。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/verticalhorizontallinkage/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "VerticalAndHorizontalListComponent()",
+              "importCode": "import { VerticalAndHorizontalListComponent } from 'verticalhorizontallinkage';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例主要通过List组件绑定Scroller滚动控制器和LazyForEach数据懒加载来实现纵向横向列表联动。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/verticalhorizontallinkage/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "textOverflow长文本省略",
+            "id": "115",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/text_overflow.gif",
+            "description": "本示例实现了回复评论时，当回复人的昵称与被回复人的昵称长度都过长时，使用textOverflow和maxLines()实现昵称的长文本省略展示的功能。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/textoverflow/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "TextOverflowPageComponent()",
+              "importCode": "import { TextOverflowPageComponent } from 'textoverflow';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例实现了回复评论时，当回复人的昵称与被回复人的昵称长度都过长时，使用textOverflow和maxLines()实现昵称的长文本省略展示的功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/textoverflow/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "Canvas实现模拟时钟案例",
+            "id": "96",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/canvas_clock.gif",
+            "description": "本示例介绍利用Canvas和定时器setInterval实现模拟时钟功能。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/analogclock/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "AnalogClockComponent()",
+              "importCode": "import { AnalogClockComponent } from 'analogclock';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍利用Canvas和定时器setInterval实现模拟时钟功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/analogclock/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "Tab组件实现增删Tab标签",
+            "id": "13",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/handle_tabs.gif",
+            "description": "本示例介绍使用了Tab组件实现自定义增删Tab页签的功能。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/handletabs/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "HandleTabsComponent()",
+              "importCode": "import { HandleTabsComponent } from 'handletabs';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用了Tab组件实现自定义增删Tab页签的功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/handletabs/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "骨架屏实现案例",
+            "id": "129",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/skeleton_diagram.gif",
+            "description": "提供一个在页面数据加载完成前，先给用户展示出页面的大致结构的骨架屏（通常以灰色或其他浅色系的占位图形式呈现），待接口数据加载完成后，再渲染出实际页面内容并替换掉骨架屏，以此来提升加载时用户体验的骨架屏功能。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/skeletondiagram/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "SkeletonDiagramComponent()",
+              "importCode": "import { SkeletonDiagramComponent } from 'skeletondiagram';",
+              "codeAnnotation": "/**\n       * 功能描述：提供一个在页面数据加载完成前，先给用户展示出页面的大致结构的骨架屏（通常以灰色或其他浅色系的占位图形式呈现），待接口数据加载完成后，再渲染出实际页面内容并替换掉骨架屏，以此来提升加载时用户体验的骨架屏功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/skeletondiagram/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "自定义TabBar页签凸起和凹陷案例",
+            "id": "140",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_draw_tabbar.gif",
+            "description": "通过canvas，clipShape，radialGradient实现自定义TabBar选择时凸起点交界处的圆滑过渡动效以及扩展了一个凹陷选择时不遮挡原本内容的功能。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/customdrawtabbar/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "CustomDrawTabbarComponent()",
+              "importCode": "import { CustomDrawTabbarComponent } from 'customdrawtabbar';",
+              "codeAnnotation": "/**\n       * 功能描述：通过canvas，clipShape，radialGradient实现自定义TabBar选择时凸起点交界处的圆滑过渡动效以及扩展了一个凹陷选择时不遮挡原本内容的功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/customdrawtabbar/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "日历切换案例",
+            "id": "132",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/calendar_switch.gif",
+            "description": "本示例主要介绍如何使用自定义日历组件CustomCalendar实现日历年视图，月视图，周视图以及视图切换功能。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/calendarswitch/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "CustomCalendarSamplePage()",
+              "importCode": "import { CustomCalendarSamplePage } from 'calendarswitch';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍如何使用自定义日历组件CustomCalendar实现日历年视图，月视图，周视图以及视图切换功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/calendarswitch/README.md\n       */",
+              "napi": false
+            }
           }
         ]
       },
@@ -342,6 +468,34 @@
               "codeAnnotation": "/**\n       * 功能描述：在2in1或平板上，群聊侧边栏是一种较为常用的功能，虽然HarmonyOS已经具备了基本的动效，但是部分情况下开发者可能有定制侧边栏动效的需求，本例主要介绍了如何基于显式动画实现侧边栏的淡入淡出动效。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/sidebaranimation/README.md\n       */",
               "napi": false
             }
+          },
+          {
+            "name": "跑马灯",
+            "id": "19",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/marquee.gif",
+            "description": "本示例介绍了文本宽度过宽时，如何实现文本首尾相接循环滚动并显示在可视区，以及每循环滚动一次之后会停滞一段时间后再滚动。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/marquee/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "MarqueeViewComponent()",
+              "importCode": "import { MarqueeViewComponent } from 'marquee';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍了文本宽度过宽时，如何实现文本首尾相接循环滚动并显示在可视区，以及每循环滚动一次之后会停滞一段时间后再滚动。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/marquee/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "投票动效实现案例",
+            "id": "57",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/voting_component.gif",
+            "description": "本示例介绍使用绘制组件中的Polygon组件配合使用显式动画以及borderRadius实现投票pk组件。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/votingcomponent/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "VotingViewComponent()",
+              "importCode": "import { VotingViewComponent } from 'votingcomponent';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用绘制组件中的Polygon组件配合使用显式动画以及borderRadius实现投票pk组件。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/votingcomponent/README.md\n       */",
+              "napi": false
+            }
           }
         ]
       },
@@ -364,6 +518,43 @@
               "importCode": "import { MockNativeCallPickerViewComponent } from 'etswrapper';",
               "codeAnnotation": "/**\n       * 功能描述：部分应用的主要开发语言为C/C++，但是HarmonyOS的部分接口仅以ArkTS的形式暴露，因此需要将ArkTS的接口封装为Native接口。本例以DocumentViewPicker的Select方法为例，提供了Napi封装ArkTS API的通用方法，本例包含内容如下：\n       *            Native侧与ArkTS侧的相互调用\n       *            Native对象转换为ArkTS对象（包括如何在ArkTS侧调用一般形式的Native方法）\n       *            线程安全函数的使用\n       *            等待线程安全函数的执行结果\n       *            多实例情况下，如何在正确的窗口内执行方法\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/etswrapper/README.md\n       */",
               "napi": true
+            }
+          },
+          {
+            "name": "在Native侧实现进度通知功能",
+            "id": "22",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/native_progress_notify.gif",
+            "description": "本示例介绍如何通过自定义native侧下载方法startDownload将Native的进度信息实时同步到ArkTS侧的功能。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/nativeprogressnotify/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "NativeProgressNotifyComponent()",
+              "importCode": "import { NativeProgressNotifyComponent } from 'nativeprogressnotify';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍如何通过自定义native侧下载方法startDownload将Native的进度信息实时同步到ArkTS侧的功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/nativeprogressnotify/README.md\n       */",
+              "napi": true
+            }
+          }
+        ]
+      },
+      {
+        "typeInfo": {
+          "typeName": "library",
+          "typeDesc": "三方库",
+          "typeDetail": ""
+        },
+        "repositoriesInfoList": [
+          {
+            "name": "配置ImageKnife请求头实现防盗链功能",
+            "id": "71",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/image_theft.gif",
+            "description": "使用第三方库imageknife，通过在请求头中添加Referer来实现防盗链图片的功能。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/imagetheft/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "ImageTheftComponent()",
+              "importCode": "import { ImageTheftComponent } from 'imagetheft';",
+              "codeAnnotation": "/**\n       * 功能描述：使用第三方库imageknife，通过在请求头中添加Referer来实现防盗链图片的功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/imagetheft/README.md\n       */",
+              "napi": false
             }
           }
         ]
@@ -554,6 +745,99 @@
               "insertCode": "TitleExpansionView()",
               "importCode": "import { TitleExpansionView } from 'expandtitle';",
               "codeAnnotation": "/**\n       * 功能描述：本文以备忘录应用为示例，介绍如何在实现标题跟随手势移动并放缩的动效。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/expandtitle/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "PixelMap深拷贝案例",
+            "id": "77",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/image_depthcopy.gif",
+            "description": "本例通过使用PixelMap的readPixelsToBuffer方法来实现深拷贝。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/imagedepthcopy/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "ImageDepthCopyComponent()",
+              "importCode": "import { ImageDepthCopyComponent } from 'imagedepthcopy';",
+              "codeAnnotation": "/**\n       * 功能描述：本例通过使用PixelMap的readPixelsToBuffer方法来实现深拷贝。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/imagedepthcopy/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "汉字转拼音案例",
+            "id": "56",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/Chinese_to_pinyin.gif",
+            "description": "本示例介绍使用第三方库的pinyin4js组件实现汉字转大写拼音。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/chinesetopinyin/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "ChineseToPinyinComponent()",
+              "importCode": "import { ChineseToPinyinComponent } from 'chinesetopinyin';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用第三方库的pinyin4js组件实现汉字转大写拼音。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/chinesetopinyin/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "图片混合案例",
+            "id": "107",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/blend_mode.gif",
+            "description": "本实例主要通过BlendMode属性来实现挂件和图片的混合，通过更改不同的混合参数，能够展示不同的混合效果。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/blendmode/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "BlendModeViewComponent()",
+              "importCode": "import { BlendModeViewComponent } from 'blendmode';",
+              "codeAnnotation": "/**\n       * 功能描述：本实例主要通过BlendMode属性来实现挂件和图片的混合，通过更改不同的混合参数，能够展示不同的混合效果。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/blendmode/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "图片编辑实现马赛克效果",
+            "id": "131",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/image_mosaic.gif",
+            "description": "本实例介绍如何将图片中手指划过的区域分割成若干个大小一致的小方格，并通过createPixelMapSync接口将新的像素点数据写入图片，实现局部马赛克的效果。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/imagemosaic/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "ImageMosaicViewComponent()",
+              "importCode": "import { ImageMosaicViewComponent } from 'imagemosaic';",
+              "codeAnnotation": "/**\n       * 功能描述：本实例介绍如何将图片中手指划过的区域分割成若干个大小一致的小方格，并通过createPixelMapSync接口将新的像素点数据写入图片，实现局部马赛克的效果。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/imagemosaic/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "画笔调色板",
+            "id": "130",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/palette.gif",
+            "description": "本示例实现了一个网格渐变的画笔调色板，能够根据给定的 HSL 类型颜色和色阶数，按亮度生成渐变色，用户可以通过调色板选择颜色并在画布上绘制路径。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/palette/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "PaletteComponent()",
+              "importCode": "import { PaletteComponent } from 'palette';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例实现了一个网格渐变的画笔调色板，能够根据给定的 HSL 类型颜色和色阶数，按亮度生成渐变色，用户可以通过调色板选择颜色并在画布上绘制路径。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/palette/README.md\n       */",
+              "napi": false
+            }
+          }
+        ]
+      },
+      {
+        "typeInfo": {
+          "typeName": "perfermance",
+          "typeDesc": "性能示例",
+          "typeDetail": ""
+        },
+        "repositoriesInfoList": [
+          {
+            "name": "使用ArkUI的FrameNode扩展实现动态布局类框架",
+            "id": "135",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/imperative_dynamic_layouts.gif",
+            "description": "本实例主要讲解如何使用ArkUI的FrameNode扩展实现动态布局类框架。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/perfermance/imperativedynamiclayouts/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "ImperativeViewComponent()",
+              "importCode": "import { ImperativeViewComponent } from 'imperativedynamiclayouts';",
+              "codeAnnotation": "/**\n       * 功能描述：本实例主要讲解如何使用ArkUI的FrameNode扩展实现动态布局类框架。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/perfermance/imperativedynamiclayouts/README.md\n       */",
               "napi": false
             }
           }
