@@ -13,4 +13,5 @@
  * limitations under the License.
  */
 
+export { NativePictureToSandboxViewComponent } from './src/main/ets/view/NativePictureToSandboxView'
 export * from './src/main/ets/generated/RouterBuilder';
