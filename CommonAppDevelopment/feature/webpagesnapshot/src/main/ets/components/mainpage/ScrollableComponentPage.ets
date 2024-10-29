@@ -20,6 +20,9 @@ import { image } from '@kit.ImageKit';
 import { logger } from '../../utils/Logger';
 import { PreviewWindowComponent } from '../viewmodel/PreviewWindowComponent';
 import { PopupPosition } from '../model/PopupPosition';
+import { Comment, CommentDataSource } from '../model/DataModel';
+import { CommentView } from '../viewmodel/CommentView';
+import { mockData } from '../mock/ListCommentData';
 
 /**
  * 使用滚动组件长截图的样例
@@ -47,7 +50,8 @@ export struct ScrollableComponentSnapshotPage {
   // Navigation路由栈
   pageInfos: NavPathStack = new NavPathStack()
   // List组件展示元素
-  private listInfo: number[] = Constants.LIST_INFO;
+  private commentData: CommentDataSource = new CommentDataSource();
+  private commentArray: Comment[] = [];
   // list长截图尺寸
   @State snapWidth: number = 0;
   @State snapHeight: number = 0;
@@ -86,7 +90,7 @@ export struct ScrollableComponentSnapshotPage {
   // 滚动组件
   scroller: Scroller = new Scroller();
   // 一键截图滚动过程缓存
-  private bufferArray: ArrayBuffer[] = [];
+  private areaArray: image.PositionArea[] = [];
   // 一键截图滚动过程中每页List组件y方向偏移量
   private scrollOffsets: number[] = [];
 
@@ -96,6 +100,10 @@ export struct ScrollableComponentSnapshotPage {
     this.densityPixels = displayData.densityPixels;
     this.displayWidth = px2vp(displayData.width);
     this.displayHeight = px2vp(displayData.height);
+
+    // 初始化List组件数据
+    this.commentData = mockData();
+    this.commentArray = this.commentData.getDataArray();
   }
 
   build() {
@@ -134,18 +142,18 @@ export struct ScrollableComponentSnapshotPage {
             space: Constants.LIST_ELEMENT_VERTICAL_SPACE,
             scroller: this.scroller
           }) {
-            // TODO: 高性能知识点: 实际业务中建议使用LazyForEach获取迭代数据。
-            ForEach(this.listInfo, (item: number) => {
+            /*
+            * TODO 性能知识点：列表中数据较多且不确定的情况下，使用LazyForEach进行数据循环渲染。
+            * 当组件滑出可视区域外时，框架会进行组件销毁回收以降低内存占用。
+            * 文档参考链接：https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V2/arkts-rendering-control-lazyforeach-0000001524417213-V2
+            * 案例中使用：ForEach(this.commentArray, (item: Comment) => { ... } 实际业务中建议使用LazyForEach获取迭代数据：LazyForEach(this.commentData, (item: Comment) => { ... }
+            */
+            ForEach(this.commentArray, (item: Comment) => {
               ListItem() {
-                Text('' + item)
-                  .width($r('app.string.web_page_snap_shot_web_snap_full_size'))
-                  .height($r('app.string.web_page_snap_shot_list_element_text_height'))
-                  .fontSize($r('app.string.web_page_snap_shot_list_element_text_font_size'))
-                  .textAlign(TextAlign.Center)
-                  .borderRadius($r('app.string.web_page_snap_shot_list_element_text_border_radius'))
+                CommentView({ comment: item })
                   .backgroundColor($r('app.string.web_page_snap_shot_list_background_color'))
               }
-            }, (item: string) => item)
+            }, (item: Comment) => item.id)
           }
           .id(Constants.COMPONENT_ID)
           .listDirection(Axis.Vertical)
@@ -163,7 +171,6 @@ export struct ScrollableComponentSnapshotPage {
           .backgroundColor($r('app.string.web_page_snap_shot_scrollable_component_background_color'))
           .onDidScroll(() => {
             this.curYOffset = this.scroller.currentOffset().yOffset;
-            // logger.debug(TAG, `scrollable component page current position (y : ${this.curYOffset})`);
           })
           .onAreaChange((oldValue, newValue) => {
             // TODO: 高性能知识点: onAreaChange为高频回调，组件变动时每帧都会调用，避免冗余和耗时操作。
@@ -209,7 +216,7 @@ export struct ScrollableComponentSnapshotPage {
   }
 
   /**
-   * 一键截图循环滚动截图
+   * 一键截图循环滚动截图。
    */
   async getPixelMapData() {
     // 记录滚动量数组
@@ -224,8 +231,16 @@ export struct ScrollableComponentSnapshotPage {
       }
       let bytesNumber = pixmap.getPixelBytesNumber();
       let buffer: ArrayBuffer = new ArrayBuffer(bytesNumber);
-      pixmap.readPixelsToBufferSync(buffer);
-      this.bufferArray.push(buffer);
+      let area: image.PositionArea = {
+        pixels: buffer,
+        offset: 0,
+        stride: this.stride,
+        region: { size: { width: this.listWidth, height: this.listHeight }, x: 0, y: 0 }
+      }
+      // TODO: 知识点: readPixels、readPixelsSync均使用BGRA_8888像素格式，需搭配writePixels、writePixelsSync使用。
+      pixmap.readPixelsSync(area);
+      this.areaArray.push(area);
+
       // 循环过程中判断是否到达底部
       if (!this.scroller.isAtEnd()) {
         this.scroller.scrollPage({ next: true });
@@ -244,7 +259,7 @@ export struct ScrollableComponentSnapshotPage {
   gitPixelMap() {
     let opts: image.InitializationOptions = {
       editable: true,
-      pixelFormat: 3,
+      pixelFormat: 4,
       size: {
         width: this.listWidth,
         height: this.scrollOffsets[this.scrollOffsets.length - 1] * this.densityPixels + this.listHeight
@@ -252,9 +267,9 @@ export struct ScrollableComponentSnapshotPage {
     };
     this.mergedImage = image.createPixelMapSync(opts);
     this.tempPixelMap = image.createPixelMapSync(opts);
-    for (let i = 0; i < this.bufferArray.length; i++) {
+    for (let i = 0; i < this.areaArray.length; i++) {
       let area: image.PositionArea = {
-        pixels: this.bufferArray[i],
+        pixels: this.areaArray[i].pixels,
         offset: 0,
         stride: this.stride,
         region: {

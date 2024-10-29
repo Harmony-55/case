@@ -96,4 +96,8 @@ export default class Constant {
   public static readonly BACKGROUND_COLOR: string = '#ffdcdcdc';
   // 滚动组件背景色
   public static readonly LIST_COLOR: string = '#ffffffff';
+  // 滚动组件评论间隔
+  public static readonly LIST_COMMENT_SPACE: number = 5;
+  // 滚动组件评论最大行数
+  public static readonly LIST_COMMENT_LINE: number = 2;
 }

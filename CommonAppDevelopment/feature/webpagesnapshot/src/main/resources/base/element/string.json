@@ -143,6 +143,42 @@
     {
       "name": "web_page_snap_shot_list_background_color",
       "value": "#FFFFFFFF"
+    },
+    {
+      "name": "web_page_snap_shot_comment_image_width",
+      "value": "50"
+    },
+    {
+      "name": "web_page_snap_shot_comment_image_border_radius",
+      "value": "15"
+    },
+    {
+      "name": "web_page_snap_shot_comment_image_left_margin",
+      "value": "12"
+    },
+    {
+      "name": "web_page_snap_shot_comment_image_right_margin",
+      "value": "10"
+    },
+    {
+      "name": "web_page_snap_shot_comment_text_space",
+      "value": "5"
+    },
+    {
+      "name": "web_page_snap_shot_comment_text_name_fontsize",
+      "value": "12"
+    },
+    {
+      "name": "web_page_snap_shot_comment_text_content_fontsize",
+      "value": "15"
+    },
+    {
+      "name": "web_page_snap_shot_comment_text_content_width",
+      "value": "75%"
+    },
+    {
+      "name": "web_page_snap_shot_comment_text_time_address_span",
+      "value": "."
     }
   ]
 }
