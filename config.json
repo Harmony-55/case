@@ -314,6 +314,20 @@
               "codeAnnotation": "/**\n       * 功能描述：在2in1或平板上，群聊侧边栏是一种较为常用的功能，虽然HarmonyOS已经具备了基本的动效，但是部分情况下开发者可能有定制侧边栏动效的需求，本例主要介绍了如何基于显式动画实现侧边栏的淡入淡出动效。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/sidebaranimation/README.md\n       */",
               "napi": false
             }
+          },
+          {
+            "name": "文本选择菜单案例",
+            "id": "158",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/select_text_menu.gif",
+            "description": "本案例拓展富文本组件文字选择菜单选项，通过富文本组件editMenuOptions属性添加自定义选择菜单，在编辑文字时选择更多选项打开额外菜单栏。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/selecttextmenu/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "SelectTextMenuComponent()",
+              "importCode": "import { SelectTextMenuComponent } from 'selecttextmenu';",
+              "codeAnnotation": "/**\n       * 功能描述：本案例拓展富文本组件文字选择菜单选项，通过富文本组件editMenuOptions属性添加自定义选择菜单，在编辑文字时选择更多选项打开额外菜单栏。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/selecttextmenu/README.md\n       */",
+              "napi": false
+            }
           }
         ]
       },
