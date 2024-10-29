@@ -23,7 +23,6 @@
   "dependencies": {
     // 动态路由模块，用于配置动态路由
     "@ohos/dynamicsrouter": "file:../../common/routermodule",
-    "libentry.so": "file:./src/main/cpp/types/libentry",
-    "@ohos/base": "file:../../common/utils"
+    "libentry.so": "file:./src/main/cpp/types/libentry"
   }
 }
