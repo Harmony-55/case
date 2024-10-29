@@ -510,6 +510,34 @@
               "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用绘制组件中的Polygon组件配合使用显式动画以及borderRadius实现投票pk组件。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/votingcomponent/README.md\n       */",
               "napi": false
             }
+          },
+          {
+            "name": "视频全屏切换案例",
+            "id": "28",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/media_fullscreen.gif",
+            "description": "本示例介绍了使用@ohos.multimedia.media接口和@ohos.window接口配合XComponent组件实现媒体全屏的功能。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/mediafullscreen/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "MediaFullScreenComponent()",
+              "importCode": "import { MediaFullScreenComponent } from 'mediafullscreen';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍了使用@ohos.multimedia.media接口和@ohos.window接口配合XComponent组件实现媒体全屏的功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/mediafullscreen/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "阅读翻页方式案例",
+            "id": "91",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/page_flip.gif",
+            "description": "本示例展示手机阅读时左右翻页，上下翻页，覆盖翻页的功能。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/pageflip/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "PageFlipComponent()",
+              "importCode": "import { PageFlipComponent } from 'pageflip';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例展示手机阅读时左右翻页，上下翻页，覆盖翻页的功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/pageflip/README.md\n       */",
+              "napi": false
+            }
           }
         ]
       },
