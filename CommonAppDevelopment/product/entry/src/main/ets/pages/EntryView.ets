@@ -37,10 +37,12 @@ const CANCEL_ROUTE_TITLE: string[] =
     'groupavatar/GroupAvatarMainPage', 'groupavatar/GroupAvatarAddPage']; // 取消相关页面路由标题的路由信息
 
 const NO_NEED_PULL_UP_KEYBOARD: string[] = ['miniplayeranimation/MiniPlayerAnimation']; // 不需要拉起键盘，取消相关页面路由标题的路由信息
+let storage = LocalStorage.getShared();
 
-@Entry
+@Entry(storage)
 @Component
 struct EntryView {
+  @LocalStorageLink('formNavigationRouter') formRouter: string = '';
   // Navigation路由栈,控制页面跳转
   @Provide('pageStack') pageStack: NavPathStack = DynamicsRouter.navPathStack;
   // TODO:需求：路由栈信息，待后续封装路由管理HAR
@@ -88,6 +90,23 @@ struct EntryView {
         message: $r('app.string.app_open_emulator_toast_msg'),
         duration: this.OPEN_EMULATOR_TOAST_DURATION
       });
+    }
+  }
+
+  onPageShow(): void {
+    // 从卡片进入页面时判断具体跳转页面
+    if (this.formRouter) {
+      waterFlowData.forEach((item: SceneModuleInfo) => {
+        let index = item.appUri.indexOf(this.formRouter);
+        if (index > -1) {
+          if (DynamicsRouter.appRouterStack.slice(-1)[0].name !== item.appUri) {
+            DynamicsRouter.clear();
+            DynamicsRouter.pushUri(item.appUri);
+          }
+          return;
+        }
+      })
+      this.formRouter = '';
     }
   }
 
@@ -182,6 +201,10 @@ struct EntryView {
       })
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
+      .onBackPressed(() => {
+        DynamicsRouter.popAppRouter();
+        return true;
+      })
     } else {
       // 显示标题
       NavDestination() {
@@ -195,6 +218,10 @@ struct EntryView {
       })
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
+      .onBackPressed(() => {
+        DynamicsRouter.popAppRouter();
+        return true;
+      })
     }
   }
 

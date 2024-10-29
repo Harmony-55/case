@@ -51,6 +51,54 @@
     {
       "name": "advertising_description_backgroundColor",
       "value": "rgba(0,0,0,0.3)"
+    },
+    {
+      "name": "EntryFormAbility_desc",
+      "value": "form_description"
+    },
+    {
+      "name": "EntryFormAbility_label",
+      "value": "form_label"
+    },
+    {
+      "name": "widget_desc",
+      "value": "This is a service widget."
+    },
+    {
+      "name": "widget_action_type_router",
+      "value": "router"
+    },
+    {
+      "name": "widget_action_type_message",
+      "value": "message"
+    },
+    {
+      "name": "widget_display_name",
+      "value": "widget"
+    },
+    {
+      "name": "widget_display_full_width_percent",
+      "value": "100%"
+    },
+    {
+      "name": "widget_display_full_height_percent",
+      "value": "100%"
+    },
+    {
+      "name": "widget_display_part_width_percent",
+      "value": "60%"
+    },
+    {
+      "name": "widget_ui_ability_name",
+      "value": "EntryAbility"
+    },
+    {
+      "name": "widget_form_ability_name",
+      "value": "100%"
+    },
+    {
+      "name": "widget_message_content",
+      "value": "getData"
     }
   ]
 }

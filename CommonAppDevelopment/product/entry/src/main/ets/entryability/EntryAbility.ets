@@ -50,13 +50,24 @@ const REMOTE_URL: string =
 
 registryDocumentViewPickerFn(); // napi封装ets
 
+const DOMAIN_NUMBER: number = 0xFF00;
+
 export default class EntryAbility extends UIAbility {
   // napi封装ets
   abilityID: string = generateAbilityID();
   private mWindow!: window.Window;
+  private selectPage: string = '';
+  private currentWindowStage: window.WindowStage | null = null;
+  private storage: LocalStorage = new LocalStorage();
 
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
     logger.info(TAG, '%{public}s', 'Ability onCreate');
+    // 桌面卡片判断跳转内容
+    if (want?.parameters?.params) {
+      // want.parameters.params 对应 postCardAction() 中 params 内容
+      let params: Record<string, Object> = JSON.parse(want.parameters.params as string);
+      this.selectPage = params.targetPage as string;
+    }
     DynamicsRouter.routerInit({
       libPrefix: "@ohos", mapPath: "routerMap"
     }, this.context);
@@ -87,20 +98,49 @@ export default class EntryAbility extends UIAbility {
     logger.info(TAG, '%{public}s', 'Ability onDestroy');
   }
 
+  // 如果UIAbility已在后台运行，在收到Router事件后会触发onNewWant生命周期回调
+  onNewWant(want: Want, launchParam: AbilityConstant.LaunchParam): void {
+    if (want?.parameters?.params) {
+      // want.parameters.params 对应 postCardAction() 中 params 内容
+      let params: Record<string, Object> = JSON.parse(want.parameters.params as string);
+      this.selectPage = params.targetPage as string;
+    }
+    if (this.currentWindowStage !== null) {
+      //  存在窗口时点击卡片后进行页面跳转
+      this.onWindowStageCreate(this.currentWindowStage);
+    }
+  }
+
   onWindowStageCreate(windowStage: window.WindowStage): void {
     // Main window is created, set main page for this ability
     logger.info(TAG, '%{public}s', 'Ability onWindowStageCreate');
     this.mWindow = windowStage.getMainWindowSync();
+    // 判断是否存在窗口可进行页面跳转
+    if (this.currentWindowStage === null) {
+      this.currentWindowStage = windowStage;
+    }
+    //  点击卡片后进行页面跳转
+    if (this.selectPage) {
+      this.storage.setOrCreate('formNavigationRouter', this.selectPage);
+      windowStage.loadContent('pages/EntryView', this.storage, (err, data) => {
+        if (err.code) {
+          logger.error(DOMAIN_NUMBER.toString(), TAG, 'Failed to load the content. Cause: %{public}s', JSON.stringify(err) ?? '');
+          return;
+        }
+        logger.info(DOMAIN_NUMBER.toString(), TAG, 'Succeeded in loading the content. Data: %{public}s', JSON.stringify(data) ?? '');
+      });
+    } else {
+      // 加载应用入口页面
+      windowStage.loadContent('pages/AdvertisingPage', this.storage, (err, data) => {
+        if (err.code) {
+          logger.info(TAG, 'Failed to load the content. Cause:', JSON.stringify(err));
+          return;
+        }
+        addUIContext(this.abilityID, windowStage); // napi封装ets
+        logger.info(TAG, 'Succeeded in loading the content. Data:', JSON.stringify(data));
+      });
+    }
 
-    // 加载应用入口页面
-    windowStage.loadContent('pages/AdvertisingPage', (err, data) => {
-      if (err.code) {
-        logger.info(TAG, 'Failed to load the content. Cause:', JSON.stringify(err));
-        return;
-      }
-      addUIContext(this.abilityID, windowStage); // napi封装ets
-      logger.info(TAG, 'Succeeded in loading the content. Data:', JSON.stringify(data));
-    });
     setTopAbilityID(this.abilityID, windowStage); // napi封装ets
 
     let windowClass: window.Window | undefined = undefined;
