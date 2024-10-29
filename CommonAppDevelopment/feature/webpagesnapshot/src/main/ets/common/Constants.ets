@@ -28,7 +28,7 @@ export default class Constant {
   public static readonly SNAP_LARGE_WINDOW_WIDTH: number = 300;
   public static readonly SNAP_LARGE_WINDOW_HEIGHT: number = 500;
   // 网页加载完成提示词及持续时间
-  public static readonly FINISH_LOAD_PROMPT: ResourceStr = $r('app.string.web_snap_finish_load_prompt');
+  public static readonly FINISH_LOAD_PROMPT: ResourceStr = $r('app.string.web_page_snap_shot_web_snap_finish_load_prompt');
   public static readonly FINISH_PROMPT_DURATION: number = 800;
   // Web组件的id
   public static readonly WEB_ID: string = 'WebPage';

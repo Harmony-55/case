@@ -101,7 +101,6 @@ export struct ScrollableComponentSnapshotPage {
   build() {
     NavDestination() {
       Column() {
-        // 标题
         Row() {
           Text($r('app.string.web_page_snap_shot_scrollable_component_snap_page_title'))
             .fontSize(20)
@@ -135,6 +134,7 @@ export struct ScrollableComponentSnapshotPage {
             space: Constants.LIST_ELEMENT_VERTICAL_SPACE,
             scroller: this.scroller
           }) {
+            // TODO: 高性能知识点: 实际业务中建议使用LazyForEach获取迭代数据。
             ForEach(this.listInfo, (item: number) => {
               ListItem() {
                 Text('' + item)
@@ -156,24 +156,22 @@ export struct ScrollableComponentSnapshotPage {
             color: $r('app.string.web_page_snap_shot_list_background_color'),
             startMargin: $r('app.string.web_page_snap_shot_list_divider_start_end_margin'),
             endMargin: $r('app.string.web_page_snap_shot_list_divider_start_end_margin'),
-          }) //分割线
-          .edgeEffect(EdgeEffect.Spring) //边缘
+          }) // List组件分割线配置
+          .edgeEffect(EdgeEffect.Spring)
           .width($r('app.string.web_page_snap_shot_web_snap_full_size'))
           .height($r('app.string.web_page_snap_shot_web_snap_full_size'))
           .backgroundColor($r('app.string.web_page_snap_shot_scrollable_component_background_color'))
-          .onDidScroll((currentScrollOffset: number, currentScrollState: ScrollState) => {
+          .onDidScroll(() => {
             this.curYOffset = this.scroller.currentOffset().yOffset;
-            logger.debug(TAG, `scrollable component page current position (y : ${this.curYOffset})`);
+            // logger.debug(TAG, `scrollable component page current position (y : ${this.curYOffset})`);
           })
           .onAreaChange((oldValue, newValue) => {
             // TODO: 高性能知识点: onAreaChange为高频回调，组件变动时每帧都会调用，避免冗余和耗时操作。
-            this.listComponentWidth = newValue.width as number; // vp
-            this.listComponentHeight = newValue.height as number; // vp
+            this.listComponentWidth = newValue.width as number; // 单位: vp
+            this.listComponentHeight = newValue.height as number; // 单位: vp
             // 初始化长截图宽高
             this.snapWidth = this.listComponentWidth;
             this.snapHeight = this.listComponentHeight
-            logger.debug(TAG, `list component width: ${this.listComponentWidth}, height: ${this.listComponentHeight}`);
-            logger.debug(TAG, `page width: ${this.snapWidth}, height: ${this.snapHeight}`);
           })
         }
         .width($r('app.string.web_page_snap_shot_web_snap_full_size'))
@@ -218,7 +216,7 @@ export struct ScrollableComponentSnapshotPage {
     this.scrollOffsets.push(this.scroller.currentOffset().yOffset);
     // 调用组件截图接口获取当前截图
     componentSnapshot.get(Constants.COMPONENT_ID, async (error: Error, pixmap: PixelMap) => {
-      if (this.listWidth == 0) {
+      if (this.listWidth === 0) {
         let imageInfo = pixmap.getImageInfoSync();
         this.listWidth = imageInfo.size.width;
         this.listHeight = imageInfo.size.height;
@@ -301,7 +299,7 @@ export struct ScrollableComponentSnapshotPage {
     // 最后一次截图时的截取区域
     let cropLeftover: image.Region = { x: 0, y: 0, size: { height: 0, width: 0 } }
     if (scrollerTouchBottom) {
-      //这里要分两种情况，1.滚动到底部时，裁剪应该取最后一张除去重复部分以外的底部
+      // 这里要分两种情况，1.滚动到底部时，裁剪应该取最后一张除去重复部分以外的底部
       cropLeftover = {
         x: 0,
         y: vp2px(this.listComponentHeight - leftoverHeight),
@@ -311,7 +309,7 @@ export struct ScrollableComponentSnapshotPage {
         }
       };
     } else {
-      //2.未滚动到底部时，裁剪应该取最后一张leftoverHeight的上部分
+      // 2.未滚动到底部时，裁剪应该取最后一张leftoverHeight的上部分
       cropLeftover = {
         x: 0,
         y: 0,

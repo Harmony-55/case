@@ -318,21 +318,21 @@ List({
   }, (item: string) => item)
 }
 .id(Constants.COMPONENT_ID)
-  .listDirection(Axis.Vertical)
-  .scrollBar(BarState.Off)
-  ...
-  .onDidScroll((currentScrollOffset: number, currentScrollState: ScrollState) => {
-    this.curYOffset = this.scroller.currentOffset().yOffset;
-    logger.debug(TAG, `scrollable component page current position (y : ${this.curYOffset})`);
-  })
-  .onAreaChange((oldValue, newValue) => {
-    // TODO: 高性能知识点: onAreaChange为高频回调，组件变动时每帧都会调用，避免冗余和耗时操作。
-    this.listComponentWidth = newValue.width as number; // vp
-    this.listComponentHeight = newValue.height as number; // vp
-    // 初始化长截图宽高
-    this.snapWidth = this.listComponentWidth;
-    this.snapHeight = this.listComponentHeight
-  })
+.listDirection(Axis.Vertical)
+.scrollBar(BarState.Off)
+...
+.onDidScroll((currentScrollOffset: number, currentScrollState: ScrollState) => {
+  this.curYOffset = this.scroller.currentOffset().yOffset;
+  logger.debug(TAG, `scrollable component page current position (y : ${this.curYOffset})`);
+})
+.onAreaChange((oldValue, newValue) => {
+  // TODO: 高性能知识点: onAreaChange为高频回调，组件变动时每帧都会调用，避免冗余和耗时操作。
+  this.listComponentWidth = newValue.width as number; // vp
+  this.listComponentHeight = newValue.height as number; // vp
+  // 初始化长截图宽高
+  this.snapWidth = this.listComponentWidth;
+  this.snapHeight = this.listComponentHeight
+})
 ```
 6. 一键截图函数执行滚动截图，在递归调用时到判断已经滚动到底部后进行拼接
 
@@ -341,7 +341,7 @@ List({
 this.scrollOffsets.push(this.scroller.currentOffset().yOffset);
 // 调用组件截图接口获取当前截图
 componentSnapshot.get(Constants.COMPONENT_ID, async (error: Error, pixmap: PixelMap) => {
-  if (this.listWidth == 0) {
+  if (this.listWidth === 0) {
     let imageInfo = pixmap.getImageInfoSync();
     this.listWidth = imageInfo.size.width;
     this.listHeight = imageInfo.size.height;

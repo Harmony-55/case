@@ -141,7 +141,7 @@ export struct WebPageSnapshotPage {
                 try {
                   switch (result.getType()) {
                     case webview.JsMessageType.ARRAY:
-                      this.h5Width = (result.getArray() as number[])[0]; // 这里的单位是vp
+                      this.h5Width = (result.getArray() as number[])[0]; // 单位是vp
                       this.h5Height = (result.getArray() as number[])[1];
                       logger.info(TAG, `h5Width = ${this.h5Width}, h5Height = ${this.h5Height}`);
                       break;
@@ -211,7 +211,7 @@ export struct WebPageSnapshotPage {
     const leftoverHeight = this.h5Height % this.webHeight;
     let cropLeftover: image.Region = { x: 0, y: 0, size: { height: 0, width: 0 } }
     if (this.WebTouchBottom) {
-      //这里要分两种情况，1.滚动到底部时，裁剪应该取最后一张除去重复部分以外的底部
+      // 这里要分两种情况，1.滚动到底部时，裁剪应该取最后一张除去重复部分以外的底部
       cropLeftover = {
         x: 0,
         y: vp2px(this.webHeight - leftoverHeight),
@@ -221,7 +221,7 @@ export struct WebPageSnapshotPage {
         }
       };
     } else {
-      //2.未滚动到底部时，裁剪应该取最后一张leftoverHeight的上部分
+      // 2.未滚动到底部时，裁剪应该取最后一张leftoverHeight的上部分
       cropLeftover = {
         x: 0,
         y: 0,
