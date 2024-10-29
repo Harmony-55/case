@@ -93,6 +93,10 @@
       "value": "12"
     },
     {
+      "name": "web_page_snap_shot_ohos_id_card_padding_start",
+      "value": "12"
+    },
+    {
       "name": "web_page_snap_shot_web_page_card_margin_start",
       "value": "10"
     },
