@@ -23,6 +23,10 @@
     {
       "name": "database_upgrade_background_color",
       "value": "#FFFFFF"
+    },
+    {
+      "name": "ohos_id_color_sub_background",
+      "value": "#F1F3F5"
     }
   ]
 }
