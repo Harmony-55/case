@@ -1,6 +1,26 @@
 {
   "string": [
     {
+      "name": "main_page_button_height",
+      "value": "40"
+    },
+    {
+      "name": "main_page_button_margin",
+      "value": "15"
+    },
+    {
+      "name": "main_page_size_proportion",
+      "value": "80%"
+    },
+    {
+      "name": "web_page_title",
+      "value": "Web页面长截图"
+    },
+    {
+      "name": "component_page_title",
+      "value": "滚动组件页面长截图"
+    },
+    {
       "name": "web_snap_full_size",
       "value": "100%"
     },
@@ -9,8 +29,20 @@
       "value": "Web组件长截图"
     },
     {
+      "name": "scrollable_component_snap_page_title",
+      "value": "滚动组件长截图"
+    },
+    {
       "name": "web_snap_snapshot_button_title",
       "value": "截图"
+    },
+    {
+      "name": "scrollable_component_snapshot_button_title",
+      "value": "滚动截图"
+    },
+    {
+      "name": "snapshot_button_title",
+      "value": "一键截图"
     },
     {
       "name": "web_snap_finish_load_prompt",
@@ -61,8 +93,32 @@
       "value": "12"
     },
     {
-      "name": "ohos_id_card_padding_start",
-      "value": "12"
+      "name": "web_page_card_margin_start",
+      "value": "10"
+    },
+    {
+      "name": "list_element_text_height",
+      "value": "100"
+    },
+    {
+      "name": "list_element_text_font_size",
+      "value": "16"
+    },
+    {
+      "name": "list_element_text_border_radius",
+      "value": "10"
+    },
+    {
+      "name": "list_scroll_friction",
+      "value": "0.6"
+    },
+    {
+      "name": "list_divider_stroke_width",
+      "value": "2"
+    },
+    {
+      "name": "list_divider_start_end_margin",
+      "value": "20"
     },
     {
       "name": "print_permission",
@@ -71,6 +127,18 @@
     {
       "name": "print",
       "value": "打印"
+    },
+    {
+      "name": "web_print_button_title",
+      "value": "打印"
+    },
+    {
+      "name": "scrollable_component_background_color",
+      "value": "#FFDCDCDC"
+    },
+    {
+      "name": "list_background_color",
+      "value": "#FFFFFFFF"
     }
   ]
 }
