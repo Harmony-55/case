@@ -18,12 +18,15 @@ import { CardInfo } from '../model/CardModel';
 import Constants from '../../utils/Constants';
 
 /**
- * 卡片子组件的实现
- *
  * 功能描述：
  * 1. 展示当前图片缩略图和大图，通过 isPhotoShow 标志位判断展示大图或缩略图
  * 2. 单击卡片图片，进入全屏模态页面，展示为大图; 再次单击图片，展示为缩略图
  * 3. 按压卡片图片，图片卡片缩小为原始缩略图的90%，按压抬起后恢复
+ *
+ * 实现原理：
+ * 1. 通过Image组件展示当前卡片缩略图，并通过geometryTransition使用id参数绑定两个组件转场关系，实现一镜到底动画
+ * 2. 自定义photoShowBuilder组件实现图片全屏模态展示
+ * 2. 通过给Image组件bindContentCover绑定全屏模态页面，点击图片实现转场
  *
  * @param {CardInfo[]} [cardInfo] - 卡片数据集
  * @param {number} [cardOffset] - 卡片偏移量
@@ -47,6 +50,8 @@ export default struct CardComponent {
   @Prop showingCard: number = 0;
   // 数据源对应的缩放数组
   @Prop scaleList: number[] = [];
+  // 是否支持大图预览展示
+  isShowPreviewImage: boolean = true;
 
   // 私有属性
   // 图片预览窗口是否出现的标志位
@@ -95,6 +100,8 @@ export default struct CardComponent {
         .onClick(() => {
           // 使点击Swiper两侧的图片无效
           if (this.cardIndex !== this.showingCard) {
+            return;
+          } else if(!this.isShowPreviewImage) {
             return;
           }
           // 动画及显示预览窗口
@@ -161,7 +168,6 @@ export default struct CardComponent {
   animateFunc() {
     animateTo({
       duration: Constants.DURATION,
-      // curve: Curve.Friction
       curve: Constants.DEFAULT_ANIMATION_CURVE
     }, () => {
       this.isPhotoShow = !this.isPhotoShow;
