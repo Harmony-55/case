@@ -16,9 +16,9 @@
 import media from '@ohos.multimedia.media';
 import audio from '@ohos.multimedia.audio';
 import window from '@ohos.window';
-import { logger } from '@ohos/base';
 import { getTimeString } from '../util/TimeTools';
 import resourceManager from '@ohos.resourceManager';
+import { logger } from '../util/Logger';
 
 // 倍速对象
 interface speedObj {
