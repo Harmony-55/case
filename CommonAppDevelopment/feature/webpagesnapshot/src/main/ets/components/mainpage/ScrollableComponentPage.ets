@@ -182,7 +182,7 @@ export struct ScrollableComponentSnapshotPage {
       }
       .backgroundColor($r('app.string.web_page_snap_shot_scrollable_component_background_color'))
       .alignItems(HorizontalAlign.Center)
-      .padding($r('app.string.ohos_id_card_padding_start'))
+      .padding($r('app.string.web_page_snap_shot_ohos_id_card_padding_start'))
       .width($r('app.string.web_page_snap_shot_web_snap_full_size'))
       .height($r('app.string.web_page_snap_shot_web_snap_full_size'))
     }.title(Constants.COMPONENT_PAGE_TITLE)
