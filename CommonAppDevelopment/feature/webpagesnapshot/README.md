@@ -1,8 +1,8 @@
-# Web页面长截图
+# 页面长截图
 
 ### 介绍
 
-本案例实现了Web组件中网页长截图的方案。支持截图后展示大小浮窗预览、保存图片到相册、手势左滑关闭等功能。新增使用web组件打印前端页面的功能，可以通过print模块调起系统弹窗，与打印机交互进行打印。
+本案例实现了Web组件中网页长截图和滚动组件长截图的方案。支持截图后展示大小浮窗预览、保存图片到相册、手势左滑关闭等功能。新增使用web组件打印前端页面的功能，可以通过print模块调起系统弹窗，与打印机交互进行打印。新增滚动组件长截图功能，支持一键截图整个组件页面、滚动截图至当前页面功能。
 
 ### 效果图预览
 
@@ -10,9 +10,75 @@
 
 ### 实现思路
 
-本解决方案通过循环滚动Web组件，每次滚动截取当前状态后拼接到离屏画布，最后一次性转为PixelMap图片并显示在全屏模态窗口中。再通过安全控件SaveButton以免权限申请的方式保存到用户的相册中。
+本解决方案通过Navigation组件实现页面路由，NavDestination作为Web子页面和滚动组件子页面的根容器。 
+- Web页面长截图通过循环滚动Web组件，每次滚动截取当前状态后拼接到离屏画布，最后一次性转为PixelMap图片并显示在全屏模态窗口中。再通过安全控件SaveButton以免权限申请的方式保存到用户的相册中。
+- 滚动组件页面长截图“一键截图”方案通过循环滚动记录每轮滚动获取的buffer，滚动至底部后拼接生成长截图；“滚动截图”方案、图片显示与Web页面类似此处不再赘述。另外案例中滚动组件以List组件为例，Grid、Scroll和WaterFlow组件与List组件实现方式类似。
+- 使用场景：Web组件长截图适用于Web组件组织的页面。滚动组件滚动截图适用于滚动组件组织使用LazyForEach场景；一键截图适用于滚动组件组织使用ForEach场景。
 
-1. 创建Web组件加载指定的网页，获取Web组件和网页的实际尺寸，并给Web组件绑定自定义的id。
+1. 页面长截图样例页面通过Navigation实现路由导航。
+
+工程配置文件module.json5中配置 {"routerMap": "$profile:route_map"}，并在resources/profile中增加路由map的json文件
+```json
+{
+  "routerMap": [
+    {
+      "name": "Web页面长截图",
+      "pageSourceFile": "src/main/ets/components/mainpage/WebPage.ets",
+      "buildFunction": "WebPageBuilder",
+      "data": {
+        "description": "this is pageOne"
+      }
+    },
+    {
+      "name": "滚动组件页面长截图",
+      "pageSourceFile": "src/main/ets/components/mainpage/ScrollableComponentPage.ets",
+      "buildFunction": "ScrollableComponentPageBuilder",
+      "data": {
+        "description": "this is pageTwo"
+      }
+    }
+  ]
+}
+```
+主页面通过Navigation组织，点击Button后将对应的页面压栈；子页面将NavDestination作为根容器，主页面和子页面通过路由进行切换
+```typescript
+// 主页面
+build() {
+  Navigation(this.pageInfos) {
+    Column() {
+      Button(Constant.WEB_PAGE_TITLE, { stateEffect: true, type: ButtonType.Capsule })
+        ...
+        .onClick(() => {
+          this.pageInfos.pushPath({ name: Constant.WEB_PAGE_TITLE }) //将name指定的NavDestination页面信息入栈
+        })
+      Button(Constant.COMPONENT_PAGE_TITLE, { stateEffect: true, type: ButtonType.Capsule })
+        ...
+        .onClick(() => {
+          this.pageInfos.pushPath({ name: Constant.COMPONENT_PAGE_TITLE })
+        })
+    }
+  }
+}  
+
+// 子页面
+build(){
+  NavDestination(){
+  ...
+  }.title(Constants.WEB_PAGE_TITLE)
+  .hideTitleBar(Constants.HIDE_TITLE_BAR)
+  .onBackPressed(() => {
+    const popDestinationInfo = this.pageInfos.pop() // 弹出路由栈栈顶元素
+    logger.info('pop' + '返回值' + JSON.stringify(popDestinationInfo))
+    return true
+  })
+  .onReady((context: NavDestinationContext) => {
+    this.pageInfos = context.pathStack
+  })
+}
+
+```
+
+2. Web子页面创建Web组件加载指定的网页，获取Web组件和网页的实际尺寸，并给Web组件绑定自定义的id。
 
 由于Web组件为自适应填充剩余空间，所以通过onAreaChange接口来获取Web组件的实际尺寸。
 Web网页加载完成后在onPageEnd回调中通过WebviewController的接口runJavaScriptExt执行javascript代码以获取网页的实际大小。
@@ -45,7 +111,7 @@ Web({
   })
 ```
 
-2. 创建截图函数，执行滚动截图并拼接。
+3. 创建截图函数，执行滚动截图并拼接(Web与滚动组件实现类似)。
 
 截图的次数为网页高度/Web组件高度向上取整的结果。
 最后一次截图的图片需要特殊处理，去除重复的部分，重复的部分高度即网页高度/Web组件高度取余。通过PixelMap对象的接口crop进行裁剪。
@@ -53,21 +119,19 @@ Web({
 ```typescript
 const snipTimes = Math.ceil(this.h5Height / this.webHeight);
 for (let i = 0; i < snipTimes; i++) {
-  let curSnip = await componentSnapshot.get(Constants.WEB_ID);
+  const curSnip = await componentSnapshot.get(Constants.WEB_ID);
   // 最后一次截图需要特殊处理，去除重复部分
-  if (i === snipTimes - 1) {
-    let h = this.h5Height % this.webHeight;
-    // 裁剪
-    await curSnip.crop({ x: 0, y: vp2px(this.webHeight - h),
-      size: {
-        height: vp2px(h),
-        width: vp2px(this.webWidth)
-      }
-    });
-    offCanvasCtx.drawImage(curSnip, 0, this.webHeight * i, this.webWidth, h);
+  if (i === lastTime) {
+    logger.info(TAG, `The last snapshot image height ${leftoverHeight}`);
+    await curSnip.crop(cropLeftover);
+    offCanvasCtx.drawImage(curSnip, 0, this.webHeight * i, this.webWidth, leftoverHeight);
   } else {
     offCanvasCtx.drawImage(curSnip, 0, this.webHeight * i, this.webWidth, this.webHeight);
   }
+  // Web通过webviewController实现滚动，滚动组件通过scroller实现滚动
+  ...
+  // (仅可滚动组件)在最后一次滚动截图时触底，并且开始截图时未触底，需单独处理cropLeftover(重合部分)
+  ...
 }
 ```
 
@@ -86,34 +150,66 @@ offCanvasCtx.drawImage(curSnip, 0, this.webHeight * i, this.webWidth, this.webHe
 this.mergedImage = offCanvasCtx.getPixelMap(0, 0, this.h5Width, this.h5Height);
 ```
 
-3. 截图后弹出预览窗口，可以滚动查看完整的截图，并保存图片到用户相册中。
+4. 截图后弹出预览窗口，可以滚动查看完整的截图，并保存图片到用户相册中。
 
 本案例使用全屏模态窗口，开始截图后即弹出。截图未完成时，提示用户正在截图，截图完成后转为图片预览窗口，并且支持切换大小窗口。
 
-窗口位置通过position属性设置，结合属性动画可以形成切换时的动画效果。
+预览窗口组件，参数通过@Status和@Link装饰器实现父(Web页面/滚动组件页面)子(预览弹窗)双向同步
 ```typescript
-  /**
-   * 设置弹窗居中。
-   */
-  setPopupCenter() {
-    this.snapPopupPosition = {
-      x: (this.displayWidth - this.snapPopupWidth) / 2,
-      y: (this.displayHeight - this.snapPopupHeight) / 2
-    }
-  }
+@Component
+export struct PreviewWindowComponent {
+  ...
+  // 截图后生成的图片，与父组件双向同步
+  @Link mergedImage: PixelMap | undefined;
+  // 截图后小窗大小，与父组件双向同步
+  @Link snapPopupWidth: number;
+  @Link snapPopupHeight: number;
+  @Link snapPopupPosition: Position;
+  // 是否显示预览窗口，与父组件双向同步
+  @Link @Watch('onShowChanged') isShowSnapPopup: boolean;
+  @Link showPreview: boolean;
+  ...
+}
+```
+窗口位置通过position属性设置，结合属性动画可以形成切换时的动画效果。
 
-  /**
-   * 设置弹窗位置为左下。
-   */
-  setPopupBottomLeft() {
-    this.snapPopupPosition = {
-      x: Constants.POPUP_MARGIN_LEFT,
-      y: this.displayHeight - this.snapPopupHeight - Constants.POPUP_MARGIN_BOTTOM
-    }
+```typescript
+// 设置弹窗居中示例：
+this.snapPopupPosition = PopupPosition.calculatePopupCenter(this.displayWidth, this.displayHeight, this.snapPopupWidth, this.snapPopupHeight)
+
+/**
+ * 设置弹窗居中。
+ * @param displayWidth
+ * @param displayHeight
+ * @param snapPopupWidth
+ * @param snapPopupHeight
+ * @returns
+ */
+static calculatePopupCenter(displayWidth: number, displayHeight: number, snapPopupWidth: number,
+snapPopupHeight: number): Position {
+
+  return {
+    x: (displayWidth - snapPopupWidth) / 2,
+    y: (displayHeight - snapPopupHeight) / 2
   }
+}
+/**
+ * 设置弹窗位置为左下。
+ * @param displayHeight
+ * @param snapPopupHeight
+ * @returns
+ */
+static calculatePopupBottomLeft(displayHeight: number, snapPopupHeight: number): Position {
+
+  return {
+    x: Constants.POPUP_MARGIN_LEFT,
+    y: displayHeight - snapPopupHeight - Constants.POPUP_MARGIN_BOTTOM
+  }
+}
 ```
 
 保存图片相册使用SaveButton安全控件，该接口可以免申请读写相册权限，临时获取存储权限。
+
 ```typescript
 // 安全控件的UI有严格的限制，智能使用系统提供的属性
 SaveButton({
@@ -206,6 +302,66 @@ async webPrint() {
   }
 }
 ```
+5. 滚动组件子页面创建List组件(滚动组件)并给List组件绑定自定义的id，绑定Scroller控制器，以ForEach为例获取List组件中每项数据，通过滚动组件通用接口onDidScroll()获取当前组件的滚动量。
+
+```typescript
+List({
+  space: Constants.LIST_ELEMENT_VERTICAL_SPACE,
+  scroller: this.scroller
+}) {
+  // 案例以ForEach为例
+  ForEach(this.listInfo, (item: number) => {
+    ListItem() {
+      Text('' + item)
+        ...
+    }
+  }, (item: string) => item)
+}
+.id(Constants.COMPONENT_ID)
+  .listDirection(Axis.Vertical)
+  .scrollBar(BarState.Off)
+  ...
+  .onDidScroll((currentScrollOffset: number, currentScrollState: ScrollState) => {
+    this.curYOffset = this.scroller.currentOffset().yOffset;
+    logger.debug(TAG, `scrollable component page current position (y : ${this.curYOffset})`);
+  })
+  .onAreaChange((oldValue, newValue) => {
+    // TODO: 高性能知识点: onAreaChange为高频回调，组件变动时每帧都会调用，避免冗余和耗时操作。
+    this.listComponentWidth = newValue.width as number; // vp
+    this.listComponentHeight = newValue.height as number; // vp
+    // 初始化长截图宽高
+    this.snapWidth = this.listComponentWidth;
+    this.snapHeight = this.listComponentHeight
+  })
+```
+6. 一键截图函数执行滚动截图，在递归调用时到判断已经滚动到底部后进行拼接
+
+```typescript
+// 记录滚动量数组
+this.scrollOffsets.push(this.scroller.currentOffset().yOffset);
+// 调用组件截图接口获取当前截图
+componentSnapshot.get(Constants.COMPONENT_ID, async (error: Error, pixmap: PixelMap) => {
+  if (this.listWidth == 0) {
+    let imageInfo = pixmap.getImageInfoSync();
+    this.listWidth = imageInfo.size.width;
+    this.listHeight = imageInfo.size.height;
+    this.stride = pixmap.getBytesNumberPerRow();
+  }
+  let bytesNumber = pixmap.getPixelBytesNumber();
+  let buffer: ArrayBuffer = new ArrayBuffer(bytesNumber);
+  pixmap.readPixelsToBufferSync(buffer);
+  this.bufferArray.push(buffer);
+  // 循环过程中判断是否到达底部
+  if (!this.scroller.isAtEnd()) {
+    this.scroller.scrollPage({ next: true });
+    await sleep(Constants.SCROLL_DURATION);
+    await this.getPixelMapData();
+  } else { // 滚动到底部后，通过每轮滚动获取的buffer，拼接生成长截图
+    this.gitPixelMap();
+    await this.afterSnapshot();
+  }
+})
+```
 
 其他窗口UI及效果详见代码。
 
@@ -218,12 +374,18 @@ async webPrint() {
 ### 工程结构&模块类型
 
 ```
-webpagesnapshot                // har类型
+webpagesnapshot                      // har类型
 ├───mainpage
-│   ├───MainPage.ets           // ArkTS页面
+│   ├───MainPage.ets                 // ArkTS导航页面
+│   ├───ScrollableComponentPage.ets  // 滚动组件页面
+│   ├───WebPage.ets                  // Web页面
+├───model
+│   ├───PopupPosition.ets            // 预览弹窗位置类
+├───viewmodel
+│   ├───PreviewWindowComponent.ets   // 预览页面
 ├───common
-│   ├───Constants.ets          // 常量
-│   └───Utils.ets              // 通用工具
+│   ├───Constants.ets                // 常量
+│   └───Utils.ets                    // 通用工具
 │
 ```
 
@@ -234,6 +396,7 @@ webpagesnapshot                // har类型
 
 ### 参考资料
 
+- [**Navigation**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-basic-components-navigation-V5)
 - [**全屏模态转场**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-universal-attributes-modal-transition-0000001815927540)
 - [**OffscreenCanvasRenderingContext2D**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-offscreencanvasrenderingcontext2d-0000001862607485)
 - [**PixelMap**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-image-0000001821001457#ZH-CN_TOPIC_0000001811318782__pixelmap7)
@@ -242,3 +405,4 @@ webpagesnapshot                // har类型
 - [**SaveButton**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-security-components-savebutton-0000001815767892)
 - [**PanGesture**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-basic-gestures-pangesture-V5)
 - [**使用Web组件打印前端页面**](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/web-print-V5#%E9%80%9A%E8%BF%87%E8%B0%83%E7%94%A8%E5%BA%94%E7%94%A8%E4%BE%A7%E6%8E%A5%E5%8F%A3%E6%8B%89%E8%B5%B7%E6%89%93%E5%8D%B0)
+- [**Link装饰器：父子双向同步**](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/arkts-link-V5)
