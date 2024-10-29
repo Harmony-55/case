@@ -35,22 +35,22 @@ export struct WebPageSnapshotComponent {
     Navigation(this.pageInfos) {
       Column() {
         Button(Constant.WEB_PAGE_TITLE, { stateEffect: true, type: ButtonType.Capsule })
-          .width($r('app.string.main_page_size_proportion'))
-          .height($r('app.string.main_page_button_height'))
-          .margin($r('app.string.main_page_button_margin'))
+          .width($r('app.string.web_page_snap_shot_main_page_size_proportion'))
+          .height($r('app.string.web_page_snap_shot_main_page_button_height'))
+          .margin($r('app.string.web_page_snap_shot_main_page_button_margin'))
           .onClick(() => {
-            this.pageInfos.pushPath({ name: Constant.WEB_PAGE_TITLE }) //将name指定的NavDestination页面信息入栈
+            this.pageInfos.pushPath({ name: Constant.WEB_PAGE_TITLE }) // 将name指定的NavDestination页面信息入栈
           })
         Button(Constant.COMPONENT_PAGE_TITLE, { stateEffect: true, type: ButtonType.Capsule })
-          .width($r('app.string.main_page_size_proportion'))
-          .height($r('app.string.main_page_button_height'))
-          .margin($r('app.string.main_page_button_margin'))
+          .width($r('app.string.web_page_snap_shot_main_page_size_proportion'))
+          .height($r('app.string.web_page_snap_shot_main_page_button_height'))
+          .margin($r('app.string.web_page_snap_shot_main_page_button_margin'))
           .onClick(() => {
             this.pageInfos.pushPath({ name: Constant.COMPONENT_PAGE_TITLE })
           })
       }
     }
-    .width($r('app.string.web_snap_full_size'))
-    .height($r('app.string.web_snap_full_size'))
+    .width($r('app.string.web_page_snap_shot_web_snap_full_size'))
+    .height($r('app.string.web_page_snap_shot_web_snap_full_size'))
   }
 }

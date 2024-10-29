@@ -96,38 +96,38 @@ export struct WebPageSnapshotPage {
       Column() {
         // 标题Header栏
         Row() {
-          Text($r('app.string.web_snap_page_title'))
-            .fontSize($r('app.string.ohos_id_text_size_headline'))
+          Text($r('app.string.web_page_snap_shot_web_snap_page_title'))
+            .fontSize($r('app.string.web_page_snap_shot_ohos_id_text_size_headline'))
             .fontWeight(FontWeight.Medium)
-          Button($r('app.string.web_snap_snapshot_button_title'))
+          Button($r('app.string.web_page_snap_shot_web_snap_snapshot_button_title'))
             .width(Constants.BUTTON_WIDTH)
             .height(Constants.BUTTON_HEIGHT)
             .onClick(() => {
               this.snapShot();
             })
-          Button($r('app.string.web_print_button_title'))
+          Button($r('app.string.web_page_snap_shot_web_print_button_title'))
             .width(Constants.BUTTON_WIDTH)
             .height(Constants.BUTTON_HEIGHT)
             .onClick(() => {
               this.webPrint();
             })
         }
-        .width($r('app.string.web_snap_full_size'))
+        .width($r('app.string.web_page_snap_shot_web_snap_full_size'))
         .justifyContent(FlexAlign.SpaceEvenly)
 
         Stack() {
           // 截图过程的遮罩层，避免用户察觉屏幕快速滑动，提高用户体验
           Image(this.webMaskImage)
-            .width($r('app.string.web_snap_full_size'))
-            .height($r('app.string.web_snap_full_size'))
+            .width($r('app.string.web_page_snap_shot_web_snap_full_size'))
+            .height($r('app.string.web_page_snap_shot_web_snap_full_size'))
             .zIndex(this.webMaskImageZIndex)
 
           Web({
             src: this.webPageUrl,
             controller: this.webviewController
           })
-            .width($r('app.string.web_snap_full_size'))
-            .height($r('app.string.web_snap_full_size'))
+            .width($r('app.string.web_page_snap_shot_web_snap_full_size'))
+            .height($r('app.string.web_page_snap_shot_web_snap_full_size'))
             .id(Constants.WEB_ID)
             .onAreaChange((oldValue, newValue) => {
               // TODO: 高性能知识点: onAreaChange为高频回调，组件变动时每帧都会调用，避免冗余和耗时操作。
@@ -173,22 +173,22 @@ export struct WebPageSnapshotPage {
               logger.info(TAG, `Web page current position (x: ${event.xOffset}, y: ${event.yOffset})`);
             })
         }
-        .width($r('app.string.web_snap_full_size'))
+        .width($r('app.string.web_page_snap_shot_web_snap_full_size'))
         .layoutWeight(1)
-        .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
-        .margin({ top: $r('app.string.ohos_id_corner_radius_default_m') })
+        .borderRadius($r('app.string.web_page_snap_shot_ohos_id_corner_radius_default_m'))
+        .margin({ top: $r('app.string.web_page_snap_shot_ohos_id_corner_radius_default_m') })
         .bindContentCover($$this.isShowSnapPopup, this.previewWindowComponent(), { modalTransition: ModalTransition.NONE }
         )
       }
-      .width($r('app.string.web_snap_full_size'))
-      .height($r('app.string.web_snap_full_size'))
-      .margin($r('app.string.web_page_card_margin_start'))
+      .width($r('app.string.web_page_snap_shot_web_snap_full_size'))
+      .height($r('app.string.web_page_snap_shot_web_snap_full_size'))
+      .margin($r('app.string.web_page_snap_shot_web_page_card_margin_start'))
     }.title(Constants.WEB_PAGE_TITLE)
     .hideTitleBar(Constants.HIDE_TITLE_BAR)
     .onBackPressed(() => {
       const popDestinationInfo = this.pageInfos.pop() // 弹出路由栈栈顶元素
       logger.info('pop' + '返回值' + JSON.stringify(popDestinationInfo))
-      return true
+      return true;
     }).onReady((context: NavDestinationContext) => {
       this.pageInfos = context.pathStack
     })
@@ -276,7 +276,7 @@ export struct WebPageSnapshotPage {
     this.webMaskImageZIndex = Constants.MASK_TOP_LAYER;
     this.webviewController.scrollTo(0, 0);
     promptAction.showToast({
-      message: $r('app.string.web_snap_prompt_snapshotting'),
+      message: $r('app.string.web_page_snap_shot_web_snap_prompt_snapshotting'),
       duration: Constants.PROMPT_SNAPSHOT_DURATION
     });
     this.snapPopupPosition =

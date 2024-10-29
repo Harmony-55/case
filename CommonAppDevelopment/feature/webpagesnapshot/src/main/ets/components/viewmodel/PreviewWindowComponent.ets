@@ -69,16 +69,16 @@ export struct PreviewWindowComponent {
         this.previewWindow();
       } else {
         // 提示截图中的弹窗
-        Text($r('app.string.web_snap_popup_prompt_snapshotting'))
-          .backgroundColor($r('app.string.web_snap_text_popup_backgroundcolor'))
+        Text($r('app.string.web_page_snap_shot_web_snap_popup_prompt_snapshotting'))
+          .backgroundColor($r('app.string.web_page_snap_shot_web_snap_text_popup_backgroundcolor'))
           .borderRadius(Constants.BORDER_RADIUS)
           .width(Constants.TEXT_POPUP_WIDTH)
           .height(Constants.TEXT_POPUP_HEIGHT)
           .padding(Constants.TEXT_POPUP_PADDING)
       }
     }
-    .width($r('app.string.web_snap_full_size'))
-    .height(($r('app.string.web_snap_full_size')))
+    .width($r('app.string.web_page_snap_shot_web_snap_full_size'))
+    .height(($r('app.string.web_page_snap_shot_web_snap_full_size')))
     .justifyContent(FlexAlign.Center)
     .onClick(() => {
       // 点击弹窗周围，缩小中间预览大窗到左下角
@@ -181,8 +181,8 @@ export struct PreviewWindowComponent {
       }
       .borderRadius(Constants.BORDER_RADIUS)
     }
-    .width($r('app.string.web_snap_full_size'))
-    .height($r('app.string.web_snap_full_size'))
+    .width($r('app.string.web_page_snap_shot_web_snap_full_size'))
+    .height($r('app.string.web_page_snap_shot_web_snap_full_size'))
     .padding({ bottom: Constants.BUTTON_BAR_HEIGHT })
     .scrollBar(BarState.Off)
     .onWillScroll(() => {
@@ -208,11 +208,11 @@ export struct PreviewWindowComponent {
           left: Constants.BUTTON_BAR_PADDING,
           right: Constants.BUTTON_BAR_PADDING
         })
-        .backgroundColor($r('app.string.web_snap_button_backgrounp_color'))
+        .backgroundColor($r('app.string.web_page_snap_shot_web_snap_button_backgrounp_color'))
         .width(Constants.SAVE_BUTTON_WIDTH)
 
-      Button($r('app.string.web_snap_cancel'))
-        .backgroundColor($r('app.string.web_snap_button_backgrounp_color'))
+      Button($r('app.string.web_page_snap_shot_web_snap_cancel'))
+        .backgroundColor($r('app.string.web_page_snap_shot_web_snap_button_backgrounp_color'))
         .width(Constants.BUTTON_WIDTH)
         .onClick(() => {
           // 恢复一切状态
@@ -226,7 +226,7 @@ export struct PreviewWindowComponent {
       top: Constants.BUTTON_BAR_PADDING,
       bottom: Constants.BUTTON_BAR_PADDING
     })
-    .backgroundColor($r('app.string.web_snap_window_bottom_backgrounp_color'))
+    .backgroundColor($r('app.string.web_page_snap_shot_web_snap_window_bottom_backgrounp_color'))
     .animation({
       duration: Constants.ANIMATE_DURATION,
       curve: Curve.Friction
@@ -266,7 +266,7 @@ export struct PreviewWindowComponent {
           fs.writeSync(file.fd, data);
           logger.info(TAG, `Succeeded in packToFile`);
           promptAction.showToast({
-            message: $r('app.string.web_snap_saved_to_album'),
+            message: $r('app.string.web_page_snap_shot_web_snap_saved_to_album'),
             duration: Constants.SAVED_TO_ALBUM_PROMPT_DURATION
           })
         }).catch((error: BusinessError) => {

@@ -14,7 +14,7 @@
  */
 import Constants from '../../common/Constants';
 import { sleep } from '../../common/Utils';
-import { BusinessError, print } from '@kit.BasicServicesKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 import { componentSnapshot, display, promptAction } from '@kit.ArkUI';
 import { image } from '@kit.ImageKit';
 import { logger } from '../../utils/Logger';
@@ -103,33 +103,33 @@ export struct ScrollableComponentSnapshotPage {
       Column() {
         // 标题
         Row() {
-          Text($r('app.string.scrollable_component_snap_page_title'))
+          Text($r('app.string.web_page_snap_shot_scrollable_component_snap_page_title'))
             .fontSize(20)
             .fontWeight(FontWeight.Medium)
-          Button($r('app.string.snapshot_button_title'))
+          Button($r('app.string.web_page_snap_shot_snapshot_button_title'))
             .width(Constants.BUTTON_WIDTH)
             .height(Constants.BUTTON_HEIGHT)
             .onClick(() => {
               this.snapShot();
             })
-          Button($r('app.string.scrollable_component_snapshot_button_title'))
+          Button($r('app.string.web_page_snap_shot_scrollable_component_snapshot_button_title'))
             .width(Constants.BUTTON_WIDTH)
             .height(Constants.BUTTON_HEIGHT)
             .onClick(() => {
               this.snapShotToOffset();
             })
         }
-        .width($r('app.string.web_snap_full_size'))
+        .width($r('app.string.web_page_snap_shot_web_snap_full_size'))
         .justifyContent(FlexAlign.SpaceEvenly)
 
         Stack() {
           // 截图过程的遮罩层，避免用户察觉屏幕快速滑动，提高用户体验
           Image(this.componentMaskImage)
-            .width($r('app.string.web_snap_full_size'))
-            .height($r('app.string.web_snap_full_size'))
+            .width($r('app.string.web_page_snap_shot_web_snap_full_size'))
+            .height($r('app.string.web_page_snap_shot_web_snap_full_size'))
             .zIndex(this.componentMaskImageZIndex)
             .visibility(this.componentMaskImage === undefined ? Visibility.None : Visibility.Visible)
-            .backgroundColor($r('app.string.scrollable_component_background_color'))
+            .backgroundColor($r('app.string.web_page_snap_shot_scrollable_component_background_color'))
 
           List({
             space: Constants.LIST_ELEMENT_VERTICAL_SPACE,
@@ -138,29 +138,29 @@ export struct ScrollableComponentSnapshotPage {
             ForEach(this.listInfo, (item: number) => {
               ListItem() {
                 Text('' + item)
-                  .width($r('app.string.web_snap_full_size'))
-                  .height($r('app.string.list_element_text_height'))
-                  .fontSize($r('app.string.list_element_text_font_size'))
+                  .width($r('app.string.web_page_snap_shot_web_snap_full_size'))
+                  .height($r('app.string.web_page_snap_shot_list_element_text_height'))
+                  .fontSize($r('app.string.web_page_snap_shot_list_element_text_font_size'))
                   .textAlign(TextAlign.Center)
-                  .borderRadius($r('app.string.list_element_text_border_radius'))
-                  .backgroundColor($r('app.string.list_background_color'))
+                  .borderRadius($r('app.string.web_page_snap_shot_list_element_text_border_radius'))
+                  .backgroundColor($r('app.string.web_page_snap_shot_list_background_color'))
               }
             }, (item: string) => item)
           }
           .id(Constants.COMPONENT_ID)
           .listDirection(Axis.Vertical)
           .scrollBar(BarState.Off)
-          .friction($r('app.string.list_scroll_friction'))
+          .friction($r('app.string.web_page_snap_shot_list_scroll_friction'))
           .divider({
-            strokeWidth: $r('app.string.list_divider_stroke_width'),
-            color: $r('app.string.list_background_color'),
-            startMargin: $r('app.string.list_divider_start_end_margin'),
-            endMargin: $r('app.string.list_divider_start_end_margin'),
+            strokeWidth: $r('app.string.web_page_snap_shot_list_divider_stroke_width'),
+            color: $r('app.string.web_page_snap_shot_list_background_color'),
+            startMargin: $r('app.string.web_page_snap_shot_list_divider_start_end_margin'),
+            endMargin: $r('app.string.web_page_snap_shot_list_divider_start_end_margin'),
           }) //分割线
           .edgeEffect(EdgeEffect.Spring) //边缘
-          .width($r('app.string.web_snap_full_size'))
-          .height($r('app.string.web_snap_full_size'))
-          .backgroundColor($r('app.string.scrollable_component_background_color'))
+          .width($r('app.string.web_page_snap_shot_web_snap_full_size'))
+          .height($r('app.string.web_page_snap_shot_web_snap_full_size'))
+          .backgroundColor($r('app.string.web_page_snap_shot_scrollable_component_background_color'))
           .onDidScroll((currentScrollOffset: number, currentScrollState: ScrollState) => {
             this.curYOffset = this.scroller.currentOffset().yOffset;
             logger.debug(TAG, `scrollable component page current position (y : ${this.curYOffset})`);
@@ -176,23 +176,23 @@ export struct ScrollableComponentSnapshotPage {
             logger.debug(TAG, `page width: ${this.snapWidth}, height: ${this.snapHeight}`);
           })
         }
-        .width($r('app.string.web_snap_full_size'))
+        .width($r('app.string.web_page_snap_shot_web_snap_full_size'))
         .layoutWeight(1)
-        .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
-        .margin({ top: $r('app.string.ohos_id_corner_radius_default_m') })
+        .borderRadius($r('app.string.web_page_snap_shot_ohos_id_corner_radius_default_m'))
+        .margin({ top: $r('app.string.web_page_snap_shot_ohos_id_corner_radius_default_m') })
         .bindContentCover($$this.isShowSnapPopup, this.previewWindowComponent(), { modalTransition: ModalTransition.NONE })
       }
-      .backgroundColor($r('app.string.scrollable_component_background_color'))
+      .backgroundColor($r('app.string.web_page_snap_shot_scrollable_component_background_color'))
       .alignItems(HorizontalAlign.Center)
       .padding($r('app.string.ohos_id_card_padding_start'))
-      .width($r('app.string.web_snap_full_size'))
-      .height($r('app.string.web_snap_full_size'))
+      .width($r('app.string.web_page_snap_shot_web_snap_full_size'))
+      .height($r('app.string.web_page_snap_shot_web_snap_full_size'))
     }.title(Constants.COMPONENT_PAGE_TITLE)
     .hideTitleBar(Constants.HIDE_TITLE_BAR)
     .onBackPressed(() => {
       const popDestinationInfo = this.pageInfos.pop() // 弹出路由栈栈顶元素
       logger.info('pop' + '返回值' + JSON.stringify(popDestinationInfo))
-      return true
+      return true;
     }).onReady((context: NavDestinationContext) => {
       this.pageInfos = context.pathStack
     })
@@ -372,7 +372,7 @@ export struct ScrollableComponentSnapshotPage {
     this.scroller.scrollTo({ xOffset: 0, yOffset: 0 });
     // 底部提示条
     promptAction.showToast({
-      message: $r('app.string.web_snap_prompt_snapshotting'),
+      message: $r('app.string.web_page_snap_shot_web_snap_prompt_snapshotting'),
       duration: Constants.PROMPT_SNAPSHOT_DURATION
     });
     // 设置提示弹窗位置为居中
