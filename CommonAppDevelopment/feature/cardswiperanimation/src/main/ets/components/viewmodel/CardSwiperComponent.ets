@@ -24,8 +24,6 @@ import { effectKit } from '@kit.ArkGraphics2D';
 const TAG: string = '[CardSwiper]:';
 
 /**
- * 卡片组件滚动切换
- *
  * 功能描述：
  * 1. 卡片组件滚动切换，展示缩略图缩略图，两侧展示偏移量为 swiperMargin 的上一页和下一页的缩略图(缩放为原始缩略图的80%)
  * 2. 卡片滑动时组件跟手对应的图片缩放，滑入的图片放大至缩略图的原始大小，滑出的图片缩小至原始大小的80%
@@ -54,6 +52,8 @@ export struct CardSwiperComponent {
   isEdgeFading: boolean = true;
   // 是否开启背景跟随主题色转换
   isBackgroundColorChange: boolean = true;
+  // 是否开启预览大图
+  isShowPreviewImage: boolean = true;
 
   // 边缘渐变起始和终止颜色
   @State private linearGradientBeginColor: string = Constants.BEGIN_COLOR;
@@ -173,13 +173,15 @@ export struct CardSwiperComponent {
              * cardIndex: 当前卡片序号
              * showingCard: Swiper当前显示的卡片序号
              * scaleList: 数据源对应的缩放数组
+             * isShowPreviewImage: 是否开启预览
              */
             CardComponent({
               cardInfo: item,
               cardOffset: this.cardsOffset[index],
               cardIndex: index,
               showingCard: this.currentSwiperIndex,
-              scaleList: this.scaleList
+              scaleList: this.scaleList,
+              isShowPreviewImage: this.isShowPreviewImage,
             })
           })
         }
