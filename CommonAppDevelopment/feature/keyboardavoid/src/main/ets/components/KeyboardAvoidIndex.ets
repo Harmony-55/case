@@ -18,7 +18,7 @@ import { KeyboardDataSource } from '../basicDataResource/BasicDataSource';
 import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { common } from '@kit.AbilityKit';
 
-@AppRouter({ name: "keyboardAvoid/KeyboardAvoid" })
+@AppRouter({ name: "keyboardavoid/KeyboardAvoid" })
 @Component
 export struct KeyboardAvoid {
   @State keyboardHeight: number = 0; // 软键盘高度
