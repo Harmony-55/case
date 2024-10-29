@@ -12,4 +12,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+export { FadingEdgeComponent } from "./src/main/ets/mainpage/MainPage";
+
 export * from './src/main/ets/generated/RouterBuilder';
