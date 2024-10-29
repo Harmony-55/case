@@ -315,6 +315,20 @@
           "typeDetail": ""
         },
         "repositoriesInfoList": [
+		      {
+            "name": "听歌识曲水波纹特效案例",
+            "id": "35",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/water_ripples.gif",
+            "description": "本示例介绍在很多应用中，会出现点击按钮出现水波纹的特效。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/waterripples/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "WaterRipplesComponent()",
+              "importCode": "import { WaterRipplesComponent } from 'waterripples';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍在很多应用中，会出现点击按钮出现水波纹的特效。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/waterripples/README.md\n       */",
+              "napi": false
+            }
+          },
           {
             "name": "首页下拉进入二楼效果案例",
             "id": "108",
@@ -506,6 +520,20 @@
           "typeDetail": ""
         },
         "repositoriesInfoList": [
+		  {
+            "name": "Native保存图片到应用沙箱",
+            "id": "41",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/native_image2sandbox.gif",
+            "description": "本示例主要介绍Native如何将网络上的图片及Rawfile中的图片保存到应用沙箱中。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/nativesavepictosandbox/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "NativePictureToSandboxViewComponent()",
+              "importCode": "import { NativePictureToSandboxViewComponent } from 'nativesavepictosandbox';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍Native如何将网络上的图片及Rawfile中的图片保存到应用沙箱中。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/nativesavepictosandbox/README.md\n       */",
+              "napi": true
+            }
+          },
           {
             "name": "NAPI封装ArkTS接口案例",
             "id": "65",
@@ -531,6 +559,20 @@
               "insertCode": "NativeProgressNotifyComponent()",
               "importCode": "import { NativeProgressNotifyComponent } from 'nativeprogressnotify';",
               "codeAnnotation": "/**\n       * 功能描述：本示例介绍如何通过自定义native侧下载方法startDownload将Native的进度信息实时同步到ArkTS侧的功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/nativeprogressnotify/README.md\n       */",
+              "napi": true
+            }
+          },
+		      {
+            "name": "XComponent + Vsync 实现自定义动画",
+            "id": "97",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/xcomponent_vsync.gif",
+            "description": "XComponent 提供了应用在 native 侧调用 OpenGLES 图形接口的能力，本文主要介绍如何配合 Vsync 事件，完成自定义动画。在这种实现方式下，自定义动画的绘制不在 UI 主线程中完成，即使主线程卡顿，动画效果也不会受影响。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/xcomponentvsync/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "XcomponentVsyncComponent()",
+              "importCode": "import { XcomponentVsyncComponent } from 'xcomponentvsync';",
+              "codeAnnotation": "/**\n       * 功能描述： XComponent 提供了应用在 native 侧调用 OpenGLES 图形接口的能力，本文主要介绍如何配合 Vsync 事件，完成自定义动画。在这种实现方式下，自定义动画的绘制不在 UI 主线程中完成，即使主线程卡顿，动画效果也不会受影响。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/xcomponentvsync/README.md\n       */",
               "napi": true
             }
           }
@@ -561,11 +603,48 @@
       },
       {
         "typeInfo": {
+          "typeName": "performance",
+          "typeDesc": "性能示例",
+          "typeDetail": ""
+        },
+        "repositoriesInfoList": [
+          {
+            "name": "全局自定义组件复用实现案例",
+            "id": "125",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_reusable_pool.gif",
+            "description": "本示例是全局自定义组件复用实现的示例代码，主要讲解如何通过BuilderNode创建全局的自定义组件复用池，实现跨页面的组件复用。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/perfermance/customreusablepool/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "BuilderNodePoolDemoComponent()",
+              "importCode": "import { BuilderNodePoolDemoComponent } from 'customreusablepool';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例是全局自定义组件复用实现的示例代码，主要讲解如何通过BuilderNode创建全局的自定义组件复用池，实现跨页面的组件复用。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/perfermance/customreusablepool/README.md\n       */",
+              "napi": false
+            }
+          }
+        ]
+      },
+      {
+        "typeInfo": {
           "typeName": "other",
           "typeDesc": "其他",
           "typeDetail": ""
         },
         "repositoriesInfoList": [
+          {
+            "name": "多文件下载监听案例",
+            "id": "62",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/multiple_files_download.gif",
+            "description": "多文件下载监听在应用开发中是一个非常常见的需求。本示例将介绍如何使用request上传下载模块实现多文件下载监听，如监听每个文件下载任务的进度，任务暂停，下载完成等下载情况。每个应用最多支持创建10个未完成的任务，相关规格说明请参考request.agent.create。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/multiplefilesdownload/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "MultipleFilesDownloadComponent()",
+              "importCode": "import { MultipleFilesDownloadComponent } from 'multiplefilesdownload';",
+              "codeAnnotation": "/**\n       * 功能描述：多文件下载监听在应用开发中是一个非常常见的需求。本示例将介绍如何使用request上传下载模块实现多文件下载监听，如监听每个文件下载任务的进度，任务暂停，下载完成等下载情况。每个应用最多支持创建10个未完成的任务，相关规格说明请参考request.agent.create。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/multiplefilesdownload/README.md\n       */",
+              "napi": false
+            }
+          },
           {
             "name": "图片选择和下载保存案例",
             "id": "16",
