@@ -45,10 +45,12 @@ import { CardInfo } from '../model/CardModel';
  * @example
  * isEdgeFading : boolean = true;
  * isBackgroundColorChange : boolean = true;
+ * isShowPreviewImage : boolean = true;
  * 3. 构建 CardSwiperComponent 卡片组件滚动切换组件
  * CardSwiperComponent({
     initCardsList : this.initCardsList
     isEdgeFading : this.isEdgeFading,
+    isBackgroundColorChange: this.isBackgroundColorChange,
     isBackgroundColorChange: this.isBackgroundColorChange
    })
  *
@@ -61,6 +63,8 @@ export struct CardSwiperAnimationComponent {
   isEdgeFading : boolean = true;
   // 主题背景渐变
   isBackgroundColorChange : boolean = true;
+  // 开启预览大图
+  isShowPreviewImage : boolean = true;
 
   aboutToAppear() :void {
     this.initCardsList = [
@@ -87,12 +91,14 @@ export struct CardSwiperAnimationComponent {
        * 卡片组件滚动切换
        * initCardsList: 初始化数据列表
        * isEdgeFading: 边缘渐变开启
-       * isBackgroundColorChange: 主题边缘渐变开启
+       * isBackgroundColorChange: 主题背景渐变开启
+       * isShowPreviewImage : 预览大图开启
        */
       CardSwiperComponent({
         initCardsList : this.initCardsList,
         isEdgeFading : this.isEdgeFading,
-        isBackgroundColorChange: this.isBackgroundColorChange
+        isBackgroundColorChange: this.isBackgroundColorChange,
+        isShowPreviewImage : this.isShowPreviewImage
       })
         .height($r('app.string.card_swiper_component_size'))
     }
