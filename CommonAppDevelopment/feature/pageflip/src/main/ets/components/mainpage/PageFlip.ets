@@ -12,7 +12,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 import { CONFIGURATION, STRINGCONFIGURATION } from '../../common/Constants';
 import { BottomView } from '../../view/BottomView';
 import { CoverFlipPage } from '../../view/CoverFlipPage';
@@ -20,15 +19,42 @@ import { emitter } from '@kit.BasicServicesKit';
 import { LeftRightPlipPage } from '../../view/LeftRightFlipPage';
 import { UpDownFlipPage } from '../../view/UpDownFlipPage';
 import { common } from '@kit.AbilityKit';
-import { window } from '@kit.ArkUI';
+import { promptAction, window } from '@kit.ArkUI';
 
 /**
- * 创建一个Stack组件，上下菜单通过zIndex在阅读页面之上。
- * 通过底部点击的按钮名来确定翻页方式，创建翻页组件。
+ * 功能描述: 本示例展示手机阅读时左右翻页，上下翻页，覆盖翻页的功能。
+ *
+ * 推荐场景: 多用于电子书阅读场景
+ *
+ * 核心组件:
+ * 1. Swiper/List
+ * 2. LazyForEach
+ * 3. CacheCount
+ * 4. Stack
+ *
+ * 实现步骤:
+ * 场景一: 左右翻页方式通过`swiper`+`lazyforeach`+`cachecount`实现按需加载。
+ *    1. 在`aboutToAppear()`方法中通过`pushItem`向后加载数据，`addItem`向前加载数据。
+ *    2. 使用`Swiper`组件和`LazyForEach`将数据源中的每条数据存放于Text组件中，`Swiper`向左或向右滑动的效果就是左右翻页的效果。
+ *    3. 需要网络加载时可在`BasicDataSource`的`getData`方法中进行。当index等于0向前申请网络数据，当`index`等于this.totalCount() - 1时向后请求网络数据。
+ *    4. 请求完数据后可通过`push`方法将数据插入到队尾，通过`unshift`插入到队头，具体可参考`BasicDataSource`的`pushItem`和`addItem`方法。
+ * 场景二: 上下翻页方式通过`list`+`lazyforeach`+`cachecount`实现按需加载。
+ *    1. 在`aboutToAppear()`方法中通过`pushItem`向后加载数据，`addItem`向前加载数据。
+ *    2. 使用`List`组件和`LazyForEach`将数据源中的每条数据存放于Text组件中，`List`向上或向下滑动的效果就是上下翻页的效果。
+ *    3. 需要网络加载时可在`BasicDataSource`的`getData`方法中进行。当index等于0向前申请网络数据，当`index`等于this.totalCount() - 1时向后请求网络数据。
+ *    4. 请求完数据后可通过`push`方法将数据插入到队尾，通过`unshift`插入到队头，具体可参考`BasicDataSource`的`pushItem`和`addItem`方法。
+ * 场景三: 覆盖翻页方式通过三个`Stack`组件通过滑动+动画+改变组件内容实现效果。
+ *    1. 在`Stack`组件中布局三个`ReaderPage`，`midPage`位于中间可以根据this.offsetX实时translate自己的位置。
+ *    2. 当this.offsetX<0时,translate的x为this.offsetX，midPage向左移动，显现`rightPage`。
+ *    3. 当this.offsetX>0,translate的x为0，midPage不动，`leftPage`向右滑动。
+ *    4. 将滑动翻页的动画和点击翻页的动画封装在一个闭包中，由`isClick`来判断是点击翻页还是滑动翻页，由`isLeft`来判断点击翻页中是向左翻页还是向右翻页。
+ *    5. 确定翻页时将this.offsetX设置为this.screenW或者-this.screenW。translate移动加上动画效果就会产生覆盖翻页的效果。
+ *    6. 最终滑动动画结束时this.offsetX都会被置为0，leftPage和midPage回归原位。
+ *    7. 当动画结束时由于翻页会让`this.currentPageNum`加一或减一，根据相应的页数来加载三个`content`相应的内容。
  */
-@AppRouter({ name: "pageflip/PageFlip" })
 @Component
-export struct PageFlip {
+export struct PageFlipComponent {
+  popPage: (() => void) | undefined = undefined;
   @State isMenuViewVisible: boolean = false; // 用来判断上下菜单视图是否显示。
   @State buttonClickedName: string = '左右翻页'; // 点击按钮的名称。
   @State filledName: string = '';
@@ -62,7 +88,15 @@ export struct PageFlip {
         windowClass.setWindowSystemBarEnable(['status', 'navigation'])
           .then(() => {
             windowClass.setWindowLayoutFullScreen(false);
-            DynamicsRouter.popAppRouter();
+            if (this.popPage) {
+              this.popPage();
+            } else {
+              // 未传入返回接口时给出弹框提示
+              promptAction.showToast({
+                message: $r('app.string.pageflip_back_error_message'),
+                duration: 1000
+              })
+            }
           });
       }
     })
@@ -84,6 +118,10 @@ export struct PageFlip {
   }
 
   build() {
+    /**
+     * 创建一个Stack组件，上下菜单通过zIndex在阅读页面之上。
+     * 通过底部点击的按钮名来确定翻页方式，创建翻页组件。
+     */
     Stack() {
       if (this.buttonClickedName === STRINGCONFIGURATION.LEFTRIGHTFLIPPAGENAME) {
         LeftRightPlipPage({
