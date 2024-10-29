@@ -150,12 +150,3 @@ export function getNWeb(url: string): NWebNodeController | null {
   currentNode.lastNetAvailable = connection.hasDefaultNetSync();
   return currentNode.nWebController;
 }
-
-/**
- * 停止页面加载：当url频繁切换时使用
- */
-export function stopWebLoad(): void {
-  if (currentNode.url && currentNode.webController) {
-    currentNode.webController.stop();
-  }
-}

@@ -16,4 +16,4 @@
 export { logger } from './src/main/ets/log/Logger';
 export { FunctionDescription } from './src/main/ets/component/FunctionDescription';
 export { GlobalStateDialog, GlobalStateDialogManager } from './src/main/ets/component/GlobalStateDialog';
-export { clearHelperWeb, createNWeb, getNWeb, stopWebLoad } from './src/main/ets/utils/NWebUtils'
+export { clearHelperWeb, createNWeb, getNWeb } from './src/main/ets/utils/NWebUtils'

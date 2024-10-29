@@ -19,6 +19,10 @@
     {
       "name": "advertising_backgroundColor",
       "value": "#f1f3f5"
+    },
+    {
+      "name": "item_title_font",
+      "value": "#E6000000"
     }
   ]
 }

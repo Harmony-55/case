@@ -15,7 +15,7 @@
 import { PanPositionModel } from '../model/PanPositionModel';
 import { connection } from '@kit.NetworkKit';
 import { promptAction, window } from '@kit.ArkUI';
-import { createNWeb, getNWeb, stopWebLoad } from '@ohos/base';
+import { createNWeb, getNWeb } from '@ohos/base';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { HelperConstants } from '../constants/HelperConstants';
 import { waterFlowData } from '../data/WaterFlowData';
@@ -40,7 +40,6 @@ export struct HelperView {
   }
 
   onHelperUrlChange(): void {
-    stopWebLoad();
     createNWeb(this.helperUrl, this.getUIContext());
     console.debug(`[onHelperUrlChange]${this.helperUrl}`);
   }
