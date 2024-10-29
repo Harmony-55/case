@@ -18,8 +18,7 @@ import { FileItem } from '../model/FileItemModel';
 import worker, { MessageEvents } from '@ohos.worker'; // 引入worker模块
 import { BusinessError } from '@ohos.base';
 import fs from '@ohos.file.fs'; // 引入文件管理模块
-import { logger } from '@ohos/base';
-import { AppRouter } from '@ohos/dynamicsrouter';
+import { logger } from '../utils/Logger';
 import { promptAction } from '@kit.ArkUI';
 
 const TAG = 'DecompressFileMainPage';
@@ -29,16 +28,21 @@ const LINEAR_GRADIENT_START = 0; // 颜色渐变起始位置
 const LINEAR_GRADIENT_END = 1; // 颜色渐变结束位置
 
 /**
+ * 功能描述: 本示例介绍在Worker 子线程使用@ohos.zlib 提供的zlib.decompressfile接口对沙箱目录中的压缩文件进行解压操作，解压成功后将解压路径返回主线程，获取解压文件列表。
+ *
+ * 推荐场景: 解压文件
+ *
+ * 核心组件:
+ * 1. decompressFileByWorker()
+ *
  * 实现步骤：
  * 1. 将项目目录rawfile下的压缩文件写入到应用的沙箱目录，用于后续介绍解压操作。
  * 2. 解压按钮回调中创建Worker线程，主线程使用postMessage()向Worker线程发送应用沙箱路径和压缩文件名称，使用Worker子线程解压文件。
  * 3. 主线程接收Worker子线程发送过来的解压文件所在沙箱目录。
  * 4. 根据解压后的文件所属沙箱目录，获取解压后的文件列表。
  */
-
-@AppRouter({ name: "decompressfile/DecompressFileView" })
 @Component
-export struct DecompressFileView {
+export struct DecompressFileViewComponent {
   @State pathDir: string = ''; // 应用沙箱目录
   @State outFileDir: string = ''; // 解压后的文件所处的应用沙箱目录
   private rawfilePath: string = ''; // rawfile压缩文件的应用沙箱路径
@@ -56,7 +60,7 @@ export struct DecompressFileView {
      * TODO：知识点：主线程中使用new worker.ThreadWorker创建Worker对象。
      * TODO：知识点：@标识路径加载形式：所有种类的模块加载本地HAR中的Worker线程文件，加载路径规则：@{moduleName}/ets/{relativePath}。
      */
-    let workerInstance: worker.ThreadWorker = new worker.ThreadWorker('@decompressfile/ets/workers/Worker.ets');
+    let workerInstance: worker.ThreadWorker = new worker.ThreadWorker('../workers/Worker.ets');
     // TODO：知识点：主线程在onmessage中接收来自worker线程的消息。
     workerInstance.onmessage = (e: MessageEvents): void => {
       if (e.data) {
