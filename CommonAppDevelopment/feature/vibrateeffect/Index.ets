@@ -13,4 +13,5 @@
  * limitations under the License.
  */
 
+export { VibrateEffectViewComponent } from './src/main/ets/VibrateEffect';
 export * from './src/main/ets/generated/RouterBuilder';
