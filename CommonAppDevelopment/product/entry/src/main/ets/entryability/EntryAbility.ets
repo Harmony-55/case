@@ -40,6 +40,7 @@ import { eventSubscription } from '@ohos/applicationexception/Index';
 import { preloadSOByTaskPool } from '@ohos/nativerawfile/Index';
 import { GlobalContext } from '@ohos/danmakuflamemaster';
 import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { systemShare } from '@kit.ShareKit';
 
 const TAG = 'EntryAbility'
 // 资源异常枚举
@@ -56,6 +57,13 @@ export default class EntryAbility extends UIAbility {
   private mWindow!: window.Window;
 
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
+    systemShare.getSharedData(want)
+      .then((data: systemShare.SharedData) => {
+        data.getRecords().forEach((record: systemShare.SharedRecord) => {
+          // 处理分享数据
+          AppStorage.setOrCreate('imageUri', record.uri)
+        });
+      })
     logger.info(TAG, '%{public}s', 'Ability onCreate');
     DynamicsRouter.routerInit({
       libPrefix: "@ohos", mapPath: "routerMap"
@@ -116,12 +124,15 @@ export default class EntryAbility extends UIAbility {
       // 窗口内容规避的底部安全区高度
       let bottomHeight = 0;
       // 获取窗口内容规避的区域在componentstack里使用
-      const type = window.AvoidAreaType.TYPE_SYSTEM;
       try {
-        const avoidArea = windowClass.getWindowAvoidArea(type);
-        console.info('Succeeded to obtain the area. Cause:' + JSON.stringify(avoidArea));
-        statusHeight = avoidArea.topRect.height;
-        bottomHeight = avoidArea.bottomRect.height
+        // 获取状态栏的高度
+        const avoidAreaTop = windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM);
+        console.info('Succeeded to obtain the area. Cause:' + JSON.stringify(avoidAreaTop));
+        statusHeight = avoidAreaTop.topRect.height;
+        // 获取导航条的高度
+        const avoidAreaBottom = windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR);
+        console.info('Succeeded to obtain the area. Cause:' + JSON.stringify(avoidAreaBottom));
+        bottomHeight = avoidAreaBottom.bottomRect.height
       } catch (exception) {
         console.error('Failed to obtain the area. Cause:' + JSON.stringify(exception));
       }
@@ -207,6 +218,13 @@ export default class EntryAbility extends UIAbility {
   onBackground(): void {
     // Ability has back to background
     logger.info(TAG, '%{public}s', 'Ability onBackground');
+    AppStorage.set('imageUri', undefined)
+  }
+
+  onNewWant(want: Want, launchParam: AbilityConstant.LaunchParam): void {
+    if (want.parameters!['ability.params.stream'] !== undefined) {
+      AppStorage.setOrCreate('imageUri', want.parameters!["ability.params.stream"].toString());
+    }
   }
 
   // TODO: 知识点：检测当前的深浅模式是否发生变化，刷新状态栏

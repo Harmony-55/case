@@ -8,13 +8,15 @@
 
 ### 安装插件
 
-1. 在DevEco Studio中，选择左上角File→Setting。
+1. 通过[下载地址](case_plugin-1.0.2-Alpha.zip)下载插件zip，无需解压。
 
-2. 找到Plugins，点击齿轮图标，选择Install Plugin from Disk。
+2. 在DevEco Studio中，选择左上角File→Setting。
 
-3. 选择插件所在路径，进行安装。
+3. 找到Plugins，点击齿轮图标，选择Install Plugin from Disk。
 
-4. 安装成功后点击OK按钮，即可通过鼠标右键使用插件。
+4. 选择插件所在路径，进行安装。
+
+5. 安装成功后点击OK按钮，即可通过鼠标右键使用插件。
 
    ![install](doc/image/install.gif)
 
@@ -41,8 +43,20 @@
 
 ## 版本号
 
-2024/10/18：v1.0.0-Alpha
+2024/10/26：v1.0.2-Alpha
+
+## Releate Note
+
+v1.0.2-Alpha：
+
+更新ux
+
+添加搜索功能
+
+修复部分已知BUG
+
+
 
 ##  链接地址
 
-[下载地址](case_plugin-1.0.1-Alpha.zip)
+[下载地址](case_plugin-1.0.2-Alpha.zip)

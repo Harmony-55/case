@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { logger } from '@ohos/base/Index';
+import { logger } from '../utils/Logger';
 import { GridItemModifier } from './AttributeModifier';
 
 const ANIMATION_DURATION: number = 200; // 动画总时长200ms

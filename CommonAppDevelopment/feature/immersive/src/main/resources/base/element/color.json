@@ -1,0 +1,16 @@
+{
+  "color": [
+    {
+      "name": "immersive_background_color",
+      "value": "#00F5FF"
+    },
+    {
+      "name": "web_title_background_color",
+      "value": "#4CAF50"
+    },
+    {
+      "name": "list_title_background_color",
+      "value": "#F08080"
+    }
+  ]
+}

@@ -34,7 +34,7 @@ const CANCEL_ROUTE_TITLE: string[] =
     'videolistautoplay/VideoListAutoplay', 'imagecompression/ImageCompression',
     'statusbaranimation/StatusBarAnimation', 'statusbaranimation/StatusBarAnimation',
     'collapsemenu/ArticleWebComponent',
-    'groupavatar/GroupAvatarMainPage', 'groupavatar/GroupAvatarAddPage']; // 取消相关页面路由标题的路由信息
+    'groupavatar/GroupAvatarMainPage', 'groupavatar/GroupAvatarAddPage', 'immersive/ImmersiveView']; // 取消相关页面路由标题的路由信息
 
 const NO_NEED_PULL_UP_KEYBOARD: string[] = ['miniplayeranimation/MiniPlayerAnimation']; // 不需要拉起键盘，取消相关页面路由标题的路由信息
 
@@ -76,6 +76,13 @@ struct EntryView {
   private readonly EXIT_PRESS_BACK_DURATION: number = 1000; // 两次侧滑事件间隔时长
   private readonly OPEN_EMULATOR_TOAST_DURATION: number = 2000; // 模拟器打开应用toast提示时长
   private isFoldable: boolean = false; // 是否为折叠屏
+
+  onPageShow(): void {
+    let shareImageUri: string | undefined = AppStorage.get('imageUri')
+    if (shareImageUri !== '' && shareImageUri !== undefined) {
+      DynamicsRouter.pushUri('shareimagepage/ShareImagePage')
+    }
+  }
 
   aboutToAppear(): void {
     // 存储初始数据用于搜索筛选
@@ -271,6 +278,10 @@ struct EntryView {
       })
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
+      .onBackPressed(() => {
+        DynamicsRouter.popAppRouter();
+        return true;
+      })
     } else {
       // 显示标题
       NavDestination() {
@@ -284,6 +295,10 @@ struct EntryView {
       })
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
+      .onBackPressed(() => {
+        DynamicsRouter.popAppRouter();
+        return true;
+      })
     }
   }
 

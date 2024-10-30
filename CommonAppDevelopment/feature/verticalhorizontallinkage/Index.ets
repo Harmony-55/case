@@ -13,4 +13,5 @@
  * limitations under the License.
  */
 
+export { VerticalAndHorizontalListComponent } from './src/main/ets/view/VerticalAndHorizontalList';
 export * from './src/main/ets/generated/RouterBuilder';

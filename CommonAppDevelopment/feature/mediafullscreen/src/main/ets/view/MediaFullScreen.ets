@@ -15,8 +15,8 @@
 
 import window from '@ohos.window';
 import { FlowItemContentsData, FlowItemContent, JsonObject } from '../model/BasicDataSource';
-import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 import { XVideoComponent } from './XComponentVideo';
+import { promptAction } from '@kit.ArkUI';
 
 // window.setWindowSystemBarEnable方法的预设值，设置窗口全屏模式时状态栏和导航栏是否显示
 const WINDOW_SYSTEM_BAR: Array<'status' | 'navigation'> = ['navigation', 'status'];
@@ -25,17 +25,24 @@ const JSON_URI: string = 'media_full_screen_mockData.json'; // 获取mock数据�
 const ASPECT_RATIO: number = 1.77777778; //元素宽高比
 
 /**
- * 实现步骤：
+ * 功能描述: 本示例介绍了使用@ohos.multimedia.media接口和@ohos.window接口配合XComponent组件实现媒体全屏的功能。
+ *
+ * 推荐场景: 多用于首页瀑布流媒体播放等场景
+ *
+ * 核心组件:
+ * 1. window
+ * 2. XComponent
+ *
+ * 实现步骤:
  * 1. 在自定义组件XVideoComponent内调用changeOrientation方法，实现媒体全屏效果。
  * 2. 调用@ohos.window的getLastWindow方法获取当前应用内最上层的子窗口，若无应用子窗口，则返回应用主窗口。
  * 3. 利用获取到的窗口对象，调用setWindowSystemBarEnable方法设置窗口是否显示导航栏和状态栏。
  * 4. 调用窗口对象的setPreferredOrientation方法设置窗口旋转方向和重力感应。
  * 5. 调用窗口对象的setWindowLayoutFullScreen方法实现沉浸式布局。
  */
-
-@AppRouter({ name: "mediafullscreen/MediaFullScreen" })
 @Component
-export struct MediaFullScreen {
+export struct MediaFullScreenComponent {
+  popPage: (() => void) | undefined = undefined;
   @State isLandscape: boolean = false; // 是否横屏状态
   @State cachedCountNumber: number = 6; // 懒加载缓存数
   @State contentData: FlowItemContentsData = new FlowItemContentsData(); // 瀑布流内容
@@ -114,7 +121,15 @@ export struct MediaFullScreen {
     // TODO：知识点：返回时进行判断，如果在非全屏状态则返回首页，否则仅退出全屏
     .onBackPressed(() => {
       if (this.selectedVideo === '') {
-        DynamicsRouter.popAppRouter();
+        if (this.popPage) {
+          this.popPage();
+        } else {
+          // 未传入返回接口时给出弹框提示
+          promptAction.showToast({
+            message: $r('app.string.media_full_screen_back_error_message'),
+            duration: 1000
+          })
+        }
         return true;
       } else {
         this.isLandscape = !this.isLandscape;

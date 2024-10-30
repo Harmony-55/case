@@ -162,6 +162,9 @@
           "@ohos/publishmultimediaupdates",
           "@ohos/keyboardavoid",
           "@ohos/patternlock",
+          "@ohos/selecttextmenu",
+          "@ohos/shareimagepage",
+          "@ohos/immersive",
           "@ohos/pipwindow"
         ]
       }

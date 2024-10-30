@@ -13,4 +13,5 @@
  * limitations under the License.
  */
 
+export { VideoListAutoplayComponent } from './src/main/ets/view/VideoListAutoplay';
 export * from './src/main/ets/generated/RouterBuilder';

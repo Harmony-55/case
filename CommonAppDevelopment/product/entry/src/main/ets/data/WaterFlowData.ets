@@ -70,7 +70,7 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.image_enableanalyzer'), '图片拖拽AI抠图案例', 'imageenableanalyzer/ImageView', '其他', 1),
   new SceneModuleInfo($r('app.media.Chinese_to_pinyin'), '汉字转拼音案例', "chinesetopinyin/ChineseToPinyin", '其他', 1),
   new SceneModuleInfo($r('app.media.bottom_drawer_slide'), '底部抽屉滑动效果案例', "bottomdrawerslidecase/BottomDrawerSlideCase", '动效', 1,),
-  new SceneModuleInfo($r('app.media.expand_title'), '标题下拉缩放案例', 'expandtitle/TitleExpansion', '动效', 1),
+  new SceneModuleInfo($r('app.media.expand_title'), '标题下拉缩放案例', 'expandtitle/TitleExpansionComponent', '动效', 1),
   new SceneModuleInfo($r('app.media.list_slide_to_history'), '长列表滑动到指定列表项动效实现案例', 'listslidetohistory/ListSlideToHistory', '动效', 1),
   new SceneModuleInfo($r('app.media.page_loading'), '页面加载效果实现案例', 'pageloading/PageLoading', '动效', 1),
   new SceneModuleInfo($r('app.media.big_file_copy'), '大文件拷贝案例', "bigfilecopy/BigFileCopyView", '其他', 1),
@@ -156,5 +156,8 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r("app.media.publish_multimedia_updates"), '多媒体发布', "publishmultimediaupdates/PublishMultimediaUpdates", '其他', 2),
   new SceneModuleInfo($r('app.media.keyboard_avoid'), '组件随软键盘弹出避让案例', 'keyboardAvoid/KeyboardAvoid', 'UI布局', 2),
   new SceneModuleInfo($r('app.media.pattern_lock'), '图形锁屏案例', 'patternlock/PatternLockMainPage', 'UI布局', 1),
+  new SceneModuleInfo($r('app.media.select_text_menu'), '文本选择菜单案例', 'selecttextmenu/SelectTextMenu', '动效', 1),
+  new SceneModuleInfo($r('app.media.share_image'), '图片分享案例', 'shareimagepage/ShareImagePage', '其他', 3),
+  new SceneModuleInfo($r('app.media.immersive'), '沉浸式适配案例', 'immersive/ImmersiveView', 'UI布局', 1),
   new SceneModuleInfo($r('app.media.pip_window'), '视频悬浮窗', 'pipwindow/PipWindowView', '其他', 2)
 ]

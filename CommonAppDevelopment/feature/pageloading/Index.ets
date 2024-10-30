@@ -13,4 +13,6 @@
  * limitations under the License.
  */
 
+export { PageLoadingComponent } from "./src/main/ets/view/PageLoading";
+
 export * from './src/main/ets/generated/RouterBuilder';

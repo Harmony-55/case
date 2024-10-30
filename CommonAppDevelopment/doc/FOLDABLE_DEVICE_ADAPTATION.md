@@ -176,8 +176,10 @@
       };
       // 查找到对应的路由栈进行pop
       if(!DynamicsRouter.fullScreenRoutes.includes(DynamicsRouter.referrer[1]) && DynamicsRouter.getNavPathStack().size() === 1) {
-        // 非全屏子路由回到首页，Navigation的mode属性修改默认动画会与过场动画冲突，需关闭过场动画
-        DynamicsRouter.getNavPathStack().disableAnimation(true);
+        // 非全屏子路由宽屏条件下回到首页，Navigation的mode属性修改默认动画会与过场动画冲突，需关闭过场动画
+        if (display.getDefaultDisplaySync().width > DEFAULT_WINDOW_SIZE.width) {
+          DynamicsRouter.getNavPathStack().disableAnimation(true);
+        }
         DynamicsRouter.timer = setTimeout(() => {
           // 触发EntryView下navMode改变
           emitter.emit(innerEvent, eventData);
@@ -200,7 +202,7 @@
 
 ### 模块依赖
 
-本实例依赖[common模块](../common)获取定义的常量、全屏路由信息等、依赖[动态路由模块](../common/routermodule/src/main/ets/router/DynamicsRouter.ets)来实现页面的跳转、返回。
+本实例依赖[common模块](../common)获取定义的常量、折叠屏下跳转方法等、依赖[动态路由模块](../common/routermodule/src/main/ets/router/DynamicsRouter.ets)来实现页面的返回。
 
 ### FAQ
 
@@ -224,7 +226,7 @@
 
 #### 2. 折叠屏展开条件下从首页进行路由跳转为什么要使用延时？
 这是因为Navigation修改完mode属性后有一段反应时长，不能够马上路由跳转，否则子路由页面会从屏幕最左侧滑动进入，理想效果是Navigation先分栏子路由页面再从屏幕中间滑动进入。
-<br>源码参考:[DynamicsRouter.ets](../common/routermodule/src/main/ets/router/DynamicsRouter.ets)
+<br>源码参考:[FoldableRouter.ets](../common/routermodule/src/main/ets/foldableRouter/FoldableRouter.ets)
    ```ts
       // 宽屏条件下跳转
       if (windowSize!.width > DEFAULT_WINDOW_SIZE.width) {

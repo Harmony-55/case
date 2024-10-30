@@ -13,13 +13,26 @@
  * limitations under the License.
  */
 
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { STYLE_CONFIG } from '../model/ConstData';
 import { DigitalScrollDetail } from './DigitalScrollDetail';
 
-@AppRouter({ name: "digitalscrollanimation/DigitalScrollExample" })
+/**
+ * 功能描述: 本示例主要介绍了数字滚动动效的实现方案。 该方案多用于数字刷新，例如页面刷新抢票数量等场景。
+ *
+ * 推荐场景: 用于数字刷新，例如页面刷新抢票数量等场景
+ *
+ * 核心组件:
+ * 1. DigitalScrollDetail
+ *
+ * 实现步骤：
+ * 1. 通过双重ForEach循环分别横向、纵向渲染数字。
+ * 2. 通过Math.random()生成随机数，并更新到currentData数组中。
+ * 3. 使用显示动画animateTo，对currentData数组中的每个数字执行不同的滚动动效。
+ * 4. 设置数字所在容器属性.clip(true)，将多余的数字裁剪。
+ */
+
 @Component
-export struct DigitalScrollExample {
+export struct DigitalScrollExampleComponent {
   private scroller: Scroller = new Scroller(); // Scroller对象
   @State data: number[] = [1, 2, 3, 4, 5, 6]; // 数据项
   @State isRefresh: boolean = false;

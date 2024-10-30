@@ -630,6 +630,18 @@
       "srcPath": "./feature/patternlock"
     },
     {
+      "name": "selecttextmenu",
+      "srcPath": "./feature/selecttextmenu"
+    },
+    {
+      "name": "shareimagepage",
+      "srcPath": "./feature/shareimagepage",
+    },
+    {
+      "name": "immersive",
+      "srcPath": "./feature/immersive",
+    },
+    {
       "name": "pipwindow",
       "srcPath": "./feature/pipwindow",
     }

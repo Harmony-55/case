@@ -21,9 +21,6 @@
   "license": "Apache-2.0",
   "dependencies": {
     "libnativesavepictosandbox.so": "file:./src/main/cpp/types/libnativesavepictosandbox",
-    // 公共特性模块
-    "@ohos/base": "file:../../common/utils",
-    // 动态路由模块，用于配置动态路由
     "@ohos/dynamicsrouter": "file:../../common/routermodule"
   }
 }

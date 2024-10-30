@@ -17,25 +17,28 @@ import { ShowData, PartInfo } from '../datasource/ShowData'; // 展示数据的�
 import { BasicDataSource } from '../datasource/DataSource';
 import { Context } from '@kit.AbilityKit';
 import { util } from '@kit.ArkTS';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { promptAction } from '@kit.ArkUI';
 
 const CALCULATED_SIZE = 'calc(100% - 100vp)'; // 顶部list的宽度和底部list的高度
 const LIST_PRElOAD_NUMBER = 20; // 列表中ListItem预加载个数
 
 /**
- * 实现步骤：
- * 1.顶部List0：存放列标题，车型，底部左侧List1：存放行标题，车辆参数信息，底部右侧List3：存放不同车型对应的不同参数信息，
- *   List3里每一行内容对应一个List，不同List绑定不同的Scroller对象；
- * 2.List0和List3里每一行内容对应的List的滚动偏移量保持一致，实现横向列表联动；
- * 3.List1和List3的滚动偏移量保持一致，实现纵向列表联动。
+ * 功能描述: 本示例主要通过List组件绑定Scroller滚动控制器和LazyForEach数据懒加载来实现纵向横向列表联动。
+ *
+ * 推荐场景: 汽车参数对比，股票信息查看
+ *
+ * 核心组件:
+ * 1. List
+ * 2. Scroller
+ * 3. LazyForEach
+ *
+ * 实现步骤:
+ * 1. 顶部List0：存放列标题，车型，底部左侧List1：存放行标题，车辆参数信息，底部右侧List3：存放不同车型对应的不同参数信息，List3里每一行内容对应一个List，不同List绑定不同的Scroller对象。
+ * 2. List0和List3里每一行内容对应的List的滚动偏移量保持一致，实现横向列表联动。
+ * 3. List1和List3的滚动偏移量保持一致，实现纵向列表联动。
  */
-/**
- * 用于展示横向纵向联动列表，横向滑动和纵向划动都能实现联动
- */
-@AppRouter({ name: "verticalhorizontallinkage/VerticalAndHorizontalList" })
 @Component
-export struct VerticalAndHorizontalList {
+export struct VerticalAndHorizontalListComponent {
   private carType: string[] = ['车型1', '车型2', '车型3', '车型4', '车型5', '车型6', '车型7', '车型8']; // 顶部List内容，列标题
   private topListScroller: Scroller = new Scroller(); // 顶部列表（列标题）的滚动控制器
   private bottomLeftListScroller: Scroller = new Scroller(); // 底部列表左侧（行标题）的滚动控制器

@@ -17,25 +17,31 @@ import image from '@ohos.multimedia.image'; // 导入Image模块
 import resourceManager from '@ohos.resourceManager'; // 导入资源管理模块
 import { promptAction } from '@kit.ArkUI';
 import { BusinessError } from '@ohos.base';
-import { logger } from '@ohos/base';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { cropTaskDatas, CropTasks, TaskData } from '../model/AdjustData';
 import { savePixelMap } from '../util/FileUtil';
 import { copyPixelMap } from '../util/CopyObj';
 import { ImageCropConstants } from '../constants/ImageCropConstants';
+import { logger } from '../util/Logger';
 
-/**
- * PixelMap深拷贝实现步骤
- * 1.获取源图片PixelMap。从资源管理器获取图片，创建ImageSource实例并保存，使用createPixelMap创建BGRA_8888格式的PixelMap图片对象。
- * 2.创建目标图片PixelMap。通过readPixelsToBuffer读取源PixelMap到ArrayBuffer，再通过createPixelMap得到目标PixelMap。
- * 3.图片裁剪。通过PixelMap的crop方法进行裁剪。
- * 4.将当前的图片数据进行保存。
- */
 const TAG = 'IMAGE_DEPTHCOPY';
 
-@AppRouter({ name: "imagedepthcopy/ImageDepthCopy" })
+/**
+ * 功能描述: 本例通过使用PixelMap的readPixelsToBuffer方法来实现深拷贝。
+ *
+ * 推荐场景: 图库类应用
+ *
+ * 核心组件:
+ * 1. Image
+ * 2. PixelMap
+ *
+ * 实现步骤:
+ * 1. 从资源管理器获取图片，创建ImageSource实例并保存，使用createPixelMap创建BGRA_8888格式的PixelMap图片对象。
+ * 2. 通过readPixelsToBuffer读取源PixelMap到ArrayBuffer，再通过createPixelMap得到目标PixelMap。
+ * 3. 通过PixelMap的crop方法进行图片裁剪。
+ * 4. 将当前的图片数据进行保存。
+ */
 @Component
-export struct ImageDepthCopy {
+export struct ImageDepthCopyComponent {
   private imageSource: image.ImageSource | undefined = undefined;
   private pixelMapSrc: PixelMap | undefined | null = undefined;     // 源PixelMap
   private columnSpace: number = 24;                                 // 内容相隔距离
