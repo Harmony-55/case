@@ -347,6 +347,20 @@
               "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍如何使用自定义日历组件CustomCalendar实现日历年视图，月视图，周视图以及视图切换功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/calendarswitch/README.md\n       */",
               "napi": false
             }
+          },
+          {
+            "name": "适配挖孔屏案例",
+            "id": "60",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/digging_hole_screen.gif",
+            "description": "本示例介绍使用屏幕属性getDefaultDisplaySync、getCutoutInfo接口实现适配挖孔屏。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/diggingholescreen/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "DiggingHoleScreenComponent()",
+              "importCode": "import { DiggingHoleScreenComponent } from 'diggingholescreen';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用屏幕属性getDefaultDisplaySync、getCutoutInfo接口实现适配挖孔屏。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/diggingholescreen/README.md\n       */",
+              "napi": false
+            }
           }
         ]
       },
@@ -624,6 +638,20 @@
             }
           },
           {
+            "name": "文本选择菜单案例",
+            "id": "158",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/select_text_menu.gif",
+            "description": "本案例拓展富文本组件文字选择菜单选项，通过富文本组件editMenuOptions属性添加自定义选择菜单，在编辑文字时选择更多选项打开额外菜单栏。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/selecttextmenu/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "SelectTextMenuComponent()",
+              "importCode": "import { SelectTextMenuComponent } from 'selecttextmenu';",
+              "codeAnnotation": "/**\n       * 功能描述：本案例拓展富文本组件文字选择菜单选项，通过富文本组件editMenuOptions属性添加自定义选择菜单，在编辑文字时选择更多选项打开额外菜单栏。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/selecttextmenu/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
             "name": "跑马灯",
             "id": "19",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/marquee.gif",
@@ -676,6 +704,20 @@
               "insertCode": "PageFlipComponent()",
               "importCode": "import { PageFlipComponent } from 'pageflip';",
               "codeAnnotation": "/**\n       * 功能描述：本示例展示手机阅读时左右翻页，上下翻页，覆盖翻页的功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/pageflip/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "状态栏动画实现案例",
+            "id": "141",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/status_bar_animation.gif",
+            "description": "本案例展示了状态栏的动态交互效果。通过监听页面滚动事件 onDidScroll，随着页面的上下滚动，实现状态栏颜色的变化。搜索框会在滚动时流畅地展开或收起，并伴有自然的透明度过渡效果。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/statusbaranimation/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "StatusBarAnimationComponent()",
+              "importCode": "import { StatusBarAnimationComponent } from 'statusbaranimation';",
+              "codeAnnotation": "/**\n       * 功能描述：本案例展示了状态栏的动态交互效果。通过监听页面滚动事件 onDidScroll，随着页面的上下滚动，实现状态栏颜色的变化。搜索框会在滚动时流畅地展开或收起，并伴有自然的透明度过渡效果。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/statusbaranimation/README.md\n       */",
               "napi": false
             }
           }
@@ -1104,6 +1146,34 @@
               "insertCode": "ImageViewComponent()",
               "importCode": "import { ImageViewComponent } from 'imageenableanalyzer';",
               "codeAnnotation": "/**\n       * 功能描述：本示例介绍图片AI抠图案例的使用：通过Image.enableAnalyzer(true)实现长按图片抠图并拖拽/复制到其他应用中。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/imageenableanalyzer/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "滑动视频自动播放",
+            "id": "137",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/video_list_autoplay.gif",
+            "description": "利用onScrollIndex获取List显示区域内中间子组件索引值的能力来判断播放，利用懒加载场景会预加载List显示区域外cachedCount的内容的能力来实现视频连续播放的功能。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/videolistautoplay/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "VideoListAutoplayComponent()",
+              "importCode": "import { VideoListAutoplayComponent } from 'videolistautoplay';",
+              "codeAnnotation": "/**\n       * 功能描述：利用onScrollIndex获取List显示区域内中间子组件索引值的能力来判断播放，利用懒加载场景会预加载List显示区域外cachedCount的内容的能力来实现视频连续播放的功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/videolistautoplay/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "文字识别案例",
+            "id": "84",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/word_recognition.gif",
+            "description": "本示例介绍使用text组件的enableDataDetector属性实现文本特殊文字识别。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/wordrecognition/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "WordRecognitionComponent()",
+              "importCode": "import { WordRecognitionComponent } from 'wordrecognition';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用text组件的enableDataDetector属性实现文本特殊文字识别。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/wordrecognition/README.md\n       */",
               "napi": false
             }
           },

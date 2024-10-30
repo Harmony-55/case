@@ -290,6 +290,10 @@
     // 组件随软键盘弹出避让案例
     "@ohos/keyboardavoid": "file:../../feature/keyboardavoid",
     // 图形锁屏案例
-    "@ohos/patternlock": "file:../../feature/patternlock"
+    "@ohos/patternlock": "file:../../feature/patternlock",
+    // 文本选择菜单案例
+    "@ohos/selecttextmenu": "file:../../feature/selecttextmenu",
+    // 图片分享案例
+    "@ohos/shareimagepage": "file:../../feature/shareimagepage"
   }
 }
