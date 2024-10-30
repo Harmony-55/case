@@ -534,9 +534,9 @@ OhosVideoCache是一个支持边播放边缓存的库，只需要将音视频的
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/search_trasition.gif" width="200">
 
-#### 80.自定义Swiper卡片预览效果实现（0326更新）
+#### 80.自定义Swiper卡片预览效果实现（1031更新）
 
-本方案做的是采用Swiper组件实现容器视图居中完全展示，两边等长露出，并且跟手滑动效果。[详细说明文档](./CommonAppDevelopment/feature/cardswiperanimation/README.md)
+本方案做的是采用Swiper组件实现容器视图居中完全展示，两边等长露出，并且跟手滑动缩放效果。新增组件内容边缘渐变实现。新增colorPicker实现背景跟随主题颜色。[详细说明文档](./CommonAppDevelopment/feature/cardswiperanimation/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/card_swiper_animation.gif" width="200">
 

@@ -379,10 +379,10 @@ cardswiperanimation                  // har包
 
 ### 参考资料
 
-- [**Swiper容器组件**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-container-swiper-0000001774121298)
-- [**共享元素转场**](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-shared-element-transition-0000001820999789)
-- [**linearGradient**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-universal-attributes-gradient-color-0000001815767728)
-- [**overlay**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-universal-attributes-overlay-0000001815927516#ZH-CN_TOPIC_0000001815927516__overlay)
-- [**@ohos.multimedia.image(图片处理)**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-image-0000001821001457)
-- [**animationTo参考文档**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V2/ts-explicit-animation-0000001478341181-V2)
+- [**Swiper容器组件**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-container-swiper-V5)
+- [**共享元素转场**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-transition-animation-geometrytransition-V5)
+- [**linearGradient**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-universal-attributes-gradient-color-V5#lineargradient)
+- [**overlay**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-universal-attributes-overlay-V5)
+- [**@ohos.multimedia.image(图片处理)**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-image-V5)
+- [**animationTo参考文档**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-explicit-animation-V5)
 - [**EffectKit**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/effect_kit-V5)
