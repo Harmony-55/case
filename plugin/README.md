@@ -45,6 +45,18 @@
 
 2024/10/26：v1.0.2-Alpha
 
+## Releate Note
+
+v1.0.2-Alpha：
+
+更新ux
+
+添加搜索功能
+
+修复部分已知BUG
+
+
+
 ##  链接地址
 
 [下载地址](case_plugin-1.0.2-Alpha.zip)

@@ -19,7 +19,6 @@ import { TabBarType } from '../model/TabBarModel';
 import { CustomTabBar } from './CustomComponent';
 import { XComponentVideo } from './XComponentVideo';
 import { promptAction } from '@kit.ArkUI';
-import { AppRouter } from '@ohos/dynamicsrouter';
 
 const CACHE_COUNT: number = 4; // 列表预加载数量
 const BORDER_WIDTH: number = 1.5; // 搜索框线条宽度
@@ -28,15 +27,20 @@ const LIST_FRICTION: number = 0.6; // 搜索框的摩擦力
 const VIDEO_LIST_LAYOUT_WEIGHT: number = 1; // 视频列表权重
 
 /**
+ * 功能描述: 利用onScrollIndex获取List显示区域内中间子组件索引值的能力来判断播放，利用懒加载场景会预加载List显示区域外cachedCount的内容的能力来实现视频连续播放的功能。
+ *
+ * 推荐场景:视频列表滑动到屏幕中间自动播放场景
+ *
+ * 核心组件:
+ * 1. XComponentVideo
+ *
  * 实现步骤：
  * 1.首先加载图片，使用Stack将Image覆盖在XComponent上，并使用visibility来控制图片的显示。
  * 2.使用LoadingProgress来表示视频正在加载中，当AVPlayer走到playing隐藏LoadingProgress。
  * 3.使用onScrollIndex来获取List显示区域内中间子组件索引值，使用该索引值和ListItem的index对比，二者一致播放视频。
  */
-
-@AppRouter({ name: "videolistautoplay/VideoListAutoplay" })
 @Component
-export struct VideoListAutoplay {
+export struct VideoListAutoplayComponent {
   @State currentIndex: TabBarType = TabBarType.DISCOVER; // Tab组件当前选中index值
   private newsList: NewsListDataSource = new NewsListDataSource(); // 视频信息集合
   @Provide isLoading: boolean = true; // 视频是否加载中

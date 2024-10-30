@@ -13,19 +13,6 @@
  * limitations under the License.
  */
 
-/**
- * 功能描述：本示例主要介绍如何使用自定义日历组件CustomCalendar实现日历年视图，月视图，周视图以及视图切换功能。
- *
- * 推荐场景：需要使用左右滑动切换年视图，月视图，周视图的应用场景。
- *
- * 核心组件：CustomCalendar
- *
- * 实现步骤（日历切换场景）：
- *  1.使用Tabs进行年、月、周视图页面布局。
- *  2.调用自定义日历组件CustomCalendar组件分别在TabContent中显示对应年、月、周视图。
- *  3.点击自定义分段按钮customSegmentButton进行年、月、周视图间切换。使用视图控制器的swiperRefresh方法刷新对应视图数据。
- */
-
 import {
   CustomCalendar, // 自定义日历组件
   CalendarViewType, // 自定义日历类型：年视图YEAR，月视图MONTH，周视图WEEK。
@@ -33,7 +20,6 @@ import {
   DayInfo // 日期信息类
 } from '../customcalendar/components/CustomCalendar'; // 自定义日历组件
 import { display } from '@kit.ArkUI'; // 屏幕属性模块
-import { AppRouter } from '@ohos/dynamicsrouter';
 
 // 布局权重
 const LAYOUT_WEIGHT_ONE: number = 1;
@@ -57,9 +43,21 @@ const MONTHS: string[] =
 // 年月信息标题字体大小
 const FONT_SIZE: number = 18;
 
-@AppRouter({ name: "calendarswitch/CustomCalendarSample" })
+/**
+ * 功能描述：本示例主要介绍如何使用自定义日历组件CustomCalendar实现日历年视图，月视图，周视图以及视图切换功能。
+ *
+ * 推荐场景：需要使用左右滑动切换年视图，月视图，周视图的应用场景。
+ *
+ * 核心组件：
+ * 1. CustomCalendar
+ *
+ * 实现步骤（日历切换场景）：
+ * 1. 使用Tabs进行年、月、周视图页面布局。
+ * 2. 调用自定义日历组件CustomCalendar组件分别在TabContent中显示对应年、月、周视图。
+ * 3. 点击自定义分段按钮customSegmentButton进行年、月、周视图间切换。使用视图控制器的swiperRefresh方法刷新对应视图数据。
+ */
 @Component
-export struct CustomCalendarSample {
+export struct CustomCalendarSamplePage {
   // 屏幕宽度
   @State screenWidth: number = 0;
   // 当前显示的年份
@@ -199,15 +197,13 @@ export struct CustomCalendarSample {
       }
       this.tabSelectedIndex = index;
       this.tabController.changeIndex(index);
+      this.currentShowYear = this.currentSelectDay.year;
+      this.currentShowMonth = this.currentSelectDay.month;
       // TODO 知识点：点击自定义分段按钮customSegmentButton进行年、月、周视图间切换。使用视图控制器的swiperRefresh方法刷新对应视图数据。
       if (this.tabSelectedIndex === CalendarViewType.MONTH) {
-        this.currentShowYear = this.currentSelectDay.year;
-        this.currentShowMonth = this.currentSelectDay.month;
         // 刷新月视图
         this.calendarMonthController.swiperRefresh(CalendarViewType.MONTH);
       } else if (this.tabSelectedIndex === CalendarViewType.WEEK) {
-        this.currentShowYear = this.currentSelectDay.year;
-        this.currentShowMonth = this.currentSelectDay.month;
         // 刷新周视图
         this.calendarWeekController.swiperRefresh(CalendarViewType.WEEK);
       } else if (this.tabSelectedIndex === CalendarViewType.YEAR) {
