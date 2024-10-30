@@ -77,6 +77,13 @@ struct EntryView {
   private readonly OPEN_EMULATOR_TOAST_DURATION: number = 2000; // 模拟器打开应用toast提示时长
   private isFoldable: boolean = false; // 是否为折叠屏
 
+  onPageShow(): void {
+    let shareImageUri: string | undefined = AppStorage.get('imageUri')
+    if (shareImageUri !== '' && shareImageUri !== undefined) {
+      DynamicsRouter.pushUri('shareimagepage/ShareImagePage')
+    }
+  }
+
   aboutToAppear(): void {
     // 存储初始数据用于搜索筛选
     AppStorage.setOrCreate('listData', this.listData);
