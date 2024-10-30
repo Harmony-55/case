@@ -163,7 +163,8 @@
           "@ohos/keyboardavoid",
           "@ohos/patternlock",
           "@ohos/selecttextmenu",
-          "@ohos/shareimagepage"
+          "@ohos/shareimagepage",
+          "@ohos/immersive"
         ]
       }
     }
