@@ -40,7 +40,7 @@
               "napi": false
             }
           },
-		  {
+          {
             "name": "swiper指示器导航点位于swiper下方",
             "id": "67",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/indicator_below_swiper.gif",
@@ -152,7 +152,7 @@
               "napi": false
             }
           },
-		  {
+          {
             "name": "底部面板嵌套列表滑动案例",
             "id": "89",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/bottom_panel_slide.gif",
@@ -361,6 +361,20 @@
               "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用屏幕属性getDefaultDisplaySync、getCutoutInfo接口实现适配挖孔屏。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/diggingholescreen/README.md\n       */",
               "napi": false
             }
+          },
+          {
+            "name": "滚动吸顶效果实现案例",
+            "id": "33",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/component_stack.gif",
+            "description": "本示例介绍运用Stack组件以构建多层次堆叠的视觉效果。通过绑定Scroll组件的onScroll滚动事件回调函数，精准捕获滚动动作的发生。当滚动时，实时地调节组件的透明度、高度等属性，从而成功实现了嵌套滚动效果、透明度动态变化以及平滑的组件切换。其中，搜索框能够实现“吸顶”效果，在用户滚动页面时始终保持在顶部。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/componentstack/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "ComponentStackComponent()",
+              "importCode": "import { ComponentStackComponent } from 'componentstack';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍运用Stack组件以构建多层次堆叠的视觉效果。通过绑定Scroll组件的onScroll滚动事件回调函数，精准捕获滚动动作的发生。当滚动时，实时地调节组件的透明度、高度等属性，从而成功实现了嵌套滚动效果、透明度动态变化以及平滑的组件切换。其中，搜索框能够实现“吸顶”效果，在用户滚动页面时始终保持在顶部。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/componentstack/README.md\n       */",
+              "napi": false
+            }
           }
         ]
       },
@@ -371,7 +385,7 @@
           "typeDetail": ""
         },
         "repositoriesInfoList": [
-		      {
+          {
             "name": "听歌识曲水波纹特效案例",
             "id": "35",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/water_ripples.gif",
@@ -413,7 +427,7 @@
               "napi": false
             }
           },
-		      {
+          {
             "name": "长列表滑动到指定列表项动效实现案例",
             "id": "48",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/list_slide_to_history.gif",
@@ -455,7 +469,7 @@
               "napi": false
             }
           },
-		      {
+          {
             "name": "Swiper高度可变化效果实现",
             "id": "36",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/swiper_smooth_variation.gif",
@@ -553,7 +567,7 @@
               "napi": false
             }
           },
-		  {
+          {
             "name": "使用绘制组件实现自定义进度动画",
             "id": "46",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/paint_component.gif",
@@ -720,6 +734,62 @@
               "codeAnnotation": "/**\n       * 功能描述：本案例展示了状态栏的动态交互效果。通过监听页面滚动事件 onDidScroll，随着页面的上下滚动，实现状态栏颜色的变化。搜索框会在滚动时流畅地展开或收起，并伴有自然的透明度过渡效果。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/statusbaranimation/README.md\n       */",
               "napi": false
             }
+          },
+          {
+            "name": "边框或背景图片拉伸案例",
+            "id": "113",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/image_resizable.png",
+            "description": "HarmonyOS上不支持.9资源文件进行安全拉伸。 作为替代方案，本案例中商城页面的促销标签边框使用同一张图片资源，通过设置图片的resizable属性，展示不同长度的促销标签效果。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/imageresizable/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "ProductWaterFlowPageComponent()",
+              "importCode": "import { ProductWaterFlowPageComponent } from 'imageresizable';",
+              "codeAnnotation": "/**\n       * 功能描述：HarmonyOS上不支持.9资源文件进行安全拉伸。 作为替代方案，本案例中商城页面的促销标签边框使用同一张图片资源，通过设置图片的resizable属性，展示不同长度的促销标签效果。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/imageresizable/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "页面加载效果实现案例",
+            "id": "42",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/page_loading.gif",
+            "description": "本示例介绍Stack堆叠组件和LoadingProgress加载组件模拟首次进入页面实现页面加载的效果。加载完成后，LoadingProgress组件会消失并展示加载结果页（即商品页）。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/pageloading/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "PageLoadingComponent()",
+              "importCode": "import { PageLoadingComponent } from 'pageloading';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍Stack堆叠组件和LoadingProgress加载组件模拟首次进入页面实现页面加载的效果。加载完成后，LoadingProgress组件会消失并展示加载结果页（即商品页）。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/pageloading/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "搜索框热搜词自动滚动",
+            "id": "120",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/search_swiper.gif",
+            "description": "本示例介绍使用TextInput组件与Swiper组件实现搜索框内热搜词自动切换。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/searchswiper/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "SearchSwiperComponent()",
+              "importCode": "import { SearchSwiperComponent } from 'searchswiper';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用TextInput组件与Swiper组件实现搜索框内热搜词自动切换。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/searchswiper/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "边缘渐变实现",
+            "id": "116",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/fading_edge.gif",
+            "description": "本案例介绍组件内容边缘渐变的实现，通常用于提示长列表滑动到边缘的场景。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/fadingedge/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "FadingEdgeComponent()",
+              "importCode": "import { FadingEdgeComponent } from 'fadingedge';",
+              "codeAnnotation": "/**\n       * 功能描述：本案例介绍组件内容边缘渐变的实现，通常用于提示长列表滑动到边缘的场景。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/fadingedge/README.md\n       */",
+              "napi": false
+            }
           }
         ]
       },
@@ -730,7 +800,7 @@
           "typeDetail": ""
         },
         "repositoriesInfoList": [
-		  {
+          {
             "name": "Native保存图片到应用沙箱",
             "id": "41",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/native_image2sandbox.gif",
@@ -772,7 +842,7 @@
               "napi": true
             }
           },
-		      {
+          {
             "name": "XComponent + Vsync 实现自定义动画",
             "id": "97",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/xcomponent_vsync.gif",
@@ -841,7 +911,7 @@
           "typeDetail": ""
         },
         "repositoriesInfoList": [
-		{
+          {
             "name": "数据库版本升级案例",
             "id": "74",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/database_upgrade.gif",
@@ -1174,6 +1244,62 @@
               "insertCode": "WordRecognitionComponent()",
               "importCode": "import { WordRecognitionComponent } from 'wordrecognition';",
               "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用text组件的enableDataDetector属性实现文本特殊文字识别。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/wordrecognition/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "多层嵌套类对象监听",
+            "id": "15",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/variable_watch.gif",
+            "description": "本示例介绍使用@Observed装饰器和@ObjectLink装饰器来实现多层嵌套类对象属性变化的监听。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/variablewatch/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "VariableWatchViewComponent()",
+              "importCode": "import { VariableWatchViewComponent } from 'variablewatch';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用@Observed装饰器和@ObjectLink装饰器来实现多层嵌套类对象属性变化的监听。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/variablewatch/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "Web长按自定义菜单",
+            "id": "92",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/web_custom_menu.gif",
+            "description": "本示例介绍了给Webview页面中可点击元素（超链接/图片）绑定长按/鼠标右击时的自定义菜单的方案。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/webcustompressmenu/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "WebCustomPressMenuComponent()",
+              "importCode": "import { WebCustomPressMenuComponent } from 'webcustompressmenu';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍了给Webview页面中可点击元素（超链接/图片）绑定长按/鼠标右击时的自定义菜单的方案。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/webcustompressmenu/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "大文件拷贝案例",
+            "id": "53",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/big_file_copy.gif",
+            "description": "文件拷贝是应用开发中的一个常见场景，通常有两种方式，一是直接读写文件的全部内容，二是使用buffer多次读写。前者的优点在于使用简单，但是在大文件场景下，内存占用较高，影响应用性能；后者的优点在于内存占用较小，但是编程稍显复杂。本例将展示如何使用buffer来将大文件的rawfile复制到应用沙箱。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/bigfilecopy/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "BigFileCopyViewComponent()",
+              "importCode": "import { BigFileCopyViewComponent } from 'bigfilecopy';",
+              "codeAnnotation": "/**\n       * 功能描述：文件拷贝是应用开发中的一个常见场景，通常有两种方式，一是直接读写文件的全部内容，二是使用buffer多次读写。前者的优点在于使用简单，但是在大文件场景下，内存占用较高，影响应用性能；后者的优点在于内存占用较小，但是编程稍显复杂。本例将展示如何使用buffer来将大文件的rawfile复制到应用沙箱。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/bigfilecopy/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "应用新功能引导实现案例",
+            "id": "73",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/high_light_guide.gif",
+            "description": "本文介绍如何使用high_light_guide三方库完成应用新版本功能导航。通过高亮区域与蒙版背景的明暗度对比，让用户快速锁定重点功能，了解版本变更和业务入口。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/highlightguide/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "HighLightGuideMainComponent()",
+              "importCode": "import { HighLightGuideMainComponent } from 'highlightguide';",
+              "codeAnnotation": "/**\n       * 功能描述：本文介绍如何使用high_light_guide三方库完成应用新版本功能导航。通过高亮区域与蒙版背景的明暗度对比，让用户快速锁定重点功能，了解版本变更和业务入口。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/highlightguide/README.md\n       */",
               "napi": false
             }
           }
