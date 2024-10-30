@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name='viewport' content='viewport-fit=cover, width=device-width, initial-scale=1.0'>
+
+    <title>Web沉浸式示例页面</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+            line-height: 1.6;
+            /* 网页元素对导航条进行避让 */
+            padding-bottom: env(safe-area-inset-bottom);
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        h2 {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<section>
+    <h2>实现原理</h2>
+    <p>
+        ArkWeb内核会监听Web组件及系统安全区域的位置和尺寸，根据两者的重叠区域计算当前Web组件的安全区域以及各个方向上需要避让的距离。</p>
+</section>
+
+<section>
+    <h2>使用场景</h2>
+    <p>安全区域是指页面的显示区域，默认不与系统设置的非安全区域比如状态栏、导航栏区域重叠，开发者开发的界面都被布局在安全区域内。当Web组件应用了沉浸式效果时，网页内元素就可能会出现与状态栏或导航栏区域重叠的体验问题。
+        此时，网页开发者想对重叠元素进行避让，就可以使用该功能。</p>
+</section>
+
+<section>
+    <h2>如何实现Web沉浸式？</h2>
+    <ul>
+        <li><h3>开发者可以通过expandSafeArea来开启沉浸式效果</h3></li>
+        <li><h3>设置网页在可视窗口中的布局方式</h3>
+            viewport-fit用于限制网页在安全区域内的展示形态。默认为auto，与contain表现一致，表示可视窗口完全包含网页内容，即网页全部内容展示于安全区域内。而cover则表示网页内容完全覆盖可视窗口，即网页内容不仅展示于安全区域，还包含非安全区域，即可能与状态栏和导航栏发生重叠，只有这种场景下网页需要进行避让适配，设置方式如下：
+            <p>&lt;meta name='viewport' content='viewport-fit=cover'&gt;</p></li>
+        <li><h3>网页元素进行避让适配</h3>网页元素进行避让适配，主要利用env()
+            CSS函数，用于向CSS插入用户代码定义的变量，允许开发人员将其内容放置在视口的安全区域中，该规范中定义的safe-area-inset-*值可用于确保内容即使在非矩形的视区中也可以完全显示，语法如：
+            <p>env(safe-area-inset-top);</p></li>
+    </ul>
+</section>
+</body>
+</html>

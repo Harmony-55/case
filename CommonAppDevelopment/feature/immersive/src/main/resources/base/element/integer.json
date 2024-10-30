@@ -1,0 +1,40 @@
+{
+  "integer": [
+    {
+      "name": "integer_5",
+      "value": 5
+    },
+    {
+      "name": "integer_15",
+      "value": 15
+    },
+    {
+      "name": "integer_20",
+      "value": 20
+    },
+    {
+      "name": "integer_40",
+      "value": 40
+    },
+    {
+      "name": "integer_50",
+      "value": 50
+    },
+    {
+      "name": "integer_100",
+      "value": 100
+    },
+    {
+      "name": "integer_230",
+      "value": 230
+    },
+    {
+      "name": "integer_276",
+      "value": 276
+    },
+    {
+      "name": "integer_700",
+      "value": 700
+    }
+  ]
+}
