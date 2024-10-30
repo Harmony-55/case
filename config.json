@@ -1176,6 +1176,20 @@
               "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用text组件的enableDataDetector属性实现文本特殊文字识别。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/wordrecognition/README.md\n       */",
               "napi": false
             }
+          },
+          {
+            "name": "底部抽屉滑动效果案例",
+            "id": "55",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/bottom_drawer_slide.gif",
+            "description": "本示例主要介绍了利用List实现底部抽屉滑动效果场景，并将界面沉浸式（全屏）显示，及背景地图可拖动。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/bottomdrawerslidecase/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "BottomDrawerSlideCaseComponent()",
+              "importCode": "import { BottomDrawerSlideCaseComponent } from 'bottomdrawerslidecase';",
+              "codeAnnotation": "/**\n       * 功能描述：本实例介绍利用list及onTouch属性实现底部抽屉滑动效果场景。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/bottomdrawerslidecase/README.md\n       */",
+              "napi": false
+            }
           }
         ]
       },

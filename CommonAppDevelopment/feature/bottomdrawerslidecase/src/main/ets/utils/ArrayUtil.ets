@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { logger } from '@ohos/utils/Index';
+import { logger } from '../utils/Logger';
 
 /**
  * 数组管理

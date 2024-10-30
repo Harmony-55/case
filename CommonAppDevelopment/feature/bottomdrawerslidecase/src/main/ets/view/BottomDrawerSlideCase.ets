@@ -15,23 +15,29 @@
 
 import { HomeTop, ImageMapView, SettingItemView, StatusHead } from '../components/Component';
 import window from '@ohos.window';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import WindowModel from '../utils/WindowModel';
-import { logger } from '@ohos/utils/src/main/ets/log/Logger';
+import { logger } from '../utils/Logger';
 import { SettingItem } from '../utils/dataSource';
 import { CommonConstants } from '../constants/CommonConstants';
 import promptAction from '@ohos.promptAction';
+import { common } from '@kit.AbilityKit';
 
 /**
- * 本实例介绍利用list及onTouch属性实现底部抽屉滑动效果场景
+ * 功能描述：本实例介绍利用list及onTouch属性实现底部抽屉滑动效果场景。
+ *
+ * 推荐场景：地图打车软件，如高德，滴滴
+ *
+ * 核心组件
+ * 1.SettingItemView
+ * 2.StatusHead
+ *
  * 实现步骤：
  * 1.通过listHeight记录底部列表高度变化
  * 2.通过onTouch属性实现根据手指滑动距离，底部列表高度进行变化
  * 3.手指移开屏幕后，通过判断列表高度实现抽屉式滑动效果
  */
-@AppRouter({ name: "bottomdrawerslidecase/BottomDrawerSlideCase" })
 @Component
-export struct BottomDrawerSlideCase {
+export struct BottomDrawerSlideCaseComponent {
   @State bottomAvoidHeight: number = 0; //底部导航条高度
   private listScroller = new ListScroller(); // list滚动控制器
   @State listHeight: number = 0; // list高度
@@ -58,8 +64,9 @@ export struct BottomDrawerSlideCase {
   @State positionY: number = 0; // 列表的Y轴偏移量
 
   aboutToAppear(): void {
+    let context = getContext(this) as common.UIAbilityContext;
     // 初始化窗口管理model
-    const windowStage: window.WindowStage | undefined = AppStorage.get('windowStage');
+    const windowStage: window.WindowStage = context.windowStage;
 
     // 没有windowStage将无法执行下列逻辑
     if (!windowStage) {
@@ -212,7 +219,8 @@ export struct BottomDrawerSlideCase {
             case TouchType.Move: {
               const yEnd = event.touches[0].y; // 手指离开屏幕的纵坐标
               const height = Math.abs(Math.abs(yEnd) - Math.abs(this.yStart)); // 手指在屏幕上的滑动距离
-              const maxHeight = this.windowHeight - this.statusBarHeight - CommonConstants.LIST_HEADER_HEIGHT; // 设置list最大高度
+              const maxHeight =
+                this.windowHeight - this.statusBarHeight - CommonConstants.LIST_HEADER_HEIGHT; // 设置list最大高度
               // 判断上滑，且list跟随手势滑动
               if (yEnd < this.yStart) {
                 this.isUp = true;
@@ -243,18 +251,21 @@ export struct BottomDrawerSlideCase {
 
           // 手指离开屏幕
             case TouchType.Up: {
-              const maxHeight = this.windowHeight - this.statusBarHeight - CommonConstants.LIST_HEADER_HEIGHT; // 设置list最大高度
+              const maxHeight =
+                this.windowHeight - this.statusBarHeight - CommonConstants.LIST_HEADER_HEIGHT; // 设置list最大高度
               // 列表上滑时，分阶段滑动
               if (this.isUp) {
                 // 分阶段滑动，当list高度位于第一个item和第二个item之间时，滑动到第二个item
-                if (this.listHeight > this.firstListItemHeight && this.listHeight <= this.firstListItemHeight + this.bottomAvoidHeight + this.secondListItemHeight) {
+                if (this.listHeight > this.firstListItemHeight &&
+                  this.listHeight <= this.firstListItemHeight + this.bottomAvoidHeight + this.secondListItemHeight) {
                   this.listHeight = +this.firstListItemHeight + this.secondListItemHeight;
                   this.isScroll = false;
                   this.isShow = false;
                   return;
                 }
                 // 分阶段滑动，当list高度位于顶部和第二个item之间时，滑动到页面顶部
-                else if (this.firstListItemHeight + this.bottomAvoidHeight + this.secondListItemHeight < this.listHeight && this.listHeight <= maxHeight) {
+                else if (this.firstListItemHeight + this.bottomAvoidHeight + this.secondListItemHeight <
+                this.listHeight && this.listHeight <= maxHeight) {
                   this.listHeight = maxHeight;
                   this.isScroll = true;
                   this.isShow = true;
@@ -268,7 +279,8 @@ export struct BottomDrawerSlideCase {
                   this.listHeight = maxHeight;
                 }
                 // 分阶段滑动，当list高度位于顶部和第二个item之间时,滑动到第二个item
-                else if (this.listHeight >= this.firstListItemHeight + this.secondListItemHeight && this.listHeight <= maxHeight) {
+                else if (this.listHeight >= this.firstListItemHeight + this.secondListItemHeight &&
+                  this.listHeight <= maxHeight) {
                   /*                  this.positionY = maxHeight - this.firstListItemHeight - this.secondListItemHeight - this.bottomAvoidHeight;*/
                   this.listHeight = this.firstListItemHeight + this.secondListItemHeight;
                   this.isShow = false;
@@ -276,7 +288,9 @@ export struct BottomDrawerSlideCase {
                   return;
                 }
                 // 分阶段滑动，当list高度位于第一个item和第二个item之间时，滑动到第一个item
-                else if (this.listHeight <= this.firstListItemHeight + this.secondListItemHeight + this.bottomAvoidHeight || this.listHeight <= this.firstListItemHeight) {
+                else if (this.listHeight <=
+                  this.firstListItemHeight + this.secondListItemHeight + this.bottomAvoidHeight ||
+                  this.listHeight <= this.firstListItemHeight) {
                   /*                  this.positionY = maxHeight - this.firstListItemHeight;*/
                   this.listHeight = this.firstListItemHeight;
                   this.isShow = false;
