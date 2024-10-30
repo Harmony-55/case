@@ -70,7 +70,7 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.image_enableanalyzer'), '图片拖拽AI抠图案例', 'imageenableanalyzer/ImageView', '其他', 1),
   new SceneModuleInfo($r('app.media.Chinese_to_pinyin'), '汉字转拼音案例', "chinesetopinyin/ChineseToPinyin", '其他', 1),
   new SceneModuleInfo($r('app.media.bottom_drawer_slide'), '底部抽屉滑动效果案例', "bottomdrawerslidecase/BottomDrawerSlideCase", '动效', 1,),
-  new SceneModuleInfo($r('app.media.expand_title'), '标题下拉缩放案例', 'expandtitle/TitleExpansion', '动效', 1),
+  new SceneModuleInfo($r('app.media.expand_title'), '标题下拉缩放案例', 'expandtitle/TitleExpansionComponent', '动效', 1),
   new SceneModuleInfo($r('app.media.list_slide_to_history'), '长列表滑动到指定列表项动效实现案例', 'listslidetohistory/ListSlideToHistory', '动效', 1),
   new SceneModuleInfo($r('app.media.page_loading'), '页面加载效果实现案例', 'pageloading/PageLoading', '动效', 1),
   new SceneModuleInfo($r('app.media.big_file_copy'), '大文件拷贝案例', "bigfilecopy/BigFileCopyView", '其他', 1),

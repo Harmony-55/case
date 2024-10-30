@@ -106,12 +106,12 @@ struct ItemView {
         .fontSize($r("app.integer.component_stack_water_flow_price_font_size"))
         .offset({ x: OFFSET })// 因为￥是中文字符，上面的是中文字符，占的宽度不一样，所以需要对齐，添加offset
         .fontWeight(FontWeight.Bold)
-        .fontColor($r('app.color.ohos_id_color_warning'))
+        .fontColor($r('app.color.component_stack_product_warning'))
 
       Text(this.item.insurance)
         .fontSize($r("app.integer.component_stack_water_flow_insurance_font_size"))
-        .fontColor($r('app.color.ohos_id_color_list_alert'))
-        .borderColor($r('app.color.ohos_id_color_list_alert'))
+        .fontColor($r('app.color.component_stack_product_alert'))
+        .borderColor($r('app.color.component_stack_product_alert'))
         .borderWidth($r("app.integer.component_stack_water_flow_insurance_border_width"))
         .borderRadius($r("app.integer.component_stack_water_flow_insurance_border_radius"))
         .padding({

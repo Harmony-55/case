@@ -13,13 +13,13 @@
  * limitations under the License.
  */
 import { SearchComponent } from '@ohos/searchcomponent/Index';
-import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { DynamicsRouter, NavMode, DEFAULT_WINDOW_SIZE, FoldableRouter } from '@ohos/dynamicsrouter/Index';
 import { FunctionalScenes, SceneModuleInfo } from '@ohos/functionalscenes/Index';
 import { GlobalStateDialog, GlobalStateDialogManager } from '@ohos/base/Index';
 import { waterFlowData } from '../data/WaterFlowData';
 import { HelperView } from '../view/HelperView';
 import { HomePageSwiper } from '../view/HomePageSwiper';
-import { display, promptAction } from '@kit.ArkUI';
+import { display, promptAction, window } from '@kit.ArkUI';
 import { emitter } from '@kit.BasicServicesKit';
 import { deviceInfo } from '@kit.BasicServicesKit';
 
@@ -38,6 +38,12 @@ const CANCEL_ROUTE_TITLE: string[] =
 
 const NO_NEED_PULL_UP_KEYBOARD: string[] = ['miniplayeranimation/MiniPlayerAnimation']; // 不需要拉起键盘，取消相关页面路由标题的路由信息
 
+export const FULL_SCREEN_ROUTE = ['foldablescreencases/MusicPlayerPage', 'mediafullscreen/MediaFullScreen',
+  'multimodaltransion/HalfModalWindow', 'customscan/CustomScanPage', 'videocache/VideoCacheView',
+  'videoscreendirectionswitching/VideoScreenDirectionSwitching', 'collapsemenu/ArticleWebComponent']; // 需要全屏的路由信息
+
+const LAYOUT_WEIGHT: number = 1; // layoutWeight值
+
 @Entry
 @Component
 struct EntryView {
@@ -46,9 +52,16 @@ struct EntryView {
   // TODO:需求：路由栈信息，待后续封装路由管理HAR
   @State listData: SceneModuleInfo[] = waterFlowData;
   @Provide('isFullScreen') isFullScreen: boolean = false;
-  @State navigationMode: number = NavigationMode.Stack;
+  @State navigationMode: NavigationMode = NavigationMode.Stack;
   @State curFoldStatus: number = 0;
-  private readonly statusBarAnimation: string = 'statusBarAnimation/StatusBarAnimation';
+  @State @Watch('onModeChange') navMode: NavMode = NavMode.DefaultMode;
+  @StorageProp('windowSize') @Watch('onWindowSizeChange') windowSize: window.Size = {
+    width: display.getDefaultDisplaySync().width,
+    height: display.getDefaultDisplaySync().height
+  };
+  @StorageProp('enterRouteName') enterRouteName: string = '';
+  @Provide('swiperDisplayCount') swiperDisplayCount: number = 1; // 首页swiper展示item数量
+  private readonly statusBarAnimation: string = 'statusbaranimation/StatusBarAnimation';
   private readonly pageFlipPage: string = 'pageflip/PageFlip';
   private readonly miniPlayerAnimationPage: string = 'miniplayeranimation/MiniPlayerAnimation';
   private readonly bottomDrawerSlideCase: string = 'bottomdrawerslidecase/BottomDrawerSlideCase';
@@ -62,6 +75,7 @@ struct EntryView {
   private readonly EXIT_TOAST_DURATION: number = 1800; // 侧滑拦截toast提示时长
   private readonly EXIT_PRESS_BACK_DURATION: number = 1000; // 两次侧滑事件间隔时长
   private readonly OPEN_EMULATOR_TOAST_DURATION: number = 2000; // 模拟器打开应用toast提示时长
+  private isFoldable: boolean = false; // 是否为折叠屏
 
   onPageShow(): void {
     let shareImageUri: string | undefined = AppStorage.get('imageUri')
@@ -77,17 +91,19 @@ struct EntryView {
     AppStorage.setOrCreate("login", false);
     GlobalStateDialogManager.getGlobalStateDialogNodeController().setUIContext(this.getUIContext());
     // 存储折叠屏设备信息
-    const isFoldable: boolean = display.isFoldable();
-    AppStorage.setOrCreate('isFoldable', isFoldable);
-    if (isFoldable) {
-      this.regDisplayListener();
-    } else {
-      if (this.screenW >= this.DEVICESIZE) {
-        this.navigationMode = NavigationMode.Split;
-      } else {
-        this.navigationMode = NavigationMode.Stack;
-      }
-    }
+    this.isFoldable = display.isFoldable();
+    AppStorage.setOrCreate('isFoldable', this.isFoldable);
+    // 设置折叠屏展开态下全屏路由信息
+    DynamicsRouter.setFullScreenRoutes(FULL_SCREEN_ROUTE);
+    // 首次进入应用判断页面展示类型
+    this.navMode = NavMode.HomePageMode;
+    let innerEvent: emitter.InnerEvent = {
+      eventId: 3
+    };
+    // 收到eventId为3的事件后执行回调函数
+    emitter.on(innerEvent, (params) => {
+      this.navMode = params.data!.navMode;
+    });
     // 获取当前设备外部产品系列
     const marketNameInfo: string = deviceInfo.marketName;
     if (marketNameInfo === 'emulator') {
@@ -100,6 +116,11 @@ struct EntryView {
 
   // 侧滑返回拦截功能：用于首页侧滑返回时，需在1秒内侧滑两次才能退出应用
   onBackPress(): boolean {
+    // 若子路由还发生了跳转先返回再退出应用
+    if (this.pageStack.size() > 0) {
+      DynamicsRouter.popAppRouter();
+      return true;
+    }
     if (this.isSecondPressBack) {
       return false;
     } else {
@@ -113,6 +134,73 @@ struct EntryView {
       });
       return true;
     }
+  }
+
+  onModeChange() {
+    // 获取路由栈最后一个路由的名称
+    let lastRouteName = DynamicsRouter.appRouterStack.slice(-1)[0].name;
+    switch (this.navMode) {
+    // 当设备折叠态发生改变或屏幕旋转时响应以下逻辑
+      case NavMode.FoldMode:
+        // 全屏案例在折叠态变化时不需要切换NavigationMode
+        if (FULL_SCREEN_ROUTE.includes(lastRouteName)) {
+          this.navigationMode = NavigationMode.Stack;
+          break;
+        }
+        if (this.windowSize.width > DEFAULT_WINDOW_SIZE.width) {
+          if (this.pageStack.size() > 0) {
+            // 宽屏条件下且展示了子路由，NavigationMode为Split
+            this.navigationMode = NavigationMode.Split;
+            this.swiperDisplayCount = 1;
+          } else {
+            // 宽屏条件下且未展示子路由，NavigationMode为Stack
+            this.navigationMode = NavigationMode.Stack;
+            this.swiperDisplayCount = 2;
+          }
+        } else {
+          this.navigationMode = NavigationMode.Stack;
+          this.swiperDisplayCount = 1;
+        }
+        break;
+    // 当应用进入子路由时响应以下逻辑
+      case NavMode.ChildPageMode:
+        // 进入全屏案例需切换为Stack
+        if (FULL_SCREEN_ROUTE.includes(this.enterRouteName)) {
+          this.navigationMode = NavigationMode.Stack;
+          break;
+        }
+        // 根据屏幕宽度决定NavigationMode
+        if (this.windowSize.width > DEFAULT_WINDOW_SIZE.width) {
+          this.navigationMode = NavigationMode.Split;
+        } else {
+          this.navigationMode = NavigationMode.Stack;
+        }
+        this.swiperDisplayCount = 1;
+        break;
+    // 当应用返回首页时响应以下逻辑
+      case NavMode.HomePageMode:
+        if (this.windowSize.width > DEFAULT_WINDOW_SIZE.width) {
+          this.navigationMode = NavigationMode.Stack;
+          this.swiperDisplayCount = 2;
+        } else {
+          this.navigationMode = NavigationMode.Stack;
+          this.swiperDisplayCount = 1;
+          this.isFullScreen = false;
+        }
+        this.pageStack.disableAnimation(false);
+        break;
+      default:
+        break;
+    }
+    // 重置NavMode
+    if(this.navMode !== NavMode.DefaultMode) {
+      this.navMode = NavMode.DefaultMode;
+    }
+  }
+
+  // 屏幕尺寸发生改变时触发navMode改变
+  onWindowSizeChange() {
+    this.navMode = NavMode.FoldMode;
   }
 
   @Builder
@@ -136,7 +224,8 @@ struct EntryView {
           emitter.emit(innerEvent, eventData);
           return true;
         }
-        return false;
+        DynamicsRouter.popAppRouter();
+        return true;
       })
     } else if (NO_NEED_PULL_UP_KEYBOARD.includes(name)) {
       NavDestination() {
@@ -151,7 +240,7 @@ struct EntryView {
               "backPressed": true
             }
           }
-          emitter.emit(innerEvent, eventData)
+          emitter.emit(innerEvent, eventData);
           return true;
         }
         return false;
@@ -189,6 +278,10 @@ struct EntryView {
       })
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
+      .onBackPressed(() => {
+        DynamicsRouter.popAppRouter();
+        return true;
+      })
     } else {
       // 显示标题
       NavDestination() {
@@ -202,6 +295,10 @@ struct EntryView {
       })
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
+      .onBackPressed(() => {
+        DynamicsRouter.popAppRouter();
+        return true;
+      })
     }
   }
 
@@ -215,6 +312,11 @@ struct EntryView {
               .width($r('app.integer.nav_destination_title_image_size'))
           }
           .onClick(() => {
+            // 若子路由还发生了跳转,继续返回
+            if (this.pageStack.size() > 1) {
+              DynamicsRouter.popAppRouter();
+              return;
+            }
             DynamicsRouter.popAppRouter();
           })
           .justifyContent(FlexAlign.Center)
@@ -234,9 +336,13 @@ struct EntryView {
 
         HelperView({ name: name })
       }
-      .justifyContent(FlexAlign.SpaceBetween)
-      .width($r('app.integer.nav_destination_title_width'))
       .height($r('app.integer.nav_destination_title_height'))
+      .layoutWeight(LAYOUT_WEIGHT)
+      .padding({
+        left: $r('app.integer.nav_destination_title_padding'),
+        right: $r('app.integer.nav_destination_title_padding')
+      })
+      .justifyContent(FlexAlign.SpaceBetween)
     }
     .backgroundColor($r('app.color.main_background_color'))
     .margin({ bottom: $r('app.integer.nav_destination_title_bottom') })
@@ -256,32 +362,6 @@ struct EntryView {
       }
     }
     return null;
-  }
-
-  /**
-   * 注册屏幕状态监听
-   * @returns {void}
-   */
-  regDisplayListener(): void {
-    this.changeNavigationMode(display.getFoldStatus());
-    display.on('foldStatusChange', async (curFoldStatus: display.FoldStatus) => {
-      // 同一个状态重复触发不做处理
-      if (this.curFoldStatus === curFoldStatus) {
-        return;
-      }
-      // 缓存当前折叠状态
-      this.curFoldStatus = curFoldStatus;
-      this.changeNavigationMode(this.curFoldStatus);
-    })
-  }
-
-  // 更改NavigationMode
-  changeNavigationMode(status: number): void {
-    if (status === display.FoldStatus.FOLD_STATUS_FOLDED) {
-      this.navigationMode = NavigationMode.Stack;
-    } else {
-      this.navigationMode = NavigationMode.Split;
-    }
   }
 
   build() {

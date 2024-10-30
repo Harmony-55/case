@@ -1,6 +1,10 @@
 {
   "integer": [
     {
+      "name": "video_linkage_list_tabbar_height",
+      "value": 60
+    },
+    {
       "name": "video_linkage_list_tabbar_icon_size",
       "value": 24
     },
@@ -57,6 +61,10 @@
       "value": 2
     },
     {
+      "name": "video_linkage_list_control_height",
+      "value": 56
+    },
+    {
       "name": "video_linkage_list_control_rate_width",
       "value": 48
     },
@@ -87,6 +95,14 @@
     {
       "name": "video_linkage_list_control_alarm_height",
       "value": 20
+    },
+    {
+      "name": "video_linkage_list_title_height",
+      "value": 60
+    },
+    {
+      "name": "video_linkage_list_video_card_margin_bottom",
+      "value": 16
     }
   ]
 }

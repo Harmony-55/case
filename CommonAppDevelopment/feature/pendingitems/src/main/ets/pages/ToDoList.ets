@@ -16,15 +16,7 @@
 import { ToDo } from '../model/ToDo';
 import { ToDoListItem } from './ToDoListItem';
 import promptAction from '@ohos.promptAction';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { STYLE_CONFIG } from '../model/ConstData';
-
-/*
- * 实现步骤：
- * 1. List组件绑定@State修饰的数组变量toDoData。
- * 2. ListItem组件设置左滑动效swipeAction属性。
- * 3. 触发点击事件新增/删除列表项，更新数组变量toDoData，并同时更新List组件UI(MVVM)。
- */
 
 @Extend(Image)
 function imageStyle() {
@@ -33,9 +25,21 @@ function imageStyle() {
   .margin(STYLE_CONFIG.IMAGE_MARGIN)
 }
 
-@AppRouter({ name: "pendingitems/ToDoList" })
+/**
+ * 功能描述: 本示例介绍了通过对List数据源修改实现列表项新增/删除/编辑的功能。
+ *
+ * 推荐场景: 待办事项管理、文件管理、备忘录的记录管理等
+ *
+ * 核心组件:
+ * 1. ToDoListItem
+ *
+ * 实现步骤：
+ * 1. List组件绑定@State修饰的数组变量toDoData。
+ * 2. ListItem组件设置左滑动效swipeAction属性。
+ * 3. 触发点击事件新增/删除列表项，更新数组变量toDoData，并同时更新List组件UI(MVVM)。
+ */
 @Component
-export struct ToDoList {
+export struct ToDoListComponent {
   @State toDoData: ToDo[] = []; // 待办事项
   @State achieveData: ToDo[] = []; // 已完成事项
   private availableThings: string[] = ['读书', '运动', '旅游', '听音乐', '看电影', '唱歌']; // 待办可选事项

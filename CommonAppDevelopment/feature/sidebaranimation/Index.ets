@@ -14,5 +14,5 @@
  */
 
 
-
+export { SideBarAnimationViewComponent } from './src/main/ets/view/SideBarAnimationView';
 export * from './src/main/ets/generated/RouterBuilder';
