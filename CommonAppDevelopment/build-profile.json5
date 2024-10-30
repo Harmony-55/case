@@ -664,6 +664,10 @@
     {
       "name": "clockin",
       "srcPath": "./feature/clockin",
+    },
+    {
+      "name": "compressfile",
+      "srcPath": "./feature/compressfile"
     }
   ]
 }
