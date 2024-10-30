@@ -19,6 +19,10 @@
     {
       "name": "media_full_screen_harmony_hei_ti_medium",
       "value": "HarmonyHeiTi-Medium"
+    },
+    {
+      "name": "media_full_screen_back_error_message",
+      "value": "请实现页面返回功能"
     }
   ]
 }

@@ -17,9 +17,9 @@ import { Interceptor } from '../interceptor/Interceptor';
 import { HOME_PAGE, RouterConfig, AppRouterInfo } from '../model/AppRouterInfo';
 import { Context } from '@kit.AbilityKit';
 import { RouterLoader } from '../util/RouterLoader';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { BusinessError, emitter } from '@kit.BasicServicesKit';
 import { logger } from '@ohos/base/Index';
-
+import { display, window } from '@kit.ArkUI';
 
 /**
  * 动态路由
@@ -31,6 +31,11 @@ import { logger } from '@ohos/base/Index';
  */
 const LOGGER_TAG: string = 'Dynamics import failed , reason : ';
 
+// 路由跳转延时
+const DELAY_TIME: number = 20;
+// 默认手机窗口尺寸
+export const DEFAULT_WINDOW_SIZE: window.Size = { width: 1280, height: 2580 };
+
 export class DynamicsRouter {
   static config: RouterConfig;
   // 路由表信息
@@ -41,6 +46,8 @@ export class DynamicsRouter {
   // 自动生成的路由列表
   static appRouterStack: Array<AppRouterInfo> = new Array();
   static referrer: string[] = [];
+  static fullScreenRoutes: string[] = []
+  static timer: number = -1;
 
   // 初始化动态路由
   public static routerInit(config: RouterConfig, context: Context) {
@@ -73,6 +80,11 @@ export class DynamicsRouter {
   // 获取路由来源页面栈
   public static getRouterReferrer(): string[] {
     return DynamicsRouter.referrer;
+  }
+
+  // 设置折叠屏下全屏路由信息
+  public static setFullScreenRoutes(routes: string[]) {
+    DynamicsRouter.fullScreenRoutes = routes;
   }
 
   // 根据路由信息跳转到对应的页面
@@ -133,14 +145,41 @@ export class DynamicsRouter {
     } else {
       logger.info("DynamicsRouter.routerStack is only Home.");
     }
+    // 定义事件3
+    let innerEvent: emitter.InnerEvent = {
+      eventId: 3
+    };
+    let eventData: emitter.EventData = {
+      data: {
+        navMode: 3
+      }
+    };
     // 查找到对应的路由栈进行pop
-    DynamicsRouter.getNavPathStack().pop();
+    if(!DynamicsRouter.fullScreenRoutes.includes(DynamicsRouter.referrer[1]) && DynamicsRouter.getNavPathStack().size() === 1) {
+      // 非全屏子路由宽屏条件下回到首页，Navigation的mode属性修改默认动画会与过场动画冲突，需关闭过场动画
+      if (display.getDefaultDisplaySync().width > DEFAULT_WINDOW_SIZE.width) {
+        DynamicsRouter.getNavPathStack().disableAnimation(true);
+      }
+      DynamicsRouter.timer = setTimeout(() => {
+        // 触发EntryView下navMode改变
+        emitter.emit(innerEvent, eventData);
+      }, DELAY_TIME);
+      DynamicsRouter.getNavPathStack().pop();
+    }else if(DynamicsRouter.fullScreenRoutes.includes(DynamicsRouter.referrer[1])) {
+      // 全屏子路由返回逻辑
+      DynamicsRouter.getNavPathStack().pop();
+      // 触发EntryView下navMode改变
+      emitter.emit(innerEvent, eventData);
+    }else {
+      DynamicsRouter.getNavPathStack().pop();
+    }
   }
 
   // 通过获取页面栈并将其清空
   public static clear(): void {
     // 查找到对应的路由栈进行pop
     DynamicsRouter.getNavPathStack().clear();
+    DynamicsRouter.appRouterStack = [HOME_PAGE];
   }
 
   /**

@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import Constants from '../constants/Constants';
 
 /**
@@ -24,9 +23,24 @@ import Constants from '../constants/Constants';
  * 3. 计算封闭曲线。水位线的端点的纵坐标y与进度k的关系为：y=(1-k)*2r，而圆心坐标为(r,r)，以此确定水位线的坐标，然后拼接成绘制封闭曲线的commands。
  * 4. 绘制最上层的百分比显示。
  */
-@AppRouter({ name: "paintcomponent/PaintComponent" })
+
+/**
+ * 功能描述: 本示例介绍使用绘制组件中的Circle组件以及Path组件实现实时进度效果。该场景多用于手机电池电量、汽车油量、水位变化等动态变化中。
+ *
+ * 推荐场景: 该场景多用于手机电池电量、汽车油量、水位变化等动态变化中
+ *
+ * 核心组件:
+ * 1. getPathCommands
+ *
+ * 实现步骤：
+ * 1. 使用Circle组件绘制外层的圆环。
+ * 2. 绘制中间的进度的填充。中间的填充有两个状态：1、在进度100%时是填充颜色的圆形；2、在进度不足100%时，使用Path组件绘制闭合曲线实现。
+ * 3. 计算封闭曲线。水位线的端点的纵坐标y与进度k的关系为：y=(1-k)*2r，而圆心坐标为(r,r)，以此确定水位线的坐标，然后拼接成绘制封闭曲线的commands。
+ * 4. 绘制最上层的百分比显示。
+ */
+
 @Component
-export struct PaintComponent {
+export struct PaintComponentComponent {
   // 进度
   @State progressNum: number = 0;
   // 绘制封闭曲线的命令

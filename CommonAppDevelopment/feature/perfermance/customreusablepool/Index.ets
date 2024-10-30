@@ -14,3 +14,4 @@
  */
 
 export * from './src/main/ets/generated/RouterBuilder';
+export { BuilderNodePoolDemoComponent } from './src/main/ets/pages/BuilderNodePoolDemo';

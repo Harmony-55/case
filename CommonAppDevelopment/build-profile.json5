@@ -358,8 +358,8 @@
       "srcPath": "./feature/cardswiperanimation"
     },
     {
-      "name": "effectKit",
-      "srcPath": "./feature/effectKit"
+      "name": "effectkit",
+      "srcPath": "./feature/effectkit"
     },
     {
       "name": "voicerecordynamiceffect",

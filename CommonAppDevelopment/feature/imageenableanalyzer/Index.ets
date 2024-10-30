@@ -12,4 +12,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+export { ImageViewComponent } from "./src/main/ets/view/ImageView";
 export * from './src/main/ets/generated/RouterBuilder';

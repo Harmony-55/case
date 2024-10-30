@@ -13,15 +13,8 @@
  * limitations under the License.
  */
 
-/*
- * 本例的的主要实现思路如下：
- * - 利用CanvasRenderingContext2D中的drawImage将表盘和表针绘制出来；
- * - 利用定时器每秒刷新一次，计算好时针、分针、秒针对应的偏移量，重新绘制表盘和表针，实现表针的转动。
- */
-
 import { TimeChangeListener } from './TimeChangeListener';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
-import { logger } from '@ohos/common';
+import hilog from '@ohos.hilog';
 import { BusinessError } from '@kit.BasicServicesKit';
 import image from '@ohos.multimedia.image';
 
@@ -46,9 +39,21 @@ const CLOCK_HOUR_PATH = 'analog_clock_hour_hand.png';
 const CLOCK_MINUTE_PATH = 'analog_clock_minute_hand.png';
 const CLOCK_SECOND_PATH = 'analog_clock_second_hand.png';
 
-@AppRouter({ name: "analogclock/AnalogClock", hasParam: true })
+/**
+ * 功能描述: 本示例介绍利用Canvas和定时器setInterval实现模拟时钟功能。
+ *
+ * 推荐场景: 用于用户需要显示自定义模拟时钟的场景
+ *
+ * 核心组件:
+ * 1. Canvas
+ * 2. setInterval
+ *
+ * 实现步骤：
+ * 1. 利用CanvasRenderingContext2D中的drawImage将表盘和表针绘制出来；
+ * 2. 利用定时器每秒刷新一次，计算好时针、分针、秒针对应的偏移量，重新绘制表盘和表针，实现表针的转动。
+ */
 @Component
-export struct AnalogClock {
+export struct AnalogClockComponent {
   // 当前时间
   @State time: string = '';
   private settings: RenderingContextSettings = new RenderingContextSettings(true);
@@ -240,3 +245,36 @@ export struct AnalogClock {
     return `${hourPrefix}${hour}:${minutePrefix}${minute}:${secondPrefix}${second}`;
   }
 }
+
+/**
+ * 日志打印类
+ */
+class Logger {
+  private domain: number;
+  private prefix: string;
+  private format: string = '%{public}s, %{public}s';
+
+  constructor(prefix: string) {
+    this.prefix = prefix;
+    this.domain = 0xFF00;
+    this.format.toUpperCase();
+  }
+
+  debug(...args: string[]) {
+    hilog.debug(this.domain, this.prefix, this.format, args);
+  }
+
+  info(...args: string[]) {
+    hilog.info(this.domain, this.prefix, this.format, args);
+  }
+
+  warn(...args: string[]) {
+    hilog.warn(this.domain, this.prefix, this.format, args);
+  }
+
+  error(...args: string[]) {
+    hilog.error(this.domain, this.prefix, this.format, args);
+  }
+}
+
+export let logger = new Logger('[CommonAppDevelopment]')

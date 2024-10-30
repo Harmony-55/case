@@ -12,15 +12,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import { AppRouter } from "@ohos/dynamicsrouter";
+import { ImageDepthCopyComponent } from "./view/ImageDepthCopy";
 
-{
-  "module": {
-    "name": "effectKit",
-    "type": "har",
-    "deviceTypes": [
-      "default",
-      "tablet",
-      "2in1"
-    ]
+@AppRouter({ name: "imagedepthcopy/ImageDepthCopy" })
+@Component
+export struct ImageDepthCopy {
+  build() {
+    ImageDepthCopyComponent()
   }
 }

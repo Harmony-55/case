@@ -14,19 +14,24 @@
  */
 
 import common from '@ohos.app.ability.common';
-import { AppRouter } from '@ohos/dynamicsrouter';
 import { PendantData } from '../model/MockData';
 import { PendantType } from '../model/DataType';
 import { PendantDataSource } from '../model/DataSource';
 
 /**
- * 本实例主要通过BlendMode属性来实现挂件和图片的混合，通过更改不同的混合参数，能够展示不同的混合效果。
- * 首先将挂件Image组件绑定BlendMode属性，currentBlendMode控制混合模式更改的变量，初始化为BlendMode.NONE，不进行任何混合操作，
- * 点击挂件区域，切换不同的混合模式达到不同的混合效果。
+ * 功能描述: 本实例主要通过BlendMode属性来实现挂件和图片的混合，通过更改不同的混合参数，能够展示不同的混合效果。
+ *
+ * 推荐场景: 头像编辑场景
+ *
+ * 核心组件:
+ * 1. Image组件
+ *
+ * 实现步骤:
+ * 1. 挂件Image组件绑定BlendMode属性，属性值初始化为BlendMode.NONE。
+ * 2. 点击挂件区域，通过currentBlendMode变量来改变混合模式。
  */
-@AppRouter({ name: "blendmode/BlendModeView" })
 @Component
-export struct BlendModeView {
+export struct BlendModeViewComponent {
   @Builder
   titleBar() {
     Text($r('app.string.blend_mode_avatar_pendant'))

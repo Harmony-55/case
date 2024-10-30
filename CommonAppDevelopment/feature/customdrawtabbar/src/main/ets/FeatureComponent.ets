@@ -12,14 +12,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-{
-  "name": "effectkit",
-  "version": "1.0.0",
-  "description": "Please describe the basic information.",
-  "main": "Index.ets",
-  "author": "",
-  "license": "Apache-2.0",
-  "dependencies": {
-    "@ohos/dynamicsrouter": "file:../../common/routermodule"
+import { AppRouter } from "@ohos/dynamicsrouter";
+import { CustomDrawTabbarComponent } from "./view/Index";
+
+@AppRouter({ name: "customdrawtabbar/CustomDrawTabbar" })
+@Component
+export struct CustomDrawTabbar {
+  build() {
+    CustomDrawTabbarComponent();
   }
 }
