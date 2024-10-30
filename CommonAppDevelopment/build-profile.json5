@@ -628,6 +628,10 @@
     {
       "name": "patternlock",
       "srcPath": "./feature/patternlock"
+    },
+    {
+      "name": "shareimagepage",
+      "srcPath": "./feature/shareimagepage",
     }
   ]
 }
