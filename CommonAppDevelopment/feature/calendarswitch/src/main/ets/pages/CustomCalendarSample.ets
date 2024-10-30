@@ -197,15 +197,13 @@ export struct CustomCalendarSamplePage {
       }
       this.tabSelectedIndex = index;
       this.tabController.changeIndex(index);
+      this.currentShowYear = this.currentSelectDay.year;
+      this.currentShowMonth = this.currentSelectDay.month;
       // TODO 知识点：点击自定义分段按钮customSegmentButton进行年、月、周视图间切换。使用视图控制器的swiperRefresh方法刷新对应视图数据。
       if (this.tabSelectedIndex === CalendarViewType.MONTH) {
-        this.currentShowYear = this.currentSelectDay.year;
-        this.currentShowMonth = this.currentSelectDay.month;
         // 刷新月视图
         this.calendarMonthController.swiperRefresh(CalendarViewType.MONTH);
       } else if (this.tabSelectedIndex === CalendarViewType.WEEK) {
-        this.currentShowYear = this.currentSelectDay.year;
-        this.currentShowMonth = this.currentSelectDay.month;
         // 刷新周视图
         this.calendarWeekController.swiperRefresh(CalendarViewType.WEEK);
       } else if (this.tabSelectedIndex === CalendarViewType.YEAR) {
