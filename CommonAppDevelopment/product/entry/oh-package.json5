@@ -306,6 +306,8 @@
     // 视频悬浮窗
     "@ohos/pipwindow": "file:../../feature/pipwindow",
     // 定位打卡案例
-    "@ohos/clockin": "file:../../feature/clockin"
+    "@ohos/clockin": "file:../../feature/clockin",
+    // 文件压缩案例
+    "@ohos/compressfile": "file:../../feature/compressfile"
   }
 }

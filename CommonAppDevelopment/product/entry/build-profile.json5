@@ -169,7 +169,8 @@
           "@ohos/healthchart",
           "@ohos/backgroundblur",
           "@ohos/pipwindow",
-          "@ohos/clockin"
+          "@ohos/clockin",
+          "@ohos/compressfile"
         ]
       }
     }
