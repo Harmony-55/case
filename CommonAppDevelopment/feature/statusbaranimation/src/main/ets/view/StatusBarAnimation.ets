@@ -14,8 +14,6 @@
  */
 
 import { promptAction, window } from '@kit.ArkUI';
-import { logger } from '@ohos/base';
-import { AppRouter } from '@ohos/dynamicsrouter';
 import { ArticlesList } from './ArticlesList';
 import WindowModel from '../model/WindowModel';
 import { Constants } from '../contants/Constants'
@@ -23,12 +21,26 @@ import { Banner } from './Banner';
 import LazyDataSource from '../model/LazyDataSource';
 import { Model } from '../model/Model';
 import { LIST_DATA } from '../mock/Mock';
+import { logger } from '../utils/Logger';
+import { common } from '@kit.AbilityKit';
 
 const TAG = '[StatusBarAnimation]';
 
-@AppRouter({ name: "statusbaranimation/StatusBarAnimation" })
+/**
+ * 功能描述: 本案例展示了状态栏的动态交互效果。通过监听页面滚动事件 onDidScroll，随着页面的上下滚动，实现状态栏颜色的变化。搜索框会在滚动时流畅地展开或收起，并伴有自然的透明度过渡效果。
+ *
+ * 推荐场景: 页面滚动时状态栏和搜索框需要流畅过渡动效的场景
+ *
+ * 核心组件:
+ * 1. WindowModel
+ *
+ * 实现步骤：
+ * 1. 初始化和状态设置。在 aboutToAppear() 方法中，初始化了窗口模型 windowModel。启用沉浸式（设置全屏显示和状态栏为白色），获取状态栏高度存储在 statusBarHeight 变量中，从预定义的数据源 LIST_DATA 加载数据到 dataSource中。
+ * 2. 界面布局构造。使用Stack控件使状态栏与列表重叠，并为列表添加滚动监听器，以根据滚动位置调整状态栏和导航栏的透明度及展开收起动效。
+ * 3. 滚动事件处理。通过监听页面滚动事件 onDidScroll，根据当前的滚动偏移量 yOffset 调整状态栏和导航栏的透明度。如果滚动超过了设定的阈值，则改变状态栏的颜色和展开收起动画。
+ */
 @Component
-export struct StatusBarAnimation {
+export struct StatusBarAnimationComponent {
   @State statusBarHeight: number = 0; // 顶部状态栏高度
   @State navigateBarOpacity: number = 0; // 顶部状态栏透明度
   @State isWhiteColor: boolean = true; // 状态栏是否为白色
@@ -37,11 +49,12 @@ export struct StatusBarAnimation {
   @State dataSource: LazyDataSource<Model> = new LazyDataSource();
   private scroller: ListScroller = new ListScroller();
   private windowModel: WindowModel = WindowModel.getInstance(); // 窗口管理model
+  popPage: (() => void) | undefined = undefined;
 
   aboutToAppear(): void {
+    let context = getContext(this) as common.UIAbilityContext;
     // 初始化窗口管理model
-    const windowStage: window.WindowStage | undefined = AppStorage.get('windowStage');
-
+    const windowStage: window.WindowStage | undefined = context.windowStage;
     // 没有windowStage将无法执行下列逻辑
     if (!windowStage) {
       logger.error(TAG, 'windowStage init error!');
@@ -50,7 +63,7 @@ export struct StatusBarAnimation {
     this.windowModel.setWindowStage(windowStage);
 
     // 设置沉浸模式及状态栏白色
-    this.windowModel.setImmersive();
+    this.windowModel.setImmersive(this.popPage);
 
     // 获取顶部状态栏高度
     this.windowModel.getStatusBarHeight((statusBarHeight) => {
