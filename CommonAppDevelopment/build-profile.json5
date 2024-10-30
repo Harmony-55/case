@@ -632,6 +632,10 @@
     {
       "name": "selecttextmenu",
       "srcPath": "./feature/selecttextmenu"
+    },
+    {
+      "name": "shareimagepage",
+      "srcPath": "./feature/shareimagepage",
     }
   ]
 }

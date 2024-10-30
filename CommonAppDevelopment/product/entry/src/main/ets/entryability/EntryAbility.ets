@@ -40,6 +40,7 @@ import { eventSubscription } from '@ohos/applicationexception/Index';
 import { preloadSOByTaskPool } from '@ohos/nativerawfile/Index';
 import { GlobalContext } from '@ohos/danmakuflamemaster';
 import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { systemShare } from '@kit.ShareKit';
 
 const TAG = 'EntryAbility'
 // 资源异常枚举
@@ -56,6 +57,13 @@ export default class EntryAbility extends UIAbility {
   private mWindow!: window.Window;
 
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
+    systemShare.getSharedData(want)
+      .then((data: systemShare.SharedData) => {
+        data.getRecords().forEach((record: systemShare.SharedRecord) => {
+          // 处理分享数据
+          AppStorage.setOrCreate('imageUri', record.uri)
+        });
+      })
     logger.info(TAG, '%{public}s', 'Ability onCreate');
     DynamicsRouter.routerInit({
       libPrefix: "@ohos", mapPath: "routerMap"
@@ -207,6 +215,13 @@ export default class EntryAbility extends UIAbility {
   onBackground(): void {
     // Ability has back to background
     logger.info(TAG, '%{public}s', 'Ability onBackground');
+    AppStorage.set('imageUri', undefined)
+  }
+
+  onNewWant(want: Want, launchParam: AbilityConstant.LaunchParam): void {
+    if (want.parameters!['ability.params.stream'] !== undefined) {
+      AppStorage.setOrCreate('imageUri', want.parameters!["ability.params.stream"].toString());
+    }
   }
 
   // TODO: 知识点：检测当前的深浅模式是否发生变化，刷新状态栏

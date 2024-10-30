@@ -13,4 +13,6 @@
  * limitations under the License.
  */
 
+export { CustomCalendarSamplePage } from './src/main/ets/pages/CustomCalendarSample';
+
 export * from './src/main/ets/generated/RouterBuilder';

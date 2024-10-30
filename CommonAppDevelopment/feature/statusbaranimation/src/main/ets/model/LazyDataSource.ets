@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { logger } from '@ohos/base';
+import { logger } from '../utils/Logger';
 import { ObservedArray } from '../model/ObservedArray';
 
 const TAG = '[BasicDataSource]';

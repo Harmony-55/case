@@ -13,4 +13,6 @@
  * limitations under the License.
  */
 
+export { WordRecognitionComponent } from './src/main/ets/pages/WordRecognition';
+
 export * from './src/main/ets/generated/RouterBuilder';
