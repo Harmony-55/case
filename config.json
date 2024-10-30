@@ -347,6 +347,20 @@
               "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍如何使用自定义日历组件CustomCalendar实现日历年视图，月视图，周视图以及视图切换功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/calendarswitch/README.md\n       */",
               "napi": false
             }
+          },
+          {
+            "name": "适配挖孔屏案例",
+            "id": "60",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/digging_hole_screen.gif",
+            "description": "本示例介绍使用屏幕属性getDefaultDisplaySync、getCutoutInfo接口实现适配挖孔屏。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/diggingholescreen/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "DiggingHoleScreenComponent()",
+              "importCode": "import { DiggingHoleScreenComponent } from 'diggingholescreen';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用屏幕属性getDefaultDisplaySync、getCutoutInfo接口实现适配挖孔屏。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/diggingholescreen/README.md\n       */",
+              "napi": false
+            }
           }
         ]
       },
@@ -1118,6 +1132,34 @@
               "insertCode": "ImageViewComponent()",
               "importCode": "import { ImageViewComponent } from 'imageenableanalyzer';",
               "codeAnnotation": "/**\n       * 功能描述：本示例介绍图片AI抠图案例的使用：通过Image.enableAnalyzer(true)实现长按图片抠图并拖拽/复制到其他应用中。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/imageenableanalyzer/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "滑动视频自动播放",
+            "id": "137",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/video_list_autoplay.gif",
+            "description": "利用onScrollIndex获取List显示区域内中间子组件索引值的能力来判断播放，利用懒加载场景会预加载List显示区域外cachedCount的内容的能力来实现视频连续播放的功能。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/videolistautoplay/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "VideoListAutoplayComponent()",
+              "importCode": "import { VideoListAutoplayComponent } from 'videolistautoplay';",
+              "codeAnnotation": "/**\n       * 功能描述：利用onScrollIndex获取List显示区域内中间子组件索引值的能力来判断播放，利用懒加载场景会预加载List显示区域外cachedCount的内容的能力来实现视频连续播放的功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/videolistautoplay/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "文字识别案例",
+            "id": "84",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/word_recognition.gif",
+            "description": "本示例介绍使用text组件的enableDataDetector属性实现文本特殊文字识别。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/wordrecognition/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "WordRecognitionComponent()",
+              "importCode": "import { WordRecognitionComponent } from 'wordrecognition';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用text组件的enableDataDetector属性实现文本特殊文字识别。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/wordrecognition/README.md\n       */",
               "napi": false
             }
           }
