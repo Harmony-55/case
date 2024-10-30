@@ -14,7 +14,7 @@
  */
 
 import { window, display } from '@kit.ArkUI';
-import { logger } from '@ohos/utils';
+import { logger } from '../utils/Logger';
 import ArrayUtil from './ArrayUtil';
 
 
