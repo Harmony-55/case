@@ -51,7 +51,7 @@ import { CardInfo } from '../model/CardModel';
     initCardsList : this.initCardsList
     isEdgeFading : this.isEdgeFading,
     isBackgroundColorChange: this.isBackgroundColorChange,
-    isBackgroundColorChange: this.isBackgroundColorChange
+    isShowPreviewImage : this.isShowPreviewImage
    })
  *
  */
