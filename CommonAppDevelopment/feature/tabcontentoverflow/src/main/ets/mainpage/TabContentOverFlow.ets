@@ -13,25 +13,30 @@
  * limitations under the License.
  */
 
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { display, window } from '@kit.ArkUI';
 import { ConfigurationConstant } from '@kit.AbilityKit';
 import { CONFIGURATION, STRINGCONFIGURATION } from '../common/Constants';
 import { Side, TopView, VideoDes } from '../view/Side';
-import { logger } from '@ohos/common';
+import { logger } from '../utils/Logger';
 
 /**
- * tabContent内容可以在tabBar上显示并响应滑动事件
- * 实现步骤：
- * 1.创建Tabs组件，将barHeight设置为0，创建自定义tabBar。
- * 2.将TabContent的内容分为上下两部分，上半部高度为100% - 60vp，存放video组件，下部分高度为60vp，存放进度条。
- * 3.将Tabs组件的zIndex属性设置为2，tabContent的视图就可以堆叠在自定义tabBar之上。
- * 4.再设置hitTestBehavior属性使被覆盖的自定义的tabBar可以响应点击事件。
+ * 功能描述: 本示例实现了tabContent内容可以在tabBar上显示并且tabBar可以响应滑动事件的功能。
+ *
+ * 推荐场景: 小视频播放场景
+ *
+ * 核心组件:
+ * 1. Tabs
+ *
+ * 实现步骤:
+ * 1. 创建Tabs组件，将barHeight设置为0。
+ * 2. 创建自定义tabBar组件。
+ * 3. 将TabContent的内容分为上下两部分，上半部高度为100% - 60vp，存放video组件，下部分高度为60vp，存放进度条，设置滑动手势响应事件。
+ * 4. 将Tabs组件的zIndex属性设置为2，tabContent的视图就可以堆叠在自定义tabBar之上。
+ * 5. 再设置hitTestBehavior属性使被覆盖的自定义的tabBar可以响应点击事件。
  */
-@AppRouter({ name: "tabcontentoverflow/TabContentOverFlow" })
 @Component
-export struct TabContentOverFlow {
+export struct TabContentOverFlowComponent {
   @State tabArray: string[] = ['app.string.tabcontentoverflow_homepage', 'app.string.tabcontentoverflow_video', 'app.string.tabcontentoverflow_mall', 'app.string.tabcontentoverflow_mine'];
   @State imageArray: string[] = ['app.media.tabcontentoverflow_homepage', 'app.media.tabcontentoverflow_video', 'app.media.tabcontentoverflow_mall', 'app.media.tabcontentoverflow_mine'];
   @State imageClickArray: string[] = ['app.media.tabcontentoverflow_homepage_filled', 'app.media.tabcontentoverflow_video_filled', 'app.media.tabcontentoverflow_mall_filled', 'app.media.tabcontentoverflow_mine_filled'];

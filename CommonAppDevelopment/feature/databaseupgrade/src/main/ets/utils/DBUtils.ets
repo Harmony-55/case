@@ -17,7 +17,7 @@ import { relationalStore, ValuesBucket } from '@kit.ArkData';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { Constants } from '../constants/Constants'
 import { util } from '@kit.ArkTS';
-import { logger } from '@ohos/base';
+import { logger } from '../utils/Logger';
 
 let store: relationalStore.RdbStore | undefined = undefined;
 const CONTEXT: Context = getContext(this);

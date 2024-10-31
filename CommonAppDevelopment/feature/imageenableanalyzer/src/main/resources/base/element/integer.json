@@ -119,6 +119,10 @@
     {
       "name": "imageenableanalyzer_batman_margin_left",
       "value": 13
+    },
+    {
+      "name": "imageenableanalyzer_only_show_ui_padding_start",
+      "value": 12
     }
   ]
 }

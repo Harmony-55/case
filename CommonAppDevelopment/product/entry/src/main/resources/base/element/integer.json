@@ -37,6 +37,10 @@
       "value": 100
     },
     {
+      "name": "nav_destination_title_padding",
+      "value": 12
+    },
+    {
       "name": "swiper_width",
       "value": 353
     },

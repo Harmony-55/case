@@ -132,6 +132,8 @@ statusbaranimation                            // har类型
 |   |---Model.ets                             // 列表数据模型 
 |   |---ObservedArray.ets                     // 被观察数据对象包装
 |   |---WindowModel.ets                       // 窗口管理model
+|---utils
+|   |---Logger.ets                            // 日志打印
 |---view
 |   |---ArticleList.ets                       // 文章列表组件 
 |   |---Banner.ets                            // Banner页面组件 

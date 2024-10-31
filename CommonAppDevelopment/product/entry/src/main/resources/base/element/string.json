@@ -65,14 +65,6 @@
       "value": "This is a service widget."
     },
     {
-      "name": "widget_action_type_router",
-      "value": "router"
-    },
-    {
-      "name": "widget_action_type_message",
-      "value": "message"
-    },
-    {
       "name": "widget_display_name",
       "value": "widget"
     },
@@ -86,11 +78,7 @@
     },
     {
       "name": "widget_display_part_width_percent",
-      "value": "60%"
-    },
-    {
-      "name": "widget_ui_ability_name",
-      "value": "EntryAbility"
+      "value": "50%"
     },
     {
       "name": "widget_form_ability_name",

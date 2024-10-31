@@ -16,9 +16,9 @@
 import { audio } from '@kit.AudioKit';
 import { media } from '@kit.MediaKit';
 import { promptAction } from '@kit.ArkUI';
-import { logger } from '@ohos/base';
 import { NewsItem, NEWS_LIST_DATA } from '../model/NewsItemModel';
 import { NewsListDataSource } from '../model/NewsListDataSource';
+import hilog from '@ohos.hilog';
 
 const FIRST_INDEX: number = 0; // 第一个index标志位
 const MAX_LINES: number = 1; // 文本最大行数
@@ -438,3 +438,36 @@ export struct XComponentVideo {
     .justifyContent(FlexAlign.SpaceBetween)
   }
 }
+
+/**
+ * 日志打印类
+ */
+class Logger {
+  private domain: number;
+  private prefix: string;
+  private format: string = '%{public}s, %{public}s';
+
+  constructor(prefix: string) {
+    this.prefix = prefix;
+    this.domain = 0xFF00;
+    this.format.toUpperCase();
+  }
+
+  debug(...args: string[]) {
+    hilog.debug(this.domain, this.prefix, this.format, args);
+  }
+
+  info(...args: string[]) {
+    hilog.info(this.domain, this.prefix, this.format, args);
+  }
+
+  warn(...args: string[]) {
+    hilog.warn(this.domain, this.prefix, this.format, args);
+  }
+
+  error(...args: string[]) {
+    hilog.error(this.domain, this.prefix, this.format, args);
+  }
+}
+
+export let logger = new Logger('[CommonAppDevelopment]')

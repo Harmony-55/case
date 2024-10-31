@@ -13,4 +13,5 @@
  * limitations under the License.
  */
 
+export { PaintComponentComponent } from './src/main/ets/view/PaintComponent';
 export * from './src/main/ets/generated/RouterBuilder';

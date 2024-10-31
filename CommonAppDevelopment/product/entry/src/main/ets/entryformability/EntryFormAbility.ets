@@ -1,48 +1,58 @@
+/*
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 import { formBindingData, FormExtensionAbility, formInfo, formProvider } from '@kit.FormKit';
 import { Configuration, Want } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { http } from '@kit.NetworkKit';
-
+import { CASES, CaseCardUtils } from '../widget/utils/CaseCardUtils';
 
 const TAG: string = 'EntryFormAbility';
 // cases仓README文件地址
 const URL: string = 'https://gitee.com/harmonyos-cases/cases/raw/master/README.md';
 const DOMAIN_NUMBER: number = 0xFF00;
 
-// 自定义卡片对象格式
-interface CASES {
-  name: string,
-  url: string,
-  describe: string,
-  img: string
-}
-
 export default class EntryFormAbility extends FormExtensionAbility {
-  private detail:CASES[] = []; // 卡片对象集合
 
+  // 卡片对象集合
   onAddForm(want: Want): formBindingData.FormBindingData {
     hilog.info(DOMAIN_NUMBER, TAG, '[EntryFormAbility] onAddForm');
     hilog.info(DOMAIN_NUMBER, TAG, want.parameters?.[formInfo.FormParam.NAME_KEY] as string);
+    let isLongCard: boolean = true;
+    if ((want.parameters?.[formInfo.FormParam.WIDTH_KEY] as number) /
+      (want.parameters?.[formInfo.FormParam.HEIGHT_KEY] as number) > 0.666) {
+      isLongCard = false;
+    }
     // 使用方创建卡片时触发，提供方需要返回卡片数据绑定类
-    let obj: Record<string, string> = {
-      'title': 'titleOnAddForm'
+    let obj: Record<string, string | boolean> = {
+      'title': 'titleOnAddForm',
+      'isLongCard': isLongCard
     };
     let formData: formBindingData.FormBindingData = formBindingData.createFormBindingData(obj);
     return formData;
   }
+
   // 网络获取README数据并利用formProvider.updateForm更新到卡片
   async getData(formId: string) {
     let detail: CASES[] = [];
     let httpRequest = http.createHttp();
     let webData: http.HttpResponse = await httpRequest.request(URL);
-    if (webData?.responseCode == http.ResponseCode.OK) {
+    if (webData?.responseCode === http.ResponseCode.OK) {
       try {
-        detail = this.formatData(webData.result.toString());
+        detail = CaseCardUtils.formatData(webData.result.toString());
         hilog.info(DOMAIN_NUMBER, TAG, '[EntryFormAbility] onFormEvent' + 'webData.result:' + webData.result);
-        if(JSON.stringify(this.detail) === JSON.stringify(detail)) {
-          return;
-        }
-        this.detail = detail;
         class FormDataClass {
           detail: CASES[] = detail;
         }
@@ -66,7 +76,7 @@ export default class EntryFormAbility extends FormExtensionAbility {
 
   onCastToNormalForm(formId: string): void {
     // 使用方将临时卡片转换为常态卡片触发，提供方需要做相应的处理
-    hilog.info(DOMAIN_NUMBER, TAG, '[EntryFormAbility] onCastToNormalForm');
+    hilog.info(DOMAIN_NUMBER, TAG, '[EntryFormAbility] onCastToNormalForm' + formId);
   }
 
   async onUpdateForm(formId: string): Promise<void> {
@@ -79,72 +89,7 @@ export default class EntryFormAbility extends FormExtensionAbility {
     // 使用方发起可见或者不可见通知触发，提供方需要做相应的处理，仅系统应用生效
     hilog.info(DOMAIN_NUMBER, TAG, '[EntryFormAbility] onChangeFormVisibility');
   }
-  // 案例字符串格式化
-  formatData(data: string) {
-    let result: CASES[] = [];
-    if (data.indexOf('**下面是详细的案例列表：**') > -1) {
-      let casesArray: string[] = data.split('**下面是详细的案例列表：**')[1].split('####');
-      for (let i = 1; i < 6; i++) {
-        const cases: CASES = {
-          name: this.nameFormat(casesArray[i]),
-          url: this.urlFormat(casesArray[i]),
-          describe: this.introduceFormat(casesArray[i]),
-          img: this.imageFormat(casesArray[i])
-        }
-        result.push(cases);
-      }
-    }
-    return result;
-  }
-  // 案例字符串格式化
-  imageFormat(casesTexts: string): string {
-    let casesText: string = casesTexts;
-    let reg1 = /<img\s+[^>]*>/i;
-    let reg2 = /\/base\/media\/[^.]*/;
-    const matches1 = casesText.match(reg1);
-    const matches2 = matches1?.[0].match(reg2);
-    casesText = matches2?.[0].replace(/\/base\/media\//, '') || '';
-    return casesText;
-  }
-  // 案例字符串格式化
-  nameFormat(casesText: string): string {
-    const part1: string[] = casesText.split('.');
-    if(part1.length > 1) {
-      const part2: string[] = part1[1].split('（');
-      const part3: string[] = part1[1].split('(');
-      if (part2.length > 1) {
-        return part2[0].trim();
-      } else if (part3.length > 1) {
-        return part3[0].trim();
-      }
-    }
-    return '';
-  }
-  // 案例字符串格式化
-  introduceFormat(casesTexts: string): string {
-    let casesText: string = casesTexts;
-    let reg1 = /\[([^\]]*)]\(([^)]*)\)/g;
-    let reg2 = /<img\s+[^>]*>/gi;
-    const matches1 = casesText.matchAll(reg1);
-    for (const match1 of matches1) {
-      casesText = casesText.replace(match1[0], match1[1]);
-    }
-    const matches2 = casesText.matchAll(reg2);
-    for (const match2 of matches2) {
-      casesText = casesText.replace(match2[0], '');
-    }
-    casesText = casesText.replace(/\s+/g, '').replace('详细说明文档', '');
-    return casesText;
-  }
-  // 案例字符串格式化
-  urlFormat(casesText: string): string {
-    const part1: string[] = casesText.split('CommonAppDevelopment/feature/');
-    const part2: string[] = part1[1].split('/');
-    if (part2.length > 1) {
-      return part2[0].trim();
-    }
-    return '';
-  }
+
 
   async onFormEvent(formId: string, message: string): Promise<void> {
     this.getData(formId);

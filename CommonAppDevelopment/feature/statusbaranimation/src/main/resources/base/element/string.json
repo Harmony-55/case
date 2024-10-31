@@ -31,6 +31,10 @@
     {
       "name": "status_bar_animation_natural_scenery",
       "value": "自然风光"
+    },
+    {
+      "name": "status_bar_animation_back_error_message",
+      "value": "请实现页面返回功能"
     }
   ]
 }

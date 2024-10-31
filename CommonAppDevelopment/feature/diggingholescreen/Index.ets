@@ -13,4 +13,5 @@
  * limitations under the License.
  */
 
+export { DiggingHoleScreenComponent } from './src/main/ets/components/mainpage/DiggingHoleScreen';
 export * from './src/main/ets/generated/RouterBuilder';

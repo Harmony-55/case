@@ -15,6 +15,18 @@
     {
       "name": "palette_hsl_palette_container_width",
       "value": "90%"
+    },
+    {
+      "name": "palette_card_padding_start",
+      "value": "12"
+    },
+    {
+      "name": "palette_text_size_body1",
+      "value": "14"
+    },
+    {
+      "name": "palette_corner_radius_default_m",
+      "value": "12"
     }
   ]
 }

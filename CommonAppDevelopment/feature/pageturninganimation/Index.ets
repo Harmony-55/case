@@ -13,4 +13,5 @@
  * limitations under the License.
  */
 
+export { PageTurningAnimationComponent } from './src/main/ets/view/PageTurningAnimation';
 export * from './src/main/ets/generated/RouterBuilder';
