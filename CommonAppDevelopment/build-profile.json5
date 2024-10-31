@@ -640,6 +640,10 @@
     {
       "name": "immersive",
       "srcPath": "./feature/immersive",
+    },
+    {
+      "name": "advertisingpage",
+      "srcPath": "./feature/advertisingpage",
     }
   ]
 }

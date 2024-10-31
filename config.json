@@ -1316,6 +1316,20 @@
               "codeAnnotation": "/**\n       * 功能描述：本文介绍如何使用high_light_guide三方库完成应用新版本功能导航。通过高亮区域与蒙版背景的明暗度对比，让用户快速锁定重点功能，了解版本变更和业务入口。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/highlightguide/README.md\n       */",
               "napi": false
             }
+          },
+          {
+            "name": "启动页实现案例",
+            "id": "146",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/window_start_icon.gif",
+            "description": "本示例介绍了如何实现全屏启动页。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/advertisingpage/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "AdvertisingPageComponent()",
+              "importCode": "import { AdvertisingPageComponent } from 'advertisingpage';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍了如何实现全屏启动页。\n       * 参数介绍：isShow：控制启动页是否显示      * README：https://gitee.com/wangzhiyusss/cases_1/blob/master/CommonAppDevelopment/doc/WINDOW_SATART_ICON.md\n       */",
+              "napi": false
+            }
           }
         ]
       },
