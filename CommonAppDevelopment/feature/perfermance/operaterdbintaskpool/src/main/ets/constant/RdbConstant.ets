@@ -25,6 +25,6 @@ export const COLUMNS = ['id', 'name', 'phone', 'email', 'address', 'avatar', 'ca
 
 export const STORE_CONFIG: rdb.StoreConfig = { name: 'contact.db', securityLevel: rdb.SecurityLevel.S2 };
 
-export const BUNDLE = 'com.north.commonappdevelopment';
+export const BUNDLE = 'com.north.cases';
 
 export const ABILITY = 'EntryAbility';

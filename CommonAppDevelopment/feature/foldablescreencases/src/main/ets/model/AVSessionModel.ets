@@ -271,8 +271,8 @@ export class AVSessionModel {
       // 添加需要被拉起应用的bundleName和abilityName
       wants: [
         {
-          bundleName: "com.north.commonappdevelopment",
-          abilityName: "com.north.commonappdevelopment.EntryAbility"
+          bundleName: "com.north.cases",
+          abilityName: "com.north.cases.EntryAbility"
         }
       ],
       // 指定点击通知栏消息后的动作是拉起ability
