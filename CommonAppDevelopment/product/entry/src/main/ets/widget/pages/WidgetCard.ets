@@ -1,3 +1,17 @@
+/*
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 // 自定义卡片对象格式
 interface CASES {
@@ -6,6 +20,10 @@ interface CASES {
   describe: string,
   img: string
 }
+
+const ACTION_TYPE_ROUTER: string = 'router';
+const ACTION_TYPE_MESSAGE: string = 'message';
+const ABILITY_NAME: string = 'EntryAbility';
 
 let casesCardInfo = new LocalStorage();
 
@@ -16,50 +34,65 @@ struct Widget_DynamicCard {
   private swiperController: SwiperController = new SwiperController();
 
   aboutToAppear(): void {
-    // 执行一次更新，发送数据请求获取案例数据
     postCardAction(this, {
-      action: $r('app.string.widget_action_type_message'),
+      action: ACTION_TYPE_MESSAGE,
       params: {
-        method: $r('app.string.widget_message_content'),
+        method: $r('app.string.widget_message_content')
       }
     })
   }
 
   build() {
     Column() {
-      if (this.detail.length) {
-        Swiper(this.swiperController){
-          ForEach(this.detail, (item: CASES) => {
-            Column(){
-              Text(item.name)
-                .fontSize($r('app.integer.widget_name_fontsize'))
-                .fontColor(Color.White)
-                .fontWeight(FontWeight.Medium)
-              Text(item.describe)
-                .fontSize($r('app.integer.widget_describe_fontsize'))
-                .fontColor(Color.White)
-                .fontWeight(FontWeight.Medium)
-                .margin({left: $r('app.integer.widget_display_margin'), right: $r('app.integer.widget_display_margin')})
-              Image($r(`app.media.${item.img}`))
-                .width($r('app.string.widget_display_part_width_percent'))
-            }
-            .justifyContent(FlexAlign.SpaceAround)
-            .width($r('app.string.widget_display_full_width_percent'))
-            .height($r('app.string.widget_display_full_height_percent'))
-            .onClick(() => {
-              postCardAction(this, {
-                action: $r('app.string.widget_action_type_router'),
-                abilityName: $r('app.string.widget_ui_ability_name'),
-                params: { targetPage: item.url }
-              });
+      Stack({ alignContent: Alignment.TopEnd }) {
+        if (this.detail.length) {
+          Swiper(this.swiperController) {
+            ForEach(this.detail, (item: CASES) => {
+              Column() {
+                Text(item.name)// 案例名称
+                  .fontSize($r('app.integer.widget_name_fontsize'))
+                  .fontColor(Color.White)
+                  .fontWeight(FontWeight.Medium)
+                Image($r(`app.media.${item.img}`))// 案例图片
+                  .constraintSize({ maxWidth: '80%', maxHeight: '70%' })
+              }
+              .justifyContent(FlexAlign.SpaceAround)
+              .width($r('app.string.widget_display_full_width_percent'))
+              .height($r('app.string.widget_display_full_height_percent'))
+              .onClick(() => {
+                // 点击卡片进入对应案例
+                postCardAction(this, {
+                  action: ACTION_TYPE_ROUTER,
+                  abilityName: ABILITY_NAME,
+                  params: { targetPage: item.url }
+                });
+              })
+            })
+          }
+        }
+        Image($r('app.media.widget_card_refresh'))
+          .fillColor(Color.White)
+          .width(24)
+          .height(24)
+          .onClick(() => {
+            postCardAction(this, {
+              action: ACTION_TYPE_MESSAGE,
+              params: {
+                method: $r('app.string.widget_message_content')
+              }
             })
           })
-        }
+          .margin({ right: 8, top: 5 })
       }
+      .width($r('app.string.widget_display_full_width_percent'))
+      .height($r('app.string.widget_display_full_height_percent'))
     }
     .backgroundImage($r('app.media.background'))
     .backgroundBlurStyle(BlurStyle.Thin)
-    .backgroundImageSize({width: $r('app.string.widget_display_full_width_percent'), height: $r('app.string.widget_display_full_height_percent')})
+    .backgroundImageSize({
+      width: $r('app.string.widget_display_full_width_percent'),
+      height: $r('app.string.widget_display_full_height_percent')
+    })
     .width($r('app.string.widget_display_full_width_percent'))
     .height($r('app.string.widget_display_full_height_percent'))
   }

@@ -17,11 +17,17 @@ import web_webview from '@ohos.web.webview';
 import pasteboard from '@ohos.pasteboard';
 import { common, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
-import { logger } from '@ohos/base/Index';
+import { logger } from '../../utils/logger';
 import webview from '@ohos.web.webview';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 /**
+ * 功能描述：本示例介绍了给Webview页面中可点击元素（超链接/图片）绑定长按/鼠标右击时的自定义菜单的方案。
+ *
+ * 推荐场景：需要长按图片或链接元素来获取更多的操作选项，例如复制图片、使用浏览器打开链接、复制链接等‌
+ *
+ * 核心组件：
+ * 1.WebCustomPressMenuComponent
+ *
  * 实现思路：
  * 1. 添加Web组件，再加载HTML网页。
  * 2. 通过onContextMenuShow事件，获取当前元素的属性。
@@ -37,9 +43,8 @@ const MENU_ITEM_HEIGHT: number = 50;
 const FINGER_OFFSET_X: number = 20;
 const FINGER_OFFSET_Y: number = 20;
 
-@AppRouter({ name: "webcustompressmenu/WebCustomPressMenu" })
 @Component
-export struct WebCustomPressMenu {
+export struct WebCustomPressMenuComponent {
   controller: web_webview.WebviewController = new web_webview.WebviewController();
   // web 长按弹窗相应事件
   private result: WebContextMenuResult | undefined = undefined;

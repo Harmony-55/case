@@ -51,6 +51,10 @@
     {
       "name": "nativesavepictosandbox_rawfile_write_fail",
       "value": "Rawfile图片写入失败"
+    },
+    {
+      "name": "ohos_id_card_padding_start",
+      "value": "12"
     }
   ]
 }

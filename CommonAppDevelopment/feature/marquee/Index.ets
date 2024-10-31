@@ -12,4 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+export { MarqueeViewComponent } from './src/main/ets/view/Marquee';
+
 export * from './src/main/ets/generated/RouterBuilder';

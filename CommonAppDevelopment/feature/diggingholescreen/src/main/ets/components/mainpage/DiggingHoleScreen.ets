@@ -18,8 +18,7 @@ import display from '@ohos.display';
 import batteryInfo from '@ohos.batteryInfo';
 import common from '@ohos.app.ability.common';
 import window from '@ohos.window';
-import { AppRouter } from '@ohos/dynamicsrouter';
-import { logger } from '@ohos/base';
+import hilog from '@ohos.hilog';
 import prompt from '@system.prompt';
 
 class TextMargin {
@@ -28,37 +27,42 @@ class TextMargin {
 }
 
 /**
- * 实现思路：
+ * 功能描述: 本示例介绍使用屏幕属性getDefaultDisplaySync、getCutoutInfo接口实现适配挖孔屏。
+ *
+ * 推荐场景: 用于沉浸式场景中适配挖孔屏需要规避不可用区域（如顶部状态栏时间和电量显示位置）的场景。
+ *
+ * 核心组件:
+ * 1. getDefaultDisplaySync
+ * 2. getCutoutInfo
+ *
+ * 实现步骤：
  * 1.通过窗口的getLastWindow接口获取到当前窗口实例用于后续对窗口设置。
  * 2.通过setWindowLayoutFullScreen、setWindowSystemBarEnable将窗口设置为全屏，并且隐藏顶部状态栏。
  * 3.通过getDefaultDisplaySync、getCutoutInfo获取窗口display对象和不可用区域的边界、宽高。
  * 4.使用获取到的信息进行计算偏移量实现对不可用区域的适配。
  */
-@AppRouter({ name: "diggingholescreen/DiggingHoleScreen" })
 @Component
-export struct DiggingHoleScreen {
+export struct DiggingHoleScreenComponent {
   @State date: Date = new Date();
   @State currentTime: string = ''; // 顶部状态栏时间
   @State boundingRect: display.Rect[] = []; // 不可用区域数据
   @State screenWidth: number = 0; // 屏幕宽度
   @State displayClass: display.Display | null = null;
   @State topTextMargin: TextMargin = { left: 0, right: 0 }; // 顶部状态栏偏移量
-  @StorageLink('context') context: common.UIAbilityContext | undefined = AppStorage.get('context'); // 获取UIAbilityContext
+  private context = getContext() as common.UIAbilityContext; // 获取UIAbilityContext
 
   aboutToAppear(): void {
-    if (this.context !== undefined) {
-      // 获取窗口实例
-      window.getLastWindow(this.context, (err, data) => {
-        if (err.code !== 0) {
-          logger.error('DiggingHoleScreen', 'getLastWindow failed. error is:' + JSON.stringify(err));
-          return;
-        }
-        // 设置窗口为全屏显示状态
-        data.setWindowLayoutFullScreen(true);
-        // 设置顶部状态栏为隐藏状态
-        data.setWindowSystemBarEnable(['navigation']);
-      });
-    }
+    // 获取窗口实例
+    window.getLastWindow(this.context, (err, data) => {
+      if (err.code !== 0) {
+        logger.error('DiggingHoleScreen', 'getLastWindow failed. error is:' + JSON.stringify(err));
+        return;
+      }
+      // 设置窗口为全屏显示状态
+      data.setWindowLayoutFullScreen(true);
+      // 设置顶部状态栏为隐藏状态
+      data.setWindowSystemBarEnable(['navigation']);
+    });
 
     /**
      * TODO：知识点
@@ -170,3 +174,36 @@ export struct DiggingHoleScreen {
     .alignContent(Alignment.TopStart)
   }
 }
+
+/**
+ * 日志打印类
+ */
+class Logger {
+  private domain: number;
+  private prefix: string;
+  private format: string = '%{public}s, %{public}s';
+
+  constructor(prefix: string) {
+    this.prefix = prefix;
+    this.domain = 0xFF00;
+    this.format.toUpperCase();
+  }
+
+  debug(...args: string[]) {
+    hilog.debug(this.domain, this.prefix, this.format, args);
+  }
+
+  info(...args: string[]) {
+    hilog.info(this.domain, this.prefix, this.format, args);
+  }
+
+  warn(...args: string[]) {
+    hilog.warn(this.domain, this.prefix, this.format, args);
+  }
+
+  error(...args: string[]) {
+    hilog.error(this.domain, this.prefix, this.format, args);
+  }
+}
+
+export let logger = new Logger('[CommonAppDevelopment]')

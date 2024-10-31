@@ -27,9 +27,16 @@ import {
 import { AnimatorOptions } from '@ohos.animator';
 import { Tab } from '../model/Tabs';
 import promptAction from '@ohos.promptAction';
-import { AppRouter } from '@ohos/dynamicsrouter';
 
 /**
+ * 功能描述：本文介绍如何使用high_light_guide三方库完成应用新版本功能导航。通过高亮区域与蒙版背景的明暗度对比，让用户快速锁定重点功能，了解版本变更和业务入口。
+ *
+ * 推荐场景：适用于添加新功能需要引导的所有软件
+ *
+ * 核心组件：
+ * 1.HighLightGuideMainComponent
+ *
+ * 实现步骤：
  * 1.在需要使用的页面引入high_light_guide库中的引导页组件。
  * 2.初始化引导页构建类，通过addHighLight绑定对应id组件的高光。
  * 3.添加引导页布局。
@@ -46,9 +53,8 @@ const DIFF = 10;
 const START_ANGLE = 0;
 const END_ANGLE = 360;
 
-@AppRouter({ name: "highlightguide/HighLightGuide" })
 @Component
-export struct HighLightGuide {
+export struct HighLightGuideMainComponent {
   private builder: HighLightGuideBuilder | null = null;
   private controller: Controller | null = null;
   // 设定进入动画参数
