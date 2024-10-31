@@ -389,6 +389,20 @@
               "codeAnnotation": "/**\n       * 功能描述：本示例介绍运用Stack组件以构建多层次堆叠的视觉效果。通过绑定Scroll组件的onScroll滚动事件回调函数，精准捕获滚动动作的发生。当滚动时，实时地调节组件的透明度、高度等属性，从而成功实现了嵌套滚动效果、透明度动态变化以及平滑的组件切换。其中，搜索框能够实现“吸顶”效果，在用户滚动页面时始终保持在顶部。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/componentstack/README.md\n       */",
               "napi": false
             }
+          },
+          {
+            "name": "Scroll容器嵌套多种组件事件处理案例",
+            "id": "157",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/container_nested_slide.gif",
+            "description": "本示例主要介绍了由父组件Scroll统一计算派发偏移量，从而达到子组件web的滚动和list组件滚动能无缝衔接，像同一个滚动组件滑动效果。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/containernestedslide/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "NewsDetailPage()",
+              "importCode": "import { NewsDetailPage } from 'containernestedslide';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍了由父组件Scroll统一计算派发偏移量，从而达到子组件web的滚动和list组件滚动能无缝衔接，像同一个滚动组件滑动效果。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/containernestedslide/README.md\n       */",
+              "napi": false
+            }
           }
         ]
       },
