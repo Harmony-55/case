@@ -296,6 +296,8 @@
     // 图片分享案例
     "@ohos/shareimagepage": "file:../../feature/shareimagepage",
     // 沉浸式适配案例
-    "@ohos/immersive": "file:../../feature/immersive"
+    "@ohos/immersive": "file:../../feature/immersive",
+    // 视频悬浮窗
+    "@ohos/pipwindow": "file:../../feature/pipwindow"
   }
 }

@@ -164,7 +164,8 @@
           "@ohos/patternlock",
           "@ohos/selecttextmenu",
           "@ohos/shareimagepage",
-          "@ohos/immersive"
+          "@ohos/immersive",
+          "@ohos/pipwindow"
         ]
       }
     }
