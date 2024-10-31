@@ -23,7 +23,7 @@ export struct HomePageSwiper {
   @State currentIndex: number = 0;
   @State swiperData: SceneModuleInfo[] = [
     new SceneModuleInfo($r("app.media.swipercomponent_mp_chart"), 'MpChart图表实现案例', "barchart/BarChartPage", '三方库', 1),
-    new SceneModuleInfo($r("app.media.swipercomponent_lottie"), 'Lottie动画', "lottieview/LottieView", '三方库', 1),
+    new SceneModuleInfo($r("app.media.swipercomponent_lottie"), 'Lottie动画', "lottieview/LottieComponent", '三方库', 1),
     new SceneModuleInfo($r("app.media.swipercomponent_component_tack"), '滚动吸顶效果实现案例', "componentstack/ComponentStack", 'UI'),
   ];
   @Consume('swiperDisplayCount') swiperDisplayCount: number;
