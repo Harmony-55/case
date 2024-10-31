@@ -89,6 +89,20 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 **下面是详细的案例列表：**
 
+#### 157.Scroll容器嵌套多种组件事件处理案例 （1031更新）
+
+本示例适用于Scroll容器嵌套多组件事件处理场景：当需要一个父容器Scroll内嵌套web、List，当父子的滚动手势冲突时，此时希望父容器的滚动优先级最高，即实现子组件的偏移量都由父容器统一派发，实现滚动任一子组件流畅滚动到父容器顶/底的效果。  
+例如本案例的新闻浏览界面，父组件Scroll嵌套了新闻内容与评论区（Web实现新闻内容，List实现评论区），
+通过禁用web和list组件滚动手势，再由父组件Scroll统一计算派发偏移量，达到一种web的滚动和list组件滚动能无缝衔接，像同一个滚动组件滚动效果。[详细说明文档](./CommonAppDevelopment/feature/containernestedslide/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/container_nested_slide.gif" width="200">
+
+#### 156.沉浸式适配案例 （1030更新）
+
+开发应用沉浸式效果主要指通过调整状态栏、应用界面和导航条的显示效果来减少状态栏导航条等系统界面的突兀感，从而使用户获得最佳的UI体验。本案例分别针对Navigation、列表滑动、Web页、底部弹框等场景实现了沉浸式适配。[详细说明文档](./CommonAppDevelopment/feature/immersive/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/immersive.gif" width="200">
+
 #### 155.多媒体发布案例 （1016更新）
 
 本示例主要介绍使用[@ohos.file.photoAccessHelper](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-photoaccesshelper-V5#photoaccesshelpergetphotoaccesshelper)实现访问系统相册获取媒体资源的多媒体发布场景。 该场景多用于社交软件朋友圈、评论动态发布的场景。[详细说明文档](./CommonAppDevelopment/feature/publishmultimediaupdates/README.md)
@@ -97,7 +111,7 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 #### 154.地图大头针弹窗案例 （1016更新）
 
-本示例提供组件实例在页面间共享的解决方案，通过[Stack](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-container-stack-0000001774280970)容器，下层放地图组件，上层放[Navigation](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-navigation-0000001821000861)组件来管理页面。[详细说明文档](./CommonAppDevelopment/feature/componentinstancesharedinpages/README.md)
+本示例提供了大头针选择位置并显示弹窗组件的解决方案。该大头针组件分为三个状态，分别是静止态（地图移动过程中，大头针无动画）、加载态（地图停止移动，等待获取地址信息，大头针展示波纹动画表示数据加载中）、显示态（数据加载完成，弹窗显示地址相关信息）。开发者可根据需要直接引入该组件，根据具体使用场景，传入不同的数据，组件根据传入数据的情况显示不同的状态。由于使用场景中，大头针动画需要随时停止，因此选用[@ohos.animator](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-animator-V5)实现大头针的波纹和跳动动画。[详细说明文档](./CommonAppDevelopment/feature/mapthumbtack/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/component_instance_shared_in_pages.gif" width="200">
 

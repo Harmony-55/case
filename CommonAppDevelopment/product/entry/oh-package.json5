@@ -296,6 +296,8 @@
     // 图片分享案例
     "@ohos/shareimagepage": "file:../../feature/shareimagepage",
     // 沉浸式适配案例
-    "@ohos/immersive": "file:../../feature/immersive"
+    "@ohos/immersive": "file:../../feature/immersive",
+    // Scroll容器嵌套多种组件事件处理案例
+    "@ohos/containernestedslide": "file:../../feature/containernestedslide"
   }
 }
