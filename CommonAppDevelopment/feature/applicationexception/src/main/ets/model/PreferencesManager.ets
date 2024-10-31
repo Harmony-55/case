@@ -16,7 +16,7 @@
 import dataPreferences from '@ohos.data.preferences';
 import { FaultDataSource } from '../model/DataSource';
 import { BusinessError } from '@ohos.base';
-import { logger } from '@ohos/base';
+import { logger } from '../utils/Logger';
 
 // TODO：知识点：初始化Preferences实例，用于异常信息的持久化存储以及获取持久化数据功能
 let dataPreferencesManager: dataPreferences.Preferences = {} as dataPreferences.Preferences;

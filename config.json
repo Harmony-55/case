@@ -401,6 +401,62 @@
               "insertCode": "NewsDetailPage()",
               "importCode": "import { NewsDetailPage } from 'containernestedslide';",
               "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍了由父组件Scroll统一计算派发偏移量，从而达到子组件web的滚动和list组件滚动能无缝衔接，像同一个滚动组件滑动效果。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/containernestedslide/README.md\n       */",
+              "napi":false
+            }
+          },
+          {
+            "name": "二级联动",
+            "id": "10",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/secondary_linkage.gif",
+            "description": "本示例主要介绍了List组件实现二级联动（Cascading List）的场景。 该场景多用于短视频中拍摄风格的选择、照片编辑时的场景的选择。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/secondarylinkage/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "SecondaryLinkExample()",
+              "importCode": "import { SecondaryLinkExample } from 'secondarylinkage';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍了List组件实现二级联动（Cascading List）的场景。 该场景多用于短视频中拍摄风格的选择、照片编辑时的场景的选择。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/secondarylinkage/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "编辑收货地址案例",
+            "id": "10",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/edit_address.gif",
+            "description": "本示例多用于表单填写场景：其中通过使用TextPicker滑动选择文本内容组件实现三级联动选择省市区，并回填到输入框。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/editaddress/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "EditAddressView()",
+              "importCode": "import { EditAddressView } from 'editaddress';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例多用于表单填写场景：其中通过使用TextPicker滑动选择文本内容组件实现三级联动选择省市区，并回填到输入框。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/editaddress/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "组件随软键盘弹出避让案例",
+            "id": "10",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/keyboard_avoid.gif",
+            "description": "本示例介绍使用TextInput组件和LazyForEach实现组件随软键盘弹出避让场景。该场景多用于需要用户手动输入文字类应用。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/keyboardavoid/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "KeyboardAvoid()",
+              "importCode": "import { KeyboardAvoid } from 'keyboardavoid';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用TextInput组件和LazyForEach实现组件随软键盘弹出避让场景。该场景多用于需要用户手动输入文字类应用。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/keyboardavoid/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "图形锁屏案例",
+            "id": "10",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/pattern_lock.gif",
+            "description": "本示例介绍使用图案密码锁组件与振动接口实现图形锁屏场景。该场景多用于桌面及系统类应用。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/patternlock/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "PatternLockMainPage()",
+              "importCode": "import { PatternLockMainPage } from 'patternlock';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用图案密码锁组件与振动接口实现图形锁屏场景。该场景多用于桌面及系统类应用。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/patternlock/README.md\n       */",
               "napi": false
             }
           }
@@ -816,6 +872,48 @@
               "insertCode": "FadingEdgeComponent()",
               "importCode": "import { FadingEdgeComponent } from 'fadingedge';",
               "codeAnnotation": "/**\n       * 功能描述：本案例介绍组件内容边缘渐变的实现，通常用于提示长列表滑动到边缘的场景。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/fadingedge/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "状态栏显隐变化",
+            "id": "10",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/navigation_bar_change.gif",
+            "description": "本示例介绍使用Scroll组件的滚动事件 onScroll 实现状态栏显隐变化。该场景多用于各种软件的首页、我的等页面中。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/navigationbarchange/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "NavigationBarChangeView()",
+              "importCode": "import { NavigationBarChangeView } from 'navigationbarchange';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用Scroll组件的滚动事件 onScroll 实现状态栏显隐变化。该场景多用于各种软件的首页、我的等页面中。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/navigationbarchange/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "底部抽屉滑动效果案例",
+            "id": "10",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/bottom_drawer_slide.gif",
+            "description": "本示例主要介绍了利用List实现底部抽屉滑动效果场景，并将界面沉浸式（全屏）显示，及背景地图可拖动。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/bottomdrawerslidecase/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "BottomDrawerSlideCase()",
+              "importCode": "import { BottomDrawerSlideCase } from 'bottomdrawerslidecase';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍了利用List实现底部抽屉滑动效果场景，并将界面沉浸式（全屏）显示，及背景地图可拖动。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/bottomdrawerslidecase/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "一镜到底\"页面转场\"动画",
+            "id": "10",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/transition_animation.gif",
+            "description": "本方案做的是页面点击卡片跳转到详情预览的转场动画效果。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/transitionanimation/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "TransitionAnimationPage()",
+              "importCode": "import { TransitionAnimationPage } from 'transitionanimation';",
+              "codeAnnotation": "/**\n       * 功能描述：本方案做的是页面点击卡片跳转到详情预览的转场动画效果。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/transitionanimation/README.md\n       */",
               "napi": false
             }
           }
@@ -1330,6 +1428,90 @@
               "codeAnnotation": "/**\n       * 功能描述：本文介绍如何使用high_light_guide三方库完成应用新版本功能导航。通过高亮区域与蒙版背景的明暗度对比，让用户快速锁定重点功能，了解版本变更和业务入口。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/highlightguide/README.md\n       */",
               "napi": false
             }
+          },
+          {
+            "name": "侧滑返回事件拦截案例",
+            "id": "10",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/side_slip_Intercept.gif",
+            "description": "本示例介绍使用NavDestination组件的onBackPressed回调对返回事件进行拦截，提示用户保存编辑内容，并使用preferences实例持久化保存内容。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/sideslipintercept/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "SideslipIntercept()",
+              "importCode": "import { SideslipIntercept } from 'sideslipintercept';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用NavDestination组件的onBackPressed回调对返回事件进行拦截，提示用户保存编辑内容，并使用preferences实例持久化保存内容。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/sideslipintercept/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "多媒体发布",
+            "id": "10",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/publish_multimedia_updates.gif",
+            "description": "本示例主要介绍使用@ohos.file.photoAccessHelper实现访问系统相册获取媒体资源的多媒体发布场景。 该场景多用于社交软件朋友圈、评论动态发布的场景。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/publishmultimediaupdates/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "PublishMultimediaUpdates()",
+              "importCode": "import { PublishMultimediaUpdates } from 'publishmultimediaupdates';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍使用@ohos.file.photoAccessHelper实现访问系统相册获取媒体资源的多媒体发布场景。 该场景多用于社交软件朋友圈、评论动态发布的场景。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/publishmultimediaupdates/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "发短信案例",
+            "id": "10",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/send_message.gif",
+            "description": "本示例介绍如何在应用中调起系统短信，通过startAbility接口中的指定号码并调起系统的发送短信页面。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/sendmessage/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "MessageView()",
+              "importCode": "import { MessageView } from 'sendmessage';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍如何在应用中调起系统短信，通过startAbility接口中的指定号码并调起系统的发送短信页面。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/sendmessage/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "应用异常处理案例",
+            "id": "10",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/application_exception.gif",
+            "description": "本示例介绍了通过应用事件打点hiAppEvent获取上一次应用异常信息的方法，主要分为应用崩溃、应用卡死以及系统查杀三种。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/applicationexception/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "ApplicationExceptionView()",
+              "importCode": "import { ApplicationExceptionView } from 'applicationexception';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍了通过应用事件打点hiAppEvent获取上一次应用异常信息的方法，主要分为应用崩溃、应用卡死以及系统查杀三种。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/applicationexception/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "AI图片文字智能识别",
+            "id": "10",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/address_recognize.gif",
+            "description": "本示例使用CoreVisionKit智能识别图片中的文字，并使用NaturalLanguageKit自然语言处理工具集将识别的文字智能转换为姓名、手机、地址等信息。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/addressrecognize/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "AddressRecognize()",
+              "importCode": "import { AddressRecognize } from 'addressrecognize';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例使用CoreVisionKit智能识别图片中的文字，并使用NaturalLanguageKit自然语言处理工具集将识别的文字智能转换为姓名、手机、地址等信息。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/addressrecognize/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "H5页面资源离线缓存案例",
+            "id": "10",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/h5_cache.gif",
+            "description": "本模块结合内存缓存和磁盘缓存实现了一个H5页面资源离线缓存案例。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/h5cache/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "H5Cache()",
+              "importCode": "import { H5Cache } from 'h5cache';",
+              "codeAnnotation": "/**\n       * 功能描述：本模块结合内存缓存和磁盘缓存实现了一个H5页面资源离线缓存案例。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/h5cache/README.md\n       */",
+              "napi": false
+            }
           }
         ]
       },
@@ -1351,6 +1533,20 @@
               "insertCode": "ImperativeViewComponent()",
               "importCode": "import { ImperativeViewComponent } from 'imperativedynamiclayouts';",
               "codeAnnotation": "/**\n       * 功能描述：本实例主要讲解如何使用ArkUI的FrameNode扩展实现动态布局类框架。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/perfermance/imperativedynamiclayouts/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "在TaskPool线程中操作关系型数据库实现案例",
+            "id": "10",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/operate_rdb_in_taskpool.gif",
+            "description": "本示例通过通讯录场景实例进行讲解，介绍了在 TaskPool 线程中操作关系型数据库的方法，涵盖了单条插入（新增联系人）、批量插入（通讯录同步）、删除（删除联系人）、修改（更新联系人信息）和查询等基本操作。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/perfermance/operaterdbintaskpool/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "OperateRDBInTaskPool()",
+              "importCode": "import { OperateRDBInTaskPool } from 'operaterdbintaskpool';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例通过通讯录场景实例进行讲解，介绍了在 TaskPool 线程中操作关系型数据库的方法，涵盖了单条插入（新增联系人）、批量插入（通讯录同步）、删除（删除联系人）、修改（更新联系人信息）和查询等基本操作。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/perfermance/operaterdbintaskpool/README.md\n       */",
               "napi": false
             }
           }
