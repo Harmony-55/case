@@ -6,7 +6,6 @@
   "author": "",
   "license": "Apache-2.0",
   "dependencies": {
-    "@ohos/base": "file:../../common/utils",
     "@ohos/dynamicsrouter": "file:../../common/routermodule",
     "@lvnanqing/lvdialog": "^1.1.5"
   }
