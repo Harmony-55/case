@@ -1,13 +1,17 @@
 # 自定义Swiper卡片预览效果实现
 
 ### 介绍
-本方案做的是采用Swiper组件实现容器视图居中完全展示，两边等长露出，并且跟手滑动缩放效果。
+本方案做的是采用Swiper组件实现容器视图居中完全展示，两边等长露出，并且跟手滑动缩放效果。新增组件内容边缘渐变实现。新增colorPicker实现背景跟随主题颜色。
 
 ### 效果图预览
 ![效果图预览](../../product/entry/src/main/resources/base/media/card_swiper_animation.gif)
 
 ### 实现思路
 本解决方案通过维护所有卡片偏移的数组，实时更新卡片的偏移量，以实现swiper子组件内图片居中展示，两边等长露出。
+
+**使用说明**
+
+直接进入页面，对图片进行左右滑动。使用核心组件CardSwiperComponent时，配置isEdgeFading开启卡片边缘渐变，配置isBackgroundColorChange开启主题背景渐变，配置isShowPreviewImage开启大图预览。边缘渐变效果可通过Constants中BEGIN_COLOR、END_COLOR等参数实现更改，背景渐变效果可通过Constants中LINEAR_GRADIENT_ANGLE等参数实现更改。
 
 1.左右露出效果静态实现。
 
@@ -213,42 +217,140 @@ calculateScaling(index: number, offset: number) {
 
 ```typescript
 // 以下代码仅展示关键部分，详请查看源码
-Row() {
-  Image(this.cardInfo.src)
-    .objectFit(ImageFit.Cover)
-    .borderRadius($r('app.integer.photo_radius'))
-      // TODO 知识点：geometryTransition通过id参数绑定两个组件转场关系，实现一镜到底动画
-    .geometryTransition(this.cardIndex.toString(), { follow: true })
-    .transition(TransitionEffect.OPACITY.animation({ duration: Constants.DURATION, curve: Curve.Friction }))
-    .scale({ x: this.scaleList[this.cardIndex], y: this.scaleList[this.cardIndex] })
-}
-...
-.bindContentCover(
-  this.isPhotoShow,
-  this.photoShowBuilder(this.cardInfo.src, this.cardIndex.toString()),
-  { backgroundColor: $r('app.color.photo_preview_build_background'), modalTransition: ModalTransition.ALPHA }
-)
+Image(this.cardInfo.src)
+  ...
+  // TODO 知识点：geometryTransition通过id参数绑定两个组件转场关系，实现一镜到底动画
+  .geometryTransition(this.cardIndex.toString(), { follow: true })
+  ...
+  .bindContentCover(
+    this.isPhotoShow,
+    this.photoShowBuilder(this.cardInfo.src, this.cardIndex.toString()),
+    {
+      backgroundColor: $r('app.color.photo_preview_build_background'),
+      modalTransition: ModalTransition.ALPHA,
+      transition: TransitionEffect.OPACITY.animation({
+        duration: Constants.DURATION, curve: Constants.DEFAULT_ANIMATION_CURVE
+      })
+    }
+  )
 ...
 // 全屏模态组件
-@Builder photoShowBuilder(img: Resource, id: string) {
+@Builder
+photoShowBuilder(img: Resource, id: string) {
   Column() {
     Image(img)
-      .borderRadius($r('app.integer.photo_radius'))
+      .borderRadius($r('app.integer.card_swiper_photo_radius'))
       .geometryTransition(id, { follow: true })
-      .width($r('app.string.photo_preview_width'))
+      .width(this.isTablet ? $r('app.string.card_swiper_tablet_preview_width') :
+      $r('app.string.card_swiper_photo_preview_width'))
       .transition(TransitionEffect.opacity(Constants.OPACITY))
   }
   ...
   .onClick(() => {
-    animateTo({
-      duration: Constants.DURATION,
-      curve: Curve.Friction
-    }, () => {
-      this.isPhotoShow = !this.isPhotoShow;
-    })
+    this.animateFunc();
   })
+  .transition(TransitionEffect.OPACITY.animation({
+    duration: Constants.DURATION, curve: Constants.DEFAULT_ANIMATION_CURVE
+  }))
 }
 ```
+4.创建遮罩层自定义组件，实现见渐变边缘的效果。结合通用属性overlay和linearGradient实现渐变效果
+```typescript
+@Builder
+fadingOverlay() {
+  Column()
+    .width($r('app.string.fadingedge_fill_size'))
+    .height($r('app.integer.fadingedge_list_height'))
+      // TODO: 知识点: linearGradient 可以设置指定范围内的颜色渐变效果
+    .linearGradient({
+      angle: Const.OVERLAY_LINEAR_GRADIENT_ANGLE,
+      colors: [
+        [this.linearGradientBeginColor, Const.OVERLAY_LINEAR_GRADIENT_COLOR_POS[0]],
+        [Const.BEGIN_COLOR, Const.OVERLAY_LINEAR_GRADIENT_COLOR_POS[1]],
+        [Const.BEGIN_COLOR, Const.OVERLAY_LINEAR_GRADIENT_COLOR_POS[2]],
+        [this.linearGradientEndColor, Const.OVERLAY_LINEAR_GRADIENT_COLOR_POS[3]],
+      ]
+    })
+    .animation({
+      curve: Curve.Ease,
+      duration: Const.DURATION
+    })
+    .hitTestBehavior(HitTestMode.Transparent)
+    .visibility(this.isEdgeFading ? Visibility.Visible : Visibility.Hidden)
+}
+```
+通过list组件的onChange回调中计算渐变遮罩触发边缘渐变的改变。
+```typescript
+.onChange((index) => {
+  this.calculateOffset(index);
+  // index发生变化时，修改数组中对应的缩放系数
+  this.currentSwiperIndex = index;
+  ...
+  // index为第一张图时
+  if (this.currentSwiperIndex === 0) {
+    ...
+    // 第一张时的渐变遮罩色，仅右侧渐变
+    this.linearGradientBeginColor = Constants.BEGIN_COLOR;
+    this.linearGradientEndColor = Constants.END_COLOR;
+  } else {
+    ...
+  }
+  // index为最后一张图时，仅左侧渐变
+  if (this.currentSwiperIndex === this.scaleList.length - 1) {
+    ...
+    // 最后一张时的渐变遮罩色
+    this.linearGradientBeginColor = Constants.END_COLOR;
+    this.linearGradientEndColor = Constants.BEGIN_COLOR;
+  } else {
+    ...
+  }
+  // index为中间位置时，两侧都有边缘渐变效果
+  if (this.currentSwiperIndex != 0 && this.currentSwiperIndex != this.scaleList.length - 1) {
+    this.linearGradientBeginColor = Constants.END_COLOR;
+    this.linearGradientEndColor = Constants.END_COLOR;
+  }
+})
+```
+5.在事件onAnimationStart切换动画过程中通过Image模块相关能力，获取图片颜色平均值，使用effectKit库中的ColorPicker智能取色器进行颜色取值。
+```typescript
+const context = getContext(this);
+//获取resourceManager资源管理器
+const resourceMgr: resourceManager.ResourceManager = context.resourceManager;
+const fileData: Uint8Array = await resourceMgr.getMediaContent(this.imgData[targetIndex]);
+//获取图片的ArrayBuffer
+const buffer = fileData.buffer;
+//创建imageSource
+const imageSource: image.ImageSource = image.createImageSource(buffer);
+//创建pixelMap
+const pixelMap: image.PixelMap = await imageSource.createPixelMap();
+
+effectKit.createColorPicker(pixelMap, (err, colorPicker) => {
+  //读取图像主色的颜色值，结果写入Color
+  let color = colorPicker.getMainColorSync();
+})
+```
+同时通过接口animateTo开启背景颜色渲染的属性动画。全局界面开启沉浸式状态栏。
+```typescript
+animateTo({ duration: 500, curve: Curve.Linear, iterations: 1 }, () => {
+  //将取色器选取的color示例转换为十六进制颜色代码
+  this.bgColor = "#" + color.alpha.toString(16) + color.red.toString(16) + color.green.toString(16) + color.blue.toString(16);
+})
+```
+通过属性linearGradient设置背景色渲染方向以及渲染氛围。
+```typescript
+linearGradient({ 
+  // 渐变方向
+  angle: Constants.OVERLAY_LINEAR_GRADIENT_ANGLE,
+  // 渐变数组配置
+  colors: [
+    [this.linearGradientBeginColor, Constants.OVERLAY_LINEAR_GRADIENT_COLOR_POS[0]],
+    [Constants.BEGIN_COLOR, Constants.OVERLAY_LINEAR_GRADIENT_COLOR_POS[1]],
+    [Constants.BEGIN_COLOR, Constants.OVERLAY_LINEAR_GRADIENT_COLOR_POS[2]],
+    [this.linearGradientEndColor, Constants.OVERLAY_LINEAR_GRADIENT_COLOR_POS[3]],
+  ]
+})
+```
+
 
 ### 高性能知识点
 - 本示例使用了LazyForEach进行数据懒加载以降低内存占用。
@@ -257,23 +359,30 @@ Row() {
 ### 工程结构&模块类型
 
 ```shell
-cardswiperanimation            // har包
+cardswiperanimation                  // har包
  ├─components
  │  ├─mainpage
- │  │  └─ CardSwiper.ets       // 卡片滑动组件入口
+ │  │  └─ CardSwiper.ets             // 卡片滑动组件入口
  │  ├─model
- │  │  └─ CardModel.ets        // 定义卡片类型
+ │  │  └─ CardModel.ets              // 定义卡片类型
  │  ├─viewmodel
- │     └─ CardViewModel.ets    // 定义卡片组件
+ │     └─ CardSwiperComponent.ets    // 卡片组件滚动切换组件
+  │    └─ CardViewModel.ets          // 定义卡片组件
  ├─utils
- │  ├─ Constants.ets           // 常量数据
+ │  ├─ Constants.ets                 // 常量数据
 ```
 
 ### 模块依赖
 
 - [**routermodule**](../routermodule)
+- [**utils**](../../common/utils)
 
 ### 参考资料
 
-- [Swiper容器组件](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-container-swiper-0000001774121298)
-- [共享元素转场](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-shared-element-transition-0000001820999789)
+- [**Swiper容器组件**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-container-swiper-V5)
+- [**共享元素转场**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-transition-animation-geometrytransition-V5)
+- [**linearGradient**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-universal-attributes-gradient-color-V5#lineargradient)
+- [**overlay**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-universal-attributes-overlay-V5)
+- [**@ohos.multimedia.image(图片处理)**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-image-V5)
+- [**animationTo参考文档**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-explicit-animation-V5)
+- [**EffectKit**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/effect_kit-V5)
