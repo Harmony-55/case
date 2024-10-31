@@ -22,9 +22,9 @@ ohosPlugin.getNeedExecTargetServiceList().forEach(targetServices => {
   let bundleNameJson = JSON.parse(bundleNameData);
   // 判断target中name是否是tablet。
   if (curTargetName.startsWith('tablet')) {
-    bundleNameJson.app.bundleName = 'com.north.commonappdevelopmenttablet';
+    bundleNameJson.app.bundleName = 'com.north.casestablet';
   } else {
-    bundleNameJson.app.bundleName = 'com.north.commonappdevelopment';
+    bundleNameJson.app.bundleName = 'com.north.cases';
   }
   let outData = JSON.stringify(bundleNameJson, null, 2);
   fs.writeFileSync(bundleNamePath, outData);
