@@ -16,20 +16,28 @@ import hiAppEvent from '@ohos.hiviewdfx.hiAppEvent';
 import { PreferencesManager } from '../model/PreferencesManager';
 import { BUTTON_TEXT } from '../model/MockData';
 import { FaultDataSource } from '../model/DataSource';
-import { FunctionDescription, logger } from '@ohos/base';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { FunctionDescription } from '../utils/FunctionDescription';
+import { logger } from '../utils/Logger';
 
 const TAG: string = 'FaultLogger'; // 应用异常页面标识
 const DELAY_TIME: number = 3000; // 延时时间
 
 /**
- * 依次构建应用异常，应用退出后，进入本页面，等待订阅消息通知，待收到订阅消息后，通过EventSubscription.ets中的onReceive函数，接收到异常信息数据，
- * 并通过AppStorage.setOrCreate('appEventGroups',异常信息数据)双向绑定异常信息，@StorageLink('appEventGroups')接收订阅事件函数传递
- * 的事件组信息，调用getFaultMessage函数对信息进行处理，将处理后的信息通过this.faultDataSource.pushData(message)添加到懒加载数据源中
- * 并通过this.faultDataSource.persistenceStorage()执行持久化存储，最后通过使用LazyForEach将数据信息加载到页面上。
+ * 场景描述: 本示例介绍了通过应用事件打点hiAppEvent获取上一次应用异常信息的方法，主要分为应用崩溃、应用卡死以及系统查杀三种
+ *
+ * 推荐场景: 应用异常信息获取场景，如：调试应用等
+ *
+ * 核心组件:
+ * 1. FaultArea
+ * 2. FaultConstruction
+ *
+ * 实现步骤:
+ * 1. 依次构建应用异常，应用退出后，进入本页面，等待订阅消息通知，待收到订阅消息后，通过EventSubscription.ets中的onReceive函数，
+ * 接收到异常信息数据，并通过AppStorage.setOrCreate('appEventGroups',异常信息数据)双向绑定异常信息
+ * 2. @StorageLink('appEventGroups')接收订阅事件函数传递的事件组信息，调用getFaultMessage函数对信息进行处理，将处理后的信息
+ * 通过this.faultDataSource.pushData(message)添加到懒加载数据源中并通过this.faultDataSource.persistenceStorage()执行
+ * 持久化存储，最后通过使用LazyForEach将数据信息加载到页面上
  */
-
-@AppRouter({ name: "applicationexception/ApplicationExceptionView" })
 @Component
 export struct ApplicationExceptionView {
   // 初始化被点击的异常事件下标
@@ -46,7 +54,7 @@ export struct ApplicationExceptionView {
       FaultArea()
       // 构造异常组件
       FaultConstruction()
-    }.padding($r('app.string.ohos_id_card_padding_start'))
+    }.padding($r('app.string.application_exception_card_padding_start'))
   }
 }
 
@@ -105,7 +113,7 @@ struct FaultArea {
     List() {
       // 添加判断，如果异常信息集合的信息条数大于0，遍历异常信息
       if (this.faultDataSourceLength > 0) {
-        // 性能：动态加载数据场景可以使用LazyForEach遍历数据。https://developer.harmonyos.com/cn/docs/documentation/doc-guides-V3/arkts-rendering-control-lazyforeach-0000001524417213-V3
+        // 性能：动态加载数据场景可以使用LazyForEach遍历数据。https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-rendering-control-lazyforeach-V5
         LazyForEach(this.faultDataSource, (message: string) => {
           ListItem() {
             Text(message)
@@ -125,9 +133,9 @@ struct FaultArea {
     .width('100%')
     .height(300)
     .shadow(ShadowStyle.OUTER_DEFAULT_XS)
-    .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
-    .padding($r('app.string.ohos_id_card_padding_start'))
-    .margin({ top: $r('app.string.ohos_id_elements_margin_vertical_l') })
+    .borderRadius($r('app.string.application_exception_corner_radius_default_m'))
+    .padding($r('app.string.application_exception_card_padding_start'))
+    .margin({ top: $r('app.string.application_exception_elements_margin_vertical_l') })
   }
 }
 
@@ -159,8 +167,8 @@ struct FaultConstruction {
         Button(item)
           .type(ButtonType.Capsule)
           .size({ width: '100%' })
-          .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
-          .margin({ top: $r('app.string.ohos_id_elements_margin_vertical_m') })
+          .borderRadius($r('app.string.application_exception_corner_radius_default_m'))
+          .margin({ top: $r('app.string.application_exception_elements_margin_vertical_m') })
           .onClick(() => {
             // 触发异常标识
             this.faultSign = true;
@@ -175,6 +183,6 @@ struct FaultConstruction {
             }, DELAY_TIME)
           })
       }, (item: string) => JSON.stringify(item))
-    }.margin({ top: $r('app.string.ohos_id_elements_margin_vertical_l') })
+    }.margin({ top: $r('app.string.application_exception_elements_margin_vertical_l') })
   }
 }

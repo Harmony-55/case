@@ -163,6 +163,10 @@
     {
       "name": "editaddress_margin_left",
       "value": "23"
+    },
+    {
+      "name": "editaddress_one_percent",
+      "value": "100%"
     }
   ]
 }

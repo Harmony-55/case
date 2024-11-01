@@ -2,7 +2,7 @@
 
 ### 介绍
 
-开发应用沉浸式效果主要指通过调整状态栏、应用界面和导航条的显示效果来减少状态栏导航条等系统界面的突兀感，从而使用户获得最佳的UI体验。本案例分别针对Navigation、列表滑动、Web页、底部弹框等场景实现了沉浸式适配。
+开发应用沉浸式效果主要指通过调整状态栏、应用界面和导航条的显示效果来减少状态栏导航条等系统界面的突兀感，从而使用户获得最佳的UI体验。本案例分别针对Navigation、列表滑动、Web页、底部弹框等场景实现了沉浸式适配，且介绍了实现沉浸式适配的两种方案。
 
 ### 效果图预览
 
@@ -14,11 +14,17 @@
 2. 点击“Web页面沉浸式适配”按钮，展示Web页面沉浸式效果
 3. 点击“列表滑动沉浸式适配”按钮，展示列表滑动沉浸式效果
 4. 点击“底部弹框沉浸式适配”按钮，展示底部弹框沉浸式效果
+5. 点击“窗口全局布局方案”按钮，展示窗口全屏布局方案实现沉浸式效果
 
 ### 实现思路
-页面的显示区域，默认不与系统设置的非安全区域比如状态栏、导航栏区域重叠，默认情况下开发者开发的界面都被布局在安全区域内。而要实现沉浸式效果，则需要设置组件绘制内容突破安全区域的限制。目前系统提供了[expandSafeArea](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-universal-attributes-expand-safe-area-V5#expandsafearea)这个组件属性，
-通过设置该属性可支持组件在不改变布局情况下扩展其绘制区域至安全区外。沉浸式主要是针对状态栏和导航条这两种安全区的处理。
-#### Navigation沉浸式适配
+页面的显示区域，默认不与系统设置的非安全区域比如状态栏、导航栏区域重叠，默认情况下开发者开发的界面都被布局在安全区域内。而要实现沉浸式效果，则需要设置组件绘制内容突破安全区域的限制。目前系统提供了两种方案：
+1. [组件安全区方案](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/arkts-develop-apply-immersive-effects-V5#section202081847174413)
+2. [窗口全屏布局方案](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/arkts-develop-apply-immersive-effects-V5#section15671730447)(此方案比较适合整个应用进行沉浸式使用，单个页面沉浸式建议使用“组件安全区方案”)
+
+#### 两种方案的实现案例如下：
+##### 1、通过设置[expandSafeArea](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-universal-attributes-expand-safe-area-V5#expandsafearea)这个组件属性， 可支持组件在不改变布局情况下扩展其绘制区域至安全区外。
+
+###### Navigation沉浸式适配
 Navigation沉浸式一般就是整个页面、状态栏和导航条的背景颜色一致，只需要将父布局组件设置绘制延伸至状态栏和导航条即可。详情见[NavImmersive.ets](src/main/ets/view/NavImmersive.ets)。
 ```typescript
 build() {
@@ -38,7 +44,8 @@ build() {
   .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
 }
 ```
-#### Web沉浸式适配
+
+###### Web沉浸式适配
 Web场景则需要分为两块，title以及Web页，分别对其进行处理，然后在Web页中设置网页元素对安全区进行避让
 1. 设置title绘制延伸至状态栏。详情见[WebImmersive.ets](./src/main/ets/components/WebImmersive.ets)。
 ```typescript
@@ -71,7 +78,8 @@ Web({ src: $rawfile('example.html'), controller: this.controller })
     }
 </style>
 ```
-#### 列表滑动沉浸式适配
+
+###### 列表滑动沉浸式适配
 列表滑动场景也许要分两块。一块是父布局组件沉浸式，需要处理状态栏和导航条，一块则是List组件沉浸式，只需要处理导航条。
 1. 设置父布局组件绘制延伸到状态栏和导航条。[ListImmersive.ets](./src/main/ets/components/ListImmersive.ets)。
 ```typescript
@@ -95,8 +103,40 @@ List({ space: 20, initialIndex: 0 }) {
 // List组件的视窗范围扩展至导航条。
 .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
 ```
-#### 底部弹框沉浸式适配
-底部弹框沉浸式场景只需要处理导航条，但是与之前的场景都不同，需要获取导航条高度，手动对其进行避让。
+##### 2、通过设置[setWindowLayoutFullScreen()](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-window-V5#setwindowlayoutfullscreen9)这个接口实现窗口强制全屏布局，再通过接口getWindowAvoidArea()和on('avoidAreaChange')获取并动态监听安全区域的高度信息，手动进行避让。
+###### 窗口全屏布局方案沉浸式适配示例
+1. 设置窗口强制全屏布局。详情见[FullScreenImmersive.ets](src/main/ets/view/FullScreenImmersive.ets)。
+```typescript
+window.getLastWindow(getContext(), (err, windowClass) => {
+  ...
+  // 设置窗口强制全屏布局
+  windowClass.setWindowLayoutFullScreen(true);
+  ...
+})
+```
+2. 获取状态栏和导航条的高度。详情见[FullScreenImmersive.ets](src/main/ets/view/FullScreenImmersive.ets)。
+```typescript
+window.getLastWindow(getContext(), (err, windowClass) => {
+  ...
+  // 获取导航条高度
+  this.bottomHeight = windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR).bottomRect.height;
+  // 获取状态栏高度
+  this.topHeight = windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM).topRect.height;
+})
+```
+3. 对父组件设置padding，手动对安全区域进行避让。详情见[FullScreenImmersive.ets](src/main/ets/view/FullScreenImmersive.ets)。
+```typescript
+Column() {
+  ...
+}
+.height('100%')
+.width('100%')
+.backgroundColor($r('app.color.immersive_background_color'))
+// 设置padding避让状态栏及导航条
+.padding({ top: px2vp(this.topHeight), bottom: px2vp(this.bottomHeight) })
+```
+###### 底部弹框沉浸式适配
+底部弹框沉浸式场景只需要处理导航条，需要获取导航条高度，手动对其进行避让。
 1. 获取导航条的高度。详情见[ImmersiveDialog.ets](src/main/ets/dialog/ImmersiveDialog.ets)。
 ```typescript
 window.getLastWindow(getContext(), (err, data) => {
@@ -129,6 +169,12 @@ List({ space: 20, initialIndex: 0 }) {
 
 **不涉及**
 
+### FAQ
+1. 使用[窗口全屏布局方案](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/arkts-develop-apply-immersive-effects-V5#section15671730447)进行沉浸式适配时出现窗口跳动。
+   答：setWindowLayoutFullScreen接口是将窗口强制全屏化，也即是当应用设置这个接口时会对所有页面生效。因此该方案只适用于全应用进行沉浸式适配，且所有页面都采用此种方案。如果是单页面适配沉浸式，推荐使用[组件安全区方案](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/arkts-develop-apply-immersive-effects-V5#section202081847174413)。
+2. 列表滑动场景使用[窗口全屏布局方案](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/arkts-develop-apply-immersive-effects-V5#section15671730447)进行沉浸式适配时，尾项不从导航条底部出现。
+   答：列表滑动场景需特殊处理，父组件只需避让状态栏，也即是只需要设置padding-top，然后对list的尾项做一个对导航条的避让，也即是设置尾项的margin-bottom。
+
 ### 模块依赖
 
 [动态路由模块](../routermodule/src/main/ets/router)
@@ -145,6 +191,7 @@ immersive                                       // har类型
 |---|---ListImmersive.ets                       // 列表滑动沉浸式适配
 |---|---WebImmersive.ets                        // Web沉浸式适配
 |---|---NavImmersive.ets                        // Navigation场景沉浸式适配,也是沉浸式适配场景入口
+|---|---FullScreenImmersive.ets                 // 窗口全屏布局方案示例
 ```
 
 ### 参考资料
