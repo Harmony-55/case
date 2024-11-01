@@ -1388,7 +1388,7 @@
             }
           },
           {
-            "name": "Web长按自定义菜单",
+            "name": "Web自定义长按菜单案例",
             "id": "92",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/web_custom_menu.gif",
             "description": "本示例介绍了给Webview页面中可点击元素（超链接/图片）绑定长按/鼠标右击时的自定义菜单的方案。",
