@@ -15,6 +15,10 @@
     {
       "name": "dialog_immersive_adaption",
       "value": "弹框沉浸式适配"
+    },
+    {
+      "name": "full_screen_immersive_adaption",
+      "value": "窗口全屏布局方案"
     }
   ]
 }
