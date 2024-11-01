@@ -20,7 +20,9 @@ const COMMUNITY_TAB_BAR_INDEX: number = 2; // 初始化社区的tab下标
 const ARC_MARGIN_TOP: number = -15; // 圆弧的上外间距为-15
 
 /**
- * 使用自定义tab组件样例
+ * 功能描述：自定义tab组件样例
+ * 
+ * 推荐场景：需要使用tab和tabContent实现主页切换的场景
  *
  * 核心组件:
  * 1. CustomTabBar
@@ -46,19 +48,19 @@ export struct TabViewComponent {
             .padding(20)
         }
 
-        // 新品模块，可根据开发者实际业务替换TabContent中的布局
+        // 新闻模块，可根据开发者实际业务替换TabContent中的布局
         TabContent() {
           Text($r('app.string.custom_tab_news'))
             .fontSize($r('app.integer.custom_tab_title_font_size'))
         }
 
-        // 社区模块，可根据开发者实际业务替换TabContent中的布局
+        // 视频模块，可根据开发者实际业务替换TabContent中的布局
         TabContent() {
           Text($r("app.string.custom_tab_video"))
             .fontSize($r('app.integer.custom_tab_title_font_size'))
         }
 
-        // 购物车模块，可根据开发者实际业务替换TabContent中的布局
+        // 朋友圈模块，可根据开发者实际业务替换TabContent中的布局
         TabContent() {
           Text($r("app.string.custom_tab_friend"))
             .fontSize($r('app.integer.custom_tab_title_font_size'))
