@@ -39,32 +39,32 @@ export struct TabViewComponent {
   build() {
     Column() {
       Tabs({ index: this.selectedIndex, barPosition: BarPosition.End, controller: this.controller }) {
-        // 首页模块
+        // 首页模块，可根据开发者实际业务替换TabContent中的布局
         TabContent() {
           Text($r('app.string.custom_tab_home'))
             .fontSize($r('app.integer.custom_tab_title_font_size'))
             .padding(20)
         }
 
-        // 新品模块
+        // 新品模块，可根据开发者实际业务替换TabContent中的布局
         TabContent() {
           Text($r('app.string.custom_tab_news'))
             .fontSize($r('app.integer.custom_tab_title_font_size'))
         }
 
-        // 社区模块
+        // 社区模块，可根据开发者实际业务替换TabContent中的布局
         TabContent() {
           Text($r("app.string.custom_tab_video"))
             .fontSize($r('app.integer.custom_tab_title_font_size'))
         }
 
-        // 购物车模块
+        // 购物车模块，可根据开发者实际业务替换TabContent中的布局
         TabContent() {
           Text($r("app.string.custom_tab_friend"))
             .fontSize($r('app.integer.custom_tab_title_font_size'))
         }
 
-        // 我的模块
+        // 我的模块，可根据开发者实际业务替换TabContent中的布局
         TabContent() {
           Text($r('app.string.custom_tab_mine'))
             .fontSize($r('app.integer.custom_tab_title_font_size'))
