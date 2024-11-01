@@ -17,13 +17,13 @@ import promptAction from '@ohos.promptAction';
 import { IconAndDescription, Size } from '../model/Util';
 
 const Y_OFFSET130 = 130;
-const Y_OFFSET_TOP = 76;
+const Y_OFFSET_TOP = 70;
 const Y_OFFSET60 = 60;
 const Y_OFFSET50 = 50;
 const Y_OFFSET40 = 40;
 const Y_OFFSET20 = 20;
 const FULL_SIZE = 100;
-const RACE = 1.56;
+const RACE = 1.5;
 const BORDER_RADIUS = 8;
 const CARD_WIDTH = 150;
 const CARD_HEIGHT = 200;
@@ -54,22 +54,22 @@ export struct SlideToHideAndDisplaceComponent {
   iconsAndDescriptions1: IconAndDescription[] = [
     new IconAndDescription($r("app.media.slidetohideanddisplace_payment"),
       $r('app.string.slidetohideanddisplace_icon_and_description_11')),
-    new IconAndDescription($r("app.media.slidetohideanddisplace_payment"),
+    new IconAndDescription($r("app.media.slidetohideanddisplace_good"),
       $r('app.string.slidetohideanddisplace_icon_and_description_12')),
-    new IconAndDescription($r("app.media.slidetohideanddisplace_payment"),
+    new IconAndDescription($r("app.media.slidetohideanddisplace_comments"),
       $r('app.string.slidetohideanddisplace_icon_and_description_13')),
-    new IconAndDescription($r("app.media.slidetohideanddisplace_payment"),
+    new IconAndDescription($r("app.media.slidetohideanddisplace_more"),
       $r('app.string.slidetohideanddisplace_icon_and_description_14'))
   ]
   // 粉丝/收藏/关注/历史相关的栏目的图标和描述的数据列表
   iconsAndDescriptions2: IconAndDescription[] = [
-    new IconAndDescription($r("app.media.slidetohideanddisplace_payment"),
+    new IconAndDescription($r("app.media.slidetohideanddisplace_fans"),
       $r('app.string.slidetohideanddisplace_icon_and_description_21')),
-    new IconAndDescription($r("app.media.slidetohideanddisplace_payment"),
+    new IconAndDescription($r("app.media.slidetohideanddisplace_highlights"),
       $r('app.string.slidetohideanddisplace_icon_and_description_22')),
-    new IconAndDescription($r("app.media.slidetohideanddisplace_payment"),
+    new IconAndDescription($r("app.media.slidetohideanddisplace_favor"),
       $r('app.string.slidetohideanddisplace_icon_and_description_23')),
-    new IconAndDescription($r("app.media.slidetohideanddisplace_payment"),
+    new IconAndDescription($r("app.media.slidetohideanddisplace_history"),
       $r('app.string.slidetohideanddisplace_icon_and_description_24'))
   ]
   // 商品会场的图标和描述的数据列表
@@ -164,11 +164,11 @@ export struct SlideToHideAndDisplaceComponent {
     })
   }
 
-  // 橘子购物节会场
+
   @Builder
   shoppingVenue() {
     Column() {
-      Text($r('app.string.slidetohideanddisplace_orange_shopping_festival'))
+      Text($r("app.string.slidetohideanddisplace_guess_your_like"))
         .fontSize($r('app.integer.slidetohideanddisplace_margin_mid'))
         .fontColor($r('app.color.slidetohideanddisplace_shopping'))
         .width($r('app.string.slidetohideanddisplace_size_full'))
@@ -207,10 +207,13 @@ export struct SlideToHideAndDisplaceComponent {
   build() {
     Column() {
       Row() {
-        Text($r('app.string.slidetohideanddisplace_back'))
+        Text('VIP')
           .onClick(() => {
-            promptAction.showToast({ message: $r('app.string.slidetohideanddisplace_back') });
+            promptAction.showToast({ message: $r('app.string.slidetohideanddisplace_vip') });
           })
+          .fontWeight(FontWeight.Bolder)
+          .fontSize($r('app.integer.slidetohideanddisplace_vip_font_size'))
+          .fontColor($r('app.color.slidetohideanddisplace_member2'))
         Text($r("app.string.slidetohideanddisplace_user_name"))
           .margin({ left: $r('app.integer.slidetohideanddisplace_margin_large') })
           .opacity(this.userNameOpacity) // userNameOpacity控制顶部用户名的透明度
@@ -323,9 +326,6 @@ export struct SlideToHideAndDisplaceComponent {
     }
     .width($r('app.string.slidetohideanddisplace_size_full'))
     .padding($r('app.integer.slidetohideanddisplace_margin_default'))
-    .linearGradient({
-      angle: 180, // 渐变方向为从上到下
-      colors: [[0xffffff, 0.0], [0xfff1f1, 0.2], [0xffdddd, 0.8], [0xffffff, 1.0]] // 优化底部视觉效果
-    })
+    .backgroundColor('#F1F3F5')
   }
 }

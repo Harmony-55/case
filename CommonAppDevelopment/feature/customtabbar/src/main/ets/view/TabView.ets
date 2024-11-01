@@ -54,13 +54,13 @@ export struct TabViewComponent {
 
         // 社区模块
         TabContent() {
-          Text($r('app.string.custom_tab_community'))
+          Text($r("app.string.custom_tab_video"))
             .fontSize($r('app.integer.custom_tab_title_font_size'))
         }
 
         // 购物车模块
         TabContent() {
-          Text($r('app.string.custom_tab_shopping_cart'))
+          Text($r("app.string.custom_tab_friend"))
             .fontSize($r('app.integer.custom_tab_title_font_size'))
         }
 
@@ -178,8 +178,9 @@ struct TabItem {
 
       Text(TABINFO[this.tabBarIndex].title)
         .fontSize($r('app.integer.custom_tab_text_font_size'))
+        .fontWeight(FontWeight.Bold)
         .fontColor(this.selectedIndex === this.tabBarIndex ? $r('app.color.custom_tab_selected_text_color') :
-        Color.Black)
+        $r('app.color.custom_tab_text_color'))
     }
     .width($r('app.integer.custom_tab_height_size'))
     .onClick(() => {
