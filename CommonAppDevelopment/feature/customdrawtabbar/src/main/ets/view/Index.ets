@@ -41,7 +41,7 @@ export struct CustomDrawTabbarComponent {
       selectImage: $r("app.media.tab_community")
     },
     {
-      text: $r("app.string.custom_tab_shopping_cart"),
+      text: $r("app.string.custom_tab_friend"),
       image: $r("app.media.tab_cart"),
       selectImage: $r("app.media.tab_community")
     },
