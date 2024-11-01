@@ -147,6 +147,10 @@
     {
       "name": "operate_rdb_in_taskpool_search_text",
       "value": "搜索"
+    },
+    {
+      "name": "operate_rdb_in_taskpool_one_hundred_percent",
+      "value": "100%"
     }
   ]
 }

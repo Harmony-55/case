@@ -13,8 +13,8 @@
       "value": "满意度调查"
     },
     {
-      "name": "slidetohideanddisplace_back",
-      "value": "返回"
+      "name": "slidetohideanddisplace_vip",
+      "value": "VIP"
     },
     {
       "name": "slidetohideanddisplace_member_services",
@@ -58,19 +58,19 @@
     },
     {
       "name": "slidetohideanddisplace_icon_and_description_31",
-      "value": "主会场"
+      "value": "聚焦热点"
     },
     {
       "name": "slidetohideanddisplace_icon_and_description_32",
-      "value": "抢神券"
+      "value": "朋友推荐"
     },
     {
       "name": "slidetohideanddisplace_icon_and_description_33",
-      "value": "直播主会场"
+      "value": "新闻直通"
     },
     {
       "name": "slidetohideanddisplace_icon_and_description_34",
-      "value": "一亿补贴"
+      "value": "摄影分享"
     },
     {
       "name": "slidetohideanddisplace_size_ninety_percent",
@@ -101,8 +101,8 @@
       "value": "权益中心"
     },
     {
-      "name": "slidetohideanddisplace_orange_shopping_festival",
-      "value": "橘子购物节"
+      "name": "slidetohideanddisplace_guess_your_like",
+      "value": "猜你喜欢"
     },
     {
       "name": "slidetohideanddisplace_settings",

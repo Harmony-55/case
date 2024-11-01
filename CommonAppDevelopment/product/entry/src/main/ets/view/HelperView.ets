@@ -69,8 +69,9 @@ export struct HelperView {
 
   build() {
     Column() {
-      Image($r("app.media.ic_public_help"))
-        .width($r('app.integer.helper_help_image_size'))
+      Text('源码网页')
+        .fontSize(16)
+        .fontWeight(FontWeight.Medium)
         .backgroundColor($r('app.color.nav_destination_title_image_background_color'))
         .offset({ x: this.helperIconOffset.currentX, y: this.helperIconOffset.currentY })
         .gesture(
@@ -98,7 +99,6 @@ export struct HelperView {
           scrollSizeMode: ScrollSizeMode.CONTINUOUS
         })
     }
-    .width($r('app.integer.helper_width'))
     .backgroundColor('#E5E7E9')
     .borderRadius($r('app.integer.helper_border_radius'))
   }

@@ -15,8 +15,10 @@
 
 export class Constants {
   static readonly NUMBER_1: number = 1;
+  static readonly NUMBER_2: number = 1;
   static readonly NUMBER_6: number = 6;
   static readonly NUMBER_10: number = 10;
+  static readonly NUMBER_20: number = 20;
   static readonly NUMBER_16: number = 16;
   static readonly NUMBER_17: number = 17;
   static readonly NUMBER_700: number = 700;

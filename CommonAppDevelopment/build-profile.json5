@@ -10,7 +10,7 @@
       {
         "name": "tablet_product",
         // 定义tablet版本的包名
-        "bundleName": "com.north.commonappdevelopmenttablet",
+        "bundleName": "com.north.casestablet",
         // 定义tablet版本的签名文件信息
         "signingConfig": "tablet",
         "compatibleSdkVersion": '5.0.0(12)',
@@ -642,8 +642,12 @@
       "srcPath": "./feature/immersive",
     },
     {
+      "name": "containernestedslide",
+      "srcPath": "./feature/containernestedslide"
+    },
+    {
       "name": "advertisingpage",
-      "srcPath": "./feature/advertisingpage",
+      "srcPath": "./feature/advertisingpage"
     }
   ]
 }

@@ -14,6 +14,7 @@
  */
 
 import { ImmersiveDialog } from "../dialog/ImmersiveDialog";
+import { FullScreenImmersive } from "./FullScreenImmersive";
 import { ListImmersive } from "./ListImmersive";
 import { WebImmersive } from "./WebImmersive";
 
@@ -22,16 +23,18 @@ import { WebImmersive } from "./WebImmersive";
  *         本模块分别针对Navigation、列表滑动、Web页、底部弹框等场景实现了沉浸式适配。
  *
  * 核心组件:
- * 1. NavImmersive: Navigation场景沉浸式适配
- * 2. WebImmersive: Web场景沉浸式适配
- * 3. ListImmersive: 列表滑动场景沉浸式适配
+ * 1. NavImmersive: Navigation场景沉浸式适配(组件安全区方案)
+ * 2. WebImmersive: Web场景沉浸式适配(组件安全区方案)
+ * 3. ListImmersive: 列表滑动场景沉浸式适配(组件安全区方案)
  * 4. ImmersiveDialog: 底部弹框沉浸式适配
+ * 5. FullScreenImmersive：窗口全屏布局方案示例
  *
  * 实现步骤:
- * 1. 通过组件属性expandSafeArea设置父布局绘制延伸至状态栏和导航条
- * 2. 使用WebImmersive组件展示Web场景沉浸式
- * 3. 使用ListImmersive组件展示列表滑动场景沉浸式
+ * 1. 通过组件属性expandSafeArea设置父布局绘制延伸至状态栏和导航条(组件安全区方案)
+ * 2. 使用WebImmersive组件展示Web场景沉浸式(组件安全区方案)
+ * 3. 使用ListImmersive组件展示列表滑动场景沉浸式(组件安全区方案)
  * 4. 使用ImmersiveDialog展示底部弹框场景沉浸式
+ * 5. 使用FullScreenImmersive展示窗口全屏布局方案实现沉浸式
  */
 @Component
 export struct NavImmersive {
@@ -43,7 +46,7 @@ export struct NavImmersive {
     cancel: () => {
       this.dialogController?.close();
     },
-    isModal: false,
+    isModal: true,
     alignment: DialogAlignment.Bottom,
     customStyle: true
   });
@@ -55,6 +58,8 @@ export struct NavImmersive {
         WebImmersive()
       } else if (name === 'ListImmersive') {
         ListImmersive()
+      } else {
+        FullScreenImmersive()
       }
     }
     .hideTitleBar(true)
@@ -97,6 +102,18 @@ export struct NavImmersive {
           Button($r('app.string.dialog_immersive_adaption'))
             .onClick(() => {
               this.dialogController?.open();
+            })
+            .width($r('app.integer.integer_230'))
+            .type(ButtonType.Normal)
+            .backgroundColor(Color.White)
+            .height($r('app.integer.integer_50'))
+            .borderRadius($r('app.integer.integer_5'))
+            .fontColor(Color.Black)
+            .margin({ bottom: $r('app.integer.integer_20') })
+          // 跳转至窗口全屏布局方案实现沉浸式示例
+          Button($r('app.string.full_screen_immersive_adaption'))
+            .onClick(() => {
+              this.navPathStack.pushPathByName("FullScreenImmersive", null);
             })
             .width($r('app.integer.integer_230'))
             .type(ButtonType.Normal)

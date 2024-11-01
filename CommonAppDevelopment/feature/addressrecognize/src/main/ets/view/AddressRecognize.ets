@@ -25,7 +25,6 @@ import { ImageEditParam } from '../models/ImageEditParam';
 import { ImageEdit } from './ImageEdit';
 import { image } from '@kit.ImageKit';
 import { DialogUtil, DialogBuilderParam, DialogTypeEnum } from '@lvnanqing/lvdialog';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { cameraPicker } from '@kit.CameraKit';
 import { camera } from '@kit.CameraKit';
 import { CommonConstants } from '../common/CommonConstants';
@@ -35,8 +34,20 @@ function imageEditDialogBuilder(param: DialogBuilderParam) {
   ImageEdit({ param: param })
 }
 
-
-@AppRouter({ name: "addressrecognize/AddressRecognize" })
+/**
+ * 场景描述: 本示例使用CoreVisionKit智能识别图片中的文字，并使用NaturalLanguageKit自然语言处理工具集将识别的文字智能转换为姓名、手机、地址等信息
+ *
+ * 推荐场景: 扫描图片获取图片内文字场景，如：文本扫描、快递地址识别等
+ *
+ * 核心组件:
+ * 1. AddressRecognize.addressPanel
+ *
+ * 实现步骤:
+ * 1. 点击【从相册选择】打开图库，选择一张带有地址信息的照片，选择完照片打开照片裁剪弹窗界面。也可以选择拍照获取带地址的图片
+ * 2. 加载选择的图片，使用Cavas绘制蒙层、裁剪框等
+ * 3. 点击完成。调用pixelMap.crop完成图片裁剪，将裁剪后的pixelMap返回到主页面进行识别
+ * 4. 调用AI接口智能将文本内容转换为姓名、电话、地址等信息，填充到联系人信息
+ */
 @Component
 export struct AddressRecognize {
   @State bottomHeight: number = 0; // 底部系统导航栏高度
@@ -67,37 +78,37 @@ export struct AddressRecognize {
   @Builder
   builderMenus() {
     Column() {
-      Text($r('app.string.take_photo_button'))
-        .margin($r('app.integer.length_ten'))
-        .fontSize($r('app.integer.font_size_16'))
+      Text($r('app.string.addressrecognize_take_photo_button'))
+        .margin($r('app.integer.addressrecognize_length_ten'))
+        .fontSize($r('app.integer.addressrecognize_font_size_16'))
         .onClick(() => {
           this.showMenu = false;
           this.takePhoto();
         })
 
-      Divider().height(CommonConstants.DIVIDER_HEIGHT).color($r('app.color.divider_color'));
+      Divider().height(CommonConstants.DIVIDER_HEIGHT).color($r('app.color.addressrecognize_divider_color'));
 
-      Text($r('app.string.picker_button'))
-        .margin($r('app.integer.length_ten'))
-        .fontSize($r('app.integer.font_size_16'))
+      Text($r('app.string.addressrecognize_picker_button'))
+        .margin($r('app.integer.addressrecognize_length_ten'))
+        .fontSize($r('app.integer.addressrecognize_font_size_16'))
         .onClick(() => {
           this.showMenu = false;
           this.imagePicker();
         })
 
-      Divider().height(CommonConstants.DIVIDER_HEIGHT).color($r('app.color.divider_color'));
+      Divider().height(CommonConstants.DIVIDER_HEIGHT).color($r('app.color.addressrecognize_divider_color'));
 
-      Text($r('app.string.cancel_button'))
-        .margin($r('app.integer.length_ten'))
-        .fontSize($r('app.integer.font_size_16'))
+      Text($r('app.string.addressrecognize_cancel_button'))
+        .margin($r('app.integer.addressrecognize_length_ten'))
+        .fontSize($r('app.integer.addressrecognize_font_size_16'))
         .onClick(() => {
           this.showMenu = false;
         })
 
-      Divider().height(CommonConstants.DIVIDER_HEIGHT).color($r('app.color.divider_color'));
+      Divider().height(CommonConstants.DIVIDER_HEIGHT).color($r('app.color.addressrecognize_divider_color'));
     }
-    .width($r('app.string.width_percent_full'))
-    .height($r('app.integer.menu_height'))
+    .width($r('app.string.addressrecognize_width_percent_full'))
+    .height($r('app.integer.addressrecognize_menu_height'))
   }
 
   /**
@@ -106,7 +117,7 @@ export struct AddressRecognize {
   saveAddress(): void {
     if (!this.name || this.name === '') {
       promptAction.showToast({
-        message: $r('app.string.name_null_msg'),
+        message: $r('app.string.addressrecognize_name_null_msg'),
         duration: CommonConstants.TOAST_DURATION,
         textColor: Color.Red
       });
@@ -114,7 +125,7 @@ export struct AddressRecognize {
     }
     if (!this.phone || this.phone === '') {
       promptAction.showToast({
-        message: $r('app.string.tel_null_msg'),
+        message: $r('app.string.addressrecognize_tel_null_msg'),
         duration: CommonConstants.TOAST_DURATION,
         textColor: Color.Red
       });
@@ -122,14 +133,14 @@ export struct AddressRecognize {
     }
     if (!this.address || this.address === '') {
       promptAction.showToast({
-        message: $r('app.string.address_null_msg'),
+        message: $r('app.string.addressrecognize_address_null_msg'),
         duration: CommonConstants.TOAST_DURATION,
         textColor: Color.Red
       });
       return;
     }
     promptAction.showToast({
-      message: $r('app.string.save_success'),
+      message: $r('app.string.addressrecognize_save_success'),
       duration: CommonConstants.TOAST_DURATION,
       textColor: Color.Green
     });
@@ -146,7 +157,7 @@ export struct AddressRecognize {
     }).catch((err: BusinessError) => {
       console.error(`getEntity errorCode: ${err.code} errorMessage: ${err.message}`);
       promptAction.showToast({
-        message: $r('app.string.recognize_fail_text'),
+        message: $r('app.string.addressrecognize_recognize_fail_text'),
         duration: CommonConstants.TOAST_DURATION
       });
       //清除loading
@@ -161,7 +172,7 @@ export struct AddressRecognize {
   recognizeImageToText(pixelMap: image.PixelMap) {
     if (!pixelMap) {
       promptAction.showToast({
-        message: $r('app.string.recognize_image_fail_text'),
+        message: $r('app.string.addressrecognize_recognize_image_fail_text'),
         duration: CommonConstants.TOAST_DURATION
       });
       // 清除loading
@@ -187,7 +198,7 @@ export struct AddressRecognize {
           });
       } catch (e) {
         promptAction.showToast({
-          message: $r('app.string.recognize_fail_text'),
+          message: $r('app.string.addressrecognize_recognize_fail_text'),
           duration: CommonConstants.TOAST_DURATION
         });
       } finally {
@@ -210,7 +221,7 @@ export struct AddressRecognize {
         onConfirm: (isCloseDialog?: boolean, data?: ESObject) => {
           if (isCloseDialog) {
             DialogUtil.closeCustomDialogById(this.dialogId);
-            loading($r('app.string.recognize_text')).then((loadingId) => {
+            loading($r('app.string.addressrecognize_recognize_text')).then((loadingId) => {
               this.loadingId = loadingId;
               this.recognizeImageToText(data);
             });
@@ -254,7 +265,7 @@ export struct AddressRecognize {
       // 清除loading
       setTimeout(() => {
         promptAction.showToast({
-          message: $r('app.string.recognize_fail_text'),
+          message: $r('app.string.addressrecognize_recognize_fail_text'),
           duration: CommonConstants.TOAST_DURATION
         });
         clearLoading(this.loadingId);
@@ -308,13 +319,13 @@ export struct AddressRecognize {
   recognizeAddress(): void {
     if (!this.recognizeText) {
       promptAction.showToast({
-        message: $r('app.string.address_recognize_toast'),
+        message: $r('app.string.addressrecognize_address_recognize_toast'),
         duration: CommonConstants.TOAST_DURATION,
         textColor: Color.Red
       });
       return;
     }
-    loading($r('app.string.recognize_text')).then((loadingId) => {
+    loading($r('app.string.addressrecognize_recognize_text')).then((loadingId) => {
       this.loadingId = loadingId;
       this.doEntityRecognition();
     });
@@ -324,8 +335,8 @@ export struct AddressRecognize {
     Column() {
       TitleBar({ isShowPanel: $isShowPanel })
     }
-    .width($r('app.string.width_percent_full'))
-    .height($r('app.string.width_percent_full'))
+    .width($r('app.string.addressrecognize_width_percent_full'))
+    .height($r('app.string.addressrecognize_width_percent_full'))
     .justifyContent(FlexAlign.SpaceBetween)
     .bindSheet($$this.isShowPanel, this.addressPanel())
   }
@@ -336,13 +347,13 @@ export struct AddressRecognize {
       Column({ space: CommonConstants.SPACE_GAP_24 }) {
         //标题行
         Row() {
-          Text($r('app.string.page_title'))
-            .width($r('app.string.width_percent_full'))
-            .fontSize($r('app.integer.font_size_16'))
+          Text($r('app.string.addressrecognize_page_title'))
+            .width($r('app.string.addressrecognize_width_percent_full'))
+            .fontSize($r('app.integer.addressrecognize_font_size_16'))
             .textAlign(TextAlign.Center)
             .fontWeight(FontWeight.Medium)
-        }.width($r('app.string.width_percent_full'))
-        .height($r('app.integer.title_height'))
+        }.width($r('app.string.addressrecognize_width_percent_full'))
+        .height($r('app.integer.addressrecognize_title_height'))
         .backgroundColor(Color.White)
 
         // 输入、识别地址
@@ -350,23 +361,23 @@ export struct AddressRecognize {
           // subtitle
           Row({ space: CommonConstants.SPACE_GAP_4 }) {
             Image($r('app.media.ic_public_text'))
-              .fillColor($r('app.color.orange'))
-              .width($r('app.integer.icon_size_lg'))
+              .fillColor($r('app.color.addressrecognize_orange'))
+              .width($r('app.integer.addressrecognize_icon_size_lg'))
               .aspectRatio(1)
-            Text($r('app.string.copy'))
-              .fontSize($r('app.integer.font_size_12'))
-              .fontColor($r('app.color.orange'))
+            Text($r('app.string.addressrecognize_copy'))
+              .fontSize($r('app.integer.addressrecognize_font_size_12'))
+              .fontColor($r('app.color.addressrecognize_orange'))
           }
-          .width($r('app.string.width_percent_full'))
+          .width($r('app.string.addressrecognize_width_percent_full'))
 
           Column() {
-            TextArea({ text: this.recognizeText, placeholder: $r('app.string.address_placeholder') })
-              .placeholderFont({ size: $r('app.integer.font_size_12') })
-              .fontSize($r('app.integer.font_size_12'))
+            TextArea({ text: this.recognizeText, placeholder: $r('app.string.addressrecognize_address_placeholder') })
+              .placeholderFont({ size: $r('app.integer.addressrecognize_font_size_12') })
+              .fontSize($r('app.integer.addressrecognize_font_size_12'))
               .maxLength(CommonConstants.ADDRESS_MAX_LENGTH)
-              .height($r('app.integer.address_text_area_height'))
-              .width($r('app.string.width_percent_full'))
-              .padding($r('app.integer.padding_6'))
+              .height($r('app.integer.addressrecognize_address_text_area_height'))
+              .width($r('app.string.addressrecognize_width_percent_full'))
+              .padding($r('app.integer.addressrecognize_padding_6'))
               .backgroundColor(Color.White)
               .onChange((value: string) => {
                 this.recognizeText = value;
@@ -376,48 +387,48 @@ export struct AddressRecognize {
               Button() {
                 Row({ space: CommonConstants.SPACE_GAP_2 }) {
                   Image($r('app.media.ic_public_camera'))
-                    .width($r('app.integer.icon_size_md'))
+                    .width($r('app.integer.addressrecognize_icon_size_md'))
                     .aspectRatio(1)
-                  Text($r('app.string.recognize_image_button'))
-                    .fontSize($r('app.integer.font_size_12'))
+                  Text($r('app.string.addressrecognize_recognize_image_button'))
+                    .fontSize($r('app.integer.addressrecognize_font_size_12'))
                     .fontColor(Color.Black)
                 }
-                .padding({ left: $r('app.integer.padding_6'), right: $r('app.integer.padding_6') })
-                .height($r('app.integer.recognize_button_height'))
+                .padding({ left: $r('app.integer.addressrecognize_padding_6'), right: $r('app.integer.addressrecognize_padding_6') })
+                .height($r('app.integer.addressrecognize_recognize_button_height'))
 
               }
               .type(ButtonType.Normal)
-              .backgroundColor($r('app.color.secondary'))
-              .borderColor($r('app.color.recognize_background'))
+              .backgroundColor($r('app.color.addressrecognize_secondary'))
+              .borderColor($r('app.color.addressrecognize_recognize_background'))
               .onClick(() => {
                 this.showMenu = true;
               })
               .borderWidth(CommonConstants.MIN_BORDER_WIDTH)
-              .borderRadius($r('app.integer.border_radius_sm'))
+              .borderRadius($r('app.integer.addressrecognize_border_radius_sm'))
               .bindSheet($$this.showMenu, this.builderMenus(), {
-                height: $r('app.integer.bind_sheet_height'),
+                height: $r('app.integer.addressrecognize_bind_sheet_height'),
                 backgroundColor: Color.White,
                 showClose: false
               })
 
-              Button($r('app.string.transfer_address_button'))
-                .height($r('app.integer.recognize_button_height'))
-                .fontSize($r('app.integer.font_size_12'))
+              Button($r('app.string.addressrecognize_transfer_address_button'))
+                .height($r('app.integer.addressrecognize_recognize_button_height'))
+                .fontSize($r('app.integer.addressrecognize_font_size_12'))
                 .type(ButtonType.Normal)
                 .fontColor(Color.White)
-                .backgroundColor($r('app.color.orange'))
-                .borderRadius($r('app.integer.border_radius_sm'))
+                .backgroundColor($r('app.color.addressrecognize_orange'))
+                .borderRadius($r('app.integer.addressrecognize_border_radius_sm'))
                 .onClick(() => {
                   this.recognizeAddress();
                 })
             }
             .justifyContent(FlexAlign.SpaceBetween)
-            .width($r('app.string.width_percent_full'))
+            .width($r('app.string.addressrecognize_width_percent_full'))
           }
-          .borderRadius($r('app.integer.border_radius_md'))
+          .borderRadius($r('app.integer.addressrecognize_border_radius_md'))
           .borderWidth(1)
-          .borderColor($r('app.color.orange'))
-          .padding($r('app.integer.padding_12'))
+          .borderColor($r('app.color.addressrecognize_orange'))
+          .padding($r('app.integer.addressrecognize_padding_12'))
         }
 
 
@@ -427,34 +438,34 @@ export struct AddressRecognize {
             UserInfoTextInput({
               text: this.name,
               contentType: ContentType.PERSON_FULL_NAME,
-              label: $r('app.string.input_placeholder_name'),
+              label: $r('app.string.addressrecognize_input_placeholder_name'),
               index: 0
             })
-            Divider().height(CommonConstants.DIVIDER_HEIGHT).color($r('app.color.divider_color'));
+            Divider().height(CommonConstants.DIVIDER_HEIGHT).color($r('app.color.addressrecognize_divider_color'));
           }
 
           Column() {
             UserInfoTextInput({
               text: this.phone,
               contentType: ContentType.PHONE_NUMBER,
-              label: $r('app.string.input_placeholder_tel'),
+              label: $r('app.string.addressrecognize_input_placeholder_tel'),
               index: 1
             })
-            Divider().height(CommonConstants.DIVIDER_HEIGHT).color($r('app.color.divider_color'));
+            Divider().height(CommonConstants.DIVIDER_HEIGHT).color($r('app.color.addressrecognize_divider_color'));
           }
 
           Column() {
             UserInfoTextInput({
               text: this.address,
               contentType: ContentType.FORMAT_ADDRESS,
-              label: $r('app.string.input_placeholder_address'),
+              label: $r('app.string.addressrecognize_input_placeholder_address'),
               index: 2
             })
-            Divider().height(CommonConstants.DIVIDER_HEIGHT).color($r('app.color.divider_color'));
+            Divider().height(CommonConstants.DIVIDER_HEIGHT).color($r('app.color.addressrecognize_divider_color'));
           }
         }
-        .width($r('app.string.width_percent_full'))
-        .borderRadius($r('app.integer.length_ten'))
+        .width($r('app.string.addressrecognize_width_percent_full'))
+        .borderRadius($r('app.integer.addressrecognize_length_ten'))
         .backgroundColor(Color.White)
       }
 
@@ -464,24 +475,24 @@ export struct AddressRecognize {
       Column() {
         // 保存按钮
         Row() {
-          Button($r('app.string.ok_button'))
-            .width($r('app.integer.bottom_button_width'))
+          Button($r('app.string.addressrecognize_ok_button'))
+            .width($r('app.integer.addressrecognize_bottom_button_width'))
             .backgroundColor(Color.Red)
             .onClick(() => {
               this.saveAddress();
             })
         }
-        .width($r('app.string.width_percent_full'))
-        .height($r('app.integer.bottom_row_height'))
+        .width($r('app.string.addressrecognize_width_percent_full'))
+        .height($r('app.integer.addressrecognize_bottom_row_height'))
         .backgroundColor(Color.White)
-        .margin({ top: $r('app.integer.length_twenty') })
+        .margin({ top: $r('app.integer.addressrecognize_length_twenty') })
         .justifyContent(FlexAlign.Center)
       }
       .justifyContent(FlexAlign.End)
     }
-    .padding({ left: $r('app.integer.padding_24'), right: $r('app.integer.padding_24') })
+    .padding({ left: $r('app.integer.addressrecognize_padding_24'), right: $r('app.integer.addressrecognize_padding_24') })
     .backgroundColor(Color.White)
-    .height($r('app.string.width_percent_full'))
+    .height($r('app.string.addressrecognize_width_percent_full'))
   }
 }
 
@@ -497,10 +508,10 @@ struct UserInfoTextInput {
   build() {
     Stack({ alignContent: Alignment.Center }) {
       TextInput({ text: this.text })
-        .width($r('app.string.width_percent_full'))
+        .width($r('app.string.addressrecognize_width_percent_full'))
         .backgroundColor(Color.White)
         .contentType(this.contentType)
-        .padding({ left: $r('app.integer.padding_12'), top: 0, bottom: 0 })
+        .padding({ left: $r('app.integer.addressrecognize_padding_12'), top: 0, bottom: 0 })
         .selectionMenuHidden(true)
         .onChange((value: string) => {
           this.text = value;
@@ -521,7 +532,7 @@ struct UserInfoTextInput {
         })
       Text() {
         Span('*')
-          .fontColor($r('app.color.orange'))
+          .fontColor($r('app.color.addressrecognize_orange'))
           .baselineOffset(new LengthMetrics(-2, LengthUnit.VP))
         Span(this.label)
           .baselineOffset(new LengthMetrics(0, LengthUnit.VP))
@@ -538,12 +549,12 @@ struct UserInfoTextInput {
         centerY: -80
       })
       .animation({ duration: CommonConstants.ANIMATION_DURATION })
-      .height(this.index === this.currentIndex ? $r('app.integer.recognize_button_height') : undefined)
-      .width($r('app.string.width_percent_full'))
+      .height(this.index === this.currentIndex ? $r('app.integer.addressrecognize_recognize_button_height') : undefined)
+      .width($r('app.string.addressrecognize_width_percent_full'))
       .hitTestBehavior(HitTestMode.Transparent)
       .fontColor($r('sys.color.ohos_id_color_text_secondary'))
-      .padding({ left: $r('app.integer.padding_12') })
-    }.height($r('app.integer.textinput_height'))
+      .padding({ left: $r('app.integer.addressrecognize_padding_12') })
+    }.height($r('app.integer.addressrecognize_textinput_height'))
   }
 }
 
@@ -555,27 +566,27 @@ struct TitleBar {
   labelText(src: Resource, desc: Resource, click?: () => void) {
     Row() {
       Image(src)
-        .width($r('app.integer.icon_size_lg'))
+        .width($r('app.integer.addressrecognize_icon_size_lg'))
         .aspectRatio(1)
-        .fillColor($r('app.color.orange'))
+        .fillColor($r('app.color.addressrecognize_orange'))
       Text(desc)
-        .fontSize($r('app.integer.font_size_16'))
-        .fontColor($r('app.color.orange'))
+        .fontSize($r('app.integer.addressrecognize_font_size_16'))
+        .fontColor($r('app.color.addressrecognize_orange'))
     }.onClick(click)
   }
 
   build() {
     Row({ space: CommonConstants.SPACE_GAP_12 }) {
-      Text($r('app.string.deliveryAddress'))
-        .fontSize($r('app.integer.font_size_16'))
+      Text($r('app.string.addressrecognize_deliveryAddress'))
+        .fontSize($r('app.integer.addressrecognize_font_size_16'))
         .fontWeight(FontWeight.Medium)
       Blank()
-      this.labelText($r('app.media.ic_public_edit'), $r('app.string.editAddress'),)
-      this.labelText($r('app.media.ic_public_add'), $r('app.string.addAddress'), () => {
+      this.labelText($r('app.media.ic_public_edit'), $r('app.string.addressrecognize_editAddress'),)
+      this.labelText($r('app.media.ic_public_add'), $r('app.string.addressrecognize_addAddress'), () => {
         this.isShowPanel = true;
       })
     }
-    .width($r('app.string.width_percent_full'))
-    .padding({ left: $r('app.integer.padding_12'), right: $r('app.integer.padding_12') })
+    .width($r('app.string.addressrecognize_width_percent_full'))
+    .padding({ left: $r('app.integer.addressrecognize_padding_12'), right: $r('app.integer.addressrecognize_padding_12') })
   }
 }
