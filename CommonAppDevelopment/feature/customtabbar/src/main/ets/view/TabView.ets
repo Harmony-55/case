@@ -16,7 +16,6 @@
 import { TABINFO } from '../model/TabBarData';
 import { TabBarDataType } from '../model/DataType';
 
-const HOME_TAB_BAR_INDEX: number = 0; // 初始化社区的tab下标
 const COMMUNITY_TAB_BAR_INDEX: number = 2; // 初始化社区的tab下标
 const ARC_MARGIN_TOP: number = -15; // 圆弧的上外间距为-15
 
@@ -156,15 +155,10 @@ struct TabItem {
             Image(this.selectedIndex === this.tabBarIndex ? TABINFO[this.tabBarIndex].selectedIcon :
             TABINFO[this.tabBarIndex].defaultIcon)// TODO：知识点：使用interpolation属性对图片进行插值，使图片显示得更清晰
               .interpolation(ImageInterpolation.High)
-              .size(this.selectedIndex === HOME_TAB_BAR_INDEX && this.selectedIndex === this.tabBarIndex ?
-                {
-                  width: $r('app.integer.custom_tab_community_image_size'),
-                  height: $r('app.integer.custom_tab_community_image_size')
-                } :
-                {
-                  width: $r('app.integer.custom_tab_image_size'),
-                  height: $r('app.integer.custom_tab_image_size')
-                })// TODO：知识点：通过offset控制图片的纵向偏移。
+              .size({
+                width: $r('app.integer.custom_tab_image_size'),
+                height: $r('app.integer.custom_tab_image_size')
+              })// TODO：知识点：通过offset控制图片的纵向偏移。
               .offset({
                 y: (this.selectedIndex === this.tabBarIndex && this.selectedIndex !== COMMUNITY_TAB_BAR_INDEX) ?
                 this.iconOffset : $r('app.integer.custom_tab_common_size_0')
@@ -176,10 +170,8 @@ struct TabItem {
                 playMode: PlayMode.Normal
               })
           }
-          .width(this.selectedIndex === HOME_TAB_BAR_INDEX && this.selectedIndex === this.tabBarIndex ?
-          $r('app.integer.custom_tab_community_image_size') : $r('app.integer.custom_tab_image_container_size'))
-          .height(this.selectedIndex === HOME_TAB_BAR_INDEX && this.selectedIndex === this.tabBarIndex ?
-          $r('app.integer.custom_tab_community_image_size') : $r('app.integer.custom_tab_image_container_size'))
+          .width($r('app.integer.custom_tab_image_container_size'))
+          .height($r('app.integer.custom_tab_image_container_size'))
           .justifyContent(FlexAlign.Center)
         }
       }
@@ -188,8 +180,6 @@ struct TabItem {
         .fontSize($r('app.integer.custom_tab_text_font_size'))
         .fontColor(this.selectedIndex === this.tabBarIndex ? $r('app.color.custom_tab_selected_text_color') :
         Color.Black)
-        .visibility(this.selectedIndex === HOME_TAB_BAR_INDEX && this.selectedIndex === this.tabBarIndex ?
-        Visibility.None : Visibility.Visible)
     }
     .width($r('app.integer.custom_tab_height_size'))
     .onClick(() => {
