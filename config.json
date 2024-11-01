@@ -15,7 +15,7 @@
           {
             "name": "沉浸式适配",
             "id": "156",
-            "image": "https://gitee.com/lv_nanqing/cases/blob/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/immersive.gif",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/immersive.gif",
             "description": "开发应用沉浸式效果主要指通过调整状态栏、应用界面和导航条的显示效果来减少状态栏导航条等系统界面的突兀感，从而使用户获得最佳的UI体验。本案例分别针对Navigation、列表滑动、Web页、底部弹框等场景实现了沉浸式适配。",
             "codeInfo": {
               "casePath": "CommonAppDevelopment/feature/immersive/",
