@@ -9,12 +9,12 @@
       "value": "news"
     },
     {
-      "name": "custom_tab_community",
-      "value": "community"
+      "name": "custom_tab_video",
+      "value": "video"
     },
     {
-      "name": "custom_tab_shopping_cart",
-      "value": "shopping_cart"
+      "name": "custom_tab_friend",
+      "value": "friend"
     },
     {
       "name": "custom_tab_mine",
