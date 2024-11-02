@@ -15,7 +15,7 @@
 import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { KeyboardAvoid } from './components/KeyboardAvoidIndex';
 
-@AppRouter({ name: "keyboardAvoid/KeyboardAvoidComponent" })
+@AppRouter({ name: "keyboardavoid/KeyboardAvoidComponent" })
 @Component
 export struct KeyboardAvoidComponent {
 
