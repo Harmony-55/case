@@ -644,6 +644,14 @@
     {
       "name": "containernestedslide",
       "srcPath": "./feature/containernestedslide"
+    },
+    {
+      "name": "advertisingpage",
+      "srcPath": "./feature/advertisingpage"
+    },
+    {
+      "name": "healthchart",
+      "srcPath": "./feature/healthchart",
     }
   ]
 }

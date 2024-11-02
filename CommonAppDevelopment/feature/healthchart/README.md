@@ -8,7 +8,7 @@ MpChart是一个包含各种类型图表的图表库，主要用于业务数据�
 
 ### 效果图预览
 
-<img src="../../../../../../product/entry/src/main/resources/base/media/mp_charts.gif" width="300">
+<img src="../../product/entry/src/main/resources/base/media/mp_charts.gif" width="300">
 
 **使用说明**：
 
@@ -186,7 +186,7 @@ MpChart是一个包含各种类型图表的图表库，主要用于业务数据�
 ### 工程结构&模块类型
 
 ```
-  health                                       // 运动健康场景实践案例
+  healthchart                                  // 运动健康场景实践案例
   |---model                                         
   |   |---BasicDataSource.ets                  // 数据类型文件
   |---view

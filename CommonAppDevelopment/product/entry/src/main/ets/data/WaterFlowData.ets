@@ -60,7 +60,7 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.decompress_file'), 'Worker子线程中解压文件', 'decompressfile/DecompressFileView', '其他'),
   new SceneModuleInfo($r('app.media.paint_component'), '使用绘制组件实现自定义进度动画', 'paintcomponent/PaintComponent', '动效', 1),
   new SceneModuleInfo($r('app.media.short_video'), '短视频切换', 'shortvideo/ShortVideo', 'UI布局'),
-  new SceneModuleInfo($r('app.media.mp_charts'), 'MpChart运动健康', "barchart/MpCharts", '三方库', 3),
+  new SceneModuleInfo($r('app.media.mp_charts'), 'MpChart运动健康', "healthchart/MpCharts", '三方库', 3),
   new SceneModuleInfo($r('app.media.lottie_animation'), 'Lottie', 'lottieview/LottieComponent', '三方库'),
   new SceneModuleInfo($r('app.media.voting_component'), '投票组件', 'votingcomponent/VotingComponent', '动效', 2),
   new SceneModuleInfo($r('app.media.web_get_camera_image'), 'Web获取相机拍照图片案例', 'webgetcameraimage/WebGetCameraImageComponent', '其他'),
