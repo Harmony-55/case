@@ -138,7 +138,7 @@
     },
     {
       "name": "operate_rdb_in_taskpool_sync_book_done",
-      "value": "通讯录同步失败"
+      "value": "通讯录同步完成"
     },
     {
       "name": "operate_rdb_in_taskpool_sync_book_loading",
