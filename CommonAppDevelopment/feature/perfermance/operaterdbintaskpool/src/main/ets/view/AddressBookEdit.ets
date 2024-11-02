@@ -20,7 +20,6 @@ import { taskPoolExecuteInsert, taskPoolExecuteUpdate } from './TaskPool';
 import { promptAction, TipsDialog } from '@kit.ArkUI';
 import { i18n } from '@kit.LocalizationKit';
 import { CommonConstants } from '../constant/CommonConstant';
-import { Message } from '@ohos/danmakuflamemaster/src/main/ets/components/common/compat/Handler';
 
 const context: common.Context = getContext(this).getApplicationContext();
 
@@ -178,7 +177,7 @@ export struct AddressBookEdit {
       left: $r("app.integer.operate_rdb_in_taskpool_navigation_padding_left"),
       right: $r("app.integer.operate_rdb_in_taskpool_navigation_padding_right")
     })
-    .backgroundColor($r('app.color.operate_rdb_in_taskpool_navigation_background_color'))
+    .backgroundColor(Color.White)
     .margin({ bottom: $r("app.integer.operate_rdb_in_taskpool_navigation_margin_bottom") })
     .width(CommonConstants.FULL_PERCENT)
     .height($r("app.integer.operate_rdb_in_taskpool_navigation_height"))
@@ -317,7 +316,7 @@ export struct AddressBookEdit {
         .backgroundColor($r('app.color.operate_rdb_in_taskpool_text_input_background_color'))
       }
     }
-    .backgroundColor($r('app.color.operate_rdb_in_taskpool_navigation_background_color'))
+    .backgroundColor(Color.White)
     .hideTitleBar(true)
   }
 }
