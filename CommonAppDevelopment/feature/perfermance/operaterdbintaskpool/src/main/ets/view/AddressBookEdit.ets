@@ -20,6 +20,7 @@ import { taskPoolExecuteInsert, taskPoolExecuteUpdate } from './TaskPool';
 import { promptAction, TipsDialog } from '@kit.ArkUI';
 import { i18n } from '@kit.LocalizationKit';
 import { CommonConstants } from '../constant/CommonConstant';
+import { Message } from '@ohos/danmakuflamemaster/src/main/ets/components/common/compat/Handler';
 
 const context: common.Context = getContext(this).getApplicationContext();
 
@@ -31,7 +32,7 @@ interface AddressBookEditParam {
 
 @Builder
 export function AddressBookEditBuilder(name: string, param: AddressBookEditParam) {
-  AddressBookEdit({contact: param.contact, editCallback: param.editCallback, addCallback: param.addCallback});
+  AddressBookEdit({ contact: param.contact, editCallback: param.editCallback, addCallback: param.addCallback });
 }
 
 @Component
@@ -58,6 +59,10 @@ export struct AddressBookEdit {
         action: () => {
           // 点击完成
           if (this.isEdit) {
+            if (isEqual(this.contact, this.result)) {
+              promptAction.showToast({ message: $r('app.string.operate_rdb_in_taskpool_no_modify_prompt_text') })
+              return;
+            }
             // 更新数据操作
             taskPoolExecuteUpdate(context, this.result).then(() => {
               this.pageInfos.pop();
@@ -312,7 +317,7 @@ export struct AddressBookEdit {
         .backgroundColor($r('app.color.operate_rdb_in_taskpool_text_input_background_color'))
       }
     }
-    .title("AddressBookEdit")
+    .backgroundColor($r('app.color.operate_rdb_in_taskpool_navigation_background_color'))
     .hideTitleBar(true)
   }
 }
