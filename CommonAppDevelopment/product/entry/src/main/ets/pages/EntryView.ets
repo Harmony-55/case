@@ -30,11 +30,11 @@ const CANCEL_ROUTE_TITLE: string[] =
     'dynamicattributes/ShoppingCart', 'dynamicattributes/Details',
     'bottomdrawerslidecase/BottomDrawerSlideCase', 'danmakuplayer/DanmakuVideoDemo',
     'effectKit/MainPage', 'videoscreendirectionswitching/VideoScreenDirectionSwitching',
-    'operaterdbintaskpool/AddressBookDetail', 'operaterdbintaskpool/AddressBookEdit',
-    'videolistautoplay/VideoListAutoplay', 'imagecompression/ImageCompression',
-    'statusbaranimation/StatusBarAnimation', 'statusbaranimation/StatusBarAnimation',
-    'collapsemenu/ArticleWebComponent', 'groupavatar/GroupAvatarMainPage', 'groupavatar/GroupAvatarAddPage',
-    'immersive/ImmersiveView','containernestedslide/NewsDetailPageComponent']; // 取消相关页面路由标题的路由信息
+    'operaterdbintaskpool/OperateRDBInTaskPoolComponent', 'videolistautoplay/VideoListAutoplay',
+    'imagecompression/ImageCompression', 'statusbaranimation/StatusBarAnimation',
+    'statusbaranimation/StatusBarAnimation', 'collapsemenu/ArticleWebComponent', 'groupavatar/GroupAvatarMainPage',
+    'groupavatar/GroupAvatarAddPage', 'immersive/ImmersiveView',
+    'containernestedslide/NewsDetailPageComponent']; // 取消相关页面路由标题的路由信息
 
 const NO_NEED_PULL_UP_KEYBOARD: string[] = ['miniplayeranimation/MiniPlayerAnimation']; // 不需要拉起键盘，取消相关页面路由标题的路由信息
 
@@ -69,7 +69,8 @@ struct EntryView {
   private readonly navdestinationdialog: string = "navdestinationdialog/CommentDialog";
   private readonly keyboardAvoid: string = 'keyboardAvoid/KeyboardAvoid';
   private screenW: number = px2vp(display.getDefaultDisplaySync().width);
-  private readonly DEVICESIZE: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
+  private readonly DEVICESIZE: number =
+    600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
   private isSecondPressBack: boolean = false; // 在侧滑退出应用时，用于判断是否第二次滑动
   private readonly EXIT_TOAST_DURATION: number = 1800; // 侧滑拦截toast提示时长
   private readonly EXIT_PRESS_BACK_DURATION: number = 1000; // 两次侧滑事件间隔时长
@@ -192,7 +193,7 @@ struct EntryView {
         break;
     }
     // 重置NavMode
-    if(this.navMode !== NavMode.DefaultMode) {
+    if (this.navMode !== NavMode.DefaultMode) {
       this.navMode = NavMode.DefaultMode;
     }
   }
