@@ -644,6 +644,10 @@
     {
       "name": "containernestedslide",
       "srcPath": "./feature/containernestedslide"
+    },
+    {
+      "name": "advertisingpage",
+      "srcPath": "./feature/advertisingpage"
     }
   ]
 }
