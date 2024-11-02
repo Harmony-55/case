@@ -377,7 +377,7 @@ export struct AddressBookDetail {
       .width(CommonConstants.FULL_PERCENT)
       .height(CommonConstants.FULL_PERCENT)
     }
+    .backgroundColor($r('app.color.operate_rdb_in_taskpool_navigation_background_color'))
     .hideTitleBar(true)
-    .title("AddressBookDetail")
   }
 }
