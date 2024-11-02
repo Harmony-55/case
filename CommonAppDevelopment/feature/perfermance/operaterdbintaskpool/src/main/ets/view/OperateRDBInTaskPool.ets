@@ -222,5 +222,6 @@ export struct OperateRDBInTaskPool {
       }
     }
     .hideTitleBar(true)
+    .backgroundColor(Color.White)
   }
 }
