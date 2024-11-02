@@ -114,7 +114,7 @@ export struct AddressBookDetail {
           .width($r('app.integer.operate_rdb_in_taskpool_button_right_width'))
           .height($r('app.integer.operate_rdb_in_taskpool_button_right_height'))
       }
-      .backgroundColor($r('app.color.operate_rdb_in_taskpool_navigation_background_color'))
+      .backgroundColor(Color.White)
       .height($r('app.integer.operate_rdb_in_taskpool_button_right_back_ground_height'))
       .onClick(() => {
         this.isShow = true;
@@ -128,7 +128,7 @@ export struct AddressBookDetail {
     .justifyContent(FlexAlign.SpaceBetween)
     .width(CommonConstants.FULL_PERCENT)
     .height($r('app.integer.operate_rdb_in_taskpool_navigation_height'))
-    .backgroundColor($r('app.color.operate_rdb_in_taskpool_navigation_background_color'))
+    .backgroundColor(Color.White)
     .margin({ bottom: $r('app.integer.operate_rdb_in_taskpool_navigation_margin_bottom') })
   }
 
@@ -377,7 +377,7 @@ export struct AddressBookDetail {
       .width(CommonConstants.FULL_PERCENT)
       .height(CommonConstants.FULL_PERCENT)
     }
-    .backgroundColor($r('app.color.operate_rdb_in_taskpool_navigation_background_color'))
+    .backgroundColor(Color.White)
     .hideTitleBar(true)
   }
 }

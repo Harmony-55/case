@@ -160,5 +160,6 @@ export struct AddressBookList {
           })
         });
     }
+    .backgroundColor(Color.White)
   }
 }
