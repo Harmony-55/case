@@ -13,6 +13,20 @@
         },
         "repositoriesInfoList": [
           {
+            "name": "背景模糊效果的自定义TabBar实现案例",
+            "id": "158",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/background_blur.gif",
+            "description": "在一些主页的场景中，为了实现更好的视觉体验，会给TabBar加上透明的背景模糊效果。本示例主要讲解如何使用系统提供的背景设置的能力，实现背景模糊的效果。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/backgroundblur/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "TabsSample()",
+              "importCode": "import { TabsSample } from 'backgroundblur';",
+              "codeAnnotation": "/**\n       * 功能描述：在一些主页的场景中，为了实现更好的视觉体验，会给TabBar加上透明的背景模糊效果。本示例主要讲解如何使用系统提供的背景设置的能力，实现背景模糊的效果。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/backgroundblur/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
             "name": "沉浸式适配",
             "id": "156",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/immersive.gif",
