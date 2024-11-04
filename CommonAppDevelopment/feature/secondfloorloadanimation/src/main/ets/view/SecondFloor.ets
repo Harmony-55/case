@@ -37,8 +37,8 @@ const SCROLL_BY_UPDATE: number = 300; // 回弹固定高度动效时间
 @Component
 export struct SecondFloor {
   @Provide startPackUpFloor: boolean = false; // 监听当处于二楼状态点击标题时的状态
-  @State topRectHeight: number | undefined = AppStorage.get('statusHeight'); // 顶部系统导航栏高度
-  @State bottomRectHeight: number | undefined = AppStorage.get('bottomHeight'); // 底部系统导航栏高度
+  @StorageLink("statusHeight") topRectHeight: number | undefined = AppStorage.get('statusHeight'); // 顶部系统导航栏高度
+  @StorageLink("bottomHeight") bottomRectHeight: number | undefined = AppStorage.get('bottomHeight'); // 底部系统导航栏高度
   @State floorHeight: number = 760; // floor高度
   @State expandFloorTriggerDistance: number = 200; // 展开二楼拉拽触发距离
   @State packUpFloorTriggerDistance: number = 150; // 收起二楼拉拽触发距离
@@ -50,7 +50,7 @@ export struct SecondFloor {
   @State onShow: boolean = false; // 是否展示动效
   @State animationXLeft: number = 60; // 左圆平移距离，初始值为60使得左圆与中心圆重合
   @State animationXRight: number = -60; // 右圆平移距离，初始值为-60使得右圆与中心圆重合
-  @State screenHeight: number | undefined = AppStorage.get("screenHeight"); // 当前窗口高度
+  @StorageLink("screenHeight") screenHeight: number | undefined = AppStorage.get("screenHeight"); // 当前窗口高度
   @State miniAppScale: Scale = { x: 0, y: 0 }; // 设置小程序缩放，初始值为0
   @State userInfoList: UserInformation[] = []; // 用户信息数组
   private backAnimator: AnimatorResult | undefined = undefined;
