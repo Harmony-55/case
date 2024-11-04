@@ -167,7 +167,8 @@
           "@ohos/immersive",
           "@ohos/containernestedslide",
           "@ohos/healthchart",
-          "@ohos/backgroundblur"
+          "@ohos/backgroundblur",
+          "@ohos/pipwindow"
         ]
       }
     }

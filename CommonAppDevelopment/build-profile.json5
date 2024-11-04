@@ -652,11 +652,14 @@
     {
       "name": "healthchart",
       "srcPath": "./feature/healthchart",
-      "srcPath": "./feature/advertisingpage",
     },
     {
       "name": "backgroundblur",
       "srcPath": "./feature/backgroundblur",
+    },
+    {
+      "name": "pipwindow",
+      "srcPath": "./feature/pipwindow",
     }
   ]
 }

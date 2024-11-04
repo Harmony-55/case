@@ -161,4 +161,5 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.immersive'), '沉浸式适配案例', 'immersive/ImmersiveView', 'UI布局', 1),
   new SceneModuleInfo($r('app.media.container_nested_slide'), 'Scroll容器嵌套多种组件事件处理案例', 'containernestedslide/NewsDetailPageComponent', 'UI布局', 4),
   new SceneModuleInfo($r('app.media.background_blur'), '背景模糊效果的自定义TabBar实现案例', 'backgroundblur/BackgroundBlurView', 'UI布局', 2),
+  new SceneModuleInfo($r('app.media.pip_window'), '视频悬浮窗', 'pipwindow/PipWindowView', '其他', 2),
 ]
