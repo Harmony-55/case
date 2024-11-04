@@ -888,6 +888,20 @@
               "codeAnnotation": "/**\n       * 功能描述：本方案做的是页面点击卡片跳转到详情预览的转场动画效果。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/transitionanimation/README.md\n       */",
               "napi": false
             }
+          },
+          {
+            "name": "首页下拉进入二楼效果案例",
+            "id": "108",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/second_floor_load_animation.gif",
+            "description": "本示例主要介绍了利用position和onTouch来实现首页下拉进入二楼、二楼上划进入首页的效果场景，利用translate和opacity实现动效的移动和缩放，并将界面沉浸式（全屏）显示。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/secondfloorloadanimation/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "SecondFloorLoadAnimationComponent()",
+              "importCode": "import { SecondFloorLoadAnimationComponent } from 'secondfloorloadanimation';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍了利用position和onTouch来实现首页下拉进入二楼、二楼上划进入首页的效果场景，利用translate和opacity实现动效的移动和缩放，并将界面沉浸式（全屏）显示。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/secondfloorloadanimation/README.md\n       */",
+              "napi": false
+            }
           }
         ]
       },
@@ -1440,6 +1454,34 @@
               "insertCode": "ApplicationExceptionView()",
               "importCode": "import { ApplicationExceptionView } from 'applicationexception';",
               "codeAnnotation": "/**\n       * 功能描述：本示例介绍了通过应用事件打点hiAppEvent获取上一次应用异常信息的方法，主要分为应用崩溃、应用卡死以及系统查杀三种。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/applicationexception/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "Web页面长截图",
+            "id": "101",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/web_snapshot.gif",
+            "description": "本案例实现了Web组件中网页长截图的方案。支持截图后展示大小浮窗预览、保存图片到相册、手势左滑关闭等功能。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/webpagesnapshot/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "WebPageSnapshotComponent()",
+              "importCode": "import { WebPageSnapshotComponent } from 'webpagesnapshot';",
+              "codeAnnotation": "/**\n       * 功能描述：本案例实现了Web组件中网页长截图的方案。支持截图后展示大小浮窗预览、保存图片到相册、手势左滑关闭等功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/webpagesnapshot/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "GBK文本格式解码",
+            "id": "12",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/gbk_friends_book.jpeg",
+            "description": "本示例介绍使用第三方库的Axios获取GBK格式的网络数据时，通过util实现GBK转换UTF-8格式。该场景多用于需要转换编码格式的应用。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/gbktranscoding/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "FriendsBookComponent()",
+              "importCode": "import { FriendsBookComponent } from 'gbktranscoding';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用第三方库的Axios获取GBK格式的网络数据时，通过util实现GBK转换UTF-8格式。该场景多用于需要转换编码格式的应用。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/gbktranscoding/README.md\n       */",
               "napi": false
             }
           }
