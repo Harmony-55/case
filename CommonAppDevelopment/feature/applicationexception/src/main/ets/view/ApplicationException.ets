@@ -18,6 +18,7 @@ import { BUTTON_TEXT } from '../model/MockData';
 import { FaultDataSource } from '../model/DataSource';
 import { FunctionDescription } from '../utils/FunctionDescription';
 import { logger } from '../utils/Logger';
+import { eventSubscription } from '../model/EventSubscription'; // 引用异常处理模块
 
 const TAG: string = 'FaultLogger'; // 应用异常页面标识
 const DELAY_TIME: number = 3000; // 延时时间
@@ -42,6 +43,11 @@ const DELAY_TIME: number = 3000; // 延时时间
 export struct ApplicationExceptionView {
   // 初始化被点击的异常事件下标
   @Provide eventIndex: number = -1;
+
+  aboutToAppear(): void {
+    // 事件订阅(获取上次异常退出信息)
+    eventSubscription();
+  }
 
   build() {
     Column() {
