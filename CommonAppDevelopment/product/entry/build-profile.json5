@@ -165,7 +165,9 @@
           "@ohos/selecttextmenu",
           "@ohos/shareimagepage",
           "@ohos/immersive",
-          "@ohos/containernestedslide"
+          "@ohos/containernestedslide",
+          "@ohos/healthchart",
+          "@ohos/backgroundblur"
         ]
       }
     }

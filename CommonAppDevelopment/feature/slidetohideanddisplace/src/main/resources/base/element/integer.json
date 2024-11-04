@@ -50,7 +50,7 @@
     },
     {
       "name": "slidetohideanddisplace_height_one_hundred",
-      "value": 100
+      "value": 80
     },
     {
       "name": "slidetohideanddisplace_font_size_mid",
@@ -59,6 +59,10 @@
     {
       "name": "slidetohideanddisplace_height_eighty",
       "value": 80
+    },
+    {
+      "name": "slidetohideanddisplace_vip_font_size",
+      "value": 17
     }
   ]
 }

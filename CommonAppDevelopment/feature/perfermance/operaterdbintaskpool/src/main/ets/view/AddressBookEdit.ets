@@ -31,7 +31,7 @@ interface AddressBookEditParam {
 
 @Builder
 export function AddressBookEditBuilder(name: string, param: AddressBookEditParam) {
-  AddressBookEdit({contact: param.contact, editCallback: param.editCallback, addCallback: param.addCallback});
+  AddressBookEdit({ contact: param.contact, editCallback: param.editCallback, addCallback: param.addCallback });
 }
 
 @Component
@@ -58,6 +58,10 @@ export struct AddressBookEdit {
         action: () => {
           // 点击完成
           if (this.isEdit) {
+            if (isEqual(this.contact, this.result)) {
+              promptAction.showToast({ message: $r('app.string.operate_rdb_in_taskpool_no_modify_prompt_text') })
+              return;
+            }
             // 更新数据操作
             taskPoolExecuteUpdate(context, this.result).then(() => {
               this.pageInfos.pop();
@@ -173,7 +177,7 @@ export struct AddressBookEdit {
       left: $r("app.integer.operate_rdb_in_taskpool_navigation_padding_left"),
       right: $r("app.integer.operate_rdb_in_taskpool_navigation_padding_right")
     })
-    .backgroundColor($r('app.color.operate_rdb_in_taskpool_navigation_background_color'))
+    .backgroundColor(Color.White)
     .margin({ bottom: $r("app.integer.operate_rdb_in_taskpool_navigation_margin_bottom") })
     .width(CommonConstants.FULL_PERCENT)
     .height($r("app.integer.operate_rdb_in_taskpool_navigation_height"))
@@ -312,7 +316,7 @@ export struct AddressBookEdit {
         .backgroundColor($r('app.color.operate_rdb_in_taskpool_text_input_background_color'))
       }
     }
-    .title("AddressBookEdit")
+    .backgroundColor(Color.White)
     .hideTitleBar(true)
   }
 }

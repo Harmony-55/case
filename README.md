@@ -12,11 +12,11 @@
 
 # HarmonyOS NEXT开源组件市场
 
-[HarmonyOS NEXT开源组件市场](plugin/case_plugin-1.0.2-Alpha.zip)，是一个辅助开发者进行应用开发的工具，提供了丰富的鸿蒙开发组件，可以帮助开发者快速进行功能开发，提升开发效率。**HarmonyOS NEXT应用开发案例集**中的组件会逐步上架到组件市场中，开发者可通过组件市场获取鸿蒙组件，添加到业务代码中可以直接编译运行。预览效果如下：
+[HarmonyOS NEXT开源组件市场](plugin/case_plugin-1.0.3-Alpha.zip)，是一个辅助开发者进行应用开发的工具，提供了丰富的鸿蒙开发组件，可以帮助开发者快速进行功能开发，提升开发效率。**HarmonyOS NEXT应用开发案例集**中的组件会逐步上架到组件市场中，开发者可通过组件市场获取鸿蒙组件，添加到业务代码中可以直接编译运行。预览效果如下：
 
 ![](plugin/doc/image/pull_code.gif)
 
-HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studio进行安装，可以[点击下载](plugin/case_plugin-1.0.2-Alpha.zip)，无需解压，直接通过zip进行安装，具体安装和使用方法可参考[HarmonyOS NEXT组件市场使用说明](plugin/README.md)。
+HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studio进行安装，可以[点击下载](plugin/case_plugin-1.0.3-Alpha.zip)，无需解压，直接通过zip进行安装，具体安装和使用方法可参考[HarmonyOS NEXT组件市场使用说明](plugin/README.md)。
 
 在HarmonyOS NEXT组件市场的使用过程中，如果遇到问题或者改进意见，可通过[调查问卷](https://wj.qq.com/s2/15658343/4734)进行反馈~
 
@@ -89,17 +89,22 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 **下面是详细的案例列表：**
 
-#### 159.地图大头针选择位置并显示弹窗组件案例 （1101更新）
+#### 160.地图大头针选择位置并显示弹窗组件案例 （1104更新）
 
-本示例提供了大头针选择位置并显示弹窗组件的解决方案。该大头针组件分为三个状态，分别是静止态（地图移动过程中，大头针无动画）、加载态（地图停止移动，等待获取地址信息，大头针展示波纹动画表示数据加载中）、显示态（数据加载完成，弹窗显示地址相关信息）。开发者可根据需要直接引入该组件，根据具体使用场景，传入不同的数据，组件根据传入数据的情况显示不同的状态。由于使用场景中，大头针动画需要随时停止，因此选用@ohos.animator实现大头针的波纹和跳动动画。[详细说明文档](./CommonAppDevelopment/feature/mapthumbtack/README.md)
+本案例拓展富文本组件文字选择菜单选项，通过富文本组件editMenuOptions属性添加自定义选择菜单，在编辑文字时选择更多选项打开额外菜单栏。[详细说明文档](./CommonAppDevelopment/feature/selecttextmenu/README.md)
 
-<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/component_instance_shared_in_pages.gif" width="200">
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/select_text_menu.gif" width="200">
 
-#### 158.图片分享案例 （1101更新）
+#### 159.图片分享案例 （1104更新）
 
 本示例介绍使用[Share Kit]和[ShareExtensionAbility ]实现从图库分享图片到应用的场景。该场景多用于聊天类应用。[详细说明文档](./CommonAppDevelopment/feature/shareimagepage/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/share_image.gif" width="200">
+#### 158.背景模糊效果的自定义TabBar实现案例 （1104更新）
+
+在一些主页的场景中，为了实现更好的视觉体验，会给TabBar加上透明的背景模糊效果。本示例主要讲解如何使用系统提供的背景设置的能力，实现背景模糊的效果。[详细说明文档](./CommonAppDevelopment/feature/backgroundblur/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/background_blur.gif" width="200">
 
 #### 157.Scroll容器嵌套多种组件事件处理案例 （1031更新）
 

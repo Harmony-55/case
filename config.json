@@ -13,9 +13,23 @@
         },
         "repositoriesInfoList": [
           {
+            "name": "背景模糊效果的自定义TabBar实现案例",
+            "id": "158",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/background_blur.gif",
+            "description": "在一些主页的场景中，为了实现更好的视觉体验，会给TabBar加上透明的背景模糊效果。本示例主要讲解如何使用系统提供的背景设置的能力，实现背景模糊的效果。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/backgroundblur/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "TabsSample()",
+              "importCode": "import { TabsSample } from 'backgroundblur';",
+              "codeAnnotation": "/**\n       * 功能描述：在一些主页的场景中，为了实现更好的视觉体验，会给TabBar加上透明的背景模糊效果。本示例主要讲解如何使用系统提供的背景设置的能力，实现背景模糊的效果。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/backgroundblur/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
             "name": "沉浸式适配",
             "id": "156",
-            "image": "https://gitee.com/lv_nanqing/cases/blob/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/immersive.gif",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/immersive.gif",
             "description": "开发应用沉浸式效果主要指通过调整状态栏、应用界面和导航条的显示效果来减少状态栏导航条等系统界面的突兀感，从而使用户获得最佳的UI体验。本案例分别针对Navigation、列表滑动、Web页、底部弹框等场景实现了沉浸式适配。",
             "codeInfo": {
               "casePath": "CommonAppDevelopment/feature/immersive/",
@@ -177,20 +191,6 @@
               "insertCode": "BottomPanelSlideComponent()",
               "importCode": "import { BottomPanelSlideComponent } from 'bottompanelslide';",
               "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍了利用panel实现底部面板内嵌套列表，分阶段滑动效果场景。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/bottompanelslide/README.md\n       */",
-              "napi": false
-            }
-          },
-          {
-            "name": "自定义视图实现Tab效果",
-            "id": "32",
-            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/customanimationtabs.gif",
-            "description": "本示例介绍使用List、Text等组件，以及animateTo等接口实现自定义Tab效果。",
-            "codeInfo": {
-              "casePath": "CommonAppDevelopment/feature/customanimationtab/",
-              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
-              "insertCode": "CustomAnimationTabView()",
-              "importCode": "import { CustomAnimationTabView } from 'customanimationtab';",
-              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用List、Text等组件，以及animateTo等接口实现自定义Tab效果。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/customanimationtab/README.md\n       */",
               "napi": false
             }
           },
@@ -484,20 +484,6 @@
             }
           },
           {
-            "name": "首页下拉进入二楼效果案例",
-            "id": "108",
-            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/second_floor_load_animation.gif",
-            "description": "本示例主要介绍了利用position和onTouch来实现首页下拉进入二楼、二楼上划进入首页的效果场景，利用translate和opacity实现动效的移动和缩放，并将界面沉浸式（全屏）显示。",
-            "codeInfo": {
-              "casePath": "CommonAppDevelopment/feature/secondfloorloadanimation/",
-              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
-              "insertCode": "SecondFloorLoadAnimationComponent()",
-              "importCode": "import { SecondFloorLoadAnimationComponent } from 'secondfloorloadanimation';",
-              "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍了利用position和onTouch来实现首页下拉进入二楼、二楼上划进入首页的效果场景，利用translate和opacity实现动效的移动和缩放，并将界面沉浸式（全屏）显示。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/secondfloorloadanimation/README.md\n       */",
-              "napi": false
-            }
-          },
-          {
             "name": "使用弹簧曲线实现抖动动画及手机振动效果案例",
             "id": "24",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/vibrate_effect.gif",
@@ -715,9 +701,9 @@
             "codeInfo": {
               "casePath": "CommonAppDevelopment/feature/videoscreendirectionswitching/",
               "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
-              "insertCode": "VideoScreenDirectionSwitching()",
-              "importCode": "import { VideoScreenDirectionSwitching } from '@ohos-cases/video_screen_direction_switching';",
-              "codeAnnotation": "/**  * 功能描述: 本示例介绍了@ohos.multimedia.media组件和@ohos.window接口以及使用触摸热区实现视频横竖屏切换及进度条热区拖动的功能  *  * 推荐场景: 横竖屏视频等媒体播放场景  *  * 核心组件:  * 1. AVPlayer  *  * 实现步骤:  * 1. 初始化@ohos.multimedia.media的AVPlayer。  * 2. 当AVPlayer初始化完毕进入initialized状态时，将XComponent和AVPlayer通过surfaceId绑定。  * 3. 使用AVPlayer中的width和height属性判断是横屏视频还是竖屏视频，方便判断是否需要展示全屏观看按钮。  * 4. 调用@ohos.window的 getLastWindow 方法获取当前应用内最上层的子窗口  * 5. 利用获取到的窗口对象，调用 setWindowSystemBarEnable 方法设置窗口是否显示导航栏和状态栏。  * 6. 调用窗口对象的 setPreferredOrientation 方法设置窗口旋转方向以及是否应用重力感应。  * 7. 调用窗口对象的setWindowLayoutFullScreen方法实现沉浸式布局。  * 8. 对进度条整个组件设置触摸热区。  */",
+                "insertCode": "VideoScreenDirectionSwitchingComponent()",
+                "importCode": "import { VideoScreenDirectionSwitchingComponent } from 'videoscreendirectionswitching';",
+                "codeAnnotation": "/**\n       * 功能描述：本示例介绍了@ohos.multimedia.media组件和@ohos.window接口以及使用触摸热区实现视频横竖屏切换及进度条热区拖动的功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/videoscreendirectionswitching/README.md\n       */",
               "napi": false
             }
           },
@@ -890,20 +876,6 @@
             }
           },
           {
-            "name": "底部抽屉滑动效果案例",
-            "id": "10",
-            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/bottom_drawer_slide.gif",
-            "description": "本示例主要介绍了利用List实现底部抽屉滑动效果场景，并将界面沉浸式（全屏）显示，及背景地图可拖动。",
-            "codeInfo": {
-              "casePath": "CommonAppDevelopment/feature/bottomdrawerslidecase/",
-              "caseRepositoriesInfo": "",
-              "insertCode": "BottomDrawerSlideCase()",
-              "importCode": "import { BottomDrawerSlideCase } from 'bottomdrawerslidecase';",
-              "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍了利用List实现底部抽屉滑动效果场景，并将界面沉浸式（全屏）显示，及背景地图可拖动。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/bottomdrawerslidecase/README.md\n       */",
-              "napi": false
-            }
-          },
-          {
             "name": "一镜到底\"页面转场\"动画",
             "id": "10",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/transition_animation.gif",
@@ -937,20 +909,6 @@
               "insertCode": "NativePictureToSandboxViewComponent()",
               "importCode": "import { NativePictureToSandboxViewComponent } from 'nativesavepictosandbox';",
               "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍Native如何将网络上的图片及Rawfile中的图片保存到应用沙箱中。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/nativesavepictosandbox/README.md\n       */",
-              "napi": true
-            }
-          },
-          {
-            "name": "NAPI封装ArkTS接口案例",
-            "id": "65",
-            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/ets_wrapper.gif",
-            "description": "部分应用的主要开发语言为C/C++，但是HarmonyOS的部分接口仅以ArkTS的形式暴露，因此需要将ArkTS的接口封装为Native接口。本例以DocumentViewPicker的Select方法为例，提供了Napi封装ArkTS API的通用方法，本例包含内容如下：\nNative侧与ArkTS侧的相互调用\nNative对象转换为ArkTS对象（包括如何在ArkTS侧调用一般形式的Native方法）\n线程安全函数的使用\n等待线程安全函数的执行结果\n多实例情况下，如何在正确的窗口内执行方法",
-            "codeInfo": {
-              "casePath": "CommonAppDevelopment/feature/etswrapper/",
-              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
-              "insertCode": "MockNativeCallPickerViewComponent()",
-              "importCode": "import { MockNativeCallPickerViewComponent } from 'etswrapper';",
-              "codeAnnotation": "/**\n       * 功能描述：部分应用的主要开发语言为C/C++，但是HarmonyOS的部分接口仅以ArkTS的形式暴露，因此需要将ArkTS的接口封装为Native接口。本例以DocumentViewPicker的Select方法为例，提供了Napi封装ArkTS API的通用方法，本例包含内容如下：\n       *            Native侧与ArkTS侧的相互调用\n       *            Native对象转换为ArkTS对象（包括如何在ArkTS侧调用一般形式的Native方法）\n       *            线程安全函数的使用\n       *            等待线程安全函数的执行结果\n       *            多实例情况下，如何在正确的窗口内执行方法\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/etswrapper/README.md\n       */",
               "napi": true
             }
           },
@@ -1108,34 +1066,6 @@
             }
           },
           {
-            "name": "Web页面长截图",
-            "id": "101",
-            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/web_snapshot.gif",
-            "description": "本案例实现了Web组件中网页长截图的方案。支持截图后展示大小浮窗预览、保存图片到相册、手势左滑关闭等功能。",
-            "codeInfo": {
-              "casePath": "CommonAppDevelopment/feature/webpagesnapshot/",
-              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
-              "insertCode": "WebPageSnapshotComponent()",
-              "importCode": "import { WebPageSnapshotComponent } from 'webpagesnapshot';",
-              "codeAnnotation": "/**\n       * 功能描述：本案例实现了Web组件中网页长截图的方案。支持截图后展示大小浮窗预览、保存图片到相册、手势左滑关闭等功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/webpagesnapshot/README.md\n       */",
-              "napi": false
-            }
-          },
-          {
-            "name": "Web组件预览PDF文件实现案例",
-            "id": "79",
-            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/web_pdf_viewer.gif",
-            "description": "本案例通过Web组件实现预览本地PDF文件和预览网络PDF文件，代码为Tabs容器组件包含了两个独立的TabContent子组件，分别标示为预览本地PDF文件和预览网络PDF文件。每个子组件内部构建一个Web组件。第一个Web组件利用resource协议关联本地PDF文件路径以预览本地存储的PDF资源；第二个Web组件则通过配置网络链接属性，实现从互联网加载并预览远程PDF文件内容。",
-            "codeInfo": {
-              "casePath": "CommonAppDevelopment/feature/webpdfviewer/",
-              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
-              "insertCode": "WebPDFViewerComponent()",
-              "importCode": "import { WebPDFViewerComponent } from 'webpdfviewer';",
-              "codeAnnotation": "/**\n       * 功能描述：本案例通过Web组件实现预览本地PDF文件和预览网络PDF文件，代码为Tabs容器组件包含了两个独立的TabContent子组件，分别标示为预览本地PDF文件和预览网络PDF文件。每个子组件内部构建一个Web组件。第一个Web组件利用resource协议关联本地PDF文件路径以预览本地存储的PDF资源；第二个Web组件则通过配置网络链接属性，实现从互联网加载并预览远程PDF文件内容。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/webpdfviewer/README.md\n       */",
-              "napi": false
-            }
-          },
-          {
             "name": "表情聊天案例",
             "id": "102",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/chat_with_expression.gif",
@@ -1174,20 +1104,6 @@
               "insertCode": "MainViewComponent()",
               "importCode": "import { MainViewComponent } from 'watermark';",
               "codeAnnotation": "/**\n       * 功能描述：在很多的场景中，如保存图片以及容器封面都能够见到水印，本案例通过Canvas组件以及OffscreenCanvas实现了页面添加水印以及保存图片时添加水印的功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/watermark/README.md\n       */",
-              "napi": false
-            }
-          },
-          {
-            "name": "Axios获取网络GBK数据转换UTF-8网络数据",
-            "id": "12",
-            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/gbk_friends_book.jpeg",
-            "description": "本示例介绍使用第三方库的Axios获取GBK格式的网络数据时，通过util实现GBK转换UTF-8格式。该场景多用于需要转换编码格式的应用。",
-            "codeInfo": {
-              "casePath": "CommonAppDevelopment/feature/gbktranscoding/",
-              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
-              "insertCode": "FriendsBookComponent()",
-              "importCode": "import { FriendsBookComponent } from 'gbktranscoding';",
-              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用第三方库的Axios获取GBK格式的网络数据时，通过util实现GBK转换UTF-8格式。该场景多用于需要转换编码格式的应用。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/gbktranscoding/README.md\n       */",
               "napi": false
             }
           },
@@ -1388,7 +1304,7 @@
             }
           },
           {
-            "name": "Web长按自定义菜单",
+            "name": "Web自定义长按菜单案例",
             "id": "92",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/web_custom_menu.gif",
             "description": "本示例介绍了给Webview页面中可点击元素（超链接/图片）绑定长按/鼠标右击时的自定义菜单的方案。",
@@ -1472,20 +1388,6 @@
             }
           },
           {
-            "name": "应用异常处理案例",
-            "id": "10",
-            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/application_exception.gif",
-            "description": "本示例介绍了通过应用事件打点hiAppEvent获取上一次应用异常信息的方法，主要分为应用崩溃、应用卡死以及系统查杀三种。",
-            "codeInfo": {
-              "casePath": "CommonAppDevelopment/feature/applicationexception/",
-              "caseRepositoriesInfo": "",
-              "insertCode": "ApplicationExceptionView()",
-              "importCode": "import { ApplicationExceptionView } from 'applicationexception';",
-              "codeAnnotation": "/**\n       * 功能描述：本示例介绍了通过应用事件打点hiAppEvent获取上一次应用异常信息的方法，主要分为应用崩溃、应用卡死以及系统查杀三种。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/applicationexception/README.md\n       */",
-              "napi": false
-            }
-          },
-          {
             "name": "AI图片文字智能识别",
             "id": "10",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/address_recognize.gif",
@@ -1510,6 +1412,34 @@
               "insertCode": "H5Cache()",
               "importCode": "import { H5Cache } from 'h5cache';",
               "codeAnnotation": "/**\n       * 功能描述：本模块结合内存缓存和磁盘缓存实现了一个H5页面资源离线缓存案例。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/h5cache/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "启动页实现案例",
+            "id": "146",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/window_start_icon.gif",
+            "description": "本示例介绍了如何实现全屏启动页。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/advertisingpage/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "AdvertisingPageComponent()",
+              "importCode": "import { AdvertisingPageComponent } from 'advertisingpage';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍了如何实现全屏启动页。\n       * 参数介绍：isShow：控制启动页是否显示      * README：https://gitee.com/wangzhiyusss/cases_1/blob/master/CommonAppDevelopment/doc/WINDOW_SATART_ICON.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "应用异常处理案例",
+            "id": "10",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/application_exception.gif",
+            "description": "本示例介绍了通过应用事件打点hiAppEvent获取上一次应用异常信息的方法，主要分为应用崩溃、应用卡死以及系统查杀三种。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/applicationexception/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "ApplicationExceptionView()",
+              "importCode": "import { ApplicationExceptionView } from 'applicationexception';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍了通过应用事件打点hiAppEvent获取上一次应用异常信息的方法，主要分为应用崩溃、应用卡死以及系统查杀三种。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/applicationexception/README.md\n       */",
               "napi": false
             }
           }

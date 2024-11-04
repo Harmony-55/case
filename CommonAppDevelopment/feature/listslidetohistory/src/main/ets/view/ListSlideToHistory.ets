@@ -124,10 +124,12 @@ export struct ListSlideToHistoryComponent {
         this.firstIndex = first;
       })
 
-      Button(this.firstIndex < this.SWITCH_BUTTON ? $r('app.string.list_slide_to_history_jump_to_history') : $r('app.string.list_slide_to_history_jump_to_top'), {
+      Button({
         type: ButtonType.Normal,
         stateEffect: true
-      })
+      }){
+        Image(this.firstIndex < this.SWITCH_BUTTON ?$r("app.media.list_slide_to_history_location"):$r('app.media.list_slide_to_top'))
+      }
         .fontColor($r('app.color.list_slide_to_history_jump_button_font_color'))
         .height($r('app.integer.list_slide_to_history_jump_button_height'))
         .borderRadius($r('app.integer.list_slide_to_history_jump_button_radius'))
