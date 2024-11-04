@@ -298,6 +298,8 @@
     // 沉浸式适配案例
     "@ohos/immersive": "file:../../feature/immersive",
     // Scroll容器嵌套多种组件事件处理案例
-    "@ohos/containernestedslide": "file:../../feature/containernestedslide"
+    "@ohos/containernestedslide": "file:../../feature/containernestedslide",
+    // 背景模糊
+    "@ohos/backgroundblur": "file:../../feature/backgroundblur"
   }
 }
