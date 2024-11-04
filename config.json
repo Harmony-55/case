@@ -1414,6 +1414,20 @@
               "codeAnnotation": "/**\n       * 功能描述：本示例介绍了如何实现全屏启动页。\n       * 参数介绍：isShow：控制启动页是否显示      * README：https://gitee.com/wangzhiyusss/cases_1/blob/master/CommonAppDevelopment/doc/WINDOW_SATART_ICON.md\n       */",
               "napi": false
             }
+          },
+          {
+            "name": "应用异常处理案例",
+            "id": "10",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/application_exception.gif",
+            "description": "本示例介绍了通过应用事件打点hiAppEvent获取上一次应用异常信息的方法，主要分为应用崩溃、应用卡死以及系统查杀三种。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/applicationexception/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "ApplicationExceptionView()",
+              "importCode": "import { ApplicationExceptionView } from 'applicationexception';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍了通过应用事件打点hiAppEvent获取上一次应用异常信息的方法，主要分为应用崩溃、应用卡死以及系统查杀三种。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/applicationexception/README.md\n       */",
+              "napi": false
+            }
           }
         ]
       },
