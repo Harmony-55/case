@@ -289,7 +289,7 @@ struct EntryView {
         // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
         DynamicsRouter.getBuilder(name).builder(param);
       }
-      .expandSafeArea([SafeAreaType.KEYBOARD, SafeAreaType.SYSTEM])
+      .expandSafeArea([SafeAreaType.KEYBOARD, SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
       .padding({
         bottom: $r('app.integer.nav_destination_padding_bottom')
       })
@@ -398,5 +398,6 @@ struct EntryView {
     .alignContent(Alignment.BottomEnd)
     .height('100%')
     .backgroundColor($r('app.color.main_background_color'))
+    .expandSafeArea([SafeAreaType.KEYBOARD, SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 }

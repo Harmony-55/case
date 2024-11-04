@@ -652,6 +652,11 @@
     {
       "name": "healthchart",
       "srcPath": "./feature/healthchart",
+      "srcPath": "./feature/advertisingpage",
+    },
+    {
+      "name": "backgroundblur",
+      "srcPath": "./feature/backgroundblur",
     }
   ]
 }
