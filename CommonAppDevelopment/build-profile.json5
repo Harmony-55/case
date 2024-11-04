@@ -647,7 +647,11 @@
     },
     {
       "name": "advertisingpage",
-      "srcPath": "./feature/advertisingpage"
+      "srcPath": "./feature/advertisingpage",
+    },
+    {
+      "name": "backgroundblur",
+      "srcPath": "./feature/backgroundblur",
     }
   ]
 }
