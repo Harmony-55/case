@@ -16,13 +16,13 @@
 
 ### 实现思路
 
-1. 使用matrix实现图片的缩放。详情见[ImageItemView.ets](./src/main/ets/view/ImageItemView.ets)。
+1. 使用matrix实现图片的缩放。详情见[ImageItemView.ets](./src/main/ets/view/PicturePreviewImage.ets)。
     ```typescript
     @State matrix: matrix4.Matrix4Transit = matrix4.identity().copy();
     Image(this.imagePixelMap)
         .transform(this.matrix)
     ```
-1. 使用offset属性对图片进行偏移。详情见[ImageItemView.ets](./src/main/ets/view/ImageItemView.ets)。
+1. 使用offset属性对图片进行偏移。详情见[ImageItemView.ets](./src/main/ets/view/PicturePreviewImage.ets)。
     ```typescript
     @State imageOffsetInfo: OffsetModel = new OffsetModel(0, 0);
     Image(this.imagePixelMap)
@@ -31,12 +31,12 @@
             y: this.imageOffsetInfo.currentY
         })
     ```
-1. Image的objectFit属性设置为Cover，锁定图片宽高比，并使其能够超出父组件边界显示。详情见[ImageItemView.ets](./src/main/ets/view/ImageItemView.ets)。
+1. Image的objectFit属性设置为Cover，锁定图片宽高比，并使其能够超出父组件边界显示。详情见[ImageItemView.ets](./src/main/ets/view/PicturePreviewImage.ets)。
    ```typescript
    Image(this.imagePixelMap)
        .objectFit(ImageFit.Cover)
    ```
-1. 提前计算图片信息，并通过Image的宽或高配合aspectRatio设置默认尺寸。详情见[ImageItemView.ets](./src/main/ets/view/ImageItemView.ets)。
+1. 提前计算图片信息，并通过Image的宽或高配合aspectRatio设置默认尺寸。详情见[ImageItemView.ets](./src/main/ets/view/PicturePreviewImage.ets)。
    ```typescript
    initCurrentImageInfo(): void {
        this.matrix = matrix4.identity().copy();
@@ -70,8 +70,8 @@
 
 #### 高性能知识点
 
-1. [数据懒加载](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V4/arkts-rendering-control-lazyforeach-0000001820879609-V4)
-1. [组件复用](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-create-custom-components-0000001820999549#ZH-CN_TOPIC_0000001820999549__自定义组件的基本结构)
+1. [数据懒加载](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/arkts-rendering-control-lazyforeach-V5)
+2. [组件复用](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/arkts-create-custom-components-V5#自定义组件的基本结构)
 
 ### 模块依赖
 
@@ -85,8 +85,9 @@ imageviewer                                     // har类型
 |---model                                       // 模型层-自定义数据模型
 |---utils                                       // 工具类
 |---view                                        // 视图层-图片预览方案涉及的主要组件
-|---|---ImageViewerView.ets                     // 视图层-入口
-|---|---ImageItemView.ets                       // 视图层-单张图片的显示组件
+|---|---ImageViewerView.ets                     // 视图层-示例使用
+|---|---PicturePreviewImage.ets                 // 视图层-图片预览组件
+|---|---PicturePreviewImage.ets                 // 视图层-单张图片的显示组件
 ```
 
 ### 其他
@@ -96,8 +97,9 @@ imageviewer                                     // har类型
 
 ### 参考资料
 
-1. [image](https://developer.harmonyos.com/cn/docs/documentation/doc-references-V2/ts-basic-components-image-0000001580026342-V2?catalogVersion=V2)
-1. [gesture](https://developer.harmonyos.com/cn/docs/documentation/doc-references-V2/3_3_u624b_u52bf_u5904_u7406-0000001580185734-V2v)
-1. [swiper](https://developer.harmonyos.com/cn/docs/documentation/doc-references-V2/ts-container-swiper-0000001630306301-V2)
-1. [window](https://developer.harmonyos.com/cn/docs/documentation/doc-references-V2/js-apis-window-0000001630146157-V2)
-1. [matrix4](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-matrix4-0000001820880769)
+
+1. [image](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-basic-components-image-V5)
+2. [gesture](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-gesture-settings-V5)
+3. [list](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-container-list-V5)
+4. [window](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-window-V5)
+5. [matrix4](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-matrix4-V5)

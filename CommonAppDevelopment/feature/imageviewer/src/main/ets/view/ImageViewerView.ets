@@ -29,8 +29,7 @@
 
 import { common } from '@kit.AbilityKit';
 import { ImageViewerConstants } from '../constants/ImageViewerConstants';
-import { CommonLazyDataSourceModel } from '../model/CommonLazyDataSourceModel';
-import { ImageItemView } from './ImageItemView';
+import { PicturePreview } from './PicturePreview';
 
 @Component
 export struct ImageViewerViewComponent {
@@ -40,33 +39,18 @@ export struct ImageViewerViewComponent {
   context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
   swipeController: SwiperController = new SwiperController();
 
-  /**
-   * 初始化数据源
-   */
   aboutToAppear(): void {
-    const resourceDir: string = this.context.resourceDir;
-    this.imageDataSource.pushData(resourceDir + '/' + ImageViewerConstants.IMAGE_NAME);
+    // const resourceDir: string = getContext(this).resourceDir;
+    // let imageSource = resourceDir + '/' + ImageViewerConstants.IMAGE_NAME;
+    let imageSource:string = $r("app.media.picturepreview_image") as ESObject;
+    this.imageList.push(
+      imageSource,
+      imageSource,
+      imageSource
+    )
   }
 
   build() {
-    Swiper(this.swipeController) {
-      // TODO：性能知识点：懒加载
-      LazyForEach(this.imageDataSource, (item: string, index: number) => {
-        ImageItemView({ imageUri: item, isEnableSwipe: this.isEnableSwipe })
-          .width($r("app.string.imageviewer_image_item_width"))
-          .height($r("app.string.imageviewer_image_item_height"))
-      })
-    }
-    .onClick(() => {
-      this.bgc = this.bgc === Color.White ? Color.Black : Color.White;
-    })
-    .width($r("app.string.imageviewer_full_size"))
-    .height($r("app.string.imageviewer_full_size"))
-    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
-    .autoPlay(false)
-    .disableSwipe(!this.isEnableSwipe)
-    .loop(false)
-    .indicator(false)
-    .cachedCount(ImageViewerConstants.SWIPER_CACHE_COUNT)
+    PicturePreview({ imageList: this.imageList, listDirection: this.listDirection })
   }
 }
