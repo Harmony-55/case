@@ -299,6 +299,8 @@
     "@ohos/immersive": "file:../../feature/immersive",
     // Scroll容器嵌套多种组件事件处理案例
     "@ohos/containernestedslide": "file:../../feature/containernestedslide",
+    // 运动健康场景实践案例
+    "@ohos/healthchart": "file:../../feature/healthchart",
     // 背景模糊
     "@ohos/backgroundblur": "file:../../feature/backgroundblur"
   }

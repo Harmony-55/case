@@ -33,7 +33,7 @@ const STEP_NUMBER_REFERENCE_DATA: Array<number> = [0, 0, 0, 0, 0, 0, 230, 706, 8
  * 利用曲线图和柱状图构建了的健康数据页面。
  * 具体实现参考 LineCharts 和 BarCharts 页面。
  */
-@AppRouter({ name: "barchart/MpCharts" })
+@AppRouter({ name: "healthchart/MpCharts" })
 @Preview
 @Component
 export struct MpCharts {
