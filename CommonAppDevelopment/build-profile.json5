@@ -647,6 +647,11 @@
     },
     {
       "name": "advertisingpage",
+      "srcPath": "./feature/advertisingpage"
+    },
+    {
+      "name": "healthchart",
+      "srcPath": "./feature/healthchart",
       "srcPath": "./feature/advertisingpage",
     },
     {
