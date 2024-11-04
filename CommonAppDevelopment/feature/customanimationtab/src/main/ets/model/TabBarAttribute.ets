@@ -17,7 +17,6 @@ import { CommonConstants } from '../common/CommonConstants';
 /**
  * 自定义页签条属性
  *
- * @since 1.0
  */
 export class TabBarAttribute {
   // 页签宽度
@@ -26,15 +25,22 @@ export class TabBarAttribute {
   private innerBarEdgeEffect: EdgeEffect = EdgeEffect.Spring;
   // 页签条高度
   private innerBarHeight: Length = CommonConstants.DEFAULT_BAR_HEIGHT;
-  // 是否可以滚动页签条(等分所有页签宽度，barItemWidth失效)
+  // 是否可以滚动页签条(等分所有页签宽度，值为false则barItemWidth失效)
   private innerScrollable: boolean = true;
+  // 页签条位置
+  private innerBarVertical: BarPosition = BarPosition.Start;
+  // 页签条背景颜色
+  private innerBarBackgroundColor: ResourceColor = Color.Transparent;
 
   constructor(barItemWidth: Length = CommonConstants.DEFAULT_LIST_ITEM_WIDTH, barHeight: Length = CommonConstants.DEFAULT_BAR_HEIGHT,
-    scrollable: boolean = true, barEdgeEffect: EdgeEffect = EdgeEffect.Spring) {
+    scrollable: boolean = true, barEdgeEffect: EdgeEffect = EdgeEffect.Spring, barVertical: BarPosition = BarPosition.Start,
+    barBackgroundColor: ResourceColor = Color.Transparent) {
     this.innerBarItemWidth = barItemWidth;
     this.innerBarHeight = barHeight;
     this.innerScrollable = scrollable;
     this.innerBarEdgeEffect = barEdgeEffect;
+    this.innerBarVertical = barVertical;
+    this.innerBarBackgroundColor = barBackgroundColor;
   }
 
   get barItemWidth(): Length {
@@ -51,5 +57,13 @@ export class TabBarAttribute {
 
   get barEdgeEffect(): EdgeEffect {
     return this.innerBarEdgeEffect;
+  }
+
+  get barVertical(): BarPosition {
+    return this.innerBarVertical;
+  }
+
+  get barBackgroundColor(): ResourceColor {
+    return this.innerBarBackgroundColor;
   }
 }

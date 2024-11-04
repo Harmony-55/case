@@ -12,7 +12,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 import { FistGoodsModel, SecondGoodsItemList, ThirdGoodsItem } from '../model/GoodsModel'
 import { loadSource, targetItemList, originItemList } from '../model/GoodsModel'
@@ -20,7 +19,16 @@ import GoodViewStruct from './ProductView';
 
 const OHOS_CARD_MARGIN = 16 // 各组件上下间距
 
-/*
+/**
+ * 功能描述：本示例介绍使用@Observed装饰器和@ObjectLink装饰器来实现多层嵌套类对象属性变化的监听。
+ *
+ * 推荐场景：内容需要刷新的页面，如购物商城，新闻咨询页
+ *
+ * 核心组件：
+ * 1.GoodViewStruct
+ * 2.SecondViews
+ * 3.ThirdView
+ *
  * 实现步骤：
  * 1. 用@state装饰第一层嵌套的类，子组件中用@Link装饰对应的变量建立双向数据绑定
  * 2. 用@Observed装饰嵌套的第二层类SecondGoodsItemList和第三层类ThirdGoodsItem
@@ -28,9 +36,8 @@ const OHOS_CARD_MARGIN = 16 // 各组件上下间距
  * 4. 触发点击更新第三层嵌套class ThirdGoodsItem的数据，UI刷新
  */
 
-@AppRouter({ name: "variablewatch/VariableWatchView" })
 @Component
-export struct VariableWatchView {
+export struct VariableWatchViewComponent {
   @State itemList: Array<ThirdGoodsItem> = loadSource(); // 初始化第三层嵌套数组
   @State imgItemList: SecondGoodsItemList = new SecondGoodsItemList(this.itemList); // 初始化第二层嵌套数组列表
   @State model: FistGoodsModel = new FistGoodsModel(this.imgItemList); // 初始化首层Model类
@@ -39,16 +46,16 @@ export struct VariableWatchView {
   build() {
     Column({ space: OHOS_CARD_MARGIN }) {
       Column({ space: OHOS_CARD_MARGIN }) {
-        Text($r('app.string.variablewatch_headline')).fontSize($r('app.string.ohos_id_text_size_headline'))
-        Text($r('app.string.variablewatch_function_introduction')).fontSize($r('app.string.ohos_id_text_size_body1'))
+        Text($r('app.string.variablewatch_headline')).fontSize($r('app.string.variablewatch_text_size_headline'))
+        Text($r('app.string.variablewatch_function_introduction')).fontSize($r('app.string.variablewatch_text_size_body1'))
       }
-      .backgroundColor($r('app.color.ohos_id_color_background'))
+      .backgroundColor($r('app.color.variablewatch_color_background'))
       .width($r('app.string.variablewatch_full_size'))
-      .padding($r('app.string.ohos_id_card_margin_start'))
-      .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
+      .padding($r('app.string.variablewatch_card_margin_start'))
+      .borderRadius($r('app.string.variablewatch_corner_radius_default_m'))
 
       Column() {
-        Text($r('app.string.variablewatch_mall')).fontSize($r('app.string.ohos_id_text_size_headline'))
+        Text($r('app.string.variablewatch_mall')).fontSize($r('app.string.variablewatch_text_size_headline'))
       }
 
       Row() {
@@ -62,7 +69,7 @@ export struct VariableWatchView {
       .width($r('app.string.variablewatch_full_size'))
 
       Column() {
-        Button($r('app.string.variablewatch_refresh_data')).fontSize($r('app.string.ohos_id_text_size_body1')).width($r('app.string.variablewatch_full_size'))
+        Button($r('app.string.variablewatch_refresh_data')).fontSize($r('app.string.variablewatch_text_size_body1')).width($r('app.string.variablewatch_full_size'))
           // 点击后更新第三层嵌套class ThirdGoodsItem的数据，UI刷新
           .onClick(() => {
             this.isGoodsChanged = !this.isGoodsChanged
@@ -85,7 +92,7 @@ export struct VariableWatchView {
     }
     .height($r('app.string.variablewatch_full_size'))
     .width($r('app.string.variablewatch_full_size'))
-    .backgroundColor($r('app.color.ohos_id_color_sub_background'))
-    .padding($r('app.string.ohos_id_card_margin_start'))
+    .backgroundColor($r('app.color.variablewatch_color_sub_background'))
+    .padding($r('app.string.variablewatch_card_margin_start'))
   }
 }

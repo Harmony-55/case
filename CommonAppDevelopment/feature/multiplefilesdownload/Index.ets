@@ -12,4 +12,5 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+export { MultipleFilesDownloadComponent } from './src/main/ets/view/MultipleFilesDownload';
 export * from './src/main/ets/generated/RouterBuilder';

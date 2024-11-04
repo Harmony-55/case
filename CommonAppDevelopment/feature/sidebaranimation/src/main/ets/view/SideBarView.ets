@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { FunctionDescription } from '@ohos/common/Index';
+
 import { SideBarAnimationViewConstants } from '../constants/SideBarAnimationViewConstants';
 import { CommonLazySource } from '../model/CommonLazySource';
 
@@ -56,8 +56,41 @@ export struct SideBarView {
         .padding($r("sys.float.ohos_id_card_margin_start"))
       this.buildList()
     }
-    .backgroundColor($r("app.color.ohos_id_color_sub_background"))
+    .backgroundColor($r("app.color.sidebaranimation_color_sub_background"))
     .width($r("app.string.sidebaranimation_full_size"))
     .height($r("app.string.sidebaranimation_full_size"))
+  }
+}
+
+/**
+ * 模块功能描述组件
+ * @param title 标题
+ * @param context 内容
+ */
+@Component
+struct FunctionDescription {
+  private title: ResourceStr = '';
+  private content: ResourceStr = '';
+
+  build() {
+    Column() {
+      Row() {
+        Text(this.title)
+          .fontSize($r('app.string.sidebaranimation_text_size_headline'))
+          .fontWeight(FontWeight.Medium)
+          .textOverflow({overflow:TextOverflow.Ellipsis})
+          .maxLines(1)
+      }
+      .margin({ bottom: $r('app.string.sidebaranimation_elements_margin_vertical_m') })
+      Row(){
+        Text(this.content)
+          .wordBreak(WordBreak.BREAK_ALL)
+      }
+      .width('100%')
+    }
+    .width('100%')
+    .backgroundColor($r('app.color.sidebaranimation_color_sub_background'))
+    .borderRadius($r('app.string.sidebaranimation_corner_radius_default_m'))
+    .padding($r('app.string.sidebaranimation_card_padding_start'))
   }
 }

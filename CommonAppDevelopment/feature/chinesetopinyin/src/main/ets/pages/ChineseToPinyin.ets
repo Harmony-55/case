@@ -13,15 +13,8 @@
  * limitations under the License.
  */
 
-/**
- * 实现步骤
- * 1. 安装并引入pinyin4js三方库
- * 2. 使用convertToPinyinString方法将汉字转换成拼音字母
- */
-
 // TODO: 知识点: 引入pinyin4js三方库
 import { pinyin4js } from '@ohos/pinyin4js';
-import { AppRouter } from '@ohos/dynamicsRouter/Index';
 import promptAction from '@ohos.promptAction';
 
 const LAYOUT_WEIGHT: number = 1; // 自动分配剩余空间
@@ -44,9 +37,20 @@ class ListConstruction {
   }
 }
 
-@AppRouter({ name: "chinesetopinyin/ChineseToPinyin" })
+/**
+ * 功能描述: 本示例介绍使用第三方库的pinyin4js组件实现汉字转大写拼音。
+ *
+ * 推荐场景: 身份信息展示场景
+ *
+ * 核心组件:
+ * 1. 三方库pinyin4js组件
+ *
+ * 实现步骤:
+ * 1. 引入第三方库pinyin4js组件。
+ * 2. 使用convertToPinyinString实现汉字转拼音。
+ */
 @Component
-export struct ChineseToPinyin {
+export struct ChineseToPinyinComponent {
   @State userName: string | Resource = $r('app.string.pinyin_name_content');
   // 个人信息分组
   @State userGroup: ListConstruction[] = [

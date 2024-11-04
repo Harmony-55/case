@@ -15,13 +15,11 @@
 import { PanPositionModel } from '../model/PanPositionModel';
 import { connection } from '@kit.NetworkKit';
 import { promptAction, window } from '@kit.ArkUI';
-import { createNWeb, getNWeb, stopWebLoad } from '../common/utils/NWebUtils';
+import { createNWeb, getNWeb, stopWebLoad } from '@ohos/base';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { HelperConstants } from '../constants/HelperConstants';
 import { waterFlowData } from '../data/WaterFlowData';
 import { SceneModuleInfo } from '@ohos/functionalscenes';
-
-const MPCHARTS_HEALTH: string = 'barchart/MpCharts';
 
 @Component
 export struct HelperView {
@@ -50,8 +48,6 @@ export struct HelperView {
     let moduleName: string = this.pageStack.getAllPathName()[size-1].split('/')[0];
     if (this.currentSceneModuleInfo?.category.includes('性能示例')) {
       this.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE_PERFERMANCE.replace("{placeholder}", moduleName);
-    } else if(this.pageStack.getAllPathName()[size-1] === MPCHARTS_HEALTH){
-      this.helperUrl = HelperConstants.HELPER_URL_MPCHARTS_HEALTH;
     } else {
       this.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE.replace("{placeholder}", moduleName);
     }
@@ -69,8 +65,9 @@ export struct HelperView {
 
   build() {
     Column() {
-      Image($r("app.media.ic_public_help"))
-        .width($r('app.integer.helper_help_image_size'))
+      Text('源码网页')
+        .fontSize(16)
+        .fontWeight(FontWeight.Medium)
         .backgroundColor($r('app.color.nav_destination_title_image_background_color'))
         .offset({ x: this.helperIconOffset.currentX, y: this.helperIconOffset.currentY })
         .gesture(
@@ -98,7 +95,6 @@ export struct HelperView {
           scrollSizeMode: ScrollSizeMode.CONTINUOUS
         })
     }
-    .width($r('app.integer.helper_width'))
     .backgroundColor('#E5E7E9')
     .borderRadius($r('app.integer.helper_border_radius'))
   }

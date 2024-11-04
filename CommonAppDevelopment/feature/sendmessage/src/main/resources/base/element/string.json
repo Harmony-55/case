@@ -59,6 +59,10 @@
     {
       "name": "send_message_prompt_message",
       "value": "此处为固定值，点击发短信按钮自动回填信息"
+    },
+    {
+      "name": "send_message_one_hundred_percent",
+      "value": "100%"
     }
   ]
 }

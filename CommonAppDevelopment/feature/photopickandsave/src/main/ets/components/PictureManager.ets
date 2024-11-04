@@ -15,11 +15,21 @@
 
 import { SelectPictures } from './SelectPictures';
 import { SaveNetWorkPictures } from './SaveNetWorkPictures';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
-@AppRouter({ name: "photopickandsave/PictureManager" })
+/**
+ * 使用图片选择和下载保存样例
+ *
+ * 核心组件:
+ * 1. SaveNetWorkPictures
+ * 2. SelectPictures
+ *
+ * 实现步骤：
+ * 1. 通过photoViewPicker.select()拉起图库界面，用户可以预览并选择一个或多个文件，即可实现拉起手机相册并进行图片的预览与选择
+ * 2. 通过http中request方法获取在线图片数据，使用createPixelMap方法将获取到的图片数据转换成pixelmap展示到页面中，将图片保存到图库或者用户选择的路径
+ */
+
 @Component
-export struct PictureManager {
+export struct PictureManagerComponent {
   @State currentIndex: number = 0;
   private controller: TabsController = new TabsController();
 

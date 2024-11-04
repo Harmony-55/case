@@ -2,6 +2,21 @@
   "module": {
     "name": "webpagesnapshot",
     "type": "har",
+    "requestPermissions": [
+      {
+        "name": 'ohos.permission.PRINT',
+        "reason": '$string:print_permission',
+        "usedScene": {
+          "abilities": [
+            "EntryAbility"
+          ],
+          "when": "inuse"
+        }
+      },
+      {
+        "name": "ohos.permission.INTERNET"
+      }
+    ],
     "deviceTypes": [
       "default",
       "tablet",

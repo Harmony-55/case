@@ -15,8 +15,8 @@
 
 import { display, promptAction, Scale } from '@kit.ArkUI';
 import { Animator as animator, AnimatorResult } from '@kit.ArkUI';
-import { logger } from '@ohos/base';
 import { AppInfo } from '../model/AppInfo';
+import { logger } from '../utils/Logger';
 
 const ICON_NUM_IN_RECENTLY: number = 8; // 示例中最近使用小程序数目
 const ICON_NUM_IN_USEFULNESS: number = 2; // 示例中实用小程序数目
@@ -42,7 +42,7 @@ export struct FloorView {
   private downY: number = 0; // 两次Y轴差值
   private dragging: boolean = false; // 是否在拉拽
   @Consume @Watch("startPackUp") startPackUpFloor: boolean; // 调用开始收起方法
-  @State topRectHeight: number | undefined = AppStorage.get('statusHeight'); // 顶部系统导航栏高度
+  @StorageLink('statusHeight') topRectHeight: number | undefined = AppStorage.get('statusHeight'); // 顶部系统导航栏高度
   @State appInfoList: AppInfo[] = []; // 实用小程序数组
   @State miniAppInfoList: AppInfo[] = []; // 最近使用小程序数组
   private backAnimator: AnimatorResult | undefined = undefined;
@@ -98,7 +98,6 @@ export struct FloorView {
       }
       event.stopPropagation(); // 阻止冒泡
     })
-
   }
 
   /**

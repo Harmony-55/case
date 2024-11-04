@@ -14,10 +14,11 @@
  */
 
 import { display } from '@kit.ArkUI';
-import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { DynamicsRouter, FoldableRouter } from '@ohos/dynamicsrouter/Index';
 import { SceneModuleInfo } from './model/SceneModuleInfo';
 import { WaterFlowDataSource } from './model/WaterFlowDataSource';
 import { TAB_DATA, TabDataModel } from './model/TabsData';
+import { CollapseMenu } from '@ohos/collapseMenu';
 
 /**
  * 主页瀑布流列表
@@ -27,8 +28,10 @@ export struct FunctionalScenes {
   @Link listData: SceneModuleInfo[];
   dataSource: WaterFlowDataSource = new WaterFlowDataSource(this.listData);
   @State tabsIndex: number = 0;
+  @State tabColumns: string = '1fr 1fr';
   tabsController: TabsController = new TabsController();
   private scrollController: Scroller = new Scroller();
+  isFoldable: boolean | undefined = AppStorage.get('isFoldable');
 
   @Builder
   tabBuilder(index: number, name: string | undefined) {
@@ -87,6 +90,7 @@ export struct FunctionalScenes {
               }
             })
           }
+          .id("MainList")
           .margin({ top: $r('app.integer.functional_scenes_tab_bar_list_margin') })
           .height($r('app.integer.functional_scenes_tab_bar_list_height'))
           .listDirection(Axis.Horizontal)
@@ -124,25 +128,38 @@ export struct FunctionalScenes {
       Tabs({ controller: this.tabsController }) {
         ForEach(TAB_DATA, (tabItem: TabDataModel) => {
           TabContent() {
-            WaterFlow() {
-              LazyForEach(this.dataSource, (waterFlowItem: SceneModuleInfo) => {
-                FlowItem() {
-                  if (tabItem.navData === '全部' || tabItem.navData === waterFlowItem.category) {
-                    methodPoints({ listData: waterFlowItem })
+            if (tabItem.navData !== '性能文章') {
+              WaterFlow() {
+                LazyForEach(this.dataSource, (waterFlowItem: SceneModuleInfo) => {
+                  FlowItem() {
+                    if (tabItem.navData === '全部' || tabItem.navData === waterFlowItem.category) {
+                      methodPoints({ listData: waterFlowItem })
+                    }
                   }
-                }
-              }, (waterFlowItem: SceneModuleInfo) => JSON.stringify(waterFlowItem))
+                }, (waterFlowItem: SceneModuleInfo) => JSON.stringify(waterFlowItem))
+              }
+              .nestedScroll({
+                scrollForward: NestedScrollMode.PARENT_FIRST,
+                scrollBackward: NestedScrollMode.SELF_FIRST
+              })
+              .cachedCount(1)
+              .columnsTemplate(this.tabColumns)
+              .columnsGap($r('app.string.functional_scenes_main_page_water_flow_gap'))
+              .width('100%')
+            } else {
+              Scroll(){
+                CollapseMenu()
+              }
+              .nestedScroll({
+                scrollForward: NestedScrollMode.PARENT_FIRST,
+                scrollBackward: NestedScrollMode.SELF_FIRST
+              })
+              .scrollBar(BarState.Off)
             }
-            .nestedScroll({
-              scrollForward: NestedScrollMode.PARENT_FIRST,
-              scrollBackward: NestedScrollMode.SELF_FIRST
-            })
-            .cachedCount(1)
-            .columnsTemplate('1fr 1fr')
-            .columnsGap($r('app.string.functional_scenes_main_page_water_flow_gap'))
-            .width('100%')
           }
           .backgroundColor("#F1F1F1")
+          .align(Alignment.TopStart)
+          .alignSelf(ItemAlign.Start)
         })
       }
       .margin({ top: $r('app.integer.functional_scenes_tab_bar_image_more_row_margin') })
@@ -156,6 +173,16 @@ export struct FunctionalScenes {
       .onAnimationStart((index: number, targetIndex: number) => {
         this.tabsIndex = targetIndex;
         this.scrollController.scrollToIndex(targetIndex, true, ScrollAlign.START);
+      })
+      .onAreaChange((_oldValue: Area, newValue: Area) => {
+        // TODO：知识点：组件区域变化后根据窗口宽度和折叠屏折叠态计算瀑布流展示item列数
+        // 折叠屏下item显示宽度
+        let foldableWidth = getContext(this).resourceManager.getNumber($r('app.integer.functional_scenes_item_foldable_width'));
+        // 其他情况下item显示宽度
+        let itemWidth = getContext(this).resourceManager.getNumber($r('app.integer.functional_scenes_item_width'));
+        // 根据屏幕宽度计算展示item列数
+        let maxItemCount = Math.floor(Number(newValue.width) / (this.isFoldable ? foldableWidth : itemWidth));
+        this.tabColumns = '1fr' + ' 1fr'.repeat(maxItemCount - 1);
       })
     }
     .padding({ bottom: $r('app.integer.functional_scenes_water_flow_padding_bottom') })
@@ -288,13 +315,17 @@ struct methodPoints {
       bottom: $r('app.string.functional_scenes_item_gap_half')
     })
     .onClick(() => {
+      // 判断当前路由栈最后一个路由是否与当前跳转路由相同,相同则不跳转
+      if(DynamicsRouter.appRouterStack.slice(-1)[0].name === this.listData.appUri) {
+        return;
+      }
       // 平板采用点击切换案例，需要pop，手机则不需要，左滑时已pop。
       if (this.isNeedClear) {
         DynamicsRouter.clear();
       }
       if (this.listData !== undefined) {
         // 点击瀑布流Item时，根据点击的模块信息，将页面放入路由栈
-        DynamicsRouter.pushUri(this.listData.appUri,this.listData.param);
+        FoldableRouter.pushUri(this.listData.appUri,this.listData.param);
       }
     })
   }

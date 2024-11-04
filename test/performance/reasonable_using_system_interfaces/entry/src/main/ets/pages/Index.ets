@@ -44,6 +44,18 @@ struct Index {
         .onClick(() => {
           router.pushUrl({ url: 'pages/GetAnonymousId' })
         })
+      Text('RuntimeInterface')
+        .fontSize(32)
+        .fontColor(Color.Blue)
+        .onClick(() => {
+          router.pushUrl({ url: 'pages/RuntimeInterface' })
+        })
+      Text('LocalizationKitInterface')
+        .fontSize(32)
+        .fontColor(Color.Blue)
+        .onClick(() => {
+          router.pushUrl({ url: 'pages/LocalizationKitInterface' })
+        })
     }
     .height('100%')
     .width('100%')

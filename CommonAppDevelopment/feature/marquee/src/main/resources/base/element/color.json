@@ -7,6 +7,15 @@
     {
       "name": "marquee_bg_color2",
       "value": "#F3F4F7"
+    },
+    {
+      "name": "ohos_id_color_emphasize",
+      "value": "#0A59F7"
+    },
+    {
+      "name": "ohos_id_color_sub_background",
+      "value": "#F1F3F5"
     }
+
   ]
 }

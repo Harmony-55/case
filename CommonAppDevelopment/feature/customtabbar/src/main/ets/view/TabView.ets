@@ -15,48 +15,58 @@
 
 import { TABINFO } from '../model/TabBarData';
 import { TabBarDataType } from '../model/DataType';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
-const HOME_TAB_BAR_INDEX: number = 0; // 初始化社区的tab下标
 const COMMUNITY_TAB_BAR_INDEX: number = 2; // 初始化社区的tab下标
 const ARC_MARGIN_TOP: number = -15; // 圆弧的上外间距为-15
 
-@AppRouter({ name: "customtabbar/TabView" })
+/**
+ * 功能描述：自定义tab组件样例
+ * 
+ * 推荐场景：需要使用tab和tabContent实现主页切换的场景
+ *
+ * 核心组件:
+ * 1. CustomTabBar
+ *
+ * 实现步骤:
+ * 1. 将Image组件外层包裹一层容器组件，通过设置borderRadius以及margin的top值实现圆弧外轮廓效果
+ * 2. 通过当前被选中的tabBar下标值和tabBar自己的下标值进行判断来达到点击之后改变图标显示的效果
+ */
+
 @Preview
 @Component
-export struct TabView {
+export struct TabViewComponent {
   @Provide selectedIndex: number = 0; // 初始化被选定的tabBar下标
   private controller: TabsController = new TabsController(); // 初始化Tab控制器
 
   build() {
     Column() {
       Tabs({ index: this.selectedIndex, barPosition: BarPosition.End, controller: this.controller }) {
-        // 首页模块
+        // 首页模块，可根据开发者实际业务替换TabContent中的布局
         TabContent() {
           Text($r('app.string.custom_tab_home'))
             .fontSize($r('app.integer.custom_tab_title_font_size'))
             .padding(20)
         }
 
-        // 新品模块
+        // 新闻模块，可根据开发者实际业务替换TabContent中的布局
         TabContent() {
           Text($r('app.string.custom_tab_news'))
             .fontSize($r('app.integer.custom_tab_title_font_size'))
         }
 
-        // 社区模块
+        // 视频模块，可根据开发者实际业务替换TabContent中的布局
         TabContent() {
-          Text($r('app.string.custom_tab_community'))
+          Text($r("app.string.custom_tab_video"))
             .fontSize($r('app.integer.custom_tab_title_font_size'))
         }
 
-        // 购物车模块
+        // 朋友圈模块，可根据开发者实际业务替换TabContent中的布局
         TabContent() {
-          Text($r('app.string.custom_tab_shopping_cart'))
+          Text($r("app.string.custom_tab_friend"))
             .fontSize($r('app.integer.custom_tab_title_font_size'))
         }
 
-        // 我的模块
+        // 我的模块，可根据开发者实际业务替换TabContent中的布局
         TabContent() {
           Text($r('app.string.custom_tab_mine'))
             .fontSize($r('app.integer.custom_tab_title_font_size'))
@@ -127,7 +137,7 @@ struct TabItem {
         if (this.tabBarIndex === COMMUNITY_TAB_BAR_INDEX) {
           Column() {
             Image(this.selectedIndex === this.tabBarIndex ? TABINFO[this.tabBarIndex].selectedIcon :
-                  TABINFO[this.tabBarIndex].defaultIcon)
+            TABINFO[this.tabBarIndex].defaultIcon)
               .size({
                 width: $r('app.integer.custom_tab_community_image_size'),
                 height: $r('app.integer.custom_tab_community_image_size')
@@ -145,21 +155,16 @@ struct TabItem {
           Column() {
             // 通过被选中的tabBar下标值和tabBar的默认下标值来改变图片显示
             Image(this.selectedIndex === this.tabBarIndex ? TABINFO[this.tabBarIndex].selectedIcon :
-                  TABINFO[this.tabBarIndex].defaultIcon)
-              // TODO：知识点：使用interpolation属性对图片进行插值，使图片显示得更清晰
+            TABINFO[this.tabBarIndex].defaultIcon)// TODO：知识点：使用interpolation属性对图片进行插值，使图片显示得更清晰
               .interpolation(ImageInterpolation.High)
-              .size(this.selectedIndex === HOME_TAB_BAR_INDEX && this.selectedIndex === this.tabBarIndex ?
-                { width: $r('app.integer.custom_tab_community_image_size'), height: $r('app.integer.custom_tab_community_image_size') } :
-                {
-                  width: $r('app.integer.custom_tab_image_size'),
-                  height: $r('app.integer.custom_tab_image_size')
-                })
-              // TODO：知识点：通过offset控制图片的纵向偏移。
+              .size({
+                width: $r('app.integer.custom_tab_image_size'),
+                height: $r('app.integer.custom_tab_image_size')
+              })// TODO：知识点：通过offset控制图片的纵向偏移。
               .offset({
                 y: (this.selectedIndex === this.tabBarIndex && this.selectedIndex !== COMMUNITY_TAB_BAR_INDEX) ?
                 this.iconOffset : $r('app.integer.custom_tab_common_size_0')
-              })
-              // TODO：知识点：组件的某些通用属性变化时，可以通过属性动画animation实现过渡效果。本示例的动画效果是tabBar的图片向上偏移一小段距离
+              })// TODO：知识点：组件的某些通用属性变化时，可以通过属性动画animation实现过渡效果。本示例的动画效果是tabBar的图片向上偏移一小段距离
               .animation({
                 duration: 400,
                 curve: Curve.Ease,
@@ -167,18 +172,17 @@ struct TabItem {
                 playMode: PlayMode.Normal
               })
           }
-          .width(this.selectedIndex === HOME_TAB_BAR_INDEX && this.selectedIndex === this.tabBarIndex ?
-          $r('app.integer.custom_tab_community_image_size') : $r('app.integer.custom_tab_image_container_size'))
-          .height(this.selectedIndex === HOME_TAB_BAR_INDEX && this.selectedIndex === this.tabBarIndex ?
-          $r('app.integer.custom_tab_community_image_size') : $r('app.integer.custom_tab_image_container_size'))
+          .width($r('app.integer.custom_tab_image_container_size'))
+          .height($r('app.integer.custom_tab_image_container_size'))
           .justifyContent(FlexAlign.Center)
         }
       }
 
       Text(TABINFO[this.tabBarIndex].title)
         .fontSize($r('app.integer.custom_tab_text_font_size'))
-        .fontColor(this.selectedIndex === this.tabBarIndex ? $r('app.color.custom_tab_selected_text_color') : Color.Black)
-        .visibility(this.selectedIndex === HOME_TAB_BAR_INDEX && this.selectedIndex === this.tabBarIndex ? Visibility.None : Visibility.Visible)
+        .fontWeight(FontWeight.Bold)
+        .fontColor(this.selectedIndex === this.tabBarIndex ? $r('app.color.custom_tab_selected_text_color') :
+        $r('app.color.custom_tab_text_color'))
     }
     .width($r('app.integer.custom_tab_height_size'))
     .onClick(() => {

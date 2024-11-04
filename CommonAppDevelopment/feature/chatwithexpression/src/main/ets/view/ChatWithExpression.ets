@@ -24,14 +24,14 @@
  */
 
 import window from '@ohos.window';
-import { display } from '@kit.ArkUI';
+import { display, KeyboardAvoidMode } from '@kit.ArkUI';
 import { inputMethod } from '@kit.IMEKit';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
-import { logger } from '@ohos/base';
 import { EmojiData, LastEmojiData } from '../model/Emoji';
 import { EmojiKeyboard } from './EmojiKeyboard'; // 表情键盘
-import { SpanType, FaceGridConstants } from '../constants/ChatConstants';
+import { FaceGridConstants, SpanType } from '../constants/ChatConstants';
 import { MessageBase, SpanItem, TextDetailData } from '../model/Message'; // 聊天内容数据
+import { logger } from '../utils/Logger';
+import { common } from '@kit.AbilityKit';
 
 const TAG = 'ChatWithExpression';
 const DESIGN_WIDTH: number = 640; // 设计宽度
@@ -58,9 +58,8 @@ const EMOJI_FILENAME_LEN: number = 2; // 图片名长度
 
 const DELAY_TIME: number = 200; // 延时时间
 
-@AppRouter({ name: "chatwithexpression/ChatWithExpression" })
 @Component
-export struct ChatWithExpression {
+export struct ChatWithExpressionComponent {
   // 滚动条组件
   private scroller: Scroller = new Scroller();
   // 键盘安全高度
@@ -117,13 +116,26 @@ export struct ChatWithExpression {
     let msgBase3 = new MessageBase(true, USER_NAME_MYSELF, HEAD_IMAGE_MYSELF, this.msgMaxWidth);
     this.dealImageResMsg(msgBase3, chatMsg3);
     this.textDetailData.pushData(msgBase3);
-
+    let context = getContext(this) as common.UIAbilityContext;
+    context.windowStage.getMainWindowSync().getUIContext().setKeyboardAvoidMode(KeyboardAvoidMode.RESIZE);
     window.getLastWindow(getContext(this)).then(currentWindow => {
       // 监视软键盘的弹出和收起
       currentWindow.on('avoidAreaChange', async data => {
         if (data.type !== window.AvoidAreaType.TYPE_KEYBOARD) {
           return;
         }
+        const bottomAvoidArea = currentWindow.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR)
+          .bottomRect
+          .height;
+        currentWindow.on('keyboardHeightChange', (data) => {
+          if (data > 0) {
+            AppStorage.setOrCreate('keyboardHeight', data - bottomAvoidArea);
+          } else {
+            AppStorage.setOrCreate('keyboardHeight', 0);
+          }
+          logger.info(TAG, 'keyboardHeight data:' + data.toString() + ',bottomAvoidArea:' +
+          bottomAvoidArea.toString());
+        })
         // TODO 知识点：点击表情按钮之后，等待系统软键盘关闭后再延迟刷新表情键盘，避免屏幕闪烁
         if (data.area.bottomRect.height === 0 && this.isFaceClick === true) {
           // 200毫秒之后执行
@@ -357,8 +369,6 @@ export struct ChatWithExpression {
         }
       }
     }
-    // 通过获取的键盘高度设置底部高度
-    .padding({ bottom: px2vp((this.keyboardHeight)) })
     .backgroundColor($r('app.color.chat_with_expression_message_body_background'))
     .height($r('app.string.chat_with_expression_layout_100'))
   }

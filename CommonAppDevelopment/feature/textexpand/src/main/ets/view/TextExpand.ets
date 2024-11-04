@@ -14,18 +14,10 @@
  */
 
 import promptAction from '@ohos.promptAction';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { ItemPart } from '../components/ItemPart';
+import { ItemPartWithIcon } from '../components/ItemPartWithIcon';
 
 const SEARCH_BUTTON: string = '搜索'; // 搜索按钮文字
-
-/*
- * 实现步骤
- * 想要实现文字收起，难点在于如何判断展示多少文字可以达到只显示到指定行数（以两行为例）的目的。通过判断文字其在容器内的高度来将文字缩减到指定行数，可以实现收起效果的目的。利用 measure.measureTextSize 方法去分别计算文字总体的高度和两行文字的高度，再进行缩减文字，直到文字高度符合两行文字的要求。
- * 1. 使用measure.measureTextSize方法来判断总体文字的高度
- * 2. 使用measure.measureTextSize方法来判断两行文字的高度，当前为两行文字的高度
- * 3. 减少接收文字字符数。当接收文字高度小于指定行数高度时，使文字显示两行，达到实现收起状态的目的。否则继续计算直到小于指定行数的高度
- * */
 
 // 单条信息对象
 class ItemData {
@@ -54,7 +46,19 @@ class TabData {
   }
 }
 
-@AppRouter({ name: "textexpand/TextExpand" })
+/**
+ * 功能描述: 本示例介绍了使用@ohos.measure 组件接口实现文字段落展开收起的功能，且同时介绍了如何解决图文混排的问题
+ *
+ * 推荐场景: 文字内容过多的场景
+ *
+ * 核心组件:
+ * 1. ItemPart
+ *
+ * 实现步骤:
+ * 1. 使用measure.measureTextSize方法来判断总体文字的高度
+ * 2. 使用measure.measureTextSize方法来判断两行文字的高度，当前为两行文字的高度
+ * 3. 减少接收文字字符数。当接收文字高度小于指定行数高度时，使文字显示两行，达到实现收起状态的目的。否则继续计算直到小于指定行数的高度
+ */
 @Component
 export struct TextExpand {
   @State currentIndex: number = 0; // 当前索引
@@ -120,17 +124,23 @@ export struct TextExpand {
           TabContent() {
             Column() {
               List({ space: 20, initialIndex: 0 }) {
-                ForEach(item.ItemList, (itemData: ItemData) => {
-                  // 自定义 ItemPart 组件
-                  ItemPart({
-                    profileImg: itemData.profileImg,
-                    imgUrlList: itemData.imgUrlList,
-                    rawTitle: itemData.rawTitle
-                  })
-                })
+                ForEach(item.ItemList, (itemData: ItemData, index2: number) => {
+                  if (index % 2 === 0) {
+                    ItemPart({
+                      profileImg: itemData.profileImg,
+                      imgUrlList: itemData.imgUrlList,
+                      rawTitle: itemData.rawTitle
+                    })
+                  } else {
+                    ItemPartWithIcon({
+                      profileImg: itemData.profileImg,
+                      imgUrlList: itemData.imgUrlList,
+                      rawTitle: itemData.rawTitle
+                    })
+                  }
+                }, (itemData: ItemData, index2: number) => index2.toString())
               }
-              .width($r('app.string.text_expand_layout_100'))
-              .height($r('app.string.text_expand_layout_100'))
+              .layoutWeight(1)
               .divider({
                 strokeWidth: $r('app.integer.text_expand_divider_stroke_width'),
                 color: $r('app.color.text_expand_divider_0c_color')
@@ -140,7 +150,7 @@ export struct TextExpand {
             .height($r('app.string.text_expand_layout_100'))
           }
           .tabBar(this.tabBuilder(item.id, item.name))
-        })
+        }, (item: TabData, index: number) => index.toString())
       }
       .vertical(false)
       .barMode(BarMode.Fixed)
@@ -152,9 +162,10 @@ export struct TextExpand {
         this.currentIndex = index;
       })
       .width($r('app.string.text_expand_layout_100'))
-      .height($r('app.string.text_expand_layout_100'))
+      .layoutWeight(1)
       .backgroundColor($r('app.color.text_expand_bar_background_color'))
     }
     .width($r('app.string.text_expand_layout_100'))
+    .height($r('app.string.text_expand_layout_100'))
   }
 }

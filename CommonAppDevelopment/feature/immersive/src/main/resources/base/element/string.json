@@ -1,0 +1,24 @@
+{
+  "string": [
+    {
+      "name": "immersive_adaption",
+      "value": "沉浸式适配"
+    },
+    {
+      "name": "web_immersive_adaption",
+      "value": "Web页面沉浸式适配"
+    },
+    {
+      "name": "list_immersive_adaption",
+      "value": "列表滑动沉浸式适配"
+    },
+    {
+      "name": "dialog_immersive_adaption",
+      "value": "弹框沉浸式适配"
+    },
+    {
+      "name": "full_screen_immersive_adaption",
+      "value": "窗口全屏布局方案"
+    }
+  ]
+}

@@ -18,57 +18,69 @@ import { CommonConstants } from '../common/CommonConstants';
 import { AnimationAttribute } from '../model/AnimationAttribute';
 import { BaseInterface } from '../model/BaseInterface';
 import { ComponentFactory } from '../model/ComponentFactory';
-import { CustomAnimationController } from '../model/CustomAniamtionTabController';
+import { CustomAnimationTabController } from '../model/CustomAniamtionTabController';
 import { IndicatorBarAttribute } from '../model/IndicatorBarAttribute';
 import { TabBarAttribute } from '../model/TabBarAttribute';
 import { TabBarItemInterface } from '../model/TabBarItemInterface';
 import { TabInfo } from '../model/TabInfo';
 
 /**
- * 自定义动效Tab
+ * 功能描述:
+ * 1. 选中页签，字体放大加粗且后面有背景条，起到强调作用
+ * 2. 手势触摸tab内容滑动，背景条跟随手势一起滑动。抬手时，当tab内容滑动距离不足一半时，会自动回弹，而当tab内容滑动距离大于一半时，背景条则会移动到下一个页签。当背景条滑动到一定距离后开始滑动页签条，使背景条始终能够保持在可视范围内
+ * 3. 点击页签，可以进行页签切换
+ * 4. 滑动页签条，背景条也会随之一起滑动，然后滑动tab内容，页签条会滑动到原处，使背景条处于可视范围内，之后背景条开始跟随手势滑动
+ * 5. 动画承接，背景条滑动过程中，触摸屏幕，背景条动画停止，松开手势，背景条继续滑动
  *
- * @param tabsInfo - tab信息(必需)
- * @param indicatorBarAttribute - 背景条属性(必需)
- * @param tabBarAttribute - 页签条属性(必需)
- * @param animationAttribute - 动效属性(必需)
- * @param tabController - tab控制器(必需)
- * @param scroller - 页签条控制器(必需)
- * @param animationDuration - 页签切换时长
- * @param startIndex - 起始页签索引
- * @param barBackgroundColor - 页签条背景颜色
- * @param gestureAnimation - 手势滑动动效
- * @param autoAnimation - 自动滑动动效
- * @param clickAnimation - 点击页签动效
- * @param getScrollInfo - 获取页签对应的背景条位置以及页签条偏移
- * @since 1.0
+ * 实现原理：
+ * 1. 通过getScrollInfo函数获取每个页签被选中时背景条位置以及页签条偏移信息
+ * 2. 在Swiper的onChange回调中判断点击事件，并实现对应的点击页签动画效果
+ * 3. 在Swiper的onGestureSwipe回调中实现背景条跟手滑动效果
+ * 4. 在Swiper的onContentDidScroll回调中实现背景条自动滑动效果
+ *
+ * @param {AnimationAttribute} animationAttribute - 动效属性(必需)
+ * @param {TabInfo[]} [tabsInfo] - tab信息
+ * @param {IndicatorBarAttribute} [indicatorBarAttribute] - 背景条属性
+ * @param {TabBarAttribute} [tabBarAttribute] - 页签条属性
+ * @param {CustomAnimationTabController} [tabController] - tab控制器
+ * @param {Scroller} [scroller] - 页签条控制器
+ * @param {number} [animationDuration] - 页签切换时长
+ * @param {number} [startIndex] - 起始页签索引
+ * @param {(index: number, targetIndex: number, elementsInfo: [number, number][], ratio: number) => void} [gestureAnimation] - 手势滑动动效
+ * @param {(index: number, targetIndex: number, elementsInfo: [number, number][], ratio: number) => void} [autoAnimation] - 自动滑动动效
+ * @param {(index: number, targetIndex: number, indexInfo: Record<string, number>, targetIndexInfo: Record<string, number>, elementsInfo: [number, number][])} [clickAnimation] - 点击页签动效
+ * @param {(center: number, width: number) => [number, number]} [getScrollInfo] - 获取页签对应的背景条位置以及页签条偏移
  */
 @Component
 export struct CustomAnimationTab {
   // -------------------对外暴露变量-----------------------
-  // tab信息
-  tabsInfo?: TabInfo[];
-  // 背景条属性
-  indicatorBarAttribute?: IndicatorBarAttribute;
-  // 页签条属性
-  tabBarAttribute?: TabBarAttribute;
   // 动效属性
   @Link animationAttribute: AnimationAttribute;
+  // tab信息
+  tabsInfo: TabInfo[] = [
+    new TabInfo(CommonConstants.DEFAULT_TITLE1_TAB, wrapBuilder(baseBuilder), wrapBuilder(tabBar)),
+    new TabInfo(CommonConstants.DEFAULT_TITLE2_TAB, wrapBuilder(baseBuilder), wrapBuilder(tabBar)),
+    new TabInfo(CommonConstants.DEFAULT_TITLE3_TAB, wrapBuilder(baseBuilder), wrapBuilder(tabBar)),
+    new TabInfo(CommonConstants.DEFAULT_TITLE4_TAB, wrapBuilder(baseBuilder), wrapBuilder(tabBar))
+  ];
+  // 背景条属性
+  indicatorBarAttribute: IndicatorBarAttribute = new IndicatorBarAttribute(indicatorBar);
+  // 页签条属性
+  tabBarAttribute: TabBarAttribute = new TabBarAttribute(CommonConstants.DEFAULT_LIST_ITEM_WIDTH);
   // tab控制器
-  tabController?: CustomAnimationController;
+  tabController: CustomAnimationTabController = new CustomAnimationTabController();
   // 页签条控制器
-  scroller?: Scroller;
+  scroller: Scroller = new Scroller();
   // 页签切换时长
   animationDuration: number = CommonConstants.DEFAULT_ANIMATION_DURATION;
   // 起始页签索引
   startIndex: number = 0;
-  // 页签条背景颜色
-  barBackgroundColor: ResourceColor = Color.Transparent;
   /**
    * 手势滑动动效
-   * @param index - 起始页签索引
-   * @param targetIndex - 目标页签索引
-   * @param elementsInfo - 页签信息[背景条左端位置, 页签条偏移]
-   * @param ratio - 当前手势滑动比例
+   * @param {number} index - 起始页签索引
+   * @param {number} targetIndex - 目标页签索引
+   * @param {[number, number][]} elementsInfo - 页签信息[背景条左端位置, 页签条偏移]
+   * @param {number} ratio - 当前手势滑动比例
    * @returns
    */
   gestureAnimation: (index: number, targetIndex: number, elementsInfo: [number, number][], ratio: number) => void =
@@ -79,10 +91,10 @@ export struct CustomAnimationTab {
     };
   /**
    * 自动滑动动效
-   * @param index - 起始页签索引
-   * @param targetIndex - 目标页签索引
-   * @param elementsInfo - 页签动效信息[背景条左端位置, 页签条偏移]
-   * @param ratio - 当前tab滑动比例
+   * @param {number} index - 起始页签索引
+   * @param {number} targetIndex - 目标页签索引
+   * @param {[number, number][]} elementsInfo - 页签动效信息[背景条左端位置, 页签条偏移]
+   * @param {number} ratio - 当前tab滑动比例
    * @returns
    */
   autoAnimation: (index: number, targetIndex: number, elementsInfo: [number, number][], ratio: number) => void =
@@ -96,11 +108,11 @@ export struct CustomAnimationTab {
     };
   /**
    * 点击页签动效
-   * @param index - 当前页签索引
-   * @param targetIndex - 目标页签索引
-   * @param indexInfo - 当前页签信息(center: 页签中心, width: 页签宽度)
-   * @param targetIndexInfo - 目标页签信息(center: 页签中心, width: 页签宽度)
-   * @param elementsInfo - 页签动效信息[背景条左端位置, 页签条偏移]
+   * @param {number} index - 当前页签索引
+   * @param {number} targetIndex - 目标页签索引
+   * @param {Record<string, number>} indexInfo - 当前页签信息(center: 页签中心, width: 页签宽度)
+   * @param {Record<string, number>} targetIndexInfo - 目标页签信息(center: 页签中心, width: 页签宽度)
+   * @param {[number, number][]} elementsInfo - 页签动效信息[背景条左端位置, 页签条偏移]
    * @returns
    */
   clickAnimation: (index: number, targetIndex: number, indexInfo: Record<string, number>,
@@ -113,9 +125,9 @@ export struct CustomAnimationTab {
     };
   /**
    * 获取页签对应的背景条位置以及页签条偏移
-   * @param center - 页签中心点
-   * @param width - 页签条宽度
-   * @returns: [背景条左端位置, 页签条偏移]
+   * @param {number} center - 页签中心点
+   * @param {number} width - 页签条宽度
+   * @returns {[number, number]} 背景条位置以及页签条偏移[背景条左端位置, 页签条偏移]
    */
   getScrollInfo: (center: number, width: number) => [number, number] =
     (center: number, width: number): [number, number] => {
@@ -126,7 +138,7 @@ export struct CustomAnimationTab {
       // TODO: 知识点: 背景条产生的多余距离作为页签条滑动距离
       let listOffset: number = indicatorLeft - finalIndicatorLeft;
       // TODO: 知识点: 当页签条偏移大于页签条可偏移量，选取页签条可偏移量作为页签条实际偏移
-      let finalListOffset: number = Math.min(listOffset, this.maxListOffset);
+      let finalListOffset: number = Math.min(listOffset, Math.max(this.maxListOffset, 0));
       // TODO: 知识点: 页签条多余的偏移作为背景条后续的滑动距离
       finalIndicatorLeft += listOffset - finalListOffset;
       return [finalIndicatorLeft, finalListOffset];
@@ -134,8 +146,8 @@ export struct CustomAnimationTab {
 
   // --------------------私有属性----------------------------
   @State curIndex: number = 0;
-  @State gestureOnBorderOffset: number = 0; // 页签条到达边界后手势继续滑动的距离
-  @State factory: ComponentFactory = new ComponentFactory();
+  @State leftMargin: number = 0;
+  @State barTitles: string[] = [];
 
   private indicatorBarWith: number = 0;
   private componentUtils: ComponentUtils = this.getUIContext().getComponentUtils();
@@ -146,7 +158,6 @@ export struct CustomAnimationTab {
   private elementsInfo: [number, number][] = []; // 页签对应的背景条位置以及页签条偏移
   private isAnimationStart: boolean = false;
   private isInitial: boolean = true;
-  private barTitles: string[] = [];
   @BuilderParam private indicatorBar: (index: BaseInterface) => void; // 自定义背景条
   private maxIndicatorBarLeft: number = 0; // 背景条最大偏移(<0: 无上限, >=0: maxIndicatorBarLeft)
   private indicatorBarAlign: VerticalAlign = VerticalAlign.Top; // 背景条垂直布局
@@ -154,15 +165,16 @@ export struct CustomAnimationTab {
   private barEdgeEffect: EdgeEffect = EdgeEffect.Spring; // 页签条边缘滑动效果(目前仅支持EdgeEffect.Spring和EdgeEffect.None)
   private barHeight: Length = 0; // 页签条高度
   private scrollable: boolean = true; // 是否可以滚动页签条(等分所有页签宽度，barItemWidth失效)
+  private factory: ComponentFactory = new ComponentFactory();
 
   aboutToAppear(): void {
+    // 检查参数是否合法及初始化
+    this.checkNotLegal();
+
     // 加载页面基本数据
     this.tabsInfo!.forEach(info => {
       this.factory.set(info.title, info);
     });
-
-    // 检查参数是否合法
-    this.checkNotLegal();
 
     // 私有变量初始化
     this.curIndex = this.startIndex;
@@ -179,7 +191,6 @@ export struct CustomAnimationTab {
     this.maxIndicatorBarLeft = this.indicatorBarAttribute!.maxIndicatorBarLeft;
     this.indicatorBarAlign = this.indicatorBarAttribute!.barAlign;
     this.barItemWidth = this.tabBarAttribute!.barItemWidth;
-    console.log(`barItemWidth: ${this.barItemWidth}`)
     this.barHeight = this.tabBarAttribute!.barHeight;
     this.scrollable = this.tabBarAttribute!.scrollable;
     this.barEdgeEffect = this.tabBarAttribute!.barEdgeEffect;
@@ -194,28 +205,30 @@ export struct CustomAnimationTab {
    */
   private checkNotLegal(): void {
     if (this.tabsInfo === undefined || this.tabsInfo.length <= 0) {
-      throw new Error(`IllegalArgumentException(len: ${this.tabsInfo === undefined ? 0 : this.tabsInfo.length}): tabsInfo cannot be an empty array.`);
+      this.tabsInfo = [
+        new TabInfo(CommonConstants.DEFAULT_TITLE1_TAB, wrapBuilder(baseBuilder), wrapBuilder(tabBar)),
+        new TabInfo(CommonConstants.DEFAULT_TITLE2_TAB, wrapBuilder(baseBuilder), wrapBuilder(tabBar)),
+        new TabInfo(CommonConstants.DEFAULT_TITLE3_TAB, wrapBuilder(baseBuilder), wrapBuilder(tabBar)),
+        new TabInfo(CommonConstants.DEFAULT_TITLE4_TAB, wrapBuilder(baseBuilder), wrapBuilder(tabBar))
+      ];
     }
     if (this.indicatorBarAttribute === undefined) {
-      throw new Error(`IllegalArgumentException(indicatorBarAttribute: ${this.indicatorBarAttribute}): indicatorBarAttribute must be assigned a value.`)
+      this.indicatorBarAttribute = new IndicatorBarAttribute(indicatorBar);
     }
     if (this.tabBarAttribute === undefined) {
-      throw new Error(`IllegalArgumentException(tabBarAttribute: ${this.tabBarAttribute}): tabBarAttribute must be assigned a value.`)
-    }
-    if (this.animationAttribute === undefined) {
-      throw new Error(`IllegalArgumentException(animationAttribute: ${this.animationAttribute }): animationAttribute cannot be undefined.`)
+      this.tabBarAttribute = new TabBarAttribute(CommonConstants.DEFAULT_LIST_ITEM_WIDTH);
     }
     if (this.tabController === undefined) {
-      throw new Error(`IllegalArgumentException(tabController: ${this.tabController }): tabController cannot be undefined.`)
+      this.tabController = new CustomAnimationTabController();
     }
     if (this.scroller! === undefined) {
-      throw new Error(`IllegalArgumentException(scroller: ${this.scroller! }): scroller cannot be undefined.`)
+      this.scroller = new Scroller();
     }
     if (this.animationDuration <= 0) {
-      throw new Error(`IllegalArgumentException(animationDuration: ${this.animationDuration}): animationDuration cannot be less than 0.`);
+      console.error(`IllegalArgumentException(animationDuration: ${this.animationDuration}): animationDuration cannot be less than 0.`);
     }
-    if (this.startIndex < 0 || this.startIndex >= this.factory.toArray().length) {
-      throw new Error(`IllegalArgumentException(startIndex: ${this.startIndex}): animationDuration must take a value between [0, ${this.factory.toArray().length}].`);
+    if (this.startIndex < 0 || this.startIndex >= this.tabsInfo.length) {
+      console.error(`IllegalArgumentException(startIndex: ${this.startIndex}): animationDuration must take a value between [0, ${this.factory.toArray().length}].`)
     }
   }
 
@@ -229,6 +242,7 @@ export struct CustomAnimationTab {
           // TODO(接上): 知识点: 1.可以自定义键值生成规则；2.在自定义类中引入toString或者toJSON自定义字符串化形式。
         }, (item: string, index: number) => index.toString())
       }
+      .id("tabContent")
       .loop(false)
       .index(this.startIndex)
       .duration(this.animationDuration)
@@ -236,8 +250,12 @@ export struct CustomAnimationTab {
       .indicator(false)
       .width(CommonConstants.FULL_PERCENT)
       .alignRules({
-        bottom: {anchor: "__container__", align: VerticalAlign.Bottom},
-        top: {anchor: "tabItems", align: VerticalAlign.Bottom}
+        bottom: this.tabBarAttribute!.barVertical === BarPosition.Start ?
+          {anchor: "__container__", align: VerticalAlign.Bottom} :
+          {anchor: "tabItems", align: VerticalAlign.Top},
+        top: this.tabBarAttribute!.barVertical === BarPosition.Start ?
+          {anchor: "tabItems", align: VerticalAlign.Bottom} :
+          {anchor: "__container__", align: VerticalAlign.Top}
       })
       .onChange((index: number) => {
         // 点击事件且发生页签切换
@@ -310,17 +328,13 @@ export struct CustomAnimationTab {
             this.indicatorBar({"curIndex": this.curIndex});
           }
           .width(this.animationAttribute!.indicatorBarWidth)
-          .offset({ left: this.animationAttribute!.left })
+          .margin({ left: this.animationAttribute!.left })
         }
         .alignItems(this.indicatorBarAlign)
         // TODO: 知识点: 通过clip保证超出容器的部分被截断
         .clip(true)
         .height(CommonConstants.FULL_PERCENT)
         .width(CommonConstants.FULL_PERCENT)
-        .alignRules({
-          top: { anchor: "tabItems", align: VerticalAlign.Top },
-          bottom: { anchor: "tabItems", align: VerticalAlign.Bottom }
-        })
 
         // 页签条
         // TODO: 知识点: 通过scroll将list内部所有item加载出来, 否则只能获取部分页签项的背景条位置和页签条偏移
@@ -331,13 +345,11 @@ export struct CustomAnimationTab {
                 if (this.factory.getBar(item) !== undefined) {
                   this.factory.getBar(item)?.builder({ curIndex: this.curIndex, index: index, title: item });
                 } else {
-                  this.innerTabBar({ curIndex: this.curIndex, index: index, title: item });
+                  tabBar({ curIndex: this.curIndex, index: index, title: item })
                 }
               }
               .id(index.toString())
               .width(this.barItemWidth)
-              // TODO: 知识点: 通过translate函数控制页签的移动
-              .translate({ x: -this.gestureOnBorderOffset * CommonConstants.DEFAULT_LIST_RELATIVE_RATIO })
               .onClick(() => {
                 this.listTouchState = 1;
                 this.tabController!.changeIndex(index);
@@ -355,7 +367,8 @@ export struct CustomAnimationTab {
                   let width: number = Number.parseFloat(newValue.width.toString());
                   let positionX: number = Number.parseFloat(newValue.position.x.toString());
                   // 计算每一个页签对应的背景条位置与页签条偏移
-                  this.elementsInfo[index] = this.getScrollInfo(positionX + width / 2, width);
+                  // TODO: 知识点: 当页签宽度之和小于List大小时，需要加上差值的一半
+                  this.elementsInfo[index] = this.getScrollInfo(positionX + width / 2 - Math.min(0, this.maxListOffset) / 2, width);
                   if (this.curIndex === index && this.isInitial) {
                     this.isInitial = false;
                     this.animationAttribute!.left = this.elementsInfo[index][0];
@@ -397,9 +410,15 @@ export struct CustomAnimationTab {
       }
       .id("tabItems")
       .height(this.barHeight)
-      .backgroundColor(this.barBackgroundColor)
+      .backgroundColor(this.tabBarAttribute.barBackgroundColor)
+      // TODO: 知识点: 通过赋值null使得对应的对其方式失效
       .alignRules({
-        top: { anchor: "__container__", align: VerticalAlign.Top },
+        top: this.tabBarAttribute!.barVertical === BarPosition.Start ?
+          { anchor: "__container__", align: VerticalAlign.Top } :
+          undefined ,
+        bottom: this.tabBarAttribute!.barVertical === BarPosition.Start ?
+          undefined :
+          { anchor: "__container__", align: VerticalAlign.Bottom},
         right: { anchor: "__container__", align: HorizontalAlign.End },
         left: { anchor: "__container__", align: HorizontalAlign.Start }
       })
@@ -408,34 +427,23 @@ export struct CustomAnimationTab {
     .height(CommonConstants.FULL_PERCENT)
   }
 
-  @Builder
-  innerTabBar($$: TabBarItemInterface) {
-    Text($$.title)
-      .fontSize($$.curIndex === $$.index ? CommonConstants.DEFAULT_TAB_BAR_SELECT_FONT_SIZE : CommonConstants.DEFAULT_TAB_BAR_UNSELECT_FONT_SIZE)
-      .fontColor(CommonConstants.DEFAULT_TAB_BAR_font_color)
-      .fontWeight($$.curIndex === $$.index ? FontWeight.Bold : FontWeight.Medium)
-      .textAlign(TextAlign.Center)
-      .height(CommonConstants.FULL_PERCENT)
-      .width(CommonConstants.FULL_PERCENT)
-  }
-
   /**
    * 获取id为index组件的中心点信息
-   * @param index: 组件id
-   * @returns
+   * @param {number} index - 组件id
+   * @returns {Record<string, number>} index页签当前的中心位置以及其宽度
    */
   private getElementInfo(index: number): Record<string, number> {
     let rectangle = this.componentUtils.getRectangleById(index.toString());
     let width: number = rectangle.size.width;
     let center: number = rectangle.localOffset.x + width / 2;
     // TODO: 知识点: 由于页签条使用offset进行偏移，因此localOffset.x等于页签在页签条中的位置，为了得到相对于tab容器的位置，需要减去一个页签条的偏移
-    return {"center": px2vp(center)-this.scroller!.currentOffset().xOffset, "width": width};
+    return {"center": px2vp(center) - Math.min(0, this.maxListOffset) / 2 - this.scroller!.currentOffset().xOffset, "width": width};
   }
 
   /**
    * 获取背景条宽度
-   * @param ratio: tab偏移比例
-   * @returns
+   * @param {number} ratio - tab偏移比例
+   * @returns {number} 背景条宽度
    */
   private getIndicatorWidth(ratio: number): number {
     ratio = Math.abs(ratio);
@@ -454,4 +462,46 @@ export struct CustomAnimationTab {
     width = (toWidth - fromWidth) * stageRatio + fromWidth;
     return width;
   }
+}
+
+/**
+ * 默认tabContent样式
+ */
+@Builder
+function baseBuilder() {
+  Column(){
+    Text("Text")
+      .fontSize(CommonConstants.DEFAULT_TAB_CONTENT_FONT_SIZE)
+  }
+  .justifyContent(FlexAlign.Center)
+  .height(CommonConstants.FULL_PERCENT)
+  .width(CommonConstants.FULL_PERCENT)
+}
+
+/**
+ * 默认tabBar样式
+ * @param {TabBarItemInterface} $$ - 返回的页签信息
+ */
+@Builder
+function tabBar($$: TabBarItemInterface) {
+  Text($$.title)
+    .fontSize($$.curIndex === $$.index ? CommonConstants.DEFAULT_TAB_BAR_SELECT_FONT_SIZE : CommonConstants.DEFAULT_TAB_BAR_UNSELECT_FONT_SIZE)
+    .fontColor(CommonConstants.DEFAULT_TAB_BAR_font_color)
+    .fontWeight($$.curIndex === $$.index ? FontWeight.Bold : FontWeight.Medium)
+    .textAlign(TextAlign.Center)
+    .height(CommonConstants.FULL_PERCENT)
+    .width(CommonConstants.FULL_PERCENT)
+}
+
+/**
+ * 默认背景条样式
+ * @param {BaseInterface} $$ - 返回的基本信息
+ */
+@Builder
+function indicatorBar($$: BaseInterface) {
+  Column()
+    .height(CommonConstants.DEFAULT_INDICATOR_HEIGHT)
+    .width(CommonConstants.FULL_PERCENT)
+    .backgroundColor(Color.Red)
+    .borderRadius(CommonConstants.DEFAULT_INDICATOR_BORDER_RADIUS)
 }

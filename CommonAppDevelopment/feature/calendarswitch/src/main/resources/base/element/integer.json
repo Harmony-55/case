@@ -9,16 +9,20 @@
       "value":10
     },
     {
+      "name": "calendar_switch_size_twenty_five",
+      "value":25
+    },
+    {
       "name": "calendar_switch_size_three",
       "value":3
     },
     {
-      "name": "calendar_switch_size_seven",
-      "value":7
+      "name": "calendar_switch_size_four",
+      "value":4
     },
     {
-      "name": "calendar_switch_offset",
-      "value":-4
+      "name": "calendar_switch_size_seven",
+      "value":7
     },
     {
       "name": "calendar_switch_margin_left",
@@ -34,7 +38,39 @@
     },
     {
       "name": "calendar_switch_size_fifteen",
-      "value":15
+      "value": 15
+    },
+    {
+      "name": "calendar_switch_columns_gap",
+      "value": 0
+    },
+    {
+      "name": "calendar_switch_rows_gap",
+      "value": 10
+    },
+    {
+      "name": "calendar_switch_size_thirty_five",
+      "value": 35
+    },
+    {
+      "name": "calendar_switch_size_fourteen",
+      "value": 14
+    },
+    {
+      "name": "calendar_switch_border_radius",
+      "value": 20
+    },
+    {
+      "name": "calendar_switch_zero",
+      "value": 0
+    },
+    {
+      "name": "calendar_switch_size_eighteen",
+      "value": 18
+    },
+    {
+      "name": "calendar_switch_size_twenty",
+      "value": 20
     }
   ]
 }

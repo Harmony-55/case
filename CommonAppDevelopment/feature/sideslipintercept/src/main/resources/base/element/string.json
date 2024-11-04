@@ -1,24 +1,28 @@
 {
   "string": [
     {
-      "name": "EntryAbility_label",
+      "name": "sideslipintercept_EntryAbility_label",
       "value": "label"
     },
     {
-      "name": "edit_prompt",
+      "name": "sideslipintercept_edit_prompt",
       "value": "编辑是否保存"
     },
     {
-      "name": "unsave_edit",
+      "name": "sideslipintercept_unsave_edit",
       "value": "不保存"
     },
     {
-      "name": "save_edit",
+      "name": "sideslipintercept_save_edit",
       "value": "保存"
     },
     {
-      "name": "edit_toast",
+      "name": "sideslipintercept_edit_toast",
       "value": "保存成功"
+    },
+    {
+      "name": "sideslipintercept_one_hundred_percent",
+      "value": "100%"
     }
   ]
 }
