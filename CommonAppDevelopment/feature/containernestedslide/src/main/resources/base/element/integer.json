@@ -217,6 +217,10 @@
       "value": 10
     },
     {
+      "name": "container_nested_row_margin_top",
+      "value": 10
+    },
+    {
       "name": "container_nested_root_column_margin_left",
       "value": 30
     },

@@ -97,7 +97,7 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 #### 159.图片分享案例 （1104更新）
 
-本示例介绍使用[Share Kit]和[ShareExtensionAbility ]实现从图库分享图片到应用的场景。该场景多用于聊天类应用。[详细说明文档](./CommonAppDevelopment/feature/shareimagepage/README.md)
+本示例介绍使用[Share Kit](https://developer.huawei.com/consumer/cn/sdk/share-kit/?ha_source=sousuo&ha_sourceId=89000251)和[ShareExtensionAbility](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-app-ability-shareextensionability-V5)实现从图库分享图片到应用的场景。该场景多用于聊天类应用。[详细说明文档](./CommonAppDevelopment/feature/shareimagepage/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/share_image.gif" width="200">
 #### 158.背景模糊效果的自定义TabBar实现案例 （1104更新）
