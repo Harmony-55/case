@@ -637,7 +637,7 @@ OhosVideoCache是一个支持边播放边缓存的库，只需要将音视频的
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/multi_modal_transition.gif" width="200">
 
-#### 68.一镜到底“页面转场”动画（0319更新）
+#### 68.页面转场一镜到底动画（0319更新）
 
 本方案做的是页面点击卡片跳转到详情预览的转场动画效果。[详细说明文档](./CommonAppDevelopment/feature/transitionanimation/README.md)
 
@@ -1133,7 +1133,7 @@ TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不�
    |   |---pageloading                       // 页面加载效果实现案例
    |   |---databaseupgrade                   // 数据库版本升级案例
    |   |---hilogmonitormanagement            // 监听HiLog日志实现测试用例验证
-   |   |---transitionanimation               // 一镜到底“页面转场”动画
+   |   |---transitionanimation               // 页面转场一镜到底动画
    |   |---imagegridlayout                   // 图片九宫格封装案例
    |   |---highlightguide                    // 应用新功能引导实现案例
    |   |---wordrecognition                   // 文字识别案例
