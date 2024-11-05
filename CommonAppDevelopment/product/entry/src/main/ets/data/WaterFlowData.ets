@@ -80,7 +80,7 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.component_instance_shared_in_pages'), '页面间共享组件实例的案例', 'componentinstancesharedinpages/ComponentSharedInPages', 'UI布局', 63),
   new SceneModuleInfo($r('app.media.custom_safe_keyboard'), '自定义安全键盘案例', 'customsafekeyboard/CustomSafeKeyboardView', 'UI布局', 61),
   new SceneModuleInfo($r('app.media.database_upgrade'), '数据库版本升级案例', 'databaseupgrade/DatabaseUpgrade', '其他', 74, 3),
-  new SceneModuleInfo($r('app.media.transition_animation'), '一镜到底“页面转场”动画', 'transitionanimation/TransitionAnimationComponent', '动效', 68, 2),
+  new SceneModuleInfo($r('app.media.transition_animation'), '页面转场一镜到底动画', 'transitionanimation/TransitionAnimationComponent', '动效', 68, 2),
   new SceneModuleInfo($r('app.media.images_aligned'), '图片九宫格封装案例', 'imagegridlayout/ImageGridLayout', 'UI布局', 75),
   new SceneModuleInfo($r('app.media.dynamic_attributes'), '跨文件样式复用和组件复用', 'dynamicattributes/ShoppingCart', 'UI布局', 76, 3),
   new SceneModuleInfo($r('app.media.hand_wring_to_image'), '手写绘制及保存图片', 'handwritingtoimage/HandWritingToImageComponent', 'UI布局', 70, 4),

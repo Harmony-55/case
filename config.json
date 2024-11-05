@@ -876,7 +876,7 @@
             }
           },
           {
-            "name": "一镜到底“页面转场”动画",
+            "name": "页面转场一镜到底动画",
             "id": "68",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/transition_animation.gif",
             "description": "本方案做的是页面点击卡片跳转到详情预览的转场动画效果。",
