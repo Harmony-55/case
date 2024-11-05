@@ -89,7 +89,7 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 **下面是详细的案例列表：**
 
-#### 160.地图大头针选择位置并显示弹窗组件案例 （1104更新）
+#### 160.文本选择菜单案例 （1104更新）
 
 本案例拓展富文本组件文字选择菜单选项，通过富文本组件editMenuOptions属性添加自定义选择菜单，在编辑文字时选择更多选项打开额外菜单栏。[详细说明文档](./CommonAppDevelopment/feature/selecttextmenu/README.md)
 
