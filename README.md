@@ -1,4 +1,4 @@
-﻿⏳案例会定期更新，如果认为开发案例有帮助，欢迎在页面右上角点击 Star&Watch✨，方便及时接收案例更新通知。🙏🙏🙏
+⏳案例会定期更新，如果认为开发案例有帮助，欢迎在页面右上角点击 Star&Watch✨，方便及时接收案例更新通知。🙏🙏🙏
 
 📣亲爱的HarmonyOS Next开发者，您好！为提升我们的鸿蒙开发案例及性能案例的质量，希望您能抽出几分钟时间，填写下方的问卷，将您的**诉求和建议**告诉我们。
 
@@ -89,6 +89,17 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 **下面是详细的案例列表：**
 
+#### 160.地图大头针选择位置并显示弹窗组件案例 （1104更新）
+
+本案例拓展富文本组件文字选择菜单选项，通过富文本组件editMenuOptions属性添加自定义选择菜单，在编辑文字时选择更多选项打开额外菜单栏。[详细说明文档](./CommonAppDevelopment/feature/selecttextmenu/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/select_text_menu.gif" width="200">
+
+#### 159.图片分享案例 （1104更新）
+
+本示例介绍使用[Share Kit]和[ShareExtensionAbility ]实现从图库分享图片到应用的场景。该场景多用于聊天类应用。[详细说明文档](./CommonAppDevelopment/feature/shareimagepage/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/share_image.gif" width="200">
 #### 158.背景模糊效果的自定义TabBar实现案例 （1104更新）
 
 在一些主页的场景中，为了实现更好的视觉体验，会给TabBar加上透明的背景模糊效果。本示例主要讲解如何使用系统提供的背景设置的能力，实现背景模糊的效果。[详细说明文档](./CommonAppDevelopment/feature/backgroundblur/README.md)
