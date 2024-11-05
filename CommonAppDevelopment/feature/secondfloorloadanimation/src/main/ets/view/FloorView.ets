@@ -132,7 +132,11 @@ export struct FloorView {
           this.downY = this.lastY;
         }
       } else {
-        this.mainPageOffsetY = this.mainPageOffsetY + px2vp(deltaY) * FLING_FACTOR;
+        if (this.mainPageOffsetY < 0 && px2vp(deltaY) * FLING_FACTOR < -this.mainPageOffsetY) {
+          this.mainPageOffsetY = this.mainPageOffsetY + px2vp(deltaY) * FLING_FACTOR;
+        } else {
+          this.mainPageOffsetY = 0
+        }
       }
       this.lastY = currentY;
     } else {
