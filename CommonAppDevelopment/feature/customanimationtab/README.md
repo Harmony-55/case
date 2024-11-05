@@ -1,4 +1,4 @@
-# 自定义视图实现Tab效果
+# 自定义动效tab
 
 ### 介绍
 本示例介绍使用List、Text等组件，以及animateTo等接口实现自定义Tab效果
