@@ -723,7 +723,7 @@
           },
           {
             "name": "文本选择菜单案例",
-            "id": "161",
+            "id": "158",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/select_text_menu.gif",
             "description": "本案例拓展富文本组件文字选择菜单选项，通过富文本组件editMenuOptions属性添加自定义选择菜单，在编辑文字时选择更多选项打开额外菜单栏。",
             "codeInfo": {
