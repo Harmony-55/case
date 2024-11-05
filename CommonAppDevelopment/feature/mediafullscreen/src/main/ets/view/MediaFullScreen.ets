@@ -23,6 +23,7 @@ const WINDOW_SYSTEM_BAR: Array<'status' | 'navigation'> = ['navigation', 'status
 const LAYOUT_WEIGHT: number = 1; // 自动分配剩余空间
 const JSON_URI: string = 'media_full_screen_mockData.json'; // 获取mock数据的json名称
 const ASPECT_RATIO: number = 1.77777778; //元素宽高比
+const VIDEO_Z_INDEX: number = 30; // 组件zIndex
 
 /**
  * 功能描述: 本示例介绍了使用@ohos.multimedia.media接口和@ohos.window接口配合XComponent组件实现媒体全屏的功能。
@@ -43,6 +44,7 @@ const ASPECT_RATIO: number = 1.77777778; //元素宽高比
 @Component
 export struct MediaFullScreenComponent {
   popPage: (() => void) | undefined = undefined;
+  @State maskShow: boolean = false; // 遮罩层是否显示
   @State isLandscape: boolean = false; // 是否横屏状态
   @State cachedCountNumber: number = 6; // 懒加载缓存数
   @State contentData: FlowItemContentsData = new FlowItemContentsData(); // 瀑布流内容
@@ -91,8 +93,18 @@ export struct MediaFullScreenComponent {
         XVideoComponent({
           fileName: this.selectedVideo,
           videoLocation: this.videoLocation,
-          isLandscape: this.isLandscape
+          isLandscape: this.isLandscape,
+          maskShow: this.maskShow
         })
+        Column() {
+        }
+        .width($r('app.string.media_full_screen_layout_100'))
+        .height($r('app.string.media_full_screen_layout_100'))
+        .backgroundColor(Color.Transparent)
+        .position({ x: 0, y: 0 })
+        .zIndex(VIDEO_Z_INDEX)
+        .visibility(this.maskShow ? Visibility.Visible : Visibility.None)
+
         WaterFlow() {
           // 性能知识点: LazyForEach 懒加载优化，详情请见 https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/performance/lazyforeach_optimization.md/
           LazyForEach(this.contentData, (moment: FlowItemContent) => {
@@ -100,7 +112,8 @@ export struct MediaFullScreenComponent {
               ReusableComponent({
                 moment,
                 selectedVideo: this.selectedVideo,
-                videoLocation: this.videoLocation
+                videoLocation: this.videoLocation,
+                maskShow: this.maskShow
               })
             }
             .width($r('app.string.media_full_screen_video_width'))
@@ -132,6 +145,7 @@ export struct MediaFullScreenComponent {
         }
         return true;
       } else {
+        this.maskShow = false;
         this.isLandscape = !this.isLandscape;
         return true;
       }
@@ -146,6 +160,7 @@ struct ReusableComponent {
   @Prop moment: FlowItemContent;
   @Link selectedVideo: string;
   @Link videoLocation: Area;
+  @Link maskShow: boolean;
 
   build() {
     Column() {
@@ -161,6 +176,7 @@ struct ReusableComponent {
         if (this.selectedVideo !== '') {
           return;
         }
+        this.maskShow = true;
         this.selectedVideo = this.moment.media; // 将选中视频名称赋值给@Link selectedVideo，以便传到自定义组件XVideoComponent内
         if (event) {
           this.videoLocation = event.target.area; // 将选中视频位置信息赋值给@Link videoLocation，以便传到自定义组件XVideoComponent内
