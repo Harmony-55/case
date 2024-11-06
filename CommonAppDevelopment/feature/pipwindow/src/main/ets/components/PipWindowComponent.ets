@@ -18,7 +18,6 @@ import { XComponentView } from './XComponentView';
 import { PipManager } from '../model/PipManager';
 import { getTimeString } from '../util/TimeTools';
 import { AVPlayer } from '../model/AVPlayer';
-import { DynamicsRouter } from '@ohos/dynamicsrouter';
 
 const TAP_GESTURE = 2; // 双击事件
 const COMPONENT_OPACITY = 0.6; // 视频进度条组件透明度
