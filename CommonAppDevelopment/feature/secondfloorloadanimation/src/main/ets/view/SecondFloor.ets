@@ -212,6 +212,10 @@ export struct SecondFloor {
         this.offsetY = this.offsetY + px2vp(deltaY) * FLING_FACTOR;
       }
       this.lastY = currentY;
+      if (this.offsetY >= 0 && deltaY > 0) {
+        // 当开发者点击一楼标题向下拉动
+        this.startPackUpFloor = true;
+      }
     } else {
       if (deltaY > 0) {
         this.dragging = true;
