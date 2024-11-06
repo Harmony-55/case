@@ -660,6 +660,10 @@
     {
       "name": "pipwindow",
       "srcPath": "./feature/pipwindow",
+    },
+    {
+      "name": "clockin",
+      "srcPath": "./feature/clockin",
     }
   ]
 }
