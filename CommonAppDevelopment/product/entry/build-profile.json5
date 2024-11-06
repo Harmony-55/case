@@ -168,7 +168,8 @@
           "@ohos/containernestedslide",
           "@ohos/healthchart",
           "@ohos/backgroundblur",
-          "@ohos/pipwindow"
+          "@ohos/pipwindow",
+          "@ohos/clockin"
         ]
       }
     }
