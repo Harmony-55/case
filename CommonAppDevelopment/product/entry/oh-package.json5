@@ -304,6 +304,8 @@
     // 背景模糊
     "@ohos/backgroundblur": "file:../../feature/backgroundblur",
     // 视频悬浮窗
-    "@ohos/pipwindow": "file:../../feature/pipwindow"
+    "@ohos/pipwindow": "file:../../feature/pipwindow",
+    // 定位打卡案例
+    "@ohos/clockin": "file:../../feature/clockin"
   }
 }

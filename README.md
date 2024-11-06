@@ -89,6 +89,18 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 **下面是详细的案例列表：**
 
+#### 162.地图定位打卡案例 （1106更新）
+
+本示例使用[geoLocationManager](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-geolocationmanager-V5)进行地理位置定位和地理信息获取，并利用[MapComponent](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/map-mapcomponent-V5)组件展示地图，添加用户位置和打卡范围，通过计算用户位置和打卡中心点的距离判断用户是否处于打卡区域，实现了打卡功能。[详细说明文档](./CommonAppDevelopment/feature/selecttextmenu/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/clock_in.gif" width="200">
+
+#### 161.视频悬浮窗 （1106更新）
+
+本示例主要介绍视频小窗口播放场景，利用媒体的AVPlayer实现视频播放以及相关操作，利用PiPWindow开启悬浮窗从而实现小窗口播放视频。
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/pip_window.gif" width="200">
+
 #### 160.文本选择菜单案例 （1104更新）
 
 本案例拓展富文本组件文字选择菜单选项，通过富文本组件editMenuOptions属性添加自定义选择菜单，在编辑文字时选择更多选项打开额外菜单栏。[详细说明文档](./CommonAppDevelopment/feature/selecttextmenu/README.md)
@@ -100,6 +112,7 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 本示例介绍使用[Share Kit](https://developer.huawei.com/consumer/cn/sdk/share-kit/?ha_source=sousuo&ha_sourceId=89000251)和[ShareExtensionAbility](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-app-ability-shareextensionability-V5)实现从图库分享图片到应用的场景。该场景多用于聊天类应用。[详细说明文档](./CommonAppDevelopment/feature/shareimagepage/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/share_image.gif" width="200">
+
 #### 158.背景模糊效果的自定义TabBar实现案例 （1104更新）
 
 在一些主页的场景中，为了实现更好的视觉体验，会给TabBar加上透明的背景模糊效果。本示例主要讲解如何使用系统提供的背景设置的能力，实现背景模糊的效果。[详细说明文档](./CommonAppDevelopment/feature/backgroundblur/README.md)
