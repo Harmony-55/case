@@ -91,7 +91,7 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 #### 162.地图定位打卡案例 （1106更新）
 
-本示例使用[geoLocationManager](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-geolocationmanager-V5)进行地理位置定位和地理信息获取，并利用[MapComponent](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/map-mapcomponent-V5)组件展示地图，添加用户位置和打卡范围，通过计算用户位置和打卡中心点的距离判断用户是否处于打卡区域，实现了打卡功能。[详细说明文档](./CommonAppDevelopment/feature/selecttextmenu/README.md)
+本示例使用[geoLocationManager](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-geolocationmanager-V5)进行地理位置定位和地理信息获取，并利用[MapComponent](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/map-mapcomponent-V5)组件展示地图，添加用户位置和打卡范围，通过计算用户位置和打卡中心点的距离判断用户是否处于打卡区域，实现了打卡功能。[详细说明文档](./CommonAppDevelopment/feature/clockin/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/clock_in.gif" width="200">
 
