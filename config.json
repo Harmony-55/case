@@ -13,20 +13,6 @@
         },
         "repositoriesInfoList": [
           {
-            "name": "视频悬浮窗案例",
-            "id": "161",
-            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/pip_window.gif",
-            "description": "本示例主要介绍视频小窗口播放场景，利用媒体的AVPlayer实现视频播放以及相关操作，利用PiPWindow开启悬浮窗从而实现小窗口播放视频。",
-            "codeInfo": {
-              "casePath": "CommonAppDevelopment/feature/pipwindow/",
-              "caseRepositoriesInfo": "",
-              "insertCode": "PipWindowViewComponent()",
-              "importCode": "import { PipWindowViewComponent } from 'pipwindow';",
-              "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍视频小窗口播放场景，利用媒体的AVPlayer实现视频播放以及相关操作，利用PiPWindow开启悬浮窗从而实现小窗口播放视频。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/pipwindow/README.md\n       */",
-              "napi": false
-            }
-          },
-          {
             "name": "背景模糊效果的自定义TabBar实现案例",
             "id": "158",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/background_blur.gif",
@@ -415,7 +401,7 @@
               "insertCode": "NewsDetailPage()",
               "importCode": "import { NewsDetailPage } from 'containernestedslide';",
               "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍了由父组件Scroll统一计算派发偏移量，从而达到子组件web的滚动和list组件滚动能无缝衔接，像同一个滚动组件滑动效果。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/containernestedslide/README.md\n       */",
-              "napi":false
+              "napi": false
             }
           },
           {
@@ -715,9 +701,9 @@
             "codeInfo": {
               "casePath": "CommonAppDevelopment/feature/videoscreendirectionswitching/",
               "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
-                "insertCode": "VideoScreenDirectionSwitchingComponent()",
-                "importCode": "import { VideoScreenDirectionSwitchingComponent } from 'videoscreendirectionswitching';",
-                "codeAnnotation": "/**\n       * 功能描述：本示例介绍了@ohos.multimedia.media组件和@ohos.window接口以及使用触摸热区实现视频横竖屏切换及进度条热区拖动的功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/videoscreendirectionswitching/README.md\n       */",
+              "insertCode": "VideoScreenDirectionSwitchingComponent()",
+              "importCode": "import { VideoScreenDirectionSwitchingComponent } from 'videoscreendirectionswitching';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍了@ohos.multimedia.media组件和@ohos.window接口以及使用触摸热区实现视频横竖屏切换及进度条热区拖动的功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/videoscreendirectionswitching/README.md\n       */",
               "napi": false
             }
           },
@@ -1496,6 +1482,34 @@
               "insertCode": "FriendsBookComponent()",
               "importCode": "import { FriendsBookComponent } from 'gbktranscoding';",
               "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用第三方库的Axios获取GBK格式的网络数据时，通过util实现GBK转换UTF-8格式。该场景多用于需要转换编码格式的应用。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/gbktranscoding/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "视频悬浮窗案例",
+            "id": "161",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/pip_window.gif",
+            "description": "本示例主要介绍视频小窗口播放场景，利用媒体的AVPlayer实现视频播放以及相关操作，利用PiPWindow开启悬浮窗从而实现小窗口播放视频。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/pipwindow/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "PipWindowViewComponent()",
+              "importCode": "import { PipWindowViewComponent } from 'pipwindow';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍视频小窗口播放场景，利用媒体的AVPlayer实现视频播放以及相关操作，利用PiPWindow开启悬浮窗从而实现小窗口播放视频。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/pipwindow/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "地图定位打卡案例",
+            "id": "162",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/clock_in.gif",
+            "description": "本示例使用[geoLocationManager](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-geolocationmanager-V5)进行地理位置定位和地理信息获取，并利用[MapComponent](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/map-mapcomponent-V5)组件展示地图，添加用户位置和打卡范围，通过计算用户位置和打卡中心点的距离判断用户是否处于打卡区域，实现了打卡功能。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/clockin/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "ClockInSamplePage()",
+              "importCode": "import { ClockInSamplePage } from 'clockin';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例使用geoLocationManager进行地理位置定位和地理信息获取，并利用MapComponent组件展示地图，添加用户位置和打卡范围，通过计算用户位置和打卡中心点的距离判断用户是否处于打卡区域，实现了打卡功能。\n       * 参数介绍：clockInController: 打卡组件控制器，isInArea: 是否在打卡范围内，isLocationButtonVisible: 是否显示右下角定位按钮，locationButtonPosition: 设置定位按钮位置，mapOptions: 地图初始化参数，getMapController: 获取地图控制器的方法，customInfoWindowSlotParam: 自定义信息窗口插槽\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/clockin/README.md\n       */",
               "napi": false
             }
           }
