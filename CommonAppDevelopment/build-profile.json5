@@ -656,6 +656,10 @@
     {
       "name": "backgroundblur",
       "srcPath": "./feature/backgroundblur",
+    },
+    {
+      "name": "pipwindow",
+      "srcPath": "./feature/pipwindow",
     }
   ]
 }
