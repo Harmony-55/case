@@ -162,7 +162,7 @@ export struct CommentPage {
                 .fontWeight(FONT_WEIGHT_FOUR_HUNDRED)
                 .opacity(0.8)
                 .lineHeight($r("app.integer.container_nested_text_line_height"))
-                .width("90%")
+                .width("85%")
                 .fontColor($r('app.color.container_nested_color_blank'))
               Row() {
                 Text($r('app.string.container_nested_time_place1'))
@@ -190,13 +190,16 @@ export struct CommentPage {
               .width("60%")
             }
             .padding({
-              left: $r('app.integer.container_nested_column_padding_left'),
-              top: $r('app.integer.container_nested_column_padding_top')
+              left: $r('app.integer.container_nested_column_padding_left')
             })
             .alignItems(HorizontalAlign.Start)
           }
+          .alignItems(VerticalAlign.Top)
           .width("100%")
-          .margin({ bottom: $r('app.integer.container_nested_row_margin_bottom') })
+          .margin({
+            bottom: $r('app.integer.container_nested_row_margin_bottom'),
+            top: $r('app.integer.container_nested_row_margin_top')
+          })
         }, (item: NewsCommentModel) => item.id.toString())
       }
       .margin({

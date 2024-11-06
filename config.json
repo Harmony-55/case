@@ -41,7 +41,7 @@
             }
           },
           {
-            "name": "沉浸式适配",
+            "name": "沉浸式适配案例",
             "id": "156",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/immersive.gif",
             "description": "开发应用沉浸式效果主要指通过调整状态栏、应用界面和导航条的显示效果来减少状态栏导航条等系统界面的突兀感，从而使用户获得最佳的UI体验。本案例分别针对Navigation、列表滑动、Web页、底部弹框等场景实现了沉浸式适配。",
@@ -69,7 +69,7 @@
             }
           },
           {
-            "name": "自定义TabBar",
+            "name": "自定义TabBar页签案例",
             "id": "2",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/tab_bar.gif",
             "description": "本示例主要介绍了TabBar中间页面如何实现有一圈圆弧外轮廓以及TabBar页签被点击之后会改变图标显示，并有一小段动画效果。",
@@ -223,7 +223,7 @@
             }
           },
           {
-            "name": "列表编辑实现",
+            "name": "列表编辑",
             "id": "10",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/todo_list.gif",
             "description": "本示例介绍了通过对List数据源修改实现列表项新增/删除/编辑的功能。该场景多用于待办事项管理、文件管理、备忘录的记录管理等。",
@@ -434,7 +434,7 @@
           },
           {
             "name": "编辑收货地址案例",
-            "id": "10",
+            "id": "139",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/edit_address.gif",
             "description": "本示例多用于表单填写场景：其中通过使用TextPicker滑动选择文本内容组件实现三级联动选择省市区，并回填到输入框。",
             "codeInfo": {
@@ -448,7 +448,7 @@
           },
           {
             "name": "组件随软键盘弹出避让案例",
-            "id": "10",
+            "id": "152",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/keyboard_avoid.gif",
             "description": "本示例介绍使用TextInput组件和LazyForEach实现组件随软键盘弹出避让场景。该场景多用于需要用户手动输入文字类应用。",
             "codeInfo": {
@@ -462,7 +462,7 @@
           },
           {
             "name": "图形锁屏案例",
-            "id": "10",
+            "id": "153",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/pattern_lock.gif",
             "description": "本示例介绍使用图案密码锁组件与振动接口实现图形锁屏场景。该场景多用于桌面及系统类应用。",
             "codeInfo": {
@@ -666,7 +666,7 @@
             }
           },
           {
-            "name": "滑动页面信息隐藏与组件位移效果",
+            "name": "滑动页面信息隐藏与组件位移效果案例",
             "id": "5",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/slide_to_hide_and_displace.gif",
             "description": "在很多应用中，向上滑动\"我的\"页面，页面顶部会有如下变化效果：一部分信息逐渐隐藏，另一部分信息逐渐显示，同时一些组件会进行缩放或者位置移动。向下滑动时则相反。",
@@ -708,7 +708,7 @@
             }
           },
           {
-            "name": "视频横竖屏切换案例",
+            "name": "视频横竖屏切换及进度条热区拖动案例",
             "id": "138",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/video_screen_direction_switching.gif",
             "description": "本示例介绍了@ohos.multimedia.media组件和@ohos.window接口以及使用触摸热区实现视频横竖屏切换及进度条热区拖动的功能。",
@@ -737,7 +737,7 @@
           },
           {
             "name": "文本选择菜单案例",
-            "id": "158",
+            "id": "160",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/select_text_menu.gif",
             "description": "本案例拓展富文本组件文字选择菜单选项，通过富文本组件editMenuOptions属性添加自定义选择菜单，在编辑文字时选择更多选项打开额外菜单栏。",
             "codeInfo": {
@@ -750,7 +750,7 @@
             }
           },
           {
-            "name": "跑马灯",
+            "name": "跑马灯案例",
             "id": "19",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/marquee.gif",
             "description": "本示例介绍了文本宽度过宽时，如何实现文本首尾相接循环滚动并显示在可视区，以及每循环滚动一次之后会停滞一段时间后再滚动。",
@@ -877,7 +877,7 @@
           },
           {
             "name": "状态栏显隐变化",
-            "id": "10",
+            "id": "25",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/navigation_bar_change.gif",
             "description": "本示例介绍使用Scroll组件的滚动事件 onScroll 实现状态栏显隐变化。该场景多用于各种软件的首页、我的等页面中。",
             "codeInfo": {
@@ -890,8 +890,8 @@
             }
           },
           {
-            "name": "一镜到底\"页面转场\"动画",
-            "id": "10",
+            "name": "页面转场一镜到底动画",
+            "id": "68",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/transition_animation.gif",
             "description": "本方案做的是页面点击卡片跳转到详情预览的转场动画效果。",
             "codeInfo": {
@@ -900,6 +900,20 @@
               "insertCode": "TransitionAnimationPage()",
               "importCode": "import { TransitionAnimationPage } from 'transitionanimation';",
               "codeAnnotation": "/**\n       * 功能描述：本方案做的是页面点击卡片跳转到详情预览的转场动画效果。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/transitionanimation/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "首页下拉进入二楼效果案例",
+            "id": "108",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/second_floor_load_animation.gif",
+            "description": "本示例主要介绍了利用position和onTouch来实现首页下拉进入二楼、二楼上划进入首页的效果场景，利用translate和opacity实现动效的移动和缩放，并将界面沉浸式（全屏）显示。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/secondfloorloadanimation/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "SecondFloorLoadAnimationComponent()",
+              "importCode": "import { SecondFloorLoadAnimationComponent } from 'secondfloorloadanimation';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍了利用position和onTouch来实现首页下拉进入二楼、二楼上划进入首页的效果场景，利用translate和opacity实现动效的移动和缩放，并将界面沉浸式（全屏）显示。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/secondfloorloadanimation/README.md\n       */",
               "napi": false
             }
           }
@@ -1165,7 +1179,7 @@
           },
           {
             "name": "标题下拉缩放案例",
-            "id": "49",
+            "id": "47",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/expand_title.gif",
             "description": "本文以备忘录应用为示例，介绍如何在实现标题跟随手势移动并放缩的动效。",
             "codeInfo": {
@@ -1234,7 +1248,7 @@
             }
           },
           {
-            "name": "画笔调色板",
+            "name": "画笔调色板案例",
             "id": "130",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/palette.gif",
             "description": "本示例实现了一个网格渐变的画笔调色板，能够根据给定的 HSL 类型颜色和色阶数，按亮度生成渐变色，用户可以通过调色板选择颜色并在画布上绘制路径。",
@@ -1361,7 +1375,7 @@
           },
           {
             "name": "侧滑返回事件拦截案例",
-            "id": "10",
+            "id": "66",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/side_slip_Intercept.gif",
             "description": "本示例介绍使用NavDestination组件的onBackPressed回调对返回事件进行拦截，提示用户保存编辑内容，并使用preferences实例持久化保存内容。",
             "codeInfo": {
@@ -1375,7 +1389,7 @@
           },
           {
             "name": "多媒体发布",
-            "id": "10",
+            "id": "155",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/publish_multimedia_updates.gif",
             "description": "本示例主要介绍使用@ohos.file.photoAccessHelper实现访问系统相册获取媒体资源的多媒体发布场景。 该场景多用于社交软件朋友圈、评论动态发布的场景。",
             "codeInfo": {
@@ -1389,7 +1403,7 @@
           },
           {
             "name": "发短信案例",
-            "id": "10",
+            "id": "127",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/send_message.gif",
             "description": "本示例介绍如何在应用中调起系统短信，通过startAbility接口中的指定号码并调起系统的发送短信页面。",
             "codeInfo": {
@@ -1403,7 +1417,7 @@
           },
           {
             "name": "AI图片文字智能识别",
-            "id": "10",
+            "id": "144",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/address_recognize.gif",
             "description": "本示例使用CoreVisionKit智能识别图片中的文字，并使用NaturalLanguageKit自然语言处理工具集将识别的文字智能转换为姓名、手机、地址等信息。",
             "codeInfo": {
@@ -1417,7 +1431,7 @@
           },
           {
             "name": "H5页面资源离线缓存案例",
-            "id": "10",
+            "id": "145",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/h5_cache.gif",
             "description": "本模块结合内存缓存和磁盘缓存实现了一个H5页面资源离线缓存案例。",
             "codeInfo": {
@@ -1440,6 +1454,48 @@
               "insertCode": "AdvertisingPageComponent()",
               "importCode": "import { AdvertisingPageComponent } from 'advertisingpage';",
               "codeAnnotation": "/**\n       * 功能描述：本示例介绍了如何实现全屏启动页。\n       * 参数介绍：isShow：控制启动页是否显示      * README：https://gitee.com/wangzhiyusss/cases_1/blob/master/CommonAppDevelopment/doc/WINDOW_SATART_ICON.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "应用异常处理案例",
+            "id": "17",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/application_exception.gif",
+            "description": "本示例介绍了通过应用事件打点hiAppEvent获取上一次应用异常信息的方法，主要分为应用崩溃、应用卡死以及系统查杀三种。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/applicationexception/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "ApplicationExceptionView()",
+              "importCode": "import { ApplicationExceptionView } from 'applicationexception';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍了通过应用事件打点hiAppEvent获取上一次应用异常信息的方法，主要分为应用崩溃、应用卡死以及系统查杀三种。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/applicationexception/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "Web页面长截图",
+            "id": "101",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/web_snapshot.gif",
+            "description": "本案例实现了Web组件中网页长截图的方案。支持截图后展示大小浮窗预览、保存图片到相册、手势左滑关闭等功能。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/webpagesnapshot/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "WebPageSnapshotComponent()",
+              "importCode": "import { WebPageSnapshotComponent } from 'webpagesnapshot';",
+              "codeAnnotation": "/**\n       * 功能描述：本案例实现了Web组件中网页长截图的方案。支持截图后展示大小浮窗预览、保存图片到相册、手势左滑关闭等功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/webpagesnapshot/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "GBK文本格式解码",
+            "id": "12",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/gbk_friends_book.jpeg",
+            "description": "本示例介绍使用第三方库的Axios获取GBK格式的网络数据时，通过util实现GBK转换UTF-8格式。该场景多用于需要转换编码格式的应用。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/gbktranscoding/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "FriendsBookComponent()",
+              "importCode": "import { FriendsBookComponent } from 'gbktranscoding';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用第三方库的Axios获取GBK格式的网络数据时，通过util实现GBK转换UTF-8格式。该场景多用于需要转换编码格式的应用。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/gbktranscoding/README.md\n       */",
               "napi": false
             }
           }
@@ -1468,7 +1524,7 @@
           },
           {
             "name": "在TaskPool线程中操作关系型数据库实现案例",
-            "id": "10",
+            "id": "126",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/operate_rdb_in_taskpool.gif",
             "description": "本示例通过通讯录场景实例进行讲解，介绍了在 TaskPool 线程中操作关系型数据库的方法，涵盖了单条插入（新增联系人）、批量插入（通讯录同步）、删除（删除联系人）、修改（更新联系人信息）和查询等基本操作。",
             "codeInfo": {

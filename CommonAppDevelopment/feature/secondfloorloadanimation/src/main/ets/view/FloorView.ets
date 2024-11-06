@@ -42,7 +42,7 @@ export struct FloorView {
   private downY: number = 0; // 两次Y轴差值
   private dragging: boolean = false; // 是否在拉拽
   @Consume @Watch("startPackUp") startPackUpFloor: boolean; // 调用开始收起方法
-  @State topRectHeight: number | undefined = AppStorage.get('statusHeight'); // 顶部系统导航栏高度
+  @StorageLink('statusHeight') topRectHeight: number | undefined = AppStorage.get('statusHeight'); // 顶部系统导航栏高度
   @State appInfoList: AppInfo[] = []; // 实用小程序数组
   @State miniAppInfoList: AppInfo[] = []; // 最近使用小程序数组
   private backAnimator: AnimatorResult | undefined = undefined;
