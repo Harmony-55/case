@@ -24,12 +24,12 @@
 1.模块oh-package.json5文件中引入依赖
 ```typescript
 "dependencies": {
-  "@ohos/customanimationtab": "har包地址"
+  "@ohos-cases/custom_animation_tab": "har包地址"
 }
 ```
 2.ets文件import自定义视图实现Tab效果组件
 ```typescript
-import {CustomAnimationTab} from '@ohos/customanimationtab'
+import {CustomAnimationTab} from '@ohos-cases/custom_animation_tab'
 ```
 
 
