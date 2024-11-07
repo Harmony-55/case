@@ -22,7 +22,7 @@ const strUserBooking: string = JSON.stringify(userBooking);
 export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.bar_chart_top'), 'MpChart图表实现案例', 'barchart/BarChartPage', '三方库', 4, 1),
   new SceneModuleInfo($r('app.media.address_exchange'), '地址交换动画', 'addressexchange/AddressExchangeView', '动效', 1, 2),
-  new SceneModuleInfo($r('app.media.tab_bar'), '自定义TabBar页签案例', 'customtabbar/TabView', 'UI布局', 2),
+  new SceneModuleInfo($r('app.media.custom_tabbar'), '自定义TabBar页签案例', 'customtabbar/TabView', 'UI布局', 2),
   new SceneModuleInfo($r('app.media.secondary_linkage'), '列表二级联动', 'secondarylinkage/SecondaryLinkComponent', 'UI布局', 9, 1),
   new SceneModuleInfo($r('app.media.raw_file'), '预加载so并读取RawFile文件', "nativerawfile/NativeRawfileDemo", 'Native', 11),
   new SceneModuleInfo($r('app.media.event_propagation'), '阻塞事件冒泡', 'eventpropagation/EventPropagation', '其他', 8, 1),

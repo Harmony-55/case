@@ -57,7 +57,7 @@
           {
             "name": "自定义TabBar页签案例",
             "id": "2",
-            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/tab_bar.gif",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_tabbar.gif",
             "description": "本示例主要介绍了TabBar中间页面如何实现有一圈圆弧外轮廓以及TabBar页签被点击之后会改变图标显示，并有一小段动画效果。",
             "codeInfo": {
               "casePath": "CommonAppDevelopment/feature/customtabbar/",
