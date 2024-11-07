@@ -63,6 +63,7 @@ export struct XVideoComponent {
   @Link @Watch('changeOrientation') isLandscape: boolean; // 是否横屏状态
   @State isSpeedShow: boolean = false; // 是否倍速状态
   @State speed: string = '1.0x'; // 倍速大小
+  @Link maskShow: boolean; // 遮罩层是否显示
   @Link @Watch('createOrFinish') fileName: string; // 视频名称
   @State isFullScreen: boolean = false; // 是否全屏状态
   @Prop videoLocation: Area; // 视频在屏幕中的位置信息
@@ -326,6 +327,7 @@ export struct XVideoComponent {
                   duration: ANIMATE_DURATION,
                   onFinish: () => {
                     this.fileName = '';
+                    this.maskShow = false;
                   }
                 }, () => {
                   this.isFullScreen = !this.isFullScreen;

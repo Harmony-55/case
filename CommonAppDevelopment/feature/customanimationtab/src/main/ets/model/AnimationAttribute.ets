@@ -18,17 +18,10 @@
  *
  */
 export class AnimationAttribute {
-  // 背景条位置(无需设置)
-  public left: number;
-  // 背景条宽度(-1: 背景条宽度等于页签宽度, >=0: indicatorBarWidth)
-  public indicatorBarWidth: number;
-
-  /**
-   * 构造器
-   * @param indicatorBarWidth - 背景条宽度
-   */
-  constructor(indicatorBarWidth: number) {
-    this.left = 0;
-    this.indicatorBarWidth = indicatorBarWidth;
-  }
+  // 背景条左边距，即：背景条左侧离tab组件左侧的距离
+  public left: number = 0;
+  // 背景条宽度
+  public indicatorBarWidth: number = 0;
+  // 背景条高度
+  public indicatorBarHeight: number = 0;
 }

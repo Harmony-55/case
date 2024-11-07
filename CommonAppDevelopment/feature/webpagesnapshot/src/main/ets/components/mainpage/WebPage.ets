@@ -23,7 +23,9 @@ import { PreviewWindowComponent } from '../viewmodel/PreviewWindowComponent';
 import { PopupPosition } from '../model/PopupPosition';
 
 /**
- * 使用Web组件长截图的样例
+ * 功能描述：本示例页面由Web组件组织，实现了Web页面长截图、Web页面打印功能
+ *
+ * 推荐场景：Web组件组织的页面需要生成长截图或打印输出的场景
  *
  * 核心组件:
  * 1. snapShot - 生成长截图

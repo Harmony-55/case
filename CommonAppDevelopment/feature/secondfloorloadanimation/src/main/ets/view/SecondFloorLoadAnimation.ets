@@ -17,9 +17,21 @@ import window from '@ohos.window';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { SecondFloor } from './SecondFloor';
 import { logger } from '../utils/Logger';
+import { display } from '@kit.ArkUI';
 
 // 初始化窗口管理model
 const windowStage: window.WindowStage | undefined = AppStorage.get('windowStage');
+
+if (!windowStage) {
+  window.getLastWindow(getContext()).then((windowClass: window.Window) => {
+    windowClass.setWindowLayoutFullScreen(true);
+    AppStorage.setOrCreate('statusHeight',
+      windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM).topRect.height);
+    AppStorage.setOrCreate('bottomHeight',
+      windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM).bottomRect.height);
+    AppStorage.setOrCreate('screenHeight', display.getDefaultDisplaySync().height);
+  });
+}
 
 /**
  * 使用进入二楼隐藏界面组件样例

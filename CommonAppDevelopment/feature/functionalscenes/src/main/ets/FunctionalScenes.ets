@@ -38,7 +38,8 @@ export struct FunctionalScenes {
     Stack() {
       Column() {
       }
-      .width(this.tabsIndex === index ? $r('app.integer.functional_scenes_tab_bar_background_width1') : $r('app.integer.functional_scenes_tab_bar_background_width2'))
+      .width(this.tabsIndex === index ? $r('app.integer.functional_scenes_tab_bar_background_width1') :
+      $r('app.integer.functional_scenes_tab_bar_background_width2'))
       .backgroundColor(this.tabsIndex === index ? '#0A59F7' : '#000000')
       .opacity(this.tabsIndex === index ? 1 : 0.05)
       .height($r('app.integer.functional_scenes_tab_bar_background_height'))
@@ -202,7 +203,9 @@ export struct FunctionalScenes {
 @Reusable
 @Component
 struct methodPoints {
-  @State listData: SceneModuleInfo = new SceneModuleInfo($r("app.media.functional_scenes_address_exchange"), '地址交换动画', 'addressexchange/AddressExchangeView', '动效')
+  @State listData: SceneModuleInfo =
+    new SceneModuleInfo($r("app.media.functional_scenes_address_exchange"), '地址交换动画',
+      'addressexchange/AddressExchangeView', '动效', 1)
   @State screenW: number = px2vp(display.getDefaultDisplaySync().width);
   @State isNeedClear: boolean = false;
   private deviceSize: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
@@ -267,7 +270,7 @@ struct methodPoints {
         })
         .objectFit(ImageFit.Contain)
         .width('100%')
-      Text(this.listData.name)
+      Text(this.listData.serialNumber.toString() + '. ' + this.listData.name)
         .padding({
           left: $r('app.string.functional_scenes_main_page_padding6'),
           right: $r('app.string.functional_scenes_main_page_padding6')
@@ -304,11 +307,10 @@ struct methodPoints {
       .width('100%')
       .justifyContent(FlexAlign.End)
     }
-    .linearGradient({
-      angle: 180,
-      colors: [['#CCDFFF', 0], ['#F3F4F7', 1]]
-    })
-    .width(this.isFoldable ? $r('app.integer.functional_scenes_item_foldable_width') : $r('app.integer.functional_scenes_item_width'))
+    .shadow(ShadowStyle.OUTER_DEFAULT_XS)
+    .backgroundColor(Color.White)
+    .width(this.isFoldable ? $r('app.integer.functional_scenes_item_foldable_width') :
+    $r('app.integer.functional_scenes_item_width'))
     .borderRadius($r('app.string.functional_scenes_main_page_list_borderRadius'))
     .margin({
       top: $r('app.string.functional_scenes_item_gap_half'),
@@ -316,7 +318,7 @@ struct methodPoints {
     })
     .onClick(() => {
       // 判断当前路由栈最后一个路由是否与当前跳转路由相同,相同则不跳转
-      if(DynamicsRouter.appRouterStack.slice(-1)[0].name === this.listData.appUri) {
+      if (DynamicsRouter.appRouterStack.slice(-1)[0].name === this.listData.appUri) {
         return;
       }
       // 平板采用点击切换案例，需要pop，手机则不需要，左滑时已pop。
@@ -325,7 +327,7 @@ struct methodPoints {
       }
       if (this.listData !== undefined) {
         // 点击瀑布流Item时，根据点击的模块信息，将页面放入路由栈
-        FoldableRouter.pushUri(this.listData.appUri,this.listData.param);
+        FoldableRouter.pushUri(this.listData.appUri, this.listData.param);
       }
     })
   }
