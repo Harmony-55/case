@@ -25,7 +25,9 @@ import { CommentView } from '../viewmodel/CommentView';
 import { mockData } from '../mock/ListCommentData';
 
 /**
- * 使用滚动组件长截图的样例
+ * 功能说明：本示例以List组件为例，实现可滚动组件截图、拼接生成长截图功能
+ *
+ * 推荐场景：可滚动组件需要长截图整个页面、截图至当前位置的场景
  *
  * 核心组件:
  * 1. snapShot - 一键截图，无论滑动到任何为止，均将整个页面截图

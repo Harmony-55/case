@@ -15,7 +15,9 @@
 import Constant from '../../common/Constants';
 
 /**
- * 页面长截图样例
+ * 功能说明：示例入口，通过Navigation跳转至Web页面和滚动组件页面
+ *
+ * 推荐场景：仅作为路由入口，不承载功能
  *
  * 核心组件:
  * 1. WebPageSnapshotPage

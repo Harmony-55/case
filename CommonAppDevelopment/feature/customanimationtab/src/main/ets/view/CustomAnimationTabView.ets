@@ -28,6 +28,8 @@ import { TabBarAttribute } from '../model/TabBarAttribute';
 import { TabInfo } from '../model/TabInfo';
 import { uiBuilder } from './UIPage';
 import { MyAnimationAttribute } from './MyAnimationAttribute';
+import { SizeMode } from '../model/SizeMode';
+import ConfigurationConstant from '@ohos.app.ability.ConfigurationConstant';
 
 /**
  * 功能说明: 本示例介绍使用List、Text等组件，以及animateTo等接口实现自定义Tab效果
@@ -80,18 +82,28 @@ import { MyAnimationAttribute } from './MyAnimationAttribute';
      scroller: this.scroller
    })
  */
+@Builder
+function testBuilder() {
+  Column(){
+  }
+  .height("100%")
+  .width("100%")
+  .backgroundColor(Color.Gray)
+}
+
 @Component
 export struct CustomAnimationTabView {
-  // 动效属性
-  @State animationAttribute: MyAnimationAttribute = new MyAnimationAttribute(CustomAnimationTabConfigure.INDICATOR_WIDTH, $r("app.color.custom_animation_tab_indicator_color"));
+  // 自定义动效属性，添加了背景条颜色变化
+  @State animationAttribute: MyAnimationAttribute = new MyAnimationAttribute($r("app.color.custom_animation_tab_indicator_color"));
   // tab数据
   tabsInfo: TabInfo[] = [];
   // tabController
   tabController: CustomAnimationTabController = new CustomAnimationTabController();
   // indicatorBar
-  indicatorBarAttribute: IndicatorBarAttribute = new IndicatorBarAttribute(this.indicatorBar);
+  indicatorBarAttribute: IndicatorBarAttribute = new IndicatorBarAttribute(this.indicatorBar, SizeMode.Padding, 20, 10,
+    CustomAnimationTabConfigure.INDICATOR_MAX_LEFT, CustomAnimationTabConfigure.DEFAULT_INDICATOR_EXPAND);
   // tabBar
-  tabBarAttribute: TabBarAttribute = new TabBarAttribute(CustomAnimationTabConfigure.LIST_ITEM_WIDTH);
+  tabBarAttribute: TabBarAttribute = new TabBarAttribute(CustomAnimationTabConfigure.LIST_ITEM_WIDTH, CustomAnimationTabConfigure.TABBAR_HEIGHT);
   // scroller
   scroller: Scroller = new Scroller();
 
@@ -116,8 +128,8 @@ export struct CustomAnimationTabView {
     Column() {
       /**
        * 构建自定义动效Tab
-       * tabsInfo: tab基本信息
        * indicatorBarAttribute: 背景条属性
+       * tabsInfo: tab数据源
        * tabBarAttribute: 页签条属性
        * animationAttribute: 动效属性
        * tabController: 自定义动效tab控制器
@@ -129,10 +141,11 @@ export struct CustomAnimationTabView {
         indicatorBarAttribute: this.indicatorBarAttribute,
         tabBarAttribute: this.tabBarAttribute,
         tabController: this.tabController,
-        scroller: this.scroller
+        scroller: this.scroller,
+        // startIndex: 1
       })
         .height($r("app.string.custom_animation_tab_ninety_percent"))
-      // 更新动效变量
+      // 更新自定义动效变量——背景条颜色
       Column() {
         Button($r("app.string.custom_animation_tab_button_text"))
           .height($r("app.string.custom_animation_tab_sixty_percent"))
@@ -157,8 +170,9 @@ export struct CustomAnimationTabView {
   @Builder
   indicatorBar($$: BaseInterface) {
     Column()
-      .height($r("app.float.custom_animation_tab_indicator_height"))
+      .height($r("app.string.custom_animation_tab_one_hundred_percent"))
       .width($r("app.string.custom_animation_tab_one_hundred_percent"))
+      // 绑定自定义动效属性
       .backgroundColor(this.animationAttribute.indicatorBarColor)
       .borderRadius($r("app.float.custom_animation_tab_indicator_border_radius"))
   }
@@ -172,6 +186,4 @@ function tabBar($$: TabBarItemInterface) {
     .fontColor($r("app.color.custom_animation_tab_list_font_color"))
     .fontWeight($$.curIndex === $$.index ? FontWeight.Bold : FontWeight.Medium)
     .textAlign(TextAlign.Center)
-    .height($r("app.string.custom_animation_tab_one_hundred_percent"))
-    .width($r("app.string.custom_animation_tab_one_hundred_percent"))
 }

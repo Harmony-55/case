@@ -124,13 +124,18 @@ List({
   space: Constants.LIST_ELEMENT_VERTICAL_SPACE,
   scroller: this.scroller
 }) {
-  // 案例以ForEach为例
-  ForEach(this.listInfo, (item: number) => {
+  /*
+  * TODO 性能知识点：列表中数据较多且不确定的情况下，使用LazyForEach进行数据循环渲染。
+  * 当组件滑出可视区域外时，框架会进行组件销毁回收以降低内存占用。
+  * 文档参考链接：https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V2/arkts-rendering-control-lazyforeach-0000001524417213-V2
+  * 案例中使用：ForEach(this.commentArray, (item: Comment) => { ... } 实际业务中建议使用LazyForEach获取迭代数据：LazyForEach(this.commentData, (item: Comment) => { ... }
+  */
+  ForEach(this.commentArray, (item: Comment) => {
     ListItem() {
-      Text('' + item)
-        ...
+      CommentView({ comment: item })
+        .backgroundColor($r('app.string.web_page_snap_shot_list_background_color'))
     }
-  }, (item: string) => item)
+  }, (item: Comment) => item.id)
 }
 .id(Constants.COMPONENT_ID)
 .listDirection(Axis.Vertical)
@@ -164,8 +169,15 @@ componentSnapshot.get(Constants.COMPONENT_ID, async (error: Error, pixmap: Pixel
   }
   let bytesNumber = pixmap.getPixelBytesNumber();
   let buffer: ArrayBuffer = new ArrayBuffer(bytesNumber);
-  pixmap.readPixelsToBufferSync(buffer);
-  this.bufferArray.push(buffer);
+  let area: image.PositionArea = {
+    pixels: buffer,
+    offset: 0,
+    stride: this.stride,
+    region: { size: { width: this.listWidth, height: this.listHeight }, x: 0, y: 0 }
+  }
+  // TODO: 知识点: readPixels、readPixelsSync均使用BGRA_8888像素格式，需搭配writePixels、writePixelsSync使用。
+  pixmap.readPixelsSync(area);
+  this.areaArray.push(area);
   // 循环过程中判断是否到达底部
   if (!this.scroller.isAtEnd()) {
     this.scroller.scrollPage({ next: true });
@@ -368,7 +380,11 @@ webpagesnapshot                      // har类型
 │   ├───MainPage.ets                 // ArkTS导航页面
 │   ├───ScrollableComponentPage.ets  // 滚动组件页面
 │   ├───WebPage.ets                  // Web页面
+├───mock
+│   ├───ListCommentData.ets          // 生成List数据
 ├───model
+│   ├───BasicDataSource.ets          // IDataSource处理数据监听
+│   ├───DataModel.ets                // List子项属性及数据源
 │   ├───PopupPosition.ets            // 预览弹窗位置类
 ├───viewmodel
 │   ├───PreviewWindowComponent.ets   // 预览页面
@@ -395,3 +411,4 @@ webpagesnapshot                      // har类型
 - [**PanGesture**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-basic-gestures-pangesture-V5)
 - [**使用Web组件打印前端页面**](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/web-print-V5#%E9%80%9A%E8%BF%87%E8%B0%83%E7%94%A8%E5%BA%94%E7%94%A8%E4%BE%A7%E6%8E%A5%E5%8F%A3%E6%8B%89%E8%B5%B7%E6%89%93%E5%8D%B0)
 - [**Link装饰器：父子双向同步**](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/arkts-link-V5)
+- [**PixelMap图像处理属性readPixelsSync**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-image-V5#readpixelssync12)

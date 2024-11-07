@@ -13,6 +13,9 @@
           ],
           "when": "inuse"
         }
+      },
+      {
+        "name": "ohos.permission.INTERNET"
       }
     ],
     "deviceTypes": [

@@ -1,4 +1,4 @@
-﻿⏳案例会定期更新，如果认为开发案例有帮助，欢迎在页面右上角点击 Star&Watch✨，方便及时接收案例更新通知。🙏🙏🙏
+⏳案例会定期更新，如果认为开发案例有帮助，欢迎在页面右上角点击 Star&Watch✨，方便及时接收案例更新通知。🙏🙏🙏
 
 📣亲爱的HarmonyOS Next开发者，您好！为提升我们的鸿蒙开发案例及性能案例的质量，希望您能抽出几分钟时间，填写下方的问卷，将您的**诉求和建议**告诉我们。
 
@@ -89,6 +89,30 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 **下面是详细的案例列表：**
 
+#### 162.地图定位打卡案例 （1106更新）
+
+本示例使用[geoLocationManager](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-geolocationmanager-V5)进行地理位置定位和地理信息获取，并利用[MapComponent](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/map-mapcomponent-V5)组件展示地图，添加用户位置和打卡范围，通过计算用户位置和打卡中心点的距离判断用户是否处于打卡区域，实现了打卡功能。[详细说明文档](./CommonAppDevelopment/feature/clockin/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/clock_in.gif" width="200">
+
+#### 161.视频悬浮窗 （1106更新）
+
+本示例主要介绍视频小窗口播放场景，利用媒体的AVPlayer实现视频播放以及相关操作，利用PiPWindow开启悬浮窗从而实现小窗口播放视频。
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/pip_window.gif" width="200">
+
+#### 160.文本选择菜单案例 （1104更新）
+
+本案例拓展富文本组件文字选择菜单选项，通过富文本组件editMenuOptions属性添加自定义选择菜单，在编辑文字时选择更多选项打开额外菜单栏。[详细说明文档](./CommonAppDevelopment/feature/selecttextmenu/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/select_text_menu.gif" width="200">
+
+#### 159.图片分享案例 （1104更新）
+
+本示例介绍使用[Share Kit](https://developer.huawei.com/consumer/cn/sdk/share-kit/?ha_source=sousuo&ha_sourceId=89000251)和[ShareExtensionAbility](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-app-ability-shareextensionability-V5)实现从图库分享图片到应用的场景。该场景多用于聊天类应用。[详细说明文档](./CommonAppDevelopment/feature/shareimagepage/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/share_image.gif" width="200">
+
 #### 158.背景模糊效果的自定义TabBar实现案例 （1104更新）
 
 在一些主页的场景中，为了实现更好的视觉体验，会给TabBar加上透明的背景模糊效果。本示例主要讲解如何使用系统提供的背景设置的能力，实现背景模糊的效果。[详细说明文档](./CommonAppDevelopment/feature/backgroundblur/README.md)
@@ -109,13 +133,13 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/immersive.gif" width="200">
 
-#### 155.多媒体发布案例 （1016更新）
+#### 155.多媒体发布 （1016更新）
 
 本示例主要介绍使用[@ohos.file.photoAccessHelper](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-photoaccesshelper-V5#photoaccesshelpergetphotoaccesshelper)实现访问系统相册获取媒体资源的多媒体发布场景。 该场景多用于社交软件朋友圈、评论动态发布的场景。[详细说明文档](./CommonAppDevelopment/feature/publishmultimediaupdates/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/publish_multimedia_updates.gif" width="200">
 
-#### 154.地图大头针弹窗案例 （1016更新）
+#### 154.地图大头针选择位置并显示弹窗组件案例 （1016更新）
 
 本示例提供了大头针选择位置并显示弹窗组件的解决方案。该大头针组件分为三个状态，分别是静止态（地图移动过程中，大头针无动画）、加载态（地图停止移动，等待获取地址信息，大头针展示波纹动画表示数据加载中）、显示态（数据加载完成，弹窗显示地址相关信息）。开发者可根据需要直接引入该组件，根据具体使用场景，传入不同的数据，组件根据传入数据的情况显示不同的状态。由于使用场景中，大头针动画需要随时停止，因此选用[@ohos.animator](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-animator-V5)实现大头针的波纹和跳动动画。[详细说明文档](./CommonAppDevelopment/feature/mapthumbtack/README.md)
 
@@ -175,7 +199,7 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/h5_cache.gif" width="200">
 
-#### 144.AI图片文字智能识别案例（0930更新）
+#### 144.AI图片文字智能识别（0930更新）
 
 本示例使用智能识别图片中的文字，并使用[NaturalLanguageKit](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/natural-language-api-V5)自然语言处理工具集将识别的文字智能转换为姓名、手机、地址等信息。多用于购物快递等填写地址场景。[详细说明文档](./CommonAppDevelopment/feature/addressrecognize/README.md)
 
@@ -187,7 +211,7 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/group_avatar.gif" width="200">
 
-#### 142.横向纵向列表联动案例（0929更新）
+#### 142.纵向横向列表联动案例（0929更新）
 
 本案例展示了主要通过[List](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V2/ts-container-list-0000001477981213-V2)组件绑定[Scroller](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V2/ts-container-scroll-0000001427902480-V2)滚动控制器和[LazyForEach](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V2/arkts-rendering-control-lazyforeach-0000001524417213-V2)数据懒加载来实现纵向横向列表联动，多用于汽车参数对比，股票信息查看。[详细说明文档](./CommonAppDevelopment/feature/verticalhorizontallinkage/README.md)<br>
 
@@ -263,7 +287,7 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/palette.gif" width="200">
 
-#### 129.骨架屏案例（0824更新）
+#### 129.骨架屏实现案例（0824更新）
 
 本示例介绍通过骨架屏提升加载时用户体验的方法。利用网络接口返回的状态改变loadingCollectedStatus值，动态切换页面内容：初始显示骨架屏（LoadingView）；成功且有数据则显示列表页（ListView）；数据为空显示无数据页（NoneContentView）；加载失败则显示失败页（LoadingFailedView）。[详细说明文档](./CommonAppDevelopment/feature/skeletondiagram/README.md)
 
@@ -287,7 +311,7 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/operate_rdb_in_taskpool.gif" width="200">
 
-#### 125.自定义组件复用池文章示例代码（0709更新）
+#### 125.全局自定义组件复用实现案例（0709更新）
 
 本示例是[全局自定义组件复用实现](docs/performance/node_custom_component_reusable_pool.md)的示例代码，主要讲解如何通过BuilderNode创建全局的自定义组件复用池，实现跨页面的组件复用。[详细说明文档](./CommonAppDevelopment/feature/perfermance/customreusablepool/README.md)
 
@@ -465,7 +489,7 @@ XComponent 提供了应用在 native 侧调用 OpenGLES 图形接口的能力，
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/canvas_clock.gif" width="200">
 
-#### 95.网格元素交换案例（0417更新）
+#### 95.Grid和List内拖拽交换子组件位置（0417更新）
 本示例分别通过onItemDrop()和onDrop()回调，实现子组件在Grid和List中的子组件位置交换。[详细说明文档](./CommonAppDevelopment/feature/dragandexchange/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/drag_and_exchange.gif" width="200">
@@ -608,7 +632,7 @@ OhosVideoCache是一个支持边播放边缓存的库，只需要将音视频的
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/HiLogMonitor.gif" width="200">
 
-#### 71.正确配置ImageKnife请求头实现防盗链功能（0321更新）
+#### 71.配置ImageKnife请求头实现防盗链功能（0321更新）
 
 本案例使用了第三方库ImageKnife，通过在请求头中添加Referer来获取防盗链图片功能。也可以基于此功能设置请求头中的其他参数，例如User-Agent、Origin甚至ETag等等。[详细说明文档](./CommonAppDevelopment/feature/imagetheft/README.md)
 
@@ -626,7 +650,7 @@ OhosVideoCache是一个支持边播放边缓存的库，只需要将音视频的
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/multi_modal_transition.gif" width="200">
 
-#### 68.一镜到底“页面转场”动画（0319更新）
+#### 68.页面转场一镜到底动画（0319更新）
 
 本方案做的是页面点击卡片跳转到详情预览的转场动画效果。[详细说明文档](./CommonAppDevelopment/feature/transitionanimation/README.md)
 
@@ -650,7 +674,7 @@ OhosVideoCache是一个支持边播放边缓存的库，只需要将音视频的
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/ets_wrapper.gif" width="200">
 
-#### 64.ArkWeb同层渲染案例（0312更新）
+#### 64.ArkWeb同层渲染（0312更新）
 
 该方案展示了ArkWeb同层渲染：将系统原生组件直接渲染到前端H5页面上，原生组件不仅可以提供H5组件无法实现的一些功能，还能提升用户体验的流畅度。[详细说明文档](./CommonAppDevelopment/feature/nativeembed/README.md)
 
@@ -708,7 +732,7 @@ OhosVideoCache是一个支持边播放边缓存的库，只需要将音视频的
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/bottom_drawer_slide.gif" width="200">
 
-#### 54.MpChart运动健康场景实践案例（0304更新）
+#### 54.MpChart运动健康（0304更新）
 
 MpChart是一个包含各种类型图表的图表库，主要用于业务数据汇总，例如销售数据走势图，股价走势图等场景中使用，方便开发者快速实现图表UI，MpChart主要包括线形图、柱状图、饼状图、蜡烛图、气泡图、雷达图、瀑布图等自定义图表库。 本示例介绍了MpChart图表组件的使用方法。 该组件多用于可视化等场景。[详细说明文档](./CommonAppDevelopment/feature/barchart/src/main/ets/health/README.md)
 
@@ -792,7 +816,7 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/native_image2sandbox.gif" width="200">
 
-#### 40.短视频切换实现案例（0222更新）
+#### 40.短视频切换（0222更新）
 
 短视频切换在应用开发中是一种常见场景，上下滑动可以切换视频，十分方便。本模块基于Swiper组件和Video组件实现短视频切换功能。[详细说明文档](./CommonAppDevelopment/feature/shortvideo/README.md)
 
@@ -804,7 +828,7 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/city_search.gif" width="200">
 
-#### 38.多层级轮播图案例（0219更新）
+#### 38.多层级轮播图方案（0219更新）
 
 本示例介绍使用ArkUI Stack组件实现多层级轮播图。该场景多用于购物、资讯类应用。[详细说明文档](./CommonAppDevelopment/feature/swipercomponent/README.md)
 
@@ -846,7 +870,7 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_view.gif" width="200">
 
-#### 31.Worker子线程中解压文件案例（0219更新）
+#### 31.Worker子线程中解压文件（0219更新）
 
 本示例介绍在Worker子线程使用@ohos.zlib提供的zlib.decompressfile接口对沙箱目录中的压缩文件进行解压操作，解压成功后将解压路径返回主线程，获取解压文件列表。[详细说明文档](./CommonAppDevelopment/feature/decompressfile/README.md)
 
@@ -858,7 +882,7 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/music_player.gif" width="200">
 
-#### 29.发布图片评论案例（0219更新）
+#### 29.发布图片评论（0219更新）
 
 本示例将通过发布图片评论场景，介绍如何使用startAbilityForResult接口拉起相机拍照，并获取相机返回的数据。[详细说明文档](./CommonAppDevelopment/feature/imagecomment/README.md)
 
@@ -880,7 +904,7 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
 
 当前已有新的自动生成动态路由模块，此篇文档后续将不再维护，请移步至新的路由模块文档。详情说明请参考[自动生成动态路由](./CommonAppDevelopment/common/routermodule/README_AUTO_GENERATE.md)。
 
-#### 25.状态栏显隐变化案例（0204更新）
+#### 25.状态栏显隐变化（0204更新）
 
 本示例介绍使用Scroll组件的滚动事件 **onScroll** 实现状态栏显隐变化。该场景多用于各种软件的首页、我的等页面中。状态栏显隐变化的方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/navigationbarchange/README.md)。
 
@@ -910,7 +934,7 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/page_turning_animation.gif" width="200">
 
-#### 20.下拉刷新上滑加载案例（0204更新）
+#### 20.下拉刷新与上滑加载案例（0204更新）
 
 本示例介绍使用第三方库的PullToRefresh组件实现列表的下拉刷新数据和上滑加载后续数据。[详细说明文档](./CommonAppDevelopment/feature/pulltorefreshnews/README.md)。
 
@@ -940,7 +964,7 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/photo_pick_and_save.gif" width="200">
 
-#### 15.多层嵌套类监听案例（0130更新）
+#### 15.多层嵌套类对象监听（0130更新）
 
 对于多层嵌套的情况，比如二维数组，或者数组项class，或者class的属性是class，他们的第二层的属性变化是无法观察到的。@Observed/@ObjectLink装饰器可以解决，
 多层嵌套类对象监听方案可以参考[详细说明文档](./CommonAppDevelopment/feature/variablewatch/README.md)。
@@ -953,43 +977,43 @@ AKI提供了极简语法糖使用方式，一行代码完成JS与C/C++的无障�
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/aki_use_practice.gif" width="200">
 
-#### 13.Tab组件实现增删Tab标签方案案例（0129更新）
+#### 13.Tab组件实现增删Tab标签（0129更新）
 
 本示例介绍使用了Tab组件实现自定义增删Tab页签的功能。该场景多用于浏览器等场景。[详细说明文档](./CommonAppDevelopment/feature/handletabs/README.md)。
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/handle_tabs.gif" width="200">
 
-#### 12.Axios获取网络GBK数据转换UTF-8网络数据（0204更新）
+#### 12.GBK文本格式解码（0204更新）
 
 本示例介绍使用第三方库的Axios获取GBK格式的网络数据时，通过util实现GBK转换UTF-8格式。该场景多用于需要转换编码格式的应用。[详细说明文档](./CommonAppDevelopment/feature/gbktranscoding/README.md)。
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/gbk_friends_book.jpeg" width="200">
 
-#### 11.读取Rawfile中文件部分内容案例（0127更新）
+#### 11.预加载so并读取RawFile文件（0127更新）
 
 使用native从rawfile中文件读取部分内容。具体方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/nativerawfile/README.md)。
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/raw_file.gif" width="200">
 
-#### 10.列表编辑实现案例（0127更新）
+#### 10.列表编辑（0127更新）
 
 列表的编辑模式用途十分广泛，常见于待办事项管理、文件管理、备忘录的记录管理等应用场景。列表编辑实现方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/pendingitems/README.md)。
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/todo_list.gif" width="200">
 
-#### 9.二级联动实现案例（0126更新）
+#### 9.列表二级联动（0126更新）
 
 二级联动是指一个列表（一级列表）的选择结果，来更新另一个列表（二级列表）的选项。二级联动的方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/secondarylinkage/README.md)。
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/secondary_linkage.gif" width="200">
 
-#### 8.阻塞事件冒泡案例（0126更新）
+#### 8.阻塞事件冒泡（0126更新）
 
 事件冒泡是指触发子组件事件的时候，事件会传递到父组件，这样会导致父组件的事件也会触发。阻塞事件冒泡的方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/eventpropagation/README.md)。
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/event_propagation.gif" width="200">
 
-#### 7.图片缩放效果实现案例（0127更新）
+#### 7.图片缩放效果实现（0127更新）
 
 本模块基于Image组件实现了简单的图片预览功能，支持双指捏合等效果。图片预览方案可参考此[详细说明文档](./CommonAppDevelopment/feature/imageviewer/README.md)。
 
@@ -1013,7 +1037,7 @@ MpChart是一个包含各种类型图表的图表库，方便开发者快速实�
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/bar_chart.gif" width="200">
 
-#### 3.全屏登录页面案例（0129更新）
+#### 3.全屏登录页面（0129更新）
 
 本例介绍各种应用登录页面。在主页面点击跳转到全屏登录页后，显示全屏模态页面，全屏模态页面从下方滑出并覆盖整个屏幕，模态页面内容自定义，此处分为默认一键登录方式和其他登录方式。[详细说明文档](./CommonAppDevelopment/feature/modalwindow/README.md)。
 
@@ -1026,7 +1050,7 @@ TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不�
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_tabbar.gif" width="200">
 
-#### 1.地址交换动画案例（0127更新）
+#### 1.地址交换动画（0127更新）
 
 在出行类订票软件中，一般都有此动画效果，点击交换后，起点和终点互换。地址交换动画的方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/addressexchange/README.md)。
 
@@ -1122,7 +1146,7 @@ TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不�
    |   |---pageloading                       // 页面加载效果实现案例
    |   |---databaseupgrade                   // 数据库版本升级案例
    |   |---hilogmonitormanagement            // 监听HiLog日志实现测试用例验证
-   |   |---transitionanimation               // 一镜到底“页面转场”动画
+   |   |---transitionanimation               // 页面转场一镜到底动画
    |   |---imagegridlayout                   // 图片九宫格封装案例
    |   |---highlightguide                    // 应用新功能引导实现案例
    |   |---wordrecognition                   // 文字识别案例

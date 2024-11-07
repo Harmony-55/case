@@ -14,6 +14,7 @@
  */
 
 import { AddressPopupCommonConstants } from '../model/CommonConstants';
+import { AppRouter } from "@ohos/dynamicsrouter";
 
 /**
  * 地址弹窗组件
@@ -26,6 +27,7 @@ import { AddressPopupCommonConstants } from '../model/CommonConstants';
  * @param thumbTackWidth 用于设置大头针的宽度。
  * @param animationFinishCallback 大头针跳动动画结束时回调。
  */
+@AppRouter({ name: "mapthumbtack/AddressPopUpComponent" })
 @Component
 export struct AddressPopUpComponent {
   @Link @Watch('onAddrChanged') addressDescription: string | null;

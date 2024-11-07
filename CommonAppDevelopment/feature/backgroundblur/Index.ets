@@ -13,4 +13,6 @@
  * limitations under the License.
  */
 
+export { TabsSample } from './src/main/ets/pages/TabsSample';
+
 export * from './src/main/ets/generated/RouterBuilder';
