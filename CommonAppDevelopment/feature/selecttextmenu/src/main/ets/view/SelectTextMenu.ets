@@ -77,27 +77,31 @@ export struct SelectTextMenuComponent {
         content: '加粗',
         icon: $r('app.media.select_menu_type_bold'),
         action: () => {
-          // 更新富文本样式
-          this.richEditorController.updateSpanStyle({
-            textStyle: {
-              // 判断当前文字FontWeight样式是否加粗
-              fontWeight: (this.richEditorController.getSpans()[0] as RichEditorTextSpanResult).textStyle.fontWeight ==
-                FONT_WEIGHT_NORMAL_SIZE ? FontWeight.Bolder : FontWeight.Normal
-            }
-          });
+          if (this.richEditorController.getSpans().length ) {
+            // 更新富文本样式
+            this.richEditorController.updateSpanStyle({
+              textStyle: {
+                // 判断当前文字FontWeight样式是否加粗
+                fontWeight: (this.richEditorController.getSpans()[0] as RichEditorTextSpanResult).textStyle.fontWeight ==
+                  FONT_WEIGHT_NORMAL_SIZE ? FontWeight.Bolder : FontWeight.Normal
+              }
+            });
+          }
         }
       },
       {
         content: '倾斜',
         icon: $r('app.media.select_menu_type_italic'),
         action: () => {
-          this.richEditorController.updateSpanStyle({
-            textStyle: {
-              // 判断当前文字FontStyle样式是否倾斜
-              fontStyle: (this.richEditorController.getSpans()[0] as RichEditorTextSpanResult).textStyle.fontStyle ==
-              FontStyle.Italic ? FontStyle.Normal : FontStyle.Italic
-            }
-          });
+          if (this.richEditorController.getSpans().length) {
+            this.richEditorController.updateSpanStyle({
+              textStyle: {
+                // 判断当前文字FontStyle样式是否倾斜
+                fontStyle: (this.richEditorController.getSpans()[0] as RichEditorTextSpanResult).textStyle.fontStyle ==
+                FontStyle.Italic ? FontStyle.Normal : FontStyle.Italic
+              }
+            });
+          }
         }
       },
       {
