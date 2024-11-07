@@ -22,6 +22,7 @@ import { logger } from '@ohos/utils';
 import CommonConstants from '../common/constants/CommonConstants';
 import PermissionModel from '../model/PermissionModel';
 import WindowModel from '../model/WindowModel';
+import { ScanSize } from '../model/ScanSize';
 
 export default class CustomScanViewModel {
   /**
@@ -56,53 +57,69 @@ export default class CustomScanViewModel {
   }
 
   /**
+   * 是否开启扫描动画
+   */
+  public isScanLine: Boolean = false;
+  /**
+   * 是否扫描成功
+   */
+  public isScanned: boolean = false;
+  /**
+   * 扫描结果
+   */
+  public scanResult: ScanResults = new ScanResults();
+  /**
    * PermissionModel 单例
    */
   private permissionModel: PermissionModel = PermissionModel.getInstance();
-
   /**
    * WindowModel 单例
    */
   private windowModel: WindowModel = WindowModel.getInstance();
 
+  private scanSize: ScanSize = ScanSize.getInstance();
   /**
    * 自定义扫码初始化配置参数
    */
   private customScanInitOptions: scanBarcode.ScanOptions = {
-    scanTypes: [ scanCore.ScanType.QR_CODE ],
+    scanTypes: [scanCore.ScanType.QR_CODE],
     enableMultiMode: true,
     enableAlbum: true
   }
-
   /**
    * 当前屏幕折叠态（仅折叠屏设备下有效）
    */
   curFoldStatus: display.FoldStatus = display.FoldStatus.FOLD_STATUS_UNKNOWN;
-
   /**
    * 相机流展示组件（XComponent）的surfaceId
    */
   surfaceId: string = '';
-
   /**
    * 相机流展示组件（XComponent）的宽
    */
   cameraCompWidth: number = 0;
-
   /**
    * 相机流展示组件（XComponent）的高
    */
   cameraCompHeight: number = 0;
-
+  /**
+   * 相机流展示组件（XComponent）的水平偏移位置
+   */
+  cameraCompOffsetX: number = 0;
+  /**
+   * 相机流展示组件（XComponent）的竖直偏移位置
+   */
+  cameraCompOffsetY: number = 0;
   /**
    * 相机流展示组件内容尺寸修改回调函数
    */
-  cameraCompSizeUpdateCb: Function = (): void => {};
-
+  cameraCompSizeUpdateCb: Function = (): void => {
+  };
   /**
    * 相机闪光灯状态更新回调函数
    */
-  cameraLightUpdateCb: Function = (): void => {};
+  cameraLightUpdateCb: Function = (): void => {
+  };
 
   /**
    * 检测是否有相机权限，未授权尝试申请授权
@@ -134,11 +151,15 @@ export default class CustomScanViewModel {
    * @returns {void}
    */
   async updateCameraCompSize(): Promise<void> {
-    // 通过窗口属性修改组件宽高，窗口属性返回的宽高单位为px，需要转换成vp供customScan的start接口使用
-    const mainWinRect = await this.windowModel.getWindowRect();
-    if (mainWinRect) {
-      this.cameraCompWidth = px2vp(mainWinRect.width);
-      this.cameraCompHeight = px2vp(mainWinRect.height);
+    // 通过窗口属性修改组件宽高
+    let windowSize: window.Size | null = this.scanSize.setWindowSize();
+    if (windowSize) {
+      this.scanSize.setScanXComponentSize(true, windowSize)
+
+      this.cameraCompWidth = this.scanSize.xComponentSize.width;
+      this.cameraCompHeight = this.scanSize.xComponentSize.height
+      this.cameraCompOffsetX = this.scanSize.xComponentSize.offsetX;
+      this.cameraCompOffsetY = this.scanSize.xComponentSize.offsetY;
     }
 
     logger.debug(`updateCameraCompSize: width=${this.cameraCompWidth} height=${this.cameraCompHeight}`);
@@ -161,7 +182,7 @@ export default class CustomScanViewModel {
         this.curFoldStatus = curFoldStatus;
 
         if (this.curFoldStatus === display.FoldStatus.FOLD_STATUS_EXPANDED
-            || this.curFoldStatus === display.FoldStatus.FOLD_STATUS_FOLDED) {
+          || this.curFoldStatus === display.FoldStatus.FOLD_STATUS_FOLDED) {
           // 当前没有相机流资源，只更新相机流宽高设置
           if (!this.surfaceId) {
             this.updateCameraCompSize();
@@ -218,7 +239,7 @@ export default class CustomScanViewModel {
 
       this.cameraLightUpdateCb(isCameraLightOpen);
     } catch (error) {
-      logger.error('flashLight control failed, error: %{public}s', JSON.stringify(error));
+      logger.error('flashLight control failed, error: ' + JSON.stringify(error));
     }
   }
 
@@ -235,8 +256,18 @@ export default class CustomScanViewModel {
         customScan.closeFlashLight();
       }
     } catch (error) {
-      logger.error('flashLight try close failed, error: %{public}s', JSON.stringify(error));
+      logger.error('flashLight try close failed, error: ' + JSON.stringify(error));
     }
+  }
+
+  /**
+   * 自定义扫码数据初始化
+   * @returns {void}
+   */
+  initScanData() {
+    this.isScanLine = false;
+    this.isScanned = false;
+    this.scanResult = {} as ScanResults;
   }
 
   /**
@@ -245,9 +276,11 @@ export default class CustomScanViewModel {
    */
   initCustomScan(): void {
     try {
+      this.initScanData()
       customScan.init(this.customScanInitOptions);
+      this.startCustomScan();
     } catch (error) {
-      logger.error('init fail, error: %{public}s ', JSON.stringify(error));
+      logger.error('init fail, error: ' + JSON.stringify(error));
     }
   }
 
@@ -262,13 +295,15 @@ export default class CustomScanViewModel {
         height: this.cameraCompHeight,
         surfaceId: this.surfaceId
       };
-      customScan.start(viewControl)
-        .then((result: Array<scanBarcode.ScanResult>) => {
-          // 处理扫码结果
-          this.showScanResult(result);
-        })
+      customScan.start(viewControl).then((result) => {
+        // TODO：知识点 请求扫码结果，通过Promise触发回调
+        this.customScanCallback(result);
+      }).catch((error: BusinessError) => {
+        logger.error('customScan start failed error: ' + JSON.stringify(error));
+      })
+      this.isScanLine = true;
     } catch (error) {
-      logger.error('start fail, error: %{public}s ', JSON.stringify(error));
+      logger.error('startCustomScan failed error: ' + JSON.stringify(error));
     }
   }
 
@@ -278,12 +313,13 @@ export default class CustomScanViewModel {
    */
   stopCustomScan(): void {
     try {
+      this.isScanLine = false;
       customScan.stop().then(() => {
       }).catch((error: BusinessError) => {
-        logger.error('stop failed error: %{public}s ', JSON.stringify(error));
+        logger.error('customScan stop failed error: ' + JSON.stringify(error));
       })
     } catch (error) {
-      logger.error('Catch: stop error %{public}s', JSON.stringify(error));
+      logger.error('stopCustomScan: stop error: ' + JSON.stringify(error));
     }
   }
 
@@ -295,12 +331,13 @@ export default class CustomScanViewModel {
     try {
       customScan.release().then(() => {
       }).catch((error: BusinessError) => {
-        logger.error('release failed error: %{public}s ', JSON.stringify(error));
+        logger.error('release failed error: ' + JSON.stringify(error));
       })
     } catch (error) {
-      logger.error('Catch: release error %{public}s', JSON.stringify(error));
+      logger.error('Catch: release error: ' + JSON.stringify(error));
     }
   }
+
 
   /**
    * 重新启动扫码
@@ -311,10 +348,26 @@ export default class CustomScanViewModel {
     await this.updateCameraCompSize();
     // 调整相机surface尺寸
     this.cameraCompSizeUpdateCb(this.cameraCompWidth, this.cameraCompHeight);
-    // 初始化相机资源
+    // 初始化相机资源并启动
     this.initCustomScan();
-    // 重新启动扫描
-    this.startCustomScan();
+  }
+
+  customScanCallback(result: scanBarcode.ScanResult[]) {
+    if (!this.isScanned) {
+      this.scanResult.code = 0;
+      this.scanResult.data = result || [];
+      let resultLength: number = result ? result.length : 0;
+      if (resultLength) {
+        // 停止扫描
+        this.stopCustomScan();
+        // 标记扫描状态，触发UI刷新
+        this.isScanned = true;
+        this.scanResult.size = resultLength;
+      } else {
+        // 重新扫码
+        this.restartCustomScan()
+      }
+    }
   }
 
   /**
@@ -322,11 +375,11 @@ export default class CustomScanViewModel {
    * @param {Array<scanBarcode.ScanResult>} result 扫码结果数据
    * @returns {void}
    */
-  showScanResult(scanResult: Array<scanBarcode.ScanResult>): void {
+  showScanResult(scanResult: scanBarcode.ScanResult): void {
     // 关闭相机闪光灯
     this.tryCloseFlashLight();
 
-    if (scanResult.length > 0) {
+    if (scanResult) {
       // 获取到扫描结果后暂停相机流
       setTimeout(() => {
         this.stopCustomScan();
@@ -334,17 +387,14 @@ export default class CustomScanViewModel {
 
       let showMsg: string = '';
 
-      // 处理扫码结果
-      scanResult.forEach((result: scanBarcode.ScanResult) => {
-        // 码源信息
-        const originalValue: string = result.originalValue;
-        // 二维码在屏幕上的位置
-        const scanCodeRect: scanBarcode.ScanCodeRect | undefined = result.scanCodeRect;
+      // 码源信息
+      const originalValue: string = scanResult.originalValue;
+      // 二维码在屏幕上的位置
+      const scanCodeRect: scanBarcode.ScanCodeRect | undefined = scanResult.scanCodeRect;
 
-        if (scanCodeRect) {
-          showMsg += `内容: ${originalValue}\n坐标: ${JSON.stringify(scanCodeRect)}\n`;
-        }
-      })
+      if (scanCodeRect) {
+        showMsg += `内容: ${originalValue}\n坐标: ${JSON.stringify(scanCodeRect)}\n`;
+      }
 
       // 使用toast显示出扫码结果
       promptAction.showDialog({
@@ -357,8 +407,10 @@ export default class CustomScanViewModel {
           },
         ],
         alignment: DialogAlignment.Bottom,
-        offset: { dx: 0 , dy: -10 },
-        isModal: true,
+        offset: {
+          dx: 0, dy: -10
+        },
+        isModal: false,
         showInSubWindow: true,
       }, (err, data) => {
         if (err) {
@@ -366,20 +418,10 @@ export default class CustomScanViewModel {
           return;
         }
         // 重新扫码
+        this.initScanData()
         this.startCustomScan();
       });
     }
-  }
-
-  /**
-   * 显示未授权toast
-   * @returns {void}
-   */
-  showPermissionDenied(): void {
-    promptAction.showToast({
-      message: $r('app.string.custom_scan_tips_camera_permissions_denied'),
-      duration: CommonConstants.TOAST_PERMISSIONS_DENIED
-    });
   }
 
   /**
@@ -392,6 +434,21 @@ export default class CustomScanViewModel {
       message: $r('app.string.custom_scan_toast_sys_pic'),
       duration: CommonConstants.TOAST_PERMISSIONS_DENIED
     });
+  }
+}
+
+@Observed
+export class ScanResults {
+  public code: number;
+  public data: Array<scanBarcode.ScanResult>;
+  public size: number;
+  public uri: string;
+
+  constructor() {
+    this.code = 0;
+    this.data = [];
+    this.size = 0;
+    this.uri = '';
   }
 }
 
