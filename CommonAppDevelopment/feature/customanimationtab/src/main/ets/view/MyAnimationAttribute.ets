@@ -15,10 +15,11 @@
 import { AnimationAttribute } from '../model/AnimationAttribute';
 
 export class MyAnimationAttribute extends AnimationAttribute {
+  // 背景条颜色
   indicatorBarColor: ResourceColor;
 
-  constructor(indicatorBarWidth: number, indicatorBarColor: ResourceColor) {
-    super(indicatorBarWidth);
+  constructor(indicatorBarColor: ResourceColor) {
+    super();
     this.indicatorBarColor = indicatorBarColor;
   }
 }

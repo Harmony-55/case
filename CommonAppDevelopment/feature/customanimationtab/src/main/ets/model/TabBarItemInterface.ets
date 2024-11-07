@@ -21,6 +21,6 @@ import { BaseInterface } from './BaseInterface';
 export interface TabBarItemInterface extends BaseInterface {
   // 页签自身索引
   index: number;
-  // 页签内容
+  // 页签标题
   title: string;
 }
