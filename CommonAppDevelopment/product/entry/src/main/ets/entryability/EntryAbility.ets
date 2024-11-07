@@ -102,7 +102,7 @@ export default class EntryAbility extends UIAbility {
         logger.info(TAG, 'Failed to load the content. Cause:', JSON.stringify(err));
         return;
       }
-      addUIContext(this.abilityID, windowStage); // napi封装ets
+      addUIContext(this.abilityID, this.mWindow); // napi封装ets
       logger.info(TAG, 'Succeeded in loading the content. Data:', JSON.stringify(data));
     });
     setTopAbilityID(this.abilityID, windowStage); // napi封装ets

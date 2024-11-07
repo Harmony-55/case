@@ -54,13 +54,13 @@ export struct HelperView {
   }
 
   aboutToAppear(): void {
+    this.currentSceneModuleInfo = this.getModuleInfo(this.name)
     this.changeHelpUrl();
     window.getLastWindow(getContext(this), (err: BusinessError, data: window.Window) => {
       let rect: window.Rect = data.getWindowProperties().windowRect;
       this.windowSize.width = px2vp(rect.width);
       this.windowSize.height = px2vp(rect.height);
     })
-    this.currentSceneModuleInfo = this.getModuleInfo(this.name)
   }
 
   build() {
@@ -101,7 +101,7 @@ export struct HelperView {
 
   getModuleInfo(name: string): SceneModuleInfo | undefined {
     for (let index = 0; index < waterFlowData.length; index++) {
-      if (waterFlowData[index].appUri === name) {
+      if (waterFlowData[index].appUri.split("/")[0] === name.split("/")[0]) {
         return waterFlowData[index];
       }
     }
