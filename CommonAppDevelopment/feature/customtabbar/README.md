@@ -2,11 +2,12 @@
 
 ### 介绍
 
-本示例主要介绍了TabBar中间页面如何实现有一圈圆弧外轮廓以及TabBar页签被点击之后会改变图标显示，并有一小段动画效果。
+TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不一样的TabBar样式，Tab组件自带的TabBar属性对于部分效果无法满足，如页签中间显示一圈圆弧外轮廓等，
+因此我们需要去自己定义一个TabBar页签来满足开发的需要。
 
 ### 效果图预览
 
-![](../../product/entry/src/main/resources/base/media/tab_bar.gif)
+![](../../product/entry/src/main/resources/base/media/custom_tabbar.gif)
 
 **使用说明**：
 
@@ -55,15 +56,10 @@ offset属性可以控制组件的横向和纵向偏移量； animation在组件�
          TABINFO[this.tabBarIndex].defaultIcon)
      // TODO：知识点：使用interpolation属性对图片进行插值，使图片显示得更清晰
      .interpolation(ImageInterpolation.High)
-     .size(this.selectedIndex === HOME_TAB_BAR_INDEX && this.selectedIndex === this.tabBarIndex ?
-       { 
+     .size({ 
          width: $r('app.integer.custom_tab_community_image_size'), 
          height: $r('app.integer.custom_tab_community_image_size') 
-       } :
-       {
-         width: $r('app.integer.custom_tab_image_size'),
-         height: $r('app.integer.custom_tab_image_size')
-       })
+       }) 
        // TODO：知识点：通过offset控制图片的纵向偏移。
      .offset({
        y: (this.selectedIndex === this.tabBarIndex && this.selectedIndex !== COMMUNITY_TAB_BAR_INDEX) ?
@@ -77,10 +73,8 @@ offset属性可以控制组件的横向和纵向偏移量； animation在组件�
        playMode: PlayMode.Normal
      })
   }
-  .width(this.selectedIndex === HOME_TAB_BAR_INDEX && this.selectedIndex === this.tabBarIndex ?
-         $r('app.integer.custom_tab_community_image_size') : $r('app.integer.custom_tab_image_container_size'))
-  .height(this.selectedIndex === HOME_TAB_BAR_INDEX && this.selectedIndex === this.tabBarIndex ?
-         $r('app.integer.custom_tab_community_image_size') : $r('app.integer.custom_tab_image_container_size'))
+  .width($r('app.integer.custom_tab_image_container_size'))
+  .height($r('app.integer.custom_tab_image_container_size'))
   .justifyContent(FlexAlign.Center)
 ```
 ### 高性能知识点
