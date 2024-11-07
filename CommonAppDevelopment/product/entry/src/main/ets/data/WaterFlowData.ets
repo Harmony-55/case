@@ -113,7 +113,7 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r("app.media.grid_exchange"), '网格元素交换案例', 'gridexchange/GridExchange', '动效', 105, 3),
   new SceneModuleInfo($r("app.media.mini_player_animation"), '音乐播放转场一镜到底效果实现', 'miniplayeranimation/MiniPlayerAnimation', '动效', 100, 5),
   new SceneModuleInfo($r("app.media.refresh_time_line"), '下拉展开图片和时间轴效果实现案例', 'refreshtimeline/RefreshTimeLine', '动效', 104, 3),
-  new SceneModuleInfo($r("app.media.web_snapshot"), 'Web页面长截图', 'webpagesnapshot/WebPageSnapshot', '其他', 101, 3),
+  new SceneModuleInfo($r("app.media.web_snapshot"), '页面长截图', 'webpagesnapshot/WebPageSnapshot', '其他', 101, 3),
   new SceneModuleInfo($r("app.media.navigation_interceptor"), 'Navigation路由拦截案例', 'navigationinterceptor/InterceptorPage', '其他', 110, 3),
   new SceneModuleInfo($r("app.media.normal_AV_record"), '语音录制和声音动效实现', 'voicerecordynamiceffect/GestureGroupComponent', '动效', 90, 5),
   new SceneModuleInfo($r("app.media.blend_mode"), '图片混合案例', 'blendmode/BlendModeView', '其他', 107, 2),

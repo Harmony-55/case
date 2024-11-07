@@ -2,6 +2,7 @@
   "module": {
     "name": "webpagesnapshot",
     "type": "har",
+    "routerMap": "$profile:route_map",
     "requestPermissions": [
       {
         "name": 'ohos.permission.PRINT',
