@@ -12,164 +12,97 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import Constants from '../../utils/Constants';
-import CardComponent from '../viewmodel/CardViewModel';
-import { CardsSource, CardInfo } from '../model/CardModel';
-import { display } from '@kit.ArkUI';
-import { logger } from '@ohos/base';
+import { CardSwiperComponent } from '../viewmodel/CardSwiperComponent';
+import { CardInfo } from '../model/CardModel';
 
-const TAG: string = '[CardSwiper]:';
-
-@AppRouter({ name: "cardswiperanimation/CardSwiperAnimation" })
+/**
+ * 功能说明：本示例通过Swiper、Image组件实现卡片预览效果和滚动切换, 通过linearGradient实现主题背景色渐变和滑动边缘渐变
+ *
+ * 推荐场景：不同比例卡片滚动切换、主题色随卡片中图片渐变
+ *
+ * 核心组件：
+ * 1. CardSwiperComponent: 卡片组件滚动切换组件, 叠底渐变背景, 遮盖渐变边缘
+ * 2. CardComponent: 卡片子组件, 展示全模态窗图片或缩略图
+ *
+ * 实现步骤：
+ * 1. 构建 initCardsList 数组, 向组件中传入初始化内容; 数组中每项包括 src: 图片路径, with: 单卡片宽度, height: 单卡片高度
+ *    根据想要展示的比例设置对应宽度和高度，如宽: 高为1: 2展示时, width配置为1倍的CARD_UNIT_LENGTH, height配置为2倍的CARD_UNIT_LENGTH
+ * @example
+ * this.initCardsList = [
+     // 卡片比例 1 x 1
+     { src: $r('app.media.panda'), width: Constants.CARD_UNIT_LENGTH, height: Constants.CARD_UNIT_LENGTH },
+     // 卡片比例 1 x 2
+     { src: $r('app.media.kangaroo'), width: Constants.CARD_UNIT_LENGTH, height: 2 * Constants.CARD_UNIT_LENGTH },
+     // 卡片比例 2 x 1
+     { src: $r('app.media.bear'), width: 2 * Constants.CARD_UNIT_LENGTH, height: Constants.CARD_UNIT_LENGTH },
+     // 卡片比例 2 x 2
+     { src: $r('app.media.parrot'), width: 2 * Constants.CARD_UNIT_LENGTH, height: 2 * Constants.CARD_UNIT_LENGTH },
+   ];
+ * 2. 打开或关闭边缘渐变和主题渐变, isEdgeFading配置为滑动边缘渐变, isBackgroundColorChange配置为主题背景渐变
+ *    如需调整边缘渐变的颜色、宽度, 则修改Constants中边缘渐变配置的部分, 如：BEGIN_COLOR
+ *    如需调整主题背景渐变的方向、宽度, 则修改Constants中背景渐变配置的部分, 如：LINEAR_GRADIENT_ANGLE
+ * @example
+ * isEdgeFading : boolean = true;
+ * isBackgroundColorChange : boolean = true;
+ * isShowPreviewImage : boolean = true;
+ * 3. 构建 CardSwiperComponent 卡片组件滚动切换组件
+ * CardSwiperComponent({
+    initCardsList : this.initCardsList
+    isEdgeFading : this.isEdgeFading,
+    isBackgroundColorChange: this.isBackgroundColorChange,
+    isShowPreviewImage : this.isShowPreviewImage
+   })
+ *
+ */
 @Component
-export struct CardSwiperAnimation {
-  // 卡片数据源
-  private data: CardsSource = new CardsSource([]);
-  // 卡片数据列表
-  @State private cardsList: CardInfo[] = [];
-  // 卡片偏移度列表
-  @State private cardsOffset: number[] = [];
-  // 屏幕宽度
-  private displayWidth: number = 0;
-  // Swiper 两侧的偏移量
-  private swiperMargin: number = Constants.SWIPER_MARGIN;
-  // Swiper 当前索引值
-  @State private currentSwiperIndex: number = 0;
-  private readonly DEVICESIZE: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
+export struct CardSwiperAnimationComponent {
+  // 卡片列表
+  initCardsList : CardInfo[] = [];
+  // 边缘渐变
+  isEdgeFading : boolean = true;
+  // 主题背景渐变
+  isBackgroundColorChange : boolean = true;
+  // 开启预览大图
+  isShowPreviewImage : boolean = true;
 
-  aboutToAppear(): void {
-    // 获取屏幕大小，用于后续计算卡片的偏移量
-    const displayData: display.Display = display.getDefaultDisplaySync();
-    this.displayWidth = px2vp(displayData.width);
-    if ((display.isFoldable() && display.getFoldStatus() === display.FoldStatus.FOLD_STATUS_EXPANDED) || this.displayWidth >= this.DEVICESIZE) {
-      this.displayWidth = px2vp(displayData.width) / 2;
-    }
-    logger.info(TAG, `Display width ${this.displayWidth}`);
-    // 添加卡片数据，来自预置用例，可根据实际情况自行修改。同时初始化偏移量列表。
-    Constants.CARD_TEST_CASE.forEach((item) => {
-      this.cardsList.push(item);
-      this.cardsOffset.push(0);
-    })
-    // 初始化懒加载列表
-    this.data = new CardsSource(this.cardsList);
-    // 计算当前卡片及关联卡片的偏移量
-    this.calculateOffset(0);
+  aboutToAppear() :void {
+    this.initCardsList = [
+      // 卡片比例 1 x 1
+      { src: $r('app.media.panda'), width: Constants.CARD_UNIT_LENGTH, height: Constants.CARD_UNIT_LENGTH },
+      // 卡片比例 1 x 2
+      { src: $r('app.media.kangaroo'), width: Constants.CARD_UNIT_LENGTH, height: 2 * Constants.CARD_UNIT_LENGTH },
+      // 卡片比例 2 x 1
+      { src: $r('app.media.bear'), width: 2 * Constants.CARD_UNIT_LENGTH, height: Constants.CARD_UNIT_LENGTH },
+      // 卡片比例 2 x 2
+      { src: $r('app.media.parrot'), width: 2 * Constants.CARD_UNIT_LENGTH, height: 2 * Constants.CARD_UNIT_LENGTH },
+    ];
+
   }
 
   build() {
+    this.body();
+  }
+
+  @Builder
+  body() {
     Column() {
-      Swiper() {
-        LazyForEach(this.data, (item: CardInfo, index: number) => {
-          CardComponent({
-            cardInfo: item,
-            cardOffset: this.cardsOffset[index],
-            cardIndex: index,
-            showingCard: this.currentSwiperIndex
-          })
-        })
-      }
-      .index($$this.currentSwiperIndex)
-      .loop(false)
-      .prevMargin(this.swiperMargin)
-      .nextMargin(this.swiperMargin)
-      .duration(Constants.DURATION)
-      .curve(Curve.Friction)
-      .onChange((index) => {
-        logger.info(TAG, `Target index: ${index}`);
-        this.calculateOffset(index);
+      /**
+       * 卡片组件滚动切换
+       * initCardsList: 初始化数据列表
+       * isEdgeFading: 边缘渐变开启
+       * isBackgroundColorChange: 主题背景渐变开启
+       * isShowPreviewImage : 预览大图开启
+       */
+      CardSwiperComponent({
+        initCardsList : this.initCardsList,
+        isEdgeFading : this.isEdgeFading,
+        isBackgroundColorChange: this.isBackgroundColorChange,
+        isShowPreviewImage : this.isShowPreviewImage
       })
-      .onGestureSwipe((index, event) => {
-        const currentOffset = event.currentOffset;
-        // 获取当前卡片（居中）的原始偏移量
-        const maxOffset = this.getMaxOffset(index) / 2;
-        // 实时维护卡片的偏移量列表，做到跟手效果
-        if (currentOffset < 0) {
-          // 向左偏移
-          /*
-           * 此处计算原理为：按照比例设置卡片的偏移量。
-           * 当前卡片居中，向左滑动后将在左边，此时卡片偏移量即为 maxOffset * 2（因为向右对齐）。
-           * 所以手指能够滑动的最大距离（this.displayWidth）所带来的偏移量即为 maxOffset。
-           * 易得公式：卡片实时偏移量 = （手指滑动长度 / 屏幕宽度） * 卡片最大可偏移量 + 当前偏移量。
-           * 之后的计算原理相同，将不再赘述。
-           */
-          this.cardsOffset[index] = (-currentOffset / this.displayWidth) * maxOffset + maxOffset;
-          if (this.isIndexValid(index + 1)) {
-            // 下一个卡片的偏移量
-            const maxOffset = this.getMaxOffset(index + 1) / 2;
-            this.cardsOffset[index + 1] = (-currentOffset / this.displayWidth) * maxOffset;
-          }
-          if (this.isIndexValid(index - 1)) {
-            // 上一个卡片的偏移量
-            const maxOffset = this.getMaxOffset(index - 1) / 2;
-            this.cardsOffset[index - 1] = (currentOffset / this.displayWidth) * maxOffset + 2 * maxOffset;
-          }
-        } else if (currentOffset > 0) {
-          // 向右滑动
-          this.cardsOffset[index] = maxOffset - (currentOffset / this.displayWidth) * maxOffset;
-          if (this.isIndexValid(index + 1)) {
-            const maxOffset = this.getMaxOffset(index + 1) / 2;
-            this.cardsOffset[index + 1] = (currentOffset / this.displayWidth) * maxOffset;
-          }
-          if (this.isIndexValid(index - 1)) {
-            const maxOffset = this.getMaxOffset(index - 1) / 2;
-            this.cardsOffset[index - 1] = 2 * maxOffset - (currentOffset / this.displayWidth) * maxOffset;
-          }
-        }
-      })
-      .onAnimationStart((index, targetIndex) => {
-        this.calculateOffset(targetIndex);
-      })
-      .height($r('app.integer.card_swiper_swiper_height'))
+        .height($r('app.string.card_swiper_component_size'))
     }
-    .width($r('app.string.card_swiper_full_size'))
-    .height($r('app.string.card_swiper_full_size'))
-    .justifyContent(FlexAlign.Center)
-  }
-
-  /**
-   * 计算卡片偏移量，并维护偏移量列表。
-   * @param targetIndex { number } swiper target card's index.
-   */
-  calculateOffset(target: number) {
-    let left = target - 1;
-    let right = target + 1;
-
-    // 计算上一张卡片的偏移值
-    if (this.isIndexValid(left)) {
-      this.cardsOffset[left] = this.getMaxOffset(left);
-    }
-    // 计算当前卡片的偏移值
-    if (this.isIndexValid(target)) {
-      this.cardsOffset[target] = this.getMaxOffset(target) / 2;
-    }
-    // 下一张片的偏移值
-    if (this.isIndexValid(right)) {
-      this.cardsOffset[right] = 0;
-    }
-  }
-
-  /**
-   * 检查卡片索引值的合法性。
-   * @param index {number} input card's index.
-   * @returns true or false.
-   */
-  isIndexValid(index: number): boolean {
-    return index >= 0 && index < this.cardsList.length;
-  }
-
-  /**
-   * 计算指定卡片的最大偏移量。
-   * @param index {number} target card's index.
-   * @returns offset value.
-   */
-  getMaxOffset(index: number): number {
-    /*
-     * 这里的偏移量指相对容器左侧的值。
-     * 计算公式为：屏幕宽度 - Swiper两侧突出的偏移量 - 卡片自身的宽度。
-     * 此值即为卡片可偏移的最大值，也就是卡片右对齐的状态值。
-     * 如果居中，则将最大偏移量 / 2。
-     */
-    return this.displayWidth - this.cardsList[index].width - 2 * this.swiperMargin;
+    .height($r('app.string.card_swiper_animation_component_size'))
+    .width($r('app.string.card_swiper_animation_component_size'))
   }
 }

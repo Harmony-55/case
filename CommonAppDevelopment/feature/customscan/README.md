@@ -32,19 +32,24 @@ const grantStatus = grantStatusArr.authResults[0];
 // TODO：知识点：相机流显示依赖XComponent
 XComponent({
   id: CommonConstants.CAMERA_XCOMPONENT_ID,
-  type: CommonConstants.CAMERA_XCOMPONENT_TYPE,
+  type: XComponentType.SURFACE,
   controller: this.cameraSurfaceController
 })
   .onLoad(() => {
     // TODO：知识点：customScan依赖XComponent组件的surfaceId，对图像进行扫描
     this.customScanVM.surfaceId = this.cameraSurfaceController.getXComponentSurfaceId();
     // TODO：知识点：XComponent加载完成后，启动相机进行扫码
-    this.customScanVM.startCustomScan();
+    this.customScanVM.initCustomScan();
   })
+    // 预览流宽、高，默认单位vp，支持px、lpx、vp
+  .width(this.customScanVM.cameraCompWidth)
+  .height(this.customScanVM.cameraCompHeight)
+    // 预览流偏移量 默认单位vp
+  .position({ x: this.customScanVM.cameraCompOffsetX, y: this.customScanVM.cameraCompOffsetY })
 ```
 源码请参考[CustomScanCameraComp.ets](./src/main/ets/components/CustomScanCameraComp.ets)
 
-3. 二维码识别通过customScan系统能力在启动扫描之后，通过异步任务监控相机图像，对识别到的内容直接返回处理。
+3. 二维码识别通过customScan系统能力在启动扫描之后，通过异步任务监控相机图像，对识别到的内容直接返回customScanCallback处理。
 ```typescript
 try {
   const viewControl: customScan.ViewControl = {
@@ -52,35 +57,95 @@ try {
     height: this.cameraCompHeight,
     surfaceId: this.surfaceId
   };
-  customScan.start(viewControl)
-    .then((result: Array<scanBarcode.ScanResult>) => {
-      // 处理扫码结果
-      this.showScanResult(result);
-    })
+  // TODO：知识点 请求扫码结果，通过Promise触发回调
+  customScan.start(viewControl).then((result) => {
+    // 处理扫码结果
+    this.customScanCallback(result);
+  }).catch((error: BusinessError) => {
+    logger.error('start failed error: ' + JSON.stringify(error));
+  })
 } catch (error) {
-  logger.error('start fail, error: %{public}s ', JSON.stringify(error));
+  logger.error('start fail, error: ' + JSON.stringify(error));
 }
 ```
 源码请参考[CustomScanViewModel.ets](./src/main/ets/viewmodel/CustomScanViewModel.ets)
 
-4. 识别到的数据为一个结果数组，每一个结果包括识别到的码源信息和二维码图像所在屏幕的坐标
+4. 在customScanCallback回调中，处理相机返回的扫码结果，用于在屏幕上标记二维码位置。如果扫码结果为空，重启扫码。
 ```typescript
-let showMsg: string = '';
-// 处理扫码结果
-scanResult.forEach((result: scanBarcode.ScanResult) => {
-  // 码源信息
-  const originalValue: string = result.originalValue;
-  // 二维码在屏幕上的位置
-  const scanCodeRect: scanBarcode.ScanCodeRect | undefined = result.scanCodeRect;
-
-  if (scanCodeRect) {
-    showMsg += `内容: ${originalValue}\n坐标: ${JSON.stringify(scanCodeRect)}\n`;
+  customScanCallback(result: scanBarcode.ScanResult[]) {
+  if (!this.isScanned) {
+    this.scanResult.code = 0;
+    this.scanResult.data = result || [];
+    let resultLength: number = result ? result.length : 0;
+    if (resultLength) {
+      // 停止扫描
+      this.stopCustomScan();
+      // 标记扫描状态，触发UI刷新
+      this.isScanned = true;
+      this.scanResult.size = resultLength;
+    } else {
+      // 重新扫码
+      this.restartCustomScan()
+    }
   }
-})
+}
 ```
 源码请参考[CustomScanViewModel.ets](./src/main/ets/viewmodel/CustomScanViewModel.ets)
 
-5. 折叠屏设备上，依赖display的屏幕状态事件，监听屏幕折叠状态变更，通过对折叠状态的分析，更新XComponent尺寸并重新启动扫码服务。
+5. 如果扫描结果只有一个二维码，那么在指定位置上标记图片，并弹窗展示二维码内容
+```typescript
+Image($rawfile('scan_selected.svg'))
+  // TODO: 知识点在扫描结果返回的水平坐标和纵坐标位置上展示图片
+  .selected(true, this.singleCodeX, this.singleCodeY)
+  .onAppear(() => {
+    // 弹窗展示二维码内容
+    this.customScanVM.showScanResult(this.scanResults.data[0])
+  })
+```
+源码请参考[CommonCodeLayout.ets](./src/main/ets/components/CommonCodeLayout.ets)
+
+6. 如果扫描结果只有多个二维码，那么需要在这些二维码的位置上都标记图片，等待用户点击
+```typescript
+Row() {
+  Image($rawfile('scan_selected2.svg'))
+    .visibility((this.isMultiSelected && this.multiSelectedIndex !== index) ? Visibility.None : Visibility.Visible)
+    .onAppear(() => {
+      // 展示动画，因为共用状态变量，只需要第一次执行
+      if (index === 0) {
+        this.multiAppear();
+      }
+    })
+    .onClick(() => {
+      // 点击打开二维码信息弹窗
+      this.openMultiCode(arr, index);
+    })
+}
+.position({
+  // TODO: 知识点 预览流有固定比例，XComponent只能展示部分，返回的扫码结果和当前展示存在一定偏移量
+  x: this.getOffset('x', arr),
+  y: this.getOffset('y', arr)
+})
+```
+源码请参考[CommonCodeLayout.ets](./src/main/ets/components/CommonCodeLayout.ets)
+
+7. 选中二维码后，读取二维码内容，然后弹窗展示
+```typescript
+showScanResult(scanResult: scanBarcode.ScanResult): void {
+  let showMsg: string = '';
+  // 码源信息
+  const originalValue: string = scanResult.originalValue;
+  // 二维码在屏幕上的位置
+  const scanCodeRect: scanBarcode.ScanCodeRect | undefined = scanResult.scanCodeRect;
+  if (scanCodeRect) {
+    showMsg += `内容: ${originalValue}\n坐标: ${JSON.stringify(scanCodeRect)}\n`;
+  }
+  promptAction.showDialog(...);
+```
+}
+
+源码请参考[CustomScanViewModel.ets](./src/main/ets/viewmodel/CustomScanViewModel.ets)
+
+8. 折叠屏设备上，依赖display的屏幕状态事件，监听屏幕折叠状态变更，通过对折叠状态的分析，更新XComponent尺寸并重新启动扫码服务。
 ```typescript
 display.on('foldStatusChange', async (curFoldStatus: display.FoldStatus) => {
   // 同一个状态重复触发不做处理
@@ -122,8 +187,17 @@ display.on('foldStatusChange', async (curFoldStatus: display.FoldStatus) => {
    customscan                           // har类型
    |---common
    |   |---constants
+   |   |    |---BreakpointConstants.ets // 设备大小枚举常量
    |   |    |---CommonConstants.ets     // 通用常量
+   |   |---utils
+   |   |    |---FunctionUtil.ets        // 功能函数工具
+   |   |    |---GlobalUtil              // global工具
    |---components
+   |   |---CommonCodeLayout.ets         // 自定义组件-二维码位置标记
+   |   |---CommonTipsDialog.ets         // 自定义组件-未开通相机权限引导弹框
+   |   |---MaskLayer.ets                // 自定义组件-二维码位置标记蒙层
+   |   |---ScanLine.ets                 // 自定义组件-二维码扫码的扫描线
+   |   |---ScanTitle.ets                // 自定义组件-二维码扫码的标题
    |   |---CustomScanCameraComp.ets     // 自定义组件-二维码扫描相机流组件
    |   |---CustomScanCtrlComp.ets       // 自定义组件-二维码扫描控制菜单组件
    |---model

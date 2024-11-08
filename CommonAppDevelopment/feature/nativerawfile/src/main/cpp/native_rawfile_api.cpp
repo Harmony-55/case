@@ -29,7 +29,7 @@
 #include <malloc.h>
 #include <unistd.h>
 #include "napi/native_api.h"
-#include "global_handlers.h" // 包含全局对象global_handlers的头文件
+#include "./include/global_handlers.h" // 包含全局对象global_handlers的头文件
 // TODO：知识点：导入日志头文件。
 #include "hilog/log.h"
 

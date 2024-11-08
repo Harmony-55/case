@@ -13,4 +13,5 @@
  * limitations under the License.
  */
 
+export { GridExchangeComponent } from './src/main/ets/view/GridExchange';
 export * from './src/main/ets/generated/RouterBuilder';

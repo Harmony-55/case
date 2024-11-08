@@ -1,0 +1,592 @@
+/*
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+import { photoAccessHelper } from '@kit.MediaLibraryKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { LengthMetrics, LengthUnit, promptAction, window } from '@kit.ArkUI';
+import { EntityType, textProcessing } from '@kit.NaturalLanguageKit';
+import { textRecognition } from '@kit.CoreVisionKit';
+import { loading, clearLoading } from '../components/loading/Loading';
+import { GlobalContext } from '../components/loading/GlobalContext';
+import { common } from '@kit.AbilityKit';
+import { ImageEditParam } from '../models/ImageEditParam';
+import { ImageEdit } from './ImageEdit';
+import { image } from '@kit.ImageKit';
+import { DialogUtil, DialogBuilderParam, DialogTypeEnum } from '@lvnanqing/lvdialog';
+import { cameraPicker } from '@kit.CameraKit';
+import { camera } from '@kit.CameraKit';
+import { CommonConstants } from '../common/CommonConstants';
+
+@Builder
+function imageEditDialogBuilder(param: DialogBuilderParam) {
+  ImageEdit({ param: param })
+}
+
+/**
+ * 场景描述: 本示例使用CoreVisionKit智能识别图片中的文字，并使用NaturalLanguageKit自然语言处理工具集将识别的文字智能转换为姓名、手机、地址等信息
+ *
+ * 推荐场景: 扫描图片获取图片内文字场景，如：文本扫描、快递地址识别等
+ *
+ * 核心组件:
+ * 1. AddressRecognize.addressPanel
+ *
+ * 实现步骤:
+ * 1. 点击【从相册选择】打开图库，选择一张带有地址信息的照片，选择完照片打开照片裁剪弹窗界面。也可以选择拍照获取带地址的图片
+ * 2. 加载选择的图片，使用Cavas绘制蒙层、裁剪框等
+ * 3. 点击完成。调用pixelMap.crop完成图片裁剪，将裁剪后的pixelMap返回到主页面进行识别
+ * 4. 调用AI接口智能将文本内容转换为姓名、电话、地址等信息，填充到联系人信息
+ */
+@Component
+export struct AddressRecognize {
+  @State bottomHeight: number = 0; // 底部系统导航栏高度
+  context: common.UIAbilityContext | undefined = (getContext(this) as common.UIAbilityContext);
+  savePath: string = getContext().filesDir;
+  dialogId: string = '1';
+  //显示
+  @State showMenu: boolean = false;
+  loadingId: number = -1;
+  @State phone: string = "";
+  //识别文本
+  @State recognizeText: string = "";
+  @State name: string = "";
+  @State textError: string = ''
+  @State address: string = "";
+  avoidAreaType: number = window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR;
+  @State isShowPanel: boolean = false;
+
+  aboutToAppear(): void {
+    DialogUtil.setUIContext(this.getUIContext());
+    GlobalContext.getContext().setObject('UIContext', this);
+    window.getLastWindow(getContext(this)).then((window) => {
+      const avoidArea = window.getWindowAvoidArea(this.avoidAreaType);
+      this.bottomHeight = px2vp(avoidArea.bottomRect.height);
+    });
+  }
+
+  @Builder
+  builderMenus() {
+    Column() {
+      Text($r('app.string.addressrecognize_take_photo_button'))
+        .margin($r('app.integer.addressrecognize_length_ten'))
+        .fontSize($r('app.integer.addressrecognize_font_size_16'))
+        .onClick(() => {
+          this.showMenu = false;
+          this.takePhoto();
+        })
+
+      Divider().height(CommonConstants.DIVIDER_HEIGHT).color($r('app.color.addressrecognize_divider_color'));
+
+      Text($r('app.string.addressrecognize_picker_button'))
+        .margin($r('app.integer.addressrecognize_length_ten'))
+        .fontSize($r('app.integer.addressrecognize_font_size_16'))
+        .onClick(() => {
+          this.showMenu = false;
+          this.imagePicker();
+        })
+
+      Divider().height(CommonConstants.DIVIDER_HEIGHT).color($r('app.color.addressrecognize_divider_color'));
+
+      Text($r('app.string.addressrecognize_cancel_button'))
+        .margin($r('app.integer.addressrecognize_length_ten'))
+        .fontSize($r('app.integer.addressrecognize_font_size_16'))
+        .onClick(() => {
+          this.showMenu = false;
+        })
+
+      Divider().height(CommonConstants.DIVIDER_HEIGHT).color($r('app.color.addressrecognize_divider_color'));
+    }
+    .width($r('app.string.addressrecognize_width_percent_full'))
+    .height($r('app.integer.addressrecognize_menu_height'))
+  }
+
+  /**
+   * 保存地址
+   */
+  saveAddress(): void {
+    if (!this.name || this.name === '') {
+      promptAction.showToast({
+        message: $r('app.string.addressrecognize_name_null_msg'),
+        duration: CommonConstants.TOAST_DURATION,
+        textColor: Color.Red
+      });
+      return;
+    }
+    if (!this.phone || this.phone === '') {
+      promptAction.showToast({
+        message: $r('app.string.addressrecognize_tel_null_msg'),
+        duration: CommonConstants.TOAST_DURATION,
+        textColor: Color.Red
+      });
+      return;
+    }
+    if (!this.address || this.address === '') {
+      promptAction.showToast({
+        message: $r('app.string.addressrecognize_address_null_msg'),
+        duration: CommonConstants.TOAST_DURATION,
+        textColor: Color.Red
+      });
+      return;
+    }
+    promptAction.showToast({
+      message: $r('app.string.addressrecognize_save_success'),
+      duration: CommonConstants.TOAST_DURATION,
+      textColor: Color.Green
+    });
+  }
+
+  /**
+   * 智能识别
+   */
+  doEntityRecognition(): void {
+    textProcessing.getEntity(this.recognizeText, {
+      entityTypes: [EntityType.NAME, EntityType.PHONE_NO, EntityType.LOCATION]
+    }).then(result => {
+      this.formatEntityResult(result);
+    }).catch((err: BusinessError) => {
+      console.error(`getEntity errorCode: ${err.code} errorMessage: ${err.message}`);
+      promptAction.showToast({
+        message: $r('app.string.addressrecognize_recognize_fail_text'),
+        duration: CommonConstants.TOAST_DURATION
+      });
+      //清除loading
+      clearLoading(this.loadingId);
+    })
+  }
+
+  /**
+   * 识别图片转文字
+   * @param pixelMap
+   */
+  recognizeImageToText(pixelMap: image.PixelMap) {
+    if (!pixelMap) {
+      promptAction.showToast({
+        message: $r('app.string.addressrecognize_recognize_image_fail_text'),
+        duration: CommonConstants.TOAST_DURATION
+      });
+      // 清除loading
+      clearLoading(this.loadingId);
+      return;
+    }
+    // 调用文本识别接口
+    let visionInfo: textRecognition.VisionInfo = {
+      pixelMap: pixelMap
+    };
+    let textConfiguration: textRecognition.TextRecognitionConfiguration = {
+      isDirectionDetectionSupported: false
+    };
+    setTimeout(() => {
+      try {
+        textRecognition.recognizeText(visionInfo, textConfiguration,
+          (error: BusinessError, data: textRecognition.TextRecognitionResult) => {
+            // 识别成功，获取对应的结果
+            if (error.code == 0) {
+              // 将结果更新到Text中显示
+              this.recognizeText = data.value;
+            }
+          });
+      } catch (e) {
+        promptAction.showToast({
+          message: $r('app.string.addressrecognize_recognize_fail_text'),
+          duration: CommonConstants.TOAST_DURATION
+        });
+      } finally {
+        // 清除loading
+        clearLoading(this.loadingId);
+      }
+    }, CommonConstants.TOAST_DURATION);
+  }
+
+  /**
+   * 打开图片裁剪弹窗
+   * @param uri
+   */
+  openSnapshotEditDialog(uri: string): void {
+    DialogUtil.showCustomDialog({
+      dialogId: this.dialogId,
+      builder: wrapBuilder(imageEditDialogBuilder),
+      dialogType: DialogTypeEnum.BOTTOM,
+      dialogBuilderParam: {
+        onConfirm: (isCloseDialog?: boolean, data?: ESObject) => {
+          if (isCloseDialog) {
+            DialogUtil.closeCustomDialogById(this.dialogId);
+            loading($r('app.string.addressrecognize_recognize_text')).then((loadingId) => {
+              this.loadingId = loadingId;
+              this.recognizeImageToText(data);
+            });
+          } else {
+            promptAction.showToast({
+              message: data,
+              duration: CommonConstants.TOAST_DURATION
+            });
+          }
+        },
+        data: new ImageEditParam(uri, this.bottomHeight)
+      },
+      isSlideToClose: false,
+      isModalClosedByOverlayClick: false
+    });
+  }
+
+  /**
+   * 拍摄照片
+   * @returns
+   */
+  async takePhoto(): Promise<void> {
+    // 拉起拍照功能
+    if (this.context) {
+      let pickerProfile: cameraPicker.PickerProfile = {
+        cameraPosition: camera.CameraPosition.CAMERA_POSITION_BACK
+      };
+      let pickerResult: cameraPicker.PickerResult = await cameraPicker.pick(this.context,
+        [cameraPicker.PickerMediaType.PHOTO, cameraPicker.PickerMediaType.VIDEO], pickerProfile);
+      // 打开照片裁剪弹窗
+      this.openSnapshotEditDialog(pickerResult.resultUri);
+    }
+  }
+
+  /**
+   * 格式化识别结果
+   * @param entities
+   */
+  formatEntityResult(entities: textProcessing.Entity[]): void {
+    if (!entities || !entities.length) {
+      // 清除loading
+      setTimeout(() => {
+        promptAction.showToast({
+          message: $r('app.string.addressrecognize_recognize_fail_text'),
+          duration: CommonConstants.TOAST_DURATION
+        });
+        clearLoading(this.loadingId);
+      }, CommonConstants.TOAST_DURATION)
+      return;
+    }
+    for (let i = 0; i < entities.length; i++) {
+      let entity = entities[i];
+      if (entity.type === EntityType.NAME) {
+        // 姓名
+        this.name = entity.text;
+      } else if (entity.type === EntityType.PHONE_NO) {
+        // 电话
+        this.phone = entity.text;
+      } else if (entity.type === EntityType.LOCATION) {
+        // 地址
+        this.address = entity.text;
+      }
+    }
+    //定时2秒清除loading，模拟下识别等待，不然刷新loading太快
+    setTimeout(() => {
+      clearLoading(this.loadingId);
+    }, CommonConstants.TOAST_DURATION)
+  }
+
+  /**
+   * 选择图库照片
+   */
+  imagePicker(): void {
+    // 选择选项
+    const photoSelectOptions = new photoAccessHelper.PhotoSelectOptions();
+    // 过滤选择媒体文件类型为IMAGE
+    photoSelectOptions.MIMEType = photoAccessHelper.PhotoViewMIMETypes.IMAGE_TYPE;
+    // 选择媒体文件的最大数目
+    photoSelectOptions.maxSelectNumber = 1;
+    const photoViewPicker = new photoAccessHelper.PhotoViewPicker();
+    photoViewPicker.select(photoSelectOptions).then((photoSelectResult: photoAccessHelper.PhotoSelectResult) => {
+      let uris = photoSelectResult.photoUris;
+      if (uris.length > 0) {
+        // 打开照片裁剪弹窗
+        this.openSnapshotEditDialog(uris[0]);
+      }
+    }).catch((err: BusinessError) => {
+      console.error(`Invoke photoViewPicker.select failed, code is ${err.code}, message is ${err.message}`);
+    })
+  }
+
+  /**
+   * 识别文本
+   */
+  recognizeAddress(): void {
+    if (!this.recognizeText) {
+      promptAction.showToast({
+        message: $r('app.string.addressrecognize_address_recognize_toast'),
+        duration: CommonConstants.TOAST_DURATION,
+        textColor: Color.Red
+      });
+      return;
+    }
+    loading($r('app.string.addressrecognize_recognize_text')).then((loadingId) => {
+      this.loadingId = loadingId;
+      this.doEntityRecognition();
+    });
+  }
+
+  build() {
+    Column() {
+      TitleBar({ isShowPanel: $isShowPanel })
+    }
+    .width($r('app.string.addressrecognize_width_percent_full'))
+    .height($r('app.string.addressrecognize_width_percent_full'))
+    .justifyContent(FlexAlign.SpaceBetween)
+    .bindSheet($$this.isShowPanel, this.addressPanel())
+  }
+
+  @Builder
+  addressPanel() {
+    Column() {
+      Column({ space: CommonConstants.SPACE_GAP_24 }) {
+        //标题行
+        Row() {
+          Text($r('app.string.addressrecognize_page_title'))
+            .width($r('app.string.addressrecognize_width_percent_full'))
+            .fontSize($r('app.integer.addressrecognize_font_size_16'))
+            .textAlign(TextAlign.Center)
+            .fontWeight(FontWeight.Medium)
+        }.width($r('app.string.addressrecognize_width_percent_full'))
+        .height($r('app.integer.addressrecognize_title_height'))
+        .backgroundColor(Color.White)
+
+        // 输入、识别地址
+        Column({ space: CommonConstants.SPACE_GAP_8 }) {
+          // subtitle
+          Row({ space: CommonConstants.SPACE_GAP_4 }) {
+            Image($r('app.media.ic_public_text'))
+              .fillColor($r('app.color.addressrecognize_orange'))
+              .width($r('app.integer.addressrecognize_icon_size_lg'))
+              .aspectRatio(1)
+            Text($r('app.string.addressrecognize_copy'))
+              .fontSize($r('app.integer.addressrecognize_font_size_12'))
+              .fontColor($r('app.color.addressrecognize_orange'))
+          }
+          .width($r('app.string.addressrecognize_width_percent_full'))
+
+          Column() {
+            TextArea({ text: this.recognizeText, placeholder: $r('app.string.addressrecognize_address_placeholder') })
+              .placeholderFont({ size: $r('app.integer.addressrecognize_font_size_12') })
+              .fontSize($r('app.integer.addressrecognize_font_size_12'))
+              .maxLength(CommonConstants.ADDRESS_MAX_LENGTH)
+              .height($r('app.integer.addressrecognize_address_text_area_height'))
+              .width($r('app.string.addressrecognize_width_percent_full'))
+              .padding($r('app.integer.addressrecognize_padding_6'))
+              .backgroundColor(Color.White)
+              .onChange((value: string) => {
+                this.recognizeText = value;
+              })
+
+            Row() {
+              Button() {
+                Row({ space: CommonConstants.SPACE_GAP_2 }) {
+                  Image($r('app.media.ic_public_camera'))
+                    .width($r('app.integer.addressrecognize_icon_size_md'))
+                    .aspectRatio(1)
+                  Text($r('app.string.addressrecognize_recognize_image_button'))
+                    .fontSize($r('app.integer.addressrecognize_font_size_12'))
+                    .fontColor(Color.Black)
+                }
+                .padding({ left: $r('app.integer.addressrecognize_padding_6'), right: $r('app.integer.addressrecognize_padding_6') })
+                .height($r('app.integer.addressrecognize_recognize_button_height'))
+
+              }
+              .type(ButtonType.Normal)
+              .backgroundColor($r('app.color.addressrecognize_secondary'))
+              .borderColor($r('app.color.addressrecognize_recognize_background'))
+              .onClick(() => {
+                this.showMenu = true;
+              })
+              .borderWidth(CommonConstants.MIN_BORDER_WIDTH)
+              .borderRadius($r('app.integer.addressrecognize_border_radius_sm'))
+              .bindSheet($$this.showMenu, this.builderMenus(), {
+                height: $r('app.integer.addressrecognize_bind_sheet_height'),
+                backgroundColor: Color.White,
+                showClose: false
+              })
+
+              Button($r('app.string.addressrecognize_transfer_address_button'))
+                .height($r('app.integer.addressrecognize_recognize_button_height'))
+                .fontSize($r('app.integer.addressrecognize_font_size_12'))
+                .type(ButtonType.Normal)
+                .fontColor(Color.White)
+                .backgroundColor($r('app.color.addressrecognize_orange'))
+                .borderRadius($r('app.integer.addressrecognize_border_radius_sm'))
+                .onClick(() => {
+                  this.recognizeAddress();
+                })
+            }
+            .justifyContent(FlexAlign.SpaceBetween)
+            .width($r('app.string.addressrecognize_width_percent_full'))
+          }
+          .borderRadius($r('app.integer.addressrecognize_border_radius_md'))
+          .borderWidth(1)
+          .borderColor($r('app.color.addressrecognize_orange'))
+          .padding($r('app.integer.addressrecognize_padding_12'))
+        }
+
+
+        // 地址详情
+        Column() {
+          Column() {
+            UserInfoTextInput({
+              text: this.name,
+              contentType: ContentType.PERSON_FULL_NAME,
+              label: $r('app.string.addressrecognize_input_placeholder_name'),
+              index: 0
+            })
+            Divider().height(CommonConstants.DIVIDER_HEIGHT).color($r('app.color.addressrecognize_divider_color'));
+          }
+
+          Column() {
+            UserInfoTextInput({
+              text: this.phone,
+              contentType: ContentType.PHONE_NUMBER,
+              label: $r('app.string.addressrecognize_input_placeholder_tel'),
+              index: 1
+            })
+            Divider().height(CommonConstants.DIVIDER_HEIGHT).color($r('app.color.addressrecognize_divider_color'));
+          }
+
+          Column() {
+            UserInfoTextInput({
+              text: this.address,
+              contentType: ContentType.FORMAT_ADDRESS,
+              label: $r('app.string.addressrecognize_input_placeholder_address'),
+              index: 2
+            })
+            Divider().height(CommonConstants.DIVIDER_HEIGHT).color($r('app.color.addressrecognize_divider_color'));
+          }
+        }
+        .width($r('app.string.addressrecognize_width_percent_full'))
+        .borderRadius($r('app.integer.addressrecognize_length_ten'))
+        .backgroundColor(Color.White)
+      }
+
+      Blank()
+
+      // 底部
+      Column() {
+        // 保存按钮
+        Row() {
+          Button($r('app.string.addressrecognize_ok_button'))
+            .width($r('app.integer.addressrecognize_bottom_button_width'))
+            .backgroundColor(Color.Red)
+            .onClick(() => {
+              this.saveAddress();
+            })
+        }
+        .width($r('app.string.addressrecognize_width_percent_full'))
+        .height($r('app.integer.addressrecognize_bottom_row_height'))
+        .backgroundColor(Color.White)
+        .margin({ top: $r('app.integer.addressrecognize_length_twenty') })
+        .justifyContent(FlexAlign.Center)
+      }
+      .justifyContent(FlexAlign.End)
+    }
+    .padding({ left: $r('app.integer.addressrecognize_padding_24'), right: $r('app.integer.addressrecognize_padding_24') })
+    .backgroundColor(Color.White)
+    .height($r('app.string.addressrecognize_width_percent_full'))
+  }
+}
+
+@Component
+struct UserInfoTextInput {
+  @Link text: string;
+  contentType: ContentType | undefined = undefined;
+  label: Resource | undefined = undefined;
+  index: number = -1;
+  @State scaleTimes: number = 1;
+  @State currentIndex: number = -1;
+
+  build() {
+    Stack({ alignContent: Alignment.Center }) {
+      TextInput({ text: this.text })
+        .width($r('app.string.addressrecognize_width_percent_full'))
+        .backgroundColor(Color.White)
+        .contentType(this.contentType)
+        .padding({ left: $r('app.integer.addressrecognize_padding_12'), top: 0, bottom: 0 })
+        .selectionMenuHidden(true)
+        .onChange((value: string) => {
+          this.text = value;
+          if (value === '') {
+            this.scaleTimes = 1;
+          } else {
+            this.scaleTimes = 0.75;
+          }
+        })
+        .onFocus(() => {
+          this.scaleTimes = 0.75;
+          this.currentIndex = this.index;
+        })
+        .onBlur(() => {
+          if (this.text === '') {
+            this.scaleTimes = 1;
+          }
+        })
+      Text() {
+        Span('*')
+          .fontColor($r('app.color.addressrecognize_orange'))
+          .baselineOffset(new LengthMetrics(-2, LengthUnit.VP))
+        Span(this.label)
+          .baselineOffset(new LengthMetrics(0, LengthUnit.VP))
+      }
+      .scale(this.index === this.currentIndex || this.text !== '' ? {
+        x: this.scaleTimes,
+        y: this.scaleTimes,
+        centerX: 0,
+        centerY: -80
+      } : {
+        x: 1,
+        y: 1,
+        centerX: 0,
+        centerY: -80
+      })
+      .animation({ duration: CommonConstants.ANIMATION_DURATION })
+      .height(this.index === this.currentIndex ? $r('app.integer.addressrecognize_recognize_button_height') : undefined)
+      .width($r('app.string.addressrecognize_width_percent_full'))
+      .hitTestBehavior(HitTestMode.Transparent)
+      .fontColor($r('sys.color.ohos_id_color_text_secondary'))
+      .padding({ left: $r('app.integer.addressrecognize_padding_12') })
+    }.height($r('app.integer.addressrecognize_textinput_height'))
+  }
+}
+
+@Component
+struct TitleBar {
+  @Link isShowPanel: boolean
+
+  @Builder
+  labelText(src: Resource, desc: Resource, click?: () => void) {
+    Row() {
+      Image(src)
+        .width($r('app.integer.addressrecognize_icon_size_lg'))
+        .aspectRatio(1)
+        .fillColor($r('app.color.addressrecognize_orange'))
+      Text(desc)
+        .fontSize($r('app.integer.addressrecognize_font_size_16'))
+        .fontColor($r('app.color.addressrecognize_orange'))
+    }.onClick(click)
+  }
+
+  build() {
+    Row({ space: CommonConstants.SPACE_GAP_12 }) {
+      Text($r('app.string.addressrecognize_deliveryAddress'))
+        .fontSize($r('app.integer.addressrecognize_font_size_16'))
+        .fontWeight(FontWeight.Medium)
+      Blank()
+      this.labelText($r('app.media.ic_public_edit'), $r('app.string.addressrecognize_editAddress'),)
+      this.labelText($r('app.media.ic_public_add'), $r('app.string.addressrecognize_addAddress'), () => {
+        this.isShowPanel = true;
+      })
+    }
+    .width($r('app.string.addressrecognize_width_percent_full'))
+    .padding({ left: $r('app.integer.addressrecognize_padding_12'), right: $r('app.integer.addressrecognize_padding_12') })
+  }
+}

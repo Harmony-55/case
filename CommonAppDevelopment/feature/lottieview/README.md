@@ -1,4 +1,4 @@
-# Lottie
+# Lottie动画
 
 ### 介绍
 
@@ -35,17 +35,13 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
 
 ```typescript
   // 加载动画
-  loadAnimation(autoplay: boolean) {
-    if (this.animateItem !== null) {
-      this.animateItem.destroy();
-      this.animateItem = null;
-    }
+  initAnimation() {
     // TODO:知识点:lottie.loadAnimation将json数据生成动画
     this.animateItem = lottie.loadAnimation({
       container: this.politeChickyController,
       renderer: 'canvas',
       loop: false,
-      autoplay: autoplay,
+      autoplay: false,
       name: this.politeChicky,
       path: this.politeChickyPath,
       initialSegment: [FRAME_START, FRAME_END]
@@ -60,10 +56,10 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
         .backgroundColor($r('app.color.ohos_id_color_palette2'))
         .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
         .onReady(() => {
-          this.loadAnimation(false);
+          this.initAnimation();
         })
         .onClick(() => {
-          this.loadAnimation(true);
+          this.animateItem?.goToAndPlay(0);
           this.times++;
         })
       // 响应动画的文本

@@ -15,13 +15,11 @@
 import { PanPositionModel } from '../model/PanPositionModel';
 import { connection } from '@kit.NetworkKit';
 import { promptAction, window } from '@kit.ArkUI';
-import { clearHelperWeb, createNWeb, getNWeb } from '../common/utils/NWebUtils';
+import { createNWeb, getNWeb, stopWebLoad } from '@ohos/base';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { HelperConstants } from '../constants/HelperConstants';
 import { waterFlowData } from '../data/WaterFlowData';
 import { SceneModuleInfo } from '@ohos/functionalscenes';
-
-const MPCHARTS_HEALTH: string = 'barchart/MpCharts';
 
 @Component
 export struct HelperView {
@@ -34,14 +32,13 @@ export struct HelperView {
   private currentSceneModuleInfo: SceneModuleInfo | undefined;
 
   onPageStackChange(): void {
-    if (!this.pageStack.size()) {
-      this.helperUrl = HelperConstants.HELPER_URL_HOME;
-    } else {
+    if (this.pageStack.size()) {
       this.changeHelpUrl();
     }
   }
 
   onHelperUrlChange(): void {
+    stopWebLoad();
     createNWeb(this.helperUrl, this.getUIContext());
     console.debug(`[onHelperUrlChange]${this.helperUrl}`);
   }
@@ -51,31 +48,26 @@ export struct HelperView {
     let moduleName: string = this.pageStack.getAllPathName()[size-1].split('/')[0];
     if (this.currentSceneModuleInfo?.category.includes('性能示例')) {
       this.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE_PERFERMANCE.replace("{placeholder}", moduleName);
-    } else if(this.pageStack.getAllPathName()[size-1] === MPCHARTS_HEALTH){
-      this.helperUrl = HelperConstants.HELPER_URL_MPCHARTS_HEALTH;
     } else {
       this.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE.replace("{placeholder}", moduleName);
     }
   }
 
   aboutToAppear(): void {
-    createNWeb(this.helperUrl, this.getUIContext());
+    this.currentSceneModuleInfo = this.getModuleInfo(this.name)
+    this.changeHelpUrl();
     window.getLastWindow(getContext(this), (err: BusinessError, data: window.Window) => {
       let rect: window.Rect = data.getWindowProperties().windowRect;
       this.windowSize.width = px2vp(rect.width);
       this.windowSize.height = px2vp(rect.height);
     })
-    this.currentSceneModuleInfo = this.getModuleInfo(this.name)
-  }
-
-  aboutToDisappear(): void {
-    clearHelperWeb();
   }
 
   build() {
     Column() {
-      Image($r("app.media.ic_public_help"))
-        .width($r('app.integer.helper_help_image_size'))
+      Text('源码网页')
+        .fontSize(16)
+        .fontWeight(FontWeight.Medium)
         .backgroundColor($r('app.color.nav_destination_title_image_background_color'))
         .offset({ x: this.helperIconOffset.currentX, y: this.helperIconOffset.currentY })
         .gesture(
@@ -103,14 +95,13 @@ export struct HelperView {
           scrollSizeMode: ScrollSizeMode.CONTINUOUS
         })
     }
-    .width($r('app.integer.helper_width'))
     .backgroundColor('#E5E7E9')
     .borderRadius($r('app.integer.helper_border_radius'))
   }
 
   getModuleInfo(name: string): SceneModuleInfo | undefined {
     for (let index = 0; index < waterFlowData.length; index++) {
-      if (waterFlowData[index].appUri === name) {
+      if (waterFlowData[index].appUri.split("/")[0] === name.split("/")[0]) {
         return waterFlowData[index];
       }
     }

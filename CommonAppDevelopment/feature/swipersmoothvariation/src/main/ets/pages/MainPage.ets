@@ -14,8 +14,7 @@
  */
 
 import { CommonConstants as Const } from '../common/CommonConstants';
-import { logger } from '@ohos/base';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { logger } from '../utils/Logger';
 
 /**
  * 代表自定义类型数据的接口。
@@ -89,13 +88,21 @@ struct ViewItem {
 
 
 /**
- * 页面高度随着swiper高度平滑变化
- * 滑动swiper，页面高度随着swiper高度平滑变化
- * 效果：当不同swiper页面的高度发生变化时，下方页面的高度也会随着一起平滑的变化
+ * 功能描述: 在很多应用中，swiper组件每一个page的高度是不一致的，所以需要swiper组件下方页面的高度跟着一起变化。
+ *
+ * 推荐场景: 页面高度随着swiper高度平滑变化
+ *
+ * 核心组件:
+ * 1. onGestureSwipe
+ *
+ * 实现步骤：
+ * 1. 生成四个Swiper页面，来进行左右滑动，GridBuilderFunction是生成Swiper的page。
+ * 2. Swiper组件的回调，通过左右滑动的距离来计算对应的上下位置的变化，在页面跟手滑动过程中，逐帧触发onGestureSwipe回调，swiperDistance发生变化。
+ * 3. Swiper组件的回调，用来达到平滑变化的效果，切换动画开始时触发onAnimationStart回调。
  */
-@AppRouter({ name: "swipersmoothvariation/SwiperSmoothVariation" })
+
 @Component
-export struct SwiperSmoothVariation {
+export struct SwiperSmoothVariationComponent {
   // scroller控制器初始化
   private gridScroller: Scroller = new Scroller();
   private dialog: CustomDialogController = new CustomDialogController({

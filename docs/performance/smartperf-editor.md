@@ -1,4 +1,4 @@
-# 性能测试工具SmartPerf Editor使用指导
+# 性能测试工具SmartPerf Editor使用指导（已废弃）
 ## 概述
 SmartPerf Editor是一款PC端桌面应用，通过监测、采集应用运行时FPS、CPU、GPU、Memory、Battery、Network等性能数据，帮助开发者了解应用的性能状况。SmartPerf Editor还集成了DrawingDoc功能，可录制Render Service绘制指令，回放并生成不同图形库文件。通过逐帧逐绘制指令回放，来识别是否存在冗余绘制、是否可以优化绘制指令的数量，从而提升页面绘制性能。本文首先介绍DrawingDoc录制回放原理，然后结合场景示例阐述DrawingDoc在性能实践中的应用。SmartPerf Editor更多信息可查看[SmartPerf Editor](https://developer.huawei.com/consumer/cn/doc/AppGallery-connect-Guides/smartperf-tool-overview-0000001581304157)。
 
@@ -18,7 +18,7 @@ Render Service详细步骤如下：
 ## 使用约束
 - Windows 7及以上操作系统的电脑。
 - 工具需要使用华为账号登录，需要提前注册。
-- 工具下载地址：XXX。
+- 工具下载地址：[HiSmartPerf-Editor](https://developer.huawei.com/consumer/cn/doc/AppGallery-connect-Guides/smartperf-tool-download-0000001530830070)。
 - 支持OpenHarmony，HarmonyOS和Android操作系统（其中DrawingDoc功能目前仅支持OpenHarmony操作系统）。
 - USB连接或者WIFI连接。
 

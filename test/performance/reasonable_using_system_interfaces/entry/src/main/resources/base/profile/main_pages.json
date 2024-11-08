@@ -4,6 +4,10 @@
     "pages/GetStringSyncAfter",
     "pages/GetStringSync",
     "pages/UsingWordBreak",
-    "pages/UsingZeroWidthSpace"
+    "pages/UsingZeroWidthSpace",
+    "pages/GetAnonymousIdSync",
+    "pages/GetAnonymousId",
+    "pages/RuntimeInterface",
+    "pages/LocalizationKitInterface"
   ]
 }

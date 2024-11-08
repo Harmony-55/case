@@ -21,8 +21,6 @@
 import util from '@ohos.util';
 import axios, { AxiosResponse } from '@ohos/axios';
 import { BasicDataSource } from '../viewModel/BasicDataSource';
-import { FunctionDescription } from '@ohos/base';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import promptAction from '@ohos.promptAction';
 
 const LIST_SPACE: number = 0; // 列表默认间隔
@@ -31,20 +29,12 @@ const LIST_INITIAL_INDEX: number = 0;
 const ID_SEARCH: string = 'search'; // 搜索框中搜索栏的ID
 const URL: string = 'https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/gbktranscoding/src/main/ets/resources/rawfile/mockData.txt'
 
-@AppRouter({ name: "gbktranscoding/FriendsBook" })
 @Component
-export struct FriendsBook {
+export struct FriendsBookComponent {
   private friendsListData: FriendListData = new FriendListData();
 
   build() {
     Column() {
-      // 功能描述
-      Row() {
-        FunctionDescription({
-          title: $r('app.string.gbk_friends_pages_tips_title'),
-          content: $r('app.string.gbk_friends_pages_tips_content')
-        })
-      }
 
       // 通讯录
         Text($r('app.string.gbk_contacts'))

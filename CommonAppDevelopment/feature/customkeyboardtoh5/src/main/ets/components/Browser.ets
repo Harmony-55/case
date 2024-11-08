@@ -25,7 +25,9 @@ export class Browser {
 
   // 跳转页面
   loadUrl(addr: string | Resource) {
-    this.webController.loadUrl(addr);
+    if (addr) {
+      this.webController.loadUrl(addr);
+    }
   }
 
   // 返回页面

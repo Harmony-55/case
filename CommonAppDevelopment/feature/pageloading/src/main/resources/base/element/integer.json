@@ -135,6 +135,14 @@
     {
       "name": "page_loading_commodity_list_item_margin_top",
       "value": 12
+    },
+    {
+      "name": "lottie_view_canvas_height",
+      "value": 100
+    },
+    {
+      "name": "lottie_view_canvas_size",
+      "value": 150
     }
   ]
 }

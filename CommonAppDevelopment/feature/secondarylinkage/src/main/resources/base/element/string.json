@@ -15,6 +15,26 @@
     {
       "name": "secondarylinkage_nomore",
       "value": "没有更多了"
+    },
+    {
+      "name": "secondarylinkage_one_hundred_percent",
+      "value": "100%"
+    },
+    {
+      "name": "secondarylinkage_text_size_headline",
+      "value": "20"
+    },
+    {
+      "name": "secondarylinkage_elements_margin_vertical_m",
+      "value": "8"
+    },
+    {
+      "name": "secondarylinkage_corner_radius_default_m",
+      "value": "12"
+    },
+    {
+      "name": "secondarylinkage_card_padding_start",
+      "value": "12"
     }
   ]
 }

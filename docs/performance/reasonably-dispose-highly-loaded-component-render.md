@@ -78,6 +78,7 @@ export struct ProductList {
         this.productData.pushData(PRODUCT_DATA.slice(2, PRODUCT_DATA.length));
         hiTraceMeter.finishTrace('secondFrame', 2);
         this.frame += 1;
+        this.displaySync?.stop();
       }
     });
     // 开启帧回调监听

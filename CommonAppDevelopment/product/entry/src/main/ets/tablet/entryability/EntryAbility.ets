@@ -47,6 +47,7 @@ const REMOTE_URL: string =
 export default class EntryAbility extends UIAbility {
   // napi封装ets
   // abilityID: string = generateAbilityID();
+  private mWindow!: window.Window;
 
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
     logger.info(TAG, '%{public}s', 'Ability onCreate');
@@ -83,6 +84,7 @@ export default class EntryAbility extends UIAbility {
   onWindowStageCreate(windowStage: window.WindowStage): void {
     // Main window is created, set main page for this ability
     logger.info(TAG, '%{public}s', 'Ability onWindowStageCreate');
+    this.mWindow = windowStage.getMainWindowSync();
 
     // 加载应用入口页面
     windowStage.loadContent('pages/tablet/TabletEntryView', (err, data) => {
@@ -149,6 +151,18 @@ export default class EntryAbility extends UIAbility {
         logger.info(TAG,
           'tablet keyboardHeight data:' + data.toString() + ',bottomAvoidArea:' + bottomRectHeight.toString());
       })
+    });
+
+    globalThis.setOrientation = async (orientation: window.Orientation): Promise<void> => {
+      // 设置导航栏、状态栏不显示，从而达到沉浸式效果
+      await this.mWindow.setWindowSystemBarEnable(['status', 'navigation']);
+      // 设置窗口的显示方向
+      await this.mWindow.setPreferredOrientation(orientation);
+    };
+    // 订阅窗口尺寸变化
+    this.mWindow.on('windowSizeChange', (size: window.Size) => {
+      console.info(`onWindowSizeChange: size = ${JSON.stringify(size)}`);
+      AppStorage.setOrCreate('windowSize', size);
     });
 
     // 获取当前的颜色模式并保存

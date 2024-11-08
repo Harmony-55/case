@@ -17,30 +17,55 @@
  * 保存卡片信息列表的懒加载类。
  */
 export class CardsSource implements IDataSource {
+  // cardInfo对象集合
   private list: CardInfo[] = [];
 
+  /**
+   * 构造器
+   * @param list
+   */
   constructor(list: CardInfo[]) {
     this.list = list;
   }
 
+  /**
+   * Total data count
+   * @returns: length
+   */
   totalCount(): number {
     return this.list.length;
   }
 
+  /**
+   * Return the data of index
+   * @param index - 集合 index
+   * @returns: 集合index项数据
+   */
   getData(index: number): CardInfo {
     return this.list[index];
   }
 
-  registerDataChangeListener(): void {}
+  /**
+   * Register data change listener
+   */
+  registerDataChangeListener(): void {
+  }
 
-  unregisterDataChangeListener(): void {}
+  /**
+   * Unregister data change listener
+   */
+  unregisterDataChangeListener(): void {
+  }
 }
 
 /**
  * 卡片信息的接口类型。
  */
 export interface CardInfo {
+  // 图片路径
   src: Resource,
+  // 卡片中图片展示宽度
   width: number,
+  // 卡片中图片展示高度
   height: number
 }

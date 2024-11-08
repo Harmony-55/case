@@ -16,24 +16,25 @@
 import { BuilderNode, FrameNode, NodeController, UIContext } from '@kit.ArkUI';
 import { HashMap, HashSet } from '@kit.ArkTS';
 
-export type UpdaterCallback = (data: ESObject) => void;
-
-export type RegisterCallback = (callback: UpdaterCallback) => void;
-
 // 继承NodeController，创建可以复用的子组件
 export class NodeItem extends NodeController {
-  private callback: UpdaterCallback | null = null;
 
-  // 注册更新回调
-  public registerUpdater(callback: UpdaterCallback) {
-    this.callback = callback;
+  public builder: WrappedBuilder<ESObject> | null = null;
+  public node: BuilderNode<ESObject> | null = null;
+  public data: ESObject={};
+  // 子组件类型，复用时会根据type查找对应的子组件使用
+  public type: string = '';
+  public id: number = 0;
+  public itemColor: Color = 0;
+
+  aboutToDisappear(): void {
+    // 当页面销毁时回收组件到复用池中
+    NodePool.getInstance().recycleNode(this.type, this);
   }
 
   update(data: ESObject) {
-    // 更新数据
-    if (this.callback) {
-      this.callback(data);
-    }
+    this.data = data;
+    this.node?.reuse(data);
   }
 
   // 创建节点
@@ -42,32 +43,9 @@ export class NodeItem extends NodeController {
       this.node = new BuilderNode(uiContext);
       this.node.build(this.builder, this.data);
     } else {
-      this.node.update(this.data);
       this.update(this.data);
     }
-
     return this.node.getFrameNode();
-  }
-
-  aboutToDisappear(): void {
-    // 当页面销毁时回收组件到复用池中
-    NodePool.getInstance().recycleNode(this.type, this);
-  }
-
-  public builder: WrappedBuilder<ESObject>;
-  public node: BuilderNode<ESObject> | null = null;
-  public data: ESObject;
-  // 子组件类型，复用时会根据type查找对应的子组件使用
-  public type: string;
-  public id: number;
-  public isUsing: boolean = true;
-
-  constructor(builder: WrappedBuilder<ESObject>, data: ESObject, type: string) {
-    super();
-    this.builder = builder;
-    this.data = data;
-    this.type = type;
-    this.id = NodePool.getInstance().getNextId();
   }
 }
 
@@ -76,11 +54,9 @@ export class NodePool {
   private static instance: NodePool;
   private idGen: number;
   private nodePool: HashMap<string, Array<NodeItem>>;
-  private nodeHook: HashSet<NodeItem>;
 
   private constructor() {
     this.nodePool = new HashMap();
-    this.nodeHook = new HashSet();
     this.idGen = 0;
   }
 
@@ -99,20 +75,20 @@ export class NodePool {
   }
 
   // 根据type获取子组件，如果有则直接复用，如果没有则创建新的子组件
-  public getNode(type: string, data: ESObject, builder: WrappedBuilder<ESObject>): NodeItem | undefined {
-    let node: NodeItem | undefined = this.nodePool.get(type)?.pop();
-    if (!node) {
-      node = new NodeItem(builder, data, type);
-      this.nodeHook.add(node);
+  public getNode(type: string, item: ESObject, itemColor: Color,
+    builder: WrappedBuilder<ESObject>): NodeItem | undefined {
+    let nodeItem: NodeItem | undefined = this.nodePool.get(type)?.pop();
+    if (!nodeItem) {
+      nodeItem = new NodeItem();
+      nodeItem.builder = builder;
+      nodeItem.data.data = item;
+      nodeItem.type = type;
+      nodeItem.data.itemColor = itemColor;
     } else {
-      node.data = data;
+      nodeItem.data.data = item;
+      nodeItem.data.itemColor = itemColor;
     }
-    node.data.callback = (callback: UpdaterCallback) => {
-      if (node) {
-        node.registerUpdater(callback);
-      }
-    }
-    return node;
+    return nodeItem;
   }
 
   // 回收子组件到复用池中

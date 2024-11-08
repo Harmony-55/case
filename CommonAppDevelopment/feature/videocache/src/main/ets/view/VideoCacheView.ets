@@ -18,11 +18,10 @@ import common from '@ohos.app.ability.common';
 import display from '@ohos.display';
 import { Callback } from '@ohos.base';
 import { HttpProxyCacheServer, HttpProxyCacheServerBuilder } from '@ohos/video-cache';
-import { DynamicsRouter, AppRouter } from '@ohos/dynamicsrouter/Index';
-import { logger } from '@ohos/base/Index';
 import { handleTime } from '../utils/utils';
 import AvPlayManager from '../model/VideoPlayerManager';
 import GlobalProxyServer from '../model/GlobalProxyServer';
+import { logger } from '../utils/Logger';
 
 const SURFACE_W = 0.9; // 表面宽比例
 const SURFACE_H = 1.78; // 表面高比例
@@ -36,14 +35,22 @@ const Z_INDEX: number = 2;
 const DURATION: number = 400;
 
 /**
- * 1.XComponent组件绘制视频播放窗口。
- * 2.通过HttpProxyCacheServer初始化代理服务器。
- * 3.media.createAVPlayer()创建播放管理类，用于管理和播放媒体资源。
- * 4.边播放边缓存，MyCacheListener监听缓存进度，getProxyUrl(ORIGIN_URL)获取视频播放地址并设置给播放器。
+ * 功能描述: OhosVideoCache是一个支持边播放边缓存的库，只需要将音视频的url传递给OhosVideoCache处理之后再设置给播放器，
+ * OhosVideoCache就可以一边下载音视频数据并保存在本地，一边读取本地缓存返回给播放器，使用者无需进行其他操作
+ *
+ * 推荐场景: 缓存播放视频
+ *
+ * 核心组件:
+ * 1. AvPlayManager
+ *
+ * 实现步骤:
+ * 1. XComponent组件绘制视频播放窗口
+ * 2. 通过HttpProxyCacheServer初始化代理服务器
+ * 3. media.createAVPlayer()创建播放管理类，用于管理和播放媒体资源
+ * 4. 边播放边缓存，MyCacheListener监听缓存进度，getProxyUrl(ORIGIN_URL)获取视频播放地址并设置给播放器
  */
-@AppRouter({ name: "videocache/VideoCacheView" })
 @Component
-export struct VideoCacheView {
+export struct VideoCacheViewComponent {
   @State isPlaying: boolean = true; // 是否处于播放中状态
   @State videoDuration: string = '00:00'; // 视频时长
   @State windowWidth: number = 300; // 初始化窗口宽度
@@ -169,7 +176,7 @@ export struct VideoCacheView {
           .width($r('app.integer.video_cache_cases_back_image_size'))
           .height($r('app.integer.video_cache_cases_back_image_size'))
           .onClick(() => {
-            DynamicsRouter.popAppRouter();
+
             this.navigationAnimation(false);
             if (display.isFoldable()) {
               display.off('foldStatusChange', this.callBack);
@@ -182,15 +189,14 @@ export struct VideoCacheView {
           .fillColor(Color.White)
           .zIndex(Z_INDEX)
         XComponent({
-          id: 'xcomponent',
-          type: 'surface',
+          type: XComponentType.SURFACE,
           controller: this.componentController
         })
           .height(`${this.xComponentHeight}px`)
           .width(`${this.xComponentWidth}px`)
           .onLoad(() => {
             // 设置XComponent持有Surface的宽度和高度
-            this.componentController.setXComponentSurfaceSize({
+            this.componentController.setXComponentSurfaceRect({
               surfaceWidth: SURFACE_WIDTH,
               surfaceHeight: SURFACE_HEIGHT
             });

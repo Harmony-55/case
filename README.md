@@ -10,6 +10,16 @@
 
 同时欢迎各位HarmonyOS Next开发者加入[**微信交流群**](https://wj.qq.com/s2/14902222/p87a/)🔥🔥，群里有应用开发专家、各种Top应用开发者等等，提出的问题可以得到及时交流和解答。👉[**群二维码在上方问卷的最后方**](https://wj.qq.com/s2/14902222/p87a/)👈。感谢大家加入。
 
+# HarmonyOS NEXT开源组件市场
+
+[HarmonyOS NEXT开源组件市场](plugin/case_plugin-1.0.3-Alpha.zip)，是一个辅助开发者进行应用开发的工具，提供了丰富的鸿蒙开发组件，可以帮助开发者快速进行功能开发，提升开发效率。**HarmonyOS NEXT应用开发案例集**中的组件会逐步上架到组件市场中，开发者可通过组件市场获取鸿蒙组件，添加到业务代码中可以直接编译运行。预览效果如下：
+
+![](plugin/doc/image/pull_code.gif)
+
+HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studio进行安装，可以[点击下载](plugin/case_plugin-1.0.3-Alpha.zip)，无需解压，直接通过zip进行安装，具体安装和使用方法可参考[HarmonyOS NEXT组件市场使用说明](plugin/README.md)。
+
+在HarmonyOS NEXT组件市场的使用过程中，如果遇到问题或者改进意见，可通过[调查问卷](https://wj.qq.com/s2/15658343/4734)进行反馈~
+
 # HarmonyOS NEXT应用开发性能指导
 在开发HarmonyOS NEXT应用时，优化应用性能是至关重要的。本文将介绍应用开发过程中常见的一些性能问题，并提供相应的解决方案，配合相关参考示例，帮助开发者解决大部分性能问题。我们把应用性能分析的方法划分为了**性能分析四板斧**，详细介绍可以参考文章[HarmonyOS NEXT应用开发性能优化入门指导](docs/performance/README.md)，
 另外我们提供一个应用性能优化实操宝典，开发者可以按照宝典指引，排查并解决常见的性能问题，详见[性能优化实操宝典](docs/performance/performance-optimization-practical-guidance.md)：
@@ -24,12 +34,12 @@
 
 ### 性能文章总览目录
 
-| 分类 | 性能文章 |
-| ----------------- |-----------|
-| **ArkTS高性能编程** | [高性能编程规范](docs/performance/high-performance-programming.md)、[高效并发编程](docs/performance/efficient-concurrent-programming.md)、[N-API高效开发指导](docs/performance/develop-Native-modules-using-NAPI-safely-and-efficiently.md)、[多线程能力场景化](docs/performance/multi_thread_capability.md)、[利用native的方式实现跨线程调用](docs/performance/native-threads-call-js.md)、  [ArrayBuffer的线程间数据传输方法实现](docs/performance/thread_data_transfer.md) 、[主线程和子线程的通信](docs/performance/thread_communication.md)、[使用AOT进行性能优化](docs/performance/performance-optimization-using-aot.md)、[高负载场景下线程优先级设置防止关键线程被打断](docs/performance/qos-protect-critical-threads.md)|
-| **减少卡顿丢帧** | [正确使用LazyForEach优化](docs/performance/lazyforeach_optimization.md)、[组件复用使用指导](docs/performance/component-recycle.md)、[组件复用四板斧](docs/performance/component_recycle_case.md)、[组件复用总览](docs/performance/component-reuse-overview.md)、[WaterFlow高性能开发指导](docs/performance/waterflow_optimization.md)、[Swiper高性能开发指导](docs/performance/swiper_optimization.md)、[状态管理合理使用开发指导](docs/performance/properly-use-state-management-to-develope.md)、[合理进行状态管理](docs/performance/proper_state_management.md)、[精准控制组件的更新范围](docs/performance/precisely-control-render-scope.md)、[合理使用renderGroup](docs/performance/reasonable-using-renderGroup.md)、[合理使用动画](docs/performance/reasonable-using-animation.md)、[合理使用多线程共享内存](docs/performance/thread_memory_shared.md)、[Grid高性能开发指导](docs/performance/grid_optimization.md)、[状态管理优秀实践](docs/performance/arkts-state-management-best-practices.md)、[合理处理高负载组件的渲染](docs/performance/reasonably-dispose-highly-loaded-component-render.md) 、[避免开发过程中的冗余操作](docs/performance/avoiding-redundant-operations.md)、[合理使用自定义组件冻结功能](docs/performance/custom_component_freeze.md)、[避免在滑动场景的高频回调接口中处理耗时操作](docs/performance/avoid_high_frequency_callback_execute_lengthy_operation.md)、[避免在主线程中执行耗时操作](docs/performance/avoid_time_consuming_operations_in_mainthread.md)、[合理使用系统接口](docs/performance/reasonable_using_system_interfaces.md)、[模糊场景性能优化](docs/performance/fuzzy_scene_performance_optimization.md)、[复杂绘制场景下使用Native Drawing自绘制能力替代Canvas提升性能](docs/performance/native_drawing_substitute_canvas.md)|
-| **提升应用启动和响应速度** | [提升应用冷启动速度](docs/performance/improve-application-cold-start-speed.md)、[提升应用响应速度](docs/performance/improve-application-response.md)、[Flex布局性能提升使用指导](docs/performance/flex-development-performance-boost.md)、[优化布局性能](docs/performance/reduce-view-nesting-levels.md)、[合理选择条件渲染和显隐控制](docs/performance/proper-choice-between-if-and-visibility.md)、[合理使用IPC通信](docs/performance/reasonable-using-ipc.md)、[文件上传下载性能提升指导](docs/performance/improve-file-upload-and-download-performance.md)、[减少首帧绘制时的冗余操作](docs/performance/reduce-redundant-operations-when-render-first-frame.md)、[列表场景性能提升实践](docs/performance/list-perf-improvment.md)、[动效能力实践](docs/performance/animation_practice.md)、[性能提升的其他方法](docs/performance/arkts-performance-improvement-recommendation.md)、[运行时动态加载页面提升性能](docs/performance/performance-dynamic-import.md)、[合理运行后台任务](docs/performance/reasonable-running-backgroundTask.md)、[Web组件开发性能提升指导](docs/performance/performance-web-import.md)、[减小应用包大小](docs/performance/reduce-package-size.md) 、[使用同层渲染在Web上渲染原生组件](docs/performance/webview-render-app-components.md)、[全局自定义组件复用实现](docs/performance/node_custom_component_reusable_pool.md)、[在线短视频流畅切换](docs/performance/performance-quick-switch-short-video.md)|
-| **性能工具** | [性能分析工具CPU Profiler](docs/performance/application-performance-analysis.md)、[页面布局检查器ArkUI Inspector](docs/performance/arkUI-inspector.md)、[内存分析器Allocation Profiler](docs/performance/profiler-allocation.md)、 [帧率分析工具 Frame Profiler](docs/performance/profiler-frame.md)、[启动分析工具Launch Profiler](docs/performance/profiler-launch.md)、[内存快照Snapshot Profiler](docs/performance/profiler-snapshot.md)、[耗时分析器Time Profiler](docs/performance/profiler-time.md)、[性能测试工具SmartPerf Editor](docs/performance/smartperf-editor.md)、[性能优化工具HiDumper](docs/performance/performance-optimization-using-hidumper.md)、[性能优化工具SmartPerf-Host](docs/performance/performance-optimization-using-smartperf-host.md)、[状态变量组件定位工具实践](docs/performance/state_variable_dfx_pratice.md)、[应用滑动场景帧率问题分析实践](docs/performance/long-frame-optimization.md)、[Web性能问题分析案例](docs/performance/web-analyse.md)、[时延类性能问题分析实践](docs/performance/delay_related_performance.md)  |
+| 分类            | 性能文章  |
+|-----------------|------------|
+| **ArkTS高性能编程**  | [高性能编程规范](docs/performance/high-performance-programming.md)、[高效并发编程](docs/performance/efficient-concurrent-programming.md)、[N-API高效开发指导](docs/performance/develop-Native-modules-using-NAPI-safely-and-efficiently.md)、[多线程能力场景化](docs/performance/multi_thread_capability.md)、[利用native的方式实现跨线程调用](docs/performance/native-threads-call-js.md)、  [ArrayBuffer的线程间数据传输方法实现](docs/performance/thread_data_transfer.md) 、[主线程和子线程的通信](docs/performance/thread_communication.md)、[使用AOT进行性能优化](docs/performance/performance-optimization-using-aot.md)、[高负载场景下线程优先级设置防止关键线程被打断](docs/performance/qos-protect-critical-threads.md)、[延迟加载lazy-import使用指导](docs/performance/lazy-import-instructions.md)  |
+| **减少卡顿丢帧**      | [正确使用LazyForEach优化](docs/performance/lazyforeach_optimization.md)、[组件复用使用指导](docs/performance/component-recycle.md)、[组件复用四板斧](docs/performance/component_recycle_case.md)、[组件复用总览](docs/performance/component-reuse-overview.md)、[WaterFlow高性能开发指导](docs/performance/waterflow_optimization.md)、[Swiper高性能开发指导](docs/performance/swiper_optimization.md)、[状态管理合理使用开发指导](docs/performance/properly-use-state-management-to-develope.md)、[合理进行状态管理](docs/performance/proper_state_management.md)、[精准控制组件的更新范围](docs/performance/precisely-control-render-scope.md)、[合理使用renderGroup](docs/performance/reasonable-using-renderGroup.md)、[合理使用动画](docs/performance/reasonable-using-animation.md)、[合理使用多线程共享内存](docs/performance/thread_memory_shared.md)、[Grid高性能开发指导](docs/performance/grid_optimization.md)、[状态管理优秀实践](docs/performance/arkts-state-management-best-practices.md)、[合理处理高负载组件的渲染](docs/performance/reasonably-dispose-highly-loaded-component-render.md) 、[避免开发过程中的冗余操作](docs/performance/avoiding-redundant-operations.md)、[合理使用自定义组件冻结功能](docs/performance/custom_component_freeze.md)、[避免在滑动场景的高频回调接口中处理耗时操作](docs/performance/avoid_high_frequency_callback_execute_lengthy_operation.md)、[避免在主线程中执行耗时操作](docs/performance/avoid_time_consuming_operations_in_mainthread.md)、[合理使用系统接口](docs/performance/reasonable_using_system_interfaces.md)、[图像模糊动效优化：静态模糊与动态模糊的性能对比解析](docs/performance/fuzzy_scene_performance_optimization.md)、[复杂绘制场景下使用Native Drawing自绘制能力替代Canvas提升性能](docs/performance/native_drawing_substitute_canvas.md)、[视频通话横竖屏切换黑屏优化](docs/performance/horizontal-vertical-black-screen-optimize.md) |
+| **提升应用启动和响应速度** | [提升应用冷启动速度](docs/performance/improve-application-cold-start-speed.md)、[提升应用响应速度](docs/performance/improve-application-response.md)、[Flex布局性能提升使用指导](docs/performance/flex-development-performance-boost.md)、[优化布局性能](docs/performance/reduce-view-nesting-levels.md)、[合理选择条件渲染和显隐控制](docs/performance/proper-choice-between-if-and-visibility.md)、[合理使用IPC通信](docs/performance/reasonable-using-ipc.md)、[文件上传下载性能提升指导](docs/performance/improve-file-upload-and-download-performance.md)、[减少首帧绘制时的冗余操作](docs/performance/reduce-redundant-operations-when-render-first-frame.md)、[列表场景性能提升实践](docs/performance/list-perf-improvment.md)、[动效能力实践](docs/performance/animation_practice.md)、[性能提升的其他方法](docs/performance/arkts-performance-improvement-recommendation.md)、[运行时动态加载页面提升性能](docs/performance/performance-dynamic-import.md)、[合理运行后台任务](docs/performance/reasonable-running-backgroundTask.md)、[Web组件开发性能提升指导](docs/performance/performance-web-import.md)、[减小应用包大小](docs/performance/reduce-package-size.md) 、[使用同层渲染在Web上渲染原生组件](docs/performance/webview-render-app-components.md)、[全局自定义组件复用实现](docs/performance/node_custom_component_reusable_pool.md)、[在线短视频流畅切换](docs/performance/performance-quick-switch-short-video.md)、[合理使用缓存提升性能](docs/performance/reasonable_using_cache_improve_performance.md)、[滑动白块问题解决指导](docs/performance/resolve_sliding_white_blocks.md)、[相机分段式拍照性能提升实践](docs/performance/performance-camera-shot2see.md)、[小程序场景性能优化开发指导](docs/performance/performance-optimization-miniapp.md)、[在线视频播放卡顿优化实践](docs/performance/online_video_playback_lags_practice.md)、[音画同步最佳实践](docs/performance/audio-video-synchronization.md)  |
+| **性能工具**        | [性能分析工具CPU Profiler](docs/performance/application-performance-analysis.md)、[页面布局检查器ArkUI Inspector](docs/performance/arkUI-inspector.md)、[内存分析器Allocation Profiler](docs/performance/profiler-allocation.md)、 [帧率分析工具 Frame Profiler](docs/performance/profiler-frame.md)、[启动分析工具Launch Profiler](docs/performance/profiler-launch.md)、[内存快照Snapshot Profiler](docs/performance/profiler-snapshot.md)、[耗时分析器Time Profiler](docs/performance/profiler-time.md)、[性能优化工具HiDumper](docs/performance/performance-optimization-using-hidumper.md)、[性能优化工具SmartPerf-Host](docs/performance/performance-optimization-using-smartperf-host.md)、[状态变量组件定位工具实践](docs/performance/state_variable_dfx_pratice.md)、[应用滑动场景帧率问题分析实践](docs/performance/long-frame-optimization.md)、[Web性能问题分析案例](docs/performance/web-analyse.md)、[时延类性能问题分析实践](docs/performance/delay_related_performance.md)、[跨线程序列化耗时点分析工具使用指导](docs/performance/cross-thread-serialization-time-consumption-analysis.md) |
 
 # HarmonyOS NEXT应用开发案例集
 
@@ -49,135 +59,11 @@
    |---product   // 产品定制层，作为不同设备或场景应用入口，例如phone、tv等
    ```
 
-**模块化设计**：应用被分解为多个功能模块，其中每个模块负责执行特定的功能。通过模块化设计提高了代码的可理解性和可复用性，使应用的扩展和维护变得更为简便，同时降低了系统各部分之间的耦合度。应用通用开发范例App模块化结构如下：
+**模块化设计**：应用被分解为多个功能模块，其中每个模块负责执行特定的功能。通过模块化设计提高了代码的可理解性和可复用性，使应用的扩展和维护变得更为简便，同时降低了系统各部分之间的耦合度。
 
-   ```
-   common_app_development
-   |---AppScope
-   |---common                                // 公共能力层
-   |   |---utils     
-   |   |   |---component                     // 公共布局，如功能介绍布局
-   |   |   |---log                           // 日志打印 
-   |---feature                               // 基础特性层
-   |   |---addressexchange                   // 地址交换动画案例
-   |   |---akiusepractice                    // AKI使用实践
-   |   |---applicationexception              // 应用异常处理案例
-   |   |---barchart                          // MpChart图表实现案例
-   |   |---customtabbar                      // 自定义TabBar页签 案例
-   |   |---eventpropagation                  // 阻塞事件冒泡案例
-   |   |---fitfordarkmode                    // 深色模式适配案例
-   |   |---functionalscenes                  // 主页瀑布流实现 
-   |   |---gbktranscoding                    // Axios获取网络GBK数据转换UTF-8网络数据
-   |   |---handletabs                        // Tab组件实现增删Tab标签案例
-   |   |---imageviewer                       // 图片预览方案
-   |   |---marquee                           // 跑马灯案例
-   |   |---modalwindow                       // 全屏登录页面案例
-   |   |---nativeprogressnotify              // Native侧进度通知到ArkTS
-   |   |---nativerawfile                     // Native读取Rawfile中文件部分内容
-   |   |---navigationparametertransfer       // Navigation页面跳转对象传递案例
-   |   |---pageturninganimation              // 翻页动效案例
-   |   |---pendingitems                      // 列表编辑实现案例
-   |   |---photopickandsave                  // 图片选择和下载保存案例
-   |   |---pulltorefreshnews                 // 下拉刷新与上滑加载案例
-   |   |---secondarylinkage                  // 二级联动实现案例
-   |   |---slidetohideanddisplace            // 滑动页面信息隐藏与组件位移效果案例
-   |   |---variablewatch                     // 多层嵌套类对象监听案例
-   |   |---verifycode                        // 验证码布局
-   |   |---vibrateeffect                     // 基础特性层-抖动动画及手机振动效果
-   |   |---customcalendarpickerdialog        // 基础特性层-自定义日历选择器
-   |   |---navigationbarchange               // 基础特性层-状态栏显隐变化案例
-   |   |---customview                        // 基础特性层-自定义视图实现Tab效果
-   |   |---waterripples                      // 基础特性层-听歌识曲水波纹特效案例
-   |   |---citysearch                        // 城市选择案例
-   |   |---componentstack                    // 组件堆叠案例
-   |   |---dragandexchange                   // Grid和List内拖拽交换子组件位置案例
-   |   |---foldablescreencases               // 折叠屏音乐播放器案例
-   |   |---imagecomment                      // 发布图片评论案例
-   |   |---mediafullscreen                   // 视频全屏切换案例
-   |   |---swipercomponent                   // 多层级轮播图案例
-   |   |---swipersmoothvariation             // Swiper高度可变化效果案例
-   |   |---decompressfile                    // Worker子线程中解压文件案例
-   |   |---paintcomponent                    // 使用绘制组件实现自定义进度动画案例
-   |   |---lottieview                        // Lottie
-   |   |---imagecompression                  // 图片压缩方案
-   |   |---votingcomponent                   // 投票组件
-   |   |---webgetcameraimage                 // WebView拉起原生相机案例
-   |   |---sidebaranimation                  // SideBarContainer侧边栏淡入淡出动效实现案例
-   |   |---imageenableanalyzer               // 图片拖拽AI抠图案例
-   |   |---indicatorbelowswiper              // swiper指示器导航点位于swiper下方
-   |   |---bigfilecopy                       // 大文件拷贝案例
-   |   |---diggingholescreen                 // 适配挖孔屏案例
-   |   |---dragtoswitchpictures              // 左右拖动切换图片效果案例
-   |   |---listitemoverflow                  // 元素超出List区域
-   |   |---multiplefilesdownload             // 多文件下载监听案例
-   |   |---searchcomponent                   // 搜索页一镜到底案例
-   |   |---dynamicattributes                 // 跨文件样式复用和组件复用
-   |   |---etswrapper                        // NAPI封装ArkTS接口案例
-   |   |---handwritingtoimage                // 手写绘制及保存图片
-   |   |---multimodaltransion                // 多模态页面转场动效实现案例
-   |   |---nativeembed                       // ArkWeb同层渲染
-   |   |---sideslipintercept                 // 侧滑返回事件拦截案例
-   |   |---webpdfviewer                      // Web组件预览PDF文件实现案例
-   |   |---listslidetohistory                // 长列表滑动到指定列表项动效实现案例
-   |   |---imagetheft                        // 正确配置ImageKnife请求头实现防盗链功能
-   |   |---componentinstancesharedinpages    // 页面间共享组件实例的案例
-   |   |---fontdynamicregistration           // 动态注册字体案例
-   |   |---effectKit                         // 使用colorPicker实现背景跟随主题颜色转换
-   |   |---cardswiperanimation               // 自定义Swiper卡片预览效果实现
-   |   |---customscan                        // 折叠屏扫描二维码方案
-   |   |---imagedepthcopy                    // PixelMap深拷贝案例
-   |   |---pageflip                          // 阅读翻页方式案例
-   |   |---videocache                        // 边缓存边播放案例
-   |   |---iconmaincolor                     // 根据icon自适应背景颜色
-   |   |---bottomdrawerslidecase             // 底部抽屉滑动效果案例
-   |   |---chinesetopinyin                   // 汉字转拼音案例
-   |   |---customsafekeyboard                // 自定义安全键盘案例
-   |   |---nativesavepictosandbox            // Native保存图片到应用沙箱
-   |   |---shortvideo                        // 短视频切换实现案例
-   |   |---digitalscrollanimation            // 数字滚动动效实现
-   |   |---expandtitle                       // 标题下拉缩放案例
-   |   |---pageloading                       // 页面加载效果实现案例
-   |   |---databaseupgrade                   // 数据库版本升级案例
-   |   |---hilogmonitormanagement            // 监听HiLog日志实现测试用例验证
-   |   |---transitionanimation               // 一镜到底“页面转场”动画
-   |   |---imagegridlayout                   // 图片九宫格封装案例
-   |   |---highlightguide                    // 应用新功能引导实现案例
-   |   |---wordrecognition                   // 文字识别案例
-   |   |---bottompanelslide                  // 底部面板嵌套列表滑动案例
-   |   |---danmakuplayer                     // 视频弹幕功能
-   |   |---listexchange                      // 列表项交换案例
-   |   |---tabcontentoverflow                // tabContent内容可以在tabBar上显示并响应滑动事件案例
-   |   |---chatwithexpression                // 表情聊天案例
-   |   |---floatwindow                       // 悬浮窗拖拽和吸附动画
-   |   |---gridexchange                      // 网格元素交换案例
-   |   |---miniplayeranimation               // 音乐播放转场一镜到底效果实现
-   |   |---refreshtimeline                   // 下拉展开图片和时间轴效果实现案例
-   |   |---webpagesnapshot                   // Web页面长截图
-   |   |---naviagtioninterceptor             // Navigation路由拦截案例
-   |   |---blendmode                         // 图片混合案例
-   |   |---secondfloorloadanimation          // 首页下拉进入二楼效果案例
-   |   |---styledtext                        // Text实现部分文本高亮和超链接样式
-   |   |---navigationinterceptor             // Navigation路由拦截案例
-   |   |---customdialog                      // 全局弹窗封装案例
-   |   |---textexpand                        // 文字展开收起案例
-   |   |---imageresizable                    // 边框或背景图片拉伸案例
-   |   |---watermark                         // 水印案例
-   |   |---textoverflow                      // textOverflow长文本省略
-   |   |---fadingedge                        // 边缘渐变实现
-   |   |---customstepper                     // 自定义Stepper
-   |   |---searchswiper                      // 搜索框热搜词自动滚动
-   |   |---perfermance  
-   |   |   |---highlyloadedcomponentrender   // 合理处理高负载组件的渲染文章示例代码
-   |   |   |---customreusablepool            // 自定义组件复用池文章示例代码
-   |   |   |---operaterdbintaskpool          // 在TaskPool线程中操作关系型数据库实现案例
-   |   |---videolinkagelist                  // 视频卡片和列表区域的联动滚动
-   |   |---navdestinationdialog              // NavDestination弹窗
-   |   |---customkeyboardtoh5                // H5页面调用自定义输入法案例
-   |   |---sendmessage                       // 发短信案例
-   |---libs
-   |---product 
-   |   |---entry                             // 产品定制层-应用入口
-   ```
+## 开发指南
+欢迎社区开发者参与贡献开发案例，开发流程可以参考[案例开发指南](docs/develop/development_document.md)
+
 ## FAQ
 
 高频问题请查看[FAQ](docs/faq/FAQ.md)
@@ -206,6 +92,216 @@
 
 **下面是详细的案例列表：**
 
+#### 162.地图定位打卡案例 （1106更新）
+
+本示例使用[geoLocationManager](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-geolocationmanager-V5)进行地理位置定位和地理信息获取，并利用[MapComponent](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/map-mapcomponent-V5)组件展示地图，添加用户位置和打卡范围，通过计算用户位置和打卡中心点的距离判断用户是否处于打卡区域，实现了打卡功能。[详细说明文档](./CommonAppDevelopment/feature/clockin/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/clock_in.gif" width="200">
+
+#### 161.视频悬浮窗 （1106更新）
+
+本示例主要介绍视频小窗口播放场景，利用媒体的AVPlayer实现视频播放以及相关操作，利用PiPWindow开启悬浮窗从而实现小窗口播放视频。
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/pip_window.gif" width="200">
+
+#### 160.文本选择菜单案例 （1104更新）
+
+本案例拓展富文本组件文字选择菜单选项，通过富文本组件editMenuOptions属性添加自定义选择菜单，在编辑文字时选择更多选项打开额外菜单栏。[详细说明文档](./CommonAppDevelopment/feature/selecttextmenu/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/select_text_menu.gif" width="200">
+
+#### 159.图片分享案例 （1104更新）
+
+本示例介绍使用[Share Kit](https://developer.huawei.com/consumer/cn/sdk/share-kit/?ha_source=sousuo&ha_sourceId=89000251)和[ShareExtensionAbility](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-app-ability-shareextensionability-V5)实现从图库分享图片到应用的场景。该场景多用于聊天类应用。[详细说明文档](./CommonAppDevelopment/feature/shareimagepage/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/share_image.gif" width="200">
+
+#### 158.背景模糊效果的自定义TabBar实现案例 （1104更新）
+
+在一些主页的场景中，为了实现更好的视觉体验，会给TabBar加上透明的背景模糊效果。本示例主要讲解如何使用系统提供的背景设置的能力，实现背景模糊的效果。[详细说明文档](./CommonAppDevelopment/feature/backgroundblur/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/background_blur.gif" width="200">
+
+#### 157.Scroll容器嵌套多种组件事件处理案例 （1031更新）
+
+本示例适用于Scroll容器嵌套多组件事件处理场景：当需要一个父容器Scroll内嵌套web、List，当父子的滚动手势冲突时，此时希望父容器的滚动优先级最高，即实现子组件的偏移量都由父容器统一派发，实现滚动任一子组件流畅滚动到父容器顶/底的效果。  
+例如本案例的新闻浏览界面，父组件Scroll嵌套了新闻内容与评论区（Web实现新闻内容，List实现评论区），
+通过禁用web和list组件滚动手势，再由父组件Scroll统一计算派发偏移量，达到一种web的滚动和list组件滚动能无缝衔接，像同一个滚动组件滚动效果。[详细说明文档](./CommonAppDevelopment/feature/containernestedslide/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/container_nested_slide.gif" width="200">
+
+#### 156.沉浸式适配案例 （1030更新）
+
+开发应用沉浸式效果主要指通过调整状态栏、应用界面和导航条的显示效果来减少状态栏导航条等系统界面的突兀感，从而使用户获得最佳的UI体验。本案例分别针对Navigation、列表滑动、Web页、底部弹框等场景实现了沉浸式适配。[详细说明文档](./CommonAppDevelopment/feature/immersive/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/immersive.gif" width="200">
+
+#### 155.多媒体发布 （1016更新）
+
+本示例主要介绍使用[@ohos.file.photoAccessHelper](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-photoaccesshelper-V5#photoaccesshelpergetphotoaccesshelper)实现访问系统相册获取媒体资源的多媒体发布场景。 该场景多用于社交软件朋友圈、评论动态发布的场景。[详细说明文档](./CommonAppDevelopment/feature/publishmultimediaupdates/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/publish_multimedia_updates.gif" width="200">
+
+#### 154.地图大头针选择位置并显示弹窗组件案例 （1016更新）
+
+本示例提供了大头针选择位置并显示弹窗组件的解决方案。该大头针组件分为三个状态，分别是静止态（地图移动过程中，大头针无动画）、加载态（地图停止移动，等待获取地址信息，大头针展示波纹动画表示数据加载中）、显示态（数据加载完成，弹窗显示地址相关信息）。开发者可根据需要直接引入该组件，根据具体使用场景，传入不同的数据，组件根据传入数据的情况显示不同的状态。由于使用场景中，大头针动画需要随时停止，因此选用[@ohos.animator](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-animator-V5)实现大头针的波纹和跳动动画。[详细说明文档](./CommonAppDevelopment/feature/mapthumbtack/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/component_instance_shared_in_pages.gif" width="200">
+
+#### 153.图形锁屏案例 （1015更新）
+
+本示例介绍使用[图案密码锁组件](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-basic-components-patternlock-V5)与[振动接口](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-vibrator-V5)实现图形锁屏场景。该场景多用于桌面及系统类应用。[详细说明文档](./CommonAppDevelopment/feature/patternlock/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/pattern_lock.gif" width="200">
+
+#### 152.组件随软键盘弹出避让案例 （1011更新）
+
+本示例介绍使用TextInput组件和LazyForEach实现拉起软键盘组件动态避让场景。[详细说明文档](./CommonAppDevelopment/feature/keyboardavoid/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/keyboard_avoid.gif" width="200">
+
+#### 151.自定义动效tab （1009更新）
+
+本示例介绍使用List、Text等组件，以及animateTo等接口实现自定义Tab效果。[详细说明文档](./CommonAppDevelopment/feature/customanimationtab/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/customanimationtabs.gif" width="200">
+
+#### 150.人脸识别验证案例 （0930更新）
+
+本示例介绍使用[VisionKit(视觉服务)](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/vision-arkts-V5)实现活体检测，使用[CryptoArchitectureKit(加解密算法框架服务)](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-cryptoframework-V5)实现加解密。[详细说明文档](./CommonAppDevelopment/feature/livedetectionandencryptiond/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/live_detection_encryption.gif" width="200">
+
+#### 149.折叠面板案例 （0930更新）
+
+本示例通过定义层级实现多层折叠面板，并在首页性能文章tab实际使用跳转到对应文章的web页面。[详细说明文档](./CommonAppDevelopment/feature/collapsemenu/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/collapse_menu_case.gif" width="200">
+
+#### 148.HEIF软解码器案例（0930更新）
+
+本示例介绍将[libheif](https://github.com/strukturag/libheif)编译移植到鸿蒙平台，通过网络库[curl](https://curl.se/)请求HEIF图片资源、libheif软解码HEIF图片，最后在瀑布流中加载解码后的HEIF图片的过程。[详细说明文档](./CommonAppDevelopment/feature/decodeheifimage/README.md)
+
+<img src="./CommonAppDevelopment/feature/decodeheifimage/src/main/resources/base/media/decode_heif_image.gif" width="200">
+
+#### 147.自定义性能脚本测试（0930更新）
+
+本模块通过HarmonyOS平台上的UI自动化测试框架DevEco Testing Hypium执行自定义性能测试脚本。[详细说明文档](./test/performance/custom_test_script_in_python/README.md)
+
+<img src="./test/performance/custom_test_script_in_python/image/test_preview.gif" width="200">
+
+#### 146.启动页实现案例（0930更新）
+
+本示例介绍了使用资源匹配规则实现不同分辨率冷启动应用图标适配和启动广告页的实现。[详细说明文档](./CommonAppDevelopment/doc/WINDOW_SATART_ICON.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/window_start_icon.gif" width="200">
+
+#### 145.H5页面资源离线缓存案例（0930更新）
+
+本模块通过Web组件的[oninterceptrequest](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-basic-components-web-V5#oninterceptrequest9)接口，结合内存缓存和磁盘缓存实现了一个H5页面资源离线缓存案例。[详细说明文档](./CommonAppDevelopment/feature/h5cache/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/h5_cache.gif" width="200">
+
+#### 144.AI图片文字智能识别（0930更新）
+
+本示例使用智能识别图片中的文字，并使用[NaturalLanguageKit](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/natural-language-api-V5)自然语言处理工具集将识别的文字智能转换为姓名、手机、地址等信息。多用于购物快递等填写地址场景。[详细说明文档](./CommonAppDevelopment/feature/addressrecognize/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/address_recognize.gif" width="200">
+
+#### 143.群头像拼接案例（0929更新）
+
+本示例主要介绍新建会话的场景，利用嵌套线性布局拼接群头像组件，利用[@ohos.arkui.componentSnapshot (组件截图)](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-arkui-componentsnapshot-V5)接口获取群头像组件截图并在会话列表中展示。[详细说明文档](./CommonAppDevelopment/feature/groupavatar/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/group_avatar.gif" width="200">
+
+#### 142.纵向横向列表联动案例（0929更新）
+
+本案例展示了主要通过[List](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V2/ts-container-list-0000001477981213-V2)组件绑定[Scroller](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V2/ts-container-scroll-0000001427902480-V2)滚动控制器和[LazyForEach](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V2/arkts-rendering-control-lazyforeach-0000001524417213-V2)数据懒加载来实现纵向横向列表联动，多用于汽车参数对比，股票信息查看。[详细说明文档](./CommonAppDevelopment/feature/verticalhorizontallinkage/README.md)<br>
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/vertical_horizontal_linkage.gif" width="200">
+
+#### 141.状态栏动画实现案例（0928更新）
+
+本案例展示了状态栏的动态交互效果。通过监听页面滚动事件 `onDidScroll`，随着页面的上下滚动，实现状态栏颜色的变化。搜索框会在滚动时流畅地展开或收起，并伴有自然的透明度过渡效果。[详细说明文档](./CommonAppDevelopment/feature/statusbaranimation/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/status_bar_animation.gif" width="200">
+
+#### 140.自定义TabBar页签凸起和凹陷案例（0923更新）
+
+本文基于已有的模块[自定义TabBar](/CommonAppDevelopment/feature/customtabbar/README.md)思路，完善了凸起的选择时凸起点交界处的圆滑过度，并扩展了一个凹陷选择时不遮挡原本内容。在此感谢社区贡献者[@NucleusUI](https://gitee.com/NucleusUI)，积极参与开源项目的建设，为大家提供此案例[详细说明文档](/CommonAppDevelopment/feature/customdrawtabbar/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_draw_tabbar.gif" width="200">
+
+#### 139.编辑收货地址案例（0923更新）
+
+本示例多用于表单填写场景：其中通过使用TextPicker滑动选择文本内容组件实现三级联动选择省市区，并回填到输入框。[详细说明文档](/CommonAppDevelopment/feature/editaddress/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/edit_address.gif" width="200">
+
+#### 138.视频横竖屏切换及进度条热区拖动（0915更新）
+
+本示例介绍了@ohos.multimedia.media组件和@ohos.window接口以及使用触摸热区实现视频横竖屏切换及进度条热区拖动的功能。[详细说明文档](/CommonAppDevelopment/feature/videoscreendirectionswitching/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/video_screen_direction_switching.gif" width="200">
+
+#### 137.滑动视频自动播放（0912更新）
+
+本示例主要介绍视频列表滑动到屏幕中间自动播放场景，利用onScrollIndex获取List显示区域内中间子组件索引值的能力来判断播放，利用懒加载场景会预加载List显示区域外cachedCount的内容的能力来实现视频连续播放。[详细说明文档](./CommonAppDevelopment/feature/videolistautoplay/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/video_list_autoplay.gif" width="200">
+
+#### 136.自定义装饰器（0911更新）
+
+本示例介绍通过自定义装饰器在自定义组件中自动添加[inspector (布局回调)](https://gitee.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis-arkui/js-apis-arkui-inspector.md)方法并进行调用。[详细说明文档](./CommonAppDevelopment/feature/customdecoration/README.md)
+
+#### 135.使用ArkUI的FrameNode扩展实现动态布局类框架（0911更新）
+
+本示例是[使用ArkUI的FrameNode扩展实现动态布局类框架](./docs/performance/imperative_dynamic_layouts.md)的示例代码，主要讲解如何使用ArkUI的FrameNode扩展实现动态布局类框架。[详细说明文档](./CommonAppDevelopment/feature/perfermance/imperativedynamiclayouts/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/imperative_dynamic_layouts.gif" width="200">
+
+#### 134.蓝牙实现服务端和客户端通讯（0911更新）
+
+本示例分为服务端和客户端两个功能模块。服务端创建蓝牙服务实例，并添加心率跳动服务。客户端以特定服务UUID作为过滤条件扫描服务端，收到服务端该特征值变动的通知消息。[详细说明文档](./CommonAppDevelopment/feature/bluetooth/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/bluetooth_client.gif" width="200">
+
+#### 133.橡皮擦案例（0906更新）
+
+本示例通过@ohos.graphics.drawing库和blendMode颜色混合实现了橡皮擦功能，能够根据手指移动轨迹擦除之前绘制的内容，并且可以进行图案的撤销和恢复。[详细说明文档](./CommonAppDevelopment/feature/eraser/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/eraser.gif" width="200">
+
+#### 132.日历切换案例（0929更新）
+
+本示例介绍使用Swiper实现自定义日历年视图、月视图、周视图左右滑动切换年、月、周的效果。同时使用Tabs实现年视图、月视图、周视图之间的切换效果。[详细说明文档](./CommonAppDevelopment/feature/calendarswitch/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/calendar_switch.gif" width="200">
+
+#### 131.图片编辑实现马赛克效果（0831更新）
+
+本示例介绍了图片编辑实现马赛克效果。手指在图片上移动，手指移动的图片区域进行马赛克化绘制。[详细说明文档](./CommonAppDevelopment/feature/imagemosaic/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/image_mosaic.gif" width="200">
+
+#### 130.画笔调色板案例（0827更新）
+
+本示例实现了一个网格渐变的画笔调色板，能够根据给定的 HSL 类型颜色和色阶数，按亮度生成渐变色，用户可以通过调色板选择颜色并在画布上绘制路径。[详细说明文档](./CommonAppDevelopment/feature/palette/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/palette.gif" width="200">
+
+#### 129.骨架屏实现案例（0824更新）
+
+本示例介绍通过骨架屏提升加载时用户体验的方法。利用网络接口返回的状态改变loadingCollectedStatus值，动态切换页面内容：初始显示骨架屏（LoadingView）；成功且有数据则显示列表页（ListView）；数据为空显示无数据页（NoneContentView）；加载失败则显示失败页（LoadingFailedView）。[详细说明文档](./CommonAppDevelopment/feature/skeletondiagram/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/skeleton_diagram.gif" width="200">
+
+#### 128.组件集合案例（0812更新）
+
+本示例外层为展开收起的长列表，内层是ArkUI中组件、通用、动画、全局方法的示例代码，主要展示长列表展开收起的使用和多种ArkUI的示例。[详细说明文档](https://gitee.com/openharmony/applications_app_samples/tree/master/code/UI/ArkTsComponentCollection/ComponentCollection)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/component_collection.gif" width="200">
+
 #### 127.发短信案例（0709更新）
 
 本示例介绍如何在应用中调起系统短信，通过startAbility接口中的指定号码并调起系统的发送短信页面。[详细说明文档](./CommonAppDevelopment/feature/sendmessage/README.md)
@@ -218,7 +314,7 @@
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/operate_rdb_in_taskpool.gif" width="200">
 
-#### 125.自定义组件复用池文章示例代码（0709更新）
+#### 125.全局自定义组件复用实现案例（0709更新）
 
 本示例是[全局自定义组件复用实现](docs/performance/node_custom_component_reusable_pool.md)的示例代码，主要讲解如何通过BuilderNode创建全局的自定义组件复用池，实现跨页面的组件复用。[详细说明文档](./CommonAppDevelopment/feature/perfermance/customreusablepool/README.md)
 
@@ -254,9 +350,9 @@
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/search_swiper.gif" width="200">
 
-#### 119.自动生成动态路由（0523更新）
+#### 119.自动生成动态路由（0929更新）
 
-本示例将介绍如何使用装饰器和插件，自动生成动态路由表，并通过动态路由跳转到模块中的页面，以及如何使用动态import的方式加载模块。[详细说明文档](./CommonAppDevelopment/common/routermodule/README_AUTO_GENERATE.md)
+本示例将介绍如何使用装饰器和插件，自动生成动态路由表，并通过动态路由跳转到模块中的页面，以及如何使用动态import的方式加载模块。同时将介绍如何自定义装饰器入参支撑常量写法，通过在装饰器中输入文件路径和常量名，实现固定文件管理路由路径常量。[详细说明文档](./CommonAppDevelopment/common/routermodule/README_AUTO_GENERATE.md)
 
 #### 118.使用GTest测试C++案例（0521更新）
 
@@ -360,9 +456,9 @@ HarmonyOS上不支持.9资源文件进行安全拉伸。作为替代方案，本
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/chat_with_expression.gif" width="200">
 
-#### 101.Web页面长截图（0419更新）
+#### 101.页面长截图（1029更新）
 
-本案例实现了Web组件中网页长截图的方案。支持截图后展示大小浮窗预览、保存图片到相册、手势左滑关闭等功能。[详细说明文档](./CommonAppDevelopment/feature/webpagesnapshot/README.md)
+本案例实现了Web组件中网页长截图和滚动组件长截图的方案。支持截图后展示大小浮窗预览、保存图片到相册、手势左滑关闭等功能。新增使用Web组件打印前端页面的功能，可以通过print模块调起系统弹窗，与打印机交互进行打印。新增滚动组件长截图功能，支持一键截图整个组件页面、滚动截图至当前页面功能。[详细说明文档](./CommonAppDevelopment/feature/webpagesnapshot/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/web_snapshot.gif" width="200">
 
@@ -396,7 +492,7 @@ XComponent 提供了应用在 native 侧调用 OpenGLES 图形接口的能力，
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/canvas_clock.gif" width="200">
 
-#### 95.网格元素交换案例（0417更新）
+#### 95.Grid和List内拖拽交换子组件位置（0417更新）
 本示例分别通过onItemDrop()和onDrop()回调，实现子组件在Grid和List中的子组件位置交换。[详细说明文档](./CommonAppDevelopment/feature/dragandexchange/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/drag_and_exchange.gif" width="200">
@@ -485,9 +581,9 @@ OhosVideoCache是一个支持边播放边缓存的库，只需要将音视频的
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/search_trasition.gif" width="200">
 
-#### 80.自定义Swiper卡片预览效果实现（0326更新）
+#### 80.自定义Swiper卡片预览效果实现（1031更新）
 
-本方案做的是采用Swiper组件实现容器视图居中完全展示，两边等长露出，并且跟手滑动效果。[详细说明文档](./CommonAppDevelopment/feature/cardswiperanimation/README.md)
+本方案做的是采用Swiper组件实现容器视图居中完全展示，两边等长露出，并且跟手滑动缩放效果。新增组件内容边缘渐变实现。新增colorPicker实现背景跟随主题颜色。[详细说明文档](./CommonAppDevelopment/feature/cardswiperanimation/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/card_swiper_animation.gif" width="200">
 
@@ -539,7 +635,7 @@ OhosVideoCache是一个支持边播放边缓存的库，只需要将音视频的
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/HiLogMonitor.gif" width="200">
 
-#### 71.正确配置ImageKnife请求头实现防盗链功能（0321更新）
+#### 71.配置ImageKnife请求头实现防盗链功能（0321更新）
 
 本案例使用了第三方库ImageKnife，通过在请求头中添加Referer来获取防盗链图片功能。也可以基于此功能设置请求头中的其他参数，例如User-Agent、Origin甚至ETag等等。[详细说明文档](./CommonAppDevelopment/feature/imagetheft/README.md)
 
@@ -557,7 +653,7 @@ OhosVideoCache是一个支持边播放边缓存的库，只需要将音视频的
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/multi_modal_transition.gif" width="200">
 
-#### 68.一镜到底“页面转场”动画（0319更新）
+#### 68.页面转场一镜到底动画（0319更新）
 
 本方案做的是页面点击卡片跳转到详情预览的转场动画效果。[详细说明文档](./CommonAppDevelopment/feature/transitionanimation/README.md)
 
@@ -581,7 +677,7 @@ OhosVideoCache是一个支持边播放边缓存的库，只需要将音视频的
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/ets_wrapper.gif" width="200">
 
-#### 64.ArkWeb同层渲染案例（0312更新）
+#### 64.ArkWeb同层渲染（0312更新）
 
 该方案展示了ArkWeb同层渲染：将系统原生组件直接渲染到前端H5页面上，原生组件不仅可以提供H5组件无法实现的一些功能，还能提升用户体验的流畅度。[详细说明文档](./CommonAppDevelopment/feature/nativeembed/README.md)
 
@@ -639,7 +735,7 @@ OhosVideoCache是一个支持边播放边缓存的库，只需要将音视频的
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/bottom_drawer_slide.gif" width="200">
 
-#### 54.MpChart运动健康场景实践案例（0304更新）
+#### 54.MpChart运动健康（0304更新）
 
 MpChart是一个包含各种类型图表的图表库，主要用于业务数据汇总，例如销售数据走势图，股价走势图等场景中使用，方便开发者快速实现图表UI，MpChart主要包括线形图、柱状图、饼状图、蜡烛图、气泡图、雷达图、瀑布图等自定义图表库。 本示例介绍了MpChart图表组件的使用方法。 该组件多用于可视化等场景。[详细说明文档](./CommonAppDevelopment/feature/barchart/src/main/ets/health/README.md)
 
@@ -695,7 +791,7 @@ MpChart是一个包含各种类型图表的图表库，主要用于业务数据�
 
 #### 45.图片压缩方案（0229更新）
 
-本示例介绍如何通过packing和scale实现图片压缩到指定大小以内。[详细说明文档](./CommonAppDevelopment/feature/imagecompression/README.md)
+本示例介绍如何通过packing和scale实现图片压缩，以及把图片压缩成不同格式并保存到图库。[详细说明文档](./CommonAppDevelopment/feature/imagecompression/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/image_compression.gif" width="200">
 
@@ -713,7 +809,7 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
 
 #### 42.页面加载效果实现案例（0229更新）
 
-本示例介绍Stack堆叠组件和LoadingProgress加载组件模拟首次进入页面实现页面加载的效果。加载完成后，LoadingProgress组件会消失并展示加载结果页（即商品页）。[详细说明文档](./CommonAppDevelopment/feature/pageloading/README.md)
+本示例介绍Stack堆叠组件和LoadingProgress加载组件模拟首次进入页面实现页面加载的效果。使用Canvas播放Lottie动画以及Progress组件实现进度条。加载完成后，LoadingProgress组件会消失并展示加载结果页（即商品页）。[详细说明文档](./CommonAppDevelopment/feature/pageloading/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/page_loading.gif" width="200">
 
@@ -723,7 +819,7 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/native_image2sandbox.gif" width="200">
 
-#### 40.短视频切换实现案例（0222更新）
+#### 40.短视频切换（0222更新）
 
 短视频切换在应用开发中是一种常见场景，上下滑动可以切换视频，十分方便。本模块基于Swiper组件和Video组件实现短视频切换功能。[详细说明文档](./CommonAppDevelopment/feature/shortvideo/README.md)
 
@@ -735,9 +831,9 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/city_search.gif" width="200">
 
-#### 38.多层级轮播图案例（0219更新）
+#### 38.多层级轮播图方案（0219更新）
 
-本示例介绍使用ArkUI Stack组件实现多层级瀑布流。该场景多用于购物、资讯类应用。[详细说明文档](./CommonAppDevelopment/feature/swipercomponent/README.md)
+本示例介绍使用ArkUI Stack组件实现多层级轮播图。该场景多用于购物、资讯类应用。[详细说明文档](./CommonAppDevelopment/feature/swipercomponent/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/swiper_component.gif" width="200">
 
@@ -765,19 +861,19 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_calendar_picker_dialog.gif" width="200">
 
-#### 33.组件堆叠案例（0219更新）
+#### 33.滚动吸顶效果实现案例（0219更新）
 
-本示例介绍运用Stack组件以构建多层次堆叠的视觉效果。通过绑定Scroll组件的onScroll滚动事件回调函数，精准捕获滚动动作的发生。当滚动时，实时地调节组件的透明度、高度等属性，从而成功实现了嵌套滚动效果、透明度动态变化以及平滑的组件切换。[详细说明文档](./CommonAppDevelopment/feature/componentstack/README.md)
+本示例介绍运用Stack组件以构建多层次堆叠的视觉效果。通过绑定Scroll组件的onScroll滚动事件回调函数，精准捕获滚动动作的发生。当滚动时，实时地调节组件的透明度、高度等属性，从而成功实现了嵌套滚动效果、透明度动态变化以及平滑的组件切换。其中，搜索框能够实现“吸顶”效果，在用户滚动页面时始终保持在顶部。[详细说明文档](./CommonAppDevelopment/feature/componentstack/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/component_stack.gif" width="200">
 
 #### 32.自定义视图实现Tab效果（0219更新）
 
-本示例介绍使用Text、List等组件，添加点击、动画等事件 **onClick** **animateTo** 自定义视图实现类似Tab效果。自定义视图实现Tab效果的方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/customview/README.md)。
+本示例介绍使用Text、List等组件，添加点击、动画等事件 **onClick** **animateTo** 自定义视图实现类似Tab效果。自定义视图实现Tab效果的方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/customview/README.md)。**此案例有新升级，可以参考[自定义动效tab](./CommonAppDevelopment/feature/customanimationtab/README.md)**
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_view.gif" width="200">
 
-#### 31.Worker子线程中解压文件案例（0219更新）
+#### 31.Worker子线程中解压文件（0219更新）
 
 本示例介绍在Worker子线程使用@ohos.zlib提供的zlib.decompressfile接口对沙箱目录中的压缩文件进行解压操作，解压成功后将解压路径返回主线程，获取解压文件列表。[详细说明文档](./CommonAppDevelopment/feature/decompressfile/README.md)
 
@@ -789,7 +885,7 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/music_player.gif" width="200">
 
-#### 29.发布图片评论案例（0219更新）
+#### 29.发布图片评论（0219更新）
 
 本示例将通过发布图片评论场景，介绍如何使用startAbilityForResult接口拉起相机拍照，并获取相机返回的数据。[详细说明文档](./CommonAppDevelopment/feature/imagecomment/README.md)
 
@@ -811,7 +907,7 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
 
 当前已有新的自动生成动态路由模块，此篇文档后续将不再维护，请移步至新的路由模块文档。详情说明请参考[自动生成动态路由](./CommonAppDevelopment/common/routermodule/README_AUTO_GENERATE.md)。
 
-#### 25.状态栏显隐变化案例（0204更新）
+#### 25.状态栏显隐变化（0204更新）
 
 本示例介绍使用Scroll组件的滚动事件 **onScroll** 实现状态栏显隐变化。该场景多用于各种软件的首页、我的等页面中。状态栏显隐变化的方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/navigationbarchange/README.md)。
 
@@ -841,7 +937,7 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/page_turning_animation.gif" width="200">
 
-#### 20.下拉刷新上滑加载案例（0204更新）
+#### 20.下拉刷新与上滑加载案例（0204更新）
 
 本示例介绍使用第三方库的PullToRefresh组件实现列表的下拉刷新数据和上滑加载后续数据。[详细说明文档](./CommonAppDevelopment/feature/pulltorefreshnews/README.md)。
 
@@ -871,7 +967,7 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/photo_pick_and_save.gif" width="200">
 
-#### 15.多层嵌套类监听案例（0130更新）
+#### 15.多层嵌套类对象监听（0130更新）
 
 对于多层嵌套的情况，比如二维数组，或者数组项class，或者class的属性是class，他们的第二层的属性变化是无法观察到的。@Observed/@ObjectLink装饰器可以解决，
 多层嵌套类对象监听方案可以参考[详细说明文档](./CommonAppDevelopment/feature/variablewatch/README.md)。
@@ -884,43 +980,43 @@ AKI提供了极简语法糖使用方式，一行代码完成JS与C/C++的无障�
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/aki_use_practice.gif" width="200">
 
-#### 13.Tab组件实现增删Tab标签方案案例（0129更新）
+#### 13.Tab组件实现增删Tab标签（0129更新）
 
 本示例介绍使用了Tab组件实现自定义增删Tab页签的功能。该场景多用于浏览器等场景。[详细说明文档](./CommonAppDevelopment/feature/handletabs/README.md)。
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/handle_tabs.gif" width="200">
 
-#### 12.Axios获取网络GBK数据转换UTF-8网络数据（0204更新）
+#### 12.GBK文本格式解码（0204更新）
 
 本示例介绍使用第三方库的Axios获取GBK格式的网络数据时，通过util实现GBK转换UTF-8格式。该场景多用于需要转换编码格式的应用。[详细说明文档](./CommonAppDevelopment/feature/gbktranscoding/README.md)。
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/gbk_friends_book.jpeg" width="200">
 
-#### 11.读取Rawfile中文件部分内容案例（0127更新）
+#### 11.预加载so并读取RawFile文件（0127更新）
 
 使用native从rawfile中文件读取部分内容。具体方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/nativerawfile/README.md)。
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/raw_file.gif" width="200">
 
-#### 10.列表编辑实现案例（0127更新）
+#### 10.列表编辑（0127更新）
 
 列表的编辑模式用途十分广泛，常见于待办事项管理、文件管理、备忘录的记录管理等应用场景。列表编辑实现方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/pendingitems/README.md)。
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/todo_list.gif" width="200">
 
-#### 9.二级联动实现案例（0126更新）
+#### 9.列表二级联动（0126更新）
 
 二级联动是指一个列表（一级列表）的选择结果，来更新另一个列表（二级列表）的选项。二级联动的方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/secondarylinkage/README.md)。
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/secondary_linkage.gif" width="200">
 
-#### 8.阻塞事件冒泡案例（0126更新）
+#### 8.阻塞事件冒泡（0126更新）
 
 事件冒泡是指触发子组件事件的时候，事件会传递到父组件，这样会导致父组件的事件也会触发。阻塞事件冒泡的方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/eventpropagation/README.md)。
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/event_propagation.gif" width="200">
 
-#### 7.图片缩放效果实现案例（0127更新）
+#### 7.图片缩放效果实现（0127更新）
 
 本模块基于Image组件实现了简单的图片预览功能，支持双指捏合等效果。图片预览方案可参考此[详细说明文档](./CommonAppDevelopment/feature/imageviewer/README.md)。
 
@@ -944,7 +1040,7 @@ MpChart是一个包含各种类型图表的图表库，方便开发者快速实�
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/bar_chart.gif" width="200">
 
-#### 3.全屏登录页面案例（0129更新）
+#### 3.全屏登录页面（0129更新）
 
 本例介绍各种应用登录页面。在主页面点击跳转到全屏登录页后，显示全屏模态页面，全屏模态页面从下方滑出并覆盖整个屏幕，模态页面内容自定义，此处分为默认一键登录方式和其他登录方式。[详细说明文档](./CommonAppDevelopment/feature/modalwindow/README.md)。
 
@@ -957,11 +1053,163 @@ TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不�
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_tabbar.gif" width="200">
 
-#### 1.地址交换动画案例（0127更新）
+#### 1.地址交换动画（0127更新）
 
 在出行类订票软件中，一般都有此动画效果，点击交换后，起点和终点互换。地址交换动画的方案可以参考此[详细说明文档](./CommonAppDevelopment/feature/addressexchange/README.md)。
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/address_exchange.gif" width="200">
+
+应用通用开发范例App模块化结构如下：
+
+   ```
+   common_app_development
+   |---AppScope
+   |---common                                // 公共能力层
+   |   |---utils     
+   |   |   |---component                     // 公共布局，如功能介绍布局
+   |   |   |---log                           // 日志打印 
+   |---feature                               // 基础特性层
+   |   |---addressexchange                   // 地址交换动画案例
+   |   |---akiusepractice                    // AKI使用实践
+   |   |---applicationexception              // 应用异常处理案例
+   |   |---barchart                          // MpChart图表实现案例
+   |   |---customtabbar                      // 自定义TabBar页签 案例
+   |   |---eventpropagation                  // 阻塞事件冒泡案例
+   |   |---fitfordarkmode                    // 深色模式适配案例
+   |   |---functionalscenes                  // 主页瀑布流实现 
+   |   |---gbktranscoding                    // Axios获取网络GBK数据转换UTF-8网络数据
+   |   |---handletabs                        // Tab组件实现增删Tab标签案例
+   |   |---imageviewer                       // 图片预览方案
+   |   |---marquee                           // 跑马灯案例
+   |   |---modalwindow                       // 全屏登录页面案例
+   |   |---nativeprogressnotify              // Native侧进度通知到ArkTS
+   |   |---nativerawfile                     // Native读取Rawfile中文件部分内容
+   |   |---navigationparametertransfer       // Navigation页面跳转对象传递案例
+   |   |---pageturninganimation              // 翻页动效案例
+   |   |---pendingitems                      // 列表编辑实现案例
+   |   |---photopickandsave                  // 图片选择和下载保存案例
+   |   |---pulltorefreshnews                 // 下拉刷新与上滑加载案例
+   |   |---secondarylinkage                  // 二级联动实现案例
+   |   |---slidetohideanddisplace            // 滑动页面信息隐藏与组件位移效果案例
+   |   |---variablewatch                     // 多层嵌套类对象监听案例
+   |   |---verifycode                        // 验证码布局
+   |   |---vibrateeffect                     // 基础特性层-抖动动画及手机振动效果
+   |   |---customcalendarpickerdialog        // 基础特性层-自定义日历选择器
+   |   |---navigationbarchange               // 基础特性层-状态栏显隐变化案例
+   |   |---customview                        // 基础特性层-自定义视图实现Tab效果
+   |   |---waterripples                      // 基础特性层-听歌识曲水波纹特效案例
+   |   |---citysearch                        // 城市选择案例
+   |   |---componentstack                    // 滚动吸顶效果实现案例
+   |   |---dragandexchange                   // Grid和List内拖拽交换子组件位置案例
+   |   |---foldablescreencases               // 折叠屏音乐播放器案例
+   |   |---imagecomment                      // 发布图片评论案例
+   |   |---mediafullscreen                   // 视频全屏切换案例
+   |   |---swipercomponent                   // 多层级轮播图案例
+   |   |---swipersmoothvariation             // Swiper高度可变化效果案例
+   |   |---decompressfile                    // Worker子线程中解压文件案例
+   |   |---paintcomponent                    // 使用绘制组件实现自定义进度动画案例
+   |   |---lottieview                        // Lottie
+   |   |---imagecompression                  // 图片压缩方案
+   |   |---votingcomponent                   // 投票组件
+   |   |---webgetcameraimage                 // WebView拉起原生相机案例
+   |   |---sidebaranimation                  // SideBarContainer侧边栏淡入淡出动效实现案例
+   |   |---imageenableanalyzer               // 图片拖拽AI抠图案例
+   |   |---indicatorbelowswiper              // swiper指示器导航点位于swiper下方
+   |   |---bigfilecopy                       // 大文件拷贝案例
+   |   |---diggingholescreen                 // 适配挖孔屏案例
+   |   |---dragtoswitchpictures              // 左右拖动切换图片效果案例
+   |   |---listitemoverflow                  // 元素超出List区域
+   |   |---multiplefilesdownload             // 多文件下载监听案例
+   |   |---searchcomponent                   // 搜索页一镜到底案例
+   |   |---dynamicattributes                 // 跨文件样式复用和组件复用
+   |   |---etswrapper                        // NAPI封装ArkTS接口案例
+   |   |---handwritingtoimage                // 手写绘制及保存图片
+   |   |---multimodaltransion                // 多模态页面转场动效实现案例
+   |   |---nativeembed                       // ArkWeb同层渲染
+   |   |---sideslipintercept                 // 侧滑返回事件拦截案例
+   |   |---webpdfviewer                      // Web组件预览PDF文件实现案例
+   |   |---listslidetohistory                // 长列表滑动到指定列表项动效实现案例
+   |   |---imagetheft                        // 正确配置ImageKnife请求头实现防盗链功能
+   |   |---componentinstancesharedinpages    // 页面间共享组件实例的案例
+   |   |---fontdynamicregistration           // 动态注册字体案例
+   |   |---effectKit                         // 使用colorPicker实现背景跟随主题颜色转换
+   |   |---cardswiperanimation               // 自定义Swiper卡片预览效果实现
+   |   |---customscan                        // 折叠屏扫描二维码方案
+   |   |---imagedepthcopy                    // PixelMap深拷贝案例
+   |   |---pageflip                          // 阅读翻页方式案例
+   |   |---videocache                        // 边缓存边播放案例
+   |   |---iconmaincolor                     // 根据icon自适应背景颜色
+   |   |---bottomdrawerslidecase             // 底部抽屉滑动效果案例
+   |   |---chinesetopinyin                   // 汉字转拼音案例
+   |   |---customsafekeyboard                // 自定义安全键盘案例
+   |   |---nativesavepictosandbox            // Native保存图片到应用沙箱
+   |   |---shortvideo                        // 短视频切换实现案例
+   |   |---digitalscrollanimation            // 数字滚动动效实现
+   |   |---expandtitle                       // 标题下拉缩放案例
+   |   |---pageloading                       // 页面加载效果实现案例
+   |   |---databaseupgrade                   // 数据库版本升级案例
+   |   |---hilogmonitormanagement            // 监听HiLog日志实现测试用例验证
+   |   |---transitionanimation               // 页面转场一镜到底动画
+   |   |---imagegridlayout                   // 图片九宫格封装案例
+   |   |---highlightguide                    // 应用新功能引导实现案例
+   |   |---wordrecognition                   // 文字识别案例
+   |   |---bottompanelslide                  // 底部面板嵌套列表滑动案例
+   |   |---danmakuplayer                     // 视频弹幕功能
+   |   |---listexchange                      // 列表项交换案例
+   |   |---tabcontentoverflow                // tabContent内容可以在tabBar上显示并响应滑动事件案例
+   |   |---chatwithexpression                // 表情聊天案例
+   |   |---floatwindow                       // 悬浮窗拖拽和吸附动画
+   |   |---gridexchange                      // 网格元素交换案例
+   |   |---miniplayeranimation               // 音乐播放转场一镜到底效果实现
+   |   |---refreshtimeline                   // 下拉展开图片和时间轴效果实现案例
+   |   |---webpagesnapshot                   // Web页面长截图
+   |   |---naviagtioninterceptor             // Navigation路由拦截案例
+   |   |---blendmode                         // 图片混合案例
+   |   |---secondfloorloadanimation          // 首页下拉进入二楼效果案例
+   |   |---styledtext                        // Text实现部分文本高亮和超链接样式
+   |   |---navigationinterceptor             // Navigation路由拦截案例
+   |   |---customdialog                      // 全局弹窗封装案例
+   |   |---textexpand                        // 文字展开收起案例
+   |   |---imageresizable                    // 边框或背景图片拉伸案例
+   |   |---watermark                         // 水印案例
+   |   |---textoverflow                      // textOverflow长文本省略
+   |   |---fadingedge                        // 边缘渐变实现
+   |   |---customstepper                     // 自定义Stepper
+   |   |---searchswiper                      // 搜索框热搜词自动滚动
+   |   |---perfermance  
+   |   |   |---highlyloadedcomponentrender   // 合理处理高负载组件的渲染文章示例代码
+   |   |   |---customreusablepool            // 自定义组件复用池文章示例代码
+   |   |   |---operaterdbintaskpool          // 在TaskPool线程中操作关系型数据库实现案例
+   |   |   |---imperativedynamiclayouts      // 使用ArkUI的FrameNode扩展实现动态布局类框架
+   |   |---videolinkagelist                  // 视频卡片和列表区域的联动滚动
+   |   |---navdestinationdialog              // NavDestination弹窗
+   |   |---customkeyboardtoh5                // H5页面调用自定义输入法案例
+   |   |---sendmessage                       // 发短信案例
+   |   |---skeletondiagram                   // 骨架屏案例
+   |   |---palette                           // 画笔调色板案例
+   |   |---imagemosaic                       // 图片编辑实现马赛克效果
+   |   |---calendarswitch                    // 日历切换案例
+   |   |---eraser                            // 橡皮擦案例
+   |   |---bluetooth                         // 蓝牙实现服务端和客户端通讯
+   |   |---customdecoration                  // 自定义装饰器
+   |   |---videolistautoplay                 // 滑动视频自动播放
+   |   |---editaddress                       // 编辑收货地址案例
+   |   |---customdrawtabbar                  // 自定义TabBar页签凸起和凹陷案例
+   |   |---verticalhorizontallinkage         // 横向纵向列表联动案例
+   |   |---livedetectionandencryptiond       // 人脸识别验证案例
+   |   |---collapsemenu                      // 折叠面板案例
+   |   |---decodeheifimage                   // HEIF软解码器案例
+   |   |---h5cache                           // H5页面资源离线缓存案例
+   |   |---addressrecognize                  // AI图片文字智能识别案例
+   |   |---groupavatar                       // 群头像拼接案例
+   |   |---keyboardavoid                     // 组件随软键盘弹出避让案例
+   |   |---patternlock                       // 图形锁屏案例
+   |   |---componentinstancesharedinpages    // 地图大头针弹窗案例
+   |   |---publishmultimediaupdates          // 多媒体发布案例
+   |---libs
+   |---product 
+   |   |---entry                             // 产品定制层-应用入口
+   ```
 
 ### 公共能力层
 

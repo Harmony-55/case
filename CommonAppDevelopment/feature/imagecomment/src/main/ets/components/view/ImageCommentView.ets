@@ -17,9 +17,17 @@ import { Comment, CommentData } from '../model/CommentModel';
 import { CommentView } from './CommentItemView';
 import { CommentInputDialog } from './CommentInputDialog';
 import { mockData } from '../model/MockCommentData';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
-/** 图片评论页面
+/**
+ * 功能描述：本示例将通过发布图片评论场景，介绍如何使用startAbilityForResult接口拉起相机拍照，并获取相机返回的数据。
+ *
+ * 推荐场景：社交软件，如微博，小红书
+ *
+ * 核心组件：
+ * 1.ImageCommentViewComponent
+ * 2.CommentView
+ * 3.ImageListView
+ *
  * 实现步骤：
  * 1.添加评论列表
  * 2.点击评论组件，弹出评论输入框，输入文字，点击相机按钮拉起相机拍照，并在列表中显示照片
@@ -32,9 +40,8 @@ const ID_LIST: string = "id_list";
 const ID_TEXT_TITLE: string = "id_text_title";
 const ID_IMAGE: string = "id_image";
 
-@AppRouter({ name: "imagecomment/ImageCommentView" })
 @Component
-export struct ImageCommentView {
+export struct ImageCommentViewComponent  {
   // 评论列表
   @State commentList: CommentData = new CommentData();
   // 评论中的文字

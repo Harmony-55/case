@@ -15,27 +15,36 @@
 
 import window from '@ohos.window';
 import { FlowItemContentsData, FlowItemContent, JsonObject } from '../model/BasicDataSource';
-import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 import { XVideoComponent } from './XComponentVideo';
+import { promptAction } from '@kit.ArkUI';
 
 // window.setWindowSystemBarEnable方法的预设值，设置窗口全屏模式时状态栏和导航栏是否显示
 const WINDOW_SYSTEM_BAR: Array<'status' | 'navigation'> = ['navigation', 'status'];
 const LAYOUT_WEIGHT: number = 1; // 自动分配剩余空间
 const JSON_URI: string = 'media_full_screen_mockData.json'; // 获取mock数据的json名称
 const ASPECT_RATIO: number = 1.77777778; //元素宽高比
+const VIDEO_Z_INDEX: number = 30; // 组件zIndex
 
 /**
- * 实现步骤：
+ * 功能描述: 本示例介绍了使用@ohos.multimedia.media接口和@ohos.window接口配合XComponent组件实现媒体全屏的功能。
+ *
+ * 推荐场景: 多用于首页瀑布流媒体播放等场景
+ *
+ * 核心组件:
+ * 1. window
+ * 2. XComponent
+ *
+ * 实现步骤:
  * 1. 在自定义组件XVideoComponent内调用changeOrientation方法，实现媒体全屏效果。
  * 2. 调用@ohos.window的getLastWindow方法获取当前应用内最上层的子窗口，若无应用子窗口，则返回应用主窗口。
  * 3. 利用获取到的窗口对象，调用setWindowSystemBarEnable方法设置窗口是否显示导航栏和状态栏。
  * 4. 调用窗口对象的setPreferredOrientation方法设置窗口旋转方向和重力感应。
  * 5. 调用窗口对象的setWindowLayoutFullScreen方法实现沉浸式布局。
  */
-
-@AppRouter({ name: "mediafullscreen/MediaFullScreen" })
 @Component
-export struct MediaFullScreen {
+export struct MediaFullScreenComponent {
+  popPage: (() => void) | undefined = undefined;
+  @State maskShow: boolean = false; // 遮罩层是否显示
   @State isLandscape: boolean = false; // 是否横屏状态
   @State cachedCountNumber: number = 6; // 懒加载缓存数
   @State contentData: FlowItemContentsData = new FlowItemContentsData(); // 瀑布流内容
@@ -84,8 +93,18 @@ export struct MediaFullScreen {
         XVideoComponent({
           fileName: this.selectedVideo,
           videoLocation: this.videoLocation,
-          isLandscape: this.isLandscape
+          isLandscape: this.isLandscape,
+          maskShow: this.maskShow
         })
+        Column() {
+        }
+        .width($r('app.string.media_full_screen_layout_100'))
+        .height($r('app.string.media_full_screen_layout_100'))
+        .backgroundColor(Color.Transparent)
+        .position({ x: 0, y: 0 })
+        .zIndex(VIDEO_Z_INDEX)
+        .visibility(this.maskShow ? Visibility.Visible : Visibility.None)
+
         WaterFlow() {
           // 性能知识点: LazyForEach 懒加载优化，详情请见 https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/performance/lazyforeach_optimization.md/
           LazyForEach(this.contentData, (moment: FlowItemContent) => {
@@ -93,7 +112,8 @@ export struct MediaFullScreen {
               ReusableComponent({
                 moment,
                 selectedVideo: this.selectedVideo,
-                videoLocation: this.videoLocation
+                videoLocation: this.videoLocation,
+                maskShow: this.maskShow
               })
             }
             .width($r('app.string.media_full_screen_video_width'))
@@ -114,9 +134,18 @@ export struct MediaFullScreen {
     // TODO：知识点：返回时进行判断，如果在非全屏状态则返回首页，否则仅退出全屏
     .onBackPressed(() => {
       if (this.selectedVideo === '') {
-        DynamicsRouter.popAppRouter();
+        if (this.popPage) {
+          this.popPage();
+        } else {
+          // 未传入返回接口时给出弹框提示
+          promptAction.showToast({
+            message: $r('app.string.media_full_screen_back_error_message'),
+            duration: 1000
+          })
+        }
         return true;
       } else {
+        this.maskShow = false;
         this.isLandscape = !this.isLandscape;
         return true;
       }
@@ -131,6 +160,7 @@ struct ReusableComponent {
   @Prop moment: FlowItemContent;
   @Link selectedVideo: string;
   @Link videoLocation: Area;
+  @Link maskShow: boolean;
 
   build() {
     Column() {
@@ -146,6 +176,7 @@ struct ReusableComponent {
         if (this.selectedVideo !== '') {
           return;
         }
+        this.maskShow = true;
         this.selectedVideo = this.moment.media; // 将选中视频名称赋值给@Link selectedVideo，以便传到自定义组件XVideoComponent内
         if (event) {
           this.videoLocation = event.target.area; // 将选中视频位置信息赋值给@Link videoLocation，以便传到自定义组件XVideoComponent内

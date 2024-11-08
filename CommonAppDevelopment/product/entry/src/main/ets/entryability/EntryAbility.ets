@@ -35,11 +35,10 @@ import {
   setTopAbilityID,
   removeUIContext
 } from '@ohos/etswrapper/Index';
-// 引用异常处理模块
-import { eventSubscription } from '@ohos/applicationexception/Index';
 import { preloadSOByTaskPool } from '@ohos/nativerawfile/Index';
 import { GlobalContext } from '@ohos/danmakuflamemaster';
 import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { systemShare } from '@kit.ShareKit';
 
 const TAG = 'EntryAbility'
 // 资源异常枚举
@@ -53,8 +52,16 @@ registryDocumentViewPickerFn(); // napi封装ets
 export default class EntryAbility extends UIAbility {
   // napi封装ets
   abilityID: string = generateAbilityID();
+  private mWindow!: window.Window;
 
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
+    systemShare.getSharedData(want)
+      .then((data: systemShare.SharedData) => {
+        data.getRecords().forEach((record: systemShare.SharedRecord) => {
+          // 处理分享数据
+          AppStorage.setOrCreate('imageUri', record.uri)
+        });
+      })
     logger.info(TAG, '%{public}s', 'Ability onCreate');
     DynamicsRouter.routerInit({
       libPrefix: "@ohos", mapPath: "routerMap"
@@ -64,8 +71,6 @@ export default class EntryAbility extends UIAbility {
     }
     // 绑定上下文信息
     AppStorage.setOrCreate('context', this.context);
-    // 事件订阅(获取上次异常退出信息)
-    eventSubscription();
     /**
      * 在Ability的onCreate周期函数中和后续的应用声明周期函数中可以使用TaskPool子线程预加载so库，后续通过句柄调用库中的native方法。
      * 此处在Ability的onCreate周期函数中使用TaskPool子线程预加载so库，加载完成后在nativerawfile模块中使用。
@@ -89,14 +94,15 @@ export default class EntryAbility extends UIAbility {
   onWindowStageCreate(windowStage: window.WindowStage): void {
     // Main window is created, set main page for this ability
     logger.info(TAG, '%{public}s', 'Ability onWindowStageCreate');
+    this.mWindow = windowStage.getMainWindowSync();
 
     // 加载应用入口页面
-    windowStage.loadContent('pages/EntryView', (err, data) => {
+    windowStage.loadContent('pages/AdvertisingPage', (err, data) => {
       if (err.code) {
         logger.info(TAG, 'Failed to load the content. Cause:', JSON.stringify(err));
         return;
       }
-      addUIContext(this.abilityID, windowStage); // napi封装ets
+      addUIContext(this.abilityID, this.mWindow); // napi封装ets
       logger.info(TAG, 'Succeeded in loading the content. Data:', JSON.stringify(data));
     });
     setTopAbilityID(this.abilityID, windowStage); // napi封装ets
@@ -114,12 +120,15 @@ export default class EntryAbility extends UIAbility {
       // 窗口内容规避的底部安全区高度
       let bottomHeight = 0;
       // 获取窗口内容规避的区域在componentstack里使用
-      const type = window.AvoidAreaType.TYPE_SYSTEM;
       try {
-        const avoidArea = windowClass.getWindowAvoidArea(type);
-        console.info('Succeeded to obtain the area. Cause:' + JSON.stringify(avoidArea));
-        statusHeight = avoidArea.topRect.height;
-        bottomHeight = avoidArea.bottomRect.height
+        // 获取状态栏的高度
+        const avoidAreaTop = windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM);
+        console.info('Succeeded to obtain the area. Cause:' + JSON.stringify(avoidAreaTop));
+        statusHeight = avoidAreaTop.topRect.height;
+        // 获取导航条的高度
+        const avoidAreaBottom = windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR);
+        console.info('Succeeded to obtain the area. Cause:' + JSON.stringify(avoidAreaBottom));
+        bottomHeight = avoidAreaBottom.bottomRect.height
       } catch (exception) {
         console.error('Failed to obtain the area. Cause:' + JSON.stringify(exception));
       }
@@ -168,6 +177,17 @@ export default class EntryAbility extends UIAbility {
       AppStorage.setOrCreate("windowWidth", windowWidth);
     });
 
+    globalThis.setOrientation = async (orientation: window.Orientation): Promise<void> => {
+      // 设置导航栏、状态栏不显示，从而达到沉浸式效果
+      await this.mWindow.setWindowSystemBarEnable(['status', 'navigation']);
+      // 设置窗口的显示方向
+      await this.mWindow.setPreferredOrientation(orientation);
+    };
+    // 订阅窗口尺寸变化
+    this.mWindow.on('windowSizeChange', (size: window.Size) => {
+      console.info(`onWindowSizeChange: size = ${JSON.stringify(size)}`);
+      AppStorage.setOrCreate('windowSize', size);
+    });
     // 获取当前的颜色模式并保存
     AppStorage.setOrCreate('currentColorMode', this.context.config.colorMode);
     // 保存windowStage供fitfordarkmode的har包中FitForDarkPage.ets中setStatusBar方法修改状态栏颜色。
@@ -194,6 +214,13 @@ export default class EntryAbility extends UIAbility {
   onBackground(): void {
     // Ability has back to background
     logger.info(TAG, '%{public}s', 'Ability onBackground');
+    AppStorage.set('imageUri', undefined)
+  }
+
+  onNewWant(want: Want, launchParam: AbilityConstant.LaunchParam): void {
+    if (want.parameters!['ability.params.stream'] !== undefined) {
+      AppStorage.setOrCreate('imageUri', want.parameters!["ability.params.stream"].toString());
+    }
   }
 
   // TODO: 知识点：检测当前的深浅模式是否发生变化，刷新状态栏

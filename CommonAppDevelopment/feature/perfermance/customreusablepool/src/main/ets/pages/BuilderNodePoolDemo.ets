@@ -17,14 +17,26 @@ import { TabNode } from '../view/TabNode';
 import { Title } from '../data/TitleBean';
 import { TitleDataSource } from '../data/TitleDataSource';
 import { TitleView } from '../view/TitleView';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { Constants } from '../constants/Constants';
 
-// 全局自定义组件复用池页面，可以实现跨页面、跨父组件复用子组件，减少组件创建耗时，提高应用性能
 
-@AppRouter({ name: "customreusablepool/BuilderNodePoolDemo" })
+/**
+ * 功能描述: 本示例是全局自定义组件复用实现的示例代码，主要讲解如何通过BuilderNode创建全局的自定义组件复用池，实现跨页面的组件复用。
+ *
+ * 推荐场景: 自定义全局组件复用
+ *
+ * 核心组件:
+ * 1. BuilderNodePool
+ *
+ * 实现步骤：
+ * 1. 使用List+Swiper实现Tabs页面切换
+ * 2. 继承NodeController，实现makeNode，用于组件的创建或刷新，并在组件隐藏时（aboutToDisappear）回收组件
+ * 3. 使用单例模式实现复用池，应用内统一管理组件复用。添加getNode方法，根据传入的type参数，获取对应的Node组件，如果未找到，则重新创建，实现recycleNode方法，回收Node组件
+ * 4. 使用NodeContainer占位轮播图组件和瀑布流子组件的位置，并通过NodePool获取组件加载到页面中
+ */
+
 @Component
-export struct BuilderNodePoolDemo {
+export struct BuilderNodePoolDemoComponent {
   @State arrayTitle: Title[] = [];
   arrayStr: string[] = [Constants.HOME, Constants.FILM, Constants.TELEPLAY, Constants.ANIMATION, Constants.SPORT];
   @State array: TitleDataSource = new TitleDataSource();

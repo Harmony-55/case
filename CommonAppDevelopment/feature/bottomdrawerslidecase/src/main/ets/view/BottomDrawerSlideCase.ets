@@ -15,21 +15,25 @@
 
 import { HomeTop, ImageMapView, SettingItemView, StatusHead } from '../components/Component';
 import window from '@ohos.window';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import WindowModel from '../utils/WindowModel';
-import { logger } from '@ohos/utils/src/main/ets/log/Logger';
 import { SettingItem } from '../utils/dataSource';
 import { CommonConstants } from '../constants/CommonConstants';
 import promptAction from '@ohos.promptAction';
+import { logger } from '../utils/Logger';
 
 /**
- * 本实例介绍利用list及onTouch属性实现底部抽屉滑动效果场景
+ * 功能描述: 本示例主要介绍了利用List实现底部抽屉滑动效果场景，并将界面沉浸式（全屏）显示，及背景地图可拖动
+ *
+ * 推荐场景: 需要实现抽屉滑动效果的场景，如：打车页面、导航页面上拉显示更多内容等
+ *
+ * 核心组件:
+ * 1. BottomDrawerSlideCase.drawerSlideOnGesture
+ *
  * 实现步骤：
  * 1.通过listHeight记录底部列表高度变化
  * 2.通过onTouch属性实现根据手指滑动距离，底部列表高度进行变化
  * 3.手指移开屏幕后，通过判断列表高度实现抽屉式滑动效果
  */
-@AppRouter({ name: "bottomdrawerslidecase/BottomDrawerSlideCase" })
 @Component
 export struct BottomDrawerSlideCase {
   @State bottomAvoidHeight: number = 0; //底部导航条高度
@@ -202,90 +206,7 @@ export struct BottomDrawerSlideCase {
         .enableScrollInteraction(this.isScroll)
         .offset({ y: this.positionY })
         .onTouch((event: TouchEvent) => {
-          switch (event.type) {
-          // 手指按下触摸屏幕
-            case TouchType.Down: {
-              this.yStart = event.touches[0].y;
-              break;
-            }
-          // 手指在屏幕滑动
-            case TouchType.Move: {
-              const yEnd = event.touches[0].y; // 手指离开屏幕的纵坐标
-              const height = Math.abs(Math.abs(yEnd) - Math.abs(this.yStart)); // 手指在屏幕上的滑动距离
-              const maxHeight = this.windowHeight - this.statusBarHeight - CommonConstants.LIST_HEADER_HEIGHT; // 设置list最大高度
-              // 判断上滑，且list跟随手势滑动
-              if (yEnd <= this.yStart) {
-                this.isUp = true;
-                const temHeight = this.listHeight + height;
-                if (temHeight >= maxHeight) {
-                  this.isScroll = true;
-                  this.isShow = true;
-                  this.listHeight = maxHeight;
-                } else {
-                  this.isScroll = false;
-                  this.listHeight = temHeight;
-                }
-              }
-              // 判断下滑，且list跟随手势滑动
-              else {
-                this.isUp = false;
-                const temHeight = this.listHeight - height;
-                if (this.itemNumber === 0) {
-                  // 列表高度随滑动高度变化
-                  this.listHeight = temHeight;
-                } else {
-                  this.listHeight = maxHeight;
-                }
-              }
-              this.yStart = event.touches[0].y;
-              break;
-            }
-
-          // 手指离开屏幕
-            case TouchType.Up: {
-              const maxHeight = this.windowHeight - this.statusBarHeight - CommonConstants.LIST_HEADER_HEIGHT; // 设置list最大高度
-              // 列表上滑时，分阶段滑动
-              if (this.isUp) {
-                // 分阶段滑动，当list高度位于第一个item和第二个item之间时，滑动到第二个item
-                if (this.listHeight > this.firstListItemHeight && this.listHeight <= this.firstListItemHeight + this.bottomAvoidHeight + this.secondListItemHeight) {
-                  this.listHeight = +this.firstListItemHeight + this.secondListItemHeight;
-                  this.isScroll = false;
-                  this.isShow = false;
-                  return;
-                }
-                // 分阶段滑动，当list高度位于顶部和第二个item之间时，滑动到页面顶部
-                else if (this.firstListItemHeight + this.bottomAvoidHeight + this.secondListItemHeight < this.listHeight && this.listHeight <= maxHeight) {
-                  this.listHeight = maxHeight;
-                  this.isScroll = true;
-                  this.isShow = true;
-                  return;
-                }
-              }
-              // 列表下滑时，分阶段滑动
-              else {
-                if (this.listHeight === maxHeight) {
-                  this.isShow = true;
-                  this.listHeight = maxHeight;
-                }
-                // 分阶段滑动，当list高度位于顶部和第二个item之间时,滑动到第二个item
-                else if (this.listHeight >= this.firstListItemHeight + this.secondListItemHeight && this.listHeight <= maxHeight) {
-                  /*                  this.positionY = maxHeight - this.firstListItemHeight - this.secondListItemHeight - this.bottomAvoidHeight;*/
-                  this.listHeight = this.firstListItemHeight + this.secondListItemHeight;
-                  this.isShow = false;
-                  this.isScroll = false;
-                  return;
-                }
-                // 分阶段滑动，当list高度位于第一个item和第二个item之间时，滑动到第一个item
-                else if (this.listHeight <= this.firstListItemHeight + this.secondListItemHeight + this.bottomAvoidHeight || this.listHeight <= this.firstListItemHeight) {
-                  /*                  this.positionY = maxHeight - this.firstListItemHeight;*/
-                  this.listHeight = this.firstListItemHeight;
-                  this.isShow = false;
-                  this.isScroll = false;
-                  return;
-                }
-              }
-            }
-          }
+          this.drawerSlideOnGesture(event);
         })
         .animation({
           duration: 500, // 动画持续时间，单位毫秒
@@ -338,5 +259,97 @@ export struct BottomDrawerSlideCase {
     })
     .height(CommonConstants.LIST_HEADER_HEIGHT)
     .borderRadius($r("app.integer.bottomdrawerslidecase_number_10"))
+  }
+
+  /**
+   * 不同手势下的抽屉滑动事件
+   * @param {TouchEvent} event - 手势事件
+   * @returns
+   */
+  private drawerSlideOnGesture(event: TouchEvent): void {
+    switch (event.type) {
+    // 手指按下触摸屏幕
+      case TouchType.Down: {
+        this.yStart = event.touches[0].y;
+        break;
+      }
+    // 手指在屏幕滑动
+      case TouchType.Move: {
+        const yEnd = event.touches[0].y; // 手指离开屏幕的纵坐标
+        const height = Math.abs(Math.abs(yEnd) - Math.abs(this.yStart)); // 手指在屏幕上的滑动距离
+        const maxHeight = this.windowHeight - this.statusBarHeight - CommonConstants.LIST_HEADER_HEIGHT; // 设置list最大高度
+        // 判断上滑，且list跟随手势滑动
+        if (yEnd < this.yStart) {
+          this.isUp = true;
+          const temHeight = this.listHeight + height;
+          if (temHeight >= maxHeight) {
+            this.isScroll = true;
+            this.isShow = true;
+            this.listHeight = maxHeight;
+          } else {
+            this.isScroll = false;
+            this.listHeight = temHeight;
+          }
+        }
+        // 判断下滑，且list跟随手势滑动
+        else {
+          this.isUp = false;
+          const temHeight = this.listHeight - height;
+          if (this.itemNumber === 0) {
+            // 列表高度随滑动高度变化
+            this.listHeight = temHeight;
+          } else {
+            this.listHeight = maxHeight;
+          }
+        }
+        this.yStart = event.touches[0].y;
+        break;
+      }
+
+    // 手指离开屏幕
+      case TouchType.Up: {
+        const maxHeight = this.windowHeight - this.statusBarHeight - CommonConstants.LIST_HEADER_HEIGHT; // 设置list最大高度
+        // 列表上滑时，分阶段滑动
+        if (this.isUp) {
+          // 分阶段滑动，当list高度位于第一个item和第二个item之间时，滑动到第二个item
+          if (this.listHeight > this.firstListItemHeight && this.listHeight <= this.firstListItemHeight + this.bottomAvoidHeight + this.secondListItemHeight) {
+            this.listHeight = +this.firstListItemHeight + this.secondListItemHeight;
+            this.isScroll = false;
+            this.isShow = false;
+            return;
+          }
+          // 分阶段滑动，当list高度位于顶部和第二个item之间时，滑动到页面顶部
+          else if (this.firstListItemHeight + this.bottomAvoidHeight + this.secondListItemHeight < this.listHeight && this.listHeight <= maxHeight) {
+            this.listHeight = maxHeight;
+            this.isScroll = true;
+            this.isShow = true;
+            return;
+          }
+        }
+        // 列表下滑时，分阶段滑动
+        else {
+          if (this.listHeight === maxHeight) {
+            this.isShow = true;
+            this.listHeight = maxHeight;
+          }
+          // 分阶段滑动，当list高度位于顶部和第二个item之间时,滑动到第二个item
+          else if (this.listHeight >= this.firstListItemHeight + this.secondListItemHeight && this.listHeight <= maxHeight) {
+            /*                  this.positionY = maxHeight - this.firstListItemHeight - this.secondListItemHeight - this.bottomAvoidHeight;*/
+            this.listHeight = this.firstListItemHeight + this.secondListItemHeight;
+            this.isShow = false;
+            this.isScroll = false;
+            return;
+          }
+          // 分阶段滑动，当list高度位于第一个item和第二个item之间时，滑动到第一个item
+          else if (this.listHeight <= this.firstListItemHeight + this.secondListItemHeight + this.bottomAvoidHeight || this.listHeight <= this.firstListItemHeight) {
+            /*                  this.positionY = maxHeight - this.firstListItemHeight;*/
+            this.listHeight = this.firstListItemHeight;
+            this.isShow = false;
+            this.isScroll = false;
+            return;
+          }
+        }
+      }
+    }
   }
 }

@@ -4,6 +4,8 @@
 
 本示例将介绍如何使用装饰器和插件，自动生成动态路由表，并通过动态路由跳转到模块中的页面，以及如何使用动态import的方式加载模块。
 
+目前，已有三方库[HMRouter](https://ohpm.openharmony.cn/#/cn/detail/@hadss%2Fhmrouter)封装了完整的动态路由功能，添加了生命周期回调、内置转场动画等功能，如有需要，可直接使用。
+
 **使用说明**
 
 1. 自定义装饰器
@@ -240,6 +242,140 @@
    @Component
    export struct AddressExchangeView {
      ...
+   }
+   ```
+
+## 自定义装饰器入参支撑常量写法
+
+### 介绍
+
+开发者在har包中使用原有的装饰器+路由路径实现动态路由之外，还可将路由路径存入常量文件内，通过在装饰器中输入文件路径和常量名，实现固定文件管理路由路径常量。
+
+**使用说明**
+
+1. 新增自定义装饰器参数。
+2. 新增路由常量文件，在入口页面路由装饰器内传入常量文件相对路径和路由常量名。
+3. 修改动态路由插件内解析装饰器方法，解析传入的字符串，通过相对路径实现在编译时获取对应常量文件，并根据常量名获取对应路由路径。
+4. 编译修改后的路由插件，重新部署到工程内。
+
+### 实现思路
+
+1. 新增自定义装饰器参数，用于在页面装饰器内传入文件路径和路由常量名。[自定义装饰器AppRouter](./src/main/ets/annotation/AppRouter.ets)
+
+   ```typescript
+   // 装饰器参数
+   export interface AppRouterParam {
+     // 跳转的路由名
+     name?: string;
+     // 是否需要传递参数，需要的话设置为true，否则可不需要设置。
+     hasParam?: boolean;
+     // 新增路由参数
+     routeLocation?: string;
+   }
+   ```
+
+2. 修改前，需向装饰器的name参数中传入 **feature包名/入口文件名** 字符串，示例如下（以feature包[citysearch](../../feature/citysearch/src/main/ets/view/CitySearch.ets)为例）：
+
+   ```javascript
+   @AppRouter({ name: "citysearch/CitySearch" })
+   ```
+
+   修改后，新增常量文件A。常量文件A的写法如下：
+
+   ```typescript
+   // ../../A.ets
+   // ROUTE_LOCATION为路由常量，存入原有的路由（包名/入口文件名）
+   const ROUTE_LOCATION: string = 'citysearch/CitySearch';
+   ```
+
+   将常量文件对于入口页面的相对路径和路由常量名以 **相对路径,常量名** 的格式传入装饰器中。示例如下：
+
+   **"../../A.ets,ROUTE_LOCATION"**
+
+   在[citysearch](../../feature/citysearch/src/main/ets/view/CitySearch.ets)页面的路由装饰器中向新增的routeLocation参数传入字符串。示例如下：
+
+   ```typescript
+   // 以（相对路径,常量名）格式将字符串传入新增路由参数routeLocation
+   @AppRouter({ routeLocation: "../../A.ets,ROUTE_LOCATION" })
+   ```
+   
+   * 修改前的路由参数写在应用页面里，不方便维护。本案例实现在固定文件内以常量形式保存路由路径，方便统一管理和后续维护。
+   * 开发者可根据自身需要自定义传参的字符串格式，然后在第3步修改解析字符串的方法即可。
+
+3. 修改工程中plugin/AutoBuildRouter插件，新增编译器对新增路由参数的解析。
+
+   首先找到[index.ts](../../plugin/AutoBuildRouter/src/index.ts)文件中解析装饰器方法`resolveDecoration`，在遍历装饰器中的所有参数时添加对路由参数`routeLocation`的解析。 由于本案例使用`字符串,字符串`的格式传参，故选择用split方法分隔字符串。开发者若使用自定义格式传参，可根据分隔符自定义分隔方法。
+
+   ```typescript
+   import ts from "typescript";
+   // 解析装饰器
+   resolveDecoration(node: ts.Node) {
+     // ...
+     // 遍历装饰器中的所有参数
+     properties.forEach((propertie) => {
+       if (propertie.kind === ts.SyntaxKind.PropertyAssignment) {
+         // 参数是否是自定义装饰器中的变量名
+         if ((propertie.name as ts.Identifier).escapedText === "name") {
+           // ...
+         } else if ((propertie.name as ts.Identifier).escapedText === "hasParam") {
+           // ...
+         } else if ((propertie.name as ts.Identifier).escapedText === "routeLocation") {
+           //TODO:知识点： 新增routeLocation参数解析方法
+           // 解析参数内容
+           const routeLocationStr = (propertie.initializer as ts.StringLiteral).text;
+           // 分隔字符串
+           const routeLocationArray = routeLocationStr.split(",");
+           // 使用path.resolve方法将参数中相对路径和当前入口文件绝对路径组合，获取常量文件的绝对路径
+           const locationSrc = path.resolve(this.sourcePath, routeLocationArray[0]);
+           // 读取文件，生成文件字符串
+           const locationCode = readFileSync(locationSrc, "utf-8");
+           // 解析文件，生成节点树信息
+           const locationFile = ts.createSourceFile(locationSrc, locationCode, ts.ScriptTarget.ES2021, false);
+           // 遍历节点信息
+           ts.forEachChild(locationFile, (node: ts.Node) => {
+             // 解析节点，通过node节点的kind属性对应常量文件表达式的方法获取常量名和值
+             if(node.kind === ts.SyntaxKind.VariableStatement) {
+               const locationDecorator = node as ts.VariableStatement;
+               const variableStatement = locationDecorator.declarationList as ts.VariableDeclarationList
+                 // 遍历文件中的所有常量
+                 variableStatement.declarations.forEach((value,index) => {
+                   const identifier = value.name as ts.Identifier
+                   // 判断循环中当前常量名是否等于传参内常量名
+                   if(identifier.escapedText === routeLocationArray[1]) {
+                     const routeName = value.initializer as StringLiteral
+                     // 将对应常量名的路由值传出
+                     this.analyzeResult.name = routeName.text
+                   }
+                 })
+             }
+           });
+         }
+       }
+     })
+   }
+   ```
+   * 注：在遍历节点信息时，可使用JSON.stringify方法打印节点树，根据json对象的kind值对照ts.SyntaxKind枚举值判断节点属性。
+
+4. 修改插件后，需将[package.json](../../plugin/AutoBuildRouter/package.json)内版本号提升，打包后替换到[libs](../../libs)文件内。
+
+   ```json5
+   {
+      "name": "autobuildrouter",
+      "version": "1.0.2",
+      // ...
+   }
+   ```
+
+   修改[hvigor-config.json5](../../hvigor/hvigor-config.json5)内插件路径。
+
+   ```json5
+   {
+     "modelVersion": "5.0.0",
+     "dependencies": {
+       // 修改插件版本号
+       "@app/ets-generator": "file:../libs/autobuildrouter-1.0.2.tgz",
+       "@app/ets-decoration-generator": "file:../libs/autobuilddecoration-1.0.2.tgz"
+     }
    }
    ```
 
