@@ -17,12 +17,12 @@
 import rdb from '@ohos.data.relationalStore';
 import promptAction from '@ohos.promptAction';
 import type common from '@ohos.app.ability.common';
-import { logger } from '@ohos/common';
 import { Contact } from '../model/Contact';
 import { ValuesBucket } from '@ohos.data.ValuesBucket';
 import { STORE_CONFIG, SQL_CREATE_TABLE, TABLE_NAME } from '../constant/RdbConstant';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { CommonConstants } from '../constant/CommonConstant';
+import { logger } from '../utils/Logger';
 
 
 const TAG = 'Database';

@@ -10,13 +10,12 @@
 
 **使用说明**
 
-1. 子组件[RichEditorComponent](./src/main/ets/component/RichEditorComponent.ets)中使用RichEditor富文本组件实现文本编辑功能。
-2. 使用富文本组件的editMenuOptions属性扩展文本选择菜单。
-3. 父组件[SelectTextMenu](./src/main/ets/view/SelectTextMenu.ets)传入需要新增的菜单选项，并在点击选项后获取到当前选项和当前选中的文本信息。
+1. 进入主页后输入文字，长按选择文字后自动打开编辑菜单。
+2. 点击更多打开自定义拓展菜单。
 
 ### 实现思路
 
-1. 子组件[RichEditorComponent](./src/main/ets/component/RichEditorComponent.ets)使用富文本组件RichEditor。
+1. 子组件[RichEditorComponent](./src/main/ets/component/RichEditorComponent.ets)使用富文本组件RichEditor实现文本编辑功能。
     ```typescript
     RichEditor({ controller: this.controller })
       // TODO: 知识点：富文本组件使用editMenuOptions方法配置选中菜单
@@ -51,7 +50,7 @@
       this.initMenuOptions();
     }
     ```
-3. 父组件[SelectTextMenu](./src/main/ets/view/SelectTextMenu.ets)传入选项对象，并监听选中菜单，触发相应方法。
+3. 父组件[SelectTextMenu](./src/main/ets/view/SelectTextMenu.ets)传入选项对象，传入需要新增的菜单选项，并在点击选项后获取到当前选项和当前选中的文本信息。
     ```typescript
     @Watch('selectMenuChange') @State selectMenu: string = ''; // 当前选中的按钮选项
     @State selectText: Array<RichEditorTextSpanResult | RichEditorImageSpanResult> = []; // 当前选中的文本内容

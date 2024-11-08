@@ -30,11 +30,11 @@ const CANCEL_ROUTE_TITLE: string[] =
     'dynamicattributes/ShoppingCart', 'dynamicattributes/Details',
     'bottomdrawerslidecase/BottomDrawerSlideCase', 'danmakuplayer/DanmakuVideoDemo',
     'effectKit/MainPage', 'videoscreendirectionswitching/VideoScreenDirectionSwitching',
-    'operaterdbintaskpool/AddressBookDetail', 'operaterdbintaskpool/AddressBookEdit',
-    'videolistautoplay/VideoListAutoplay', 'imagecompression/ImageCompression',
-    'statusbaranimation/StatusBarAnimation', 'statusbaranimation/StatusBarAnimation',
-    'collapsemenu/ArticleWebComponent',
-    'groupavatar/GroupAvatarMainPage', 'groupavatar/GroupAvatarAddPage', 'immersive/ImmersiveView']; // 取消相关页面路由标题的路由信息
+    'operaterdbintaskpool/OperateRDBInTaskPoolComponent', 'videolistautoplay/VideoListAutoplay',
+    'imagecompression/ImageCompression', 'statusbaranimation/StatusBarAnimation',
+    'statusbaranimation/StatusBarAnimation', 'collapsemenu/ArticleWebComponent', 'groupavatar/GroupAvatarMainPage',
+    'groupavatar/GroupAvatarAddPage', 'immersive/ImmersiveView',
+    'containernestedslide/NewsDetailPageComponent']; // 取消相关页面路由标题的路由信息
 
 const NO_NEED_PULL_UP_KEYBOARD: string[] = ['miniplayeranimation/MiniPlayerAnimation']; // 不需要拉起键盘，取消相关页面路由标题的路由信息
 
@@ -209,7 +209,7 @@ struct EntryView {
         break;
     }
     // 重置NavMode
-    if(this.navMode !== NavMode.DefaultMode) {
+    if (this.navMode !== NavMode.DefaultMode) {
       this.navMode = NavMode.DefaultMode;
     }
   }
@@ -305,7 +305,7 @@ struct EntryView {
         // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
         DynamicsRouter.getBuilder(name).builder(param);
       }
-      .expandSafeArea([SafeAreaType.KEYBOARD, SafeAreaType.SYSTEM])
+      .expandSafeArea([SafeAreaType.KEYBOARD, SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
       .padding({
         bottom: $r('app.integer.nav_destination_padding_bottom')
       })
@@ -414,5 +414,6 @@ struct EntryView {
     .alignContent(Alignment.BottomEnd)
     .height('100%')
     .backgroundColor($r('app.color.main_background_color'))
+    .expandSafeArea([SafeAreaType.KEYBOARD, SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 }

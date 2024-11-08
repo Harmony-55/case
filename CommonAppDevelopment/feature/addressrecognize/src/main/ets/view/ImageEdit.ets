@@ -224,7 +224,7 @@ export struct ImageEdit {
     }).then(() => {
       this.param.onConfirm!(true, this.pixelMap);
     }).catch(() => {
-      this.param.onConfirm!(false, $r('app.string.crop_area_fail_text'));
+      this.param.onConfirm!(false, $r('app.string.addressrecognize_crop_area_fail_text'));
     })
   }
 
@@ -254,8 +254,8 @@ export struct ImageEdit {
   build() {
     Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center }) {
       Image(this.pixelMap)
-        .width($r('app.string.width_percent_full'))
-        .height($r('app.string.width_percent_full'))
+        .width($r('app.string.addressrecognize_width_percent_full'))
+        .height($r('app.string.addressrecognize_width_percent_full'))
         .objectFit(ImageFit.Contain)
       // 蒙层
       Canvas(this.canvasContext2)
@@ -294,34 +294,34 @@ export struct ImageEdit {
           }
         })
       Row() {
-        Text($r('app.string.cancel_button'))
-          .width($r('app.integer.length_forty'))
-          .height($r('app.integer.length_forty'))
+        Text($r('app.string.addressrecognize_cancel_button'))
+          .width($r('app.integer.addressrecognize_length_forty'))
+          .height($r('app.integer.addressrecognize_length_forty'))
           .fontColor(Color.White)
           .onClick(() => {
             this.cancel();
           })
-        Text($r('app.string.complete_button'))
-          .width($r('app.integer.length_forty'))
-          .height($r('app.integer.length_forty'))
+        Text($r('app.string.addressrecognize_complete_button'))
+          .width($r('app.integer.addressrecognize_length_forty'))
+          .height($r('app.integer.addressrecognize_length_forty'))
           .fontColor(Color.White)
           .onClick(() => {
             this.clipImage();
           })
       }
-      .margin({ top: $r('app.integer.length_ten') })
-      .width($r('app.string.width_percent_full'))
-      .height($r('app.string.image_edit_bottom_percent'))
+      .margin({ top: $r('app.integer.addressrecognize_length_ten') })
+      .width($r('app.string.addressrecognize_width_percent_full'))
+      .height($r('app.string.addressrecognize_image_edit_bottom_percent'))
       .padding({
-        left: $r('app.integer.length_thirty'),
-        right: $r('app.integer.length_thirty'),
-        top: $r('app.integer.length_twenty'),
+        left: $r('app.integer.addressrecognize_length_thirty'),
+        right: $r('app.integer.addressrecognize_length_thirty'),
+        top: $r('app.integer.addressrecognize_length_twenty'),
         bottom: this.param.data.bottomHeight + CommonConstants.BOTTOM_MARGIN
       })
       .justifyContent(FlexAlign.SpaceBetween)
     }
-    .width($r('app.string.width_percent_full'))
-    .height($r('app.string.size_percent_ninety'))
+    .width($r('app.string.addressrecognize_width_percent_full'))
+    .height($r('app.string.addressrecognize_size_percent_ninety'))
     .backgroundColor($r('sys.color.black'))
   }
 }

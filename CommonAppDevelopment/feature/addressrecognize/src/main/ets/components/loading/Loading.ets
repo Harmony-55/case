@@ -20,10 +20,10 @@ import { GlobalContext } from './GlobalContext'
 export function customDialogBuilder(content: string | Resource) {
   Column() {
     LoadingProgress()
-      .width($r('app.integer.bottom_row_height'))
-      .height($r('app.integer.bottom_row_height'))
+      .width($r('app.integer.addressrecognize_bottom_row_height'))
+      .height($r('app.integer.addressrecognize_bottom_row_height'))
     Text(content)
-      .fontSize($r('app.integer.font_size_16'))
+      .fontSize($r('app.integer.addressrecognize_font_size_16'))
   }
   .backgroundColor(Color.Transparent)
   .justifyContent(FlexAlign.Center)
@@ -38,7 +38,7 @@ export function loading(msg: string | Resource): Promise<number> {
   const that = GlobalContext.getContext().getObject('UIContext') as UIContext;
   let result = promptAction.openCustomDialog({
     backgroundColor: Color.Transparent,
-    maskColor: $r('app.color.loading_mask_color'),
+    maskColor: $r('app.color.addressrecognize_loading_mask_color'),
     autoCancel: false,
     builder: customDialogBuilder.bind(that, msg),
   })

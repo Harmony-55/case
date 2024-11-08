@@ -16,16 +16,13 @@
 import { SceneModuleInfo } from '@ohos/functionalscenes';
 import { DynamicsRouter, FoldableRouter } from '@ohos/dynamicsrouter/Index';
 import { display, window } from '@kit.ArkUI';
+import { waterFlowData } from '../data/WaterFlowData';
 
 @Component
 export struct HomePageSwiper {
   @Consume('pageStack') pageStack: NavPathStack;
   @State currentIndex: number = 0;
-  @State swiperData: SceneModuleInfo[] = [
-    new SceneModuleInfo($r("app.media.swipercomponent_mp_chart"), 'MpChart图表实现案例', "barchart/BarChartPage", '三方库', 1),
-    new SceneModuleInfo($r("app.media.swipercomponent_lottie"), 'Lottie动画', "lottieview/LottieView", '三方库', 1),
-    new SceneModuleInfo($r("app.media.swipercomponent_component_tack"), '滚动吸顶效果实现案例', "componentstack/ComponentStack", 'UI'),
-  ];
+  @State swiperData: SceneModuleInfo[] = [];
   @Consume('swiperDisplayCount') swiperDisplayCount: number;
   @StorageProp('windowSize') windowSize: window.Size = {
     width: display.getDefaultDisplaySync().width,
@@ -33,6 +30,12 @@ export struct HomePageSwiper {
   };
   // 从AppStorage中获取设别类别，判断是否为折叠屏
   isFoldable: boolean | undefined = AppStorage.get('isFoldable');
+
+  aboutToAppear(): void {
+    for (let index = 0; index < 3; index++) {
+      this.swiperData.push(waterFlowData[index])
+    }
+  }
 
   build() {
     Swiper() {
@@ -44,14 +47,20 @@ export struct HomePageSwiper {
           .borderRadius($r('app.integer.swiper_border_radius'))
           .onClick(() => {
             // 判断当前路由栈最后一个路由是否与当前跳转路由相同,相同则不跳转
-            if(DynamicsRouter.navPathStack.getIndexByName(dataItem.appUri)[0] === 0) {
+            if (DynamicsRouter.navPathStack.getIndexByName(dataItem.appUri)[0] === 0) {
               return;
             }
             // 点击轮播图Item时，根据点击的模块信息，将页面放入路由栈
             FoldableRouter.pushUri(dataItem.appUri, dataItem.param);
           })
-          .padding(this.isFoldable ? { left: $r('app.integer.swiper_image_foldable_padding1'), right: $r('app.integer.swiper_image_foldable_padding1') } :
-            { left: $r('app.integer.swiper_image_foldable_padding2'), right: $r('app.integer.swiper_image_foldable_padding2') })
+          .padding(this.isFoldable ? {
+            left: $r('app.integer.swiper_image_foldable_padding1'),
+            right: $r('app.integer.swiper_image_foldable_padding1')
+          } :
+            {
+              left: $r('app.integer.swiper_image_foldable_padding2'),
+              right: $r('app.integer.swiper_image_foldable_padding2')
+            })
       })
     }
     .id("MainSwiper")

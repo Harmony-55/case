@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { logger } from '@ohos/common';
+import { logger } from '../utils/Logger';
 import { CategoryContact, Contact } from './Contact';
 
 // Basic implementation of IDataSource to handle data listener
@@ -129,9 +129,10 @@ export class ContactDataSource extends BasicDataSource<CategoryContact> {
   // 存储数据到懒加载数据源中
   pushDataItem(categoryArray: Array<string>, data: Contact): void {
     let index = categoryArray.indexOf(data.category);
+    console.log(`myindex: ${index}`)
     // 当前分组是否已存在
     if (index !== -1) {
-      // 当前分组不存在
+      // 当前分组存在
       this.ContactList[index].itemsContact.push(data);
       this.notifyDataChange(index);
     } else {

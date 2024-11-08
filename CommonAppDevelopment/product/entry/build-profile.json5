@@ -164,7 +164,12 @@
           "@ohos/patternlock",
           "@ohos/selecttextmenu",
           "@ohos/shareimagepage",
-          "@ohos/immersive"
+          "@ohos/immersive",
+          "@ohos/containernestedslide",
+          "@ohos/healthchart",
+          "@ohos/backgroundblur",
+          "@ohos/pipwindow",
+          "@ohos/clockin"
         ]
       }
     }

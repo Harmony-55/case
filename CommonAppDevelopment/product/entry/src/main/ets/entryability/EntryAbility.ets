@@ -35,8 +35,6 @@ import {
   setTopAbilityID,
   removeUIContext
 } from '@ohos/etswrapper/Index';
-// 引用异常处理模块
-import { eventSubscription } from '@ohos/applicationexception/Index';
 import { preloadSOByTaskPool } from '@ohos/nativerawfile/Index';
 import { GlobalContext } from '@ohos/danmakuflamemaster';
 import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
@@ -82,8 +80,6 @@ export default class EntryAbility extends UIAbility {
     }
     // 绑定上下文信息
     AppStorage.setOrCreate('context', this.context);
-    // 事件订阅(获取上次异常退出信息)
-    eventSubscription();
     /**
      * 在Ability的onCreate周期函数中和后续的应用声明周期函数中可以使用TaskPool子线程预加载so库，后续通过句柄调用库中的native方法。
      * 此处在Ability的onCreate周期函数中使用TaskPool子线程预加载so库，加载完成后在nativerawfile模块中使用。
@@ -139,12 +135,12 @@ export default class EntryAbility extends UIAbility {
       });
     } else {
       // 加载应用入口页面
-      windowStage.loadContent('pages/AdvertisingPage', this.storage, (err, data) => {
+      windowStage.loadContent('pages/AdvertisingPage', (err, data) => {
         if (err.code) {
           logger.info(TAG, 'Failed to load the content. Cause:', JSON.stringify(err));
           return;
         }
-        addUIContext(this.abilityID, windowStage); // napi封装ets
+        addUIContext(this.abilityID, this.mWindow); // napi封装ets
         logger.info(TAG, 'Succeeded in loading the content. Data:', JSON.stringify(data));
       });
     }

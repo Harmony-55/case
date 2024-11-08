@@ -17,32 +17,22 @@ import { webview } from '@kit.ArkWeb';
 
 /**
  * Web沉浸式适配
- * 1、设置顶部绘制延伸到状态栏
- * 2、设置Web绘制延伸到导航条
- * 3、设置网页元素避让导航条
+ * 1、设置Web绘制延伸至状态栏和导航条
+ * 2、设置网页元素避让导航条
  */
 @Component
 export struct WebImmersive {
   controller: webview.WebviewController = new webview.WebviewController();
+  @Consume navPathStack: NavPathStack;
 
   build() {
     Column() {
-      Text($r('app.string.web_immersive_adaption'))
-        .textAlign(TextAlign.Center)
-        .width('100%')
-        .fontSize($r('app.integer.integer_40'))
-        .fontColor(Color.Black)
-        .height('10%')
-
       Web({ src: $rawfile('web_immersive.html'), controller: this.controller })
         .width('100%')
-        .height('90%')
-         // 设置Web绘制延伸到导航条
-        .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
+        .layoutWeight(1)// 设置Web绘制延伸到状态栏和导航条
+        .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
     }
-    .width('100%').height('100%')
-    .backgroundColor($r('app.color.immersive_background_color'))
-    // 设置顶部绘制延伸到状态栏
-    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP])
+    .width('100%')
+    .height('100%')
   }
 }

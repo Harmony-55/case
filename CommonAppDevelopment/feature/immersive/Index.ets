@@ -14,10 +14,10 @@
  */
 export { NavImmersive } from './src/main/ets/view/NavImmersive';
 
-export { ListImmersive } from './src/main/ets/view/ListImmersive';
-
 export { WebImmersive } from './src/main/ets/view/WebImmersive';
 
 export { ImmersiveDialog } from './src/main/ets/dialog/ImmersiveDialog';
+
+export { FullScreenImmersive } from './src/main/ets/view/FullScreenImmersive';
 
 export * from './src/main/ets/generated/RouterBuilder';

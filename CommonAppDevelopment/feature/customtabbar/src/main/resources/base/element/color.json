@@ -2,7 +2,11 @@
   "color": [
     {
       "name": "custom_tab_selected_text_color",
-      "value": "#E6304F"
+      "value": "#0091FF"
+    },
+    {
+      "name": "custom_tab_text_color",
+      "value": "#6D7278"
     }
   ]
 }
