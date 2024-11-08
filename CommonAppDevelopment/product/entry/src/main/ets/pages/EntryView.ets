@@ -43,10 +43,12 @@ export const FULL_SCREEN_ROUTE = ['foldablescreencases/MusicPlayerPage', 'mediaf
   'videoscreendirectionswitching/VideoScreenDirectionSwitching', 'collapsemenu/ArticleWebComponent']; // 需要全屏的路由信息
 
 const LAYOUT_WEIGHT: number = 1; // layoutWeight值
+let storage = LocalStorage.getShared(); // 从卡片处点击时获取的LocalStorage
 
-@Entry
+@Entry(storage) // 获取从卡片处点击时的LocalStorage，用于跳转具体案例名称
 @Component
 struct EntryView {
+  @LocalStorageLink('formNavigationRouter') formRouter: string = '';
   // Navigation路由栈,控制页面跳转
   @Provide('pageStack') pageStack: NavPathStack = DynamicsRouter.navPathStack;
   // TODO:需求：路由栈信息，待后续封装路由管理HAR
@@ -77,13 +79,6 @@ struct EntryView {
   private readonly OPEN_EMULATOR_TOAST_DURATION: number = 2000; // 模拟器打开应用toast提示时长
   private isFoldable: boolean = false; // 是否为折叠屏
 
-  onPageShow(): void {
-    let shareImageUri: string | undefined = AppStorage.get('imageUri')
-    if (shareImageUri !== '' && shareImageUri !== undefined) {
-      DynamicsRouter.pushUri('shareimagepage/ShareImagePage')
-    }
-  }
-
   aboutToAppear(): void {
     // 存储初始数据用于搜索筛选
     AppStorage.setOrCreate('listData', this.listData);
@@ -111,6 +106,27 @@ struct EntryView {
         message: $r('app.string.app_open_emulator_toast_msg'),
         duration: this.OPEN_EMULATOR_TOAST_DURATION
       });
+    }
+  }
+
+  onPageShow(): void {
+    let shareImageUri: string | undefined = AppStorage.get('imageUri');
+    if (shareImageUri !== '' && shareImageUri !== undefined) {
+      DynamicsRouter.pushUri('shareimagepage/ShareImagePage');
+    }
+    // 从卡片进入页面时判断具体跳转页面
+    if (this.formRouter) {
+      waterFlowData.forEach((item: SceneModuleInfo) => {
+        let index = item.appUri.indexOf(this.formRouter);
+        if (index > -1) {
+          if (DynamicsRouter.appRouterStack.slice(-1)[0].name !== item.appUri) {
+            DynamicsRouter.clear();
+            DynamicsRouter.pushUri(item.appUri);
+          }
+          return;
+        }
+      })
+      this.formRouter = '';
     }
   }
 
