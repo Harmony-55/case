@@ -80,6 +80,11 @@ struct EntryView {
   onPageShow(): void {
     let shareImageUri: string | undefined = AppStorage.get('imageUri')
     if (shareImageUri !== '' && shareImageUri !== undefined) {
+      for (let index = 0; index < DynamicsRouter.appRouterStack.length; index++) {
+        if (DynamicsRouter.appRouterStack[index].name === 'shareimagepage/ShareImagePage') {
+          return
+        }
+      }
       DynamicsRouter.pushUri('shareimagepage/ShareImagePage')
     }
   }
