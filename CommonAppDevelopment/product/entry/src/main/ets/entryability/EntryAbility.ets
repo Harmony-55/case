@@ -53,6 +53,9 @@ export default class EntryAbility extends UIAbility {
   // napi封装ets
   abilityID: string = generateAbilityID();
   private mWindow!: window.Window;
+  private selectPage: string = '';
+  private currentWindowStage: window.WindowStage | null = null;
+  private storage: LocalStorage = new LocalStorage();
 
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
     systemShare.getSharedData(want)
@@ -63,6 +66,12 @@ export default class EntryAbility extends UIAbility {
         });
       })
     logger.info(TAG, '%{public}s', 'Ability onCreate');
+    // 桌面卡片判断跳转内容
+    if (want?.parameters?.params) {
+      // want.parameters.params 对应 postCardAction() 中 params 内容
+      let params: Record<string, Object> = JSON.parse(want.parameters.params as string);
+      this.selectPage = params.targetPage as string;
+    }
     DynamicsRouter.routerInit({
       libPrefix: "@ohos", mapPath: "routerMap"
     }, this.context);
@@ -91,20 +100,51 @@ export default class EntryAbility extends UIAbility {
     logger.info(TAG, '%{public}s', 'Ability onDestroy');
   }
 
+  // 如果UIAbility已在后台运行，在收到Router事件后会触发onNewWant生命周期回调
+  onNewWant(want: Want, launchParam: AbilityConstant.LaunchParam): void {
+    if (want.parameters!['ability.params.stream'] !== undefined) {
+      AppStorage.setOrCreate('imageUri', want.parameters!["ability.params.stream"].toString());
+    }
+    if (want?.parameters?.params) {
+      // want.parameters.params 对应 postCardAction() 中 params 内容
+      let params: Record<string, Object> = JSON.parse(want.parameters.params as string);
+      this.selectPage = params.targetPage as string;
+    }
+    if (this.currentWindowStage !== null) {
+      //  存在窗口时点击卡片后进行页面跳转
+      this.onWindowStageCreate(this.currentWindowStage);
+    }
+  }
+
   onWindowStageCreate(windowStage: window.WindowStage): void {
     // Main window is created, set main page for this ability
     logger.info(TAG, '%{public}s', 'Ability onWindowStageCreate');
     this.mWindow = windowStage.getMainWindowSync();
+    // 判断是否存在窗口可进行页面跳转
+    if (this.currentWindowStage === null) {
+      this.currentWindowStage = windowStage;
+    }
+    //  点击卡片后进行页面跳转
+    if (this.selectPage) {
+      this.storage.setOrCreate('formNavigationRouter', this.selectPage);
+      windowStage.loadContent('pages/EntryView', this.storage, (err, data) => {
+        if (err.code) {
+          logger.info(TAG, 'Failed to load the content. Cause:', JSON.stringify(err));
+          return;
+        }
+      });
+    } else {
+      // 加载应用入口页面
+      windowStage.loadContent('pages/AdvertisingPage', (err, data) => {
+        if (err.code) {
+          logger.info(TAG, 'Failed to load the content. Cause:', JSON.stringify(err));
+          return;
+        }
+        addUIContext(this.abilityID, this.mWindow); // napi封装ets
+        logger.info(TAG, 'Succeeded in loading the content. Data:', JSON.stringify(data));
+      });
+    }
 
-    // 加载应用入口页面
-    windowStage.loadContent('pages/AdvertisingPage', (err, data) => {
-      if (err.code) {
-        logger.info(TAG, 'Failed to load the content. Cause:', JSON.stringify(err));
-        return;
-      }
-      addUIContext(this.abilityID, this.mWindow); // napi封装ets
-      logger.info(TAG, 'Succeeded in loading the content. Data:', JSON.stringify(data));
-    });
     setTopAbilityID(this.abilityID, windowStage); // napi封装ets
 
     let windowClass: window.Window | undefined = undefined;
@@ -215,12 +255,6 @@ export default class EntryAbility extends UIAbility {
     // Ability has back to background
     logger.info(TAG, '%{public}s', 'Ability onBackground');
     AppStorage.set('imageUri', undefined)
-  }
-
-  onNewWant(want: Want, launchParam: AbilityConstant.LaunchParam): void {
-    if (want.parameters!['ability.params.stream'] !== undefined) {
-      AppStorage.setOrCreate('imageUri', want.parameters!["ability.params.stream"].toString());
-    }
   }
 
   // TODO: 知识点：检测当前的深浅模式是否发生变化，刷新状态栏
