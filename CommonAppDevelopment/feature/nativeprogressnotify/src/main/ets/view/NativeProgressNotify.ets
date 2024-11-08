@@ -14,25 +14,14 @@
  */
 
 import naitiveprogressnotify from 'libnativeprogressnotify.so';
+import { logger } from '../utils/Logger';
 import { NativeProgressNotifyConstants } from '../constants/NativeProgressNotifyConstants';
 
-/**
- * 功能描述: 本示例介绍如何通过自定义native侧下载方法startDownload将Native的进度信息实时同步到ArkTS侧的功能。
- *
- * 推荐场景: Native侧进度信息需要实时同步到ArkTS侧的场景
- *
- * 核心组件:
- * 1. 自定义native侧下载方法startDownload
- *
- * 实现步骤：
- * 1. 前端进度条使用Progress绘制。
- * 2. JS侧调用Native侧方法，并传入用于接收下载进度的回调函数，在该回调函数中更改状态变量。
- * 3. Naitive侧使用std::thread创建子线程执行模拟下载的任务。
- * 4. Native侧模拟下载的线程中，每100ms执行一次uv_queue_work；向eventloop事件堆栈push异步任务。
- * 5. 在模拟下载任务的子线程中，调用napi_call_function来执行Arkts回调，向Arkts侧传递进度信息。
- */
+const TAG = 'nativeprogressnotify';
+const COLUMN_SPACE: number = 10;
+
 @Component
-export struct NativeProgressNotifyComponent {
+export struct ProgressNotifyComponent {
   private START_DOWNLOAD: string = "Start Download";
   private DOWNING: string = "Downloading";
   private PROGRESS_START: number = 0;
@@ -42,13 +31,13 @@ export struct NativeProgressNotifyComponent {
   @State buttonText: string = this.START_DOWNLOAD;
 
   build() {
-    Column({ space: 10 }) {
+    Column({ space: COLUMN_SPACE }) {
       // TODO 知识点：进度信息使用Progress组件进行显示
       Progress({ value: this.progress, total: 100, type: ProgressType.Ring })
-        .width($r("app.integer.nativeprogressnotify_progress_size"))
-        .height($r("app.integer.nativeprogressnotify_progress_size"))
+        .width($r('app.integer.nativeprogressnotify_progress_size'))
+        .height($r('app.integer.nativeprogressnotify_progress_size'))
         .animation({ duration: NativeProgressNotifyConstants.PROGRESS_ANIMATION_DURATION, curve: Curve.Ease })
-        .style({ strokeWidth: 15 })
+        .style({ strokeWidth: $r('app.integer.nativeprogressnotify_strokeWidth') })
       Text(`当前下载进度：${this.progress}%`)
       Button(this.buttonText)
         .onClick(() => {
@@ -57,8 +46,7 @@ export struct NativeProgressNotifyComponent {
             if (data === this.PROGRESS_START || data === this.PROGRESS_END) {
               this.buttonEnabled = true;
               this.buttonText = this.START_DOWNLOAD;
-            }
-            else {
+            } else {
               if (this.buttonEnabled) {
                 this.buttonEnabled = false;
               }
@@ -67,7 +55,7 @@ export struct NativeProgressNotifyComponent {
               }
             }
             this.progress = data;
-            console.info("[NativeProgressNotify]progress:" + this.progress);
+            logger.info(TAG, '[NativeProgressNotify]progress:' + this.progress);
           })
         })
         .enabled(this.buttonEnabled)
@@ -77,4 +65,3 @@ export struct NativeProgressNotifyComponent {
     .height('100%')
   }
 }
-

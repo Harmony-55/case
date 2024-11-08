@@ -19,6 +19,7 @@ import { NativeProgressNotifyComponent } from "./view/NativeProgressNotify";
 @Component
 export struct NativeProgressNotify {
   build() {
-    NativeProgressNotifyComponent();
+    ProgressNotifyComponent()
   }
 }
+

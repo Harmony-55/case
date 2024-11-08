@@ -10,6 +10,8 @@ endif()
 
 include_directories(${NATIVERENDER_ROOT_PATH}
                     ${NATIVERENDER_ROOT_PATH}/include)
-
-add_library(nativeprogressnotify SHARED hello.cpp)
+add_library(nativeprogressnotify SHARED
+    napi_init.cpp
+    progressnotify/progress_notify.cpp
+)
 target_link_libraries(nativeprogressnotify PUBLIC libace_napi.z.so libuv.so libhilog_ndk.z.so)

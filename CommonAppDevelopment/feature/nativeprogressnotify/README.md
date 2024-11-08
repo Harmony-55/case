@@ -18,8 +18,8 @@
 1. 前端进度条使用Progress绘制
     ```typescript
     Progress({ value: this.progress, total: 100, type: ProgressType.Ring })
-        .width($r("app.integer.progress_size"))
-        .height($r("app.integer.progress_size"))
+        .width($r('app.integer.progress_size'))
+        .height($r('app.integer.progress_size'))
         .animation({ duration: NativeProgressNotifyConstants.PROGRESS_ANIMATION_DURATION, curve: Curve.Ease })
         .style({ strokeWidth: 15 })
     ```
@@ -27,7 +27,7 @@
    ```typescript
    naitiveprogressnotify.startDownload((data: number) => {
        this.progress = data;
-       console.info("[NativeProgressNotify]progress:" + this.progress);
+       logger.info(TAG, '[NativeProgressNotify]progress:' + this.progress);
    })
    ```
 1. Naitive侧使用std::thread创建子线程执行模拟下载的任务
@@ -62,6 +62,9 @@
    |   |---NativeProgressNotifyContants.ets         // 常量
    |---view
    |   |---NativeProgressNotify.ets                 // 视图层
+   |---src\main\cpp\progressnotify
+   |   |---progress_notify.h                        // native层-业务逻辑
+   |   |---progress_notify.cpp                      // native层-业务逻辑
    ```
 
 ### 模块依赖
