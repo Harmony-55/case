@@ -92,6 +92,12 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 **下面是详细的案例列表：**
 
+#### 163.桌面卡片实现案例 （1108更新）
+
+本示例使用[卡片](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/arkts-ui-widget-V5)详细列举了卡片开发的大部分功能，如使用postCardAction接口快速拉起卡片提供方应用的指定UIAbility，通过message事件刷新卡片内容等，为开发者提供了卡片功能的开发与展示。[详细说明文档](./CommonAppDevelopment/doc/CASES_CARD.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/cases_card.gif" width="200">
+
 #### 162.地图定位打卡案例 （1106更新）
 
 本示例使用[geoLocationManager](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-geolocationmanager-V5)进行地理位置定位和地理信息获取，并利用[MapComponent](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/map-mapcomponent-V5)组件展示地图，添加用户位置和打卡范围，通过计算用户位置和打卡中心点的距离判断用户是否处于打卡区域，实现了打卡功能。[详细说明文档](./CommonAppDevelopment/feature/clockin/README.md)
