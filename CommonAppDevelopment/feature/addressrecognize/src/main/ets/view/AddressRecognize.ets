@@ -112,60 +112,6 @@ export struct AddressRecognize {
   }
 
   /**
-   * 保存地址
-   */
-  saveAddress(): void {
-    if (!this.name || this.name === '') {
-      promptAction.showToast({
-        message: $r('app.string.addressrecognize_name_null_msg'),
-        duration: CommonConstants.TOAST_DURATION,
-        textColor: Color.Red
-      });
-      return;
-    }
-    if (!this.phone || this.phone === '') {
-      promptAction.showToast({
-        message: $r('app.string.addressrecognize_tel_null_msg'),
-        duration: CommonConstants.TOAST_DURATION,
-        textColor: Color.Red
-      });
-      return;
-    }
-    if (!this.address || this.address === '') {
-      promptAction.showToast({
-        message: $r('app.string.addressrecognize_address_null_msg'),
-        duration: CommonConstants.TOAST_DURATION,
-        textColor: Color.Red
-      });
-      return;
-    }
-    promptAction.showToast({
-      message: $r('app.string.addressrecognize_save_success'),
-      duration: CommonConstants.TOAST_DURATION,
-      textColor: Color.Green
-    });
-  }
-
-  /**
-   * 智能识别
-   */
-  doEntityRecognition(): void {
-    textProcessing.getEntity(this.recognizeText, {
-      entityTypes: [EntityType.NAME, EntityType.PHONE_NO, EntityType.LOCATION]
-    }).then(result => {
-      this.formatEntityResult(result);
-    }).catch((err: BusinessError) => {
-      console.error(`getEntity errorCode: ${err.code} errorMessage: ${err.message}`);
-      promptAction.showToast({
-        message: $r('app.string.addressrecognize_recognize_fail_text'),
-        duration: CommonConstants.TOAST_DURATION
-      });
-      //清除loading
-      clearLoading(this.loadingId);
-    })
-  }
-
-  /**
    * 识别图片转文字
    * @param pixelMap
    */
@@ -206,6 +152,78 @@ export struct AddressRecognize {
         clearLoading(this.loadingId);
       }
     }, CommonConstants.TOAST_DURATION);
+  }
+
+  /**
+   * 智能识别
+   */
+  doEntityRecognition(): void {
+    textProcessing.getEntity(this.recognizeText, {
+      entityTypes: [EntityType.NAME, EntityType.PHONE_NO, EntityType.LOCATION]
+    }).then(result => {
+      this.formatEntityResult(result);
+    }).catch((err: BusinessError) => {
+      console.error(`getEntity errorCode: ${err.code} errorMessage: ${err.message}`);
+      promptAction.showToast({
+        message: $r('app.string.addressrecognize_recognize_fail_text'),
+        duration: CommonConstants.TOAST_DURATION
+      });
+      //清除loading
+      clearLoading(this.loadingId);
+    })
+  }
+
+  /**
+   * 识别文本
+   */
+  recognizeAddress(): void {
+    if (!this.recognizeText) {
+      promptAction.showToast({
+        message: $r('app.string.addressrecognize_address_recognize_toast'),
+        duration: CommonConstants.TOAST_DURATION,
+        textColor: Color.Red
+      });
+      return;
+    }
+    loading($r('app.string.addressrecognize_recognize_text')).then((loadingId) => {
+      this.loadingId = loadingId;
+      this.doEntityRecognition();
+    });
+  }
+
+  /**
+   * 保存地址
+   */
+  saveAddress(): void {
+    if (!this.name || this.name === '') {
+      promptAction.showToast({
+        message: $r('app.string.addressrecognize_name_null_msg'),
+        duration: CommonConstants.TOAST_DURATION,
+        textColor: Color.Red
+      });
+      return;
+    }
+    if (!this.phone || this.phone === '') {
+      promptAction.showToast({
+        message: $r('app.string.addressrecognize_tel_null_msg'),
+        duration: CommonConstants.TOAST_DURATION,
+        textColor: Color.Red
+      });
+      return;
+    }
+    if (!this.address || this.address === '') {
+      promptAction.showToast({
+        message: $r('app.string.addressrecognize_address_null_msg'),
+        duration: CommonConstants.TOAST_DURATION,
+        textColor: Color.Red
+      });
+      return;
+    }
+    promptAction.showToast({
+      message: $r('app.string.addressrecognize_save_success'),
+      duration: CommonConstants.TOAST_DURATION,
+      textColor: Color.Green
+    });
   }
 
   /**
@@ -257,6 +275,28 @@ export struct AddressRecognize {
   }
 
   /**
+   * 选择图库照片
+   */
+  imagePicker(): void {
+    // 选择选项
+    const photoSelectOptions = new photoAccessHelper.PhotoSelectOptions();
+    // 过滤选择媒体文件类型为IMAGE
+    photoSelectOptions.MIMEType = photoAccessHelper.PhotoViewMIMETypes.IMAGE_TYPE;
+    // 选择媒体文件的最大数目
+    photoSelectOptions.maxSelectNumber = 1;
+    const photoViewPicker = new photoAccessHelper.PhotoViewPicker();
+    photoViewPicker.select(photoSelectOptions).then((photoSelectResult: photoAccessHelper.PhotoSelectResult) => {
+      let uris = photoSelectResult.photoUris;
+      if (uris.length > 0) {
+        // 打开照片裁剪弹窗
+        this.openSnapshotEditDialog(uris[0]);
+      }
+    }).catch((err: BusinessError) => {
+      console.error(`Invoke photoViewPicker.select failed, code is ${err.code}, message is ${err.message}`);
+    })
+  }
+
+  /**
    * 格式化识别结果
    * @param entities
    */
@@ -289,46 +329,6 @@ export struct AddressRecognize {
     setTimeout(() => {
       clearLoading(this.loadingId);
     }, CommonConstants.TOAST_DURATION)
-  }
-
-  /**
-   * 选择图库照片
-   */
-  imagePicker(): void {
-    // 选择选项
-    const photoSelectOptions = new photoAccessHelper.PhotoSelectOptions();
-    // 过滤选择媒体文件类型为IMAGE
-    photoSelectOptions.MIMEType = photoAccessHelper.PhotoViewMIMETypes.IMAGE_TYPE;
-    // 选择媒体文件的最大数目
-    photoSelectOptions.maxSelectNumber = 1;
-    const photoViewPicker = new photoAccessHelper.PhotoViewPicker();
-    photoViewPicker.select(photoSelectOptions).then((photoSelectResult: photoAccessHelper.PhotoSelectResult) => {
-      let uris = photoSelectResult.photoUris;
-      if (uris.length > 0) {
-        // 打开照片裁剪弹窗
-        this.openSnapshotEditDialog(uris[0]);
-      }
-    }).catch((err: BusinessError) => {
-      console.error(`Invoke photoViewPicker.select failed, code is ${err.code}, message is ${err.message}`);
-    })
-  }
-
-  /**
-   * 识别文本
-   */
-  recognizeAddress(): void {
-    if (!this.recognizeText) {
-      promptAction.showToast({
-        message: $r('app.string.addressrecognize_address_recognize_toast'),
-        duration: CommonConstants.TOAST_DURATION,
-        textColor: Color.Red
-      });
-      return;
-    }
-    loading($r('app.string.addressrecognize_recognize_text')).then((loadingId) => {
-      this.loadingId = loadingId;
-      this.doEntityRecognition();
-    });
   }
 
   build() {
@@ -393,7 +393,10 @@ export struct AddressRecognize {
                     .fontSize($r('app.integer.addressrecognize_font_size_12'))
                     .fontColor(Color.Black)
                 }
-                .padding({ left: $r('app.integer.addressrecognize_padding_6'), right: $r('app.integer.addressrecognize_padding_6') })
+                .padding({
+                  left: $r('app.integer.addressrecognize_padding_6'),
+                  right: $r('app.integer.addressrecognize_padding_6')
+                })
                 .height($r('app.integer.addressrecognize_recognize_button_height'))
 
               }
@@ -490,7 +493,10 @@ export struct AddressRecognize {
       }
       .justifyContent(FlexAlign.End)
     }
-    .padding({ left: $r('app.integer.addressrecognize_padding_24'), right: $r('app.integer.addressrecognize_padding_24') })
+    .padding({
+      left: $r('app.integer.addressrecognize_padding_24'),
+      right: $r('app.integer.addressrecognize_padding_24')
+    })
     .backgroundColor(Color.White)
     .height($r('app.string.addressrecognize_width_percent_full'))
   }
@@ -587,6 +593,9 @@ struct TitleBar {
       })
     }
     .width($r('app.string.addressrecognize_width_percent_full'))
-    .padding({ left: $r('app.integer.addressrecognize_padding_12'), right: $r('app.integer.addressrecognize_padding_12') })
+    .padding({
+      left: $r('app.integer.addressrecognize_padding_12'),
+      right: $r('app.integer.addressrecognize_padding_12')
+    })
   }
 }
