@@ -13,109 +13,147 @@
  * limitations under the License.
  */
 
-import { ImmersiveDialog } from "../dialog/ImmersiveDialog";
-import { ListImmersive } from "./ListImmersive";
-import { WebImmersive } from "./WebImmersive";
+import { promptAction } from "@kit.ArkUI";
+import { WebImmersive } from "../../../../Index";
+import { GoodsList } from "../components/GoodsList";
+import { GoodsDetails } from "./GoodsDetails";
 
 /**
  * 功能描述：开发应用沉浸式效果主要指通过调整状态栏、应用界面和导航条的显示效果来减少状态栏导航条等系统界面的突兀感，从而使用户获得最佳的UI体验。
- *         本模块分别针对Navigation、列表滑动、Web页、底部弹框等场景实现了沉浸式适配。
+ *         本模块分别针对Navigation、滚动、Web页、底部弹框等场景实现了沉浸式适配。
  *
  * 核心组件:
- * 1. NavImmersive: Navigation场景沉浸式适配
+ * 1. NavImmersive: Navigation场景沉浸式适配和滚动场景沉浸式适配
  * 2. WebImmersive: Web场景沉浸式适配
- * 3. ListImmersive: 列表滑动场景沉浸式适配
- * 4. ImmersiveDialog: 底部弹框沉浸式适配
+ * 3. ImmersiveDialog: 底部弹框沉浸式适配
  *
  * 实现步骤:
- * 1. 通过组件属性expandSafeArea设置父布局绘制延伸至状态栏和导航条
- * 2. 使用WebImmersive组件展示Web场景沉浸式
- * 3. 使用ListImmersive组件展示列表滑动场景沉浸式
+ * 1. 通过组件属性expandSafeArea设置需要沉浸式的组件绘制延伸至状态栏和导航条
+ * 2. 使用NavImmersive组件展示Navigation场景沉浸式和滚动场景沉浸式
+ * 3. 使用WebImmersive组件展示Web场景沉浸式
  * 4. 使用ImmersiveDialog展示底部弹框场景沉浸式
  */
+const COLUM_SPACE: number = 10; // 各组件间的间隔
+const IMAGE_ASPECT_RATIO: number = 1; // 图片的宽高比
+const LAYOUT_WEIGHT: number = 1; // 自适应占满父容器Column剩余空间
+const OPACITY: number = 0.6; // 字体设置透明度
+
 @Component
 export struct NavImmersive {
   @Provide navPathStack: NavPathStack = new NavPathStack();
 
-  // 底部弹框
-  dialogController: CustomDialogController | null = new CustomDialogController({
-    builder: ImmersiveDialog(),
-    cancel: () => {
-      this.dialogController?.close();
-    },
-    isModal: false,
-    alignment: DialogAlignment.Bottom,
-    customStyle: true
-  });
-
   @Builder
   pageMap(name: string) {
     NavDestination() {
-      if (name === 'WebImmersive') {
+      if (name === 'goodsDetail') {
+        GoodsDetails()
+      } else if (name === 'WebImmersive') {
         WebImmersive()
-      } else if (name === 'ListImmersive') {
-        ListImmersive()
       }
     }
     .hideTitleBar(true)
   }
 
   build() {
-    Stack() {
+    Column() {
       Navigation(this.navPathStack) {
-        Column({ space: 30 }) {
-          // title
-          Text($r('app.string.immersive_adaption'))
-            .fontSize($r('app.integer.integer_40'))
-            .fontColor(Color.Black)
-            .margin({ bottom: $r('app.integer.integer_50') })
-          // 跳转至Web场景沉浸式
-          Button($r('app.string.web_immersive_adaption'))
-            .onClick(() => {
-              this.navPathStack.pushPathByName("WebImmersive", null);
+        Column({ space: COLUM_SPACE }) {
+
+          Flex({ justifyContent: FlexAlign.SpaceBetween }) {
+            Image($r("app.media.immersive_logo"))
+              .width($r("app.integer.immersive_image_width"))
+              .aspectRatio(IMAGE_ASPECT_RATIO)
+
+            Image($r("app.media.immersive_scan"))
+              .width($r("app.integer.immersive_image_width"))
+              .aspectRatio(IMAGE_ASPECT_RATIO)
+              .onClick(() => {
+                promptAction.showToast({ message: $r("app.string.immersive_mode_other_function") });
+              })
+          }
+          .width('100%')
+          .height($r("app.integer.immersive_flex_height"))
+          .margin({ top: $r("app.integer.immersive_flex_margin_top") })
+
+          Row() {
+            Image($r("app.media.immersive_search"))
+              .width($r("app.integer.immersive_search_image_width"))
+              .aspectRatio(IMAGE_ASPECT_RATIO)
+              .margin({ left: $r("app.integer.immersive_search_image_margin_left") })
+
+            Text($r("app.string.immersive_search_text"))
+              .opacity(OPACITY)
+              .fontColor($r("app.color.immersive_black_font_color"))
+              .margin({ left: $r("app.integer.immersive_text_margin_left") })
+          }
+          .width('100%')
+          .height($r("app.integer.immersive_row_height"))
+          .backgroundColor($r("app.color.immersive_search_bg_color"))
+          .borderRadius($r("app.integer.immersive_row_border_radius"))
+          .onClick(() => {
+            promptAction.showToast({ message: $r("app.string.immersive_mode_other_function") });
+          })
+
+        }
+        .padding({
+          left: $r("app.integer.immersive_column_padding"),
+          right: $r("app.integer.immersive_column_padding"),
+          bottom: $r("app.integer.immersive_column_padding")
+        })
+        .backgroundColor($r("app.color.immersive_column_bg_color"))
+        .width('100%')
+        // 设置顶部绘制延伸至状态栏
+        .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP])
+
+        Scroll() {
+          Column() {
+            Column() {
+              Image($r("app.media.immersive_light_mode_banner"))
+                .width("100%")
+                .height($r("app.integer.immersive_banner_height"))
+                .borderRadius($r("app.integer.immersive_banner_border_radius"))
+                .onClick(() => {
+                  this.navPathStack.pushPathByName('WebImmersive', false);
+                })
+
+              Text($r("app.string.immersive_new_product_text"))
+                .fontColor($r("app.color.immersive_white_font_color"))
+                .fontSize($r("app.integer.immersive_new_goods_font"))
+                .fontWeight(FontWeight.Bold)
+                .height($r("app.integer.immersive_new_goods_height"))
+                .width('100%')
+                .textAlign(TextAlign.Center)
+                .padding({ top: $r("app.integer.immersive_ew_goods_padding_top") })
+            }
+            .backgroundColor($r("app.color.immersive_column_bg_color"))
+            .padding({
+              left: $r("app.integer.immersive_column_padding"),
+              right: $r("app.integer.immersive_column_padding")
             })
-            .width($r('app.integer.integer_230'))
-            .type(ButtonType.Normal)
-            .backgroundColor(Color.White)
-            .height($r('app.integer.integer_50'))
-            .borderRadius($r('app.integer.integer_5'))
-            .fontColor(Color.Black)
-            .margin({ bottom: $r('app.integer.integer_20') })
-          // 跳转至列表滑动场景沉浸式
-          Button($r('app.string.list_immersive_adaption'))
-            .onClick(() => {
-              this.navPathStack.pushPathByName("ListImmersive", null);
+            .borderRadius({
+              bottomLeft: $r("app.integer.immersive_column_border_radius"),
+              bottomRight: $r("app.integer.immersive_column_border_radius")
             })
-            .width($r('app.integer.integer_230'))
-            .type(ButtonType.Normal)
-            .backgroundColor(Color.White)
-            .height($r('app.integer.integer_50'))
-            .borderRadius($r('app.integer.integer_5'))
-            .fontColor(Color.Black)
-            .margin({ bottom: $r('app.integer.integer_20') })
-          // 打开底部弹框，展示底部弹框场景沉浸式
-          Button($r('app.string.dialog_immersive_adaption'))
-            .onClick(() => {
-              this.dialogController?.open();
-            })
-            .width($r('app.integer.integer_230'))
-            .type(ButtonType.Normal)
-            .backgroundColor(Color.White)
-            .height($r('app.integer.integer_50'))
-            .borderRadius($r('app.integer.integer_5'))
-            .fontColor(Color.Black)
-            .margin({ bottom: $r('app.integer.integer_20') })
-        }.alignItems(HorizontalAlign.Center)
+
+            // 引用产品列表组件
+            GoodsList()
+          }
+        }
+        .backgroundColor($r("app.color.immersive_list_bg_color"))
+        .padding({ bottom: $r("app.integer.immersive_column_padding_bottom") })
+        .width('100%')
+        .layoutWeight(LAYOUT_WEIGHT)
+        .scrollBar(BarState.Off)
+        .align(Alignment.Top)
+        // 将底部绘制延伸至导航条
+        .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
       }
       .hideTitleBar(true)
       .navDestination(this.pageMap)
-      .mode(NavigationMode.Auto)
-    }
-    .alignContent(Alignment.Center)
+      .width('100%')
+      .height('100%')
+      .mode(NavigationMode.Stack)
+    }.width('100%')
     .height('100%')
-    .width('100%')
-    .backgroundColor($r('app.color.immersive_background_color'))
-    // 将整体绘制延伸至状态栏和导航条
-    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
   }
 }

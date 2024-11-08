@@ -8,7 +8,7 @@
 
 ### 安装插件
 
-1. 通过[下载地址](case_plugin-1.0.2-Alpha.zip)下载插件zip，无需解压。
+1. 通过[下载地址](case_plugin-1.0.3-Alpha.zip)下载插件zip，无需解压。
 
 2. 在DevEco Studio中，选择左上角File→Setting。
 
@@ -43,20 +43,21 @@
 
 ## 版本号
 
+2024/11/2：v1.0.3-Alpha
+
 2024/10/26：v1.0.2-Alpha
 
 ## Releate Note
 
-v1.0.2-Alpha：
+v1.0.3-Alpha：
 
-更新ux
+1.增加版本更新功能。
 
-添加搜索功能
+2.支持在HAR中引入案例组件。
 
-修复部分已知BUG
-
+3.优化体验问题。
 
 
 ##  链接地址
 
-[下载地址](case_plugin-1.0.2-Alpha.zip)
+[下载地址](case_plugin-1.0.3-Alpha.zip)

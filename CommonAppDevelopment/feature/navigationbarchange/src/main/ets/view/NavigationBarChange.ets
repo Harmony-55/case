@@ -13,22 +13,18 @@
  * limitations under the License.
  */
 
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
-
-// 功能模块结构
-interface ItemInfo {
-  name: string
-  image: Resource
-  prompt?: string
-}
-
 /**
+ * 功能描述: 本示例介绍使用Scroll组件的滚动事件 onScroll 实现状态栏显隐变化
+ *
+ * 推荐场景: 各种软件的首页、我的等页面
+ *
+ * 核心组件:
+ * 1. Header
+ *
  * 实现步骤：
  * 1. 在置顶位置使用stack组件添加两层状态栏
  * 2. 通过获取Scroll的偏移量，计算透明度，分别对状态栏的组件设置透明度来实现状态栏的显隐变化效果
  */
-
-@AppRouter({ name: "navigationbarchange/NavigationBarChangeView" })
 @Component
 export struct NavigationBarChangeView {
   // Scroll的偏移量
@@ -38,7 +34,7 @@ export struct NavigationBarChangeView {
   // 是否在顶部的标志
   @State isTop: Boolean = true;
   // 状态栏的背景颜色
-  @State titleBackgroundColor: Resource = $r('app.color.ohos_id_color_background');
+  @State titleBackgroundColor: Resource = $r('app.color.navigationbarchange_color_background');
   // 透明度默认值
   private opacityDefaultValue: number = 1;
   // 透明度计算基数
@@ -131,7 +127,7 @@ export struct NavigationBarChangeView {
       })
 
       // 添加置顶状态栏
-      Header({headOpacity: this.headOpacity, titleBackgroundColor: $r('app.color.ohos_id_color_background'), isTop: false});
+      Header({headOpacity: this.headOpacity, titleBackgroundColor: $r('app.color.navigationbarchange_color_background'), isTop: false});
       // 添加置顶状态栏
       Header({headOpacity: this.opacityDefaultValue, titleBackgroundColor: $r('app.color.navigationbarchange_transparent_color'), isTop: true});
     }
@@ -202,4 +198,11 @@ struct  Header{
     .justifyContent(FlexAlign.SpaceAround)
     .backgroundColor(this.titleBackgroundColor)
   }
+}
+
+// 功能模块结构
+interface ItemInfo {
+  name: string
+  image: Resource
+  prompt?: string
 }

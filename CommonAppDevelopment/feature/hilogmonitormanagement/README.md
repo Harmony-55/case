@@ -109,7 +109,7 @@
     it(BUNDLE + '_startAbility', 0, async (done: Function) => {
       logger.info(TAG, BUNDLE + '_startAbility start')
       let want: Want = {
-        bundleName: 'com.north.commonappdevelopment',
+        bundleName: 'com.north.cases',
         abilityName: 'EntryAbility'
       };
       delegator.startAbility(want, (err) => {

@@ -15,6 +15,7 @@
 
 import { display, router, window } from '@kit.ArkUI';
 import { DEFAULT_WINDOW_SIZE } from '@ohos/dynamicsrouter';
+import { waterFlowData } from '../data/WaterFlowData';
 
 const OFFSET_RIGHT_LEN = 320; // 按键靠近右侧屏幕距离
 
@@ -30,6 +31,8 @@ struct TransitionsAnimation {
 
   // 页面显示时打开定时器
   onPageShow() {
+    // 列表数据提前排序
+    waterFlowData.sort((a, b) => b.serialNumber - a.serialNumber)
     this.changeFullScreen(true);
     this.timer = setInterval(() => {
       this.pageCountDown--;

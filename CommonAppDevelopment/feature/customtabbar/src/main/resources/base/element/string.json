@@ -6,15 +6,15 @@
     },
     {
       "name": "custom_tab_news",
-      "value": "新品"
+      "value": "新闻"
     },
     {
-      "name": "custom_tab_community",
-      "value": "社区"
+      "name": "custom_tab_video",
+      "value": "视频"
     },
     {
-      "name": "custom_tab_shopping_cart",
-      "value": "购物车"
+      "name": "custom_tab_friend",
+      "value": "朋友圈"
     },
     {
       "name": "custom_tab_mine",

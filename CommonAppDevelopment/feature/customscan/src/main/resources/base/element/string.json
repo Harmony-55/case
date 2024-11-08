@@ -37,8 +37,28 @@
       "value": "20%"
     },
     {
+      "name": "custom_scan_10_percent",
+      "value": "10%"
+    },
+    {
       "name": "custom_scan_toast_sys_pic",
       "value": "相册功能待开发"
+    },
+    {
+      "name": "custom_scan_access_tips",
+      "value": "请在“设置”>“应用和元服务”>“通用开发范例”>“权限”中开启“相机”权限。"
+    },
+    {
+      "name": "custom_scan_cancel",
+      "value": "取消"
+    },
+    {
+      "name": "custom_scan_access_setting",
+      "value": "前往设置"
+    },
+    {
+      "name": "Scan_barcode_tips_callback",
+      "value": "扫描到多个码，请选择一个打开"
     }
   ]
 }

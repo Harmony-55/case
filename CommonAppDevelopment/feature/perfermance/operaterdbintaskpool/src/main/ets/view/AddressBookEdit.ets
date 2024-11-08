@@ -14,7 +14,6 @@
  * limitations under the License.
  */
 
-import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter';
 import { Contact, ParamObject } from '../model/Contact';
 import { common } from '@kit.AbilityKit';
 import { taskPoolExecuteInsert, taskPoolExecuteUpdate } from './TaskPool';
@@ -24,18 +23,26 @@ import { CommonConstants } from '../constant/CommonConstant';
 
 const context: common.Context = getContext(this).getApplicationContext();
 
-@AppRouter({ name: "operaterdbintaskpool/AddressBookEdit", hasParam: true })
+interface AddressBookEditParam {
+  contact: Contact;
+  addCallback: (contact: Contact) => void;
+  editCallback: (contact: Contact) => void;
+}
+
+@Builder
+export function AddressBookEditBuilder(name: string, param: AddressBookEditParam) {
+  AddressBookEdit({ contact: param.contact, editCallback: param.editCallback, addCallback: param.addCallback });
+}
+
 @Component
 export struct AddressBookEdit {
-  private contact: Contact | undefined =
-    (DynamicsRouter.navPathStack.getParamByName("operaterdbintaskpool/AddressBookEdit")[0] as ParamObject).contact as Contact;
-  private editCallback: (contact: Contact) => void =
-    (DynamicsRouter.navPathStack.getParamByName("operaterdbintaskpool/AddressBookEdit")[0] as ParamObject).editCallback;
-  private addCallback: (contact: Contact) => void =
-    DynamicsRouter.navPathStack.getParamByName("operaterdbintaskpool/AddressBookEdit")[0] as (contact: Contact) => void;
+  private contact?: Contact;
+  private editCallback?: (contact: Contact) => void;
+  private addCallback?: (contact: Contact) => void;
   private isEdit: boolean = this.contact?.id ? true : false;
   private result: Contact = new Contact();
   @State isShow: boolean = false;
+  @Consume pageInfos: NavPathStack;
   // 通讯录操作弹框
   dialogController: CustomDialogController = new CustomDialogController({
     builder: TipsDialog({
@@ -51,18 +58,23 @@ export struct AddressBookEdit {
         action: () => {
           // 点击完成
           if (this.isEdit) {
+            if (isEqual(this.contact, this.result)) {
+              promptAction.showToast({ message: $r('app.string.operate_rdb_in_taskpool_no_modify_prompt_text') })
+              return;
+            }
             // 更新数据操作
             taskPoolExecuteUpdate(context, this.result).then(() => {
-              DynamicsRouter.popAppRouter()
+              this.pageInfos.pop();
               // 数据库更新成功后 操作列表数据源回调
-              this.editCallback(this.result)
+              this.editCallback!(this.result)
             });
           } else {
             // 单条数据插入操作
             taskPoolExecuteInsert(context, this.result).then(() => {
-              DynamicsRouter.popAppRouter()
+              this.pageInfos.pop();
+              console.log(`add taskpool successfully`)
               // 数据库插入成功后 操作列表数据源回调
-              this.addCallback(this.result)
+              this.addCallback!(this.result)
             });
 
           }
@@ -83,7 +95,7 @@ export struct AddressBookEdit {
           .height($r("app.integer.operate_rdb_in_taskpool_arrow_left_height"))
       }
       .onClick(() => {
-        DynamicsRouter.popAppRouter();
+        this.pageInfos.pop();
       })
       .justifyContent(FlexAlign.Center)
       .width($r("app.integer.operate_rdb_in_taskpool_arrow_left_background_width"))
@@ -144,15 +156,10 @@ export struct AddressBookEdit {
         } else {
           this.result.category = "#";
         }
-        if (this.contact) {
-          this.result.id = this.contact.id;
-          this.result.avatar = this.contact.avatar;
-        }
-        if (isEqual(this.result, this.contact)) {
-          promptAction.showToast({
-            message: $r("app.string.operate_rdb_in_taskpool_no_modify_prompt_text"),
-          });
-          return;
+        if (this.contact !== null) {
+          this.result.id = this.contact!.id;
+          this.result.avatar = this.contact!.avatar;
+          this.isEdit = true;
         }
         // 弹框弹出
         this.isShow = false;
@@ -170,137 +177,147 @@ export struct AddressBookEdit {
       left: $r("app.integer.operate_rdb_in_taskpool_navigation_padding_left"),
       right: $r("app.integer.operate_rdb_in_taskpool_navigation_padding_right")
     })
-    .backgroundColor($r('app.color.operate_rdb_in_taskpool_navigation_background_color'))
+    .backgroundColor(Color.White)
     .margin({ bottom: $r("app.integer.operate_rdb_in_taskpool_navigation_margin_bottom") })
     .width(CommonConstants.FULL_PERCENT)
     .height($r("app.integer.operate_rdb_in_taskpool_navigation_height"))
   }
 
   build() {
-    Column({ space: CommonConstants.COLUMN_SPACE }) {
-      this.navDestinationTitle(this.isEdit ? $r('app.string.operate_rdb_in_taskpool_navigation_edit_text') :
-      $r('app.string.operate_rdb_in_taskpool_navigation_add_text'))
+    NavDestination() {
+      Column({ space: CommonConstants.COLUMN_SPACE }) {
+        this.navDestinationTitle(this.isEdit ? $r('app.string.operate_rdb_in_taskpool_navigation_edit_text') :
+        $r('app.string.operate_rdb_in_taskpool_navigation_add_text'))
 
-      Image(this.contact?.avatar ? $rawfile(this.contact.avatar) : $r('app.media.operate_rdb_in_taskpool_portrait'))
-        .height($r('app.integer.operate_rdb_in_taskpool_avatar_height'))
-        .width($r('app.integer.operate_rdb_in_taskpool_avatar_width'))
-        .margin({ top: $r('app.integer.operate_rdb_in_taskpool_avatar_edit_view_margin_top') })
-        .backgroundColor($r('app.color.operate_rdb_in_taskpool_avatar_background_color'))
-        .border({
-          width: CommonConstants.BORDER_WIDTH_BOLD,
-          color: Color.White,
-          radius: CommonConstants.BORDER_RADIUS_FULLY
-        })
-        .onClick(() => {
-          promptAction.showToast({
-            message: $r('app.string.operate_rdb_in_taskpool_prompt_text'),
-          });
-        })
+        Image(this.contact?.avatar ? $rawfile(this.contact.avatar) : $r('app.media.operate_rdb_in_taskpool_portrait'))
+          .height($r('app.integer.operate_rdb_in_taskpool_avatar_height'))
+          .width($r('app.integer.operate_rdb_in_taskpool_avatar_width'))
+          .margin({ top: $r('app.integer.operate_rdb_in_taskpool_avatar_edit_view_margin_top') })
+          .backgroundColor($r('app.color.operate_rdb_in_taskpool_avatar_background_color'))
+          .border({
+            width: CommonConstants.BORDER_WIDTH_BOLD,
+            color: Color.White,
+            radius: CommonConstants.BORDER_RADIUS_FULLY
+          })
+          .onClick(() => {
+            promptAction.showToast({
+              message: $r('app.string.operate_rdb_in_taskpool_prompt_text'),
+            });
+          })
 
-      TextInput({ placeholder: $r('app.string.operate_rdb_in_taskpool_text_input_name'), text: this.contact?.name })
-        .placeholderColor($r('app.color.operate_rdb_in_taskpool_text_input_placeholder_color'))
-        .placeholderFont({
-          size: $r('app.integer.operate_rdb_in_taskpool_text_input_font_size'),
-          weight: FontWeight.Bold
-        })
-        .fontSize($r('app.integer.operate_rdb_in_taskpool_text_input_font_size'))
-        .fontWeight(FontWeight.Bold)
-        .fontColor($r('app.color.operate_rdb_in_taskpool_text_input_font_color'))
-        .height($r('app.integer.operate_rdb_in_taskpool_text_input_height'))
-        .borderRadius(CommonConstants.BORDER_RADIUS_MODERATE)
+        TextInput({ placeholder: $r('app.string.operate_rdb_in_taskpool_text_input_name'), text: this.contact?.name })
+          .placeholderColor($r('app.color.operate_rdb_in_taskpool_text_input_placeholder_color'))
+          .placeholderFont({
+            size: $r('app.integer.operate_rdb_in_taskpool_text_input_font_size'),
+            weight: FontWeight.Bold
+          })
+          .fontSize($r('app.integer.operate_rdb_in_taskpool_text_input_font_size'))
+          .fontWeight(FontWeight.Bold)
+          .fontColor($r('app.color.operate_rdb_in_taskpool_text_input_font_color'))
+          .height($r('app.integer.operate_rdb_in_taskpool_text_input_height'))
+          .borderRadius(CommonConstants.BORDER_RADIUS_MODERATE)
+          .margin({
+            left: $r('app.integer.operate_rdb_in_taskpool_text_input_margin_left'),
+            right: $r('app.integer.operate_rdb_in_taskpool_text_input_margin_right'),
+            top: $r('app.integer.operate_rdb_in_taskpool_text_input_margin_top')
+          })
+          .maxLength(CommonConstants.MAX_LENGTH_SHORT)
+          .backgroundColor($r('app.color.operate_rdb_in_taskpool_text_input_background_color'))
+          .onChange((value: string) => {
+            this.result.name = value;
+          })
+
+        Column() {
+          TextInput({
+            placeholder: $r('app.string.operate_rdb_in_taskpool_text_input_phone'),
+            text: this.contact?.phone
+          })
+            .placeholderColor($r('app.color.operate_rdb_in_taskpool_text_input_placeholder_color'))
+            .placeholderFont({
+              size: $r('app.integer.operate_rdb_in_taskpool_text_input_font_size'),
+              weight: FontWeight.Bold
+            })
+            .fontSize($r('app.integer.operate_rdb_in_taskpool_text_input_font_size'))
+            .fontWeight(FontWeight.Bold)
+            .fontColor($r('app.color.operate_rdb_in_taskpool_text_input_font_color'))
+            .height($r('app.integer.operate_rdb_in_taskpool_text_input_height'))
+            .maxLength(CommonConstants.MAX_LENGTH_MODERATE)
+            .borderRadius(CommonConstants.BORDER_RADIUS_MODERATE)
+            .backgroundColor($r('app.color.operate_rdb_in_taskpool_text_input_background_color'))
+            .onChange((value: string) => {
+              this.result.phone = value;
+            })
+
+          Divider()
+            .strokeWidth(CommonConstants.STROKE_WIDTH)
+            .color($r('app.color.operate_rdb_in_taskpool_text_input_devider_color'))
+            .padding({
+              left: $r('app.integer.operate_rdb_in_taskpool_text_input_devider_padding_left'),
+              right: $r('app.integer.operate_rdb_in_taskpool_text_input_devider_padding_right')
+            })
+
+          TextInput({
+            placeholder: $r('app.string.operate_rdb_in_taskpool_text_input_email'),
+            text: this.contact?.email
+          })
+            .placeholderColor($r('app.color.operate_rdb_in_taskpool_text_input_placeholder_color'))
+            .placeholderFont({
+              size: $r('app.integer.operate_rdb_in_taskpool_text_input_font_size'),
+              weight: FontWeight.Bold
+            })
+            .fontSize($r('app.integer.operate_rdb_in_taskpool_text_input_font_size'))
+            .fontWeight(FontWeight.Bold)
+            .fontColor($r('app.color.operate_rdb_in_taskpool_text_input_font_color'))
+            .height($r('app.integer.operate_rdb_in_taskpool_text_input_height'))
+            .maxLength(CommonConstants.MAX_LENGTH_LONG)
+            .borderRadius(CommonConstants.BORDER_RADIUS_MODERATE)
+            .backgroundColor($r('app.color.operate_rdb_in_taskpool_text_input_background_color'))
+            .onChange((value: string) => {
+              this.result.email = value;
+            })
+
+          Divider()
+            .strokeWidth(CommonConstants.STROKE_WIDTH)
+            .color($r('app.color.operate_rdb_in_taskpool_text_input_devider_color'))
+            .padding({
+              left: $r('app.integer.operate_rdb_in_taskpool_text_input_devider_padding_left'),
+              right: $r('app.integer.operate_rdb_in_taskpool_text_input_devider_padding_right')
+            })
+
+          TextInput({
+            placeholder: $r('app.string.operate_rdb_in_taskpool_text_input_address'),
+            text: this.contact?.address
+          })
+            .placeholderColor($r('app.color.operate_rdb_in_taskpool_text_input_placeholder_color'))
+            .placeholderFont({
+              size: $r('app.integer.operate_rdb_in_taskpool_text_input_font_size'),
+              weight: FontWeight.Bold
+            })
+            .fontSize($r('app.integer.operate_rdb_in_taskpool_text_input_font_size'))
+            .fontWeight(FontWeight.Bold)
+            .fontColor($r('app.color.operate_rdb_in_taskpool_text_input_font_color'))
+            .height($r('app.integer.operate_rdb_in_taskpool_text_input_height'))
+            .maxLength(CommonConstants.MAX_LENGTH_VERY_LONG)
+            .borderRadius(CommonConstants.BORDER_RADIUS_MODERATE)
+            .backgroundColor($r('app.color.operate_rdb_in_taskpool_text_input_background_color'))
+            .onChange((value: string) => {
+              this.result.address = value;
+            })
+        }
         .margin({
           left: $r('app.integer.operate_rdb_in_taskpool_text_input_margin_left'),
           right: $r('app.integer.operate_rdb_in_taskpool_text_input_margin_right'),
-          top: $r('app.integer.operate_rdb_in_taskpool_text_input_margin_top')
         })
-        .maxLength(CommonConstants.MAX_LENGTH_SHORT)
+        .padding({
+          top: $r('app.integer.operate_rdb_in_taskpool_text_input_padding_top'),
+          bottom: $r('app.integer.operate_rdb_in_taskpool_text_input_padding_bottom')
+        })
+        .borderRadius(CommonConstants.BORDER_RADIUS_MODERATE)
         .backgroundColor($r('app.color.operate_rdb_in_taskpool_text_input_background_color'))
-        .onChange((value: string) => {
-          this.result.name = value;
-        })
-
-      Column() {
-        TextInput({ placeholder: $r('app.string.operate_rdb_in_taskpool_text_input_phone'), text: this.contact?.phone })
-          .placeholderColor($r('app.color.operate_rdb_in_taskpool_text_input_placeholder_color'))
-          .placeholderFont({
-            size: $r('app.integer.operate_rdb_in_taskpool_text_input_font_size'),
-            weight: FontWeight.Bold
-          })
-          .fontSize($r('app.integer.operate_rdb_in_taskpool_text_input_font_size'))
-          .fontWeight(FontWeight.Bold)
-          .fontColor($r('app.color.operate_rdb_in_taskpool_text_input_font_color'))
-          .height($r('app.integer.operate_rdb_in_taskpool_text_input_height'))
-          .maxLength(CommonConstants.MAX_LENGTH_MODERATE)
-          .borderRadius(CommonConstants.BORDER_RADIUS_MODERATE)
-          .backgroundColor($r('app.color.operate_rdb_in_taskpool_text_input_background_color'))
-          .onChange((value: string) => {
-            this.result.phone = value;
-          })
-
-        Divider()
-          .strokeWidth(CommonConstants.STROKE_WIDTH)
-          .color($r('app.color.operate_rdb_in_taskpool_text_input_devider_color'))
-          .padding({
-            left: $r('app.integer.operate_rdb_in_taskpool_text_input_devider_padding_left'),
-            right: $r('app.integer.operate_rdb_in_taskpool_text_input_devider_padding_right')
-          })
-
-        TextInput({ placeholder: $r('app.string.operate_rdb_in_taskpool_text_input_email'), text: this.contact?.email })
-          .placeholderColor($r('app.color.operate_rdb_in_taskpool_text_input_placeholder_color'))
-          .placeholderFont({
-            size: $r('app.integer.operate_rdb_in_taskpool_text_input_font_size'),
-            weight: FontWeight.Bold
-          })
-          .fontSize($r('app.integer.operate_rdb_in_taskpool_text_input_font_size'))
-          .fontWeight(FontWeight.Bold)
-          .fontColor($r('app.color.operate_rdb_in_taskpool_text_input_font_color'))
-          .height($r('app.integer.operate_rdb_in_taskpool_text_input_height'))
-          .maxLength(CommonConstants.MAX_LENGTH_LONG)
-          .borderRadius(CommonConstants.BORDER_RADIUS_MODERATE)
-          .backgroundColor($r('app.color.operate_rdb_in_taskpool_text_input_background_color'))
-          .onChange((value: string) => {
-            this.result.email = value;
-          })
-
-        Divider()
-          .strokeWidth(CommonConstants.STROKE_WIDTH)
-          .color($r('app.color.operate_rdb_in_taskpool_text_input_devider_color'))
-          .padding({
-            left: $r('app.integer.operate_rdb_in_taskpool_text_input_devider_padding_left'),
-            right: $r('app.integer.operate_rdb_in_taskpool_text_input_devider_padding_right')
-          })
-
-        TextInput({
-          placeholder: $r('app.string.operate_rdb_in_taskpool_text_input_address'),
-          text: this.contact?.address
-        })
-          .placeholderColor($r('app.color.operate_rdb_in_taskpool_text_input_placeholder_color'))
-          .placeholderFont({
-            size: $r('app.integer.operate_rdb_in_taskpool_text_input_font_size'),
-            weight: FontWeight.Bold
-          })
-          .fontSize($r('app.integer.operate_rdb_in_taskpool_text_input_font_size'))
-          .fontWeight(FontWeight.Bold)
-          .fontColor($r('app.color.operate_rdb_in_taskpool_text_input_font_color'))
-          .height($r('app.integer.operate_rdb_in_taskpool_text_input_height'))
-          .maxLength(CommonConstants.MAX_LENGTH_VERY_LONG)
-          .borderRadius(CommonConstants.BORDER_RADIUS_MODERATE)
-          .backgroundColor($r('app.color.operate_rdb_in_taskpool_text_input_background_color'))
-          .onChange((value: string) => {
-            this.result.address = value;
-          })
       }
-      .margin({
-        left: $r('app.integer.operate_rdb_in_taskpool_text_input_margin_left'),
-        right: $r('app.integer.operate_rdb_in_taskpool_text_input_margin_right'),
-      })
-      .padding({
-        top: $r('app.integer.operate_rdb_in_taskpool_text_input_padding_top'),
-        bottom: $r('app.integer.operate_rdb_in_taskpool_text_input_padding_bottom')
-      })
-      .borderRadius(CommonConstants.BORDER_RADIUS_MODERATE)
-      .backgroundColor($r('app.color.operate_rdb_in_taskpool_text_input_background_color'))
     }
+    .backgroundColor(Color.White)
+    .hideTitleBar(true)
   }
 }
 

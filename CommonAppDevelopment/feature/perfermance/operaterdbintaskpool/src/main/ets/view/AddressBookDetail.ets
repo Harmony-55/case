@@ -14,7 +14,6 @@
  * limitations under the License.
  */
 
-import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 import { Contact, ParamObject } from '../model/Contact';
 import { promptAction, TipsDialog } from '@kit.ArkUI';
 import { taskPoolExecuteDelete } from './TaskPool';
@@ -23,18 +22,26 @@ import { CommonConstants } from '../constant/CommonConstant';
 
 const context: common.Context = getContext(this).getApplicationContext();
 
-@AppRouter({ name: "operaterdbintaskpool/AddressBookDetail", hasParam: true })
+interface AddressBookDetailParam {
+  contact: Contact;
+  deleteCallback: (contact: Contact) => void;
+  editCallback: (contact: Contact) => void;
+}
+
+@Builder
+export function AddressBookDetailBuilder(name: string, param: AddressBookDetailParam) {
+  AddressBookDetail({contact: param.contact, deleteCallback: param.deleteCallback, editCallback: param.editCallback})
+}
+
 @Component
 export struct AddressBookDetail {
   // 接收push转场携带的单条通讯录参数
-  private contact: Contact | undefined =
-    (DynamicsRouter.navPathStack.getParamByName("operaterdbintaskpool/AddressBookDetail")[0] as ParamObject).contact as Contact;
+  @Consume pageInfos: NavPathStack;
+  private contact?: Contact;
   // 接收push转场携带的删除回调参数
-  private deleteCallback: (contact: Contact) => void =
-    (DynamicsRouter.navPathStack.getParamByName("operaterdbintaskpool/AddressBookDetail")[0] as ParamObject).deleteCallback;
+  private deleteCallback?: (contact: Contact) => void;
   // 接收push转场携带的编辑回调参数
-  private editCallback: (contact: Contact) => void =
-    (DynamicsRouter.navPathStack.getParamByName("operaterdbintaskpool/AddressBookDetail")[0] as ParamObject).editCallback;
+  private editCallback?: (contact: Contact) => void;
   @State isShow: boolean = false;
   @State isChange: boolean = false;
   @State sourceData: Contact = new Contact();
@@ -60,8 +67,8 @@ export struct AddressBookDetail {
             taskPoolExecuteDelete(context, this.contact).then(() => {
               if (this.sourceData) {
                 // 数据库删除成功后 操作列表数据源
-                DynamicsRouter.popAppRouter()
-                this.deleteCallback(this.sourceData)
+                this.pageInfos.pop();
+                this.deleteCallback!(this.sourceData)
               }
             });
           }
@@ -87,10 +94,10 @@ export struct AddressBookDetail {
       .borderRadius(CommonConstants.BORDER_RADIUS_PROMINENT)
       .backgroundColor($r("app.color.operate_rdb_in_taskpool_navigation_button_background_color"))
       .onClick(() => {
-        DynamicsRouter.popAppRouter();
+        this.pageInfos.pop();
         if (this.isChange) {
           this.isChange = false;
-          this.editCallback(this.sourceData)
+          this.editCallback!(this.sourceData)
         }
       })
 
@@ -107,7 +114,7 @@ export struct AddressBookDetail {
           .width($r('app.integer.operate_rdb_in_taskpool_button_right_width'))
           .height($r('app.integer.operate_rdb_in_taskpool_button_right_height'))
       }
-      .backgroundColor($r('app.color.operate_rdb_in_taskpool_navigation_background_color'))
+      .backgroundColor(Color.White)
       .height($r('app.integer.operate_rdb_in_taskpool_button_right_back_ground_height'))
       .onClick(() => {
         this.isShow = true;
@@ -121,7 +128,7 @@ export struct AddressBookDetail {
     .justifyContent(FlexAlign.SpaceBetween)
     .width(CommonConstants.FULL_PERCENT)
     .height($r('app.integer.operate_rdb_in_taskpool_navigation_height'))
-    .backgroundColor($r('app.color.operate_rdb_in_taskpool_navigation_background_color'))
+    .backgroundColor(Color.White)
     .margin({ bottom: $r('app.integer.operate_rdb_in_taskpool_navigation_margin_bottom') })
   }
 
@@ -265,8 +272,10 @@ export struct AddressBookDetail {
         .onClick(() => {
           this.isShow = false;
           // 点击进入编辑页面
-          DynamicsRouter.pushUri('operaterdbintaskpool/AddressBookEdit', {
-            contact: this.contact, editCallback: (contact: Contact) => {
+          this.pageInfos.pushDestinationByName('AddressBookEdit', {
+            contact: this.contact,
+            addCallback: null,
+            editCallback: (contact: Contact) => {
               if (contact) {
                 this.sourceData = contact;
                 this.contact = contact;
@@ -315,56 +324,60 @@ export struct AddressBookDetail {
   }
 
   build() {
-    Column() {
-      // 导航栏
-      this.navDestinationTitle(this.sourceData.name)
-      if (this.sourceData.avatar) {
-        // 头像
-        Image($rawfile(this.sourceData.avatar))
-          .width($r('app.integer.operate_rdb_in_taskpool_avatar_width'))
-          .height($r('app.integer.operate_rdb_in_taskpool_avatar_height'))
-          .backgroundColor($r('app.color.operate_rdb_in_taskpool_avatar_background_color'))
-          .border({
-            width: CommonConstants.BORDER_WIDTH_BOLD,
-            color: Color.White,
-            radius: CommonConstants.BORDER_RADIUS_FULLY
-          })
-      } else {
-        // 无头像
-        Text(this.sourceData.category)
-          .fontSize($r('app.integer.operate_rdb_in_taskpool_avatar_font_size'))
-          .fontColor($r('app.color.operate_rdb_in_taskpool_detail_title_text_color'))
-          .fontWeight(FontWeight.Bolder)
+    NavDestination() {
+      Column() {
+        // 导航栏
+        this.navDestinationTitle(this.sourceData.name)
+        if (this.sourceData.avatar) {
+          // 头像
+          Image($rawfile(this.sourceData.avatar))
+            .width($r('app.integer.operate_rdb_in_taskpool_avatar_width'))
+            .height($r('app.integer.operate_rdb_in_taskpool_avatar_height'))
+            .backgroundColor($r('app.color.operate_rdb_in_taskpool_avatar_background_color'))
+            .border({
+              width: CommonConstants.BORDER_WIDTH_BOLD,
+              color: Color.White,
+              radius: CommonConstants.BORDER_RADIUS_FULLY
+            })
+        } else {
+          // 无头像
+          Text(this.sourceData.category)
+            .fontSize($r('app.integer.operate_rdb_in_taskpool_avatar_font_size'))
+            .fontColor($r('app.color.operate_rdb_in_taskpool_detail_title_text_color'))
+            .fontWeight(FontWeight.Bolder)
+            .textAlign(TextAlign.Center)
+            .backgroundColor($r('app.color.operate_rdb_in_taskpool_avatar_background_color'))
+            .width($r('app.integer.operate_rdb_in_taskpool_avatar_width'))
+            .height($r('app.integer.operate_rdb_in_taskpool_avatar_height'))
+            .border({
+              width: CommonConstants.BORDER_WIDTH_BOLD,
+              color: Color.White,
+              radius: CommonConstants.BORDER_RADIUS_FULLY
+            })
+        }
+        // 姓名
+        Text(this.sourceData.name)
+          .fontSize($r('app.integer.operate_rdb_in_taskpool_name_font_size'))
+          .fontColor($r('app.color.operate_rdb_in_taskpool_detail_content_text_color'))
+          .fontWeight(FontWeight.Medium)
           .textAlign(TextAlign.Center)
-          .backgroundColor($r('app.color.operate_rdb_in_taskpool_avatar_background_color'))
-          .width($r('app.integer.operate_rdb_in_taskpool_avatar_width'))
-          .height($r('app.integer.operate_rdb_in_taskpool_avatar_height'))
-          .border({
-            width: CommonConstants.BORDER_WIDTH_BOLD,
-            color: Color.White,
-            radius: CommonConstants.BORDER_RADIUS_FULLY
-          })
-      }
-      // 姓名
-      Text(this.sourceData.name)
-        .fontSize($r('app.integer.operate_rdb_in_taskpool_name_font_size'))
-        .fontColor($r('app.color.operate_rdb_in_taskpool_detail_content_text_color'))
-        .fontWeight(FontWeight.Medium)
-        .textAlign(TextAlign.Center)
-        .width(CommonConstants.FULL_PERCENT)
-        .height($r('app.integer.operate_rdb_in_taskpool_name_height'))
-        .margin({ top: $r('app.integer.operate_rdb_in_taskpool_name_margin_top') })
+          .width(CommonConstants.FULL_PERCENT)
+          .height($r('app.integer.operate_rdb_in_taskpool_name_height'))
+          .margin({ top: $r('app.integer.operate_rdb_in_taskpool_name_margin_top') })
 
-      this.phoneBuilder();
-      this.videoBuilder();
-      this.emailBuilder();
-      this.addressBuilder();
+        this.phoneBuilder();
+        this.videoBuilder();
+        this.emailBuilder();
+        this.addressBuilder();
+      }
+      .padding({
+        left: $r('app.integer.operate_rdb_in_taskpool_detail_padding_left'),
+        right: $r('app.integer.operate_rdb_in_taskpool_detail_padding_right')
+      })
+      .width(CommonConstants.FULL_PERCENT)
+      .height(CommonConstants.FULL_PERCENT)
     }
-    .padding({
-      left: $r('app.integer.operate_rdb_in_taskpool_detail_padding_left'),
-      right: $r('app.integer.operate_rdb_in_taskpool_detail_padding_right')
-    })
-    .width(CommonConstants.FULL_PERCENT)
-    .height(CommonConstants.FULL_PERCENT)
+    .backgroundColor(Color.White)
+    .hideTitleBar(true)
   }
 }

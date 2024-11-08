@@ -4,7 +4,8 @@
     "externalNativeOptions": {
       "path": "./src/main/cpp/CMakeLists.txt",
       "arguments": "",
-      "cppFlags": "-s"
+      "cppFlags": "-s",
+      "abiFilters": ["x86_64","arm64-v8a"]
     },
   },
   "buildOptionSet": [
