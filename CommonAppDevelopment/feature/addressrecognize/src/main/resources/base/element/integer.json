@@ -139,6 +139,14 @@
     {
       "name": "addressrecognize_item_height",
       "value": 64
+    },
+    {
+      "name": "addressrecognize_tag_padding",
+      "value": 3
+    },
+    {
+      "name": "addressrecognize_tag_radius",
+      "value": 5
     }
   ]
 }

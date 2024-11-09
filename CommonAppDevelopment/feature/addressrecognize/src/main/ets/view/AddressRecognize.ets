@@ -374,18 +374,24 @@ export struct AddressRecognize {
                   .backgroundColor(Color.Pink)
                   .margin({ left: $r('app.integer.addressrecognize_length_ten') })
                   .padding({
+                    top: $r('app.integer.addressrecognize_tag_padding'),
+                    bottom: $r('app.integer.addressrecognize_tag_padding'),
                     left: $r('app.integer.addressrecognize_length_five'),
                     right: $r('app.integer.addressrecognize_length_five')
                   })
+                  .borderRadius($r('app.integer.addressrecognize_tag_radius'))
                 Text($r('app.string.addressrecognize_default'))
                   .fontSize($r('app.integer.addressrecognize_font_size_14'))
                   .fontColor(Color.Red)
                   .backgroundColor(Color.Pink)
                   .margin({ left: $r('app.integer.addressrecognize_length_ten') })
                   .padding({
+                    top: $r('app.integer.addressrecognize_tag_padding'),
+                    bottom: $r('app.integer.addressrecognize_tag_padding'),
                     left: $r('app.integer.addressrecognize_length_five'),
                     right: $r('app.integer.addressrecognize_length_five')
                   })
+                  .borderRadius($r('app.integer.addressrecognize_tag_radius'))
                   .visibility(item.defaultFlag ? Visibility.Visible : Visibility.Hidden)
               }
               .width($r('app.string.addressrecognize_width_percent_full'))
@@ -398,6 +404,7 @@ export struct AddressRecognize {
             }
             .width($r('app.string.addressrecognize_width_percent_full'))
             .height($r('app.integer.addressrecognize_item_height'))
+            .margin({ top: 10 })
           }
         }, (_item: Address, index: number) => index.toString())
       }
@@ -412,7 +419,6 @@ export struct AddressRecognize {
     .height($r('app.string.addressrecognize_width_percent_full'))
     .bindSheet($$this.isShowPanel, this.addressPanel())
   }
-
 
   @Builder
   addressPanel() {
@@ -551,22 +557,22 @@ export struct AddressRecognize {
             .padding({ left: $r('app.integer.addressrecognize_padding_12') })
 
             Row({ space: CommonConstants.SPACE_GAP_10 }) {
-                ForEach(this.myTagList, (item: Tag, index: number) => {
-                    TagText({
-                      tagInfo: item
+              ForEach(this.myTagList, (item: Tag, index: number) => {
+                TagText({
+                  tagInfo: item
+                })
+                  .onClick(() => {
+                    this.selectTagIndex = index;
+                    item.fontColor = $r('app.color.addressrecognize_orange');
+                    item.bgColor = $r('app.color.addressrecognize_tag_bg');
+                    this.myTagList.forEach((tag, i) => {
+                      if (i !== index) {
+                        tag.bgColor = $r('app.color.addressrecognize_secondary');
+                        tag.fontColor = $r('app.color.addressrecognize_default_fon_color');
+                      }
                     })
-                      .onClick(() => {
-                        this.selectTagIndex = index;
-                        item.fontColor = $r('app.color.addressrecognize_orange');
-                        item.bgColor = $r('app.color.addressrecognize_tag_bg');
-                        this.myTagList.forEach((tag, i) => {
-                          if(i !== index) {
-                            tag.bgColor = $r('app.color.addressrecognize_secondary');
-                            tag.fontColor = $r('app.color.addressrecognize_default_fon_color');
-                          }
-                        })
-                      })
-                }, (_item: Tag) => _item.label)
+                  })
+              }, (_item: Tag) => _item.label)
 
             }
             .width($r('app.string.addressrecognize_width_percent_full'))
@@ -641,7 +647,6 @@ export struct AddressRecognize {
 
 @Component
 struct TagText {
-
   @ObjectLink tagInfo: Tag;
 
   build() {
