@@ -308,6 +308,8 @@
     // 定位打卡案例
     "@ohos/clockin": "file:../../feature/clockin",
     // 文件压缩案例
-    "@ohos/compressfile": "file:../../feature/compressfile"
+    "@ohos/compressfile": "file:../../feature/compressfile",
+    // 自定义组件复用三方库应用案例
+    "@ohos/nodepool": "file:../../feature/perfermance/nodepool"
   }
 }

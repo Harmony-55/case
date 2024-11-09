@@ -987,6 +987,20 @@
         },
         "repositoriesInfoList": [
           {
+            "name": "全局自定义组件复用三方库使用案例",
+            "id": "164",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/node_pool.gif",
+            "description": "本示例介绍全局自定义组件复用的三方库使用示例代码，主要讲解如何通过BuilderNode创建全局的自定义组件复用池，实现跨页面的组件复用。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/perfermance/nodepool/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "NodePoolComponent()",
+              "importCode": "import { NodePoolComponent } from 'nodepool';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍全局自定义组件复用的三方库使用示例代码，主要讲解如何通过BuilderNode创建全局的自定义组件复用池，实现跨页面的组件复用。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/perfermance/nodepool/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
             "name": "全局自定义组件复用实现案例",
             "id": "125",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_reusable_pool.gif",
