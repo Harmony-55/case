@@ -332,28 +332,6 @@ export struct PicturePreviewImage {
     .gesture(
       GestureGroup(
         GestureMode.Parallel,
-        // 拖动图片
-        PanGesture({ fingers: 1 })
-          .onActionUpdate((event: GestureEvent) => {
-            if (this.imageWH != ImageWH.default) {
-              if (this.eventOffsetX != event.offsetX || event.offsetY != this.eventOffsetY) {
-                this.eventOffsetX = event.offsetX;
-                this.eventOffsetY = event.offsetY;
-                this.setCrossAxis(event);
-                this.setPrincipalAxis(event);
-              }
-            }
-          })
-          .onActionEnd((event: GestureEvent) => {
-            this.imageOffsetInfo.stash();
-            this.evaluateBound();
-          })
-      ),
-    )
-    // 两根手指操作
-    .gesture(
-      GestureGroup(
-        GestureMode.Parallel,
         // 双击切换图片大小
         TapGesture({ count: 2 })
           .onAction(() => {
@@ -394,6 +372,28 @@ export struct PicturePreviewImage {
             }
             runWithAnimation(fn);
           }),
+        // 拖动图片
+        PanGesture({ fingers: 1 })
+          .onActionUpdate((event: GestureEvent) => {
+            if (this.imageWH != ImageWH.default) {
+              if (this.eventOffsetX != event.offsetX || event.offsetY != this.eventOffsetY) {
+                this.eventOffsetX = event.offsetX;
+                this.eventOffsetY = event.offsetY;
+                this.setCrossAxis(event);
+                this.setPrincipalAxis(event);
+              }
+            }
+          })
+          .onActionEnd((event: GestureEvent) => {
+            this.imageOffsetInfo.stash();
+            this.evaluateBound();
+          })
+      ),
+    )
+    // 两根手指操作
+    .gesture(
+      GestureGroup(
+        GestureMode.Parallel,
         // 双指旋转图片
         RotationGesture({ angle: this.imageRotateInfo.startAngle })
           .onActionUpdate((event: GestureEvent) => {
