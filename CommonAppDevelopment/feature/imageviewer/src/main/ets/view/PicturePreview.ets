@@ -45,7 +45,7 @@ export struct PicturePreview {
   // 背景颜色
   @State listBGColor: Color = Color.White;
   // 图片懒加载数据源
-  @State lazyImageList:CommonLazyDataSourceModel<string> = new CommonLazyDataSourceModel();
+  @State lazyImageList: CommonLazyDataSourceModel<string> = new CommonLazyDataSourceModel();
   // 当前视图下标
   private listIndex: number = 0;
   // 图片数量
@@ -55,7 +55,7 @@ export struct PicturePreview {
   // list间距
   private listSpace: number = 10;
   // list滑动动画时长
-  private listAnimationDuration:number = 500;
+  private listAnimationDuration: number = 500;
 
   // 获取图片数量和设置懒加载图片数据
   getListMaxLength() {
@@ -68,6 +68,8 @@ export struct PicturePreview {
     const WIN_SIZE = windowSizeManager.get();
     let principalAxisSize = this.listDirection === Axis.Horizontal ? WIN_SIZE.width : WIN_SIZE.height
     let principalAxisOffset = principalAxisSize * this.listIndex;
+    let space = this.listSpace * this.listIndex;
+    principalAxisOffset = principalAxisOffset + space;
     let calculatedOffset = offset + principalAxisOffset;
     this.listScroll.scrollTo({
       yOffset: this.listDirection === Axis.Horizontal ? 0 : calculatedOffset,
