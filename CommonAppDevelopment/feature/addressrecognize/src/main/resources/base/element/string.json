@@ -127,6 +127,14 @@
     {
       "name": "addressrecognize_tag",
       "value": "地址标签"
+    },
+    {
+      "name": "addressrecognize_default",
+      "value": "默认"
+    },
+    {
+      "name": "addressrecognize_default_address",
+      "value": "默认地址"
     }
   ]
 }

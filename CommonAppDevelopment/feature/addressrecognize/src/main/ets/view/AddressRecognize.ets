@@ -64,6 +64,7 @@ export struct AddressRecognize {
   @State name: string = "";
   @State textError: string = ''
   @State address: string = "";
+  @State isDefault: boolean = false;
   avoidAreaType: number = window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR;
   @State isShowPanel: boolean = false;
   //地址列表
@@ -145,7 +146,7 @@ export struct AddressRecognize {
       return;
     }
     let tag = this.selectTagIndex === -1 ? "" : this.myTagList[this.selectTagIndex].label;
-    let newAddress: Address = new Address(this.name, this.phone, this.address, tag, false);
+    let newAddress: Address = new Address(this.name, this.phone, this.address, tag, this.isDefault);
     this.myAddressList.push(newAddress);
     promptAction.showToast({
       message: $r('app.string.addressrecognize_save_success'),
@@ -351,9 +352,15 @@ export struct AddressRecognize {
               Row() {
                 Text(item.address)
                   .fontSize($r('app.integer.addressrecognize_font_size_14'))
+                Image($r('app.media.ic_public_edit'))
+                  .width($r('app.integer.addressrecognize_icon_size_lg'))
+                  .aspectRatio(1)
+                  .onClick(() => {
+
+                  })
               }
               .width($r('app.string.addressrecognize_width_percent_full'))
-              .justifyContent(FlexAlign.Start)
+              .justifyContent(FlexAlign.SpaceBetween)
 
               Row() {
                 Text(item.name)
@@ -370,6 +377,16 @@ export struct AddressRecognize {
                     left: $r('app.integer.addressrecognize_length_five'),
                     right: $r('app.integer.addressrecognize_length_five')
                   })
+                Text($r('app.string.addressrecognize_default'))
+                  .fontSize($r('app.integer.addressrecognize_font_size_14'))
+                  .fontColor(Color.Red)
+                  .backgroundColor(Color.Pink)
+                  .margin({ left: $r('app.integer.addressrecognize_length_ten') })
+                  .padding({
+                    left: $r('app.integer.addressrecognize_length_five'),
+                    right: $r('app.integer.addressrecognize_length_five')
+                  })
+                  .visibility(item.defaultFlag ? Visibility.Visible : Visibility.Hidden)
               }
               .width($r('app.string.addressrecognize_width_percent_full'))
               .margin({ top: $r('app.integer.addressrecognize_length_seven') })
@@ -527,16 +544,14 @@ export struct AddressRecognize {
           Column() {
             Row() {
               Text($r('app.string.addressrecognize_tag'))
-                .fontSize($r('app.integer.addressrecognize_icon_size_md'))
+                .fontSize($r('app.integer.addressrecognize_font_size_14'))
             }
             .width($r('app.string.addressrecognize_width_percent_full'))
             .justifyContent(FlexAlign.Start)
             .padding({ left: $r('app.integer.addressrecognize_padding_12') })
 
             Row({ space: CommonConstants.SPACE_GAP_10 }) {
-              List({ space: CommonConstants.SPACE_GAP_10, initialIndex: 0 }) {
                 ForEach(this.myTagList, (item: Tag, index: number) => {
-                  ListItem() {
                     TagText({
                       tagInfo: item
                     })
@@ -551,10 +566,27 @@ export struct AddressRecognize {
                           }
                         })
                       })
-                  }
                 }, (_item: Tag) => _item.label)
-              }
-              .listDirection(Axis.Horizontal)
+
+            }
+            .width($r('app.string.addressrecognize_width_percent_full'))
+            .margin({ top: $r('app.integer.addressrecognize_length_ten') })
+            .padding({ left: $r('app.integer.addressrecognize_padding_12') })
+            .justifyContent(FlexAlign.Start)
+
+            //默认地址
+            Row() {
+              Text($r('app.string.addressrecognize_default_address'))
+              Checkbox({
+                name: 'checkbox1',
+                group: 'checkboxGroup'
+              })
+                .select(this.isDefault)
+                .selectedColor(0xed6f21)
+                .shape(CheckBoxShape.CIRCLE)
+                .onChange((isChecked: boolean) => {
+                  this.isDefault = isChecked;
+                })
             }
             .width($r('app.string.addressrecognize_width_percent_full'))
             .margin({ top: $r('app.integer.addressrecognize_length_ten') })
@@ -569,7 +601,6 @@ export struct AddressRecognize {
           .height($r('app.integer.addressrecognize_tag_height'))
           .padding({
             top: $r('app.integer.addressrecognize_length_ten'),
-            bottom: $r('app.integer.addressrecognize_length_ten')
           })
         }
         .width($r('app.string.addressrecognize_width_percent_full'))
