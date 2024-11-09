@@ -31,10 +31,10 @@ import { PicturePreviewImage } from './PicturePreviewImage';
  * - 2. 当图片处于边缘位置可以通过 ListScroller 来进行图片预览的位移
  *
  * 二、PicturePreviewImage
- * 1. 使用matrix实现图片的缩放
- * 2. 使用offset实现组件的偏移
- * 3. 提前计算图片属性以便对组件属性进行设置
- * 4. Image.objectFile使用Cover以便图片能够超出其父组件显示（而不撑大父组件）
+ * - 1. 使用matrix实现图片的缩放
+ * - 2. 使用offset实现组件的偏移
+ * - 3. 提前计算图片属性以便对组件属性进行设置
+ * - 4. Image.objectFile使用Cover以便图片能够超出其父组件显示（而不撑大父组件）
  */
 @Component
 export struct PicturePreview {
