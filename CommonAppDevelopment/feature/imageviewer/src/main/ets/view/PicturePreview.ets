@@ -19,7 +19,7 @@ import { PicturePreviewImage } from './PicturePreviewImage';
 
 
 /**
- * 使用缩放图片组件样例
+ * 使用图片预览组件样例
  *
  * 核心组件:
  * 一. PicturePreview
