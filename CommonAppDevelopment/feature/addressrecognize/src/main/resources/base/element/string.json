@@ -97,6 +97,10 @@
       "value": "100%"
     },
     {
+      "name": "addressrecognize_size_percent_eighty",
+      "value": "80%"
+    },
+    {
       "name": "addressrecognize_size_percent_ninety",
       "value": "90%"
     },
@@ -119,6 +123,10 @@
     {
       "name": "addressrecognize_one_hundred_percent",
       "value": "100%"
+    },
+    {
+      "name": "addressrecognize_tag",
+      "value": "地址标签"
     }
   ]
 }

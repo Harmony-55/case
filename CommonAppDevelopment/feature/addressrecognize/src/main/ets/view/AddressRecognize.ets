@@ -28,6 +28,7 @@ import { DialogUtil, DialogBuilderParam, DialogTypeEnum } from '@lvnanqing/lvdia
 import { cameraPicker } from '@kit.CameraKit';
 import { camera } from '@kit.CameraKit';
 import { CommonConstants } from '../common/CommonConstants';
+import { Address, addressList, Tag, tagList } from '../models/Address';
 
 @Builder
 function imageEditDialogBuilder(param: DialogBuilderParam) {
@@ -65,6 +66,10 @@ export struct AddressRecognize {
   @State address: string = "";
   avoidAreaType: number = window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR;
   @State isShowPanel: boolean = false;
+  //地址列表
+  @State myAddressList: Array<Address> = addressList;
+  @State myTagList: Array<Tag> = tagList;
+  selectTagIndex: number = -1;
 
   aboutToAppear(): void {
     DialogUtil.setUIContext(this.getUIContext());
@@ -139,11 +144,15 @@ export struct AddressRecognize {
       });
       return;
     }
+    let tag = this.selectTagIndex === -1 ? "" : this.myTagList[this.selectTagIndex].label;
+    let newAddress: Address = new Address(this.name, this.phone, this.address, tag, false);
+    this.myAddressList.push(newAddress);
     promptAction.showToast({
       message: $r('app.string.addressrecognize_save_success'),
       duration: CommonConstants.TOAST_DURATION,
       textColor: Color.Green
     });
+    this.isShowPanel = false;
   }
 
   /**
@@ -334,12 +343,59 @@ export struct AddressRecognize {
   build() {
     Column() {
       TitleBar({ isShowPanel: $isShowPanel })
+        .height($r('app.integer.addressrecognize_title_bar_height'))
+      List() {
+        ForEach(this.myAddressList, (item: Address) => {
+          ListItem() {
+            Column() {
+              Row() {
+                Text(item.address)
+                  .fontSize($r('app.integer.addressrecognize_font_size_14'))
+              }
+              .width($r('app.string.addressrecognize_width_percent_full'))
+              .justifyContent(FlexAlign.Start)
+
+              Row() {
+                Text(item.name)
+                  .fontSize($r('app.integer.addressrecognize_font_size_14'))
+                Text(item.phone)
+                  .fontSize($r('app.integer.addressrecognize_font_size_14'))
+                  .margin({ left: $r('app.integer.addressrecognize_length_ten') })
+                Text(item.tag)
+                  .fontSize($r('app.integer.addressrecognize_font_size_14'))
+                  .fontColor(Color.Red)
+                  .backgroundColor(Color.Pink)
+                  .margin({ left: $r('app.integer.addressrecognize_length_ten') })
+                  .padding({
+                    left: $r('app.integer.addressrecognize_length_five'),
+                    right: $r('app.integer.addressrecognize_length_five')
+                  })
+              }
+              .width($r('app.string.addressrecognize_width_percent_full'))
+              .margin({ top: $r('app.integer.addressrecognize_length_seven') })
+              .justifyContent(FlexAlign.Start)
+
+              Divider()
+                .width($r('app.string.addressrecognize_width_percent_full'))
+                .margin({ top: $r('app.integer.addressrecognize_length_fifteen') })
+            }
+            .width($r('app.string.addressrecognize_width_percent_full'))
+            .height($r('app.integer.addressrecognize_item_height'))
+          }
+        }, (_item: Address, index: number) => index.toString())
+      }
+      .width($r('app.string.addressrecognize_width_percent_full'))
+      .height($r('app.string.addressrecognize_width_percent_full'))
+      .padding({
+        left: $r('app.integer.addressrecognize_length_twenty'),
+        right: $r('app.integer.addressrecognize_length_twenty')
+      })
     }
     .width($r('app.string.addressrecognize_width_percent_full'))
     .height($r('app.string.addressrecognize_width_percent_full'))
-    .justifyContent(FlexAlign.SpaceBetween)
     .bindSheet($$this.isShowPanel, this.addressPanel())
   }
+
 
   @Builder
   addressPanel() {
@@ -352,7 +408,8 @@ export struct AddressRecognize {
             .fontSize($r('app.integer.addressrecognize_font_size_16'))
             .textAlign(TextAlign.Center)
             .fontWeight(FontWeight.Medium)
-        }.width($r('app.string.addressrecognize_width_percent_full'))
+        }
+        .width($r('app.string.addressrecognize_width_percent_full'))
         .height($r('app.integer.addressrecognize_title_height'))
         .backgroundColor(Color.White)
 
@@ -393,7 +450,10 @@ export struct AddressRecognize {
                     .fontSize($r('app.integer.addressrecognize_font_size_12'))
                     .fontColor(Color.Black)
                 }
-                .padding({ left: $r('app.integer.addressrecognize_padding_6'), right: $r('app.integer.addressrecognize_padding_6') })
+                .padding({
+                  left: $r('app.integer.addressrecognize_padding_6'),
+                  right: $r('app.integer.addressrecognize_padding_6')
+                })
                 .height($r('app.integer.addressrecognize_recognize_button_height'))
 
               }
@@ -431,7 +491,6 @@ export struct AddressRecognize {
           .padding($r('app.integer.addressrecognize_padding_12'))
         }
 
-
         // 地址详情
         Column() {
           Column() {
@@ -463,11 +522,61 @@ export struct AddressRecognize {
             })
             Divider().height(CommonConstants.DIVIDER_HEIGHT).color($r('app.color.addressrecognize_divider_color'));
           }
+
+          //地址标签
+          Column() {
+            Row() {
+              Text($r('app.string.addressrecognize_tag'))
+                .fontSize($r('app.integer.addressrecognize_icon_size_md'))
+            }
+            .width($r('app.string.addressrecognize_width_percent_full'))
+            .justifyContent(FlexAlign.Start)
+            .padding({ left: $r('app.integer.addressrecognize_padding_12') })
+
+            Row({ space: CommonConstants.SPACE_GAP_10 }) {
+              List({ space: CommonConstants.SPACE_GAP_10, initialIndex: 0 }) {
+                ForEach(this.myTagList, (item: Tag, index: number) => {
+                  ListItem() {
+                    TagText({
+                      tagInfo: item
+                    })
+                      .onClick(() => {
+                        this.selectTagIndex = index;
+                        item.fontColor = $r('app.color.addressrecognize_orange');
+                        item.bgColor = $r('app.color.addressrecognize_tag_bg');
+                        this.myTagList.forEach((tag, i) => {
+                          if(i !== index) {
+                            tag.bgColor = $r('app.color.addressrecognize_secondary');
+                            tag.fontColor = $r('app.color.addressrecognize_default_fon_color');
+                          }
+                        })
+                      })
+                  }
+                }, (_item: Tag) => _item.label)
+              }
+              .listDirection(Axis.Horizontal)
+            }
+            .width($r('app.string.addressrecognize_width_percent_full'))
+            .margin({ top: $r('app.integer.addressrecognize_length_ten') })
+            .padding({ left: $r('app.integer.addressrecognize_padding_12') })
+            .justifyContent(FlexAlign.Start)
+
+            Divider()
+              .height(CommonConstants.DIVIDER_HEIGHT)
+              .color($r('app.color.addressrecognize_divider_color'))
+              .margin({ top: $r('app.integer.addressrecognize_length_ten') })
+          }
+          .height($r('app.integer.addressrecognize_tag_height'))
+          .padding({
+            top: $r('app.integer.addressrecognize_length_ten'),
+            bottom: $r('app.integer.addressrecognize_length_ten')
+          })
         }
         .width($r('app.string.addressrecognize_width_percent_full'))
         .borderRadius($r('app.integer.addressrecognize_length_ten'))
         .backgroundColor(Color.White)
       }
+      .height($r('app.string.addressrecognize_size_percent_eighty'))
 
       Blank()
 
@@ -490,9 +599,32 @@ export struct AddressRecognize {
       }
       .justifyContent(FlexAlign.End)
     }
-    .padding({ left: $r('app.integer.addressrecognize_padding_24'), right: $r('app.integer.addressrecognize_padding_24') })
+    .padding({
+      left: $r('app.integer.addressrecognize_padding_24'),
+      right: $r('app.integer.addressrecognize_padding_24')
+    })
     .backgroundColor(Color.White)
     .height($r('app.string.addressrecognize_width_percent_full'))
+  }
+}
+
+@Component
+struct TagText {
+
+  @ObjectLink tagInfo: Tag;
+
+  build() {
+    Text(this.tagInfo.label)
+      .fontSize(14)
+      .backgroundColor(this.tagInfo.bgColor)
+      .fontColor(this.tagInfo.fontColor)
+      .borderRadius(7)
+      .padding({
+        left: 12,
+        right: 12,
+        top: 7,
+        bottom: 7
+      })
   }
 }
 
@@ -587,6 +719,9 @@ struct TitleBar {
       })
     }
     .width($r('app.string.addressrecognize_width_percent_full'))
-    .padding({ left: $r('app.integer.addressrecognize_padding_12'), right: $r('app.integer.addressrecognize_padding_12') })
+    .padding({
+      left: $r('app.integer.addressrecognize_padding_12'),
+      right: $r('app.integer.addressrecognize_padding_12')
+    })
   }
 }
