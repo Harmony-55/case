@@ -22,6 +22,7 @@ import { windowSizeManager } from '../utils/Managers';
 import { RotateModel } from '../model/RotateModel';
 import { constrainOffsetAndAnimation, getImgSize, getMaxAllowedOffset, ImageWH } from '../utils/Constrain';
 
+
 // TODO：知识点：组件复用
 @Reusable
 @Component
@@ -60,10 +61,26 @@ export struct PicturePreviewImage {
   // 图片原始宽高比
   private imageWHRatio: number = 0;
   // 保存手指移动位置 -- 减少重复触发计算
-  private eventOffsetX: string = '';
-  private eventOffsetY: string = '';
+  private eventOffsetX: number = 0;
+  private eventOffsetY: number = 0;
   // 图片恢复的动画时长
   private restImageAnimation: number = 300;
+  /**
+   * 当前是否移动交叉轴
+   * - 正常拖动可以移动
+   * - 当拖动时候展示出了下一张 且 展示具体 大于 isMoveMaxOffset 时固定 交叉轴，等到下次释放后再次移动
+   */
+  private isMoveCrossAxis: boolean = true;
+  /**
+   * 最大展示下一张图片的距离
+   * - 为了控制交叉轴的移动
+   * - 添加这个数值是为了防止在移动 且 图片抵达边缘时 滑动展示下一张图片会立即固定交叉轴无法移动
+   * - - 有时候移动虽然抵达边缘后会不小心移动到一点点数据但是实际行为不是为了切换照片，但此时交叉轴固定 且 视角中看不到下一个图片被误以为卡住
+   * - - 添加 30 则为了让抵达边缘后 向next 拓展距离让用户感知到已经在切换图片行为了然后固定交叉轴
+   * - 30 为可看到 next 图片，良好的距离
+   */
+  private moveMaxOffset: 30 = 30;
+
 
   /**
    * 根据图片宽高比及窗口大小计算图片的默认宽高，即，图片最适配屏幕的大小
@@ -202,13 +219,18 @@ export struct PicturePreviewImage {
       }
     }
     this.imageListOffset = 0;
+    this.isMoveCrossAxis = true;
   }
 
   // 设置交叉轴位置
   setCrossAxis(event: GestureEvent) {
     // list当前没有在移动 &&  交叉轴时候如果没有放大也不移动
     let isScale = this.imageScaleInfo.scaleValue !== this.imageScaleInfo.defaultScaleValue;
-    if (this.imageListOffset === 0 && isScale) {
+    let listOffset = Math.abs(this.imageListOffset);
+    if(listOffset > this.moveMaxOffset){
+      this.isMoveCrossAxis = false;
+    }
+    if (this.isMoveCrossAxis && isScale) {
       // 获取交叉轴方向
       let direction: "X" | "Y" = this.listDirection === Axis.Horizontal ? "Y" : "X";
       // 获取交叉轴中对应的是 width 还是 height
@@ -309,7 +331,29 @@ export struct PicturePreviewImage {
     .height($r("app.string.imageviewer_image_item_stack_height"))
     .gesture(
       GestureGroup(
-        GestureMode.Exclusive,
+        GestureMode.Parallel,
+        // 拖动图片
+        PanGesture({ fingers: 1 })
+          .onActionUpdate((event: GestureEvent) => {
+            if (this.imageWH != ImageWH.default) {
+              if (this.eventOffsetX != event.offsetX || event.offsetY != this.eventOffsetY) {
+                this.eventOffsetX = event.offsetX;
+                this.eventOffsetY = event.offsetY;
+                this.setCrossAxis(event);
+                this.setPrincipalAxis(event);
+              }
+            }
+          })
+          .onActionEnd((event: GestureEvent) => {
+            this.imageOffsetInfo.stash();
+            this.evaluateBound();
+          })
+      ),
+    )
+    // 两根手指操作
+    .gesture(
+      GestureGroup(
+        GestureMode.Parallel,
         // 双击切换图片大小
         TapGesture({ count: 2 })
           .onAction(() => {
@@ -350,24 +394,6 @@ export struct PicturePreviewImage {
             }
             runWithAnimation(fn);
           }),
-        // 滑动图片
-        PanGesture({ fingers: 1 })
-          .onActionUpdate((event: GestureEvent) => {
-            if (this.imageWH != ImageWH.default) {
-              this.setCrossAxis(event)
-              this.setPrincipalAxis(event);
-            }
-          })
-          .onActionEnd((event: GestureEvent) => {
-            this.imageOffsetInfo.stash();
-            this.evaluateBound();
-          })
-      ),
-    )
-    // 两根手指操作
-    .gesture(
-      GestureGroup(
-        GestureMode.Parallel,
         // 双指旋转图片
         RotationGesture({ angle: this.imageRotateInfo.startAngle })
           .onActionUpdate((event: GestureEvent) => {
