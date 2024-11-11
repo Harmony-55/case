@@ -35,6 +35,9 @@ import { PicturePreviewImage } from './PicturePreviewImage';
  * - 2. 使用offset实现组件的偏移
  * - 3. 提前计算图片属性以便对组件属性进行设置
  * - 4. Image.objectFile使用Cover以便图片能够超出其父组件显示（而不撑大父组件）
+ *
+ * @param { Axis } [listDirection] - 图片预览的主轴方向， 默认水平滑动
+ * @param { string[] } imageList - 图片数据列表
  */
 @Component
 export struct PicturePreview {
