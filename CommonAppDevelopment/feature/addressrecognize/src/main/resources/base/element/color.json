@@ -21,8 +21,16 @@
       "value": "#ff5000"
     },
     {
+      "name": "addressrecognize_tag_bg",
+      "value": "#faebd7"
+    },
+    {
       "name": "addressrecognize_secondary",
       "value": "#f1f3f5"
+    },
+    {
+      "name": "addressrecognize_default_fon_color",
+      "value": "#000000"
     }
   ]
 }
