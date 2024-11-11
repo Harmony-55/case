@@ -26,6 +26,7 @@ export class CommonConstants {
   //组件间距
   static readonly SPACE_GAP_24 = 24;
   static readonly SPACE_GAP_12 = 12;
+  static readonly SPACE_GAP_10 = 10;
   static readonly SPACE_GAP_8 = 8;
   static readonly SPACE_GAP_4 = 4;
   static readonly SPACE_GAP_2 = 2;
