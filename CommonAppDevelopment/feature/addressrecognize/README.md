@@ -138,7 +138,7 @@ openSnapshotEditDialog(uri: string): void {
 }
 
 ```
-3. 加载选择的图片，使用Cavas绘制蒙层、裁剪框等。
+3. 加载选择的图片，使用Canvas绘制蒙层、裁剪框等。
 ```typescript
 Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center }) {
    Image(this.pixelMap)
@@ -321,7 +321,7 @@ addressrecognize                             // har类型
 |   |     |  |---common                        
 |   |        |    |---CommonConstants.ets    // 常量定义 
 |   |     |  |---components                        
-|   |        |    |---Loading.ets            // 全局loadding组件 
+|   |        |    |---Loading.ets            // 全局loading组件 
 |   |     |  |---models           
 |   |        |    |---Address.ets            // 地址相关实体类  
 |   |        |    |---Bean.ets               // 简单实体类 
