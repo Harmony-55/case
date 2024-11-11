@@ -1,5 +1,26 @@
 import { PicturePreview } from "../view/PicturePreview";
 
+// 图片预览使用案例
+/**
+ * 功能说明：本示例介绍使用List、LazyForEach、matrix4、组合手势实现图片预览功能
+ *
+ * 推荐场景：需要图片预览的场景
+ *
+ * 核心组件：
+ * 1. PicturePreview：实现图片预览的布局和循环设置多图预览
+ * 2. PicturePreviewImage ： 具体某个图片预览
+ *
+ * 实现步骤：
+ * 1. 数据准备：首先构建一个需要预览的图片数组
+ *  @example
+ *  @State imageList: string[] = [$r("app.media.picturepreview_image")];
+ * 2. 数据准备：创建好主轴方向
+ *  @example
+ *  @State listDirection: Axis = Axis.Horizontal;
+ * 3.构建图片预览
+ *  @example
+ *  PicturePreview({ imageList: this.imageList, listDirection: this.listDirection })
+ */
 @Component
 export struct picturePreviewSample {
   @State imageList: string[] = [];
