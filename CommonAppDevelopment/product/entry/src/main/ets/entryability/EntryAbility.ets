@@ -104,6 +104,7 @@ export default class EntryAbility extends UIAbility {
   onNewWant(want: Want, launchParam: AbilityConstant.LaunchParam): void {
     if (want.parameters!['ability.params.stream'] !== undefined) {
       AppStorage.setOrCreate('imageUri', want.parameters!["ability.params.stream"].toString());
+      return;
     }
     if (want?.parameters?.params) {
       // want.parameters.params 对应 postCardAction() 中 params 内容
