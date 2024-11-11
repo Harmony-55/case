@@ -189,12 +189,7 @@ export struct AddressRecognize {
     }
     loading($r('app.string.addressrecognize_recognize_text')).then((loadingId) => {
       this.loadingId = loadingId;
-      setTimeout(() => {
-        this.name = "张三"
-        this.address = "浙江省杭州市滨江区xx路xx号"
-        this.phone = "18888888888"
-        clearLoading(this.loadingId);
-      }, 2000);
+      this.doEntityRecognition();
     });
   }
 
@@ -203,11 +198,7 @@ export struct AddressRecognize {
    * @param pixelMap
    */
   recognizeImageToText(pixelMap: image.PixelMap) {
-    setTimeout(() => {
-      this.recognizeText = "张三 18888888888 浙江省杭州市滨江区xx路xx号"
-      clearLoading(this.loadingId);
-    }, 2000);
-    /*if (!pixelMap) {
+    if (!pixelMap) {
       promptAction.showToast({
         message: $r('app.string.addressrecognize_recognize_image_fail_text'),
         duration: CommonConstants.TOAST_DURATION
@@ -242,7 +233,7 @@ export struct AddressRecognize {
         // 清除loading
         clearLoading(this.loadingId);
       }
-    }, CommonConstants.TOAST_DURATION);*/
+    }, CommonConstants.TOAST_DURATION);
   }
 
   /**
