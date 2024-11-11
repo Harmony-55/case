@@ -28,7 +28,7 @@ const CANCEL_ROUTE_TITLE: string[] =
     'foldablescreencases/MusicPlayerPage', 'pageflip/PageFlip',
     'secondfloorloadanimation/SecondFloorLoadAnimation', 'diggingholescreen/DiggingHoleScreen',
     'dynamicattributes/ShoppingCart', 'dynamicattributes/Details',
-    'bottomdrawerslidecase/BottomDrawerSlideCase', 'danmakuplayer/DanmakuVideoDemo',
+    'bottomdrawerslidecase/BottomDrawerSlideComponent', 'danmakuplayer/DanmakuVideoDemo',
     'effectKit/MainPage', 'videoscreendirectionswitching/VideoScreenDirectionSwitching',
     'operaterdbintaskpool/OperateRDBInTaskPoolComponent', 'videolistautoplay/VideoListAutoplay',
     'imagecompression/ImageCompression', 'statusbaranimation/StatusBarAnimation',
