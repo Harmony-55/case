@@ -1,8 +1,20 @@
 {
   "integer": [
     {
+      "name": "addressrecognize_length_five",
+      "value": 5
+    },
+    {
+      "name": "addressrecognize_length_seven",
+      "value": 7
+    },
+    {
       "name": "addressrecognize_length_ten",
       "value": 10
+    },
+    {
+      "name": "addressrecognize_length_fifteen",
+      "value": 15
     },
     {
       "name": "addressrecognize_length_twenty",
@@ -61,6 +73,10 @@
       "value": 12
     },
     {
+      "name": "addressrecognize_font_size_14",
+      "value": 14
+    },
+    {
       "name": "addressrecognize_font_size_16",
       "value": 16
     },
@@ -107,6 +123,30 @@
     {
       "name": "addressrecognize_border_radius_md",
       "value": 8
+    },
+    {
+      "name": "addressrecognize_tag_space",
+      "value": 10
+    },
+    {
+      "name": "addressrecognize_tag_height",
+      "value": 96
+    },
+    {
+      "name": "addressrecognize_title_bar_height",
+      "value": 50
+    },
+    {
+      "name": "addressrecognize_item_height",
+      "value": 64
+    },
+    {
+      "name": "addressrecognize_tag_padding",
+      "value": 3
+    },
+    {
+      "name": "addressrecognize_tag_radius",
+      "value": 5
     }
   ]
 }
