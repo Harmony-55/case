@@ -18,11 +18,13 @@ import { windowSizeManager } from "./Managers";
 import { OffsetModel } from '../model/OffsetModel';
 import { runWithAnimation } from './FuncUtils';
 
-// 图片是按照哪个数据适配
-export enum ImageWH {
-  width = 'width',
-  height = 'height',
-  default = 'default'
+/**
+ * 图片适配类型
+ */
+export enum ImageFitType {
+  TYPE_WIDTH = 'width',
+  TYPE_HEIGHT = 'height',
+  TYPE_DEFAULT = 'default'
 }
 
 
@@ -31,7 +33,7 @@ export enum ImageWH {
  */
 export interface ConstrainOffsetAndAnimation_type {
   // 此次计算的方向 宽或者高
-  dimensionWH: ImageWH,
+  dimensionWH: ImageFitType,
 
   // 此次图片的默认尺寸
   imageDefaultSize: image.Size,
@@ -95,9 +97,9 @@ function isToggle(offset: number, WIN_SIZE: number, imageSize: number, scale: nu
 }
 
 // 查询当前是尺寸
-export function getImgSize(imageSize: image.Size, rotate: number, dimensionWH: ImageWH.width | ImageWH.height): number {
+export function getImgSize(imageSize: image.Size, rotate: number, dimensionWH: ImageFitType.TYPE_WIDTH | ImageFitType.TYPE_HEIGHT): number {
   const isStandardRotation = [90, 270].includes(Math.abs(rotate % 360));
-  const Key = isStandardRotation ? (dimensionWH == ImageWH.width ? ImageWH.height : ImageWH.width) : dimensionWH;
+  const Key = isStandardRotation ? (dimensionWH == ImageFitType.TYPE_WIDTH ? ImageFitType.TYPE_HEIGHT : ImageFitType.TYPE_WIDTH) : dimensionWH;
   // return px2vp(imageSize[Key])
   return imageSize[Key]
 }
@@ -112,7 +114,7 @@ export function getImgSize(imageSize: image.Size, rotate: number, dimensionWH: I
  *    如果是 info.dimensionWH 是 "height" 返回值为 [ 上边超出， 下边超出]
  */
 export function constrainOffsetAndAnimation(info: ConstrainOffsetAndAnimation_type): [boolean, boolean] {
-  if (info.dimensionWH === ImageWH.default) {
+  if (info.dimensionWH === ImageFitType.TYPE_DEFAULT) {
     return [false, false]
   }
   const WIN_SIZE = windowSizeManager.get();
@@ -123,7 +125,7 @@ export function constrainOffsetAndAnimation(info: ConstrainOffsetAndAnimation_ty
   const WIN_AXIS_SIZE = WIN_SIZE[info.dimensionWH];
   // 获取图片在该轴上的最后偏移量
   let CURRENT_OFFSET: number =
-    (info.imageOffsetInfo as object)[`last${info.dimensionWH == ImageWH.width ? 'X' : 'Y'}`];
+    (info.imageOffsetInfo as object)[`last${info.dimensionWH == ImageFitType.TYPE_WIDTH ? 'X' : 'Y'}`];
   // 最后的图片的偏移量需要加上list偏移量来计算
   CURRENT_OFFSET += info.imageListOffset;
   const CLAMPED_OFFSET = constrainOffset(CURRENT_OFFSET, WIN_AXIS_SIZE, IMG_SIZE, info.scaleValue);
@@ -131,7 +133,7 @@ export function constrainOffsetAndAnimation(info: ConstrainOffsetAndAnimation_ty
   if (CLAMPED_OFFSET !== CURRENT_OFFSET) {
     let updateFn =
       () => {
-        (info.imageOffsetInfo as object)[`current${info.dimensionWH == ImageWH.width ? 'X' : 'Y'}`] = CLAMPED_OFFSET;
+        (info.imageOffsetInfo as object)[`current${info.dimensionWH == ImageFitType.TYPE_WIDTH ? 'X' : 'Y'}`] = CLAMPED_OFFSET;
         // 保存当前的偏移状态
         info.imageOffsetInfo.stash();
       }
