@@ -267,6 +267,28 @@ export struct AddressRecognize {
   }
 
   /**
+   * 选择图库照片
+   */
+  imagePicker(): void {
+    // 选择选项
+    const photoSelectOptions = new photoAccessHelper.PhotoSelectOptions();
+    // 过滤选择媒体文件类型为IMAGE
+    photoSelectOptions.MIMEType = photoAccessHelper.PhotoViewMIMETypes.IMAGE_TYPE;
+    // 选择媒体文件的最大数目
+    photoSelectOptions.maxSelectNumber = 1;
+    const photoViewPicker = new photoAccessHelper.PhotoViewPicker();
+    photoViewPicker.select(photoSelectOptions).then((photoSelectResult: photoAccessHelper.PhotoSelectResult) => {
+      let uris = photoSelectResult.photoUris;
+      if (uris.length > 0) {
+        // 打开照片裁剪弹窗
+        this.openSnapshotEditDialog(uris[0]);
+      }
+    }).catch((err: BusinessError) => {
+      console.error(`Invoke photoViewPicker.select failed, code is ${err.code}, message is ${err.message}`);
+    })
+  }
+
+  /**
    * 格式化识别结果
    * @param entities
    */
@@ -299,46 +321,6 @@ export struct AddressRecognize {
     setTimeout(() => {
       clearLoading(this.loadingId);
     }, CommonConstants.TOAST_DURATION)
-  }
-
-  /**
-   * 选择图库照片
-   */
-  imagePicker(): void {
-    // 选择选项
-    const photoSelectOptions = new photoAccessHelper.PhotoSelectOptions();
-    // 过滤选择媒体文件类型为IMAGE
-    photoSelectOptions.MIMEType = photoAccessHelper.PhotoViewMIMETypes.IMAGE_TYPE;
-    // 选择媒体文件的最大数目
-    photoSelectOptions.maxSelectNumber = 1;
-    const photoViewPicker = new photoAccessHelper.PhotoViewPicker();
-    photoViewPicker.select(photoSelectOptions).then((photoSelectResult: photoAccessHelper.PhotoSelectResult) => {
-      let uris = photoSelectResult.photoUris;
-      if (uris.length > 0) {
-        // 打开照片裁剪弹窗
-        this.openSnapshotEditDialog(uris[0]);
-      }
-    }).catch((err: BusinessError) => {
-      console.error(`Invoke photoViewPicker.select failed, code is ${err.code}, message is ${err.message}`);
-    })
-  }
-
-  /**
-   * 识别文本
-   */
-  recognizeAddress(): void {
-    if (!this.recognizeText) {
-      promptAction.showToast({
-        message: $r('app.string.addressrecognize_address_recognize_toast'),
-        duration: CommonConstants.TOAST_DURATION,
-        textColor: Color.Red
-      });
-      return;
-    }
-    loading($r('app.string.addressrecognize_recognize_text')).then((loadingId) => {
-      this.loadingId = loadingId;
-      this.doEntityRecognition();
-    });
   }
 
   build() {
