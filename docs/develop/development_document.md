@@ -107,7 +107,7 @@ git remote add remote 个人仓库地址
 
 &emsp;&emsp;&emsp;&emsp;![alt text](image-6.png)
 
-&emsp;&emsp;2) 配置工程build-profule.json5。在工程build-profule.json5文件中的”modules”字段内添加har包路径。（name与har包中的src/main/module.json5的name字段同名）
+&emsp;&emsp;2) 配置工程build-profile.json5。在工程build-profile.json5文件中的”modules”字段内添加har包路径。（name与har包中的src/main/module.json5的name字段同名）
 
 &emsp;&emsp;&emsp;&emsp;![alt text](image-7.png)
 
