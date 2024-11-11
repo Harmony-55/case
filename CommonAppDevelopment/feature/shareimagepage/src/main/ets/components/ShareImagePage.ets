@@ -14,10 +14,13 @@
  */
 import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { ListDataSource } from './ListDataSource';
+import { window } from '@kit.ArkUI';
+import { common } from '@kit.AbilityKit';
 
 // 聊天item数据类型
 export interface textDetailData {
-  profilePicture: ResourceStr,// 头像
+  userId: number,
+  profilePicture: ResourceStr, // 头像
   shareImageUri?: string | undefined, // 分享的图片
   content?: ResourceStr // 聊天text内容
 }
@@ -32,21 +35,27 @@ export interface textDetailData {
 export struct ShareImagePage {
   // 聊天item数据数组
   @State textDetailData: textDetailData[] = [{
+    userId: 0,
     profilePicture: $r('app.media.photo0'),
     shareImageUri: '',
     content: $r('app.string.share_image_page_text_detail_data0')
   }, {
+    userId: 1,
     profilePicture: $r('app.media.photo1'),
     shareImageUri: '',
     content: $r('app.string.share_image_page_text_detail_data1')
   }];
   @State shareImageUri: string | undefined = ''; // 分享的图片路径
   private dataSource: ListDataSource = new ListDataSource(this.textDetailData); // lazyForeach控制器
+  @State textInputContent: string = '';
 
   aboutToAppear() {
+    let context = getContext() as common.UIAbilityContext;
+    context.windowStage.getMainWindowSync().getUIContext().setKeyboardAvoidMode(1);
     if (AppStorage.get('imageUri') !== undefined) {
       this.shareImageUri = AppStorage.get('imageUri');
       this.textDetailData.push({
+        userId: 0,
         profilePicture: $r('app.media.photo0'),
         shareImageUri: this.shareImageUri,
         content: ''
@@ -68,7 +77,10 @@ export struct ShareImagePage {
    */
   @Builder
   chatItem(data: textDetailData, index: number) {
-    Flex({ direction: index === 1 ? FlexDirection.Row : FlexDirection.RowReverse, alignItems: ItemAlign.Center }) {
+    Flex({
+      direction: data.userId === 1 ? FlexDirection.Row : FlexDirection.RowReverse,
+      alignItems: ItemAlign.Center
+    }) {
       // 用户头像
       Image(data.profilePicture)
         .objectFit(ImageFit.Fill)
@@ -134,7 +146,10 @@ export struct ShareImagePage {
             right: $r('app.integer.share_image_page_input_image_left_margin')
           })
 
-        TextInput()
+        TextInput({ text: this.textInputContent })
+          .onChange((value: string) => {
+            this.textInputContent = value;
+          })
           .width($r('app.integer.share_image_page_input_text_input_width'))
           .height($r('app.integer.share_image_page_input_text_input_height'))
           .borderRadius($r('app.integer.share_image_page_input_text_input_border_radius'))
@@ -150,6 +165,19 @@ export struct ShareImagePage {
           })
           .fontColor(Color.White)
           .backgroundColor(Color.Green)
+          .onClick(() => {
+            if (this.textInputContent !== '') {
+              this.textDetailData.push({
+                userId: 0,
+                profilePicture: $r('app.media.photo0'),
+                shareImageUri: '',
+                content: this.textInputContent
+              });
+              // 通知lazyForeach重新加载数据
+              this.dataSource.modifyAllData(this.textDetailData);
+              this.textInputContent = ''
+            }
+          })
       }
       .justifyContent(FlexAlign.SpaceBetween)
       .alignItems(VerticalAlign.Center)

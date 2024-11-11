@@ -112,7 +112,9 @@ struct EntryView {
   onPageShow(): void {
     let shareImageUri: string | undefined = AppStorage.get('imageUri');
     if (shareImageUri !== '' && shareImageUri !== undefined) {
-      DynamicsRouter.pushUri('shareimagepage/ShareImagePage');
+      if (DynamicsRouter.appRouterStack.find(item => (item.name === 'shareimagepage/ShareImagePage')) === undefined) {
+        DynamicsRouter.pushUri('shareimagepage/ShareImagePage');
+      }
     }
     // 从卡片进入页面时判断具体跳转页面
     if (this.formRouter) {
