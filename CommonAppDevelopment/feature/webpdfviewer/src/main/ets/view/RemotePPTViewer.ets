@@ -1,5 +1,4 @@
 import { webview } from '@kit.ArkWeb';
-import { promptAction } from '@kit.ArkUI';
 
 const START_VALUE: number = 0; // 指定当前进度值，初始化开始位置为0
 const TOTAL_VALUE: number = 100; // 指定进度总长，进度条总长度为100
@@ -27,7 +26,6 @@ export struct RemotePPTViewer {
         src: $rawfile(`web_ppt.html`),
         controller: this.controller
       })
-        .width(400)
         .onProgressChange((event) => {
           if (event) {
             this.remoteProgressValue = event.newProgress;
@@ -39,7 +37,7 @@ export struct RemotePPTViewer {
         .domStorageAccess(true) // 设置是否开启文档对象模型存储接口（DOM Storage API）权限，默认未开启。
         .onErrorReceive((event) => {
           if (event) {
-            promptAction.showToast({ message: event.error.getErrorInfo() });
+            console.error(`remote excel error message: ${event.error.getErrorInfo()}`)
           }
         })
     }

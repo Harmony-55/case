@@ -16,10 +16,9 @@
 import webview from '@ohos.web.webview';
 import { promptAction } from '@kit.ArkUI';
 import { AppRouter } from '@ohos/dynamicsrouter';
-import { LocalExcelViewer } from './LocalExcelViewer';
-import { LocalDocxViewer } from './LocalDocxViewer';
 import { RemotePPTViewer } from './RemotePPTViewer';
 import { RemoteExcelViewer } from './RemoteExcelViewer';
+import { listObj, MyDataSource } from './MyDataSource';
 
 /**
  * 实现步骤：
@@ -42,6 +41,18 @@ export struct WebPDFViewerComponent {
   @State fontColor: ResourceColor = $r("app.color.web_pdf_viewer_font_color") //未选中字体颜色
   @State selectedFontColor: ResourceColor = $r("app.color.web_pdf_viewer_selected_font_color") //选中字体的颜色
   private tabsController: TabsController = new TabsController();
+  private swiperController: SwiperController = new SwiperController();
+  private swiperData: MyDataSource = new MyDataSource([]);
+  private list: listObj[] = [
+    { index: 0, header: $r("app.string.web_pdf_viewer_tab_index_one_title"), comp: LocalPDFViewer },
+    { index: 1, header: $r("app.string.web_pdf_viewer_tab_index_two_title"), comp: RemotePDFViewer },
+    { index: 2, header: $r("app.string.web_viewer_excel_online"), comp: RemoteExcelViewer },
+    { index: 3, header: $r("app.string.web_viewer_ppt_online"), comp: RemotePPTViewer },
+  ];
+
+  aboutToAppear(): void {
+    this.swiperData = new MyDataSource(this.list);
+  }
 
   @Builder
   TabBuilder(index: number, name: ResourceStr) {
@@ -55,88 +66,45 @@ export struct WebPDFViewerComponent {
         .width('70%')
         .color($r("app.color.web_pdf_viewer_progress_line_color"))
         .opacity(this.tabsIndex === index ? 1 : 0)
-    }.width('100%')
+    }.width('40%')
   }
 
   build() {
     Column() {
-      Tabs({ controller: this.tabsController }) {
-        // 预览本地PDF文件
-        TabContent() {
-          LocalPDFViewer()
-        }
-        .width($r("app.string.web_pdf_viewer_tab_content_width"))
-        .backgroundColor(Color.White)
-        .tabBar(
-          this.TabBuilder(0, $r("app.string.web_pdf_viewer_tab_index_one_title"))
-        )
-
-        // 预览网络PDF文件
-        TabContent() {
-          RemotePDFViewer()
-        }
-        .width($r("app.string.web_pdf_viewer_tab_content_width"))
-        .backgroundColor(Color.White)
-        .tabBar(
-          this.TabBuilder(1, $r("app.string.web_pdf_viewer_tab_index_two_title"))
-        )
-
-        // 预览网络Excel文件
-        TabContent() {
-          RemoteExcelViewer()
-        }
-        .width($r("app.string.web_pdf_viewer_tab_content_width"))
-        .backgroundColor(Color.White)
-        .tabBar(
-          this.TabBuilder(2, $r("app.string.web_viewer_excel_online"))
-        )
-
-        // 预览本地Excel文件
-        TabContent() {
-          LocalExcelViewer()
-        }
-        .width($r("app.string.web_pdf_viewer_tab_content_width"))
-        .backgroundColor(Color.White)
-        .tabBar(
-          this.TabBuilder(3, $r("app.string.web_viewer_excel_local"))
-        )
-
-        // 预览网络word文件
-        // TabContent() {
-        //   RemoteWordViewer()
-        // }
-        // .width($r("app.string.web_pdf_viewer_tab_content_width"))
-        // .backgroundColor(Color.White)
-        // .tabBar(
-        //   this.TabBuilder(3, $r("app.string.web_viewer_docx_online"))
-        // )
-
-        //预览本地word文件
-        TabContent() {
-          LocalDocxViewer()
-        }
-        .width($r("app.string.web_pdf_viewer_tab_content_width"))
-        .backgroundColor(Color.White)
-        .tabBar(
-          this.TabBuilder(4, $r("app.string.web_viewer_docx_local"))
-        )
-
-        // 预览网络ppt文件
-        TabContent() {
-          RemotePPTViewer()
-        }
-        .width($r("app.string.web_pdf_viewer_tab_content_width"))
-        .height('95%')
-        .backgroundColor(Color.White)
-        .tabBar(
-          this.TabBuilder(5, $r("app.string.web_viewer_ppt_online"))
-        )
+      Tabs({ barPosition: BarPosition.Start, controller: this.tabsController }) {
+        ForEach(this.list, (item: listObj) =>{
+          TabContent()
+            .tabBar(this.TabBuilder(item.index, item.header))
+        })
       }
-      .barBackgroundColor(Color.White)
-      .barWidth($r("app.string.web_pdf_viewer_bar_width"))
       .scrollable(false)
-      .onChange((index: number) => {
-        this.tabsIndex = index;
+      .onTabBarClick((index: number) => {
+        this.tabsIndex = index
+        this.swiperController.changeIndex(index, true)
+      })
+      .barMode(BarMode.Scrollable)
+      .backgroundColor('#F1F3F5')
+      .height(56)
+      .width('100%')
+
+      Swiper(this.swiperController) {
+        LazyForEach(this.swiperData, (item: listObj) => {
+          if (item.index === 0) {
+            LocalPDFViewer()
+          } else if (item.index === 1) {
+            RemotePDFViewer()
+          } else if (item.index === 2) {
+            RemoteExcelViewer()
+          } else {
+            RemotePPTViewer()
+          }
+        }, (item: listObj) => item.index.toString())
+      }
+      .loop(false)
+      .disableSwipe(true)  // office自身有滑动效果，禁用swiper的效果防止冲突
+      .onAnimationStart((index: number, targetIndex: number, extraInfo: SwiperAnimationEvent) => {
+        this.tabsIndex = targetIndex
+        this.tabsController.changeIndex(targetIndex)
       })
     }
   }
