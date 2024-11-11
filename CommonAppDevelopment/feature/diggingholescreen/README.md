@@ -73,7 +73,7 @@ getBoundingRectPosition(): TextMargin {
    ```
    functionalscenes                                // har类型(默认使用har类型，如果使用hsp类型请说明原因)
    |---mainpage
-   |   |---DigginHoleScreen.ets                    // 挖孔屏适配页面
+   |   |---DiggingHoleScreen.ets                    // 挖孔屏适配页面
    ```
 
 ### 模块依赖
