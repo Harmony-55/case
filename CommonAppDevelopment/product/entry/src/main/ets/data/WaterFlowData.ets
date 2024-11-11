@@ -163,5 +163,6 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.component_instance_shared_in_pages'), '地图大头针弹窗案例', 'mapthumbtack/AddressPopUpComponent', '其他', 154, 3),
   new SceneModuleInfo($r('app.media.background_blur'), '背景模糊效果的自定义TabBar实现案例', 'backgroundblur/BackgroundBlurView', 'UI布局', 158, 2),
   new SceneModuleInfo($r('app.media.pip_window'), '视频悬浮窗', 'pipwindow/PipWindowView', '其他', 161, 2),
-  new SceneModuleInfo($r('app.media.clock_in'), '地图定位打卡案例', 'clockin/ClockInPage', '其他', 162, 2)
+  new SceneModuleInfo($r('app.media.clock_in'), '地图定位打卡案例', 'clockin/ClockInPage', '其他', 162, 2),
+  new SceneModuleInfo($r('app.media.compress_file'), '文件压缩案例', 'compressfile/CompressFileView', '其他', 164, 1)
 ]

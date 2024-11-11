@@ -92,6 +92,13 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 **下面是详细的案例列表：**
 
+#### 164.文件压缩案例（1108更新）
+
+本示例介绍在[Worker](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-worker-V5#onmessage9)子线程使用[@ohos.zlib](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-zlib-V5)
+提供的zlib.compressfile接口对沙箱目录中的文件进行压缩操作。[详细说明文档](./CommonAppDevelopment/feature/compressfile/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/compress_file.gif" width="200">
+
 #### 163.桌面卡片实现案例 （1108更新）
 
 本示例使用[卡片](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/arkts-ui-widget-V5)详细列举了卡片开发的大部分功能，如使用postCardAction接口快速拉起卡片提供方应用的指定UIAbility，通过message事件刷新卡片内容等，为开发者提供了卡片功能的开发与展示。[详细说明文档](./CommonAppDevelopment/doc/CASES_CARD.md)
@@ -106,7 +113,7 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 #### 161.视频悬浮窗 （1106更新）
 
-本示例主要介绍视频小窗口播放场景，利用媒体的AVPlayer实现视频播放以及相关操作，利用PiPWindow开启悬浮窗从而实现小窗口播放视频。
+本示例主要介绍视频小窗口播放场景，利用媒体的AVPlayer实现视频播放以及相关操作，利用PiPWindow开启悬浮窗从而实现小窗口播放视频。[详细说明文档](./CommonAppDevelopment/feature/pipwindow/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/pip_window.gif" width="200">
 
@@ -1212,6 +1219,7 @@ TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不�
    |   |---patternlock                       // 图形锁屏案例
    |   |---componentinstancesharedinpages    // 地图大头针弹窗案例
    |   |---publishmultimediaupdates          // 多媒体发布案例
+   |   |---compressfile                      // 文件压缩案例
    |---libs
    |---product 
    |   |---entry                             // 产品定制层-应用入口
