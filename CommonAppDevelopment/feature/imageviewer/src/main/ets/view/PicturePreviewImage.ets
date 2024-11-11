@@ -20,7 +20,7 @@ import { ScaleModel } from '../model/ScaleModel';
 import { runWithAnimation, simplestRotationQuarter } from '../utils/FuncUtils';
 import { windowSizeManager } from '../utils/Managers';
 import { RotateModel } from '../model/RotateModel';
-import { constrainOffsetAndAnimation, getImgSize, getMaxAllowedOffset, ImageWH } from '../utils/Constrain';
+import { constrainOffsetAndAnimation, getImgSize, getMaxAllowedOffset, ImageFitType } from '../utils/Constrain';
 
 
 /**
@@ -72,7 +72,7 @@ export struct PicturePreviewImage {
   // 图片默认大小 -- 是转化后的大小
   @State imageDefaultSize: image.Size = { width: 0, height: 0 }; // 图片默认大小，即，与屏幕大小最适配的显示大小
   // 表示当前图片是根据宽度适配还是高度适配
-  @State imageWH: ImageWH = ImageWH.default;
+  @State imageWH: ImageFitType = ImageFitType.TYPE_DEFAULT;
   // 本模块提供矩阵变换功能，可对图形进行平移、旋转和缩放等。
   @State matrix: matrix4.Matrix4Transit = matrix4.identity().copy();
   // 图片偏移信息
@@ -153,16 +153,16 @@ export struct PicturePreviewImage {
     this.imageDefaultSize = this.calcImageDefaultSize(this.imageWHRatio, windowSize);
     // 图片宽度 等于 视口宽度 则图片使用宽度适配 否则 使用 高度适配
     if (this.imageDefaultSize.width === windowSize.width) {
-      this.imageWH = ImageWH.width;
+      this.imageWH = ImageFitType.TYPE_WIDTH;
     } else {
-      this.imageWH = ImageWH.height;
+      this.imageWH = ImageFitType.TYPE_HEIGHT;
     }
     /**
      * 1.5 的基本倍数上添加 撑满全屏需要多少倍数
      * 1.5 是初始化时候给的值
      *      在1.5上面加是为了让图片可以放的更大
      */
-    this.imageScaleInfo.maxScaleValue += this.imageWH === ImageWH.width ?
+    this.imageScaleInfo.maxScaleValue += this.imageWH === ImageFitType.TYPE_WIDTH ?
       (windowSize.height / this.imageDefaultSize.height) :
       (windowSize.width / this.imageDefaultSize.width);
   }
@@ -186,7 +186,7 @@ export struct PicturePreviewImage {
    */
   evaluateBound(): void {
     const xBol = constrainOffsetAndAnimation({
-      dimensionWH: ImageWH.width,
+      dimensionWH: ImageFitType.TYPE_WIDTH,
       imageDefaultSize: this.imageDefaultSize,
       imageOffsetInfo: this.imageOffsetInfo,
       scaleValue: this.imageScaleInfo.scaleValue,
@@ -196,7 +196,7 @@ export struct PicturePreviewImage {
     });
 
     const yBol = constrainOffsetAndAnimation({
-      dimensionWH: ImageWH.height,
+      dimensionWH: ImageFitType.TYPE_HEIGHT,
       imageDefaultSize: this.imageDefaultSize,
       imageOffsetInfo: this.imageOffsetInfo,
       scaleValue: this.imageScaleInfo.scaleValue,
@@ -255,11 +255,11 @@ export struct PicturePreviewImage {
       // 获取交叉轴方向
       let direction: "X" | "Y" = this.listDirection === Axis.Horizontal ? "Y" : "X";
       // 获取交叉轴中对应的是 width 还是 height
-      let imageWH = this.listDirection === Axis.Horizontal ? ImageWH.height : ImageWH.width;
+      let imageWH = this.listDirection === Axis.Horizontal ? ImageFitType.TYPE_HEIGHT : ImageFitType.TYPE_WIDTH;
       // 获取手指在主轴移动偏移量
       let offset = event[`offset${direction}`];
       // 获取图片最后一次在主轴移动的数据
-      let lastOffset = imageWH === ImageWH.width ? this.imageOffsetInfo.lastX : this.imageOffsetInfo.lastY;
+      let lastOffset = imageWH === ImageFitType.TYPE_WIDTH ? this.imageOffsetInfo.lastX : this.imageOffsetInfo.lastY;
       // 计算当前移动后偏移量结果
       let calculatedOffset = lastOffset + offset;
       // 设置交叉轴数据
@@ -272,11 +272,11 @@ export struct PicturePreviewImage {
     // 获取主轴方向
     let direction: "X" | "Y" = this.listDirection === Axis.Horizontal ? "X" : "Y";
     // 获取主轴中对应的是 width 还是 height
-    let imageWH = this.listDirection === Axis.Horizontal ? ImageWH.width : ImageWH.height;
+    let imageWH = this.listDirection === Axis.Horizontal ? ImageFitType.TYPE_WIDTH : ImageFitType.TYPE_HEIGHT;
     // 获取手指在主轴移动偏移量
     let offset = event[`offset${direction}`];
     // 获取图片最后一次在主轴移动的数据
-    let lastOffset = imageWH === ImageWH.width ? this.imageOffsetInfo.lastX : this.imageOffsetInfo.lastY;
+    let lastOffset = imageWH === ImageFitType.TYPE_WIDTH ? this.imageOffsetInfo.lastX : this.imageOffsetInfo.lastY;
     // 获取主轴上图片的尺寸
     const IMG_SIZE = getImgSize(this.imageDefaultSize, this.imageRotateInfo.lastRotate, imageWH);
     const WIN_SIZE = windowSizeManager.get();
@@ -316,8 +316,8 @@ export struct PicturePreviewImage {
   }
 
   // 设置对应轴方向的数据
-  setCurrentOffsetXY(direction: ImageWH.width | ImageWH.height, offset: number) {
-    if (direction === ImageWH.width) {
+  setCurrentOffsetXY(direction: ImageFitType.TYPE_WIDTH | ImageFitType.TYPE_HEIGHT, offset: number) {
+    if (direction === ImageFitType.TYPE_WIDTH) {
       this.imageOffsetInfo.currentX = offset;
     } else {
       this.imageOffsetInfo.currentY = offset;
@@ -327,8 +327,8 @@ export struct PicturePreviewImage {
   build() {
     Stack() {
       Image(this.imageUrl)// TODO：知识点：宽高只根据其尺寸设置一个，通过保持宽高比来设置另一个属性
-        .width(this.imageWH === ImageWH.width ? $r("app.string.imageviewer_image_default_width") : undefined)
-        .height(this.imageWH === ImageWH.height ? $r("app.string.imageviewer_image_default_height") : undefined)
+        .width(this.imageWH === ImageFitType.TYPE_WIDTH ? $r("app.string.imageviewer_image_default_width") : undefined)
+        .height(this.imageWH === ImageFitType.TYPE_HEIGHT ? $r("app.string.imageviewer_image_default_height") : undefined)
         .aspectRatio(this.imageWHRatio)
         .objectFit(ImageFit.Cover)// TODO：知识点：保持宽高比进行缩放，可以超出父组件，以便实现多图切换的增强功能
         .autoResize(false)
@@ -396,7 +396,7 @@ export struct PicturePreviewImage {
         // 拖动图片
         PanGesture({ fingers: 1 })
           .onActionUpdate((event: GestureEvent) => {
-            if (this.imageWH != ImageWH.default) {
+            if (this.imageWH != ImageFitType.TYPE_DEFAULT) {
               if (this.eventOffsetX != event.offsetX || event.offsetY != this.eventOffsetY) {
                 this.eventOffsetX = event.offsetX;
                 this.eventOffsetY = event.offsetY;
