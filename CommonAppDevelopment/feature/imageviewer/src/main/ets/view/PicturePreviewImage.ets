@@ -23,22 +23,43 @@ import { RotateModel } from '../model/RotateModel';
 import { constrainOffsetAndAnimation, getImgSize, getMaxAllowedOffset, ImageWH } from '../utils/Constrain';
 
 
-// TODO：知识点：组件复用
+/**
+ * PicturePreviewImage
+ * 图片绘制组件
+ *
+ *
+ * 实现步骤:
+ * - 1. 使用matrix实现图片的缩放
+ * - 2. 使用offset实现组件的偏移
+ * - 3. 提前计算图片属性以便对组件属性进行设置
+ * - 4. Image.objectFile使用Cover以便图片能够超出其父组件显示（而不撑大父组件）
+ *
+ *
+ * @param { Color } listBGColor - 图片背景色
+ * @param { string } imageUrl   - 图片预览地址
+ * @param { Axis } listDirection - 图片预览的主轴方向
+ * @param { number } [TogglePercent] - 图片滑动多大距离需要切换图片，默认 0.2
+ * @param { number } [imageIndex] - 当前图片下标，默认 0
+ * @param { number } imageMaxLength - 最多几张图片， 默认 0
+ * @param { (offset: number, animationDuration?: number) => void  } [setListOffset] - 设置偏移尺寸
+ * @param { (index: number) => void } [setListToIndex] - 切换图片
+ *
+ */
 @Reusable
 @Component
 export struct PicturePreviewImage {
+  // 当前背景色
+  @Link listBGColor: Color;
+  // 图片显示的地址
+  @Require @Prop imageUrl: string = '';
+  // 图片滑动方向
+  @Require @Prop listDirection: Axis;
   // 图片滑动多大距离需要切换图片
   @Prop TogglePercent: number = 0.2;
-  // 图片滑动从哪个方向判断是否需要切换
-  @Require @Prop listDirection: Axis;
   // 当前图片下标
   @Prop imageIndex: number = 0;
   // 最多几张图片
   @Prop imageMaxLength: number = 0;
-  // 当前背景色
-  @Link listBGColor: Color;
-  // 图片显示的地址
-  @Prop imageUrl: string = '';
   // 设置偏移尺寸
   setListOffset: (offset: number, animationDuration?: number) => void =
     (offset: number, animationDuration?: number) => {};
