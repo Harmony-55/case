@@ -361,7 +361,8 @@ addressrecognize                             // har类型
 |   |        |    |---CommonConstants.ets    // 常量定义 
 |   |     |  |---components                        
 |   |        |    |---Loading.ets            // 全局loadding组件 
-|   |     |  |---models                        
+|   |     |  |---models           
+|   |        |    |---Address.ets            // 地址相关实体类  
 |   |        |    |---Bean.ets               // 简单实体类 
 |   |        |    |---ImageEditParam.ets     // 图片裁剪参数类 
 |   |     |  |---view                          

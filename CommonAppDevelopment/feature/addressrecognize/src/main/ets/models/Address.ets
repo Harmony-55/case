@@ -62,7 +62,7 @@ export class Tag {
  * 地址列表
  */
 export const addressList: Array<Address> = [
-  new Address("张三", "18888888888", "浙江省杭州市滨江区xx路xx号", "公司", true),
+  new Address("张三", "18888888888", "浙江省杭州市滨江区xx路xx号", "公司", false),
   new Address("李四", "18888888888", "福建省厦门市思明区xx路xx号", "家", false),
   new Address("王五", "18888888888", "江苏省南京市江宁区xx路xx号", "朋友", false)
 ]
