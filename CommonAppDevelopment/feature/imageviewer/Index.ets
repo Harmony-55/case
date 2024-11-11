@@ -14,18 +14,20 @@
  */
 
 // view
-export {picturePreviewSample} from './src/main/ets/picturePreviewSample/picturePreviewSample'
-export {PicturePreview} from './src/main/ets/view/PicturePreview'
-export {PicturePreviewImage} from './src/main/ets/view/PicturePreviewImage'
+export { PicturePreviewSample } from './src/main/ets/picturepreviewsample/PicturePreviewSample'
+export { PicturePreview } from './src/main/ets/view/PicturePreview'
+export { PicturePreviewImage } from './src/main/ets/view/PicturePreviewImage'
+
 // utils
-export {ImageWH,constrainOffsetAndAnimation_type,getMaxAllowedOffset,getImgSize,constrainOffsetAndAnimation} from './src/main/ets/utils/Constrain'
-export {runWithAnimation,simplestRotationQuarter} from './src/main/ets/utils/FuncUtils'
-export {windowSizeManager} from './src/main/ets/utils/Managers'
+export { ImageWH,ConstrainOffsetAndAnimation_type,getMaxAllowedOffset,getImgSize,constrainOffsetAndAnimation } from './src/main/ets/utils/Constrain'
+export { runWithAnimation, simplestRotationQuarter } from './src/main/ets/utils/FuncUtils'
+export { windowSizeManager } from './src/main/ets/utils/Managers'
+
 // model
-export {CommonLazyDataSourceModel} from './src/main/ets/model/CommonLazyDataSourceModel'
-export {OffsetModel} from './src/main/ets/model/OffsetModel'
-export {PositionModel} from './src/main/ets/model/PositionModel'
-export {RotateModel} from './src/main/ets/model/RotateModel'
-export {ScaleModel} from './src/main/ets/model/ScaleModel'
+export { CommonLazyDataSourceModel } from './src/main/ets/model/CommonLazyDataSourceModel'
+export { OffsetModel } from './src/main/ets/model/OffsetModel'
+export { PositionModel } from './src/main/ets/model/PositionModel'
+export { RotateModel } from './src/main/ets/model/RotateModel'
+export { ScaleModel } from './src/main/ets/model/ScaleModel'
 
 export * from './src/main/ets/generated/RouterBuilder';
