@@ -19,7 +19,7 @@ export { PicturePreview } from './src/main/ets/view/PicturePreview'
 export { PicturePreviewImage } from './src/main/ets/view/PicturePreviewImage'
 
 // utils
-export { ImageWH,ConstrainOffsetAndAnimation_type,getMaxAllowedOffset,getImgSize,constrainOffsetAndAnimation } from './src/main/ets/utils/Constrain'
+export { ImageFitType,ConstrainOffsetAndAnimation_type,getMaxAllowedOffset,getImgSize,constrainOffsetAndAnimation } from './src/main/ets/utils/Constrain'
 export { runWithAnimation, simplestRotationQuarter } from './src/main/ets/utils/FuncUtils'
 export { windowSizeManager } from './src/main/ets/utils/Managers'
 
