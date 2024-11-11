@@ -29,7 +29,7 @@ export enum ImageWH {
 /**
  * 计算图片的偏移解构
  */
-export interface constrainOffsetAndAnimation_type {
+export interface ConstrainOffsetAndAnimation_type {
   // 此次计算的方向 宽或者高
   dimensionWH: ImageWH,
 
@@ -106,12 +106,12 @@ export function getImgSize(imageSize: image.Size, rotate: number, dimensionWH: I
 /**
  * 用来计算 图片所需要的偏移量
  * 防止 图片超出显示视图
- * @param { constrainOffsetAndAnimation_type } info  -  所需要的数据
+ * @param { ConstrainOffsetAndAnimation_type } info  -  所需要的数据
  * @return { [boolean, boolean] }  - 返回是否移动
  *    如果是 info.dimensionWH 是 "width" 返回值为 [ 左边超出， 右边超出]
  *    如果是 info.dimensionWH 是 "height" 返回值为 [ 上边超出， 下边超出]
  */
-export function constrainOffsetAndAnimation(info: constrainOffsetAndAnimation_type): [boolean, boolean] {
+export function constrainOffsetAndAnimation(info: ConstrainOffsetAndAnimation_type): [boolean, boolean] {
   if (info.dimensionWH === ImageWH.default) {
     return [false, false]
   }
