@@ -6,7 +6,7 @@
 
 ### 效果图预览
 
-![](../../product/entry/src/main/resources/base/media/web_pdf_viewer.gif)
+![](../../product/entry/src/main/resources/base/media/web_pdf_office_viewer.gif)
 
 **使用说明**
 

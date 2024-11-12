@@ -9,24 +9,8 @@
       "value": "预览网络PDF文件"
     },
     {
-      "name": "web_viewer_excel_local",
-      "value": "预览本地Excel文件"
-    },
-    {
       "name": "web_viewer_excel_online",
       "value": "预览网络Excel文件"
-    },
-    {
-      "name": "web_viewer_docx_local",
-      "value": "预览本地Docx文件"
-    },
-    {
-      "name": "web_viewer_docx_online",
-      "value": "预览网络Docx文件"
-    },
-    {
-      "name": "web_viewer_ppt_local",
-      "value": "预览本地PPT文件"
     },
     {
       "name": "web_viewer_ppt_online",
