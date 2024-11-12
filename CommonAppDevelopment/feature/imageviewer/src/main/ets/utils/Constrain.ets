@@ -31,7 +31,7 @@ export enum ImageFitType {
 /**
  * 计算图片的偏移结构
  */
-export interface ConstrainOffsetAndAnimation_type {
+export interface ConstrainOffsetAndAnimationType {
   // 此次计算的方向 宽或者高
   dimensionWH: ImageFitType,
 
@@ -58,21 +58,21 @@ export interface ConstrainOffsetAndAnimation_type {
 
 
 // 获取最大偏移量
-export function getMaxAllowedOffset(WIN_SIZE: number, imageSize: number, scale: number) {
-  const maxNum = Math.max(imageSize * scale, WIN_SIZE);
-  const minNum = Math.min(imageSize * scale, WIN_SIZE);
+export function getMaxAllowedOffset(winSize: number, imageSize: number, scale: number) {
+  const maxNum = Math.max(imageSize * scale, winSize);
+  const minNum = Math.min(imageSize * scale, winSize);
   return (maxNum - minNum) / 2;
 }
 
 /**
  * 约束图片偏移，确保不超出视口边界
  * @param offset   -- 当前偏移量
- * @param WIN_SIZE -- 视口大小
+ * @param winSize -- 视口大小
  * @param imageSize -- 图片大小
  * @param scale    -- 缩放
  */
-function constrainOffset(offset: number, WIN_SIZE: number, imageSize: number, scale: number): number {
-  let maxAllowedOffset = getMaxAllowedOffset(WIN_SIZE, imageSize, scale);
+function constrainOffset(offset: number, winSize: number, imageSize: number, scale: number): number {
+  let maxAllowedOffset = getMaxAllowedOffset(winSize, imageSize, scale);
   return Math.min(Math.max(offset, -maxAllowedOffset), maxAllowedOffset);
 }
 
@@ -80,15 +80,15 @@ function constrainOffset(offset: number, WIN_SIZE: number, imageSize: number, sc
 /**
  * 查询图片是否需要切换图片
  * @param offset   -- 当前偏移量
- * @param WIN_SIZE -- 视口大小
+ * @param winSize -- 视口大小
  * @param imageSize -- 图片大小
  * @param scale    -- 缩放
  * @param TogglePercent    -- 移动视口多少时候需要切换图片
  */
-function isToggle(offset: number, WIN_SIZE: number, imageSize: number, scale: number, TogglePercent: number): boolean {
-  let maxAllowedOffset = getMaxAllowedOffset(WIN_SIZE, imageSize, scale);
+function isToggle(offset: number, winSize: number, imageSize: number, scale: number, TogglePercent: number): boolean {
+  let maxAllowedOffset = getMaxAllowedOffset(winSize, imageSize, scale);
   const deviation = Math.abs(offset) - maxAllowedOffset;
-  const switchThreshold = WIN_SIZE * TogglePercent;
+  const switchThreshold = winSize * TogglePercent;
 
   if (deviation > switchThreshold) {
     return true
@@ -108,12 +108,12 @@ export function getImgSize(imageSize: image.Size, rotate: number, dimensionWH: I
 /**
  * 用来计算 图片所需要的偏移量
  * 防止 图片超出显示视图
- * @param { ConstrainOffsetAndAnimation_type } info  -  所需要的数据
+ * @param { ConstrainOffsetAndAnimationType } info  -  所需要的数据
  * @return { [boolean, boolean] }  - 返回是否移动
  *    如果是 info.dimensionWH 是 "width" 返回值为 [ 左边超出， 右边超出]
  *    如果是 info.dimensionWH 是 "height" 返回值为 [ 上边超出， 下边超出]
  */
-export function constrainOffsetAndAnimation(info: ConstrainOffsetAndAnimation_type): [boolean, boolean] {
+export function constrainOffsetAndAnimation(info: ConstrainOffsetAndAnimationType): [boolean, boolean] {
   if (info.dimensionWH === ImageFitType.TYPE_DEFAULT) {
     return [false, false]
   }
@@ -124,13 +124,13 @@ export function constrainOffsetAndAnimation(info: ConstrainOffsetAndAnimation_ty
   // 获取窗口对应轴的尺寸
   const WIN_AXIS_SIZE = WIN_SIZE[info.dimensionWH];
   // 获取图片在该轴上的最后偏移量
-  let CURRENT_OFFSET: number =
+  let currentOffset: number =
     (info.imageOffsetInfo as object)[`last${info.dimensionWH == ImageFitType.TYPE_WIDTH ? 'X' : 'Y'}`];
   // 最后的图片的偏移量需要加上list偏移量来计算
-  CURRENT_OFFSET += info.imageListOffset;
-  const CLAMPED_OFFSET = constrainOffset(CURRENT_OFFSET, WIN_AXIS_SIZE, IMG_SIZE, info.scaleValue);
+  currentOffset += info.imageListOffset;
+  const CLAMPED_OFFSET = constrainOffset(currentOffset, WIN_AXIS_SIZE, IMG_SIZE, info.scaleValue);
   // 如果偏移量发生了变化（即需要修正）
-  if (CLAMPED_OFFSET !== CURRENT_OFFSET) {
+  if (CLAMPED_OFFSET !== currentOffset) {
     let updateFn =
       () => {
         (info.imageOffsetInfo as object)[`current${info.dimensionWH == ImageFitType.TYPE_WIDTH ? 'X' : 'Y'}`] = CLAMPED_OFFSET;
@@ -138,9 +138,9 @@ export function constrainOffsetAndAnimation(info: ConstrainOffsetAndAnimation_ty
         info.imageOffsetInfo.stash();
       }
     runWithAnimation(updateFn);
-    let bol = isToggle(CURRENT_OFFSET, WIN_AXIS_SIZE, IMG_SIZE, info.scaleValue, info.TogglePercent);
+    let bol = isToggle(currentOffset, WIN_AXIS_SIZE, IMG_SIZE, info.scaleValue, info.TogglePercent);
     if (bol) {
-      const BOL = CURRENT_OFFSET >= 0 ? true : false
+      const BOL = currentOffset >= 0 ? true : false
       return [BOL, !BOL]
     }
 
