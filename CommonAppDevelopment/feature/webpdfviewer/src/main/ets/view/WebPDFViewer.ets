@@ -15,12 +15,21 @@
 
 import webview from '@ohos.web.webview';
 import { promptAction } from '@kit.ArkUI';
-import { AppRouter } from '@ohos/dynamicsrouter';
 import { RemotePPTViewer } from './RemotePPTViewer';
 import { RemoteExcelViewer } from './RemoteExcelViewer';
-import { listObj, MyDataSource } from './MyDataSource';
+import { ListObj, MyDataSource } from './MyDataSource';
 
 /**
+ * 功能说明： 本示例介绍如何通过ArkWeb实现PDF、excel和PPT的预览
+ *
+ * 推荐场景：需要通过ArkWeb浏览PDF、excel和PPT文件场景
+ *
+ * 核心组件：
+ * 1.tabs组件:通过tabs实现多个预览功能的切换
+ * 2.swiper组件：配合tabs实现content内容的切换
+ * 3.RemotePPTViewer组件：用于实现预览在线ppt文件的核心组件
+ * 4.RemoteExcelViewer组件：用于实现预览在线excel文件的核心组件
+ *
  * 实现步骤：
  * 1.创建一个Tabs容器组件，其中包含多个TabContent子组件，用于预览PDF和office文件。
  * 2.在第一个TabContent子组件中创建一个Web组件，通过 resource 协议来预览本地PDF资源并通过.onProgressChange方法监听加载进度。
@@ -35,8 +44,6 @@ const TOTAL_VALUE: number = 100; // 指定进度总长，进度条总长度为10
 const RESOURCE_URL: string = 'resource://rawfile/sample.pdf#toolbar=0'; // 本地PDF文件，其中“#toolbar=0”屏蔽Web组件的工具栏
 const REMOTE_URL: string = 'https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/webpdfviewer/src/main/resources/rawfile/sample.pdf#toolbar=0'; // 网络PDF文件路径，其中“#toolbar=0”屏蔽Web组件的工具栏
 
-// @AppRouter({ name: "webpdfviewer/WebPDFViewer" })
-
 @Component
 export struct WebPDFViewerComponent {
   @State tabsIndex: number = 0; // tabs组件选中的初始位置
@@ -45,7 +52,7 @@ export struct WebPDFViewerComponent {
   private tabsController: TabsController = new TabsController();
   private swiperController: SwiperController = new SwiperController();
   private swiperData: MyDataSource = new MyDataSource([]);
-  private list: listObj[] = [
+  private list: ListObj[] = [
     { index: 0, header: $r("app.string.web_pdf_viewer_tab_index_one_title"), comp: LocalPDFViewer },
     { index: 1, header: $r("app.string.web_pdf_viewer_tab_index_two_title"), comp: RemotePDFViewer },
     { index: 2, header: $r("app.string.web_viewer_excel_online"), comp: RemoteExcelViewer },
@@ -65,16 +72,16 @@ export struct WebPDFViewerComponent {
         .margin({ top: 12, bottom: 12 })
       Divider()
         .strokeWidth(3)
-        .width('70%')
+        .width($r("app.string.web_pdf_viewer_progress_line_width"))
         .color($r("app.color.web_pdf_viewer_progress_line_color"))
         .opacity(this.tabsIndex === index ? 1 : 0)
-    }.width('40%')
+    }.width($r("app.string.web_pdf_viewer_tab_width"))
   }
 
   build() {
     Column() {
       Tabs({ barPosition: BarPosition.Start, controller: this.tabsController }) {
-        ForEach(this.list, (item: listObj) =>{
+        ForEach(this.list, (item: ListObj) =>{
           TabContent()
             .tabBar(this.TabBuilder(item.index, item.header))
         })
@@ -85,12 +92,12 @@ export struct WebPDFViewerComponent {
         this.swiperController.changeIndex(index, true)
       })
       .barMode(BarMode.Scrollable)
-      .backgroundColor('#F1F3F5')
-      .height(56)
-      .width('100%')
+      .backgroundColor($r("app.color.web_pdf_viewer_tab_content_color"))
+      .height($r("app.integer.web_pdf_viewer_tab_content_height"))
+      .width($r("app.string.web_pdf_viewer_tab_content_width"))
 
       Swiper(this.swiperController) {
-        LazyForEach(this.swiperData, (item: listObj) => {
+        LazyForEach(this.swiperData, (item: ListObj) => {
           if (item.index === 0) {
             LocalPDFViewer()
           } else if (item.index === 1) {
@@ -100,13 +107,13 @@ export struct WebPDFViewerComponent {
           } else {
             RemotePPTViewer()
           }
-        }, (item: listObj) => item.index.toString())
+        }, (item: ListObj) => item.index.toString())
       }
       .loop(false)
       .disableSwipe(true)  // office自身有滑动效果，禁用swiper的效果防止冲突
       .onAnimationStart((index: number, targetIndex: number, extraInfo: SwiperAnimationEvent) => {
-        this.tabsIndex = targetIndex
-        this.tabsController.changeIndex(targetIndex)
+        this.tabsIndex = targetIndex;
+        this.tabsController.changeIndex(targetIndex);
       })
     }
   }
@@ -136,7 +143,8 @@ struct LocalPDFViewer {
         src: RESOURCE_URL,
         controller: this.controller
       })
-        // TODO: 知识点：在远程PDF将要加载的页面之前调用，提前下载页面所需的资源，但不会执行网页JavaScript代码或呈现网页，以加快加载速度。
+        // TODO: 知识点1：在远程PDF将要加载的页面之前调用，提前下载页面所需的资源，但不会执行网页JavaScript代码或呈现网页，以加快加载速度。
+        // TODO: 知识点2：通过domStorageAccess(true) 设置是否开启文档对象模型存储接口（DOM Storage API）权限，默认未开启。
         .onPageEnd(() => {
           // 开启在线PDF预加载
           this.controller.prefetchPage(REMOTE_URL);
@@ -149,7 +157,7 @@ struct LocalPDFViewer {
             }
           }
         })
-        .domStorageAccess(true) // 设置是否开启文档对象模型存储接口（DOM Storage API）权限，默认未开启。
+        .domStorageAccess(true)
     }
   }
 }
@@ -185,7 +193,7 @@ struct RemotePDFViewer {
             }
           }
         })
-        .domStorageAccess(true) // 设置是否开启文档对象模型存储接口（DOM Storage API）权限，默认未开启。
+        .domStorageAccess(true)
         .onErrorReceive((event) => {
           if (event) {
             promptAction.showToast({ message: event.error.getErrorInfo() });

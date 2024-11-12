@@ -89,7 +89,7 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.multiple_files_download'), '多文件下载监听案例', 'multiplefilesdownload/MultipleFilesDownload', '其他'),
   new SceneModuleInfo($r('app.media.native_embed'), 'ArkWeb同层渲染', 'nativeembed/WebViewDemo', 'UI布局', 3),
   new SceneModuleInfo($r('app.media.side_slip_Intercept'), '侧滑返回事件拦截案例', 'sideslipintercept/SideslipIntercept', '其他'),
-  new SceneModuleInfo($r('app.media.web_pdf_viewer'), 'Web组件预览PDF文件实现案例', 'webpdfviewer/WebPDFViewer', '其他'),
+  new SceneModuleInfo($r('app.media.web_pdf_viewer'), 'Web组件预览PDF及office文件实现案例', 'webpdfviewer/WebPDFViewer', '其他'),
   new SceneModuleInfo($r('app.media.image_theft'), '配置ImageKnife请求头实现防盗链功能', 'imagetheft/ImageTheft', '三方库', 4),
   new SceneModuleInfo($r('app.media.card_swiper_animation'), '自定义Swiper卡片预览效果实现', 'cardswiperanimation/CardSwiperAnimation', '动效', 3, ),
   new SceneModuleInfo($r('app.media.ets_wrapper'), 'Napi封装ArkTS接口', 'etswrapper/MockNativeCallPickerView', 'Native', 3),
