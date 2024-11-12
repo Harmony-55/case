@@ -29,7 +29,7 @@ export enum ImageFitType {
 
 
 /**
- * 计算图片的偏移解构
+ * 计算图片的偏移结构
  */
 export interface ConstrainOffsetAndAnimation_type {
   // 此次计算的方向 宽或者高
