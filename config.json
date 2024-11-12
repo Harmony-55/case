@@ -1068,14 +1068,14 @@
           {
             "name": "图片缩放效果实现",
             "id": "7",
-            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/image_viewer.gif",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/picturepreview_example.gif",
             "description": "图片预览在应用开发中是一种常见场景，在诸如QQ、微信、微博等应用中均被广泛使用。本模块基于Image组件实现了简单的图片预览功能。",
             "codeInfo": {
               "casePath": "CommonAppDevelopment/feature/imageviewer/",
               "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
-              "insertCode": "ImageViewerViewComponent()",
-              "importCode": "import { ImageViewerViewComponent } from 'imageviewer';",
-              "codeAnnotation": "/**\n       * 功能描述：图片预览在应用开发中是一种常见场景，在诸如QQ、微信、微博等应用中均被广泛使用。本模块基于Image组件实现了简单的图片预览功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/imageviewer/README.md\n       */",
+              "insertCode": "PicturePreviewSample()",
+              "importCode": "import { PicturePreviewSample } from 'imageviewer';",
+              "codeAnnotation": "/**\n       * 功能描述：图片预览在应用开发中是一种常见场景，在诸如QQ、微信、微博等应用中均被广泛使用。本模块基于Image组件实现了简单的图片预览功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/imageviewer/README_PREVIEW_IMAGE.md\n       */",
               "napi": false
             }
           },
