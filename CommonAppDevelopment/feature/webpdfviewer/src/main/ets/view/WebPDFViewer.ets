@@ -22,9 +22,11 @@ import { listObj, MyDataSource } from './MyDataSource';
 
 /**
  * 实现步骤：
- * 1.创建一个Tabs容器组件，其中包含多个TabContent子组件，分别是预览本地PDF文件和预览网络PDF文件。
+ * 1.创建一个Tabs容器组件，其中包含多个TabContent子组件，用于预览PDF和office文件。
  * 2.在第一个TabContent子组件中创建一个Web组件，通过 resource 协议来预览本地PDF资源并通过.onProgressChange方法监听加载进度。
  * 3.在第二个TabContent子组件中创建一个Web组件，通过网络链接属性来加载并预览网络PDF资源并通过.onProgressChange方法监听加载进度。
+ * 4.由于ArkWeb本身不支持直接渲染office文件，借助微软的office web viewer帮助我们实现office组件的预览效果，新建2个html文件分别用于预览excel和ppt，将文件的下载地址传入到office web viewer的src参数中
+ * 5.使用ArkWeb读取html文件进行渲染
  *
  */
 

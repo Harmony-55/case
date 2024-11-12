@@ -98,7 +98,6 @@ export struct DecompressFileView {
         }).catch((err: BusinessError) => {
           logger.error(TAG, `write data to file failed with error message: ${err.message}, error code: ${err.code}`);
         }).finally(() => {
-
           logger.info(TAG, 'write finished');
           fs.closeSync(file); // 以同步方法关闭文件。
         });
