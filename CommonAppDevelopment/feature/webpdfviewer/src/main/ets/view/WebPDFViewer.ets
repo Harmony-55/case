@@ -68,7 +68,7 @@ export struct WebPDFViewerComponent {
         .width('70%')
         .color($r("app.color.web_pdf_viewer_progress_line_color"))
         .opacity(this.tabsIndex === index ? 1 : 0)
-    }.width('40%')
+    }.width('33.3%')
   }
 
   build() {
