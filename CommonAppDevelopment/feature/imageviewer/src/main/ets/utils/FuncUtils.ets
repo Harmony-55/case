@@ -48,11 +48,11 @@ export function simplestRotationQuarter(angle: number): number {
   let normalizedAngle = angle % FULL_CIRCLE;
 
   // 确定象限
-  const quadrant = Math.floor((Math.abs(normalizedAngle) + BOUNDARY_OFFSET) / QUADRANT_DEGREES) % 4;
+  const QUADRANT = Math.floor((Math.abs(normalizedAngle) + BOUNDARY_OFFSET) / QUADRANT_DEGREES) % 4;
 
   // 根据象限确定旋转角度
   const standardRotations = [0, 90, 180, 270];
-  let rotation = standardRotations[quadrant];
+  let rotation = standardRotations[QUADRANT];
 
   // 保持原始角度的方向
   let finalRotation = rotation * (angle >= 0 ? 1 : -1);
