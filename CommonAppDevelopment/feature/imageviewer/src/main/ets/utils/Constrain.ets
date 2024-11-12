@@ -47,10 +47,12 @@ export interface ConstrainOffsetAndAnimationType {
   // 当前图片的旋转角度
   rotate: number,
 
-  // 当超出限制多少时去判断
-  // 取值：0 ~ 1
-  // 当滑动在视图中，超过窗口多少距离时候才去触发切换返回值
-  // 默认值：0.2
+  /**
+   * 当超出限制多少时去判断
+   * 取值：0 ~ 1
+   * 当滑动在视图中，超过窗口多少距离时候才去触发切换返回值
+   * 默认值：0.2
+   */
   TogglePercent: number
   //  List 偏移量
   imageListOffset: number
