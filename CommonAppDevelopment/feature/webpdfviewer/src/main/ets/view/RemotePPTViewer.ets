@@ -1,4 +1,20 @@
+/*
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 import { webview } from '@kit.ArkWeb';
+import { logger } from '@ohos/base';
 
 const START_VALUE: number = 0; // 指定当前进度值，初始化开始位置为0
 const TOTAL_VALUE: number = 100; // 指定进度总长，进度条总长度为100
@@ -34,10 +50,9 @@ export struct RemotePPTViewer {
             }
           }
         })
-        .domStorageAccess(true) // 设置是否开启文档对象模型存储接口（DOM Storage API）权限，默认未开启。
         .onErrorReceive((event) => {
           if (event) {
-            console.error(`remote excel error message: ${event.error.getErrorInfo()}`)
+            logger.error(`remote excel error message: ${event.error.getErrorInfo()}`)
           }
         })
     }
