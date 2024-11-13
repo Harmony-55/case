@@ -30,12 +30,15 @@ const ROTATE_ANGLE: number = 360; // 初始化角度
 const UPDATE_HEIGHT: number = 150; // 更新数据时悬停的高度
 const BACK_HEIGHT: number = 100; // 回弹回一楼的高度
 const UPDATE_TIME: number = 2000; // 模拟加载数据耗时2s
+const EXPAND_SECOND_FLOOR_TIME: number = 500; // 展开二楼动效时间
+const SCROLL_BY_TOP: number = 500; // 回弹一楼动效时间
+const SCROLL_BY_UPDATE: number = 300; // 回弹固定高度动效时间
 
 @Component
 export struct SecondFloor {
   @Provide startPackUpFloor: boolean = false; // 监听当处于二楼状态点击标题时的状态
-  @State topRectHeight: number | undefined = AppStorage.get('statusHeight'); // 顶部系统导航栏高度
-  @State bottomRectHeight: number | undefined = AppStorage.get('bottomHeight'); // 底部系统导航栏高度
+  @StorageLink("statusHeight") topRectHeight: number | undefined = AppStorage.get('statusHeight'); // 顶部系统导航栏高度
+  @StorageLink("bottomHeight") bottomRectHeight: number | undefined = AppStorage.get('bottomHeight'); // 底部系统导航栏高度
   @State floorHeight: number = 760; // floor高度
   @State expandFloorTriggerDistance: number = 200; // 展开二楼拉拽触发距离
   @State packUpFloorTriggerDistance: number = 150; // 收起二楼拉拽触发距离
@@ -47,7 +50,7 @@ export struct SecondFloor {
   @State onShow: boolean = false; // 是否展示动效
   @State animationXLeft: number = 60; // 左圆平移距离，初始值为60使得左圆与中心圆重合
   @State animationXRight: number = -60; // 右圆平移距离，初始值为-60使得右圆与中心圆重合
-  @State screenHeight: number | undefined = AppStorage.get("screenHeight"); // 当前窗口高度
+  @StorageLink("screenHeight") screenHeight: number | undefined = AppStorage.get("screenHeight"); // 当前窗口高度
   @State miniAppScale: Scale = { x: 0, y: 0 }; // 设置小程序缩放，初始值为0
   @State userInfoList: UserInformation[] = []; // 用户信息数组
   private backAnimator: AnimatorResult | undefined = undefined;
@@ -143,7 +146,7 @@ export struct SecondFloor {
         Blank()
           .width($r('app.string.second_floor_full_size'))
           .height(px2vp(this.bottomRectHeight))
-          .position({ x: 0, y: px2vp(this.screenHeight - this.bottomRectHeight) }) // 使用屏幕高度减去下导航键高度获得Y轴的值
+          .position({ x: 0, y: px2vp(this.screenHeight - this.bottomRectHeight) })// 使用屏幕高度减去下导航键高度获得Y轴的值
           .backgroundColor(Color.White)
       }
     }
@@ -209,6 +212,10 @@ export struct SecondFloor {
         this.offsetY = this.offsetY + px2vp(deltaY) * FLING_FACTOR;
       }
       this.lastY = currentY;
+      if (this.offsetY >= 0 && deltaY > 0) {
+        // 当开发者点击一楼标题向下拉动
+        this.startPackUpFloor = true;
+      }
     } else {
       if (deltaY > 0) {
         this.dragging = true;
@@ -223,7 +230,7 @@ export struct SecondFloor {
   private expandSecondFloor(): void {
     if (this.offsetY < 0) {
       animateTo({
-        duration: 500,
+        duration: EXPAND_SECOND_FLOOR_TIME,
         curve: Curve.EaseOut,
         iterations: 1,
         playMode: PlayMode.Normal,
@@ -244,7 +251,7 @@ export struct SecondFloor {
    */
   private scrollByUpdate(): void {
     this.backAnimator = animator.create({
-      duration: 300,
+      duration: SCROLL_BY_UPDATE,
       easing: "linear",
       // 动画延时播放
       delay: 0,
@@ -286,8 +293,10 @@ export struct SecondFloor {
             `User${Math.floor((Math.random() * 6) + 1)}`,
             `lastMsg${Math.floor((Math.random() * 6) + 1)}`);
       })
-      // 加载完成后回弹到一楼
-      this.scrollByTop();
+      if ((this.floorHeight - Math.abs(this.offsetY)) <= this.expandFloorTriggerDistance) {
+        // 加载完成后回弹到一楼
+        this.scrollByTop();
+      }
     }, UPDATE_TIME)
   }
 
@@ -296,7 +305,7 @@ export struct SecondFloor {
    */
   private scrollByTop(): void {
     this.backAnimator = animator.create({
-      duration: 1000,
+      duration: SCROLL_BY_TOP,
       easing: "linear",
       // 动画延时播放
       delay: 0,

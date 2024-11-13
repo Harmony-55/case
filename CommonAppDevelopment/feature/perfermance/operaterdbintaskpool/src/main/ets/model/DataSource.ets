@@ -12,11 +12,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { logger } from '@ohos/common';
-import { Contact } from './Contact';
+import { logger } from '../utils/Logger';
+import { CategoryContact, Contact } from './Contact';
 
 // Basic implementation of IDataSource to handle data listener
-class BasicDataSource <T> implements IDataSource {
+class BasicDataSource<T> implements IDataSource {
   // 数据变化监听器
   private listeners: DataChangeListener[] = [];
 
@@ -74,9 +74,9 @@ class BasicDataSource <T> implements IDataSource {
   }
 }
 
-export class ContactDataSource extends BasicDataSource<Contact> {
+export class ContactDataSource extends BasicDataSource<CategoryContact> {
   // 懒加载数据
-  private ContactList: Array<Contact> = []
+  private ContactList: Array<CategoryContact> = []
 
   // 获取懒加载数据源的数据长度
   totalCount(): number {
@@ -84,27 +84,64 @@ export class ContactDataSource extends BasicDataSource<Contact> {
   }
 
   // 获取指定数据项
-  getData(index: number): Contact {
+  getData(index: number): CategoryContact {
     return this.ContactList[index];
   }
 
-  deleteData(data: Contact): void {
-    const index = this.ContactList.indexOf(data)
-    this.ContactList.splice(index, 1);
-    this.notifyDataDelete(index);
+  // 获取指定数据项
+  getDataItem(index: number, indexItem: number): Contact {
+    return this.ContactList[index].itemsContact[indexItem];
   }
 
-  clear():void{
+  deleteData(index: number): void {
+    this.ContactList.splice(index, 1);
+    this.notifyDataReload();
+  }
+
+  // 删除数据源中的数据
+  deleteDataItem(categoryArray: Array<string>, indexGroup: number, indexItem: number): void {
+    if (this.ContactList[indexGroup].itemsContact.length === 1) {
+      this.deleteData(indexGroup);
+      categoryArray.splice(indexGroup, 1)
+      AppStorage.setOrCreate('categoryArray', categoryArray);
+    } else {
+      this.ContactList[indexGroup].itemsContact.splice(indexItem, 1);
+      this.notifyDataChange(indexGroup);
+    }
+  }
+
+  // 更新数据源中的数据
+  updateDataItem(categoryArray: Array<string>, indexGroup: number, indexItem: number, data: Contact): void {
+    this.deleteDataItem(categoryArray, indexGroup, indexItem);
+    this.pushDataItem(categoryArray, data)
+  }
+
+  clear(): void {
     this.ContactList.splice(0, this.ContactList.length);
   }
 
   // 存储数据到懒加载数据源中
-  pushData(data: Contact[]): void {
-    if (Array.isArray(data)) {
-      this.ContactList.push(...data);
-    } else {
-      this.ContactList.push(data);
-    }
+  pushData(data: CategoryContact): void {
+    this.ContactList.push(data);
     this.notifyDataAdd(this.ContactList.length - 1);
+  }
+
+  // 存储数据到懒加载数据源中
+  pushDataItem(categoryArray: Array<string>, data: Contact): void {
+    let index = categoryArray.indexOf(data.category);
+    console.log(`myindex: ${index}`)
+    // 当前分组是否已存在
+    if (index !== -1) {
+      // 当前分组存在
+      this.ContactList[index].itemsContact.push(data);
+      this.notifyDataChange(index);
+    } else {
+      // 当前分组存在并找到索引值的位置
+      index = categoryArray.findIndex((currentChar) => currentChar >= data.category);
+      this.ContactList.splice(index, 0, { category: data.category, itemsContact: [data] });
+      categoryArray.splice(index, 0, data.category);
+      AppStorage.setOrCreate('categoryArray', categoryArray);
+      this.notifyDataAdd(index);
+    }
   }
 }

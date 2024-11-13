@@ -14,10 +14,21 @@
  */
 import { vibrator } from '@kit.SensorServiceKit';
 import { BusinessError } from '@kit.BasicServicesKit';
-import { AppRouter } from '@ohos/dynamicsrouter';
 import { PatternLockComponent } from './PatternLockComponent';
 
-@AppRouter({ name: 'patternlock/PatternLockMainPage' })
+/**
+ * 功能说明: 本示例介绍使用图案密码锁组件与振动接口实现图形锁屏场景
+ *
+ * 推荐场景: 需要手势密码的场景，如：手机开锁、隐私应用开启等场景
+ *
+ * 核心组件:
+ * 1. PatternLockComponent
+ *
+ * 实现步骤:
+ *  1.使用PatternLock组件展示图形密码锁界面
+ *  2.在onPatternComplete事件中进行图形密码设置与验证
+ *  3.使用startVibration接口实现振动效果
+ */
 @Component
 export struct PatternLockMainPage {
   // 初始密码：解锁图案为大写字母Z

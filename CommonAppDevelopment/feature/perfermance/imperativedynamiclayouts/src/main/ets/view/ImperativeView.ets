@@ -1,7 +1,20 @@
-import { FrameNode, NodeController, UIContext } from '@kit.ArkUI'
-import data from '../jsonpage/foo.json'
-import { typeNode } from '@ohos.arkui.node'
-import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+/*
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+import { FrameNode, NodeController, UIContext } from '@kit.ArkUI';
+import data from '../jsonpage/foo.json';
+import { typeNode } from '@ohos.arkui.node';
 
 /**
  * 定义数据结构接收UI描述数据
@@ -119,13 +132,22 @@ class ImperativeController extends NodeController {
 }
 
 /**
- *1. 定义DSL用来描述UI。
- *2. 定义DSL解析逻辑，使用FrameNode来创建对应组件。
- *3. 使用NodeContainer组件占位，将创建的组件加载到页面中。
+ * 功能描述: 本实例主要讲解如何使用ArkUI的FrameNode扩展实现动态布局类框架。
+ *
+ * 推荐场景: 需要使用动态布局的场景
+ *
+ * 核心组件:
+ * 1. FrameNode
+ * 2. NodeContainer组件
+ *
+ * 实现步骤:
+ * 1. 定义DSL，DSL一般会使用JSON、XML等数据交换格式来描述UI。
+ * 2. 定义相应数据结构用于接收UI描述数据。
+ * 3. 自定义DSL解析逻辑，且使用carouselNodes保存轮播图节点，方便后续操作节点更新
+ * 4. 使用NodeContainer组件占位，将创建的组件加载到页面中。
  */
-@AppRouter({ name: "imperativedynamiclayouts/ImperativeView" })
 @Component
-export struct ImperativeView {
+export struct ImperativeViewComponent {
   controller: ImperativeController = new ImperativeController();
 
   build() {

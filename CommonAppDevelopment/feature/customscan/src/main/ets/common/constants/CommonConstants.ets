@@ -44,28 +44,42 @@ export default class CommonConstants {
    */
   static readonly SCAN_CTRL_BTN_LIGHT_SIZE = 40;
   /**
-   * 扫描动画组件宽度
-   */
-  static readonly SCAN_DIVIDER_STROKE_WIDTH = 2;
-  /**
-   * 扫描动画组件起点偏移量
-   */
-  static readonly SCAN_DIVIDER_OFFSET_BEGIN = 0;
-  /**
-   * 扫描动画组件终点偏移量
-   */
-  static readonly SCAN_DIVIDER_OFFSET_END = 400;
-  /**
-   * 扫描动画组件起点透明度
-   */
-  static readonly SCAN_DIVIDER_OPACITY_BEGIN = 1;
-  /**
    * 扫描动画组件终点透明度
    */
   static readonly SCAN_DIVIDER_OPACITY_END = 0;
 
   static readonly SCAN_DURATION = 400;
-
+  /**
+   * 设备类型
+   */
+  static readonly DEVICE_TYPES: string[] = ['phone', 'tablet'];
+  /**
+   * 未展开态屏幕比例
+   */
+  static readonly NOT_FOLD_DEVICE_EXPAND_RATIO: number = 9 / 16;
+  /**
+   * 展开态屏幕比例
+   */
+  static readonly FOLD_DEVICE_EXPAND_RATIO: number = 1;
+  static readonly TITLE_MARGIN_TOP: number = 8;
+  static readonly TITLE_MAIN_LINE_HEIGHT: number = 24;
+  static readonly TOP_BUTTON_HEIGHT: number = 56;
+  /**
+   *  Scanning line margin
+   */
+  static readonly SCAN_LINE_MARGIN: number = 24;
+  /**
+   * 可折叠设备的导航栏高度
+   */
+  static readonly FOLD_DEVICE_NAV_HEIGHT: number = 38.72;
+  /**
+   * 不可折叠设备的导航栏高度
+   */
+  static readonly PHONE_NAV_HEIGHT: number = 38.86;
+  /**
+   *  TABLET_设备的导航栏高度
+   */
+  static readonly TABLET_NAV_HEIGHT: number = 39;
   /**
    * 扫描动画配置
    */
@@ -76,5 +90,17 @@ export default class CommonConstants {
     iterations: -1, // 动画是否重复播放
     playMode: PlayMode.Normal,
   }
+  static readonly SCAN_FONT_SIZE_SCALE_LIMIT_SYMBOL_TEXT: number = 1.45;
+  static readonly SCAN_FONT_SIZE_SCALE_LIMIT_TITLE_TEXT: number = 1.75;
+  static readonly SCAN_FONT_SIZE_SCALE_LIMIT_2: number = 2;
+  static readonly SCAN_FONT_SIZE_SCALE_LIMIT_DIALOG_TEXT: number = 3.2;
+
+  static readonly GLOBAL_SCAN_DEVICE_IS_FOLDING: string = 'hmsCore_scan_isFoldable';
+  static readonly GLOBAL_SCAN_DEVICE_TYPE: string = 'hmsCore_scan_device_type';
+  static readonly GLOBAL_SCAN_TOP_RECT_HEIGHT: string = 'scan_topRect_height';
+  static readonly GLOBAL_SCAN_IS_DECODING_GALLERY: string = 'scan_is_decoding_gallery';
+  static readonly GLOBAL_SCAN_SELECT_A_PICTURE: string = 'scan_select_a_picture';
+  static readonly EVENT_SCREEN_OFF: boolean = false;
+  static readonly EVENT_SCREEN_ON: boolean = true;
 }
 

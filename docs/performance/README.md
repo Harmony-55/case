@@ -1482,6 +1482,8 @@ struct PositiveOfOnClick {
     - [滑动白块问题解决指导](resolve_sliding_white_blocks.md)
     - [相机分段式拍照性能提升实践](performance-camera-shot2see.md)
     - [小程序场景性能优化开发指导](performance-optimization-miniapp.md)
+    - [在线视频播放卡顿优化实践](online_video_playback_lags_practice.md)
+    - [音画同步最佳实践](audio-video-synchronization.md)
   - 性能工具
     - [性能分析工具CPU Profiler](application-performance-analysis.md)
     - [页面布局检查器ArkUI Inspector](arkUI-inspector.md)

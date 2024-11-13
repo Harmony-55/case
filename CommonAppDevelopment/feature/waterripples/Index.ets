@@ -14,4 +14,5 @@
  */
 
 
+export { WaterRipplesComponent } from './src/main/ets/WaterRipples';
 export * from './src/main/ets/generated/RouterBuilder';

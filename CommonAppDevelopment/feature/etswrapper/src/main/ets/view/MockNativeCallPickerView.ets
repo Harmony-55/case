@@ -27,12 +27,17 @@
  */
 
 import {
-    EVENT_ID,
-    mockDocumentViewPickerSelectJSThread,
-    mockDocumentViewPickerSelectPThread
+  addUIContext,
+  EVENT_ID,
+  generateAbilityID,
+  mockDocumentViewPickerSelectJSThread,
+    mockDocumentViewPickerSelectPThread,
+  registryDocumentViewPickerFn
 } from '../wrapper/wrapper';
 import { emitter } from '@kit.BasicServicesKit';
 import { FunctionDescription } from './FunctionDescription';
+import { window } from '@kit.ArkUI';
+import etswrapper from 'libetswrapper.so';
 
 /**
  * TODO：需求：
@@ -42,12 +47,20 @@ import { FunctionDescription } from './FunctionDescription';
  * 时序上得不到保证
  */
 
+registryDocumentViewPickerFn(); // napi封装ets
+let abilityID: string = generateAbilityID();
+
 @Component
 export struct MockNativeCallPickerViewComponent {
   @State selectedContent: string = "";
   @State clickedBtnTitle: Resource = $r("app.string.etswrapper_mock_btn_js_info")
 
-  aboutToAppear(): void {
+  async aboutToAppear(): Promise<void> {
+    let windowClass: window.Window = await window.getLastWindow(getContext());
+    addUIContext(abilityID, windowClass); // napi封装ets
+    if (etswrapper !== undefined && etswrapper.setTopAbilityID !== undefined) {
+      etswrapper.setTopAbilityID(abilityID);
+    }
     // 注意：仅供UI展示使用
     emitter.on({
       eventId: EVENT_ID

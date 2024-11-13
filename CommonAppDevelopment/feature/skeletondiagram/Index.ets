@@ -14,4 +14,5 @@
  */
 
 
+export { SkeletonDiagramComponent } from './src/main/ets/view/SkeletonDiagram';
 export * from './src/main/ets/generated/RouterBuilder';

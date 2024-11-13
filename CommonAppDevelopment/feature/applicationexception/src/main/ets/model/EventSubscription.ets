@@ -14,7 +14,7 @@
  */
 
 import hiAppEvent from '@ohos.hiviewdfx.hiAppEvent';
-import { logger } from '@ohos/base';
+import { logger } from '../utils/Logger';
 
 const TAG: string = 'eventSubscription';
 

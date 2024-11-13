@@ -13,7 +13,22 @@
  * limitations under the License.
  */
 
+import { common2D } from '@kit.ArkGraphics2D';
+import { Constants } from '../constants/Contants';
+import { hexToRgb, hslToHex } from '../utils/ColorTypeConverter';
+import { HslType, RgbType } from '../model/ColorModel';
+import { HEX_HUES_DATA, HSL_HUES_DATA } from '../data/ColorsData';
+import { MyNodeController, MyRenderNode } from '../model/RenderNodeModel';
+import { promptAction } from '@kit.ArkUI';
+
 /**
+ * 功能描述: 本示例实现了一个网格渐变的画笔调色板，能够根据给定的 HSL 类型颜色和色阶数，按亮度生成渐变色，用户可以通过调色板选择颜色并在画布上绘制路径。
+ *
+ * 推荐场景: 画笔调色板绘制场景
+ *
+ * 核心组件:
+ * 1. HslPalette
+ *
  * 实现步骤：
  * 1.实现HSL、RGB和HEX颜色类型之间互相转换的函数hslToHex、hexToRgb等。
  * 2.定义MyRenderNode类初始化画笔、设置画笔颜色和绘制path路径。
@@ -27,19 +42,8 @@
  * 7.在NodeContainer组件的onTouch回调函数中，手指按下时基于当前选中颜色selectedColor创建新的MyRenderNode节点，并挂载到rootRenderNode，手指移动更新节点中的path对象，
  *   并将节点重新渲染，绘制对应颜色的移动轨迹。
  */
-
-import { AppRouter } from '@ohos/dynamicsrouter';
-import { common2D } from '@kit.ArkGraphics2D';
-import { Constants } from '../constants/Contants';
-import { hexToRgb, hslToHex } from '../utils/ColorTypeConverter';
-import { HslType, RgbType } from '../model/ColorModel';
-import { HEX_HUES_DATA, HSL_HUES_DATA } from '../data/ColorsData';
-import { MyNodeController, MyRenderNode } from '../model/RenderNodeModel';
-import { promptAction } from '@kit.ArkUI';
-
-@AppRouter({ name: 'palette/PaletteMainPage' })
 @Component
-export struct PaletteMainPage {
+export struct PaletteComponent {
   @State selectedColor: string = ''; // 当前选中的画笔颜色
   @State nodeContainerWidth: number = 0; // 绘制区域 NodeContainer 宽度
   @State nodeContainerHeight: number = 0; // 绘制区域 NodeContainer 高度
@@ -141,7 +145,7 @@ export struct PaletteMainPage {
     }
     .width($r('app.string.palette_full_size'))
     .height($r('app.integer.palette_top_button_line_height'))
-    .padding($r('app.string.ohos_id_card_padding_start'))
+    .padding($r('app.string.palette_card_padding_start'))
     .backgroundColor($r('app.color.palette_top_and_bottom_line_background_color'))
     .alignRules({
       top: { anchor: Constants.CONTAINER_ID, align: VerticalAlign.Top },
@@ -161,7 +165,7 @@ export struct PaletteMainPage {
           .width($r('app.integer.palette_pen_shape_icon_size'))
           .height($r('app.integer.palette_pen_shape_icon_size'))
         Text($r('app.string.palette_pen_shape_text'))
-          .fontSize($r('app.string.ohos_id_text_size_body1'))
+          .fontSize($r('app.string.palette_text_size_body1'))
           .fontColor($r('app.color.palette_pen_shape_text_color'))
           .margin({ top: $r('app.integer.palette_pen_shape_text_margin_top') })
       }
@@ -200,7 +204,7 @@ export struct PaletteMainPage {
           .border({
             width: this.selectedColor === color ? $r('app.integer.palette_color_block_border_width_selected') :
             $r('app.integer.palette_color_block_border_width'),
-            color: $r('app.color.ohos_id_color_background'),
+            color: $r('app.color.palette_color_background'),
             radius: $r('app.integer.palette_common_color_block_border_radius')
           })
           .backgroundColor(color)
@@ -217,15 +221,15 @@ export struct PaletteMainPage {
       .columnsGap($r('app.integer.palette_common_color_block_gird_gap'))
       .rowsGap($r('app.integer.palette_common_color_block_gird_gap'))
       .padding({
-        left: $r('app.string.ohos_id_card_padding_start'),
-        right: $r('app.string.ohos_id_card_padding_start')
+        left: $r('app.string.palette_card_padding_start'),
+        right: $r('app.string.palette_card_padding_start')
       })
       .height($r('app.string.palette_full_size'))
       .width($r('app.integer.palette_common_color_block_gird_width'))
     }
     .width($r('app.string.palette_full_size'))
     .height($r('app.integer.palette_bottom_pen_shape_height'))
-    .padding($r('app.string.ohos_id_card_padding_start'))
+    .padding($r('app.string.palette_card_padding_start'))
     .backgroundColor($r('app.color.palette_top_and_bottom_line_background_color'))
     .alignRules({
       bottom: { anchor: Constants.CONTAINER_ID, align: VerticalAlign.Bottom },
@@ -289,8 +293,8 @@ export struct PaletteMainPage {
         .width($r('app.string.palette_hsl_palette_container_width'))
         .height($r('app.integer.palette_hsl_palette_container_height'))
         .backgroundColor($r('app.color.palette_hsl_palette_container_background_color'))
-        .padding($r('app.string.ohos_id_card_padding_start'))
-        .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
+        .padding($r('app.string.palette_card_padding_start'))
+        .borderRadius($r('app.string.palette_corner_radius_default_m'))
         .alignRules({
           bottom: { anchor: Constants.BOTTOM_PEN_SHAPE_ID, align: VerticalAlign.Top },
           left: { anchor: Constants.CONTAINER_ID, align: HorizontalAlign.Start }
@@ -306,7 +310,7 @@ export struct PaletteMainPage {
     }
     .height($r('app.string.palette_full_size'))
     .width($r('app.string.palette_full_size'))
-    .backgroundColor($r('app.color.ohos_id_color_foreground'))
+    .backgroundColor($r('app.color.palette_color_foreground'))
   }
 }
 
@@ -388,7 +392,7 @@ struct HslPalette {
         .border({
           width: this.selectedColor === color ? $r('app.integer.palette_color_block_border_width_selected') :
           $r('app.integer.palette_color_block_border_width'),
-          color: $r('app.color.ohos_id_color_background')
+          color: $r('app.color.palette_color_background')
         })
         .backgroundColor(color)
         .width($r('app.string.palette_full_size'))

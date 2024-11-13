@@ -16,20 +16,26 @@
 import vibrator from '@ohos.vibrator';
 import promptAction from '@ohos.promptAction';
 import { BusinessError } from '@ohos.base';
-import { logger } from '@ohos/base';
 import { UIContext } from '@ohos.arkui.UIContext';
 import { CONFIGURATION } from './components/constantsData';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { logger } from './utils/Logger';
 
 /**
- * 抖动动画及手机振动效果
- * 场景：未勾选服务协议和隐私政策时点击登录
- * 效果：手机产生振动效果，提示文本触发抖动动画
+ * 功能描述: 本示例介绍使用vibrator.startVibration方法实现手机振动效果，用keyframeAnimateTo关键帧动画实现点击后的抖动动画。
+ *
+ * 推荐场景: 未勾选服务协议和隐私政策时点击登录
+ *
+ * 核心组件:
+ * 1. startVibrate()
+ * 2. startAnimation()
+ *
+ * 实现步骤：
+ * 1. 创建一个函数startVibrate()调用vibrator.startVibration方法实现手机振动效果（需要权限：ohos.permission.VIBRATE）。
+ * 2. 创建一个函数startAnimation()使用keyframeAnimateTo关键帧动画实现提示文本的抖动动画。
  */
 
-@AppRouter({ name: "vibrateeffect/VibrateEffectView" })
 @Component
-export struct VibrateEffectView {
+export struct VibrateEffectViewComponent {
   @State translateX: number = 0; // 初始化提示文本的偏移量
   @State confirm: boolean = false; // 是否勾选协议
   uiContext: UIContext | undefined = undefined; // UIContext实例对象

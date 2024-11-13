@@ -13,20 +13,25 @@
  * limitations under the License.
  */
 
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import Const from '../common/Constants';
 import { promptAction } from '@kit.ArkUI';
 
 /**
+ * 功能描述：本案例介绍组件内容边缘渐变的实现，通常用于提示长列表滑动到边缘的场景。
+ *
+ * 推荐场景：电商、邮箱、资讯、门户等需要降低视觉噪音的场景
+ *
+ * 核心组件：
+ * 1.FadingEdgeComponent
+ *
  * 实现思路：
  * 1. 创建可滚动的主页面。
  * 2. 利用颜色渐变通用属性，创建两端渐隐的自定义组件。
  * 3. 通过overlay通用属性，设置子组件为遮罩层。
  */
 
-@AppRouter({ name: "fadingedge/FadingEdge" })
 @Component
-export struct FadingEdge {
+export struct FadingEdgeComponent {
   private textArray: number[] = [];
   // 渐变起始和终止颜色
   @State linearGradientBeginColor: string = Const.BEGIN_COLOR;

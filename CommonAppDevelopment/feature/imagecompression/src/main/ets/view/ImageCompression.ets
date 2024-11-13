@@ -20,6 +20,9 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 import { image } from '@kit.ImageKit';
 import { photoAccessHelper } from '@kit.MediaLibraryKit'; // 相册管理模块
 import { promptAction } from '@kit.ArkUI';
+import { window, KeyboardAvoidMode } from '@kit.ArkUI';
+import { inputMethod } from '@kit.IMEKit';
+import { common } from '@kit.AbilityKit';
 
 /**
  * 使用图片压缩组件样例
@@ -84,9 +87,22 @@ export struct ImageCompressionComponent {
   @State minQuality: number = 100; // 最低图片质量
   @State beforeCompressImgSize: string = ''; // 压缩前图片宽高
   @State afterCompressImgSize: string = ''; // 压缩后图片宽高
+  @State keyboardHeight: number = 0; // 软键盘高度
+  private scrollerForLiftUp: Scroller = new Scroller();
   private maxCompressedImageSize: number = 0; // 指定图片压缩目标大小，单位kb
   private outputFormat: string[] = ['原格式', 'PNG', 'JPG', 'WEBP']; // 图片输出格式
   private context: Context = getContext(this); // 获取getPhotoAccessHelper需要的context
+
+  aboutToAppear(): void {
+    // 虚拟键盘抬起时，页面的避让模式设置为RESIZE模式
+    let context = getContext(this) as common.UIAbilityContext;
+    context.windowStage.getMainWindowSync().getUIContext().setKeyboardAvoidMode(KeyboardAvoidMode.RESIZE);
+    window.getLastWindow(getContext(this)).then(currentWindow => {
+      currentWindow.on('keyboardHeightChange', (data: number) => {
+        this.keyboardHeight = px2vp(data);
+      })
+    })
+  }
 
   /**
    * 自动压缩
@@ -430,6 +446,7 @@ export struct ImageCompressionComponent {
       left: $r('app.integer.image_compression_fifteen'),
       right: $r('app.integer.image_compression_fifteen')
     })
+    .margin({ bottom: $r('app.integer.image_compression_five') })
 
     Column() {
       if (this.photoCount > 0) {
@@ -489,6 +506,7 @@ export struct ImageCompressionComponent {
       left: $r('app.integer.image_compression_fifteen'),
       right: $r('app.integer.image_compression_fifteen')
     })
+    .margin({ top: $r('app.integer.image_compression_ten'), bottom: $r('app.integer.image_compression_five') })
 
     Column() {
       if (this.afterCompressionSize !== '') {
@@ -509,7 +527,7 @@ export struct ImageCompressionComponent {
     .height($r('app.integer.image_compression_hundred_fifty'))
     .backgroundColor(Color.White)
     .padding($r('app.integer.image_compression_five'))
-    .margin({ bottom: $r('app.integer.image_compression_fifteen') })
+    .margin({ bottom: $r('app.integer.image_compression_twenty') })
     .borderRadius($r('app.integer.image_compression_five'))
   }
 
@@ -797,7 +815,7 @@ export struct ImageCompressionComponent {
       }
     }
     .scrollBar(BarState.Off)
-    .layoutWeight(LAYOUT_WEIGHT)
+    .height($r('app.integer.image_compression_one_hundred_eighty'))
   }
 
   /**
@@ -821,7 +839,7 @@ export struct ImageCompressionComponent {
           .opacity($r('app.float.image_compression_opacity_zero_point_five'))
           .margin({ left: $r('app.integer.image_compression_eight'), right: $r('app.integer.image_compression_eight') })
       }
-      .bindMenu(this.outputFormatMenu())
+      .bindMenu(this.outputFormatMenu(), { placement: Placement.Top })
 
       HelpDescription({ info: $r('app.string.image_compression_info_output_format_set') })
     }
@@ -881,11 +899,12 @@ export struct ImageCompressionComponent {
               break;
           }
         })
-      })
+      }, (item: string) => item)
     }
     .borderRadius($r('app.integer.image_compression_ten'))
     .backgroundColor(Color.White)
     .width($r('app.integer.image_compression_hundred'))
+    .focusable(false)
   }
 
   /**
@@ -909,7 +928,7 @@ export struct ImageCompressionComponent {
           if (this.isAutoMode) {
             if (this.strMaxCompressedImageSize === '') {
               AlertDialog.show({
-                message: $r('app.string.image_compression_compress_output_format_first_try_again'),
+                message: $r('app.string.image_compression_input_max_compressed_image_size'),
                 alignment: DialogAlignment.Center
               });
               return;
@@ -941,6 +960,8 @@ export struct ImageCompressionComponent {
             // 手动压缩图片
             this.manualCompression();
           }
+          // 点击收起键盘
+          inputMethod.getController().stopInputSession();
         })
 
       SaveButton({ text: SaveDescription.SAVE_TO_GALLERY, buttonType: ButtonType.Normal })
@@ -969,8 +990,15 @@ export struct ImageCompressionComponent {
 
   build() {
     Column({ space: SPACE_TEN }) {
-      // 显示压缩前和压缩后图片
-      this.displayImage()
+      Scroll(this.scrollerForLiftUp) {
+        Column() {
+          // 显示压缩前和压缩后图片
+          this.displayImage()
+        }
+      }
+      .scrollBar(BarState.Off)
+      .layoutWeight(LAYOUT_WEIGHT)
+
       // 压缩模式
       this.compressMode()
       // 压缩相关设置
@@ -980,11 +1008,16 @@ export struct ImageCompressionComponent {
       // 压缩和保存到相册
       this.compressAndSave()
     }
+    .onClick(() => {
+      // 点击收起键盘
+      inputMethod.getController().stopInputSession();
+    })
     .width($r('app.string.image_compression_full_size'))
     .height($r('app.string.image_compression_full_size'))
     .padding({
       left: $r('app.integer.image_compression_padding_twenty'),
-      right: $r('app.integer.image_compression_padding_twenty')
+      right: $r('app.integer.image_compression_padding_twenty'),
+      bottom: $r('app.integer.image_compression_ten')
     })
     .backgroundColor($r('app.color.image_compression_bg_color'))
     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])

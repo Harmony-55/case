@@ -19,7 +19,7 @@
 export class SwiperData {
   imageSrc: Resource;
   name: ResourceStr;
-  appUri: string;;
+  appUri: string;
   param: string;
 
   constructor(imageSrc: Resource, name: ResourceStr, appUri: string, param?: string) {

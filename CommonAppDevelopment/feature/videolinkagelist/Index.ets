@@ -12,6 +12,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
+export { VideoLinkageListView } from './src/main/ets/pages/VideoLinkageList'
 
 export * from './src/main/ets/generated/RouterBuilder';

@@ -17,17 +17,9 @@ import image from '@ohos.multimedia.image'; // 导入Image模块
 import resourceManager from '@ohos.resourceManager'; // 导入资源管理模块
 import taskpool from '@ohos.taskpool';
 import { BusinessError } from '@kit.BasicServicesKit';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { display } from '@kit.ArkUI';
-import { logger } from '@ohos/base';
 import { MosaicConstants } from '../constants/MosaicConstants';
-
-/**
- * PixelMap图片局部马赛克实现步骤：
- * 1.获取源图片PixelMap。从资源管理器获取图片，创建ImageSource实例，使用createPixelMap创建PixelMap图片对象，保存其宽高。
- * 2.执行马赛克任务，调用马赛克处理函数applyMosaic。手势在图片上移动时，执行马赛克任务，并将手指移动的起始坐标传入。
- * 3.实现马赛克处理函数applyMosaic。将传入的起始坐标映射到图片原始位置，进行马赛克处理。
- */
+import { logger } from '../utils/Logger';
 
 /**
  * 获取图片内容
@@ -104,9 +96,22 @@ async function applyMosaic(dataArray: Uint8Array, imageWidth: number, imageHeigh
   }
 }
 
-@AppRouter({ name: "imagemosaic/ImageMosaicView" })
+/**
+ * 功能描述: 本实例介绍如何将图片中手指划过的区域分割成若干个大小一致的小方格，并通过createPixelMapSync接口将新的像素点数据写入图片，实现局部马赛克的效果。
+ *
+ * 推荐场景: 图片编辑场景
+ *
+ * 核心组件:
+ * 1. PixelMap
+ * 2. 马赛克处理函数applyMosaic
+ *
+ * 实现步骤:
+ * 1. 获取源图片PixelMap。从资源管理器获取图片，创建ImageSource实例，使用createPixelMap创建PixelMap图片对象，保存其宽高。
+ * 2. 执行马赛克任务，调用马赛克处理函数applyMosaic。手势在图片上移动时，执行马赛克任务，并将手指移动的起始坐标传入。
+ * 3. 实现马赛克处理函数applyMosaic。将传入的起始坐标映射到图片原始位置，进行马赛克处理。
+ */
 @Component
-export struct ImageMosaicView {
+export struct ImageMosaicViewComponent {
   private imageSource: image.ImageSource | undefined = undefined;
   private opts: image.InitializationOptions | undefined = undefined;
   @State pixelMapSrc: PixelMap | undefined | null = undefined; // 源PixelMap

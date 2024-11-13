@@ -27,7 +27,7 @@ export struct SwiperComponent {
   // 轮播模块列表
   @State swiperData: SwiperData[] = [
     new SwiperData($r('app.media.swipercomponent_mp_chart'), $r('app.string.swipercomponent_swiper_data1'), 'barchart/BarChartPage'),
-    new SwiperData($r('app.media.swipercomponent_lottie'), $r('app.string.swipercomponent_swiper_data2'), 'lottieview/LottieView'),
+    new SwiperData($r('app.media.swipercomponent_lottie'), $r('app.string.swipercomponent_swiper_data2'), 'lottieview/LottieComponent'),
     new SwiperData($r('app.media.swipercomponent_component_tack'), $r('app.string.swipercomponent_swiper_data3'), 'componentstack/ComponentStack'),
   ];
   private dataLength: number = this.swiperData.length;

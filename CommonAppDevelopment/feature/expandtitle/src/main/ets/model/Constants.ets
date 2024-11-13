@@ -17,18 +17,18 @@
  * 通用常量
  */
 export default class Constants {
-  // 内容下拉距离，触发标题继续下拉的阈值
-  public static readonly CONTENT_DOWN_Y_THRESHOLD: number = 180;
+  // 扩展后标题继续下拉阈值
+  public static readonly CONTINUE_PULL_THRESHOLD: number = 90;
   // 图标下拉的最大距离
   public static readonly MENU_DOWN_Y_MAX_VALUE: number = 20;
   // 标题下拉的最大距离
   public static readonly TITLE_DOWN_Y_MAX_VALUE: number = 30;
   // 标题缩放的最大值
-  public static readonly TITLE_SCALE_MAX_VALUE: number = 1.1;
+  public static readonly TITLE_SCALE_MAX_VALUE: number = 1.2;
   // 标题缩放的默认值
   public static readonly TITLE_SCALE_DEFAULT_VALUE: number = 1;
   // 设置笔记图片宽高比
-  public static readonly ANIMATE_DURATION_DRAG: number = 500;
+  public static readonly ANIMATE_DURATION_DRAG: number = 120;
   // 设置笔记图片宽高比
   public static readonly ANIMATE_DURATION_BACK: number = 300;
   // 设置搜索框与各笔记布局间隔
@@ -43,4 +43,24 @@ export default class Constants {
   public static readonly MEMO_COL_SPACE: number = 5;
   // 设置笔记图片宽高比
   public static readonly MEMO_IMAGE_ASPECT_RATIO: number = 1;
+  // 标题常规高度
+  public static readonly NORMAL_TITLE_HEIGHT: number = 80;
+  // 标题扩展高度
+  public static readonly EXPAND_TITLE_HEIGHT: number = 100;
+  // 100%
+  public static readonly ONE_HUNDRED_PERCENT: string = "100%";
+  // 标题padding
+  public static readonly TITLE_LAYOUT_PADDING: number = 25;
+  // 标题内容
+  public static readonly MEMO_TITLE: string = "All notes";
+  // 子标题内容
+  public static readonly MEMO_SUB_TITLE: string = "8 notes";
+  // 标题字体大小
+  public static readonly TITLE_FONT_SIZE: number = 25;
+  // 子标题字体大小
+  public static readonly SUB_TITLE_FONT_SIZE: number = 16;
+  // 标题背景色
+  public static readonly BACKGROUND_COLOR: string = "0xeaf0ef";
+  // 动效时长
+  public static readonly ANIMATION_DURATION: number = 120;
 }

@@ -46,7 +46,7 @@ export default class AvPlayManager {
    * @returns
    */
   async initPlayer(context: common.UIAbilityContext, surfaceId: string,
-                   callback: (avPlayer: media.AVPlayer) => void): Promise<void> {
+    callback: (avPlayer: media.AVPlayer) => void): Promise<void> {
     logger.info(TAG, `initPlayer==initCamera surfaceId== ${surfaceId}`);
     this.surfaceID = surfaceId;
     try {
