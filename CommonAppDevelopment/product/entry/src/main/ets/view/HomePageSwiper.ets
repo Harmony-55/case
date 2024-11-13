@@ -40,7 +40,7 @@ export struct HomePageSwiper {
   build() {
     Swiper() {
       ForEach(this.swiperData, (dataItem: SceneModuleInfo) => {
-        Image(dataItem.imageSrc)
+        Image(dataItem.swiperImage === '' ? dataItem.imageSrc : dataItem.swiperImage)
           .width(this.isFoldable ? px2vp(this.windowSize.width / 2) : $r('app.integer.swiper_width'))
           .height($r('app.integer.swiper_height'))
           .objectFit(ImageFit.Auto)
