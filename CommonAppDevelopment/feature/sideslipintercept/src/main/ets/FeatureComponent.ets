@@ -21,7 +21,7 @@ import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 export struct SideslipInterceptComponent {
 
   build() {
-    SideslipIntercept()
+    SideslipIntercept({ callBack: () => DynamicsRouter.popAppRouter() })
       .height($r("app.string.sideslipintercept_one_hundred_percent"))
       .width($r("app.string.sideslipintercept_one_hundred_percent"))
   }
