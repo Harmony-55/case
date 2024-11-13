@@ -26,7 +26,7 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.secondary_linkage'), '列表二级联动', 'secondarylinkage/SecondaryLinkComponent', 'UI布局', 9, 1),
   new SceneModuleInfo($r('app.media.raw_file'), '预加载so并读取RawFile文件', "nativerawfile/NativeRawfileDemo", 'Native', 11),
   new SceneModuleInfo($r('app.media.event_propagation'), '阻塞事件冒泡', 'eventpropagation/EventPropagation', '其他', 8, 1),
-  new SceneModuleInfo($r('app.media.image_viewer'), '图片缩放效果实现', 'imageviewer/ImageViewerView', '其他', 7),
+  new SceneModuleInfo($r('app.media.picturepreview_example'), '图片缩放效果实现', 'imageviewer/ImageViewerView', '其他', 7),
   new SceneModuleInfo($r('app.media.todo_list'), '列表编辑', 'pendingitems/ToDoList', 'UI布局', 10, 1),
   new SceneModuleInfo($r('app.media.handle_tabs'), 'Tab组件实现增删Tab标签', 'handletabs/HandleTabs', 'UI布局', 13),
   new SceneModuleInfo($r('app.media.modal_window'), '全屏登录页面', 'modalwindow/ModalWindow', 'UI布局', 3),
