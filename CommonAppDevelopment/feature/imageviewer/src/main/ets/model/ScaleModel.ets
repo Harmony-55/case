@@ -21,10 +21,15 @@ export class ScaleModel {
    * defaultMaxScaleValue：默认的最大放大值
    * defaultScaleValue：默认缩放值，1
    */
+  // 本次缩放因子，用于控制图片的大小显示
   public scaleValue: number;
+  // 记录上次缩放完后的缩放因子
   public lastValue: number;
+  // 最大放大值
   public maxScaleValue: number;
+  // 额外比例值
   public extraScaleValue: number;
+  // 默认缩放值
   public readonly defaultScaleValue: number = 1;
 
   constructor(scaleValue: number = 1.0, lastValue: number = 1.0,
