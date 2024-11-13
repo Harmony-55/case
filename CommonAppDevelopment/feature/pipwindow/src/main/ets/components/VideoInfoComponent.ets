@@ -56,6 +56,7 @@ export struct VideoInfoComponent {
     .width($r('app.string.pip_window_full_width'))
     .height($r('app.string.pip_window_full_width'))
     .backgroundImage($r('app.media.pip_window_bg_blurry'))
+    .backgroundImageSize({ width: $r('app.string.pip_window_full_width') })
   }
 
   /**

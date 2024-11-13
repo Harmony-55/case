@@ -26,6 +26,7 @@ import { PipManager } from '../model/PipManager';
  * 核心组件：
  * 1.XComponentView 视频播放组件
  * 2.PipWindowComponent 画中画控制开启、播放组件
+ * 3.ControlPanel 控制器组件
  *
  * 实现步骤：
  * 1.初始化视频播放控制器。
@@ -37,7 +38,7 @@ import { PipManager } from '../model/PipManager';
  * 3.设置原视频高度。
  * @example
  * @State videoHeight: string | number | Resource = $r('app.integer.pip_window_component_stack_height');
- * 4.设置搞视频宽度。
+ * 4.设置原视频宽度。
  * @example
  * @State videoWidth: string | number | Resource = $r('app.string.pip_window_full_width');
  * 5.构建画中画控制开启、播放组件。
@@ -58,15 +59,13 @@ export struct PipWindowViewComponent {
        * 画中画控制开启、播放组件
        * player:初始化视频播放控制器
        * url:传入在线视频资源
-       * videoHeight:设置原视频高度
-       * videoWidth:设置原视频宽度
        */
       PipWindowComponent({
         player: this.player,
-        url: this.url,
-        videoHeight: this.videoHeight,
-        videoWidth: this.videoWidth
-      });
+        url: this.url
+      })
+        .height(this.videoHeight)
+        .width(this.videoWidth)
       // 视频介绍页面，渲染效果不参与画中画功能开发
       VideoInfoComponent();
     }
