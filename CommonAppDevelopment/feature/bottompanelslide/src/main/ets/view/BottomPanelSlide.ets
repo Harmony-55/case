@@ -16,20 +16,24 @@
 import { VideoDataSource, VideoDataType, PanelDataType, PanelDataSource } from '../model/DataSource';
 import { PanelListItem, ListItemView } from '../components/Component'
 import promptAction from '@ohos.promptAction';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { Constants } from '../Constants/Constant'
 
 /**
- * 本实例介绍利用panel及onTouch属性实现底部抽屉滑动效果场景
+ * 功能描述: 本示例主要介绍了利用panel实现底部面板内嵌套列表，分阶段滑动效果场景。
+ *
+ * 推荐场景: 实现底部抽屉滑动效果场景
+ *
+ * 核心组件:
+ * 1. LazyForEach
+ * 2. Component
+ *
  * 实现步骤：
- * 1.通过mode来设置panel的不同展开模式的高度
- * 2.通过panel的onChange事件，来改变panel的展开模式
- * 3.通过panel内嵌套列表的onTouch属性，来控制嵌套列表的滑动，和mode值的改变
+ * 1. 通过mode来设置panel的不同展开模式的高度
+ * 2. 通过panel的onChange事件，来改变panel的展开模式
+ * 3. 通过panel内嵌套列表的onTouch属性，来控制嵌套列表的滑动，和mode值的改变
  */
-
-@AppRouter({ name: "bottompanelslide/BottomPanelSlide" })
 @Component
-export struct BottomPanelSlide {
+export struct BottomPanelSlideComponent {
   private listScroller = new ListScroller(); // panel中的list滚动控制器
   @State isShown: boolean = false; // panel是否显示
   @State mainContentData: VideoDataSource = new VideoDataSource(); // 视频展示列表

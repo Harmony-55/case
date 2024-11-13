@@ -15,7 +15,6 @@
 
 import { BasicDataSource, FriendMoment } from '../model/BasicDataSource';
 import { OneMoment } from './components/OneMoment';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import util from '@ohos.util';
 import { ListConstants } from '../constants/ListConstants';
 
@@ -50,16 +49,22 @@ class FriendMomentsData extends BasicDataSource<FriendMoment> {
 
 const momentData: FriendMomentsData = new FriendMomentsData(); // 公共常亮存放LazyForEach数据实体
 
-/** 附近的人主页面
+/**
+ * 功能描述: 在长列表场景时，当用户在浏览过程中打断时，列表会从第一项开始重新加载，此时我们使用scrollToIndex跳转到某个列表项时，当开启smooth动效时，会对经过的所有item进行加载和布局计算，当大量加载item时会导致性能问题，影响用户体验。因此我们使用currentOffset方法获取并记录偏移量，然后使用scrollTo方法跳转到上次浏览记录功能，可以流畅滑动到上次列表的位置。
+ *
+ * 推荐场景: 长列表滑动到指定列表项动效
+ *
+ * 核心组件:
+ * 1. ListSlideToHistory
+ *
  * 实现步骤：
  * 1.使用LazyForEach+cacheCount+@Reusable实现懒加载列表。
  * 2.创建ListScroller对象，将ListScroller对象绑定到List组件内。
  * 3.在需要记录当前位置时通过currentOffset方法存储当前偏移量historyOffset，在需要跳转时用scrollTo方法跳转。
  */
 
-@AppRouter({ name: "listslidetohistory/ListSlideToHistory" })
 @Component
-export struct ListSlideToHistory {
+export struct ListSlideToHistoryComponent {
   @State cachedCountNumber: number = 3; // 懒加载缓存数
   @State firstIndex: number = 0; // 当前显示在屏幕上的子组件索引值，用来控制下方按钮跳转
   listScroller: ListScroller = new ListScroller(); // scroller控制器
@@ -119,10 +124,12 @@ export struct ListSlideToHistory {
         this.firstIndex = first;
       })
 
-      Button(this.firstIndex < this.SWITCH_BUTTON ? $r('app.string.list_slide_to_history_jump_to_history') : $r('app.string.list_slide_to_history_jump_to_top'), {
+      Button({
         type: ButtonType.Normal,
         stateEffect: true
-      })
+      }){
+        Image(this.firstIndex < this.SWITCH_BUTTON ?$r("app.media.list_slide_to_history_location"):$r('app.media.list_slide_to_top'))
+      }
         .fontColor($r('app.color.list_slide_to_history_jump_button_font_color'))
         .height($r('app.integer.list_slide_to_history_jump_button_height'))
         .borderRadius($r('app.integer.list_slide_to_history_jump_button_radius'))

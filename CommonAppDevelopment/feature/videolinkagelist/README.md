@@ -48,78 +48,39 @@
   })
 ```
 
-3. 为了实现视频卡片的吸顶效果，需要根据 Scroll 容器高度和隐藏视频后视频卡片的高度计算新闻列表的高度，使 Scroll 滚动到尾部边缘时，视频隐藏，视频卡片吸顶，新闻列表 List 完全显示。源码参考[VideoLinkageList.ets](./src/main/ets/pages/VideoLinkageList.ets)
-   
-- 计算Scroll容器高度
+3. 为了实现视频卡片的吸顶效果， Scroll 容器的内容高度使用 calc 计算属性设置为 Scroll 容器高度和视频高度的和，使 Scroll 滚动到尾部边缘时，视频隐藏，视频卡片吸顶。源码参考[VideoLinkageList.ets](./src/main/ets/pages/VideoLinkageList.ets)
    
 ```ts
-  async computeScrollHeight() {
-    // 获取屏幕宽度
-    let displayHeight: number = px2vp(display.getDefaultDisplaySync().height);
-    // 获取应用窗口
-    let appWindow: window.Window = await window.getLastWindow(getContext());
-    // 获取系统默认区域，一般包含状态栏、导航栏
-    let systemDefaultArea: window.AvoidArea = appWindow.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM);
-    // 获取导航条区域
-    let navigationIndicatorArea: window.AvoidArea =
-    appWindow.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR);
-    // 获取系统默认区域高度
-    let systemDefaultHeight: number = px2vp(systemDefaultArea.topRect.height + systemDefaultArea.bottomRect.height);
-    // 获取系统默认区域高度
-    let navigationIndicatorHeight: number = px2vp(navigationIndicatorArea.bottomRect.height);
-    // tabs高度
-    let tabsHeight: number = displayHeight - systemDefaultHeight - navigationIndicatorHeight - Constants.NAVDESTINATION_PADDING_BOTTOM;
-    this.scrollHeight = tabsHeight - Constants.TITLE_HEIGHT - Constants.TAB_BAR_HEIGHT - Constants.STROKE_WIDTH;
+  Scroll(this.scroller) {
+    Column() {
+      NewsVideoView({
+        currentPlayNews: this.currentPlayNews,
+        currentIndex: this.currentIndex,
+        newsList: this.newsList,
+        isHideVideo: this.isHideVideo,
+        scrollHeight: this.scrollHeight,
+        newsListHeight: this.newsListHeight,
+      })
+        .margin({ top: this.videoMarginTop, bottom: $r('app.integer.video_linkage_list_video_card_margin_bottom') })
+      NewsListView({
+        currentPlayNews: this.currentPlayNews,
+        currentIndex: this.currentIndex,
+        newsList: this.newsList,
+        isHideVideo: this.isHideVideo,
+        newsListHeight: this.newsListHeight
+      })
+    }
+    .height(`calc(${Constants.VIDEO_HEIGHT}vp + 100%)`)
   }
 ```
 
-- 计算隐藏视频后视频卡片的高度
+4. 新闻列表组件设置 layoutWeight 为1，使列表自动占满 Scroll 内容的剩余空间，当视频卡片吸顶时新闻列表可以完全显示，并且当新闻标题改变导致卡片高度发生变化时，新闻列表组件高度也相应变化。源码参考[VideoLinkageList.ets](./src/main/ets/pages/VideoLinkageList.ets)
 
 ```ts
-  // 新闻标题高度
-  const newsNameHeight = newValue.height as number;
-  // 计算视频卡片上下外边距的和
-  const videoCardVerticalMargin = Constants.VIDEO_CARD_MARGIN_TOP + Constants.VIDEO_CARD_MARGIN_BOTTOM;
-  // 隐藏视频后视频卡片的高度
-  const videoCardHeight = newsNameHeight + Constants.VIDEO_CONTROL_HEIGHT;
-```
-
-- 计算新闻列表高度
-
-```ts
-  /**
-   * 计算新闻列表高度, 计算方式: 滚动容器高度 - 隐藏视频后视频卡片的高度 - 视频卡片上下外边距
-   * 此时外层Scroll滚动到尾部边缘时，视频刚好隐藏，新闻列表List完全显示，继续向上滑动新闻列表自身开始滚动
-   */
-  this.newsListHeight = this.scrollHeight - videoCardHeight - videoCardVerticalMargin;
-```
-
-4. 由于视频卡片中不同新闻标题的行数可能不同，因此使用onAreaChange事件监听新闻标题高度变化，动态计算新闻列表高度，当标题的行数变化时改变列表的高度，保证滚动效果不发生改变。源码参考[VideoLinkageList.ets](./src/main/ets/pages/VideoLinkageList.ets)
-
-```ts
-  // 新闻标题
-  Text(this.currentPlayNews.newsName)
-    .width($r('app.string.video_linkage_list_full_size'))
-    .fontSize($r('app.string.ohos_id_text_size_headline'))
-    .fontWeight(FontWeight.Bolder)
-    .padding($r('app.integer.video_linkage_list_news_name_padding'))
-    // TODO: 性能知识点：onAreaChange属于频繁回调接口，应该避免在内部进行冗余和耗时操作，例如避免打印日志
-    .onAreaChange((oldValue: Area, newValue: Area) => {
-      // 切换新闻后获取新闻标题高度，如果标题高度发生变化后，重新计算新闻列表高度
-      if (oldValue.height !== newValue.height) {
-        // 新闻标题高度
-        const newsNameHeight = newValue.height as number;
-        // 计算视频卡片上下外边距的和
-        const videoCardVerticalMargin = Constants.VIDEO_CARD_MARGIN_TOP + Constants.VIDEO_CARD_MARGIN_BOTTOM;
-        // 隐藏视频后视频卡片的高度
-        const videoCardHeight = newsNameHeight + Constants.VIDEO_CONTROL_HEIGHT;
-        /**
-         * 计算新闻列表高度, 计算方式: 滚动容器高度 - 隐藏视频后视频卡片的高度 - 视频卡片上下外边距
-         * 此时外层Scroll滚动到尾部边缘时，视频刚好隐藏，新闻列表List完全显示，继续向上滑动新闻列表自身开始滚动
-         */
-        this.newsListHeight = this.scrollHeight - videoCardHeight - videoCardVerticalMargin;
-      }
-    })
+  List({ scroller: this.scroller }) {
+    ...
+  }
+  .layoutWeight(Constants.LAYOUT_WEIGHT)
 ```
 
 5. 通过状态变量isHideVideo修改视频的高度实现显隐，Scroll滚动到末尾时隐藏视频，视频已隐藏情况下, Scroll向下滚动时显示视频。源码参考[VideoLinkageList.ets](./src/main/ets/pages/VideoLinkageList.ets)
@@ -248,5 +209,3 @@
 [List](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-container-list-0000001862607449)
 
 [Scroll](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-container-scroll-0000001815927632)
-
-[AvoidArea(窗口内容规避区域)](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-window-0000001820880785#ZH-CN_TOPIC_0000001811317218__getwindowavoidarea9)

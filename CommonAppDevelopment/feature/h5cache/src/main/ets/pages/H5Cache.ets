@@ -13,12 +13,17 @@
  * limitations under the License.
  */
 
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { IWebParams } from '../common/WebParamsModel';
 import { SubWeb } from './SubWeb';
 
 /**
- * H5资源缓存管理
+ * 场景描述: 本模块结合内存缓存和磁盘缓存实现了一个H5页面资源离线缓存案例
+ *
+ * 推荐场景: 网络不稳定或需要加快网页加载的场景，如：浏览网页等
+ *
+ * 核心组件:
+ * 1. SubWeb
+ *
  * 实现步骤：
  * 1.通过onInterceptRequest回调，拿到请求的url
  * 2.如果是需要缓存的资源，构造WebResourceResponse；否则，返回null，走正常的请求流程
@@ -28,8 +33,6 @@ import { SubWeb } from './SubWeb';
  *    3.1 如果存在对应的数据，setResponseData给WebResourceResponse设置数据，调用resolve()使promise变成fulfilled状态（开发者可以增加自定义缓存逻辑，例如增加版本对比来实现缓存资源更新）
  *    3.2 如果不存在，手动创建http请求对应数据，在http回调中将数据保存到缓存中，同时通过setResponseData给WebResourceResponse设置数据，调用resolve()使promise变成fulfilled状态
  */
-
-@AppRouter({ name: 'h5cache/H5Cache' })
 @Component
 export struct H5Cache {
   pageInfos: NavPathStack = new NavPathStack();

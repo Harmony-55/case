@@ -15,9 +15,13 @@
 
 @Observed
 export class OffsetModel {
+  // 当前移动偏移量 X
   public currentX: number;
+  // 当前移动偏移量 Y
   public currentY: number;
+  // 最后的偏移量 X
   public lastX: number = 0;
+  // 最后的偏移量 Y
   public lastY: number = 0;
 
   constructor(currentX: number = 0, currentY: number = 0) {

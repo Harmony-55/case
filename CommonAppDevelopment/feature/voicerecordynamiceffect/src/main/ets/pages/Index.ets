@@ -12,16 +12,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
-/** 实现步骤
- 1.利用AVrecord录制音频病获取音频振幅
- 2.利用振幅的变化，换算出column的height并加上动画效果。
- 3.使用AVplayer播放录制的音频文件。
- */
 import common from '@ohos.app.ability.common';
 import { Permissions } from '@ohos.abilityAccessCtrl';
 import { CommonConstants as Const } from '../common/CommonConstants';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { VerifyModeEnum } from '../enums/VerifyModeEnum';
 import { promptAction, window } from '@kit.ArkUI';
 import { Message, messageList } from '../models/Message';
@@ -34,8 +27,19 @@ import { getMode, reqPermissionsFromUser } from '../utils/RecordUtil';
 // 获取麦克风权限
 const permissions: Array<Permissions> = ['ohos.permission.MICROPHONE'];
 
-
-@AppRouter({ name: "voicerecordynamiceffect/GestureGroupExample" })
+/**
+ * 功能描述: 本示例使用AVrecord录制音频和AVrecord的getAudioCapturerMaxAmplitude接口获取振幅实现UI动效;使用AVplayer播放音频
+ *
+ * 推荐场景: 语音录制场景
+ *
+ * 核心组件:
+ * 1. AudioRecorder
+ *
+ * 实现步骤:
+ * 1. 利用AVrecord录制音频病获取音频振幅
+ * 2. 利用振幅的变化，换算出column的height并加上动画效果
+ * 3. 使用AVplayer播放录制的音频文件
+ */
 @Component
 export struct GestureGroupExample {
   @State bottomHeight: number = 0; // 底部系统导航栏高度
@@ -68,6 +72,7 @@ export struct GestureGroupExample {
   textSize: Resource = $r("app.integer.voice_record_verify_text_font_size");
   // 当前模式
   @State mode: number = VerifyModeEnum.VOICE;
+  avoidAreaType: number = window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR;
   // 创建音频录制与播放实例
   AVRecord = new AudioRecorder();
   AVPlayer = new AVPlayer();
@@ -75,15 +80,9 @@ export struct GestureGroupExample {
   aboutToAppear() {
     const context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
     reqPermissionsFromUser(permissions, context);
-    // 初始化窗口管理model
-    const windowStage: window.WindowStage | undefined = AppStorage.get('windowStage');
-    // 获取底部导航条高度
-    if (!windowStage) {
-      return;
-    }
-    windowStage.getMainWindow((err, windowClass: window.Window) => {
-      const avoidArea = windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR);
-      this.bottomHeight = avoidArea.bottomRect.height === 0 ? Const.BOTTOM_AVOID_HEIGHT : px2vp(avoidArea.bottomRect.height);
+    window.getLastWindow(getContext(this)).then((window) => {
+      const avoidArea = window.getWindowAvoidArea(this.avoidAreaType);
+      this.bottomHeight = px2vp(avoidArea.bottomRect.height);
     });
   }
 

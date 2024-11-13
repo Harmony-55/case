@@ -40,10 +40,10 @@ struct ThirdPartyPage {
         })
       }
       .cachedCount(1)
-      .width("100%")
-      .height("100%")
+      .width($r("app.string.custom_animation_tab_one_hundred_percent"))
+      .height($r("app.string.custom_animation_tab_one_hundred_percent"))
     }
-    .width("100%")
-    .height("100%")
+    .width($r("app.string.custom_animation_tab_one_hundred_percent"))
+    .height($r("app.string.custom_animation_tab_one_hundred_percent"))
   }
 }

@@ -14,14 +14,20 @@
  */
 
 /**
- * 实现步骤
+ * 功能描述：本示例介绍使用TextInput组件与Swiper组件实现搜索框内热搜词自动切换。
+ *
+ * 推荐场景：需要实现搜索框中有热词循环展示的场景，如新闻搜索页、热搜等
+ *
+ * 核心组件：
+ * 1.SearchSwiperComponent
+ *
+ * 实现步骤:
  * 1. 使用Swiper组件显示热搜关键字并自动切换。
  * 2. 使用TextInput搜索框组件，根据搜索框是否有内容控制Swiper组件显隐，根据搜索框是否处于编辑态控制Swiper组件开始和暂停滚动。
  * 3. 使用Stack组件堆叠Swiper和TextInput。
  */
 
 import promptAction from '@ohos.promptAction';
-import { AppRouter } from '@ohos/dynamicsRouter/Index';
 
 const LIST_SPACE: number = 0; // 列表默认间隔
 const LAYOUT_WEIGHT: number = 1; // 自动分配剩余空间
@@ -61,9 +67,8 @@ export class ListConstruction {
   }
 }
 
-@AppRouter({ name: "searchswiper/SearchSwiper" })
 @Component
-export struct SearchSwiper {
+export struct SearchSwiperComponent {
   @State listData: Array<ListConstruction> = [];
   // 搜索框内容
   @State textData: string = '';

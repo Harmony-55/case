@@ -12,15 +12,25 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
-
+import { FunctionDescription } from '../utils/FunctionDescription';
 import { CustomDataType, MyDataSource, ListIndexPosition, COMPONENT_STYLE } from './DataType';
-import { FunctionDescription } from '@ohos/base';
 
 const TAG_LIST_LENGTH = 12; // TagList长度
 const CONTENT_PER_TAG = 6; // 每个TAG对应多少个元素
 
-@AppRouter({ name: "secondarylinkage/SecondaryLinkExample" })
+/**
+ * 功能描述: 本示例主要介绍了List组件实现二级联动（Cascading List）的场景
+ *
+ * 推荐场景: 需要使用多级列表联合滚动的场景，如：外卖点单页面等
+ *
+ * 核心组件:
+ * 1. SecondaryLinkExample.tagListItemBuilder
+ *
+ * 实现步骤:
+ * 1. 一二级列表分别绑定不同的Scroller对象，一级列表(tagLists)绑定classifyScroller对象，二级列表绑定scroller对象
+ * 2. 点击一级列表后，通过一级列表的索引获取二级列表的索引，调用scrollToIndex方法将一二级列表滚动到指定索引值
+ * 3. 滑动二级列表触发组件滚动事件后，获取到列表可视区域第一个item对应的索引值，通过二级列表索引获取一级列表索引，调用scrollToIndex方法将一级列表滚动到指定索引值
+ */
 @Component
 export struct SecondaryLinkExample {
   @State @Watch('onIndexChange') currentTagIndex: number = 0; // 一级列表焦点索引值

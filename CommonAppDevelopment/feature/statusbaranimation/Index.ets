@@ -13,4 +13,5 @@
  * limitations under the License.
  */
 
+export { StatusBarAnimationComponent } from './src/main/ets/view/StatusBarAnimation';
 export * from './src/main/ets/generated/RouterBuilder';

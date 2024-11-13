@@ -17,35 +17,40 @@
 import taskPool from '@ohos.taskpool';
 import common from '@ohos.app.ability.common';
 import DatabaseConnection from './DatabaseConnection';
-import { logger } from '@ohos/common';
 import { Contact } from '../model/Contact';
+import { logger } from '../utils/Logger';
 
 const TAG = '[taskpool] Database';
 
 // TODO: 知识点：在使用TaskPool时，执行的并发函数需要使用@Concurrent装饰器修饰，否则无法通过相关校验。
 @Concurrent
-async function query(context: common.Context): Promise<Array<Contact>> {
+async function queryItem(context: common.Context): Promise<Array<Contact>> {
   return await DatabaseConnection.getInstance().query(context);
 }
 
 @Concurrent
-async function insert(context: common.Context, contact: Contact) {
+async function insertItem(context: common.Context, contact: Contact) {
   return await DatabaseConnection.getInstance().insertData(context, contact);
 }
 
 @Concurrent
-async function deleteItem(context: common.Context, contact: Contact): Promise<boolean> {
+async function deleteItem(context: common.Context, contact: Contact) {
   return await DatabaseConnection.getInstance().deleteData(context, contact);
 }
 
 @Concurrent
-async function batchInsert(context: common.Context, array: Array<Contact>) {
+async function updateItem(context: common.Context, contact: Contact) {
+  return await DatabaseConnection.getInstance().updateData(context, contact);
+}
+
+@Concurrent
+async function batchInsert(context: common.Context, array: Array<Contact>): Promise<number> {
   return await DatabaseConnection.getInstance().batchInsertData(context, array);
 }
 
 export async function taskPoolExecuteQuery(context: common.Context): Promise<Array<Contact>> {
   try {
-    let task: taskPool.Task = new taskPool.Task(query, context); // query函数调用 需使用装饰器@Concurrent
+    let task: taskPool.Task = new taskPool.Task(queryItem, context); // query函数调用 需使用装饰器@Concurrent
     let result: Array<Contact> = await taskPool.execute(task) as Array<Contact>;
     logger.info(TAG, 'query_result: ' + JSON.stringify(result));
     return result;
@@ -57,29 +62,38 @@ export async function taskPoolExecuteQuery(context: common.Context): Promise<Arr
 
 export async function taskPoolExecuteInsert(context: common.Context, contact: Contact): Promise<void> {
   try {
-    let task: taskPool.Task = new taskPool.Task(insert, context, contact); // insert函数调用 需使用装饰器@Concurrent
+    let task: taskPool.Task = new taskPool.Task(insertItem, context, contact); // insert函数调用 需使用装饰器@Concurrent
     await taskPool.execute(task);
   } catch (err) {
     logger.error(TAG, 'insert error:' + JSON.stringify(err));
   }
 }
 
-export async function taskPoolExecuteDelete(context: common.Context, contact: Contact): Promise<boolean> {
+export async function taskPoolExecuteDelete(context: common.Context, contact: Contact): Promise<void> {
   try {
     let task: taskPool.Task = new taskPool.Task(deleteItem, context, contact); // delete函数调用 需使用装饰器@Concurrent
-    let result: boolean = await taskPool.execute(task) as boolean;
-    return result;
+    await taskPool.execute(task);
   } catch (err) {
     logger.error(TAG, 'delete error:' + JSON.stringify(err));
-    return false;
   }
 }
 
-export async function taskPoolExecuteBatchInsert(context: common.Context, array: Array<Contact>): Promise<void> {
+export async function taskPoolExecuteUpdate(context: common.Context, contact: Contact): Promise<void> {
   try {
-    let task: taskPool.Task = new taskPool.Task(batchInsert, context, array); // batchInsert函数调用 需使用装饰器@Concurrent
+    let task: taskPool.Task = new taskPool.Task(updateItem, context, contact); // update函数调用 需使用装饰器@Concurrent
     await taskPool.execute(task);
   } catch (err) {
+    logger.error(TAG, 'update error:' + JSON.stringify(err));
+  }
+}
+
+export async function taskPoolExecuteBatchInsert(context: common.Context, array: Array<Contact>): Promise<number> {
+  try {
+    let task: taskPool.Task = new taskPool.Task(batchInsert, context, array); // batchInsert函数调用 需使用装饰器@Concurrent
+    let insertNum: number = await taskPool.execute(task) as number;
+    return insertNum;
+  } catch (err) {
     logger.error(TAG, 'batch insert error:' + JSON.stringify(err));
+    return 0;
   }
 }

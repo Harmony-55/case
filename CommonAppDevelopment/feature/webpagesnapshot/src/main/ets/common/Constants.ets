@@ -14,6 +14,11 @@
  */
 
 export default class Constant {
+  // 隐藏 titleBar
+  public static readonly HIDE_TITLE_BAR: boolean = true;
+  // 页面 title
+  public static readonly WEB_PAGE_TITLE: string = 'Web页面长截图';
+  public static readonly COMPONENT_PAGE_TITLE: string = '滚动组件页面长截图';
   // 屏幕与内容的外边距
   public static readonly CARD_MARGIN_START: number = 12;
   // 截图小预览浮窗的尺寸
@@ -23,7 +28,7 @@ export default class Constant {
   public static readonly SNAP_LARGE_WINDOW_WIDTH: number = 300;
   public static readonly SNAP_LARGE_WINDOW_HEIGHT: number = 500;
   // 网页加载完成提示词及持续时间
-  public static readonly FINISH_LOAD_PROMPT: ResourceStr = $r('app.string.web_snap_finish_load_prompt');
+  public static readonly FINISH_LOAD_PROMPT: ResourceStr = $r('app.string.web_page_snap_shot_web_snap_finish_load_prompt');
   public static readonly FINISH_PROMPT_DURATION: number = 800;
   // Web组件的id
   public static readonly WEB_ID: string = 'WebPage';
@@ -59,6 +64,8 @@ export default class Constant {
   public static readonly SAVE_BUTTON_WIDTH: number = 90;
   // 浮窗取消按钮的宽
   public static readonly BUTTON_WIDTH: number = 80;
+  // 浮窗取消按钮的高
+  public static readonly BUTTON_HEIGHT: number = 30;
   // 浮窗保存按钮栏的高
   public static readonly BUTTON_BAR_HEIGHT: number = 45;
   // 浮窗保存按钮的上下内边距
@@ -79,4 +86,18 @@ export default class Constant {
   public static readonly TEXT_POPUP_WIDTH: number = 90;
   public static readonly TEXT_POPUP_HEIGHT: number = 80;
   public static readonly TEXT_POPUP_PADDING: number = 10;
+  // 滚动组件List数据
+  public static readonly LIST_INFO: number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
+  // 滚动组件List行间隔
+  public static readonly LIST_ELEMENT_VERTICAL_SPACE: number = 20;
+  // 滚动组件ID
+  public static readonly COMPONENT_ID: string = 'List_Page';
+  // 滚动组件页面背景色
+  public static readonly BACKGROUND_COLOR: string = '#ffdcdcdc';
+  // 滚动组件背景色
+  public static readonly LIST_COLOR: string = '#ffffffff';
+  // 滚动组件评论间隔
+  public static readonly LIST_COMMENT_SPACE: number = 5;
+  // 滚动组件评论最大行数
+  public static readonly LIST_COMMENT_LINE: number = 2;
 }

@@ -13,16 +13,9 @@
  * limitations under the License.
  */
 
-/**
- * 1. 根据rawfile获得其所在hap包的RawFileDescriptor
- * 2. 根据RawFileDescriptor中的fd、偏移、文件长度，使用buffer进行内容读取
- * 3. 调用图库的预览器对复制的文件进行预览，以验证复制过程的正确性
- */
-
 import { BigFileCopyConstants } from '../constants/BigFileCopyConstants';
 import { common } from '@kit.AbilityKit';
 import { resourceManager } from '@kit.LocalizationKit';
-import { AppRouter } from '@ohos/dynamicsrouter';
 import fs from '@ohos.file.fs';
 
 
@@ -33,9 +26,21 @@ function customButtonStyle() {
   .margin({ top: $r("sys.float.ohos_id_elements_margin_vertical_m") })
 }
 
-@AppRouter({ name: "bigfilecopy/BigFileCopyView" })
+/**
+ * 功能描述：文件拷贝是应用开发中的一个常见场景，本例将展示如何使用buffer来将大文件的rawfile复制到应用沙箱。
+ *
+ * 推荐场景：需要数据备份的软件，如网盘，文件管理器等
+ *
+ * 核心组件：
+ * 1.BigFileCopyViewComponent
+ *
+ * 实现步骤：
+ * 1. 根据rawfile获得其所在hap包的RawFileDescriptor
+ * 2. 根据RawFileDescriptor中的fd、偏移、文件长度，使用buffer进行内容读取
+ * 3. 调用图库的预览器对复制的文件进行预览，以验证复制过程的正确性
+ */
 @Component
-export struct BigFileCopyView {
+export struct BigFileCopyViewComponent {
   @State progress: number = BigFileCopyConstants.PROGRESS_MIN;
   context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
   fileName: string = BigFileCopyConstants.TEST_FILE_NAME;

@@ -205,11 +205,3 @@ Case案例中很多Feature模块使用了基础库中的场景介绍模块和路
 2. 删除模块根目录**oh-package.json5**文件**dependencies**字段对基础库的引用。
 
    ![img](./Transfer-Feature-6.PNG)
-
-
-
-
-
-
-
-

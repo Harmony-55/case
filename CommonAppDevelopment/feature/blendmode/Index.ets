@@ -13,4 +13,6 @@
  * limitations under the License.
  */
 
+
+export { BlendModeViewComponent } from './src/main/ets/view/BlendModeView';
 export * from './src/main/ets/generated/RouterBuilder';
