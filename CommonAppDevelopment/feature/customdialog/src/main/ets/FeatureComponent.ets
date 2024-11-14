@@ -5,7 +5,6 @@ import { DialogMainPageComponent } from './mainpage/MainPage';
 @Component
 export struct MainPage{
   build() {
-    // CustomDialogComponent()
     DialogMainPageComponent()
   }
 }

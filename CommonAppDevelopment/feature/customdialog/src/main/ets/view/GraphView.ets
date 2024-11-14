@@ -86,6 +86,7 @@ const TAG: string = Constants.GRAPH_PAGE_TAG;
  */
 @Component
 export struct GraphView {
+  // TODO: 知识点：使用NavDialog弹窗
   @LocalStorageLink('ndDialogHeight') ndDialogHeight: number = 0; // NavDestinationDialog子窗口评论高度
   @LocalStorageLink('ndPageHeight') ndPageHeight: number = 0; // NavDestinationDialog子窗口高度
   @StorageProp('screenHeight') screenHeight: number = 0; // 屏幕高度
@@ -130,6 +131,7 @@ export struct GraphView {
             .width($r('app.string.custom_dialog_navdialog_full_size'))
             .height($r('app.string.custom_dialog_navdialog_full_size'))
             .objectFit(ImageFit.Contain)
+          // TODO: 知识点：使用NavDialog弹窗
           // 侧边栏
           this.sideBar(() => {
             animateTo({ duration: Constants.COMMENT_DIALOG_TRANS_DURATION, curve: Curve.Ease }, () => {
@@ -268,6 +270,7 @@ export struct GraphView {
           .opacity($r("app.float.custom_dialog_shortvideo_fabulous_opacity"))
       }.width('60%')
       .height($r("app.integer.custom_dialog_shortvideo_all_fabulous_height"))
+      // TODO: 知识点：使用NavDialog弹窗
       .onClick(callback) // 开启navDialog
 
       Column() {

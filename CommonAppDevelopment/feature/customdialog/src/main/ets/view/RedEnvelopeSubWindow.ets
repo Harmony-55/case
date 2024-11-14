@@ -30,8 +30,10 @@ const context = getContext(this) as common.UIAbilityContext; // 获取当前页�
  */
 @Component
 export struct RedEnvelopeSubWindow {
+  // TODO: 知识点：使用子窗口弹窗
   @StorageLink('windowStage') windowStage: window.WindowStage | undefined = AppStorage.get('windowStage'); // 获取windowStage
   private SubWindowApi: api.SubWindowApi | null = null; // 初始化SubWindowApi对象
+
   private subWindowImage: Resource = $r("app.media.custom_dialog_red_packet_icon"); // 红包小图标
 
   build() {
@@ -41,6 +43,7 @@ export struct RedEnvelopeSubWindow {
           .height($r('app.integer.custom_dialog_subwindow_height'))
           .width($r('app.integer.custom_dialog_subwindow_width'))
           .margin({ left: $r('app.integer.custom_dialog_subwindow_icon_margin'), right: $r('app.integer.custom_dialog_subwindow_icon_margin') })
+           // TODO: 知识点：使用子窗口弹窗
           .onClick(() => {
             if (this.windowStage) {
               this.SubWindowApi = new api.SubWindowApi();

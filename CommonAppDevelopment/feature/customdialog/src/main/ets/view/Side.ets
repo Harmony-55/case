@@ -99,9 +99,11 @@ export struct Side {
   @State isFavorite: boolean = true; // 是否收藏
   @State index: number = 0; // 用户下标
   @ObjectLink @Watch('changeCommentData') commentData: CommentDataSource; // 当评论内容更改时刷新全局弹窗
+  // TODO: 知识点：使用自定义弹窗
   @State visible: boolean = false; // 自定义弹窗封装组件显隐控制
 
   changeCommentData() {
+    // TODO: 知识点：使用全局状态保留能力弹窗
     GlobalStateDialogManager.operateGlobalStateDialog({
       wrapBuilder: wrapBuilder(commentBuilder),
       params: this.commentData
@@ -136,6 +138,7 @@ export struct Side {
           .borderRadius($r("app.integer.custom_dialog_shortvideo_concern_border_radius"))
           .margin({ bottom: $r("app.integer.custom_dialog_shortvideo_concern_margin_bottom") })
           .onClick(() => {
+            // TODO: 知识点：使用自定义弹窗
             this.visible = !this.visible;
           })
       }
@@ -149,6 +152,7 @@ export struct Side {
           .width($r("app.integer.custom_dialog_shortvideo_fabulous_width"))
           .objectFit(ImageFit.ScaleDown)
           .onClick(() => {
+            // TODO: 知识点：使用自定义弹窗
             this.visible = !this.visible;
           })
           .margin({ bottom: $r("app.integer.custom_dialog_shortvideo_fabulous_margin_bottom") })
@@ -172,6 +176,7 @@ export struct Side {
       }.width('60%')
       .height($r("app.integer.custom_dialog_shortvideo_all_fabulous_height"))
       .onClick(() => {
+        // TODO: 知识点：使用全局状态保留能力弹窗
         // 开启全局弹窗
         GlobalStateDialogManager.operateGlobalStateDialog({ isShowGlobalStateDialog: true });
       })
@@ -181,6 +186,7 @@ export struct Side {
           .height($r("app.integer.custom_dialog_shortvideo_fabulous_height"))
           .width($r("app.integer.custom_dialog_shortvideo_fabulous_width"))
           .onClick(() => {
+            // TODO: 知识点：使用自定义弹窗
             this.visible = !this.visible;
           })
           .margin({ bottom: $r("app.integer.custom_dialog_shortvideo_fabulous_margin_bottom") })
@@ -197,6 +203,7 @@ export struct Side {
           .width($r("app.integer.custom_dialog_shortvideo_share_height"))
           .objectFit(ImageFit.ScaleDown)
           .onClick(() => {
+            // TODO: 知识点：使用自定义弹窗
             this.visible = !this.visible;
           })
         Text($r("app.string.custom_dialog_shortvideo_share"))
@@ -204,12 +211,13 @@ export struct Side {
           .fontColor(Color.White)
           .opacity($r("app.float.custom_dialog_shortvideo_fabulous_opacity"))
           .onClick(() => {
+            // TODO: 知识点：使用自定义弹窗
             this.visible = !this.visible;
           })
       }.width('60%')
       .height($r("app.integer.custom_dialog_shortvideo_share_all_width"))
 
-      // 自定义弹窗封装组件
+      // TODO: 知识点：使用自定义弹窗
       Dialog({
         visible: $visible
       })
@@ -221,6 +229,7 @@ export struct Side {
   }
 }
 
+// TODO: 知识点：使用全局状态保留能力弹窗
 /**
  * 获取评论组件
  * @param commentData - 全局状态保留能力弹窗评论数据源

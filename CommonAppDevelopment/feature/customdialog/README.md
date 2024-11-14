@@ -84,15 +84,18 @@ export struct Dialog {
 ```typescript
 @Component
 export struct Side {
+  // TODO: 知识点：使用自定义弹窗
   // 外部定义visible变量作为弹窗组件入参，控制弹窗显隐
   @State visible: boolean = false;
 
   build() {
     ...
       Button()
+        // TODO: 知识点：使用自定义弹窗
         // 点击修改visible变量后，visible的值可以被Dialog组件监听并响应
         .onClick(() => this.visible = !this.visible)
-    
+
+      // TODO: 知识点：使用自定义弹窗
       // 通过双向绑定visible变量，开启自定义弹窗封装组件
       Dialog({
         visible: $visible,
@@ -173,12 +176,14 @@ export struct Side {
     }
   }
 ```
-(5) 使用子窗口弹窗。源码参考[Side.ets](src/main/ets/view/Side.ets)。
+(5) 使用子窗口弹窗。源码参考[Side.ets](src/main/ets/view/Side.ets)及[RedEnvelopeSubWindow.ets](src/main/ets/view/RedEnvelopeSubWindow.ets)。
 ```typescript
+// TODO: 知识点：使用子窗口弹窗
 // 获取windowStage并初始化SubWindowApi对象
 @StorageLink('windowStage') windowStage: window.WindowStage | undefined = AppStorage.get('windowStage');
 private SubWindowApi: api.SubWindowApi | null = null;
 
+// TODO: 知识点：使用子窗口弹窗
 // 通过点击事件触发弹窗
 onClick(() => {
 if (this.windowStage) {
@@ -239,18 +244,21 @@ import { GlobalStateDialogManager } from '@ohos/base';
 ```
 (4) 使用全局状态保留能力弹窗弹窗。源码参考[Side.ets](src/main/ets/view/Side.ets)。
 ```typescript
+// TODO: 知识点：使用全局状态保留能力弹窗
 // 准备数据(示例中为评论数据)
 @Builder
 function commentBuilder(commentData: CommentDataSource): void {
   CommentComponent({ commentData: commentData })
 }
 
+// TODO: 知识点：使用全局状态保留能力弹窗
 // 控制全局弹窗的显隐及内容布局并填充内容
 GlobalStateDialogManager.operateGlobalStateDialog({
   wrapBuilder: wrapBuilder(commentBuilder),
   params: this.commentData
 });
 
+// TODO: 知识点：使用全局状态保留能力弹窗
 // 开启弹窗
 GlobalStateDialogManager.operateGlobalStateDialog({ isShowGlobalStateDialog: true });
 ```
@@ -410,14 +418,16 @@ List({ space: Constants.COMMENT_SPACE, scroller: this.scroller }) {
   })
   .layoutWeight(1) // 自适应布局
 ```
-(4) 使用全局状态保留能力弹窗弹窗。源码参考[GraphView.ets](src/main/ets/view/GraphView.ets)。
+(4) 使用NavDialog弹窗。源码参考[GraphView.ets](src/main/ets/view/GraphView.ets)。
 ```typescript
+// TODO: 知识点：使用NavDialog弹窗
 // NavDialogComment组件配置路由，组件使用NavDestination组件作为评论区子页面的根容器（需实现想要跳转弹窗的组件）
 @AppRouter({ name: "customdialog/NavDialogComment" })
 @Component
 export struct NavDialogComment{...
 }
 
+// TODO: 知识点：使用NavDialog弹窗
 // 配置全局pageMap：../product/entry/src/main/ets/pages/EntryView.ets
 pageMap(name: string, param: ESObject) {
   ...
@@ -434,18 +444,23 @@ pageMap(name: string, param: ESObject) {
 
 // 图文页面使用点击评论button时回调：跟手动画及动态路由
 @example
+// TODO: 知识点：使用NavDialog弹窗
 this.sideBar(() => {
   animateTo({ duration: Constants.COMMENT_DIALOG_TRANS_DURATION, curve: Curve.Ease }, () => {
     this.ndDialogHeight = this.ndPageHeight * Constants.COMMENT_DIALOG_SCALE;
   })
   DynamicsRouter.pushUri("customdialog/NavDialogComment")
 })
+
 @example
 @Builder
-shopBar(callback: () => void) {... // 实现跳转的按钮Image($r("app.media.nd_comment"))
-  .onClick(callback)
+sideBar(callback: () => void) {
+  ...
+  // TODO: 知识点：使用NavDialog弹窗
+  .onClick(callback) // 跳转事件
 }
 
+// TODO: 知识点：使用NavDialog弹窗
 // 关联主页面和弹窗页面的尺寸关联，通过@LocalStorageLink装饰器配置的状态变量实现联动，并添加相应的手势
 @example
 @LocalStorageLink('ndDialogHeight') ndDialogHeight: number = 0;

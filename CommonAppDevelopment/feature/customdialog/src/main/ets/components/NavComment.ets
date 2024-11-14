@@ -82,6 +82,7 @@ export struct NavComment {
         }, (item: number) => item.toString())
       }
       .width($r('app.string.custom_dialog_navdialog_full_size'))
+      .height($r('app.string.custom_dialog_navdialog_full_size'))
       // TODO: 高性能知识点: 使用了cachedCount设置预加载的评论，提高快速滑动时的性能。
       .cachedCount(Constants.COMMENTS_LIST_CACHE)
       .padding({
