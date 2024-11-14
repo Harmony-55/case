@@ -14,8 +14,8 @@
  */
 
 import { display, router, window } from '@kit.ArkUI';
-import { DEFAULT_WINDOW_SIZE } from '@ohos/dynamicsrouter';
 import { waterFlowData } from '../data/WaterFlowData';
+import { logger } from '@ohos/base';
 
 const OFFSET_RIGHT_LEN = 320; // 按键靠近右侧屏幕距离
 
@@ -51,6 +51,10 @@ struct TransitionsAnimation {
   changeFullScreen(isFull: boolean) {
     let context = getContext();
     window.getLastWindow(context, (err, window) => {
+      if (err.code) {
+        logger.warn("changeFullScreen error, code:", err.code.toString());
+        return;
+      }
       window.setWindowLayoutFullScreen(isFull);
     })
   }
