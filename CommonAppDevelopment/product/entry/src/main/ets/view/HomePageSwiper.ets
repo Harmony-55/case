@@ -32,7 +32,7 @@ export struct HomePageSwiper {
   isFoldable: boolean | undefined = AppStorage.get('isFoldable');
 
   aboutToAppear(): void {
-    for (let index = 0; index < 3; index++) {
+    for (let index = 0; index < 5; index++) {
       this.swiperData.push(waterFlowData[index])
     }
   }
@@ -40,27 +40,49 @@ export struct HomePageSwiper {
   build() {
     Swiper() {
       ForEach(this.swiperData, (dataItem: SceneModuleInfo) => {
-        Image(dataItem.imageSrc)
-          .width(this.isFoldable ? px2vp(this.windowSize.width / 2) : $r('app.integer.swiper_width'))
-          .height($r('app.integer.swiper_height'))
-          .objectFit(ImageFit.Auto)
-          .borderRadius($r('app.integer.swiper_border_radius'))
-          .onClick(() => {
-            // 判断当前路由栈最后一个路由是否与当前跳转路由相同,相同则不跳转
-            if (DynamicsRouter.navPathStack.getIndexByName(dataItem.appUri)[0] === 0) {
-              return;
-            }
-            // 点击轮播图Item时，根据点击的模块信息，将页面放入路由栈
-            FoldableRouter.pushUri(dataItem.appUri, dataItem.param);
-          })
-          .padding(this.isFoldable ? {
-            left: $r('app.integer.swiper_image_foldable_padding1'),
-            right: $r('app.integer.swiper_image_foldable_padding1')
-          } :
-            {
-              left: $r('app.integer.swiper_image_foldable_padding2'),
-              right: $r('app.integer.swiper_image_foldable_padding2')
+        Stack() {
+          Image(dataItem.swiperImage === '' ? dataItem.imageSrc : dataItem.swiperImage)
+            .width(this.isFoldable ? px2vp(this.windowSize.width / 2) : $r('app.integer.swiper_width'))
+            .height($r('app.integer.swiper_height'))
+            .objectFit(ImageFit.Auto)
+            .borderRadius($r('app.integer.swiper_border_radius'))
+            .onClick(() => {
+              // 判断当前路由栈最后一个路由是否与当前跳转路由相同,相同则不跳转
+              if (DynamicsRouter.navPathStack.getIndexByName(dataItem.appUri)[0] === 0) {
+                return;
+              }
+              // 点击轮播图Item时，根据点击的模块信息，将页面放入路由栈
+              FoldableRouter.pushUri(dataItem.appUri, dataItem.param);
             })
+            .padding(this.isFoldable ? {
+              left: $r('app.integer.swiper_image_foldable_padding1'),
+              right: $r('app.integer.swiper_image_foldable_padding1')
+            } :
+              {
+                left: $r('app.integer.swiper_image_foldable_padding2'),
+                right: $r('app.integer.swiper_image_foldable_padding2')
+              })
+
+          Stack() {
+            Column()
+              .width('100%')
+              .height(24)
+              .backgroundColor(Color.Black)
+              .opacity(0.6)
+              .borderRadius({
+                bottomLeft: $r('app.integer.swiper_border_radius'),
+                bottomRight: $r('app.integer.swiper_border_radius')
+              })
+            Text(dataItem.name)
+              .width('100%')
+              .fontSize(14)
+              .fontColor(Color.White)
+              .padding({
+                left: $r('app.string.swipercomponent_main_page_padding5')
+              })
+          }
+        }
+        .alignContent(Alignment.Bottom)
       })
     }
     .id("MainSwiper")

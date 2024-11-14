@@ -31,9 +31,11 @@ export class SceneModuleInfo {
   category: string;
   // 序号
   serialNumber: number;
+  // 首页轮播静态图
+  swiperImage: ResourceStr;
 
   constructor(imageSrc: ResourceStr, name: string, appUri: string, category: string, serialNumber: number,
-    ratingNumber?: number, param?: string) {
+    ratingNumber?: number, swiperImage?: ResourceStr, param?: string) {
     this.imageSrc = imageSrc;
     this.name = name;
     this.appUri = appUri;
@@ -41,5 +43,6 @@ export class SceneModuleInfo {
     this.ratingNumber = ratingNumber === undefined ? 2 : ratingNumber;
     this.category = category;
     this.serialNumber = serialNumber
+    this.swiperImage = swiperImage === undefined ? '' : swiperImage
   }
 }
