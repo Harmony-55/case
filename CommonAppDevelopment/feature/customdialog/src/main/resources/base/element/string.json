@@ -38,7 +38,7 @@
     },
     {
       "name": "custom_dialog_bind_card",
-      "value": "请先绑定储蓄卡再提现"
+      "value": "请登录后操作"
     },
     {
       "name": "custom_dialog_cancel",
@@ -46,19 +46,116 @@
     },
     {
       "name": "custom_dialog_goto",
-      "value": "去绑定"
+      "value": "去登录"
     },
     {
       "name": "custom_dialog_mask_color",
       "value": "#57050505"
     },
     {
-      "name": "ohos_id_card_padding_start",
+      "name": "custom_dialog_ohos_id_card_padding_start",
       "value": "12"
     },
     {
-      "name": "ohos_id_corner_radius_default_m",
+      "name": "custom_dialog_ohos_id_corner_radius_default_m",
       "value": "12"
+    },
+    {
+      "name": "custom_dialog_shortvideo_share",
+      "value": "分享"
+    },
+    {
+      "name": "custom_dialog_shortvideo_upgrade_hot",
+      "value": "上升热点"
+    },
+    {
+      "name": "custom_dialog_shortvideo_online_people",
+      "value": "98万人在看"
+    },
+    {
+      "name": "custom_dialog_shortvideo_focus",
+      "value": "关注"
+    },
+    {
+      "name": "custom_dialog_shortvideo_featured",
+      "value": "精选"
+    },
+    {
+      "name": "custom_dialog_shortvideo_recommend",
+      "value": "推荐"
+    },
+    {
+      "name": "custom_dialog_shortvideo_movie_room",
+      "value": "放映厅"
+    },
+    {
+      "name": "custom_dialog_shortvideo_demo_toast_tips",
+      "value": "仅演示，请根据业务需要自行实现"
+    },
+    {
+      "name": "custom_dialog_shortvideo_comment_split",
+      "value": " · "
+    },
+    {
+      "name": "custom_dialog_shortvideo_fifty_percent",
+      "value": "50%"
+    },
+    {
+      "name": "custom_dialog_shortvideo_sixty_percent",
+      "value": "60%"
+    },
+    {
+      "name": "custom_dialog_shortvideo_hundred_percent",
+      "value": "100%"
+    },
+
+    {
+      "name": "custom_dialog_navdialog_full_size",
+      "value": "100%"
+    },
+    {
+      "name": "custom_dialog_navdialog_show_case_only",
+      "value": "该视图仅作展示使用"
+    },
+    {
+      "name": "custom_dialog_navdialog_comment_textinput_placeholder",
+      "value": "快来发表一下评论吧"
+    },
+    {
+      "name": "custom_dialog_navdialog_comment_example",
+      "value": "此评论弹窗使用NavDestinationDialog弹窗实现。"
+    },
+    {
+      "name": "custom_dialog_navdialog_example_shop_name",
+      "value": "Panda旗舰店"
+    },
+    {
+      "name": "custom_dialog_navdialog_shopbar_welcome_prompt",
+      "value": "进店逛逛"
+    },
+    {
+      "name": "custom_dialog_navdialog_shopbar_shop_desc_width",
+      "value": "35%"
+    },
+    {
+      "name": "custom_dialog_navdialog_shopbar_shop_purchase_label",
+      "value": "领券购买"
+    },
+    {
+      "name": "custom_dialog_navdialog_comment_title_label",
+      "value": "10条评论"
+    },
+    {
+      "name": "custom_dialog_navdialog_comment_time",
+      "value": "4-11"
+    },
+    {
+      "name": "custom_dialog_navdialog_comment_reply_label",
+      "value": "回复"
+    },
+    {
+      "name": "custom_dialog_navdialog_comment_ad_image_height",
+      "value": "83%"
     }
   ]
 }

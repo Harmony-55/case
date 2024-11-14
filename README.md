@@ -404,7 +404,7 @@ HarmonyOS上不支持.9资源文件进行安全拉伸。作为替代方案，本
 
 #### 111.全局弹窗封装案例（0507更新）
 
-本示例介绍两种弹窗的封装案例。一种是自定义弹窗封装成自定义组件的方式，使用一句代码即可控制显示；一种是使用子窗口的方式实现弹窗，使用一句代码即可展示。[详细说明文档](./CommonAppDevelopment/feature/customdialog/README.md)
+本示例介绍四种弹窗的案例。1. 自定义弹窗：将自定义弹窗封装成自定义组件的方式，使用一句代码即可控制显示；2. 子窗口弹窗：使用子窗口的方式实现弹窗，使用一句代码即可展示；3.[全局状态保留能力弹窗](../../common/utils/src/main/ets/component/README.md)：通过GlobalStateDialogManager实现视频评论弹窗；4.NavDialog弹窗：使用NavDestination组件的Dialog模式实现与前一个页面的联动的图文评论弹窗。
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_dialog.gif" width="200">
 

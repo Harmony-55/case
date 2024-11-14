@@ -33,7 +33,14 @@ interface SubWindowParams {
 }
 
 /**
- * 窗口的创建，加载，显示，销毁操作
+ * 功能描述：
+ * 1. 实现窗口的创建，加载，显示，销毁操作
+ *
+ * 实现原理：
+ * 1. 窗口的创建，通过initSubWindow接口注册持续事件回调，初始化参数并创建子窗口createSubWindow
+ * 2. 窗口的加载，创建子窗口createSubWindow通过WindowStage窗口管理器创建子窗口，调用window的loadContentByName加载命名路由UI
+ * 3. 窗口的显示，showSubWindow调用window的showWindow展示窗口
+ * 2. 窗口的销毁，destroySubWindow调用window的接口destroyWindow销毁窗口
  */
 export class SubWindowApi {
   private maskColor: string = ''; // 初始化蒙层颜色
@@ -44,7 +51,9 @@ export class SubWindowApi {
     eventId: EVENT_ID
   }
 
-  // 显示当前窗口
+  /**
+   * 显示当前窗口
+   */
   private showSubWindow() {
     if (this.subWindow) {
       this.subWindow.showWindow((err: BusinessError) => {
@@ -55,7 +64,10 @@ export class SubWindowApi {
     }
   }
 
-  // 为当前WindowStage加载命名路由页面
+  /**
+   * 为当前WindowStage加载命名路由页面
+   * @param path
+   */
   private loadContent(path: string) {
     if (this.subWindow) {
       // TODO: 知识点: 用loadContentByName为当前窗口加载命名路由页面，通过LocalStorage传递状态属性给加载的页面
@@ -75,7 +87,9 @@ export class SubWindowApi {
     }
   }
 
-  // 销毁当前窗口
+  /**
+   * 销毁当前窗口
+   */
   private destroySubWindow() {
     if (this.subWindow) {
       this.subWindow.destroyWindow((err) => {
@@ -88,7 +102,10 @@ export class SubWindowApi {
     }
   }
 
-  // 创建子窗口
+  /**
+   * 创建子窗口
+   * @param windowStage
+   */
   private createSubWindow(windowStage: window.WindowStage | null) {
     try {
       if (!windowStage) {

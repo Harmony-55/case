@@ -12,6 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-export { CustomDialogComponent } from './src/main/ets/view/CustomDialog';
+export { DialogMainPageComponent } from './src/main/ets/mainpage/MainPage';
+export { NavDialogComment } from './src/main/ets/components/NavDialogComment';
 
 export * from './src/main/ets/generated/RouterBuilder';
