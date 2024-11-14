@@ -45,13 +45,11 @@ export struct ShareImagePage {
     shareImageUri: '',
     content: $r('app.string.share_image_page_text_detail_data1')
   }];
-  @State shareImageUri: string | undefined = ''; // 分享的图片路径
+  @StorageLink('imageUri') @Watch('shareImageDataChange') shareImageUri: string | undefined = ''; //分享的图片路径
   private dataSource: ListDataSource = new ListDataSource(this.textDetailData); // lazyForeach控制器
   @State textInputContent: string = '';
 
-  aboutToAppear() {
-    let context = getContext() as common.UIAbilityContext;
-    context.windowStage.getMainWindowSync().getUIContext().setKeyboardAvoidMode(1);
+  shareImageDataChange() {
     if (AppStorage.get('imageUri') !== undefined) {
       this.shareImageUri = AppStorage.get('imageUri');
       this.textDetailData.push({
@@ -63,6 +61,12 @@ export struct ShareImagePage {
       // 通知lazyForeach重新加载数据
       this.dataSource.modifyAllData(this.textDetailData);
     }
+  }
+
+  aboutToAppear() {
+    let context = getContext() as common.UIAbilityContext;
+    context.windowStage.getMainWindowSync().getUIContext().setKeyboardAvoidMode(1);
+    this.shareImageDataChange();
   }
 
   aboutToDisappear(): void {
