@@ -21,12 +21,39 @@ import { MusicInfo } from '../../model/MusicModel';
 export default class CommonConstants {
   static readonly TEST_MUSIC_INFO = {
     title: '后来',
-    cover: 'cover.webp',
+    cover: 'cover_first.webp',
     singer: '刘若英',
     duration: 341000,
-    lyrics: ['歌词', 'coming soon...'],
-    res: 'houlai.mp3'
+    res: 'houlai.mp3',
+    lrcRes: 'houlai.lrc',
   } as MusicInfo;
+
+  static readonly MUSIC_INFO_ARR: Array<MusicInfo> = [
+    {
+      title: '后来',
+      cover: 'cover_first.webp',
+      singer: '刘若英',
+      duration: 341000,
+      res: 'houlai.mp3',
+      lrcRes: 'houlai.lrc',
+    } as MusicInfo,
+    {
+      title: '后来',
+      cover: 'cover_second.jpg',
+      singer: '刘若英',
+      duration: 341000,
+      res: 'houlai.mp3',
+      lrcRes: 'houlai.lrc',
+    } as MusicInfo,
+    {
+      title: '后来',
+      cover: 'cover_third.jpg',
+      singer: '刘若英',
+      duration: 341000,
+      res: 'houlai.mp3',
+      lrcRes: 'houlai.lrc',
+    } as MusicInfo
+  ]
 
   /**
    * FolderStack组件中，需要在折叠态下移动到上屏的组件id
@@ -119,11 +146,11 @@ export default class CommonConstants {
   /**
    * 歌曲歌词组件高度（折叠屏展开态）
    */
-  static readonly MUSIC_LYRICS_COMP_HEIGHT_EXPANDED = '50%';
+  static readonly MUSIC_LYRICS_COMP_HEIGHT_EXPANDED = '300vp';
   /**
    * 歌曲歌词组件高度（折叠屏半折叠态）
    */
-  static readonly MUSIC_LYRICS_COMP_HEIGHT_HALF_FOLDED = '25%';
+  static readonly MUSIC_LYRICS_COMP_HEIGHT_HALF_FOLDED = '200vp';
   /**
    * 歌曲歌词组件高度（折叠屏折叠态或者非折叠屏）
    */
@@ -156,5 +183,10 @@ export default class CommonConstants {
    * 歌曲封面资源图高度
    */
   static readonly MUSIC_MEDIA_IMAGE_HEIGHT = 349;
+
+  /**
+   * 播放模式总数（顺序、单曲循环、列表循环、随机）
+   */
+  static readonly LOOP_MODE_TOTAL_NUM = 4;
 }
 
