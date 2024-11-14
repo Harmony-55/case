@@ -892,9 +892,9 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/decompress_file.gif" width="200">
 
-#### 30.折叠屏音乐播放器案例（0219更新）
+#### 30.折叠屏音乐播放器案例（1114更新）
 
-本示例介绍使用ArkUI中的容器组件FolderStack在折叠屏设备中实现音乐播放器场景。[详细说明文档](./CommonAppDevelopment/feature/foldablescreencases/README.md)
+本示例介绍使用ArkUI中的容器组件FolderStack在折叠屏设备中实现音乐播放器场景，展示当前播放歌曲信息，支持播控中心控制播放和后台播放能力。[详细说明文档](./CommonAppDevelopment/feature/foldablescreencases/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/music_player.gif" width="200">
 

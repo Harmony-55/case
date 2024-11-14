@@ -36,6 +36,13 @@ interface CtrlBtnBuilderParam {
 export struct MusicPlayerCtrlComp {
   // 当前页面的vm实例
   @Consume('musicPlayerViewModel') viewModel: MusicPlayerViewModel;
+  // 循环模式图标资源组
+  private loopModeResArr: Array<Resource> = [
+    $r('app.media.foldable_screen_cases_order_play'),
+    $r('app.media.foldable_screen_cases_single_cycle'),
+    $r('app.media.foldable_screen_cases_list_cycle'),
+    $r('app.media.foldable_screen_cases_random')
+  ];
 
   // 音乐当前播放时间和总时间显示
   @Builder
@@ -81,7 +88,7 @@ export struct MusicPlayerCtrlComp {
           .selectedColor(Color.Gray)
           .trackThickness($r('app.integer.foldable_screen_cases_music_progress_slider_trackthickness'))
           .onChange((value: number, mode: SliderChangeMode) => {
-            if (!this.viewModel.musicModel) {
+            if (!this.viewModel.curMusicModel) {
               return;
             }
 
@@ -96,7 +103,7 @@ export struct MusicPlayerCtrlComp {
             }
 
             // 计算滑动条拖动到的地方，对应的时间值
-            const toTime = this.viewModel.musicModel.totalTime * value / CommonConstants.MUSIC_SLIDER_MAX;
+            const toTime = this.viewModel.curMusicModel.totalTime * value / CommonConstants.MUSIC_SLIDER_MAX;
             // 更新当前拖动到的时间值
             this.viewModel.updateCurTime(toTime);
             // 播放器seek到指定时间
@@ -112,11 +119,10 @@ export struct MusicPlayerCtrlComp {
       Flex({ justifyContent: FlexAlign.SpaceBetween, alignItems: ItemAlign.Center }) {
         // 播放模式切换按钮
         this.ctrlBtnBuilder({
-          imgSrc: $r('app.media.foldable_screen_cases_order_play'),
+          imgSrc: this.loopModeResArr[this.viewModel.curLoopMode],
           btnSize: CommonConstants.MUSIC_PLAYER_CTRL_BTN_SIZE_COMMON,
           callback: () => {
-            this.viewModel.showTodoToast();
-            // TODO：需求：播放模式切换逻辑
+            this.viewModel.updateLoopMode();
           }
         });
         // 切换到前一首歌曲按钮
@@ -124,8 +130,7 @@ export struct MusicPlayerCtrlComp {
           imgSrc: $r('app.media.foldable_screen_cases_play_last'),
           btnSize: CommonConstants.MUSIC_PLAYER_CTRL_BTN_SIZE_COMMON,
           callback: () => {
-            this.viewModel.showTodoToast();
-            // TODO：需求：切换到前一首歌曲逻辑
+            this.viewModel.playPrevious();
           }
         });
         // 播放、暂停按钮
@@ -150,8 +155,7 @@ export struct MusicPlayerCtrlComp {
           imgSrc: $r('app.media.foldable_screen_cases_play_next'),
           btnSize: CommonConstants.MUSIC_PLAYER_CTRL_BTN_SIZE_COMMON,
           callback: () => {
-            this.viewModel.showTodoToast();
-            // TODO：需求：切换到后一首歌曲逻辑
+            this.viewModel.playNext();
           }
         });
         // 其他功能菜单按钮
