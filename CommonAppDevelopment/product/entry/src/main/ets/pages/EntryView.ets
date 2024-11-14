@@ -69,6 +69,7 @@ struct EntryView {
   private readonly bottomDrawerSlideCase: string = 'bottomdrawerslidecase/BottomDrawerSlideCase';
   private readonly loginPage: string = 'multimodaltransion/HalfModalWindow';
   private readonly navdestinationdialog: string = "navdestinationdialog/CommentDialog";
+  private readonly customdialog: string = "customdialog/NavDialogComment";
   private readonly keyboardAvoid: string = 'keyboardAvoid/KeyboardAvoid';
   private screenW: number = px2vp(display.getDefaultDisplaySync().width);
   private readonly DEVICESIZE: number =
@@ -265,6 +266,16 @@ struct EntryView {
       .hideTitleBar(true)
     } else if (this.navdestinationdialog === name) {
       // navdestinationdialog需要设置成dialog
+      NavDestination() {
+        // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
+        DynamicsRouter.getBuilder(name).builder(param);
+      }
+      // 登录页是半模态，需要背景透明，设置为DIALOG
+      .mode(NavDestinationMode.DIALOG)
+      .hideTitleBar(true)
+      .expandSafeArea([SafeAreaType.KEYBOARD, SafeAreaType.SYSTEM])
+    } else if (this.customdialog === name) {
+      // customdialog需要设置成dialog
       NavDestination() {
         // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
         DynamicsRouter.getBuilder(name).builder(param);

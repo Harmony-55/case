@@ -1,10 +1,11 @@
 import { AppRouter } from '@ohos/dynamicsrouter';
-import { CustomDialogComponent } from './view/CustomDialog';
+import { DialogMainPageComponent } from './mainpage/MainPage';
 
-@AppRouter({ name: "customdialog/CustomDialog" })
+@AppRouter({ name: "customdialog/MainPage" })
 @Component
-export struct CustomDialog{
+export struct MainPage{
   build() {
-    CustomDialogComponent()
+    // CustomDialogComponent()
+    DialogMainPageComponent()
   }
 }

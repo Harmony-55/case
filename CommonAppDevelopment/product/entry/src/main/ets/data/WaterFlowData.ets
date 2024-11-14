@@ -119,7 +119,7 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r("app.media.blend_mode"), '图片混合案例', 'blendmode/BlendModeView', '其他', 107, 2),
   new SceneModuleInfo($r("app.media.second_floor_load_animation"), '首页下拉进入二楼效果案例', 'secondfloorloadanimation/SecondFloorLoadAnimation', '动效', 108, 3),
   new SceneModuleInfo($r("app.media.styled_text"), 'Text实现部分文本高亮和超链接样式', 'styledtext/StyledTextMainPage', '其他', 109, 2),
-  new SceneModuleInfo($r("app.media.custom_dialog"), '全局弹窗封装案例', 'customdialog/CustomDialog', '其他', 111, 2),
+  new SceneModuleInfo($r("app.media.custom_dialog"), '全局弹窗封装案例', 'customdialog/MainPage', '其他', 111, 2),
   new SceneModuleInfo($r("app.media.image_resizable"), '边框或背景图片拉伸案例', 'imageresizable/ProductWaterFlowPage', '动效', 113, 2),
   new SceneModuleInfo($r("app.media.fading_edge"), '边缘渐变实现', 'fadingedge/FadingEdge', '动效', 116, 2),
   new SceneModuleInfo($r("app.media.text_overflow"), 'textOverflow长文本省略', 'textoverflow/TextOverflowPage', 'UI布局', 115, 2),

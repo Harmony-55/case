@@ -15,6 +15,16 @@
 
 import { CustomDialogView } from './CustomDialogView';
 
+/**
+ * 功能描述：
+ * 1. 展示或关闭自定义弹窗
+ *
+ * 实现原理：
+ * 1. 封装CustomDialogView组件，通过CustomDialogController的builder绑定弹窗
+ * 2. 监听visible，在值发生变化时触发回调，展示或关闭弹窗
+ *
+ * @param {boolean} visible - 弹窗是否展示
+ */
 @Component
 export struct Dialog {
   // 监听外部传入的visible变量，visible值发生变化时触发onChange回调函数
