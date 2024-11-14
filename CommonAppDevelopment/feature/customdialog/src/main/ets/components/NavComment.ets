@@ -89,8 +89,8 @@ export struct NavComment {
         right: $r('app.integer.custom_dialog_navdialog_comment_padding')
       })
       .edgeEffect(EdgeEffect.Spring)
-      .onScroll(() => {
-        // TODO: 性能关注点： onScroll为系统高频回调，应避免冗余和耗时操作。
+      .onDidScroll(() => {
+        // TODO: 性能关注点： onDidScroll为系统高频回调，应避免冗余和耗时操作。
         const offsetY = this.scroller.currentOffset().yOffset;
         if (offsetY <= 0) {
           this.isGesture = true;

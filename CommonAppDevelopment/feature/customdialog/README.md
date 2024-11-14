@@ -2,7 +2,11 @@
 
 ### 介绍
 
-本示例介绍四种弹窗的案例。1. 自定义弹窗：将自定义弹窗封装成自定义组件的方式，使用一句代码即可控制显示；2. 子窗口弹窗：使用子窗口的方式实现弹窗，使用一句代码即可展示；3.[全局状态保留能力弹窗](../../common/utils/src/main/ets/component/README.md)：通过GlobalStateDialogManager实现视频评论弹窗；4.NavDialog弹窗：使用NavDestination组件的Dialog模式实现与前一个页面的联动的图文评论弹窗。
+本示例介绍四种弹窗的案例。
+1. 自定义弹窗：将自定义弹窗封装成自定义组件的方式，使用一句代码即可控制显示；
+2. 子窗口弹窗：使用子窗口的方式实现弹窗，使用一句代码即可展示；
+3. [全局状态保留能力弹窗](../../common/utils/src/main/ets/component/README.md)：通过GlobalStateDialogManager实现视频评论弹窗；
+4. NavDialog弹窗：使用NavDestination组件的Dialog模式实现与前一个页面的联动的图文评论弹窗。
 
 ### 效果预览图
 
@@ -451,7 +455,7 @@ shopBar(callback: () => void) {... // 实现跳转的按钮Image($r("app.media.n
 ### 高性能知识点
 
 1. 本案例在Swiper和List中使用了[LazyForEach](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-rendering-control-lazyforeach-V5)，框架会根据滚动容器可视区域按需创建组件，当组件滑出可视区域外时，框架会进行组件销毁回收以降低内存占用。为了更好的列表滚动体验，减少列表滑动时出现白块，使用了List组件的cachedCount参数用于设置列表项缓存数，只在懒加载LazyForEach中生效。
-2. 本案例使用了系统高频回调[onScroll](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-container-scrollable-common-V5#onscrolldeprecated)与[onActionUpdate](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-uigestureevent-V5#onactionupdate)，为提高性能应注意避免在其中使用冗余和耗时的操作。
+2. 本案例使用了系统高频回调[onDidScroll](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-container-scrollable-common-V5#ondidscroll12)与[onActionUpdate](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-uigestureevent-V5#onactionupdate)，为提高性能应注意避免在其中使用冗余和耗时的操作。
 
 ### 工程结构&模块类型
 
