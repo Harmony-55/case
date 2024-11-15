@@ -287,7 +287,7 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 #### 132.日历切换案例（0929更新）
 
-本示例介绍使用Swiper实现自定义日历年视图、月视图、周视图左右滑动切换年、月、周的效果。同时使用Tabs实现年视图、月视图、周视图之间的切换效果。[详细说明文档](./CommonAppDevelopment/feature/calendarswitch/README.md)
+本示例介绍使用Swiper实现自定义日历年视图、月视图、周视图左右滑动切换年、月、周的效果。同时使用Tabs实现年视图、月视图、周视图之间的切换效果。还有使用Calendar Kit日历服务实现日程提醒的功能。[详细说明文档](./CommonAppDevelopment/feature/calendarswitch/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/calendar_switch.gif" width="200">
 

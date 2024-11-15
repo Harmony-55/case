@@ -71,6 +71,54 @@
     {
       "name": "calendar_switch_size_twenty",
       "value": 20
+    },
+    {
+      "name": "calendar_switch_size_thirty",
+      "value": 30
+    },
+    {
+      "name": "calendar_switch_size_forty_six",
+      "value": 46
+    },
+    {
+      "name": "calendar_switch_size_one",
+      "value": 1
+    },
+    {
+      "name": "calendar_switch_size_forty_eight",
+      "value": 48
+    },
+    {
+      "name": "calendar_switch_size_eighty",
+      "value": 80
+    },
+    {
+      "name": "calendar_switch_size_ninety",
+      "value": 90
+    },
+    {
+      "name": "calendar_switch_size_hundred",
+      "value": 100
+    },
+    {
+      "name": "calendar_switch_size_sixteen",
+      "value": 16
+    },
+    {
+      "name": "calendar_switch_size_twenty_two",
+      "value": 22
+    },
+    {
+      "name": "calendar_switch_size_eight",
+      "value": 8
+    },
+    {
+      "name": "calendar_switch_size_sixty",
+      "value": 60
+    },
+    {
+      "name": "calendar_switch_two_hundred_fifty",
+      "value": 250
     }
   ]
 }
