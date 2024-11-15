@@ -97,7 +97,9 @@ struct EntryView {
     };
     // 收到eventId为3的事件后执行回调函数
     emitter.on(innerEvent, (params) => {
-      this.navMode = params.data!.navMode;
+      if(params.data && params.data.navMode){
+        this.navMode = params.data.navMode;
+      }
     });
     // 获取当前设备外部产品系列
     const marketNameInfo: string = deviceInfo.marketName;
