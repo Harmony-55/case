@@ -22,11 +22,28 @@ import { CardType } from '../contants/Enums';
 @Component
 export struct ArticlesList {
   @Link listData: LazyDataSource<Model>;
+  private listScroller = new ListScroller(); // list滚动控制器
   @State selectedId: number = -1; // 刚加载完成无选中状态
+  @Link @Watch('scrollToTop') isTop: boolean; // 是否通过按钮点击回到顶部
+
+  scrollToTop() {
+    if (this.isTop) {
+      // 点击回顶部按钮列表回滚到顶部
+      this.listScroller.scrollTo({
+        xOffset: Constants.MAIN_SCROLLER_OFFSET_X,
+        yOffset: Constants.MAIN_SCROLLER_OFFSET_Y,
+        animation: {
+          duration: Constants.ANIMATION_DURATION1,
+          curve: Curve.FastOutLinearIn
+        }
+      });
+      this.isTop = false;
+    }
+  }
 
   build() {
     Column() {
-      List({ space: Constants.ARTICLES_LIST_SPACE }) {
+      List({ space: Constants.ARTICLES_LIST_SPACE, scroller: this.listScroller }) {
         LazyForEach(this.listData, (item: Model) => {
           ListItem() {
             ItemView({ item: item, isSelected: this.selectedId === item.id });
