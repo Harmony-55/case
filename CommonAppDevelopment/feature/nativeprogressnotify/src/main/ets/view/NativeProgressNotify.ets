@@ -51,6 +51,7 @@ export struct NativeProgressNotifyComponent {
         .style({ strokeWidth: 15 })
       Text(`当前下载进度：${this.progress}%`)
       Button(this.buttonText)
+        .id('btnProgressNotify')
         .onClick(() => {
           // TODO 知识点：调用native的下载方法，并传入回调函数，在回调函数中接收native侧传递过来的进度信息
           naitiveprogressnotify.startDownload((data: number) => {

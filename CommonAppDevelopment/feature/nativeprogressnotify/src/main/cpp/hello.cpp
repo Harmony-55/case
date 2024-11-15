@@ -52,6 +52,7 @@ static napi_value startDownload(napi_env env, napi_callback_info info) {
     size_t argc = 1;
     napi_value args[1] = {nullptr};
     napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
+    OH_LOG_Print(LOG_APP, LOG_ERROR, GLOBAL_RESMGR, TAG, "downloadTask begin");
 
     auto asyncContext = new CallbackContext();
     asyncContext->env = env;
