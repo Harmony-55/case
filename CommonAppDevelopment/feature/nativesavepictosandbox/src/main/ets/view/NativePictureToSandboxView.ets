@@ -13,19 +13,27 @@
  * limitations under the License.
  */
 
-/** 实现步骤
+
+import fileUri from '@ohos.file.fileuri';
+import testNapi from 'libnativesavepictosandbox.so';
+import { logger } from '../utils/Logger';
+
+/**
+ * 功能描述: 本示例主要介绍Native如何将网络上的图片及Rawfile中的图片保存到应用沙箱中。
+ *
+ * 推荐场景: 将网络上的图片及Rawfile中的图片保存到应用沙箱中
+ *
+ * 核心组件:
+ * 1. saveImageOfInternetCallback
+ * 2. saveImageOfRawfileCallback
+ *
+ * 实现步骤：
  * 1. 调用native侧saveImageOfInternetCallback接口，将返回的沙箱路径转换为Uri路径后绑定到Image组件
  * 2. 调用native侧saveImageOfRawfileCallback接口，将返回的沙箱路径转换为Uri路径后绑定到Image组件
  */
 
-import fileUri from '@ohos.file.fileuri';
-import testNapi from 'libnativesavepictosandbox.so';
-import { logger } from '@ohos/base';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
-
-@AppRouter({ name: "nativesavepictosandbox/NativePictureToSandboxView" })
 @Component
-export struct NativePictureToSandboxView {
+export struct NativePictureToSandboxViewComponent {
   private resMgr = getContext().resourceManager;                       // 获取js的资源对象
   private fileDir = getContext().filesDir;                             // 获取应用的文件路径
   private rawfilePicPath:string = "sandBoxTest.jpg";                   // rawfile中的图片名

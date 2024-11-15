@@ -13,16 +13,27 @@
  * limitations under the License.
  */
 
-import { AppRouter } from '@ohos/dynamicsrouter';
 
 /**
+ * 实现步骤：
+
+ */
+
+/**
+ * 功能描述: 本示例介绍通过分割swiper区域，实现指示器导航点位于swiper下方的效果。
+ *
+ * 推荐场景: 指示器导航点位于swiper下方的场景
+ *
+ * 核心组件:
+ * 1.indicator属性
+ *
  * 实现步骤：
  * 1. 将swiper区域分割为两块区域，上方为内容区域，下方为空白区域
  * 2. 通过indicator属性调整指示器位置，使其位于空白区域
  */
-@AppRouter({ name: "indicatorbelowswiper/IndicatorBelowSwiper" })
+
 @Component
-export struct IndicatorBelowSwiper {
+export struct IndicatorBelowSwiperComponent {
   // 创建swiper组件控制器
   private swiperController: SwiperController = new SwiperController();
   // swiper显示数据

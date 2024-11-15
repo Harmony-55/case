@@ -50,7 +50,7 @@ export struct LoadingHUD {
         Canvas(this.politeChickyController)
           .width($r('app.integer.lottie_view_canvas_size'))
           .height($r('app.integer.lottie_view_canvas_size'))
-          .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
+          .borderRadius($r('app.string.page_loading_corner_radius_default_m'))
           .onReady(() => {
             // TODO:知识点:必须要Canvas组件初始化之后才能执行lottie.loadAnimation方法去加载动画。
             this.initAnimation();

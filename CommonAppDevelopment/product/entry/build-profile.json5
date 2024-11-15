@@ -104,7 +104,7 @@
           "@ohos/pageflip",
           "@ohos/videocache",
           "@ohos/iconmaincolor",
-          "@ohos/effectKit",
+          "@ohos/effectkit",
           "@ohos/highlightguide",
           "@ohos/wordrecognition",
           "@ohos/analogclock",
@@ -161,7 +161,16 @@
           "@ohos/h5cache",
           "@ohos/publishmultimediaupdates",
           "@ohos/keyboardavoid",
-          "@ohos/patternlock"
+          "@ohos/patternlock",
+          "@ohos/selecttextmenu",
+          "@ohos/shareimagepage",
+          "@ohos/immersive",
+          "@ohos/containernestedslide",
+          "@ohos/healthchart",
+          "@ohos/backgroundblur",
+          "@ohos/pipwindow",
+          "@ohos/clockin",
+          "@ohos/compressfile"
         ]
       }
     }

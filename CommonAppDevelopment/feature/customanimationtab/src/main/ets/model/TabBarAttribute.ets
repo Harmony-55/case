@@ -17,31 +17,37 @@ import { CommonConstants } from '../common/CommonConstants';
 /**
  * 自定义页签条属性
  *
- * @since 1.0
  */
 export class TabBarAttribute {
-  // 页签宽度
-  private innerBarItemWidth: Length;
+  // 页签项宽度
+  private innerBarItemWidth: Length | undefined;
   // 页签条边缘滑动效果
-  private innerBarEdgeEffect: EdgeEffect = EdgeEffect.Spring;
+  private innerBarEdgeEffect: EdgeEffect;
   // 页签条高度
-  private innerBarHeight: Length = CommonConstants.DEFAULT_BAR_HEIGHT;
-  // 是否可以滚动页签条(等分所有页签宽度，barItemWidth失效)
-  private innerScrollable: boolean = true;
+  private innerBarHeight: Length | undefined;
+  // 是否可以滚动页签条(false则所有页签均分屏幕宽度)
+  private innerScrollable: boolean;
+  // 页签条位置
+  private innerBarVertical: BarPosition;
+  // 页签条背景颜色
+  private innerBarBackgroundColor: ResourceColor;
 
-  constructor(barItemWidth: Length = CommonConstants.DEFAULT_LIST_ITEM_WIDTH, barHeight: Length = CommonConstants.DEFAULT_BAR_HEIGHT,
-    scrollable: boolean = true, barEdgeEffect: EdgeEffect = EdgeEffect.Spring) {
+  constructor(barItemWidth: Length | undefined = undefined, barHeight: Length | undefined = undefined,
+    scrollable: boolean = true, barEdgeEffect: EdgeEffect = EdgeEffect.Spring, barVertical: BarPosition = BarPosition.Start,
+    barBackgroundColor: ResourceColor = Color.Transparent) {
     this.innerBarItemWidth = barItemWidth;
     this.innerBarHeight = barHeight;
     this.innerScrollable = scrollable;
     this.innerBarEdgeEffect = barEdgeEffect;
+    this.innerBarVertical = barVertical;
+    this.innerBarBackgroundColor = barBackgroundColor;
   }
 
-  get barItemWidth(): Length {
+  get barItemWidth(): Length | undefined{
     return this.innerBarItemWidth;
   }
 
-  get barHeight(): Length {
+  get barHeight(): Length | undefined {
     return this.innerBarHeight;
   }
 
@@ -51,5 +57,13 @@ export class TabBarAttribute {
 
   get barEdgeEffect(): EdgeEffect {
     return this.innerBarEdgeEffect;
+  }
+
+  get barVertical(): BarPosition {
+    return this.innerBarVertical;
+  }
+
+  get barBackgroundColor(): ResourceColor {
+    return this.innerBarBackgroundColor;
   }
 }

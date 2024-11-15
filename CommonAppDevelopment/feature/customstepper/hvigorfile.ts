@@ -19,7 +19,7 @@ import { PluginConfig, etsGeneratorPlugin } from '@app/ets-generator';
 // 配置路由信息
 const config: PluginConfig = {
     // 扫描文件的路径
-    scanFiles: ["src/main/ets/view/CustomStepperView"]
+    scanFiles: ["src/main/ets/FeatureComponent"]
 }
 
 export default {

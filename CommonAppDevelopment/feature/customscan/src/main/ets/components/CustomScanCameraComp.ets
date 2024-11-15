@@ -28,13 +28,11 @@ export default struct CustomScanCameraComp {
   // 应用前后台标记
   @StorageProp('isBackground') @Watch('onBackgroundUpdate') isBackground: boolean = false;
   // 自定义扫码vm实例
-  @State customScanVM: CustomScanViewModel = CustomScanViewModel.getInstance();
+  @Consume('customScanVM') customScanVM: CustomScanViewModel;
   // 相机流展示组件控制器
   private cameraSurfaceController: XComponentController = new XComponentController();
 
   aboutToAppear() {
-    // 初始化相机流
-    this.customScanVM.initCustomScan();
     // 注册屏幕状态监听（仅折叠屏）
     this.customScanVM.regDisplayListener();
     // 注册XComp尺寸修改回调
@@ -45,10 +43,13 @@ export default struct CustomScanCameraComp {
 
   aboutToDisappear() {
     // 释放相机流
+    this.customScanVM.initScanData();
+
     this.customScanVM.releaseCustomScan();
     // 清除surfaceId
     this.customScanVM.surfaceId = '';
   }
+
 
   build() {
     Column() {
@@ -62,11 +63,14 @@ export default struct CustomScanCameraComp {
           // TODO：知识点：customScan依赖XComponent组件的surfaceId，对图像进行扫描
           this.customScanVM.surfaceId = this.cameraSurfaceController.getXComponentSurfaceId();
           // TODO：知识点：XComponent加载完成后，启动相机进行扫码
-          this.customScanVM.startCustomScan();
+          this.customScanVM.initCustomScan();
         })
         // 预览流宽、高，默认单位vp，支持px、lpx、vp
         .width(this.customScanVM.cameraCompWidth)
         .height(this.customScanVM.cameraCompHeight)
+        // 预览流偏移量 默认单位vp
+        .position({ x: this.customScanVM.cameraCompOffsetX, y: this.customScanVM.cameraCompOffsetY })
+        .clip(true)
     }
     .height('100%')
     .width('100%')

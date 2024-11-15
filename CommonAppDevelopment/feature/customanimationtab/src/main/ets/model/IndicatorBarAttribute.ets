@@ -14,28 +14,44 @@
  */
 import { BaseInterface } from './BaseInterface';
 import { CommonConstants } from '../common/CommonConstants';
+import { SizeMode } from './SizeMode';
 
 /**
  * 自定义背景条属性
  *
- * @since 1.0
  */
 export class IndicatorBarAttribute {
   // background模式背景条
-  static readonly BACKGROUNDBAR: IndicatorBarAttribute = new IndicatorBarAttribute(backgroundBar, -1, VerticalAlign.Center);
+  static readonly BACKGROUNDBAR: IndicatorBarAttribute = new IndicatorBarAttribute(backgroundBar, SizeMode.Padding, 20, 10, 0, 1, VerticalAlign.Center);
   // thinstrip模式背景条
-  static readonly THINSTRIP: IndicatorBarAttribute = new IndicatorBarAttribute(thinStrip, -1, VerticalAlign.Bottom);
+  static readonly THINSTRIP: IndicatorBarAttribute = new IndicatorBarAttribute(thinStrip, SizeMode.Normal, 0, CommonConstants.THINSTRIP_INDICATOR_HEIGHT, 0, 1, VerticalAlign.Bottom);
 
-  // 自定义背景条
+  // 自定义背景条组件
   private innerIndicatorBar: (index: BaseInterface) => void;
+  // 尺寸模式
+  private innerSizeMode: SizeMode;
+  // 1. 尺寸模式为正常模式，表示背景条宽度，值为0时与页签宽度保持一致
+  // 2. 尺寸模式为内边距模式，表示背景条与页签项之间的左右边距
+  private innerWidth: number;
+  // 1. 尺寸模式为正常模式，表示背景条高度，值为0时与页签高度保持一致
+  // 2. 尺寸模式为内边距模式，表示背景条与页签项之间的上下边距
+  private innerHeight: number
   // 背景条最大偏移(<0: 无上限, >=0: innerMaxIndicatorBarLeft)
   private innerMaxIndicatorBarLeft: number;
+  // 背景条宽度扩展比例
+  private innerIndicatorExpand: number;
   // 背景条垂直布局
   private innerBarAlign: VerticalAlign;
 
-  constructor(indicatorBar: (index: BaseInterface) => void, maxIndicatorBarLeft: number = -1, barAlign: VerticalAlign = VerticalAlign.Center) {
+  constructor(indicatorBar: (index: BaseInterface) => void, sizeMode: SizeMode = SizeMode.Normal,
+    indicatorWidth: number = 0, indicatorHeight: number = 0, maxIndicatorBarLeft: number = -1,
+    indicatorExpand: number = 1, barAlign: VerticalAlign = VerticalAlign.Center) {
     this.innerIndicatorBar = indicatorBar;
+    this.innerSizeMode = sizeMode;
+    this.innerWidth = indicatorWidth;
+    this.innerHeight = indicatorHeight;
     this.innerBarAlign = barAlign;
+    this.innerIndicatorExpand = indicatorExpand;
     this.innerMaxIndicatorBarLeft = maxIndicatorBarLeft;
   }
 
@@ -54,21 +70,37 @@ export class IndicatorBarAttribute {
   get barAlign(): VerticalAlign {
     return this.innerBarAlign;
   }
+
+  get indicatorExpand(): number {
+    return this.innerIndicatorExpand;
+  }
+
+  get sizeMode(): SizeMode {
+    return this.innerSizeMode;
+  }
+
+  get indicatorWidth(): number {
+    return this.innerWidth;
+  }
+
+  get indicatorHeight(): number {
+    return this.innerHeight;
+  }
 }
 
 @Builder
-function backgroundBar() {
+function backgroundBar($$: BaseInterface) {
   Column()
-    .height(CommonConstants.BACKGROUND_INDICATOR_HEIGHT)
+    .height(CommonConstants.FULL_PERCENT)
     .width(CommonConstants.FULL_PERCENT)
     .backgroundColor(CommonConstants.BACKGROUND_INDICATOR_COLOR)
     .borderRadius(CommonConstants.BACKGROUND_INDICATOR_BORDER_RADIUS)
 }
 
 @Builder
-function thinStrip() {
+function thinStrip($$: BaseInterface) {
   Column()
-    .height(CommonConstants.THINSTRIP_INDICATOR_HEIGHT)
+    .height(CommonConstants.FULL_PERCENT)
     .width(CommonConstants.FORTY_PERCENT)
     .backgroundColor(CommonConstants.THINSTRIP_INDICATOR_COLOR)
     .borderRadius(CommonConstants.THINSTRIP_INDICATOR_BORDER_RADIUS)

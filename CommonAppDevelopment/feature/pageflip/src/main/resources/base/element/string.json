@@ -115,6 +115,10 @@
     {
       "name": "pageflip_topview_row_height",
       "value": "8%"
+    },
+    {
+      "name": "pageflip_back_error_message",
+      "value": "请实现页面返回功能"
     }
   ]
 }

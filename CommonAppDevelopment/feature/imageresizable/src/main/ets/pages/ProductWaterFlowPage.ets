@@ -16,17 +16,21 @@
 import CommonConstants from '../common/constants/CommonConstants';
 import { ProductItemComp } from '../components/ProductItemComp';
 import { Product, ProductsDataSource } from '../model/ProductModel';
-import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 
 /**
- * 商品瀑布流页面
+ * 功能描述：HarmonyOS上不支持.9资源文件进行安全拉伸。 作为替代方案，本案例中商城页面的促销标签边框使用同一张图片资源，通过设置图片的resizable属性，展示不同长度的促销标签效果。
+ *
+ * 推荐场景：商城页面
+ *
+ * 核心组件：
+ * 1.ProductItemComp,
+ *
  * 实现步骤：
  * 1.使用WaterFlow+LazyForEach+组件复用实现高性能瀑布流
  */
 
-@AppRouter({ name: "imageresizable/ProductWaterFlowPage" })
 @Component
-export struct ProductWaterFlowPage {
+export struct ProductWaterFlowPageComponent {
   @State productsDataSource: ProductsDataSource = new ProductsDataSource();
 
   build() {

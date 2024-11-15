@@ -20,3 +20,5 @@ export { Interceptor, InterceptorExecute } from './src/main/ets/interceptor/Inte
 export { AppRouterInfo } from './src/main/ets/model/AppRouterInfo';
 
 export { AppRouter } from './src/main/ets/annotation/AppRouter';
+
+export { FoldableRouter, DEFAULT_WINDOW_SIZE, NavMode } from './src/main/ets/foldableRouter/FoldableRouter';

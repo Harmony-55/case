@@ -13,4 +13,5 @@
  * limitations under the License.
  */
 
+export { ListSlideToHistoryComponent } from './src/main/ets/view/ListSlideToHistory'
 export * from './src/main/ets/generated/RouterBuilder';

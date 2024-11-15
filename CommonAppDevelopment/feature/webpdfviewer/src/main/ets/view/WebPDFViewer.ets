@@ -88,8 +88,8 @@ export struct WebPDFViewerComponent {
       }
       .scrollable(false)
       .onTabBarClick((index: number) => {
-        this.tabsIndex = index
-        this.swiperController.changeIndex(index, true)
+        this.tabsIndex = index;
+        this.swiperController.changeIndex(index, true);
       })
       .barMode(BarMode.Scrollable)
       .backgroundColor($r("app.color.web_pdf_viewer_tab_content_color"))

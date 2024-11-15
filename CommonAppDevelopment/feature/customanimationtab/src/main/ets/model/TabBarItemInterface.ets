@@ -17,11 +17,10 @@ import { BaseInterface } from './BaseInterface';
 /**
  * 页签信息接口
  *
- * @since 1.0
  */
 export interface TabBarItemInterface extends BaseInterface {
   // 页签自身索引
   index: number;
-  // 页签内容
+  // 页签标题
   title: string;
 }

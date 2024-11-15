@@ -12,26 +12,22 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 
-@AppRouter({ name: "transitionanimation/SubDetailPage" })
+@Builder
+export function SubDetailPageBuilder() {
+  SubDetailPage();
+}
+
+@Entry
 @Component
 export struct SubDetailPage {
   build() {
-    Column() {
-      Row() {
-        Image($r("app.media.transitionanimation_left"))
-          .width(20)
-      }
-      .width('100%')
-      .height(40)
-      .clip(true)
-      .margin({ left: 20 })
-      .onClick(() => {
-        DynamicsRouter.navPathStack.pop(true);
-      })
+    NavDestination() {
+      Column() {
 
-      Text($r("app.string.transition_animation_sub_page_description"))
+        Text($r("app.string.transition_animation_sub_page_description"))
+      }
     }
+    .title("SubDetailPage")
   }
 }

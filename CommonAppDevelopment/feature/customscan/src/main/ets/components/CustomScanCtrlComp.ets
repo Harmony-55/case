@@ -16,32 +16,36 @@
 import { display } from '@kit.ArkUI';
 import { Callback } from '@ohos.base';
 import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { BreakpointConstants } from '../common/constants/BreakpointConstants';
 import CommonConstants from '../common/constants/CommonConstants';
-import CustomScanViewModel from '../viewmodel/CustomScanViewModel';
+import CustomScanViewModel, { ScanResults } from '../viewmodel/CustomScanViewModel';
+import { MaskLayer } from './MaskLayer';
+import { ScanLine } from './ScanLine';
+import { CodeLayout } from './CommonCodeLayout';
+import { ScanSize, XComponentSize } from '../model/ScanSize';
+import { PromptTone } from '../model/PromptTone';
+import { common } from '@kit.AbilityKit';
 
 /**
-  * 扫码控制组件
-  * 实现步骤：
-  * 1.通过重复显式动画，依赖divider组件位移，展示扫描动画效果
-  * 2.闪光灯按钮支持相机闪光灯开启和关闭
-  */
+ * 扫码控制组件
+ */
 @Component
 export default struct CustomScanCtrlComp {
+  @StorageLink('currentBreakpoint') currentBreakpoint: string = BreakpointConstants.BREAKPOINT_SM;
   // 自定义扫码vm实例
-  @State customScanVM: CustomScanViewModel = CustomScanViewModel.getInstance();
-  // 扫码动画组件偏移量
-  @State dividerOffset: number = CommonConstants.SCAN_DIVIDER_OFFSET_BEGIN;
-  // 扫码动画组件透明度
-  @State dividerOpacity: number = CommonConstants.SCAN_DIVIDER_OPACITY_BEGIN;
+  @Consume('customScanVM') customScanVM: CustomScanViewModel;
+  @State scanSize: ScanSize = ScanSize.getInstance();
+  @State xComponentSize: XComponentSize = this.scanSize.xComponentSize;
   // 相机闪光灯开启状态
   @State isCameraLightOpen: boolean = false;
+
+  @State avPlayer: PromptTone = PromptTone.getInstance(getContext(this) as common.UIAbilityContext)
   // 通知Navigation组件隐藏导航栏
   @Consume('isFullScreen') isFullScreen: boolean;
-  callBack: Callback<display.FoldStatus> = ()=>{};
+  callBack: Callback<display.FoldStatus> = () => {
+  };
 
   aboutToAppear() {
-    // 设置扫描动画
-    this.setQRCodeScanAnimation();
     // 注册闪光灯状态回调
     this.customScanVM.regCameraLightUpdateListener((isOpen: boolean) => {
       console.log('regCameraLightUpdateListener', isOpen);
@@ -50,102 +54,120 @@ export default struct CustomScanCtrlComp {
   }
 
   build() {
-    Column() {
-      Flex({ justifyContent: FlexAlign.SpaceBetween }) {
-        // 自定义退出按钮
-        Image($r('app.media.custom_scan_close'))
-          .width(CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE)
-          .height(CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE)
-          .fillColor(Color.White)
-          .backgroundColor(Color.Gray)
-          .alignSelf(ItemAlign.Start)
-          .margin({
-            top: $r('app.integer.custom_scan_btn_scan_close_margin_top'),
-            left: $r('app.integer.custom_scan_btn_scan_close_margin_left')
-          })
-          .padding($r('app.integer.custom_scan_btn_scan_close_padding'))
-          .clip(new Circle({
-            width: CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE,
-            height: CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE
-          }))
-          .onClick(() => {
-            DynamicsRouter.popAppRouter();
-            // 呈现navigation导航栏，设置为半屏。
-            animateTo({
-              duration: CommonConstants.SCAN_DURATION,
-              curve: Curve.EaseInOut,
-            }, () => {
-              this.isFullScreen = false;
-            })
-            if (display.isFoldable()) {
-              display.off('foldStatusChange', this.callBack);
-            }
-          })
-        // 自定义退出按钮
-        Image($r('app.media.custom_scan_picture'))
-          .width(CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE)
-          .height(CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE)
-          .fillColor(Color.White)
-          .backgroundColor(Color.Gray)
-          .alignSelf(ItemAlign.Start)
-          .margin({
-            top: $r('app.integer.custom_scan_btn_scan_close_margin_top'),
-            right: $r('app.integer.custom_scan_btn_scan_close_margin_left')
-          })
-          .padding($r('app.integer.custom_scan_btn_scan_close_padding'))
-          .clip(new Circle({
-            width: CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE,
-            height: CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE
-          }))
-          .onClick(() => {
-            this.customScanVM.openSysPicture();
-          })
-      }
-
-      // 扫描动画组件
+    Stack() {
       Column() {
-        Divider()
-          .width('100%')
-          .strokeWidth(CommonConstants.SCAN_DIVIDER_STROKE_WIDTH)
-          .position({ x: 0, y: 0 })
-          .translate({ x: 0, y: this.dividerOffset })
-          .opacity(this.dividerOpacity)
-          .backgroundColor(Color.Blue)
+        Flex({ justifyContent: FlexAlign.SpaceBetween }) {
+          // 自定义退出按钮
+          Image($r('app.media.custom_scan_close'))
+            .width(CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE)
+            .height(CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE)
+            .fillColor(Color.White)
+            .backgroundColor(Color.Gray)
+            .alignSelf(ItemAlign.Start)
+            .margin({
+              top: $r('app.integer.custom_scan_btn_scan_close_margin_top'),
+              left: $r('app.integer.custom_scan_btn_scan_close_margin_left')
+            })
+            .padding($r('app.integer.custom_scan_btn_scan_close_padding'))
+            .clip(new Circle({
+              width: CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE,
+              height: CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE
+            }))
+            .onClick(() => {
+              DynamicsRouter.popAppRouter();
+              // 呈现navigation导航栏，设置为半屏。
+              animateTo({
+                duration: CommonConstants.SCAN_DURATION,
+                curve: Curve.EaseInOut,
+              }, () => {
+                this.isFullScreen = false;
+              })
+              if (display.isFoldable()) {
+                display.off('foldStatusChange', this.callBack);
+              }
+            })
+          // 自定义图库按钮
+          Image($r('app.media.custom_scan_picture'))
+            .width(CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE)
+            .height(CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE)
+            .fillColor(Color.White)
+            .backgroundColor(Color.Gray)
+            .alignSelf(ItemAlign.Start)
+            .margin({
+              top: $r('app.integer.custom_scan_btn_scan_close_margin_top'),
+              right: $r('app.integer.custom_scan_btn_scan_close_margin_left')
+            })
+            .padding($r('app.integer.custom_scan_btn_scan_close_padding'))
+            .clip(new Circle({
+              width: CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE,
+              height: CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE
+            }))
+            .onClick(() => {
+              this.customScanVM.openSysPicture();
+            })
+        }
+
+        Column() {
+          this.ScanLineBuilder()
+        }.layoutWeight(1)
+
+        // 扫描二维码文案
+        Text($r('app.string.custom_scan_text_put_code_to_scan'))
+          .height($r('app.string.custom_scan_text_scan_height'))
+          .fontSize($r('app.integer.custom_scan_text_scan_font_size'))
+          .fontColor(Color.White)
+          .margin({ top: $r('app.integer.custom_scan_text_scan_margin_top') })
+
+        // 闪光灯按钮，启动相机流后才能使用
+        Image($r('app.media.custom_scan_camera_light'))
+          .width(CommonConstants.SCAN_CTRL_BTN_LIGHT_SIZE)
+          .height(CommonConstants.SCAN_CTRL_BTN_LIGHT_SIZE)
+          .fillColor(this.isCameraLightOpen ? Color.Yellow : Color.White)
+          .onClick(() => {
+            this.customScanVM.updateFlashLightStatus();
+          })
+
+        Blank().height($r('app.string.custom_scan_10_percent'))
       }
-      .width($r('app.string.custom_scan_scan_ani_width'))
-      .height($r('app.string.custom_scan_scan_ani_height'))
 
-      // 扫描二维码文案
-      Text($r('app.string.custom_scan_text_put_code_to_scan'))
-        .height($r('app.string.custom_scan_text_scan_height'))
-        .fontSize($r('app.integer.custom_scan_text_scan_font_size'))
-        .fontColor(Color.White)
-        .margin({ top: $r('app.integer.custom_scan_text_scan_margin_top') })
-
-      // 闪光灯按钮，启动相机流后才能使用
-      Image($r('app.media.custom_scan_camera_light'))
-        .width(CommonConstants.SCAN_CTRL_BTN_LIGHT_SIZE)
-        .height(CommonConstants.SCAN_CTRL_BTN_LIGHT_SIZE)
-        .fillColor(this.isCameraLightOpen ? Color.Yellow : Color.White)
-        .onClick(() => {
-          this.customScanVM.updateFlashLightStatus();
-        })
+      this.CodeLayoutBuilder();
     }
     .width('100%')
     .height('100%')
+
   }
 
   /**
    * 扫描动画
    * @returns {void}
    */
-  setQRCodeScanAnimation(): void {
-    // TODO：知识点：显式设置扫描属性动画，根据偏移量和透明度变化，重复播放动画
-    animateTo(CommonConstants.SCAN_ANI_CONFIG, () => {
-      // 扫描动画结束Y坐标
-      this.dividerOffset = CommonConstants.SCAN_DIVIDER_OFFSET_END;
-      // 扫描动画结束透明度
-      this.dividerOpacity = CommonConstants.SCAN_DIVIDER_OPACITY_END;
-    })
+  @Builder
+  ScanLineBuilder() {
+    if (this.customScanVM.isScanLine) {
+      Column() {
+        ScanLine()
+          .constraintSize({
+            minHeight: 100
+          })
+      }
+      .justifyContent(FlexAlign.Center)
+      .width('100%')
+    }
+  }
+
+  @Builder
+  CodeLayoutBuilder() {
+    // 扫描到二维码后展示二维码位置
+    if (this.customScanVM.isScanned) {
+      MaskLayer()
+      Column() {
+        CodeLayout({
+          xComponentSize: this.xComponentSize,
+          navHeight: this.scanSize.navHeight,
+          scanResults: this.customScanVM.scanResult,
+          avPlayer: this.avPlayer
+        })
+      }
+    }
   }
 }
