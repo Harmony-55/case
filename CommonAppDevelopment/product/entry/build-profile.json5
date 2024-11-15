@@ -209,6 +209,9 @@
           "./src/main/resources"
         ]
       }
+    },
+    {
+      "name": "ohosTest",
     }
   ]
 }
