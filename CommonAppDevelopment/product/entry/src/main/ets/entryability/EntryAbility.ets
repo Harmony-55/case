@@ -27,6 +27,8 @@ import { BusinessError } from '@ohos.base';
 import { DataManager, DateModel } from '@ohos/customcalendarpickerdialog/Index';
 import webview from '@ohos.web.webview';
 
+import { waterFlowData } from '../data/WaterFlowData'
+
 // Napi封装ETS代码
 import {
   registryDocumentViewPickerFn,
@@ -39,6 +41,7 @@ import { preloadSOByTaskPool } from '@ohos/nativerawfile/Index';
 import { GlobalContext } from '@ohos/danmakuflamemaster';
 import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 import { systemShare } from '@kit.ShareKit';
+import { SceneModuleInfo } from '@ohos/functionalscenes';
 
 const TAG = 'EntryAbility'
 // 资源异常枚举
@@ -110,10 +113,24 @@ export default class EntryAbility extends UIAbility {
       // want.parameters.params 对应 postCardAction() 中 params 内容
       let params: Record<string, Object> = JSON.parse(want.parameters.params as string);
       this.selectPage = params.targetPage as string;
+    } else {
+      this.selectPage = '';
     }
     if (this.currentWindowStage !== null) {
       //  存在窗口时点击卡片后进行页面跳转
-      this.onWindowStageCreate(this.currentWindowStage);
+      if (this.selectPage) {
+        waterFlowData.forEach((item: SceneModuleInfo) => {
+          let index = item.appUri.indexOf(this.selectPage);
+          if (index > -1) {
+            if (DynamicsRouter.appRouterStack.slice(-1)[0].name !== item.appUri) {
+              DynamicsRouter.clear();
+              DynamicsRouter.pushUri(item.appUri);
+            }
+            return;
+          }
+        })
+        this.selectPage = '';
+      }
     }
   }
 
