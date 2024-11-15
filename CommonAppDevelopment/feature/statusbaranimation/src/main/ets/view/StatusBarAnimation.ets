@@ -46,6 +46,7 @@ export struct StatusBarAnimationComponent {
   @State isWhiteColor: boolean = true; // 状态栏是否为白色
   @State isFlow: boolean = false; // 搜索框是否收起
   @State negativeOffsetY: number = 0; // List向下拉到顶后继续上拉为负数的偏移量
+  @State isTop: boolean = false; // 是否通过按钮点击回到顶部
   @State dataSource: LazyDataSource<Model> = new LazyDataSource();
   private scroller: ListScroller = new ListScroller();
   private windowModel: WindowModel = WindowModel.getInstance(); // 窗口管理model
@@ -150,15 +151,20 @@ export struct StatusBarAnimationComponent {
         .height($r('app.integer.status_bar_animation_top_up_text_height'))
     }
     .onClick(() => {
+      this.isTop = true;
       // 点击回顶部按钮列表回滚到顶部
-      this.scroller.scrollTo({
-        xOffset: Constants.MAIN_SCROLLER_OFFSET_X,
-        yOffset: Constants.MAIN_SCROLLER_OFFSET_Y,
-        animation: {
-          duration: Constants.ANIMATION_DURATION2,
-          curve: Curve.FastOutLinearIn
-        }
-      });
+      setTimeout(()=> {
+        this.scroller.scrollTo({
+          xOffset: Constants.MAIN_SCROLLER_OFFSET_X,
+          yOffset: Constants.MAIN_SCROLLER_OFFSET_Y,
+          animation: {
+            duration: Constants.ANIMATION_DURATION1,
+            curve: Curve.FastOutLinearIn
+          }
+        })
+      },Constants.ANIMATION_DURATION)
+
+
     })
     .padding({
       left: $r('app.integer.status_bar_animation_top_up_padding_left')
@@ -382,7 +388,7 @@ export struct StatusBarAnimationComponent {
 
         ListItemGroup({ header: this.articleTitleBuilder() }) {
           // 加载列表
-          ArticlesList({ listData: this.dataSource });
+          ArticlesList({ listData: this.dataSource, isTop: this.isTop });
         }
       }
       // 隐藏滚动条
