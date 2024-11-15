@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-//每个tabs组件携带的data信息
+// 每个tabs组件携带的data信息
 export interface ListObj {
   index: number;
   header: string | Resource;
@@ -21,18 +21,18 @@ export interface ListObj {
 };
 
 export class MyDataSource implements IDataSource {
-  private list: ListObj[] = []
+  private list: ListObj[] = [];
 
   constructor(list: ListObj[]) {
-    this.list = list
+    this.list = list;
   }
 
   totalCount(): number {
-    return this.list.length
+    return this.list.length;
   }
 
   getData(index: number): ListObj {
-    return this.list[index]
+    return this.list[index];
   }
 
   registerDataChangeListener(listener: DataChangeListener): void {

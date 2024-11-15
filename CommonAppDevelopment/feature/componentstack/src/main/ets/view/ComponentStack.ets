@@ -15,10 +15,16 @@
 
 import { IconList1, IconList2, IconList3 } from '../view/IconView';
 import { ProductList } from '../view/ProductList';
-import { AppRouter } from '@ohos/dynamicsrouter';
 import { promptAction } from '@kit.ArkUI';
 
 /**
+ * 功能描述：本示例介绍运用Stack组件以构建多层次堆叠的视觉效果。通过绑定Scroll组件的onScroll滚动事件回调函数，精准捕获滚动动作的发生。当滚动时，实时地调节组件的透明度、高度等属性，从而成功实现了嵌套滚动效果、透明度动态变化以及平滑的组件切换。其中，搜索框能够实现“吸顶”效果，在用户滚动页面时始终保持在顶部。
+ *
+ * 推荐场景：内容丰富的网站、购物商城、新闻网站
+ *
+ * 核心组件：
+ * 1.ProductList
+ *
  * 实现步骤：
  * 1.在设计布局时，考虑到头部组件位于底部且其他组件需在其之上层叠展示，选用Stack组件以达成这种堆叠效果，确保各组件间具有清晰的前后层级关系。
  * 2.为了实现顶部可滚动区域的内容堆叠和滚动效果，我们采用Scroll组件，确保用户可以顺畅地浏览滚动内容。
@@ -40,9 +46,8 @@ const ZINDEX: number = 1; // 快截图标区域3放在最上层
 const LAYOUT_WEIGHT: number = 1; // 分配剩余空间
 const SCROLL_OFFSET: number = 90; // 向上偏移的距离
 
-@AppRouter({ name: "componentstack/ComponentStack" })
 @Component
-export struct ComponentStack {
+export struct ComponentStackComponent {
   build() {
     // TODO: 知识点：堆叠容器，子组件按照顺序依次入栈，后一个子组件覆盖前一个子组件。
     Stack({ alignContent: Alignment.Top }) {
@@ -75,7 +80,7 @@ export struct ComponentStack {
     }
     .width('100%')
     .height('100%')
-    .backgroundColor($r('app.color.ohos_id_color_sub_background'))
+    .backgroundColor($r('app.color.component_stack_product_background'))
   }
 }
 
@@ -221,7 +226,7 @@ struct IconView {
       Row() {
         IconList3({ marginSpace: this.marginSpace })
       }
-      .backgroundColor($r('app.color.ohos_id_color_sub_background'))
+      .backgroundColor($r('app.color.component_stack_product_background'))
       .width('100%')
       .height($r("app.integer.component_stack_icon_list_height3"))
       .opacity(this.opacity1)

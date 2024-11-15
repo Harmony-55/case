@@ -59,7 +59,7 @@ webview.WebviewController.prepareForPageLoad(REMOTE_URL, true, 1);
 **注：** 其中domStorageAccess 方法用于控制Web中对文档对象模型存储（DOM Storage API）的启用状态，若将其设置为 false，可能会影响到PDF文件在Web中的预览功能，因此需要将其设为 true 以确保PDF文件能够正常预览。
 
 #### 预览EXCEL实现思路
-1. 网络excel加载，由于ArkWeb原生不支持excel的预览，需要依赖第三方插件完成相关的功能。在这里我们借助了微软的 Office Web Viewer来实现该功能。在body里内嵌一个iframe标签，将excel文件的下载地址填在对应file_url位置即可实现预览。
+1. 网络excel加载，在body里内嵌一个iframe标签，将excel文件的下载地址填在对应file_url位置即可实现预览。
 
 ```html
 <body>
@@ -73,7 +73,7 @@ webview.WebviewController.prepareForPageLoad(REMOTE_URL, true, 1);
 ```
 
 #### 预览PPT实现思路
-1. 网络ppt加载，由于ArkWeb原生不支持ppt的预览，需要依赖第三方插件完成相关的功能。在这里我们借助了微软的 Office Web Viewer来实现该功能。在body里内嵌一个iframe标签，将ppt文件的下载地址填在对应file_url位置即可实现预览。
+1. 网络ppt加载，在body里内嵌一个iframe标签，将ppt文件的下载地址填在对应file_url位置即可实现预览。
 
 ```html
 <body>

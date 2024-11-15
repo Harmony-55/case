@@ -7,6 +7,10 @@
     {
       "name": "navigationbarchange_mine_background",
       "value": "#FFD9E8EF"
+    },
+    {
+      "name": "navigationbarchange_color_background",
+      "value": "#FFFFFF"
     }
   ]
 }

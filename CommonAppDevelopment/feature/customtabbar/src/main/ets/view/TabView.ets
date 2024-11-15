@@ -16,12 +16,13 @@
 import { TABINFO } from '../model/TabBarData';
 import { TabBarDataType } from '../model/DataType';
 
-const HOME_TAB_BAR_INDEX: number = 0; // 初始化社区的tab下标
 const COMMUNITY_TAB_BAR_INDEX: number = 2; // 初始化社区的tab下标
 const ARC_MARGIN_TOP: number = -15; // 圆弧的上外间距为-15
 
 /**
- * 使用自定义tab组件样例
+ * 功能描述：自定义tab组件样例
+ * 
+ * 推荐场景：需要使用tab和tabContent实现主页切换的场景
  *
  * 核心组件:
  * 1. CustomTabBar
@@ -40,32 +41,32 @@ export struct TabViewComponent {
   build() {
     Column() {
       Tabs({ index: this.selectedIndex, barPosition: BarPosition.End, controller: this.controller }) {
-        // 首页模块
+        // 首页模块，可根据开发者实际业务替换TabContent中的布局
         TabContent() {
           Text($r('app.string.custom_tab_home'))
             .fontSize($r('app.integer.custom_tab_title_font_size'))
             .padding(20)
         }
 
-        // 新品模块
+        // 新闻模块，可根据开发者实际业务替换TabContent中的布局
         TabContent() {
           Text($r('app.string.custom_tab_news'))
             .fontSize($r('app.integer.custom_tab_title_font_size'))
         }
 
-        // 社区模块
+        // 视频模块，可根据开发者实际业务替换TabContent中的布局
         TabContent() {
-          Text($r('app.string.custom_tab_community'))
+          Text($r("app.string.custom_tab_video"))
             .fontSize($r('app.integer.custom_tab_title_font_size'))
         }
 
-        // 购物车模块
+        // 朋友圈模块，可根据开发者实际业务替换TabContent中的布局
         TabContent() {
-          Text($r('app.string.custom_tab_shopping_cart'))
+          Text($r("app.string.custom_tab_friend"))
             .fontSize($r('app.integer.custom_tab_title_font_size'))
         }
 
-        // 我的模块
+        // 我的模块，可根据开发者实际业务替换TabContent中的布局
         TabContent() {
           Text($r('app.string.custom_tab_mine'))
             .fontSize($r('app.integer.custom_tab_title_font_size'))
@@ -156,15 +157,10 @@ struct TabItem {
             Image(this.selectedIndex === this.tabBarIndex ? TABINFO[this.tabBarIndex].selectedIcon :
             TABINFO[this.tabBarIndex].defaultIcon)// TODO：知识点：使用interpolation属性对图片进行插值，使图片显示得更清晰
               .interpolation(ImageInterpolation.High)
-              .size(this.selectedIndex === HOME_TAB_BAR_INDEX && this.selectedIndex === this.tabBarIndex ?
-                {
-                  width: $r('app.integer.custom_tab_community_image_size'),
-                  height: $r('app.integer.custom_tab_community_image_size')
-                } :
-                {
-                  width: $r('app.integer.custom_tab_image_size'),
-                  height: $r('app.integer.custom_tab_image_size')
-                })// TODO：知识点：通过offset控制图片的纵向偏移。
+              .size({
+                width: $r('app.integer.custom_tab_image_size'),
+                height: $r('app.integer.custom_tab_image_size')
+              })// TODO：知识点：通过offset控制图片的纵向偏移。
               .offset({
                 y: (this.selectedIndex === this.tabBarIndex && this.selectedIndex !== COMMUNITY_TAB_BAR_INDEX) ?
                 this.iconOffset : $r('app.integer.custom_tab_common_size_0')
@@ -176,20 +172,17 @@ struct TabItem {
                 playMode: PlayMode.Normal
               })
           }
-          .width(this.selectedIndex === HOME_TAB_BAR_INDEX && this.selectedIndex === this.tabBarIndex ?
-          $r('app.integer.custom_tab_community_image_size') : $r('app.integer.custom_tab_image_container_size'))
-          .height(this.selectedIndex === HOME_TAB_BAR_INDEX && this.selectedIndex === this.tabBarIndex ?
-          $r('app.integer.custom_tab_community_image_size') : $r('app.integer.custom_tab_image_container_size'))
+          .width($r('app.integer.custom_tab_image_container_size'))
+          .height($r('app.integer.custom_tab_image_container_size'))
           .justifyContent(FlexAlign.Center)
         }
       }
 
       Text(TABINFO[this.tabBarIndex].title)
         .fontSize($r('app.integer.custom_tab_text_font_size'))
+        .fontWeight(FontWeight.Bold)
         .fontColor(this.selectedIndex === this.tabBarIndex ? $r('app.color.custom_tab_selected_text_color') :
-        Color.Black)
-        .visibility(this.selectedIndex === HOME_TAB_BAR_INDEX && this.selectedIndex === this.tabBarIndex ?
-        Visibility.None : Visibility.Visible)
+        $r('app.color.custom_tab_text_color'))
     }
     .width($r('app.integer.custom_tab_height_size'))
     .onClick(() => {

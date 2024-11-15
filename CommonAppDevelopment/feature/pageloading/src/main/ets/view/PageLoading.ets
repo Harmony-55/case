@@ -15,19 +15,24 @@
 
 import { CommodityList } from './CommodityList';
 import { LoadingHUD } from './LoadingHUD';
-import { AppRouter } from '@ohos/dynamicsrouter';
 
 /**
- * 实现步骤：
+ *  功能描述：本示例介绍Stack堆叠组件和LoadingProgress加载组件模拟首次进入页面实现页面加载的效果。加载完成后，LoadingProgress组件会消失并展示加载结果页（即商品页）。
+ *
+ * 推荐场景：应用加载缓慢的页面，如商城页面首页等场景，为了提升用户点击响应的体验。
+ *
+ * 核心组件：
+ * 1.LoadingHUD
+ *
+ *  实现步骤：
  * 1.创建一个Stack组件，LoadingHUD是加载页，内部的GoodsList为商品列表页。
  * 2.进入页面首先展示LoadingHUD加载页，5秒后，LoadingHUD加载页消失且出现GoodsList商品列表页。
  */
 
 const MILLISECONDS: number = 5000; // 毫秒数
 
-@AppRouter({ name: "pageloading/PageLoading" })
 @Component
-export struct PageLoading {
+export struct PageLoadingComponent {
   @State isLoading: Boolean = true;
   @State nowProgress: number = 0;
 

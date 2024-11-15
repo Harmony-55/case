@@ -14,24 +14,26 @@
  */
 
 import display from '@ohos.display';
-import { FunctionDescription, logger } from '@ohos/base';
 import Constants from '../model/Constants';
 import { TripDataType } from '../model/DataType';
 import { TripDataSource } from '../model/DataSource';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { logger } from '../utils/Logger';
 
 /**
- * 本示例介绍了文本宽度过宽时，则实现跑马灯效果(文本首尾相连循环滚动并且显示在同一可视区，以及每循环一次之后会停滞一段时间后再滚动)。
- * 由于ArkUI中的Marquee组件无法实现文本接替并显示在同一可视区的效果，它只能等文本完全消失在可视区之后，才会再次显示在可视区，因此需要使用以下
- * 方案：首先将Text组件外层包裹一层Scroll组件，Scroll组件设置一定的宽度值。页面进来执行scrollAnimation函数。文本宽度超过Scroll组件
- * 宽度的时候，将Text文本向左偏移，偏移一段距离之后，可视区显示下一段文本。其中偏移过程使用animateTo来实现。每循环滚动一次停滞操作
- * 通过使用计时器setTimeout来实现，1s之后，初始化偏移量，再次执行动画。
+ * 功能描述: 本示例介绍了文本宽度过宽时，如何实现文本首尾相接循环滚动并显示在可视区，以及每循环滚动一次之后会停滞一段时间后再滚动。
+ *
+ * 推荐场景: 消息通知展示
+ *
+ * 核心组件:
+ * 1. LazyForEach
+ * 2. 显示动画animateTo
+ *
+ * 实现步骤:
+ * 1. Text组件外层包裹一层Scroll组件，Scroll组件设置一定的百分比宽度值，并获取当前文本内容宽度和Scroll组件宽度，文本宽度大于Scroll组件宽度时，通过添加判断显示同样的文本，在偏移过程中可实现文本接替并显示在同一显示区的效果。
+ * 2. 页面进来执行文本滚动函数scrollAnimation()，在指定的时间内完成文本的偏移，当循环一次之后，通过定时器setTimeout来实现停滞操作。
  */
-
-@AppRouter({ name: "marquee/MarqueeView" })
-@Preview
 @Component
-export struct MarqueeView {
+export struct MarqueeViewComponent {
   build() {
     Column() {
       // 场景介绍组件
@@ -73,6 +75,13 @@ struct TripView {
   }
 }
 
+/**
+ * 本示例介绍了文本宽度过宽时，则实现跑马灯效果(文本首尾相连循环滚动并且显示在同一可视区，以及每循环一次之后会停滞一段时间后再滚动)。
+ * 由于ArkUI中的Marquee组件无法实现文本接替并显示在同一可视区的效果，它只能等文本完全消失在可视区之后，才会再次显示在可视区，因此需要使用以下
+ * 方案：首先将Text组件外层包裹一层Scroll组件，Scroll组件设置一定的宽度值。页面进来执行scrollAnimation函数。文本宽度超过Scroll组件
+ * 宽度的时候，将Text文本向左偏移，偏移一段距离之后，可视区显示下一段文本。其中偏移过程使用animateTo来实现。每循环滚动一次停滞操作
+ * 通过使用计时器setTimeout来实现，1s之后，初始化偏移量，再次执行动画。
+ */
 @Component
 struct TripMessage {
   // 动画延迟时间
@@ -233,5 +242,38 @@ struct TripMessage {
       // 执行动画函数
       this.scrollAnimation();
     })
+  }
+}
+
+/**
+ * 模块功能描述组件
+ * @param title 标题
+ * @param context 内容
+ */
+@Component
+export struct FunctionDescription {
+  private title: ResourceStr = '';
+  private content: ResourceStr = '';
+
+  build() {
+    Column() {
+      Row() {
+        Text(this.title)
+          .fontSize($r('app.string.ohos_id_text_size_headline'))
+          .fontWeight(FontWeight.Medium)
+          .textOverflow({overflow:TextOverflow.Ellipsis})
+          .maxLines(1)
+      }
+      .margin({ bottom: $r('app.string.ohos_id_elements_margin_vertical_m') })
+      Row(){
+        Text(this.content)
+          .wordBreak(WordBreak.BREAK_ALL)
+      }
+      .width('100%')
+    }
+    .width('100%')
+    .backgroundColor($r('app.color.ohos_id_color_sub_background'))
+    .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
+    .padding($r('app.string.ohos_id_card_padding_start'))
   }
 }

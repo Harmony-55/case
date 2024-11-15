@@ -21,21 +21,25 @@ import router from '@ohos.router';
 import { ToolBar, ToolBarOptions, ItemState } from '@kit.ArkUI';
 import { mockData } from '../model/mockdata';
 import { CommentInputDialog } from './CommentInputDialog';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 
 const typeVideo: string = 'video';
 const typeText: string = 'text';
 const typeImage: string = 'image';
 
-/** 发布页面
+/**
+ * 功能描述: 本示例主要介绍使用@ohos.file.photoAccessHelper实现访问系统相册获取媒体资源的多媒体发布场景
+ *
+ * 推荐场景: 需要调用系统图库的场景，如：上传图库图片、发布朋友圈等
+ *
+ * 核心组件:
+ * 1. CommentInputDialog
+ *
  * 实现步骤：
  * 1.使用LazyForEach+cacheCount+@Reusable实现懒加载列表。
  * 2.创建ListScroller对象，将ListScroller对象绑定到List组件内。
  * 3.在需要记录当前位置时通过currentOffset方法存储当前偏移量historyOffset，在需要跳转时用scrollTo方法跳转。
  */
-
-@AppRouter({ name: "publishmultimediaupdates/PublishMultimediaUpdates" })
 @Component
 export struct PublishMultimediaUpdates {
   private cachedCountNumber: number = 3; // 懒加载缓存数
