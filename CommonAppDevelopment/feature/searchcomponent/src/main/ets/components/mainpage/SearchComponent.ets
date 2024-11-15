@@ -450,6 +450,7 @@ export struct SearchComponent {
     // 顶部搜索框
     Column() {
       Search({ placeholder: $r('app.string.search_component_search_placeholder') })
+        .id("searchCaseTitle")
         .backgroundColor(Color.Black)
         .focusOnTouch(false)
         .focusable(false)
