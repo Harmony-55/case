@@ -308,6 +308,9 @@
     // 定位打卡案例
     "@ohos/clockin": "file:../../feature/clockin",
     // 文件压缩案例
-    "@ohos/compressfile": "file:../../feature/compressfile"
+    "@ohos/compressfile": "file:../../feature/compressfile",
+    // HEIF软解码器案例
+    "@ohos/decodeheifimage": "file:../../feature/decodeheifimage",
+
   }
 }
