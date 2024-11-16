@@ -44,8 +44,10 @@ export const FULL_SCREEN_ROUTE = ['foldablescreencases/MusicPlayerPage', 'mediaf
 
 const LAYOUT_WEIGHT: number = 1; // layoutWeight值
 let storage = LocalStorage.getShared(); // 从卡片处点击时获取的LocalStorage
+const SETTING_TITLE = '设置';
 
-@Entry(storage) // 获取从卡片处点击时的LocalStorage，用于跳转具体案例名称
+@Entry(storage)
+  // 获取从卡片处点击时的LocalStorage，用于跳转具体案例名称
 @Component
 struct EntryView {
   @LocalStorageLink('formNavigationRouter') formRouter: string = '';
@@ -63,6 +65,7 @@ struct EntryView {
   };
   @StorageProp('enterRouteName') enterRouteName: string = '';
   @Provide('swiperDisplayCount') swiperDisplayCount: number = 1; // 首页swiper展示item数量
+  @State privacyAgreementUri: string = 'privacyagreement/PrivacyAgreementComponent'
   private readonly statusBarAnimation: string = 'statusbaranimation/StatusBarAnimation';
   private readonly pageFlipPage: string = 'pageflip/PageFlip';
   private readonly miniPlayerAnimationPage: string = 'miniplayeranimation/MiniPlayerAnimation';
@@ -343,7 +346,7 @@ struct EntryView {
           .borderRadius($r('app.integer.nav_destination_title_image_border_radius'))
           .backgroundColor($r('app.color.nav_destination_title_image_background_color'))
 
-          Text(this.getModuleTitle(name))
+          Text(name === this.privacyAgreementUri ? SETTING_TITLE : this.getModuleTitle(name))
             .fontWeight(FontWeight.Bold)
             .fontSize($r('app.integer.nav_destination_title_text_size'))
             .margin({ left: $r('app.integer.nav_destination_title_text_margin') })
@@ -353,6 +356,7 @@ struct EntryView {
         }
 
         HelperView({ name: name })
+          .visibility(this.getModuleTitle(name) === null ? Visibility.None : Visibility.Visible)
       }
       .height($r('app.integer.nav_destination_title_height'))
       .layoutWeight(LAYOUT_WEIGHT)

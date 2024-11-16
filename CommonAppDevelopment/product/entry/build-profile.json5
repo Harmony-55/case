@@ -170,7 +170,8 @@
           "@ohos/backgroundblur",
           "@ohos/pipwindow",
           "@ohos/clockin",
-          "@ohos/compressfile"
+          "@ohos/compressfile",
+          "@ohos/privacyagreement"
         ]
       }
     }
