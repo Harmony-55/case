@@ -25,52 +25,60 @@
       "value": "上滑页面，用户头像逐渐缩小并移动到返回文字的后方，原本展示的手机号/选择身份/满意度调查的文本渐隐，顶部手机号文本渐显；下滑页面，用户头像逐渐放大并向下移动，顶部手机号文本渐隐，下方手机号/选择身份/满意度调查的文本渐显"
     },
     {
-      "name": "slidetohideanddisplace_icon_and_description_11",
+      "name": "slidetohideanddisplace_payment",
       "value": "待支付"
     },
     {
-      "name": "slidetohideanddisplace_icon_and_description_12",
+      "name": "slidetohideanddisplace_receiving",
       "value": "待收货"
     },
     {
-      "name": "slidetohideanddisplace_icon_and_description_13",
+      "name": "slidetohideanddisplace_comments",
       "value": "待评价"
     },
     {
-      "name": "slidetohideanddisplace_icon_and_description_14",
+      "name": "slidetohideanddisplace_more",
       "value": "更多"
     },
     {
-      "name": "slidetohideanddisplace_icon_and_description_21",
+      "name": "slidetohideanddisplace_fans",
       "value": "粉丝"
     },
     {
-      "name": "slidetohideanddisplace_icon_and_description_22",
+      "name": "slidetohideanddisplace_favorites",
       "value": "收藏"
     },
     {
-      "name": "slidetohideanddisplace_icon_and_description_23",
+      "name": "slidetohideanddisplace_follow",
       "value": "关注"
     },
     {
-      "name": "slidetohideanddisplace_icon_and_description_24",
+      "name": "slidetohideanddisplace_history",
       "value": "历史"
     },
     {
-      "name": "slidetohideanddisplace_icon_and_description_31",
+      "name": "slidetohideanddisplace_focus_on_hot_topics",
       "value": "聚焦热点"
     },
     {
-      "name": "slidetohideanddisplace_icon_and_description_32",
+      "name": "slidetohideanddisplace_recommended_by_friends",
       "value": "朋友推荐"
     },
     {
-      "name": "slidetohideanddisplace_icon_and_description_33",
+      "name": "slidetohideanddisplace_news_directly_arrived",
       "value": "新闻直通"
     },
     {
-      "name": "slidetohideanddisplace_icon_and_description_34",
+      "name": "slidetohideanddisplace_photography_sharing",
       "value": "摄影分享"
+    },
+    {
+      "name": "slidetohideanddisplace_width_of_elements_in_orders",
+      "value": "25%"
+    },
+    {
+      "name": "slidetohideanddisplace_width_of_elements_in_interaction",
+      "value": "25%"
     },
     {
       "name": "slidetohideanddisplace_size_ninety_percent",
