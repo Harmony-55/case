@@ -257,6 +257,15 @@ export struct SearchComponent {
           .height($r('app.string.search_component_search_height'))
           .margin({ left: $r('app.integer.search_component_search_margin') })
           .backgroundColor($r('app.string.search_component_search_background_color'))
+
+        Image($r('app.media.ic_public_settings'))
+          .width(24)
+          .height(24)
+          .margin({ left: $r('app.integer.search_component_search_margin') })
+          .onClick(() => {
+            this.onItemClicked();
+            FoldableRouter.pushUri('privacyagreement/PrivacyAgreementComponent', '');
+          })
       }
       .padding({
         left: $r('app.integer.search_component_search_padding'),
