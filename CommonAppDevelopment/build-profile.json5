@@ -668,6 +668,10 @@
     {
       "name": "compressfile",
       "srcPath": "./feature/compressfile"
+    },
+    {
+      "name": "decodeheifimage",
+      "srcPath": "./feature/decodeheifimage"
     }
   ]
 }
