@@ -92,6 +92,12 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 **下面是详细的案例列表：**
 
+#### 165.全局自定义组件复用三方库应用案例 （1116更新）
+
+本示例介绍全局自定义组件复用的三方库应用示例代码，主要讲解如何通过BuilderNode创建全局的自定义组件复用池，实现跨页面的组件复用。[详细说明文档](./CommonAppDevelopment/feature/nodepool/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/node_pool.gif" width="200">
+
 #### 164.文件压缩案例（1108更新）
 
 本示例介绍在[Worker](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-worker-V5#onmessage9)子线程使用[@ohos.zlib](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-zlib-V5)
@@ -1220,6 +1226,7 @@ TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不�
    |   |---componentinstancesharedinpages    // 地图大头针弹窗案例
    |   |---publishmultimediaupdates          // 多媒体发布案例
    |   |---compressfile                      // 文件压缩案例
+   |   |---nodepool                          // 全局自定义组件复用三方库应用案例
    |---libs
    |---product 
    |   |---entry                             // 产品定制层-应用入口

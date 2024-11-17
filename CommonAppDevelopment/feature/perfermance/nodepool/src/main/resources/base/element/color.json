@@ -1,0 +1,88 @@
+{
+  "color": [
+    {
+      "name": "node_pool_background_color",
+      "value": "#F1F3F5"
+    },
+    {
+      "name": "node_pool_rank_font_color",
+      "value": "#EA763F"
+    },
+    {
+      "name": "node_pool_rank_background_color",
+      "value": "#33EA763F"
+    },
+    {
+      "name": "node_pool_score_background_color",
+      "value": "#E84026"
+    },
+    {
+      "name": "node_pool_hotel_comment_color",
+      "value": "#66000000"
+    },
+    {
+      "name": "node_pool_raider_rank_font_color",
+      "value": "#FFAD00"
+    },
+    {
+      "name": "node_pool_raider_rank_background_color",
+      "value": "#1affad00"
+    },
+    {
+      "name": "node_pool_position_font_color",
+      "value": "#CCFFFFFF"
+    },
+    {
+      "name": "node_pool_rent_label_background_color",
+      "value": "#66000000"
+    },
+    {
+      "name": "node_pool_rent_no_font_color",
+      "value": "#0F5CFA"
+    },
+    {
+      "name": "node_pool_rent_label_font_color",
+      "value": "#80000000"
+    },
+    {
+      "name": "node_pool_rent_economic_font_color",
+      "value": "#FFEA763F"
+    },
+    {
+      "name": "node_pool_rent_background_color",
+      "value": "#E3ECFF"
+    },
+    {
+      "name": "node_pool_rent_tag_background_color",
+      "value": "#F5F6FA"
+    },
+    {
+      "name": "node_pool_rent_economic_background_color",
+      "value": "#33EA763F"
+    },
+    {
+      "name": "node_pool_rent_border_color",
+      "value": "#E6E6E6"
+    },
+    {
+      "name": "node_pool_scene_font_color1",
+      "value": "#FF0F5CFA"
+    },
+    {
+      "name": "node_pool_scene_font_color2",
+      "value": "#ED6F21"
+    },
+    {
+      "name": "node_pool_scene_font_color3",
+      "value": "#66000000"
+    },
+    {
+      "name": "node_pool_tabs_title_color",
+      "value": "#393637"
+    },
+    {
+      "name": "node_pool_tabs_title_selected_color",
+      "value": "#050505"
+    }
+  ]
+}

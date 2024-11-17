@@ -1,0 +1,20 @@
+{
+  "integer": [
+    {
+      "name": "node_pool_tag_label_padding_top",
+      "value": 2
+    },
+    {
+      "name": "node_pool_tag_label_padding_bottom",
+      "value": 2
+    },
+    {
+      "name": "node_pool_tag_label_padding_left",
+      "value": 4
+    },
+    {
+      "name": "node_pool_tag_label_padding_right",
+      "value": 4
+    }
+  ]
+}

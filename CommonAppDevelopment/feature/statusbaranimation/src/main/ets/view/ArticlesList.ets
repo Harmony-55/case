@@ -61,8 +61,7 @@ export struct ArticlesList {
       .backgroundColor($r('app.color.status_bar_animation_articles_list_background_color'))
       .padding({
         left: $r('app.integer.status_bar_animation_articles_list_padding_left'),
-        right: $r('app.integer.status_bar_animation_articles_list_padding_right'),
-        bottom: $r('app.integer.status_bar_animation_articles_list_padding_bottom')
+        right: $r('app.integer.status_bar_animation_articles_list_padding_right')
       })
       .width(Constants.FULL_PERCENT)
       .height(Constants.FULL_PERCENT)

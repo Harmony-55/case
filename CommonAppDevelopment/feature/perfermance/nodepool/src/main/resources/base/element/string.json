@@ -1,0 +1,48 @@
+{
+  "string": [
+    {
+      "name": "node_pool_full_percent",
+      "value": "100%"
+    },
+    {
+      "name": "node_pool_raiders_tag_label",
+      "value": "藏东第一圣湖"
+    },
+    {
+      "name": "node_pool_rent_tag_label_cheap",
+      "value": "特惠"
+    },
+    {
+      "name": "node_pool_rent_tag_label_no_deposit",
+      "value": "免押金"
+    },
+    {
+      "name": "node_pool_rent_tag_label_cancel",
+      "value": "免费取消"
+    },
+    {
+      "name": "node_pool_rent_tag_label_park",
+      "value": "免费停车"
+    },
+    {
+      "name": "node_pool_rent_tag_label_economic",
+      "value": "经济特惠"
+    },
+    {
+      "name": "node_pool_sence_tag_label_cheap",
+      "value": "性价比之王"
+    },
+    {
+      "name": "node_pool_sence_tag_label_profit",
+      "value": "超划算"
+    },
+    {
+      "name": "node_pool_sence_tag_label_yuan",
+      "value": "￥"
+    },
+    {
+      "name": "node_pool_sence_tag_label_start",
+      "value": "起"
+    }
+  ]
+}
