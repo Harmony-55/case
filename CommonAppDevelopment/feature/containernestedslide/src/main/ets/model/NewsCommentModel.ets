@@ -29,16 +29,19 @@ export class NewsCommentModel {
   public replyUser: string;
   // 回复文本
   public text: string;
+  // 回复时间
+  public commentTime: Date;
   // 评论下的回复列表
   public replyList: NewsCommentData;
 
-  constructor(id: string, url: ResourceStr, user: string, replyId: string, replyUser: string, text: string, replyList: NewsCommentData) {
+  constructor(id: string, url: ResourceStr, user: string, replyId: string, replyUser: string, text: string, commentTime: Date, replyList: NewsCommentData) {
     this.id = id;
     this.url = url;
     this.user = user;
     this.replyId = replyId;
     this.replyUser = replyUser;
     this.text = text;
+    this.commentTime = commentTime;
     this.replyList = replyList;
   }
 }
