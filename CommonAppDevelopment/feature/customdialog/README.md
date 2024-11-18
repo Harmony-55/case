@@ -13,11 +13,194 @@
 ![](../../product/entry/src/main/resources/base/media/custom_dialog.gif)
 
 **使用说明**
-1. 进入首页在视频流界面，点击顶部页签“图文”进入图文界面，点击顶部页签“精选”进入视频流界面。
-2. 在视频流/图文界面，点击右侧“红包”会弹出一个子窗口弹窗，点×关闭弹窗。
-3. 在视频流/图文界面，点击侧边栏“头像下关注”、“点赞”、“收藏”、“分享”会显示自定义弹窗，点击取消关闭。
-4. 在视频流界面，点击侧边栏“评论”图标，会显示评论区，上下滑动可以浏览评论，点击空白处或者关闭按钮可以关闭评论组件，再次点击评论按钮则恢复上一次浏览评论位置。
-5. 在图文界面，点击侧边栏“评论”图标，即可拉起评论区弹窗，同时图文页面自适应缩小，此时在图文区域（或者滚动到顶部的评论区）可以通过手势向下滑动，缩小评论区高度的同时，增加图文页面的高度，实现联动效果。点击关闭或向下滑超过一半可以关闭评论区。
+1. 进入首页，在视频流界面，点击右侧“红包”会弹出一个子窗口弹窗，点×关闭弹窗。
+2. 在视频流界面，点击侧边栏“头像下关注”、“点赞”、“收藏”、“分享”会显示自定义弹窗，点击取消关闭。
+3. 在视频流界面，点击侧边栏“评论”图标，会显示评论区，上下滑动可以浏览评论，点击空白处或者关闭按钮可以关闭评论组件，再次点击评论按钮则恢复上一次浏览评论位置。
+4. 在视频流界面，点击底部(页面右下角)上升热点栏“xx万人在看>”图标，即可拉起评论区弹窗，同时图文页面自适应缩小，此时在图文区域（或者滚动到顶部的评论区）可以通过手势向下滑动，缩小评论区高度的同时，增加图文页面的高度，实现联动效果。点击关闭或向下滑超过一半可以关闭评论区。
+
+### 下载安装
+```typescript
+ohpm install @ohos-cases/custom_dialog
+```
+
+### 快速使用
+1. 自定义弹窗快速使用
+   
+(1) 通过点击事件更改弹窗显隐控制
+```typescript
+// 点击修改visible变量后，visible的值可以被Dialog组件监听并响应
+.onClick(() => this.visible = !this.visible)
+```
+(2) 构建自定义弹窗
+```typescript
+/**
+ * 通过双向绑定visible变量，开启自定义弹窗封装组件
+ * visible: 弹窗是否展示
+ */
+Dialog({
+visible: $visible,
+})
+```
+2. 子窗口弹窗快速使用
+
+(1) 初始化对象
+```typescript
+// 获取windowStage并初始化SubWindowApi对象
+@StorageLink('windowStage') windowStage: window.WindowStage | undefined = AppStorage.get('windowStage');
+private SubWindowApi: api.SubWindowApi | null = null;
+```
+(2) 调用接口展示子窗口弹窗
+```typescript
+// TODO: 知识点：使用子窗口弹窗
+// 通过点击事件触发弹窗
+onClick(() => {
+if (this.windowStage) {
+   this.SubWindowApi = new api.SubWindowApi();
+  }
+/**
+* 创建并展示弹窗
+* SubWindowApi: SubWindowApi对象
+* windowStage: WindowStage对象
+*/
+showApiSubWindow(this.SubWindowApi, this.windowStage);
+})
+```
+3. 全局状态保留弹窗快速使用
+
+(1) 根据全局弹窗配置项构造布局及内容
+```typescript
+// 内容
+commentData: CommentDataSource
+
+// 布局
+@Builder
+function commentBuilder(commentData: CommentDataSource): void {
+  CommentComponent({ commentData: commentData })
+}
+```
+
+(2) 将内容布局并填充内容传入构造控制全局弹窗
+```typescript
+/**
+ * 控制全局弹窗的显隐及内容布局并填充内容
+ * GlobalStateDialogConfigOfModule: 配置全局弹窗
+ */
+GlobalStateDialogManagerOfModule.operateGlobalStateDialog({
+  wrapBuilder: wrapBuilder(commentBuilder),
+  params: this.commentData
+});
+```
+(3) 开启弹窗
+```typescript
+// TODO: 知识点：使用全局状态保留能力弹窗
+// 开启弹窗
+GlobalStateDialogManagerOfModule.operateGlobalStateDialog({ isShowGlobalStateDialogOfModule: true });
+```
+4. NavDialog弹窗快速使用
+
+(1) 子实现窗口组件UI，为其配置路由，在主页面配置使用NavDestination组件作为子页面根容器
+```typescript
+// NavDialogComment组件配置路由
+@AppRouter({ name: "customdialog/NavDialogComment" })
+@Component
+export struct NavDialogComment{
+  ...
+}
+
+// 配置全局pageMap，源码可参考: ../product/entry/src/main/ets/pages/EntryView.ets
+@Entry
+@Component
+struct EntryView {
+  // 组件模块路径
+  private readonly customdialog: string = "customdialog/NavDialogComment";
+}
+  ...
+  @Builder
+  pageMap(name: string, param: ESObject) {
+    ...
+  } else if (this.customdialog === name) {
+    // customdialog需要设置成dialog
+    NavDestination() {
+      // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
+      DynamicsRouter.getBuilder(name).builder(param);
+    }
+    // 需要背景透明，设置为DIALOG
+    .mode(NavDestinationMode.DIALOG)
+    ...
+  }
+}
+```
+(2) 准备点击页面和弹窗页面的尺寸关联，通过@LocalStorageLink装饰器配置的状态变量实现联动
+```typescript
+// 点击页面
+@Component
+export struct VideoSwiper {
+  @LocalStorageLink('ndDialogHeight') ndDialogHeight: number = 0;
+  @LocalStorageLink('ndPageHeight') ndPageHeight: number = 0;
+  ...
+  // 如需实现主页面大小随弹窗变化，需参考VideoSwiper.ets配置组件高度
+}
+// 弹窗页面
+@Component
+export struct NavDialogComment{
+  @LocalStorageProp('ndPageHeight') ndPageHeight: number = 0;
+  @LocalStorageLink('ndDialogHeight') ndDialogHeight: number = 0;
+  ...
+}
+```
+(3) 在使用组件页面设置点击评论button时回调，并添加跟手动画及动态路由
+```typescript
+// 主页面调用使用NavDialog弹窗的组件，回调时将组件页面push到动态路由
+this.hotspotBar(() => {
+  animateTo({ duration: Constants.COMMENT_DIALOG_TRANS_DURATION, curve: Curve.Ease }, () => {
+    this.ndDialogHeight = this.ndPageHeight * Constants.COMMENT_DIALOG_SCALE;
+  })
+  DynamicsRouter.pushUri("customdialog/NavDialogComment") // TODO: 新路由没有push方法
+  logger.info(TAG, `open dialog`);
+})
+// 设置使用NavDialog弹窗的组件点击时触发回调
+@Builder
+hotspotBar(callback: () => void) {
+  ...
+  // TODO: 知识点：使用NavDialog弹窗
+  .onClick(callback) // 开启navDialog
+  ...
+}
+```
+### 属性(接口)说明
+Dialog组件属性
+
+|     属性     |    类型    |   释义    | 默认值 |
+|:----------:|:--------:|:-------:|:---:|
+|  visible   | boolean  | 展示自定义弹窗 |  -  |
+
+SubWindowFunction包装类
+
+|        属性        |                                     类型                                     |       释义       |   默认值   |
+|:----------------:|:--------------------------------------------------------------------------:|:--------------:|:-------:|
+| showApiSubWindow | (SubWindowApi: api.SubWindowApi, windowStage: window.WindowStage) => void  |    创建并展示弹窗     |    -    |
+| hideApiSubWindow |                  (SubWindowApi: api.SubWindowApi) => void                  |      隐藏弹窗      |    -    |
+
+GlobalStateDialogManagerOfModule类
+
+|            属性             |                                       类型                                        |              释义               |   默认值   |
+|:-------------------------:|:-------------------------------------------------------------------------------:|:-----------------------------:|:-------:|
+| operateGlobalStateDialog  |   (GlobalStateDialogConfigOfModule: GlobalStateDialogConfigOfModule) => void    |        控制全局弹窗的显隐及内容布局         |    -    |
+
+GlobalStateDialogConfigOfModule接口
+
+|                 属性                 |             类型             | 释义  |         默认值         |
+|:----------------------------------:|:--------------------------:|:---:|:-------------------:|
+|  isShowGlobalStateDialogOfModule   |          boolean           | 显隐  |      undefined      |
+|            wrapBuilder             | WrappedBuilder<[ESObject]> | 布局  |      undefined      |
+|               params               |          ESObject          | 内容  |      undefined      |
+
+NavDialogComment组件
+
+|          属性           |        类型        |            释义            |     默认值     |
+|:---------------------:|:----------------:|:------------------------:|:-----------:|
+|     ndPageHeight      |      number      |        关联主页面的子窗高度        |      0      |
+|    ndDialogHeight     |      number      |       关联主页面的子窗评论高度       |      0      |
 
 ### 实现思路
 本示例主要介绍四种弹窗实现，UI实现参考[短视频切换](../shortvideo/README.md)，四种弹窗分别为：自定义弹窗、子窗口弹窗、全局状态保留能力弹窗、NavDialog弹窗。
@@ -189,22 +372,29 @@ onClick(() => {
 if (this.windowStage) {
    this.SubWindowApi = new api.SubWindowApi();
   }
- showApiSubWindow(this.SubWindowApi, this.windowStage);
+showApiSubWindow(this.SubWindowApi, this.windowStage);
 })
 ```
 3. 使用[全局状态保留能力弹窗](../../common/utils/src/main/ets/component/README.md)弹窗方式实现弹窗
 
-(1) 使用GlobalStateDialogManager来操作全局状态保留能力弹窗的布局内容以及显隐。源码参考[Side.ets](src/main/ets/view/Side.ets)。
-    首先导入GlobalStateDialogManager，如下：
+(1) 使用GlobalStateDialogManagerOfModule来操作全局状态保留能力弹窗的布局内容以及显隐。源码参考[Side.ets](src/main/ets/view/Side.ets)。
+首先程序入口页对全局弹窗初始化，在全局入口页设置弹窗位置GlobalStateDialog()。
 ```typescript
-import { GlobalStateDialogManager } from '@ohos/base';
+// 初始化
+aboutToAppear(): void {
+  GlobalStateDialogManagerOfModule.getGlobalStateDialogNodeControllerOfModule().setUIContext(this.getUIContext());
+}
+
+// 设置全局状态保留能力弹窗
+  ...
+  GlobalStateDialogOfModule()
 ```
 (2) 初始化及评论内容更改时，使用operateGlobalStateDialog函数配置弹窗内容布局，如下：
 ```typescript
   @Link @Watch('changeCommentData') commentData: CommentDataSource; // 当评论内容更改时刷新全局弹窗
 
   changeCommentData() {
-    GlobalStateDialogManager.operateGlobalStateDialog({
+    GlobalStateDialogManagerOfModule.operateGlobalStateDialog({
       wrapBuilder: wrapBuilder(commentBuilder),
       params: this.commentData
     });
@@ -219,28 +409,13 @@ import { GlobalStateDialogManager } from '@ohos/base';
     CommentComponent({ commentData: commentData })
   }
 ```
-(3) 按钮点击时通过operateGlobalStateDialog函数配置弹窗显示，如下：
+(3) 按钮点击时引入GlobalStateDialogManagerOfModule通过operateGlobalStateDialog函数配置弹窗显示，如下：
 ```typescript
-  build() {
-    ...
-      Column() {
-        Image($r("app.media.short_video_new_icon"))
-          .height($r("app.integer.short_video_fabulous_height"))
-          .width($r("app.integer.short_video_fabulous_width"))
-          .objectFit(ImageFit.ScaleDown)
-          .margin({ bottom: $r("app.integer.short_video_fabulous_margin_bottom") })
-        Text(this.commentCount)
-          .fontSize($r("app.integer.short_video_fabulous_font_size"))
-          .fontColor(Color.White)
-          .opacity($r("app.float.short_video_fabulous_opacity"))
-      }.width('60%')
-      .height($r("app.integer.short_video_all_fabulous_height"))
-      .onClick(() => {
-        // 开启全局弹窗
-        GlobalStateDialogManager.operateGlobalStateDialog({ isShowGlobalStateDialog: true });
-      })
-      ...
-  }
+.onClick(() => {
+  // TODO: 知识点：使用全局状态保留能力弹窗
+  // 开启全局弹窗
+  GlobalStateDialogManagerOfModule.operateGlobalStateDialog({ isShowGlobalStateDialogOfModule: true });
+})
 ```
 (4) 使用全局状态保留能力弹窗弹窗。源码参考[Side.ets](src/main/ets/view/Side.ets)。
 ```typescript
@@ -253,54 +428,38 @@ function commentBuilder(commentData: CommentDataSource): void {
 
 // TODO: 知识点：使用全局状态保留能力弹窗
 // 控制全局弹窗的显隐及内容布局并填充内容
-GlobalStateDialogManager.operateGlobalStateDialog({
+GlobalStateDialogManagerOfModule.operateGlobalStateDialog({
   wrapBuilder: wrapBuilder(commentBuilder),
   params: this.commentData
 });
 
 // TODO: 知识点：使用全局状态保留能力弹窗
 // 开启弹窗
-GlobalStateDialogManager.operateGlobalStateDialog({ isShowGlobalStateDialog: true });
+GlobalStateDialogManagerOfModule.operateGlobalStateDialog({ isShowGlobalStateDialogOfModule: true });
 ```
 4. 使用NavDestination组件的Dialog模式实现NavDialog弹窗
 
-(1) NavDialog弹窗，通过Navigation组件作为路由导航根容器，使用NavDestination组件作为评论区子页面的根容器，页面UI参考[GraphView.ets](src/main/ets/view/GraphView.ets)
+(1) NavDialog弹窗，通过Navigation组件作为路由导航根容器，使用NavDestination组件作为评论区子页面的根容器，页面UI参考[VideoSwiper.ets](src/main/ets/view/VideoSwiper.ets)
 ```typescript
-// 主页面
-build() {
-  Column() {
-    this.graphItem()
-  }
-  .width($r('app.string.custom_dialog_navdialog_full_size'))
-}
-
-@Builder
-graphItem() {
-  Column() {
-    // 图片
-    ...
-    // 侧边栏
-    this.sideBar(() => {
-      animateTo({ duration: Constants.COMMENT_DIALOG_TRANS_DURATION, curve: Curve.Ease }, () => {
-        this.ndDialogHeight = this.ndPageHeight * Constants.COMMENT_DIALOG_SCALE;
-      })
-      DynamicsRouter.pushUri("customdialog/NavDialogComment") // TODO: 新路由没有push方法
-      logger.info(TAG, `open dialog`);
-    ...
-  }
-  .width($r('app.string.navdialog_full_size'))
-}
+// VideoSwiper主页面
+// TODO: 知识点：使用NavDialog弹窗
+this.hotspotBar(() => {
+  animateTo({ duration: Constants.COMMENT_DIALOG_TRANS_DURATION, curve: Curve.Ease }, () => {
+    this.ndDialogHeight = this.ndPageHeight * Constants.COMMENT_DIALOG_SCALE;
+  })
+  DynamicsRouter.pushUri("customdialog/NavDialogComment") // TODO: 新路由没有push方法
+  logger.info(TAG, `open dialog`);
+})
         
-// 侧边栏自定义组件实现        
+// 底部栏自定义组件实现
 @Builder
-sideBar(callback: () => void) {
-  Row({ space: Consts.SHOP_BAR_SPACE }) {
-    ...
-      Column(){
-        // 评论图标
-      }.onClick(callback) // 开启navDialog
+hotspotBar(callback: () => void) {
+  // 上升热点
+  Row() {
     ...
   }
+  // TODO: 知识点：使用NavDialog弹窗
+  .onClick(callback) // 开启navDialog
   ...
 }
 ```
@@ -418,7 +577,7 @@ List({ space: Constants.COMMENT_SPACE, scroller: this.scroller }) {
   })
   .layoutWeight(1) // 自适应布局
 ```
-(4) 使用NavDialog弹窗。源码参考[GraphView.ets](src/main/ets/view/GraphView.ets)。
+(4) 使用NavDialog弹窗。源码参考[VideoSwiper.ets](src/main/ets/view/VideoSwiper.ets)。
 ```typescript
 // TODO: 知识点：使用NavDialog弹窗
 // NavDialogComment组件配置路由，组件使用NavDestination组件作为评论区子页面的根容器（需实现想要跳转弹窗的组件）
@@ -445,19 +604,21 @@ pageMap(name: string, param: ESObject) {
 // 图文页面使用点击评论button时回调：跟手动画及动态路由
 @example
 // TODO: 知识点：使用NavDialog弹窗
-this.sideBar(() => {
+this.hotspotBar(() => {
   animateTo({ duration: Constants.COMMENT_DIALOG_TRANS_DURATION, curve: Curve.Ease }, () => {
     this.ndDialogHeight = this.ndPageHeight * Constants.COMMENT_DIALOG_SCALE;
   })
-  DynamicsRouter.pushUri("customdialog/NavDialogComment")
+  DynamicsRouter.pushUri("customdialog/NavDialogComment") // TODO: 新路由没有push方法
+  logger.info(TAG, `open dialog`);
 })
 
 @example
 @Builder
-sideBar(callback: () => void) {
+hotspotBar(callback: () => void) {
   ...
   // TODO: 知识点：使用NavDialog弹窗
-  .onClick(callback) // 跳转事件
+  .onClick(callback) // 开启navDialog
+  ...
 }
 
 // TODO: 知识点：使用NavDialog弹窗
@@ -478,9 +639,11 @@ sideBar(callback: () => void) {
    customdialog                               // har类型
    |---common
    |   |---Constants.ets                      // 公共层-常量
+   |   |---Logger.ets                         // 公共层-日志
    |---components
    |   |---CustomDialogView.ets               // 组件-自定义弹窗组件
    |   |---Dialog.ets                         // 组件-自定义弹窗封装组件
+   |   |---GlobalStateDialog.ets              // 组件-全局状态保留能力弹窗组件
    |   |---LoadContentWindow.ets              // 组件-子窗口
    |   |---NavComment.ets                     // 组件-Navdialog弹窗评论
    |   |---NavDialogComment.ets               // 组件-Navdialog弹窗
@@ -504,7 +667,6 @@ sideBar(callback: () => void) {
 - [**路由模块**](../../common/routermodule)：供entry模块实现路由导航
 - [**动态路由模块**](../../common/routermodule/src/main/ets/router/DynamicsRouter.ets)来实现页面的动态加载
 - common模块实现[**资源**](../../common/utils/src/main/resources/base/element)的调用
-- [**公共模块utils**](../../common/utils)：全局状态保留能力弹窗
 
 
 ### 参考资料

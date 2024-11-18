@@ -13,7 +13,8 @@
  * limitations under the License.
  */
 import { promptAction } from '@kit.ArkUI';
-import { GlobalStateDialogManager } from '@ohos/base';
+// import { GlobalStateDialogManager } from '@ohos/base';
+import { GlobalStateDialogManagerOfModule } from '../components/GlobalStateDialog';
 import { Dialog } from '../components/Dialog';
 import { CommentDataSource } from '../model/DataModel';
 import { CommentComponent } from './CommentView';
@@ -22,70 +23,7 @@ import { RedEnvelopeSubWindow } from './RedEnvelopeSubWindow';
 /**
  * 功能描述：展示视频播放界面右侧红包、用户头像、视频评论、收藏、分享、作者是否被用户关注等信息；通过点击不同组件展示不同子窗。
  *
- * 推荐场景：不同类型子窗口按需使用
- *
- * 核心组件：
- * 1. Dialog 自定义弹窗封装弹窗组件，实现点击后弹出登录提示
- * 2. SubWindowApi 子窗口方式弹窗，实现详见RedEnvelopeSubWindow组件
- * 3. GlobalStateDialogManager 全局状态保留能力弹窗，实现点击展示评论
- *
- * 实现步骤：
- * 1. 自定义弹窗封装弹窗组件使用：
- * (1) 自定义弹窗封装组件显隐控制
- * @example
- * @State visible: boolean = false;
- *
- * (2) 通过点击事件触发更改显隐控制
- * @example
- * onClick(() => {
- *  this.visible = !this.visible;
- * })
- *
- * (3) 开启自定义弹窗封装组件
- * @example
- * Dialog({
- *  visible: $visible
- * })
- *
- * 2. 子窗口方式弹窗使用：
- * (1) 获取windowStage并初始化SubWindowApi对象
- * @example
- * @StorageLink('windowStage') windowStage: window.WindowStage | undefined = AppStorage.get('windowStage');
- * private SubWindowApi: api.SubWindowApi | null = null;
- *
- * (2) 通过点击事件触发
- * @example
- * onClick(() => {
- *  if (this.windowStage) {
- *   this.SubWindowApi = new api.SubWindowApi();
- *  }
- *   showApiSubWindow(this.SubWindowApi, this.windowStage);
- * })
- *
- * (3) 如需初始页面弹出可将事件回调代码填在aboutToAppear
- *
- * 3. 全局状态保留能力弹窗使用：
- * 首先导入GlobalStateDialogManager
- * import { GlobalStateDialogManager } from '@ohos/base';
- *
- * (1) 准备数据(示例中为评论数据)
- * @example
- * @Builder
- * function commentBuilder(commentData: CommentDataSource): void {
- *  CommentComponent({ commentData: commentData })
- * }
- *
- * (2) 控制全局弹窗的显隐及内容布局并填充内容
- * @example
- * GlobalStateDialogManager.operateGlobalStateDialog({
- *  wrapBuilder: wrapBuilder(commentBuilder),
- *  params: this.commentData
- * });
- *
- * (3) 开启弹窗
- * @example
- * GlobalStateDialogManager.operateGlobalStateDialog({ isShowGlobalStateDialog: true });
- *
+ * 实现原理：通过侧边栏不同点击事件触发不同弹窗，弹窗详细描述见VideoSwiper.ets。
  */
 @Component
 export struct Side {
@@ -103,8 +41,12 @@ export struct Side {
   @State visible: boolean = false; // 自定义弹窗封装组件显隐控制
 
   changeCommentData() {
-    // TODO: 知识点：使用全局状态保留能力弹窗
-    GlobalStateDialogManager.operateGlobalStateDialog({
+    /**
+     * TODO: 知识点：使用全局状态保留能力弹窗
+     * operateGlobalStateDialog控制全局弹窗的显隐及内容布局
+     * GlobalStateDialogConfigOfModule: 配置全局弹窗
+     */
+    GlobalStateDialogManagerOfModule.operateGlobalStateDialog({
       wrapBuilder: wrapBuilder(commentBuilder),
       params: this.commentData
     });
@@ -178,7 +120,7 @@ export struct Side {
       .onClick(() => {
         // TODO: 知识点：使用全局状态保留能力弹窗
         // 开启全局弹窗
-        GlobalStateDialogManager.operateGlobalStateDialog({ isShowGlobalStateDialog: true });
+        GlobalStateDialogManagerOfModule.operateGlobalStateDialog({ isShowGlobalStateDialogOfModule: true });
       })
 
       Column() {
@@ -218,6 +160,10 @@ export struct Side {
       .height($r("app.integer.custom_dialog_shortvideo_share_all_width"))
 
       // TODO: 知识点：使用自定义弹窗
+      /**
+       * 通过双向绑定visible变量，开启自定义弹窗封装组件
+       * visible: 弹窗是否展示
+       */
       Dialog({
         visible: $visible
       })
@@ -229,8 +175,8 @@ export struct Side {
   }
 }
 
-// TODO: 知识点：使用全局状态保留能力弹窗
 /**
+ * TODO: 知识点：使用全局状态保留能力弹窗
  * 获取评论组件
  * @param commentData - 全局状态保留能力弹窗评论数据源
  */

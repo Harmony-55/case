@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
-import { logger } from '@ohos/base/Index';
+import { logger } from '../common/Logger';
 import { NavComment } from './NavComment';
 import { Constants } from '../common/Constants';
 
@@ -34,9 +34,9 @@ const TAG: string = Constants.DIALOG_PAGE_TAG;
 @AppRouter({ name: "customdialog/NavDialogComment" })
 @Component
 export struct NavDialogComment{
-  /** 关联GraphView子窗高度 */
+  /** 关联主页面的子窗高度 */
   @LocalStorageProp('ndPageHeight') ndPageHeight: number = 0;
-  /** 关联GraphView子窗评论高度 */
+  /** 关联主页面的子窗评论高度 */
   @LocalStorageLink('ndDialogHeight') ndDialogHeight: number = 0;
   /** 初始（默认）的评论弹窗高度 */
   private initDialogHeight: number = 0;

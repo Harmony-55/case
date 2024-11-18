@@ -58,7 +58,7 @@ export class Constants {
   /** 滑动手势最小识别距离 */
   public static readonly COMMENT_PAN_GESTURE_DISTANCE: number = 20;
   /** 主页底部弹窗的高度 */
-  public static readonly INFO_BAR_HEIGHT: number = 60;
+  public static readonly INFO_BAR_HEIGHT: number = 70;
   /** 视频主页日志打印的TAG */
   public static readonly VIDEO_PAGE_TAG: string = '[VideoSwiper]';
   /** 图文主页日志打印的TAG */

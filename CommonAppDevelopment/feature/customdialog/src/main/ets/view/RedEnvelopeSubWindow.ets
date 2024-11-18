@@ -48,6 +48,11 @@ export struct RedEnvelopeSubWindow {
             if (this.windowStage) {
               this.SubWindowApi = new api.SubWindowApi();
             }
+            /**
+             * 创建并展示弹窗
+             * SubWindowApi: SubWindowApi对象
+             * windowStage: WindowStage对象
+             */
             showApiSubWindow(this.SubWindowApi, this.windowStage);
           })
       }

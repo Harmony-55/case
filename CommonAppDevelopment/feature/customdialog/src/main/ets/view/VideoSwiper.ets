@@ -15,12 +15,13 @@
 
 import curves from '@ohos.curves';
 import { promptAction } from '@kit.ArkUI';
-import { GlobalStateDialogManager } from '@ohos/base/Index';
-import { logger } from '@ohos/base';
+import { GlobalStateDialogManagerOfModule } from '../components/GlobalStateDialog';
+import { logger } from '../common/Logger';
 import { BasicDataSource } from '../model/BasicDataSource';
 import { CommentDataSource, VideoData } from '../model/DataModel';
 import { Constants } from '../common/Constants';
 import { MediaDes, Side } from './Side';
+import { DynamicsRouter } from '@ohos/dynamicsrouter';
 
 const TAG = Constants.VIDEO_PAGE_TAG;
 // 视频下标
@@ -28,10 +29,123 @@ let videoIndex: number = 0;
 
 /**
  * 功能描述：
- * 1. 视频划动组件
+ * 1. 视频划动组件，UI展示视频播放、右侧红包及侧边栏信息、底部信息栏
+ * 2. 通过点击不同组件展示不同子窗
  *
- * 实现原理：
- * 1. 仅UI展示，全局状态保留能力弹窗展示时，视频播放组件height为原布局的一半
+ * 推荐场景：
+ * 1. 不同类型子窗口按需使用
+ *
+ * 核心组件：
+ * 1. Dialog 自定义弹窗封装弹窗组件，实现点击后弹出登录提示
+ * 2. SubWindowApi 子窗口方式弹窗，实现详见RedEnvelopeSubWindow组件
+ * 3. GlobalStateDialogManager 全局状态保留能力弹窗，实现点击展示评论，全局状态保留能力弹窗展示时，视频播放组件height为原布局的一半
+ * 4. NavDialogComment NavDestinationDialog方式弹窗，实现点击展示评论，与主界面内容联动过渡动画
+ *
+ * 实现步骤：
+ * 1. 自定义弹窗封装弹窗组件使用，源码参考：Side.ets：
+ * (1) 自定义弹窗封装组件显隐控制
+ * @example
+ * @State visible: boolean = false;
+ *
+ * (2) 通过点击事件触发更改显隐控制
+ * @example
+ * onClick(() => {
+ *  this.visible = !this.visible;
+ * })
+ *
+ * (3) 开启自定义弹窗封装组件
+ * @example
+ * Dialog({
+ *  visible: $visible
+ * })
+ *
+ * 2. 子窗口方式弹窗使用，源码参考：Side.ets：
+ * (1) 获取windowStage并初始化SubWindowApi对象
+ * @example
+ * @StorageLink('windowStage') windowStage: window.WindowStage | undefined = AppStorage.get('windowStage');
+ * private SubWindowApi: api.SubWindowApi | null = null;
+ *
+ * (2) 通过点击事件触发
+ * @example
+ * onClick(() => {
+ *  if (this.windowStage) {
+ *   this.SubWindowApi = new api.SubWindowApi();
+ *  }
+ *   showApiSubWindow(this.SubWindowApi, this.windowStage);
+ * })
+ *
+ * (3) 如需初始页面弹出可将事件回调代码填在aboutToAppear
+ *
+ * 3. 全局状态保留能力弹窗使用，源码参考：Side.ets：
+ * (1) 首先在页面首页初始化并设置布局，参考MainPage.ets
+ * @example
+ * GlobalStateDialogManagerOfModule.getGlobalStateDialogNodeControllerOfModule().setUIContext(this.getUIContext());
+ * @example
+ * GlobalStateDialogOfModule()
+ *
+ * (2) 准备数据(示例中为评论数据)
+ * @example
+ * @Builder
+ * function commentBuilder(commentData: CommentDataSource): void {
+ *  CommentComponent({ commentData: commentData })
+ * }
+ *
+ * (3) 控制全局弹窗的显隐及内容布局并填充内容
+ * @example
+ * GlobalStateDialogManagerOfModule.operateGlobalStateDialog({
+ *  wrapBuilder: wrapBuilder(commentBuilder),
+ *  params: this.commentData
+ * });
+ *
+ * (4) 开启弹窗
+ * @example
+ * GlobalStateDialogManagerOfModule.operateGlobalStateDialog({ isShowGlobalStateDialogOfModule: true });
+ *
+ * 4. NavDestinationDialog方式弹窗使用，源码参考VideoSwiper.ets：
+ * (1) NavDialogComment组件配置路由，组件使用NavDestination组件作为评论区子页面的根容器（需实现想要跳转弹窗的组件）
+ * @example
+ * @AppRouter({ name: "customdialog/NavDialogComment" })
+ * @Component
+ * export struct NavDialogComment{
+ * ...
+ * }
+ * @example
+ * // 配置全局pageMap：../product/entry/src/main/ets/pages/EntryView.ets
+ * pageMap(name: string, param: ESObject) {
+ *  ...
+ *  } else if (this.customdialog === name) {
+ *  // customdialog需要设置成dialog
+ *  NavDestination() {
+ *    // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
+ *    DynamicsRouter.getBuilder(name).builder(param);
+ *  }
+ *   // 需要背景透明，设置为DIALOG
+ *  .mode(NavDestinationMode.DIALOG)
+ *  ...
+ * }
+ *
+ * (2) 主页面使用点击评论button时回调：跟手动画及动态路由
+ * @example
+ * this.hotspotBar(() => {
+ *  animateTo({ duration: Constants.COMMENT_DIALOG_TRANS_DURATION, curve: Curve.Ease }, () => {
+ *    this.ndDialogHeight = this.ndPageHeight * Constants.COMMENT_DIALOG_SCALE;
+ *  })
+ *  DynamicsRouter.pushUri("customdialog/NavDialogComment");
+ *  })
+ *
+ * @example
+ * @Builder
+ * hotspotBar(callback: () => void) {
+ *  ...
+ *  //
+ *  .onClick(callback) // 开启navDialog
+ *  ...
+ * }
+ *
+ * (3) 关联主页面和弹窗页面的尺寸关联，通过@LocalStorageLink装饰器配置的状态变量实现联动，并添加相应的手势
+ * @example
+ * @LocalStorageLink('ndDialogHeight') ndDialogHeight: number = 0;
+ * @LocalStorageLink('ndPageHeight') ndPageHeight: number = 0;
  */
 @Component
 export struct VideoSwiper {
@@ -39,8 +153,15 @@ export struct VideoSwiper {
   @State playBoo: boolean = true; // 是否为播放状态
   @State changeVideo: boolean = false; // 是否在切换视频
   @State index: number = 0; // 当前视频下标
-  @StorageProp('isShowGlobalStateDialog') isShowGlobalStateDialog: boolean = false; // 是否展示全局弹窗
+  @StorageProp('isShowGlobalStateDialogOfModule') isShowGlobalStateDialogOfModule: boolean = false; // 是否展示全局弹窗
   private data: VideoNew = new VideoNew(); // 视频数据源
+
+  // TODO: 知识点：使用NavDialog弹窗
+  @LocalStorageLink('ndDialogHeight') ndDialogHeight: number = 0; // NavDestinationDialog子窗口评论高度
+  @LocalStorageLink('ndPageHeight') ndPageHeight: number = 0; // NavDestinationDialog子窗口高度
+  @StorageProp('screenHeight') screenHeight: number = 0; // 屏幕高度
+  @StorageProp('statusHeight') statusHeight: number = 0; // 底部状态栏高度
+  @StorageProp('bottomHeight') bottomHeight: number = 0; // 底部高度
 
   videoData: Array<VideoData> = [
     {
@@ -88,14 +209,14 @@ export struct VideoSwiper {
 
   // 页面隐藏时，视频停止播放
   aboutToDisappear() {
-    if (this.isShowGlobalStateDialog) {
-      GlobalStateDialogManager.operateGlobalStateDialog({ isShowGlobalStateDialog: false });
+    if (this.isShowGlobalStateDialogOfModule) {
+      GlobalStateDialogManagerOfModule.operateGlobalStateDialog({ isShowGlobalStateDialogOfModule: false });
     }
     this.data.getData(this.index).controller.pause();
   }
 
   // 视频数据初始化
-  aboutToAppear() {
+  videoInfoInit() {
     if (videoIndex) {
       this.index = videoIndex;
     }
@@ -117,6 +238,19 @@ export struct VideoSwiper {
     }
   }
 
+  // 计算窗口高度
+  calWindowHeight() {
+    // TODO: 知识点：使用NavDialog弹窗，窗口高度跟随热点评论弹窗
+    this.ndPageHeight = px2vp(this.screenHeight - this.statusHeight - this.bottomHeight) - Constants.BOTTOM_STATUS_HEIGHT;
+    logger.debug(TAG, `window's height: ${this.ndPageHeight}vp`);
+  }
+
+  // 视频数据初始化并计算窗口高度
+  aboutToAppear() {
+    this.videoInfoInit();
+    this.calWindowHeight();
+  }
+
   build() {
     Column() {
       Swiper(this.swiperController) { // 使用Swiper组件实现滑动轮播显示的能力
@@ -135,13 +269,13 @@ export struct VideoSwiper {
                   controller: item.controller
                 })
                   .width($r('app.string.custom_dialog_shortvideo_hundred_percent'))
-                  .height(this.isShowGlobalStateDialog ? $r('app.string.custom_dialog_shortvideo_fifty_percent') :
+                  .height(this.isShowGlobalStateDialogOfModule ? $r('app.string.custom_dialog_shortvideo_fifty_percent') :
                   $r('app.string.custom_dialog_shortvideo_hundred_percent'))
                   .animation({ duration: Constants.NUMBER_200 })
                   .objectFit(ImageFit.Contain)// 保持宽高比进行缩小或者放大，使得图片完全显示在显示边界内
                   .loop(true)
                   .autoPlay(item.auto)
-                  .controls(false)// 控制视频播放的控制栏是否显示
+                  .controls(false) // 控制视频播放的控制栏是否显示
                   .onPrepared((e) => { // 准备事件回调
                     item.duration = e.duration;
                     logger.info(TAG, 'onPrepared index=' + item.index.toString() + ', isplay=' + item.play.toString() +
@@ -181,8 +315,8 @@ export struct VideoSwiper {
                       ', SwiperIndex=' + videoIndex.toString());
                   })
                   .onClick(() => {
-                    if (this.isShowGlobalStateDialog) {
-                      GlobalStateDialogManager.operateGlobalStateDialog({ isShowGlobalStateDialog: false });
+                    if (this.isShowGlobalStateDialogOfModule) {
+                      GlobalStateDialogManagerOfModule.operateGlobalStateDialog({ isShowGlobalStateDialogOfModule: false });
                       return;
                     }
                     if (item.play) {
@@ -239,25 +373,14 @@ export struct VideoSwiper {
                 }
                 .width('66%')
 
-                // 上升热点
-                Row() {
-                  Divider()
-                    .vertical(true)
-                    .color(Color.White)
-                    .strokeWidth(1)
-                    .height($r("app.integer.custom_dialog_shortvideo_upgrade_text_font_size"))
-                    .margin({
-                      left: $r("app.integer.custom_dialog_shortvideo_upgrade_margin"),
-                      right: $r("app.integer.custom_dialog_shortvideo_upgrade_margin")
-                    })
-                  Text($r("app.string.custom_dialog_shortvideo_online_people"))
-                    .fontSize($r("app.integer.custom_dialog_shortvideo_mus_font_size"))
-                    .fontColor(Color.White)
-                  Image($r("app.media.shortvideo_ic_arrow_right"))
-                    .width($r("app.integer.custom_dialog_shortvideo_upgrade_text_font_size"))
-                }
-                .layoutWeight(1)
-                .justifyContent(FlexAlign.End)
+                // TODO: 知识点：使用NavDialog弹窗
+                this.hotspotBar(() => {
+                  animateTo({ duration: Constants.COMMENT_DIALOG_TRANS_DURATION, curve: Curve.Ease }, () => {
+                    this.ndDialogHeight = this.ndPageHeight * Constants.COMMENT_DIALOG_SCALE;
+                  })
+                  DynamicsRouter.pushUri("customdialog/NavDialogComment") // TODO: 新路由没有push方法
+                  logger.info(TAG, `open dialog`);
+                })
               }
               .width('100%')
               .height($r("app.integer.custom_dialog_shortvideo_upgrade_height"))
@@ -273,7 +396,7 @@ export struct VideoSwiper {
                 promptAction.showToast({ message: $r("app.string.custom_dialog_shortvideo_demo_toast_tips") });
               })
 
-            }.width('100%').height('100%').padding(0)
+            }.width('100%').height('100%').padding({ bottom: $r("app.integer.custom_dialog_graphview_bottom_padding") })
 
             if (!this.playBoo && !this.changeVideo) {
               Image($r("app.media.shortvideo_pau"))
@@ -324,7 +447,34 @@ export struct VideoSwiper {
       })
     }
     .width('100%')
-    .height('100%')
+    // TODO: 知识点：使用NavDialog弹窗
+    .height(this.ndPageHeight - this.ndDialogHeight) // 跟随navDialog动作
+  }
+
+  // 上升热点跳转栏
+  @Builder
+  hotspotBar(callback: () => void) {
+      // 上升热点
+      Row() {
+        Divider()
+          .vertical(true)
+          .color(Color.White)
+          .strokeWidth(1)
+          .height($r("app.integer.custom_dialog_shortvideo_upgrade_text_font_size"))
+          .margin({
+            left: $r("app.integer.custom_dialog_shortvideo_upgrade_margin"),
+            right: $r("app.integer.custom_dialog_shortvideo_upgrade_margin")
+          })
+        Text($r("app.string.custom_dialog_shortvideo_online_people"))
+          .fontSize($r("app.integer.custom_dialog_shortvideo_mus_font_size"))
+          .fontColor(Color.White)
+        Image($r("app.media.shortvideo_ic_arrow_right"))
+          .width($r("app.integer.custom_dialog_shortvideo_upgrade_text_font_size"))
+      }
+      // TODO: 知识点：使用NavDialog弹窗
+      .onClick(callback) // 开启navDialog
+      .layoutWeight(1)
+      .justifyContent(FlexAlign.End)
   }
 }
 
