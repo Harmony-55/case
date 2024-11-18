@@ -41,6 +41,7 @@ export class Constants {
   static readonly ASPECT_RATIO_ONE: number = 1;
   static readonly ASPECT_RATIO_SECOND: number = 1.6;
   // duration
+  static readonly ANIMATION_DURATION: number = 150;
   static readonly ANIMATION_DURATION1: number = 200;
   static readonly ANIMATION_DURATION2: number = 300;
   // offset

@@ -14,10 +14,13 @@
  */
 
 import Constants from '../constant/Constants';
-import { CalendarViewType } from '../components/CustomCalendar';
+import { CalendarController, CalendarViewType } from '../components/CustomCalendar';
 import { CalendarStyle, CalendarSwitch } from '../model/CalendarModel';
 import { MonthViewItem } from './MonthViewItem';
 import { TimeUtils } from '../utils/TimeUtils';
+import CommonData from '../common/CommonData';
+import { preferences } from '@kit.ArkData';
+import { common } from '@kit.AbilityKit';
 
 /**
  * 月视图
@@ -41,6 +44,10 @@ export struct MonthView {
   @State swiperMonthIndex: number = 1;
   // 记录swiper上一次显示的子组件索引。
   private oldMonthViewIndex: number = 1;
+  // 添加日程后，重新刷新月视图的控制器
+  private oneController = new CalendarController();
+  private twoController = new CalendarController();
+  private threeController = new CalendarController();
   // 自定义日历样式
   CalendarStyle: CalendarStyle = {};
   // 年、月、周视图切换场景的相关设置
@@ -90,12 +97,21 @@ export struct MonthView {
     this.lastYearMonth = TimeUtils.getLastYearMonth(year, month);
     this.nextYearMonth = TimeUtils.getNextYearMonth(year, month);
   }
+  /**
+   * 用于添加日程后，重刷月视图数据
+   */
+  private schedulePointRefresh = () => {
+    this.oneController.schedulePointRefresh();
+    this.twoController.schedulePointRefresh();
+    this.threeController.schedulePointRefresh();
+  }
 
   aboutToAppear() {
     if (this.CalendarSwitch.controller) {
       // 给controller对应的方法赋值
       this.CalendarSwitch.controller.swiperRefresh = this.swiperRefresh;
       this.CalendarSwitch.controller.swiperYearToMonthRefresh = this.swiperYearToMonthRefresh;
+      this.CalendarSwitch.controller.schedulePointRefresh = this.schedulePointRefresh;
     }
   }
 
@@ -103,6 +119,8 @@ export struct MonthView {
    * 日期选择改变
    */
   onSelectDayChange() {
+    // 记录选中的月视图日期，拉起添加日程页面会根据选中日期显示对应的"开始时间"
+    CommonData.CURRENT_SELECT_DATE = this.currentSelectDate;
     const PARTS: string[] = this.currentSelectDate.split('-');
     // 更新年月数据
     this.currentShowYear = Number(PARTS[0]);
@@ -196,7 +214,8 @@ export struct MonthView {
             monthDayColor: this.CalendarStyle.monthDayColor,
             noMonthDayColor: this.CalendarStyle.noMonthDayColor,
             lunarColor: this.CalendarStyle.lunarColor
-          }
+          },
+          controller: this.oneController
         })
         MonthViewItem({
           yearMonth: this.currentYearMonth,
@@ -210,7 +229,8 @@ export struct MonthView {
             monthDayColor: this.CalendarStyle.monthDayColor,
             noMonthDayColor: this.CalendarStyle.noMonthDayColor,
             lunarColor: this.CalendarStyle.lunarColor
-          }
+          },
+          controller: this.twoController
         })
         MonthViewItem({
           yearMonth: this.nextYearMonth,
@@ -224,7 +244,8 @@ export struct MonthView {
             monthDayColor: this.CalendarStyle.monthDayColor,
             noMonthDayColor: this.CalendarStyle.noMonthDayColor,
             lunarColor: this.CalendarStyle.lunarColor
-          }
+          },
+          controller: this.threeController
         })
       }
       .onAnimationStart((index: number, targetIndex: number, extraInfo: SwiperAnimationEvent) => {

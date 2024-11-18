@@ -92,6 +92,12 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 **下面是详细的案例列表：**
 
+#### 165.用户隐私协议案例（1108更新）
+
+本示例介绍使用web组件加载用户协议、隐私协议等场景。该场景多用于应用类协议展示。[详细说明文档](./CommonAppDevelopment/feature/privacyagreement/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/privacy_agreement.gif" width="200">
+
 #### 164.文件压缩案例（1108更新）
 
 本示例介绍在[Worker](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-worker-V5#onmessage9)子线程使用[@ohos.zlib](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-zlib-V5)
@@ -287,7 +293,7 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 #### 132.日历切换案例（0929更新）
 
-本示例介绍使用Swiper实现自定义日历年视图、月视图、周视图左右滑动切换年、月、周的效果。同时使用Tabs实现年视图、月视图、周视图之间的切换效果。[详细说明文档](./CommonAppDevelopment/feature/calendarswitch/README.md)
+本示例介绍使用Swiper实现自定义日历年视图、月视图、周视图左右滑动切换年、月、周的效果。同时使用Tabs实现年视图、月视图、周视图之间的切换效果。还有使用Calendar Kit日历服务实现日程提醒的功能。[详细说明文档](./CommonAppDevelopment/feature/calendarswitch/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/calendar_switch.gif" width="200">
 

@@ -257,15 +257,6 @@ export struct SearchComponent {
           .height($r('app.string.search_component_search_height'))
           .margin({ left: $r('app.integer.search_component_search_margin') })
           .backgroundColor($r('app.string.search_component_search_background_color'))
-
-        Image($r('app.media.ic_public_settings'))
-          .width(24)
-          .height(24)
-          .margin({ left: $r('app.integer.search_component_search_margin') })
-          .onClick(() => {
-            this.onItemClicked();
-            FoldableRouter.pushUri('privacyagreement/PrivacyAgreementComponent', '');
-          })
       }
       .padding({
         left: $r('app.integer.search_component_search_padding'),
@@ -459,6 +450,7 @@ export struct SearchComponent {
     // 顶部搜索框
     Column() {
       Search({ placeholder: $r('app.string.search_component_search_placeholder') })
+        .id("searchCaseTitle")
         .backgroundColor(Color.Black)
         .focusOnTouch(false)
         .focusable(false)
@@ -478,7 +470,6 @@ export struct SearchComponent {
         .backgroundColor('#E7E9E8')
         .borderRadius($r('app.integer.search_component_search_border_radius'))
     }
-    .width('100%')
     // TODO：知识点：通过bindContentCover属性为组件绑定全屏模态页面，在组件插入和删除时可通过设置转场参数ModalTransition显示过渡动效
     .bindContentCover(this.isSearchPageShow, this.searchPage(), {
       modalTransition: ModalTransition.NONE,

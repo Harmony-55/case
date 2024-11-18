@@ -15,6 +15,10 @@
     {
       "name": "calendar_switch_segment_button_row_bgcolor",
       "value": "#e7e7e7"
+    },
+    {
+      "name": "calendar_switch_schedule_point_color",
+      "value": "#ffababab"
     }
   ]
 }
