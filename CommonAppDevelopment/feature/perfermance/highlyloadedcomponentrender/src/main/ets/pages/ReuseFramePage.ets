@@ -30,8 +30,6 @@ const WEEK: string[] = [SUNDAY, MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SA
 const MONTH: string = '月';
 const YEAR: string = '年';
 
-const allDisplaySyncArray: displaySync.DisplaySync[] = [];
-
 /**
  * 组件复用时，不是一次性放入整个月份的数据，而是将一个月的数据拆分成多份，然后通过DisplaySync的帧回调，每一帧处理一份数据，减少每帧绘制的组件数量，避免掉帧现象的发生
  */
@@ -77,14 +75,6 @@ export struct ReuseFramePage {
 
   aboutToAppear() {
     this.initCalenderData();
-  }
-
-  aboutToDisappear(): void {
-    if (allDisplaySyncArray.length > 0) {
-      allDisplaySyncArray.forEach((displaySync: displaySync.DisplaySync) => {
-        displaySync.stop();
-      })
-    }
   }
 
   build() {
@@ -166,6 +156,15 @@ struct ItemView {
     hiTraceMeter.finishTrace("recycle_", 1);
   }
 
+  aboutToDisappear(): void {
+    this.temp.splice(0, this.temp.length);
+    this.step = this.maxStep;
+    if (this.displaySync) {
+      this.displaySync.off("frame");
+      this.displaySync.stop();
+    }
+  }
+
   aboutToAppear(): void {
     hiTraceMeter.startTrace("appear_", 1);
     this.displaySync = displaySync.create();
@@ -206,7 +205,6 @@ struct ItemView {
       }
     });
     this.displaySync.start();
-    allDisplaySyncArray.push(this.displaySync);
     this.temp.push(this.monthItem);
     hiTraceMeter.finishTrace("appear_", 1);
   }
