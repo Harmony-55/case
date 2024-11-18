@@ -1535,6 +1535,20 @@
               "codeAnnotation": "/**\n       * 功能描述：本示例通过通讯录场景实例进行讲解，介绍了在 TaskPool 线程中操作关系型数据库的方法，涵盖了单条插入（新增联系人）、批量插入（通讯录同步）、删除（删除联系人）、修改（更新联系人信息）和查询等基本操作。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/perfermance/operaterdbintaskpool/README.md\n       */",
               "napi": false
             }
+          },
+          {
+            "name": "自定义动效tab",
+            "id": "126",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/customanimationtabs.gif",
+            "description": "本示例介绍使用List、Text等组件，以及animateTo等接口实现自定义Tab效果。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/customanimationtab/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "CustomAnimationTabView()",
+              "importCode": "import { CustomAnimationTabView } from '@ohos-cases/custom_animation_tab';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用List、Text等组件，以及animateTo等接口实现自定义Tab效果。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/perfermance/customanimationtab/README.md\n       */",
+              "napi": false
+            }
           }
         ]
       }
