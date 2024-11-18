@@ -20,6 +20,28 @@
       "default",
       "tablet",
       "2in1"
+    ],
+    "requestPermissions":[
+      {
+        "name" : "ohos.permission.READ_CALENDAR",
+        "reason": "$string:app_name",
+        "usedScene": {
+          "abilities": [
+            "FormAbility"
+          ],
+          "when":"always"
+        }
+      },
+      {
+        "name" : "ohos.permission.WRITE_CALENDAR",
+        "reason":  "$string:app_name",
+        "usedScene": {
+          "abilities": [
+            "FormAbility"
+          ],
+          "when":"always"
+        }
+      }
     ]
   }
 }
