@@ -19,6 +19,7 @@ import {
   CalendarController, // 自定义日历控制器。用于控制年、月、周视图间切换场景下刷新日期数据。
   DayInfo // 日期信息类
 } from '../customcalendar/components/CustomCalendar'; // 自定义日历组件
+import { SchedulePoint } from '../customcalendar/components/SchedulePoint'; // 自定义添加日程组件
 import { display } from '@kit.ArkUI'; // 屏幕属性模块
 
 // 布局权重
@@ -44,17 +45,22 @@ const MONTHS: string[] =
 const FONT_SIZE: number = 18;
 
 /**
- * 功能描述：本示例主要介绍如何使用自定义日历组件CustomCalendar实现日历年视图，月视图，周视图以及视图切换功能。
+ * 功能描述：本示例介绍如何使用自定义日历组件CustomCalendar实现日历年视图，月视图，周视图以及视图切换功能。还有如何使用Calendar Kit日历服务实现日程提醒的功能。
  *
- * 推荐场景：需要使用左右滑动切换年视图，月视图，周视图的应用场景。
+ * 推荐场景：需要使用左右滑动切换年视图，月视图，周视图以及需要添加日程提醒的应用场景
  *
  * 核心组件：
- * 1. CustomCalendar
+ * 1.CustomCalendar
+ * 2.SchedulePoint
  *
- * 实现步骤（日历切换场景）：
- * 1. 使用Tabs进行年、月、周视图页面布局。
- * 2. 调用自定义日历组件CustomCalendar组件分别在TabContent中显示对应年、月、周视图。
- * 3. 点击自定义分段按钮customSegmentButton进行年、月、周视图间切换。使用视图控制器的swiperRefresh方法刷新对应视图数据。
+ * 实现步骤：
+ *  日历切换场景：
+ *  1.使用Tabs进行年、月、周视图页面布局。
+ *  2.调用自定义日历组件CustomCalendar组件分别在TabContent中显示对应年、月、周视图。
+ *  3.点击自定义分段按钮customSegmentButton进行年、月、周视图间切换。使用视图控制器的swiperRefresh方法刷新对应视图数据。
+ *  日程提醒场景：
+ *  1.通过getCalendarManager获取管理日历对象，使用getCalendar获取日历对象，然后使用createCalendar创建自己的日历账户，通过配置CalendarConfig中enableReminder为true启用日程提醒功能。
+ *  2.配置日程参数calendarManager.Event，然后传入addEvent创建日程，Calendar Kit日历服务会根据创建的日程进行相应的日程提醒。同时使用持久化preferences存储添加的日程信息，用于月视图和周视图中显示相应的日程点。
  */
 @Component
 export struct CustomCalendarSamplePage {
@@ -104,12 +110,23 @@ export struct CustomCalendarSamplePage {
    */
   @Builder
   yearMonthTitle() {
-    Text(`${this.currentShowYear}年 ${this.tabSelectedIndex === CalendarViewType.YEAR ? '' :
-    MONTHS[this.currentShowMonth-1]}`)
-      .fontSize(FONT_SIZE * TEXT_SCALING)
-      .fontWeight(FONT_WEIGHT_FIVE_HUNDRED)
-      .width($r('app.string.calendar_switch_full_size'))
-      .padding({ left: $r('app.integer.calendar_switch_size_ten') })
+    Row() {
+      Text(`${this.currentShowYear}年 ${this.tabSelectedIndex === CalendarViewType.YEAR ? '' :
+      MONTHS[this.currentShowMonth-1]}`)
+        .fontSize(FONT_SIZE * TEXT_SCALING)
+        .fontWeight(FONT_WEIGHT_FIVE_HUNDRED)
+      // 自定义添加日程组件
+      // monthViewController：     可选项。传入该控制器，添加日程后，对应日程点会刷新到月视图上
+      // weekViewController：      可选项。传入该控制器，添加日程后，对应日程点会刷新到周视图上
+      SchedulePoint({
+        monthViewController: this.calendarMonthController,
+        weekViewController: this.calendarWeekController
+      })
+    }
+    .padding({ left: $r('app.integer.calendar_switch_size_ten'), right: $r('app.integer.calendar_switch_size_ten') })
+    .justifyContent(FlexAlign.SpaceBetween)
+    .width($r('app.string.calendar_switch_full_size'))
+    .height($r('app.integer.calendar_switch_size_thirty'))
   }
 
   /**
@@ -257,7 +274,7 @@ export struct CustomCalendarSamplePage {
 
   build() {
     Column() {
-      // 年月信息标题
+      // 年月信息标题（包含添加日程组件）
       this.yearMonthTitle()
       // 自定义分段按钮
       this.customSegmentButton()

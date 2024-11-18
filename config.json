@@ -352,13 +352,13 @@
             "name": "日历切换案例",
             "id": "132",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/calendar_switch.gif",
-            "description": "本示例主要介绍如何使用自定义日历组件CustomCalendar实现日历年视图，月视图，周视图以及视图切换功能。",
+            "description": "本示例主要介绍如何使用自定义日历组件CustomCalendar实现日历年视图，月视图，周视图以及视图切换功能。还有使用Calendar Kit日历服务实现日程提醒的功能。",
             "codeInfo": {
               "casePath": "CommonAppDevelopment/feature/calendarswitch/",
               "caseRepositoriesInfo": "",
               "insertCode": "CustomCalendarSamplePage()",
               "importCode": "import { CustomCalendarSamplePage } from 'calendarswitch';",
-              "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍如何使用自定义日历组件CustomCalendar实现日历年视图，月视图，周视图以及视图切换功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/calendarswitch/README.md\n       */",
+              "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍如何使用自定义日历组件CustomCalendar实现日历年视图，月视图，周视图以及视图切换功能。还有使用Calendar Kit日历服务实现日程提醒的功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/calendarswitch/README.md\n       */",
               "napi": false
             }
           },
