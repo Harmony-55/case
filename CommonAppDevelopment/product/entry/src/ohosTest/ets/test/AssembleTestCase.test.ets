@@ -30,6 +30,7 @@ import hiLogMonitorManagementTest from './feature/HiLogMonitorManagement.test';
 import bottomDrawerSlideCaseTest from './feature/BottomDrawerSlideCase.test';
 import bottomPanelSlideTest from './feature/BottomPanelSlide.test';
 import nativerawfileTest from './feature/NativeRawFile.test';
+import gridExchangeTest from './feature/GridExchange.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
@@ -46,7 +47,9 @@ export default function assembleTestCase() {
   // 监听HiLog日志实现测试用例验证
   hiLogMonitorManagementTest();
   // 自定义地址选择案例
-  customAddressPickerTest()
+  customAddressPickerTest();
+  // 网格元素交换案例
+  gridExchangeTest();
   // 纵向横向列表联动
   verticalHorizontalLinkageTest();
   // 视频悬浮窗
