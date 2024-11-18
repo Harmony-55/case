@@ -13,6 +13,8 @@
  * limitations under the License.
  */
 
+import { AttributeUpdater } from '@kit.ArkUI';
+
 /**
  * 声明GridItem动态属性
  */
@@ -29,5 +31,20 @@ export class GridItemModifier implements AttributeModifier<GridItemAttribute> {
   applyNormalAttribute(instance: GridItemAttribute): void {
     instance.translate({ x: this.offsetX, y: this.offsetY });
     instance.opacity(this.opacity);
+  }
+}
+
+/**
+ * 声明被添加的gridItem动态属性
+ */
+@Observed
+export class TranslateItemModifier extends AttributeUpdater<ColumnAttribute> {
+  /**
+   * 定义组件普通状态时的样式
+   * @param instance
+   */
+  initializeModifier(instance: ColumnAttribute): void {
+    instance.translate({ x: 0, y: 0 })
+      .visibility(Visibility.Visible);
   }
 }
