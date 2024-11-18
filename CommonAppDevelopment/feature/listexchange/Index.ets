@@ -14,4 +14,10 @@
  */
 export { ListExchangeViewComponent } from './src/main/ets/view/ListExchangeView';
 
+export { ListExchange } from './src/main/ets/utils/ListExchange';
+
+export { ListExchangeCtrl } from './src/main/ets/model/ListExchangeCtrl';
+
+export { ListInfo } from './src/main/ets/model/ListInfo';
+
 export * from './src/main/ets/generated/RouterBuilder';

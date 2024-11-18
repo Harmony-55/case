@@ -21,7 +21,6 @@
 
 import abilityAccessCtrl, { Permissions } from '@ohos.abilityAccessCtrl';
 import common from '@ohos.app.ability.common';
-import promptAction from '@ohos.promptAction';
 import window from '@ohos.window';
 import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter';
 import bluetoothViewModel, { ConnectionState } from '../viewmodel/BluetoothClientModel';
@@ -30,7 +29,6 @@ import Log from '../utils/Log';
 import EmptyPage from '../uicomponents/EmptyPage';
 import NavigationBar from '../uicomponents/NavigationBar';
 import StyleConstants from '../constants/StyleConstants';
-import DurationConstants from '../constants/DurationConstants.ts';
 
 const TAG = '[Sample_BluetoothManager]';
 const LIST_SPACE: number = 20;
@@ -38,7 +36,8 @@ const LIST_SPACE: number = 20;
 // 所需蓝牙权限
 const PERMISSION_LIST: Array<Permissions> = [
   'ohos.permission.APPROXIMATELY_LOCATION',
-  'ohos.permission.LOCATION'
+  'ohos.permission.LOCATION',
+  'ohos.permission.ACCESS_BLUETOOTH'
 ];
 
 // TODO 知识点： 获取蓝牙相关权限

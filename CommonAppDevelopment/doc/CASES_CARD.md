@@ -26,7 +26,7 @@
 
 本例涉及的关键特性和实现方案如下：
 
-1. 新建卡片。右键点击entry目录，选择新建->Service Widget->Dynamic Widget，其中Dynamic Widget为动态卡片，Static Widget为静态卡片。此时会生成几个文件：配置文件```form_config.json```；卡片Ability```EntryFormAbility.ets```；卡片组件```WidgetCard.ets```。
+1. 新建卡片。右键点击entry目录，选择新建->Service Widget->Dynamic Widget，其中Dynamic Widget为动态卡片，Static Widget为静态卡片。此时会生成几个文件：配置文件[```form_config.json```](../product/entry/src/main/resources/base/profile/form_config.json)；卡片Ability[```EntryFormAbility.ets```](../product/entry/src/main/ets/entryformability/EntryFormAbility.ets)；卡片组件[```WidgetCard.ets```](../product/entry/src/main/ets/widget/pages/WidgetCard.ets)。
 2. 新建卡片后，根据需要（如卡片大小，刷新时间，动态静态卡片设置）配置```form_config.json```。
 ```json5
 {
@@ -82,10 +82,24 @@ export default class EntryAbility extends UIAbility {
       // want.parameters.params 对应 postCardAction() 中 params 内容
       let params: Record<string, Object> = JSON.parse(want.parameters.params as string);
       this.selectPage = params.targetPage as string;
+    } else {
+      this.selectPage = '';
     }
     if (this.currentWindowStage !== null) {
       //  存在窗口时点击卡片后进行页面跳转
-      this.onWindowStageCreate(this.currentWindowStage);
+      if (this.selectPage) {
+        waterFlowData.forEach((item: SceneModuleInfo) => {
+          let index = item.appUri.indexOf(this.selectPage);
+          if (index > -1) {
+            if (DynamicsRouter.appRouterStack.slice(-1)[0].name !== item.appUri) {
+              DynamicsRouter.clear();
+              DynamicsRouter.pushUri(item.appUri);
+            }
+            return;
+          }
+        })
+        this.selectPage = '';
+      }
     }
   }
 }

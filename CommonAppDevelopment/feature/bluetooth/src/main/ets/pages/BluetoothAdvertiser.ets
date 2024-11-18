@@ -20,7 +20,9 @@
  * 3. 心率模拟定时器事件中，调用advertiserBluetoothViewModel.notifyCharacteristicChanged(this.deviceId, this.heartRate)将当前心率广播给连接到服务器的ble客户端。
  */
 
+import abilityAccessCtrl, { Permissions } from '@ohos.abilityAccessCtrl';
 import advertiserBluetoothViewModel from '../viewmodel/AdvertiserBluetoothViewModel';
+import common from '@ohos.app.ability.common';
 import DurationConstants from '../constants/DurationConstants.ts';
 import Log from '../utils/Log';
 import MathUtils from '../utils/MathUtils';
@@ -30,6 +32,28 @@ const TAG = '[Sample_AdvertiserBluetooth]';
 const MIN_HEART_RATE = 40; // 最小心率
 const MAX_HEART_RATE = 200; // 最大心率
 
+// 所需蓝牙权限
+const PERMISSION_LIST: Array<Permissions> = [
+  'ohos.permission.APPROXIMATELY_LOCATION',
+  'ohos.permission.LOCATION',
+  'ohos.permission.ACCESS_BLUETOOTH'
+];
+
+// TODO 知识点： 获取蓝牙相关权限
+function reqPermissionsFromUser(permissions: Array<Permissions>, context: common.UIAbilityContext): void {
+  const atManager: abilityAccessCtrl.AtManager = abilityAccessCtrl.createAtManager();
+  atManager.requestPermissionsFromUser(context, permissions).then((data) => {
+    const granStatus: Array<number> = data.authResults;
+    const length: number = granStatus.length;
+    for (let i = 0; i < length; i++) {
+      if (granStatus[i] === 0) {
+
+      } else {
+        return;
+      }
+    }
+  })
+}
 
 @AppRouter({ name: "bluetooth/BluetoothAdvertiser" })
 @Component
@@ -99,6 +123,12 @@ export struct BluetoothAdvertiser {
         }
       }, DurationConstants.NOTIFY_DELAY_TIME)
     }
+  }
+
+  aboutToAppear() {
+    // TODO 知识点： 获取蓝牙权限
+    const context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
+    reqPermissionsFromUser(PERMISSION_LIST, context);
   }
 
   aboutToDisappear(): void {

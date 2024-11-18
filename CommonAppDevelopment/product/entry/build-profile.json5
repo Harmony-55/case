@@ -171,7 +171,8 @@
           "@ohos/pipwindow",
           "@ohos/clockin",
           "@ohos/compressfile",
-          "@ohos/privacyagreement"
+          "@ohos/privacyagreement",
+          "@ohos/decodeheifimage"
         ]
       }
     }
@@ -210,6 +211,9 @@
           "./src/main/resources"
         ]
       }
+    },
+    {
+      "name": "ohosTest",
     }
   ]
 }

@@ -15,43 +15,51 @@
 
 import { webview } from "@kit.ArkWeb";
 
-const privacyAgreementUri: string =
-  'https://agreement-drcn.hispace.dbankcloud.cn/index.html?lang=zh&agreementId=1543545320858760832'
+interface agreementData {
+  name: string
+  uri: string
+}
 
+const agreementDataArr: agreementData[] = [{
+  name: '隐私协议',
+  uri: 'https://agreement-drcn.hispace.dbankcloud.cn/index.html?lang=zh&agreementId=1543545320858760832'
+}, {
+  name: '用户协议',
+  uri: 'http://113.44.157.14/user-agreement/'
+}];
+
+/**
+ * 功能描述：本示例主要介绍使用web组件实现隐私协议与用户协议的展示
+ *
+ * 推荐场景：应用中协议展示
+ *
+ * 核心组件
+ * 1.web 加载协议html
+ *
+ * 实现步骤
+ * 1.通过AppStorage获取点击的按钮是用户协议还是隐私协议
+ * 2.根据AppStorage获取的值匹配对应网址赋值给webUri在web组件中加载
+ */
 @Component
 export struct PrivacyAgreement {
-  @State isShow: boolean = false;
+  @State webUri: string = '';
   webController: WebviewController = new webview.WebviewController();
 
-  @Builder
-  privacyAgreement() {
-    Column() {
-      Web({ src: privacyAgreementUri, controller: this.webController })
-        .width('100%')
-        .height('100%')
+  aboutToAppear(): void {
+    let titleName: string | undefined = AppStorage.get('agreementTitle');
+    for (let i = 0; i < agreementDataArr.length; i++) {
+      if (agreementDataArr[i].name === titleName) {
+        this.webUri = agreementDataArr[i].uri;
+      }
     }
-    .width('100%')
-    .height('100%')
   }
 
   build() {
     Column() {
-      Button($r('app.string.privacy_agreement'))
+      Web({ src: this.webUri, controller: this.webController })
         .width('100%')
-        .backgroundColor(Color.White)
-        .fontColor(Color.Black)
-        .bindSheet($$this.isShow, this.privacyAgreement(), {
-          height: '100%',
-          shouldDismiss: () => {
-            this.isShow = false
-          }
-        })
-        .onClick(() => {
-          this.isShow = true
-        })
+        .height('100%')
     }
-    .padding($r('app.integer.privacy_agreement_padding'))
-    .alignItems(HorizontalAlign.Start)
     .width('100%')
     .height('100%')
   }

@@ -14,7 +14,7 @@
  */
 
 import Constants from '../constant/Constants';
-import { CalendarViewType, DayInfo } from '../components/CustomCalendar';
+import { CalendarController, CalendarViewType, DayInfo } from '../components/CustomCalendar';
 import { CalendarStyle, Day } from '../model/CalendarModel';
 import { StyleUtils } from '../utils/StyleUtils';
 import { TimeUtils } from '../utils/TimeUtils'; // 时间计算工具类
@@ -40,6 +40,8 @@ export struct MonthViewItem {
   // 日期点击回调
   onDateClick: (year: number, month: number, date: number) => void = () => {
   };
+  // 日历控制器。这里用于控制添加日程后月视图数据刷新
+  controller?: CalendarController;
 
   /**
    * 日期选择监听
@@ -68,7 +70,17 @@ export struct MonthViewItem {
     this.getMonthViewData(this.year, this.month);
   }
 
-  aboutToAppear(): void {
+  /**
+   * 刷新日程点数据
+   */
+  private schedulePointRefresh = () => {
+    this.updateMonthData();
+  }
+
+  aboutToAppear() {
+    if (this.controller) {
+      this.controller.schedulePointRefresh = this.schedulePointRefresh;
+    }
     const PARTS: string[] = this.yearMonth.split('-');
     this.year = Number(PARTS[0]);
     this.month = Number(PARTS[1]);
@@ -146,16 +158,25 @@ export struct MonthViewItem {
       ForEach(this.monthDays, (items: Day[], index: number) => {
         Row() {
           ForEach(items, (item: Day) => {
-            this.monthDayBuilder(item, index + 1)
+            Column() {
+              this.monthDayBuilder(item, index + 1)
+              if (item.isShowSchedulePoint) {
+                // 日程点
+                Circle({ width: Constants.SCHEDULE_POINT_DIAMETER, height: Constants.SCHEDULE_POINT_DIAMETER })
+                  .fill($r('app.color.calendar_switch_schedule_point_color'))
+                  .margin({ top: $r('app.integer.calendar_switch_size_one') })
+              }
+            }
+            .height($r('app.integer.calendar_switch_size_forty_six'))
           }, (item: Day, index: number) => {
-            return item.dayNum + '' + index
+            return item.dayNum + '' + index + item.isShowSchedulePoint;
           })
         }
         .width($r('app.string.calendar_switch_full_size'))
         .justifyContent(FlexAlign.SpaceBetween)
       }, (item: Day[], index: number) => {
         return item.reduce((item1, item2) => {
-          return item1 + item2.dayInfo.year + item2.dayInfo.month + item2.dayInfo.date
+          return item1 + item2.dayInfo.year + item2.dayInfo.month + item2.dayInfo.date + item2.isShowSchedulePoint
         }, '') + index
       })
     }.width($r('app.string.calendar_switch_full_size'))

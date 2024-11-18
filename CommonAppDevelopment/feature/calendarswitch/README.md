@@ -2,7 +2,7 @@
 
 ### 介绍
 
-本示例介绍使用Swiper实现自定义日历年视图、月视图、周视图左右滑动切换年、月、周的效果。同时使用Tabs实现年视图、月视图、周视图之间的切换效果。
+本示例介绍使用Swiper实现自定义日历年视图、月视图、周视图左右滑动切换年、月、周的效果。同时使用Tabs实现年视图、月视图、周视图之间的切换效果。还有使用Calendar Kit日历服务实现日程提醒的功能。
 
 ### 效果图预览
 
@@ -32,7 +32,11 @@
 
 11. 点击“月”或“周”按钮从年视图切换到月视图或周视图，会根据之前月视图或周视图选中的日期切换到对应月或周。
 
+12. 打开系统自带的日历应用，首次打开系统日历会弹窗，点击“同意”。然后在系统的“设置”中找到“通知和状态”，找到系统应用“日历”，打开“允许通知”选项。然后回到日历切换案例页面，点击页面右上角的“+”，进入新建日程页面，输入“标题”（必填），“地点”（非必填），选择“开始时间”，“结束时间”，“提醒时间”，填写“说明”（非必填）后，点击“添加”，即可添加日程。系统将根据添加的日程进行相应的日程提醒。
+
 ### 实现思路
+
+**日历切换功能：**
 
 1. 自定义日历组件CustomCalendar。这里参考[日历三方库@xsqd/calendar](https://ohpm.openharmony.cn/#/cn/detail/@xsqd%2Fcalendar)的部分源码使用两个ForEach循环实现日历的月视图和周视图的日期布局效果。通过CalendarViewType条件渲染对应的月视图或周视图。年视图使用Canvas绘制显示年视图中每个月。使用OffscreenCanvasRenderingContext2D在Canvas上进行离屏绘制（主要使用fillText绘制月份，星期，日期等文本数据），它会将需要绘制的内容先绘制在缓存区，然后使用transferToImageBitmap将其转换成图片，一次性绘制到canvas上，以加快绘制速度。源码参考[CustomCalendar.ets](./src/main/ets/customcalendar/components/CustomCalendar.ets)、[YearViewItem.ets](./src/main/ets/customcalendar/view/YearViewItem.ets)、[MonthViewItem.ets](./src/main/ets/customcalendar/view/MonthViewItem.ets)、[WeekViewItem.ets](./src/main/ets/customcalendar/view/WeekViewItem.ets)。
 
@@ -269,6 +273,88 @@ updateYearData() {
 }
 ```
 
+**日程提醒功能：**
+
+前置条件：需要在module.json5中配置日历读写权限"ohos.permission.READ_CALENDAR"、"ohos.permission.WRITE_CALENDAR"。
+
+1. 调用requestPermissionsFromUser向用户申请系统日历读写权限。通过getCalendarManager获取管理日历对象，使用getCalendar获取日历对象，然后使用createCalendar创建自己的日历账户，通过配置CalendarConfig中enableReminder为true启用日程提醒功能。源码参考[SchedulePoint.ets](./src/main/ets/customcalendar/components/SchedulePoint.ets)。
+
+```typescript
+  const permissions: Permissions[] = ['ohos.permission.READ_CALENDAR', 'ohos.permission.WRITE_CALENDAR'];
+// 获取AtManager实例
+let atManager = abilityAccessCtrl.createAtManager();
+// 向用户申请系统日历读写权限
+atManager.requestPermissionsFromUser(this.context, permissions).then((result: PermissionRequestResult) => {
+  logger.info(TAG, `get Permission success, result: ${JSON.stringify(result)}`);
+  // 根据上下文获取CalendarManager对象，用于管理日历。
+  this.calendarMgr = calendarManager.getCalendarManager(this.context);
+  // 获取Calendar对象
+  this.calendarMgr.getCalendar(this.myCalendarAccount).then((data: calendarManager.Calendar) => {
+    this.calendar = data;
+    // 设置日历配置信息
+    this.calendar.setConfig(this.config).then(() => {
+      logger.info(TAG, `Succeeded in setting config, data->${JSON.stringify(this.config)}`);
+    }).catch((err: BusinessError) => {
+      logger.error(TAG, `Failed to set config. Code: ${err.code}, message: ${err.message}`);
+    });
+  }).catch(() => {
+    // 如果日历账户不存在，则创建日历账户
+    this.calendarMgr?.createCalendar(this.myCalendarAccount).then((data: calendarManager.Calendar) => {
+      // 请确保日历账户创建成功后，再进行后续相关操作
+      this.calendar = data;
+      // 设置日历账户
+      this.calendar?.setConfig(this.config).then(() => {
+        logger.info(TAG, `Succeeded in setting config, data->${JSON.stringify(this.config)}`);
+      }).catch((err: BusinessError) => {
+        logger.error(TAG, `Failed to set config. Code: ${err.code}, message: ${err.message}`);
+      });
+    }).catch((error: BusinessError) => {
+      logger.error(TAG, `Failed to create calendar. Code: ${error.code}, message: ${error.message}`);
+    });
+  });
+}).catch((error: BusinessError) => {
+  logger.error(TAG, `get Permission error, error. Code: ${error.code}, message: ${error.message}`);
+})
+```
+
+2. 配置日程参数calendarManager.Event，然后传入addEvent创建日程，Calendar Kit日历服务会根据创建的日程进行相应的日程提醒。同时使用持久化preferences存储添加的日程信息，用于月视图和周视图中显示相应的日程点。源码参考[SchedulePoint.ets](./src/main/ets/customcalendar/components/SchedulePoint.ets)。
+
+```typescript
+// 配置日程参数
+const EVENT_NOT_REPEATED: calendarManager.Event = {
+  // 日程标题
+  title: this.title,
+  // 地点
+  location: { location: this.location },
+  // 日程类型，NORMAL：普通日程，例如会议，闹钟等日常提醒的日程。 IMPORTANT：重要日程，例如结婚纪念日等具有重要意义的日期，不推荐三方开发者使用，重要日程类型不支持一键服务跳转功能及无法自定义提醒时间。
+  type: calendarManager.EventType.NORMAL,
+  // 日程开始时间，需要13位时间戳。
+  startTime: this.startTime.getTime(),
+  // 日程结束时间，需要13位时间戳。
+  endTime: this.endTime.getTime(),
+  // 日程提醒时间，单位为分钟。填写x分钟，即距开始时间提前x分钟提醒，不填时，默认为不提醒。为负值时表示延期多长时间提醒。
+  reminderTime: this.reminderTimeArray
+};
+// 创建日程
+this.calendar?.addEvent(EVENT_NOT_REPEATED).then((data: number) => {
+  logger.info(TAG, `Succeeded in adding event, id -> ${data}`);
+}).catch((err: BusinessError) => {
+  logger.error(TAG, `Failed to addEvent. Code: ${err.code}, message: ${err.message}`);
+});
+// 新增日程
+const PARTS: string[] = this.scheduleStartTime.split(' ');
+CommonData.SCHEDULE_DATA.push(new ScheduleInfo(this.title, this.location, this.startTime,
+  this.endTime, this.describe, PARTS[0], this.reminderTimeArray));
+TimeUtils.addSchedule(this.startTime, this.endTime);
+// 获取Preferences实例
+let options: preferences.Options = { name: 'mySchedule' };
+this.dataPreferences = preferences.getPreferencesSync(this.context, options);
+// 将数据写入缓存的Preferences实例
+this.dataPreferences.putSync('schedule', CommonData.SCHEDULE_DATA);
+// 通过flush将Preferences实例持久化
+this.dataPreferences.flush();
+```
+
 ### 高性能知识点
 
 本示例中月视图左右滑动切换日历月份时，只更新一个月数据。周视图每次切换周时，只更新一周的数据，以优化日历左右切换时的性能。年视图使用Canvas绘制显示年视图中每个月，以减少节点数量，同时使用OffscreenCanvasRenderingContext2D离屏绘制，将需要绘制的内容先绘制在缓存区，然后将其转换成图片，一次性绘制到canvas上，以加快绘制速度。
@@ -306,8 +392,11 @@ calendarswitch                                  // har类型
 |---pages
 |   |---CustomCalendarSample.ets                // 日历切换场景页面
 |---customcalendar
+|   |---common
+|   |   |---CommonData.ets                      // 公共数据类
 |   |---components
 |   |   |---CustomCalendar.ets                  // 自定义日历组件
+|   |   |---SchedulePoint.ets                   // 自定义添加日程组件
 |   |---constant
 |   |   |---Constants.ets                       // 常量定义
 |   |---model
@@ -316,6 +405,7 @@ calendarswitch                                  // har类型
 |   |---utils
 |   |   |---StyleUtils.ets                      // 样式工具类
 |   |   |---TimeUtils.ets                       // 时间工具类
+|   |   |---Logger.ets                          // 日志打印
 |   |---view
 |   |   |---MonthView.ets                       // 月视图
 |   |   |---MonthViewItem.ets                   // 月视图子组件
@@ -338,3 +428,7 @@ calendarswitch                                  // har类型
 [离屏绘制](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-offscreencanvasrenderingcontext2d-V5)
 
 [Canvas](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-components-canvas-canvas-V5)
+
+[Calendar Kit](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/calendarmanager-overview-V5)
+
+[preferences](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-data-preferences-V5)
