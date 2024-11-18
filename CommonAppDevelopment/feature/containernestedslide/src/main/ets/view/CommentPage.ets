@@ -23,7 +23,7 @@ const FONT_WEIGHT_FOUR_HUNDRED = 400; // 字体粗细
 @Component
 export struct CommentPage {
   // 评论
-  @State commonData: NewsCommentModel = new NewsCommentModel("", "", "", "", "", "", new NewsCommentData());
+  @State commonData: NewsCommentModel = new NewsCommentModel("", "", "", "", "", "", new Date(), new NewsCommentData());
   // 评论中的文字
   @Link replyId: string;
   // 回复人昵称
@@ -32,6 +32,8 @@ export struct CommentPage {
   @State curUser: string = "";
   // 评论输入弹窗
   dialogController: CustomDialogController | null = null;
+  // 记录评论的时间状态，true表示新评论的时间需要显示“刚刚”，false为默认时间。
+  @Link commentState: boolean;
 
   /**
    * 弹窗函数
@@ -52,12 +54,13 @@ export struct CommentPage {
           .borderRadius(30)
           .margin({ top:10,left:15 })
         Column({ space: 6 }) {
-          Text(){
+          Text() {
             Span(this.commonData.user) // 评论的昵称
               .fontSize($r('app.integer.container_nested_font_size'))
               .fontWeight(FONT_WEIGHT_FIVE_HUNDRED)
               .fontColor($r('app.color.container_nested_color_blank'))
-            Span($r('app.string.container_nested_time_place'))
+
+            Span((new Date().getTime() - this.commonData.commentTime.getTime()) / 1000 <= 5 ? $r('app.string.container_nested_time_place2') : $r('app.string.container_nested_time_place'))
               .fontSize($r('app.integer.container_nested_font_size'))
               .fontWeight(FONT_WEIGHT_FOUR_HUNDRED)
               .opacity(0.5)
@@ -198,7 +201,7 @@ export struct CommentPage {
           .width("100%")
           .margin({
             bottom: $r('app.integer.container_nested_row_margin_bottom'),
-            top: $r('app.integer.container_nested_row_margin_top')
+            top: $r('app.integer.container_nested_root_column_margin_top')
           })
         }, (item: NewsCommentModel) => item.id.toString())
       }
