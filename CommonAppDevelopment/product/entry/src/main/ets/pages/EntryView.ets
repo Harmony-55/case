@@ -64,6 +64,7 @@ struct EntryView {
   };
   @StorageProp('enterRouteName') enterRouteName: string = '';
   @Provide('swiperDisplayCount') swiperDisplayCount: number = 1; // 首页swiper展示item数量
+  @State isMarquee: boolean = false;
   private readonly statusBarAnimation: string = 'statusbaranimation/StatusBarAnimation';
   private readonly pageFlipPage: string = 'pageflip/PageFlip';
   private readonly miniPlayerAnimationPage: string = 'miniplayeranimation/MiniPlayerAnimation';
@@ -98,7 +99,7 @@ struct EntryView {
     };
     // 收到eventId为3的事件后执行回调函数
     emitter.on(innerEvent, (params) => {
-      if(params.data && params.data.navMode){
+      if (params.data && params.data.navMode) {
         this.navMode = params.data.navMode;
       }
     });
@@ -347,12 +348,21 @@ struct EntryView {
           .backgroundColor($r('app.color.nav_destination_title_image_background_color'))
 
           Text(this.getModuleTitle(name))
+            .maxLines(1)
             .fontWeight(FontWeight.Bold)
             .fontSize($r('app.integer.nav_destination_title_text_size'))
             .margin({ left: $r('app.integer.nav_destination_title_text_margin') })
             .width(AppStorage.get('isFoldable') ? $r('app.integer.nav_destination_title_text_foldable_width') :
             $r('app.integer.nav_destination_title_text_width'))
-            .textOverflow({ overflow: TextOverflow.Ellipsis })
+            .onDisAppear(()=>{
+              this.isMarquee = false;
+            })
+            .onAppear(() => {
+              setTimeout(() => {
+                this.isMarquee = true;
+              }, 5000)
+            })
+            .textOverflow(this.isMarquee ? { overflow: TextOverflow.MARQUEE } : { overflow: TextOverflow.None })
         }
 
         HelperView({ name: name })
