@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { logger } from "@ohos/utils";
+import { logger } from '@ohos/utils';
 
 export class FontSizeScale {
   public static getLimitFontSize(fontSizeScale: number, maxScale: number, res: Resource): number | string | Resource {
@@ -21,7 +21,7 @@ export class FontSizeScale {
     try {
       fontSizePx = getContext().resourceManager.getNumber(res.id);
     } catch (error) {
-      logger.error( `Failed to flush preference. Code: ` + error.code);
+      logger.error(`Failed to flush preference. Code: ` + error.code);
       return res;
     }
     let fontSizeVp: number = px2vp(fontSizePx);

@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { AnimatorResult, curves, Animator } from '@kit.ArkUI';
+import { Animator, AnimatorResult, curves } from '@kit.ArkUI';
 import { logger } from '@ohos/utils';
 import { BreakpointConstants } from '../common/constants/BreakpointConstants';
 
@@ -134,7 +134,7 @@ export struct ScanLine {
         this.backAnimator.play();
       }
     } catch (error) {
-      logger.error( `Failed to play backAnimator. Code: ${error.code}`);
+      logger.error(`Failed to play backAnimator. Code: ${error.code}`);
     }
   }
 

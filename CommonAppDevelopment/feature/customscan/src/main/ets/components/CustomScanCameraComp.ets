@@ -15,6 +15,7 @@
 
 import CustomScanViewModel from '../viewmodel/CustomScanViewModel';
 import CommonConstants from '../common/constants/CommonConstants';
+import { uiObserver, UIObserver } from '@kit.ArkUI';
 
 /**
  * 扫码相机流组件
@@ -25,14 +26,26 @@ import CommonConstants from '../common/constants/CommonConstants';
  */
 @Component
 export default struct CustomScanCameraComp {
-  // 应用前后台标记
-  @StorageProp('isBackground') @Watch('onBackgroundUpdate') isBackground: boolean = false;
   // 自定义扫码vm实例
   @Consume('customScanVM') customScanVM: CustomScanViewModel;
   // 相机流展示组件控制器
   private cameraSurfaceController: XComponentController = new XComponentController();
 
+  listener: (info: uiObserver.RouterPageInfo) => void = (info: uiObserver.RouterPageInfo) => {
+    let routerInfo: uiObserver.RouterPageInfo | undefined = this.queryRouterPageInfo();
+    if (info.pageId == routerInfo?.pageId) {
+      if (info.state == uiObserver.RouterPageState.ON_PAGE_SHOW) {
+        this.onComponentShow();
+      } else if (info.state == uiObserver.RouterPageState.ON_PAGE_HIDE) {
+        this.onComponentHide();
+      }
+    }
+  }
+
   aboutToAppear() {
+
+    let uiObserver: UIObserver = this.getUIContext().getUIObserver();
+    uiObserver.on('routerPageUpdate', this.listener);
     // 注册屏幕状态监听（仅折叠屏）
     this.customScanVM.regDisplayListener();
     // 注册XComp尺寸修改回调
@@ -48,6 +61,18 @@ export default struct CustomScanCameraComp {
     this.customScanVM.releaseCustomScan();
     // 清除surfaceId
     this.customScanVM.surfaceId = '';
+  }
+
+  /**
+   * 应用前后台切换回调，进后台时需要释放扫码资源，进前台时需要重启扫码功能
+   * @returns {void}
+   */
+  onComponentShow() {
+    this.customScanVM.restartCustomScan();
+  }
+
+  onComponentHide() {
+    this.customScanVM.releaseCustomScan();
   }
 
 
@@ -74,18 +99,6 @@ export default struct CustomScanCameraComp {
     }
     .height('100%')
     .width('100%')
-  }
-
-  /**
-   * 应用前后台切换回调，进后台时需要释放扫码资源，进前台时需要重启扫码功能
-   * @returns {void}
-   */
-  onBackgroundUpdate(): void {
-    if (this.isBackground) {
-      this.customScanVM.releaseCustomScan();
-    } else {
-      this.customScanVM.restartCustomScan();
-    }
   }
 
   /**
