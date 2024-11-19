@@ -21,11 +21,12 @@
  5.调用类对象的方法generateRandSeatNo()
  */
 
-import { UserBookingInfo } from '../components/UserBookingInfo';
+import { promptAction } from '@kit.ArkUI';
 // TODO: 导入第三方插件class-transformer
 import { plainToClass } from 'class-transformer';
 import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
-import { promptAction } from '@kit.ArkUI';
+import { logger } from '../utils/Logger';
+import { UserBookingInfo } from '../components/UserBookingInfo';
 
 @AppRouter({ name: "navigationparametertransfer/NavigationParameterTransferView", hasParam: true })
 @Component
@@ -38,15 +39,20 @@ export struct NavigationParameterTransferView {
   pageStack: NavPathStack = DynamicsRouter.navPathStack;
 
   getParams() {
-    const bookingString: string = this.pageStack.getParamByName("navigationparametertransfer/NavigationParameterTransferView")[0] as string;
-    // 转化成普通对象
-    const userBookingTmp: UserBookingInfo = JSON.parse(bookingString);
-    // TODO：知识点：通过调用第三方插件class-transformer的plainToClass方法转换成类对象, 不进行转换直接使用userBookingTmp调用getUserInfo方法会造成crash
-    this.userBooking = plainToClass(UserBookingInfo, userBookingTmp);
-    this.userName = this.userBooking.userName;
-    this.userID = this.userBooking.userID;
-    // TODO：知识点：调用转换后的类对象的方法
-    this.seatNo = this.userBooking.generateRandSeatNo().toString();
+    const bookingString: string =
+      this.pageStack.getParamByName("navigationparametertransfer/NavigationParameterTransferView")[0] as string;
+    try {
+      // 转化成普通对象
+      const userBookingTmp: UserBookingInfo = JSON.parse(bookingString);
+      // TODO：知识点：通过调用第三方插件class-transformer的plainToClass方法转换成类对象, 不进行转换直接使用userBookingTmp调用getUserInfo方法会造成crash
+      this.userBooking = plainToClass(UserBookingInfo, userBookingTmp);
+      this.userName = this.userBooking.userName;
+      this.userID = this.userBooking.userID;
+      // TODO：知识点：调用转换后的类对象的方法
+      this.seatNo = this.userBooking.generateRandSeatNo().toString();
+    } catch (err) {
+      logger.error(`get navigationparametertransfer param fail, err = ${err}`);
+    }
   }
 
   aboutToAppear(): void {
