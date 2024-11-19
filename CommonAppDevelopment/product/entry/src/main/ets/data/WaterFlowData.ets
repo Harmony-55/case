@@ -31,7 +31,7 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.handle_tabs'), 'Tab组件实现增删Tab标签', 'handletabs/HandleTabs', 'UI布局', 13),
   new SceneModuleInfo($r('app.media.modal_window'), '全屏登录页面', 'modalwindow/ModalWindow', 'UI布局', 3),
   new SceneModuleInfo($r('app.media.slide_to_hide_and_displace'), '滑动页面信息隐藏与组件位移效果案例', 'slidetohideanddisplace/SlideToHideAndDisplace', '动效', 5),
-  new SceneModuleInfo($r('app.media.navigationParameterTransfer'), 'Navigation页面跳转对象传递案例', 'navigationparametertransfer/NavigationParameterTransferView', '其他', 27, 1, strUserBooking),
+  new SceneModuleInfo($r('app.media.navigationParameterTransfer'), 'Navigation页面跳转对象传递案例', 'navigationparametertransfer/NavigationParameterTransferView', '其他', 27, 1,"", strUserBooking),
   new SceneModuleInfo($r('app.media.aki_use_practice'), '使用AKI轻松实现跨语言调用', "akiusepractice/AkiView", '三方库', 14, 2,),
   new SceneModuleInfo($r('app.media.variable_watch'), '多层嵌套类对象监听', 'variablewatch/VariableWatchView', '其他', 15),
   new SceneModuleInfo($r("app.media.gbk_friends_book"), 'GBK文本格式解码', 'gbktranscoding/FriendsBook', '其他', 12),
