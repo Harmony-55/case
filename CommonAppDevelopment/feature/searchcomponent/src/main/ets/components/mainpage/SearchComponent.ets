@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { FoldableRouter } from '@ohos/dynamicsrouter/Index';
 import { SceneModuleInfo } from '@ohos/functionalscenes';
 import { promptAction, ShowDialogSuccessResponse } from '@kit.ArkUI';
 import curves from '@ohos.curves';
@@ -253,8 +253,7 @@ export struct SearchComponent {
           })
           .borderRadius($r('app.integer.search_component_search_border_radius'))
           .geometryTransition(this.geometryId, { follow: true })
-          .width(this.isFoldable ? $r('app.integer.search_component_search_foldable_width') :
-          $r('app.integer.search_component_search_width'))
+          .layoutWeight(1)
           .height($r('app.string.search_component_search_height'))
           .margin({ left: $r('app.integer.search_component_search_margin') })
           .backgroundColor($r('app.string.search_component_search_background_color'))
@@ -324,8 +323,7 @@ export struct SearchComponent {
               .onClick(() => {
                 // 点击历史记录直接跳转到指定范例
                 this.onItemClicked();
-                // 调用动态路由相关方法实现页面跳转
-                DynamicsRouter.pushUri(item.appUri, item.param);
+                FoldableRouter.pushUri(item.appUri, item.param);
                 // 点击的项提到历史记录的最前面
                 this.searchHistoryData.map((historyItem, index) => {
                   if (historyItem === item) {
@@ -416,7 +414,7 @@ export struct SearchComponent {
             this.onItemClicked();
 
             // 调用动态路由相关方法实现页面跳转
-            DynamicsRouter.pushUri(item.appUri, item.param);
+            FoldableRouter.pushUri(item.appUri, item.param);
           })
         }, (item: SceneModuleInfo) => JSON.stringify(item))
       }
@@ -452,6 +450,7 @@ export struct SearchComponent {
     // 顶部搜索框
     Column() {
       Search({ placeholder: $r('app.string.search_component_search_placeholder') })
+        .id("searchCaseTitle")
         .backgroundColor(Color.Black)
         .focusOnTouch(false)
         .focusable(false)

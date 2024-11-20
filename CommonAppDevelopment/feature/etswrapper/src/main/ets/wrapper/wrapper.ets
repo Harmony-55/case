@@ -17,9 +17,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 import { picker } from '@kit.CoreFileKit';
 import { window } from '@kit.ArkUI';
 import { util } from '@kit.ArkTS';
-import { logger } from '@ohos/common';
 import emitter from '@ohos.events.emitter';
 import etswrapper from 'libetswrapper.so';
+import { logger } from '../utils/Logger';
 
 /**
  * 类型声明：处理参数为string[]的回调
@@ -122,8 +122,8 @@ export function generateAbilityID(): string {
  * @param abilityID：UIAbility的ID
  * @param windowStage：UIAbility对应的windowStage对象
  */
-export function addUIContext(abilityID: string, windowStage: window.WindowStage): void {
-  const uiContext: UIContext = windowStage.getMainWindowSync().getUIContext();
+export function addUIContext(abilityID: string, windowClass: window.Window): void {
+  const uiContext: UIContext = windowClass.getUIContext();
   // TODO：知识点：添加UIAbility的id及其对应UIContext，后续将uiContext传回ets侧，以确保多实例情况下事件在正确的窗口/UIAbility内发生
   if (etswrapper !== undefined && etswrapper.addUIContext !== undefined) {
     etswrapper.addUIContext(abilityID, uiContext);

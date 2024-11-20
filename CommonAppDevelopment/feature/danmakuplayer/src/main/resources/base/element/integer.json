@@ -5,6 +5,14 @@
       "value": 10
     },
     {
+      "name": "danmaku_player_buttonPadding_horizontal",
+      "value": 4
+    },
+    {
+      "name": "danmaku_player_buttonPadding_flex",
+      "value": 2
+    },
+    {
       "name": "danmaku_player_second",
       "value": 3
     },

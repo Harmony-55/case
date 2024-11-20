@@ -1,4 +1,4 @@
-# 滑动页面信息隐藏与组件位移效果
+# 滑动页面信息隐藏与组件位移效果案例
 
 ### 介绍
 
@@ -17,7 +17,7 @@
 
 本例涉及的关键特性和实现方案如下：
 
-1. 将屏幕从上向下分为三部分，第一部分Row组件包含"返回"和初始状态下隐藏的用户名，第二部分Row包含用户头像/用户名/选择身份/设置/客服，下方其余部分位第三部分。本例场景的变化体现在第一和第二部分。源码参考[SlideToHideAndDisplace](./src/main/ets/SlideToHideAndDisplace.ets)
+1. 将屏幕从上向下分为三部分，第一部分Row组件包含"返回"和初始状态下隐藏的用户名，第二部分Row包含用户头像/用户名/选择身份/设置/客服，下方其余部分位第三部分。本例场景的变化体现在第一和第二部分。源码参考[SlideToHideAndDisplace](src/main/ets/view/SlideToHideAndDisplace.ets)
 ```typescript
 Column() {
   Row() {...}
@@ -30,7 +30,7 @@ Column() {
   Scroll() {...}
 }
 ```
-2. 在第一和第二部分中，使用[@State装饰器](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-state-0000001774279614)装饰相关的组件属性，使之与自定义组件的渲染绑定起来，状态变量改变时，UI会发生对应的渲染改变。用户头像的缩放通过改变其width和height属性值的大小来刷新，用户头像的位移通过改变其margin属性中的top和left的大小来刷新。其他一些组件的显隐变化通过改变其[opacity](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-universal-attributes-opacity-0000001820880817)属性值的大小来刷新。源码参考[SlideToHideAndDisplace](./src/main/ets/SlideToHideAndDisplace.ets)
+2. 在第一和第二部分中，使用[@State装饰器](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-state-0000001774279614)装饰相关的组件属性，使之与自定义组件的渲染绑定起来，状态变量改变时，UI会发生对应的渲染改变。用户头像的缩放通过改变其width和height属性值的大小来刷新，用户头像的位移通过改变其margin属性中的top和left的大小来刷新。其他一些组件的显隐变化通过改变其[opacity](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-universal-attributes-opacity-0000001820880817)属性值的大小来刷新。源码参考[SlideToHideAndDisplace](src/main/ets/view/SlideToHideAndDisplace.ets)
 ```typescript
   @State userRowOpacity: number = 1;
   @State userImageHeight: number = 50;
@@ -64,7 +64,7 @@ Column() {
     }
   }
 ```
-3. 第三部分页面滚动通过[Scroll](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-container-scroll-0000001821000913)组件实现，其中第二栏和第三栏相似，使用[@Builder装饰器](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-builder-0000001774119930)封装了两个自定义构建函数IconAndDescription和CustomRow，增加代码复用。源码参考[SlideToHideAndDisplace](./src/main/ets/SlideToHideAndDisplace.ets)
+3. 第三部分页面滚动通过[Scroll](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-container-scroll-0000001821000913)组件实现，其中第二栏和第三栏相似，使用[@Builder装饰器](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-builder-0000001774119930)封装了两个自定义构建函数IconAndDescription和CustomRow，增加代码复用。源码参考[SlideToHideAndDisplace](src/main/ets/view/SlideToHideAndDisplace.ets)
 ```typescript
   // 自定义构建函数，将重复使用的UI元素抽象成一个方法。此处样式为：上方图标下方文字
   @Builder

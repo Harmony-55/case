@@ -19,6 +19,14 @@
     {
       "name": "palette_hsl_palette_container_background_color",
       "value": "#212224"
+    },
+    {
+      "name": "palette_color_background",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "palette_color_foreground",
+      "value": "#000000"
     }
   ]
 }

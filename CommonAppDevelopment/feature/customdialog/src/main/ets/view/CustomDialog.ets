@@ -16,15 +16,13 @@
 import window from '@ohos.window';
 import * as api  from '../components/SubWindowApi'; // 导入命名路由页面
 import { showApiSubWindow } from '../components/SubWindowFunction';
-import { AppRouter } from '@ohos/dynamicsrouter';
 import { common } from '@kit.AbilityKit';
 import { Dialog } from '../components/Dialog'
 
 const context = getContext(this) as common.UIAbilityContext; // 获取当前页面的上下文
 
-@AppRouter({ name: "customdialog/CustomDialog" })
 @Component
-export struct CustomDialog {
+export struct CustomDialogComponent {
   @State visible: boolean = false;
   @StorageLink('windowStage') windowStage: window.WindowStage | undefined = AppStorage.get('windowStage'); //获取windowStage
   private SubWindowApi: api.SubWindowApi | null = null; //初始化SubWindowApi对象

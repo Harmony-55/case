@@ -15,8 +15,8 @@
 
 import { display, promptAction, Scale } from '@kit.ArkUI';
 import { Animator as animator, AnimatorResult } from '@kit.ArkUI';
-import { logger } from '@ohos/base';
 import { AppInfo } from '../model/AppInfo';
+import { logger } from '../utils/Logger';
 
 const ICON_NUM_IN_RECENTLY: number = 8; // 示例中最近使用小程序数目
 const ICON_NUM_IN_USEFULNESS: number = 2; // 示例中实用小程序数目
@@ -42,7 +42,7 @@ export struct FloorView {
   private downY: number = 0; // 两次Y轴差值
   private dragging: boolean = false; // 是否在拉拽
   @Consume @Watch("startPackUp") startPackUpFloor: boolean; // 调用开始收起方法
-  @State topRectHeight: number | undefined = AppStorage.get('statusHeight'); // 顶部系统导航栏高度
+  @StorageLink('statusHeight') topRectHeight: number | undefined = AppStorage.get('statusHeight'); // 顶部系统导航栏高度
   @State appInfoList: AppInfo[] = []; // 实用小程序数组
   @State miniAppInfoList: AppInfo[] = []; // 最近使用小程序数组
   private backAnimator: AnimatorResult | undefined = undefined;
@@ -98,7 +98,6 @@ export struct FloorView {
       }
       event.stopPropagation(); // 阻止冒泡
     })
-
   }
 
   /**
@@ -133,7 +132,11 @@ export struct FloorView {
           this.downY = this.lastY;
         }
       } else {
-        this.mainPageOffsetY = this.mainPageOffsetY + px2vp(deltaY) * FLING_FACTOR;
+        if (this.mainPageOffsetY < 0 && px2vp(deltaY) * FLING_FACTOR < -this.mainPageOffsetY) {
+          this.mainPageOffsetY = this.mainPageOffsetY + px2vp(deltaY) * FLING_FACTOR;
+        } else {
+          this.mainPageOffsetY = 0
+        }
       }
       this.lastY = currentY;
     } else {
@@ -151,7 +154,7 @@ export struct FloorView {
    */
   private packUpFloor(): void {
     this.backAnimator = animator.create({
-      duration: 1500,
+      duration: 500,
       easing: "linear",
       // 动画延时播放
       delay: 0,
@@ -165,28 +168,6 @@ export struct FloorView {
     })
     this.backAnimator.onFrame = (value: number) => {
       this.mainPageOffsetY = value;
-      this.roundSize = 20;
-      // 三点动效展示的范围是在60到TRIGGER_HEIGHT之间
-      if ((this.floorHeight - Math.abs(this.mainPageOffsetY)) <= TRIGGER_HEIGHT &&
-        this.floorHeight - Math.abs(this.mainPageOffsetY) > 60) {
-        this.animationXLeft = 0;
-        this.animationXRight = 0;
-        // (this.floorHeight - Math.abs(this.mainPageOffsetY))除以TRIGGER_HEIGHT 获取上拉百分比，使得最后获animationXLeft的值为60，animationXRight的值为-60
-        this.animationXLeft = 60 - ((this.floorHeight - Math.abs(this.mainPageOffsetY)) / TRIGGER_HEIGHT) * 60;
-        this.animationXRight = ((this.floorHeight - Math.abs(this.mainPageOffsetY)) / TRIGGER_HEIGHT) * 60 - 60;
-        this.immediatelyScale = {
-          x: (-(this.floorHeight - Math.abs(this.mainPageOffsetY)) / TRIGGER_HEIGHT),
-          y: (-(this.floorHeight - Math.abs(this.mainPageOffsetY)) / TRIGGER_HEIGHT)
-        };
-      } else if (this.floorHeight - Math.abs(this.mainPageOffsetY) < 60) {
-        // 当动效展示距离小于60，控制缩小中心圆的大小，左右圆的大小固定为0
-        this.roundSize = 0;
-        this.roundSize = 20 * ((this.floorHeight - Math.abs(this.mainPageOffsetY)) / 60);
-        this.immediatelyScale = {
-          x: 0,
-          y: 0
-        };
-      }
     }
     this.backAnimator.play()
   }

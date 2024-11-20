@@ -13,31 +13,129 @@
 1. 进入页面，长按列表项，执行拖拽操作，当拖拽长度大于列表项所占高度一半的时候，列表项进行交换。
 2. 列表项左滑，显示删除按钮，点击删除按钮，此列表项被删除。
 
+
+### 下载安装
+
+1.模块oh-package.json5文件中引入依赖。
+```typescript
+"dependencies": {
+  "listexchange": "har包地址"
+}
+```
+
+2.ets文件import自定义视图实现列表视图。
+
+```typescript
+import { ListExchange } from 'listexchange';
+```
+### 快速使用
+
+本章节主要介绍了如何快速上手自定义视图实现列表切换效果组件。
+
+1. 设置列表项元素的类。开发者可以根据自身业务列表项的需求场景自行变更或者拓展属性，但是需要自定义列表项元素视图。
+
+```typescript
+class ListInfo {
+  icon: ResourceStr = '';
+  name: ResourceStr = '';
+ 
+  constructor(icon: ResourceStr = '', name: ResourceStr = '') {
+    this.icon = icon;
+    this.name = name;
+   }
+ }
+```
+
+2. 数据准备。首先构建一个ListInfo类型的数组，然后向其中传入对应的内容数据。
+
+```typescript
+const MEMO_DATA: ListInfo[] = [
+      new ListInfo($r("app.media.list_exchange_ic_public_cards_filled"), '账户余额'),
+      new ListInfo($r("app.media.list_exchange_ic_public_cards_filled2"), 'xx银行储蓄卡（1234）'),
+      new ListInfo($r("app.media.list_exchange_ic_public_cards_filled3"), 'xx银行储蓄卡（1238）'),
+      new ListInfo($r("app.media.list_exchange_ic_public_cards_filled4"), 'xx银行储蓄卡（1236）')];
+
+@State appInfoList: ListInfo[] = MEMO_DATA;
+```
+3. 声明管理列表项交换的类ListExchangeCtrl。通过ListExchangeCtrl来实现列表项与列表项之间的位置交换。具体实现请看后续的实现步骤章节。
+
+```typescript
+// 列表项交换类
+@State listExchangeCtrl: ListExchangeCtrl<ListInfo> = new ListExchangeCtrl();
+```
+4. 自定义列表项组件。开发者可以自定义列表项的UI。
+
+```typescript
+
+ // 列表项数据信息
+ @Builder deductionView(listItemInfo: ListInfo) {...}
+
+```
+5. 构建自定义列表视图。在代码合适的位置使用ListExchange组件并传入对应的参数。
+
+```typescript
+/**
+ * 列表交换视图
+ * appInfoList: 数据源
+ * listExchangeCtrl: 列表项交换类
+ * deductionView: 自定义列表项元素视图
+ */
+ListExchange({
+  appInfoList: this.appInfoList,
+  listExchangeCtrl: this.listExchangeCtrl,
+  deductionView: (listItemInfo: Object) => {
+    this.deductionView(listItemInfo as Listinfo)
+  }
+})
+
+```
+
+### 属性(接口)说明
+
+ListInfo类属性(开发者可以自行拓展或者更改列表的属性元素)
+
+|      属性       |     类型      |  释义  | 默认值 |
+|:-------------:|:-----------:|:----:|:---:|
+|     icon      | ResourceStr | 列表图片 |  -  |
+|     name      | ResourceStr | 列表名称 |  -  |
+
+
+ListExchange组件属性
+
+|        属性        |        类型        |     释义     | 默认值 |
+|:----------------:|:----------------:|:----------:|:---:|
+|   appInfoList    |    ListInfo[]    |   列表数据源    |  -  |
+| listExchangeCtrl | ListExchangeCtrl |  列表项元素交换类  |  -  |
+|  deductionView   |       void       | 自定义列表项元素视图 |  -  |
+
 ### 实现思路
 
 首先创建一个数组modifier来添加自定义属性对象，根据组合手势GestureGroup来控制自定义属性的值并通过attributeModifier绑定自定义属性对象来动态加载属性。
 然后通过swipeAction属性绑定删除组件，左滑显示此删除组件，点击实现列表项的删除。
 1. 声明一个数组，添加自定义属性对象，每个自定义属性对象对应一个列表项，源码参考[AttributeModifier.ets](./src/main/ets/model/AttributeModifier.ets)和[ListExchangeCtrl.ets](./src/main/ets/model/ListExchangeCtrl.ets)。
-```
- constructor(deductionData: Array<T>) {
-   this.deductionData = deductionData;
-   this.modifier = new Array<ListItemModifier>();
-   deductionData.forEach(() => {
-     this.modifier.push(new ListItemModifier());
-   })
- }
+```typescript
+ initData(deductionData: Array<T>) {
+  this.deductionData = deductionData;
+  deductionData.forEach(() => {
+    this.modifier.push(new ListItemModifier());
+  })
+}
  /**
   * 通过实现AttributeModifier接口，自定义属性修改器
   * 将拖拽排序相关样式封装成属性修改器，可以方便移植
   */
  export class ListItemModifier implements AttributeModifier<ListItemAttribute> {
+  // 阴影
   public hasShadow: boolean = false;
-  public isDeleted: boolean = false;
+  // 缩放
   public scale: number = 1;
+  // 纵轴偏移量
   public offsetY: number = 0;
+  // 横轴偏移量
   public offsetX: number = 0;
+  // 透明度
   public opacity: number = 1;
-  public static instance: ListItemModifier | null = null;
+  // 是否被删除
 
   public static getInstance(): ListItemModifier {
     if (!ListItemModifier.instance) {
@@ -48,7 +146,7 @@
 
   /**
    * 定义组件普通状态时的样式
-   * @param instance
+   * @param instance: ListItem属性
    */
   applyNormalAttribute(instance: ListItemAttribute): void {
     if (this.hasShadow) {
@@ -67,12 +165,12 @@
 ```typescript
 // 列表区域
 List() {
-  ForEach(this.appInfoList, (item: ListInfo) => {
+  ForEach(this.appInfoList, (item: Object) => {
     ListItem() {
-      DeductionView({ listItemInfo: item })
+      this.deductionView(item)
     }
-    .zIndex(this.currentData === item ? 2 : 1) // 层级属性
-    .swipeAction({ end: this.deleteBuilder(item) }) // 用于设置ListItem的划出组件
+    .zIndex(this.currentListItem === item ? 2 : 1) // 层级属性
+    .swipeAction({ end: this.defaultDeleteBuilder(item) }) // 用于设置ListItem的划出组件
     .transition(TransitionEffect.OPACITY)
     .attributeModifier(this.listExchangeCtrl.getModifier(item)) //动态设置组件的属性方法， 参数为属性修改器
     .gesture(
@@ -81,7 +179,7 @@ List() {
         // 长按
         LongPressGesture()
           .onAction((event: GestureEvent) => {
-            this.currentData = item;
+            this.currentListItem = item;
             this.isLongPress = true;
             this.listExchangeCtrl.onLongPress(item);
           }),
@@ -92,20 +190,20 @@ List() {
           })
           .onActionEnd((event: GestureEvent) => {
             this.listExchangeCtrl.onDrop(item);
+            this.isLongPress = false;
           })
       ).onCancel(() => {
         if (!this.isLongPress) {
           return;
         }
         this.listExchangeCtrl.onDrop(item);
-      })
-    )
-  }, (item: ListInfo) => JSON.stringify(item))
+      }))
+  }, (item: Object) => JSON.stringify(item))
 }
 .divider({ strokeWidth: '1px', color: 0xeaf0ef })
 .scrollBar(BarState.Off)
 .border({
-  radius: { 
+  radius: {
     bottomLeft: $r('app.string.ohos_id_corner_radius_default_l'),
     bottomRight: $r('app.string.ohos_id_corner_radius_default_l')
   }
@@ -117,7 +215,7 @@ List() {
 
 3. 长按列表项，通过LongPressGesture识别长按手势，执行onLongPress函数方法更改此列表项的scale、shadow、zIndex和opacity等属性，并通过animateTo来实现动画效果，源码参考[ListExchangeCtrl.ets](./src/main/ets/model/ListExchangeCtrl.ets)。
 
-```
+```typescript
  onLongPress(item: T) {
    const index: number = this.deductionData.indexOf(item);
    this.dragRefOffset = 0;
@@ -130,7 +228,7 @@ List() {
  }
 ```
 4. 交换列表项，通过PanGesture手势的onActionUpdate方法监听拖动的纵轴移动长度，然后执行onMove方法，根据移动长度的大小来判断是否执行列表项交换方法changeItem，源码参考[ListExchangeCtrl.ets](./src/main/ets/model/ListExchangeCtrl.ets)。
-```
+```typescript
  onMove(item: T, offsetY: number) {
    const index: number = this.deductionData.indexOf(item);
    this.offsetY = offsetY - this.dragRefOffset;
@@ -148,7 +246,7 @@ List() {
    }
    // TODO:知识点:处理列表项的切换操作
    if (Math.abs(this.offsetY) > ITEM_HEIGHT / 2) {
-     animateTo({ curve: Curve.Friction, duration: ANIMATE_DURATION }, () => {
+     animateTo({ curve: Curve.Friction, duration: commonConstants.ANIMATE_DURATION }, () => {
        this.offsetY -= direction * ITEM_HEIGHT;
        this.dragRefOffset += direction * ITEM_HEIGHT;
        this.modifier[index].offsetY = this.offsetY;
@@ -165,7 +263,7 @@ List() {
  }
 ```
 5. 通过swipeAction属性绑定删除按钮组件，列表项左滑显示删除组件，点击删除按钮，列表项删除。源码参考[ListExchangeCtrl.ets](./src/main/ets/model/ListExchangeCtrl.ets)。
-```
+```typescript
 deleteItem(item: T): void {
   const index = this.deductionData.indexOf(item);
   this.dragRefOffset = 0;
@@ -197,11 +295,16 @@ deleteItem(item: T): void {
 
 ```
 listexchange                                 // har类型
+|---common
+|   |---commonConstants.ets                  // 常量
 |---model
-|   |---ListInfo.ets                         // 列表项信息
 |   |---AttributeModifier.ets                // 属性对象
 |   |---ListExchangeCtrl.ets                 // 列表项交换
+|   |---ListInfo.ets                         // 列表项信息
 |   |---MockData.ets                         // 模拟数据
+|---util
+|   |---ListExchange.ets                     // 自定义列表视图
+|   |---Logger.ets                           // 日志
 |---view
 |   |---ListExchangeView.ets                 // 视图层-应用主页面
 ```
@@ -212,6 +315,6 @@ listexchange                                 // har类型
 
 ### 参考资料
 
-[List](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V2/ts-container-list-0000001477981213-V2)
+[List](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-container-list-V5)
 
 [GestureGroup](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V2/ts-combined-gestures-0000001477981185-V2)

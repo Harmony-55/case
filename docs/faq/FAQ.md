@@ -1,10 +1,10 @@
 ## 高频问题解答
 
 ### 环境搭建
-#### 1、ENOENT：no such file or directory, open 'D:\cases-master\CommonAppDevelopment\dependencies\hvigor-ohos-pluin-4.1.2.tgz'
+#### 1、ENOENT：no such file or directory, open 'D:\cases-master\CommonAppDevelopment\dependencies\hvigor-ohos-plugin-4.1.2.tgz'
 
 该问题原因是 hvigor-config.json5文件中配置文件与dependencies目录下的文件版本不匹配。  
-解决办法：点击顶部工具栏的工具 -> UpgradDependencies  
+解决办法：点击顶部工具栏的工具 -> UpgradeDependencies  
 ![alt text](image-4.png)  
 目录选定如下图：  
 ![alt text](image.png)  
@@ -205,11 +205,3 @@ Case案例中很多Feature模块使用了基础库中的场景介绍模块和路
 2. 删除模块根目录**oh-package.json5**文件**dependencies**字段对基础库的引用。
 
    ![img](./Transfer-Feature-6.PNG)
-
-
-
-
-
-
-
-

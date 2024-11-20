@@ -40,8 +40,6 @@ import { AppRouter } from '@ohos/dynamicsrouter/Index';
 export struct MusicPlayerPage {
   // 窗口管理model
   private windowModel: WindowModel = new WindowModel();
-  // 当前播放音乐数据模型
-  @State musicModel: MusicModel = new MusicModel(CommonConstants.TEST_MUSIC_INFO);
   // 当前页面的vm实例
   @Provide('musicPlayerViewModel') viewModel: MusicPlayerViewModel = new MusicPlayerViewModel();
   // 当前折叠屏状态（若当前为折叠屏设备才有效）
@@ -52,7 +50,7 @@ export struct MusicPlayerPage {
   stackStyle() {
     .height("100%")
     .width("100%")
-    .backgroundImage(this.musicModel.cover)
+    .backgroundImage(this.viewModel.curMusicModel?.coverRes)
     .backgroundImageSize(ImageSize.Cover)
     .backgroundImagePosition(Alignment.Center)
     .backgroundBlurStyle(BlurStyle.BACKGROUND_THIN)
@@ -82,8 +80,8 @@ export struct MusicPlayerPage {
       })
     }
 
-    // vm配置歌曲数据
-    this.viewModel.musicModel = this.musicModel;
+    // vm初始化
+    this.viewModel.init(getContext(this), CommonConstants.MUSIC_INFO_ARR);
   }
 
   aboutToDisappear(): void {
@@ -98,7 +96,7 @@ export struct MusicPlayerPage {
     if (display.isFoldable()) {
       // TODO：知识点：FolderStack继承于Stack控件，通过upperItems字段识别指定id的组件，自动避让折叠屏折痕区后移到上半屏
       FolderStack({ upperItems: [CommonConstants.FOLDER_STACK_UP_COMP_ID] }) {
-        MusicPlayerInfoComp({ musicModel: this.musicModel, curFoldStatus: this.curFoldStatus })
+        MusicPlayerInfoComp({ curFoldStatus: this.curFoldStatus })
           .id(CommonConstants.FOLDER_STACK_UP_COMP_ID)
         MusicPlayerCtrlComp()
       }
@@ -111,7 +109,7 @@ export struct MusicPlayerPage {
       .alignContent(Alignment.Bottom)
     } else { // 非折叠屏UI展示
       Stack() {
-        MusicPlayerInfoComp({ musicModel: this.musicModel })
+        MusicPlayerInfoComp()
         MusicPlayerCtrlComp()
       }
       .stackStyle()

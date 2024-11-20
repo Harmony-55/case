@@ -12,5 +12,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+export { ListExchangeViewComponent } from './src/main/ets/view/ListExchangeView';
+
+export { ListExchange } from './src/main/ets/utils/ListExchange';
+
+export { ListExchangeCtrl } from './src/main/ets/model/ListExchangeCtrl';
+
+export { ListInfo } from './src/main/ets/model/ListInfo';
 
 export * from './src/main/ets/generated/RouterBuilder';

@@ -14,8 +14,8 @@
  */
 
 import { window, display } from '@kit.ArkUI';
-import { logger } from '@ohos/utils';
 import ArrayUtil from './ArrayUtil';
+import { logger } from './Logger';
 
 
 declare type DisplayType = display.Display;

@@ -234,15 +234,15 @@
     },
     {
       "name": "list_slide_to_history_jump_button_radius",
-      "value": 20
+      "value": 25
     },
     {
       "name": "list_slide_to_history_jump_button_height",
-      "value": 40
+      "value": 50
     },
     {
       "name": "list_slide_to_history_jump_button_width",
-      "value": 200
+      "value": 50
     }
   ]
 }

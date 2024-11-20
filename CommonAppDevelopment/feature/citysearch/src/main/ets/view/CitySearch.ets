@@ -13,23 +13,25 @@
 * limitations under the License.
 */
 
-import { ALL_CITY2, CITY_DATA } from '../model/DetailData';
-import { SearchView } from '../view/SearchView';
+import { CITY_DATA } from '../model/DetailData';
 import { CityView } from '../view/CityView';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { promptAction } from '@kit.ArkUI';
+import { SearchView } from '../view/SearchView';
 
 const SEARCH_BUTTON_TEXT = '搜索';
 
 /**
+ * 功能描述: 本示例介绍城市选择场景的使用：通过AlphabetIndexer实现首字母快速定位城市的索引条导航
+ *
+ * 推荐场景: 首字母快速定位的列表场景
+ *
+ * 核心组件:
+ * 1. CityView
+ *
  * 实现步骤：
- * 通过AlphabetIndexer组件实现通过城市首字母快速定位城市的索引条导航：
- * 1. 当用户滑动List组件，list组件onScrollIndex监听到firstIndex的改变，绑定赋值给AlphabetIndexer的selected属性，从而定位到字母索引。
- * 2. 当点击AlphabetIndexer的字母索引时，通过scrollToIndex触发list组件滑动并指定firstIndex，从而实现List列表与AlphabetIndexer组件
- * 首字母联动吸顶展示。
- * AlphabetIndexer参考文档：
- * https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V2/ts-container-alphabet-indexer-0000001427744828-V2
+ * 1. 当用户滑动List组件，list组件onScrollIndex监听到firstIndex的改变，绑定赋值给AlphabetIndexer的selected属性，从而定位到字母索引
+ * 2. 当点击AlphabetIndexer的字母索引时，通过scrollToIndex触发list组件滑动并指定firstIndex，从而实现List列表与AlphabetIndexer组件首字母联动吸顶展示
  */
-@AppRouter({ name: "citysearch/CitySearch" })
 @Component
 export struct CitySearch {
   // 搜索值
@@ -42,6 +44,15 @@ export struct CitySearch {
   @State isSearchState: boolean = false;
   // 搜索结果
   @State searchList: string[] = [];
+
+  /**
+   * 弹窗函数
+   */
+  showToast() {
+    promptAction.showToast({
+      message: $r('app.string.citysearch_only_show_for_ux')
+    })
+  }
 
   build() {
     Column() {
@@ -63,8 +74,10 @@ export struct CitySearch {
           // 将值赋值给changeValue
           this.changeValue = value;
           this.isSearchState = true;
-          // 搜索
           this.searchCityList(value);
+          if (this.searchList.length === 0) {
+            this.showToast();
+          }
         })
         .onChange((value: string) => {
           this.changeValue = value;
@@ -80,6 +93,9 @@ export struct CitySearch {
             // 搜索
             this.searchCityList(value);
             this.isSearchState = true;
+            if (this.searchList.length === 0) {
+              this.showToast();
+            }
           }
         })
 
@@ -102,25 +118,26 @@ export struct CitySearch {
 
   // 搜索城市展示逻辑
   searchCityList(value: string) {
-    const cityNames: string[] = [];
-    ALL_CITY2.forEach(item => {
-      if (item.name === value) {
-        // 当搜索关键字，将相关城市信息展示。例如搜索"an"：展示"安庆"，"安阳"。
-        item.city.forEach(city => {
-          cityNames.push(city);
-        })
-      }
-      this.searchList = cityNames;
-      return;
-    })
+    let cityNames: string[] = [];
     CITY_DATA.forEach(item => {
-      item.city.forEach(city => {
+      if (item.name.includes(value.toUpperCase())) {
+        // 当搜索城市拼音首字母，将相关城市信息展示。例如输入"a"，会出现"阿尔山"、"阿勒泰地区"、"安庆"、"安阳"。
+        // 输入"b"，会出现"北京"、"亳州"、"包头"、"宝鸡"。
+        cityNames = item.city;
+        return;
+      }
+      item.city.forEach(cityName => {
         // 当搜索汉字，会进行模糊搜索，将相关城市信息展示。例如搜索"长"：展示"长沙"，"长春"。
-        if (city.includes(value)) {
-          cityNames.push(city);
+        if (cityName.includes(value)) {
+          cityNames.push(cityName);
         }
       })
     })
-    this.searchList = cityNames;
+    // 判断是否有输入的值
+    if (value.length !== 0) {
+      this.searchList = cityNames;
+    } else {
+      this.searchList = [];
+    }
   }
 }

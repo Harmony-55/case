@@ -11,8 +11,7 @@
   "version": "1.0.0",
   "dependencies": {
     "@ohos/axios": "^2.1.1",
-    "@ohos/pulltorefresh": "^2.0.5",
-    "@ohos/danmakuflamemaster": "^2.0.1",
+    "@ohos/danmakuflamemaster": "2.0.1",
     "@ohos/gsyvideoplayer": "^1.0.0"
   },
   "dynamicDependencies": {}

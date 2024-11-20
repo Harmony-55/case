@@ -13,21 +13,25 @@
  * limitations under the License.
  */
 
-/**
- * 实现：
- * 1. 取消SideBarContainer组件的默认按钮，通过自定义按钮+显式动画实现侧边栏动画
- * 2. 将动效相关属性与侧边栏的显隐相关联
- */
-
 import { SideBarView } from './SideBarView';
 import { SideBarContentView } from './SideBarContentView';
 import { SideBarAnimationViewConstants } from '../constants/SideBarAnimationViewConstants';
-import { AppRouter } from '@ohos/dynamicsrouter';
 import { resourceManager } from '@kit.LocalizationKit';
 
-@AppRouter({ name: "sidebaranimation/SideBarAnimationView" })
+/**
+ * 功能描述: 在2in1或平板上，群聊侧边栏是一种较为常用的功能，虽然HarmonyOS已经具备了基本的动效，但是部分情况下开发者可能有定制侧边栏动效的需求，本例主要介绍了如何基于显式动画实现侧边栏的淡入淡出动效。
+ *
+ * 推荐场景: 群聊侧边栏场景
+ *
+ * 核心组件:
+ * 1. SideBarContainer
+ *
+ * 实现步骤：
+ * 1. 取消SideBarContainer组件的默认按钮，通过自定义按钮+显式动画实现侧边栏动画
+ * 2. 将动效相关属性与侧边栏的显隐相关联
+ */
 @Component
-export struct SideBarAnimationView {
+export struct SideBarAnimationViewComponent {
   @State isShowSideBar: boolean = false;
   sidebarType: SideBarContainerType = SideBarContainerType.Embed;
   deviceType: resourceManager.DeviceType = resourceManager.DeviceType.DEVICE_TYPE_PHONE;

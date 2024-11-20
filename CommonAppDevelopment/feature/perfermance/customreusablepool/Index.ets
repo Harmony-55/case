@@ -13,4 +13,5 @@
  * limitations under the License.
  */
 
+export { BuilderNodePoolDemoComponent } from './src/main/ets/pages/BuilderNodePoolDemo';
 export * from './src/main/ets/generated/RouterBuilder';

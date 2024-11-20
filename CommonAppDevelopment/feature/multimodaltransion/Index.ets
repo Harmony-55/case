@@ -12,4 +12,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+export { HalfModalWindowComponent } from './src/main/ets/view/HalfModalWindow';
+
 export * from './src/main/ets/generated/RouterBuilder';

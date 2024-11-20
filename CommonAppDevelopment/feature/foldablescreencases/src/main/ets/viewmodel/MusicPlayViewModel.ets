@@ -13,25 +13,33 @@
  * limitations under the License.
  */
 
+import { avSession as AVSessionManager } from '@kit.AVSessionKit';
+import { promptAction } from '@kit.ArkUI';
+import { Context } from '@kit.AbilityKit';
+
+import { logger } from '@ohos/utils';
+
 import CommonConstants from '../common/constants/CommonConstants';
 import { AVPlayerModel } from '../model/AVPlayerModel';
-import { MusicModel } from '../model/MusicModel';
-import { promptAction } from '@kit.ArkUI';
+import { AVSessionEventListener, AVSessionModel, AVSessionUpdateState } from '../model/AVSessionModel';
+import { MusicInfo, MusicModel } from '../model/MusicModel';
+import { Decimal } from '@kit.ArkTS';
 
 export class MusicPlayerViewModel {
   constructor() {
   }
-
+  // avplayer模块实例
   private avplayerModel: AVPlayerModel = new AVPlayerModel();
+  // avsession模块实例
+  private avsessionModel?: AVSessionModel;
+  // 歌单列表（歌曲数据实例列表）
+  private musicModelArr: Array<MusicModel> = [];
+  // 当前播放的歌曲索引
+  private curMusicModelIndex: number = 0;
 
-  private musicModelRaw?: MusicModel = undefined;
-
-  public get musicModel(): MusicModel | undefined {
-    return this.musicModelRaw;
-  }
-
-  public set musicModel(val: MusicModel | undefined) {
-    this.musicModelRaw = val;
+  private curMusicModelRaw: MusicModel | undefined;
+  public get curMusicModel(): MusicModel | undefined {
+    return this.curMusicModelRaw;
   }
 
   private totalTimeStrRaw: string = '';
@@ -74,13 +82,69 @@ export class MusicPlayerViewModel {
     this.progressLockRaw = val;
   }
 
+  private curMusiclyricsLineRaw: number = 0;
+
+  public get curMusiclyricsLine(): number {
+    return this.curMusiclyricsLineRaw;
+  }
+
+  private curLoopModeRaw: number = AVSessionManager.LoopMode.LOOP_MODE_LIST;
+
+  public set curLoopMode(value: number) {
+    this.curLoopModeRaw = value;
+  }
+
+  public get curLoopMode(): number {
+    return this.curLoopModeRaw;
+  }
+
+
   /**
    * vm初始化
+   * @param timeMs 跳跃到歌曲的毫秒时间点
    * @returns {Promise<void>}
    */
-  async init(): Promise<void> {
+  async init(context: Context, musicInfoArr: Array<MusicInfo>): Promise<void> {
+    // 初始化歌曲列表数据
+    musicInfoArr.forEach((musicInfo: MusicInfo) => {
+      const musicModel: MusicModel = new MusicModel(musicInfo);
+      this.musicModelArr.push(musicModel);
+    })
+    this.curMusicModelRaw = this.musicModelArr[this.curMusicModelIndex];
+
+    // 初始化计时
     this.updateTotalTime();
     this.updateCurTime(0);
+
+    // 初始化AVSession
+    this.avsessionModel = new AVSessionModel(context);
+    const avSessionEventListener: AVSessionEventListener = {
+      onPlay: () => {
+        this.play();
+      },
+      onPause: () => {
+        this.pause();
+      },
+      onStop: () => {
+        this.stop();
+      },
+      onSeek: (timeMs: number) => {
+        this.seek(timeMs);
+      },
+      onSetLoopMode: () => {
+        this.updateLoopMode();
+      },
+      onPlayNext: () => {
+        this.playNext();
+      },
+      onPlayPrevious: () => {
+        this.playPrevious();
+      }
+    }
+    await this.avsessionModel.createSession(avSessionEventListener);
+    await this.avsessionModel.setSessionInfo(this.curMusicModelRaw);
+
+    // 初始化AVPlayer
     await this.avplayerModel.initAVPlayer(
       (newTime: number) => {
         // 如果slider进度正在被用户拖动或点击过程中，则不通过avplayer来同步进度
@@ -97,21 +161,49 @@ export class MusicPlayerViewModel {
       },
       (state: string) => {
         this.curPlayerStateRaw = state;
+        this.avsessionModel?.updateCurState({
+          playerState: state,
+          curTime: this.curTimeRaw
+        } as AVSessionUpdateState);
+      },
+      () => {
+        this.playNext();
       }
     );
     this.prepare();
+
+    // 监听应用前后台切换，注册后台任务启动和停止
+    const applicationContext = context.getApplicationContext();
+    const _that = this;
+    applicationContext.on('applicationStateChange', {
+      onApplicationForeground() {
+        logger.info('applicationStateChangeCallback onApplicationForeground');
+        _that.avsessionModel!.stopContinuousTask();
+      },
+      onApplicationBackground() {
+        logger.info('applicationStateChangeCallback onApplicationBackground');
+        if (_that.avplayerModel.getAVPlayerState() === CommonConstants.AVPLAYER_STATE_PLAYING) {
+          _that.avsessionModel!.startContinuousTask();
+        }
+      }
+    })
+  }
+
+  initAVSession() {
+
   }
 
   /**
    * 加载播放资源
-   * @returns {void}
+   * @param finishTask prepare完成时的任务
+   * @returns {Promise<void}
    */
-  prepare(): void {
-    if (!this.musicModelRaw) {
+  async prepare(finishTask?: Function): Promise<void> {
+    if (!this.curMusicModelRaw) {
       return;
     }
 
-    this.avplayerModel.prepare(this.musicModelRaw.res);
+    await this.avplayerModel.prepare(this.curMusicModelRaw.res, finishTask);
   }
 
   /**
@@ -139,12 +231,32 @@ export class MusicPlayerViewModel {
   }
 
   /**
+   * 结束播放
+   * @returns {void}
+   */
+  stop(): void {
+    this.avplayerModel.stop();
+  }
+
+  /**
    * 跳跃播放
    * @param timeMs 跳跃到歌曲的毫秒时间点
    * @returns {void}
    */
   seek(timeMs: number): void {
     this.avplayerModel.seek(timeMs);
+    this.avsessionModel?.updateCurState({
+      playerState: this.curPlayerStateRaw,
+      curTime: timeMs
+    } as AVSessionUpdateState);
+  }
+
+  /**
+   * 重置播放器
+   * @returns {Promise<void>}
+   */
+  async reset(): Promise<void> {
+    await this.avplayerModel.resetAVPlayer();
   }
 
   /**
@@ -153,6 +265,9 @@ export class MusicPlayerViewModel {
    */
   release(): void {
     this.avplayerModel.releaseAVPlayer();
+
+    this.avsessionModel!.stopContinuousTask();
+    this.avsessionModel!.destroySession();
   }
 
   /**
@@ -198,11 +313,11 @@ export class MusicPlayerViewModel {
    * @returns {void}
    */
   updateTotalTime(): void {
-    if (!this.musicModelRaw) {
+    if (!this.curMusicModelRaw) {
       return;
     }
 
-    const totalTime = this.musicModelRaw.totalTime;
+    const totalTime = this.curMusicModelRaw.totalTime;
     this.totalTimeStrRaw = this.genTimeStr(totalTime);
   }
 
@@ -212,13 +327,111 @@ export class MusicPlayerViewModel {
    * @returns {void}
    */
   updateCurTime(curTime: number): void {
-    if (!this.musicModelRaw) {
+    if (!this.curMusicModelRaw) {
       return;
     }
 
     this.curTimeRaw = curTime;
     this.curTimeStrRaw = this.genTimeStr(curTime);
-    this.curProgressRaw = curTime / this.musicModelRaw.totalTime * CommonConstants.MUSIC_SLIDER_MAX;
+    this.curProgressRaw = curTime / this.curMusicModelRaw.totalTime * CommonConstants.MUSIC_SLIDER_MAX;
+    this.curMusiclyricsLineRaw = this.curMusicModelRaw.lyricsInfo.checkCurLine(this.curTimeRaw);
+  }
+
+  /**
+   * 更新播放循环模式（0:顺序，1:单曲循环，2:列表循环，3:随机循环）
+   */
+  updateLoopMode() {
+    // 按顺序设置下一个循环模式
+    this.curLoopMode = (this.curLoopMode + 1) % CommonConstants.LOOP_MODE_TOTAL_NUM;
+    // 跳过顺序模式，不启用
+    this.curLoopMode = this.curLoopMode ? this.curLoopMode : AVSessionManager.LoopMode.LOOP_MODE_SINGLE;
+    this.avsessionModel?.updateCurState({
+      loopMode: this.curLoopMode
+    } as AVSessionUpdateState)
+  }
+
+  /**
+   * 播放后一首（根据当前循环模式）
+   */
+  async playNext() {
+    switch (this.curLoopMode) {
+      case AVSessionManager.LoopMode.LOOP_MODE_SINGLE: {
+        this.seek(0);
+        break;
+      }
+
+      case AVSessionManager.LoopMode.LOOP_MODE_LIST: {
+        this.curMusicModelIndex = (this.curMusicModelIndex + 1) % this.musicModelArr.length;
+        this.curMusicModelRaw = this.musicModelArr[this.curMusicModelIndex];
+        await this.reset();
+        await this.prepare(() => {
+          this.play();
+        });
+        this.avsessionModel?.setSessionInfo(this.curMusicModelRaw);
+        break;
+      }
+
+      case AVSessionManager.LoopMode.LOOP_MODE_SHUFFLE: {
+        const randomVal: number = Decimal.random(1).e;
+        let dieta: number = 1;
+        while (dieta < this.musicModelArr.length - 1) {
+          if (randomVal >= dieta - 1 / this.musicModelArr.length - 1 && randomVal < dieta / this.musicModelArr.length - 1) {
+            break;
+          }
+          dieta++;
+        }
+        this.curMusicModelIndex = (this.curMusicModelIndex + dieta) % this.musicModelArr.length;
+        this.curMusicModelRaw = this.musicModelArr[this.curMusicModelIndex];
+        await this.reset();
+        await this.prepare(() => {
+          this.play();
+        });
+        this.avsessionModel?.setSessionInfo(this.curMusicModelRaw);
+        break;
+      }
+    }
+  }
+
+  /**
+   * 播放前一首（根据当前循环模式）
+   */
+  async playPrevious() {
+    switch (this.curLoopMode) {
+      case AVSessionManager.LoopMode.LOOP_MODE_SINGLE: {
+        this.seek(0);
+        break;
+      }
+
+      case AVSessionManager.LoopMode.LOOP_MODE_LIST: {
+        this.curMusicModelIndex = (this.curMusicModelIndex + this.musicModelArr.length - 1) % this.musicModelArr.length;
+        this.curMusicModelRaw = this.musicModelArr[this.curMusicModelIndex];
+        await this.reset();
+        await this.prepare(() => {
+          this.play();
+        });
+        this.avsessionModel?.setSessionInfo(this.curMusicModelRaw);
+        break;
+      }
+
+      case AVSessionManager.LoopMode.LOOP_MODE_SHUFFLE: {
+        const randomVal: number = Decimal.random(1).e;
+        let dieta: number = 1;
+        while (dieta < this.musicModelArr.length - 1) {
+          if (randomVal >= dieta - 1 / this.musicModelArr.length - 1 && randomVal < dieta / this.musicModelArr.length - 1) {
+            break;
+          }
+          dieta++;
+        }
+        this.curMusicModelIndex = (this.curMusicModelIndex + dieta) % this.musicModelArr.length;
+        this.curMusicModelRaw = this.musicModelArr[this.curMusicModelIndex];
+        await this.reset();
+        await this.prepare(() => {
+          this.play();
+        });
+        this.avsessionModel?.setSessionInfo(this.curMusicModelRaw);
+        break;
+      }
+    }
   }
 
   /**

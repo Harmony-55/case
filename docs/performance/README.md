@@ -1454,8 +1454,9 @@ struct PositiveOfOnClick {
     - [避免在滑动场景的高频回调接口中处理耗时操作](avoid_high_frequency_callback_execute_lengthy_operation.md)
     - [避免在主线程中执行耗时操作](avoid_time_consuming_operations_in_mainthread.md)
     - [合理使用系统接口](reasonable_using_system_interfaces.md)
-    - [模糊场景性能优化](fuzzy_scene_performance_optimization.md)
+    - [图像模糊动效优化：静态模糊与动态模糊的性能对比解析](fuzzy_scene_performance_optimization.md)
     - [复杂绘制场景下使用Native Drawing自绘制能力替代Canvas提升性能](native_drawing_substitute_canvas.md)
+    - [视频通话横竖屏切换黑屏优化](horizontal-vertical-black-screen-optimize)
   - 提升应用启动和响应速度
     - [提升应用冷启动速度](improve-application-cold-start-speed.md)
     - [提升应用响应速度](improve-application-response.md)
@@ -1481,6 +1482,8 @@ struct PositiveOfOnClick {
     - [滑动白块问题解决指导](resolve_sliding_white_blocks.md)
     - [相机分段式拍照性能提升实践](performance-camera-shot2see.md)
     - [小程序场景性能优化开发指导](performance-optimization-miniapp.md)
+    - [在线视频播放卡顿优化实践](online_video_playback_lags_practice.md)
+    - [音画同步最佳实践](audio-video-synchronization.md)
   - 性能工具
     - [性能分析工具CPU Profiler](application-performance-analysis.md)
     - [页面布局检查器ArkUI Inspector](arkUI-inspector.md)

@@ -13,19 +13,23 @@
  * limitations under the License.
  */
 
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import Constants from '../constants/Constants';
 
 /**
- * 投票组件，使用显示动画以及绘制组件实现
+ * 功能描述: 本示例介绍使用绘制组件中的Polygon组件配合使用显式动画以及borderRadius实现投票pk组件。
+ *
+ * 推荐场景: 需要投票pk的场景
+ *
+ * 核心组件:
+ * 1. Polygon
+ *
  * 实现步骤：
  * 1、使用Column绘制胶囊块图形，为实现胶囊块的切割效果以及投票后的比例变换，这里使用两个Colum分别绘制两个半个胶囊块拼接而成。
  * 2、使用绘制组件中的Polygon实现胶囊块中间被分割的效果。中间的间隙有两个状态：1、未投票时是个宽度比较大的平行四边形，且有PK两字；2、投票后是个宽度很窄的平行四边形，且PK两字消失。
  * 3、计算投票比例作为左右图形宽度，且定义动画效果。
  */
-@AppRouter({ name: "votingcomponent/VotingComponent" })
 @Component
-export struct VotingComponent {
+export struct VotingViewComponent {
   // 投票组件下方提示的内容
   @State notice: string = '点击上方按钮，选择你的观点';
   // 左选项的长度
@@ -176,7 +180,7 @@ export struct VotingComponent {
           // TODO：知识点3：使用绘制组件Polygon投票组件中间的平行四边形空隙效果
           Polygon()
             .points(this.points)
-            .fill($r("app.color.voting_component_pk"))
+            .fill((Color.White))
             .antiAlias(true)
             .width($r("app.integer.voting_component_polygon_width"))
             .height($r("app.integer.voting_component_polygon_height"))
@@ -215,6 +219,7 @@ export struct VotingComponent {
         }
       }
     }
+    .backgroundColor(Color.White)
     .height($r("app.string.voting_component_parent_column_height"))
     .width($r("app.string.voting_component_parent_column_width"))
     .justifyContent(FlexAlign.Center)

@@ -15,11 +15,10 @@
 
 import { display, mediaquery } from '@kit.ArkUI';
 import { logger } from '@ohos/utils';
+import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 
 import CommonConstants from '../common/constants/CommonConstants';
-
-import { MusicModel } from '../model/MusicModel';
-import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { MusicPlayerViewModel } from '../viewmodel/MusicPlayViewModel';
 
 /**
  * 播放器歌曲信息组件，包括歌名、歌手、歌曲封面、歌词
@@ -31,14 +30,16 @@ import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
  */
 @Component
 export struct MusicPlayerInfoComp {
-  // 音乐模型数据实例
-  @Prop musicModel: MusicModel;
   // 父组件单向绑定的屏幕状态
   @Prop @Watch('updateWithFoldStatus') curFoldStatus: display.FoldStatus;
   // 通知Navigation组件隐藏导航栏
   @Consume('isFullScreen') isFullScreen: boolean;
+  // 当前页面的vm实例
+  @Consume('musicPlayerViewModel') @Watch('onViewModelChanged') viewModel: MusicPlayerViewModel;
   // list控制器
   private lyricsScrollerCtrl: Scroller = new Scroller();
+  // 歌词展示索引
+  @State lyricsCurIndex: number = 0;
   // 当前是否横屏状态
   private isLandscape: boolean = false;
   // TODO：知识点：通过媒体查询监听显示屏幕横竖屏方向状态变更
@@ -127,6 +128,54 @@ export struct MusicPlayerInfoComp {
     }
   }
 
+  onViewModelChanged() {
+    const curMusiclyricsLine = this.viewModel.curMusiclyricsLine;
+    this.lyricsScrollerCtrl.scrollToIndex(curMusiclyricsLine, true, ScrollAlign.CENTER);
+  }
+
+  @Builder
+  lyricsInfoBuilder() {
+    Stack() {
+      Row() {
+        Text(this.getCurSeekTime())
+          .fontSize($r('app.integer.foldable_screen_cases_font_size_music_time'))
+          .alignSelf(ItemAlign.Start)
+      }
+      .width('90%')
+      .height(1)
+      .backgroundColor(Color.Gray)
+
+      /**
+       * TODO：高性能知识点：歌词列表数据较多，不需要全部渲染上屏，采用LazyForEach，仅渲染可视区域的歌词
+       * https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/performance/lazyforeach_optimization.md/
+       */
+      List({ space: 20, scroller: this.lyricsScrollerCtrl }) {
+        LazyForEach(this.viewModel.curMusicModel?.lyricsInfo, (lyricsLine: string, index: number) => {
+          ListItem() {
+            Text(lyricsLine)
+              .padding(5)
+              .textAlign(TextAlign.Center)
+              .fontColor(Color.White)
+              .backgroundColor(this.lyricsCurIndex === index ? Color.Gray : undefined)
+              .borderRadius(5)
+          }
+        })
+      }
+      .width('100%')
+      .height('100%')
+      .scrollBar(BarState.Off)
+      .animation(this.attrAniCfg)
+      .scrollSnapAlign(ScrollSnapAlign.CENTER)
+      .alignListItem(ListItemAlign.Center)
+      .onScrollIndex((start: number, end: number, center: number) => {
+        this.lyricsCurIndex = center;
+      })
+    }
+    .height(this.lyricsHeightPer)
+    .margin(this.lyricsMargin)
+    .alignContent(Alignment.Center)
+  }
+
   build() {
     Flex({ direction: this.curFlexDirection }) {
       Image($r('app.media.foldable_screen_cases_back'))
@@ -145,13 +194,13 @@ export struct MusicPlayerInfoComp {
         })
         .fillColor(Color.White)
       Column() {
-        Text(this.musicModel.title)
+        Text(this.viewModel.curMusicModel?.title)
           .fontSize($r('app.integer.foldable_screen_cases_font_size_music_title'))
           .fontColor(Color.White)
-        Text(this.musicModel.singer)
+        Text(this.viewModel.curMusicModel?.singer)
           .fontSize($r('app.integer.foldable_screen_cases_font_size_music_singer'))
           .fontColor(Color.White)
-        Image(this.musicModel.cover)
+        Image(this.viewModel.curMusicModel?.coverRes)
           .width(this.curImgSize)
           .height(this.curImgSize)
           .margin(20)
@@ -160,28 +209,9 @@ export struct MusicPlayerInfoComp {
           .draggable(false)
       }
       .width('100%')
-      .height('50%')
       .margin({ top: $r('app.integer.foldable_screen_cases_music_info_margin_top') })
 
-      /**
-       * TODO：高性能知识点：歌词列表数据较多，不需要全部渲染上屏，采用LazyForEach，仅渲染可视区域的歌词
-       * https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/performance/lazyforeach_optimization.md/
-       */
-      List({ space: 20, scroller: this.lyricsScrollerCtrl }) {
-        LazyForEach(this.musicModel.lyricsInfo, (lyricsLine: string) => {
-          ListItem() {
-            Text(lyricsLine)
-              .width('100%')
-              .textAlign(TextAlign.Center)
-              .fontColor(Color.White)
-          }
-        })
-      }
-      .width('100%')
-      .height(this.lyricsHeightPer)
-      .margin(this.lyricsMargin)
-      .scrollBar(BarState.Off)
-      .animation(this.attrAniCfg)
+      this.lyricsInfoBuilder()
     }
     .width('100%')
     .height(this.totalHeightPer)
@@ -251,5 +281,14 @@ export struct MusicPlayerInfoComp {
   updateWithOrientation(mediaQueryResult: mediaquery.MediaQueryResult): void {
     this.isLandscape = mediaQueryResult.matches;
     this.updateWithFoldStatus();
+  }
+
+  /**
+   * 歌词列表上展示当前手动滑到的词句所在的歌曲时间
+   * @returns {string}
+   */
+  getCurSeekTime(): string {
+    const curSeekTimeMs = this.viewModel.curMusicModel?.lyricsInfo.getTimeByIndex(this.lyricsCurIndex) || 0;
+    return this.viewModel.genTimeStr(curSeekTimeMs);
   }
 }

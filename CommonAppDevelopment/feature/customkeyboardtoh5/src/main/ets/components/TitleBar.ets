@@ -207,6 +207,10 @@ export struct WebTab {
     }
   }
 
+  aboutToDisappear(): void {
+    this.closeDialog();
+  }
+
   // 关闭弹窗
   closeDialog() {
     this.dialogClose = true;

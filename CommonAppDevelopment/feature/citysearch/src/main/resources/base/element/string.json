@@ -27,6 +27,14 @@
     {
       "name": "citysearch_only_show_ui",
       "value": "此样式仅为案例展示"
+    },
+    {
+      "name": "citysearch_one_percent",
+      "value": "100%"
+    },
+    {
+      "name": "citysearch_only_show_for_ux",
+      "value": "没有搜到相关城市信息~"
     }
   ]
 }
