@@ -97,11 +97,13 @@ export struct NewsDetailPage {
   private controllerSearch: SearchController = new SearchController(); // 初始化SearchController
   @State webHeight: number = 0; // Web组件高度
   @State isWebAtEnd: boolean = false; // web组件是否滚动到底部，ture到Web底部，false还未到底部。
+  @State commentState: boolean = false;
 
   // 评论输入弹窗
   dialogController: CustomDialogController | null = new CustomDialogController({
     builder: CommentInputDialog({
       textInComment: $textInComment,
+      commentState: $commentState,
       placeholder: '@' + this.replyUser, // 回复样式为：@回复人昵称
       publish: () => this.publishComment()
     }),
@@ -123,7 +125,7 @@ export struct NewsDetailPage {
     // 添加一条评论，包含评论id、头像、昵称、回复id、回复昵称、回复文本
     const comment: NewsCommentModel =
       new NewsCommentModel(uuid, $r('app.media.news_user_select'), this.curUser, this.replyId, this.replyUser,
-        this.textInComment, new NewsCommentData());
+        this.textInComment, new Date(), new NewsCommentData());
     // 通过回复id获取该评论的父评论
     const parentComment = this.commentList.getParentData(this.replyId);
     // 如果获取到了父评论，则将该评论加到父评论下
@@ -263,7 +265,8 @@ export struct NewsDetailPage {
             replyId: $replyId,
             replyUser: $replyUser,
             curUser: this.curUser,
-            dialogController: this.dialogController
+            dialogController: this.dialogController,
+            commentState: $commentState,
           })
         }
       }, (item: NewsCommentModel) => item.id.toString())

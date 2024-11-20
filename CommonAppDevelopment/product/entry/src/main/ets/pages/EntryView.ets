@@ -70,6 +70,7 @@ struct EntryView {
   @Provide('swiperDisplayCount') swiperDisplayCount: number = 1; // 首页swiper展示item数量
   @State privacyAgreementUri: string = 'privacyagreement/PrivacyAgreementComponent';
   @State sideBarIsShow: boolean = false;
+  @State isMarquee: boolean = false;
   private readonly statusBarAnimation: string = 'statusbaranimation/StatusBarAnimation';
   private readonly pageFlipPage: string = 'pageflip/PageFlip';
   private readonly miniPlayerAnimationPage: string = 'miniplayeranimation/MiniPlayerAnimation';
@@ -361,12 +362,21 @@ struct EntryView {
           .backgroundColor($r('app.color.nav_destination_title_image_background_color'))
 
           Text(this.getModuleTitle(name))
+            .maxLines(1)
             .fontWeight(FontWeight.Bold)
             .fontSize($r('app.integer.nav_destination_title_text_size'))
             .margin({ left: $r('app.integer.nav_destination_title_text_margin') })
             .width(AppStorage.get('isFoldable') ? $r('app.integer.nav_destination_title_text_foldable_width') :
             $r('app.integer.nav_destination_title_text_width'))
-            .textOverflow({ overflow: TextOverflow.Ellipsis })
+            .onDisAppear(()=>{
+              this.isMarquee = false;
+            })
+            .onAppear(() => {
+              setTimeout(() => {
+                this.isMarquee = true;
+              }, 5000)
+            })
+            .textOverflow(this.isMarquee ? { overflow: TextOverflow.MARQUEE } : { overflow: TextOverflow.None })
         }
 
         HelperView({ name: name })

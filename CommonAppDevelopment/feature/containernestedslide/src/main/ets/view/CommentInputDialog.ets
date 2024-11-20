@@ -36,6 +36,7 @@ export struct CommentInputDialog {
   controller?: CustomDialogController;
   // 发布接口，用于主页面更新评论数据
   publish: () => void = (): void => {};
+  @Link commentState: boolean;
 
   build() {
     Column() {
@@ -77,6 +78,7 @@ export struct CommentInputDialog {
               this.controller.close();
               this.textInComment = "";
               promptAction.showToast({ message: $r('app.string.container_nested_reply_success') });
+              this.commentState = true;
             }
           })
           .alignRules({
