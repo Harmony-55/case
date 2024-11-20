@@ -22,12 +22,11 @@ import fs from '@ohos.file.fs';
 import { logger } from '../../utils/Logger';
 import { PopupPosition } from '../model/PopupPosition';
 
+const TAG: string = '[PreviewWindowComponent]:';
+
 /**
  * 预览小窗口组件。
  */
-
-const TAG: string = '[WebPageSnapshot]:';
-
 @Component
 export struct PreviewWindowComponent {
   private context: Context = getContext(this);
@@ -208,11 +207,9 @@ export struct PreviewWindowComponent {
           left: Constants.BUTTON_BAR_PADDING,
           right: Constants.BUTTON_BAR_PADDING
         })
-        .backgroundColor($r('app.string.web_page_snap_shot_web_snap_button_backgrounp_color'))
         .width(Constants.SAVE_BUTTON_WIDTH)
 
       Button($r('app.string.web_page_snap_shot_web_snap_cancel'))
-        .backgroundColor($r('app.string.web_page_snap_shot_web_snap_button_backgrounp_color'))
         .width(Constants.BUTTON_WIDTH)
         .onClick(() => {
           // 恢复一切状态
@@ -249,7 +246,7 @@ export struct PreviewWindowComponent {
    */
   async saveSnapshot(result: SaveButtonOnClickResult) {
     // TODO: 知识点：使用SaveButton组件可以免申请权限，用户点击后，临时将文件存入系统目录
-    if (result === SaveButtonOnClickResult.SUCCESS) {
+    if (result == SaveButtonOnClickResult.SUCCESS) {
       const helper = photoAccessHelper.getPhotoAccessHelper(this.context);
       // 使用保存控件
       try {
@@ -264,6 +261,7 @@ export struct PreviewWindowComponent {
         };
         imagePackerApi.packing(this.mergedImage, packOpts).then((data) => {
           fs.writeSync(file.fd, data);
+          fs.closeSync(file.fd);
           logger.info(TAG, `Succeeded in packToFile`);
           promptAction.showToast({
             message: $r('app.string.web_page_snap_shot_web_snap_saved_to_album'),
@@ -276,6 +274,11 @@ export struct PreviewWindowComponent {
         const err: BusinessError = error as BusinessError;
         logger.error(TAG, `Failed to save photo. Error code is ${err.code}, message is ${err.message}`);
       }
+    } else {
+      // 设置权限失败
+      promptAction.showToast({
+        message: $r('app.string.web_page_snap_shot_web_snap_saved_to_album_fail')
+      })
     }
     this.closeSnapPopup();
   }
