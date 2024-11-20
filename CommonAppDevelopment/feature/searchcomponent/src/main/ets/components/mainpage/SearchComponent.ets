@@ -470,7 +470,6 @@ export struct SearchComponent {
         .backgroundColor('#E7E9E8')
         .borderRadius($r('app.integer.search_component_search_border_radius'))
     }
-    .width('100%')
     // TODO：知识点：通过bindContentCover属性为组件绑定全屏模态页面，在组件插入和删除时可通过设置转场参数ModalTransition显示过渡动效
     .bindContentCover(this.isSearchPageShow, this.searchPage(), {
       modalTransition: ModalTransition.NONE,

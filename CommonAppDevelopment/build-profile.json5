@@ -672,6 +672,10 @@
     {
       "name": "decodeheifimage",
       "srcPath": "./feature/decodeheifimage"
+    },
+    {
+      "name": "privacyagreement",
+      "srcPath": "./feature/privacyagreement",
     }
   ]
 }

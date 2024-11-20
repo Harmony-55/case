@@ -22,6 +22,7 @@ import { HomePageSwiper } from '../view/HomePageSwiper';
 import { display, promptAction, window } from '@kit.ArkUI';
 import { emitter } from '@kit.BasicServicesKit';
 import { deviceInfo } from '@kit.BasicServicesKit';
+import { common } from '@kit.AbilityKit';
 
 const CANCEL_ROUTE_TITLE: string[] =
   ['mediafullscreen/MediaFullScreen', 'fitfordarkmode/FitForDarkMode',
@@ -45,8 +46,11 @@ export const FULL_SCREEN_ROUTE = ['foldablescreencases/MusicPlayerPage', 'mediaf
 
 const LAYOUT_WEIGHT: number = 1; // layoutWeight值
 let storage = LocalStorage.getShared(); // 从卡片处点击时获取的LocalStorage
+const PRIVACY_AGREEMENT = '隐私协议';
+const USER_AGREEMENT = '用户协议';
 
-@Entry(storage) // 获取从卡片处点击时的LocalStorage，用于跳转具体案例名称
+@Entry(storage)
+  // 获取从卡片处点击时的LocalStorage，用于跳转具体案例名称
 @Component
 struct EntryView {
   @LocalStorageLink('formNavigationRouter') formRouter: string = '';
@@ -64,6 +68,8 @@ struct EntryView {
   };
   @StorageProp('enterRouteName') enterRouteName: string = '';
   @Provide('swiperDisplayCount') swiperDisplayCount: number = 1; // 首页swiper展示item数量
+  @State privacyAgreementUri: string = 'privacyagreement/PrivacyAgreementComponent';
+  @State sideBarIsShow: boolean = false;
   @State isMarquee: boolean = false;
   private readonly statusBarAnimation: string = 'statusbaranimation/StatusBarAnimation';
   private readonly pageFlipPage: string = 'pageflip/PageFlip';
@@ -138,6 +144,14 @@ struct EntryView {
 
   // 侧滑返回拦截功能：用于首页侧滑返回时，需在1秒内侧滑两次才能退出应用
   onBackPress(): boolean {
+    if (this.sideBarIsShow) {
+      animateTo({
+        duration: 300
+      }, () => {
+        this.sideBarIsShow = false;
+      })
+      return true;
+    }
     // 若子路由还发生了跳转先返回再退出应用
     if (this.pageStack.size() > 0) {
       DynamicsRouter.popAppRouter();
@@ -366,6 +380,8 @@ struct EntryView {
         }
 
         HelperView({ name: name })
+          .visibility(this.getModuleTitle(name) === PRIVACY_AGREEMENT || this.getModuleTitle(name) === USER_AGREEMENT ?
+          Visibility.None : Visibility.Visible)
       }
       .height($r('app.integer.nav_destination_title_height'))
       .layoutWeight(LAYOUT_WEIGHT)
@@ -381,6 +397,25 @@ struct EntryView {
     .width('100%')
   }
 
+  // 侧边栏遮罩层
+  @Builder
+  OverlayNode() {
+    Row() {
+    }
+    .onClick(() => {
+      animateTo({
+        duration: 300
+      }, () => {
+        this.sideBarIsShow = false;
+      })
+    })
+    .visibility(this.sideBarIsShow ? Visibility.Visible : Visibility.Hidden)
+    .width('100%')
+    .height('120%')
+    .backgroundColor(Color.Black)
+    .opacity(0.3)
+  }
+
   /**
    * 获取当前页面name
    * @param name 模块路由信息
@@ -392,36 +427,120 @@ struct EntryView {
         return waterFlowData[index].name;
       }
     }
+    if (name === this.privacyAgreementUri) {
+      let value: string | undefined = AppStorage.get('agreementTitle');
+      return value!;
+    }
     return null;
   }
 
   build() {
     Stack() {
-      Navigation(this.pageStack) {
-        // 使用规避手段增加外层嵌套，待系统问题修复后去除
+      SideBarContainer(SideBarContainerType.Overlay) {
         Column() {
-          // 首页搜索组件
-          SearchComponent()
-          Scroll() {
-            Column() {
-              // 首页轮播图组件
-              HomePageSwiper()
-              // 首页列表组件
-              FunctionalScenes({ listData: this.listData })
-            }
+          Column({ space: 16 }) {
+            Button($r('app.string.privacy_agreement'))
+              .width('100%')
+              .backgroundColor(Color.White)
+              .fontColor(Color.Black)
+              .onClick(() => {
+                animateTo({
+                  duration: 300
+                }, () => {
+                  this.sideBarIsShow = false;
+                })
+                let context = getContext() as common.UIAbilityContext
+                context.resourceManager.getStringValue($r('app.string.privacy_agreement')).then((data) => {
+                  AppStorage.setOrCreate('agreementTitle', data)
+                  FoldableRouter.pushUri('privacyagreement/PrivacyAgreementComponent', '');
+                })
+              })
+
+            Button($r('app.string.user_agreement'))
+              .width('100%')
+              .backgroundColor(Color.White)
+              .fontColor(Color.Black)
+              .onClick(() => {
+                animateTo({
+                  duration: 300
+                }, () => {
+                  this.sideBarIsShow = false;
+                })
+                let context = getContext() as common.UIAbilityContext
+                context.resourceManager.getStringValue($r('app.string.user_agreement')).then((data) => {
+                  AppStorage.setOrCreate('agreementTitle', data)
+                  FoldableRouter.pushUri('privacyagreement/PrivacyAgreementComponent', '');
+                })
+              })
           }
-          .width('100%')
-          .height('100%')
-          .scrollBar(BarState.Off)
-          .scrollable(ScrollDirection.Vertical)
+
+          Text($r('app.string.cases_version_number'))
+            .fontSize($r('app.integer.nav_destination_title_padding'))
+            .opacity(0.7)
         }
+        .justifyContent(FlexAlign.SpaceBetween)
+        .padding({
+          left: $r('app.integer.nav_destination_title_padding'),
+          right: $r('app.integer.nav_destination_title_padding'),
+          top: $r('app.integer.advertising_page_font_size'),
+          bottom: $r('app.integer.advertising_page_font_size')
+        })
+        .backgroundColor($r('app.color.advertising_backgroundColor'))
+        .width('100%')
+        .height('100%')
+
+        Navigation(this.pageStack) {
+          // 使用规避手段增加外层嵌套，待系统问题修复后去除
+          Column() {
+            Row() {
+              // 首页搜索组件
+              SearchComponent()
+
+              Image($r('app.media.ic_public_drawer_filled'))
+                .width($r('app.integer.advertising_page_font_size'))
+                .height($r('app.integer.advertising_page_font_size'))
+                .onClick(() => {
+                  animateTo({
+                    duration: 300
+                  }, () => {
+                    this.sideBarIsShow = true
+                  })
+                })
+            }
+            .justifyContent(FlexAlign.SpaceBetween)
+            .padding({
+              left: $r('app.integer.search_component_search_foldable_padding1'),
+              right: $r('app.integer.search_component_search_foldable_padding1')
+            })
+            .width('100%')
+
+            Scroll() {
+              Column() {
+                // 首页轮播图组件
+                HomePageSwiper()
+                // 首页列表组件
+                FunctionalScenes({ listData: this.listData })
+              }
+            }
+            .width('100%')
+            .height('100%')
+            .scrollBar(BarState.Off)
+            .scrollable(ScrollDirection.Vertical)
+          }
+        }
+        .overlay(this.OverlayNode())
+        .backgroundColor($r('app.color.main_background_color'))
+        .hideTitleBar(true)
+        .navBarWidth($r('app.string.entry_half_size'))
+        .hideNavBar(this.isFullScreen)
+        .navDestination(this.pageMap)
+        .mode(this.navigationMode)
       }
-      .backgroundColor($r('app.color.main_background_color'))
-      .hideTitleBar(true)
-      .navBarWidth($r('app.string.entry_half_size'))
-      .hideNavBar(this.isFullScreen)
-      .navDestination(this.pageMap)
-      .mode(this.navigationMode)
+      .sideBarWidth(180)
+      .showSideBar($$this.sideBarIsShow)
+      .showControlButton(false)
+      .sideBarPosition(SideBarPosition.End)
+
 
       // 全局状态保留能力弹窗
       GlobalStateDialog()

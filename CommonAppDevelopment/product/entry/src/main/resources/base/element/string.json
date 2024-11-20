@@ -87,6 +87,18 @@
     {
       "name": "widget_message_content",
       "value": "getData"
+    },
+    {
+      "name": "cases_version_number",
+      "value": "我的开发案例 version：1.0.0"
+    },
+    {
+      "name": "privacy_agreement",
+      "value": "隐私协议"
+    },
+    {
+      "name": "user_agreement",
+      "value": "用户协议"
     }
   ]
 }

@@ -1526,6 +1526,20 @@
               "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用zlib.compressfile接口在worker子线程中进行文件压缩。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/compressfile/README.md\n       */",
               "napi": false
             }
+          },
+          {
+            "name": "用户隐私协议案例",
+            "id": "165",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/privacy_agreement.gif",
+            "description": "本示例主要介绍使用web组件实现隐私协议与用户协议的展示。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/privacyagreement/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "PrivacyAgreementComponent()",
+              "importCode": "import { PrivacyAgreementComponent } from 'privacyagreement';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用web组件加载用户协议、隐私协议等场景。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/privacyagreement/README.md\n       */",
+              "napi": false
+            }
           }
         ]
       },
