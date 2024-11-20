@@ -160,7 +160,6 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.immersive'), '沉浸式适配案例', 'immersive/ImmersiveView', 'UI布局', 156, 1),
   new SceneModuleInfo($r('app.media.container_nested_slide'), 'Scroll容器嵌套多种组件事件处理案例', 'containernestedslide/NewsDetailPageComponent', 'UI布局', 157, 4),
   new SceneModuleInfo($r('app.media.share_image'), '图片分享案例', 'shareimagepage/ShareImagePage', '其他', 159, 3, $r("app.media.swiper_share_image")),
-  new SceneModuleInfo($r('app.media.component_instance_shared_in_pages'), '地图大头针弹窗案例', 'mapthumbtack/AddressPopUpComponent', '其他', 154, 3),
   new SceneModuleInfo($r('app.media.background_blur'), '背景模糊效果的自定义TabBar实现案例', 'backgroundblur/BackgroundBlurView', 'UI布局', 158, 2),
   new SceneModuleInfo($r('app.media.pip_window'), '视频悬浮窗', 'pipwindow/PipWindowView', '其他', 161, 2, $r("app.media.swiper_pip_window")),
   new SceneModuleInfo($r('app.media.clock_in'), '地图定位打卡案例', 'clockin/ClockInPage', '其他', 162, 2, $r("app.media.swiper_clock_in")),
