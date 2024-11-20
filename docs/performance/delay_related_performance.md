@@ -271,3 +271,8 @@ APP_LIST_FLING终点视为滑动停止后，图片加载完成即页面不再发
 - 由于状态变量变化，将与状态变量关联的组件都标记为脏节点。
 - 重新测量和布局所有的脏节点。
 - 将结果进行序列化后传给渲染服务做合成显示。
+
+
+## 相关示例
+
+[ArrayBuffer序列化和转移示例代码](../../test/performance/delay_related_performance)
