@@ -171,6 +171,10 @@
     {
       "name": "widget_describe_fontsize",
       "value": 15
+    },
+    {
+      "name": "search_component_search_foldable_padding1",
+      "value": 16
     }
   ]
 }

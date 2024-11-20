@@ -309,6 +309,8 @@
     "@ohos/clockin": "file:../../feature/clockin",
     // 文件压缩案例
     "@ohos/compressfile": "file:../../feature/compressfile",
+    // 用户隐私协议
+    "@ohos/privacyagreement": "file:../../feature/privacyagreement",
     // HEIF软解码器案例
     "@ohos/decodeheifimage": "file:../../feature/decodeheifimage",
 
