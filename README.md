@@ -92,6 +92,12 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 **下面是详细的案例列表：**
 
+#### 165.用户隐私协议案例（1108更新）
+
+本示例介绍使用web组件加载用户协议、隐私协议等场景。该场景多用于应用类协议展示。[详细说明文档](./CommonAppDevelopment/feature/privacyagreement/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/privacy_agreement.gif" width="200">
+
 #### 164.文件压缩案例（1108更新）
 
 本示例介绍在[Worker](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-worker-V5#onmessage9)子线程使用[@ohos.zlib](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-zlib-V5)

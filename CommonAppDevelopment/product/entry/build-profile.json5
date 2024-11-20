@@ -171,6 +171,7 @@
           "@ohos/pipwindow",
           "@ohos/clockin",
           "@ohos/compressfile",
+          "@ohos/privacyagreement",
           "@ohos/decodeheifimage"
         ]
       }
