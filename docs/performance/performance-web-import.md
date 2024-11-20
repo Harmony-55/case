@@ -1223,6 +1223,7 @@ runJS.html作为应用前端页面：
 
 经过多轮测试，可以得出从点击原生button到h5触发runJSRetStr方法，耗时约2ms~6ms。
 
+[NDK接口实现JSBridge通信Demo工程](../../test/performance/web_import/WebImportJSBridge)
 
 **总结**
 
