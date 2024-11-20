@@ -124,7 +124,6 @@ export struct CommentPage {
           top: $r('app.integer.container_nested_column_padding_top')
         })
         .alignItems(HorizontalAlign.Start)
-
       }
       .alignItems(VerticalAlign.Top)
       .width("100%")
@@ -137,7 +136,6 @@ export struct CommentPage {
               .objectFit(ImageFit.Contain)
               .width($r('app.integer.container_nested_img_width_height'))
               .height($r('app.integer.container_nested_img_width_height'))
-              .margin({ bottom: $r('app.integer.container_nested_img_margin_bottom') })
             Column({ space: CommonConstants.SPACE_6 }) {
               Row() {
                 Text(reply.user)
@@ -201,7 +199,7 @@ export struct CommentPage {
           .width("100%")
           .margin({
             bottom: $r('app.integer.container_nested_row_margin_bottom'),
-            top: $r('app.integer.container_nested_root_column_margin_top')
+            top: $r('app.integer.container_nested_row_margin_top')
           })
         }, (item: NewsCommentModel) => item.id.toString())
       }
@@ -209,7 +207,6 @@ export struct CommentPage {
         left: $r('app.integer.container_nested_root_column_margin_left'),
         top: $r('app.integer.container_nested_root_column_margin_top')
       })
-      .alignItems(HorizontalAlign.Start)
     }
     .width("100%")
   }
