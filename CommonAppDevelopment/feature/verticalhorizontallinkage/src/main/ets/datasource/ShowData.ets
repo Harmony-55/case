@@ -13,8 +13,20 @@
  * limitations under the License.
  */
 
+import {BasicDataSource} from './DataSource'
+
 // 页面展示数据类型
 export class ShowData {
+  // 车型的不同部件
+  sticky: string = '';
+  // 不同部件对应的详细参数
+  sub: BasicDataSource<PartInfo> = new BasicDataSource();
+  // 每一个部件对应的控制器数组，与详细参数一一对应
+  scrollerArray: Scroller[] = [];
+}
+
+// car.json文件读取后内容的数据类型
+export class CarTypeData {
   // 车型的不同部件
   sticky: string = '';
   // 不同部件对应的详细参数
