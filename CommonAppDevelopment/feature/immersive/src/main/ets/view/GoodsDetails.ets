@@ -49,7 +49,7 @@ export struct GoodsDetails {
         Row() {
           Button($r('app.string.immersive_add_cart'))
             .height($r('app.string.immersive_vp_30'))
-            .width($r('app.string.immersive_vp_90'))
+            .fontSize($r('app.string.immersive_vp_15'))
             .linearGradient({
               angle: 90,
               colors: [[$r('app.color.immersive_buttonColor'), 0.5], [$r('app.color.immersive_orange'), 1.0]]
@@ -62,7 +62,7 @@ export struct GoodsDetails {
 
           Button($r('app.string.immersive_settlement'))
             .height($r('app.string.immersive_vp_30'))
-            .width($r('app.string.immersive_vp_90'))
+            .fontSize($r('app.string.immersive_vp_15'))
             .linearGradient({
               angle: 90,
               colors: [[$r('app.color.immersive_buttonColor'), 0.5], [$r('app.color.immersive_orange'), 1.0]]
@@ -123,13 +123,13 @@ struct ProductInfo {
       Column({ space: COLUMN_SPACE }) {
         Row() {
           Text(this.item.price)// 动态设置组件样式
-            .fontSize(30)
+            .fontSize($r('app.string.immersive_vp_30'))
             .fontColor($r('app.color.immersive_orange'))
             .fontWeight(FontWeight.Bolder)
 
           Text($r('app.string.immersive_sold'))
             .fontColor(Color.Gray)
-            .fontSize(15)
+            .fontSize($r('app.string.immersive_vp_15'))
             .fontWeight(FontWeight.Normal);
         }
         .width($r('app.string.immersive_max_size'))
@@ -137,7 +137,7 @@ struct ProductInfo {
 
         Row() {
           Text($r('app.string.immersive_full_reduction'))
-            .fontSize(15)
+            .fontSize($r('app.string.immersive_vp_15'))
             .fontColor($r('app.color.immersive_orange'))
             .textAlign(TextAlign.Center)
             .border({
@@ -158,13 +158,13 @@ struct ProductInfo {
         .width($r('app.string.immersive_max_size'))
 
         Text(this.item.title)
-          .fontSize(20)
+          .fontSize($r('app.string.immersive_vp_20'))
           .fontWeight(FontWeight.Bold)
           .fontColor($r('sys.color.ohos_id_counter_title_font_color'))
 
         Text($r('app.string.immersive_commodity_model'))
           .fontColor(Color.Gray)
-          .fontSize(20)
+          .fontSize($r('app.string.immersive_vp_20'))
           .fontWeight(FontWeight.Normal)
           .onClick(() => {
             this.dialogController?.open();
