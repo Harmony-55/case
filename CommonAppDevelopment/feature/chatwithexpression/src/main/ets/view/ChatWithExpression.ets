@@ -141,7 +141,6 @@ export struct ChatWithExpressionComponent {
           // 200毫秒之后执行
           setTimeout(async () => {
             this.isFaceDlgOpen = true;
-            this.scroller.scrollToIndex(this.msgNums - 1);
           }, DELAY_TIME)
         }
       })
@@ -231,7 +230,7 @@ export struct ChatWithExpressionComponent {
       this.controllerRich.deleteSpans();
       this.controllerRich.setCaretOffset(-1);
     }
-    this.scroller.scrollToIndex(this.msgNums - 1);
+    this.scroller.scrollEdge(Edge.Bottom);
   }
 
   build() {
@@ -252,6 +251,10 @@ export struct ChatWithExpressionComponent {
           }
         })
       }
+      .onAreaChange(() => {
+        // 控制列表滚动条到底部
+        this.scroller.scrollEdge(Edge.Bottom);
+      })
       .alignSelf(ItemAlign.End)
       .align(Alignment.End)
       .listDirection(Axis.Vertical)
@@ -289,7 +292,6 @@ export struct ChatWithExpressionComponent {
           .onClick(async () => {
             this.isFaceDlgOpen = false;
             this.isFaceClick = false;
-            this.scroller.scrollToIndex(this.msgNums - 1);
           })
         // 表情功能
         Image($r('app.media.express'))
@@ -309,7 +311,6 @@ export struct ChatWithExpressionComponent {
               } else {
                 this.isFaceDlgOpen = false;
               }
-              this.scroller.scrollToIndex(this.msgNums - 1);
             } else {
               // 系统软键盘打开状态下先关闭软键盘再延迟打开
               this.isFaceClick = true;
@@ -369,6 +370,10 @@ export struct ChatWithExpressionComponent {
         }
       }
     }
+    .onClick(() => {
+      // 点击收起键盘
+      inputMethod.getController().stopInputSession();
+    })
     .backgroundColor($r('app.color.chat_with_expression_message_body_background'))
     .height($r('app.string.chat_with_expression_layout_100'))
   }
