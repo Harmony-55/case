@@ -19,39 +19,33 @@ import { MusicInfo } from '../../model/MusicModel';
  * 通用常量
  */
 export default class CommonConstants {
-  static readonly TEST_MUSIC_INFO = {
-    title: '后来',
-    cover: 'cover_first.webp',
-    singer: '刘若英',
-    duration: 341000,
-    res: 'houlai.mp3',
-    lrcRes: 'houlai.lrc',
-  } as MusicInfo;
-
+  /**
+   * 歌曲列表数据
+   */
   static readonly MUSIC_INFO_ARR: Array<MusicInfo> = [
     {
-      title: '后来',
+      title: '鸿蒙天空NO.1',
       cover: 'cover_first.webp',
-      singer: '刘若英',
+      singer: '九州客',
       duration: 341000,
-      res: 'houlai.mp3',
-      lrcRes: 'houlai.lrc',
+      res: 'music.mp3',
+      lrcRes: 'lyrics.lrc',
     } as MusicInfo,
     {
-      title: '后来',
-      cover: 'cover_second.jpg',
-      singer: '刘若英',
+      title: '鸿蒙天空NO.2',
+      cover: 'cover_second.webp',
+      singer: '九州客',
       duration: 341000,
-      res: 'houlai.mp3',
-      lrcRes: 'houlai.lrc',
+      res: 'music.mp3',
+      lrcRes: 'lyrics.lrc',
     } as MusicInfo,
     {
-      title: '后来',
-      cover: 'cover_third.jpg',
-      singer: '刘若英',
+      title: '鸿蒙天空NO.3',
+      cover: 'cover_third.webp',
+      singer: '九州客',
       duration: 341000,
-      res: 'houlai.mp3',
-      lrcRes: 'houlai.lrc',
+      res: 'music.mp3',
+      lrcRes: 'lyrics.lrc',
     } as MusicInfo
   ]
 
