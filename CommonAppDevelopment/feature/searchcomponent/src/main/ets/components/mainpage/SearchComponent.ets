@@ -243,10 +243,10 @@ export struct SearchComponent {
 
         // TODO：知识点：使用搜索框组件，不需要自己进行封装搜索样式
         Search({ value: this.searchContext, placeholder: $r('app.string.search_component_search_placeholder') })
+          .width($r('app.integer.search_component_search_input_width'))
           .textFont({ weight: 500 })
           .searchButton('搜索', { fontSize: $r('app.integer.search_component_search_button_text_size') })
           .defaultFocus(true)// 默认获取焦点拉起键盘
-          .backgroundColor($r('app.string.search_component_search_background_color'))
           .onChange((value: string) => {
             this.searchFunc(value, this.categoryName);
             this.searchInput = value;
