@@ -246,7 +246,7 @@ export struct PreviewWindowComponent {
    */
   async saveSnapshot(result: SaveButtonOnClickResult) {
     // TODO: 知识点：使用SaveButton组件可以免申请权限，用户点击后，临时将文件存入系统目录
-    if (result == SaveButtonOnClickResult.SUCCESS) {
+    if (result === SaveButtonOnClickResult.SUCCESS) {
       const helper = photoAccessHelper.getPhotoAccessHelper(this.context);
       // 使用保存控件
       try {

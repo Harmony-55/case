@@ -137,7 +137,12 @@ export struct WebPageSnapshotPage {
               this.webHeight = newValue.height as number;
               logger.debug(TAG, `Web component width: ${this.webWidth}, height: ${this.webHeight}`);
             })
-            .onPageEnd(() => {})
+            .onPageEnd(() => {
+              promptAction.showToast({
+                message: Constants.FINISH_LOAD_PROMPT,
+                duration: Constants.FINISH_PROMPT_DURATION
+              });
+            })
             .onOverScroll((event) => {
               if (event?.yOffset > 0) {
                 this.WebTouchBottom = true
@@ -260,10 +265,6 @@ export struct WebPageSnapshotPage {
         logger.error(TAG,
           `Run script to get web page size failed. ErrorCode: ${err.code}, Message: ${err.message}`);
       }
-    });
-    promptAction.showToast({
-      message: Constants.FINISH_LOAD_PROMPT,
-      duration: Constants.FINISH_PROMPT_DURATION
     });
   }
 
