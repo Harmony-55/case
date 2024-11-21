@@ -50,8 +50,8 @@ export default function searchCaseClickIn(CaseName: string) {
     await driver.delayMs(2000)
 
     // 点击案例进入页面
-    let statusBarAnimation = await driver.findComponents(ON.text(CaseName, MatchPattern.CONTAINS))
-    await statusBarAnimation[1].click()
+    let searchResult = await driver.findComponent(ON.id('itemId'));
+    await searchResult.click()
     logger.info(TAG, `${CaseName}_Find click`)
     await driver.delayMs(1000)
     logger.info(TAG, `${CaseName}_Find end`)
