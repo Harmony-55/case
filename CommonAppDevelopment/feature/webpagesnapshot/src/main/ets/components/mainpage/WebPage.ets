@@ -138,25 +138,6 @@ export struct WebPageSnapshotPage {
               logger.debug(TAG, `Web component width: ${this.webWidth}, height: ${this.webHeight}`);
             })
             .onPageEnd(() => {
-              const SCRIPT = '[document.documentElement.scrollWidth, document.documentElement.scrollHeight]';
-              this.webviewController.runJavaScriptExt(SCRIPT).then((result) => {
-                try {
-                  switch (result.getType()) {
-                    case webview.JsMessageType.ARRAY:
-                      this.h5Width = (result.getArray() as number[])[0]; // 单位是vp
-                      this.h5Height = (result.getArray() as number[])[1];
-                      logger.info(TAG, `h5Width = ${this.h5Width}, h5Height = ${this.h5Height}`);
-                      break;
-                    default:
-                      logger.error(TAG, `Get web page size tyep error.`);
-                      break;
-                  }
-                } catch (e) {
-                  const err = e as BusinessError;
-                  logger.error(TAG,
-                    `Run script to get web page size failed. ErrorCode: ${err.code}, Message: ${err.message}`);
-                }
-              });
               promptAction.showToast({
                 message: Constants.FINISH_LOAD_PROMPT,
                 duration: Constants.FINISH_PROMPT_DURATION
@@ -200,6 +181,8 @@ export struct WebPageSnapshotPage {
    * 截图函数。
    */
   async snapShot() {
+    // 获取Web页面尺寸
+    this.getWebSize();
     // 截图前的状态初始化
     await this.beforeSnapshot();
     // TODO: 性能知识点: 使用Canvas离屏绘制在缓冲区拼接截图
@@ -258,6 +241,31 @@ export struct WebPageSnapshotPage {
     this.mergedImage = offCanvasCtx.getPixelMap(0, 0, this.h5Width, this.h5Height);
     // 拼接之后修改可动画变量
     this.afterGeneratorImage();
+  }
+
+  /**
+   * 截图前获取尺寸
+   */
+  getWebSize() {
+    const SCRIPT = '[document.documentElement.scrollWidth, document.documentElement.scrollHeight]';
+    this.webviewController.runJavaScriptExt(SCRIPT).then((result) => {
+      try {
+        switch (result.getType()) {
+          case webview.JsMessageType.ARRAY:
+            this.h5Width = (result.getArray() as number[])[0]; // 单位是vp
+            this.h5Height = (result.getArray() as number[])[1];
+            logger.info(TAG, `h5Width = ${this.h5Width}, h5Height = ${this.h5Height}`);
+            break;
+          default:
+            logger.error(TAG, `Get web page size tyep error.`);
+            break;
+        }
+      } catch (e) {
+        const err = e as BusinessError;
+        logger.error(TAG,
+          `Run script to get web page size failed. ErrorCode: ${err.code}, Message: ${err.message}`);
+      }
+    });
   }
 
   /**

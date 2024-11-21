@@ -57,6 +57,10 @@
       "value": "已保存至相册。"
     },
     {
+      "name": "web_page_snap_shot_web_snap_saved_to_album_fail",
+      "value": "设置权限失败"
+    },
+    {
       "name": "web_page_snap_shot_web_snap_button_backgrounp_color",
       "value": "#FFCFCFCF"
     },
@@ -123,6 +127,10 @@
     {
       "name": "web_page_snap_shot_list_divider_start_end_margin",
       "value": "20"
+    },
+    {
+      "name": "save_permission",
+      "value": "保存到相册权限"
     },
     {
       "name": "print_permission",
