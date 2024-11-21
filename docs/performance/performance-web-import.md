@@ -2081,6 +2081,8 @@ Web({src: $rawfile('index.html'),controller: this.controller})
 
 步骤2.H5侧调用JSBridge函数与反例中一致
 
+[异步JSBridge调用Demo工程](../../test/performance/web_import/WebImportSyncJSBridge/)
+
 **总结**
 
 ![img.png](images/web_jsbridge_async_compare.png)
