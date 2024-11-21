@@ -396,6 +396,7 @@ export struct SearchComponent {
             .width('100%')
             .alignItems(HorizontalAlign.Start)
           }
+          .id('itemId')
           .width('100%')
           .margin({ top: $r('app.string.search_component_search_history_text_padding_margin1') })
           .onClick(() => {
