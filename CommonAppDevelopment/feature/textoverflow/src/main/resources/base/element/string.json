@@ -38,7 +38,7 @@
     },
     {
       "name": "text_flow_reply",
-      "value": "回复"
+      "value": "回复 >"
     },
     {
       "name": "text_flow_cur_user",
@@ -50,7 +50,7 @@
     },
     {
       "name": "text_flow_time_place",
-      "value": "昨天23:24·杭州"
+      "value": "刚刚·杭州"
     },
     {
       "name": "text_flow_reply_success",
