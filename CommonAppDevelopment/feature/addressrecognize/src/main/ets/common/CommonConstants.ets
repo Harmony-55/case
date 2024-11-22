@@ -32,4 +32,6 @@ export class CommonConstants {
   static readonly SPACE_GAP_2 = 2;
   //动画过渡时长
   static readonly ANIMATION_DURATION = 200;
+
+  static readonly DEFAULT_TEXT: string = '粘贴文本到此处，将自动识别收货信息 例：涛涛，18888888888，浙江省杭州市西湖区某小区';
 }

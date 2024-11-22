@@ -38,7 +38,7 @@
     },
     {
       "name": "addressrecognize_address_placeholder",
-      "value": "粘贴文本到此处，将自动识别收货信息 例：涛涛，139********，浙江省杭州市西湖区某小区"
+      "value": "粘贴文本到此处，将自动识别收货信息 例：涛涛，18888888888，浙江省杭州市西湖区某小区"
     },
     {
       "name": "addressrecognize_recognize_image_button",
@@ -135,6 +135,10 @@
     {
       "name": "addressrecognize_default_address",
       "value": "默认地址"
+    },
+    {
+      "name": "addressrecognize_undeveloped_feature",
+      "value": "功能暂未实现"
     }
   ]
 }
