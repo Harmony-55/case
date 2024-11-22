@@ -16,6 +16,7 @@
 /**
  * 地址类
  */
+@Observed
 export class Address {
   name?: string;
   phone?: string;
