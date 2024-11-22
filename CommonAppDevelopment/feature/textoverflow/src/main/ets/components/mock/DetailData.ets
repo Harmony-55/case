@@ -25,6 +25,8 @@ export function mockData(): CommentData {
   commentList.pushData(new CommentModel("5", $r('app.media.user_select'), '东边有个塔玛，西边有个喇嘛', '', '', '国产鞋就是好，穿上脚也不酸了，腿也不疼了，饭都能多吃2碗', new CommentData()))
   commentList.pushData(new CommentModel("7", $r('app.media.user_select'), '天青色等烟雨而我在等你', '', '', '给好评是因为想让大家看到，其实很烂，大家不要买', new CommentData()))
   commentList.pushData(new CommentModel("8", $r('app.media.user_select'), '大事不妙了', '', '', '给好评是因为想让大家看到，其实很烂，大家不要买', new CommentData()))
+  commentList.pushData(new CommentModel("9", $r('app.media.user_select'), '小猫带耳机', '', '', '买一双，还可以。', new CommentData()))
+  commentList.pushData(new CommentModel("9", $r('app.media.user_select'), '小狗旺旺', '', '', '好穿，还可以。', new CommentData()))
   return commentList;
 }
 

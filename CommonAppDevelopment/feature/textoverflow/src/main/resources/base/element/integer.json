@@ -201,6 +201,14 @@
       "value": 25
     },
     {
+      "name": "text_flow_url_margin_top",
+      "value": 10
+    },
+    {
+      "name": "text_flow_url_margin_left",
+      "value": 15
+    },
+    {
       "name": "text_flow_reply_margin_left",
       "value": 10
     },
@@ -214,6 +222,10 @@
     },
     {
       "name": "text_flow_row_margin_bottom",
+      "value": 10
+    },
+    {
+      "name": "text_flow_row_margin_top",
       "value": 10
     },
     {

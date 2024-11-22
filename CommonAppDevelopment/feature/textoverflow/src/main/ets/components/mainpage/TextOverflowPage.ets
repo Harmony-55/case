@@ -104,76 +104,84 @@ export struct TextOverflowPageComponent {
   }
 
   build() {
-    Column() {
+    RelativeContainer() {
       Row() {
         Text($r('app.string.text_flow_color_evaluate'))
           .fontSize($r('app.integer.text_flow_text_sixteen'))
           .fontWeight(FONT_WEIGHT_FIVE_HUNDRED)
           .onClick(() => {
-              promptAction.showToast({ message: $r('app.string.text_flow_prompt_text') })
+            promptAction.showToast({ message: $r('app.string.text_flow_prompt_text') })
           })
-        Row() {
-          Text($r('app.string.text_flow_color_ninety_nine_percent'))
-            .fontSize($r('app.integer.text_flow_font_size'))
-            .fontWeight(FONT_WEIGHT_FOUR_HUNDRED)
-            .fontColor($r('app.color.text_flow_color_red'))
-            .onClick(() => {
-              promptAction.showToast({ message: $r('app.string.text_flow_prompt_text') })
-            })
-          Text($r('app.string.text_flow_color_praise'))
-            .fontSize($r('app.integer.text_flow_font_size'))
-            .fontWeight(FONT_WEIGHT_FOUR_HUNDRED)
-            .fontColor($r('app.color.text_flow_color_blank'))
-            .padding({ right: $r('app.integer.text_flow_text_padding_right') })
-            .onClick(() => {
-              promptAction.showToast({ message: $r('app.string.text_flow_prompt_text') })
-            })
-          Image($r('app.media.right'))
-            .width($r('app.integer.text_flow_img_width'))
-            .height($r('app.integer.text_flow_img_height'))
-            .onClick(() => {
-              promptAction.showToast({ message: $r('app.string.text_flow_prompt_text') })
-            })
-        }
+        Blank()
+        Text($r('app.string.text_flow_color_ninety_nine_percent'))
+          .fontSize($r('app.integer.text_flow_font_size'))
+          .fontWeight(FONT_WEIGHT_FOUR_HUNDRED)
+          .fontColor($r('app.color.text_flow_color_red'))
+          .onClick(() => {
+            promptAction.showToast({ message: $r('app.string.text_flow_prompt_text') })
+          })
+        Text($r('app.string.text_flow_color_praise'))
+          .fontSize($r('app.integer.text_flow_font_size'))
+          .fontWeight(FONT_WEIGHT_FOUR_HUNDRED)
+          .fontColor($r('app.color.text_flow_color_blank'))
+          .padding({ right: $r('app.integer.text_flow_text_padding_right') })
+          .onClick(() => {
+            promptAction.showToast({ message: $r('app.string.text_flow_prompt_text') })
+          })
+        Image($r('app.media.right'))
+          .width($r('app.integer.text_flow_img_width'))
+          .height($r('app.integer.text_flow_img_height'))
+          .onClick(() => {
+            promptAction.showToast({ message: $r('app.string.text_flow_prompt_text') })
+          })
       }
       .width('100%')
       .margin({ bottom: $r('app.integer.text_flow_row_margin_bottom') })
-      .justifyContent(FlexAlign.SpaceBetween)
 
-      List({ space: 14, initialIndex: 0, scroller: this.scroller }) {
+      List({ scroller: this.scroller }) {
         // TODO：知识点：使用LazyForEach加载评论列表，可以按需加载，解决一次性加载全部列表数据引起的卡顿问题，提高页面响应速度
         LazyForEach(this.commentList, (item: CommentModel) => {
           ListItem() {
-            CommentPage(
-              {
-                commonData: item,
-                replyId: $replyId,
-                replyUser: $replyUser,
-                curUser: this.curUser,
-                dialogController: this.dialogController
-              }
-            )
+            CommentPage({
+              commonData: item,
+              replyId: $replyId,
+              replyUser: $replyUser,
+              curUser: this.curUser,
+              dialogController: this.dialogController
+            })
           }
         }, (item: CommentModel) => JSON.stringify(item))
       }
       .width('100%')
-      .margin({ left: $r('app.integer.text_flow_list_margin_left'), bottom: $r('app.integer.text_flow_list_margin_bottom') })
-      .layoutWeight(1)
-      .edgeEffect(EdgeEffect.None)
-      .divider({
-        strokeWidth: 2, color: Color.White,
-        startMargin: 0, endMargin: 20
-      })
-      .listDirection(Axis.Vertical)
+      // .height('100%')
+      // .margin({
+      //   // left: $r('app.integer.text_flow_list_margin_left'),
+      //   bottom: $r('app.integer.text_flow_list_margin_bottom')
+      // })
+      // .layoutWeight(1)
+      // .divider({
+      //   strokeWidth: 2, color: Color.White,
+      //   startMargin: 0, endMargin: 20
+      // })
+      .alignListItem(ListItemAlign.Center)
+      .listDirection(Axis.Vertical) // 排列方向
       .scrollBar(BarState.Off)
+      .edgeEffect(EdgeEffect.Spring,{ alwaysEnabled: true })
+      .backgroundColor('#ffffff')
 
-      Row() {
+      Column() {
         Text($r('app.string.text_flow_text_input_hint'))
           .borderRadius($r('app.integer.text_flow_text_input_hint_border_radius'))
-          .height($r('app.integer.text_flow_text_input_hint_height'))
-          .width($r('app.string.text_flow_percent_95'))
+          // .height($r('app.integer.text_flow_text_input_hint_height'))
+          .height(40)
+          // .width($r('app.string.text_flow_percent_95'))
+          .width('100%')
           .padding({ left: $r('app.integer.text_flow_text_input_hint_padding_left') })
           .backgroundColor($r('app.color.text_flow_color_comment_text_background'))
+          .border({
+            width: $r('app.integer.text_flow_text_input_hint_border_width'),
+            color: $r('app.color.text_flow_color_comment_text_border')
+          })
           .onClick(() => {
             if (this.dialogController !== null) {
               this.textInComment = "";
@@ -183,38 +191,41 @@ export struct TextOverflowPageComponent {
               this.dialogController.open();
             }
           })
-          .border({
-            width: $r('app.integer.text_flow_text_input_hint_border_width'),
-            color: $r('app.color.text_flow_color_comment_text_border')
-          })
       }
-      .alignItems(VerticalAlign.Center)
-      .justifyContent(FlexAlign.Center)
+      // .alignItems(VerticalAlign.Center)
+      // .justifyContent(FlexAlign.Center)
       .height($r('app.integer.text_flow_row_input_hint_height'))
       .width($r('app.string.text_flow_percent_100'))
       .border({
-        width: {
-          top: $r('app.integer.text_flow_row_input_hint_border_width_top')
-        },
-        color: {
-          top: $r('app.color.text_flow_color_divider')
-        }
+        width: $r('app.integer.text_flow_row_input_hint_border_width_top'),
+        color: $r('app.color.text_flow_color_divider')
       })
       .alignRules({
         bottom: { anchor: "__container__", align: VerticalAlign.Bottom },
-        left: { anchor: "__container__", align: HorizontalAlign.Start },
-        right: { anchor: "__container__", align: HorizontalAlign.End }
+        // left: { anchor: "__container__", align: HorizontalAlign.Start },
+        middle: { anchor: "__container__", align: HorizontalAlign.Center }
       })
+      .padding({
+        // top: $r('app.integer.text_flow_column2_padding_bottom'),
+        // bottom: $r('app.integer.text_flow_column2_padding_bottom'),
+        // right: $r('app.integer.text_flow_column2_padding_left_right'),
+        // left: $r('app.integer.text_flow_column2_padding_left_right'),
+        top: 10,
+        right: 10,
+        left: 10
+      })
+      .backgroundColor(Color.White)
+      .borderRadius(16)
+      .width('100%')
     }
-    .padding({
-      top: $r('app.integer.text_flow_column2_padding_bottom'),
-      bottom: $r('app.integer.text_flow_column2_padding_bottom'),
-      right: $r('app.integer.text_flow_column2_padding_left_right'),
-      left: $r('app.integer.text_flow_column2_padding_left_right')
+    .width('100%')
+    .height('100%')
+    .id('scroll_content')
+    .alignRules({
+      top: { anchor: "row_title", align: VerticalAlign.Bottom },
+      bottom: { anchor: "relative_publish", align: VerticalAlign.Top },
+      middle: { anchor: "__container__", align: HorizontalAlign.Center },
     })
-    .backgroundColor(Color.White)
-    .borderRadius(16)
-    .width("100%")
   }
 }
 
