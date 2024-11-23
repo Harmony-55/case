@@ -13,6 +13,20 @@
         },
         "repositoriesInfoList": [
           {
+            "name": "多层级轮播图切换",
+            "id": "159",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/swiper_component.gif",
+            "description": "本示例介绍使用ArkUI中的Stack组件实现多层级轮播图。该场景多用于购物、资讯类应用。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/swipercomponent/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "SwiperMainPage()",
+              "importCode": "import { SwiperMainPage } from 'swipercomponent';",
+              "codeAnnotation": "/**\n       * 功能描述：通过Stack组件堆叠图片，实现多层级效果，配合手势滑动和显式动画实现切换的动画效果。同时通过改变数据中间值currentIndex来改变组件zIndex层级和高度来实现切换的效果。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/swipercomponent/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
             "name": "背景模糊效果的自定义TabBar实现案例",
             "id": "158",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/background_blur.gif",
