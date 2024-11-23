@@ -17,6 +17,61 @@
 5. 悬浮窗视频暂停后，再点击恢复图标，原始播放界面视频继续播放。
 6. 悬浮窗点击关闭之后，原始播放界面视频暂停。
 7. 点击原视频界面小窗口图标，可开启悬浮窗。
+8. 手指在原视频左侧滑动可改变视频页面的亮度（需真机验证）。
+9. 手指在原视频右侧滑动可改变视频的声音（需真机验证，注：本案例使用的视频暂无声音，开发者可更换视频资源验证该功能）。
+
+### 下载安装
+
+1. 模块oh-package.json5文件中引入依赖
+
+   ```json5
+   "dependencies": {
+     "@ohos/compressfile": "har包地址"
+   }
+   ```
+
+2. ets文件import自定义视图实视频悬浮窗组件
+
+   ```ts
+   import { PipWindowComponent } from '@ohos/pipwindow';
+   ```
+
+### 快速使用
+
+本节主要介绍了如何快速上手使用视频悬浮窗组件，包括调节视频亮度声音控制器组件以及常见自定义参数的初始化。
+
+1. 构建组件
+
+   在代码合适的位置使用PipWindowComponent组件并传入对应的参数，后续将介绍对应参数的初始化。
+
+   ```ts
+   /**
+    * 画中画控制开启、播放组件
+    * player:初始化视频播放控制器
+    * url:传入在线视频资源
+    */
+   PipWindowComponent({
+     player: this.player,
+     url: this.url
+   })
+   ```
+
+2. 各参数初始化，player可直接写PipManager.getInstance().player，url必须为在线mp4视频。
+
+   ```ts
+   @State player: AVPlayer = PipManager.getInstance().player; // 初始化视频播放控制器
+   @State url: string = " "; // 传入在线视频资源
+   ```
+
+### 属性(接口)说明
+
+PipWindowComponent组件属性
+
+| 属性              | 类型   | 释义                                            | 默认值 |
+| ----------------- | ------ | ----------------------------------------------- | ------ |
+| player    | AVPlayer | 初始化视频播放控制器                         | -      |
+| url   | string | 传入在线视频资源                        | -      |
+
 
 ### 实现思路
 
@@ -196,12 +251,89 @@ updatePiPControlStatus() {
   this.pipController?.updatePiPControlStatus(controlType, status); // 更新控制面板控件功能状态
 }
 ```
+7. 使用onAreaChange来获取原视频页面的播放区域宽高，源码参考[PipWindowComponent.ets](./src/main/ets/components/PipWindowComponent.ets)。
+
+```typescript
+Stack(this.player.isLoading ? { alignContent: Alignment.Center } :
+  { alignContent: Alignment.Bottom }) {
+
+  /**
+   * 视频播放组件
+   * url:视频源（本案例仅支持使用在线视频）
+   */
+  XComponentView({
+    url: this.url
+  })
+    ...
+}
+.onAreaChange((oldVal: Area, newVal: Area) => {
+  // 获取视频播放区域的宽高
+  this.videoAreaWidth = newVal.width as number;
+  this.videoAreaHeight = newVal.height as number;
+})
+```
+8. 使用PanGesture来确定手指滑动的方向以及移动的距离从而改变实时改变视频的亮度和声音，源码参考[PipWindowComponent.ets](./src/main/ets/components/PipWindowComponent.ets)。
+
+```typescript
+Stack(this.player.isLoading ? { alignContent: Alignment.Center } :
+  { alignContent: Alignment.Bottom }) {
+
+  /**
+   * 视频播放组件
+   * url:视频源（本案例仅支持使用在线视频）
+   */
+  XComponentView({
+    url: this.url
+  })
+    ...
+}
+  .gesture(
+    // 双击视频，视频暂停/播放
+    GestureGroup(GestureMode.Exclusive,
+      TapGesture({ count: TAP_GESTURE })
+        .onAction((event?: GestureEvent) => {
+          ...
+        }),
+      PanGesture(this.panOption)
+        .onActionStart((event: GestureEvent) => {
+          this.positionH = event.offsetY
+          this.controlShow = true;
+        })
+        .onActionUpdate((event: GestureEvent) => {
+          this.panOption.setDirection(PanDirection.Vertical)
+          // 手指初次滑动横向坐标位置
+          this.fingerPosition = event.fingerList[0].localX
+          if (this.positionH === event.offsetY) {
+            return
+          }
+          // 手指移动的距离
+          let changeVolume = ((this.positionH - event.offsetY) / this.videoAreaHeight) * HEIGHT_INTEGER
+          if (this.fingerPosition < (this.videoAreaWidth / PARTITION)) {
+            this.onBrightActionUpdate(changeVolume)
+            // 调节视频亮度
+            this.mWindow?.setWindowBrightness(this.bright / CONTROLLER_MAX)
+          } else {
+            this.onVolumeActionUpdate(changeVolume)
+            // 调节视频声音
+            this.player.changeVolume(this.volume / CONTROLLER_MAX)
+          }
+          this.positionH = event.offsetY
+        })
+        .onActionEnd(() => {
+          // 延时隐藏控制器
+          setTimeout(() => {
+            this.controlShow = false;
+          }, CONTROLLER_DElAY)
+        })
+    ))
+```
 
 ### 工程结构&模块类型
 
    ```
 pipwindow                                   // har类型
 |---components
+|   |---ControlPanel.ets                    // 组件层-视频亮度、音量控制器
 |   |---PipWindowView.ets                   // 组件层-应用主页面
 |   |---PipWindowComponent.ets              // 组件层-视频悬浮穿页面
 |   |---VideoInfoComponent.ets              // 组件层-视频详情介绍页面
