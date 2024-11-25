@@ -48,5 +48,6 @@ export struct XComponentView {
           PipManager.getInstance().player.init(this.url);
         })
     }
+    .id('XComponentView')
   }
 }

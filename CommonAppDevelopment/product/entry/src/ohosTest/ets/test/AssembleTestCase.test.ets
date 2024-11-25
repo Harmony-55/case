@@ -14,12 +14,15 @@
  */
 
 import statusBarAnimationTest from './feature/StatusBarAnimation.test';
+import pipWindowTest from './feature/PipWindow.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  // 视频悬浮窗
+  pipWindowTest();
   // 状态栏动画案例
-  statusBarAnimationTest()
+  statusBarAnimationTest();
 
 }
