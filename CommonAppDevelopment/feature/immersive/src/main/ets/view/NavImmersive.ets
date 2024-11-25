@@ -112,6 +112,7 @@ export struct NavImmersive {
                 .width("100%")
                 .height($r("app.integer.immersive_banner_height"))
                 .borderRadius($r("app.integer.immersive_banner_border_radius"))
+                .id('banner')
                 .onClick(() => {
                   this.navPathStack.pushPathByName('WebImmersive', false);
                 })
