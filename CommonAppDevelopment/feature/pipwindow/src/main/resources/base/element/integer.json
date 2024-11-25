@@ -159,6 +159,18 @@
     {
       "name": "pip_window_list_video_image_border",
       "value": 10
+    },
+    {
+      "name": "pip_window_control_panel_margin_bottom",
+      "value": 100
+    },
+    {
+      "name": "pip_window_control_panel_image_width",
+      "value": 30
+    },
+    {
+      "name": "pip_window_control_panel_progress_width",
+      "value": 45
     }
   ]
 }
