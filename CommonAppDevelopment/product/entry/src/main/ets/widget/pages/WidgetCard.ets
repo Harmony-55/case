@@ -48,15 +48,25 @@ struct Widget_DynamicCard {
         if (this.detail.length) {
           Swiper(this.swiperController) {
             ForEach(this.detail, (item: CASES) => {
-              Column() {
-                Text(item.name)// 案例名称
-                  .fontSize($r('app.integer.widget_name_fontsize'))
-                  .fontColor(Color.White)
-                  .fontWeight(FontWeight.Medium)
+              Stack() {
                 Image($r(`app.media.${item.img}`))// 案例图片
-                  .constraintSize({ maxWidth: '80%', maxHeight: '70%' })
+                  .width('100%')
+                  .height('100%')
+                Stack() {
+                  Column()
+                    .width('100%')
+                    .height(50)
+                    .backgroundColor(Color.Black)
+                    .opacity(0.6)
+                  Text(item.name) // 案例名称
+                    .width('100%')
+                    .fontSize($r('app.integer.widget_name_fontsize'))
+                    .fontColor(Color.White)
+                    .fontWeight(FontWeight.Medium)
+                    .textAlign(TextAlign.Center)
+                }
               }
-              .justifyContent(FlexAlign.SpaceAround)
+              .alignContent(Alignment.Bottom)
               .width($r('app.string.widget_display_full_width_percent'))
               .height($r('app.string.widget_display_full_height_percent'))
               .onClick(() => {
@@ -69,6 +79,7 @@ struct Widget_DynamicCard {
               })
             })
           }
+          .autoPlay(true)
         }
         Image($r('app.media.widget_card_refresh'))
           .fillColor(Color.White)
@@ -87,13 +98,5 @@ struct Widget_DynamicCard {
       .width($r('app.string.widget_display_full_width_percent'))
       .height($r('app.string.widget_display_full_height_percent'))
     }
-    .backgroundImage($r('app.media.background'))
-    .backgroundBlurStyle(BlurStyle.Thin)
-    .backgroundImageSize({
-      width: $r('app.string.widget_display_full_width_percent'),
-      height: $r('app.string.widget_display_full_height_percent')
-    })
-    .width($r('app.string.widget_display_full_width_percent'))
-    .height($r('app.string.widget_display_full_height_percent'))
   }
 }
