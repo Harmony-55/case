@@ -13,13 +13,18 @@
  * limitations under the License.
  */
 
+import { customAnimationTabTest } from './feature/CustomAnimationTab.test';
+import { expandTitleTest } from './feature/ExpandTitle.test';
 import statusBarAnimationTest from './feature/StatusBarAnimation.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  // 标题下拉案例
+  expandTitleTest()
+  // 自定义动效tab案例
+  customAnimationTabTest()
   // 状态栏动画案例
   statusBarAnimationTest()
-
 }
