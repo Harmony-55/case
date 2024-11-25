@@ -99,6 +99,42 @@
     {
       "name": "user_agreement",
       "value": "用户协议"
+    },
+    {
+      "name": "privacy_agreement_dialog_title",
+      "value": "用户协议与隐私协议"
+    },
+    {
+      "name": "privacy_agreement_dialog_content0",
+      "value": "感谢您使用我的开发案例。"
+    },
+    {
+      "name": "privacy_agreement_dialog_content1",
+      "value": "本 APP 将收集必要信息用于优化体验与服务。我们承诺保护您的隐私，严格遵守相关规定。为了保障你的个人权益，请认真阅读"
+    },
+    {
+      "name": "privacy_agreement_dialog_content2",
+      "value": "《用户协议》"
+    },
+    {
+      "name": "privacy_agreement_dialog_content3",
+      "value": "和"
+    },
+    {
+      "name": "privacy_agreement_dialog_content4",
+      "value": "《隐私协议》"
+    },
+    {
+      "name": "privacy_agreement_dialog_content5",
+      "value": "，在您仔细阅读并充分理解上述隐私政策内容后，点击 “同意” 按钮即代表您授权我们依据本政策收集、使用、存储等处理您的个人信息，开启便捷的 APP 使用之旅；若您不同意，很遗憾我们无法为您提供完整服务，但您仍可卸载本 APP。"
+    },
+    {
+      "name": "privacy_agreement_dialog_confirm",
+      "value": "同意"
+    },
+    {
+      "name": "privacy_agreement_dialog_refuse",
+      "value": "暂不同意"
     }
   ]
 }

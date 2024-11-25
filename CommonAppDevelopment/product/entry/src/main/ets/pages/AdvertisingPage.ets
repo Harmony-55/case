@@ -16,6 +16,10 @@
 import { display, router, window } from '@kit.ArkUI';
 import { waterFlowData } from '../data/WaterFlowData';
 import { logger } from '@ohos/base';
+import { PrivacyAgreementDialog } from '../view/PrivacyAgreementDialog';
+
+// 持久化存储是否同意隐私弹窗
+PersistentStorage.persistProp('isConfirmPrivacyAgreement', false);
 
 const OFFSET_RIGHT_LEN = 320; // 按键靠近右侧屏幕距离
 
@@ -27,10 +31,20 @@ struct TransitionsAnimation {
     width: display.getDefaultDisplaySync().width,
     height: display.getDefaultDisplaySync().height
   };
+  @StorageLink('isConfirmPrivacyAgreement') isConfirmPrivacyAgreement: boolean = false; // 是否同意隐私弹窗
   private timer: number = 0;
+  dialogController: CustomDialogController | null = new CustomDialogController({
+    builder: PrivacyAgreementDialog(),
+    autoCancel: false,
+    width: 300,
+    height: 480
+  })
 
   // 页面显示时打开定时器
   onPageShow() {
+    if (!this.isConfirmPrivacyAgreement) {
+      this.dialogController?.open();
+    }
     // 列表数据提前排序
     waterFlowData.sort((a, b) => b.serialNumber - a.serialNumber)
     this.changeFullScreen(true);
