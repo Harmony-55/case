@@ -676,6 +676,10 @@
     {
       "name": "privacyagreement",
       "srcPath": "./feature/privacyagreement",
+    },
+    {
+      "name": "sharebutton",
+      "srcPath": "./feature/sharebutton"
     }
   ]
 }
