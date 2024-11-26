@@ -20,6 +20,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 import { HelperConstants } from '../constants/HelperConstants';
 import { waterFlowData } from '../data/WaterFlowData';
 import { SceneModuleInfo } from '@ohos/functionalscenes';
+import { ShareButton } from '@ohos/sharebutton';
 
 @Component
 export struct HelperView {
@@ -84,7 +85,7 @@ export struct HelperView {
         )
         .margin($r("sys.float.ohos_id_card_margin_start"))
         .bindSheet($$this.isShowReadMe, this.buildReadMeSheet(), {
-          detents: [SheetSize.MEDIUM, SheetSize.LARGE],
+          detents: ["80%", SheetSize.MEDIUM, SheetSize.LARGE],
           showClose: false,
           dragBar: true,
           backgroundColor: $r("app.color.helper_bindsheet_bgc"),
@@ -119,34 +120,46 @@ export struct HelperView {
             .fontWeight(700)
             .fontSize($r('app.integer.nav_destination_title_text_size'))
         }
-        .width($r('app.integer.readme_sheet_text_size'))
 
-        Column() {
-          Stack() {
-            Column() {
-            }
+        Row() {
+          ShareButton({
+            url: this.helperUrl,
+          })
             .width($r('app.integer.readme_sheet_size'))
             .height($r('app.integer.readme_sheet_size'))
-            .borderRadius($r('app.integer.nav_destination_title_image_border_radius'))
-            .backgroundColor(Color.White)
-            .opacity(0.05)
+            .margin($r('app.integer.readme_sheet_button_margin'))
 
-            Image($r('app.media.ic_public_cancel'))
-              .fillColor(Color.White)
-              .width($r('app.integer.readme_sheet_cancel_image_width'))
+          Column() {
+            Stack() {
+              Column() {
+              }
+              .width($r('app.integer.readme_sheet_size'))
+              .height($r('app.integer.readme_sheet_size'))
+              .borderRadius($r('app.integer.nav_destination_title_image_border_radius'))
+              .backgroundColor(Color.White)
+              .opacity(0.05)
+
+              Image($r('app.media.ic_public_cancel'))
+                .fillColor(Color.White)
+                .width($r('app.integer.readme_sheet_cancel_image_width'))
+            }
           }
+          .onClick(() => {
+            this.isShowReadMe = false;
+          })
+          .justifyContent(FlexAlign.Center)
+          .width($r('app.integer.readme_sheet_size'))
+          .height($r('app.integer.readme_sheet_size'))
+          .borderRadius($r('app.integer.nav_destination_title_image_border_radius'))
         }
-        .onClick(() => {
-          this.isShowReadMe = false;
-        })
-        .justifyContent(FlexAlign.Center)
-        .width($r('app.integer.readme_sheet_size'))
-        .height($r('app.integer.readme_sheet_size'))
-        .borderRadius($r('app.integer.nav_destination_title_image_border_radius'))
       }
-      .padding({ left: $r('app.integer.readme_sheet_padding'), right: $r('app.integer.readme_sheet_padding') })
-      .margin({ top: $r('app.integer.readme_sheet_margin'), })
+      .padding({
+        bottom: $r('app.integer.readme_sheet_padding_top_bottom'),
+        left: $r('app.integer.readme_sheet_padding'),
+        right: $r('app.integer.readme_sheet_padding')
+      })
       .justifyContent(FlexAlign.SpaceBetween)
+      .margin({ top: $r('app.integer.readme_sheet_margin'), bottom: $r('app.integer.readme_sheet_margin_bottom') })
       .width('100%')
 
       NodeContainer(getNWeb(this.helperUrl))
