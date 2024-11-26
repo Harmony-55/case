@@ -13,13 +13,15 @@
  * limitations under the License.
  */
 
+import pageFlipTest from './feature/PageFlip.test';
 import statusBarAnimationTest from './feature/StatusBarAnimation.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  // 阅读翻页方式案例
+  pageFlipTest();
   // 状态栏动画案例
-  statusBarAnimationTest()
-
+  statusBarAnimationTest();
 }

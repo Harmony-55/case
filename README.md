@@ -536,7 +536,7 @@ XComponent 提供了应用在 native 侧调用 OpenGLES 图形接口的能力，
 
 #### 91.阅读翻页方式案例（0411更新）
 
-本示例展示手机阅读时左右翻页，上下翻页，覆盖翻页的功能。[详细说明文档](./CommonAppDevelopment/feature/pageflip/README.md)
+本示例展示手机阅读时左右翻页，上下翻页，覆盖翻页、文本朗读、字体变小、背景颜色、阅读背景的功能。[详细说明文档](./CommonAppDevelopment/feature/pageflip/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/page_flip.gif" width="200">
 
