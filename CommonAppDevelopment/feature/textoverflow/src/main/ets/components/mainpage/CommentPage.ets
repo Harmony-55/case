@@ -21,7 +21,7 @@ const FONT_WEIGHT_FOUR_HUNDRED = 400; // 字体粗细
 @Component
 export struct CommentPage {
   // 评论
-  @State commonData: CommentModel = new CommentModel("", "", "", "", "", "", new CommentData());
+  @State commonData: CommentModel = new CommentModel("", "", "", "", "", "", new Date(), new CommentData());
   // 评论中的文字
   @Link replyId: string;
   // 回复人昵称
@@ -54,9 +54,10 @@ export struct CommentPage {
             .opacity(0.8)
             .fontColor($r('app.color.text_flow_color_blank'))
             .lineHeight(20)
-            .width("90%")
+            .width("87%")
           Row() {
-            Text($r('app.string.text_flow_time_place'))
+            Text((new Date().getTime() - this.commonData.commentTime.getTime()) / 1000 <= 5 ?
+            $r('app.string.text_flow_time_place') : $r('app.string.text_flow_time_place1'))
               .fontSize($r('app.integer.text_flow_font_size'))
               .fontWeight(FONT_WEIGHT_FOUR_HUNDRED)
               .opacity(0.5)
@@ -104,8 +105,7 @@ export struct CommentPage {
                   .fontSize($r('app.integer.text_flow_font_size'))
                   .fontWeight(FONT_WEIGHT_FIVE_HUNDRED)
                   .fontColor($r('app.color.text_flow_color_blank'))
-                  .maxLines(1)
-                  // TODO：知识点：通过设定maxLines为1与textOverflow为Ellipsis表明最大行数为1行，超出部分为省略号
+                  .maxLines(1)// TODO：知识点：通过设定maxLines为1与textOverflow为Ellipsis表明最大行数为1行，超出部分为省略号
                   .textOverflow({ overflow: TextOverflow.Ellipsis })
                   .width("30%")
                 Image($r('app.media.right'))

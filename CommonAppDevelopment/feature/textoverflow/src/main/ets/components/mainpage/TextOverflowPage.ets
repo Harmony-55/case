@@ -44,6 +44,9 @@ const FONT_WEIGHT_FOUR_HUNDRED = 400; // 字体粗细
  */
 @Component
 export struct TextOverflowPageComponent {
+  // 创建Scroller对象
+  private scrollerContainer: Scroller = new Scroller();
+  // 创建List的Scroller对象
   private scroller: Scroller = new Scroller();
   // 评论列表
   @State commentList: CommentData = new CommentData();
@@ -76,7 +79,9 @@ export struct TextOverflowPageComponent {
     // 生成评论id
     const uuid: string = util.generateRandomUUID();
     // 添加一条评论，包含评论id、头像、昵称、回复id、回复昵称、回复文本
-    const comment: CommentModel = new CommentModel(uuid, $r('app.media.user_select'), this.curUser, this.replyId, this.replyUser, this.textInComment, new CommentData());
+    const comment: CommentModel =
+      new CommentModel(uuid, $r('app.media.user_select'), this.curUser, this.replyId, this.replyUser,
+        this.textInComment, new Date(), new CommentData());
     // 通过回复id获取该评论的父评论
     const parentComment = this.commentList.getParentData(this.replyId);
     // 如果获取到了父评论，则将该评论加到父评论下
@@ -112,6 +117,7 @@ export struct TextOverflowPageComponent {
           .onClick(() => {
             promptAction.showToast({ message: $r('app.string.text_flow_prompt_text') })
           })
+          .padding({ left: 15 })
         Blank()
         Text($r('app.string.text_flow_color_ninety_nine_percent'))
           .fontSize($r('app.integer.text_flow_font_size'))
@@ -124,7 +130,6 @@ export struct TextOverflowPageComponent {
           .fontSize($r('app.integer.text_flow_font_size'))
           .fontWeight(FONT_WEIGHT_FOUR_HUNDRED)
           .fontColor($r('app.color.text_flow_color_blank'))
-          .padding({ right: $r('app.integer.text_flow_text_padding_right') })
           .onClick(() => {
             promptAction.showToast({ message: $r('app.string.text_flow_prompt_text') })
           })
@@ -134,50 +139,57 @@ export struct TextOverflowPageComponent {
           .onClick(() => {
             promptAction.showToast({ message: $r('app.string.text_flow_prompt_text') })
           })
+          .padding({ right: 15 })
       }
+      .backgroundColor(Color.White)
       .width('100%')
+      .height(20)
       .margin({ bottom: $r('app.integer.text_flow_row_margin_bottom') })
+      .alignRules({
+        top: { anchor: '__container__', align: VerticalAlign.Top }, // 以父容器为锚点，竖直方向顶头对齐
+        left: { anchor: '__container__', align: HorizontalAlign.Start } //以父容器为锚点，水平方向开头对齐
+      })
+      .id('title')
 
-      List({ scroller: this.scroller }) {
-        // TODO：知识点：使用LazyForEach加载评论列表，可以按需加载，解决一次性加载全部列表数据引起的卡顿问题，提高页面响应速度
-        LazyForEach(this.commentList, (item: CommentModel) => {
-          ListItem() {
-            CommentPage({
-              commonData: item,
-              replyId: $replyId,
-              replyUser: $replyUser,
-              curUser: this.curUser,
-              dialogController: this.dialogController
-            })
-          }
-        }, (item: CommentModel) => JSON.stringify(item))
+      Scroll(this.scrollerContainer) {
+        List({ scroller: this.scroller }) {
+          // TODO：知识点：使用LazyForEach加载评论列表，可以按需加载，解决一次性加载全部列表数据引起的卡顿问题，提高页面响应速度
+          LazyForEach(this.commentList, (item: CommentModel) => {
+            ListItem() {
+              CommentPage({
+                commonData: item,
+                replyId: $replyId,
+                replyUser: $replyUser,
+                curUser: this.curUser,
+                dialogController: this.dialogController
+              })
+            }
+          }, (item: CommentModel) => JSON.stringify(item))
+        }
+        .width('100%')
+        .height('90%')
+        .alignListItem(ListItemAlign.Center)
+        .listDirection(Axis.Vertical) // 排列方向
+        .scrollBar(BarState.Off)
+        .edgeEffect(EdgeEffect.Spring, { alwaysEnabled: true })
+        .backgroundColor('#ffffff')
       }
+      .scrollable(ScrollDirection.Vertical)
       .width('100%')
-      // .height('100%')
-      // .margin({
-      //   // left: $r('app.integer.text_flow_list_margin_left'),
-      //   bottom: $r('app.integer.text_flow_list_margin_bottom')
-      // })
-      // .layoutWeight(1)
-      // .divider({
-      //   strokeWidth: 2, color: Color.White,
-      //   startMargin: 0, endMargin: 20
-      // })
-      .alignListItem(ListItemAlign.Center)
-      .listDirection(Axis.Vertical) // 排列方向
       .scrollBar(BarState.Off)
-      .edgeEffect(EdgeEffect.Spring,{ alwaysEnabled: true })
-      .backgroundColor('#ffffff')
+      .id('scroll_content')
+      .alignRules({
+        top: { anchor: "title", align: VerticalAlign.Bottom },
+        middle: { anchor: "__container__", align: HorizontalAlign.Center },
+      })
 
       Column() {
         Text($r('app.string.text_flow_text_input_hint'))
           .borderRadius($r('app.integer.text_flow_text_input_hint_border_radius'))
-          // .height($r('app.integer.text_flow_text_input_hint_height'))
-          .height(40)
-          // .width($r('app.string.text_flow_percent_95'))
           .width('100%')
+          .height(40)
           .padding({ left: $r('app.integer.text_flow_text_input_hint_padding_left') })
-          .backgroundColor($r('app.color.text_flow_color_comment_text_background'))
+          .backgroundColor(Color.White)
           .border({
             width: $r('app.integer.text_flow_text_input_hint_border_width'),
             color: $r('app.color.text_flow_color_comment_text_border')
@@ -192,40 +204,21 @@ export struct TextOverflowPageComponent {
             }
           })
       }
-      // .alignItems(VerticalAlign.Center)
-      // .justifyContent(FlexAlign.Center)
-      .height($r('app.integer.text_flow_row_input_hint_height'))
       .width($r('app.string.text_flow_percent_100'))
-      .border({
-        width: $r('app.integer.text_flow_row_input_hint_border_width_top'),
-        color: $r('app.color.text_flow_color_divider')
-      })
+      .height($r('app.integer.text_flow_row_input_hint_height'))
       .alignRules({
         bottom: { anchor: "__container__", align: VerticalAlign.Bottom },
-        // left: { anchor: "__container__", align: HorizontalAlign.Start },
         middle: { anchor: "__container__", align: HorizontalAlign.Center }
       })
       .padding({
-        // top: $r('app.integer.text_flow_column2_padding_bottom'),
-        // bottom: $r('app.integer.text_flow_column2_padding_bottom'),
-        // right: $r('app.integer.text_flow_column2_padding_left_right'),
-        // left: $r('app.integer.text_flow_column2_padding_left_right'),
         top: 10,
         right: 10,
         left: 10
       })
-      .backgroundColor(Color.White)
-      .borderRadius(16)
-      .width('100%')
+      .backgroundColor($r('app.color.text_flow_color_comment_text_background'))
     }
     .width('100%')
     .height('100%')
-    .id('scroll_content')
-    .alignRules({
-      top: { anchor: "row_title", align: VerticalAlign.Bottom },
-      bottom: { anchor: "relative_publish", align: VerticalAlign.Top },
-      middle: { anchor: "__container__", align: HorizontalAlign.Center },
-    })
   }
 }
 

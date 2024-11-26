@@ -10,7 +10,7 @@
     },
     {
       "name": "text_flow_color_praise",
-      "value": "好评"
+      "value": "好评 ＞ "
     },
     {
       "name": "text_flow_publish",
@@ -51,6 +51,10 @@
     {
       "name": "text_flow_time_place",
       "value": "刚刚·杭州"
+    },
+    {
+      "name": "text_flow_time_place1",
+      "value": "昨天23:24·杭州"
     },
     {
       "name": "text_flow_reply_success",
