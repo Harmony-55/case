@@ -15,11 +15,14 @@
 import { CONFIGURATION, STRINGCONFIGURATION } from '../../common/Constants';
 import { BottomView } from '../../view/BottomView';
 import { CoverFlipPage } from '../../view/CoverFlipPage';
-import { emitter } from '@kit.BasicServicesKit';
+import { BusinessError, emitter } from '@kit.BasicServicesKit';
 import { LeftRightPlipPage } from '../../view/LeftRightFlipPage';
 import { UpDownFlipPage } from '../../view/UpDownFlipPage';
 import { common } from '@kit.AbilityKit';
 import { promptAction, window } from '@kit.ArkUI';
+import { TextReader } from '@kit.SpeechKit';
+import { textReaderInfo } from '../../datasource/BasicDataSource';
+import { logger } from '../../utils/Logger';
 
 /**
  * 功能描述: 本示例展示手机阅读时左右翻页，上下翻页，覆盖翻页的功能。
@@ -62,6 +65,15 @@ export struct PageFlipComponent {
   @State isCommentVisible: boolean = false; // 用来判断评论视图是否显示。
   @State currentPageNum: number = 1; // 书籍在第几页。
   private context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
+  // 背景颜色
+  @State bgColor: string = '#FFEFEFEF';
+  // 文字字体大小
+  @State textSize: number = 20;
+  // 是否显示阅读背景
+  @State isbgImage: boolean = false;
+  // 播放文章列表
+  @State readInfoList: TextReader.ReadInfo[] = [];
+  @State selectedReadInfo: TextReader.ReadInfo = this.readInfoList[0];
 
   setSystemBarHidden() {
     window.getLastWindow(this.context).then((data: window.Window) => {
@@ -111,10 +123,32 @@ export struct PageFlipComponent {
 
   aboutToAppear(): void {
     this.setSystemBarHidden();
+    this.initResourceData();
   }
 
   aboutToDisappear(): void {
     this.deleteEmitter();
+  }
+
+  // 初始化播放文章列表
+  initResourceData() {
+    const context: Context = getContext(this);
+    // 读取string.json中文章的数据
+    try {
+      let str = '';
+      for(let i = CONFIGURATION.PAGEFLIPPAGESTART; i <= CONFIGURATION.PAGEFLIPPAGEEND; i++) {
+        str = context.resourceManager.getStringByNameSync(STRINGCONFIGURATION.PAGEINFO + i.toString());
+        // 将数据存入列表
+        this.readInfoList.push(textReaderInfo(String(i), str));
+      }
+    } catch (error) {
+      let code = (error as BusinessError).code;
+      let message = (error as BusinessError).message;
+      logger.error(`callback getStringByName failed, error code: ${code}, message: ${message}.`);
+    }
+    if(this.currentPageNum) {
+      this.selectedReadInfo = this.readInfoList[this.currentPageNum - CONFIGURATION.PAGEFLIPPAGECOUNT];
+    }
   }
 
   build() {
@@ -127,19 +161,34 @@ export struct PageFlipComponent {
         LeftRightPlipPage({
           isMenuViewVisible: this.isMenuViewVisible,
           isCommentVisible: this.isCommentVisible,
-          currentPageNum: this.currentPageNum
+          currentPageNum: this.currentPageNum,
+          bgColor: this.bgColor,
+          isbgImage: this.isbgImage,
+          textSize: this.textSize,
+          readInfoList: this.readInfoList,
+          selectedReadInfo: this.selectedReadInfo
         });
       } else if (this.buttonClickedName === STRINGCONFIGURATION.UPDOWNFLIPPAGENAME) {
         UpDownFlipPage({
           isMenuViewVisible: this.isMenuViewVisible,
           isCommentVisible: this.isCommentVisible,
-          currentPageNum: this.currentPageNum
+          currentPageNum: this.currentPageNum,
+          bgColor: this.bgColor,
+          isbgImage: this.isbgImage,
+          textSize: this.textSize,
+          readInfoList: this.readInfoList,
+          selectedReadInfo: this.selectedReadInfo
         });
       } else {
         CoverFlipPage({
           isMenuViewVisible: this.isMenuViewVisible,
           isCommentVisible: this.isCommentVisible,
-          currentPageNum: this.currentPageNum
+          currentPageNum: this.currentPageNum,
+          bgColor: this.bgColor,
+          isbgImage: this.isbgImage,
+          textSize: this.textSize,
+          readInfoList: this.readInfoList,
+          selectedReadInfo: this.selectedReadInfo
         });
       }
       Column() {
@@ -149,6 +198,12 @@ export struct PageFlipComponent {
           filledName: this.filledName,
           isVisible: this.isVisible,
           isCommentVisible: this.isCommentVisible,
+          bgColor: this.bgColor,
+          isbgImage: this.isbgImage,
+          textSize: this.textSize,
+          readInfoList: this.readInfoList,
+          selectedReadInfo: this.selectedReadInfo,
+          currentPageNum: this.currentPageNum
         })
           .zIndex(CONFIGURATION.FLIPPAGEZINDEX)
       }
