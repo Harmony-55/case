@@ -88,11 +88,14 @@ import videoListAutoplayTest from './feature/VideoListAutoplay.test';
 import webCustomPressMenuTest from './feature/WebCustomPressMenu.test';
 import webPageSnapShotTest from './feature/WebPageSnapShot.test';
 import toolBoxTest from './feature/ToolBox.test';
+import shareButtonTest from './feature/ShareButton.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  // 分享二维码按钮案例
+  shareButtonTest()
   // 页面长截图
   webPageSnapShotTest();
   // Web自定义长按菜单案例
