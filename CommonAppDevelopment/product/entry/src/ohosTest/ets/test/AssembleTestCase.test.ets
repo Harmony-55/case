@@ -13,6 +13,8 @@
  * limitations under the License.
  */
 
+import { customAnimationTabTest } from './feature/CustomAnimationTab.test';
+import { expandTitleTest } from './feature/ExpandTitle.test';
 import statusBarAnimationTest from './feature/StatusBarAnimation.test';
 import pipWindowTest from './feature/PipWindow.test';
 
@@ -22,7 +24,10 @@ import pipWindowTest from './feature/PipWindow.test';
 export default function assembleTestCase() {
   // 视频悬浮窗
   pipWindowTest();
+  // 标题下拉案例
+  expandTitleTest();
+  // 自定义动效tab案例
+  customAnimationTabTest();
   // 状态栏动画案例
   statusBarAnimationTest();
-
 }

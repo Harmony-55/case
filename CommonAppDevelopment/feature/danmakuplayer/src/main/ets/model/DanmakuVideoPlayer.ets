@@ -522,15 +522,20 @@ export struct DanmakuVideoPlayer {
           .width($r('app.integer.danmaku_player_lock_icon_width'))
           .height($r('app.integer.danmaku_player_lock_icon_width'))
           .onClick(() => {
+            this.timeCountdown();
             this.settingsShow = !this.settingsShow;
           })
           .bindPopup(this.settingsShow, {
             enableArrow: false,
             radius: $r('app.integer.danmaku_player_current_brightness'),
-            builder: this.settingPopup,
+            builder: this.settingPopup(),
             placement: Placement.Top,
             popupColor: $r('app.string.danmaku_player_popup_color'),
-            backgroundBlurStyle: BlurStyle.NONE
+            backgroundBlurStyle: BlurStyle.NONE,
+            onStateChange: (e) => {
+              this.timeCountdown();
+              this.settingsShow = e.isVisible;
+            }
           })
       }
       .backgroundColor($r('app.color.danmaku_player_bottom_controls_color'))
