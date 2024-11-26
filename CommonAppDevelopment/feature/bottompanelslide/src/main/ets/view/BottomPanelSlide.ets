@@ -74,6 +74,7 @@ export struct BottomPanelSlideComponent {
             .alignSelf(ItemAlign.Center)
           }, (item: string) => item)
         }
+        .id('page_list')
         .edgeEffect(EdgeEffect.None)
         .cachedCount(7)
         .divider({
@@ -141,6 +142,7 @@ export struct BottomPanelSlideComponent {
           this.loadMyPanelList();
         }
       }
+      .id('bottom_panel_panel')
       .miniHeight(Constants.MINI_PANEL_HEIGHT) // panel最小高度
       .type(PanelType.Foldable)
       .mode(this.mode)
