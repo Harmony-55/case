@@ -104,6 +104,12 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 **下面是详细的案例列表：**
 
+#### 168.分享二维码按钮案例（1209更新）
+
+本示例介绍如何在应用中，通过url自动生成二维码，并通过Share Kit的接口拉起系统分享。[详细说明文档](./CommonAppDevelopment/feature/sharebutton/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/share_button.gif" width="200">
+
 #### 167.视频截取gif图（1130更新）
 
 本示例介绍了如何截取视频的一段内容制作gif图片。该场景多出现在长视频类应用。使用FFmpeg命令对视频进行截取gif图。[详细说明文档](./CommonAppDevelopment/feature/videocreategif/README.md)

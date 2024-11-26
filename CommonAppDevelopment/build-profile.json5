@@ -684,6 +684,10 @@
     {
       "name": "videocreategif",
       "srcPath": "./feature/videocreategif"
+    },
+    {
+      "name": "sharebutton",
+      "srcPath": "./feature/sharebutton"
     }
   ]
 }

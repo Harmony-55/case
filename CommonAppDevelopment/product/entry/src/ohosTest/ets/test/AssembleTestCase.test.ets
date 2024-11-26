@@ -53,11 +53,14 @@ import webPDFViewerTest from './feature/WebPDFViewer.test';
 import componentStackTest from './feature/ComponentStack.test';
 import fitForDarkModeTest from './feature/FitForDarkMode.test';
 import pageLoadingTest from './feature/PageLoading.test';
+import shareButtonTest from './feature/ShareButton.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  // 分享二维码按钮案例
+  shareButtonTest()
   if (deviceInfo.productModel !== 'emulator') {
     // 模拟器不支持蓝牙验证
     // 测试前请确保其他设备已经开启蓝牙心率服务，否则会影响部分蓝牙测试用例通过
