@@ -75,6 +75,10 @@
     {
       "name": "vertical_horizontal_linkage_right_List_Item_width",
       "value": "155"
+    },
+    {
+      "name": "vertical_horizontal_linkage_top_List_height_size",
+      "value": "100%"
     }
   ]
 }
