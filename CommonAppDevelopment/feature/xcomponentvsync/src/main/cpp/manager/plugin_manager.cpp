@@ -62,18 +62,19 @@ bool PluginManager::Export(napi_env env, napi_value exports) {
 
     status = napi_get_named_property(env, exports, OH_NATIVE_XCOMPONENT_OBJ, &exportInstance);
     if (status != napi_ok) {
-        LOGE("napi_get_named_property %{public}d", status);
+        LOGE("napi_get_named_property fail，status = %{public}d", status);
         return false;
     }
 
     status = napi_unwrap(env, exportInstance, reinterpret_cast<void **>(&nativeXComponent));
     if (status != napi_ok) {
-        LOGE("napi_get_named_property %{public}d", status);
+        LOGE("napi_unwrap fail，status = %{public}d", status);
         return false;
     }
 
     ret = OH_NativeXComponent_GetXComponentId(nativeXComponent, idStr, &idSize);
     if (ret != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
+        LOGE("OH_NativeXComponent_GetXComponentId fail，ret = %{public}d", ret);
         return false;
     }
 

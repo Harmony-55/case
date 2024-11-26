@@ -13,6 +13,10 @@
  * limitations under the License.
  */
 
-export { CitySearch } from './src/main/ets/view/CitySearch'
+export { CitySearch } from './src/main/ets/view/CitySearch';
+
+export { AlphabetListView } from './src/main/ets/utils/AlphabetListView';
+
+export { AlphabetListItemType, AlphabetListItemView, HotListItemView } from './src/main/ets/model/DetailData';
 
 export * from './src/main/ets/generated/RouterBuilder';
