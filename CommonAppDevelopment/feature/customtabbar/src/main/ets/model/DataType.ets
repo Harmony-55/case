@@ -16,21 +16,28 @@
 /**
  * TabBar data type.
  *
- * @param id
- * @param title TarBar name.
- * @param selectedIcon Selected image address.
- * @param defaultIcon Default image address.
+ * @param id: 页签id
+ * @param title: 页签名称
+ * @param selectedIcon: 被选中图片
+ * @param defaultIcon: 默认图片
+ * @param selectedFontColor: 被选中页签文本颜色
+ * @param defaultFontColor: 默认页签文本颜色
  */
-export class TabBarDataType {
+export class TabBarInfo {
   id: number;
   title: ResourceStr;
   selectedIcon: ResourceStr;
   defaultIcon: ResourceStr;
+  selectedFontColor: ResourceColor;
+  defaultFontColor: ResourceColor;
 
-  constructor(id: number, title: ResourceStr, selectedIcon: ResourceStr, defaultIcon: ResourceStr) {
+  constructor(id: number, title: ResourceStr, selectedIcon: ResourceStr, defaultIcon: ResourceStr,
+    selectedFontColor: ResourceColor, defaultFontColor: ResourceColor) {
     this.id = id;
     this.title = title;
     this.selectedIcon = selectedIcon;
     this.defaultIcon = defaultIcon;
+    this.selectedFontColor = selectedFontColor;
+    this.defaultFontColor = defaultFontColor;
   }
 }

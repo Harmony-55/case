@@ -1,4 +1,4 @@
-# HEIF软解码器
+# HEIF软解码器案例
 
 ### 介绍
 
@@ -6,7 +6,7 @@
 
 ### 效果图预览
 
-<img src="./src/main/resources/base/media/decode_heif_image.gif" width="200">
+![decode_heif_image](../../product/entry/src/main/resources/base/media/decode_heif_image.gif)
 
 进入本案例首页，开始加载HEIF网络图片的过程：在Taskpool子线程中，通过libcurl网络请求HEIF图片资源，然后通过libheif软解码出HEIF图片数据，调用OH_PixelMap_CreatePixelMap将HEIF图片数据转为PixelMap，主线程获取图片软解码结果后在WaterFlow中加载所有HEIF图片。
 ### 实现思路

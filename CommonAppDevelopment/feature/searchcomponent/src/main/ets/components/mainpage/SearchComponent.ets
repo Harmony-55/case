@@ -243,10 +243,10 @@ export struct SearchComponent {
 
         // TODO：知识点：使用搜索框组件，不需要自己进行封装搜索样式
         Search({ value: this.searchContext, placeholder: $r('app.string.search_component_search_placeholder') })
+          .width($r('app.integer.search_component_search_input_width'))
           .textFont({ weight: 500 })
           .searchButton('搜索', { fontSize: $r('app.integer.search_component_search_button_text_size') })
           .defaultFocus(true)// 默认获取焦点拉起键盘
-          .backgroundColor($r('app.string.search_component_search_background_color'))
           .onChange((value: string) => {
             this.searchFunc(value, this.categoryName);
             this.searchInput = value;
@@ -396,6 +396,7 @@ export struct SearchComponent {
             .width('100%')
             .alignItems(HorizontalAlign.Start)
           }
+          .id('itemId')
           .width('100%')
           .margin({ top: $r('app.string.search_component_search_history_text_padding_margin1') })
           .onClick(() => {
@@ -450,6 +451,7 @@ export struct SearchComponent {
     // 顶部搜索框
     Column() {
       Search({ placeholder: $r('app.string.search_component_search_placeholder') })
+        .id("searchCaseTitle")
         .backgroundColor(Color.Black)
         .focusOnTouch(false)
         .focusable(false)
@@ -469,7 +471,6 @@ export struct SearchComponent {
         .backgroundColor('#E7E9E8')
         .borderRadius($r('app.integer.search_component_search_border_radius'))
     }
-    .width('100%')
     // TODO：知识点：通过bindContentCover属性为组件绑定全屏模态页面，在组件插入和删除时可通过设置转场参数ModalTransition显示过渡动效
     .bindContentCover(this.isSearchPageShow, this.searchPage(), {
       modalTransition: ModalTransition.NONE,

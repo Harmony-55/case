@@ -26,9 +26,12 @@ export class CommonConstants {
   //组件间距
   static readonly SPACE_GAP_24 = 24;
   static readonly SPACE_GAP_12 = 12;
+  static readonly SPACE_GAP_10 = 10;
   static readonly SPACE_GAP_8 = 8;
   static readonly SPACE_GAP_4 = 4;
   static readonly SPACE_GAP_2 = 2;
   //动画过渡时长
   static readonly ANIMATION_DURATION = 200;
+
+  static readonly DEFAULT_TEXT: string = '粘贴文本到此处，将自动识别收货信息 例：涛涛，18888888888，浙江省杭州市西湖区某小区';
 }

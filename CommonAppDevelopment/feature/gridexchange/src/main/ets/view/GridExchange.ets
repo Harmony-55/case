@@ -16,25 +16,32 @@
 import { AppInfo } from '../model/AppInfo';
 import { APP_LIST_DATA, FIRST_APP_LIST_DATA, SECOND_APP_LIST_DATA } from '../model/MockData';
 import { GridItemDeletionCtrl } from '../model/GridItemDeletionCtrl';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import promptAction from '@ohos.promptAction';
-import { logger } from '@ohos/base/Index';
 import { curves } from '@kit.ArkUI';
+import { logger } from '../utils/Logger';
+
 
 const SHOW_TIME: number = 2000; // 弹窗展示时间
 
 /**
- * 本示例主要通过attributeModifier、supportAnimation、animateTo等实现了删除动画以及长按拖拽动画。attributeModifier绑定自定义属性对象，
- * 控制每个网格元素的属性更新。执行删除操作时，通过animateTo去更新offset值以及opacity等属性。supportAnimation设置为true，支持GridItem
- * 拖拽动画，在onItemDragStart开始拖拽网格元素时触发，onItemDragStart可以返回一个@Builder修饰的自定义组件，这样在拖拽的时候，
- * 能够显示目标元素。onItemDrop在网格元素内停止拖拽时触发。此时执行元素位置的切换功能。
- * 通过数组appNameList控制应用类别1和应用类别2里的应用是否展示添加标识，在应用类别1和应用类别2被点击时，通过将appInfo添加到appInfoList
- *  实现添加功能， 通过transition实现应用被添加到首页应用时的动画效果。
+ * 功能描述: 本示例直接进行交换和删除元素会给用户带来不好的体验效果，因此需要在此过程中注入一些特色的动画来提升体验效果，本案例通过Grid组件、attributeModifier、以 及animateTo函数实现了拖拽动画和删除动画。
+ *
+ * 推荐场景: 在进行交换和删除元素时注入一些特色的动画来提升体验效果
+ *
+ * 核心组件:
+ * 1. onAreaChange
+ * 2. onTouch
+ *
+ * 实现步骤：
+ * 1. 本示例主要通过attributeModifier、supportAnimation、animateTo等实现了删除动画以及长按拖拽动画。
+ * 2. attributeModifier绑定自定义属性对象，控制每个网格元素的属性更新。执行删除操作时，通过animateTo去更新offset值以及opacity等属性。
+ * 3. supportAnimation设置为true，支持GridItem拖拽动画，在onItemDragStart开始拖拽网格元素时触发，onItemDragStart可以返回一个@Builder修饰的自定义组件，这样在拖拽的时候，能够显示目标元素。
+ * 4. onItemDrop在网格元素内停止拖拽时触发。此时执行元素位置的切换功能。
+ * 5. 通过数组appNameList控制应用类别1和应用类别2里的应用是否展示添加标识，在应用类别1和应用类别2被点击时，通过将appInfo添加到appInfoList实现添加功能， 通过transition实现应用被添加到首页应用时的动画效果。
  */
 
-@AppRouter({ name: 'gridexchange/GridExchange' })
 @Component
-export struct GridExchange {
+export struct GridExchangeComponent {
   @Provide isEdit: boolean = false;
   @Provide @Watch('monitoringData') appInfoList: AppInfo[] = APP_LIST_DATA;
   @Provide firstAppInfoList: AppInfo[] = FIRST_APP_LIST_DATA;

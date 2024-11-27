@@ -13,25 +13,30 @@
  * limitations under the License.
  */
 
-import { FunctionDescription } from '@ohos/base';
+import { FunctionDescription } from '../utils/FunctionDescription';
 import dbUtils from '../utils/DBUtils';
 import { Constants } from '../constants/Constants';
 import commonUtils from '../utils/CommonUtils';
 import { CustomFormComponent } from '../components/CustomFormComponent';
 import { V1DataService, V2DataService } from '../service/DataService';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
 /**
- * 数据库版本升级案例
- * 实现步骤:
+ * 功能描述: 本示例介绍使用关系型数据库的接口来进行数据库升降级场景实现
+ *
+ * 推荐场景: 数据库版本升级
+ *
+ * 核心组件:
+ * 1. DataService
+ *
+ * 实现步骤：
  * 1、数据迁移使用临时表方案，在升级时将旧表重命名为临时表，并创建一张与旧表未重命名前的名字相同的新表，分批次取出临时表中数据进行转换存入新表中，数据迁移完毕后删除临时表。
  * 2、为方便扩展迭代，在父类中定义整体逻辑，子类只需继承父类，重写字段转换逻辑即可。
  * 3、根据数据库当前版本和需升级至版本，选择对应的升级逻辑。
  * 4、数据库接口几乎都是异步接口，为实现与业务解耦，对数据库操作进行封装
  */
-@AppRouter({ name: "databaseupgrade/DatabaseUpgrade" })
+
 @Component
-export struct DatabaseUpgrade {
+export struct DatabaseUpgradeComponent {
   @State res: object = Constants.students[0];
   @State v1Res: object = Constants.students[0];
   @State v2Res: object = Constants.students[0];

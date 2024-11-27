@@ -13,11 +13,23 @@
  * limitations under the License.
  */
 
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
-@AppRouter({ name: "waterripples/WaterRipples" })
+/**
+ * 功能描述: 本示例主要介绍在很多应用中，会出现点击按钮出现水波纹的特效。
+ *
+ * 推荐场景: 水波纹的特效
+ *
+ * 核心组件:
+ * 1. ButtonWithWaterRipples
+ *
+ * 实现步骤：
+ * 1. 要实现存在两个连续的涟漪，需要两个层叠的Stack分别以一定延迟进行相同的动画。
+ * 2. 通过点击按钮来判断isListening变量，如果为true则添加动画。涟漪动画实际上的效果为透明度0.8->0，半径扩大到6倍的动画，持续时间无限。
+ * 3. 如果isListening为false，则用持续时间为0的动画来打断持续时间无限的动画。
+ */
+
 @Component
-export struct WaterRipples {
+export struct WaterRipplesComponent {
   @State isListening: boolean = false; // 控制组件状态 true：开启水波纹 false：停止水波纹
 
   /**

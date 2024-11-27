@@ -12,5 +12,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+export { MessageView } from './src/main/ets/components/mainpage/MessageView';
 
 export * from './src/main/ets/generated/RouterBuilder';

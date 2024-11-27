@@ -12,18 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
-/**
- * 实现步骤
- * 1. 创建文本组件。创建时添加rotate属性，用来控制组件旋转。由于各组件旋转的角度和旋转中心不同，
- * 需要父组件在调用时传入对应的参数，所以为对应变量添加@Prop装饰器，用来控制变量传递。
- * 2. 创建父组件框架。由于文本组件分为上下两层，所以在父组件中采用Stack组件进行层叠布局。同时使用
- * Divider组件作为书籍两个页面间的分隔线。
- * 3.添加翻页动效。在父组件中定义对应的变量，并在调用子组件时分别传入子组件。自定义pageTurningAnimate
- * 函数，在其中使用animateTo方法添加动画效果，同时控制动画的时长，以及动画过程中各元素状态的改变。
- * 在aboutToAppear方法中，使用setInterval方法重复调用pageTurningAnimate函数，以实现连续翻页动效。
- */
 
 // 单个页面
 @Component
@@ -56,10 +45,26 @@ struct BookPage {
       })
   }
 }
+/**
+ * 功能描述: 翻页动效是应用开发中常见的动效场景，常见的有书籍翻页，日历翻页等。本例将介绍如何通过ArkUI提供的显示动画接口animateTo实现翻页的效果。
+ *
+ * 推荐场景: 翻页动效
+ *
+ * 核心组件:
+ * 1. pageTurningAnimate()
+ *
+ * 实现步骤：
+ * 1. 创建文本组件。创建时添加rotate属性，用来控制组件旋转。由于各组件旋转的角度和旋转中心不同，
+ * 需要父组件在调用时传入对应的参数，所以为对应变量添加@Prop装饰器，用来控制变量传递。
+ * 2. 创建父组件框架。由于文本组件分为上下两层，所以在父组件中采用Stack组件进行层叠布局。同时使用
+ * Divider组件作为书籍两个页面间的分隔线。
+ * 3.添加翻页动效。在父组件中定义对应的变量，并在调用子组件时分别传入子组件。自定义pageTurningAnimate
+ * 函数，在其中使用animateTo方法添加动画效果，同时控制动画的时长，以及动画过程中各元素状态的改变。
+ * 在aboutToAppear方法中，使用setInterval方法重复调用pageTurningAnimate函数，以实现连续翻页动效。
+ */
 
-@AppRouter({ name: "pageturninganimation/PageTurningAnimation" })
 @Component
-export struct PageTurningAnimation {
+export struct PageTurningAnimationComponent {
   // 父组件变量设置，使用@State做状态管理
   @State originalAngle: number = 0; // 初始角度
   @State rotateAngleTextA: number = 0; // Text组件A的旋转角度

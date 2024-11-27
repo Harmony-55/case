@@ -79,6 +79,10 @@
     {
       "name": "key_board_lift_up_components_height",
       "value": "600"
+    },
+    {
+      "name": "key_board_one_percent",
+      "value": "100%"
     }
   ]
 }

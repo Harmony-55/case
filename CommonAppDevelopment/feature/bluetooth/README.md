@@ -310,7 +310,7 @@
    |---uicomponents
    |   |---HeartRateGraph.ets                 // 实时心率图表
    |   |---NavigationBar.ets                  // 顶部导航栏
-   |---uitls
+   |---utils
    |   |---ArrayBufferUtils.ts                // ArrayBuffer工具
    |   |---DateUtils.ts                       // 日期工具
    |   |---Log.ts                             // 日志工具

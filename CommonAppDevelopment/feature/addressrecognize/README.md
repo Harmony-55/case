@@ -85,22 +85,6 @@ builderMenus() {
 ```
 2. 点击【从相册选择】打开图库，选择一张带有地址信息的照片，选择完照片打开照片裁剪弹窗界面。也可以选择拍照获取带地址的图片。
 ```typescript
-/**
- * 拍摄照片
- * @returns
- */
-async takePhoto(): Promise<void> {
-   // 拉起拍照功能
-   if (this.context) {
-   let pickerProfile: cameraPicker.PickerProfile = {
-      cameraPosition: camera.CameraPosition.CAMERA_POSITION_BACK
-   };
-   let pickerResult: cameraPicker.PickerResult = await cameraPicker.pick(this.context,
-      [cameraPicker.PickerMediaType.PHOTO, cameraPicker.PickerMediaType.VIDEO], pickerProfile);
-   //打开照片裁剪弹窗
-   this.openSnapshotEditDialog(pickerResult.resultUri);
-}
-}
 
 /**
  * 选择图库照片
@@ -154,7 +138,7 @@ openSnapshotEditDialog(uri: string): void {
 }
 
 ```
-3. 加载选择的图片，使用Cavas绘制蒙层、裁剪框等。
+3. 加载选择的图片，使用Canvas绘制蒙层、裁剪框等。
 ```typescript
 Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center }) {
    Image(this.pixelMap)
@@ -197,32 +181,6 @@ Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyCon
             this.moveClipCanvas(moveX, moveY);
          }
       })
-   Row() {
-      Text($r('app.string.cancel_button'))
-         .width($r('app.integer.length_forty'))
-         .height($r('app.integer.length_forty'))
-         .fontColor(Color.White)
-         .onClick(() => {
-            this.cancel();
-         })
-      Text($r('app.string.complete_button'))
-         .width($r('app.integer.length_forty'))
-         .height($r('app.integer.length_forty'))
-         .fontColor(Color.White)
-         .onClick(() => {
-            this.clipImage();
-         })
-   }
-   .margin({ top: $r('app.integer.length_ten') })
-      .width($r('app.string.width_percent_full'))
-      .height($r('app.string.image_edit_bottom_percent'))
-      .padding({
-         left: $r('app.integer.length_thirty'),
-         right: $r('app.integer.length_thirty'),
-         top: $r('app.integer.length_twenty'),
-         bottom: this.param.data.bottomHeight + CommonConstants.BOTTOM_MARGIN
-      })
-      .justifyContent(FlexAlign.SpaceBetween)
 }
 .width($r('app.string.width_percent_full'))
    .height($r('app.string.size_percent_ninety'))
@@ -285,6 +243,9 @@ recognizeImageToText(pixelMap: image.PixelMap) {
 }  
 ```
 5. 点击【识别】，调用AI接口智能将文本内容转换为姓名、电话、地址等信息，填充到联系人信息。
+主要方法为textProcessing.getEntity，参数为需要识别的文本text以及需要识别的实体配置项entityConfig。
+本案例主要识别地址信息，所以实体数组设置为[EntityType.NAME, EntityType.PHONE_NO, EntityType.LOCATION]，分别表示需要识别文本中的姓名、电话、地址信息。
+得到识别的实体数组entities，根据每个实体对象中的type类型，判断是否是正确的结果。如果识别文本text中没有没有可识别的姓名、电话、地址等信息，则entities数组为空。
 
 ```typescript
 /**
@@ -360,8 +321,9 @@ addressrecognize                             // har类型
 |   |     |  |---common                        
 |   |        |    |---CommonConstants.ets    // 常量定义 
 |   |     |  |---components                        
-|   |        |    |---Loading.ets            // 全局loadding组件 
-|   |     |  |---models                        
+|   |        |    |---Loading.ets            // 全局loading组件 
+|   |     |  |---models           
+|   |        |    |---Address.ets            // 地址相关实体类  
 |   |        |    |---Bean.ets               // 简单实体类 
 |   |        |    |---ImageEditParam.ets     // 图片裁剪参数类 
 |   |     |  |---view                          

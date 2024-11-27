@@ -109,7 +109,7 @@
     it(BUNDLE + '_startAbility', 0, async (done: Function) => {
       logger.info(TAG, BUNDLE + '_startAbility start')
       let want: Want = {
-        bundleName: 'com.north.commonappdevelopment',
+        bundleName: 'com.north.cases',
         abilityName: 'EntryAbility'
       };
       delegator.startAbility(want, (err) => {
@@ -119,33 +119,35 @@
       logger.info(TAG, BUNDLE + '_startAbility end');
       let driver: Driver = Driver.create();
       await driver.delayMs(3000);
+      // 等待开机广告结束
+      await driver.delayMs(5000);
       done();
     })
    
     /**
-     * 注册日志回调，验证保存Rawfile图片到沙箱功能是否运行
+     * 注册日志回调，验证Native侧实现进度条通知功能
      */
-    it('CommonAppDevelopment_nativesavepictosandbox_001', 1, async (done: Function) => {
-      logger.info(TAG, `${BUNDLE}_nativesavepictosandbox_001 begin`);
+    it('Case_ProgressNotify_001', 1, async (done: Function) => {
+      logger.info(TAG, `${BUNDLE}_ProgressNotify_001 begin`);
       let driver: Driver = Driver.create();
-      await driver.delayMs(1000);
+      await driver.delayMs(500);
       // 进入tab的native页签
-      let nativeBtn: Component = await driver.findComponent(ON.text('Native'));
+      let nativeTab: Component = await driver.findComponent(ON.text('Native'));
       await driver.delayMs(500);
-      await nativeBtn.click();
+      await nativeTab.click();
       await driver.delayMs(500);
 
-      // 点击进入native保存图片到沙箱场景首页
+      // 点击进入Native侧实现进度条通知功能案例
       await driver.swipe(0, 800, 0, 100, 600);
-      let sandboxBtn: Component = await driver.findComponent(ON.text('native保存图片到沙箱'));
+      let notifyBtn: Component = await driver.findComponent(ON.text('进度通知', MatchPattern.CONTAINS));
       await driver.delayMs(500);
-      await sandboxBtn.click();
+      await notifyBtn!.click();
       await driver.delayMs(500);
 
-      // TODO: 知识点： 注册日志回调, 侦听保存Rawfile图片到沙箱功能
-      const logMonitor : string = "saveImageOfRawfile Be2gin";  // 要监听的日志内容
-      let isMonitorLogPrint : Boolean = false;                 // 监听的日志内容是否打印
-      let logCallback : string = "";                           // 回调返回的日志内容
+      // TODO: 知识点： 注册日志回调, 侦听Native侧实现进度条通知功能
+      const logMonitor: string = "downloadTask begin"; // 要监听的日志内容
+      let isMonitorLogPrint: Boolean = false; // 监听的日志内容是否打印
+      let logCallback: string = ""; // 回调返回的日志内容
       const hiLogMonitor: HiLogMonitorManagement = new HiLogMonitorManagement();
       hiLogMonitor.registerCallback(logMonitor, ((strLog: string) => {
         // 判断返回的日志内容是否包含侦听的日志内容
@@ -157,21 +159,24 @@
         }
       }));
       isMonitorLogPrint = false;
-      // 点击保存Rawfile图片到沙箱
-      let rawFileBtn: Component = await driver.findComponent(ON.text('保存Rawfile图片'));
-      logger.info(TAG, 'TestLogCallback registerCallback call begin, isMonitorLogPrint:' + isMonitorLogPrint.toString());
-      await rawFileBtn.click();
+      // 点击开始下载按钮
+      let downloadBtn: Component = await driver.findComponent(ON.id('btnProgressNotify'));
+      logger.info(TAG,
+        'TestLogCallback registerCallback call begin, isMonitorLogPrint:' + isMonitorLogPrint.toString());
+      await downloadBtn.click();
       await driver.delayMs(100);
       // 验证注册日志回调后，isMonitorLogPrint 为 true
       expect(isMonitorLogPrint).assertEqual(true);
       // 验证完后关闭侦听
       hiLogMonitor.cancelCallback();
-      logger.info(TAG, 'TestLogCallback registerCallback call end, isMonitorLogPrint:' + isMonitorLogPrint.toString() + ', log: ' + logCallback);
+      logger.info(TAG,
+        'TestLogCallback registerCallback call end, isMonitorLogPrint:' + isMonitorLogPrint.toString() + ', log: ' +
+          logCallback);
 
       // 退出到首页面
       await driver.delayMs(500);
       await driver.pressBack();
-      logger.info(TAG, `${BUNDLE}_nativesavepictosandbox_001 end`);
+      logger.info(TAG, `${BUNDLE}_ProgressNotify_001 end`);
       done();
     })
    ```

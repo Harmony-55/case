@@ -12,5 +12,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-export { SwiperComponent } from './src/main/ets/components/mainpage/SwiperComponent'
+export { SwiperMainPage } from './src/main/ets/components/mainpage/SwiperMainPage';
+
+export { SwiperSection } from './src/main/ets/utils/SwiperSection';
+
+export { SwiperData, SwiperItemViewType } from './src/main/ets/components/model/SwiperData';
+
 export * from './src/main/ets/generated/RouterBuilder';

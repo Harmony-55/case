@@ -17,6 +17,11 @@ import { CalendarStyle, CalendarSwitch } from '../model/CalendarModel';
 import { YearView } from '../view/YearView';
 import { MonthView } from '../view/MonthView';
 import { WeekView } from '../view/WeekView';
+import CommonData from '../common/CommonData';
+import { preferences } from '@kit.ArkData';
+import { common } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { TimeUtils } from '../utils/TimeUtils';
 
 /**
  * 自定义日历组件CustomCalendar（年视图，月视图，周视图）
@@ -88,6 +93,37 @@ export struct CustomCalendar {
   // 年、月、周视图左右滑动切换回调。返回左右切换年、月、周后的年月信息，其中年视图切换实际只返回切换后年份信息。
   onChangeYearMonth: (year: number, month: number) => void = () => {
   };
+
+  aboutToAppear() {
+    // 月视图和周视图加载时，从持久化存储dataPreferences中获取应用的日程数据
+    if (this.CalendarViewType === CalendarViewType.MONTH || this.CalendarViewType === CalendarViewType.WEEK) {
+      let dataPreferences: preferences.Preferences | null = null;
+      let context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
+      // Preferences实例配置选项,自定义Preferences实例的名称mySchedule
+      let options: preferences.Options = { name: 'mySchedule' };
+      // 获取Preferences实例
+      dataPreferences = preferences.getPreferencesSync(context, options);
+      // 检查缓存的Preferences实例中是否包含名为给定Key的存储键值对
+      if (dataPreferences?.hasSync('schedule')) {
+        // schedule如果存在，则获取schedule里所有日程数据，刷新到月视图和周视图上
+        dataPreferences?.get('schedule', '', (err: BusinessError, val: preferences.ValueType) => {
+          if (err) {
+            return;
+          }
+          if (val !== '') {
+            CommonData.SCHEDULE_DATA = JSON.parse(JSON.stringify(val));
+            for (let i = 0; i < CommonData.SCHEDULE_DATA.length; i++) {
+              TimeUtils.addSchedule(CommonData.SCHEDULE_DATA[i].startTime, CommonData.SCHEDULE_DATA[i].endTime);
+            }
+          }
+          if (this.CalendarViewType === CalendarViewType.WEEK) {
+            // 获取到持久化日程数据之后，主动调用一次周视图数据刷新
+            this.CalendarSwitch.controller?.schedulePointRefresh();
+          }
+        })
+      }
+    }
+  }
 
   build() {
     if (this.CalendarViewType === CalendarViewType.YEAR) {
@@ -209,6 +245,9 @@ export class CalendarController {
   };
   // 视图刷新接口（仅用于在年视图上点击月份切换到月视图时刷新）
   swiperYearToMonthRefresh = (year: number, month: number) => {
+  };
+  // 日程点数据刷新接口
+  schedulePointRefresh = () => {
   };
 }
 

@@ -78,4 +78,10 @@ export class DataSource implements IDataSource {
       listener.onDataChange(index);
     })
   }
+  // 通知LazyForEach组件将from索引和to索引处的子组件进行交换
+  notifyDataMove(from: number, to: number): void {
+    this.listeners.forEach(listener => {
+      listener.onDataMove(from, to);
+    })
+  }
 }
