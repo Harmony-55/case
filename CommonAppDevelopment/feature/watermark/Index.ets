@@ -14,4 +14,10 @@
  */
 export { MainViewComponent } from './src/main/ets/view/MainView';
 
+export { createWaterMarkView } from './src/main/ets/utils/WaterMarkView';
+
+export { WaterMarkModel } from './src/main/ets/utils/WaterMarkModel';
+
+export { TextModify } from './src/main/ets/model/DataType';
+
 export * from './src/main/ets/generated/RouterBuilder';

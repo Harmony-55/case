@@ -13,22 +13,58 @@
  * limitations under the License.
  */
 
-import image from '@ohos.multimedia.image';
-import photoAccessHelper from '@ohos.file.photoAccessHelper';
-import fs from '@ohos.file.fs';
-import promptAction from '@ohos.promptAction';
-import common from '@ohos.app.ability.common';
-import { display } from '@kit.ArkUI';
-import { createWaterMarkView } from './WaterMarkView';
-import { FeatureData, ImageData } from '../model/MockData';
-import { DataType, FeatureDataType } from '../model/DataType';
+import { fileIo as fs } from '@kit.CoreFileKit';
+import { promptAction } from '@kit.ArkUI';
+import { photoAccessHelper } from '@kit.MediaLibraryKit';
+import { common } from '@kit.AbilityKit';
+import { image } from '@kit.ImageKit';
 import { ICallBack, MP4Parser } from '@ohos/mp4parser';
+import { createWaterMarkView } from '../utils/WaterMarkView';
+import { FeatureData, ImageData } from '../model/MockData';
+import { DataType, FeatureDataType, TextModify } from '../model/DataType';
 import { logger } from '../utils/Logger';
+import { CommonConstants } from '../common/CommonConstants';
+import { WaterMarkModel } from '../utils/WaterMarkModel';
 
 const CONTEXT: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
 const DURATION: number = 300;
 
 /**
+ * 功能说明：本案例通过Canvas组件以及OffscreenCanvas实现了页面添加水印以及保存图片时添加水印的功能。
+ *
+ * 推荐场景：图片以及视图页面添加水印
+ *
+ * 核心组件：
+ * 1. WaterMarkView：水印视图组件
+ * 2. WaterMarkModel：水印方法类
+ *
+ * 实现步骤：
+ *
+ * 本章节主要通过两种方法来实现水印的添加。
+ *
+ * 方法一
+ * 1. 组件添加水印。构建水印视图（WaterMarkView），使用overlay把水印视图作为组件的浮层形成水印的效果。
+ * @example
+ * @Builder
+contentView() {
+ Stack() {
+ Column() {
+ ···
+ }
+ .height(CommonConstants.COMPONENT_VIEW_FULL)
+ .overlay(createWaterMarkView(this.textModify))
+ }
+
+ * 方法二
+ * 2. 图片添加水印。引入WaterMarkModel类，调用addImageWaterMark函数，传递文本属性参数。
+ * @example
+ * const IMAGE_TEXT_PARAM: TextModify = new TextModify(CommonConstants.TEXT_CONTENT2, CommonConstants.FONT_SIZE1,
+ CommonConstants.FONT_COLOR2, CommonConstants.TEXT_ALIGN,
+ CommonConstants.TEXT_BASE_LINE, data.size.width - 20, data.size.height - 20);
+ this.pixelMap = await waterMarkModel.addImageWaterMark(pixelMap, data.size, IMAGE_TEXT_PARAM);
+ *
+ *
+ *
  * 本示例主要从两个方面添加水印，一方面Canvas组件绘制水印，然后将水印组件通过overlay属性将水印作为浮层放置在页面中，另一方面获取初始图片的pixelMap对象，
  * 通过OffscreenCanvas绘制水印，并生成一个新的pixelMap对象进行保存。
  */
@@ -41,6 +77,8 @@ export struct MainViewComponent {
   @State currentIndex: number = 0;
   @State isShow: boolean = false; // 控制班模态页面的显示
   @State translateY: number = 0;
+  textModify: TextModify =
+    new TextModify(CommonConstants.TEXT_CONTENT1, CommonConstants.FONT_SIZE1, CommonConstants.FONT_COLOR1);
 
   /**
    * 弹窗函数
@@ -85,22 +123,12 @@ export struct MainViewComponent {
           if (err) {
             return;
           }
-          // TODO:知识点:通过OffscreenCanvasRenderingContext2D绘制水印
-          const offScreenCanvas = new OffscreenCanvas(data.size.width, data.size.height);
-          const offScreenContext: OffscreenCanvasRenderingContext2D = offScreenCanvas.getContext('2d');
-          this.imageScale = offScreenCanvas.width / display.getDefaultDisplaySync().width;
-          offScreenContext.drawImage(pixelMap, 0, 0, offScreenCanvas.width, offScreenCanvas.height);
-          offScreenContext.textAlign = 'right';
-          offScreenContext.textBaseline = 'bottom';
-          offScreenContext.fillStyle = '#FFFFFF';
-          // 设置字体大小
-          offScreenContext.font = 32 * this.imageScale + 'vp';
-          // 添加文字阴影
-          offScreenContext.shadowBlur = 20;
-          offScreenContext.shadowColor = '#F3F3F3';
-          // 绘制文本
-          offScreenContext.fillText('追逐繁星的太阳', offScreenCanvas.width - 20 * this.imageScale, offScreenCanvas.height - 20 * this.imageScale);
-          this.pixelMap = offScreenContext.getPixelMap(0, 0, offScreenCanvas.width, offScreenCanvas.height);
+          let waterMarkModel = new WaterMarkModel();
+          const IMAGE_TEXT_PARAM: TextModify =
+            new TextModify(CommonConstants.TEXT_CONTENT2, CommonConstants.FONT_SIZE2, CommonConstants.FONT_COLOR2,
+              CommonConstants.TEXT_ALIGN, CommonConstants.TEXT_BASE_LINE, data.size.width - 130,
+              data.size.height - 30);
+          this.pixelMap = await waterMarkModel.addImageWaterMark(pixelMap, data.size, IMAGE_TEXT_PARAM);
           const phAccessHelper = photoAccessHelper.getPhotoAccessHelper(CONTEXT);
           const uri = await phAccessHelper.createAsset(photoAccessHelper.PhotoType.IMAGE, 'png');
           if (this.pixelMap !== undefined) {
@@ -134,10 +162,12 @@ export struct MainViewComponent {
   async addVideoWaterMark() {
     let getLocalDirPath = getContext(this).cacheDir + '/';
 
-    let videoBuffer: ArrayBuffer = this.uint8ArrayToBuffer(getContext(this).resourceManager.getMediaContentSync($r('app.media.water_mark_video_1')));
+    let videoBuffer: ArrayBuffer =
+      this.uint8ArrayToBuffer(getContext(this).resourceManager.getMediaContentSync($r('app.media.water_mark_video_1')));
     let cacheVideoPath = getLocalDirPath + 'testVideo.mp4';
 
-    let waterMarkBuffer: ArrayBuffer = this.uint8ArrayToBuffer(getContext(this).resourceManager.getMediaContentSync($r('app.media.water_mark')));
+    let waterMarkBuffer: ArrayBuffer =
+      this.uint8ArrayToBuffer(getContext(this).resourceManager.getMediaContentSync($r('app.media.water_mark')));
     let cacheWaterMarkPath = getLocalDirPath + 'testWaterMark.png';
     let outVideoPath: string = getLocalDirPath + 'outVideo.mp4';
 
@@ -147,14 +177,15 @@ export struct MainViewComponent {
 
     this.writeFile(outVideoPath, '');
 
-    let ffmpegCmd = `ffmpeg -y -i ${cacheVideoPath} -loop 1 -i ${cacheWaterMarkPath} -filter_complex [1:v]rotate=a='t*PI*0.5':ow='rotw(PI/4)':oh='roth(PI/4)':fillcolor='none'[out],[0:v][out]overlay=x=50:y=50:shortest=1 ${outVideoPath}`;
+    let ffmpegCmd =
+      `ffmpeg -y -i ${cacheVideoPath} -loop 1 -i ${cacheWaterMarkPath} -filter_complex [1:v]rotate=a='t*PI*0.5':ow='rotw(PI/4)':oh='roth(PI/4)':fillcolor='none'[out],[0:v][out]overlay=x=50:y=50:shortest=1 ${outVideoPath}`;
     let phAccessHelper = photoAccessHelper.getPhotoAccessHelper(CONTEXT);
     let photoType: photoAccessHelper.PhotoType = photoAccessHelper.PhotoType.VIDEO;
     let uri = '';
     uri = await phAccessHelper.createAsset(photoType, 'mp4');
 
     let callBack: ICallBack = {
-      callBackResult: async(code: number) => {
+      callBackResult: async (code: number) => {
         let filet = fs.openSync(outVideoPath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
         let stat = fs.statSync(outVideoPath);
         let buf = new ArrayBuffer(stat.size);
@@ -293,7 +324,8 @@ export struct MainViewComponent {
               .width($r('app.integer.water_mark_indicator_size'))
               .height($r('app.integer.water_mark_indicator_size'))
               .borderRadius($r('app.integer.water_mark_indicator_border_radius'))
-              .backgroundColor(this.currentIndex === index ? $r('app.color.water_mark_color_2') : $r('app.color.water_mark_color_3'))
+              .backgroundColor(this.currentIndex === index ? $r('app.color.water_mark_color_2') :
+              $r('app.color.water_mark_color_3'))
               .margin($r('app.integer.water_mark_indicator_margin_size'))
           })
         }
@@ -305,8 +337,12 @@ export struct MainViewComponent {
             .padding($r('app.string.ohos_id_card_padding_start'))
         }
       }
-      .height('100%')
-      .overlay(createWaterMarkView())
+      .height(CommonConstants.COMPONENT_VIEW_FULL)
+      /**
+       * 组件浮层
+       * @param createWaterMarkView(this.textModify)：水印视图（参数为文本属性）
+       */
+      .overlay(createWaterMarkView(this.textModify))
 
     }
   }
