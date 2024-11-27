@@ -255,6 +255,7 @@ export struct SearchComponent {
 
         // TODO：知识点：使用搜索框组件，不需要自己进行封装搜索样式
         Search({ value: this.searchContext, placeholder: $r('app.string.search_component_search_placeholder') })
+          .id('searchCaseTitle')
           .width($r('app.integer.search_component_search_input_width'))
           .textFont({ weight: 500 })
           .searchButton('搜索', { fontSize: $r('app.integer.search_component_search_button_text_size') })

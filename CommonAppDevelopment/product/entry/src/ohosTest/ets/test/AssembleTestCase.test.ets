@@ -24,11 +24,17 @@ import statusBarAnimationTest from './feature/StatusBarAnimation.test';
 import pipWindowTest from './feature/PipWindow.test';
 import votingComponentTest from './feature/VotingComponent.test';
 import verticalHorizontalLinkageTest from './feature/VerticalHorizontalLinkage.test';
+import bottomDrawerSlideCaseTest from './feature/BottomDrawerSlideCase.test';
+import bottomPanelSlideTest from './feature/BottomPanelSlide.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  // 底部抽屉滑动效果案例
+  bottomDrawerSlideCaseTest()
+  // 底部面板嵌套列表滑动案例
+  bottomPanelSlideTest()
   // 纵向横向列表联动
   verticalHorizontalLinkageTest();
   // 视频悬浮窗
