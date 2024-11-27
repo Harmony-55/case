@@ -71,6 +71,10 @@
     {
       "name": "pip_window_toast_tips",
       "value": "仅用作美化，请根据业务需要自行实现"
+    },
+    {
+      "name": "pip_window_control_panel_height",
+      "value": "40%"
     }
   ]
 }

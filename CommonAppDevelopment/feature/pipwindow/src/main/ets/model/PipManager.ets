@@ -18,6 +18,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 import { logger } from '../util/Logger';
 import { AVPlayer } from './AVPlayer';
 
+const CONTEXT_WIDTH:number=1600;  // 设置悬浮窗宽度为1600px
+const CONTEXT_HEIGHT:number=900;  // 设置悬浮窗高度为900px
+
 /**
  * 自定义XComponentController
  */
@@ -153,6 +156,8 @@ export class PipManager {
       componentController: this.getXComponentController(),
       // 画中画媒体类型枚举，当前使用的视频播放模版
       templateType: PiPWindow.PiPTemplateType.VIDEO_PLAY,
+      contentWidth: CONTEXT_WIDTH,
+      contentHeight: CONTEXT_HEIGHT,
     };
     // 通过create接口创建画中画控制器实例
     let promise: Promise<PiPWindow.PiPController> = PiPWindow.create(config);
