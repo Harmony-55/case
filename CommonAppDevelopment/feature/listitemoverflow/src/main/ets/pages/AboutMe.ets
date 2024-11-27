@@ -13,10 +13,17 @@
  * limitations under the License.
  */
 
-import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 import promptAction from '@ohos.promptAction';
 
-/*
+
+/**
+ * 功能描述: 本示例介绍在List组件内实现子组件超出容器边缘的布局样式的实现方法。List组件clip属性默认为true，超出容器边缘的子组件会按照List的布局范围被裁剪。为此，可以在List组件内部添加一个占位的ListItem，以达到预期的布局效果。List占满整个窗口或者不可滚动的情况下，也可以在List外占位，同时设置List的clip属性为false达成同样的效果。该布局效果多用于头像、列表子项标题等元素的突出显示。
+ *
+ * 推荐场景: 用于头像、列表子项标题等元素的突出显示
+ *
+ * 核心组件:
+ * 1. AboutMeComponent
+ *
  * 实现步骤：
  * 1. 设置头像框超出父组件ListItem范围。
  * 2. 在List内部使用ListItem占位，包住超出的区域。
@@ -44,10 +51,11 @@ function imageStyle() {
   .margin($r("app.integer.listitem_overflow_default_margin"))
 }
 
-@AppRouter({ name: "listitemoverflow/AboutMe" })
 @Preview
 @Component
-export struct AboutMe {
+export struct AboutMeComponent {
+  popPage: (() => void) | undefined = undefined;
+
   build() {
     Column() {
       // TODO 知识点：List占满整个窗口或者不可滚动的情况下，也可以可以在List外部使用Row占位
@@ -262,7 +270,15 @@ export struct AboutMe {
       .fontColor(Color.Red)
       .margin($r("app.integer.listitem_overflow_default_margin"))
       .onClick(() => {
-        DynamicsRouter.popAppRouter();
+        if (this.popPage) {
+          this.popPage();
+        } else {
+          // 未传入返回接口时给出弹框提示
+          promptAction.showToast({
+            message: $r('app.string.pageflip_back_error_message'),
+            duration: 1000
+          })
+        }
       })
       .width('100%')
       .textAlign(TextAlign.Center)
