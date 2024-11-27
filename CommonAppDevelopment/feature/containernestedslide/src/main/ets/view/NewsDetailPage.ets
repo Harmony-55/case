@@ -98,6 +98,7 @@ export struct NewsDetailPage {
   @State webHeight: number = 0; // Web组件高度
   @State isWebAtEnd: boolean = false; // web组件是否滚动到底部，ture到Web底部，false还未到底部。
   @State commentState: boolean = false;
+  @StorageLink('avoidAreaTopToModule') avoidAreaTopToModule: number = 0;
 
   // 评论输入弹窗
   dialogController: CustomDialogController | null = new CustomDialogController({
@@ -337,6 +338,7 @@ export struct NewsDetailPage {
         middle: { anchor: "__container__", align: HorizontalAlign.Center }
       })
     }
+    .padding({ top: px2vp(this.avoidAreaTopToModule) })
     .height(CommonConstants.FULL_PERCENT)
     .width(CommonConstants.FULL_PERCENT)
   }

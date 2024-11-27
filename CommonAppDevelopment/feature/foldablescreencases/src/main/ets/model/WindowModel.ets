@@ -53,7 +53,7 @@ export default class WindowModel {
         logger.error(`Failed to obtain the main window. Code:${err.code}, message:${err.message}`);
         return;
       }
-      windowClass.setWindowLayoutFullScreen(enable, (err) => {
+      windowClass.setWindowLayoutFullScreen(true, (err) => {
         if (err.code) {
           logger.error(`Failed to set full-screen mode. Code:${err.code}, message:${err.message}`);
           return;
