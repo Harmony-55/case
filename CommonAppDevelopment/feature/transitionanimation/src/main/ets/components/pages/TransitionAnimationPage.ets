@@ -15,14 +15,27 @@
 import { CardData } from '../../model/CardData';
 import { CardPage } from './CardPage';
 import { display } from '@kit.ArkUI';
-import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 import { WaterFlowDataSource } from '../../model/WaterFlowDataSource';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 
-@AppRouter({ name: "transitionanimation/TransitionAnimationPage" })
+/**
+ * 场景描述: 本方案做的是页面点击卡片跳转到详情预览的转场动画效果
+ *
+ * 推荐场景: 点击卡片使用动效跳转详情页的场景，如：点击图文卡片进入详情页等
+ *
+ * 核心组件:
+ * 1. CardPage
+ *
+ * 实现步骤:
+ * 1. 点击卡片后，记录当前被点击卡片在数组中的索引，DetailPage渲染被点击卡片组件，使用onAreaChange存储每个Card被点击时的位置、
+ *    宽高信息，用于设置返回动画卡片组件的结束状态位置尺寸信息
+ * 2. onCardReadyExpand回调在DetailPage内部Image渲染结束时触发，使用Stack布局，动态设置DetailPage zIndex值大于CardList，
+ *    使DetailPage覆盖到CardList上；设置expandCardId为被点击的卡片Id，触发DetailPage卡片组件-> DetailPage详情页的属性动画
+ * 3. CardPage内部监听expandCardId值变化，触发expandCardId相关的显式动画，透明度动画控制卡片组件和卡片详情页不共用组件的显隐
+ * 4. 点击返回按钮，触发重置为this.expandCardId = -1，触发卡片组件宽高动画、卡片组件和卡片详情页不共用组件的显隐动画
+ */
 @Component
 export struct TransitionAnimationPage {
-  @Provide pageTransitionAnimation: NavPathStack = new NavPathStack();
+  @Provide pageInfos: NavPathStack = new NavPathStack();
   // 存储当前设备高度，用于计算详情页展开后高度
   @State currentDisplayWidth: Length = 0;
   @State currentDisplayHeight: Length = 0;
@@ -130,37 +143,17 @@ export struct TransitionAnimationPage {
   @Builder
   stuckComponent() {
     // 性能知识点: 功能是以har的形式集成在主工程中，没有@Entry修饰的组件，无法使用@Entry组件的onBackPress生命周期函数。
-    NavDestination() {
+    Navigation(this.pageInfos) {
       Stack() {
         this.cardList();
         this.detailPage();
       }
     }
     .hideTitleBar(true)
-    // TODO：知识点：返回时进行判断,当前为详情页时仅退出详情页，否则返回首页
-    .onBackPressed(() => {
-      if (this.expandCardId === -1) {
-        DynamicsRouter.popAppRouter();
-        return true;
-      } else {
-        this.onBack();
-        return true;
-      }
-    })
   }
 
   build() {
-    // 应用主页用NavDestination承载，用于显示Navigation的内容区
-    Navigation(this.pageTransitionAnimation) {
-
-    }
-    .mode(NavigationMode.Stack)
-    .onAppear(() => {
-      this.pageTransitionAnimation.pushPathByName("TransitionAnimation", null, false);
-    })
-    // 创建NavDestination组件，需使用此组件的onBackPressed回调拦截返回事件
-    .navDestination(this.stuckComponent)
-
+    this.stuckComponent();
   }
 
   onBack() {

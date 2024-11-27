@@ -1,0 +1,9 @@
+[
+    {
+      "version": "1.0.4",
+      "packageUrl": "https://gitee.com/harmonyos-cases/cases/raw/master/plugin/case_plugin-1.0.4-Alpha.zip",
+      "info": {
+        "content": "1. 显示下载进度。\n2. 可中断案例下载。\n3. 修复部分已知bug。"
+      }
+    }
+  ]

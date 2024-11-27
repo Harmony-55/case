@@ -64,9 +64,10 @@ export struct GridSceneView {
           isSuccess: boolean) => { // TODO：知识点：在Grid层，通过onItemDrop实现拖拽结束后的回调行为
           // isSuccess=false时，说明drop的位置在grid外部；insertIndex > length时，说明有新增元素的事件发生
           if (isSuccess && insertIndex < this.dataSource.totalCount()) {
-            this.changeIndex(itemIndex, insertIndex);
-            this.dataSource.notifyDataChange(itemIndex);
-            this.dataSource.notifyDataChange(insertIndex);
+            let temp: AppInfo = this.dataSource.getData(itemIndex);
+            this.dataSource.setData(itemIndex, this.dataSource.getData(insertIndex));
+            this.dataSource.setData(insertIndex, temp);
+            this.dataSource.notifyDataReload();
           }
         })
         .padding({
@@ -92,12 +93,6 @@ export struct GridSceneView {
     IconWithNameView({ app: this.movedItem })
       .width($r("app.string.drag_and_exchange_icon_square_size"))
       .height($r("app.string.drag_and_exchange_icon_square_size"))
-  }
-
-  changeIndex(index1: number, index2: number) {
-    let temp: AppInfo = this.dataSource.getData(index1);
-    this.dataSource.setData(index1, this.dataSource.getData(index2));
-    this.dataSource.setData(index2, temp);
   }
 }
 

@@ -12,7 +12,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 import { CardData } from '../../model/CardData';
 
 @Component
@@ -23,6 +22,7 @@ export struct CardPage {
   onBackAnimationFinish?: () => void;
   @Prop @Watch('onExpandCardIdChange') expandCardId?: number = -1;
   @State isCardExpand: boolean = false;
+  @Consume pageInfos: NavPathStack;
 
   onExpandCardIdChange() {
     // expandCardId 发生变化时，意味着展开状态发生变化，从而改变this.isCardExpand值
@@ -123,8 +123,8 @@ export struct CardPage {
 
         Button($r("app.string.transition_animation_page_description"))
           .onClick(() => {
-            let path = "transitionanimation/SubDetailPage";
-            DynamicsRouter.pushUri(path);
+            // 进入子页面逻辑
+            this.pageInfos.pushPath({ name: "SubDetailPage" });
           })
           .width("60%")
           .margin({ top: 10, bottom: 40 })
@@ -148,6 +148,6 @@ export struct CardPage {
     .scrollBar(BarState.Off)
     .backgroundColor(Color.White)
     .width('100%')
-    .height(this.isCardExpand ? '90%' : '')
+    .height(this.isCardExpand ? '90%' : undefined)
   }
 }

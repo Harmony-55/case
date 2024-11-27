@@ -3,7 +3,8 @@
     {
       "name": "page_loading_progress_text",
       "value": "努力加载中..."
-    },{
+    },
+    {
       "name": "page_loading_goods_title_text",
       "value": "商品精选"
     },
@@ -106,6 +107,10 @@
     {
       "name": "page_loading_commodity_other_function",
       "value": "仅演示，可自行实现业务功能"
+    },
+    {
+      "name": "page_loading_corner_radius_default_m",
+      "value": "12"
     }
   ]
 }

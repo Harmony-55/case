@@ -16,27 +16,32 @@ import dataPreferences from '@ohos.data.preferences';
 import { BusinessError } from '@ohos.base';
 import { common } from '@kit.AbilityKit';
 import { promptAction, ShowDialogSuccessResponse } from '@kit.ArkUI';
-import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 
 const MYSTORE = 'myStore';  // Preferences实例名称
 const STARTUP = 'startup'; // 写入与读取数据的key值
 const CHANGE = 'change';  // 事件类型，固定为change
 
 /**
+ * 功能说明: 本示例介绍使用NavDestination组件的onBackPressed回调对返回事件进行拦截，提示用户保存编辑内容，并使用preferences实例持久化保存内容
+ *
+ * 推荐场景: 返回上一页面时需要保存当前编辑内容的场景，如：记事本返回保存内容等
+ *
+ * 核心组件:
+ * 1. SideslipIntercept.textArea
+ *
  * 实现步骤：
  * 1. 生命周期函数onBackPress只能在@Entry组件中使用，因此使用navigation来管理页面
  * 2. 使用NavDestination组件的onBackPressed回调对返回事件进行拦截
  * 2. 触发返回弹出弹窗，选择保存时，将数据写入到preferences实例中
  * 3. 在页面加载时读取存储在preferences实例中的数据
  */
-
-@AppRouter({ name: "sideslipintercept/SideslipIntercept" })
 @Component
 export struct SideslipIntercept {
   controller: TextAreaController = new TextAreaController();
   @State text: string = '';
   @Provide pageStackForComponentSharedPages: NavPathStack = new NavPathStack();
   @State context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
+  callBack: () => void = () => {};
 
   aboutToAppear() {
     let preferences: dataPreferences.Preferences | null = null;
@@ -58,10 +63,10 @@ export struct SideslipIntercept {
           placeholder: 'input your word...',
           controller: this.controller
         })
-          .width($r('app.integer.text_area_width'))
-          .height($r('app.integer.text_area_height'))
-          .margin($r('app.integer.text_area_margin'))
-          .fontSize($r('app.integer.text_area_font_size'))
+          .width($r('app.integer.sideslipintercept_text_area_width'))
+          .height($r('app.integer.sideslipintercept_text_area_height'))
+          .margin($r('app.integer.sideslipintercept_text_area_margin'))
+          .fontSize($r('app.integer.sideslipintercept_text_area_font_size'))
           .onChange((value: string) => {
             this.text = value;
           })
@@ -73,16 +78,16 @@ export struct SideslipIntercept {
     // TODO：知识点：返回时通过弹窗拦截，点击弹窗不保存按钮直接返回主界面，点击保存按钮将数据写入到preferences实例中，持久化存储数据
     .onBackPressed(() => {
       promptAction.showDialog({
-        message: $r('app.string.edit_prompt'),
+        message: $r('app.string.sideslipintercept_edit_prompt'),
         alignment: DialogAlignment.Center,
         buttons: [
           {
-            text: $r('app.string.unsave_edit'),
-            color: $r('app.color.button_text_color')
+            text: $r('app.string.sideslipintercept_unsave_edit'),
+            color: $r('app.color.sideslipintercept_button_text_color')
           },
           {
-            text: $r('app.string.save_edit'),
-            color: $r('app.color.button_text_color')
+            text: $r('app.string.sideslipintercept_save_edit'),
+            color: $r('app.color.sideslipintercept_button_text_color')
           }
         ]
       }).then((data: ShowDialogSuccessResponse) => {
@@ -90,7 +95,7 @@ export struct SideslipIntercept {
         // 点击不保存按钮
         if (data.index === 0) {
           // 返回到主页面
-          DynamicsRouter.popAppRouter();
+          this.callBack();
         }
         // 点击保存按钮，保存编辑返回主界面
         if (data.index === 1) {
@@ -111,14 +116,14 @@ export struct SideslipIntercept {
                     return;
                   }
                   promptAction.showToast({
-                    message: $r('app.string.edit_toast')
+                    message: $r('app.string.sideslipintercept_edit_toast')
                   })
                 })
               }
             })
           })
           // 返回到主页面
-          DynamicsRouter.popAppRouter();
+          this.callBack();
         }
       }).catch((err: object) => {
         return err

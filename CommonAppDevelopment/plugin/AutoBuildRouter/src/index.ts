@@ -410,7 +410,7 @@ function generateIndex(config: PluginConfig) {
     writeFileSync(indexPath, '', 'utf-8');
   }
   let indexContent: string = readFileSync(indexPath, { encoding: "utf8" });
-  if (!indexContent.includes(" * Copyright (c) 2024 Huawei Device Co., Ltd.\r")) {
+  if (!indexContent.includes(" * Copyright (c) 2024 Huawei Device Co., Ltd.")) {
     const licensesPath = path.resolve(__dirname, `../license.tpl`);
     const licenses: string = readFileSync(licensesPath, { encoding: "utf-8" });
     indexContent = licenses + "\n" + indexContent;

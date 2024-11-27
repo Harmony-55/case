@@ -289,7 +289,7 @@ void EGLCore::switchAmbient() {
         iTime = 0;
     }
     GLfloat tempColor = sin(iTime / 100.0f);
-    LOGE("EGLCore::switchAmbient tempColor = %{public}f", tempColor);
+    LOGI("EGLCore::switchAmbient tempColor = %{public}f", tempColor);
     GLfloat color[] = {0.7f * tempColor, 0.2f * tempColor, 0.2f * tempColor, 1.0f};
 
     const GLfloat triangleVertices[] = {-1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 0.0f};
@@ -351,17 +351,17 @@ GLuint EGLCore::LoadShader(GLenum type, const char *shaderSrc) {
     GLint compiled_;
 
     shader_ = glCreateShader(type);
-    LOGE(" Create the shader object");
+    LOGI(" Create the shader object");
     if (shader_ == 0) {
         LOGE("LoadShader shader_ error");
         return 0;
     }
     glShaderSource(shader_, 1, &shaderSrc, nullptr);
-    LOGE("Load the shader source success");
+    LOGI("Load the shader source success");
     glCompileShader(shader_);
-    LOGE("Compile the shader success");
+    LOGI("Compile the shader success");
     glGetShaderiv(shader_, GL_COMPILE_STATUS, &compiled_);
-    LOGE("Check the  Compile status success");
+    LOGI("Check the  Compile status success");
     if (!compiled_) {
         LOGE("the  Compile is null");
         GLint infoLen = 0;
@@ -397,13 +397,13 @@ GLuint EGLCore::CreateProgram(const char *vertexShader, const char *fragShader) 
         return 0;
     }
     glAttachShader(program_, vertex_);
-    LOGE("glAttachShader  success");
+    LOGI("glAttachShader  success");
     glAttachShader(program_, fragment_);
-    LOGE("glAttachShader2  success");
+    LOGI("glAttachShader2  success");
     glLinkProgram(program_);
-    LOGE("glLinkProgram  success");
+    LOGI("glLinkProgram  success");
     glGetProgramiv(program_, GL_LINK_STATUS, &linked_);
-    LOGE("glGetProgramiv  success");
+    LOGI("glGetProgramiv  success");
     if (!linked_) {
         LOGE("CreateProgram linked error");
         GLint infoLen = 0;

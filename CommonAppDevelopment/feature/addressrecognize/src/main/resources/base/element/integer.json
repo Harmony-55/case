@@ -1,112 +1,152 @@
 {
   "integer": [
     {
-      "name": "length_ten",
+      "name": "addressrecognize_length_five",
+      "value": 5
+    },
+    {
+      "name": "addressrecognize_length_seven",
+      "value": 7
+    },
+    {
+      "name": "addressrecognize_length_ten",
       "value": 10
     },
     {
-      "name": "length_twenty",
+      "name": "addressrecognize_length_fifteen",
+      "value": 15
+    },
+    {
+      "name": "addressrecognize_length_twenty",
       "value": 20
     },
     {
-      "name": "length_thirty",
+      "name": "addressrecognize_length_thirty",
       "value": 30
     },
     {
-      "name": "length_forty",
+      "name": "addressrecognize_length_forty",
       "value": 40
     },
     {
-      "name": "length_sixty",
+      "name": "addressrecognize_length_sixty",
       "value": 60
     },
     {
-      "name": "recognize_button_height",
+      "name": "addressrecognize_recognize_button_height",
       "value": 24
     },
     {
-      "name": "length_eighty",
+      "name": "addressrecognize_length_eighty",
       "value": 80
     },
     {
-      "name": "length_ok_button",
+      "name": "addressrecognize_length_ok_button",
       "value": 120
     },
     {
-      "name": "input_address_height",
+      "name": "addressrecognize_input_address_height",
       "value": 150
     },
     {
-      "name": "bind_sheet_height",
+      "name": "addressrecognize_bind_sheet_height",
       "value": 150
     },
     {
-      "name": "menu_height",
+      "name": "addressrecognize_menu_height",
       "value": 150
     },
     {
-      "name": "address_text_area_height",
+      "name": "addressrecognize_address_text_area_height",
       "value": 100
     },
     {
-      "name": "address_detail_height",
+      "name": "addressrecognize_address_detail_height",
       "value": 400
     },
     {
-      "name": "contact_title_height",
+      "name": "addressrecognize_contact_title_height",
       "value": 64
     },
     {
-      "name": "font_size_12",
+      "name": "addressrecognize_font_size_12",
       "value": 12
     },
     {
-      "name": "font_size_16",
+      "name": "addressrecognize_font_size_14",
+      "value": 14
+    },
+    {
+      "name": "addressrecognize_font_size_16",
       "value": 16
     },
     {
-      "name": "bottom_button_width",
+      "name": "addressrecognize_bottom_button_width",
       "value": 120
     },
     {
-      "name": "bottom_row_height",
+      "name": "addressrecognize_bottom_row_height",
       "value": 80
     },
     {
-      "name": "icon_size_lg",
+      "name": "addressrecognize_icon_size_lg",
       "value": 16
     },
     {
-      "name": "icon_size_md",
+      "name": "addressrecognize_icon_size_md",
       "value": 12
     },
     {
-      "name": "title_height",
+      "name": "addressrecognize_title_height",
       "value": 75
     },
     {
-      "name": "padding_6",
+      "name": "addressrecognize_padding_6",
       "value": 6
     },
     {
-      "name": "border_radius_sm",
+      "name": "addressrecognize_border_radius_sm",
       "value": 6
     },
     {
-      "name": "padding_12",
+      "name": "addressrecognize_padding_12",
       "value": 12
     },
     {
-      "name": "textinput_height",
+      "name": "addressrecognize_textinput_height",
       "value": 72
     },
     {
-      "name": "padding_24",
+      "name": "addressrecognize_padding_24",
       "value": 24
     },
     {
-      "name": "border_radius_md",
+      "name": "addressrecognize_border_radius_md",
       "value": 8
+    },
+    {
+      "name": "addressrecognize_tag_space",
+      "value": 10
+    },
+    {
+      "name": "addressrecognize_tag_height",
+      "value": 96
+    },
+    {
+      "name": "addressrecognize_title_bar_height",
+      "value": 50
+    },
+    {
+      "name": "addressrecognize_item_height",
+      "value": 64
+    },
+    {
+      "name": "addressrecognize_tag_padding",
+      "value": 3
+    },
+    {
+      "name": "addressrecognize_tag_radius",
+      "value": 5
     }
   ]
 }

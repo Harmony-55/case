@@ -12,6 +12,22 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-export { ImageViewerViewComponent } from './src/main/ets/view/ImageViewerView';
+
+// view
+export { PicturePreviewSample } from './src/main/ets/picturepreviewsample/PicturePreviewSample'
+export { PicturePreview } from './src/main/ets/view/PicturePreview'
+export { PicturePreviewImage } from './src/main/ets/view/PicturePreviewImage'
+
+// utils
+export { ImageFitType,ConstrainOffsetAndAnimationType,getMaxAllowedOffset,getImgSize,constrainOffsetAndAnimation } from './src/main/ets/utils/Constrain'
+export { runWithAnimation, simplestRotationQuarter } from './src/main/ets/utils/FuncUtils'
+export { windowSizeManager } from './src/main/ets/utils/Managers'
+
+// model
+export { CommonLazyDataSourceModel } from './src/main/ets/model/CommonLazyDataSourceModel'
+export { OffsetModel } from './src/main/ets/model/OffsetModel'
+export { PositionModel } from './src/main/ets/model/PositionModel'
+export { RotateModel } from './src/main/ets/model/RotateModel'
+export { ScaleModel } from './src/main/ets/model/ScaleModel'
 
 export * from './src/main/ets/generated/RouterBuilder';

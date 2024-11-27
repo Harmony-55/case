@@ -29,13 +29,20 @@ export class SceneModuleInfo {
   ratingNumber: number;
   // 分类
   category: string;
+  // 序号
+  serialNumber: number;
+  // 首页轮播静态图
+  swiperImage: ResourceStr;
 
-  constructor(imageSrc: ResourceStr, name: string, appUri: string, category: string, ratingNumber?: number, param?: string) {
+  constructor(imageSrc: ResourceStr, name: string, appUri: string, category: string, serialNumber: number,
+    ratingNumber?: number, swiperImage?: ResourceStr, param?: string) {
     this.imageSrc = imageSrc;
     this.name = name;
     this.appUri = appUri;
     this.param = param === undefined ? '' : param;
     this.ratingNumber = ratingNumber === undefined ? 2 : ratingNumber;
     this.category = category;
+    this.serialNumber = serialNumber
+    this.swiperImage = swiperImage === undefined ? '' : swiperImage
   }
 }

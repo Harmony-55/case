@@ -17,13 +17,13 @@ import promptAction from '@ohos.promptAction';
 import { IconAndDescription, Size } from '../model/Util';
 
 const Y_OFFSET130 = 130;
-const Y_OFFSET_TOP = 76;
+const Y_OFFSET_TOP = 70;
 const Y_OFFSET60 = 60;
 const Y_OFFSET50 = 50;
 const Y_OFFSET40 = 40;
 const Y_OFFSET20 = 20;
 const FULL_SIZE = 100;
-const RACE = 1.56;
+const RACE = 1.5;
 const BORDER_RADIUS = 8;
 const CARD_WIDTH = 150;
 const CARD_HEIGHT = 200;
@@ -51,44 +51,47 @@ export struct SlideToHideAndDisplaceComponent {
   // 用户头像图片左侧与父组件Row的左边距
   @State userImageMarginLeft: number = 0;
   // 订单相关的图标和描述的数据列表
-  iconsAndDescriptions1: IconAndDescription[] = [
+  ordersInfo: IconAndDescription[] = [
     new IconAndDescription($r("app.media.slidetohideanddisplace_payment"),
-      $r('app.string.slidetohideanddisplace_icon_and_description_11')),
-    new IconAndDescription($r("app.media.slidetohideanddisplace_payment"),
-      $r('app.string.slidetohideanddisplace_icon_and_description_12')),
-    new IconAndDescription($r("app.media.slidetohideanddisplace_payment"),
-      $r('app.string.slidetohideanddisplace_icon_and_description_13')),
-    new IconAndDescription($r("app.media.slidetohideanddisplace_payment"),
-      $r('app.string.slidetohideanddisplace_icon_and_description_14'))
+      $r('app.string.slidetohideanddisplace_payment')),
+    new IconAndDescription($r("app.media.slidetohideanddisplace_receiving"),
+      $r('app.string.slidetohideanddisplace_receiving')),
+    new IconAndDescription($r("app.media.slidetohideanddisplace_comments"),
+      $r('app.string.slidetohideanddisplace_comments')),
+    new IconAndDescription($r("app.media.slidetohideanddisplace_more"),
+      $r('app.string.slidetohideanddisplace_more'))
   ]
   // 粉丝/收藏/关注/历史相关的栏目的图标和描述的数据列表
-  iconsAndDescriptions2: IconAndDescription[] = [
-    new IconAndDescription($r("app.media.slidetohideanddisplace_payment"),
-      $r('app.string.slidetohideanddisplace_icon_and_description_21')),
-    new IconAndDescription($r("app.media.slidetohideanddisplace_payment"),
-      $r('app.string.slidetohideanddisplace_icon_and_description_22')),
-    new IconAndDescription($r("app.media.slidetohideanddisplace_payment"),
-      $r('app.string.slidetohideanddisplace_icon_and_description_23')),
-    new IconAndDescription($r("app.media.slidetohideanddisplace_payment"),
-      $r('app.string.slidetohideanddisplace_icon_and_description_24'))
+  interactionInfo: IconAndDescription[] = [
+    new IconAndDescription($r("app.media.slidetohideanddisplace_fans"),
+      $r('app.string.slidetohideanddisplace_fans')),
+    new IconAndDescription($r("app.media.slidetohideanddisplace_favorites"),
+      $r('app.string.slidetohideanddisplace_favorites')),
+    new IconAndDescription($r("app.media.slidetohideanddisplace_follow"),
+      $r('app.string.slidetohideanddisplace_follow')),
+    new IconAndDescription($r("app.media.slidetohideanddisplace_history"),
+      $r('app.string.slidetohideanddisplace_history'))
   ]
   // 商品会场的图标和描述的数据列表
   merchandiseVenue: IconAndDescription[] = [
     new IconAndDescription($r("app.media.slidetohideanddisplace_arc_of_light"),
-      $r('app.string.slidetohideanddisplace_icon_and_description_31')),
+      $r('app.string.slidetohideanddisplace_focus_on_hot_topics')),
     new IconAndDescription($r("app.media.slidetohideanddisplace_arc_of_light"),
-      $r('app.string.slidetohideanddisplace_icon_and_description_32')),
+      $r('app.string.slidetohideanddisplace_recommended_by_friends')),
     new IconAndDescription($r("app.media.slidetohideanddisplace_arc_of_light"),
-      $r('app.string.slidetohideanddisplace_icon_and_description_33')),
+      $r('app.string.slidetohideanddisplace_news_directly_arrived')),
     new IconAndDescription($r("app.media.slidetohideanddisplace_arc_of_light"),
-      $r('app.string.slidetohideanddisplace_icon_and_description_34')),
+      $r('app.string.slidetohideanddisplace_photography_sharing')),
   ]
   // 可滑动容器组件的控制器
   scroller: Scroller = new Scroller();
+  // 处理onclick事件的方法
+  handleClick: (() => void) | undefined = undefined;
 
   // 自定义构建函数，将重复使用的UI元素抽象成一个方法。此处样式为：上方图标下方文字
   @Builder
-  iconAndDescription(icon: Resource, description: string | Resource, iconSize?: Size, radius?: number) {
+  iconAndDescription(icon: Resource, description: string | Resource, iconSize?: Size, radius?: number,
+    handleClick?: () => void) {
     Column() {
       Image(icon)
         .size(iconSize === undefined ? {
@@ -100,27 +103,53 @@ export struct SlideToHideAndDisplaceComponent {
         .margin({ top: $r('app.integer.slidetohideanddisplace_margin_between_icon_and_description') })
     }
     .onClick(() => {
-      promptAction.showToast({ message: description });
+      // 修改的主要目的是为了让开发者方便找到业务代码，然后修改成自己的业务
+      if (handleClick) {
+        promptAction.showToast({ message: description });
+      }
     })
   }
 
-  // 自定义构建函数。此处样式为：在Row组件中横向排列IconAndDescription
-  @Builder
-  customRow(iconsAndDescriptions: IconAndDescription[]) {
-    Row() {
-      // 性能知识点：此处在Row中横向排列组件，列表项确定、数量较少，且需要一次性加载，因此使用ForEach。在列表项多的情况下，推荐使用LazyForEach
-      ForEach(iconsAndDescriptions, (item: IconAndDescription) => {
-        Column() {
-          this.iconAndDescription(item.icon, item.description)
-        }
-        .width((FULL_SIZE / iconsAndDescriptions.length).toString() + '%')
-      })
-    }
+  // 订单与互动栏的通用样式
+  @Styles
+  rowStyles() {
     .width($r('app.string.slidetohideanddisplace_size_full'))
     .padding($r('app.integer.slidetohideanddisplace_padding_small'))
     .margin({ top: $r('app.integer.slidetohideanddisplace_margin_small') })
     .backgroundColor($r('app.color.slidetohideanddisplace_color_transparent_aa'))
     .borderRadius($r('app.integer.slidetohideanddisplace_border_radius'))
+  }
+
+  // 自定义构建函数。此处样式为在Row组件中横向排列订单相关的标签：待支付，待收货，待评价，更多
+  @Builder
+  orders() {
+    Row() {
+      // 性能知识点：此处在Row中横向排列组件，列表项确定、数量较少，且需要一次性加载，因此使用ForEach。在列表项多的情况下，推荐使用LazyForEach
+      ForEach(this.ordersInfo, (item: IconAndDescription) => {
+        Column() {
+          this.iconAndDescription(item.icon, item.description, undefined, 0, () => {
+          })
+        }
+        .width($r("app.string.slidetohideanddisplace_width_of_elements_in_orders"))
+      })
+    }
+    .rowStyles()
+    .justifyContent(FlexAlign.SpaceAround)
+  }
+
+  // 自定义构建函数。此处样式为在Row组件中横向排列互动相关的标签：粉丝，收藏，关注，历史
+  @Builder
+  interaction() {
+    Row() {
+      ForEach(this.interactionInfo, (item: IconAndDescription) => {
+        Column() {
+          this.iconAndDescription(item.icon, item.description, undefined, 0, () => {
+          })
+        }
+        .width($r("app.string.slidetohideanddisplace_width_of_elements_in_interaction"))
+      })
+    }
+    .rowStyles()
   }
 
   // 会员和权益中心栏目
@@ -164,11 +193,10 @@ export struct SlideToHideAndDisplaceComponent {
     })
   }
 
-  // 橘子购物节会场
   @Builder
   shoppingVenue() {
     Column() {
-      Text($r('app.string.slidetohideanddisplace_orange_shopping_festival'))
+      Text($r("app.string.slidetohideanddisplace_guess_your_like"))
         .fontSize($r('app.integer.slidetohideanddisplace_margin_mid'))
         .fontColor($r('app.color.slidetohideanddisplace_shopping'))
         .width($r('app.string.slidetohideanddisplace_size_full'))
@@ -178,11 +206,12 @@ export struct SlideToHideAndDisplaceComponent {
         })
 
       Grid() {
-        // 性能知识点：此处在Grid中排列组件，列表项确定、数量较少，且需要一次性加载，因此使用ForEach。在列表项多的情况下，推荐使用LazyForEach
         ForEach(this.merchandiseVenue, (item: IconAndDescription) => {
           GridItem() {
             // 调用自定义构建函数，传入图标/描述/图标尺寸/图片圆角半径
-            this.iconAndDescription(item.icon, item.description, new Size(CARD_HEIGHT, CARD_WIDTH), BORDER_RADIUS)
+            this.iconAndDescription(item.icon, item.description, new Size(CARD_HEIGHT, CARD_WIDTH),
+              BORDER_RADIUS, () => {
+              })
           }
         })
       }
@@ -207,10 +236,13 @@ export struct SlideToHideAndDisplaceComponent {
   build() {
     Column() {
       Row() {
-        Text($r('app.string.slidetohideanddisplace_back'))
+        Text($r('app.string.slidetohideanddisplace_vip'))
           .onClick(() => {
-            promptAction.showToast({ message: $r('app.string.slidetohideanddisplace_back') });
+            promptAction.showToast({ message: $r('app.string.slidetohideanddisplace_vip') });
           })
+          .fontWeight(FontWeight.Bolder)
+          .fontSize($r('app.integer.slidetohideanddisplace_vip_font_size'))
+          .fontColor($r('app.color.slidetohideanddisplace_member2'))
         Text($r("app.string.slidetohideanddisplace_user_name"))
           .margin({ left: $r('app.integer.slidetohideanddisplace_margin_large') })
           .opacity(this.userNameOpacity) // userNameOpacity控制顶部用户名的透明度
@@ -265,9 +297,13 @@ export struct SlideToHideAndDisplaceComponent {
 
         Row() {
           this.iconAndDescription($r("app.media.slidetohideanddisplace_setting"),
-            $r('app.string.slidetohideanddisplace_settings'), new Size(SETTING_WIDTH, SETTING_WIDTH))
+            $r('app.string.slidetohideanddisplace_settings'), new Size(SETTING_WIDTH, SETTING_WIDTH), 0, () => {
+            })
+
           this.iconAndDescription($r("app.media.slidetohideanddisplace_dialog"),
-            $r('app.string.slidetohideanddisplace_customer_service'), new Size(SETTING_WIDTH, SETTING_WIDTH))
+            $r('app.string.slidetohideanddisplace_customer_service'), new Size(SETTING_WIDTH, SETTING_WIDTH), 0,
+            () => {
+            })
         }
         .width($r('app.integer.slidetohideanddisplace_height_eighty'))
         .justifyContent(FlexAlign.SpaceBetween)
@@ -284,9 +320,9 @@ export struct SlideToHideAndDisplaceComponent {
           // 会员和权益中心栏目
           this.memberBanner()
           // 订单信息栏目
-          this.customRow(this.iconsAndDescriptions1)
+          this.orders()
           // 粉丝/收藏/关注/历史栏目
-          this.customRow(this.iconsAndDescriptions2)
+          this.interaction()
           // 橘子购物街会场
           this.shoppingVenue()
 
@@ -323,9 +359,6 @@ export struct SlideToHideAndDisplaceComponent {
     }
     .width($r('app.string.slidetohideanddisplace_size_full'))
     .padding($r('app.integer.slidetohideanddisplace_margin_default'))
-    .linearGradient({
-      angle: 180, // 渐变方向为从上到下
-      colors: [[0xffffff, 0.0], [0xfff1f1, 0.2], [0xffdddd, 0.8], [0xffffff, 1.0]] // 优化底部视觉效果
-    })
+    .backgroundColor('#F1F3F5')
   }
 }

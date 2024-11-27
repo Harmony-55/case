@@ -1,9 +1,8 @@
 import common from '@ohos.app.ability.common';
 import Want from '@ohos.app.ability.Want';
 import promptAction from '@ohos.promptAction';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { BusinessError } from '@ohos.base';
-import { logger } from '@ohos/base';
+import { logger } from '../../utils/Logger';
 
 const SPACE_EIGHTEEN = 18; // 子元素的间距
 const FONT_WEIGHT = 600; // 字体粗细
@@ -20,15 +19,18 @@ export class Contact {
 }
 
 /**
+ * 功能描述: 本示例介绍如何在应用中调起系统短信，通过startAbility接口中的指定号码并调起系统的发送短信页面
+ *
+ * 推荐场景: 发送短信
+ *
+ * 核心组件:
+ * 1. MessageView.content
+ *
  * 实现步骤:
  * 1、本案例通过startAbility接口中的指定号码并调起系统的发送短信页面。
  * 2、点击页面"快捷发送短信"按钮时，通过指定的abilityName和bundleName拉起短信服务，并通过页面传入的want参数中填入短信内容与短信接收人的号码。
  * 3、从而实现在应用内实现跳转到短信编辑的功能，并且携带编辑内容和收件人号码。
- * 短信服务参考文档：
- * https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/telephony-sms-0000001774280350
  */
-
-@AppRouter({ name: "sendmessage/MessageView" })
 @Component
 export struct MessageView {
   // 短信内容

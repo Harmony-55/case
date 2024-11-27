@@ -12,5 +12,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+export { H5Cache } from './src/main/ets/pages/H5Cache';
 
 export * from './src/main/ets/generated/RouterBuilder';
