@@ -16,15 +16,18 @@
 import { customAnimationTabTest } from './feature/CustomAnimationTab.test';
 import { expandTitleTest } from './feature/ExpandTitle.test';
 import statusBarAnimationTest from './feature/StatusBarAnimation.test';
+import pipWindowTest from './feature/PipWindow.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  // 视频悬浮窗
+  pipWindowTest();
   // 标题下拉案例
-  expandTitleTest()
+  expandTitleTest();
   // 自定义动效tab案例
-  customAnimationTabTest()
+  customAnimationTabTest();
   // 状态栏动画案例
-  statusBarAnimationTest()
+  statusBarAnimationTest();
 }
