@@ -432,7 +432,5 @@ export struct StatusBarAnimationComponent {
     .zIndex(Constants.Z_INDEX_ONE)
     .height(Constants.FULL_PERCENT)
     .width(Constants.FULL_PERCENT)
-    // 扩展至所有非安全区域
-    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 }
