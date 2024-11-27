@@ -1,0 +1,12 @@
+{
+  "float": [
+    {
+      "name": "custom_dialog_shortvideo_avatar_borderRadius",
+      "value": "22.5"
+    },
+    {
+      "name": "custom_dialog_shortvideo_fabulous_opacity",
+      "value": "0.7"
+    }
+  ]
+}

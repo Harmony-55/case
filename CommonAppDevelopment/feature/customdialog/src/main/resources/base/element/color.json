@@ -1,8 +1,12 @@
 {
   "color": [
     {
-      "name": "ohos_id_color_background",
+      "name": "custom_dialog_ohos_id_color_background",
       "value": "#FFFFFF"
+    },
+    {
+      "name": "custom_dialog_cancel_background",
+      "value": "#FFAEAEAE"
     },
     {
       "name": "custom_dialog_packet_color",
@@ -13,24 +17,68 @@
       "value": "#fff3cc3f"
     },
     {
-      "name": "ohos_id_color_palette_aux9",
+      "name": "custom_dialog_ohos_id_color_palette_aux9",
       "value": "#ED955F"
     },
     {
-      "name": "ohos_id_color_palette11",
+      "name": "custom_dialog_ohos_id_color_palette11",
       "value": "#F7CE00"
     },
     {
-      "name": "ohos_id_color_text_secondary",
+      "name": "custom_dialog_ohos_id_color_text_secondary",
       "value": "#99000000"
     },
     {
-      "name": "ohos_id_color_emphasize",
+      "name": "custom_dialog_ohos_id_color_emphasize",
       "value": "#0A59F7"
     },
     {
-      "name": "ohos_id_color_foreground",
+      "name": "custom_dialog_ohos_id_color_foreground",
       "value": "#000000"
+    },
+    {
+      "name": "custom_dialog_shortvideo_ont_color",
+      "value": "#aaaaaa"
+    },
+    {
+      "name": "custom_dialog_shortvideo_background_color",
+      "value": "#e8e8e8"
+    },
+    {
+      "name": "custom_dialog_shortvideo_time_color",
+      "value": "#bbbbbb"
+    },
+    {
+      "name": "custom_dialog_shortvideo_up_color",
+      "value": "#ff3300"
+    },
+    {
+      "name": "custom_dialog_shortvideo_comment_background_color",
+      "value": "#ffffff"
+    },
+    {
+      "name": "custom_dialog_shortvideo_comment_close_button_background_color",
+      "value": "#f4f4f4"
+    },
+    {
+      "name": "custom_dialog_navdialog_comment_reply_font_color",
+      "value": "#ff5b5b5b"
+    },
+    {
+      "name": "custom_dialog_navdialog_shop_bar_welcome_prompt",
+      "value": "#ffb7b7b7"
+    },
+    {
+      "name": "custom_dialog_navdialog_shop_bar_bg",
+      "value": "#ff353535"
+    },
+    {
+      "name": "custom_dialog_navdialog_shop_bar_cart_bg",
+      "value": "#ffffa05a"
+    },
+    {
+      "name": "custom_dialog_navdialog_shop_bar_purchase_bg",
+      "value": "#ffff320f"
     }
   ]
 }

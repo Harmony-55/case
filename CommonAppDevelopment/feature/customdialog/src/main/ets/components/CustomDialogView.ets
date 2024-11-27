@@ -15,9 +15,23 @@
 
 import promptAction from '@ohos.promptAction';
 
+/**
+ * 功能描述：
+ * 1. 自定义弹窗组件，展示提示页面，可点击取消关闭和点击确定(去登录)
+ *
+ * 实现原理：
+ * 1. 绑定CustomDialogController组件，分别在触发对应事件时回调
+ *
+ * @param {boolean} visible -显隐控制
+ * @param {function} [onCancel] -取消事件
+ * @param {function} [onConfirm] -确认事件
+ *
+ */
 @CustomDialog
 export struct CustomDialogView {
+  // visible控制显隐
   @Link visible: boolean;
+  // 绑定弹窗组件
   controller: CustomDialogController;
   // 弹窗交互事件参数，点击确认和取消按钮时的回调函数
   onCancel?: () => void;

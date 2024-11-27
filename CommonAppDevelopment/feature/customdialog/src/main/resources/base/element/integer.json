@@ -119,6 +119,342 @@
     {
       "name": "custom_dialog_elements_margin",
       "value": 12
+    },
+    {
+      "name": "custom_dialog_subwindow_icon_margin",
+      "value": 10
+    },
+    {
+      "name": "custom_dialog_subwindow_height",
+      "value": 60
+    },
+    {
+      "name": "custom_dialog_subwindow_width",
+      "value": 45
+    },
+    {
+      "name": "custom_dialog_shortvideo_search_icon_width",
+      "value": 20
+    },
+    {
+      "name": "custom_dialog_shortvideo_search_icon_height",
+      "value": 20
+    },
+    {
+      "name": "custom_dialog_shortvideo_tab_font_size",
+      "value": 16
+    },
+    {
+      "name": "custom_dialog_shortvideo_tab_divider_width",
+      "value": 30
+    },
+    {
+      "name": "custom_dialog_shortvideo_tab_divider_width_0",
+      "value": 0
+    },
+    {
+      "name": "custom_dialog_shortvideo_stroke_width",
+      "value": 2
+    },
+    {
+      "name": "custom_dialog_shortvideo_divider_margin_top",
+      "value": 5
+    },
+    {
+      "name": "custom_dialog_shortvideo_tab_padding_top",
+      "value": 15
+    },
+    {
+      "name": "custom_dialog_shortvideo_add_icon_width",
+      "value": 20
+    },
+    {
+      "name": "custom_dialog_shortvideo_add_icon_height",
+      "value": 20
+    },
+    {
+      "name": "custom_dialog_shortvideo_tab_list_height",
+      "value": 50
+    },
+    {
+      "name": "custom_dialog_shortvideo_avatar_size",
+      "value": 45
+    },
+    {
+      "name": "custom_dialog_shortvideo_concern_size",
+      "value": 20
+    },
+    {
+      "name": "custom_dialog_shortvideo_concern_border_radius",
+      "value": 10
+    },
+    {
+      "name": "custom_dialog_shortvideo_concern_margin_bottom",
+      "value": -8
+    },
+    {
+      "name": "custom_dialog_shortvideo_concern_height",
+      "value": -8
+    },
+    {
+      "name": "custom_dialog_shortvideo_avatar_height",
+      "value": 100
+    },
+    {
+      "name": "custom_dialog_shortvideo_avatar_padding_bottom",
+      "value": 30
+    },
+    {
+      "name": "custom_dialog_shortvideo_fabulous_height",
+      "value": 30
+    },
+    {
+      "name": "custom_dialog_shortvideo_fabulous_width",
+      "value": 35
+    },
+    {
+      "name": "custom_dialog_shortvideo_fabulous_margin_bottom",
+      "value": 5
+    },
+    {
+      "name": "custom_dialog_shortvideo_fabulous_font_size",
+      "value": 10
+    },
+    {
+      "name": "custom_dialog_shortvideo_all_fabulous_height",
+      "value": 60
+    },
+    {
+      "name": "custom_dialog_shortvideo_share_height",
+      "value": 25
+    },
+    {
+      "name": "custom_dialog_shortvideo_share_width",
+      "value": 30
+    },
+    {
+      "name": "custom_dialog_shortvideo_share_all_width",
+      "value": 50
+    },
+    {
+      "name": "custom_dialog_shortvideo_side_margin_top",
+      "value": 220
+    },
+    {
+      "name": "custom_dialog_shortvideo_side_width",
+      "value": 60
+    },
+    {
+      "name": "custom_dialog_shortvideo_side_to_bottom",
+      "value": 120
+    },
+    {
+      "name": "custom_dialog_shortvideo_side_red_package_bottom",
+      "value": 100
+    },
+    {
+      "name": "custom_dialog_shortvideo_name_font_size",
+      "value": 18
+    },
+    {
+      "name": "custom_dialog_shortvideo_name_margin_bottom",
+      "value": 8
+    },
+    {
+      "name": "custom_dialog_shortvideo_new_font_size",
+      "value": 14
+    },
+    {
+      "name": "custom_dialog_shortvideo_time_font_size",
+      "value": 10
+    },
+    {
+      "name": "custom_dialog_shortvideo_name_padding_left",
+      "value": 10
+    },
+    {
+      "name": "custom_dialog_shortvideo_stack_padding",
+      "value": 0
+    },
+    {
+      "name": "custom_dialog_shortvideo_video_des_margin_bottom",
+      "value": 36
+    },
+    {
+      "name": "custom_dialog_shortvideo_upgrade_icon_size",
+      "value": 14
+    },
+    {
+      "name": "custom_dialog_shortvideo_upgrade_text_font_size",
+      "value": 14
+    },
+    {
+      "name": "custom_dialog_shortvideo_mus_font_size",
+      "value": 12
+    },
+    {
+      "name": "custom_dialog_shortvideo_mus_height",
+      "value": 20
+    },
+    {
+      "name": "custom_dialog_shortvideo_upgrade_margin",
+      "value": 4
+    },
+    {
+      "name": "custom_dialog_shortvideo_upgrade_height",
+      "value": 36
+    },
+    {
+      "name": "custom_dialog_shortvideo_upgrade_padding",
+      "value": 12
+    },
+    {
+      "name": "custom_dialog_shortvideo_play_icon_size",
+      "value": 80
+    },
+    {
+      "name": "custom_dialog_shortvideo_comment_avatar_size",
+      "value": 30
+    },
+    {
+      "name": "custom_dialog_shortvideo_comment_avatar_border_radius",
+      "value": 15
+    },
+    {
+      "name": "custom_dialog_shortvideo_comment_name_font_size",
+      "value": 12
+    },
+    {
+      "name": "custom_dialog_shortvideo_comment_content_number_5",
+      "value": 5
+    },
+    {
+      "name": "custom_dialog_shortvideo_comment_content_font_size",
+      "value": 15
+    },
+    {
+      "name": "custom_dialog_shortvideo_comment_number_10",
+      "value": 12
+    },
+    {
+      "name": "custom_dialog_shortvideo_comment_number_12",
+      "value": 12
+    },
+    {
+      "name": "custom_dialog_shortvideo_comment_number_20",
+      "value": 20
+    },
+    {
+      "name": "custom_dialog_graphview_bottom_padding",
+      "value": 40
+    },
+    {
+      "name": "custom_dialog_navdialog_comment_reply_font_size",
+      "value": 13
+    },
+    {
+      "name": "custom_dialog_navdialog_comment_time_font_size",
+      "value": 12
+    },
+    {
+      "name": "custom_dialog_navdialog_comment_padding",
+      "value": 10
+    },
+    {
+      "name": "custom_dialog_navdialog_comment_textinput_height",
+      "value": 50
+    },
+    {
+      "name": "custom_dialog_navdialog_comment_like_icon_size",
+      "value": 15
+    },
+    {
+      "name": "custom_dialog_navdialog_shopbar_shop_name_size",
+      "value": 15
+    },
+    {
+      "name": "custom_dialog_navdialog_shopbar_welcome_prompt_font_size",
+      "value": 13
+    },
+    {
+      "name": "custom_dialog_navdialog_shopbar_buy_button_width",
+      "value": 90
+    },
+    {
+      "name": "custom_dialog_navdialog_shopbar_buy_button_height",
+      "value": 35
+    },
+    {
+      "name": "custom_dialog_navdialog_shopbar_cart_img_size",
+      "value": 18
+    },
+    {
+      "name": "custom_dialog_navdialog_shopbar_cart_img_radius",
+      "value": 15
+    },
+    {
+      "name": "custom_dialog_navdialog_shopbar_purchase_font_size",
+      "value": 13
+    },
+    {
+      "name": "custom_dialog_navdialog_shopbar_purchase_radius",
+      "value": 15
+    },
+    {
+      "name": "custom_dialog_navdialog_comment_title_height",
+      "value": 35
+    },
+    {
+      "name": "custom_dialog_navdialog_comment_title_blank_width",
+      "value": 40
+    },
+    {
+      "name": "custom_dialog_navdialog_comment_title_font_size",
+      "value": 15
+    },
+    {
+      "name": "custom_dialog_navdialog_comment_title_font_width",
+      "value": 100
+    },
+    {
+      "name": "custom_dialog_navdialog_comment_title_close_button_width",
+      "value": 40
+    },
+    {
+      "name": "custom_dialog_navdialog_comment_title_close_button_height",
+      "value": 30
+    },
+    {
+      "name": "custom_dialog_navdialog_comment_title_close_img_size",
+      "value": 18
+    },
+    {
+      "name": "custom_dialog_navdialog_comment_portrait_size",
+      "value": 24
+    },
+    {
+      "name": "custom_dialog_navdialog_comment_portrait_radius",
+      "value": 16
+    },
+    {
+      "name": "custom_dialog_navdialog_comment_username_font_size",
+      "value": 12
+    },
+    {
+      "name": "custom_dialog_navdialog_comment_image_size",
+      "value": 100
+    },
+    {
+      "name": "custom_dialog_navdialog_comment_image_radius",
+      "value": 10
+    },
+    {
+      "name": "custom_dialog_navdialog_comment_info_blank_width",
+      "value": 20
+    },
+    {
+      "name": "custom_dialog_navdialog_comment_dialog_radius",
+      "value": 10
     }
   ]
 }

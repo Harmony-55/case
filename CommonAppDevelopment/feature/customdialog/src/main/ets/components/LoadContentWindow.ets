@@ -21,17 +21,25 @@ const EVENT_ID = 1234565; // 持续订阅事件ID
 const DURATION = 400; // 动画时间
 const IMAGE_SCALE = 0.8; // 弹窗画面缩放大小
 
+/**
+ * 功能描述：
+ * 1. window单独加载的命名路由页面: routeName为LoadContent
+ *
+ * 实现原理：
+ * 1. 配置routeName，通过emitter.emit发送事件（通过eventId为1234565持续订阅事件）
+ * 2. 子窗口页面UI实现，关闭按钮，子窗口页面内容
+ */
 @Entry({
   routeName: entryName,
   storage: LocalStorage.getShared()
-}) // window单独加载的命名路由页面: LoadContent
+})
 @Component
 export struct LoadContent {
   @LocalStorageLink('content') content: string = '';
   build() {
     Column() {
       Row() {
-        Image($r('app.media.custom_dialog_cancel_icon'))
+        Image($r("app.media.custom_dialog_cancel_icon_white"))
           .height($r('app.integer.custom_dialog_image_size'))
           .width($r('app.integer.custom_dialog_image_size'))
           .onClick(() => {
