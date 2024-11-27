@@ -49,6 +49,7 @@ export default function bottomPanelSlideTest() {
       throw new Error()
     }
     await driver.delayMs(500)
+    await driver.delayMs(500);
     done()
   })
 
@@ -56,6 +57,7 @@ export default function bottomPanelSlideTest() {
   /**
    * 执行步骤：
    * 1、点击底部"展开"文字
+   <<<<<<< HEAD
    * 2、上滑展开的 panel中的列表
    * 3、panel完全展开时手指上滑
    * 4、panel完全展开且列表位于初始位置时，手指下滑
