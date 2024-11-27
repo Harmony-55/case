@@ -179,6 +179,9 @@ export default class EntryAbility extends UIAbility {
       let bottomHeight = 0;
       // 获取窗口内容规避的区域在componentstack里使用
       try {
+        // 获取窗口宽度
+        const windowsProperties = windowClass.getWindowProperties();
+        AppStorage.setOrCreate('windowsWidth', px2vp(windowsProperties.windowRect.width))
         // 获取状态栏的高度
         const avoidAreaTop = windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM);
         console.info('Succeeded to obtain the area. Cause:' + JSON.stringify(avoidAreaTop));
