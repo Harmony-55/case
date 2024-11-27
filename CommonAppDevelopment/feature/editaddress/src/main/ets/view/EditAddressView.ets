@@ -72,6 +72,7 @@ export struct EditAddressView {
   fileName: string = 'regionsdata.json';
   // 存放省市区数据
   cascade: Array<Cascade> = [];
+  @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
 
   aboutToAppear(): void {
     this.loadRegion();
@@ -86,7 +87,8 @@ export struct EditAddressView {
       getContext(this).resourceManager.getRawFileContent(this.fileName, (error: BusinessError, value: Uint8Array) => {
         let rawFile = value;
         let textDecoder = util.TextDecoder.create('utf-8', { ignoreBOM: true });
-        let retStr = textDecoder.decodeToString(rawFile, { stream: false }); // 再用@ohos.util (util工具函数)的TextDecoder给它解析出来
+        let retStr =
+          textDecoder.decodeToString(rawFile, { stream: false }); // 再用@ohos.util (util工具函数)的TextDecoder给它解析出来
         this.cascade = JSON.parse(retStr);
       })
     } catch (error) {
@@ -184,8 +186,7 @@ export struct EditAddressView {
       TextPicker({
         range: this.cascade,
         selected: this.addressForm.provinceArr
-      })
-      /**
+      })/**
        * TODO:知识点：滑动选中TextPicker文本内容后，触发onChange()回调。当显示文本或图片加文本列表时，value值为选中项中的文本值，当显示图片列表时，value值为空。
        * index为当前选中项的索引值。多列的情况，index为数组类型。
        * TextPicker参考文档：
@@ -195,16 +196,14 @@ export struct EditAddressView {
           if (index instanceof Array) {
             this.addressForm.provinceArr = index;
           }
-        })
-        // 设置所有选项中除了最上、最下及选中项以外的文本颜色、字号、字体粗细。
+        })// 设置所有选项中除了最上、最下及选中项以外的文本颜色、字号、字体粗细。
         .textStyle({
           color: $r('app.color.editaddress_textStyle_font_color'),
           font: {
             size: $r('app.string.editaddress_textStyle_font_size'),
             weight: FontWeight.Regular
           }
-        })
-        // 设置选中项的文本颜色、字号、字体粗细。
+        })// 设置选中项的文本颜色、字号、字体粗细。
         .selectedTextStyle({
           color: $r('app.color.editaddress_selectedTextStyle_font_color'),
           font: {
@@ -241,7 +240,10 @@ export struct EditAddressView {
                 .borderWidth(1)
                 .borderColor(this.isClicked ? $r('app.color.editaddress_editaddress_save_bgc_color') :
                 Color.Transparent)
-                .placeholderFont({ size: CommonConstants.PLACE_HOLDER_FONTSIZE, weight: CommonConstants.PLACE_HOLDER_FONT_WEIGHT })
+                .placeholderFont({
+                  size: CommonConstants.PLACE_HOLDER_FONTSIZE,
+                  weight: CommonConstants.PLACE_HOLDER_FONT_WEIGHT
+                })
                 .onChange((value: string) => {
                   this.addressForm.name = value;
                 })
@@ -275,10 +277,13 @@ export struct EditAddressView {
                   })
 
                 TextInput({ placeholder: $r('app.string.editaddress_phone_number'), text: this.addressForm.phone })
-                  .type(InputType.PhoneNumber) // 电话号码输入模式
+                  .type(InputType.PhoneNumber)// 电话号码输入模式
                   .backgroundColor(Color.Transparent)
                   .width($r('app.string.editaddress_textInput_width'))
-                  .placeholderFont({ size: CommonConstants.PLACE_HOLDER_FONTSIZE, weight: CommonConstants.PLACE_HOLDER_FONT_WEIGHT })
+                  .placeholderFont({
+                    size: CommonConstants.PLACE_HOLDER_FONTSIZE,
+                    weight: CommonConstants.PLACE_HOLDER_FONT_WEIGHT
+                  })
                   .onChange((value: string) => {
                     this.addressForm.phone = value;
                     if (value.length > PHONE_NUMBER_LENGTH) {
@@ -315,8 +320,10 @@ export struct EditAddressView {
                   .backgroundColor($r('app.color.editaddress_textInput_bgc_color'))
                   .borderRadius(CommonConstants.BORDER_RADIUS_THREE)
                   .enableKeyboardOnFocus(false)
-                  .placeholderFont({ size: CommonConstants.PLACE_HOLDER_FONTSIZE, weight: CommonConstants.PLACE_HOLDER_FONT_WEIGHT })
-                  /**
+                  .placeholderFont({
+                    size: CommonConstants.PLACE_HOLDER_FONTSIZE,
+                    weight: CommonConstants.PLACE_HOLDER_FONT_WEIGHT
+                  })/**
                    * TODO: 知识点: 通过bindSheet属性为组件绑定半模态页面，由于半模态必须绑定组件，
                    * 此处绑定TextInput组件配合TextPicker作为半模态展示。
                    * isPresent：是否显示半模态页面
@@ -375,7 +382,10 @@ export struct EditAddressView {
                   .height(CommonConstants.TEXT_INPUT_HEIGHT)
                   .contentType(ContentType.FULL_STREET_ADDRESS)
                   .enableAutoFill(true)
-                  .placeholderFont({ size: CommonConstants.PLACE_HOLDER_FONTSIZE, weight: CommonConstants.PLACE_HOLDER_FONT_WEIGHT })
+                  .placeholderFont({
+                    size: CommonConstants.PLACE_HOLDER_FONTSIZE,
+                    weight: CommonConstants.PLACE_HOLDER_FONT_WEIGHT
+                  })
                   .onChange((value: string) => {
                     this.addressForm.area = value;
                   })
@@ -471,8 +481,11 @@ export struct EditAddressView {
               .backgroundColor(Color.Transparent)
               .contentType(ContentType.FULL_STREET_ADDRESS)
               .enableAutoFill(true)
-              .placeholderFont({ size: CommonConstants.PLACE_HOLDER_FONTSIZE, weight: CommonConstants.PLACE_HOLDER_FONT_WEIGHT })
-              .padding({ left: 0, top: 12 }) // 此处left：0表示光标顶格输入
+              .placeholderFont({
+                size: CommonConstants.PLACE_HOLDER_FONTSIZE,
+                weight: CommonConstants.PLACE_HOLDER_FONT_WEIGHT
+              })
+              .padding({ left: 0, top: 12 })// 此处left：0表示光标顶格输入
               .height(CommonConstants.TEXT_AREA_HEIGHT)
               .onDidInsert((info: InsertValue) => {
                 this.addressString = info.insertValue;
@@ -542,6 +555,7 @@ export struct EditAddressView {
       .height(CommonConstants.ROW_HEIGHT)
       .width($r('app.string.editaddress_row_width'))
     }
+    .padding({ bottom: px2vp(this.avoidAreaBottomToModule) })
     .width($r('app.string.editaddress_column_width'))
     .height($r('app.string.editaddress_column_height'))
     .backgroundColor($r('app.color.editaddress_column_bgc_color'))

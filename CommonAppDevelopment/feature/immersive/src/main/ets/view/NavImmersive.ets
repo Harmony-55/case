@@ -41,6 +41,7 @@ const OPACITY: number = 0.6; // 字体设置透明度
 @Component
 export struct NavImmersive {
   @Provide navPathStack: NavPathStack = new NavPathStack();
+  @StorageLink('avoidAreaTopToModule') avoidAreaTop: number = 0;
 
   @Builder
   pageMap(name: string) {
@@ -96,6 +97,7 @@ export struct NavImmersive {
 
         }
         .padding({
+          top: px2vp(this.avoidAreaTop),
           left: $r("app.integer.immersive_column_padding"),
           right: $r("app.integer.immersive_column_padding"),
           bottom: $r("app.integer.immersive_column_padding")

@@ -48,6 +48,7 @@ export struct CustomTabBar {
   // ------------------私有属性-----------------
   // 初始化tabBar图片的偏移量
   @State iconOffset: number = 0;
+  @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
 
   build() {
     Flex({ direction: FlexDirection.Row, justifyContent: FlexAlign.SpaceAround, alignItems: ItemAlign.Center }) {
@@ -57,6 +58,7 @@ export struct CustomTabBar {
         this.tabItemBuilder(tabBarIndex)
       }, (item: TabBarInfo) => JSON.stringify(item))
     }
+    .padding({ bottom: px2vp(this.avoidAreaBottomToModule) })
     .height($r('app.integer.custom_tab_height_size'))
   }
 
