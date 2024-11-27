@@ -82,21 +82,5 @@ export struct SecondFloorLoadAnimationComponent {
     if (!windowStage) {
       return;
     }
-    // 退出当前主窗口关闭沉浸模式
-    windowStage.getMainWindow((err, windowClass: window.Window) => {
-      if (err.code) {
-        return;
-      }
-      try {
-        let promise = windowClass.setWindowLayoutFullScreen(false);
-        promise.then(() => {
-          logger.info('Succeeded in setting the window layout to full-screen mode.');
-        }).catch((err: BusinessError) => {
-          logger.error('Failed to set the window layout to full-screen mode. Cause:' + JSON.stringify(err));
-        });
-      } catch (exception) {
-        logger.error('Failed to set the window layout to full-screen mode. Cause:' + JSON.stringify(exception));
-      }
-    });
   }
 }

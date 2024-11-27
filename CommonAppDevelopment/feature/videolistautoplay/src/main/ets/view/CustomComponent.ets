@@ -22,6 +22,7 @@ const INITIAL_MARGIN: number = 0; //非选中状态的外边距初始值
 @Component
 export struct CustomTabBar {
   @Link currentIndex: TabBarType;
+  @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
 
   build() {
     Row() {
@@ -29,6 +30,7 @@ export struct CustomTabBar {
         this.TabItem(item.id);
       }, (item: TabBarData) => item.id.toString())
     }
+    .padding({ bottom: px2vp(this.avoidAreaBottomToModule) })
     .backgroundColor($r('sys.color.ohos_id_color_sub_background'))
     .clip(false)
     .height($r('app.integer.video_list_autoplay_custom_tab_bar_height'))
@@ -48,7 +50,9 @@ export struct CustomTabBar {
             width: $r('app.float.video_list_autoplay_tab_img_size'),
             height: $r('app.float.video_list_autoplay_tab_img_size')
           })
-        .margin({ top: index === TabBarType.CHALLENGE ? $r('app.float.video_list_autoplay_tab_margin') : INITIAL_MARGIN })
+        .margin({
+          top: index === TabBarType.CHALLENGE ? $r('app.float.video_list_autoplay_tab_margin') : INITIAL_MARGIN
+        })
       Text(TabsInfo[index].title)
         .fontSize($r('app.float.video_list_autoplay_tab_font_size'))
         .margin({ top: $r('app.float.video_list_autoplay_tab_title_margin') })
