@@ -191,11 +191,11 @@ export default class CustomScanViewModel {
 
           // 关闭闪光灯
           this.tryCloseFlashLight();
-          setTimeout(() => {
+          setTimeout(async () => {
             // 释放扫码资源
-            this.releaseCustomScan();
+            await this.releaseCustomScan();
             // 重新启动扫码
-            this.restartCustomScan();
+            await this.restartCustomScan();
           }, 10)
         }
       })
@@ -327,14 +327,13 @@ export default class CustomScanViewModel {
    * 释放自定义扫码资源
    * @returns {void}
    */
-  releaseCustomScan(): void {
+  async releaseCustomScan(): Promise<void> {
     try {
-      customScan.release().then(() => {
-      }).catch((error: BusinessError) => {
-        logger.error('release failed error: ' + JSON.stringify(error));
+      await customScan.release().catch((error: BusinessError) => {
+        logger.error('customScan release failed error: ' + JSON.stringify(error));
       })
     } catch (error) {
-      logger.error('Catch: release error: ' + JSON.stringify(error));
+      logger.error('releaseCustomScan: release error: ' + JSON.stringify(error));
     }
   }
 
@@ -380,10 +379,6 @@ export default class CustomScanViewModel {
     this.tryCloseFlashLight();
 
     if (scanResult) {
-      // 获取到扫描结果后暂停相机流
-      setTimeout(() => {
-        this.stopCustomScan();
-      }, 10)
 
       let showMsg: string = '';
 

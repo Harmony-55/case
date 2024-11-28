@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { curves} from '@kit.ArkUI';
+import { curves } from '@kit.ArkUI';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { vibrator } from '@kit.SensorServiceKit';
 import { GlobalContext } from '../common/util/GlobalUtil';
@@ -54,10 +54,10 @@ export struct CodeLayout {
   }
   @Prop foldStatus: number = -1; // 折叠状态
   @State multiCodeScanLocation: Array<Array<number>> = [];
-  @State multiCodeScanResult: Array<object> = [];// 多个二维码结果集
-  @State isMultiSelected: boolean = false;// 多二维码下是否已选择
-  @State multiSelectedIndex: number = 0;// 多二维码下是否选择的index
-  @State singleCodeX: number = 0;// 单个结果的位置
+  @State multiCodeScanResult: Array<object> = []; // 多个二维码结果集
+  @State isMultiSelected: boolean = false; // 多二维码下是否已选择
+  @State multiSelectedIndex: number = 0; // 多二维码下是否选择的index
+  @State singleCodeX: number = 0; // 单个结果的位置
   @State singleCodeY: number = 0;
   @State multiCodeScale: number = 0.3; // 多二维码图案比例参数
   @State multiCodeOpacity: number = 0; // 透明度设置
@@ -68,7 +68,7 @@ export struct CodeLayout {
   @State isPickerDialogShow: boolean = false;
   @State isShowCode: boolean = true;
   @Consume('customScanVM') customScanVM: CustomScanViewModel;
-  @Link avPlayer: PromptTone;// 成功扫描二维码的提示音
+  @Link avPlayer: PromptTone; // 成功扫描二维码的提示音
 
   aboutToAppear() {
     // 触发传感器震动
@@ -111,8 +111,7 @@ export struct CodeLayout {
   @Builder
   SingleCodeLayout() {
     Column() {
-      Image($rawfile('scan_selected.svg'))
-        // TODO: 知识点在扫描结果返回的水平坐标和纵坐标位置上展示图片
+      Image($rawfile('scan_selected.svg'))// TODO: 知识点在扫描结果返回的水平坐标和纵坐标位置上展示图片
         .selected(true, this.singleCodeX, this.singleCodeY)
         .scale({ x: this.singleCodeScale, y: this.singleCodeScale })
         .opacity(this.singleCodeOpacity)

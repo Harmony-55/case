@@ -70,7 +70,8 @@ export default class PermissionModel {
     // 获取应用程序的accessTokenID
     let tokenId: number = 0;
     try {
-      const bundleInfo: bundleManager.BundleInfo = await bundleManager.getBundleInfoForSelf(bundleManager.BundleFlag.GET_BUNDLE_INFO_WITH_APPLICATION);
+      const bundleInfo: bundleManager.BundleInfo =
+        await bundleManager.getBundleInfoForSelf(bundleManager.BundleFlag.GET_BUNDLE_INFO_WITH_APPLICATION);
       const appInfo: bundleManager.ApplicationInfo = bundleInfo.appInfo;
       tokenId = appInfo.accessTokenId;
     } catch (error) {
@@ -98,7 +99,7 @@ export default class PermissionModel {
     // 向用户申请授权
     let context = getContext() as common.UIAbilityContext;
     let atManager = abilityAccessCtrl.createAtManager();
-    let grantStatusArr = await atManager.requestPermissionsFromUser(context, [ permissionName ]);
+    let grantStatusArr = await atManager.requestPermissionsFromUser(context, [permissionName]);
     const grantStatus = grantStatusArr.authResults[0];
     if (grantStatus === abilityAccessCtrl.GrantStatus.PERMISSION_GRANTED) {
       // 用户授权，可以继续访问目标操作

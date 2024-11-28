@@ -44,7 +44,6 @@ export default class WindowModel {
    * 缓存的当前WindowStage实例
    */
   private windowStage?: window.WindowStage;
-
   /**
    * 缓存的主窗口实例
    */

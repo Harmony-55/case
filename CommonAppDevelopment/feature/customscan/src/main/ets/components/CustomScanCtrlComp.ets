@@ -18,7 +18,7 @@ import { Callback } from '@ohos.base';
 import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 import { BreakpointConstants } from '../common/constants/BreakpointConstants';
 import CommonConstants from '../common/constants/CommonConstants';
-import CustomScanViewModel, { ScanResults } from '../viewmodel/CustomScanViewModel';
+import CustomScanViewModel from '../viewmodel/CustomScanViewModel';
 import { MaskLayer } from './MaskLayer';
 import { ScanLine } from './ScanLine';
 import { CodeLayout } from './CommonCodeLayout';
@@ -38,7 +38,6 @@ export default struct CustomScanCtrlComp {
   @State xComponentSize: XComponentSize = this.scanSize.xComponentSize;
   // 相机闪光灯开启状态
   @State isCameraLightOpen: boolean = false;
-
   @State avPlayer: PromptTone = PromptTone.getInstance(getContext(this) as common.UIAbilityContext)
   // 通知Navigation组件隐藏导航栏
   @Consume('isFullScreen') isFullScreen: boolean;
