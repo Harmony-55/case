@@ -21,7 +21,7 @@ import { emitter } from '@kit.BasicServicesKit';
 
 const CASE: string = 'PipWindow'; // 案例名称
 const TAG: string = '[PipWindow_Test]';
-const NETWORK_DELAY_MS: number = 2000; // 当网络状态不好时，等待两秒延时
+const NETWORK_DELAY_MS: number = 4000; // 当网络状态不好时，等待四秒延时
 const DELAY_MS: number = 500; // 指定500ms的延迟
 
 /**
