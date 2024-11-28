@@ -77,6 +77,7 @@ export struct CommentComponent {
           }
         }, (item: Comment) => item.id)
       }.height($r('app.string.shortvideo_hundred_percent'))
+      .id('comment_list')
       .width($r('app.string.shortvideo_hundred_percent'))
     }
     .height($r('app.string.shortvideo_hundred_percent'))
