@@ -15,8 +15,14 @@
 
 import { customAnimationTabTest } from './feature/CustomAnimationTab.test';
 import { expandTitleTest } from './feature/ExpandTitle.test';
+import databaseUpgradeTest from './feature/DataBaseUpgrade.test';
+import globalStateDialogTest from './feature/GlobalStateDialog.test';
+import immersiveViewTest from './feature/ImmersiveView.test';
+import imperativeViewTest from './feature/ImperativeView.test';
+import paintComponentTest from './feature/PaintComponent.test';
 import statusBarAnimationTest from './feature/StatusBarAnimation.test';
 import pipWindowTest from './feature/PipWindow.test';
+import votingComponentTest from './feature/VotingComponent.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
@@ -28,6 +34,18 @@ export default function assembleTestCase() {
   expandTitleTest();
   // 自定义动效tab案例
   customAnimationTabTest();
+  // 沉浸式适配案例
+  immersiveViewTest();
+  // 使用ArkUI的FrameNode扩展实现动态布局类框架
+  imperativeViewTest();
+  // 全局状态保留能力弹窗
+  globalStateDialogTest();
+  // 数据库版本升级案例
+  databaseUpgradeTest();
+  // 投票动效实现案例
+  votingComponentTest();
+  // 使用绘制组件实现自定义进度动画案例
+  paintComponentTest();
   // 状态栏动画案例
   statusBarAnimationTest();
 }
