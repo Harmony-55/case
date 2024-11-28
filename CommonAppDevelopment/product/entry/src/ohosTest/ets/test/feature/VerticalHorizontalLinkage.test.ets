@@ -77,6 +77,7 @@ export default function verticalHorizontalLinkageTest() {
     expect(bottomLeftListItemRectBottom).assertEqual(bottomRightListItemRectBottom);
     // 退出页面
     await driver.pressBack();
+    await driver.delayMs(DELAY_MS);
     done();
   })
 }

@@ -35,21 +35,25 @@ export default function searchCaseClickIn(CaseName: string) {
 
     // 点击“搜索”框
     logger.info(TAG, `${CaseName}_Find begin`)
-    let Search = await driver.findComponent(ON.type('Search'))
-    await Search.click()
+    await driver.assertComponentExist(ON.type('Search'));
+    let search = await driver.findComponent(ON.type('Search'))
+    await search.click()
     await driver.delayMs(1000)
 
     // 在搜索框输入需查找的案例名
+    await driver.assertComponentExist(ON.type('Search'));
     let textInput = await driver.findComponent(ON.type('Search'))
     await textInput.inputText(CaseName)
     await driver.delayMs(1000)
 
     // 点击搜索按钮，查找案例
-    let SearchButton = await driver.findComponent(ON.text('搜索'))
-    await SearchButton.click()
+    await driver.assertComponentExist(ON.text('搜索'));
+    let searchButton = await driver.findComponent(ON.text('搜索'))
+    await searchButton.click()
     await driver.delayMs(2000)
 
     // 点击案例进入页面
+    await driver.assertComponentExist(ON.id('itemId'));
     let searchResult = await driver.findComponent(ON.id('itemId'));
     await searchResult.click()
     logger.info(TAG, `${CaseName}_Find click`)

@@ -22,8 +22,13 @@ import globalStateDialogTest from './feature/GlobalStateDialog.test';
 import immersiveViewTest from './feature/ImmersiveView.test';
 import imperativeViewTest from './feature/ImperativeView.test';
 import paintComponentTest from './feature/PaintComponent.test';
-import statusBarAnimationTest from './feature/StatusBarAnimation.test';
 import pipWindowTest from './feature/PipWindow.test';
+import componentStackTest from './feature/ComponentStack.test';
+import fitForDarkModeTest from './feature/FitForDarkMode.test';
+import operateRDBInTaskPoolTest from './feature/OperateRDBInTaskPool.test';
+import skeletonDiagramTest from './feature/SkeletonDiagram.test';
+import statusBarAnimationTest from './feature/StatusBarAnimation.test';
+import webPDFViewerTest from './feature/WebPDFViewer';
 import votingComponentTest from './feature/VotingComponent.test';
 import verticalHorizontalLinkageTest from './feature/VerticalHorizontalLinkage.test';
 import hiLogMonitorManagementTest from './feature/HiLogMonitorManagement.test';
@@ -68,5 +73,15 @@ export default function assembleTestCase() {
   // 使用绘制组件实现自定义进度动画案例
   paintComponentTest();
   // 状态栏动画案例
-  statusBarAnimationTest();
+  statusBarAnimationTest()
+  // 骨架屏实现案例
+  skeletonDiagramTest()
+  // 在TaskPool线程中操作关系型数据库实现案例
+  operateRDBInTaskPoolTest()
+  // Web组件预览PDF文件实现案例
+  webPDFViewerTest()
+  // 滚动吸顶效果实现案例
+  componentStackTest()
+  // 滚动吸顶效果实现案例
+  fitForDarkModeTest()
 }
