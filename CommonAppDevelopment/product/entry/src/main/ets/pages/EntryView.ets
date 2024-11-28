@@ -73,6 +73,7 @@ struct EntryView {
   @State isMarquee: boolean = false;
   @StorageLink('avoidAreaTop') avoidAreaTop: number = 0;
   @StorageLink('avoidAreaBottom') avoidAreaBottom: number = 0;
+  @StorageLink('avoidAreaTopToModule') avoidAreaTopToModule: number = 0;
   private readonly statusBarAnimation: string = 'statusbaranimation/StatusBarAnimation';
   private readonly pageFlipPage: string = 'pageflip/PageFlip';
   private readonly miniPlayerAnimationPage: string = 'miniplayeranimation/MiniPlayerAnimation';
@@ -503,7 +504,7 @@ struct EntryView {
         .padding({
           left: $r('app.integer.nav_destination_title_padding'),
           right: $r('app.integer.nav_destination_title_padding'),
-          top: $r('app.integer.advertising_page_font_size'),
+          top: px2vp(this.avoidAreaTopToModule),
           bottom: $r('app.integer.advertising_page_font_size')
         })
         .backgroundColor($r('app.color.advertising_backgroundColor'))
@@ -522,6 +523,7 @@ struct EntryView {
               SearchComponent()
 
               Image($r('app.media.ic_public_drawer_filled'))
+                .margin({ left: $r('app.integer.privacy_agreement_dialog_button_margin_left') })
                 .width($r('app.integer.advertising_page_font_size'))
                 .height($r('app.integer.advertising_page_font_size'))
                 .onClick(() => {

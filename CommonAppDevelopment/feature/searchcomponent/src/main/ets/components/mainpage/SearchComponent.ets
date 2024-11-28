@@ -52,11 +52,13 @@ export struct SearchComponent {
   @State classifyIndex: number = -1;
   @State searchInput: string = '';
   @State categoryName: string | undefined = '';
+  @State searchInputWidth: number = 0;
   private searchClassifyData: String[] = ['UI布局', '动效', '三方库', 'Native', '性能示例', '其他'];
   // 从AppStorage中获取设别类别，判断是否为折叠屏
   isFoldable: boolean | undefined = AppStorage.get('isFoldable');
 
   aboutToAppear(): void {
+    this.setSearchInputWidth();
     const type = window.AvoidAreaType.TYPE_SYSTEM;
     window.getLastWindow(this.UIContext, (err, data) => {
       if (data !== undefined) {
@@ -64,11 +66,21 @@ export struct SearchComponent {
         this.avoidAreaHeight = avoidArea.topRect.height;
       }
     })
-    display.getAllDisplays((err, data: Array<display.Display>) => {
-      if (data !== undefined && data[0] !== undefined) {
-        this.screenWidth = data[0].width;
-      }
-    });
+    let context = getContext() as common.UIAbilityContext
+    window.getLastWindow(context).then((windowClass) => {
+      windowClass.on('windowSizeChange', () => {
+        this.setSearchInputWidth();
+      })
+    })
+  }
+
+  setSearchInputWidth() {
+    let context = getContext() as common.UIAbilityContext;
+    window.getLastWindow(context).then((windowClass) => {
+      const windowsProperties = windowClass.getWindowProperties().windowRect.width;
+      //32为左右边距、24为菜单图标宽度、8为搜索宽与图标之间的距离
+      this.searchInputWidth = px2vp(windowsProperties) - 32 - 24 - 8;
+    })
   }
 
   /**
@@ -457,8 +469,7 @@ export struct SearchComponent {
         .focusable(false)
         .enableKeyboardOnFocus(false)
         .backgroundColor('#E7E9E8')
-        .width(this.isFoldable ? $r('app.string.search_component_search_foldable_width') :
-        $r('app.integer.search_component_home_search_width'))
+        .width(this.searchInputWidth)
         .height($r('app.integer.search_component_home_search_height'))
         .onClick(() => {
           this.onSearchClicked();
@@ -479,14 +490,6 @@ export struct SearchComponent {
         this.searchContext = '';
       }
     })
-    .alignItems(HorizontalAlign.Center)
-    .padding(this.isFoldable ? {
-      left: $r('app.integer.search_component_search_foldable_padding1'),
-      right: $r('app.integer.search_component_search_foldable_padding1')
-    } :
-      {
-        left: $r('app.integer.search_component_search_foldable_padding2'),
-        right: $r('app.integer.search_component_search_foldable_padding2')
-      })
+    .alignItems(HorizontalAlign.Start)
   }
 }
