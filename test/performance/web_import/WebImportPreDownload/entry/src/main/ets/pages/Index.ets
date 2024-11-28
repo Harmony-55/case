@@ -26,8 +26,8 @@ struct Index {
           // TODO: 在确定即将跳转的页面时开启预加载
           this.controller.prefetchPage('https://www.taobao.com');
         })
-        .width(300)
-        .height(300)
+        .width('100%')
+        .height('100%')
       Button('下一页')
         .onClick(() => {
           // 跳转下一页

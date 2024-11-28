@@ -22,8 +22,8 @@ struct Index {
   build() {
     RelativeContainer() {
       Web({ src: 'https://www.baidu.com', controller: this.controller })
-        .width(300)
-        .height(300)
+        .width('100%')
+        .height('100%')
     }
     .height('100%')
     .width('100%')
