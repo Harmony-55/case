@@ -16,7 +16,7 @@ import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { ShareButton } from "./components/ShareButton";
 
 
-@AppRouter({ name: "sharedbutton/ShareButtonComponent" })
+@AppRouter({ name: "sharebutton/ShareButtonComponent" })
 @Component
 export struct ShareButtonComponent {
 
