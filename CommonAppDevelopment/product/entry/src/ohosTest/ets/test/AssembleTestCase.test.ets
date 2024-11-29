@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 
+import customAddressPickerTest from './feature/CustomAddressPicker.test';
 import { customAnimationTabTest } from './feature/CustomAnimationTab.test';
 import { expandTitleTest } from './feature/ExpandTitle.test';
 import databaseUpgradeTest from './feature/DataBaseUpgrade.test';
@@ -32,6 +33,8 @@ import hiLogMonitorManagementTest from './feature/HiLogMonitorManagement.test';
 export default function assembleTestCase() {
   // 监听HiLog日志实现测试用例验证
   hiLogMonitorManagementTest();
+  // 自定义地址选择案例
+  customAddressPickerTest()
   // 纵向横向列表联动
   verticalHorizontalLinkageTest();
   // 视频悬浮窗
