@@ -22,8 +22,8 @@ export struct Second {
         Column() {
           // url请替换为真实地址
           NodeContainer(getNWeb('https://www.example.com'))
-            .height('100')
-            .width('100')
+            .height('100%')
+            .width('100%')
         }
         .width('100%')
       }
