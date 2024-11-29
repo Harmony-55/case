@@ -74,7 +74,7 @@
     },
     {
       "name": "readme_sheet_text_size",
-      "value": 276
+      "value": 246
     },
     {
       "name": "readme_sheet_size",
@@ -87,6 +87,10 @@
     {
       "name": "readme_sheet_padding",
       "value": 17
+    },
+    {
+      "name": "readme_sheet_padding_top_bottom",
+      "value": 5
     },
     {
       "name": "readme_sheet_margin",
