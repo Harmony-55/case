@@ -74,6 +74,7 @@ export struct BottomPanelSlideComponent {
             .alignSelf(ItemAlign.Center)
           }, (item: string) => item)
         }
+        .id('page_list')
         .edgeEffect(EdgeEffect.None)
         .cachedCount(7)
         .divider({
@@ -93,7 +94,10 @@ export struct BottomPanelSlideComponent {
               this.isShown = !this.isShown
             })
         }
-        .margin({ right: $r("app.integer.bottompanelslide_number_40"), top: $r("app.integer.bottompanelslide_number_10") })
+        .margin({
+          right: $r("app.integer.bottompanelslide_number_40"),
+          top: $r("app.integer.bottompanelslide_number_10")
+        })
         .width(Constants.EIGHTY_PERCENT_SIZE)
         .justifyContent(FlexAlign.End)
         .height($r("app.integer.bottompanelslide_number_15"))
@@ -185,6 +189,7 @@ export struct BottomPanelSlideComponent {
         .width(Constants.FULL_SIZE)
       }, (item: PanelDataType) => item.desc)
     }
+    .id('bottom_panel_panel')
     .cachedCount(5)
     .onTouch((event?: TouchEvent) => {
       // panel展开时滑动事件
