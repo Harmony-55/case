@@ -313,6 +313,7 @@
     "@ohos/privacyagreement": "file:../../feature/privacyagreement",
     // HEIF软解码器案例
     "@ohos/decodeheifimage": "file:../../feature/decodeheifimage",
-
+    // 分享案例
+    "@ohos/sharebutton": "file:../../feature/sharebutton"
   }
 }
