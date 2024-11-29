@@ -12,4 +12,5 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+export { ShareButton } from "./src/main/ets/components/ShareButton";
 export * from './src/main/ets/generated/RouterBuilder';
