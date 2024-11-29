@@ -24,6 +24,7 @@ import PermissionModel from '../model/PermissionModel';
 import WindowModel from '../model/WindowModel';
 import { ScanSize } from '../model/ScanSize';
 
+@Observed
 export default class CustomScanViewModel {
   /**
    * 单例模型私有化构造函数，使用getInstance静态方法获得单例
@@ -63,11 +64,22 @@ export default class CustomScanViewModel {
   /**
    * 是否扫描成功
    */
-  public isScanned: boolean = false;
+  // public isScanned: boolean = false;
+  private isScannedRaw: boolean = false;
+  get isScanned () {
+    return this.isScannedRaw;
+  }
+  set isScanned (val: boolean) {
+    this.isScannedRaw = val;
+  }
   /**
    * 扫描结果
    */
   public scanResult: ScanResults = new ScanResults();
+  /**
+   * 扫描结果内容弹窗id
+   */
+  public scanResultDialogId?: number;
   /**
    * PermissionModel 单例
    */
@@ -173,6 +185,14 @@ export default class CustomScanViewModel {
     if (display.isFoldable()) {
       // 监听折叠屏状态变更，更新折叠态，修改窗口显示方向
       display.on('foldStatusChange', async (curFoldStatus: display.FoldStatus) => {
+        // 无视FOLD_STATUS_UNKNOWN状态
+        if (curFoldStatus === display.FoldStatus.FOLD_STATUS_UNKNOWN) {
+          return;
+        }
+        // FOLD_STATUS_HALF_FOLDED状态当作FOLD_STATUS_EXPANDED一致处理
+        if (curFoldStatus === display.FoldStatus.FOLD_STATUS_HALF_FOLDED) {
+          curFoldStatus = display.FoldStatus.FOLD_STATUS_EXPANDED;
+        }
         // 同一个状态重复触发不做处理
         if (this.curFoldStatus === curFoldStatus) {
           return;
@@ -181,23 +201,18 @@ export default class CustomScanViewModel {
         // 缓存当前折叠状态
         this.curFoldStatus = curFoldStatus;
 
-        if (this.curFoldStatus === display.FoldStatus.FOLD_STATUS_EXPANDED
-          || this.curFoldStatus === display.FoldStatus.FOLD_STATUS_FOLDED) {
-          // 当前没有相机流资源，只更新相机流宽高设置
-          if (!this.surfaceId) {
-            this.updateCameraCompSize();
-            return;
-          }
-
-          // 关闭闪光灯
-          this.tryCloseFlashLight();
-          setTimeout(() => {
-            // 释放扫码资源
-            this.releaseCustomScan();
-            // 重新启动扫码
-            this.restartCustomScan();
-          }, 10)
+        // 当前没有相机流资源，只更新相机流宽高设置
+        if (!this.surfaceId) {
+          this.updateCameraCompSize();
+          return;
         }
+
+        // 关闭闪光灯
+        this.tryCloseFlashLight();
+        setTimeout(() => {
+          // 重新启动扫码
+          this.restartCustomScan();
+        }, 10)
       })
     }
   }
@@ -275,6 +290,7 @@ export default class CustomScanViewModel {
    * @returns {void}
    */
   initCustomScan(): void {
+    logger.info('initCustomScan');
     try {
       this.initScanData()
       customScan.init(this.customScanInitOptions);
@@ -289,6 +305,7 @@ export default class CustomScanViewModel {
    * @returns {void}
    */
   startCustomScan(): void {
+    logger.info('startCustomScan');
     try {
       const viewControl: customScan.ViewControl = {
         width: this.cameraCompWidth,
@@ -304,6 +321,18 @@ export default class CustomScanViewModel {
       this.isScanLine = true;
     } catch (error) {
       logger.error('startCustomScan failed error: ' + JSON.stringify(error));
+    }
+  }
+
+  /**
+   * 重新触发一次扫码（仅能使用在customScan.start的异步回调中）
+   * @returns {void}
+   */
+  reCustomScan(): void {
+    try {
+      customScan.rescan();
+    } catch (error) {
+      logger.error('reCustomScan failed error: ' + JSON.stringify(error));
     }
   }
 
@@ -325,39 +354,48 @@ export default class CustomScanViewModel {
 
   /**
    * 释放自定义扫码资源
-   * @returns {void}
+   * @returns {Promise<void>}
    */
-  releaseCustomScan(): void {
+  async releaseCustomScan(): Promise<void> {
+    logger.info('releaseCustomScan');
     try {
-      customScan.release().then(() => {
-      }).catch((error: BusinessError) => {
-        logger.error('release failed error: ' + JSON.stringify(error));
-      })
+      await customScan.release();
     } catch (error) {
       logger.error('Catch: release error: ' + JSON.stringify(error));
     }
   }
-
 
   /**
    * 重新启动扫码
    * @returns {void}
    */
   async restartCustomScan(): Promise<void> {
+    logger.info('restartCustomScan');
+    // 关闭存在的扫描结果对话框
+    this.closeScanResult();
     // 根据窗口尺寸调整展示组件尺寸
     await this.updateCameraCompSize();
     // 调整相机surface尺寸
     this.cameraCompSizeUpdateCb(this.cameraCompWidth, this.cameraCompHeight);
+    // 释放扫码资源
+    await this.releaseCustomScan();
     // 初始化相机资源并启动
     this.initCustomScan();
   }
 
-  customScanCallback(result: scanBarcode.ScanResult[]) {
+  /**
+   * 扫码结果回调
+   * @param {Array<scanBarcode.ScanResult>} result 扫码结果数据
+   * @returns {void}
+   */
+  customScanCallback(result: scanBarcode.ScanResult[]): void {
     if (!this.isScanned) {
       this.scanResult.code = 0;
       this.scanResult.data = result || [];
       let resultLength: number = result ? result.length : 0;
       if (resultLength) {
+        // 关闭相机闪光灯
+        this.tryCloseFlashLight();
         // 停止扫描
         this.stopCustomScan();
         // 标记扫描状态，触发UI刷新
@@ -365,62 +403,20 @@ export default class CustomScanViewModel {
         this.scanResult.size = resultLength;
       } else {
         // 重新扫码
-        this.restartCustomScan()
+        this.reCustomScan()
       }
     }
   }
 
   /**
-   * 显示扫码结果
-   * @param {Array<scanBarcode.ScanResult>} result 扫码结果数据
+   * 关闭扫码结果
    * @returns {void}
    */
-  showScanResult(scanResult: scanBarcode.ScanResult): void {
-    // 关闭相机闪光灯
-    this.tryCloseFlashLight();
-
-    if (scanResult) {
-      // 获取到扫描结果后暂停相机流
-      setTimeout(() => {
-        this.stopCustomScan();
-      }, 10)
-
-      let showMsg: string = '';
-
-      // 码源信息
-      const originalValue: string = scanResult.originalValue;
-      // 二维码在屏幕上的位置
-      const scanCodeRect: scanBarcode.ScanCodeRect | undefined = scanResult.scanCodeRect;
-
-      if (scanCodeRect) {
-        showMsg += `内容: ${originalValue}\n坐标: ${JSON.stringify(scanCodeRect)}\n`;
-      }
-
-      // 使用toast显示出扫码结果
-      promptAction.showDialog({
-        title: $r('app.string.custom_scan_tips_scan_result_title'),
-        message: showMsg,
-        buttons: [
-          {
-            text: $r('app.string.custom_scan_text_btn_restart_scan'),
-            color: $r('app.string.custom_scan_color_black'),
-          },
-        ],
-        alignment: DialogAlignment.Bottom,
-        offset: {
-          dx: 0, dy: -10
-        },
-        isModal: false,
-        showInSubWindow: true,
-      }, (err, data) => {
-        if (err) {
-          logger.error('showDialog err: ' + err);
-          return;
-        }
-        // 重新扫码
-        this.initScanData()
-        this.startCustomScan();
-      });
+  closeScanResult(): void {
+    logger.info('closeScanResult');
+    if (this.scanResultDialogId) {
+      promptAction.closeCustomDialog(this.scanResultDialogId);
+      this.scanResultDialogId = undefined;
     }
   }
 
