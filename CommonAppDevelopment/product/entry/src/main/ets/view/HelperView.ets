@@ -20,7 +20,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 import { HelperConstants } from '../constants/HelperConstants';
 import { waterFlowData } from '../data/WaterFlowData';
 import { SceneModuleInfo } from '@ohos/functionalscenes';
-import { ShareButton } from '@ohos/sharedbutton/src/main/ets/components/ShareButton';
+import { ShareButton } from '@ohos/sharebutton';
 
 @Component
 export struct HelperView {
