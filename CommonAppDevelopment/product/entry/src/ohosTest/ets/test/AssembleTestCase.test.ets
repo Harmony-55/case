@@ -24,11 +24,14 @@ import statusBarAnimationTest from './feature/StatusBarAnimation.test';
 import pipWindowTest from './feature/PipWindow.test';
 import votingComponentTest from './feature/VotingComponent.test';
 import verticalHorizontalLinkageTest from './feature/VerticalHorizontalLinkage.test';
+import hiLogMonitorManagementTest from './feature/HiLogMonitorManagement.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  // 监听HiLog日志实现测试用例验证
+  hiLogMonitorManagementTest();
   // 纵向横向列表联动
   verticalHorizontalLinkageTest();
   // 视频悬浮窗
