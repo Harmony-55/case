@@ -314,6 +314,8 @@
     // HEIF软解码器案例
     "@ohos/decodeheifimage": "file:../../feature/decodeheifimage",
     // 分享案例
-    "@ohos/sharebutton": "file:../../feature/sharebutton"
+    "@ohos/sharebutton": "file:../../feature/sharebutton",
+    // 自定义地址选择案例
+    "@ohos/customaddresspicker": "file:../../feature/customaddresspicker"
   }
 }

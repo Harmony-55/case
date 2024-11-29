@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 
+import customAddressPickerTest from './feature/CustomAddressPicker.test';
 import { customAnimationTabTest } from './feature/CustomAnimationTab.test';
 import { expandTitleTest } from './feature/ExpandTitle.test';
 import databaseUpgradeTest from './feature/DataBaseUpgrade.test';
@@ -29,6 +30,8 @@ import verticalHorizontalLinkageTest from './feature/VerticalHorizontalLinkage.t
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  // 自定义地址选择案例
+  customAddressPickerTest()
   // 纵向横向列表联动
   verticalHorizontalLinkageTest();
   // 视频悬浮窗
