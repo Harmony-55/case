@@ -65,6 +65,7 @@ export struct PrivacyAgreementDialog {
           .width($r('app.integer.privacy_agreement_dialog_confirm_button_width'))
           .backgroundColor(Color.Blue)
           .fontColor(Color.White)
+          .id('btn_privacy_agreement')
           .onClick(() => {
             this.isConfirmPrivacyAgreement = true;
             this.dialogController?.close();
