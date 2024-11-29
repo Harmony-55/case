@@ -544,8 +544,11 @@ struct Index {
 
 ![](./figures/web-node-container.png)
 
-> 说明  
+> **说明**
+>
 > 预渲染相比于预下载、预连接方案，会消耗更多的内存、算力，仅建议针对高频页面使用，单应用后台创建的ArkWeb组件要求小于200个。
+>
+> 在后台，预渲染的网页会持续进行渲染，为了防止发热和功耗问题，建议在预渲染完成后立即停止渲染过程。可以参考以下示例，使用 [onFirstMeaningfulPaint](../reference/apis-arkweb/ts-basic-components-web.md#onfirstmeaningfulpaint12) 来确定预渲染的停止时机，该接口适用于http和https的在线网页。
 
 **实践案例**
 
@@ -554,14 +557,19 @@ struct Index {
     // 载体Ability
     // EntryAbility.ets
     import {createNWeb} from '../pages/common';
-    onWindowStageCreate(windowStage: window.WindowStage): void {
-      windowStage.loadContent('pages/Index', (err, data) => {
-        // 创建ArkWeb动态组件（需传入UIContext），loadContent之后的任意时机均可创建
-        createNWeb('https://www.example.com', windowStage.getMainWindowSync().getUIContext());
-        if (err.code) {
-          return;
-        }
-      });
+    import { UIAbility } from '@kit.AbilityKit';
+    import { window } from '@kit.ArkUI';
+
+    export default class EntryAbility extends UIAbility {
+      onWindowStageCreate(windowStage: window.WindowStage): void {
+        windowStage.loadContent('pages/Index', (err, data) => {
+          // 创建ArkWeb动态组件（需传入UIContext），loadContent之后的任意时机均可创建
+          createNWeb('https://www.example.com', windowStage.getMainWindowSync().getUIContext());
+          if (err.code) {
+            return;
+          }
+        });
+      }
     }
     ```
 2. 创建NodeContainer和对应的NodeController，渲染后台ArkWeb组件
@@ -578,8 +586,10 @@ struct Index {
       url: string = 'https://www.example.com';
       controller: WebviewController = new webview.WebviewController();
     }
-    
-    // 调用onActive，开启渲染
+
+    // 通过布尔变量shouldInactive控制网页在后台完成预渲染后停止渲染
+    let shouldInactive: boolean = true;
+
     @Builder
     function WebBuilder(data:Data) {
       Column() {
@@ -591,13 +601,22 @@ struct Index {
           .width('100%')
           .height('100%')
           .onPageBegin(() => {
+            // 调用onActive，开启渲染
             data.controller.onActive();
+          })
+          .onFirstMeaningfulPaint(() =>{
+            if (!shouldInactive) {
+              return;
+            }
+            // 在预渲染完成时触发，停止渲染
+            data.controller.onInactive();
+            shouldInactive = false;
           })
       }
     }
-    
+
     let wrap = wrapBuilder<Data[]>(WebBuilder);
-    
+
     // 用于控制和反馈对应的NodeContainer上的节点的行为，需要与NodeContainer一起使用
     export class myNodeController extends NodeController {
       private rootnode: BuilderNode<Data[]> | null = null;
@@ -625,17 +644,19 @@ struct Index {
       aboutToResize(size: Size) {
         console.log('aboutToResize width : ' + size.width  +  ' height : ' + size.height )
       }
-    
+
       // 当controller对应的NodeContainer在Appear的时候进行回调
       aboutToAppear() {
         console.log('aboutToAppear')
+        // 切换到前台后，不需要停止渲染
+        shouldInactive = false;
       }
-    
+
       // 当controller对应的NodeContainer在Disappear的时候进行回调
       aboutToDisappear() {
         console.log('aboutToDisappear')
       }
-    
+
       // 此函数为自定义函数，可作为初始化函数使用
       // 通过UIContext初始化BuilderNode，再通过BuilderNode中的build接口初始化@Builder中的内容
       initWeb(url:string, uiContext:UIContext, control:WebviewController) {
@@ -653,13 +674,13 @@ struct Index {
     let NodeMap:Map<string, myNodeController | undefined> = new Map();
     // 创建Map保存所需要的WebViewController
     let controllerMap:Map<string, WebviewController | undefined> = new Map();
-    
+
     // 初始化需要UIContext 需在Ability获取
     export const createNWeb = (url: string, uiContext: UIContext) => {
       // 创建NodeController
       let baseNode = new myNodeController();
       let controller = new webview.WebviewController() ;
-      // 初始化自定义web组件
+      // 初始化自定义Web组件
       baseNode.initWeb(url, uiContext, controller);
       controllerMap.set(url, controller)
       NodeMap.set(url, baseNode);
@@ -675,7 +696,7 @@ struct Index {
     // 使用NodeController的Page页
     // Index.ets
     import {createNWeb, getNWeb} from './common';
-    
+
     @Entry
     @Component
     struct Index {
