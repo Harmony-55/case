@@ -26,6 +26,7 @@ export const TRIP_DATA: Array<TripDataType> = [
     timeDifference: $r('app.string.marquee_time_difference_data_1'),
     origin: $r('app.string.marquee_origin_data'),
     destination: $r('app.string.marquee_destination_data_1'),
+    // ticketEntrance:'A4室车候七第：点地车候',
     ticketEntrance: $r('app.string.marquee_ticket_entrance_data_1'),
     vehicleModel: $r('app.string.marquee_vehicle_model_data_1')
   },

@@ -13,11 +13,11 @@
  * limitations under the License.
  */
 
-import display from '@ohos.display';
 import Constants from '../model/Constants';
-import { TripDataType } from '../model/DataType';
+import { MarqueeAnimationModifier, MarqueeScrollModifier, TripDataType } from '../model/DataType';
 import { TripDataSource } from '../model/DataSource';
-import { logger } from '../utils/Logger';
+import { MarqueeSection } from '../utils/MarqueeSection';
+import { display } from '@kit.ArkUI';
 
 /**
  * 功能描述: 本示例介绍了文本宽度过宽时，如何实现文本首尾相接循环滚动并显示在可视区，以及每循环滚动一次之后会停滞一段时间后再滚动。
@@ -25,13 +25,64 @@ import { logger } from '../utils/Logger';
  * 推荐场景: 消息通知展示
  *
  * 核心组件:
- * 1. LazyForEach
- * 2. 显示动画animateTo
+ * 1. MarqueeSection - 跑马灯组件
  *
  * 实现步骤:
- * 1. Text组件外层包裹一层Scroll组件，Scroll组件设置一定的百分比宽度值，并获取当前文本内容宽度和Scroll组件宽度，文本宽度大于Scroll组件宽度时，通过添加判断显示同样的文本，在偏移过程中可实现文本接替并显示在同一显示区的效果。
- * 2. 页面进来执行文本滚动函数scrollAnimation()，在指定的时间内完成文本的偏移，当循环一次之后，通过定时器setTimeout来实现停滞操作。
- */
+ *
+ * 1. 跑马灯内容视图。开发者可以根据自身业务场景设置文本的属性（字体大小、字体颜色、字体粗细等属性）
+ * @example
+ * @Builder
+   marqueeTextBuilder(marqueeText: ResourceStr) {
+     Text(marqueeText)
+   }
+
+ * 2. 构建跑马灯视图。在代码合适的位置使用MarqueeSection组件并传入对应的参数。
+ * @example
+   MarqueeSection({
+     marqueeTextBuilder: () => {
+       this.marqueeTextBuilder(this.tripDataItem.ticketEntrance)
+     },
+     marqueeAnimationModifier: new MarqueeAnimationModifier(),
+     marqueeScrollModifier: new MarqueeScrollModifier(display.isFoldable() ?
+     $r('app.string.marquee_scroll_phone_width') : $r('app.string.marquee_scroll_tablet_width'),
+       Constants.BLANK_SPACE)
+   })
+   * 跑马灯滚动动画属性
+   * @param iterations - 动画播放次数。默认播放一次，设置为-1时表示无限次播放。设置为0时表示无动画效果
+   * @param duration - 动画持续时间，单位为毫秒
+   * @param tempo - 动画播放速度，值越大动画播放越快，值越小播放越慢，为0时无动画效果
+   * @param playMode - 控制跑马灯向左还是向右滚动
+   * @param delayTime - 动画延迟播放时间，单位为ms(毫秒)，默认延时1s播放
+
+   export class MarqueeAnimationModifier {
+     iterations: number;
+     duration: number;
+     tempo: number;
+     playMode: PlayMode;
+     delayTime: number;
+
+     constructor(iterations: number = -1, duration: number = Constants.ANIMATION_DURATION, tempo: number = 1,
+       playMode: PlayMode = PlayMode.Reverse, delayTime: number = Constants.DELAY_TIME) {
+       this.iterations = iterations;
+       this.duration = duration;
+       this.tempo = tempo;
+       this.playMode = playMode;
+       this.delayTime = delayTime;
+     }
+   }
+   * 跑马灯滚动属性
+   * @param scrollWidth - 滚动轴宽度
+   * @param space - 文本间隔
+   export class MarqueeScrollModifier {
+     scrollWidth: Length;
+     space: number;
+
+     constructor(scrollWidth: Length = Constants.DEFAULT_SCROLL_WIDTH, space: number = Constants.BLANK_SPACE) {
+       this.scrollWidth = scrollWidth;
+       this.space = space;
+     }
+   }
+*/
 @Component
 export struct MarqueeViewComponent {
   build() {
@@ -84,14 +135,6 @@ struct TripView {
  */
 @Component
 struct TripMessage {
-  // 动画延迟时间
-  @State delay: number = 0;
-  // 初始化文本偏移量
-  @State ticketCheckTextOffset: number = 0;
-  // 初始化文本组件所占的宽度
-  @State ticketCheckTextWidth: number = 0;
-  // 初始化Scroll组件所占的宽度
-  @State ticketCheckScrollWidth: number = 0;
   // 行程信息数据
   private tripDataItem: TripDataType = {} as TripDataType;
 
@@ -100,42 +143,6 @@ struct TripMessage {
   commonStyles(){
     .width('100%')
     .margin({ top: $r('app.string.ohos_id_elements_margin_vertical_m') })
-  }
-
-  // 文本滚动函数
-  scrollAnimation() {
-    // 文本宽度小于Scroll组件宽度，不执行滚动操作
-    if (this.ticketCheckTextWidth < this.ticketCheckScrollWidth) {
-      return;
-    }
-    /**
-     * 文本向左偏移动画
-     *
-     * @param duration:动画总时长
-     * @param curve:动画曲线
-     * @param delay:延迟时间
-     * @param onFinish:完成回调函数
-     * 性能：播放动画时，系统需要在一个刷新周期内完成动画变化曲线的计算，完成组件布局绘制等操作。建议使用系统提供的动画接口，
-     * 只需设置曲线类型、终点位置、时长等信息，就能够满足常用的动画功能，减少UI主线程的负载。
-     * 参考资料：https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-attribute-animation-apis-0000001820879805
-     */
-    animateTo({
-      duration: Constants.ANIMATION_DURATION,
-      curve: Curve.Linear,
-      delay: this.delay,
-      onFinish: () => {
-        // TODO：知识点：动画完成时，添加定时器，1s之后重新执行动画函数，达到停滞操作。
-        setTimeout(() => {
-          // 初始化文本偏移量
-          this.ticketCheckTextOffset = 0;
-          // 执行动画函数
-          this.scrollAnimation();
-        }, Constants.DELAY_TIME)
-      }
-    }, () => {
-      // 文本偏离量
-      this.ticketCheckTextOffset = -(this.ticketCheckTextWidth + Constants.BLANK_SPACE)
-    })
   }
 
   build() {
@@ -186,37 +193,20 @@ struct TripMessage {
             top: { anchor: '__container__', align: VerticalAlign.Top },
             left: { anchor: '__container__', align: HorizontalAlign.Start }
           })
-        // TODO：知识点：使用Scroll组件和文本内容组件结合来判断文本宽度过宽时执行文本滚动，否则不执行
-        Scroll() {
-          Row() {
-            Text(this.tripDataItem.ticketEntrance)
-              .onAreaChange((oldValue, newValue) => {
-                logger.info(`TextArea oldValue:${JSON.stringify(oldValue)},newValue:${JSON.stringify(newValue)}`);
-                // 获取当前文本内容宽度
-                this.ticketCheckTextWidth = Number(newValue.width);
-              })
-            // TODO：知识点：文本宽度大于Scroll组件宽度时显示。在偏移过程中可实现文本接替并显示在同一显示区的效果
-            if (this.ticketCheckTextWidth >= this.ticketCheckScrollWidth) {
-              Blank()
-                .width(Constants.BLANK_SPACE)
-              Text(this.tripDataItem.ticketEntrance)
-            }
-          }.offset({ x: this.ticketCheckTextOffset })
-        }
-        .width(display.isFoldable() ? $r('app.string.marquee_scroll_phone_width') : $r('app.string.marquee_scroll_tablet_width'))
-        .id('marquee')
-        .alignRules({
-          top: { anchor: '__container__', align: VerticalAlign.Top },
-          left: { anchor: 'ticketEntrance', align: HorizontalAlign.End }
-        })
-        .align(Alignment.Start)
-        .enableScrollInteraction(false)
-        .scrollable(ScrollDirection.Horizontal)
-        .scrollBar(BarState.Off)
-        .onAreaChange((oldValue, newValue) => {
-          logger.info(`scrollArea oldValue:${JSON.stringify(oldValue)},newValue:${JSON.stringify(newValue)}`);
-          // 获取当前Scroll组件宽度
-          this.ticketCheckScrollWidth = Number(newValue.width);
+        /**
+         * 跑马灯组件
+         * @param marqueeTextBuilder - 内容组件
+         * @param marqueeAnimationModifier - 跑马灯动画属性类
+         * @param marqueeScrollModifier -  跑马灯滚动文本属性类
+         */
+        MarqueeSection({
+          marqueeTextBuilder: () => {
+            this.marqueeTextBuilder(this.tripDataItem.ticketEntrance)
+          },
+          marqueeAnimationModifier: new MarqueeAnimationModifier(),
+          marqueeScrollModifier: new MarqueeScrollModifier(display.isFoldable() ?
+          $r('app.string.marquee_scroll_phone_width') : $r('app.string.marquee_scroll_tablet_width'),
+            Constants.BLANK_SPACE)
         })
 
         Row() {
@@ -238,10 +228,15 @@ struct TripMessage {
     .borderRadius($r('app.string.ohos_id_corner_radius_default_m'))
     .margin({ top: $r('app.string.ohos_id_elements_margin_vertical_l') })
     .backgroundColor(Color.White)
-    .onAppear(() => {
-      // 执行动画函数
-      this.scrollAnimation();
-    })
+  }
+
+  /**
+   * 跑马灯文本Builder，开发者可以自定义文本属性如（字体大小、字体粗细、字体样式等文本属性）
+   * @param marqueeText - 文本内容
+   */
+  @Builder
+  marqueeTextBuilder(marqueeText: ResourceStr) {
+    Text(marqueeText)
   }
 }
 
@@ -261,11 +256,12 @@ export struct FunctionDescription {
         Text(this.title)
           .fontSize($r('app.string.ohos_id_text_size_headline'))
           .fontWeight(FontWeight.Medium)
-          .textOverflow({overflow:TextOverflow.Ellipsis})
+          .textOverflow({ overflow: TextOverflow.Ellipsis })
           .maxLines(1)
       }
       .margin({ bottom: $r('app.string.ohos_id_elements_margin_vertical_m') })
-      Row(){
+
+      Row() {
         Text(this.content)
           .wordBreak(WordBreak.BREAK_ALL)
       }
