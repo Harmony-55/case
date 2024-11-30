@@ -35,14 +35,14 @@ const CANCEL_ROUTE_TITLE: string[] =
     'imagecompression/ImageCompression', 'statusbaranimation/StatusBarAnimation',
     'statusbaranimation/StatusBarAnimation', 'collapsemenu/ArticleWebComponent', 'groupavatar/GroupAvatarMainPage',
     'groupavatar/GroupAvatarAddPage', 'immersive/ImmersiveView',
-    'containernestedslide/NewsDetailPageComponent']; // 取消相关页面路由标题的路由信息
+    'containernestedslide/NewsDetailPageComponent', 'videocreategif/VideoPlayPage']; // 取消相关页面路由标题的路由信息
 
 const NO_NEED_PULL_UP_KEYBOARD: string[] = ['miniplayeranimation/MiniPlayerAnimation']; // 不需要拉起键盘，取消相关页面路由标题的路由信息
 
 export const FULL_SCREEN_ROUTE = ['foldablescreencases/MusicPlayerPage', 'mediafullscreen/MediaFullScreen',
   'multimodaltransion/HalfModalWindow', 'customscan/CustomScanPage', 'videocache/VideoCacheView',
   'videoscreendirectionswitching/VideoScreenDirectionSwitching', 'collapsemenu/ArticleWebComponent',
-  'bluetooth/HeartRate']; // 需要全屏的路由信息
+  'bluetooth/HeartRate', 'videocreategif/VideoPlayPage']; // 需要全屏的路由信息
 
 const LAYOUT_WEIGHT: number = 1; // layoutWeight值
 let storage = LocalStorage.getShared(); // 从卡片处点击时获取的LocalStorage
