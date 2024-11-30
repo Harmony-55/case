@@ -115,6 +115,7 @@ export struct StatusHead {
       .width(CommonConstants.FULL_SIZE)
       .height(this.topHeaderHeight)
     }
+    .id('statusHead')
     .visibility(this.isShow ? Visibility.Visible : Visibility.None)
     .animation({
       duration: 200, // 动画持续时间，单位毫秒

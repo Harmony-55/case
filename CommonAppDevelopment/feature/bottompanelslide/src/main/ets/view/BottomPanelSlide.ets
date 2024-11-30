@@ -75,6 +75,7 @@ export struct BottomPanelSlideComponent {
             .alignSelf(ItemAlign.Center)
           }, (item: string) => item)
         }
+        .id('page_list')
         .edgeEffect(EdgeEffect.None)
         .cachedCount(7)
         .divider({
@@ -144,6 +145,7 @@ export struct BottomPanelSlideComponent {
 
           this.loadMyPanelList();
         }
+        .id('bottom_panel_column')
       }
       .miniHeight(Constants.MINI_PANEL_HEIGHT) // panel最小高度
       .type(PanelType.Foldable)
@@ -190,6 +192,7 @@ export struct BottomPanelSlideComponent {
       }, (item: PanelDataType) => item.desc)
     }
     .padding({ bottom: px2vp(this.avoidAreaBottomToModule) })
+    .id('bottom_panel_list')
     .cachedCount(5)
     .onTouch((event?: TouchEvent) => {
       // panel展开时滑动事件

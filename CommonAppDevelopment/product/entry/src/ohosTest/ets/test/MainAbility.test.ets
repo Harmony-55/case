@@ -15,7 +15,7 @@
 
 import { describe, beforeAll, beforeEach, afterEach, afterAll, it, expect } from '@ohos/hypium';
 import AbilityDelegatorRegistry from '@ohos.app.ability.abilityDelegatorRegistry';
-import { Driver } from '@ohos.UiTest';
+import { Driver, ON } from '@ohos.UiTest';
 import Want from '@ohos.app.ability.Want';
 import { logger } from '@ohos/base';
 import assembleTestCase from './AssembleTestCase.test';
@@ -44,9 +44,13 @@ export default function mainAbilityTest() {
       logger.info(TAG, BUNDLE + '_startAbility end');
       let driver: Driver = Driver.create();
       await driver.delayMs(3000);
+      await driver.assertComponentExist(ON.text('同意').type('Button'));
+      let agreeButton = await driver.findComponent(ON.text('同意').type('Button'));
+      await agreeButton.click();
+
       // 等待开机广告结束
-      await driver.delayMs(5000);
-      done();
+      await driver.delayMs(6000);
+      done()
     })
 
     // 自定义组装测试用例

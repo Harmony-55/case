@@ -172,7 +172,9 @@
           "@ohos/clockin",
           "@ohos/compressfile",
           "@ohos/privacyagreement",
-          "@ohos/decodeheifimage"
+          "@ohos/decodeheifimage",
+          "@ohos/videocreategif",
+          "@ohos/customaddresspicker"
         ]
       }
     }

@@ -345,6 +345,7 @@ export struct Second {
 > 说明
 > 建议开发者复用预创建的Web组件
 
+[预启动Web渲染进程Demo工程](../../test/performance/web_import/WebImportRender)
 
 **总结**
 
@@ -452,6 +453,7 @@ struct Index {
 
 ![](images/web_enginee_init.png)
 
+[提前初始化Web内核Demo工程](../../test/performance/web_import/WebImportPreStartWebEngine)
 
 **总结**
 
@@ -481,6 +483,7 @@ webview.WebviewController.initializeWebEngine();
 webview.WebviewController.prepareForPageLoad("https://www.example.com", true, 2); 
 ```
 
+[预解析和预连接Demo工程](../../test/performance/web_import/WebImportPreConnect)
 
 ### 预下载优化
 开发者可以在onPageEnd阶段进行预加载，当真正去加载下一个页面的时候，如果预加载已经成功，则相当于直接从缓存中加载页面资源，速度更快。一般来说能够准确预测到用户下一步要访问的页面的时候，可以进行预加载将要访问的页面，比如小说下一页， 浏览器在地址栏输入过程中识别到用户将要访问的页面等。  
@@ -527,6 +530,8 @@ struct Index {
 > 说明
 >
 > 案例中涉及网络地址访问，需配置网络权限。
+
+[预下载Demo工程](../../test/performance/web_import/WebImportPreDownload)
 
 ### 预渲染优化
 
@@ -694,7 +699,7 @@ struct Index {
       }
     }
     ```
-
+[预渲染Demo工程](../../test/performance/web_import/WebImportRender)
 
 ### 预取POST请求优化
 

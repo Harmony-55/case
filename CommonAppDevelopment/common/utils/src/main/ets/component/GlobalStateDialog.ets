@@ -35,6 +35,7 @@ export struct GlobalStateDialog {
         .width($r('app.integer.ohos_global_state_dialog_close_button_image_size'))
         .height($r('app.integer.ohos_global_state_dialog_close_button_image_size'))
         .margin({ left: $r('app.integer.ohos_global_state_dialog_close_button_margin_left') })
+        .id("close_global_state_dialog")
         .onClick(() => {
           // 关闭全局弹窗
           GlobalStateDialogManager.operateGlobalStateDialog({ isShowGlobalStateDialog: false });
