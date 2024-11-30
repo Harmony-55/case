@@ -2,7 +2,7 @@
 
 ### 介绍
 
-本示例展示手机阅读时左右翻页，上下翻页，覆盖翻页的功能。
+本示例展示手机阅读时左右翻页，上下翻页，覆盖翻页、文本朗读、字体变小、背景颜色、阅读背景的功能。
 
 ### 效果图预览
 
@@ -16,6 +16,11 @@
 4. 左右翻页方式可点击翻页，也可滑动翻页，点击屏幕左边1/3区域向左翻页，点击中间1/3区域弹出菜单，点击屏幕右边1/3区域向右翻页。
 5. 上下翻页方式只可上下滑动翻页。
 6. 覆盖翻页方式可点击翻页，也可滑动翻页，点击屏幕左边1/3区域向左翻页，点击中间1/3区域弹出菜单，点击屏幕右边1/3区域向右翻页。
+7. 点击设置按钮，弹出字体变小按钮，点击按钮文本会相应变小。
+8. 点击设置按钮，弹出背景颜色按钮，点击按钮可切换背景色。
+9. 点击设置按钮，弹出阅读背景按钮，点击按钮可有阅读背景图片。
+10. 点击设置按钮，弹出文本朗读按钮，点击按钮朗读控件起播，拉起播放器面板并开始播放。
+11. 可点击播放面板中的上一页、下一页按钮，或当前页播放完毕自动跳到下一页，阅读文本会同步跳到对应页面。
 
 ### 实现思路
 
@@ -202,6 +207,63 @@ simulatePageContent() {
    this.leftPageContent = STRINGCONFIGURATION.PAGEFLIPRESOURCE + (this.currentPageNum - CONFIGURATION.PAGEFLIPPAGECOUNT).toString();
    this.midPageContent = STRINGCONFIGURATION.PAGEFLIPRESOURCE + (this.currentPageNum).toString();
    this.rightPageContent = STRINGCONFIGURATION.PAGEFLIPRESOURCE + (this.currentPageNum + CONFIGURATION.PAGEFLIPPAGECOUNT).toString();
+}
+```
+
+#### 场景四： TextReader朗读控件+设置监听播放面板状态变化与播放的文章状态变更的回调函数实现文本朗读。
+实现步骤：
+   1. 初始化TextReader朗读控件。
+   2. 设置监听，在用户与控件进行交互时触发回调。
+   <br>源码参考:<br>[BottomView.ets](./src/main/ets/view/BottomView.ets)。
+
+```typescript
+// 初始化
+async init() {
+  // TODO：设置朗读参数
+   const readerParam: TextReader.ReaderParam = {
+      isVoiceBrandVisible: true, 
+      businessBrandInfo: {
+        panelName: STRINGCONFIGURATION.XIAOYIREADING
+      }
+   }
+   try{
+     // TODO：初始化朗读控件
+      await TextReader.init(getContext(this), readerParam);
+      this.isInit = true;
+   } catch (err) {
+     logger.error(`TextReader failed to init. Code: ${err.code}, message: ${err.message}`);
+   }
+}
+```
+
+```typescript
+// 设置事件监听
+setEventListener(){
+   TextReader.on('stop', () => {
+      this.isTextReader = false;
+   });
+
+   TextReader.on('stateChange', (state: TextReader.ReadState) => {
+      // TODO：当前正在播放的文章播放完成
+      if(state.state === CONFIGURATION.COMPLETED) { 
+         // 当朗读的为最后一页
+         if(Number(state.id) === this.readInfoList.length) {
+            this.currentPageNum = Number(state.id);
+         } else {
+            this.currentPageNum = Number(state.id) + 1;
+         }
+      }
+   });
+
+   TextReader.on('eventPanel', (pe: TextReader.PanelEvent) => {
+      // TODO：点击上一条按钮
+      if(pe.click === 'BPC_03') {
+         this.currentPageNum = Number(pe.id); 
+      // TODO：点击下一条按钮
+      } else if(pe.click === 'BPC_04') {
+         this.currentPageNum = Number(pe.id);
+      }
+   });
 }
 ```
 

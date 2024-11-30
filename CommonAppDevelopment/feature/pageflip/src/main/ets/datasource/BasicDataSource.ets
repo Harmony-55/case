@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 import { CONFIGURATION } from '../common/Constants';
+import { TextReader } from '@kit.SpeechKit';
 
 export class BasicDataSource implements IDataSource {
   private elements: string[] = [];
@@ -85,4 +86,17 @@ export class BasicDataSource implements IDataSource {
     this.elements.splice(index, CONFIGURATION.PAGEFLIPONE);
     this.listeners.forEach(listeners => listeners.onDataDelete(index));
   }
+}
+
+export function textReaderInfo(textId: string, text:string):  TextReader.ReadInfo {
+
+  const config: TextReader.ReadInfo = {
+    id: textId,
+    title: {
+      text: '',
+      isClickable: false
+    },
+    bodyInfo: text
+  }
+  return config;
 }
