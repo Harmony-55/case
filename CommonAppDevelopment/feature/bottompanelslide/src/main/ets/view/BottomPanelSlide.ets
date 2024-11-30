@@ -42,6 +42,7 @@ export struct BottomPanelSlideComponent {
   @State startIndex: number = 0; // list显示区域内第一个子组件的索引值
   @State mode: PanelMode = PanelMode.Half; // panel展开模式
   @State yStart: number = 0; // 手指按下屏幕起始纵坐标
+  @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
 
   aboutToAppear(): void {
     // 构造视频列表数据
@@ -190,6 +191,7 @@ export struct BottomPanelSlideComponent {
         .width(Constants.FULL_SIZE)
       }, (item: PanelDataType) => item.desc)
     }
+    .padding({ bottom: px2vp(this.avoidAreaBottomToModule) })
     .id('bottom_panel_list')
     .cachedCount(5)
     .onTouch((event?: TouchEvent) => {

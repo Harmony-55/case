@@ -41,7 +41,7 @@ const ID_TEXT_TITLE: string = "id_text_title";
 const ID_IMAGE: string = "id_image";
 
 @Component
-export struct ImageCommentViewComponent  {
+export struct ImageCommentViewComponent {
   // 评论列表
   @State commentList: CommentData = new CommentData();
   // 评论中的文字
@@ -49,6 +49,7 @@ export struct ImageCommentViewComponent  {
   // 评论中的图片列表
   @State imageInComment: string[] = [];
   private scroller: ListScroller = new ListScroller();
+  @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
   // 评论数量，用于刷新列表
   commentCount: number = 0;
   // 评论输入弹窗
@@ -80,7 +81,9 @@ export struct ImageCommentViewComponent  {
 
   // 发布评论
   publishComment(): void {
-    const comment: Comment = new Comment("Kevin", this.textInComment, $r("app.media.icon_comment_icon_main"), this.imageInComment, this.getCurrentDate());
+    const comment: Comment =
+      new Comment("Kevin", this.textInComment, $r("app.media.icon_comment_icon_main"), this.imageInComment,
+        this.getCurrentDate());
     this.commentList.addDataFirst(comment);
     this.scroller.scrollToIndex(0, true, ScrollAlign.START);
   }
@@ -203,6 +206,7 @@ export struct ImageCommentViewComponent  {
       .width($r('app.string.image_comment_percent_100'))
       .height($r('app.string.image_comment_percent_100'))
     }
+    .padding({ bottom: px2vp(this.avoidAreaBottomToModule) })
     .width('100%')
     .height('100%')
   }
