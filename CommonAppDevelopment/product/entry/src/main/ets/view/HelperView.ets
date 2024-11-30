@@ -20,7 +20,6 @@ import { BusinessError } from '@kit.BasicServicesKit';
 import { HelperConstants } from '../constants/HelperConstants';
 import { waterFlowData } from '../data/WaterFlowData';
 import { SceneModuleInfo } from '@ohos/functionalscenes';
-import { ShareButton } from '@ohos/sharebutton';
 
 @Component
 export struct HelperView {
@@ -85,7 +84,7 @@ export struct HelperView {
         )
         .margin($r("sys.float.ohos_id_card_margin_start"))
         .bindSheet($$this.isShowReadMe, this.buildReadMeSheet(), {
-          detents: ["80%", SheetSize.MEDIUM, SheetSize.LARGE],
+          detents: [SheetSize.MEDIUM, SheetSize.LARGE],
           showClose: false,
           dragBar: true,
           backgroundColor: $r("app.color.helper_bindsheet_bgc"),
@@ -122,12 +121,6 @@ export struct HelperView {
         }
         .width($r('app.integer.readme_sheet_text_size'))
 
-        ShareButton({
-          url: this.helperUrl,
-        })
-        .width($r('app.integer.readme_sheet_size'))
-        .height($r('app.integer.readme_sheet_size'))
-
         Column() {
           Stack() {
             Column() {
@@ -151,11 +144,7 @@ export struct HelperView {
         .height($r('app.integer.readme_sheet_size'))
         .borderRadius($r('app.integer.nav_destination_title_image_border_radius'))
       }
-      .padding({
-        bottom: $r('app.integer.readme_sheet_padding_top_bottom'),
-        left: $r('app.integer.readme_sheet_padding'),
-        right: $r('app.integer.readme_sheet_padding')
-      })
+      .padding({ left: $r('app.integer.readme_sheet_padding'), right: $r('app.integer.readme_sheet_padding') })
       .margin({ top: $r('app.integer.readme_sheet_margin'), })
       .justifyContent(FlexAlign.SpaceBetween)
       .width('100%')

@@ -678,10 +678,6 @@
       "srcPath": "./feature/privacyagreement",
     },
     {
-      "name": "sharebutton",
-      "srcPath": "./feature/sharebutton"
-    },
-    {
       "name": "customaddresspicker",
       "srcPath": "./feature/customaddresspicker"
     },
