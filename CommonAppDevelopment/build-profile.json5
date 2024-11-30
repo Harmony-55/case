@@ -684,6 +684,10 @@
     {
       "name": "customaddresspicker",
       "srcPath": "./feature/customaddresspicker"
+    },
+    {
+      "name": "videocreategif",
+      "srcPath": "./feature/videocreategif"
     }
   ]
 }
