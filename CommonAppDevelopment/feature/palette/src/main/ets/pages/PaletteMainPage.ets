@@ -55,6 +55,7 @@ export struct PaletteComponent {
   private hexHues: string[] = HEX_HUES_DATA;
   // 渐变基本色相（HSL格式）
   private hslHues: HslType[] = HSL_HUES_DATA;
+  @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
 
   aboutToAppear(): void {
     if (this.hexHues.length !== 0) {
@@ -229,7 +230,12 @@ export struct PaletteComponent {
     }
     .width($r('app.string.palette_full_size'))
     .height($r('app.integer.palette_bottom_pen_shape_height'))
-    .padding($r('app.string.palette_card_padding_start'))
+    .padding({
+      top: $r('app.string.palette_card_padding_start'),
+      right: $r('app.string.palette_card_padding_start'),
+      left: $r('app.string.palette_card_padding_start'),
+      bottom: px2vp(this.avoidAreaBottomToModule)
+    })
     .backgroundColor($r('app.color.palette_top_and_bottom_line_background_color'))
     .alignRules({
       bottom: { anchor: Constants.CONTAINER_ID, align: VerticalAlign.Bottom },
@@ -264,8 +270,7 @@ export struct PaletteComponent {
         top: { anchor: Constants.TOP_BUTTON_LINE_ID, align: VerticalAlign.Bottom },
         middle: { anchor: Constants.CONTAINER_ID, align: HorizontalAlign.Center },
         bottom: { anchor: Constants.BOTTOM_PEN_SHAPE_ID, align: VerticalAlign.Top }
-      })
-      // TODO: 性能知识点: onTouch是系统高频回调函数，避免在函数中进行冗余或耗时操作，例如应该减少或避免在函数打印日志，会有较大的性能损耗。
+      })// TODO: 性能知识点: onTouch是系统高频回调函数，避免在函数中进行冗余或耗时操作，例如应该减少或避免在函数打印日志，会有较大的性能损耗。
       .onTouch((event: TouchEvent) => {
         this.onTouchEvent(event);
       })
