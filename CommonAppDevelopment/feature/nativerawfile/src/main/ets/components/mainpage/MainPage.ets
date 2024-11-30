@@ -53,6 +53,7 @@ export struct NativeRawfileDemo {
           .fontWeight(FontWeight.Normal)
           .margin($r('app.string.nativerawfile_margin'))
         Text(rawfileTotalContent)
+          .id('rawFileContent')
           .width('50%')
           .fontWeight(FontWeight.Normal)
           .margin($r('app.string.nativerawfile_margin'))
@@ -101,7 +102,7 @@ export struct NativeRawfileDemo {
           .textAlign(TextAlign.End)
           .align(Alignment.End)
         TextInput({ text: this.readLength.toString() })
-          .id('contentLen')
+          .id('readLen')
           .width('50%')
           .type(InputType.Number)
           .placeholderColor(Color.Grey)
@@ -135,6 +136,7 @@ export struct NativeRawfileDemo {
           .textAlign(TextAlign.End)
           .align(Alignment.Start)
         Text(this.rawfileContent)
+          .id('readResult')
           .width('50%')
           .fontWeight(FontWeight.Normal)
           .margin($r('app.string.nativerawfile_margin'))
@@ -144,6 +146,7 @@ export struct NativeRawfileDemo {
       .margin($r('app.string.ohos_id_elements_margin_vertical_m'))
 
       Button($r('app.string.nativerawfile_ReadButton'))
+        .id('btnReadRawFile')
         .onClick(() => {
           this.rawfileContent = nativeRawfileApi.getRawFileContent(getContext()
             .resourceManager, this.rawfileName, this.ReadStartPos, this.readLength);
