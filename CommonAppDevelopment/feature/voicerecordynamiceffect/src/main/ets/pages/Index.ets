@@ -76,6 +76,7 @@ export struct GestureGroupExample {
   // 创建音频录制与播放实例
   AVRecord = new AudioRecorder();
   AVPlayer = new AVPlayer();
+  @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
 
   aboutToAppear() {
     const context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
@@ -145,7 +146,7 @@ export struct GestureGroupExample {
         type: 1,
         content: new String(this.timeAv).toString()
       })
-    }else if (this.mode === VerifyModeEnum.TEXT) {
+    } else if (this.mode === VerifyModeEnum.TEXT) {
       let messageId: String = new String(this.messages.length + 1);
       this.messages.push({
         id: messageId.toString(),
@@ -172,8 +173,8 @@ export struct GestureGroupExample {
   @Builder
   buildMessage(message: Message) {
     Row({ space: Const.BLANK_row }) {
-      if(message.sender === Const.SENDER){
-        if(message.type === MessageType.TEXT){
+      if (message.sender === Const.SENDER) {
+        if (message.type === MessageType.TEXT) {
           //文本消息
           Text(message.content)
             .fontSize($r("app.integer.voice_record_dynamic_effect_font_size_text"))
@@ -187,7 +188,7 @@ export struct GestureGroupExample {
               bottom: $r("app.integer.voice_record_dynamic_effect_margin")
             })
             .borderRadius(Const.COLUMN_WIDTH)
-        }else {
+        } else {
           //语音消息
           Row() {
             Image($r("app.media.voice_record_dynamic_effect_volume"))
@@ -214,7 +215,7 @@ export struct GestureGroupExample {
         Image($r("app.media.voice_record_dynamic_effect_avatar_own"))
           .width($r("app.integer.voice_record_dynamic_effect_width_image"))
           .height($r("app.integer.voice_record_dynamic_effect_height_image"))
-      }else{
+      } else {
         //头像
         Image($r("app.media.voice_record_dynamic_effect_avatar_friend"))
           .width($r("app.integer.voice_record_dynamic_effect_width_image"))
@@ -347,7 +348,7 @@ export struct GestureGroupExample {
                   })
               )
                 .onCancel(() => {
-                  if(this.timeStart === Const.OPACITY_FALSE){
+                  if (this.timeStart === Const.OPACITY_FALSE) {
                     promptAction.showToast({
                       message: $r("app.string.voice_record_verify_too_short"),
                       duration: 1000
@@ -369,9 +370,10 @@ export struct GestureGroupExample {
         .height($r("app.integer.voice_record_dynamic_effect_height_row"))
         .backgroundColor($r("app.color.voice_record_dynamic_effect_color_row"))
       }
+      .backgroundColor($r("app.color.voice_record_dynamic_effect_color_row"))
       .width($r('app.string.voice_record_dynamic_effect_width_full'))
       .height($r("app.string.voice_record_dynamic_effect_height_full"))
-      .padding({bottom: this.bottomHeight})
+      .padding({ bottom: this.bottomHeight + px2vp(this.avoidAreaBottomToModule) })
 
       if (this.flagUpOpacity === 1) {
         Column() {

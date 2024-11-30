@@ -676,6 +676,14 @@
     {
       "name": "privacyagreement",
       "srcPath": "./feature/privacyagreement",
+    },
+    {
+      "name": "customaddresspicker",
+      "srcPath": "./feature/customaddresspicker"
+    },
+    {
+      "name": "videocreategif",
+      "srcPath": "./feature/videocreategif"
     }
   ]
 }

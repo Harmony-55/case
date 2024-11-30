@@ -207,6 +207,10 @@
     {
       "name": "privacy_agreement_dialog_button_padding",
       "value": 24
+    },
+    {
+      "name": "privacy_agreement_dialog_button_margin_left",
+      "value": 8
     }
   ]
 }

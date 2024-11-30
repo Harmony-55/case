@@ -345,6 +345,7 @@ export struct Second {
 > 说明
 > 建议开发者复用预创建的Web组件
 
+[预启动Web渲染进程Demo工程](../../test/performance/web_import/WebImportRender)
 
 **总结**
 
@@ -452,6 +453,7 @@ struct Index {
 
 ![](images/web_enginee_init.png)
 
+[提前初始化Web内核Demo工程](../../test/performance/web_import/WebImportPreStartWebEngine)
 
 **总结**
 
@@ -481,6 +483,7 @@ webview.WebviewController.initializeWebEngine();
 webview.WebviewController.prepareForPageLoad("https://www.example.com", true, 2); 
 ```
 
+[预解析和预连接Demo工程](../../test/performance/web_import/WebImportPreConnect)
 
 ### 预下载优化
 开发者可以在onPageEnd阶段进行预加载，当真正去加载下一个页面的时候，如果预加载已经成功，则相当于直接从缓存中加载页面资源，速度更快。一般来说能够准确预测到用户下一步要访问的页面的时候，可以进行预加载将要访问的页面，比如小说下一页， 浏览器在地址栏输入过程中识别到用户将要访问的页面等。  
@@ -527,6 +530,8 @@ struct Index {
 > 说明
 >
 > 案例中涉及网络地址访问，需配置网络权限。
+
+[预下载Demo工程](../../test/performance/web_import/WebImportPreDownload)
 
 ### 预渲染优化
 
@@ -694,7 +699,7 @@ struct Index {
       }
     }
     ```
-
+[预渲染Demo工程](../../test/performance/web_import/WebImportRender)
 
 ### 预取POST请求优化
 
@@ -2281,7 +2286,7 @@ Web场景应用在加载图片资源时，需要先发起请求，然后解析�
 
 【不推荐用法】
 
-常规案例使用懒加载的逻辑加载图片，图片组件进入可视区域后再执行加载，滑动过程中列表有大量图片未加载完成产生的白块。
+常规案例使用懒加载的逻辑加载图片，图片组件进入可视区域后再执行加载，滑动过程中列表有大量图片未加载完成产生的白块。[源码链接](../../test/performance/web_slide_white_block/WebSlideWhiteBlockNegative/entry/src/main/resources/rawfile/img_list.html)
 
 ![img](figures/web-sliding-white-block-optimization-1.gif)
 
@@ -2327,7 +2332,7 @@ Web场景应用在加载图片资源时，需要先发起请求，然后解析�
 
 【推荐用法】
 
-根据上方公式，优化案例设定在400mm/s的速度滑动屏幕，此时可计算应用需预加载0.5个屏幕高度的图片。在常规加载案例中，页面将可视窗口作为根元素，rootMargin属性均为0，可视窗口与设备屏幕高度相等。此时可通过设置`rootMargin`向下方向为50%（即0.5个屏幕高度），扩展可视窗口的高度，使图片在屏幕外提前进入可视窗口。当图片元素进入可视窗口时，会将img标签的data-src属性中保存的图片地址赋值给src属性，从而实现图片的预加载。应用会查询页面上所有具有data-src属性的img标签，并开始观察这些图片。当某张图片进入已拓展高度的可视窗口时，就会执行相应的加载操作，实现页面预渲染更多图片，解决滑动白块问题。
+根据上方公式，优化案例设定在400mm/s的速度滑动屏幕，此时可计算应用需预加载0.5个屏幕高度的图片。在常规加载案例中，页面将可视窗口作为根元素，rootMargin属性均为0，可视窗口与设备屏幕高度相等。此时可通过设置`rootMargin`向下方向为50%（即0.5个屏幕高度），扩展可视窗口的高度，使图片在屏幕外提前进入可视窗口。当图片元素进入可视窗口时，会将img标签的data-src属性中保存的图片地址赋值给src属性，从而实现图片的预加载。应用会查询页面上所有具有data-src属性的img标签，并开始观察这些图片。当某张图片进入已拓展高度的可视窗口时，就会执行相应的加载操作，实现页面预渲染更多图片，解决滑动白块问题。[源码链接](../../test/performance/web_slide_white_block/WebSlideWhiteBlockPositive/entry/src/main/resources/rawfile/img_list.html)
 
 ```javascript
 // html结构与上方常规案例相同

@@ -59,6 +59,10 @@
     {
       "name": "Scan_barcode_tips_callback",
       "value": "扫描到多个码，请选择一个打开"
+    },
+    {
+      "name": "custom_scan_result_dialog_offset_y",
+      "value": "-20"
     }
   ]
 }

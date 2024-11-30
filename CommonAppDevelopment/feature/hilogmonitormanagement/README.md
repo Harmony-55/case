@@ -13,7 +13,7 @@
 
 **使用说明**：
 
-1. 在product工程的ohosTest中启动Ability.test.ets来验证开启日志回调、关闭日志回调两个测试用例是否成功。
+1. 在product工程的ohosTest中启动MainAbility.test.ets来验证HiLogMonitorManagement.test.ets文件中的"监听HiLog日志实现测试用例验证"测试用例是否成功。
 
 ## 实现思路
 
@@ -99,86 +99,48 @@
    }
    ```
    
-6. 在product工程中实现测试用例编写。
+5. 在product工程中实现测试用例编写。
 
    ```typescript
-   //  ..\product\entry\src\ohosTest\ets\test\Ability.test.ets
-    /**
-     * 打开应用，应用启动后注册日志回调
-     */
-    it(BUNDLE + '_startAbility', 0, async (done: Function) => {
-      logger.info(TAG, BUNDLE + '_startAbility start')
-      let want: Want = {
-        bundleName: 'com.north.cases',
-        abilityName: 'EntryAbility'
-      };
-      delegator.startAbility(want, (err) => {
-        logger.info(TAG, 'StartAbility get err ' + JSON.stringify(err));
-        expect(err).assertNull();
-      })
-      logger.info(TAG, BUNDLE + '_startAbility end');
-      let driver: Driver = Driver.create();
-      await driver.delayMs(3000);
-      // 等待开机广告结束
-      await driver.delayMs(5000);
-      done();
-    })
+   //  ..\product\entry\src\ohosTest\ets\test\feature\HiLogMonitorManagement.test.ets
+
+   /**
+    * 【监听HiLog日志实现测试用例验证】自动化测试用例
+   */
+   export default function hiLogMonitorManagementTest() {
+      // 引入common文件中通用脚本,进入要验证的案例
+      searchCaseClickIn('在Native侧实现进度通知功能');
    
-    /**
-     * 注册日志回调，验证Native侧实现进度条通知功能
-     */
-    it('Case_ProgressNotify_001', 1, async (done: Function) => {
-      logger.info(TAG, `${BUNDLE}_ProgressNotify_001 begin`);
-      let driver: Driver = Driver.create();
-      await driver.delayMs(500);
-      // 进入tab的native页签
-      let nativeTab: Component = await driver.findComponent(ON.text('Native'));
-      await driver.delayMs(500);
-      await nativeTab.click();
-      await driver.delayMs(500);
-
-      // 点击进入Native侧实现进度条通知功能案例
-      await driver.swipe(0, 800, 0, 100, 600);
-      let notifyBtn: Component = await driver.findComponent(ON.text('进度通知', MatchPattern.CONTAINS));
-      await driver.delayMs(500);
-      await notifyBtn!.click();
-      await driver.delayMs(500);
-
+      const driver= Driver.create();
+      it("监听HiLog日志实现测试用例验证", 0, async (done: Function)=>{
       // TODO: 知识点： 注册日志回调, 侦听Native侧实现进度条通知功能
       const logMonitor: string = "downloadTask begin"; // 要监听的日志内容
       let isMonitorLogPrint: Boolean = false; // 监听的日志内容是否打印
       let logCallback: string = ""; // 回调返回的日志内容
       const hiLogMonitor: HiLogMonitorManagement = new HiLogMonitorManagement();
       hiLogMonitor.registerCallback(logMonitor, ((strLog: string) => {
-        // 判断返回的日志内容是否包含侦听的日志内容
-        logCallback = strLog;
-        if (logCallback.indexOf(logMonitor) !== -1) {
-          isMonitorLogPrint = true;
-        } else {
-          isMonitorLogPrint = false;
-        }
+      // 判断返回的日志内容是否包含侦听的日志内容
+      logCallback = strLog;
+      if (logCallback.indexOf(logMonitor) !== -1) {
+        isMonitorLogPrint = true;
+      } else {
+        isMonitorLogPrint = false;
+      }
       }));
       isMonitorLogPrint = false;
       // 点击开始下载按钮
-      let downloadBtn: Component = await driver.findComponent(ON.id('btnProgressNotify'));
-      logger.info(TAG,
-        'TestLogCallback registerCallback call begin, isMonitorLogPrint:' + isMonitorLogPrint.toString());
+      let downloadBtn = await driver.findComponent(ON.id('btnProgressNotify'));
       await downloadBtn.click();
       await driver.delayMs(100);
       // 验证注册日志回调后，isMonitorLogPrint 为 true
       expect(isMonitorLogPrint).assertEqual(true);
       // 验证完后关闭侦听
       hiLogMonitor.cancelCallback();
-      logger.info(TAG,
-        'TestLogCallback registerCallback call end, isMonitorLogPrint:' + isMonitorLogPrint.toString() + ', log: ' +
-          logCallback);
-
-      // 退出到首页面
-      await driver.delayMs(500);
+      // 退出页面
       await driver.pressBack();
-      logger.info(TAG, `${BUNDLE}_ProgressNotify_001 end`);
+      await driver.delayMs(200);
       done();
-    })
+   })
    ```
    
 ### 高性能知识点

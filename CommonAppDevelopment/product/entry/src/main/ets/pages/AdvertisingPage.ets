@@ -51,7 +51,6 @@ struct TransitionsAnimation {
     this.timer = setInterval(() => {
       this.pageCountDown--;
       if (this.pageCountDown === 0) {
-        this.changeFullScreen(false);
         clearInterval(this.timer); // 关闭定时器
         router.replaceUrl({ url: 'pages/EntryView' });
       }
@@ -118,7 +117,6 @@ struct TransitionsAnimation {
       .backgroundColor($r('app.string.advertising_description_backgroundColor'))
       .borderRadius($r('app.integer.advertising_description_skip_borderRadius'))
       .onClick(() => {
-        this.changeFullScreen(false);
         this.pageCountDown = 0;
         clearInterval(this.timer); // 手动跳过时关闭定时器
         router.replaceUrl({ url: 'pages/EntryView' });

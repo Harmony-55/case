@@ -32,6 +32,12 @@ export struct FunctionalScenes {
   tabsController: TabsController = new TabsController();
   private scrollController: Scroller = new Scroller();
   isFoldable: boolean | undefined = AppStorage.get('isFoldable');
+  @Provide itemWidth: number = 0
+
+  aboutToAppear(): void {
+    // 34为左右边距+两个瀑布流中间的距离
+    this.itemWidth = (AppStorage.get('windowsWidth') as number - 34) / 2
+  }
 
   @Builder
   tabBuilder(index: number, name: string | undefined) {
@@ -148,7 +154,7 @@ export struct FunctionalScenes {
               .columnsGap($r('app.string.functional_scenes_main_page_water_flow_gap'))
               .width('100%')
             } else {
-              Scroll(){
+              Scroll() {
                 CollapseMenu()
               }
               .nestedScroll({
@@ -213,6 +219,7 @@ struct methodPoints {
   curFoldStatus: display.FoldStatus = display.FoldStatus.FOLD_STATUS_UNKNOWN;
   // 从AppStorage中获取设别类别，判断是否为折叠屏
   isFoldable: boolean | undefined = AppStorage.get('isFoldable');
+  @Consume itemWidth: number
 
   aboutToAppear(): void {
     if (display.isFoldable()) {
@@ -310,7 +317,7 @@ struct methodPoints {
     .shadow(ShadowStyle.OUTER_DEFAULT_XS)
     .backgroundColor(Color.White)
     .width(this.isFoldable ? $r('app.integer.functional_scenes_item_foldable_width') :
-    $r('app.integer.functional_scenes_item_width'))
+    this.itemWidth)
     .borderRadius($r('app.string.functional_scenes_main_page_list_borderRadius'))
     .margin({
       top: $r('app.string.functional_scenes_item_gap_half'),

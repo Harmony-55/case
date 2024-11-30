@@ -313,6 +313,9 @@
     "@ohos/privacyagreement": "file:../../feature/privacyagreement",
     // HEIF软解码器案例
     "@ohos/decodeheifimage": "file:../../feature/decodeheifimage",
-
+    // 视频截取gif图
+    "@ohos/videocreategif": "file:../../feature/videocreategif",
+    // 自定义地址选择案例
+    "@ohos/customaddresspicker": "file:../../feature/customaddresspicker"
   }
 }

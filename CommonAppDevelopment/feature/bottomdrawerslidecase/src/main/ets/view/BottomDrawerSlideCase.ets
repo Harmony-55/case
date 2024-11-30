@@ -96,11 +96,6 @@ export struct BottomDrawerSlideCase {
     this.listHeight = this.firstListItemHeight;
   }
 
-  aboutToDisappear(): void {
-    // 关闭沉浸模式
-    this.windowModel.setMainWindowImmersive(false);
-  }
-
   build() {
     Stack({ alignContent: Alignment.TopStart }) {
       RelativeContainer() {

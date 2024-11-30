@@ -69,11 +69,6 @@ export struct MainPageComponent {
     })
   }
 
-  async aboutToDisappear() {
-    let windowHight: window.Window = await window.getLastWindow(getContext(this));
-    await windowHight.setWindowLayoutFullScreen(false);
-  }
-
   build() {
     Column() {
       Swiper(this.swiperController) {

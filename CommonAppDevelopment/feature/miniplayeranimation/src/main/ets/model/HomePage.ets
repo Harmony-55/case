@@ -32,9 +32,12 @@ class TabBarInfo {
 
 // tabBar数据
 const TAB_BAR_DATA: Array<TabBarInfo> = [
-  new TabBarInfo($r('app.media.miniplayeranimation_home'), $r('app.media.miniplayeranimation_home_selected'), $r('app.string.mini_player_animation_home')),
-  new TabBarInfo($r('app.media.miniplayeranimation_rank'), $r('app.media.miniplayeranimation_rank_selected'), $r('app.string.mini_player_animation_rank')),
-  new TabBarInfo($r('app.media.miniplayeranimation_user'), $r('app.media.miniplayeranimation_user_selected'), $r('app.string.mini_player_animation_user'))
+  new TabBarInfo($r('app.media.miniplayeranimation_home'), $r('app.media.miniplayeranimation_home_selected'),
+    $r('app.string.mini_player_animation_home')),
+  new TabBarInfo($r('app.media.miniplayeranimation_rank'), $r('app.media.miniplayeranimation_rank_selected'),
+    $r('app.string.mini_player_animation_rank')),
+  new TabBarInfo($r('app.media.miniplayeranimation_user'), $r('app.media.miniplayeranimation_user_selected'),
+    $r('app.string.mini_player_animation_user'))
 ];
 
 // 歌单数量，仅用于UX展示
@@ -113,6 +116,7 @@ export struct HomePage {
   @Link animatorObject: AnimatorResult;
   // 数据源
   private data: MyDataSource = new MyDataSource();
+  @StorageLink('avoidAreaTopToModule') avoidAreaTopToModule: number = 0;
 
   // 获取tabBar选中和未选中时的图片
   getTabBarImage(index: number): Resource {
@@ -140,7 +144,8 @@ export struct HomePage {
         .objectFit(ImageFit.Contain)
       Text(TAB_BAR_DATA[index].name)
         .fontSize($r('app.float.mini_player_animation_tab_bar_font_size'))
-        .opacity(this.currentIndex === index ? $r('app.float.mini_player_animation_select_tab_bar_opacity') : $r('app.float.mini_player_animation_not_select_tab_bar_opacity'))
+        .opacity(this.currentIndex === index ? $r('app.float.mini_player_animation_select_tab_bar_opacity') :
+        $r('app.float.mini_player_animation_not_select_tab_bar_opacity'))
         .fontWeight(this.currentIndex === index ? Constants.SELECTED_FONT_WEIGHT : Constants.NOT_SELECTED_FONT_WEIGHT)
         .fontColor(this.currentIndex === index ? Color.Red : Color.Black)
     }
@@ -160,7 +165,8 @@ export struct HomePage {
         .borderRadius(Constants.MINI_IMG_RADIUS)
         .opacity(this.animationInfo.miniImgOpacity)
         .margin({
-          left: Constants.MINI_IMG_MARGIN_LEFT + this.animationInfo.miniImgOffsetX + this.animationInfo.miniImgOffsetSize, // 歌曲封面缩放动画过程中，歌名和歌手信息位置同步偏移，效果更好
+          left: Constants.MINI_IMG_MARGIN_LEFT + this.animationInfo.miniImgOffsetX +
+          this.animationInfo.miniImgOffsetSize, // 歌曲封面缩放动画过程中，歌名和歌手信息位置同步偏移，效果更好
           right: $r('app.float.mini_player_animation_offset')
         })
       Column() {
@@ -211,12 +217,14 @@ export struct HomePage {
     })
     // Mini条Y轴位置=屏幕高度-Mini条高度-TabBar高度-底部非安全区域高度-顶部非安全区域高度-Mini条一镜到底动画过程中实时偏移的距离
     .position({
-      y: this.animationInfo.screenHeight - Constants.MINI_HEIGHT - Constants.BAR_HEIGHT - this.animationInfo.bottomUnsafeHeight - this.animationInfo.topUnsafeHeight - this.animationInfo.miniImgOffsetY
+      y: this.animationInfo.screenHeight - Constants.MINI_HEIGHT - Constants.BAR_HEIGHT -
+      this.animationInfo.bottomUnsafeHeight - this.animationInfo.topUnsafeHeight - this.animationInfo.miniImgOffsetY
     })
     .onClick(() => {
       if (this.animatorObject) {
         // 计算Mini条距离屏幕底部的高度（Mini条高度+TabBar高度+底部非安全区域高度（导航栏高度））
-        this.animationInfo.miniDistanceToBottom = Constants.MINI_HEIGHT + Constants.BAR_HEIGHT + this.animationInfo.bottomUnsafeHeight;
+        this.animationInfo.miniDistanceToBottom =
+          Constants.MINI_HEIGHT + Constants.BAR_HEIGHT + this.animationInfo.bottomUnsafeHeight;
         // Mini条实际歌曲封面的透明度
         this.animationInfo.miniImgOpacity = 0;
         // 用于动画的Mini条歌曲封面的透明度
@@ -324,7 +332,7 @@ export struct HomePage {
             }
             .width($r('app.string.mini_player_animation_full_size'))
             .height($r('app.float.mini_player_animation_recommendation_height'))
-            .padding({ left: $r('app.float.mini_player_animation_padding_left') })
+            .padding({ left: $r('app.float.mini_player_animation_padding_left'), top: px2vp(this.avoidAreaTopToModule) })
 
             // 由于Mini条是position定位，所以为了避免推荐页面滚动到最底部时内容被Mini条挡住，这里需要再套一层Column，同时recommendation里需要加上Mini条高度的底部内边距
             Column() {
