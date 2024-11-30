@@ -26,11 +26,17 @@ import pipWindowTest from './feature/PipWindow.test';
 import votingComponentTest from './feature/VotingComponent.test';
 import verticalHorizontalLinkageTest from './feature/VerticalHorizontalLinkage.test';
 import hiLogMonitorManagementTest from './feature/HiLogMonitorManagement.test';
+import bottomDrawerSlideCaseTest from './feature/BottomDrawerSlideCase.test';
+import bottomPanelSlideTest from './feature/BottomPanelSlide.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  // 底部抽屉滑动效果案例
+  bottomDrawerSlideCaseTest();
+  // 底部面板嵌套列表滑动案例
+  bottomPanelSlideTest();
   // 监听HiLog日志实现测试用例验证
   hiLogMonitorManagementTest();
   // 自定义地址选择案例
