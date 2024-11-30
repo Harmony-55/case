@@ -173,6 +173,7 @@
           "@ohos/compressfile",
           "@ohos/privacyagreement",
           "@ohos/decodeheifimage",
+          "@ohos/videocreategif",
           "@ohos/sharebutton",
           "@ohos/customaddresspicker"
         ]
