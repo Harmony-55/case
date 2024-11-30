@@ -600,7 +600,7 @@ OhosVideoCache是一个支持边播放边缓存的库，只需要将音视频的
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/card_swiper_animation.gif" width="200">
 
-#### 79.Web组件预览PDF文件实现案例（0326更新）
+#### 79.Web组件预览PDF文件实现案例（1130更新）
 
 本案例通过Web组件实现预览PDF文件和Office文件，代码为Tabs组件包含4个页签，分别为预览本地PDF，远程PDF，远程Excel和远程PPT。每个子组件内部构建一个Web组件。通过web组件实现pdf和office文件的预览效果。[详细说明文档](./CommonAppDevelopment/feature/webpdfviewer/README.md)
 
