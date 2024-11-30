@@ -28,6 +28,7 @@ import verticalHorizontalLinkageTest from './feature/VerticalHorizontalLinkage.t
 import hiLogMonitorManagementTest from './feature/HiLogMonitorManagement.test';
 import bottomDrawerSlideCaseTest from './feature/BottomDrawerSlideCase.test';
 import bottomPanelSlideTest from './feature/BottomPanelSlide.test';
+import nativerawfileTest from './feature/NativeRawFile.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
@@ -37,6 +38,8 @@ export default function assembleTestCase() {
   bottomDrawerSlideCaseTest();
   // 底部面板嵌套列表滑动案例
   bottomPanelSlideTest();
+  // 预加载so并读取RawFile文件
+  nativerawfileTest();
   // 监听HiLog日志实现测试用例验证
   hiLogMonitorManagementTest();
   // 自定义地址选择案例
