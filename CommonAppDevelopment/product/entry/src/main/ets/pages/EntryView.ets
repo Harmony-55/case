@@ -35,14 +35,14 @@ const CANCEL_ROUTE_TITLE: string[] =
     'imagecompression/ImageCompression', 'statusbaranimation/StatusBarAnimation',
     'statusbaranimation/StatusBarAnimation', 'collapsemenu/ArticleWebComponent', 'groupavatar/GroupAvatarMainPage',
     'groupavatar/GroupAvatarAddPage', 'immersive/ImmersiveView',
-    'containernestedslide/NewsDetailPageComponent']; // 取消相关页面路由标题的路由信息
+    'containernestedslide/NewsDetailPageComponent', 'videocreategif/VideoPlayPage']; // 取消相关页面路由标题的路由信息
 
 const NO_NEED_PULL_UP_KEYBOARD: string[] = ['miniplayeranimation/MiniPlayerAnimation']; // 不需要拉起键盘，取消相关页面路由标题的路由信息
 
 export const FULL_SCREEN_ROUTE = ['foldablescreencases/MusicPlayerPage', 'mediafullscreen/MediaFullScreen',
   'multimodaltransion/HalfModalWindow', 'customscan/CustomScanPage', 'videocache/VideoCacheView',
   'videoscreendirectionswitching/VideoScreenDirectionSwitching', 'collapsemenu/ArticleWebComponent',
-  'bluetooth/HeartRate']; // 需要全屏的路由信息
+  'bluetooth/HeartRate', 'videocreategif/VideoPlayPage']; // 需要全屏的路由信息
 
 const LAYOUT_WEIGHT: number = 1; // layoutWeight值
 let storage = LocalStorage.getShared(); // 从卡片处点击时获取的LocalStorage
@@ -71,6 +71,9 @@ struct EntryView {
   @State privacyAgreementUri: string = 'privacyagreement/PrivacyAgreementComponent';
   @State sideBarIsShow: boolean = false;
   @State isMarquee: boolean = false;
+  @StorageLink('avoidAreaTop') avoidAreaTop: number = 0;
+  @StorageLink('avoidAreaBottom') avoidAreaBottom: number = 0;
+  @StorageLink('avoidAreaTopToModule') avoidAreaTopToModule: number = 0;
   private readonly statusBarAnimation: string = 'statusbaranimation/StatusBarAnimation';
   private readonly pageFlipPage: string = 'pageflip/PageFlip';
   private readonly miniPlayerAnimationPage: string = 'miniplayeranimation/MiniPlayerAnimation';
@@ -119,7 +122,21 @@ struct EntryView {
     }
   }
 
+  async getWindowAvoidArea() {
+    let context = getContext() as common.UIAbilityContext
+    const mainWindow = await window.getLastWindow(context);
+    const avoidAreaSys = mainWindow.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM);
+    const avoidAreaBottom = mainWindow.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR);
+    this.avoidAreaTop = avoidAreaSys.topRect.height;
+    this.avoidAreaBottom = avoidAreaBottom.bottomRect.height;
+    AppStorage.setOrCreate('avoidAreaTop', avoidAreaSys.topRect.height);
+    AppStorage.setOrCreate('avoidAreaBottom', avoidAreaBottom.bottomRect.height);
+    AppStorage.setOrCreate('avoidAreaTopToModule', avoidAreaSys.topRect.height);
+    AppStorage.setOrCreate('avoidAreaBottomToModule', avoidAreaBottom.bottomRect.height);
+  }
+
   onPageShow(): void {
+    this.getWindowAvoidArea()
     let shareImageUri: string | undefined = AppStorage.get('imageUri');
     if (shareImageUri !== '' && shareImageUri !== undefined) {
       if (DynamicsRouter.appRouterStack.find(item => (item.name === 'shareimagepage/ShareImagePage')) === undefined) {
@@ -248,7 +265,6 @@ struct EntryView {
       }
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
-      .expandSafeArea([SafeAreaType.KEYBOARD, SafeAreaType.SYSTEM])
       .onBackPressed(() => {
         if (this.pageFlipPage === name || this.statusBarAnimation === name) {
           let innerEvent: emitter.InnerEvent = { eventId: 2 };
@@ -268,6 +284,7 @@ struct EntryView {
         // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
         DynamicsRouter.getBuilder(name).builder(param);
       }
+      .padding({ bottom: px2vp(this.avoidAreaBottom) })
       .onBackPressed(() => {
         if (this.miniPlayerAnimationPage === name || this.bottomDrawerSlideCase === name) {
           let innerEvent: emitter.InnerEvent = { eventId: 1 }
@@ -292,7 +309,6 @@ struct EntryView {
       // 登录页是半模态，需要背景透明，设置为DIALOG
       .mode(NavDestinationMode.DIALOG)
       .hideTitleBar(true)
-      .expandSafeArea([SafeAreaType.KEYBOARD, SafeAreaType.SYSTEM])
     } else if (this.loginPage === name) {
       NavDestination() {
         // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
@@ -301,7 +317,6 @@ struct EntryView {
       // 登录页是半模态，需要背景透明，设置为DIALOG
       .mode(NavDestinationMode.DIALOG)
       .hideTitleBar(true)
-      .expandSafeArea([SafeAreaType.KEYBOARD, SafeAreaType.SYSTEM])
     } else if (name === this.keyboardAvoid) {
       // 显示标题
       NavDestination() {
@@ -310,7 +325,7 @@ struct EntryView {
         DynamicsRouter.getBuilder(name).builder(param);
       }
       .padding({
-        bottom: $r('app.integer.nav_destination_padding_bottom')
+        bottom: 64 + px2vp(this.avoidAreaTop)
       })
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
@@ -325,9 +340,8 @@ struct EntryView {
         // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
         DynamicsRouter.getBuilder(name).builder(param);
       }
-      .expandSafeArea([SafeAreaType.KEYBOARD, SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
       .padding({
-        bottom: $r('app.integer.nav_destination_padding_bottom')
+        bottom: 64 + px2vp(this.avoidAreaTop)
       })
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
@@ -340,61 +354,69 @@ struct EntryView {
 
   @Builder
   navDestinationTitle(name: string) {
-    Row() {
+    Column() {
+      Column() {
+      }
+      .height(px2vp(this.avoidAreaTop))
+
       Row() {
         Row() {
-          Column() {
-            Image($r("app.media.operate_rdb_in_taskpool_arrow_left"))
-              .width($r('app.integer.nav_destination_title_image_size'))
-          }
-          .onClick(() => {
-            // 若子路由还发生了跳转,继续返回
-            if (this.pageStack.size() > 1) {
-              DynamicsRouter.popAppRouter();
-              return;
+          Row() {
+            Column() {
+              Image($r("app.media.operate_rdb_in_taskpool_arrow_left"))
+                .width($r('app.integer.nav_destination_title_image_size'))
             }
-            DynamicsRouter.popAppRouter();
-          })
-          .justifyContent(FlexAlign.Center)
-          .width($r('app.integer.nav_destination_title_image_background_size'))
-          .height($r('app.integer.nav_destination_title_image_background_size'))
-          .borderRadius($r('app.integer.nav_destination_title_image_border_radius'))
-          .backgroundColor($r('app.color.nav_destination_title_image_background_color'))
+            .onClick(() => {
+              // 若子路由还发生了跳转,继续返回
+              if (this.pageStack.size() > 1) {
+                DynamicsRouter.popAppRouter();
+                return;
+              }
+              this.getWindowAvoidArea();
+              DynamicsRouter.popAppRouter();
+            })
+            .justifyContent(FlexAlign.Center)
+            .width($r('app.integer.nav_destination_title_image_background_size'))
+            .height($r('app.integer.nav_destination_title_image_background_size'))
+            .borderRadius($r('app.integer.nav_destination_title_image_border_radius'))
+            .backgroundColor($r('app.color.nav_destination_title_image_background_color'))
 
-          Text(this.getModuleTitle(name))
-            .maxLines(1)
-            .fontWeight(FontWeight.Bold)
-            .fontSize($r('app.integer.nav_destination_title_text_size'))
-            .margin({ left: $r('app.integer.nav_destination_title_text_margin') })
-            .width(AppStorage.get('isFoldable') ? $r('app.integer.nav_destination_title_text_foldable_width') :
-            $r('app.integer.nav_destination_title_text_width'))
-            .onDisAppear(()=>{
-              this.isMarquee = false;
-            })
-            .onAppear(() => {
-              setTimeout(() => {
-                this.isMarquee = true;
-              }, 5000)
-            })
-            .textOverflow(this.isMarquee ? { overflow: TextOverflow.MARQUEE } : { overflow: TextOverflow.None })
+            Text(this.getModuleTitle(name))
+              .maxLines(1)
+              .fontWeight(FontWeight.Bold)
+              .fontSize($r('app.integer.nav_destination_title_text_size'))
+              .margin({ left: $r('app.integer.nav_destination_title_text_margin') })
+              .width(AppStorage.get('isFoldable') ? $r('app.integer.nav_destination_title_text_foldable_width') :
+              $r('app.integer.nav_destination_title_text_width'))
+              .onDisAppear(() => {
+                this.isMarquee = false;
+              })
+              .onAppear(() => {
+                setTimeout(() => {
+                  this.isMarquee = true;
+                }, 5000)
+              })
+              .textOverflow(this.isMarquee ? { overflow: TextOverflow.MARQUEE } : { overflow: TextOverflow.None })
+          }
+
+          HelperView({ name: name })
+            .visibility(this.getModuleTitle(name) === PRIVACY_AGREEMENT ||
+              this.getModuleTitle(name) === USER_AGREEMENT ?
+            Visibility.None : Visibility.Visible)
         }
-
-        HelperView({ name: name })
-          .visibility(this.getModuleTitle(name) === PRIVACY_AGREEMENT || this.getModuleTitle(name) === USER_AGREEMENT ?
-          Visibility.None : Visibility.Visible)
+        .height($r('app.integer.nav_destination_title_height'))
+        .layoutWeight(LAYOUT_WEIGHT)
+        .padding({
+          left: $r('app.integer.nav_destination_title_padding'),
+          right: $r('app.integer.nav_destination_title_padding')
+        })
+        .justifyContent(FlexAlign.SpaceBetween)
       }
-      .height($r('app.integer.nav_destination_title_height'))
-      .layoutWeight(LAYOUT_WEIGHT)
-      .padding({
-        left: $r('app.integer.nav_destination_title_padding'),
-        right: $r('app.integer.nav_destination_title_padding')
-      })
-      .justifyContent(FlexAlign.SpaceBetween)
+      .backgroundColor($r('app.color.main_background_color'))
+      .margin({ bottom: $r('app.integer.nav_destination_title_bottom') })
+      .justifyContent(FlexAlign.Center)
+      .width('100%')
     }
-    .backgroundColor($r('app.color.main_background_color'))
-    .margin({ bottom: $r('app.integer.nav_destination_title_bottom') })
-    .justifyContent(FlexAlign.Center)
-    .width('100%')
   }
 
   // 侧边栏遮罩层
@@ -482,7 +504,7 @@ struct EntryView {
         .padding({
           left: $r('app.integer.nav_destination_title_padding'),
           right: $r('app.integer.nav_destination_title_padding'),
-          top: $r('app.integer.advertising_page_font_size'),
+          top: px2vp(this.avoidAreaTopToModule),
           bottom: $r('app.integer.advertising_page_font_size')
         })
         .backgroundColor($r('app.color.advertising_backgroundColor'))
@@ -492,11 +514,16 @@ struct EntryView {
         Navigation(this.pageStack) {
           // 使用规避手段增加外层嵌套，待系统问题修复后去除
           Column() {
+            Column() {
+            }
+            .height(px2vp(this.avoidAreaTop))
+
             Row() {
               // 首页搜索组件
               SearchComponent()
 
               Image($r('app.media.ic_public_drawer_filled'))
+                .margin({ left: $r('app.integer.privacy_agreement_dialog_button_margin_left') })
                 .width($r('app.integer.advertising_page_font_size'))
                 .height($r('app.integer.advertising_page_font_size'))
                 .onClick(() => {
@@ -548,6 +575,5 @@ struct EntryView {
     .alignContent(Alignment.BottomEnd)
     .height('100%')
     .backgroundColor($r('app.color.main_background_color'))
-    .expandSafeArea([SafeAreaType.KEYBOARD, SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 }

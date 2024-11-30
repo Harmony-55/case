@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { curves} from '@kit.ArkUI';
+import { curves, promptAction} from '@kit.ArkUI';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { vibrator } from '@kit.SensorServiceKit';
 import { GlobalContext } from '../common/util/GlobalUtil';
@@ -112,7 +112,7 @@ export struct CodeLayout {
   SingleCodeLayout() {
     Column() {
       Image($rawfile('scan_selected.svg'))
-        // TODO: 知识点在扫描结果返回的水平坐标和纵坐标位置上展示图片
+        // TODO: 知识点: 在扫描结果返回的水平坐标和纵坐标位置上展示图片
         .selected(true, this.singleCodeX, this.singleCodeY)
         .scale({ x: this.singleCodeScale, y: this.singleCodeScale })
         .opacity(this.singleCodeOpacity)
@@ -148,7 +148,7 @@ export struct CodeLayout {
           this.openMultiCode(arr, index);
         })
     }
-    // TODO: 知识点 预览流有固定比例，XComponent只能展示部分，返回的扫码结果和当前展示存在一定偏移量
+    // TODO: 知识点: 预览流有固定比例，XComponent只能展示部分，返回的扫码结果和当前展示存在一定偏移量
     .position({
       x: this.getOffset('x', arr),
       y: this.getOffset('y', arr)
@@ -165,6 +165,23 @@ export struct CodeLayout {
       iterations: 1,
       playMode: PlayMode.Alternate,
     })
+  }
+
+  @Builder
+  scanResultDialogBuilder(params: ESObject) {
+    Column() {
+      Text($r('app.string.custom_scan_tips_scan_result_title'))
+        .fontSize($r('app.integer.custom_scan_result_dialog_title_font_size'))
+        .fontWeight(FontWeight.Bold)
+      Text(params.msg)
+        .margin({ top: $r('app.integer.custom_scan_result_dialog_msg_margin_top') })
+      Button($r('app.string.custom_scan_text_btn_restart_scan'))
+        .onClick(() => {
+          params.restartCb();
+        })
+    }
+    .alignItems(HorizontalAlign.Center)
+    .padding($r('app.integer.custom_scan_result_dialog_padding'))
   }
 
   build() {
@@ -252,7 +269,7 @@ export struct CodeLayout {
     this.multiSelectedIndex = index || 0;
     this.fadeOutScale = 0.3;
     this.fadeOutOpacity = 0;
-    this.customScanVM.showScanResult(this.scanResults.data[index])
+    this.showScanResult(this.scanResults.data[index])
   }
 
   /**
@@ -268,7 +285,7 @@ export struct CodeLayout {
       iterations: 1,
       playMode: PlayMode.Alternate,
       onFinish: () => {
-        this.customScanVM.showScanResult(this.scanResults.data[0])
+        this.showScanResult(this.scanResults.data[0])
       }
     }, () => {
       this.singleCodeOpacity = 1;
@@ -329,5 +346,37 @@ export struct CodeLayout {
     }, () => {
       this.multiCodeScale = 0.8;
     });
+  }
+
+  /**
+   * 显示扫码结果
+   * @param {scanBarcode.ScanResult} result 扫码结果数据
+   * @returns {Promise<void>}
+   */
+  async showScanResult(scanResult: scanBarcode.ScanResult): Promise<void> {
+    // dialog显示内容
+    let showMsg = '';
+    // 码源信息
+    const originalValue: string = scanResult.originalValue;
+    // 二维码在屏幕上的位置
+    const scanCodeRect: scanBarcode.ScanCodeRect | undefined = scanResult.scanCodeRect;
+    if (scanCodeRect) {
+      showMsg += `内容: ${originalValue}\n坐标: ${JSON.stringify(scanCodeRect)}\n`;
+    }
+    // 关闭存在的扫描结果对话框
+    this.customScanVM.closeScanResult();
+    // 打开当前扫描结果对话框
+    this.customScanVM.scanResultDialogId = await promptAction.openCustomDialog({
+      builder: this.scanResultDialogBuilder.bind(this, {
+        msg: showMsg,
+        restartCb: () => {
+          this.customScanVM.closeScanResult();
+          this.customScanVM.initCustomScan();
+        },
+      }),
+      alignment: DialogAlignment.Bottom,
+      autoCancel: false,
+      offset: { dx: 0, dy: $r('app.string.custom_scan_result_dialog_offset_y') }
+    })
   }
 }

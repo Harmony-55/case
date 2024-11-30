@@ -13,6 +13,20 @@
         },
         "repositoriesInfoList": [
           {
+            "name": "多层级轮播图切换",
+            "id": "159",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/swiper_component.gif",
+            "description": "本示例介绍使用ArkUI中的Stack组件实现多层级轮播图。该场景多用于购物、资讯类应用。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/swipercomponent/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "SwiperMainPage()",
+              "importCode": "import { SwiperMainPage } from 'swipercomponent';",
+              "codeAnnotation": "/**\n       * 功能描述：通过Stack组件堆叠图片，实现多层级效果，配合手势滑动和显式动画实现切换的动画效果。同时通过改变数据中间值currentIndex来改变组件zIndex层级和高度来实现切换的效果。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/swipercomponent/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
             "name": "背景模糊效果的自定义TabBar实现案例",
             "id": "158",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/background_blur.gif",
@@ -107,6 +121,20 @@
               "insertCode": "CustomSafeKeyboardViewComponent()",
               "importCode": "import { CustomSafeKeyboardViewComponent } from 'customsafekeyboard';",
               "codeAnnotation": "/**\n       * 功能描述：金融类应用在密码输入时，一般会使用自定义安全键盘。本示例介绍如何使用TextInput组件实现自定义安全键盘场景，主要包括TextInput.customKeyboard绑定自定义键盘、自定义键盘布局和状态更新等知识点。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/customsafekeyboard/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "元素超出List区域",
+            "id": "51",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/listitem_overflow.gif",
+            "description": "本示例介绍在List组件内实现子组件超出容器边缘的布局样式的实现方法。List组件clip属性默认为true，超出容器边缘的子组件会按照List的布局范围被裁剪。为此，可以在List组件内部添加一个占位的ListItem，以达到预期的布局效果。List占满整个窗口或者不可滚动的情况下，也可以在List外占位，同时设置List的clip属性为false达成同样的效果。该布局效果多用于头像、列表子项标题等元素的突出显示。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/listitemoverflow/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "AboutMeComponent()",
+              "importCode": "import { AboutMeComponent } from 'listitemoverflow';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍在List组件内实现子组件超出容器边缘的布局样式的实现方法。List组件clip属性默认为true，超出容器边缘的子组件会按照List的布局范围被裁剪。为此，可以在List组件内部添加一个占位的ListItem，以达到预期的布局效果。List占满整个窗口或者不可滚动的情况下，也可以在List外占位，同时设置List的clip属性为false达成同样的效果。该布局效果多用于头像、列表子项标题等元素的突出显示。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/listitemoverflow/README.md\n       */",
               "napi": false
             }
           },
@@ -902,6 +930,20 @@
               "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍了利用position和onTouch来实现首页下拉进入二楼、二楼上划进入首页的效果场景，利用translate和opacity实现动效的移动和缩放，并将界面沉浸式（全屏）显示。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/secondfloorloadanimation/README.md\n       */",
               "napi": false
             }
+          },
+          {
+            "name": "自定义地址选择案例",
+            "id": "166",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_address_picker.gif",
+            "description": "本示例介绍如何使用bindSheet，changeIndex，onAreaChange实现带切换动效的自定义地址选择组件。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/customaddresspicker/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "AddressPickerSamplePage()",
+              "importCode": "import { AddressPickerSamplePage } from 'customaddresspicker';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍如何使用bindSheet，changeIndex，onAreaChange实现带切换动效的自定义地址选择组件。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/customaddresspicker/README.md\n       */",
+              "napi": false
+            }
           }
         ]
       },
@@ -1076,6 +1118,34 @@
               "insertCode": "PicturePreviewSample()",
               "importCode": "import { PicturePreviewSample } from 'imageviewer';",
               "codeAnnotation": "/**\n       * 功能描述：图片预览在应用开发中是一种常见场景，在诸如QQ、微信、微博等应用中均被广泛使用。本模块基于Image组件实现了简单的图片预览功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/imageviewer/README_PREVIEW_IMAGE.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "Worker子线程中解压文件",
+            "id": "31",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/decompress_file.gif",
+            "description": "本示例介绍在Worker 子线程使用@ohos.zlib 提供的zlib.decompressfile接口对沙箱目录中的压缩文件进行解压操作，解压成功后将解压路径返回主线程，获取解压文件列表。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/decompressfile/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "DecompressFileViewComponent()",
+              "importCode": "import { DecompressFileViewComponent } from 'decompressfile';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍在Worker 子线程使用@ohos.zlib 提供的zlib.decompressfile接口对沙箱目录中的压缩文件进行解压操作，解压成功后将解压路径返回主线程，获取解压文件列表。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/decompressfile/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "Web组件预览PDF文件实现案例",
+            "id": "79",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/web_pdf_viewer.gif",
+            "description": "本案例通过Web组件实现预览本地PDF文件和预览网络PDF文件，代码为Tabs容器组件包含了两个独立的TabContent子组件，分别标示为预览本地PDF文件和预览网络PDF文件。每个子组件内部构建一个Web组件。第一个Web组件利用resource协议关联本地PDF文件路径以预览本地存储的PDF资源；第二个Web组件则通过配置网络链接属性，实现从互联网加载并预览远程PDF文件内容。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/webpdfviewer/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "WebPDFViewerComponent()",
+              "importCode": "import { WebPDFViewerComponent } from 'webpdfviewer';",
+              "codeAnnotation": "/**\n       * 功能描述：本案例通过Web组件实现预览本地PDF文件和预览网络PDF文件，代码为Tabs容器组件包含了两个独立的TabContent子组件，分别标示为预览本地PDF文件和预览网络PDF文件。每个子组件内部构建一个Web组件。第一个Web组件利用resource协议关联本地PDF文件路径以预览本地存储的PDF资源；第二个Web组件则通过配置网络链接属性，实现从互联网加载并预览远程PDF文件内容。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/webpdfviewer/README.md\n       */",
               "napi": false
             }
           },

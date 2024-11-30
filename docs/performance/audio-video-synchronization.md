@@ -157,3 +157,5 @@ if (waitTimeUs > 0) {
 lastPushTime = std::chrono::system_clock::now();
 ret = videoDecoder->FreeOutputBuffer(bufferInfo.bufferIndex, !dropFrame);
 ```
+
+[代码示例](../../test/performance/audio_to_video_sync/)

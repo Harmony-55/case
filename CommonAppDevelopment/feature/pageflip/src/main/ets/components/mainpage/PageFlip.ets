@@ -99,7 +99,6 @@ export struct PageFlipComponent {
       if (data?.data?.backPressed) {
         windowClass.setWindowSystemBarEnable(['status', 'navigation'])
           .then(() => {
-            windowClass.setWindowLayoutFullScreen(false);
             if (this.popPage) {
               this.popPage();
             } else {

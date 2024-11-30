@@ -67,6 +67,7 @@ export struct OperateRDBInTaskPool {
   @State currentValue: number = 0;
   // 数据同步总数
   private totalValue: number = 0;
+  @StorageLink('avoidAreaTopToModule') avoidAreaTopToModule: number = 0;
 
   aboutToAppear(): void {
     // 判断数据库是否同步当前json通讯录数据
@@ -173,7 +174,7 @@ export struct OperateRDBInTaskPool {
               return;
             })
           // 通讯录列表
-          AddressBookList({ sourceArray: this.sourceArray, pageInfos:this.pageInfos })
+          AddressBookList({ sourceArray: this.sourceArray, pageInfos: this.pageInfos })
             .visibility(this.isSyncAddressBookList ? Visibility.Visible : Visibility.Hidden)
         }
         .width(CommonConstants.FULL_PERCENT)
@@ -221,6 +222,7 @@ export struct OperateRDBInTaskPool {
         }
       }
     }
+    .padding({ top: px2vp(this.avoidAreaTopToModule) })
     .hideTitleBar(true)
     .backgroundColor(Color.White)
   }
