@@ -2,7 +2,7 @@
   "integer": [
     {
       "name": "video_list_autoplay_custom_tab_bar_height",
-      "value": 50
+      "value": 60
     },
     {
       "name": "video_list_autoplay_tab_item_padding",

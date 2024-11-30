@@ -58,6 +58,7 @@ export struct TextOverflowPageComponent {
   @State replyUser: string = "";
   // 当前用户
   @State curUser: string = curUser;
+  @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
   // 评论输入弹窗
   dialogController: CustomDialogController | null = new CustomDialogController({
     builder: CommentInputDialog({
@@ -217,6 +218,7 @@ export struct TextOverflowPageComponent {
       })
       .backgroundColor($r('app.color.text_flow_color_comment_text_background'))
     }
+    .padding({ bottom: px2vp(this.avoidAreaBottomToModule) })
     .width('100%')
     .height('100%')
   }

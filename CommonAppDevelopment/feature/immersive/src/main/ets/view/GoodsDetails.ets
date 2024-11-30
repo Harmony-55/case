@@ -23,6 +23,8 @@ const COLUMN_SPACE = 20; // column间隙
 export struct GoodsDetails {
   @State item: ProductDataModel | undefined = undefined;
   @Consume navPathStack: NavPathStack;
+  @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
+  @StorageLink('avoidAreaTopToModule') avoidAreaTopToModule: number = 0;
 
   aboutToAppear(): void {
     this.item = this.navPathStack.getParamByIndex(this.navPathStack.size() - 1) as ProductDataModel;
@@ -72,7 +74,12 @@ export struct GoodsDetails {
             })
         }
         .width($r('app.string.immersive_max_size'))
-        .padding({ top: $r('app.string.immersive_vp_15'), left: $r('app.string.immersive_vp_15'), right: $r('app.string.immersive_vp_15')})
+        .padding({
+          top: $r('app.string.immersive_vp_15'),
+          left: $r('app.string.immersive_vp_15'),
+          right: $r('app.string.immersive_vp_15'),
+          bottom: px2vp(this.avoidAreaBottomToModule)
+        })
         .backgroundColor($r('app.color.immersive_barColor'))
         .justifyContent(FlexAlign.End)
         .border({
@@ -99,6 +106,7 @@ export struct GoodsDetails {
       .justifyContent(FlexAlign.Start)
       .padding({ left: 10 })
     }
+    .padding({ top: px2vp(this.avoidAreaTopToModule) })
     .height('100%')
     .width('100%')
   }
