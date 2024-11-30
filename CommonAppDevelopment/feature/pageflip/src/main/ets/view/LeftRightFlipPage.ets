@@ -15,6 +15,8 @@
 import { BasicDataSource } from '../datasource/BasicDataSource';
 import { display } from '@kit.ArkUI';
 import { CONFIGURATION, STRINGCONFIGURATION } from '../common/Constants';
+import { TextReader } from '@kit.SpeechKit';
+
 
 /**
  * 左右翻页方式通过swiper+lazyforeach+cachecount实现按需加载。什么时候加载在BasicDataSource的getData方法中实现
@@ -28,6 +30,12 @@ export struct LeftRightPlipPage {
   private swiperController: SwiperController = new SwiperController();
   private data: BasicDataSource = new BasicDataSource([]);
   private screenW: number = px2vp(display.getDefaultDisplaySync().width);
+  @Prop bgColor: string;
+  @Prop isbgImage: boolean;
+  @Prop textSize: number;
+  // 播放文章列表
+  @Link readInfoList: TextReader.ReadInfo[];
+  @Link selectedReadInfo: TextReader.ReadInfo;
 
   aboutToAppear(): void {
     /**
@@ -49,11 +57,11 @@ export struct LeftRightPlipPage {
          * TODO: 高性能知识点: 使用了cachedCount设置预加载的Text的数量，只在LazyForEach中生效，设置该属性后会缓存cachedCount个Text，LazyForEach超出显示和缓存范围的Text会被释放。
          * 使用cachedCount参数的例子:https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V2/ui-ts-performance-improvement-recommendation-0000001477981001-V2
          */
-        LazyForEach(this.data, (item: string) => {
+        LazyForEach(this.data, (item: string, index: number) => {
           Text($r(item))
             .width($r('app.string.pageflip_full_size'))
             .height($r('app.string.pageflip_full_size'))
-            .fontSize($r('app.integer.flippage_text_fontsize'))
+            .fontSize(this.textSize)
             .textAlign(TextAlign.Start)
             .align(Alignment.TopStart)
             .lineHeight($r('app.integer.flippage_text_lineheight'))
@@ -66,6 +74,7 @@ export struct LeftRightPlipPage {
               left: $r('app.integer.flippage_padding_middle'),
               right: $r('app.integer.flippage_padding_middle'),
             })
+            .id(`pageIndex${index}`)
         }, (item: string) => item)
       }
       // TODO:知识点:index设置当前在容器中显示的子组件的索引值。设置小于0或大于等于子组件数量时，按照默认值0处理。
@@ -81,11 +90,14 @@ export struct LeftRightPlipPage {
       .duration(CONFIGURATION.PAGEFLIPTOASTDURATION)
       .onChange((index: number) => {
         this.currentPageNum = index + CONFIGURATION.PAGEFLIPPAGECOUNT; // 通过onChange监听当前处于第几页。
+        this.selectedReadInfo = this.readInfoList[index];
       })
     }
     .width($r('app.string.pageflip_full_size'))
     .height($r('app.string.pageflip_full_size'))
-    .backgroundColor($r('app.color.pageflip_swiper_backgroundcolor'))
+    .backgroundImage('https://pic1.zhimg.com/v2-fddececdcdbbb6effd52ce9e6dff8330_r.jpg')
+    .backgroundImageSize({width:this.isbgImage? '100%' : '0', height:this.isbgImage? '100%' : '0'})
+    .backgroundColor(this.bgColor)
     // 扩展至所有非安全区域
     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
     .onClick((event?: ClickEvent) => {

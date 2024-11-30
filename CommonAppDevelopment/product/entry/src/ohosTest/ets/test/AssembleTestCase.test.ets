@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 
+import pageFlipTest from './feature/PageFlip.test';
 import customAddressPickerTest from './feature/CustomAddressPicker.test';
 import { customAnimationTabTest } from './feature/CustomAnimationTab.test';
 import { expandTitleTest } from './feature/ExpandTitle.test';
@@ -34,6 +35,8 @@ import nativerawfileTest from './feature/NativeRawFile.test';
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  // 阅读翻页方式案例
+  pageFlipTest();
   // 底部抽屉滑动效果案例
   bottomDrawerSlideCaseTest();
   // 底部面板嵌套列表滑动案例

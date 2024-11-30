@@ -14,6 +14,9 @@
  */
 import { promptAction } from '@kit.ArkUI';
 import { CONFIGURATION, STRINGCONFIGURATION } from '../common/Constants';
+import { TextReader } from '@kit.SpeechKit';
+import { BusinessError, emitter } from '@kit.BasicServicesKit';
+import { logger } from '../utils/Logger';
 
 @Component
 export struct BottomView {
@@ -24,6 +27,18 @@ export struct BottomView {
   @Link isCommentVisible: boolean; // 用来判断评论视图是否显示。
   @Link isMenuViewVisible: boolean; // 用来判断上下菜单视图是否显示。
   @State buttonNameList: Array<string> = [STRINGCONFIGURATION.LEFTRIGHTFLIPPAGENAME, STRINGCONFIGURATION.UPDOWNFLIPPAGENAME, STRINGCONFIGURATION.COVERFLIPPAGENAME]
+  @Link bgColor: string;
+  @Link textSize: number;
+  @State isTextReader: boolean = false;
+  @State isTextSize: boolean = false;
+  @State isbgColor: boolean = false;
+  @Link isbgImage: boolean;
+  @Link currentPageNum: number;
+  // 播放文章列表
+  @Prop readInfoList: TextReader.ReadInfo[] = [];
+  @Prop selectedReadInfo: TextReader.ReadInfo = this.readInfoList[0];
+  // 用于显示当前页的按钮状态
+  @State isInit: boolean = false;
 
   clickAnimate(name: string) {
     animateTo({
@@ -43,6 +58,57 @@ export struct BottomView {
         this.isCommentVisible = false;
       }
     })
+  }
+
+  aboutToAppear(): void {
+    this.init();
+  }
+
+  // 初始化
+  async init() {
+    // TODO：设置朗读参数
+    const readerParam: TextReader.ReaderParam = {
+      isVoiceBrandVisible: true,
+      businessBrandInfo: {
+        panelName: STRINGCONFIGURATION.XIAOYIREADING
+      }
+    }
+    try{
+      // TODO：初始化朗读控件
+      await TextReader.init(getContext(this), readerParam);
+      this.isInit = true;
+    } catch (err) {
+      logger.error(`TextReader failed to init. Code: ${err.code}, message: ${err.message}`);
+    }
+  }
+
+  // 设置事件监听
+  setEventListener(){
+    TextReader.on('stop', () => {
+      this.isTextReader = false;
+    });
+
+    TextReader.on('stateChange', (state: TextReader.ReadState) => {
+      // TODO：当前正在播放的文章播放完成
+      if(state.state === CONFIGURATION.COMPLETED) {
+        // 当朗读的为最后一页
+        if(Number(state.id) === this.readInfoList.length) {
+          this.currentPageNum = Number(state.id);
+        } else {
+          this.currentPageNum = Number(state.id) + 1;
+        }
+      }
+    });
+
+    TextReader.on('eventPanel', (pe: TextReader.PanelEvent) => {
+      // TODO：点击上一条按钮
+      if(pe.click === 'BPC_03') {
+        this.currentPageNum = Number(pe.id);
+      // TODO：点击下一条按钮
+      } else if(pe.click === 'BPC_04') {
+        this.currentPageNum = Number(pe.id);
+      }
+    });
   }
 
   build() {
@@ -90,6 +156,113 @@ export struct BottomView {
               }
             })
         }, (item: string) => item)
+      }
+      .margin({ top: $r('app.integer.flippage_margin_small'), bottom: $r('app.integer.flippage_margin_small') })
+      .visibility(this.isVisible ? Visibility.Visible : Visibility.None)
+
+      Flex({ justifyContent: FlexAlign.SpaceBetween }) {
+        Button($r('app.string.pageflip_button_text_reader'), { type: ButtonType.Capsule })
+          .backgroundColor($r('app.color.pageflip_button_backgroundcolor'))
+          .fontColor(this.isTextReader ? $r('app.color.pageflip_button_click_fontcolor') : $r('app.color.pageflip_button_fontcolor'))
+          .margin({ left: $r('app.integer.flippage_margin_small'),right: $r('app.integer.flippage_margin_small') })
+          .borderWidth(CONFIGURATION.PAGEFLIPBORDERWIDTH)
+          .onClick( () => {
+            this.setEventListener();
+            if(!this.isTextReader) {
+              // 朗读控件起播，拉起播放器面板并开始播放
+              TextReader.showPanel();
+              TextReader.start(this.readInfoList, this.selectedReadInfo?.id).then(() => {
+                logger.info('TextReader succeeded in starting');
+              }).catch((e: BusinessError) => {
+                logger.error(`TextReader failed to start. Code: ${e.code}, message: ${e.message}`);
+              })
+            }
+            else {
+              // 朗读控件停止朗读，执行播放面板的关闭
+              TextReader.stop().then(() => {
+                logger.info(`item TextReader succeeded in stopping.`);
+              }).catch((e: BusinessError) => {
+                logger.error(`TextReader failed to stop. Code: ${e.code}, message: ${e.message}`);
+              })
+              TextReader.hidePanel();
+            }
+            this.isTextReader = !this.isTextReader;
+            emitter.emit({ eventId: 0, priority: 0 }, {
+              data: {
+                isTextReader: this.isTextReader
+              }
+            })
+            this.isMenuViewVisible = false;
+            this.filledName = '';
+            this.isVisible = false;
+          })
+          .id('textReading')
+        Button($r('app.string.pageflip_button_text_size'), { type: ButtonType.Capsule })
+          .backgroundColor($r('app.color.pageflip_button_backgroundcolor'))
+          .fontColor(this.isTextSize ? $r('app.color.pageflip_button_click_fontcolor') : $r('app.color.pageflip_button_fontcolor'))
+          .margin({ left: $r('app.integer.flippage_margin_small'),right: $r('app.integer.flippage_margin_small') })
+          .borderWidth(CONFIGURATION.PAGEFLIPBORDERWIDTH)
+          .onClick(() => {
+            if(this.textSize === CONFIGURATION.PAGETEXTSIZETWENTY) {
+              this.textSize = CONFIGURATION.PAGETEXTSIZEFIFTEEN;
+            } else {
+              this.textSize = CONFIGURATION.PAGETEXTSIZETWENTY;
+            }
+            this.isTextSize = !this.isTextSize;
+            emitter.emit({ eventId: 0, priority: 0 }, {
+              data: {
+                isTextSize: this.isTextSize
+              }
+            })
+            this.isMenuViewVisible = false;
+            this.filledName = '';
+            this.isVisible = false;
+          })
+          .id('fontSize')
+        Button($r('app.string.pageflip_button_text_bgcolor'), { type: ButtonType.Capsule })
+          .backgroundColor($r('app.color.pageflip_button_backgroundcolor'))
+          .fontColor(this.isbgColor ? $r('app.color.pageflip_button_click_fontcolor') : $r('app.color.pageflip_button_fontcolor'))
+          .margin({ left: $r('app.integer.flippage_margin_small'),right: $r('app.integer.flippage_margin_small') })
+          .borderWidth(CONFIGURATION.PAGEFLIPBORDERWIDTH)
+          .onClick(() => {
+            if(this.bgColor === STRINGCONFIGURATION.BACKGROUNDCOLORGRAY) {
+              this.bgColor = STRINGCONFIGURATION.BACKGROUNDCOLORGREEN;
+            } else {
+              this.bgColor = STRINGCONFIGURATION.BACKGROUNDCOLORGRAY;
+            }
+            this.isbgColor = !this.isbgColor;
+            emitter.emit({ eventId: 0, priority: 0 }, {
+              data: {
+                isbgColor: this.isbgColor
+              }
+            })
+            this.isMenuViewVisible = false;
+            this.filledName = '';
+            this.isVisible = false;
+          })
+          .id('bgColor')
+      }
+      .margin({ top: $r('app.integer.flippage_margin_small'), bottom: $r('app.integer.flippage_margin_small') })
+      .visibility(this.isVisible ? Visibility.Visible : Visibility.None)
+
+      Flex({ justifyContent: FlexAlign.SpaceBetween }) {
+        Button($r('app.string.pageflip_button_text_reader_bg'), { type: ButtonType.Capsule })
+          .backgroundColor($r('app.color.pageflip_button_backgroundcolor'))
+          .fontColor(this.isbgImage ? $r('app.color.pageflip_button_click_fontcolor') : $r('app.color.pageflip_button_fontcolor'))
+          .margin({ left: $r('app.integer.flippage_margin_small'),right: $r('app.integer.flippage_margin_small') })
+          .borderWidth(CONFIGURATION.PAGEFLIPBORDERWIDTH)
+          .onClick(() => {
+            this.isbgImage = !this.isbgImage;
+            emitter.emit({ eventId: 0, priority: 0 }, {
+              data: {
+                isbgImage: this.isbgImage
+              }
+            })
+            this.isMenuViewVisible = false;
+            this.filledName = '';
+            this.isVisible = false;
+          })
+          .id('bgImage')
       }
       .margin({ top: $r('app.integer.flippage_margin_small'), bottom: $r('app.integer.flippage_margin_small') })
       .visibility(this.isVisible ? Visibility.Visible : Visibility.None)
@@ -152,6 +325,7 @@ export struct BottomView {
               }
             });
           })
+          .id('setting')
       }
     }
     .backgroundColor($r('app.color.pageflip_column_backgroundcolor'))
