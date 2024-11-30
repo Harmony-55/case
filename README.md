@@ -602,7 +602,7 @@ OhosVideoCache是一个支持边播放边缓存的库，只需要将音视频的
 
 #### 79.Web组件预览PDF文件实现案例（0326更新）
 
-本案例通过Web组件实现预览本地PDF文件和预览网络PDF文件，代码为Tabs容器组件包含了两个独立的TabContent子组件，分别标示为预览本地PDF文件和预览网络PDF文件。每个子组件内部构建一个Web组件。第一个Web组件利用resource协议关联本地PDF文件路径以预览本地存储的PDF资源；第二个Web组件则通过配置网络链接属性，实现从互联网加载并预览远程PDF文件内容。[详细说明文档](./CommonAppDevelopment/feature/webpdfviewer/README.md)
+本案例通过Web组件实现预览PDF文件和Office文件，代码为Tabs组件包含4个页签，分别为预览本地PDF，远程PDF，远程Excel和远程PPT。每个子组件内部构建一个Web组件。通过web组件实现pdf和office文件的预览效果。[详细说明文档](./CommonAppDevelopment/feature/webpdfviewer/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/web_pdf_viewer.gif" width="200">
 
