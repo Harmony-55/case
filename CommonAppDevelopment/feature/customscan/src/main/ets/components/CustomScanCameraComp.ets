@@ -15,6 +15,7 @@
 
 import CustomScanViewModel from '../viewmodel/CustomScanViewModel';
 import CommonConstants from '../common/constants/CommonConstants';
+import { logger } from '@ohos/utils';
 
 /**
  * 扫码相机流组件
@@ -55,21 +56,17 @@ export default struct CustomScanCameraComp {
     Column() {
       // TODO：知识点：相机流显示依赖XComponent
       XComponent({
-        id: CommonConstants.CAMERA_XCOMPONENT_ID,
-        type: CommonConstants.CAMERA_XCOMPONENT_TYPE,
+        type: XComponentType.SURFACE,
         controller: this.cameraSurfaceController
       })
         .onLoad(() => {
           // TODO：知识点：customScan依赖XComponent组件的surfaceId，对图像进行扫描
           this.customScanVM.surfaceId = this.cameraSurfaceController.getXComponentSurfaceId();
+          // TODO：知识点：初始化XComponent组件的surface流的尺寸
+          this.updateCameraSurfaceSize(this.customScanVM.cameraCompWidth, this.customScanVM.cameraCompHeight);
           // TODO：知识点：XComponent加载完成后，启动相机进行扫码
           this.customScanVM.initCustomScan();
         })
-        // 预览流宽、高，默认单位vp，支持px、lpx、vp
-        .width(this.customScanVM.cameraCompWidth)
-        .height(this.customScanVM.cameraCompHeight)
-        // 预览流偏移量 默认单位vp
-        .position({ x: this.customScanVM.cameraCompOffsetX, y: this.customScanVM.cameraCompOffsetY })
         .clip(true)
     }
     .height('100%')
@@ -95,9 +92,11 @@ export default struct CustomScanCameraComp {
    * @returns {void}
    */
   updateCameraSurfaceSize(width: number, height: number): void {
-    this.cameraSurfaceController.setXComponentSurfaceSize({
-      surfaceWidth: width,
-      surfaceHeight: height,
+    this.cameraSurfaceController.setXComponentSurfaceRect({
+      surfaceWidth: vp2px(width),
+      surfaceHeight: vp2px(height),
     })
+
+    logger.info(`setXComponentSurfaceRect: ${width}, ${height}`);
   }
 }

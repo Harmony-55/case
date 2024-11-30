@@ -160,6 +160,7 @@ export struct Side {
         // 开启全局弹窗
         GlobalStateDialogManager.operateGlobalStateDialog({ isShowGlobalStateDialog: true });
       })
+      .id("comment_button")
 
       Column() {
         if (this.isFavorite) {

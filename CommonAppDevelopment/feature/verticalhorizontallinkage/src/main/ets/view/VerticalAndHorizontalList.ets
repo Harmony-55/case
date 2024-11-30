@@ -114,11 +114,12 @@ export struct VerticalAndHorizontalListComponent {
         .backgroundColor($r('app.color.vertical_horizontal_linkage_list_item_divider_line_color'))
 
       List({ scroller: this.topListScroller }) {
-        LazyForEach(this.carTypeData, (item: string) => {
+        LazyForEach(this.carTypeData, (item: string, index: number) => {
           ListItem() {
             CarTypeInfoItem({ info: item });
           }
-        }, (item: string) => item);
+          .id(`topListItem${index}`)
+        }, (item: string, index: number) => item);
       }
       .cachedCount(LIST_PRElOAD_NUMBER)
       .edgeEffect(EdgeEffect.None) // 将边缘滑动效果设置为无
@@ -148,11 +149,12 @@ export struct VerticalAndHorizontalListComponent {
   @Builder
   bottomLeftList(item: ShowData) {
     // TODO:性能知识点：数据量较大，使用了[LazyForEach](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-rendering-control-lazyforeach-V5) 进行数据懒加载优化，以降低内存占用和渲染开销
-    LazyForEach(item.sub, (partInfo: PartInfo) => {
+    LazyForEach(item.sub, (partInfo: PartInfo, index: number) => {
       ListItem() {
         bottomLeftListItem({ partInfo: partInfo });
       }
-    }, (item: string) => item);
+      .id(`bottomLeftListItem${index}`)
+    }, (partInfo: PartInfo, index: number) => partInfo.part);
   }
 
   /**
@@ -224,6 +226,7 @@ export struct VerticalAndHorizontalListComponent {
           }
         });
       }
+      .id(`bottomRightListItem${key}`)
     }, (partInfo: PartInfo, key: number) => partInfo.part + key);
   }
 
@@ -366,7 +369,8 @@ struct ItemComponent {
           ListItem() {
             CarTypeInfoItem({ info: item });
           }
-        }, (item: string) => item);
+          .id(`everyLineListItem${index}`)
+        }, (item: string, index: number) => item);
 
       }
       .height($r('app.string.vertical_horizontal_linkage_bottom_left_title_height_size'))

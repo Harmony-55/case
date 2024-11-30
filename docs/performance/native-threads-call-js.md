@@ -349,3 +349,5 @@ work_cb位于子线程中，执行实际的业务逻辑；after_work_cb位于主
 ## 总结
 线程安全函数和libuv方案都是在子线程的执行函数运行结束后回到主线程，并将JavaScript回调函数push到主线程的event-loop队列里等待被执行。  
 两者的差异在于libuv的子线程属于libuv线程池，而线程安全函数的子线程需要根据业务要求自己创建。另外在libuv中，JavaScript回调函数只能在子线程的主函数执行完毕后被动被执行；而在线程安全函数中，JavaScript回调函数则可以在任意线程中主动调用。  
+
+[代码示例](../../test/performance/native_threads_call/)

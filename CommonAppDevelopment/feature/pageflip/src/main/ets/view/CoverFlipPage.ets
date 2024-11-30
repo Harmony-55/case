@@ -14,6 +14,7 @@
  */
 import display from '@ohos.display';
 import { CONFIGURATION, STRINGCONFIGURATION } from '../common/Constants';
+import { TextReader } from '@kit.SpeechKit';
 
 /**
  * 1.在`Stack`组件中布局三个`ReaderPage`，`midPage`位于中间可以根据this.offsetX实时translate自己的位置。
@@ -35,9 +36,15 @@ export struct CoverFlipPage {
   @State offsetX: number = 0;
   @Link isMenuViewVisible: boolean;
   @Link isCommentVisible: boolean;
-  @Link currentPageNum: number;
+  @Link @Watch('updatePage')currentPageNum: number;
   private panOption: PanGestureOptions = new PanGestureOptions({ direction: PanDirection.Left | PanDirection.Right });
   private screenW: number = px2vp(display.getDefaultDisplaySync().width);
+  @Prop bgColor: string;
+  @Prop isbgImage: boolean;
+  @Prop textSize: number;
+  // 播放文章列表
+  @Link readInfoList: TextReader.ReadInfo[];
+  @Link selectedReadInfo: TextReader.ReadInfo;
 
   aboutToAppear() {
     /**
@@ -47,6 +54,12 @@ export struct CoverFlipPage {
     this.simulatePageContent();
     if (this.screenW > CONFIGURATION.WINDOWWIDTH) {
       this.screenW = this.screenW / 2;
+    }
+  }
+
+  updatePage() {
+    if(!this.offsetX) {
+      this.clickAnimateTo(false);
     }
   }
 
@@ -73,6 +86,7 @@ export struct CoverFlipPage {
         }
         this.offsetX = CONFIGURATION.PAGEFLIPZERO;
         this.simulatePageContent();
+        this.selectedReadInfo = this.readInfoList[this.currentPageNum - CONFIGURATION.PAGEFLIPPAGECOUNT];
       }
     }, () => {
       if (isClick) { // 是否为点击翻页
@@ -95,8 +109,20 @@ export struct CoverFlipPage {
 
   build() {
     Stack() {
-      ReaderPage({ content: this.rightPageContent }); // 当midPage向左滑时，rightPage开始显现。
-      ReaderPage({ content: this.midPageContent })
+      ReaderPage({
+        content: this.rightPageContent,
+        bgColor: this.bgColor,
+        isbgImage: this.isbgImage,
+        textSize: this.textSize,
+        currentPageNum: this.currentPageNum
+      }); // 当midPage向左滑时，rightPage开始显现。
+      ReaderPage({
+        content: this.midPageContent,
+        bgColor: this.bgColor,
+        isbgImage: this.isbgImage,
+        textSize: this.textSize,
+        currentPageNum: this.currentPageNum
+      })
         /** TODO: 知识点：
          * 当this.offsetX<0时,translate的x为this.offsetX，midPage向左移动，显现rightPage。
          * 当this.offsetX>0,translate的x为CONFIGURATION.PAGEFLIPZERO，midPage不动，leftPage向右滑动。
@@ -107,7 +133,13 @@ export struct CoverFlipPage {
           z: CONFIGURATION.PAGEFLIPZERO
         })
         .width(this.screenW);
-      ReaderPage({ content: this.leftPageContent })
+      ReaderPage({
+        content: this.leftPageContent,
+        bgColor: this.bgColor,
+        isbgImage: this.isbgImage,
+        textSize: this.textSize,
+        currentPageNum: this.currentPageNum
+      })
         // TODO: 知识点：在midPage的左边，当向右滑时，跟随this.offsetX向右滑动。
         .translate({
           x: -this.screenW + this.offsetX
@@ -154,19 +186,26 @@ export struct CoverFlipPage {
 @Component
 struct ReaderPage {
   @Prop content: string = "";
+  @Prop bgColor: string;
+  @Prop isbgImage: boolean;
+  @Prop textSize: number;
+  @Prop currentPageNum: number;
 
   build() {
     Text($r(this.content))
       .width($r('app.string.pageflip_full_size'))
       .height($r('app.string.pageflip_full_size'))
-      .fontSize($r('app.integer.flippage_text_fontsize'))
+      .fontSize(this.textSize)
       .align(Alignment.TopStart)
-      .backgroundColor($r('app.color.pageflip_swiper_backgroundcolor'))
+      .backgroundColor(this.bgColor)
+      .backgroundImage('https://pic1.zhimg.com/v2-fddececdcdbbb6effd52ce9e6dff8330_r.jpg')
+      .backgroundImageSize({width:this.isbgImage? '100%' : '0', height:this.isbgImage? '100%' : '0'})
       .padding({
         top: $r('app.integer.flippage_padding_large'),
         left: $r('app.integer.flippage_margin_middle_up'),
         right: $r('app.integer.flippage_margin_middle')
       })
+      .id(`pageIndex${this.currentPageNum}`)
       .lineHeight($r('app.integer.flippage_text_lineheight'))
         // 扩展至所有非安全区域
       .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
