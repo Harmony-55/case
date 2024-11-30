@@ -92,6 +92,12 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 **下面是详细的案例列表：**
 
+#### 166.自定义地址选择组件（1125更新）
+
+本示例介绍如何使用bindSheet，changeIndex，onAreaChange实现带切换动效的自定义地址选择组件。[详细说明文档](./CommonAppDevelopment/feature/customaddresspicker/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_address_picker.gif" width="200">
+
 #### 165.用户隐私协议案例（1108更新）
 
 本示例介绍使用web组件加载用户协议、隐私协议等场景。该场景多用于应用类协议展示。[详细说明文档](./CommonAppDevelopment/feature/privacyagreement/README.md)
@@ -1226,6 +1232,7 @@ TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不�
    |   |---componentinstancesharedinpages    // 地图大头针弹窗案例
    |   |---publishmultimediaupdates          // 多媒体发布案例
    |   |---compressfile                      // 文件压缩案例
+   |   |---customaddresspicker               // 自定义地址选择案例
    |---libs
    |---product 
    |   |---entry                             // 产品定制层-应用入口
