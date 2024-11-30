@@ -57,6 +57,8 @@ export struct MediaFullScreenComponent {
     position: { x: 0, y: 0 },
     globalPosition: { x: 0, y: 0 }
   };
+  @StorageLink('avoidAreaTopToModule') avoidAreaTopToModule: number = 0;
+  @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
 
   async aboutToAppear() {
     // 获取JSON中的列表数据
@@ -119,6 +121,7 @@ export struct MediaFullScreenComponent {
             .width($r('app.string.media_full_screen_video_width'))
           }, (moment: FlowItemContent) => moment.id)
         }
+        .padding({ top: px2vp(this.avoidAreaTopToModule), bottom: px2vp(this.avoidAreaBottomToModule) })
         .columnsTemplate('1fr 1fr')
         .columnsGap($r('app.integer.media_full_screen_main_page_row_padding_left'))
         .rowsGap($r('app.integer.media_full_screen_main_page_row_padding_left'))

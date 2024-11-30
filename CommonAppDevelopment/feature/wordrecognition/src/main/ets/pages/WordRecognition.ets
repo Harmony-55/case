@@ -53,6 +53,7 @@ export struct WordRecognitionComponent {
   @State keyboardStr: string = '';
   // 发送的信息条数
   @State msgLength: number = 0;
+  @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
 
   aboutToAppear(): void {
     // 虚拟键盘抬起时，页面的避让模式设置为RESIZE模式
