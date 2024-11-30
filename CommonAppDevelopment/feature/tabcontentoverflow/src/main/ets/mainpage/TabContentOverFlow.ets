@@ -62,16 +62,6 @@ export struct TabContentOverFlowComponent {
   private screenW: number = px2vp(display.getDefaultDisplaySync().width); // 获取设备宽度
   @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
 
-  // 进入案例时设置状态栏颜色
-  aboutToAppear(): void {
-    setStatusBar(ConfigurationConstant.ColorMode.COLOR_MODE_DARK);
-  }
-
-  // 退出案例时设置状态栏颜色，避免影响其他案例。
-  aboutToDisappear(): void {
-    setStatusBar(ConfigurationConstant.ColorMode.COLOR_MODE_NOT_SET);
-  }
-
   private dragAnimation() {
     animateTo({
       duration: CONFIGURATION.TABCONTENT_OVERFLOW_TOAST_DURATION,
@@ -384,13 +374,10 @@ export struct TabContentOverFlowComponent {
           })
         })
       }
-      .padding({ bottom: this.avoidAreaBottomToModule })
       .offset({
         y: $r('app.integer.tabcontentoverflow_row_offset')
       })
       .width($r('app.string.tabcontentoverflow_full_size'))
-      // 扩展至所有非安全区域
-      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
       .backgroundColor($r('app.color.tabcontentoverflow_row_background'))
       .justifyContent(FlexAlign.SpaceAround)
       .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_TABBAR)
@@ -399,6 +386,8 @@ export struct TabContentOverFlowComponent {
         left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.Start },
       })
     }
+    .padding({ bottom: px2vp(this.avoidAreaBottomToModule) })
+    .backgroundColor(Color.Black)
   }
 }
 

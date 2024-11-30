@@ -38,6 +38,7 @@ export struct Tab {
   controller: SearchController = new SearchController();
   @Consume PosX: number;
   @Consume PosY: number;
+  @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
 
   @Builder
   tabBuilder(index: number, name: Resource, icon: Resource) {
@@ -45,7 +46,8 @@ export struct Tab {
       Image(icon)
         .width($r('app.integer.highlightguide_builder_size'))
         .height($r('app.integer.highlightguide_builder_size'))
-        .fillColor(this.currentIndex === index ? $r('app.color.highlightguide_select_font_color') : $r('app.color.highlightguide_unselect_font_color'))
+        .fillColor(this.currentIndex === index ? $r('app.color.highlightguide_select_font_color') :
+        $r('app.color.highlightguide_unselect_font_color'))
 
       Text(name)
         .fontColor(this.currentIndex === index ? this.selectedFontColor : this.fontColor)
@@ -213,6 +215,7 @@ export struct Tab {
       }
       .tabBar(this.tabBuilder(3, $r('app.string.highlightguide_tab_bar4'), $r('app.media.ic_public_contacts')))
     }
+    .padding({ bottom: px2vp(this.avoidAreaBottomToModule) })
     .vertical(false)
     .barMode(BarMode.Fixed)
     .barWidth($r('app.integer.highlightguide_tab_bar_width'))
