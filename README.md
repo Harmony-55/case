@@ -92,6 +92,12 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 **下面是详细的案例列表：**
 
+#### 167.视频截取gif图（1130更新）
+
+本示例介绍了如何截取视频的一段内容制作gif图片。该场景多出现在长视频类应用。使用FFmpeg命令对视频进行截取gif图。[详细说明文档](./CommonAppDevelopment/feature/videocreategif/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/video_create_gif.gif" width="200">
+
 #### 166.自定义地址选择组件（1125更新）
 
 本示例介绍如何使用bindSheet，changeIndex，onAreaChange实现带切换动效的自定义地址选择组件。[详细说明文档](./CommonAppDevelopment/feature/customaddresspicker/README.md)
@@ -1233,6 +1239,7 @@ TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不�
    |   |---publishmultimediaupdates          // 多媒体发布案例
    |   |---compressfile                      // 文件压缩案例
    |   |---customaddresspicker               // 自定义地址选择案例
+   |   |---videocreategif                    // 视频截取gif图
    |---libs
    |---product 
    |   |---entry                             // 产品定制层-应用入口
