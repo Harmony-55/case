@@ -113,7 +113,7 @@
 依赖[OhosVideoCache](https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fvideo-cache)来实现边缓存边播放。
 ### 参考资料
 
-[GSYVideoPlayer](https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fgsyvideoplayer)源码
+[video_trimmer](https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fvideotrimmer)源码
 
 [@kit.MediaKit](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-media-V5)
 
