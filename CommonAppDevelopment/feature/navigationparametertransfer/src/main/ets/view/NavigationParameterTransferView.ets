@@ -80,6 +80,7 @@ export struct NavigationParameterTransferView {
             .margin($r('app.string.navigation_parametertransfer_margin'))
             .align(Alignment.End)
           Text(this.userBooking.date)
+            .id('departure_time')
             .width($r('app.string.navigation_parametertransfer_width_right'))
             .margin($r('app.string.navigation_parametertransfer_margin'))
             .fontSize($r('app.string.navigation_parametertransfer_font_size_14'))
@@ -95,11 +96,13 @@ export struct NavigationParameterTransferView {
             .align(Alignment.End)
           Text(this.seatNo)
             .width($r('app.string.navigation_parametertransfer_width_mid'))
+            .id('seatNo')
             .margin($r('app.string.navigation_parametertransfer_margin'))
             .textAlign(TextAlign.JUSTIFY)
             .fontSize($r('app.string.navigation_parametertransfer_font_size_14'))
           Text($r('app.string.navigation_parametertransfer_btn_select'))
             .width($r('app.string.navigation_parametertransfer_width_left'))
+            .id('btn_ChangeSeatNo')
             .fontColor($r('app.color.ohos_id_color_palette8'))
             .fontSize($r('app.string.ohos_id_text_size_body2'))
             .backgroundColor($r('app.color.ohos_id_color_background'))
@@ -132,6 +135,7 @@ export struct NavigationParameterTransferView {
             .margin($r('app.string.navigation_parametertransfer_margin'))
             .align(Alignment.End)
           Text(this.userName)
+            .id('user_name')
             .width($r('app.string.navigation_parametertransfer_width_right'))
             .margin($r('app.string.navigation_parametertransfer_margin'))
             .fontSize($r('app.string.navigation_parametertransfer_font_size_14'))
@@ -146,6 +150,7 @@ export struct NavigationParameterTransferView {
             .textAlign(TextAlign.End)
             .align(Alignment.End)
           Text(this.userID)
+            .id('user_id')
             .width($r('app.string.navigation_parametertransfer_width_right'))
             .margin($r('app.string.navigation_parametertransfer_margin'))
             .fontSize($r('app.string.navigation_parametertransfer_font_size_14'))
@@ -153,6 +158,7 @@ export struct NavigationParameterTransferView {
 
         Row() {
           Button($r('app.string.navigation_parametertransfer_btn_submit'))
+            .id('btn_submit')
             .onClick(() => {
               promptAction.showToast({
                 message: $r('app.string.navigation_parametertransfer_todo'),
