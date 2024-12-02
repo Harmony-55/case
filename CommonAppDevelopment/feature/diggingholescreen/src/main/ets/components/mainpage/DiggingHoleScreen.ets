@@ -97,7 +97,6 @@ export struct DiggingHoleScreenComponent {
           return;
         }
         data.setWindowSystemBarEnable(['status', 'navigation']);
-        data.setWindowLayoutFullScreen(false);
       });
     }
   }

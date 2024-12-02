@@ -157,9 +157,10 @@ imageviewer                                     // har类型
 |---constants                                   // 常量
 |---model                                       // 模型层-自定义数据模型
 |---utils                                       // 工具类
+|---picturepreviewsample                        // 视图层-示例使用
+|---|---PicturePreviewSample.ets                // 视图层-场景构建案例
 |---view                                        // 视图层-图片预览方案涉及的主要组件
-|---|---ImageViewerView.ets                     // 视图层-示例使用
-|---|---PicturePreviewImage.ets                 // 视图层-图片预览组件
+|---|---PicturePreview.ets                      // 视图层-图片预览组件
 |---|---PicturePreviewImage.ets                 // 视图层-单张图片的显示组件
 ```
 

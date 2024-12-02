@@ -21,6 +21,7 @@ import { image } from '@kit.ImageKit';
 import { logger } from '@ohos/utils';
 import { MusicModel } from './MusicModel';
 import CommonConstants from '../common/constants/CommonConstants';
+import { util } from '@kit.ArkTS';
 
 
 /**
@@ -39,7 +40,8 @@ export class AVSessionModel {
     position: {
       elapsedTime: 0,
       updateTime: 0,
-    }
+    },
+    loopMode:AVSessionManager.LoopMode.LOOP_MODE_SEQUENCE,
   };
   private isBackgroundTaskRunning: boolean = false;
 
@@ -69,7 +71,7 @@ export class AVSessionModel {
     // TODO：知识点：创建AVSession实例
     this.session = await AVSessionManager.createAVSession(this.bindContext!, this.avSessionTag, this.avSessionType);
     // TODO：知识点：注册AVSession事件
-    await this.registerSessionListener(eventListener);
+    this.registerSessionListener(eventListener);
     // TODO：知识点：激活AVSession实例
     await this.session.activate().catch((error: BusinessError) => {
       logger.error('activate error: ', error.code.toString(), error.message)
@@ -122,11 +124,13 @@ export class AVSessionModel {
     // 下一首
     this.session?.on('playNext', async () => {
       logger.info('avsession on playNext');
+      eventListener.onPlayNext();
     });
 
     // 上一首
     this.session?.on('playPrevious', async () => {
       logger.info('avsession on playPrevious');
+      eventListener.onPlayPrevious();
     });
 
     // 拖进度
@@ -143,6 +147,7 @@ export class AVSessionModel {
     // 播放循环模式切换
     this.session?.on('setLoopMode', (mode) => {
       logger.info('avsession on setLoopMode', mode.toString());
+      eventListener.onSetLoopMode();
     });
 
     // 快进
@@ -190,14 +195,18 @@ export class AVSessionModel {
       }
     });
 
+    const lrcUInt8Arr: Uint8Array = await resourceManager.getRawFileContent(musicModel?.lrcRes!);
+    const textDecoder = util.TextDecoder.create('utf-8', { ignoreBOM: true });
+    const lrcStr: string = textDecoder.decodeToString(lrcUInt8Arr, { stream: false });
+
     // 设置必要的媒体信息
     let metadata: AVSessionManager.AVMetadata = {
-      assetId: '0', // 由应用指定，用于标识应用媒体库里的媒体
+      assetId: 'testMusic', // 由应用指定，用于标识应用媒体库里的媒体
       title: musicModel?.title,
       mediaImage: imagePixel,
       artist: musicModel?.singer,
       duration: musicModel?.totalTime,
-      displayTags: AVSessionManager.DisplayTag.TAG_AUDIO_VIVID
+      lyric: lrcStr
     }
     // TODO：知识点：设置AVSession元信息
     this.session?.setAVMetadata(metadata).then(() => {
@@ -221,19 +230,27 @@ export class AVSessionModel {
    * @returns {void}
    */
   updateCurState(updateState: AVSessionUpdateState): void {
-    const newState: string = updateState.playerState;
-    const newElapsedTime: number = updateState.curTime;
-    logger.info('avsession updateCurState', newState, newElapsedTime + '');
+    const newState: string | undefined = updateState.playerState;
+    const newElapsedTime: number | undefined = updateState.curTime;
+    const newLoopMode: number | undefined = updateState.loopMode;
+    logger.info('avsession updateCurState', newState + '', newElapsedTime + '');
 
+    // 播控中心状态更新
     if (newState !== undefined) {
       this.curState.state = this.playerState2PlaybackStateMap.get(newState);
     }
 
+    // 单曲进度更新
     if (newElapsedTime !== undefined) {
       this.curState.position = {
         elapsedTime: newElapsedTime,
         updateTime: new Date().getTime()
       }
+    }
+
+    // 循环播放模式更新
+    if (newLoopMode !== undefined) {
+      this.curState.loopMode = newLoopMode;
     }
 
     this.setAVPlaybackState();
@@ -324,9 +341,13 @@ export interface AVSessionEventListener {
   onPause: Function,
   onStop: Function,
   onSeek: Function,
+  onSetLoopMode: Function,
+  onPlayNext: Function,
+  onPlayPrevious: Function
 }
 
 export interface AVSessionUpdateState {
-  playerState: string,
-  curTime: number,
+  playerState?: string,
+  curTime?: number,
+  loopMode?: number,
 }

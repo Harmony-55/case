@@ -103,7 +103,10 @@ export struct FitForDarkModeComponent {
         })
 
       }
-      .padding({ left: $r("app.integer.fit_for_dark_mode_column_padding"), right: $r("app.integer.fit_for_dark_mode_column_padding") })
+      .padding({
+        left: $r("app.integer.fit_for_dark_mode_column_padding"),
+        right: $r("app.integer.fit_for_dark_mode_column_padding")
+      })
       // TODO: 知识点：在resources目录下新增dark/element目录，创建深色模式color.json文件，设置深色模式UI组件颜色。（注意事项:颜色name必须相同）
       // 用资源ID方式设置Column背景色。（浅色模式色值为'#FA5A3C'、深色模式色值为'#000000'）
       .backgroundColor($r("app.color.fit_for_dark_mode_column_bg_color"))
@@ -129,7 +132,10 @@ export struct FitForDarkModeComponent {
               .padding({ top: $r("app.integer.fit_for_dark_mode_ew_goods_padding_top") })
           }
           .backgroundColor($r("app.color.fit_for_dark_mode_column_bg_color"))
-          .padding({ left: $r("app.integer.fit_for_dark_mode_column_padding"), right: $r("app.integer.fit_for_dark_mode_column_padding") })
+          .padding({
+            left: $r("app.integer.fit_for_dark_mode_column_padding"),
+            right: $r("app.integer.fit_for_dark_mode_column_padding")
+          })
           .borderRadius({
             bottomLeft: $r("app.integer.fit_for_dark_mode_column_border_radius"),
             bottomRight: $r("app.integer.fit_for_dark_mode_column_border_radius")
@@ -183,7 +189,7 @@ async function setStatusBar(currentMode: number) {
     if (currentMode === ConfigurationConstant.ColorMode.COLOR_MODE_DARK) {
       color = '#000000';
     } else if (currentMode === ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT) {
-      color = '#FFFFFF';
+      color = '#00000000';
     } else {
       color = '#FA5a3C';
     }

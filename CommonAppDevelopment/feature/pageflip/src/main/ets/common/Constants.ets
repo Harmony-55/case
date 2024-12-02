@@ -35,6 +35,9 @@ export const CONFIGURATION: Record<string, number> = {
   'PAGEFLIPLEFTFLIPOFFSETX': -10,
   'PAGEFLIPCACHECOUNT': 3,
   'LETTERSPACING': 3,
+  'PAGETEXTSIZEFIFTEEN': 15,
+  'PAGETEXTSIZETWENTY': 20,
+  'COMPLETED': 3,
 }
 
 export const STRINGCONFIGURATION: Record<string, string> = {
@@ -51,4 +54,8 @@ export const STRINGCONFIGURATION: Record<string, string> = {
   'FLIPPAGECONTACTS': 'app.media.flippage_contacts',
   'FLIPPAGESHAREFILLED': 'app.media.flippage_share_filled',
   'FLIPPAGEMOREFILLED': 'app.media.flippage_more_filled',
+  'PAGEINFO': 'pageflip_content',
+  'XIAOYIREADING': '小艺朗读',
+  'BACKGROUNDCOLORGRAY': '#FFEFEFEF',
+  'BACKGROUNDCOLORGREEN': '#7ccb7f'
 }

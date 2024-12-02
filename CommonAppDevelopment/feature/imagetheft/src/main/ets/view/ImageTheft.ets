@@ -55,6 +55,7 @@ export struct ImageTheftComponent {
     loadSrc: '',
     isCacheable: false,
   };
+  @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
   emptyPixel: image.PixelMap | null = null; // 存储重置用的空白图片
 
   build() {
@@ -127,7 +128,12 @@ export struct ImageTheftComponent {
         .id('myImage')
         .layoutWeight(1)
     }
-    .padding($r('app.integer.image_theft_outer_column_padding'))
+    .padding({
+      top: $r('app.integer.image_theft_outer_column_padding'),
+      bottom: px2vp(this.avoidAreaBottomToModule),
+      left: $r('app.integer.image_theft_outer_column_padding'),
+      right: $r('app.integer.image_theft_outer_column_padding')
+    })
   }
 
   /**
@@ -199,11 +205,12 @@ struct FunctionDescription {
         Text(this.title)
           .fontSize($r('app.string.image_theft_text_size_headline'))
           .fontWeight(FontWeight.Medium)
-          .textOverflow({overflow:TextOverflow.Ellipsis})
+          .textOverflow({ overflow: TextOverflow.Ellipsis })
           .maxLines(1)
       }
       .margin({ bottom: $r('app.string.image_theft_elements_margin_vertical_m') })
-      Row(){
+
+      Row() {
         Text(this.content)
           .wordBreak(WordBreak.BREAK_ALL)
       }

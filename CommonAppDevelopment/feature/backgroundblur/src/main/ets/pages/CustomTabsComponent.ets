@@ -30,6 +30,7 @@ import { TabInfo } from '../model/TabInfo';
 @Component
 export struct CustomTabsComponent {
   @Provide selectedIndex: number = 0;
+  @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
   controller: TabsController = new TabsController(); // 初始化Tab控制器
   tabsInfoList: Array<TabInfo> = new Array(); // TabContent组件
 
@@ -64,6 +65,7 @@ export struct CustomTabsComponent {
           })
         })
       }
+      .padding({ bottom: px2vp(this.avoidAreaBottomToModule) })
       /**
        * 设置组件背景提亮效果
        *

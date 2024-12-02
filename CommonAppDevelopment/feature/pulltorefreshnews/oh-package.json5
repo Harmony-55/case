@@ -6,7 +6,7 @@
   "author": "",
   "license": "Apache-2.0",
   "dependencies": {
-    "@ohos/pulltorefresh": "^2.0.5",
+    "@ohos/pulltorefresh": "2.0.6",
     "@ohos/dynamicsrouter": "file:../../common/routermodule"
   }
 }

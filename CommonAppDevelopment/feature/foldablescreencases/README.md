@@ -2,7 +2,7 @@
 
 ### 介绍
 
-本示例介绍使用ArkUI中的容器组件FolderStack在折叠屏设备中实现音乐播放器场景，同时支持播控中心控制播放和后台播放能力。
+本示例介绍使用ArkUI中的容器组件FolderStack在折叠屏设备中实现音乐播放器场景，展示当前播放歌曲信息，支持播控中心控制播放和后台播放能力。
 
 ### 效果图预览
 
@@ -10,7 +10,12 @@
 
 **使用说明**
 
-1. 播放器预加载了歌曲，支持播放、暂停、重新播放，在折叠屏上，支持横屏悬停态下的组件自适应动态变更，支持退到后台，由播控中心控制操作和拉起应用。
+1. 播放器预加载了歌曲列表，即开即用；
+2. 支持播放模式切换、播放、暂停、重新播放、上一首、下一首操作；
+3. 支持歌词展示、随歌曲滚动；
+4. 支持歌曲进度拖拽；
+5. 在折叠屏上，支持横屏半展开态下的组件自适应动态布局；
+6. 支持退到后台播放音乐，由播控中心控制操作和拉起应用；
 
 ### 实现思路
 
@@ -61,7 +66,7 @@ await this.registerSessionListener(eventListener);
 await this.session.activate();
 ```
 
-源码请参考[AVSessionModel.ets](./src/main/ets/pages/AVSessionModel.ets)
+源码请参考[AVSessionModel.ets](./src/main/ets/model/AVSessionModel.ets)
 
 6. 设置AVSession实例元信息和播放状态
 ```typescript
@@ -72,7 +77,7 @@ let metadata: AVSessionManager.AVMetadata = {
   mediaImage: imagePixel,
   artist: musicModel?.singer,
   duration: musicModel?.totalTime,
-  displayTags: AVSessionManager.DisplayTag.TAG_AUDIO_VIVID
+  lyric: lrcStr
 }
 // TODO：知识点：设置AVSession元信息
 this.session?.setAVMetadata(metadata).then(() => {
@@ -92,7 +97,7 @@ this.session?.setAVPlaybackState(this.curState, (err) => {
 });
 ```
 
-源码请参考[AVSessionModel.ets](./src/main/ets/pages/AVSessionModel.ets)
+源码请参考[AVSessionModel.ets](./src/main/ets/model/AVSessionModel.ets)
 
 7. 创建WantAgent实例，确认后台任务类型，启动后台任务
 ```typescript
@@ -126,7 +131,104 @@ wantAgent.getWantAgent(wantAgentInfo).then((wantAgentObj: WantAgent) => {
 });
 ```
 
-源码请参考[AVSessionModel.ets](./src/main/ets/pages/AVSessionModel.ets)
+源码请参考[AVSessionModel.ets](./src/main/ets/model/AVSessionModel.ets)
+
+8. 播控中心状态回传给AVPlayer，采用监听AVSession实例的事件进行
+```typescript
+// 播放
+this.session?.on('play', () => {
+  logger.info('avsession on play');
+  eventListener.onPlay();
+});
+// 暂停
+this.session?.on('pause', () => {
+  logger.info('avsession on pause');
+  eventListener.onPause();
+});
+// 停止
+this.session?.on('stop', () => {
+  logger.info('avsession on stop');
+  eventListener.onStop();
+});
+// 下一首
+this.session?.on('playNext', async () => {
+  logger.info('avsession on playNext');
+  eventListener.onPlayNext();
+});
+// 上一首
+this.session?.on('playPrevious', async () => {
+  logger.info('avsession on playPrevious');
+  eventListener.onPlayPrevious();
+});
+// 拖进度
+this.session?.on('seek', (position) => {
+  logger.info('avsession on seek', position.toString());
+  eventListener.onSeek(position);
+});
+// 标记喜好
+this.session?.on('toggleFavorite', (assetId) => {
+  logger.info('avsession on toggleFavorite', assetId);
+});
+// 播放循环模式切换
+this.session?.on('setLoopMode', (mode) => {
+  logger.info('avsession on setLoopMode', mode.toString());
+  eventListener.onSetLoopMode();
+});
+```
+
+源码请参考[AVSessionModel.ets](./src/main/ets/model/AVSessionModel.ets)
+
+9. 歌词滚动使用scrollToIndex接口实现，通过监听播放进度进行歌词滚动
+```typescript
+onViewModelChanged() {
+  const curMusiclyricsLine = this.viewModel.curMusiclyricsLine;
+  this.lyricsScrollerCtrl.scrollToIndex(curMusiclyricsLine, true, ScrollAlign.CENTER);
+}
+```
+
+源码请参考[MusicPlayerInfoComp.ets](./src/main/ets/components/MusicPlayerInfoComp.ets)
+
+10. 歌曲切换根据播放模式进行相应业务逻辑，单曲循环采用seek到歌曲开始处，列表循环索引加1，随机播放索引加随机数
+```typescript
+switch (this.curLoopMode) {
+  case AVSessionManager.LoopMode.LOOP_MODE_SINGLE: {
+    this.seek(0);
+    break;
+  }
+
+  case AVSessionManager.LoopMode.LOOP_MODE_LIST: {
+    this.curMusicModelIndex = (this.curMusicModelIndex + 1) % this.musicModelArr.length;
+    this.curMusicModelRaw = this.musicModelArr[this.curMusicModelIndex];
+    await this.reset();
+    await this.prepare(() => {
+      this.play();
+    });
+    this.avsessionModel?.setSessionInfo(this.curMusicModelRaw);
+    break;
+  }
+
+  case AVSessionManager.LoopMode.LOOP_MODE_SHUFFLE: {
+    const randomVal: number = Decimal.random(1).e;
+    let dieta: number = 1;
+    while (dieta < this.musicModelArr.length - 1) {
+      if (randomVal >= dieta - 1 / this.musicModelArr.length - 1 && randomVal < dieta / this.musicModelArr.length - 1) {
+        break;
+      }
+      dieta++;
+    }
+    this.curMusicModelIndex = (this.curMusicModelIndex + dieta) % this.musicModelArr.length;
+    this.curMusicModelRaw = this.musicModelArr[this.curMusicModelIndex];
+    await this.reset();
+    await this.prepare(() => {
+      this.play();
+    });
+    this.avsessionModel?.setSessionInfo(this.curMusicModelRaw);
+    break;
+  }
+}
+```
+
+源码请参考[MusicPlayViewModel.ets](./src/main/ets/viewmodel/MusicPlayViewModel.ets)
 
 ### 高性能知识点
 
@@ -139,15 +241,13 @@ wantAgent.getWantAgent(wantAgentInfo).then((wantAgentObj: WantAgent) => {
    |---common
    |   |---constants
    |   |    |---CommonConstants.ets     // 通用常量
-   |   |    |---SysCapConstants.ets     // 系统能力常量
    |---components
    |   |---MusicPlayerCtrlComp.ets      // 自定义组件-音乐播放器控制栏
    |   |---MusicPlayerInfoComp.ets      // 自定义组件-音乐播放器歌曲详情展示
    |---model
    |   |---AVPlayerModel.ets            // 模型层-音频播放管理器 
    |   |---AVSessionModel.ets           // 模型层-音频会话管理器
-   |   |---MusicModel.ets               // 模型层-音乐歌曲数据模型 
-   |   |---SysCapModel.ets              // 模型层-系统能力管理器 
+   |   |---MusicModel.ets               // 模型层-音乐歌曲数据模型
    |   |---WindowModel.ets              // 模型层-窗口管理器 
    |---pages
    |   |---MusicPlayerPage.ets          // 展示层-音乐播放器 
@@ -165,3 +265,4 @@ wantAgent.getWantAgent(wantAgentInfo).then((wantAgentObj: WantAgent) => {
 - [属性动画](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-animatorproperty-0000001774281022)
 - [AVPlayer](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/using-avplayer-for-playback-0000001820880265)
 - [状态管理](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/3_2_u72b6_u6001_u7ba1_u7406-0000001774119938)
+- [AVSession](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/avsession-access-scene-V5)

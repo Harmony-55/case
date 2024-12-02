@@ -97,4 +97,8 @@ export default class Constants {
   public static readonly WEEK_VIEW_WIDTH: number | string = '100%';
   // 周视图高度
   public static readonly WEEK_VIEW_HEIGHT: number | string = 120;
+  // 日程点直径
+  public static readonly SCHEDULE_POINT_DIAMETER: number = 5;
+  // 日程提醒时间选项
+  public static readonly REMINDER_TIME_OPTION: string[] = ['准时', '1分钟前', '5分钟前', '30分钟前', '1小时前'];
 }

@@ -12,11 +12,11 @@
 
 # HarmonyOS NEXT开源组件市场
 
-[HarmonyOS NEXT开源组件市场](plugin/case_plugin-1.0.3-Alpha.zip)，是一个辅助开发者进行应用开发的工具，提供了丰富的鸿蒙开发组件，可以帮助开发者快速进行功能开发，提升开发效率。**HarmonyOS NEXT应用开发案例集**中的组件会逐步上架到组件市场中，开发者可通过组件市场获取鸿蒙组件，添加到业务代码中可以直接编译运行。预览效果如下：
+[HarmonyOS NEXT开源组件市场](plugin/case_plugin-1.0.4-Alpha.zip)，是一个辅助开发者进行应用开发的工具，提供了丰富的鸿蒙开发组件，可以帮助开发者快速进行功能开发，提升开发效率。**HarmonyOS NEXT应用开发案例集**中的组件会逐步上架到组件市场中，开发者可通过组件市场获取鸿蒙组件，添加到业务代码中可以直接编译运行。预览效果如下：
 
 ![](plugin/doc/image/pull_code.gif)
 
-HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studio进行安装，可以[点击下载](plugin/case_plugin-1.0.3-Alpha.zip)，无需解压，直接通过zip进行安装，具体安装和使用方法可参考[HarmonyOS NEXT组件市场使用说明](plugin/README.md)。
+HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studio进行安装，可以[点击下载](plugin/case_plugin-1.0.4-Alpha.zip)，无需解压，直接通过zip进行安装，具体安装和使用方法可参考[HarmonyOS NEXT组件市场使用说明](plugin/README.md)。
 
 在HarmonyOS NEXT组件市场的使用过程中，如果遇到问题或者改进意见，可通过[调查问卷](https://wj.qq.com/s2/15658343/4734)进行反馈~
 
@@ -91,6 +91,24 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/functional_scenes.gif" width="200">
 
 **下面是详细的案例列表：**
+
+#### 167.视频截取gif图（1130更新）
+
+本示例介绍了如何截取视频的一段内容制作gif图片。该场景多出现在长视频类应用。使用FFmpeg命令对视频进行截取gif图。[详细说明文档](./CommonAppDevelopment/feature/videocreategif/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/video_create_gif.gif" width="200">
+
+#### 166.自定义地址选择组件（1125更新）
+
+本示例介绍如何使用bindSheet，changeIndex，onAreaChange实现带切换动效的自定义地址选择组件。[详细说明文档](./CommonAppDevelopment/feature/customaddresspicker/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_address_picker.gif" width="200">
+
+#### 165.用户隐私协议案例（1108更新）
+
+本示例介绍使用web组件加载用户协议、隐私协议等场景。该场景多用于应用类协议展示。[详细说明文档](./CommonAppDevelopment/feature/privacyagreement/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/privacy_agreement.gif" width="200">
 
 #### 164.文件压缩案例（1108更新）
 
@@ -287,7 +305,7 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 #### 132.日历切换案例（0929更新）
 
-本示例介绍使用Swiper实现自定义日历年视图、月视图、周视图左右滑动切换年、月、周的效果。同时使用Tabs实现年视图、月视图、周视图之间的切换效果。[详细说明文档](./CommonAppDevelopment/feature/calendarswitch/README.md)
+本示例介绍使用Swiper实现自定义日历年视图、月视图、周视图左右滑动切换年、月、周的效果。同时使用Tabs实现年视图、月视图、周视图之间的切换效果。还有使用Calendar Kit日历服务实现日程提醒的功能。[详细说明文档](./CommonAppDevelopment/feature/calendarswitch/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/calendar_switch.gif" width="200">
 
@@ -530,7 +548,7 @@ XComponent 提供了应用在 native 侧调用 OpenGLES 图形接口的能力，
 
 #### 91.阅读翻页方式案例（0411更新）
 
-本示例展示手机阅读时左右翻页，上下翻页，覆盖翻页的功能。[详细说明文档](./CommonAppDevelopment/feature/pageflip/README.md)
+本示例展示手机阅读时左右翻页，上下翻页，覆盖翻页、文本朗读、字体变小、背景颜色、阅读背景的功能。[详细说明文档](./CommonAppDevelopment/feature/pageflip/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/page_flip.gif" width="200">
 
@@ -892,9 +910,9 @@ Lottie是一个适用于OpenHarmony的动画库，它可以解析Adobe After Eff
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/decompress_file.gif" width="200">
 
-#### 30.折叠屏音乐播放器案例（0219更新）
+#### 30.折叠屏音乐播放器案例（1114更新）
 
-本示例介绍使用ArkUI中的容器组件FolderStack在折叠屏设备中实现音乐播放器场景。[详细说明文档](./CommonAppDevelopment/feature/foldablescreencases/README.md)
+本示例介绍使用ArkUI中的容器组件FolderStack在折叠屏设备中实现音乐播放器场景，展示当前播放歌曲信息，支持播控中心控制播放和后台播放能力。[详细说明文档](./CommonAppDevelopment/feature/foldablescreencases/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/music_player.gif" width="200">
 
@@ -1220,6 +1238,8 @@ TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不�
    |   |---componentinstancesharedinpages    // 地图大头针弹窗案例
    |   |---publishmultimediaupdates          // 多媒体发布案例
    |   |---compressfile                      // 文件压缩案例
+   |   |---customaddresspicker               // 自定义地址选择案例
+   |   |---videocreategif                    // 视频截取gif图
    |---libs
    |---product 
    |   |---entry                             // 产品定制层-应用入口

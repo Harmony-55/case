@@ -172,6 +172,7 @@ export struct AddressBookEdit {
       .borderRadius(CommonConstants.BORDER_RADIUS_PROMINENT)
       .backgroundColor($r("app.color.operate_rdb_in_taskpool_navigation_button_background_color"))
     }
+    .expandSafeArea([SafeAreaType.KEYBOARD])
     .justifyContent(FlexAlign.SpaceBetween)
     .padding({
       left: $r("app.integer.operate_rdb_in_taskpool_navigation_padding_left"),

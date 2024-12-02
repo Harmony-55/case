@@ -124,10 +124,6 @@ export default class WindowModel {
         // 设置沉浸式全屏
         windowClass.setWindowLayoutFullScreen(true)
           .then(() => {
-            // 设置导航栏，状态栏内容为白色
-            windowClass.setWindowSystemBarProperties({
-              statusBarContentColor: '#ffffff'
-            });
             this.registerEmitter(windowClass, popPage);
           })
         logger.info('Successful to set windowLayoutFullScreen');
@@ -176,7 +172,6 @@ export default class WindowModel {
           statusBarContentColor: '#000000'
         })
           .then(() => {
-            windowClass.setWindowLayoutFullScreen(false);
             if (popPage) {
               popPage();
             } else {

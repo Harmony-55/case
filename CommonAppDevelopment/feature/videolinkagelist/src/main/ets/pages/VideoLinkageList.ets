@@ -224,6 +224,9 @@ struct NewsVideoView {
           .onUpdate((event: Record<string, number>) => {
             this.currentTime = event.time;
           })
+          .onFinish(() => {
+            this.isPlaying = false;
+          })
         Row() {
           Text(this.timeFormat(this.currentTime))
             .fontColor($r('app.color.video_linkage_color_background'))

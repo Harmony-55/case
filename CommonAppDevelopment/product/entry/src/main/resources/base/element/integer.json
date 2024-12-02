@@ -171,6 +171,46 @@
     {
       "name": "widget_describe_fontsize",
       "value": 15
+    },
+    {
+      "name": "search_component_search_foldable_padding1",
+      "value": 16
+    },
+    {
+      "name": "privacy_agreement_dialog_title_font_size",
+      "value": 18
+    },
+    {
+      "name": "privacy_agreement_dialog_title_font_margin",
+      "value": 16
+    },
+    {
+      "name": "privacy_agreement_dialog_content_font_size",
+      "value": 16
+    },
+    {
+      "name": "privacy_agreement_dialog_content_text_line_height",
+      "value": 22
+    },
+    {
+      "name": "privacy_agreement_dialog_content_column_margin",
+      "value": 20
+    },
+    {
+      "name": "privacy_agreement_dialog_confirm_button_width",
+      "value": 268
+    },
+    {
+      "name": "privacy_agreement_dialog_button_margin",
+      "value": 40
+    },
+    {
+      "name": "privacy_agreement_dialog_button_padding",
+      "value": 24
+    },
+    {
+      "name": "privacy_agreement_dialog_button_margin_left",
+      "value": 8
     }
   ]
 }

@@ -37,9 +37,14 @@ import { logger } from '../utils/Logger';
  */
 @Component
 export struct TabContentOverFlowComponent {
-  @State tabArray: string[] = ['app.string.tabcontentoverflow_homepage', 'app.string.tabcontentoverflow_video', 'app.string.tabcontentoverflow_mall', 'app.string.tabcontentoverflow_mine'];
-  @State imageArray: string[] = ['app.media.tabcontentoverflow_homepage', 'app.media.tabcontentoverflow_video', 'app.media.tabcontentoverflow_mall', 'app.media.tabcontentoverflow_mine'];
-  @State imageClickArray: string[] = ['app.media.tabcontentoverflow_homepage_filled', 'app.media.tabcontentoverflow_video_filled', 'app.media.tabcontentoverflow_mall_filled', 'app.media.tabcontentoverflow_mine_filled'];
+  @State tabArray: string[] = ['app.string.tabcontentoverflow_homepage', 'app.string.tabcontentoverflow_video',
+    'app.string.tabcontentoverflow_mall', 'app.string.tabcontentoverflow_mine'];
+  @State imageArray: string[] =
+    ['app.media.tabcontentoverflow_homepage', 'app.media.tabcontentoverflow_video', 'app.media.tabcontentoverflow_mall',
+      'app.media.tabcontentoverflow_mine'];
+  @State imageClickArray: string[] =
+    ['app.media.tabcontentoverflow_homepage_filled', 'app.media.tabcontentoverflow_video_filled',
+      'app.media.tabcontentoverflow_mall_filled', 'app.media.tabcontentoverflow_mine_filled'];
   @State index: number = 1;
   @State offsetX: number = 0; // 用来记录实时拖动的距离
   @State positionX: number = 0; // 用来记录拖动后的距离
@@ -55,16 +60,7 @@ export struct TabContentOverFlowComponent {
     direction: PanDirection.Left | PanDirection.Right
   }); // 设置拖动方向，只能左右拖动。
   private screenW: number = px2vp(display.getDefaultDisplaySync().width); // 获取设备宽度
-
-  // 进入案例时设置状态栏颜色
-  aboutToAppear(): void {
-    setStatusBar(ConfigurationConstant.ColorMode.COLOR_MODE_DARK);
-  }
-
-  // 退出案例时设置状态栏颜色，避免影响其他案例。
-  aboutToDisappear(): void {
-    setStatusBar(ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT);
-  }
+  @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
 
   private dragAnimation() {
     animateTo({
@@ -209,11 +205,14 @@ export struct TabContentOverFlowComponent {
       RelativeContainer() {
         Text()
           .width(this.screenW - CONFIGURATION.TABCONTENT_OVERFLOW_INTERVAL_NUMBER)
-          .height(this.isTouch ? $r('app.integer.tabcontentoverflow_text1_touch_height') : $r('app.integer.tabcontentoverflow_text1_height'))
-          .borderRadius(this.isTouch ? $r('app.integer.tabcontentoverflow_text1_touch_border_radius') : $r('app.integer.tabcontentoverflow_text1_borderradius'))
+          .height(this.isTouch ? $r('app.integer.tabcontentoverflow_text1_touch_height') :
+          $r('app.integer.tabcontentoverflow_text1_height'))
+          .borderRadius(this.isTouch ? $r('app.integer.tabcontentoverflow_text1_touch_border_radius') :
+          $r('app.integer.tabcontentoverflow_text1_borderradius'))
           .backgroundColor($r('app.color.tabcontentoverflow_text1_background_color'))
           .translate({
-            y: this.isTouch ? CONFIGURATION.TABCONTENT_OVERFLOW_TEXT_TOUCH_TRANSLATE : CONFIGURATION.TABCONTENT_OVERFLOW_TEXT_TRANSLATE
+            y: this.isTouch ? CONFIGURATION.TABCONTENT_OVERFLOW_TEXT_TOUCH_TRANSLATE :
+            CONFIGURATION.TABCONTENT_OVERFLOW_TEXT_TRANSLATE
           })
           .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_TEXTONE_ID)
           .margin({
@@ -222,11 +221,14 @@ export struct TabContentOverFlowComponent {
           })
         Text()
           .width(this.offsetX)
-          .height(this.isTouch ? $r('app.integer.tabcontentoverflow_text1_touch_height') : $r('app.integer.tabcontentoverflow_text1_height'))
-          .borderRadius(this.isTouch ? $r('app.integer.tabcontentoverflow_text1_touch_border_radius') : $r('app.integer.tabcontentoverflow_text1_borderradius'))
+          .height(this.isTouch ? $r('app.integer.tabcontentoverflow_text1_touch_height') :
+          $r('app.integer.tabcontentoverflow_text1_height'))
+          .borderRadius(this.isTouch ? $r('app.integer.tabcontentoverflow_text1_touch_border_radius') :
+          $r('app.integer.tabcontentoverflow_text1_borderradius'))
           .backgroundColor($r('app.color.tabcontentoverflow_text2_background_color'))
           .translate({
-            y: this.isTouch ? CONFIGURATION.TABCONTENT_OVERFLOW_TEXT_TOUCH_TRANSLATE : CONFIGURATION.TABCONTENT_OVERFLOW_TEXT_TRANSLATE
+            y: this.isTouch ? CONFIGURATION.TABCONTENT_OVERFLOW_TEXT_TOUCH_TRANSLATE :
+            CONFIGURATION.TABCONTENT_OVERFLOW_TEXT_TRANSLATE
           })
           .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_TEXTTWO_ID)
           .alignRules({
@@ -264,13 +266,14 @@ export struct TabContentOverFlowComponent {
             this.dragAnimation();
             this.isTextButtonVisible = false;
             this.isSeek = true;
-          })
-          /**
+          })/**
            * TODO: 性能知识点: onActionUpdate是系统高频回调函数，避免在函数中进行冗余或耗时操作，例如应该减少或避免在函数打印日志，会有较大的性能损耗。
            * 合理使用系统接口，避免冗余操作:https://gitee.com/harmonyos-cases/cases/blob/master/docs/performance/README.md
            */
           .onActionUpdate((event: GestureEvent) => {
-            let playTime = Math.floor(this.offsetX / (this.screenW - CONFIGURATION.TABCONTENT_OVERFLOW_INTERVAL_NUMBER) * this.totalTime);
+            let playTime =
+              Math.floor(this.offsetX / (this.screenW - CONFIGURATION.TABCONTENT_OVERFLOW_INTERVAL_NUMBER) *
+              this.totalTime);
             this.offsetX = this.positionX + event.offsetX;
             if (this.offsetX <= CONFIGURATION.TABCONTENT_OVERFLOW_ZERO) {
               this.offsetX = CONFIGURATION.TABCONTENT_OVERFLOW_ZERO;
@@ -290,7 +293,8 @@ export struct TabContentOverFlowComponent {
             } else {
               // 拖动进度条发生改变后通过this.videoController.setCurrentTime来精准定位视频现在播放位置。
               this.videoController.setCurrentTime(Number((this.offsetX /
-                (this.screenW - CONFIGURATION.TABCONTENT_OVERFLOW_INTERVAL_NUMBER) * this.totalTime).toFixed(3)), SeekMode.Accurate);
+                (this.screenW - CONFIGURATION.TABCONTENT_OVERFLOW_INTERVAL_NUMBER) * this.totalTime).toFixed(3)),
+                SeekMode.Accurate);
               this.positionX = this.offsetX;
             }
             this.isTextButtonVisible = true;
@@ -357,7 +361,8 @@ export struct TabContentOverFlowComponent {
               .height($r('app.integer.tabcontentoverflow_row_column_image_height'))
             Text($r(item))
               .fontSize($r('app.integer.tabcontentoverflow_row_column_text_font_size'))
-              .fontColor(this.index === index ? $r('app.color.tabcontentoverflow_click_color') : $r('app.color.tabcontentoverflow_white'))
+              .fontColor(this.index === index ? $r('app.color.tabcontentoverflow_click_color') :
+              $r('app.color.tabcontentoverflow_white'))
           }
           .width($r('app.integer.tabcontentoverflow_row_column_width'))
           .margin({ top: $r('app.integer.tabcontentoverflow_margin_samll') })
@@ -373,8 +378,6 @@ export struct TabContentOverFlowComponent {
         y: $r('app.integer.tabcontentoverflow_row_offset')
       })
       .width($r('app.string.tabcontentoverflow_full_size'))
-      // 扩展至所有非安全区域
-      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
       .backgroundColor($r('app.color.tabcontentoverflow_row_background'))
       .justifyContent(FlexAlign.SpaceAround)
       .id(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_TABBAR)
@@ -383,13 +386,16 @@ export struct TabContentOverFlowComponent {
         left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.Start },
       })
     }
+    .padding({ bottom: px2vp(this.avoidAreaBottomToModule) })
+    .backgroundColor(Color.Black)
   }
 }
 
 async function setStatusBar(currentMode: number): Promise<void> {
   // 获取应用主窗口。
   let windowClass: window.Window;
-  const windowStage: window.WindowStage = AppStorage.get(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_WINDOW_STAGE) as window.WindowStage;
+  const windowStage: window.WindowStage =
+    AppStorage.get(STRINGCONFIGURATION.TABCONTENT_OVERFLOW_WINDOW_STAGE) as window.WindowStage;
   windowStage.getMainWindow((err, data) => {
     if (err.code) {
       logger.error('Failed to get Main Window. Cause: ' + JSON.stringify(err));
@@ -407,7 +413,8 @@ async function setStatusBar(currentMode: number): Promise<void> {
     }
     const sysBarProps: window.SystemBarProperties = {
       statusBarColor: statusBarColor, // 状态栏背景颜色
-      statusBarContentColor: statusBarContentColor  // 状态栏文字颜色
+      statusBarContentColor: statusBarContentColor, // 状态栏文字颜色
+      navigationBarColor: statusBarColor
     };
     // TODO: 知识点：调用setWindowSystemBarProperties()设置状态栏的颜色
     windowClass.setWindowSystemBarProperties(sysBarProps, (err: BusinessError) => {
