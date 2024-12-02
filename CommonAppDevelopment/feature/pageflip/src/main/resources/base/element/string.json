@@ -119,6 +119,22 @@
     {
       "name": "pageflip_back_error_message",
       "value": "请实现页面返回功能"
+    },
+    {
+      "name": "pageflip_button_text_reader",
+      "value": "文本朗读"
+    },
+    {
+      "name": "pageflip_button_text_size",
+      "value": "字体变小"
+    },
+    {
+      "name": "pageflip_button_text_bgcolor",
+      "value": "背景颜色"
+    },
+    {
+      "name": "pageflip_button_text_reader_bg",
+      "value": "阅读背景"
     }
   ]
 }

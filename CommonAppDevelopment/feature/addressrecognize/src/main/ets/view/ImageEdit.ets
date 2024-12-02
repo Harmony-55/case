@@ -19,6 +19,7 @@ import fs from '@ohos.file.fs';
 import { getScreenWidth } from '../utils/WindowUtil';
 import { DialogBuilderParam } from '@lvnanqing/lvdialog';
 import { CommonConstants } from '../common/CommonConstants';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 @Component
 export struct ImageEdit {
@@ -223,8 +224,10 @@ export struct ImageEdit {
       size: { height: vp2px(this.clipRect.height), width: vp2px(this.clipRect.width) }
     }).then(() => {
       this.param.onConfirm!(true, this.pixelMap);
-    }).catch(() => {
-      this.param.onConfirm!(false, $r('app.string.addressrecognize_crop_area_fail_text'));
+    }).catch((error: BusinessError) => {
+      if (error) {
+        console.error(`Error: Image cropping failed. ErrorCode is ${error.code}, errorMessage is ${error.message}`);
+      }
     })
   }
 

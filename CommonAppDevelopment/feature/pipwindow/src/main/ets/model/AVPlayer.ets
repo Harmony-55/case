@@ -103,6 +103,11 @@ export class AVPlayer {
     }
   }
 
+  // 设置媒体播放音量
+  changeVolume(volume: number) {
+    this.avPlayer.setVolume(volume)
+  }
+
   // TODO 知识点：XComponent和AVPlayer通过surfaceId绑定
   setSurfaceID(): void {
     this.avPlayer.surfaceId = this.surfaceID;

@@ -46,6 +46,8 @@
 
 import { CreateMenuCallback, MenuItemClickCallback } from '../model/SelectMenuOption';
 
+const PRESETS_TEXT: string = '请长按本文打开编辑菜单' // 预置文本内容
+
 @Component
 export struct RichEditorComponent {
   controller: RichEditorController = new RichEditorController(); // 富文本控制器
@@ -102,6 +104,9 @@ export struct RichEditorComponent {
             this.controller?.setTypingStyle({
               fontSize: $r('app.integer.select_text_menu_editor_fontsize')
             });
+            // 添加富文本预设内容
+            this.controller.addTextSpan(PRESETS_TEXT,
+              { style: { fontSize: $r('app.integer.select_text_menu_editor_fontsize') } })
           })
           .caretColor(Color.Black)
           .padding({

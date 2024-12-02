@@ -45,6 +45,7 @@ export struct VideoListAutoplayComponent {
   private newsList: NewsListDataSource = new NewsListDataSource(); // 视频信息集合
   @Provide isLoading: boolean = true; // 视频是否加载中
   @State centerIndex: number = -1; // List显示区域内中间子组件索引值
+  @StorageLink('avoidAreaTopToModule') avoidAreaTopToModule: number = 0;
 
   aboutToAppear(): void {
     // 将视频是信息推入空数组
@@ -108,6 +109,7 @@ export struct VideoListAutoplayComponent {
           promptAction.showToast({ message: $r("app.string.video_list_autoplay_toast_tips") });
         })
     }
+    .padding({ top: px2vp(this.avoidAreaTopToModule) })
     .backgroundColor($r('sys.color.ohos_id_color_sub_background'))
     .clip(false)
     .width($r('app.string.video_list_autoplay_custom_search_width'))

@@ -13,14 +13,14 @@
  * limitations under the License.
  */
 
-import { ShowData, PartInfo } from '../datasource/ShowData'; // 展示数据的数据类型
+import { ShowData, PartInfo, CarTypeData } from '../datasource/ShowData'; // 展示数据的数据类型
 import { BasicDataSource } from '../datasource/DataSource';
 import { Context } from '@kit.AbilityKit';
 import { util } from '@kit.ArkTS';
 import { promptAction } from '@kit.ArkUI';
 
 const CALCULATED_SIZE = 'calc(100% - 100vp)'; // 顶部list的宽度和底部list的高度
-const LIST_PRElOAD_NUMBER = 20; // 列表中ListItem预加载个数
+const LIST_PRElOAD_NUMBER = 3; // 列表中ListItem预加载个数
 
 /**
  * 功能描述: 本示例主要通过List组件绑定Scroller滚动控制器和LazyForEach数据懒加载来实现纵向横向列表联动。
@@ -40,12 +40,13 @@ const LIST_PRElOAD_NUMBER = 20; // 列表中ListItem预加载个数
 @Component
 export struct VerticalAndHorizontalListComponent {
   private carType: string[] = ['车型1', '车型2', '车型3', '车型4', '车型5', '车型6', '车型7', '车型8']; // 顶部List内容，列标题
-  private topListScroller: Scroller = new Scroller(); // 顶部列表（列标题）的滚动控制器
+  topListScroller: Scroller = new Scroller(); // 顶部列表（列标题）的滚动控制器
   private bottomLeftListScroller: Scroller = new Scroller(); // 底部列表左侧（行标题）的滚动控制器
   private bottomRightListScroller: Scroller = new Scroller(); // 底部列表右侧（展示内容）的滚动控制器
-  @State showDataArray: Array<ShowData> = []; // 存储list内容，参数名（行标题）和不同车型的参数信息
-  @State dataSource: BasicDataSource<ShowData> = new BasicDataSource();
-  private remainOffset: number = 0; // 每一行内容的滚动偏移量
+  private showDataArray: Array<ShowData> = []; // 存储list内容，参数名（行标题）和不同车型的参数信息
+  private dataSource: BasicDataSource<ShowData> = new BasicDataSource();
+  private carTypeData: BasicDataSource<string> = new BasicDataSource();
+  @State remainOffset: number = 0; // 每一行内容的滚动偏移量
 
   aboutToAppear(): void {
     // 加载数据
@@ -56,6 +57,7 @@ export struct VerticalAndHorizontalListComponent {
    * 读取car.json里的数据，用于展示行标题
    */
   loadShowData(): void {
+    this.carTypeData.setData(this.carType);
     const context: Context = getContext(this);
     // 读取car.json里的数据
     let jsonData: Uint8Array = context.resourceManager.getRawFileContentSync('car.json');
@@ -63,12 +65,12 @@ export struct VerticalAndHorizontalListComponent {
     let stringData: string = util.TextDecoder.create('utf-8').decodeToString(jsonData);
     let data: [] = JSON.parse(stringData) as [];
     for (let i = 0; i < data.length; i++) {
-      const dataItem = data[i] as ShowData;
+      const dataItem = data[i] as CarTypeData;
       let showData: ShowData = new ShowData();
       showData.sticky = dataItem.sticky;
-      showData.sub = dataItem.sub;
+      showData.sub.setData(dataItem.sub)
       // 保存Scroller数组，与左侧标题一一对应
-      showData.sub.forEach(element => {
+      showData.sub.getAllData().forEach((element: PartInfo) => {
         let scroller: Scroller = new Scroller();
         showData.scrollerArray.push(scroller);
       })
@@ -86,23 +88,6 @@ export struct VerticalAndHorizontalListComponent {
       }
       .height(CALCULATED_SIZE)
     }
-  }
-
-  /**
-   * 顶部列表里的每一个车型
-   */
-  @Builder
-  topListItem() {
-    // TODO:性能知识点：此处数据量较小，使用ForEach加载数据，如需动态加载数据可以使用LazyForEach遍历数据，降低内存占用和渲染开销。https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-rendering-control-lazyforeach-V5
-    ForEach(this.carType, (item: string, index: number) => {
-      ListItem() {
-        Text(item)
-          .height($r('app.string.vertical_horizontal_linkage_list_item_height'))
-          .width($r('app.string.vertical_horizontal_linkage_right_List_Item_width'))
-          .textAlign(TextAlign.Center)
-          .align(Alignment.Center)
-      }
-    }, (item: string, index: number) => item);
   }
 
   /**
@@ -129,13 +114,20 @@ export struct VerticalAndHorizontalListComponent {
         .backgroundColor($r('app.color.vertical_horizontal_linkage_list_item_divider_line_color'))
 
       List({ scroller: this.topListScroller }) {
-        this.topListItem();
+        LazyForEach(this.carTypeData, (item: string, index: number) => {
+          ListItem() {
+            CarTypeInfoItem({ info: item });
+          }
+          .id(`topListItem${index}`)
+        }, (item: string, index: number) => item);
       }
+      .cachedCount(LIST_PRElOAD_NUMBER)
       .edgeEffect(EdgeEffect.None) // 将边缘滑动效果设置为无
       .listDirection(Axis.Horizontal) // 设置滚动方向为横向滚动
       .divider({ strokeWidth: 0.5, color: $r('app.color.vertical_horizontal_linkage_list_item_divider_line_color') })
       .scrollBar(BarState.Off)
       .width(CALCULATED_SIZE)
+      .height($r('app.string.vertical_horizontal_linkage_top_List_height_size'))
       .onScrollFrameBegin((offset: number, state: ScrollState) => {
         // 顶部列标题列表滚动时，让每一行的滚动控制器保持同步滚动，实现联动
         this.showDataArray.forEach((showData: ShowData) => {
@@ -155,24 +147,14 @@ export struct VerticalAndHorizontalListComponent {
    * @param item 展示的数据
    */
   @Builder
-  bottomLeftListItem(item: ShowData) {
-    ForEach(item.sub, (partInfo: PartInfo, key: number) => {
+  bottomLeftList(item: ShowData) {
+    // TODO:性能知识点：数据量较大，使用了[LazyForEach](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-rendering-control-lazyforeach-V5) 进行数据懒加载优化，以降低内存占用和渲染开销
+    LazyForEach(item.sub, (partInfo: PartInfo, index: number) => {
       ListItem() {
-        Column() {
-          Text(partInfo.part)
-            .height($r('app.string.vertical_horizontal_linkage_bottom_left_title_height_size'))
-            .width($r('app.string.vertical_horizontal_linkage_list_item_width'))
-            .textAlign(TextAlign.Center)
-            .align(Alignment.Center)
-            .padding($r('app.string.vertical_horizontal_linkage_vertical_horizontal_container_padding_size'))
-          // 分隔线
-          Line()
-            .height($r('app.string.vertical_horizontal_linkage_vertical_divider_line_width'))
-            .width($r('app.string.vertical_horizontal_linkage_bottom_left_list_height_size'))
-            .backgroundColor($r('app.color.vertical_horizontal_linkage_list_item_divider_line_color'))
-        }
+        bottomLeftListItem({ partInfo: partInfo });
       }
-    }, (type: string, key: number) => type + key)
+      .id(`bottomLeftListItem${index}`)
+    }, (partInfo: PartInfo, index: number) => partInfo.part);
   }
 
   /**
@@ -184,9 +166,10 @@ export struct VerticalAndHorizontalListComponent {
       // TODO:性能知识点：数据量较大，使用了[LazyForEach](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-rendering-control-lazyforeach-V5) 进行数据懒加载优化，以降低内存占用和渲染开销
       LazyForEach(this.dataSource, (item: ShowData, index: number) => {
         ListItemGroup({ header: this.leftFixedTitle(item.sticky) }) {
-          this.bottomLeftListItem(item);
+          this.bottomLeftList(item);
+
         }
-      }, (item: ShowData, index: number) => item.sticky + index)
+      }, (item: ShowData, index: number) => item.sticky + index);
     }
     .onScrollFrameBegin((offset: number, state: ScrollState) => {
       // 通过控制右下列表的滚动控制器来保持和左下列表的联动
@@ -218,13 +201,12 @@ export struct VerticalAndHorizontalListComponent {
    */
   @Builder
   bottomRightListItem(item: ShowData) {
-    ForEach(item.sub, (partInfo: PartInfo, key: number) => {
+    // TODO:性能知识点：数据量较大，使用了[LazyForEach](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-rendering-control-lazyforeach-V5) 进行数据懒加载优化，以降低内存占用和渲染开销
+    LazyForEach(item.sub, (partInfo: PartInfo, key: number) => {
       ListItem() {
         ItemComponent({
           listContent: partInfo.info,
           scroller: item.scrollerArray[key],
-          // 每一行展示内容的横向滚动偏移量
-          initOffset: this.remainOffset,
           // 展示内容横向滚动时，控制顶部标题的滚动控制器和每一行内容的滚动控制器，保持联动
           scrollCallback: (value) => {
             // 顶部车型列表保持联动
@@ -242,9 +224,10 @@ export struct VerticalAndHorizontalListComponent {
           remainOffsetCallback: (value) => {
             this.remainOffset = value;
           }
-        })
+        });
       }
-    }, (type: string, key: number) => type);
+      .id(`bottomRightListItem${key}`)
+    }, (partInfo: PartInfo, key: number) => partInfo.part + key);
   }
 
   /**
@@ -258,7 +241,7 @@ export struct VerticalAndHorizontalListComponent {
         ListItemGroup({ header: this.rightFixedTitle(index) }) {
           this.bottomRightListItem(item);
         };
-      }, (item: ShowData, index: number) => item.sticky);
+      }, (item: ShowData, index: number) => item.sticky + index);
     }
     .onScrollFrameBegin((offset: number, state: ScrollState) => {
       // 下方左侧行标题列表与下方右侧列表的滚动偏移量保持一致
@@ -326,15 +309,45 @@ export struct VerticalAndHorizontalListComponent {
   }
 }
 
+
+/**
+ * 展示车型/详细参数信息
+ * TODO:知识点：
+ * 1.@Reusable标识自定义组件具备可复用的能力，它可以被添加到任意的自定义组件上。
+ * 2.复用自定义组件时避免一切可能改变自定义组件的组件树结构和可能使可复用组件中产生重新布局的操作以将组件复用的性能提升到最高。
+ */
+@Reusable
+@Component
+struct CarTypeInfoItem {
+  @Prop info: string = '';
+
+  aboutToReuse(params: Record<string, string>): void {
+    this.info = params.info as string;
+  }
+
+  build() {
+    Text(this.info)
+      .height($r('app.string.vertical_horizontal_linkage_list_item_height'))
+      .width($r('app.string.vertical_horizontal_linkage_right_List_Item_width'))
+      .textAlign(TextAlign.Center)
+      .align(Alignment.Center)
+      .padding($r('app.string.vertical_horizontal_linkage_vertical_horizontal_container_padding_size'));
+  }
+}
+
 /**
  * 用于展示每一行内容
+ * TODO:知识点：
+ * 1.@Reusable标识自定义组件具备可复用的能力，它可以被添加到任意的自定义组件上。
+ * 2.复用自定义组件时避免一切可能改变自定义组件的组件树结构和可能使可复用组件中产生重新布局的操作以将组件复用的性能提升到最高。
  */
 @Component
+@Reusable
 struct ItemComponent {
-  private dataSource: BasicDataSource<string> = new BasicDataSource();
-  private listContent: string[] = [];
+  @Prop title: string = '';
+  @State dataSource: BasicDataSource<string> = new BasicDataSource();
+  @State listContent: string[] = [];
   private scroller: Scroller | undefined = undefined;
-  @Prop initOffset: number = 0; // 初始横向滚动偏移量
   private scrollCallback?: (param: number) => void;
   private remainOffsetCallback?: (param: number) => void;
 
@@ -342,28 +355,22 @@ struct ItemComponent {
     this.dataSource.setData(this.listContent);
   }
 
-  /**
-   * 不同车型对应的参数信息
-   * @param item 参数信息
-   */
-  @Builder
-  singleLineListItem(item: string) {
-    ListItem() {
-      Text(item)
-        .height(100)
-        .width($r('app.string.vertical_horizontal_linkage_right_List_Item_width'))
-        .textAlign(TextAlign.Center)
-        .align(Alignment.Center)
-        .padding($r('app.string.vertical_horizontal_linkage_vertical_horizontal_container_padding_size'))
-    }
+  aboutToReuse(params: Record<string, ESObject>) {
+    this.listContent = params.listContent as string[];
+    this.dataSource.setData(this.listContent);
+    // 更新视图
+    this.dataSource.notifyDataChange(0);
   }
 
   build() {
     Column() {
       List({ scroller: this.scroller }) {
         LazyForEach(this.dataSource, (item: string, index: number) => {
-          this.singleLineListItem(item);
-        }, (item: string) => item);
+          ListItem() {
+            CarTypeInfoItem({ info: item });
+          }
+          .id(`everyLineListItem${index}`)
+        }, (item: string, index: number) => item);
 
       }
       .height($r('app.string.vertical_horizontal_linkage_bottom_left_title_height_size'))
@@ -381,6 +388,7 @@ struct ItemComponent {
           this.remainOffsetCallback(this.scroller!.currentOffset().xOffset);
         }
       })
+      .cachedCount(LIST_PRElOAD_NUMBER)
       .edgeEffect(EdgeEffect.None) // 将边缘滑动效果设置为无
       .listDirection(Axis.Horizontal)
       .scrollBar(BarState.Off)
@@ -393,6 +401,38 @@ struct ItemComponent {
       Line()
         .height($r('app.string.vertical_horizontal_linkage_vertical_divider_line_width'))
         .width($r('app.string.vertical_horizontal_linkage_horizontal_divider_line_width'))
+        .backgroundColor($r('app.color.vertical_horizontal_linkage_list_item_divider_line_color'))
+    }
+  }
+}
+
+/**
+ * 展示车型参数名字
+ * TODO:知识点：
+ * 1.@Reusable标识自定义组件具备可复用的能力，它可以被添加到任意的自定义组件上。
+ * 2.复用自定义组件时避免一切可能改变自定义组件的组件树结构和可能使可复用组件中产生重新布局的操作以将组件复用的性能提升到最高。
+ */
+@Reusable
+@Component
+struct bottomLeftListItem {
+  @State partInfo: PartInfo = new PartInfo();
+
+  aboutToReuse(params: Record<string, PartInfo>): void {
+    this.partInfo = params.partInfo as PartInfo;
+  }
+
+  build() {
+    Column() {
+      Text(this.partInfo.part)
+        .height($r('app.string.vertical_horizontal_linkage_bottom_left_title_height_size'))
+        .width($r('app.string.vertical_horizontal_linkage_list_item_width'))
+        .textAlign(TextAlign.Center)
+        .align(Alignment.Center)
+        .padding($r('app.string.vertical_horizontal_linkage_vertical_horizontal_container_padding_size'))
+      // 分隔线
+      Line()
+        .height($r('app.string.vertical_horizontal_linkage_vertical_divider_line_width'))
+        .width($r('app.string.vertical_horizontal_linkage_bottom_left_list_height_size'))
         .backgroundColor($r('app.color.vertical_horizontal_linkage_list_item_divider_line_color'))
     }
   }

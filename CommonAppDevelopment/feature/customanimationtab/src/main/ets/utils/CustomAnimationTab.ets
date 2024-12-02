@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { ComponentUtils } from '@kit.ArkUI';
+import { ComponentUtils, curves } from '@kit.ArkUI';
 import { CommonConstants } from '../common/CommonConstants';
 import { AnimationAttribute } from '../model/AnimationAttribute';
 import { BaseInterface } from '../model/BaseInterface';
@@ -101,7 +101,7 @@ export struct CustomAnimationTab {
    * @param {number} ratio - 当前tab滑动比例
    * @returns
    */
-  autoAnimation: (index: number, targetIndex: number, elementsInfo: IndicatorAnimationInfo[], ratio: number) => void =
+   autoAnimation: (index: number, targetIndex: number, elementsInfo: IndicatorAnimationInfo[], ratio: number) => void =
     (index: number, targetIndex: number, elementsInfo: IndicatorAnimationInfo[], ratio: number): void => {
       this.animationAttribute.left = elementsInfo[index].left + (elementsInfo[targetIndex].left - elementsInfo[index].left) * ratio;
       this.scroller!.scrollTo({
@@ -133,7 +133,7 @@ export struct CustomAnimationTab {
    * 获取页签对应的背景条位置以及页签条偏移
    * @param {number} center - 页签中心点
    * @param {number} width - 背景条宽度
-   * @returns {[number, number]} 背景条位置以及页签条偏移[背景条左端位置, 页签条偏移, 背景条宽度]
+   * @returns {[number, number]} 背景条位置以及页签条偏移[背景条左端位置, 页签条偏移]
    */
   getScrollInfo: (center: number, width: number) => [number, number] =
     (center: number, width: number): [number, number] => {
@@ -256,7 +256,8 @@ export struct CustomAnimationTab {
       .vertical(this.vertical)
       .index(this.startIndex)
       .duration(this.animationDuration)
-      .curve(Curve.Linear)
+      // TODO: 知识点: 动画曲线配置需要谨慎使用，因为这会影响onContentDidScroll函数调用情况，导致最终position无法接近100%
+      .curve(curves.interpolatingSpring(-1, 1, 328, 34))
       .indicator(false)
       .width(CommonConstants.FULL_PERCENT)
       .alignRules(
@@ -355,6 +356,7 @@ export struct CustomAnimationTab {
           Column() {
             this.indicatorBar({"curIndex": this.curIndex});
           }
+          .id("backgroundBar")
           .height(this.animationAttribute.indicatorBarHeight)
           .width(this.animationAttribute.indicatorBarWidth)
           .margin({ left: this.animationAttribute.left })

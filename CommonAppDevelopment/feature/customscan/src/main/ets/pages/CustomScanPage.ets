@@ -137,8 +137,6 @@ export struct CustomScanPage {
     // 取消监听
     let uiObserver: UIObserver = this.getUIContext().getUIObserver();
     uiObserver.off('routerPageUpdate', this.listener);
-    // 退出窗口沉浸式
-    this.customScanVM.setMainWindowImmersive(false);
     this.navigationAnimation(false);
     if (display.isFoldable()) {
       display.off('foldStatusChange', this.callBack);

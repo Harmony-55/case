@@ -57,6 +57,7 @@ export struct Comment {
         .height($r('app.integer.immersive_comment_title_close_button_height'))
         .justifyContent(FlexAlign.Center)
         .onClick(this.close)
+        .id('close_button')
       }
       .width($r('app.string.immersive_full_size'))
       .height($r('app.integer.immersive_comment_title_height'))

@@ -319,21 +319,18 @@ export struct XVideoComponent {
         lastWindow.setPreferredOrientation(window.Orientation.UNSPECIFIED, () => {
           // 设置窗口全屏模式时导航栏、状态栏的可见模式
           lastWindow.setWindowSystemBarEnable(WINDOW_SYSTEM_BAR).then(() => {
-            // 设置窗口的布局是否为沉浸式布局
-            lastWindow.setWindowLayoutFullScreen(false).then(() => {
-              setTimeout(() => {
-                // 设置退出全屏动画
-                animateTo({
-                  duration: ANIMATE_DURATION,
-                  onFinish: () => {
-                    this.fileName = '';
-                    this.maskShow = false;
-                  }
-                }, () => {
-                  this.isFullScreen = !this.isFullScreen;
-                });
-              }, TIMEOUT_DURATION);
-            });
+            setTimeout(() => {
+              // 设置退出全屏动画
+              animateTo({
+                duration: ANIMATE_DURATION,
+                onFinish: () => {
+                  this.fileName = '';
+                  this.maskShow = false;
+                }
+              }, () => {
+                this.isFullScreen = !this.isFullScreen;
+              });
+            }, TIMEOUT_DURATION);
           });
         });
       }

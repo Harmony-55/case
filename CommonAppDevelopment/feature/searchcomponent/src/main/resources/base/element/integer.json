@@ -50,7 +50,7 @@
     },
     {
       "name": "search_component_home_search_width",
-      "value": 353
+      "value": 320
     },
     {
       "name": "search_component_home_search_height",
@@ -115,6 +115,10 @@
     {
       "name": "search_component_classify_category_split_line",
       "value": 2
+    },
+    {
+      "name": "search_component_search_input_width",
+      "value": 353
     }
   ]
 }

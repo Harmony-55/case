@@ -278,6 +278,5 @@ export struct MiniPlayerAnimation {
       width: $r('app.string.mini_player_animation_full_size'),
       height: $r('app.string.mini_player_animation_full_size')
     })
-    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM]) // 通过expandSafeArea属性支持组件不改变布局情况下扩展其绘制区域至安全区外。本例设置扩展安全区域上方和下方区域（即顶部和底部的非安全区域）。
   }
 }

@@ -17,6 +17,7 @@ import Constants from '../constant/Constants';
 import { Day, CalendarData } from '../model/CalendarModel';
 import { i18n } from '@kit.LocalizationKit'; // 提供系统相关的或者增强的国际化能力。本例使用日历相关能力
 import { DayInfo } from '../components/CustomCalendar';
+import CommonData from '../common/CommonData';
 
 /**
  * 日期计算工具类
@@ -120,7 +121,9 @@ export class TimeUtils {
         dayNum: PREVIOUS_MONTH_DAYS[i],
         lunarDay: TimeUtils.lunarDayToChinese(i18nCalendar.get("date")),
         dayInfo: new DayInfo((month - 1 < 1) ? year - 1 : year, (month - 1 < 1) ? 12 : month - 1,
-          PREVIOUS_MONTH_DAYS[i], 0)
+          PREVIOUS_MONTH_DAYS[i], 0),
+        isShowSchedulePoint: CommonData.SCHEDULE_ARRAY.includes(((month - 1 < 1) ? year - 1 : year) + '/' +
+          ((month - 1 < 1) ? 12 : month - 1) + '/' + PREVIOUS_MONTH_DAYS[i]) ? true : false
       });
     }
 
@@ -131,7 +134,8 @@ export class TimeUtils {
         dayNum: day,
         lunarDay: i18nCalendar.get("date") === 1 ? TimeUtils.lunarMonthToChinese(i18nCalendar.get("month") + 1) :
         TimeUtils.lunarDayToChinese(i18nCalendar.get("date")),
-        dayInfo: new DayInfo(year, month, day, 1)
+        dayInfo: new DayInfo(year, month, day, 1),
+        isShowSchedulePoint: CommonData.SCHEDULE_ARRAY.includes(year + '/' + month + '/' + day) ? true : false
       });
       if (week.length === Constants.DAYS_IN_WEEK) {
         CALENDAR.push(week);
@@ -148,7 +152,9 @@ export class TimeUtils {
           dayNum: index,
           lunarDay: index === 0 ? TimeUtils.lunarMonthToChinese(i18nCalendar.get("month") + 1) :
           TimeUtils.lunarDayToChinese(i18nCalendar.get("date")),
-          dayInfo: new DayInfo((month + 1 > 12) ? year + 1 : year, (month + 1 > 12) ? 1 : month + 1, index, 2)
+          dayInfo: new DayInfo((month + 1 > 12) ? year + 1 : year, (month + 1 > 12) ? 1 : month + 1, index, 2),
+          isShowSchedulePoint: CommonData.SCHEDULE_ARRAY.includes(((month + 1 > 12) ? year + 1 : year) + '/' +
+            ((month + 1 > 12) ? 1 : month + 1) + '/' + index) ? true : false
         })
       }
       CALENDAR.push(week);
@@ -186,7 +192,9 @@ export class TimeUtils {
         dayNum: days[i].date,
         lunarDay: i18nCalendar.get("date") === 1 ? TimeUtils.lunarMonthToChinese(i18nCalendar.get("month") + 1) :
         TimeUtils.lunarDayToChinese(i18nCalendar.get("date")),
-        dayInfo: new DayInfo(days[i].year, days[i].month, days[i].date, 0)
+        dayInfo: new DayInfo(days[i].year, days[i].month, days[i].date, 0),
+        isShowSchedulePoint: CommonData.SCHEDULE_ARRAY.includes(days[i].year + '/' + days[i].month + '/' +
+        days[i].date) ? true : false
       })
     }
     CALENDAR.push(week);
@@ -339,5 +347,34 @@ export class TimeUtils {
     // 将天数差转换为周数，向下取整得到完整的周数
     const DIFF_WEEKS = Math.floor(DIFF_DAYS / Constants.DAYS_IN_WEEK);
     return -DIFF_WEEKS;
+  }
+
+  /**
+   * 开始时间和结束时间涉及多日时，支持在月视图和周视图中显示添加的多日日程点
+   * @param startDate 开始时间
+   * @param endDate 结束时间
+   */
+  static addSchedule(startDate: Date, endDate: Date) {
+    // 当前日期设置为开始日期
+    let currentDateTime = new Date(startDate);
+    let endDateTime = new Date(endDate);
+    // 使用 while 循环遍历日期范围
+    while (currentDateTime <= endDateTime) {
+      // 只保留日期部分，格式化为 yyyy/MM/dd
+      let scheduleTime =
+        currentDateTime.toLocaleDateString("zh-CN", { year: 'numeric', month: '2-digit', day: '2-digit' })
+          .replace(/\//g, '/');
+      // 将生成的字符串中的月份和日期部分的零去掉（如果有的话）
+      let parts = scheduleTime.split('/');
+      // 去掉日期前的零（如果有的话）
+      let formattedMonth = parts[1].replace(/^0/, '');
+      let formattedDay = parts[2].replace(/^0/, '');
+      scheduleTime = `${parts[0]}/${formattedMonth}/${formattedDay}`;
+      // 将当前日期加一天
+      currentDateTime.setDate(currentDateTime.getDate() + 1);
+      if (!CommonData.SCHEDULE_ARRAY.includes(scheduleTime)) {
+        CommonData.SCHEDULE_ARRAY.push(scheduleTime);
+      }
+    }
   }
 }

@@ -17,7 +17,7 @@ import worker, { ThreadWorkerGlobalScope, MessageEvents, ErrorEvent } from '@oho
 import { BusinessError } from '@ohos.base';
 import fs from '@ohos.file.fs';
 import zlib from '@ohos.zlib'; // 引入Zip解压模块
-import { logger } from '@ohos/base';
+import { logger } from '../utils/Logger';
 
 const TAG: string = 'DecompressFileWorker';
 

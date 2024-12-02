@@ -76,14 +76,14 @@ export struct PublishMultimediaUpdates {
     // 加载toolbar数据
     this.toolbarList.push({
       content: $r('app.string.toolbarList_home'),
-      icon: $r('sys.media.ohos_ic_public_video'),
+      icon: $r('app.media.backgroundblur_main_normal'),
       action: () => {
       },
       state: ItemState.ACTIVATE
     })
     this.toolbarList.push({
       content: $r('app.string.toolbarList_discover'),
-      icon: $r('sys.media.ohos_ic_public_video'),
+      icon: $r('app.media.backgroundblur_find_normal'),
       action: () => {
         promptAction.showToast({
           message: $r('app.string.publish_multimedia_updates_other_function'),
@@ -92,7 +92,7 @@ export struct PublishMultimediaUpdates {
     })
     this.toolbarList.push({
       content: $r('app.string.toolbarList_Super_Group'),
-      icon: $r('sys.media.ohos_ic_public_email'),
+      icon: $r('app.media.backgroundblur_hot_normal'),
       action: () => {
         promptAction.showToast({
           message: $r('app.string.publish_multimedia_updates_other_function'),
@@ -197,7 +197,7 @@ export struct PublishMultimediaUpdates {
           }
         })
       MenuItem({
-        startIcon: $r("sys.media.ohos_ic_public_video"),
+        startIcon: $r("app.media.camera"),
         content: $r('app.string.publish_multimedia_updates_review')
       })
         .onClick(() => {

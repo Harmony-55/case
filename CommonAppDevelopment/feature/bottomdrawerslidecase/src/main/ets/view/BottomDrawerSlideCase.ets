@@ -20,6 +20,7 @@ import { SettingItem } from '../utils/dataSource';
 import { CommonConstants } from '../constants/CommonConstants';
 import promptAction from '@ohos.promptAction';
 import { logger } from '../utils/Logger';
+import { common } from '@kit.AbilityKit';
 
 /**
  * 功能描述: 本示例主要介绍了利用List实现底部抽屉滑动效果场景，并将界面沉浸式（全屏）显示，及背景地图可拖动
@@ -63,7 +64,8 @@ export struct BottomDrawerSlideCase {
 
   aboutToAppear(): void {
     // 初始化窗口管理model
-    const windowStage: window.WindowStage | undefined = AppStorage.get('windowStage');
+    let context = getContext() as common.UIAbilityContext
+    const windowStage: window.WindowStage | undefined = context.windowStage;
 
     // 没有windowStage将无法执行下列逻辑
     if (!windowStage) {
@@ -92,11 +94,6 @@ export struct BottomDrawerSlideCase {
 
     // 底部list初始显示高度
     this.listHeight = this.firstListItemHeight;
-  }
-
-  aboutToDisappear(): void {
-    // 关闭沉浸模式
-    this.windowModel.setMainWindowImmersive(false);
   }
 
   build() {

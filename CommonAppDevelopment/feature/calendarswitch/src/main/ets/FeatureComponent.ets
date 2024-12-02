@@ -18,7 +18,9 @@ import { CustomCalendarSamplePage } from "./pages/CustomCalendarSample";
 @AppRouter({ name: "calendarswitch/CustomCalendarSample" })
 @Component
 export struct CustomCalendarSample {
+  // 是否作为插件使用标志位。传false用于适配折叠屏全屏状态cases工程分段按钮。CustomCalendarSamplePage不传参或传true用于插件化。
+  private isPlugin: boolean = false;
   build() {
-    CustomCalendarSamplePage();
+    CustomCalendarSamplePage({ isPlugin: this.isPlugin });
   }
 }
