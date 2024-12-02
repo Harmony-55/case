@@ -171,6 +171,10 @@
     {
       "name": "ohos_id_elements_margin_vertical_m",
       "value": "8"
+    },
+    {
+      "name": "grid_exchange_sort_item_width",
+      "value": "20%"
     }
   ]
 }
