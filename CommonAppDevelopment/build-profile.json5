@@ -24,21 +24,6 @@
       {
         "name": "release"
       }
-    ],
-    "signingConfigs": [
-      {
-        "name": "default",
-        "type": "HarmonyOS",
-        "material": {
-          "certpath": "C:\\Users\\l30039742\\.ohos\\config\\default_CommonAppDevelopment_LHuo4UrHCg5mxmcQSr9-nN8dRxlqBEGV55P3wAaGS2s=.cer",
-          "storePassword": "0000001BBC457FD15FB2A53DC7EFA38C9C79A5F3491AC8D194CBAB4CC6D9B0D818C1E64855218E53159E52",
-          "keyAlias": "debugKey",
-          "keyPassword": "0000001BB29EA05D9B0D744A35BDA2E1E0FD7FD44A61D18838D91F9009849E51307FE4D38A0A5D0207D41B",
-          "profile": "C:\\Users\\l30039742\\.ohos\\config\\default_CommonAppDevelopment_LHuo4UrHCg5mxmcQSr9-nN8dRxlqBEGV55P3wAaGS2s=.p7b",
-          "signAlg": "SHA256withECDSA",
-          "storeFile": "C:\\Users\\l30039742\\.ohos\\config\\default_CommonAppDevelopment_LHuo4UrHCg5mxmcQSr9-nN8dRxlqBEGV55P3wAaGS2s=.p12"
-        }
-      }
     ]
   },
   "modules": [
@@ -374,7 +359,7 @@
     },
     {
       "name": "effectkit",
-      "srcPath": "./feature/effectKit"
+      "srcPath": "./feature/effectkit"
     },
     {
       "name": "voicerecordynamiceffect",
