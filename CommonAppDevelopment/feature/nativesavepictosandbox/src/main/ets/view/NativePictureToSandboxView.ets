@@ -56,6 +56,7 @@ export struct NativePictureToSandboxViewComponent {
         .width('30%')
         Column() {
           Button($r('app.string.nativesavepictosandbox_tbn_InternetPicture'))
+            .id('btn_save_internet_pic')
             .onClick(() => {
               // TODO：知识点：通过Native暴露的接口saveImageOfInternetCallback接口获取下载的网络图片保存在沙箱中的路径
               testNapi.saveImageOfInternetCallback(this.internetPicUrl, this.fileDir, this.internetSandBoxFileName, ((result: string) => {
@@ -80,6 +81,7 @@ export struct NativePictureToSandboxViewComponent {
             .textAlign(TextAlign.Start)
             .align(Alignment.Start)
           Text(this.internetSandBoxPath)
+            .id('txt_internet_sandbox_path')
             .align(Alignment.Start)
             .margin($r('app.integer.nativesavepictosandbox_margin'))
             .fontSize($r('app.integer.nativesavepictosandbox_font_size_14'))
@@ -110,6 +112,7 @@ export struct NativePictureToSandboxViewComponent {
         .width('30%')
         Column() {
           Button($r('app.string.nativesavepictosandbox_tbn_RawFilePicture'))
+            .id('btn_save_rawfile_pic')
             .onClick(() => {
               // TODO：知识点：通过Native暴露的接口saveImageOfRawfileCallback接口获取rawfile中图片保存在沙箱中的路径
               testNapi.saveImageOfRawfileCallback(this.resMgr, this.rawfilePicPath, this.fileDir, ((result: string) => {
@@ -134,6 +137,7 @@ export struct NativePictureToSandboxViewComponent {
             .textAlign(TextAlign.Start)
             .align(Alignment.Start)
           Text(this.rawfileSandBoxPath)
+            .id('txt_rawfile_sandbox_path')
             .align(Alignment.Start)
             .margin($r('app.integer.nativesavepictosandbox_margin'))
             .fontSize($r('app.integer.nativesavepictosandbox_font_size_14'))

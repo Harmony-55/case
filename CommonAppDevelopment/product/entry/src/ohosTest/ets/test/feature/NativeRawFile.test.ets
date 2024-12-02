@@ -44,13 +44,13 @@ export default function nativerawfileTest() {
     await driver.delayMs(500);
     // 获取读取结果
     const resultComponent = await driver.findComponent(ON.id('readResult'));
-    let readResult: string = await resultComponent!.getText();
+    const readResult: string = await resultComponent!.getText();
     await driver.delayMs(100);
 
     // 根据输入条件计算预期结果
-    let expectRusult = rawFileContent.slice(startPos, startPos + readLen);
+    const expectResult: string = rawFileContent.slice(startPos, startPos + readLen);
     // 判断读取结果符合预期结果
-    expect(readResult).assertEqual(expectRusult);
+    expect(readResult).assertEqual(expectResult);
 
     // 退出输入法
     await driver.pressBack();
