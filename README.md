@@ -466,7 +466,7 @@ HarmonyOS上不支持.9资源文件进行安全拉伸。作为替代方案，本
 #### 105.网格元素交换案例（0426更新）
 
 直接进行交换和删除元素会给用户带来不好的体验效果，因此需要在此过程中注入一些特色的动画来提升体验效果，本案例通过Grid组件、attributeModifier、以
-及animateTo函数实现了拖拽动画和删除动画。[详细说明文档](./CommonAppDevelopment/feature/gridexchange/README.md)
+及animateTo函数实现了拖拽动画，删除动画和添加时的位移动画。[详细说明文档](./CommonAppDevelopment/feature/gridexchange/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/grid_exchange.gif" width="200">
 
