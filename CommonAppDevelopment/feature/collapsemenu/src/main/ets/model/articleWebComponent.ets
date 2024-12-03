@@ -21,12 +21,16 @@ import web_webview from '@ohos.web.webview';
 export struct ArticleWebComponent {
   controller: web_webview.WebviewController = new web_webview.WebviewController();
   @StorageLink('articleWebUrl') webUri: string = ''
+  @StorageLink('avoidAreaTopToModule') avoidAreaTopToModule: number = 0;
 
   build() {
-    Web({ src: this.webUri, controller: this.controller })
-      .width('100%')
-      .height('100%')
-      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
-      
+    Column() {
+      Web({ src: this.webUri, controller: this.controller })
+        .width('100%')
+        .height('100%')
+        .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
+    }
+    .padding({ top: px2vp(this.avoidAreaTopToModule) })
+    .backgroundColor('#303643')
   }
 }

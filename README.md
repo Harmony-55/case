@@ -466,7 +466,7 @@ HarmonyOS上不支持.9资源文件进行安全拉伸。作为替代方案，本
 #### 105.网格元素交换案例（0426更新）
 
 直接进行交换和删除元素会给用户带来不好的体验效果，因此需要在此过程中注入一些特色的动画来提升体验效果，本案例通过Grid组件、attributeModifier、以
-及animateTo函数实现了拖拽动画和删除动画。[详细说明文档](./CommonAppDevelopment/feature/gridexchange/README.md)
+及animateTo函数实现了拖拽动画，删除动画和添加时的位移动画。[详细说明文档](./CommonAppDevelopment/feature/gridexchange/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/grid_exchange.gif" width="200">
 
@@ -618,9 +618,9 @@ OhosVideoCache是一个支持边播放边缓存的库，只需要将音视频的
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/card_swiper_animation.gif" width="200">
 
-#### 79.Web组件预览PDF文件实现案例（0326更新）
+#### 79.Web组件预览PDF文件实现案例（1130更新）
 
-本案例通过Web组件实现预览本地PDF文件和预览网络PDF文件，代码为Tabs容器组件包含了两个独立的TabContent子组件，分别标示为预览本地PDF文件和预览网络PDF文件。每个子组件内部构建一个Web组件。第一个Web组件利用resource协议关联本地PDF文件路径以预览本地存储的PDF资源；第二个Web组件则通过配置网络链接属性，实现从互联网加载并预览远程PDF文件内容。[详细说明文档](./CommonAppDevelopment/feature/webpdfviewer/README.md)
+本案例通过Web组件实现预览PDF文件和Office文件，代码为Tabs组件包含4个页签，分别为预览本地PDF，远程PDF，远程Excel和远程PPT。每个子组件内部构建一个Web组件。通过web组件实现PDF和Office文件的预览效果。[详细说明文档](./CommonAppDevelopment/feature/webpdfviewer/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/web_pdf_viewer.gif" width="200">
 
