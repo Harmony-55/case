@@ -1,3 +1,18 @@
+/*
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 import { Driver, ON } from "@kit.TestKit";
 import { expect, it } from "@ohos/hypium";
 import searchCaseClickIn from "../common/SearchCaseClickIn.test";
@@ -44,13 +59,13 @@ export default function nativerawfileTest() {
     await driver.delayMs(500);
     // 获取读取结果
     const resultComponent = await driver.findComponent(ON.id('readResult'));
-    let readResult: string = await resultComponent!.getText();
+    const readResult: string = await resultComponent!.getText();
     await driver.delayMs(100);
 
     // 根据输入条件计算预期结果
-    let expectRusult = rawFileContent.slice(startPos, startPos + readLen);
+    const expectResult: string = rawFileContent.slice(startPos, startPos + readLen);
     // 判断读取结果符合预期结果
-    expect(readResult).assertEqual(expectRusult);
+    expect(readResult).assertEqual(expectResult);
 
     // 退出输入法
     await driver.pressBack();

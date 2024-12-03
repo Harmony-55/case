@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 
+import { deviceInfo } from '@kit.BasicServicesKit';
 import pageFlipTest from './feature/PageFlip.test';
 import customAddressPickerTest from './feature/CustomAddressPicker.test';
 import { customAnimationTabTest } from './feature/CustomAnimationTab.test';
@@ -30,12 +31,22 @@ import hiLogMonitorManagementTest from './feature/HiLogMonitorManagement.test';
 import bottomDrawerSlideCaseTest from './feature/BottomDrawerSlideCase.test';
 import bottomPanelSlideTest from './feature/BottomPanelSlide.test';
 import nativerawfileTest from './feature/NativeRawFile.test';
+import navigationParameterTransferTest from './feature/navigationparametertransfer.test';
+import nativeSavePicToSandboxTest from './feature/nativesavepictosandbox.test';
 import gridExchangeTest from './feature/GridExchange.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+
+  if (deviceInfo.abiList.includes('arm64-v8a')) {
+    // Native保存图片到应用沙箱
+    nativeSavePicToSandboxTest();
+  }
+  // Navigation页面跳转对象传递案例
+  navigationParameterTransferTest();
+
   // 阅读翻页方式案例
   pageFlipTest();
   // 底部抽屉滑动效果案例
