@@ -38,6 +38,7 @@ export struct KeyboardAvoid {
       '第九条数据', '第十条数据', '第十一条数据', '第十二条数据'];
   @State isLiftUpShow: boolean = true;
   @State isScalingShow: boolean = false;
+  @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
   private scrollerForLiftUp: Scroller = new Scroller();
   private scrollerForScaling: Scroller = new Scroller();
   private dataSource: KeyboardDataSource = new KeyboardDataSource(this.contentData);
@@ -217,8 +218,8 @@ export struct KeyboardAvoid {
       }
       .justifyContent(FlexAlign.SpaceAround)
       .width($r('app.string.key_board_components_weight'))
-      .padding({ bottom: $r('app.integer.key_board_scenes_tab_bar_image_more_row_margin') })
     }
+    .padding({ bottom: px2vp(this.avoidAreaBottomToModule) })
     .width($r('app.string.key_board_components_weight'))
     .height($r('app.string.key_board_components_height'))
     .onClick(() => {

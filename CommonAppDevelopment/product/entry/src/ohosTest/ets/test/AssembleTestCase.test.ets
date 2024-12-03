@@ -33,6 +33,7 @@ import bottomPanelSlideTest from './feature/BottomPanelSlide.test';
 import nativerawfileTest from './feature/NativeRawFile.test';
 import navigationParameterTransferTest from './feature/navigationparametertransfer.test';
 import nativeSavePicToSandboxTest from './feature/nativesavepictosandbox.test';
+import gridExchangeTest from './feature/GridExchange.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
@@ -58,6 +59,8 @@ export default function assembleTestCase() {
   hiLogMonitorManagementTest();
   // 自定义地址选择案例
   customAddressPickerTest();
+  // 网格元素交换案例
+  gridExchangeTest();
   // 纵向横向列表联动
   verticalHorizontalLinkageTest();
   // 视频悬浮窗
