@@ -1,0 +1,71 @@
+/*
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+import { expect, it } from '@ohos/hypium';
+import { Driver, ON, Component } from '@ohos.UiTest';
+import { logger } from '@ohos/base';
+import searchCaseClickIn from '../common/SearchCaseClickIn.test';
+
+const CASE: string = 'ComponentStack'; // 案例名称
+const TAG: string = '[ComponentStack_Test]';
+
+/**
+ * 【滚动吸顶效果实现案例】自动化测试用例
+ * 1. 向上滑动列表，搜索框有吸顶效果且按钮功能区有动画效果
+ * 2. 向下滑动列表，界面恢复
+ */
+export default function componentStackTest() {
+  // 引入common文件中通用脚本
+  searchCaseClickIn('滚动吸顶效果实现案例');
+
+  it(CASE, 0, async (done: Function) => {
+    let driver = Driver.create();
+
+    await driver.assertComponentExist(ON.id('component_stack_search'));
+    let searchBefore: Component = await driver.findComponent(ON.id('component_stack_search'));
+    // 获取搜索框的高度
+    const searchHeightBefore = (await searchBefore.getBounds()).bottom - (await searchBefore.getBounds()).top;
+    // 判断搜索框的高度是否为起始值100
+    expect(searchHeightBefore).assertEqual(Math.ceil(vp2px(100)));
+
+    // 向上滑动
+    logger.info(TAG, `${CASE}_Scroll begin`);
+    await driver.swipe(200, 1800, 200, 1000, 1000);
+    logger.info(TAG, `${CASE}_Scroll end`);
+    await driver.delayMs(1000);
+
+    // 横向排版的图标快捷栏出现
+    await driver.assertComponentExist(ON.id('horizontal_list'));
+
+    await driver.assertComponentExist(ON.id('component_stack_search'));
+    let searchAfter: Component = await driver.findComponent(ON.id('component_stack_search'));
+    // 获取搜索框的高度
+    const searchHeightAfter = (await searchAfter.getBounds()).bottom - (await searchAfter.getBounds()).top;
+    // 判断搜索框的高度是否为滑动后值70
+    expect(searchHeightAfter).assertEqual(Math.ceil(vp2px(70)));
+
+    // 向下滑动
+    logger.info(TAG, `${CASE}_Scroll begin`);
+    await driver.swipe(200, 1000, 200, 1800, 1000);
+    logger.info(TAG, `${CASE}_Scroll end`);
+    await driver.delayMs(1000);
+
+    // 退出页面
+    await driver.pressBack();
+    await driver.delayMs(1000);
+
+    done()
+  })
+}

@@ -24,14 +24,14 @@ import { Driver } from '@ohos.UiTest';
  */
 export default function multipleEnterAndExit(caseName: string, count: number) {
   let driver = Driver.create();
-  it(caseName + '_MultipleFind', 0, async (done: Function) => {
-    for (let index = 0; index < count; index++) {
-      searchCaseClickIn(caseName)
+  for (let index = 0; index < count; index++) {
+    searchCaseClickIn(caseName)
 
+    it(caseName + '_MultipleFind', 0, async (done: Function) => {
       // 退出页面
       await driver.pressBack();
-      await driver.delayMs(1000);
-    }
-    done()
-  })
+      await driver.delayMs(2000);
+      done()
+    })
+  }
 }

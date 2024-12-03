@@ -114,6 +114,7 @@ export struct AddressBookDetail {
           .width($r('app.integer.operate_rdb_in_taskpool_button_right_width'))
           .height($r('app.integer.operate_rdb_in_taskpool_button_right_height'))
       }
+      .id('taskpool_button_more')
       .backgroundColor(Color.White)
       .height($r('app.integer.operate_rdb_in_taskpool_button_right_back_ground_height'))
       .onClick(() => {
