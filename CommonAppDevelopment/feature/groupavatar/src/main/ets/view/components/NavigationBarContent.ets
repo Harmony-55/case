@@ -47,6 +47,7 @@ export struct NavigationBarContent {
         content: $r('app.string.group_avatar_menu_title_pay')
       })
     }
+    .id('group_avatar_menu')
     .backgroundColor($r('app.color.group_avatar_menu_background_color'))
     .fontColor($r('app.color.group_avatar_menu_font_color'))
     .font({ size: 14 })
@@ -90,12 +91,14 @@ export struct NavigationBarContent {
       Column() {
         if (this.isMenu) {
           Image($r("app.media.group_avatar_add_normal"))
+            .id('group_avatar_menu_button')
             .width($r('app.integer.group_avatar_navigation_icon_size'))
             .height($r('app.integer.group_avatar_navigation_icon_size'))
             .bindMenu(this.menuComponent())
         }
       }.width($r('app.integer.group_avatar_navigation_icon_column_width'))
     }
+    .id('group_avatar_title_bar')
     .height($r('app.integer.group_avatar_navigation_icon_column_height'))
     .width($r('app.string.group_avatar_full_size'))
     .backgroundColor($r('app.color.group_avatar_navigation'))
