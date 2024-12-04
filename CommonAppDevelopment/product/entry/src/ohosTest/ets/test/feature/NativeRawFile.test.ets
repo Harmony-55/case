@@ -20,7 +20,7 @@ import searchCaseClickIn from "../common/SearchCaseClickIn.test";
 /**
  * 【预加载so并读取RawFile文件】自动化测试用例
  */
-export default function nativerawfileTest() {
+export default function nativeRawfileTest() {
   // 引入common文件中通用脚本,进入要验证的案例
   searchCaseClickIn('预加载so并读取RawFile文件');
 

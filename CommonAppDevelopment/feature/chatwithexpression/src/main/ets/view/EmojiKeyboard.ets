@@ -41,6 +41,7 @@ export struct EmojiKeyboard {
             lastEmojiData: this.lastEmojiData
           })
         }
+        .id('faceGridId')
       })
     }
     .maxCount(FaceGridConstants.GRID_MAX_COUNT)

@@ -38,6 +38,7 @@ export struct EmojiDetail {
       Image(this.EmojiItem?.imgSrc)
         .width(FaceGridConstants.EMOJI_IMAGE_SIZE * 2) // 2, 放大两倍
         .height(FaceGridConstants.EMOJI_IMAGE_SIZE * 2) // 2, 放大两倍
+        .id('popupImage')
       Text(this.EmojiItem?.meaning)
     }
     .justifyContent(FlexAlign.SpaceAround)
@@ -48,6 +49,7 @@ export struct EmojiDetail {
     Image(this.EmojiItem!.imgSrc)
       .width(FaceGridConstants.EMOJI_IMAGE_SIZE)
       .height(FaceGridConstants.EMOJI_IMAGE_SIZE)
+      .id('detailId')
       .onClick(() => {
         // TODO 知识点：将表情添加到输入框中
         this.controllerRich!.addImageSpan(this.EmojiItem!.imgSrc, {
