@@ -30,10 +30,12 @@ import verticalHorizontalLinkageTest from './feature/VerticalHorizontalLinkage.t
 import hiLogMonitorManagementTest from './feature/HiLogMonitorManagement.test';
 import bottomDrawerSlideCaseTest from './feature/BottomDrawerSlideCase.test';
 import bottomPanelSlideTest from './feature/BottomPanelSlide.test';
-import nativerawfileTest from './feature/NativeRawFile.test';
+import nativeRawfileTest from './feature/NativeRawFile.test';
 import navigationParameterTransferTest from './feature/navigationparametertransfer.test';
 import nativeSavePicToSandboxTest from './feature/nativesavepictosandbox.test';
 import gridExchangeTest from './feature/GridExchange.test';
+import chatWithExpressionTest from './feature/ChatWithExpression.test';
+import imageMosaicTest from './feature/ImageMosaic.test';
 import multipleFilesDownloadTest from './feature/MultipleFilesDownload.test';
 import akiUsePracticeTest from './feature/AkiUsePractice.test';
 
@@ -41,7 +43,10 @@ import akiUsePracticeTest from './feature/AkiUsePractice.test';
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
-
+  // 图片编辑实现马赛克效果
+  imageMosaicTest();
+  // 表情聊天案例
+  chatWithExpressionTest();
   if (deviceInfo.abiList.includes('arm64-v8a')) {
     // Native保存图片到应用沙箱
     nativeSavePicToSandboxTest();
@@ -56,7 +61,7 @@ export default function assembleTestCase() {
   // 底部面板嵌套列表滑动案例
   bottomPanelSlideTest();
   // 预加载so并读取RawFile文件
-  nativerawfileTest();
+  nativeRawfileTest();
   // 监听HiLog日志实现测试用例验证
   hiLogMonitorManagementTest();
   // 自定义地址选择案例

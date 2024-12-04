@@ -221,6 +221,7 @@ export struct ImageMosaicViewComponent {
     Column() {
       Row() {
         Image(this.pixelMapSrc).objectFit(ImageFit.Fill)
+          .id('img_mosaic')
       }.width($r('app.string.mosaic_percent_100'))
       .height(this.displayHeight)
       .backgroundColor(Color.White)
@@ -251,6 +252,7 @@ export struct ImageMosaicViewComponent {
       )
 
       Button($r('app.string.mosaic_btn_restore'))
+        .id('btn_restore_pic')
         .fontSize($r('app.integer.image_mosaic_font_size')).width($r('app.string.mosaic_percent_50'))
         .margin({ top: $r('app.integer.image_mosaic_padding') })
         .onClick(async () => {
