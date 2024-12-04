@@ -34,11 +34,14 @@ import nativerawfileTest from './feature/NativeRawFile.test';
 import navigationParameterTransferTest from './feature/navigationparametertransfer.test';
 import nativeSavePicToSandboxTest from './feature/nativesavepictosandbox.test';
 import gridExchangeTest from './feature/GridExchange.test';
+import keyboardAvoidTest from './feature/KeyboardAvoid.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  // 组件随软键盘弹出避让案例
+  keyboardAvoidTest();
 
   if (deviceInfo.abiList.includes('arm64-v8a')) {
     // Native保存图片到应用沙箱
