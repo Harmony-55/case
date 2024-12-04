@@ -13,13 +13,22 @@
  * limitations under the License.
  */
 
-import { TabBarDataType } from './DataType';
+import { TabBarInfo } from './DataType';
 
 // TarBar数据
-export const TABINFO: TabBarDataType[] = [
-  new TabBarDataType(0, $r('app.string.custom_tab_home'), $r("app.media.custom_tab_tabBarMain"), $r("app.media.custom_tab_home")),
-  new TabBarDataType(1, $r('app.string.custom_tab_news'), $r("app.media.custom_tab_new_selected"), $r("app.media.custom_tab_new")),
-  new TabBarDataType(2, $r('app.string.custom_tab_community'), $r("app.media.custom_tab_community_selected"), $r("app.media.custom_tab_community")),
-  new TabBarDataType(3, $r('app.string.custom_tab_shopping_cart'), $r("app.media.custom_tab_cart_selected"), $r("app.media.custom_tab_cart")),
-  new TabBarDataType(4, $r('app.string.custom_tab_mine'), $r("app.media.custom_tab_user_selected"), $r("app.media.custom_tab_user")),
-];
+export const TAB_INFO: TabBarInfo[] = [
+  new TabBarInfo(0, $r('app.string.custom_tab_home'), $r("app.media.custom_tab_home_selected"),
+    $r("app.media.custom_tab_home"), $r('app.color.custom_tab_selected_text_color'),
+    $r('app.color.custom_tab_text_color')),
+  new TabBarInfo(1, $r('app.string.custom_tab_news'), $r("app.media.custom_tab_new_selected"),
+    $r("app.media.custom_tab_new"), $r('app.color.custom_tab_selected_text_color'),
+    $r('app.color.custom_tab_text_color')),
+  new TabBarInfo(2, $r("app.string.custom_tab_video"), $r("app.media.custom_tab_video_selected"),
+    $r("app.media.custom_tab_video"), $r('app.color.custom_tab_selected_text_color'),
+    $r('app.color.custom_tab_text_color')),
+  new TabBarInfo(3, $r("app.string.custom_tab_friend"), $r("app.media.custom_tab_friend_selected"),
+    $r("app.media.custom_tab_friend"), $r('app.color.custom_tab_selected_text_color'),
+    $r('app.color.custom_tab_text_color')),
+  new TabBarInfo(4, $r('app.string.custom_tab_mine'), $r("app.media.custom_tab_user_selected"),
+    $r("app.media.custom_tab_user"), $r('app.color.custom_tab_selected_text_color'),
+    $r('app.color.custom_tab_text_color'))];

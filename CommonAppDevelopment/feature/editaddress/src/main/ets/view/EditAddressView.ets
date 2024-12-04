@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { Cascade } from '../model/Cascade';
 import { Address, Label } from '../model/Address';
 import { promptAction } from '@kit.ArkUI';
@@ -25,33 +24,19 @@ const SPACE_THIRTY = 70; // 标题字体间距值
 const PHONE_NUMBER_LENGTH = 11; // 最大输入字符数
 
 /**
- * 地址信息模块每条输入框的标签名
- * 格式：收件人*,手机号*
- */
-@Builder
-function label(params: Label) {
-  Text() {
-    Span(params.labelName)
-      .fontColor(Color.Black)
-      .fontSize(CommonConstants.LABEL_NAME_FONTSIZE)
-      .fontWeight(CommonConstants.LABEL_FONT_WEIGHT)
-    Span("*")
-      .fontColor($r('app.color.editaddress_editaddress_save_bgc_color'))
-      .fontSize(CommonConstants.LABEL_FONTSIZE)
-  }.textAlign(TextAlign.Start)
-}
-
-/**
+ * 功能描述: 本示例通过使用TextPicker滑动选择文本内容组件实现三级联动选择省市区，并回填到输入框
+ *
+ * 推荐场景: 需要填写地址的场景，如：快递收获地址选择等
+ *
+ * 核心组件:
+ * 1. EditAddressView.halfModalLogin
+ *
  * 实现步骤：
- * 通过使用TextPicker滑动选择文本内容组件实现三级联动选择省市区，并回填到输入框。
- * 1. 通过给TextInput组件绑定半模态转场，与TextPicker组件结合，实现点击所在地区的输入框时，弹出半模态页面里选择省市区的样式。
- * 2. 定义省市区的json格式数据存放在文件中，通过在aboutToAppear()中调用loadRegion()，从文件中读取省市区json数据。
+ * 1. 通过给TextInput组件绑定半模态转场，与TextPicker组件结合，实现点击所在地区的输入框时，弹出半模态页面里选择省市区的样式
+ * 2. 定义省市区的json格式数据存放在文件中，通过在aboutToAppear()中调用loadRegion()，从文件中读取省市区json数据
  * 3. 当滑动选中TextPicker文本内容后，通过.onChange((value: string | string[])触发回调，通过返回的当前选中项的索引值Index选中项数组对象进行循环处理，
- *    得到处理好的省市区字符串，点击"确认"时赋值给TextInput，完成回填。
- * TextPicker参考文档：
- * https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-basic-components-textpicker-V5
+ *    得到处理好的省市区字符串，点击"确认"时赋值给TextInput，完成回填
  */
-@AppRouter({ name: "editaddress/EditAddressView" })
 @Component
 export struct EditAddressView {
   @StorageLink('keyboardHeight') keyboardHeight: number = 0;
@@ -87,6 +72,7 @@ export struct EditAddressView {
   fileName: string = 'regionsdata.json';
   // 存放省市区数据
   cascade: Array<Cascade> = [];
+  @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
 
   aboutToAppear(): void {
     this.loadRegion();
@@ -101,7 +87,8 @@ export struct EditAddressView {
       getContext(this).resourceManager.getRawFileContent(this.fileName, (error: BusinessError, value: Uint8Array) => {
         let rawFile = value;
         let textDecoder = util.TextDecoder.create('utf-8', { ignoreBOM: true });
-        let retStr = textDecoder.decodeToString(rawFile, { stream: false }); // 再用@ohos.util (util工具函数)的TextDecoder给它解析出来
+        let retStr =
+          textDecoder.decodeToString(rawFile, { stream: false }); // 再用@ohos.util (util工具函数)的TextDecoder给它解析出来
         this.cascade = JSON.parse(retStr);
       })
     } catch (error) {
@@ -199,8 +186,7 @@ export struct EditAddressView {
       TextPicker({
         range: this.cascade,
         selected: this.addressForm.provinceArr
-      })
-      /**
+      })/**
        * TODO:知识点：滑动选中TextPicker文本内容后，触发onChange()回调。当显示文本或图片加文本列表时，value值为选中项中的文本值，当显示图片列表时，value值为空。
        * index为当前选中项的索引值。多列的情况，index为数组类型。
        * TextPicker参考文档：
@@ -210,16 +196,14 @@ export struct EditAddressView {
           if (index instanceof Array) {
             this.addressForm.provinceArr = index;
           }
-        })
-        // 设置所有选项中除了最上、最下及选中项以外的文本颜色、字号、字体粗细。
+        })// 设置所有选项中除了最上、最下及选中项以外的文本颜色、字号、字体粗细。
         .textStyle({
           color: $r('app.color.editaddress_textStyle_font_color'),
           font: {
             size: $r('app.string.editaddress_textStyle_font_size'),
             weight: FontWeight.Regular
           }
-        })
-        // 设置选中项的文本颜色、字号、字体粗细。
+        })// 设置选中项的文本颜色、字号、字体粗细。
         .selectedTextStyle({
           color: $r('app.color.editaddress_selectedTextStyle_font_color'),
           font: {
@@ -256,7 +240,10 @@ export struct EditAddressView {
                 .borderWidth(1)
                 .borderColor(this.isClicked ? $r('app.color.editaddress_editaddress_save_bgc_color') :
                 Color.Transparent)
-                .placeholderFont({ size: CommonConstants.PLACE_HOLDER_FONTSIZE, weight: CommonConstants.PLACE_HOLDER_FONT_WEIGHT })
+                .placeholderFont({
+                  size: CommonConstants.PLACE_HOLDER_FONTSIZE,
+                  weight: CommonConstants.PLACE_HOLDER_FONT_WEIGHT
+                })
                 .onChange((value: string) => {
                   this.addressForm.name = value;
                 })
@@ -290,10 +277,13 @@ export struct EditAddressView {
                   })
 
                 TextInput({ placeholder: $r('app.string.editaddress_phone_number'), text: this.addressForm.phone })
-                  .type(InputType.PhoneNumber) // 电话号码输入模式
+                  .type(InputType.PhoneNumber)// 电话号码输入模式
                   .backgroundColor(Color.Transparent)
                   .width($r('app.string.editaddress_textInput_width'))
-                  .placeholderFont({ size: CommonConstants.PLACE_HOLDER_FONTSIZE, weight: CommonConstants.PLACE_HOLDER_FONT_WEIGHT })
+                  .placeholderFont({
+                    size: CommonConstants.PLACE_HOLDER_FONTSIZE,
+                    weight: CommonConstants.PLACE_HOLDER_FONT_WEIGHT
+                  })
                   .onChange((value: string) => {
                     this.addressForm.phone = value;
                     if (value.length > PHONE_NUMBER_LENGTH) {
@@ -330,8 +320,10 @@ export struct EditAddressView {
                   .backgroundColor($r('app.color.editaddress_textInput_bgc_color'))
                   .borderRadius(CommonConstants.BORDER_RADIUS_THREE)
                   .enableKeyboardOnFocus(false)
-                  .placeholderFont({ size: CommonConstants.PLACE_HOLDER_FONTSIZE, weight: CommonConstants.PLACE_HOLDER_FONT_WEIGHT })
-                  /**
+                  .placeholderFont({
+                    size: CommonConstants.PLACE_HOLDER_FONTSIZE,
+                    weight: CommonConstants.PLACE_HOLDER_FONT_WEIGHT
+                  })/**
                    * TODO: 知识点: 通过bindSheet属性为组件绑定半模态页面，由于半模态必须绑定组件，
                    * 此处绑定TextInput组件配合TextPicker作为半模态展示。
                    * isPresent：是否显示半模态页面
@@ -390,7 +382,10 @@ export struct EditAddressView {
                   .height(CommonConstants.TEXT_INPUT_HEIGHT)
                   .contentType(ContentType.FULL_STREET_ADDRESS)
                   .enableAutoFill(true)
-                  .placeholderFont({ size: CommonConstants.PLACE_HOLDER_FONTSIZE, weight: CommonConstants.PLACE_HOLDER_FONT_WEIGHT })
+                  .placeholderFont({
+                    size: CommonConstants.PLACE_HOLDER_FONTSIZE,
+                    weight: CommonConstants.PLACE_HOLDER_FONT_WEIGHT
+                  })
                   .onChange((value: string) => {
                     this.addressForm.area = value;
                   })
@@ -486,8 +481,11 @@ export struct EditAddressView {
               .backgroundColor(Color.Transparent)
               .contentType(ContentType.FULL_STREET_ADDRESS)
               .enableAutoFill(true)
-              .placeholderFont({ size: CommonConstants.PLACE_HOLDER_FONTSIZE, weight: CommonConstants.PLACE_HOLDER_FONT_WEIGHT })
-              .padding({ left: 0, top: 12 }) // 此处left：0表示光标顶格输入
+              .placeholderFont({
+                size: CommonConstants.PLACE_HOLDER_FONTSIZE,
+                weight: CommonConstants.PLACE_HOLDER_FONT_WEIGHT
+              })
+              .padding({ left: 0, top: 12 })// 此处left：0表示光标顶格输入
               .height(CommonConstants.TEXT_AREA_HEIGHT)
               .onDidInsert((info: InsertValue) => {
                 this.addressString = info.insertValue;
@@ -557,8 +555,26 @@ export struct EditAddressView {
       .height(CommonConstants.ROW_HEIGHT)
       .width($r('app.string.editaddress_row_width'))
     }
+    .padding({ bottom: px2vp(this.avoidAreaBottomToModule) })
     .width($r('app.string.editaddress_column_width'))
     .height($r('app.string.editaddress_column_height'))
     .backgroundColor($r('app.color.editaddress_column_bgc_color'))
   }
+}
+
+/**
+ * 地址信息模块每条输入框的标签名
+ * 格式：收件人*,手机号*
+ */
+@Builder
+function label(params: Label) {
+  Text() {
+    Span(params.labelName)
+      .fontColor(Color.Black)
+      .fontSize(CommonConstants.LABEL_NAME_FONTSIZE)
+      .fontWeight(CommonConstants.LABEL_FONT_WEIGHT)
+    Span("*")
+      .fontColor($r('app.color.editaddress_editaddress_save_bgc_color'))
+      .fontSize(CommonConstants.LABEL_FONTSIZE)
+  }.textAlign(TextAlign.Start)
 }

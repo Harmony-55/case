@@ -37,6 +37,10 @@
       "value": 100
     },
     {
+      "name": "nav_destination_title_padding",
+      "value": 12
+    },
+    {
       "name": "swiper_width",
       "value": 353
     },
@@ -98,7 +102,7 @@
     },
     {
       "name": "nav_destination_title_text_width",
-      "value": 250
+      "value": 218
     },
     {
       "name": "swiper_image_foldable_padding1",
@@ -110,7 +114,7 @@
     },
     {
       "name": "nav_destination_title_text_foldable_width",
-      "value": 234
+      "value": 194
     },
     {
       "name": "advertising_page_gif_margin",
@@ -155,6 +159,58 @@
     {
       "name": "advertising_description_skip_borderRadius",
       "value": 18
+    },
+    {
+      "name": "widget_display_margin",
+      "value": 15
+    },
+    {
+      "name": "widget_name_fontsize",
+      "value": 18
+    },
+    {
+      "name": "widget_describe_fontsize",
+      "value": 15
+    },
+    {
+      "name": "search_component_search_foldable_padding1",
+      "value": 16
+    },
+    {
+      "name": "privacy_agreement_dialog_title_font_size",
+      "value": 18
+    },
+    {
+      "name": "privacy_agreement_dialog_title_font_margin",
+      "value": 16
+    },
+    {
+      "name": "privacy_agreement_dialog_content_font_size",
+      "value": 16
+    },
+    {
+      "name": "privacy_agreement_dialog_content_text_line_height",
+      "value": 22
+    },
+    {
+      "name": "privacy_agreement_dialog_content_column_margin",
+      "value": 20
+    },
+    {
+      "name": "privacy_agreement_dialog_confirm_button_width",
+      "value": 268
+    },
+    {
+      "name": "privacy_agreement_dialog_button_margin",
+      "value": 40
+    },
+    {
+      "name": "privacy_agreement_dialog_button_padding",
+      "value": 24
+    },
+    {
+      "name": "privacy_agreement_dialog_button_margin_left",
+      "value": 8
     }
   ]
 }

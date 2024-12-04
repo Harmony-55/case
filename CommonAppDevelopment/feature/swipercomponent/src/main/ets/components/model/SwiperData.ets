@@ -14,18 +14,37 @@
  */
 
 /**
- * 首页轮播图信息
+ * 轮播项信息
+ * @param imageSrc: 图片路径（必传参数）
+ * @param name: 轮播图标题名称
+ * @param appUri: 功能模块地址
+ * @param param: 跳转参数
  */
 export class SwiperData {
-  imageSrc: Resource;
+  imageSrc: ResourceStr;
   name: ResourceStr;
-  appUri: string;;
+  appUri: string;
   param: string;
 
-  constructor(imageSrc: Resource, name: ResourceStr, appUri: string, param?: string) {
+  constructor(imageSrc: ResourceStr, name?: ResourceStr, appUri?: string, param?: string) {
     this.imageSrc = imageSrc;
-    this.name = name;
-    this.appUri = appUri;
+    this.name = name === undefined ? '' : name;
+    this.appUri = appUri === undefined ? '' : appUri;
     this.param = param === undefined ? '' : param;
+  }
+}
+
+/**
+ * 轮播项视图类
+ * @param data: 轮播项数据
+ * @param contentBuilder: 轮播项视图组件
+ */
+export class SwiperItemViewType {
+  data: SwiperData;
+  contentBuilder: WrappedBuilder<[SwiperData]>;
+
+  constructor(data: SwiperData, contentBuilder: WrappedBuilder<[SwiperData]>) {
+    this.data = data;
+    this.contentBuilder = contentBuilder;
   }
 }

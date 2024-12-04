@@ -1,0 +1,78 @@
+/*
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+import pageFlipTest from './feature/PageFlip.test';
+import customAddressPickerTest from './feature/CustomAddressPicker.test';
+import { customAnimationTabTest } from './feature/CustomAnimationTab.test';
+import { expandTitleTest } from './feature/ExpandTitle.test';
+import databaseUpgradeTest from './feature/DataBaseUpgrade.test';
+import globalStateDialogTest from './feature/GlobalStateDialog.test';
+import immersiveViewTest from './feature/ImmersiveView.test';
+import imperativeViewTest from './feature/ImperativeView.test';
+import paintComponentTest from './feature/PaintComponent.test';
+import statusBarAnimationTest from './feature/StatusBarAnimation.test';
+import pipWindowTest from './feature/PipWindow.test';
+import votingComponentTest from './feature/VotingComponent.test';
+import verticalHorizontalLinkageTest from './feature/VerticalHorizontalLinkage.test';
+import hiLogMonitorManagementTest from './feature/HiLogMonitorManagement.test';
+import bottomDrawerSlideCaseTest from './feature/BottomDrawerSlideCase.test';
+import bottomPanelSlideTest from './feature/BottomPanelSlide.test';
+import nativerawfileTest from './feature/NativeRawFile.test';
+import gridExchangeTest from './feature/GridExchange.test';
+import groupAvatarTest from './feature/GroupAvatar.test';
+
+/**
+ * 主要功能：引入添加feature中编写的测试用例
+ */
+export default function assembleTestCase() {
+  // 群头像拼接案例
+  groupAvatarTest();
+  // 阅读翻页方式案例
+  pageFlipTest();
+  // 底部抽屉滑动效果案例
+  bottomDrawerSlideCaseTest();
+  // 底部面板嵌套列表滑动案例
+  bottomPanelSlideTest();
+  // 预加载so并读取RawFile文件
+  nativerawfileTest();
+  // 监听HiLog日志实现测试用例验证
+  hiLogMonitorManagementTest();
+  // 自定义地址选择案例
+  customAddressPickerTest();
+  // 网格元素交换案例
+  gridExchangeTest();
+  // 纵向横向列表联动
+  verticalHorizontalLinkageTest();
+  // 视频悬浮窗
+  pipWindowTest();
+  // 标题下拉案例
+  expandTitleTest();
+  // 自定义动效tab案例
+  customAnimationTabTest();
+  // 沉浸式适配案例
+  immersiveViewTest();
+  // 使用ArkUI的FrameNode扩展实现动态布局类框架
+  imperativeViewTest();
+  // 全局状态保留能力弹窗
+  globalStateDialogTest();
+  // 数据库版本升级案例
+  databaseUpgradeTest();
+  // 投票动效实现案例
+  votingComponentTest();
+  // 使用绘制组件实现自定义进度动画案例
+  paintComponentTest();
+  // 状态栏动画案例
+  statusBarAnimationTest();
+}

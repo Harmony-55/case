@@ -13,13 +13,14 @@
  * limitations under the License.
  */
 
-import { display } from '@kit.ArkUI';
+import { display, uiObserver, UIObserver } from '@kit.ArkUI';
 import { Callback } from '@ohos.base';
 import { AppRouter } from '@ohos/dynamicsrouter/Index';
-import CustomScanViewModel from '../viewmodel/CustomScanViewModel';
+import CustomScanViewModel, { ScanResults } from '../viewmodel/CustomScanViewModel';
 import CustomScanCameraComp from '../components/CustomScanCameraComp';
 import CustomScanCtrlComp from '../components/CustomScanCtrlComp';
 import CommonConstants from '../common/constants/CommonConstants';
+import { CommonTipsDialog } from '../components/CommonTipsDialog';
 
 /**
  * 二维码扫描页面
@@ -31,16 +32,19 @@ import CommonConstants from '../common/constants/CommonConstants';
 @Component
 export struct CustomScanPage {
   // 自定义扫码vm实例
-  private customScanVM: CustomScanViewModel = CustomScanViewModel.getInstance();
+  @Provide('customScanVM') customScanVM: CustomScanViewModel = CustomScanViewModel.getInstance();
   // 授权标志
+  @State scanResult: ScanResults = this.customScanVM.scanResult
   @State isGranted: boolean = false;
+  // 提示授权弹框
+  @State isDialogShow: boolean = false;
   // 通知Navigation组件隐藏导航栏
   @Consume('isFullScreen') isFullScreen: boolean;
   @State curFoldStatus: display.FoldStatus = 0;
   private screenW: number = px2vp(display.getDefaultDisplaySync().width);
-  private readonly DEVICESIZE: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
-  private callBack:Callback<display.FoldStatus> = async (curFoldStatus: display.FoldStatus) =>
-  {
+  private readonly DEVICESIZE: number =
+    600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
+  private callBack: Callback<display.FoldStatus> = async (curFoldStatus: display.FoldStatus) => {
     // 同一个状态重复触发不做处理
     if (this.curFoldStatus === curFoldStatus) {
       return;
@@ -49,24 +53,53 @@ export struct CustomScanPage {
     this.curFoldStatus = curFoldStatus;
     this.hideNavBar(this.curFoldStatus);
   }
+  dialogController: CustomDialogController = new CustomDialogController({
+    builder: CommonTipsDialog({
+      isDialogShow: this.isDialogShow
+    }),
+    autoCancel: false,
+    customStyle: false,
+    alignment: DialogAlignment.Center
+  });
+  listener: (info: uiObserver.RouterPageInfo) => void = (info: uiObserver.RouterPageInfo) => {
+    let routerInfo: uiObserver.RouterPageInfo | undefined = this.queryRouterPageInfo();
+    if (info.pageId == routerInfo?.pageId) {
+      if (info.state == uiObserver.RouterPageState.ON_PAGE_SHOW) {
+        this.onComponentShow();
+      } else if (info.state == uiObserver.RouterPageState.ON_PAGE_HIDE) {
+        this.onComponentHide();
+      }
+    }
+  }
 
   async aboutToAppear() {
-    // 进入窗口沉浸式
-    this.customScanVM.setMainWindowImmersive(true);
+    // 注册routerPage更新监听
+    let uiObserver: UIObserver = this.getUIContext().getUIObserver();
+    uiObserver.on('routerPageUpdate', this.listener);
     if (display.isFoldable()) {
       this.regDisplayListener();
     } else {
       if (this.screenW >= this.DEVICESIZE) {
+        // 进入窗口沉浸式
+        this.customScanVM.setMainWindowImmersive(true);
         this.navigationAnimation(true);
       } else {
         this.navigationAnimation(false);
       }
     }
+    this.onComponentShow()
+  }
+
+  /**
+   * 组件出现时执行，包括前后台切换
+   */
+  async onComponentShow() {
     // TODO：知识点：检测应用是否已被用户允许使用相机权限，未授权向申请授权
     const isGranted = await this.customScanVM.reqCameraPermission();
-    if (!isGranted) {
+    if (!isGranted && !this.isDialogShow) {
       // 用户未授权，给出提示
-      this.customScanVM.showPermissionDenied();
+      this.dialogController.open();
+      this.isDialogShow = true;
     }
     this.isGranted = isGranted;
   }
@@ -84,6 +117,8 @@ export struct CustomScanPage {
     if (status === display.FoldStatus.FOLD_STATUS_FOLDED) {
       this.navigationAnimation(false);
     } else {
+      // 进入窗口沉浸式
+      this.customScanVM.setMainWindowImmersive(true);
       this.navigationAnimation(true);
     }
   }
@@ -99,20 +134,33 @@ export struct CustomScanPage {
   }
 
   aboutToDisappear() {
-    // 退出窗口沉浸式
-    this.customScanVM.setMainWindowImmersive(false);
+    // 取消监听
+    let uiObserver: UIObserver = this.getUIContext().getUIObserver();
+    uiObserver.off('routerPageUpdate', this.listener);
     this.navigationAnimation(false);
     if (display.isFoldable()) {
       display.off('foldStatusChange', this.callBack);
     }
   }
 
+  /**
+   * 组件隐藏时执行
+   */
+  onComponentHide() {
+    this.isDialogShow = false;
+    this.dialogController.close();
+  }
+
+  initScan(): void {
+    this.customScanVM.initCustomScan();
+  }
+
   build() {
     Stack() {
       if (this.isGranted) {
         CustomScanCameraComp()
-        CustomScanCtrlComp({callBack:this.callBack})
       }
+      CustomScanCtrlComp({ callBack: this.callBack })
     }
     .alignContent(Alignment.Center)
     .width('100%')

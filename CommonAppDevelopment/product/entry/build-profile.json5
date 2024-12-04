@@ -104,7 +104,7 @@
           "@ohos/pageflip",
           "@ohos/videocache",
           "@ohos/iconmaincolor",
-          "@ohos/effectKit",
+          "@ohos/effectkit",
           "@ohos/highlightguide",
           "@ohos/wordrecognition",
           "@ohos/analogclock",
@@ -161,14 +161,27 @@
           "@ohos/h5cache",
           "@ohos/publishmultimediaupdates",
           "@ohos/keyboardavoid",
-          "@ohos/patternlock"
+          "@ohos/patternlock",
+          "@ohos/selecttextmenu",
+          "@ohos/shareimagepage",
+          "@ohos/immersive",
+          "@ohos/containernestedslide",
+          "@ohos/healthchart",
+          "@ohos/backgroundblur",
+          "@ohos/pipwindow",
+          "@ohos/clockin",
+          "@ohos/compressfile",
+          "@ohos/privacyagreement",
+          "@ohos/decodeheifimage",
+          "@ohos/videocreategif",
+          "@ohos/customaddresspicker"
         ]
       }
     }
   },
   "targets": [
     {
-      "name": "default",
+      "name": "phone_target",
       "runtimeOS": "HarmonyOS",
       "source": {
         // 定义stage模型中tablet版本target的pages源码文件，可根据需求选择区别于默认版本的源码文件。
@@ -200,6 +213,9 @@
           "./src/main/resources"
         ]
       }
+    },
+    {
+      "name": "ohosTest",
     }
   ]
 }

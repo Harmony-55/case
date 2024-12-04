@@ -34,12 +34,12 @@ export class ImageInfo {
 
 // HEIF图片资源链接
 export const heifUrls: string[] = [
-  "https://gitee.com/zkqcs/static-resource/raw/master/HEIC/image1.heic",
-  "https://gitee.com/zkqcs/static-resource/raw/master/HEIC/image2.heic",
-  "https://gitee.com/zkqcs/static-resource/raw/master/HEIC/image3.heic",
-  "https://gitee.com/zkqcs/static-resource/raw/master/HEIC/image4.heic",
-  "https://gitee.com/zkqcs/static-resource/raw/master/HEIC/image5.heic",
-  "https://gitee.com/zkqcs/static-resource/raw/master/HEIC/image6.heic",
+  "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/decodeheifimage/src/main/resources/base/media/image1.heic",
+  "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/decodeheifimage/src/main/resources/base/media/image2.heic",
+  "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/decodeheifimage/src/main/resources/base/media/image3.heic",
+  "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/decodeheifimage/src/main/resources/base/media/image4.heic",
+  "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/decodeheifimage/src/main/resources/base/media/image5.heic",
+  "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/decodeheifimage/src/main/resources/base/media/image6.heic",
 ];
 
 /**

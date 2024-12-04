@@ -18,7 +18,21 @@ import { CardInfo } from '../model/CardModel';
 import Constants from '../../utils/Constants';
 
 /**
- * 卡片组件的实现。
+ * 功能描述：
+ * 1. 展示当前图片缩略图和大图，通过 isPhotoShow 标志位判断展示大图或缩略图
+ * 2. 单击卡片图片，进入全屏模态页面，展示为大图; 再次单击图片，展示为缩略图
+ * 3. 按压卡片图片，图片卡片缩小为原始缩略图的90%，按压抬起后恢复
+ *
+ * 实现原理：
+ * 1. 通过Image组件展示当前卡片缩略图，并通过geometryTransition使用id参数绑定两个组件转场关系，实现一镜到底动画
+ * 2. 自定义photoShowBuilder组件实现图片全屏模态展示
+ * 2. 通过给Image组件bindContentCover绑定全屏模态页面，点击图片实现转场
+ *
+ * @param {CardInfo[]} [cardInfo] - 卡片数据集
+ * @param {number} [cardOffset] - 卡片偏移量
+ * @param {number} [cardIndex] - 当前卡片序号
+ * @param {number} [showingCard] - Swiper当前显示的卡片序号
+ * @param {number[]} [scaleList] - 数据源对应的缩放数组
  */
 @Component
 export default struct CardComponent {
@@ -28,26 +42,32 @@ export default struct CardComponent {
     width: Constants.CARD_UNIT_LENGTH,
     height: Constants.CARD_UNIT_LENGTH
   };
-  @State cardWith: number = this.cardInfo.width;
-  @State cardHeight: number = this.cardInfo.height;
-  @State isTablet: boolean = false;
-  @State screenW: number = px2vp(display.getDefaultDisplaySync().width);
-  private readonly DEVICESIZE: number =
-    600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
   // 卡片偏移量
   @Prop cardOffset: number = 0;
-  // 图片预览窗口是否出现的标志位
-  @State private isPhotoShow: boolean = false;
   // 当前卡片的序号
   cardIndex: number = 0;
   // Swiper 当前显示的卡片序号
   @Prop showingCard: number = 0;
   // 数据源对应的缩放数组
   @Prop scaleList: number[] = [];
+  // 是否支持大图预览展示
+  isShowPreviewImage: boolean = true;
+
+  // 私有属性
+  // 图片预览窗口是否出现的标志位
+  @State private isPhotoShow: boolean = false;
+  // 卡片宽度
+  @State cardWith: number = this.cardInfo.width;
+  // 卡片高度
+  @State cardHeight: number = this.cardInfo.height;
+  // 显示设备是否为平板的标志位
+  @State isTablet: boolean = false;
+  // 屏幕宽度
+  @State screenW: number = px2vp(display.getDefaultDisplaySync().width);
 
   aboutToAppear(): void {
     if ((display.isFoldable() && display.getFoldStatus() === display.FoldStatus.FOLD_STATUS_EXPANDED) ||
-      this.screenW >= this.DEVICESIZE) {
+      this.screenW >= Constants.DEVICESIZE) {
       this.isTablet = true;
     } else {
       this.isTablet = false;
@@ -73,13 +93,15 @@ export default struct CardComponent {
         .geometryTransition(this.cardIndex.toString(), { follow: true })
         .margin({ left: this.cardOffset })
         .animation({
-          curve: Curve.Friction,
+          curve: Constants.DEFAULT_ANIMATION_CURVE,
           duration: Constants.DURATION
         })
         .scale({ x: this.scaleList[this.cardIndex], y: this.scaleList[this.cardIndex] })
         .onClick(() => {
           // 使点击Swiper两侧的图片无效
           if (this.cardIndex !== this.showingCard) {
+            return;
+          } else if(!this.isShowPreviewImage) {
             return;
           }
           // 动画及显示预览窗口
@@ -92,7 +114,7 @@ export default struct CardComponent {
             backgroundColor: $r('app.color.photo_preview_build_background'),
             modalTransition: ModalTransition.ALPHA,
             transition: TransitionEffect.OPACITY.animation({
-              duration: Constants.DURATION, curve: Curve.Friction
+              duration: Constants.DURATION, curve: Constants.DEFAULT_ANIMATION_CURVE
             })
           }
         )
@@ -113,6 +135,9 @@ export default struct CardComponent {
     .alignItems(VerticalAlign.Center)
   }
 
+  /**
+   * 全屏模态展示图片组件
+   */
   @Builder
   photoShowBuilder(img: Resource, id: string) {
     Column() {
@@ -130,14 +155,20 @@ export default struct CardComponent {
       this.animateFunc();
     })
     .transition(TransitionEffect.OPACITY.animation({
-      duration: Constants.DURATION, curve: Curve.Friction
+      duration: Constants.DURATION, curve: Constants.DEFAULT_ANIMATION_CURVE
     }))
   }
 
+  /**
+   * 设置卡片组件点击图片后的动画
+   *
+   * duration: 动画时长
+   * curve: 动画曲线，默认Friction(阻尼曲线)
+   */
   animateFunc() {
     animateTo({
       duration: Constants.DURATION,
-      curve: Curve.Friction
+      curve: Constants.DEFAULT_ANIMATION_CURVE
     }, () => {
       this.isPhotoShow = !this.isPhotoShow;
     })

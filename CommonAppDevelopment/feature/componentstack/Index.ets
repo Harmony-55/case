@@ -13,4 +13,7 @@
  * limitations under the License.
  */
 
+
+export { ComponentStackComponent } from "./src/main/ets/view/ComponentStack";
+
 export * from './src/main/ets/generated/RouterBuilder';

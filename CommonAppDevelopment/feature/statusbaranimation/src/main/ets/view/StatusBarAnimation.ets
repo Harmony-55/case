@@ -14,8 +14,6 @@
  */
 
 import { promptAction, window } from '@kit.ArkUI';
-import { logger } from '@ohos/base';
-import { AppRouter } from '@ohos/dynamicsrouter';
 import { ArticlesList } from './ArticlesList';
 import WindowModel from '../model/WindowModel';
 import { Constants } from '../contants/Constants'
@@ -23,25 +21,41 @@ import { Banner } from './Banner';
 import LazyDataSource from '../model/LazyDataSource';
 import { Model } from '../model/Model';
 import { LIST_DATA } from '../mock/Mock';
+import { logger } from '../utils/Logger';
+import { common } from '@kit.AbilityKit';
 
 const TAG = '[StatusBarAnimation]';
 
-@AppRouter({ name: "statusbaranimation/StatusBarAnimation" })
+/**
+ * 功能描述: 本案例展示了状态栏的动态交互效果。通过监听页面滚动事件 onDidScroll，随着页面的上下滚动，实现状态栏颜色的变化。搜索框会在滚动时流畅地展开或收起，并伴有自然的透明度过渡效果。
+ *
+ * 推荐场景: 页面滚动时状态栏和搜索框需要流畅过渡动效的场景
+ *
+ * 核心组件:
+ * 1. WindowModel
+ *
+ * 实现步骤：
+ * 1. 初始化和状态设置。在 aboutToAppear() 方法中，初始化了窗口模型 windowModel。启用沉浸式（设置全屏显示和状态栏为白色），获取状态栏高度存储在 statusBarHeight 变量中，从预定义的数据源 LIST_DATA 加载数据到 dataSource中。
+ * 2. 界面布局构造。使用Stack控件使状态栏与列表重叠，并为列表添加滚动监听器，以根据滚动位置调整状态栏和导航栏的透明度及展开收起动效。
+ * 3. 滚动事件处理。通过监听页面滚动事件 onDidScroll，根据当前的滚动偏移量 yOffset 调整状态栏和导航栏的透明度。如果滚动超过了设定的阈值，则改变状态栏的颜色和展开收起动画。
+ */
 @Component
-export struct StatusBarAnimation {
+export struct StatusBarAnimationComponent {
   @State statusBarHeight: number = 0; // 顶部状态栏高度
   @State navigateBarOpacity: number = 0; // 顶部状态栏透明度
   @State isWhiteColor: boolean = true; // 状态栏是否为白色
   @State isFlow: boolean = false; // 搜索框是否收起
   @State negativeOffsetY: number = 0; // List向下拉到顶后继续上拉为负数的偏移量
+  @State isTop: boolean = false; // 是否通过按钮点击回到顶部
   @State dataSource: LazyDataSource<Model> = new LazyDataSource();
   private scroller: ListScroller = new ListScroller();
   private windowModel: WindowModel = WindowModel.getInstance(); // 窗口管理model
+  popPage: (() => void) | undefined = undefined;
 
   aboutToAppear(): void {
+    let context = getContext(this) as common.UIAbilityContext;
     // 初始化窗口管理model
-    const windowStage: window.WindowStage | undefined = AppStorage.get('windowStage');
-
+    const windowStage: window.WindowStage | undefined = context.windowStage;
     // 没有windowStage将无法执行下列逻辑
     if (!windowStage) {
       logger.error(TAG, 'windowStage init error!');
@@ -50,7 +64,7 @@ export struct StatusBarAnimation {
     this.windowModel.setWindowStage(windowStage);
 
     // 设置沉浸模式及状态栏白色
-    this.windowModel.setImmersive();
+    this.windowModel.setImmersive(this.popPage);
 
     // 获取顶部状态栏高度
     this.windowModel.getStatusBarHeight((statusBarHeight) => {
@@ -137,15 +151,20 @@ export struct StatusBarAnimation {
         .height($r('app.integer.status_bar_animation_top_up_text_height'))
     }
     .onClick(() => {
+      this.isTop = true;
       // 点击回顶部按钮列表回滚到顶部
-      this.scroller.scrollTo({
-        xOffset: Constants.MAIN_SCROLLER_OFFSET_X,
-        yOffset: Constants.MAIN_SCROLLER_OFFSET_Y,
-        animation: {
-          duration: Constants.ANIMATION_DURATION2,
-          curve: Curve.FastOutLinearIn
-        }
-      });
+      setTimeout(()=> {
+        this.scroller.scrollTo({
+          xOffset: Constants.MAIN_SCROLLER_OFFSET_X,
+          yOffset: Constants.MAIN_SCROLLER_OFFSET_Y,
+          animation: {
+            duration: Constants.ANIMATION_DURATION1,
+            curve: Curve.FastOutLinearIn
+          }
+        })
+      },Constants.ANIMATION_DURATION)
+
+
     })
     .padding({
       left: $r('app.integer.status_bar_animation_top_up_padding_left')
@@ -369,7 +388,7 @@ export struct StatusBarAnimation {
 
         ListItemGroup({ header: this.articleTitleBuilder() }) {
           // 加载列表
-          ArticlesList({ listData: this.dataSource });
+          ArticlesList({ listData: this.dataSource, isTop: this.isTop });
         }
       }
       // 隐藏滚动条
@@ -413,7 +432,5 @@ export struct StatusBarAnimation {
     .zIndex(Constants.Z_INDEX_ONE)
     .height(Constants.FULL_PERCENT)
     .width(Constants.FULL_PERCENT)
-    // 扩展至所有非安全区域
-    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 }

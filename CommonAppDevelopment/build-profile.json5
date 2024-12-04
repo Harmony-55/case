@@ -10,7 +10,7 @@
       {
         "name": "tablet_product",
         // 定义tablet版本的包名
-        "bundleName": "com.north.commonappdevelopmenttablet",
+        "bundleName": "com.north.casestablet",
         // 定义tablet版本的签名文件信息
         "signingConfig": "tablet",
         "compatibleSdkVersion": '5.0.0(12)',
@@ -358,8 +358,8 @@
       "srcPath": "./feature/cardswiperanimation"
     },
     {
-      "name": "effectKit",
-      "srcPath": "./feature/effectKit"
+      "name": "effectkit",
+      "srcPath": "./feature/effectkit"
     },
     {
       "name": "voicerecordynamiceffect",
@@ -628,6 +628,62 @@
     {
       "name": "patternlock",
       "srcPath": "./feature/patternlock"
+    },
+    {
+      "name": "selecttextmenu",
+      "srcPath": "./feature/selecttextmenu"
+    },
+    {
+      "name": "shareimagepage",
+      "srcPath": "./feature/shareimagepage",
+    },
+    {
+      "name": "immersive",
+      "srcPath": "./feature/immersive",
+    },
+    {
+      "name": "containernestedslide",
+      "srcPath": "./feature/containernestedslide"
+    },
+    {
+      "name": "advertisingpage",
+      "srcPath": "./feature/advertisingpage"
+    },
+    {
+      "name": "healthchart",
+      "srcPath": "./feature/healthchart",
+    },
+    {
+      "name": "backgroundblur",
+      "srcPath": "./feature/backgroundblur",
+    },
+    {
+      "name": "pipwindow",
+      "srcPath": "./feature/pipwindow",
+    },
+    {
+      "name": "clockin",
+      "srcPath": "./feature/clockin",
+    },
+    {
+      "name": "compressfile",
+      "srcPath": "./feature/compressfile"
+    },
+    {
+      "name": "decodeheifimage",
+      "srcPath": "./feature/decodeheifimage"
+    },
+    {
+      "name": "privacyagreement",
+      "srcPath": "./feature/privacyagreement",
+    },
+    {
+      "name": "customaddresspicker",
+      "srcPath": "./feature/customaddresspicker"
+    },
+    {
+      "name": "videocreategif",
+      "srcPath": "./feature/videocreategif"
     }
   ]
 }

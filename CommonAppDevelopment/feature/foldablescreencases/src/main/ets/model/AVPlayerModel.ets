@@ -22,14 +22,17 @@ import CommonConstants from '../common/constants/CommonConstants';
 export class AVPlayerModel {
   // avPlayer播放器实例
   private avPlayer?: media.AVPlayer;
+  // 业务可注册prepare回调任务，avplayer在prepare完成时执行
+  private prepareFinishTask?: Function;
 
   /**
    * 初始化AVPlayer
    * @param timeUpdateCb AVPlayer timeUpdate 事件回调
    * @param stateUpdateCb AVPlayer stateChange 事件回调
+   * @param completeCb AVPlayer 单曲complete状态 事件回调
    * @returns {Promise<void>}
    */
-  async initAVPlayer(timeUpdateCb: Function, stateUpdateCb: Function): Promise<void> {
+  async initAVPlayer(timeUpdateCb: Function, stateUpdateCb: Function, completeCb: Function): Promise<void> {
     if (this.avPlayer) {
       return;
     }
@@ -41,9 +44,20 @@ export class AVPlayerModel {
       return;
     }
     // 创建状态机变化回调函数
-    this.regAVPlayerCallback(avPlayer, timeUpdateCb, stateUpdateCb);
+    this.regAVPlayerCallback(avPlayer, timeUpdateCb, stateUpdateCb, completeCb);
 
     this.avPlayer = avPlayer;
+  }
+
+  /**
+   * 重置AVPlayer
+   */
+  async resetAVPlayer() : Promise<void> {
+    if (!this.avPlayer) {
+      return;
+    }
+
+    await this.avPlayer.reset();
   }
 
   /**
@@ -61,9 +75,12 @@ export class AVPlayerModel {
   /**
    * 注册avplayer回调函数
    * @param avPlayer AVPlayer实例
+   * @param timeUpdateCb 歌曲时间更新回调
+   * @param stateUpdateCb avplayer状态更新回调
+   * @param completeCb avplayer单曲完成回调
    * @returns {void}
    */
-  private regAVPlayerCallback(avPlayer: media.AVPlayer, timeUpdateCb: Function, stateUpdateCb: Function): void {
+  private regAVPlayerCallback(avPlayer: media.AVPlayer, timeUpdateCb: Function, stateUpdateCb: Function, completeCb: Function): void {
     // seek操作结果回调函数
     avPlayer.on('seekDone', (seekDoneTime: number) => {
       logger.debug(`AVPlayer seek succeeded, seek time is ${seekDoneTime}`);
@@ -90,7 +107,16 @@ export class AVPlayerModel {
         // avplayer 设置播放源后触发该状态上报
         case CommonConstants.AVPLAYER_STATE_INITIALIZED:
           logger.debug('AVPlayer state initialized called.');
-          avPlayer.prepare();
+          avPlayer.prepare()
+            .then(() => {
+              if (this.prepareFinishTask) {
+                this.prepareFinishTask();
+                this.prepareFinishTask = undefined;
+              }
+            })
+            .catch(() => {
+              this.prepareFinishTask = undefined;
+            });
           break;
         // prepare调用成功后上报该状态机
         case CommonConstants.AVPLAYER_STATE_PREPARED:
@@ -107,6 +133,7 @@ export class AVPlayerModel {
         // 播放结束后触发该状态机上报
         case CommonConstants.AVPLAYER_STATE_COMPLETED:
           logger.debug('AVPlayer state completed called.');
+          completeCb();
           break;
         // stop接口成功调用后触发该状态机上报
         case CommonConstants.AVPLAYER_STATE_STOPPED:
@@ -142,9 +169,10 @@ export class AVPlayerModel {
   /**
    * 加载本地沙箱内的rawfile资源
    * @param fileName 本地沙箱内的rawfile资源文件名
+   * @param finishTask prepare完成时的任务，例如：prepare完成后直接启动播放
    * @returns {Promise<void>}
    */
-  async prepare(fileName: string): Promise<void> {
+  async prepare(fileName: string, finishTask?: Function): Promise<void> {
     if (!this.avPlayer) {
       logger.error('avPlayer no create.');
       return;
@@ -161,6 +189,8 @@ export class AVPlayerModel {
     };
     // 为fdSrc赋值触发initialized状态机上报
     this.avPlayer.fdSrc = avFileDescriptor;
+    // 注册prepare完成后的任务
+    this.prepareFinishTask = finishTask;
   }
 
   /**

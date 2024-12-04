@@ -13,14 +13,10 @@
  * limitations under the License.
  */
 
-/**
- * 实现步骤
- * 1. 使用text组件的enableDataDetector属性实现文本特定文字识别。
- * 2. 使用text组件的dataDetectorConfig属性设置允许识别的类型。
- */
-
 import { BasicDataSource } from '../viewModel/BasicDataSource';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { window, KeyboardAvoidMode } from '@kit.ArkUI';
+import { inputMethod } from '@kit.IMEKit';
+import { common } from '@kit.AbilityKit';
 
 const STROKE_WIDTH: number = 2; // strokeWidth的宽度
 const LAYOUT_WEIGHT: number = 1; // layoutWeight参数
@@ -30,12 +26,24 @@ const EMAIL: number = 2; // 识别邮箱的枚举数
 const ADDRESS: number = 3; // 识别地址的枚举数
 const TYPES: TextDataDetectorType[] = [PHONE_NUMBER, URL, EMAIL, ADDRESS]; // 允许识别的文本类型
 
-@AppRouter({ name: "wordrecognition/WordRecognition" })
-@Preview
+/**
+ * 功能描述: 本示例介绍使用text组件的enableDataDetector属性实现文本特殊文字识别。
+ *
+ * 推荐场景: 文本特殊文字识别场景
+ *
+ * 核心组件:
+ * 1. enableDataDetector
+ * 2. dataDetectorConfig
+ *
+ * 实现步骤：
+ * 1. 使用text组件的enableDataDetector属性实现文本特定文字识别。
+ * 2. 使用text组件的dataDetectorConfig属性设置允许识别的类型。
+ */
 @Component
-export struct WordRecognition {
+export struct WordRecognitionComponent {
   // 键盘安全高度
-  @StorageLink('keyboardHeight') keyboardHeight: number = 0;
+  @State keyboardHeight: number = 0;
+  private scrollerForLiftUp: Scroller = new Scroller();
   // 滚动条组件
   private scroller: Scroller = new Scroller();
   private textDetailData = new TextDetailData();
@@ -45,8 +53,17 @@ export struct WordRecognition {
   @State keyboardStr: string = '';
   // 发送的信息条数
   @State msgLength: number = 0;
+  @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
 
   aboutToAppear(): void {
+    // 虚拟键盘抬起时，页面的避让模式设置为RESIZE模式
+    let context = getContext(this) as common.UIAbilityContext;
+    context.windowStage.getMainWindowSync().getUIContext().setKeyboardAvoidMode(KeyboardAvoidMode.RESIZE);
+    window.getLastWindow(getContext(this)).then(currentWindow => {
+      currentWindow.on('keyboardHeightChange', (data: number) => {
+        this.keyboardHeight = px2vp(data);
+      })
+    })
     // 设定预设信息内容
     this.textDetailData.pushData(new MessageBase($r('app.string.recognition_text_content_one')));
     this.textDetailData.pushData(new MessageBase($r('app.string.recognition_text_content_two')));
@@ -66,32 +83,39 @@ export struct WordRecognition {
         .margin({
           left: $r('app.integer.recognition_title_margin')
         })
-      List({
-        scroller: this.scroller,
-        initialIndex: this.msgLength - 1
-      }) {
-        // 性能知识点：使用懒加载组件渲染数据。参考资料：https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-rendering-control-lazyforeach-0000001820879609
-        LazyForEach(this.textDetailData, (msg: MessageBase) => {
-          ListItem() {
-            MessageItemView({ msg: msg });
+      Scroll(this.scrollerForLiftUp) {
+        Column() {
+          List({
+            scroller: this.scroller,
+            initialIndex: this.msgLength - 1
+          }) {
+            // 性能知识点：使用懒加载组件渲染数据。参考资料：https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-rendering-control-lazyforeach-0000001820879609
+            LazyForEach(this.textDetailData, (msg: MessageBase) => {
+              ListItem() {
+                MessageItemView({ msg: msg });
+              }
+            })
           }
-        })
+          .cachedCount(10)
+          .onAreaChange(() => {
+            // 控制列表滚动条到底部
+            this.scroller.scrollEdge(Edge.Bottom);
+          })
+          .listDirection(Axis.Vertical)
+          .divider({
+            strokeWidth: STROKE_WIDTH,
+            color: $r('app.color.recognition_detail_divider')
+          })
+          .padding({
+            left: $r('app.integer.recognition_list_padding_left'),
+            right: $r('app.integer.recognition_list_padding_right'),
+            bottom: $r('app.integer.recognition_list_padding_bottom')
+          })
+          .width($r('app.string.recognition_layout_100'))
+          .layoutWeight(LAYOUT_WEIGHT)
+        }
       }
-      .onAreaChange(() => {
-        // 控制列表滚动条到底部
-        this.scroller.scrollEdge(Edge.Bottom);
-      })
-      .listDirection(Axis.Vertical)
-      .divider({
-        strokeWidth: STROKE_WIDTH,
-        color: $r('app.color.recognition_detail_divider')
-      })
-      .padding({
-        left: $r('app.integer.recognition_list_padding_left'),
-        right: $r('app.integer.recognition_list_padding_right'),
-        bottom: $r('app.integer.recognition_list_padding_bottom')
-      })
-      .width($r('app.string.recognition_layout_100'))
+      .scrollBar(BarState.Off)
       .layoutWeight(LAYOUT_WEIGHT)
 
       // 底部输入框
@@ -156,8 +180,10 @@ export struct WordRecognition {
       .width($r('app.string.recognition_layout_100'))
       .height($r('app.integer.recognition_outline_height'))
     }
-    // TODO: 知识点：通过获取的键盘高度设置底部高度
-    .padding({ bottom: px2vp((this.keyboardHeight)) })
+    .onClick(() => {
+      // 点击收起键盘
+      inputMethod.getController().stopInputSession();
+    })
     .backgroundColor($r('app.color.recognition_message_body_background'))
     .height($r('app.string.recognition_layout_100'))
   }

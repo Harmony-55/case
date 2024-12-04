@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { FoldableRouter } from '@ohos/dynamicsrouter/Index';
 import { SceneModuleInfo } from '@ohos/functionalscenes';
 import { promptAction, ShowDialogSuccessResponse } from '@kit.ArkUI';
 import curves from '@ohos.curves';
@@ -52,11 +52,13 @@ export struct SearchComponent {
   @State classifyIndex: number = -1;
   @State searchInput: string = '';
   @State categoryName: string | undefined = '';
+  @State searchInputWidth: number = 0;
   private searchClassifyData: String[] = ['UI布局', '动效', '三方库', 'Native', '性能示例', '其他'];
   // 从AppStorage中获取设别类别，判断是否为折叠屏
   isFoldable: boolean | undefined = AppStorage.get('isFoldable');
 
   aboutToAppear(): void {
+    this.setSearchInputWidth();
     const type = window.AvoidAreaType.TYPE_SYSTEM;
     window.getLastWindow(this.UIContext, (err, data) => {
       if (data !== undefined) {
@@ -64,11 +66,21 @@ export struct SearchComponent {
         this.avoidAreaHeight = avoidArea.topRect.height;
       }
     })
-    display.getAllDisplays((err, data: Array<display.Display>) => {
-      if (data !== undefined && data[0] !== undefined) {
-        this.screenWidth = data[0].width;
-      }
-    });
+    let context = getContext() as common.UIAbilityContext
+    window.getLastWindow(context).then((windowClass) => {
+      windowClass.on('windowSizeChange', () => {
+        this.setSearchInputWidth();
+      })
+    })
+  }
+
+  setSearchInputWidth() {
+    let context = getContext() as common.UIAbilityContext;
+    window.getLastWindow(context).then((windowClass) => {
+      const windowsProperties = windowClass.getWindowProperties().windowRect.width;
+      //32为左右边距、24为菜单图标宽度、8为搜索宽与图标之间的距离
+      this.searchInputWidth = px2vp(windowsProperties) - 32 - 24 - 8;
+    })
   }
 
   /**
@@ -243,18 +255,17 @@ export struct SearchComponent {
 
         // TODO：知识点：使用搜索框组件，不需要自己进行封装搜索样式
         Search({ value: this.searchContext, placeholder: $r('app.string.search_component_search_placeholder') })
+          .width($r('app.integer.search_component_search_input_width'))
           .textFont({ weight: 500 })
           .searchButton('搜索', { fontSize: $r('app.integer.search_component_search_button_text_size') })
           .defaultFocus(true)// 默认获取焦点拉起键盘
-          .backgroundColor($r('app.string.search_component_search_background_color'))
           .onChange((value: string) => {
             this.searchFunc(value, this.categoryName);
             this.searchInput = value;
           })
           .borderRadius($r('app.integer.search_component_search_border_radius'))
           .geometryTransition(this.geometryId, { follow: true })
-          .width(this.isFoldable ? $r('app.integer.search_component_search_foldable_width') :
-          $r('app.integer.search_component_search_width'))
+          .layoutWeight(1)
           .height($r('app.string.search_component_search_height'))
           .margin({ left: $r('app.integer.search_component_search_margin') })
           .backgroundColor($r('app.string.search_component_search_background_color'))
@@ -324,8 +335,7 @@ export struct SearchComponent {
               .onClick(() => {
                 // 点击历史记录直接跳转到指定范例
                 this.onItemClicked();
-                // 调用动态路由相关方法实现页面跳转
-                DynamicsRouter.pushUri(item.appUri, item.param);
+                FoldableRouter.pushUri(item.appUri, item.param);
                 // 点击的项提到历史记录的最前面
                 this.searchHistoryData.map((historyItem, index) => {
                   if (historyItem === item) {
@@ -398,6 +408,7 @@ export struct SearchComponent {
             .width('100%')
             .alignItems(HorizontalAlign.Start)
           }
+          .id('itemId')
           .width('100%')
           .margin({ top: $r('app.string.search_component_search_history_text_padding_margin1') })
           .onClick(() => {
@@ -416,7 +427,7 @@ export struct SearchComponent {
             this.onItemClicked();
 
             // 调用动态路由相关方法实现页面跳转
-            DynamicsRouter.pushUri(item.appUri, item.param);
+            FoldableRouter.pushUri(item.appUri, item.param);
           })
         }, (item: SceneModuleInfo) => JSON.stringify(item))
       }
@@ -452,13 +463,13 @@ export struct SearchComponent {
     // 顶部搜索框
     Column() {
       Search({ placeholder: $r('app.string.search_component_search_placeholder') })
+        .id("searchCaseTitle")
         .backgroundColor(Color.Black)
         .focusOnTouch(false)
         .focusable(false)
         .enableKeyboardOnFocus(false)
         .backgroundColor('#E7E9E8')
-        .width(this.isFoldable ? $r('app.string.search_component_search_foldable_width') :
-        $r('app.integer.search_component_home_search_width'))
+        .width(this.searchInputWidth)
         .height($r('app.integer.search_component_home_search_height'))
         .onClick(() => {
           this.onSearchClicked();
@@ -471,7 +482,6 @@ export struct SearchComponent {
         .backgroundColor('#E7E9E8')
         .borderRadius($r('app.integer.search_component_search_border_radius'))
     }
-    .width('100%')
     // TODO：知识点：通过bindContentCover属性为组件绑定全屏模态页面，在组件插入和删除时可通过设置转场参数ModalTransition显示过渡动效
     .bindContentCover(this.isSearchPageShow, this.searchPage(), {
       modalTransition: ModalTransition.NONE,
@@ -480,14 +490,6 @@ export struct SearchComponent {
         this.searchContext = '';
       }
     })
-    .alignItems(HorizontalAlign.Center)
-    .padding(this.isFoldable ? {
-      left: $r('app.integer.search_component_search_foldable_padding1'),
-      right: $r('app.integer.search_component_search_foldable_padding1')
-    } :
-      {
-        left: $r('app.integer.search_component_search_foldable_padding2'),
-        right: $r('app.integer.search_component_search_foldable_padding2')
-      })
+    .alignItems(HorizontalAlign.Start)
   }
 }

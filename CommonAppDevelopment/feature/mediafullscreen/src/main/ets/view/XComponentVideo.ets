@@ -16,9 +16,9 @@
 import media from '@ohos.multimedia.media';
 import audio from '@ohos.multimedia.audio';
 import window from '@ohos.window';
-import { logger } from '@ohos/base';
 import { getTimeString } from '../util/TimeTools';
 import resourceManager from '@ohos.resourceManager';
+import { logger } from '../util/Logger';
 
 // 倍速对象
 interface speedObj {
@@ -63,6 +63,7 @@ export struct XVideoComponent {
   @Link @Watch('changeOrientation') isLandscape: boolean; // 是否横屏状态
   @State isSpeedShow: boolean = false; // 是否倍速状态
   @State speed: string = '1.0x'; // 倍速大小
+  @Link maskShow: boolean; // 遮罩层是否显示
   @Link @Watch('createOrFinish') fileName: string; // 视频名称
   @State isFullScreen: boolean = false; // 是否全屏状态
   @Prop videoLocation: Area; // 视频在屏幕中的位置信息
@@ -318,20 +319,18 @@ export struct XVideoComponent {
         lastWindow.setPreferredOrientation(window.Orientation.UNSPECIFIED, () => {
           // 设置窗口全屏模式时导航栏、状态栏的可见模式
           lastWindow.setWindowSystemBarEnable(WINDOW_SYSTEM_BAR).then(() => {
-            // 设置窗口的布局是否为沉浸式布局
-            lastWindow.setWindowLayoutFullScreen(false).then(() => {
-              setTimeout(() => {
-                // 设置退出全屏动画
-                animateTo({
-                  duration: ANIMATE_DURATION,
-                  onFinish: () => {
-                    this.fileName = '';
-                  }
-                }, () => {
-                  this.isFullScreen = !this.isFullScreen;
-                });
-              }, TIMEOUT_DURATION);
-            });
+            setTimeout(() => {
+              // 设置退出全屏动画
+              animateTo({
+                duration: ANIMATE_DURATION,
+                onFinish: () => {
+                  this.fileName = '';
+                  this.maskShow = false;
+                }
+              }, () => {
+                this.isFullScreen = !this.isFullScreen;
+              });
+            }, TIMEOUT_DURATION);
           });
         });
       }
@@ -373,7 +372,7 @@ export struct XVideoComponent {
       Column() {
         XComponent({
           id: '',
-          type: 'surface',
+          type: XComponentType.SURFACE,
           controller: this.xComponentController
         })
           .width($r('app.string.media_full_screen_layout_100'))

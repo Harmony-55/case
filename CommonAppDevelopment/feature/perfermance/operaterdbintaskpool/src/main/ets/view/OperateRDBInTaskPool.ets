@@ -16,9 +16,7 @@
 
 import dataPreferences from '@ohos.data.preferences';
 import common from '@ohos.app.ability.common';
-import { logger } from '@ohos/common';
 import { CategoryContact, Contact } from '../model/Contact';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { promptAction } from '@kit.ArkUI';
 import { ContactDataSource } from '../model/DataSource';
 import { getJsonData } from '../model/DataJson';
@@ -28,10 +26,25 @@ import { CommonConstants } from '../constant/CommonConstant';
 
 const context: common.Context = getContext(this).getApplicationContext();
 
-
-@AppRouter({ name: "operaterdbintaskpool/OperateRDBInTaskPool" })
+/**
+ * 功能描述: 本示例通过通讯录场景实例进行讲解，介绍了在 TaskPool 线程中操作关系型数据库的方法，涵盖了单条插入（新增联系人）、批量插入（通讯录同步）、删除（删除联系人）、修改（更新联系人信息）和查询等基本操作
+ *
+ * 推荐场景: 需要持久化存储数据的场景，如：通讯录、记事本等
+ *
+ * 核心组件:
+ * 1. OperateRDBInTaskPool.queryRDB
+ * 2. ContactDataSource
+ *
+ * 实现步骤:
+ * 1. 首先，构建一个关系型数据库并封装数据库操作方法
+ * 2. 创建任务池（taskpool）为数据库操作提供一个多线程的运行环境，将创建好的任务(新增、删除、修改、查询操作)
+ * 放入taskpool内部任务队列，在子线程中实现数据库增删改查的任务，以此防止阻塞主线程。执行完成后，将结果回调至
+ * 主线程，从而在主线程中更新数据源和用户界面
+ * 3. 在taskpool线程中操作关系型数据库方法的调用，将结果回调至主线程，在回调中来操作数据源
+ */
 @Component
 export struct OperateRDBInTaskPool {
+  @Provide pageInfos: NavPathStack = new NavPathStack();
   // 搜索值
   @State changeValue: string = '';
   // 通讯录同步进度，进度条初始值为0
@@ -54,6 +67,7 @@ export struct OperateRDBInTaskPool {
   @State currentValue: number = 0;
   // 数据同步总数
   private totalValue: number = 0;
+  @StorageLink('avoidAreaTopToModule') avoidAreaTopToModule: number = 0;
 
   aboutToAppear(): void {
     // 判断数据库是否同步当前json通讯录数据
@@ -133,74 +147,83 @@ export struct OperateRDBInTaskPool {
   }
 
   build() {
-    Stack() {
-      Column() {
-        // 搜索框
-        Search({
-          value: this.changeValue,
-          placeholder: $r('app.string.operate_rdb_in_taskpool_search_text'),
-          controller: this.controller
-        })
-          .searchButton(CommonConstants.SEARCH_TEXT,
-            { fontColor: $r('app.color.operate_rdb_in_taskpool_search_button_color') })
-          .height($r('app.integer.operate_rdb_in_taskpool_search_height'))
-          .margin({
-            left: $r('app.integer.operate_rdb_in_taskpool_search_margin_left'),
-            right: $r('app.integer.operate_rdb_in_taskpool_search_margin_right')
+    Navigation(this.pageInfos) {
+      Stack() {
+        Column() {
+          // 搜索框
+          Search({
+            value: this.changeValue,
+            placeholder: $r('app.string.operate_rdb_in_taskpool_search_text'),
+            controller: this.controller
           })
-          .backgroundColor($r('app.color.operate_rdb_in_taskpool_search_background_color'))
-          .placeholderColor(Color.Grey)
-          .placeholderFont({ size: CommonConstants.SEARCH_TEXT_SIZE, weight: CommonConstants.SEARCH_TEXT_WEIGHT })
-          .textFont({ size: CommonConstants.SEARCH_TEXT_SIZE, weight: CommonConstants.SEARCH_TEXT_WEIGHT })
-          .visibility(this.isSyncAddressBookList ? Visibility.Visible : Visibility.Hidden)
-          .onSubmit((value: string) => {
-            // 如果没有输入数据，就使用占位符作为默认数据
-            promptAction.showToast({ message: $r('app.string.operate_rdb_in_taskpool_prompt_text') });
-            return;
-          })
-        // 通讯录列表
-        AddressBookList({ sourceArray: this.sourceArray })
-          .visibility(this.isSyncAddressBookList ? Visibility.Visible : Visibility.Hidden)
-      }
-      .width(CommonConstants.FULL_PERCENT)
-      .height(CommonConstants.FULL_PERCENT)
-
-      // 未同步数据的页面布局
-      if (!this.isSyncAddressBookList) {
-        Column({ space: CommonConstants.SYNC_COLUMN_SPACE }) {
-          // 同步进度条
-          Progress({ value: CommonConstants.PROGRESS_ORIGIN_VALUE, total: this.totalValue, type: ProgressType.Linear })
-            .height(CommonConstants.PROGRESS_HEIGHT)
-            .value(this.currentValue)
-            .color(Color.Green)
-            .borderColor(Color.Green)
-            .backgroundColor($r('app.color.operate_rdb_in_taskpool_progress_background_color'))
-            .borderColor(Color.Green)
-            .borderWidth(CommonConstants.BORDER_WIDTH_FINE)
-            .borderRadius(CommonConstants.BORDER_RADIUS_SLIGHT)
+            .searchButton(CommonConstants.SEARCH_TEXT,
+              { fontColor: $r('app.color.operate_rdb_in_taskpool_search_button_color') })
+            .height($r('app.integer.operate_rdb_in_taskpool_search_height'))
             .margin({
-              left: $r('app.integer.operate_rdb_in_taskpool_progress_margin_left'),
-              right: $r('app.integer.operate_rdb_in_taskpool_progress_margin_right')
+              left: $r('app.integer.operate_rdb_in_taskpool_search_margin_left'),
+              right: $r('app.integer.operate_rdb_in_taskpool_search_margin_right')
             })
-            .visibility(this.isHiddenProgress ? Visibility.Hidden : Visibility.Visible)
-          // 同步按钮
-          Button(this.syncButtonString, { type: ButtonType.Capsule })
-            .backgroundColor($r('app.color.operate_rdb_in_taskpool_sync_button_color'))
-            .width($r('app.integer.operate_rdb_in_taskpool_sync_button_width'))
-            .height($r('app.integer.operate_rdb_in_taskpool_sync_button_height'))
-            .enabled(this.syncButtonEnable)
-            .visibility(this.isSyncAddressBookList ? Visibility.Hidden : Visibility.Visible)
-            .onClick(() => {
-              this.syncButtonEnable = false;
-              this.syncButtonString = $r('app.string.operate_rdb_in_taskpool_sync_book_loading');
-              this.isHiddenProgress = false;
-              this.syncAddressBookListData();
+            .backgroundColor($r('app.color.operate_rdb_in_taskpool_search_background_color'))
+            .placeholderColor(Color.Grey)
+            .placeholderFont({ size: CommonConstants.SEARCH_TEXT_SIZE, weight: CommonConstants.SEARCH_TEXT_WEIGHT })
+            .textFont({ size: CommonConstants.SEARCH_TEXT_SIZE, weight: CommonConstants.SEARCH_TEXT_WEIGHT })
+            .visibility(this.isSyncAddressBookList ? Visibility.Visible : Visibility.Hidden)
+            .onSubmit((value: string) => {
+              // 如果没有输入数据，就使用占位符作为默认数据
+              promptAction.showToast({ message: $r('app.string.operate_rdb_in_taskpool_prompt_text') });
+              return;
             })
+          // 通讯录列表
+          AddressBookList({ sourceArray: this.sourceArray, pageInfos: this.pageInfos })
+            .visibility(this.isSyncAddressBookList ? Visibility.Visible : Visibility.Hidden)
         }
-        .zIndex(CommonConstants.Z_INDEX)
         .width(CommonConstants.FULL_PERCENT)
-        .height($r('app.integer.operate_rdb_in_taskpool_sync_height'))
+        .height(CommonConstants.FULL_PERCENT)
+
+        // 未同步数据的页面布局
+        if (!this.isSyncAddressBookList) {
+          Column({ space: CommonConstants.SYNC_COLUMN_SPACE }) {
+            // 同步进度条
+            Progress({
+              value: CommonConstants.PROGRESS_ORIGIN_VALUE,
+              total: this.totalValue,
+              type: ProgressType.Linear
+            })
+              .height(CommonConstants.PROGRESS_HEIGHT)
+              .value(this.currentValue)
+              .color(Color.Green)
+              .borderColor(Color.Green)
+              .backgroundColor($r('app.color.operate_rdb_in_taskpool_progress_background_color'))
+              .borderColor(Color.Green)
+              .borderWidth(CommonConstants.BORDER_WIDTH_FINE)
+              .borderRadius(CommonConstants.BORDER_RADIUS_SLIGHT)
+              .margin({
+                left: $r('app.integer.operate_rdb_in_taskpool_progress_margin_left'),
+                right: $r('app.integer.operate_rdb_in_taskpool_progress_margin_right')
+              })
+              .visibility(this.isHiddenProgress ? Visibility.Hidden : Visibility.Visible)
+            // 同步按钮
+            Button(this.syncButtonString, { type: ButtonType.Capsule })
+              .backgroundColor($r('app.color.operate_rdb_in_taskpool_sync_button_color'))
+              .width($r('app.integer.operate_rdb_in_taskpool_sync_button_width'))
+              .height($r('app.integer.operate_rdb_in_taskpool_sync_button_height'))
+              .enabled(this.syncButtonEnable)
+              .visibility(this.isSyncAddressBookList ? Visibility.Hidden : Visibility.Visible)
+              .onClick(() => {
+                this.syncButtonEnable = false;
+                this.syncButtonString = $r('app.string.operate_rdb_in_taskpool_sync_book_loading');
+                this.isHiddenProgress = false;
+                this.syncAddressBookListData();
+              })
+          }
+          .zIndex(CommonConstants.Z_INDEX)
+          .width(CommonConstants.FULL_PERCENT)
+          .height($r('app.integer.operate_rdb_in_taskpool_sync_height'))
+        }
       }
     }
+    .padding({ top: px2vp(this.avoidAreaTopToModule) })
+    .hideTitleBar(true)
+    .backgroundColor(Color.White)
   }
 }

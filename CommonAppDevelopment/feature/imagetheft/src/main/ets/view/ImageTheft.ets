@@ -24,8 +24,6 @@ import {
 import { BusinessError } from '@kit.BasicServicesKit';
 import { Size } from '@kit.ArkUI';
 import { image } from '@kit.ImageKit';
-import { FunctionDescription } from '@ohos/base';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import {
   DEFAULT_IMG_URL,
   DEFAULT_REFER,
@@ -36,15 +34,20 @@ import {
 } from '../constants/Constants';
 
 /**
+ * 功能描述: 使用第三方库imageknife，通过在请求头中添加Referer来实现防盗链图片的功能。
+ *
+ * 推荐场景: 网络图片资源需要防盗链的场景
+ *
+ * 核心组件:
+ * 1. imageknife
+ *
  * 实现步骤：
  * 1. 新建imageKnifeOption变量，作为ImageKnifeComponent的入参配置。
  * 2. 新建RequestOption对象实例，并在里面配置请求头，缓存规则，以及请求成功和回调等配置。
  * 3. 在imageknife实例调用call函数，传入步骤2里面的实例。
  */
-
-@AppRouter({ name: "imagetheft/ImageTheft" })
 @Component
-export struct ImageTheft {
+export struct ImageTheftComponent {
   @State imgUrl: string = DEFAULT_IMG_URL; // 图片image的url
   @State refer: string = DEFAULT_REFER; // 图片image的refer
   @State imageKnifeOption: ImageKnifeOption = {
@@ -52,6 +55,7 @@ export struct ImageTheft {
     loadSrc: '',
     isCacheable: false,
   };
+  @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
   emptyPixel: image.PixelMap | null = null; // 存储重置用的空白图片
 
   build() {
@@ -124,7 +128,12 @@ export struct ImageTheft {
         .id('myImage')
         .layoutWeight(1)
     }
-    .padding($r('app.integer.image_theft_outer_column_padding'))
+    .padding({
+      top: $r('app.integer.image_theft_outer_column_padding'),
+      bottom: px2vp(this.avoidAreaBottomToModule),
+      left: $r('app.integer.image_theft_outer_column_padding'),
+      right: $r('app.integer.image_theft_outer_column_padding')
+    })
   }
 
   /**
@@ -180,3 +189,36 @@ export struct ImageTheft {
   }
 }
 
+/**
+ * 模块功能描述组件
+ * @param title 标题
+ * @param context 内容
+ */
+@Component
+struct FunctionDescription {
+  private title: ResourceStr = '';
+  private content: ResourceStr = '';
+
+  build() {
+    Column() {
+      Row() {
+        Text(this.title)
+          .fontSize($r('app.string.image_theft_text_size_headline'))
+          .fontWeight(FontWeight.Medium)
+          .textOverflow({ overflow: TextOverflow.Ellipsis })
+          .maxLines(1)
+      }
+      .margin({ bottom: $r('app.string.image_theft_elements_margin_vertical_m') })
+
+      Row() {
+        Text(this.content)
+          .wordBreak(WordBreak.BREAK_ALL)
+      }
+      .width('100%')
+    }
+    .width('100%')
+    .backgroundColor($r('app.color.image_theft_color_sub_background'))
+    .borderRadius($r('app.string.image_theft_corner_radius_default_m'))
+    .padding($r('app.string.image_theft_card_padding_start'))
+  }
+}

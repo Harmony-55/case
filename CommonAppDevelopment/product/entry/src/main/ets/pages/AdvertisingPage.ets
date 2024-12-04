@@ -13,21 +13,44 @@
  * limitations under the License.
  */
 
-import { router, window } from '@kit.ArkUI';
+import { display, router, window } from '@kit.ArkUI';
+import { waterFlowData } from '../data/WaterFlowData';
+import { logger } from '@ohos/base';
+import { PrivacyAgreementDialog } from '../view/PrivacyAgreementDialog';
+
+// 持久化存储是否同意隐私弹窗
+PersistentStorage.persistProp('isConfirmPrivacyAgreement', false);
+
+const OFFSET_RIGHT_LEN = 320; // 按键靠近右侧屏幕距离
 
 @Entry
 @Component
 struct TransitionsAnimation {
   @State pageCountDown: number = 6; // 进场动画总用时6s
+  @StorageProp('windowSize') windowSize: window.Size = {
+    width: display.getDefaultDisplaySync().width,
+    height: display.getDefaultDisplaySync().height
+  };
+  @StorageLink('isConfirmPrivacyAgreement') isConfirmPrivacyAgreement: boolean = false; // 是否同意隐私弹窗
   private timer: number = 0;
+  dialogController: CustomDialogController | null = new CustomDialogController({
+    builder: PrivacyAgreementDialog(),
+    autoCancel: false,
+    width: 300,
+    height: 480
+  })
 
   // 页面显示时打开定时器
   onPageShow() {
+    if (!this.isConfirmPrivacyAgreement) {
+      this.dialogController?.open();
+    }
+    // 列表数据提前排序
+    waterFlowData.sort((a, b) => b.serialNumber - a.serialNumber)
     this.changeFullScreen(true);
     this.timer = setInterval(() => {
       this.pageCountDown--;
       if (this.pageCountDown === 0) {
-        this.changeFullScreen(false);
         clearInterval(this.timer); // 关闭定时器
         router.replaceUrl({ url: 'pages/EntryView' });
       }
@@ -41,6 +64,10 @@ struct TransitionsAnimation {
   changeFullScreen(isFull: boolean) {
     let context = getContext();
     window.getLastWindow(context, (err, window) => {
+      if (err.code) {
+        logger.warn("changeFullScreen error, code:", err.code.toString());
+        return;
+      }
       window.setWindowLayoutFullScreen(isFull);
     })
   }
@@ -82,7 +109,7 @@ struct TransitionsAnimation {
           .margin({ left: $r('app.integer.advertising_description_pageCountDown_margin') })
       }
       .position({
-        x: $r('app.integer.advertising_description_skip_position_x'),
+        x: px2vp(this.windowSize.width - OFFSET_RIGHT_LEN),
         y: $r('app.integer.advertising_description_skip_position_y')
       })
       .width($r('app.integer.advertising_description_skip_width'))
@@ -90,7 +117,6 @@ struct TransitionsAnimation {
       .backgroundColor($r('app.string.advertising_description_backgroundColor'))
       .borderRadius($r('app.integer.advertising_description_skip_borderRadius'))
       .onClick(() => {
-        this.changeFullScreen(false);
         this.pageCountDown = 0;
         clearInterval(this.timer); // 手动跳过时关闭定时器
         router.replaceUrl({ url: 'pages/EntryView' });

@@ -15,10 +15,21 @@
 import { window, KeyboardAvoidMode } from '@kit.ArkUI';
 import { inputMethod } from '@kit.IMEKit';
 import { KeyboardDataSource } from '../basicDataResource/BasicDataSource';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { common } from '@kit.AbilityKit';
 
-@AppRouter({ name: "keyboardAvoid/KeyboardAvoid" })
+/**
+ * 功能描述: 本示例介绍使用TextInput组件和LazyForEach实现组件随软键盘弹出避让场景
+ *
+ * 推荐场景: 需要用户手动输入文字的场景
+ *
+ * 核心组件:
+ * 1. KeyboardAvoid.liftUpComponents
+ * 2. KeyboardAvoid.scalingComponents
+ *
+ * 实现步骤:
+ * 1. 在输入按钮的点击事件中调用focusControl.requestFocus API，即可实现给TextInput组件申请焦点功能
+ * 2. 通过监听键盘高度，可以感知到键盘的拉起收起状态，实现缩放组件尺寸的调整，配合KeyboardAvoidMode.RESIZE避让模式，实现组件上抬压缩效果
+ */
 @Component
 export struct KeyboardAvoid {
   @State keyboardHeight: number = 0; // 软键盘高度
@@ -27,6 +38,7 @@ export struct KeyboardAvoid {
       '第九条数据', '第十条数据', '第十一条数据', '第十二条数据'];
   @State isLiftUpShow: boolean = true;
   @State isScalingShow: boolean = false;
+  @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
   private scrollerForLiftUp: Scroller = new Scroller();
   private scrollerForScaling: Scroller = new Scroller();
   private dataSource: KeyboardDataSource = new KeyboardDataSource(this.contentData);
@@ -206,8 +218,8 @@ export struct KeyboardAvoid {
       }
       .justifyContent(FlexAlign.SpaceAround)
       .width($r('app.string.key_board_components_weight'))
-      .padding({ bottom: $r('app.integer.key_board_scenes_tab_bar_image_more_row_margin') })
     }
+    .padding({ bottom: px2vp(this.avoidAreaBottomToModule) })
     .width($r('app.string.key_board_components_weight'))
     .height($r('app.string.key_board_components_height'))
     .onClick(() => {

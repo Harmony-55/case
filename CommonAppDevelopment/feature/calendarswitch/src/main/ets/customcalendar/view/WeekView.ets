@@ -14,10 +14,11 @@
  */
 
 import Constants from '../constant/Constants';
-import { CalendarViewType } from '../components/CustomCalendar';
+import { CalendarController, CalendarViewType } from '../components/CustomCalendar';
 import { CalendarData, CalendarStyle, CalendarSwitch } from '../model/CalendarModel';
 import { TimeUtils } from '../utils/TimeUtils';
 import { WeekViewItem } from './WeekViewItem';
+import CommonData from '../common/CommonData';
 
 /**
  * 周视图
@@ -46,6 +47,10 @@ export struct WeekView {
   private weekMonthThree: number = 0;
   // 记录swiper上一次显示的子组件索引。
   private oldWeekViewIndex: number = 1;
+  // 添加日程后，重新刷新周视图的控制器
+  private oneController = new CalendarController();
+  private twoController = new CalendarController();
+  private threeController = new CalendarController();
   // 自定义日历样式
   CalendarStyle: CalendarStyle = {};
   // 年、月、周视图切换场景的相关设置
@@ -87,6 +92,7 @@ export struct WeekView {
    * 日期选择改变
    */
   onSelectDayChange() {
+    CommonData.CURRENT_SELECT_DATE = this.currentSelectDate;
     const PARTS: string[] = this.currentSelectDate.split('-');
     // 更新年月数据
     this.currentShowYear = Number(PARTS[0]);
@@ -94,10 +100,20 @@ export struct WeekView {
     this.onChangeYearMonth(this.currentShowYear, this.currentShowMonth);
   }
 
+  /**
+   * 用于添加日程后，重刷周视图数据
+   */
+  private schedulePointRefresh = () => {
+    this.oneController.schedulePointRefresh();
+    this.twoController.schedulePointRefresh();
+    this.threeController.schedulePointRefresh();
+  }
+
   aboutToAppear() {
     if (this.CalendarSwitch.controller) {
       // 给controller对应的方法赋值
       this.CalendarSwitch.controller.swiperRefresh = this.swiperRefresh;
+      this.CalendarSwitch.controller.schedulePointRefresh = this.schedulePointRefresh;
     }
   }
 
@@ -155,7 +171,8 @@ export struct WeekView {
             backgroundColor: this.CalendarStyle.backgroundColor,
             monthDayColor: this.CalendarStyle.monthDayColor,
             lunarColor: this.CalendarStyle.lunarColor
-          }
+          },
+          controller: this.oneController
         })
         WeekViewItem({
           weekNum: this.weekNumTwo,
@@ -173,7 +190,8 @@ export struct WeekView {
             backgroundColor: this.CalendarStyle.backgroundColor,
             monthDayColor: this.CalendarStyle.monthDayColor,
             lunarColor: this.CalendarStyle.lunarColor
-          }
+          },
+          controller: this.twoController
         })
         WeekViewItem({
           weekNum: this.weekNumThree,
@@ -191,7 +209,8 @@ export struct WeekView {
             backgroundColor: this.CalendarStyle.backgroundColor,
             monthDayColor: this.CalendarStyle.monthDayColor,
             lunarColor: this.CalendarStyle.lunarColor
-          }
+          },
+          controller: this.threeController
         })
       }
       .onAnimationStart((index: number, targetIndex: number, extraInfo: SwiperAnimationEvent) => {

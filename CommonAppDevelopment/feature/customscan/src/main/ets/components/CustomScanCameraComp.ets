@@ -15,6 +15,7 @@
 
 import CustomScanViewModel from '../viewmodel/CustomScanViewModel';
 import CommonConstants from '../common/constants/CommonConstants';
+import { logger } from '@ohos/utils';
 
 /**
  * 扫码相机流组件
@@ -28,13 +29,11 @@ export default struct CustomScanCameraComp {
   // 应用前后台标记
   @StorageProp('isBackground') @Watch('onBackgroundUpdate') isBackground: boolean = false;
   // 自定义扫码vm实例
-  @State customScanVM: CustomScanViewModel = CustomScanViewModel.getInstance();
+  @Consume('customScanVM') customScanVM: CustomScanViewModel;
   // 相机流展示组件控制器
   private cameraSurfaceController: XComponentController = new XComponentController();
 
   aboutToAppear() {
-    // 初始化相机流
-    this.customScanVM.initCustomScan();
     // 注册屏幕状态监听（仅折叠屏）
     this.customScanVM.regDisplayListener();
     // 注册XComp尺寸修改回调
@@ -45,28 +44,30 @@ export default struct CustomScanCameraComp {
 
   aboutToDisappear() {
     // 释放相机流
+    this.customScanVM.initScanData();
+
     this.customScanVM.releaseCustomScan();
     // 清除surfaceId
     this.customScanVM.surfaceId = '';
   }
 
+
   build() {
     Column() {
       // TODO：知识点：相机流显示依赖XComponent
       XComponent({
-        id: CommonConstants.CAMERA_XCOMPONENT_ID,
-        type: CommonConstants.CAMERA_XCOMPONENT_TYPE,
+        type: XComponentType.SURFACE,
         controller: this.cameraSurfaceController
       })
         .onLoad(() => {
           // TODO：知识点：customScan依赖XComponent组件的surfaceId，对图像进行扫描
           this.customScanVM.surfaceId = this.cameraSurfaceController.getXComponentSurfaceId();
+          // TODO：知识点：初始化XComponent组件的surface流的尺寸
+          this.updateCameraSurfaceSize(this.customScanVM.cameraCompWidth, this.customScanVM.cameraCompHeight);
           // TODO：知识点：XComponent加载完成后，启动相机进行扫码
-          this.customScanVM.startCustomScan();
+          this.customScanVM.initCustomScan();
         })
-        // 预览流宽、高，默认单位vp，支持px、lpx、vp
-        .width(this.customScanVM.cameraCompWidth)
-        .height(this.customScanVM.cameraCompHeight)
+        .clip(true)
     }
     .height('100%')
     .width('100%')
@@ -91,9 +92,11 @@ export default struct CustomScanCameraComp {
    * @returns {void}
    */
   updateCameraSurfaceSize(width: number, height: number): void {
-    this.cameraSurfaceController.setXComponentSurfaceSize({
-      surfaceWidth: width,
-      surfaceHeight: height,
+    this.cameraSurfaceController.setXComponentSurfaceRect({
+      surfaceWidth: vp2px(width),
+      surfaceHeight: vp2px(height),
     })
+
+    logger.info(`setXComponentSurfaceRect: ${width}, ${height}`);
   }
 }

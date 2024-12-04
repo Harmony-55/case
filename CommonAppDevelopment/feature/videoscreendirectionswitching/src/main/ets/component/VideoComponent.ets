@@ -16,7 +16,7 @@
 import media from '@ohos.multimedia.media';
 import audio from '@ohos.multimedia.audio';
 import window from '@ohos.window';
-import { logger } from '@ohos/base';
+import { logger } from '../util/Logger';
 import { getTimeString } from '../util/TimeTools';
 import resourceManager from '@ohos.resourceManager';
 
@@ -322,12 +322,7 @@ export struct VideoComponent {
         // 设置窗口的显示方向属性，UNSPECIFIED表示未定义方向模式，由系统判定
         lastWindow.setPreferredOrientation(window.Orientation.UNSPECIFIED, () => {
           // 设置窗口全屏模式时导航栏、状态栏的可见模式
-          lastWindow.setWindowSystemBarEnable(WINDOW_SYSTEM_BAR).then(() => {
-            // 设置窗口的布局是否为沉浸式布局
-            lastWindow.setWindowLayoutFullScreen(false).then(() => {
-              this.isLandscape = !this.isLandscape;
-            });
-          });
+          lastWindow.setWindowSystemBarEnable(WINDOW_SYSTEM_BAR)
         });
       }
     });
@@ -595,6 +590,7 @@ export struct VideoComponent {
         .justifyContent(FlexAlign.Center)
       }
     }
+    .padding(this.isLandscape ? { top: 0 } : { top: this.systemHeight })
     .width($r('app.string.video_screen_direction_switching_video_width'))
     .height($r('app.string.video_screen_direction_switching_video_height'))
     .backgroundColor(Color.Black)

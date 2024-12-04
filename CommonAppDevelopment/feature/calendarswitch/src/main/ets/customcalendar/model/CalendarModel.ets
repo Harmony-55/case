@@ -32,7 +32,8 @@ export interface CalendarStyle {
 export interface Day {
   dayNum: number, // 日期
   lunarDay: string, // 农历中文日期
-  dayInfo: DayInfo // 一天的年月日信息
+  dayInfo: DayInfo, // 一天的年月日信息
+  isShowSchedulePoint: boolean // 是否显示日程点
 }
 
 /**
@@ -51,4 +52,29 @@ export interface CalendarSwitch {
   controller?: CalendarController; // 自定义日历控制器，用于视图切换后的数据刷新。
   currentSelectDay?: DayInfo; // 记录月、周视图中点击选中的日期信息。
   isYearMonthHidden?: boolean; // 是否隐藏自定义日历年、月、周视图中自带的年月信息标题。
+}
+
+/**
+ * 日程点相关信息
+ */
+@Observed
+export class ScheduleInfo {
+  title: string; // 标题
+  location: string; // 地点
+  startTime: Date; // 开始时间
+  endTime: Date; // 结束时间
+  describe: string; // 说明
+  dateString: string; // 开始时间startTime里的年月日，如'2024/11/5'
+  reminderTime: number[]; // 提醒时间
+
+  constructor(title: string, location: string, startTime: Date, endTime: Date, describe: string,
+    dateString: string, reminderTime: number[]) {
+    this.title = title;
+    this.location = location;
+    this.startTime = startTime;
+    this.endTime = endTime;
+    this.describe = describe;
+    this.dateString = dateString;
+    this.reminderTime = reminderTime;
+  }
 }

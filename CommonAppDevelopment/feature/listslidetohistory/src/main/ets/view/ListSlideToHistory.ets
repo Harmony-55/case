@@ -15,7 +15,6 @@
 
 import { BasicDataSource, FriendMoment } from '../model/BasicDataSource';
 import { OneMoment } from './components/OneMoment';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import util from '@ohos.util';
 import { ListConstants } from '../constants/ListConstants';
 
@@ -50,16 +49,23 @@ class FriendMomentsData extends BasicDataSource<FriendMoment> {
 
 const momentData: FriendMomentsData = new FriendMomentsData(); // 公共常亮存放LazyForEach数据实体
 
-/** 附近的人主页面
+
+/**
+ * 功能描述: 在长列表场景时，当用户在浏览过程中打断时，列表会从第一项开始重新加载，此时我们使用scrollToIndex跳转到某个列表项时，当开启smooth动效时，会对经过的所有item进行加载和布局计算，当大量加载item时会导致性能问题，影响用户体验。因此我们使用currentOffset方法获取并记录偏移量，然后使用scrollTo方法跳转到上次浏览记录功能，可以流畅滑动到上次列表的位置。
+ *
+ * 推荐场景: 长列表滑动到指定列表项动效
+ *
+ * 核心组件:
+ * 1. ListSlideToHistory
+ *
  * 实现步骤：
  * 1.使用LazyForEach+cacheCount+@Reusable实现懒加载列表。
  * 2.创建ListScroller对象，将ListScroller对象绑定到List组件内。
  * 3.在需要记录当前位置时通过currentOffset方法存储当前偏移量historyOffset，在需要跳转时用scrollTo方法跳转。
  */
 
-@AppRouter({ name: "listslidetohistory/ListSlideToHistory" })
 @Component
-export struct ListSlideToHistory {
+export struct ListSlideToHistoryComponent {
   @State cachedCountNumber: number = 3; // 懒加载缓存数
   @State firstIndex: number = 0; // 当前显示在屏幕上的子组件索引值，用来控制下方按钮跳转
   listScroller: ListScroller = new ListScroller(); // scroller控制器
@@ -67,7 +73,7 @@ export struct ListSlideToHistory {
   readonly DEFAULT_OFFSET: number = 1000; // 默认跳转位置，用于第一次进入页面的跳转位置
   readonly ANIMATION_DURATION: number = 500; // 动画持续时间
   readonly SWITCH_BUTTON: number = 3; // 当前显示在屏幕上的子组件Index到达该阈值时，将跳转到历史记录按钮切换成跳转到顶部
-
+  private timer: number = 0; // 存储防抖计时器
   aboutToAppear(): void {
     // 一个函数加载10个，为保证初始页面跳转，因此加载20个列表。
     getFriendMomentFromRawfile();
@@ -119,19 +125,26 @@ export struct ListSlideToHistory {
         this.firstIndex = first;
       })
 
-      Button(this.firstIndex < this.SWITCH_BUTTON ? $r('app.string.list_slide_to_history_jump_to_history') : $r('app.string.list_slide_to_history_jump_to_top'), {
+      Button({
         type: ButtonType.Normal,
         stateEffect: true
+      }){
+        Image(this.firstIndex < this.SWITCH_BUTTON ?$r("app.media.list_slide_to_history_location"):$r('app.media.list_slide_to_top'))
+      }
+      .fontColor($r('app.color.list_slide_to_history_jump_button_font_color'))
+      .height($r('app.integer.list_slide_to_history_jump_button_height'))
+      .borderRadius($r('app.integer.list_slide_to_history_jump_button_radius'))
+      .backgroundColor($r('app.color.list_slide_to_history_jump_button_bgc'))
+      .opacity($r('app.float.list_slide_to_history_jump_button_opacity'))
+      .width($r('app.integer.list_slide_to_history_jump_button_width'))
+      .position({
+        x: $r('app.string.list_slide_to_history_jump_position_x'),
+        y: $r('app.string.list_slide_to_history_jump_position_y')
       })
-        .fontColor($r('app.color.list_slide_to_history_jump_button_font_color'))
-        .height($r('app.integer.list_slide_to_history_jump_button_height'))
-        .borderRadius($r('app.integer.list_slide_to_history_jump_button_radius'))
-        .backgroundColor($r('app.color.list_slide_to_history_jump_button_bgc'))
-        .opacity($r('app.float.list_slide_to_history_jump_button_opacity'))
-        .width($r('app.integer.list_slide_to_history_jump_button_width'))
-        .position({ x: $r('app.string.list_slide_to_history_jump_position_x'), y: $r('app.string.list_slide_to_history_jump_position_y') })
-        .markAnchor({ x: $r('app.string.list_slide_to_history_jump_markAnchor_x') })
-        .onClick(() => {
+      .markAnchor({ x: $r('app.string.list_slide_to_history_jump_markAnchor_x') })
+      .onClick(() => {
+        // 如果没有计时器，则执行
+        if (this.timer === 0) {
           // 当前显示的index值小于设定的SWITCH_BUTTON时，按钮为跳转到上次浏览记录，否则为跳转到顶部
           if (this.firstIndex < this.SWITCH_BUTTON) {
             this.listScroller.scrollTo({
@@ -147,7 +160,12 @@ export struct ListSlideToHistory {
               animation: { duration: this.ANIMATION_DURATION, curve: Curve.LinearOutSlowIn }
             });
           }
-        })
+          // 设置防抖延迟，时间为动画时长
+          this.timer = setTimeout(() => {
+            this.timer = 0
+          }, this.ANIMATION_DURATION);
+        }
+      })
     }
     .height($r('app.string.list_slide_to_history_layout_100'))
     .width($r('app.string.list_slide_to_history_layout_100'))

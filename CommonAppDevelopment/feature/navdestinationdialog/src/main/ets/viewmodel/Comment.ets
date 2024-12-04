@@ -134,7 +134,7 @@ export struct Comment {
             .width($r('app.integer.navdialog_comment_info_blank_width'))
           Text($r('app.string.navdialog_comment_reply_label'))
             .fontSize($r('app.integer.navdialog_comment_reply_font_size'))
-            .fontColor($r('app.color.navdialog_comment_reply_font_color'))
+            .fontColor($r("app.color.immersive_comment_reply_font_color"))
             .onClick(() => {
               showCaseOnly();
             })

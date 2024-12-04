@@ -53,6 +53,7 @@ export struct GroupAvatarAddPage {
               .fontColor($r('app.color.group_avatar_white'))
               .fontSize($r('app.integer.group_avatar_bottom_font_size'))
           }
+          .id('group_avatar_finish_button')
           .justifyContent(FlexAlign.Center)
           .height($r('app.integer.group_avatar_add_button_height'))
           .width($r('app.integer.group_avatar_add_button_width'))
@@ -127,6 +128,7 @@ export struct GroupAvatarAddPage {
         .backgroundColor($r('app.color.group_avatar_add_page_button_component_background_color'))
         .justifyContent(FlexAlign.End)
       }
+      .id('group_avatar_add_session_page')
       .backgroundColor($r('app.color.group_avatar_white'))
       .width($r('app.string.group_avatar_full_size')).height($r('app.string.group_avatar_full_size'))
     }

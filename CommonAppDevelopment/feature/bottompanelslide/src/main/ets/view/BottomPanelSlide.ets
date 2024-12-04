@@ -16,20 +16,24 @@
 import { VideoDataSource, VideoDataType, PanelDataType, PanelDataSource } from '../model/DataSource';
 import { PanelListItem, ListItemView } from '../components/Component'
 import promptAction from '@ohos.promptAction';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { Constants } from '../Constants/Constant'
 
 /**
- * 本实例介绍利用panel及onTouch属性实现底部抽屉滑动效果场景
+ * 功能描述: 本示例主要介绍了利用panel实现底部面板内嵌套列表，分阶段滑动效果场景。
+ *
+ * 推荐场景: 实现底部抽屉滑动效果场景
+ *
+ * 核心组件:
+ * 1. LazyForEach
+ * 2. Component
+ *
  * 实现步骤：
- * 1.通过mode来设置panel的不同展开模式的高度
- * 2.通过panel的onChange事件，来改变panel的展开模式
- * 3.通过panel内嵌套列表的onTouch属性，来控制嵌套列表的滑动，和mode值的改变
+ * 1. 通过mode来设置panel的不同展开模式的高度
+ * 2. 通过panel的onChange事件，来改变panel的展开模式
+ * 3. 通过panel内嵌套列表的onTouch属性，来控制嵌套列表的滑动，和mode值的改变
  */
-
-@AppRouter({ name: "bottompanelslide/BottomPanelSlide" })
 @Component
-export struct BottomPanelSlide {
+export struct BottomPanelSlideComponent {
   private listScroller = new ListScroller(); // panel中的list滚动控制器
   @State isShown: boolean = false; // panel是否显示
   @State mainContentData: VideoDataSource = new VideoDataSource(); // 视频展示列表
@@ -38,6 +42,7 @@ export struct BottomPanelSlide {
   @State startIndex: number = 0; // list显示区域内第一个子组件的索引值
   @State mode: PanelMode = PanelMode.Half; // panel展开模式
   @State yStart: number = 0; // 手指按下屏幕起始纵坐标
+  @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
 
   aboutToAppear(): void {
     // 构造视频列表数据
@@ -70,6 +75,7 @@ export struct BottomPanelSlide {
             .alignSelf(ItemAlign.Center)
           }, (item: string) => item)
         }
+        .id('page_list')
         .edgeEffect(EdgeEffect.None)
         .cachedCount(7)
         .divider({
@@ -89,7 +95,10 @@ export struct BottomPanelSlide {
               this.isShown = !this.isShown
             })
         }
-        .margin({ right: $r("app.integer.bottompanelslide_number_40"), top: $r("app.integer.bottompanelslide_number_10") })
+        .margin({
+          right: $r("app.integer.bottompanelslide_number_40"),
+          top: $r("app.integer.bottompanelslide_number_10")
+        })
         .width(Constants.EIGHTY_PERCENT_SIZE)
         .justifyContent(FlexAlign.End)
         .height($r("app.integer.bottompanelslide_number_15"))
@@ -136,6 +145,7 @@ export struct BottomPanelSlide {
 
           this.loadMyPanelList();
         }
+        .id('bottom_panel_column')
       }
       .miniHeight(Constants.MINI_PANEL_HEIGHT) // panel最小高度
       .type(PanelType.Foldable)
@@ -181,6 +191,8 @@ export struct BottomPanelSlide {
         .width(Constants.FULL_SIZE)
       }, (item: PanelDataType) => item.desc)
     }
+    .padding({ bottom: px2vp(this.avoidAreaBottomToModule) })
+    .id('bottom_panel_list')
     .cachedCount(5)
     .onTouch((event?: TouchEvent) => {
       // panel展开时滑动事件

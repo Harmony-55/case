@@ -15,7 +15,6 @@
  */
 
 import { CategoryContact, Contact } from '../model/Contact';
-import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 import { JSON } from '@kit.ArkTS';
 import { ContactDataSource } from '../model/DataSource';
 import { CommonConstants } from '../constant/CommonConstant';
@@ -44,6 +43,7 @@ struct ItemComponent {
 @Component
 export struct AddressBookList {
   private scroller: Scroller = new Scroller();
+  @State pageInfos: NavPathStack = new NavPathStack();
   // 数据源
   @State sourceArray: ContactDataSource = new ContactDataSource();
   @StorageProp('categoryArray') categoryArray: Array<string> = [];
@@ -79,7 +79,7 @@ export struct AddressBookList {
               }
               .onClick(() => {
                 // 跳转详情页
-                DynamicsRouter.pushUri('operaterdbintaskpool/AddressBookDetail', {
+                this.pageInfos.pushDestinationByName("AddressBookDetail", {
                   contact: contact,
                   deleteCallback: (deleteContact: Contact) => {
                     // 删除通讯录回调数据处理
@@ -151,10 +151,15 @@ export struct AddressBookList {
         })// TODO：知识点：通过x、y可以设置距左上的绝对位置，通过bottom、right可以设置距右下的绝对位置
         .onClick(() => {
           // 跳转新增页
-          DynamicsRouter.pushUri('operaterdbintaskpool/AddressBookEdit', (contact: Contact) => {
-            this.sourceArray.pushDataItem(this.categoryArray, contact)
+          this.pageInfos.pushDestinationByName("AddressBookEdit", {
+            contact: null,
+            addCallback: (contact: Contact) => {
+              this.sourceArray.pushDataItem(this.categoryArray, contact)
+            },
+            editCallback: null
           })
         });
     }
+    .backgroundColor(Color.White)
   }
 }

@@ -16,7 +16,6 @@
 import media from '@ohos.multimedia.media';
 import common from '@ohos.app.ability.common';
 import display from '@ohos.display';
-import { Callback } from '@ohos.base';
 import { HttpProxyCacheServer, HttpProxyCacheServerBuilder } from '@ohos/video-cache';
 import { handleTime } from '../utils/utils';
 import AvPlayManager from '../model/VideoPlayerManager';
@@ -31,8 +30,6 @@ const SURFACE_WIDTH: number = 1920; // XComponent持有Surface的宽度
 const SURFACE_HEIGHT: number = 1080; // XComponent持有Surface的高度
 const SET_TIMEOUT_TIME: number = 10; // 计时器延迟时间
 const ANIMATION_DURATION: number = 500; // 动画总时长
-const Z_INDEX: number = 2;
-const DURATION: number = 400;
 
 /**
  * 功能描述: OhosVideoCache是一个支持边播放边缓存的库，只需要将音视频的url传递给OhosVideoCache处理之后再设置给播放器，
@@ -64,20 +61,9 @@ export struct VideoCacheViewComponent {
   private componentController: XComponentController = new XComponentController();
   @StorageLink('playStatus') @Watch('updateImageStatus') playStatus: string = '';
   @StorageLink('currentCachePercent') currentCachePercent: number = 0;
-  private screenW: number = px2vp(display.getDefaultDisplaySync().width);
   @State curFoldStatus: display.FoldStatus = 0;
-  private readonly DEVICESIZE: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
   // 通知Navigation组件隐藏导航栏
   @Consume('isFullScreen') isFullScreen: boolean;
-  private callBack: Callback<display.FoldStatus> = async (curFoldStatus: display.FoldStatus) => {
-    // 同一个状态重复触发不做处理
-    if (this.curFoldStatus === curFoldStatus) {
-      return;
-    }
-    // 缓存当前折叠状态
-    this.curFoldStatus = curFoldStatus;
-    this.hideNavBar(this.curFoldStatus);
-  }
 
   aboutToAppear() {
     // 执行加载动画
@@ -88,46 +74,9 @@ export struct VideoCacheViewComponent {
     this.windowHeight = display.getDefaultDisplaySync().height;
     this.xComponentWidth = this.windowWidth * SURFACE_W;
     this.xComponentHeight = this.xComponentWidth / SURFACE_H;
-    if (display.isFoldable()) {
-      logger.info(`AVPlayManager, regDisplayListener start`);
-      this.regDisplayListener();
-    } else {
-      if (this.screenW >= this.DEVICESIZE) {
-        this.navigationAnimation(true);
-      } else {
-        this.navigationAnimation(false);
-      }
-    }
     // 初始化代理服务器
     const server: HttpProxyCacheServer = new HttpProxyCacheServerBuilder(getContext()).build();
     GlobalProxyServer?.getInstance()?.setServer(server);
-  }
-
-  /**
-   * 注册屏幕状态监听
-   * @returns {void}
-   */
-  regDisplayListener(): void {
-    this.hideNavBar(display.getFoldStatus());
-    display.on('foldStatusChange', this.callBack);
-  }
-
-  hideNavBar(status: number): void {
-    if (status === display.FoldStatus.FOLD_STATUS_FOLDED) {
-      this.navigationAnimation(false);
-    } else {
-      this.navigationAnimation(true);
-    }
-  }
-
-  // 隐藏navigation导航栏，设置为全屏。
-  navigationAnimation(isFullScreen: boolean): void {
-    animateTo({
-      duration: DURATION,
-      curve: Curve.EaseInOut,
-    }, () => {
-      this.isFullScreen = isFullScreen;
-    })
   }
 
   /**
@@ -153,9 +102,6 @@ export struct VideoCacheViewComponent {
    */
   aboutToDisappear(): void {
     AvPlayManager.getInstance().videoRelease();
-    if (display.isFoldable()) {
-      display.off('foldStatusChange', this.callBack);
-    }
   }
 
   /**
@@ -172,22 +118,6 @@ export struct VideoCacheViewComponent {
   build() {
     Column() {
       Stack({ alignContent: Alignment.Center }) {
-        Image($r("app.media.video_cache_cases_back"))
-          .width($r('app.integer.video_cache_cases_back_image_size'))
-          .height($r('app.integer.video_cache_cases_back_image_size'))
-          .onClick(() => {
-
-            this.navigationAnimation(false);
-            if (display.isFoldable()) {
-              display.off('foldStatusChange', this.callBack);
-            }
-          })
-          .position({
-            x: $r('app.integer.video_cache_cases_back_image_position'),
-            y: $r('app.integer.video_cache_cases_back_image_position')
-          })
-          .fillColor(Color.White)
-          .zIndex(Z_INDEX)
         XComponent({
           type: XComponentType.SURFACE,
           controller: this.componentController
@@ -196,7 +126,7 @@ export struct VideoCacheViewComponent {
           .width(`${this.xComponentWidth}px`)
           .onLoad(() => {
             // 设置XComponent持有Surface的宽度和高度
-            this.componentController.setXComponentSurfaceSize({
+            this.componentController.setXComponentSurfaceRect({
               surfaceWidth: SURFACE_WIDTH,
               surfaceHeight: SURFACE_HEIGHT
             });

@@ -13,11 +13,9 @@
  * limitations under the License.
  */
 
-import { window } from '@kit.ArkUI';
-import { logger } from '@ohos/base'
-import { common } from '@kit.AbilityKit';
+import { promptAction, window } from '@kit.ArkUI';
+import { logger } from '../utils/Logger';
 import { emitter } from '@kit.BasicServicesKit';
-import { DynamicsRouter } from '@ohos/dynamicsrouter';
 
 /**
  * 窗口管理模型
@@ -27,8 +25,6 @@ export default class WindowModel {
   public static readonly STATUS_BAR_HEIGHT = 38.8;
   // 默认的底部导航条高度
   public static readonly BOTTOM_AVOID_HEIGHT = 10;
-
-
   // WindowModel 单例
   private static instance?: WindowModel;
 
@@ -114,7 +110,7 @@ export default class WindowModel {
    * 当前主窗口是否开启沉浸模式
    * @returns {void}
    */
-  setImmersive() {
+  setImmersive(popPage?: () => void) {
     if (this.windowStage === undefined) {
       logger.error('windowStage is undefined.');
       return;
@@ -128,11 +124,7 @@ export default class WindowModel {
         // 设置沉浸式全屏
         windowClass.setWindowLayoutFullScreen(true)
           .then(() => {
-            // 设置导航栏，状态栏内容为白色
-            windowClass.setWindowSystemBarProperties({
-              statusBarContentColor: '#ffffff'
-            });
-            this.registerEmitter(windowClass);
+            this.registerEmitter(windowClass, popPage);
           })
         logger.info('Successful to set windowLayoutFullScreen');
       } catch (err) {
@@ -167,7 +159,7 @@ export default class WindowModel {
    * 添加事件订阅
    */
   // TODO: 知识点：通过emitter.on监听的方式来改变沉浸式适配和状态栏的变化。
-  registerEmitter(windowClass: window.Window) {
+  registerEmitter(windowClass: window.Window, popPage?: () => void) {
     // 定义返回主页时发送的事件id
     let innerEvent: emitter.InnerEvent = {
       eventId: 2
@@ -180,8 +172,15 @@ export default class WindowModel {
           statusBarContentColor: '#000000'
         })
           .then(() => {
-            windowClass.setWindowLayoutFullScreen(false);
-            DynamicsRouter.popAppRouter();
+            if (popPage) {
+              popPage();
+            } else {
+              // 未传入返回接口时给出弹框提示
+              promptAction.showToast({
+                message: $r('app.string.status_bar_animation_back_error_message'),
+                duration: 1000
+              })
+            }
           });
       }
     })

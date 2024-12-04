@@ -15,7 +15,7 @@
 import image from '@ohos.multimedia.image';
 import fs from '@ohos.file.fs';
 import fileIo from '@ohos.file.fs';
-import { logger } from '@ohos/base';
+import { logger } from './Logger';
 
 const TAG: string = 'IMAGE_DEPTHCOPY';
 

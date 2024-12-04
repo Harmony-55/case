@@ -33,6 +33,7 @@ export struct GroupAvatarMainPage {
   @State bottomTabIndex: number = 0;
   @State currentTitle: ResourceStr = $r('app.string.group_avatar_bottom_tab_wechat');
   @State sessionGroup: SessionData[] = [];
+  @StorageLink('avoidAreaTopToModule') avoidAreaTopToModule: number = 0;
   private controller: TabsController = new TabsController();
 
   aboutToAppear(): void {
@@ -53,6 +54,10 @@ export struct GroupAvatarMainPage {
 
   build() {
     Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.End, justifyContent: FlexAlign.End }) {
+      Column(){}
+      .width('100%')
+      .height(px2vp(this.avoidAreaTopToModule))
+      .backgroundColor($r('app.color.group_avatar_navigation'))
       // 顶部导航栏
       NavigationBarContent({
         title: this.currentTitle,
@@ -76,6 +81,7 @@ export struct GroupAvatarMainPage {
        */
       BottomBarContent({ bottomTabIndex: $bottomTabIndex })
     }
+    .id('group_avatar_session_page')
     .backgroundColor($r('app.color.group_avatar_white'))
     .width($r('app.string.group_avatar_full_size')).height($r('app.string.group_avatar_full_size'))
   }
