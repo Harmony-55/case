@@ -31,30 +31,47 @@ struct TransitionsAnimation {
     width: display.getDefaultDisplaySync().width,
     height: display.getDefaultDisplaySync().height
   };
-  @StorageLink('isConfirmPrivacyAgreement') isConfirmPrivacyAgreement: boolean = false; // 是否同意隐私弹窗
+  @StorageLink('isConfirmPrivacyAgreement') @Watch('isConfirm') isConfirmPrivacyAgreement: boolean = false; // 是否同意隐私弹窗
   private timer: number = 0;
   dialogController: CustomDialogController | null = new CustomDialogController({
     builder: PrivacyAgreementDialog(),
     autoCancel: false,
-    width: 300,
-    height: 480
+    width: 340,
+    height: 372,
+    customStyle: true,
+    backgroundColor: Color.White,
+    alignment: DialogAlignment.Center,
+    cornerRadius: 11
   })
+
+  isConfirm() {
+    if (this.isConfirmPrivacyAgreement) {
+      this.timer = setInterval(() => {
+        this.pageCountDown--;
+        if (this.pageCountDown === 0) {
+          clearInterval(this.timer); // 关闭定时器
+          router.replaceUrl({ url: 'pages/EntryView' });
+        }
+      }, 1000)
+    }
+  }
 
   // 页面显示时打开定时器
   onPageShow() {
     if (!this.isConfirmPrivacyAgreement) {
       this.dialogController?.open();
+    } else {
+      this.timer = setInterval(() => {
+        this.pageCountDown--;
+        if (this.pageCountDown === 0) {
+          clearInterval(this.timer); // 关闭定时器
+          router.replaceUrl({ url: 'pages/EntryView' });
+        }
+      }, 1000)
     }
     // 列表数据提前排序
     waterFlowData.sort((a, b) => b.serialNumber - a.serialNumber)
     this.changeFullScreen(true);
-    this.timer = setInterval(() => {
-      this.pageCountDown--;
-      if (this.pageCountDown === 0) {
-        clearInterval(this.timer); // 关闭定时器
-        router.replaceUrl({ url: 'pages/EntryView' });
-      }
-    }, 1000)
   }
 
   /**
