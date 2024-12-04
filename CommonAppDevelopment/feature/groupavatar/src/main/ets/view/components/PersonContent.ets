@@ -142,11 +142,12 @@ export struct PersonContent {
         }
         .margin({ bottom: 1 })
 
-        ForEach(this.personList, (item: PersonData) => {
+        ForEach(this.personList, (item: PersonData, index: number) => {
           ListItem() {
             Row() {
               // 复选框
               Checkbox({})
+                .id(`group_avatar_person_${index}`)
                 .select(false)
                 .selectedColor($r('app.color.group_avatar_selected_person_checkbox'))
                 .shape(CheckBoxShape.CIRCLE)

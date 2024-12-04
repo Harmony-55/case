@@ -81,6 +81,7 @@ export struct GroupAvatarMainPage {
        */
       BottomBarContent({ bottomTabIndex: $bottomTabIndex })
     }
+    .id('group_avatar_session_page')
     .backgroundColor($r('app.color.group_avatar_white'))
     .width($r('app.string.group_avatar_full_size')).height($r('app.string.group_avatar_full_size'))
   }

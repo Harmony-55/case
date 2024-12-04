@@ -31,11 +31,14 @@ import bottomDrawerSlideCaseTest from './feature/BottomDrawerSlideCase.test';
 import bottomPanelSlideTest from './feature/BottomPanelSlide.test';
 import nativerawfileTest from './feature/NativeRawFile.test';
 import gridExchangeTest from './feature/GridExchange.test';
+import groupAvatarTest from './feature/GroupAvatar.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  // 群头像拼接案例
+  groupAvatarTest();
   // 阅读翻页方式案例
   pageFlipTest();
   // 底部抽屉滑动效果案例
