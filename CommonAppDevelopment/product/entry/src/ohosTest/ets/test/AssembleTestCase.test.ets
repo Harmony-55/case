@@ -31,6 +31,8 @@ import bottomDrawerSlideCaseTest from './feature/BottomDrawerSlideCase.test';
 import bottomPanelSlideTest from './feature/BottomPanelSlide.test';
 import nativerawfileTest from './feature/NativeRawFile.test';
 import gridExchangeTest from './feature/GridExchange.test';
+import multipleFilesDownloadTest from './feature/MultipleFilesDownload.test';
+import akiUsePracticeTest from './feature/AkiUsePractice.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
@@ -72,4 +74,8 @@ export default function assembleTestCase() {
   paintComponentTest();
   // 状态栏动画案例
   statusBarAnimationTest();
+  // 多文件下载监听案例
+  multipleFilesDownloadTest();
+  // 使用AKI轻松实现跨语言调用
+  akiUsePracticeTest();
 }
