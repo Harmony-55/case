@@ -16,6 +16,7 @@
 import libaki from 'libaki_use_practice.so'; // 导入自定义AKI插件
 import { FunctionDescription } from '@ohos/base';
 import { AppRouter } from '@ohos/dynamicsrouter';
+import { emitter } from '@kit.BasicServicesKit';
 
 /**
  * 本示例介绍使用AKI编写的C++函数实现跨线程调用JS函数场景。在ArkTS侧使用AKI的JSBind.bindFunction绑定
@@ -31,6 +32,7 @@ export struct AkiView {
   @State title: Resource = $r('app.string.aki_use_practice_title');
   // 描述详情
   @State content: Resource = $r('app.string.aki_use_practice_content');
+  private val: number = 0;
 
   aboutToAppear(): void {
     // 页面加载重置变量值
@@ -51,12 +53,19 @@ export struct AkiView {
         .width($r('app.string.aki_use_practice_button_width'))
         .height($r('app.integer.aki_use_practice_button_height'))
         .fontSize($r('app.integer.aki_use_practice_button_fontSize'))
+        .id('aki')
         .onClick(() => {
           // TODO：知识点：使用AKI的JSBind.bindFunction绑定JavaScript全局函数。这里第一个参数"akiAccumulate"用于指定绑定的JavaScript函数名，用于Native索引。第二个参数是被绑定的JavaScript函数体。
           libaki.JSBind.bindFunction("akiAccumulate", (values: number) => {
             // 对变量value做加10操作，刷新Text组件的value值。
             values += 10;
             AppStorage.setOrCreate('akiViewValue', values);
+            this.val = values;
+            emitter.emit({ eventId: 0, priority: 0 }, {
+              data: {
+                val: this.val
+              }
+            });
           });
           // TODO：知识点：使用AKI调用C++全局函数AkiThreadsCallJs，并传入参数value。
           libaki.AkiThreadsCallJs(this.akiViewValue);
