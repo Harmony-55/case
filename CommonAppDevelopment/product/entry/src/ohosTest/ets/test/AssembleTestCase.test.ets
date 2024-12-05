@@ -34,6 +34,7 @@ import nativeRawfileTest from './feature/NativeRawFile.test';
 import navigationParameterTransferTest from './feature/navigationparametertransfer.test';
 import nativeSavePicToSandboxTest from './feature/nativesavepictosandbox.test';
 import gridExchangeTest from './feature/GridExchange.test';
+import keyboardAvoidTest from './feature/KeyboardAvoid.test';
 import chatWithExpressionTest from './feature/ChatWithExpression.test';
 import imageMosaicTest from './feature/ImageMosaic.test';
 import multipleFilesDownloadTest from './feature/MultipleFilesDownload.test';
@@ -43,6 +44,8 @@ import akiUsePracticeTest from './feature/AkiUsePractice.test';
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  // 组件随软键盘弹出避让案例
+  keyboardAvoidTest();
   // 图片编辑实现马赛克效果
   imageMosaicTest();
   // 表情聊天案例
