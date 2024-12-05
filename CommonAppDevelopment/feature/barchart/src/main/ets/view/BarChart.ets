@@ -38,6 +38,7 @@ import {
   YAxisLabelPosition // 图表Y轴标签位置枚举类
 } from '@ohos/mpchart';
 import { AppRouter } from '@ohos/dynamicsrouter';
+import CustomMarkerView from './CustomMarkerView';
 
 const TEXT_OPACITY: number = 0.6;
 const TEXT_FONT_WEIGHT: number = 500;
@@ -53,7 +54,7 @@ export struct BarChartPage {
   private limitLine2: LimitLine | null = null; // 限制线
   private data: BarData | null = null; // 柱状图数据
   private mMaxVisibleXCount: number = 20; // 图表最大的X轴显示范围
-  private normalMarker: MarkerView | null = null; // 图表markerView标记视图
+  private normalMarker: CustomMarkerView | null = null; // 自定义图表markerView标记视图
   @State isEnableXPosition: boolean = true; // 是否使能X轴位置
   @State isEnableLeftYAxis: boolean = true; // 是否使能左Y轴
   @State isEnableRightYAxis: boolean = false; // 是否使能右Y轴
@@ -171,7 +172,7 @@ export struct BarChartPage {
       this.xAxis.setPosition(XAxisPosition.BOTTOM);
     }
     // 为图表设置markerView
-    this.normalMarker = new MarkerView();
+    this.normalMarker = new CustomMarkerView();
     this.model.setMarker(this.normalMarker);
     // 生成单一颜色数据
     this.data = this.getNormalData();
