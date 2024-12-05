@@ -265,7 +265,7 @@ export struct MiniPlayerAnimation {
         })
         .position({
           x: Constants.MINI_POSITION_X + this.animationData.miniImgOffsetX,
-          y: this.animationData.miniImgPositionY - this.animationData.miniImgOffsetY - this.animationData.topUnsafeHeight
+          y: this.animationData.miniImgPositionY - this.animationData.miniImgOffsetY
         })
         .opacity(this.animationData.miniImgAnimateOpacity)
         .responseRegion({

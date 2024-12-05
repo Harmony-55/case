@@ -83,6 +83,10 @@
     {
       "name": "mini_player_animation_search",
       "value": "猜你喜欢-周周"
+    },
+    {
+      "name": "mini_player_animation_one_hundred_four_percent",
+      "value": "104%"
     }
   ]
 }
