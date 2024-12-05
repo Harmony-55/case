@@ -127,6 +127,10 @@
     {
       "name": "mini_player_animation_padding_left",
       "value": "20"
+    },
+    {
+      "name": "mini_player_animation_size_ten",
+      "value": "10"
     }
   ]
 }
