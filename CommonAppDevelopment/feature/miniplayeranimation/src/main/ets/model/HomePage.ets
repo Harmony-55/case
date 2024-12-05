@@ -218,7 +218,7 @@ export struct HomePage {
     // Mini条Y轴位置=屏幕高度-Mini条高度-TabBar高度-底部非安全区域高度-顶部非安全区域高度-Mini条一镜到底动画过程中实时偏移的距离
     .position({
       y: this.animationInfo.screenHeight - Constants.MINI_HEIGHT - Constants.BAR_HEIGHT -
-      this.animationInfo.bottomUnsafeHeight - this.animationInfo.topUnsafeHeight - this.animationInfo.miniImgOffsetY
+      this.animationInfo.bottomUnsafeHeight - this.animationInfo.miniImgOffsetY
     })
     .onClick(() => {
       if (this.animatorObject) {
@@ -332,7 +332,11 @@ export struct HomePage {
             }
             .width($r('app.string.mini_player_animation_full_size'))
             .height($r('app.float.mini_player_animation_recommendation_height'))
-            .padding({ left: $r('app.float.mini_player_animation_padding_left'), top: px2vp(this.avoidAreaTopToModule) })
+            .padding({
+              left: $r('app.float.mini_player_animation_padding_left'),
+              top: px2vp(this.avoidAreaTopToModule)
+            })
+            .margin({ bottom: $r('app.float.mini_player_animation_size_ten') })
 
             // 由于Mini条是position定位，所以为了避免推荐页面滚动到最底部时内容被Mini条挡住，这里需要再套一层Column，同时recommendation里需要加上Mini条高度的底部内边距
             Column() {
