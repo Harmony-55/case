@@ -12,6 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import { font } from "@kit.ArkUI";
 
 /**
  * 轮播图数据类
@@ -26,13 +27,14 @@ export class DataType {
     this.source = source;
   }
 }
+
 export class ImageDataType extends DataType {
   constructor(id: string, source: Resource) {
     super(id, source);
   }
 }
 
-export class VideoDataType extends DataType{
+export class VideoDataType extends DataType {
   constructor(id: string, source: Resource) {
     super(id, source);
     this.type = 'video';
@@ -49,5 +51,37 @@ export class FeatureDataType {
   constructor(image: Resource, text: ResourceStr) {
     this.image = image;
     this.text = text;
+  }
+}
+
+/**
+ * 水印文本属性
+ * @param text - 内容
+ * @param fontSize - 字体大小
+ * @param fontColor - 字体颜色
+ * @param textAlign - 文本绘制中的文本对齐方式
+ * @param textBaseline - 设置文本绘制中的水平对齐方式
+ * @param offsetY - 水印纵轴位置
+ * @param offsetX - 水印横轴位置
+ */
+export class TextModify {
+  text: string;
+  fontSize: string;
+  fontColor: string;
+  textAlign: CanvasTextAlign;
+  textBaseline: CanvasTextBaseline;
+  offsetX: number;
+  offsetY: number;
+
+  constructor(text: string, fontSize: string, fontColor: string, textAlign: CanvasTextAlign = 'center',
+    textBaseline: CanvasTextBaseline = 'middle',
+    offsetX: number = 0, offsetY: number = 0) {
+    this.text = text;
+    this.fontSize = fontSize;
+    this.fontColor = fontColor;
+    this.textAlign = textAlign ;
+    this.textBaseline = textBaseline;
+    this.offsetX = offsetX;
+    this.offsetY = offsetY;
   }
 }
