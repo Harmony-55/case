@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { it } from '@ohos/hypium';
+import { expect, it } from '@ohos/hypium';
 import { Driver, ON } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 
@@ -33,13 +33,15 @@ export default function imperativeViewTest() {
    * 点击刷新按钮，相关影视图片变换，刷新按钮消失
    */
   it(CASE + "_refresh", 0, async (done: Function) => {
+    await driver.assertComponentExist(ON.text('刷新'));
     // 点击刷新按钮
     let charge = await driver.findComponent(ON.text('刷新'));
     await charge.click();
     await driver.delayMs(200);
 
-    // 断言：'刷新'按钮已不可点击
-    await driver.assertComponentExist(ON.text('刷新').enabled(false));
+    let chargeNew = await driver.findComponent(ON.text('刷新'));
+    // 断言：'刷新'按钮已不不存在
+    expect(chargeNew).assertNull(null);
 
     // 退出页面
     await driver.pressBack();

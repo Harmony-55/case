@@ -44,8 +44,8 @@ export default function mainAbilityTest() {
       logger.info(TAG, BUNDLE + '_startAbility end');
       let driver: Driver = Driver.create();
       await driver.delayMs(3000);
-      await driver.assertComponentExist(ON.text('同意').type('Button'));
-      let agreeButton = await driver.findComponent(ON.text('同意').type('Button'));
+      await driver.assertComponentExist(ON.text('同意并继续').type('Button'));
+      let agreeButton = await driver.findComponent(ON.text('同意并继续').type('Button'));
       await agreeButton.click();
 
       // 等待开机广告结束

@@ -92,7 +92,7 @@ function FrameNodeFactory(vm: VM, context: UIContext): FrameNode | null {
         carouselNodes[3].initialize($r('app.media.movie8'));
         carouselNodes[4].initialize($r('app.media.movie9'));
         carouselNodes[5].initialize($r('app.media.movie10'));
-        node.attribute.enabled(false);
+        node.attribute.visibility(Visibility.Hidden);
       })
     }
     node.initialize(vm.content);
