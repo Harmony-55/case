@@ -122,21 +122,7 @@ struct EntryView {
     }
   }
 
-  async getWindowAvoidArea() {
-    let context = getContext() as common.UIAbilityContext
-    const mainWindow = await window.getLastWindow(context);
-    const avoidAreaSys = mainWindow.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM);
-    const avoidAreaBottom = mainWindow.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR);
-    this.avoidAreaTop = avoidAreaSys.topRect.height;
-    this.avoidAreaBottom = avoidAreaBottom.bottomRect.height;
-    AppStorage.setOrCreate('avoidAreaTop', avoidAreaSys.topRect.height);
-    AppStorage.setOrCreate('avoidAreaBottom', avoidAreaBottom.bottomRect.height);
-    AppStorage.setOrCreate('avoidAreaTopToModule', avoidAreaSys.topRect.height);
-    AppStorage.setOrCreate('avoidAreaBottomToModule', avoidAreaBottom.bottomRect.height);
-  }
-
   onPageShow(): void {
-    this.getWindowAvoidArea()
     let shareImageUri: string | undefined = AppStorage.get('imageUri');
     if (shareImageUri !== '' && shareImageUri !== undefined) {
       if (DynamicsRouter.appRouterStack.find(item => (item.name === 'shareimagepage/ShareImagePage')) === undefined) {
@@ -372,7 +358,6 @@ struct EntryView {
                 DynamicsRouter.popAppRouter();
                 return;
               }
-              this.getWindowAvoidArea();
               DynamicsRouter.popAppRouter();
             })
             .justifyContent(FlexAlign.Center)
