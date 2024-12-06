@@ -17,6 +17,7 @@ import { display, router, window } from '@kit.ArkUI';
 import { waterFlowData } from '../data/WaterFlowData';
 import { logger } from '@ohos/base';
 import { PrivacyAgreementDialog } from '../view/PrivacyAgreementDialog';
+import { common } from '@kit.AbilityKit';
 
 // 持久化存储是否同意隐私弹窗
 PersistentStorage.persistProp('isConfirmPrivacyAgreement', false);
@@ -56,8 +57,20 @@ struct TransitionsAnimation {
     }
   }
 
+  async getWindowAvoidArea() {
+    let context = getContext() as common.UIAbilityContext
+    const mainWindow = await window.getLastWindow(context);
+    const avoidAreaSys = mainWindow.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM);
+    const avoidAreaBottom = mainWindow.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR);
+    AppStorage.setOrCreate('avoidAreaTop', avoidAreaSys.topRect.height);
+    AppStorage.setOrCreate('avoidAreaBottom', avoidAreaBottom.bottomRect.height);
+    AppStorage.setOrCreate('avoidAreaTopToModule', avoidAreaSys.topRect.height);
+    AppStorage.setOrCreate('avoidAreaBottomToModule', avoidAreaBottom.bottomRect.height);
+  }
+
   // 页面显示时打开定时器
   onPageShow() {
+    this.getWindowAvoidArea()
     if (!this.isConfirmPrivacyAgreement) {
       this.dialogController?.open();
     } else {
