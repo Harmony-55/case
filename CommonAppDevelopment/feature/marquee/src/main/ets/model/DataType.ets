@@ -13,6 +13,8 @@
  * limitations under the License.
  */
 
+import Constants from './Constants';
+
 /**
  * 行程信息类型
  *
@@ -38,4 +40,44 @@ export interface TripDataType {
   destination: ResourceStr;
   ticketEntrance: ResourceStr;
   vehicleModel: ResourceStr;
+}
+
+/**
+ * 跑马灯滚动动画属性
+ * @param iterations - 动画播放次数。默认播放一次，设置为-1时表示无限次播放。设置为0时表示无动画效果
+ * @param duration - 动画持续时间，单位为毫秒
+ * @param tempo - 动画播放速度，值越大动画播放越快，值越小播放越慢，为0时无动画效果
+ * @param playMode - 控制跑马灯向左还是向右滚动。方向向右的时候，文本需要取反，如牌匾 -> 匾牌，这样可以给用户良好的阅读体验
+ * @param delayTime - 动画延迟播放时间，单位为ms(毫秒)，默认延时1s播放
+ */
+export class MarqueeAnimationModifier {
+  iterations: number;
+  duration: number;
+  tempo: number;
+  playMode: PlayMode;
+  delayTime: number;
+
+  constructor(iterations: number = -1, duration: number = Constants.ANIMATION_DURATION, tempo: number = 1,
+    playMode: PlayMode = PlayMode.Normal, delayTime: number = Constants.DELAY_TIME) {
+    this.iterations = iterations;
+    this.duration = duration;
+    this.tempo = tempo;
+    this.playMode = playMode;
+    this.delayTime = delayTime;
+  }
+}
+
+/**
+ * 跑马灯滚动文本属性
+ * @param scrollWidth - 滚动轴宽度
+ * @param space - 文本间隔
+ */
+export class MarqueeScrollModifier {
+  scrollWidth: Length;
+  space: number;
+
+  constructor(scrollWidth: Length = Constants.DEFAULT_SCROLL_WIDTH, space: number = Constants.BLANK_SPACE) {
+    this.scrollWidth = scrollWidth;
+    this.space = space;
+  }
 }
