@@ -17,7 +17,7 @@ import { ShowData, PartInfo, CarTypeData } from '../datasource/ShowData'; // 展
 import { BasicDataSource } from '../datasource/DataSource';
 import { Context } from '@kit.AbilityKit';
 import { util } from '@kit.ArkTS';
-import { promptAction } from '@kit.ArkUI';
+import { LengthMetrics, promptAction } from '@kit.ArkUI';
 
 const CALCULATED_SIZE = 'calc(100% - 100vp)'; // 顶部list的宽度和底部list的高度
 const LIST_PRElOAD_NUMBER = 3; // 列表中ListItem预加载个数
@@ -46,6 +46,9 @@ export struct VerticalAndHorizontalListComponent {
   private showDataArray: Array<ShowData> = []; // 存储list内容，参数名（行标题）和不同车型的参数信息
   private dataSource: BasicDataSource<ShowData> = new BasicDataSource();
   private carTypeData: BasicDataSource<string> = new BasicDataSource();
+  private topListItemIndex: number = 0;
+  private scrollerIndex: number = 0;
+  private offsetX: number = 0;
   @State remainOffset: number = 0; // 每一行内容的滚动偏移量
 
   aboutToAppear(): void {
@@ -128,12 +131,20 @@ export struct VerticalAndHorizontalListComponent {
       .scrollBar(BarState.Off)
       .width(CALCULATED_SIZE)
       .height($r('app.string.vertical_horizontal_linkage_top_List_height_size'))
+      .onScrollIndex((firstIndex: number, lastIndex: number, centerIndex: number) => {
+        this.topListItemIndex = firstIndex;
+      })
       .onScrollFrameBegin((offset: number, state: ScrollState) => {
+        let scrollerOffset: number = this.topListScroller.currentOffset().xOffset + offset - this.topListItemIndex * 155.5;
+        if(this.topListScroller.currentOffset().xOffset === 0){
+          scrollerOffset = 0;
+        }
         // 顶部列标题列表滚动时，让每一行的滚动控制器保持同步滚动，实现联动
         this.showDataArray.forEach((showData: ShowData) => {
           showData.scrollerArray.forEach((scroller: Scroller) => {
             // 偏移量为顶部列表滚动控制器当前偏移量+本次滚动的偏移量
-            scroller.scrollTo({ xOffset: this.topListScroller.currentOffset().xOffset + offset, yOffset: 0 });
+            scroller.scrollToIndex(this.topListItemIndex, false, ScrollAlign.START,
+              { extraOffset: LengthMetrics.vp(scrollerOffset) });
           });
         });
         return { offsetRemain: offset };
@@ -211,18 +222,24 @@ export struct VerticalAndHorizontalListComponent {
           scrollCallback: (value) => {
             // 顶部车型列表保持联动
             this.topListScroller.scrollTo({ xOffset: value, yOffset: 0 });
+            let offsetX = value - this.scrollerIndex * 155.5;
+            if(item.scrollerArray[key].currentOffset().xOffset === 0) {
+              offsetX = 0;
+            }
             this.showDataArray.forEach((showData: ShowData) => {
               // 通过scroller数组保持联动
               showData.scrollerArray.forEach((scroller: Scroller) => {
                 if (scroller !== item.scrollerArray[key]) {
-                  scroller.scrollTo({ xOffset: value, yOffset: 0 });
+                  scroller.scrollToIndex(this.scrollerIndex, false, ScrollAlign.START,
+                    { extraOffset: LengthMetrics.vp(offsetX) });
                 }
               })
             })
           },
           // 展示内容横向滚动时，实时传回滚动偏移量
-          remainOffsetCallback: (value) => {
+          remainOffsetCallback: (value, index) => {
             this.remainOffset = value;
+            this.scrollerIndex = index;
           }
         });
       }
@@ -254,9 +271,11 @@ export struct VerticalAndHorizontalListComponent {
     })
     .onDidScroll((scrollOffset: number, scrollState: ScrollState) => {
       // 行标题列表纵向滚动时，下方右侧的每一行展示内容的横向偏移量保持一致
+      let xOffset: number = this.topListScroller.currentOffset().xOffset - this.scrollerIndex * 155.5;
       this.showDataArray.forEach((showData: ShowData) => {
         showData.scrollerArray.forEach((scroller: Scroller) => {
-          scroller.scrollTo({ xOffset: this.remainOffset, yOffset: 0 });
+          scroller.scrollToIndex(this.scrollerIndex, false, ScrollAlign.START,
+            { extraOffset: LengthMetrics.vp(xOffset) });
         })
       });
     })
@@ -349,7 +368,8 @@ struct ItemComponent {
   @State listContent: string[] = [];
   private scroller: Scroller | undefined = undefined;
   private scrollCallback?: (param: number) => void;
-  private remainOffsetCallback?: (param: number) => void;
+  private remainOffsetCallback?: (param: number, index: number) => void;
+  private scrollIndex: number = 0;
 
   aboutToAppear(): void {
     this.dataSource.setData(this.listContent);
@@ -359,7 +379,7 @@ struct ItemComponent {
     this.listContent = params.listContent as string[];
     this.dataSource.setData(this.listContent);
     // 更新视图
-    this.dataSource.notifyDataChange(0);
+    this.dataSource.notifyDataReload();
   }
 
   build() {
@@ -385,8 +405,12 @@ struct ItemComponent {
       .onDidScroll((scrollOffset: number, scrollState: ScrollState) => {
         if (this.remainOffsetCallback) {
           // 更新滚动偏移量
-          this.remainOffsetCallback(this.scroller!.currentOffset().xOffset);
+          console.log('wq this.scroller!.currentOffset().xOffset::::', this.scroller!.currentOffset().xOffset)
+          this.remainOffsetCallback(this.scroller!.currentOffset().xOffset, this.scrollIndex);
         }
+      })
+      .onScrollIndex((firstIndex: number, lastIndex: number, centerIndex: number) => {
+        this.scrollIndex = firstIndex;
       })
       .cachedCount(LIST_PRElOAD_NUMBER)
       .edgeEffect(EdgeEffect.None) // 将边缘滑动效果设置为无
