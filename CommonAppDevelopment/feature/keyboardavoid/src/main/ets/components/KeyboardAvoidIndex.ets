@@ -38,6 +38,7 @@ export struct KeyboardAvoid {
       '第九条数据', '第十条数据', '第十一条数据', '第十二条数据'];
   @State isLiftUpShow: boolean = true;
   @State isScalingShow: boolean = false;
+  @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
   private scrollerForLiftUp: Scroller = new Scroller();
   private scrollerForScaling: Scroller = new Scroller();
   private dataSource: KeyboardDataSource = new KeyboardDataSource(this.contentData);
@@ -62,6 +63,7 @@ export struct KeyboardAvoid {
           this.liftUpContentComponent(item)
         }, (item: string) => item)
       }
+      .id('KeyboardAvoidLiftUpComponents')
       .width($r('app.string.key_board_components_weight'))
       .alignItems(HorizontalAlign.Center)
       .justifyContent(FlexAlign.End)
@@ -125,6 +127,7 @@ export struct KeyboardAvoid {
         .backgroundColor($r('app.color.key_board_page_background_color'))
         .cachedCount(Number($r('app.integer.key_board_grid_cache_count')))
       }
+      .id('KeyboardAvoidScalingComponents')
       .width($r('app.string.key_board_components_weight'))
       .alignItems(HorizontalAlign.Center)
       .justifyContent(FlexAlign.End)
@@ -179,6 +182,7 @@ export struct KeyboardAvoid {
       this.liftUpComponents()
       this.scalingComponents()
       TextInput()// TODO：知识点：输入框自动获焦
+        .id('keyboardAvoidTextInput')
         .defaultFocus(true)
         .key($r('app.string.key_board_text_input_key_string').toString())
         .border({
@@ -189,12 +193,14 @@ export struct KeyboardAvoid {
         .margin($r('app.integer.key_board_scenes_tab_bar_image_more_row_margin'))
       Row() {
         Button($r('app.string.key_board_button_input_string'))
+          .id('KeyboardAvoidButtonPopUpKeyboard')
           .opacity(this.keyboardHeight > 0 ? 0.5 : 1)
           .onClick(() => {
             // TODO：知识点：使用focusControl.requestFocus API实现textInput获焦拉起键盘
             focusControl.requestFocus($r('app.string.key_board_text_input_key_string').toString());
           })
         Button($r('app.string.key_board_button_lift_up_string'))
+          .id('KeyboardAvoidButtonLiftUp')
           .fontColor(this.isLiftUpShow ? Color.White : Color.Black)
           .backgroundColor(this.isLiftUpShow ? $r('app.color.key_board_button_selected_color') :
           $r('app.color.key_board_button_unselected_color'))
@@ -205,6 +211,7 @@ export struct KeyboardAvoid {
             this.isScalingShow = false;
           })
         Button($r('app.string.key_board_button_scaling_string'))
+          .id('KeyboardAvoidButtonScaling')
           .fontColor(this.isScalingShow ? Color.White : Color.Black)
           .backgroundColor(this.isScalingShow ? $r('app.color.key_board_button_selected_color') :
           $r('app.color.key_board_button_unselected_color'))
@@ -217,8 +224,9 @@ export struct KeyboardAvoid {
       }
       .justifyContent(FlexAlign.SpaceAround)
       .width($r('app.string.key_board_components_weight'))
-      .padding({ bottom: $r('app.integer.key_board_scenes_tab_bar_image_more_row_margin') })
     }
+    .id('KeyboardAvoidBlank')
+    .padding({ bottom: px2vp(this.avoidAreaBottomToModule) })
     .width($r('app.string.key_board_components_weight'))
     .height($r('app.string.key_board_components_height'))
     .onClick(() => {

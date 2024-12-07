@@ -1,3 +1,18 @@
+/*
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 import { Driver, ON } from "@kit.TestKit";
 import { expect, it } from "@ohos/hypium";
 import searchCaseClickIn from "../common/SearchCaseClickIn.test";
@@ -5,7 +20,7 @@ import searchCaseClickIn from "../common/SearchCaseClickIn.test";
 /**
  * 【预加载so并读取RawFile文件】自动化测试用例
  */
-export default function nativerawfileTest() {
+export default function nativeRawfileTest() {
   // 引入common文件中通用脚本,进入要验证的案例
   searchCaseClickIn('预加载so并读取RawFile文件');
 

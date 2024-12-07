@@ -455,6 +455,8 @@ export struct NewsDetailPage {
 // 页面底部分享组件
 @Component
 export struct PublishView {
+  @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
+
   build() {
     Row() {
       Text() {
@@ -495,6 +497,7 @@ export struct PublishView {
         Span($r('app.string.container_nested_collect_text'))
       }.width($r('app.string.container_nested_publish_width'))
     }
+    .padding({ bottom: px2vp(this.avoidAreaBottomToModule) })
     .width(CommonConstants.FULL_PERCENT)
     .height(CommonConstants.SIXTY_HEIGHT)
     .onClick(()=>{

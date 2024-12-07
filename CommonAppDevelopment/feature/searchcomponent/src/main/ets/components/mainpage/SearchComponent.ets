@@ -99,6 +99,8 @@ export struct SearchComponent {
         // 通过分类信息和includes对输入的字符进行查询
         if (this.searchListData[i].name.toLowerCase().includes(value.toLowerCase()) && isCategoryItem) {
           newListData.push(this.searchListData[i]);
+        } else if (this.searchListData[i].serialNumber.toString() === value && isCategoryItem) {
+          newListData.push(this.searchListData[i]);
         }
       }
     }
@@ -387,7 +389,7 @@ export struct SearchComponent {
                   Image($r('app.media.search_component_search'))
                     .width($r('app.integer.search_component_list_size'))
                     .height($r('app.integer.search_component_search_icon_height'))
-                  Text(item.name)
+                  Text(item.serialNumber.toString() + '.' + item.name)
                     .maxLines(1)
                     .width($r('app.integer.search_component_search_text_width'))
                     .fontWeight(500)

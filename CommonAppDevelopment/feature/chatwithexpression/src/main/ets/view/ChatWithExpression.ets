@@ -319,6 +319,7 @@ export struct ChatWithExpressionComponent {
             }
           })
         Button($r('app.string.chat_with_expression_input_button'))
+          .id('btn_sendMsg')
           .height($r('app.integer.chat_with_expression_chat_input_height'))
           .borderRadius($r('app.integer.chat_with_expression_btn_border_radius'))
           .width($r('app.integer.chat_with_expression_send_button_width'))
@@ -349,6 +350,7 @@ export struct ChatWithExpressionComponent {
           if (this.lastEmojiData.totalCount() > 0) {
             Text($r('app.string.chat_with_expression_last_emoji')).alignSelf(ItemAlign.Start)
               .margin($r('app.integer.chat_with_expression_chat_margin_top'))
+              .id('txt_last_face')
             // 表情键盘组件
             EmojiKeyboard({
               controllerRich: this.controllerRich,
@@ -359,6 +361,7 @@ export struct ChatWithExpressionComponent {
           }
           // 全部表情
           Text($r('app.string.chat_with_expression_all_emoji')).alignSelf(ItemAlign.Start)
+            .id('txt_all_face')
             .margin($r('app.integer.chat_with_expression_chat_margin_top'))
           // 表情键盘组件
           EmojiKeyboard({

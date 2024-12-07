@@ -19,6 +19,7 @@ import util from '@ohos.util';
 import { ListConstants } from '../constants/ListConstants';
 import http from '@ohos.net.http';
 import { BusinessError } from '@kit.BasicServicesKit';
+import {MomentConstants} from '../constants/MomentConstants'
 
 /**
  * 继承BasicDataSource的类
@@ -32,10 +33,6 @@ class FriendMomentsData extends BasicDataSource<FriendMoment> {
   }
 
   public getData(index: number): FriendMoment {
-    // 判断组件是否已经缓存到最后一项数据了
-    // if (index === this.momentList.length - 1) {
-    //   getFriendMomentFromRawfile();
-    // }
     return this.momentList[index];
   }
 
@@ -54,14 +51,6 @@ class FriendMomentsData extends BasicDataSource<FriendMoment> {
   }
 }
 
-class Header {
-  public contentType: string;
-
-  constructor(contentType: string) {
-    this.contentType = contentType;
-  }
-}
-
 
 /** 附近的人主页面
  * 实现步骤：
@@ -74,15 +63,11 @@ class Header {
 @Component
 struct ListSlideToHistory {
   momentData: FriendMomentsData = new FriendMomentsData(); // 公共常亮存放LazyForEach数据实体
-  // @State momentData: Array<FriendMoment> = []; // 公共常亮存放LazyForEach数据实体
   @State endIndex: number = -1;
   @State cachedCountNumber: number = 1; // 懒加载缓存数
   @State firstIndex: number = 0; // 当前显示在屏幕上的子组件索引值，用来控制下方按钮跳转
   listScroller: ListScroller = new ListScroller(); // scroller控制器
   historyOffset: number = 0; // 上次浏览到列表距离顶端的偏移量offset
-  readonly DEFAULT_OFFSET: number = 1000; // 默认跳转位置，用于第一次进入页面的跳转位置
-  readonly ANIMATION_DURATION: number = 500; // 动画持续时间
-  readonly SWITCH_BUTTON: number = 3; // 当前显示在屏幕上的子组件Index到达该阈值时，将跳转到历史记录按钮切换成跳转到顶部
 
   aboutToAppear(): void {
     // 一个函数加载10个，为保证初始页面跳转，因此加载20个列表。
@@ -116,8 +101,8 @@ struct ListSlideToHistory {
 
   async getPicFromApi() {
     let httpRequest = http.createHttp();
-    httpRequest.request(// 填写HTTP请求的URL地址，可以带参数也可以不带参数。URL地址需要开发者自定义。请求的参数可以在extraData中指定
-      "https://jsonplaceholder.typicode.com/photos/5",
+    httpRequest.request(
+      "https://jsonplaceholder.typicode.com/photos/5",// 填写HTTP请求的URL地址，可以带参数也可以不带参数。URL地址需要开发者自定义。请求的参数可以在extraData中指定
       (err: BusinessError, data: http.HttpResponse) => {
         if (!err) {
           console.info('HttpRequest-Result:' + JSON.stringify(data.result).slice(20));
@@ -172,7 +157,6 @@ struct ListSlideToHistory {
         }
       })
       // TODO：高性能知识点：为保证滑动流畅，采用cachedCount缓存前后节点。
-      // .cachedCount(this.cachedCountNumber)
       .width($r('app.string.list_slide_to_history_layout_100'))
       .height($r('app.string.list_slide_to_history_layout_100'))
       .listDirection(Axis.Vertical)
@@ -188,7 +172,7 @@ struct ListSlideToHistory {
         this.endIndex = end;
       })
 
-      Button(this.firstIndex < this.SWITCH_BUTTON ? $r('app.string.list_slide_to_history_jump_to_history') :
+      Button(this.firstIndex < MomentConstants.SWITCH_BUTTON ? $r('app.string.list_slide_to_history_jump_to_history') :
       $r('app.string.list_slide_to_history_jump_to_top'), {
         type: ButtonType.Normal,
         stateEffect: true
@@ -206,18 +190,18 @@ struct ListSlideToHistory {
         .markAnchor({ x: $r('app.string.list_slide_to_history_jump_markAnchor_x') })
         .onClick(() => {
           // 当前显示的index值小于设定的SWITCH_BUTTON时，按钮为跳转到上次浏览记录，否则为跳转到顶部
-          if (this.firstIndex < this.SWITCH_BUTTON) {
+          if (this.firstIndex < MomentConstants.SWITCH_BUTTON) {
             this.listScroller.scrollTo({
               xOffset: 0,
-              yOffset: this.historyOffset === 0 ? this.DEFAULT_OFFSET : this.historyOffset,
-              animation: { duration: this.ANIMATION_DURATION, curve: Curve.LinearOutSlowIn }
+              yOffset: this.historyOffset === 0 ? MomentConstants.DEFAULT_OFFSET : this.historyOffset,
+              animation: { duration: MomentConstants.ANIMATION_DURATION, curve: Curve.LinearOutSlowIn }
             });
           } else {
             this.historyOffset = this.listScroller.currentOffset().yOffset;
             this.listScroller.scrollTo({
               xOffset: 0,
               yOffset: 0,
-              animation: { duration: this.ANIMATION_DURATION, curve: Curve.LinearOutSlowIn }
+              animation: { duration: MomentConstants.ANIMATION_DURATION, curve: Curve.LinearOutSlowIn }
             });
           }
         })

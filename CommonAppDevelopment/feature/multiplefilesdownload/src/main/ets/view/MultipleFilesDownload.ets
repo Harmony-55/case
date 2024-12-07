@@ -136,6 +136,7 @@ export struct MultipleFilesDownloadComponent {
             .fontColor($r('app.color.multiple_files_download_text_color'))
             .textAlign(TextAlign.End)
             .width($r('app.string.multiple_files_download_row_text_width'))
+            .id('download')
             .onClick(() => {
               if (this.downloadCount === NO_TASK) {
                 AlertDialog.show({ message: $r('app.string.multiple_files_download_completed'), alignment: DialogAlignment.Center });
