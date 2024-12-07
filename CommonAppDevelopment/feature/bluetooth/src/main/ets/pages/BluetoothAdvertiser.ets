@@ -141,6 +141,7 @@ export struct BluetoothAdvertiser {
       Row() {
         Button(this.startAdvertiserState ? $r('app.string.ble_btn_stop_advertiser') :
         $r('app.string.ble_btn_start_advertiser'))
+          .id('btn_start_ble_server')
           .onClick(() => {
             this.toggleAdvertiser();
           })
@@ -159,6 +160,7 @@ export struct BluetoothAdvertiser {
           .textAlign(TextAlign.End)
           .align(Alignment.Start)
         Text((this.heartRate === -1 ? '-' : this.heartRate.toString()) + 'bpm')
+          .id('txt_heartRate')
           .fontSize($r('app.float.ble_text_size_master'))
           .fontWeight(FontWeight.Bold)
           .align(Alignment.Start)
