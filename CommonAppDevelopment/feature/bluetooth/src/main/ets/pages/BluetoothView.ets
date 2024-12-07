@@ -20,14 +20,18 @@ import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter';
 export struct BluetoothView {
   build() {
     Column() {
-      Button($r('app.string.ble_btn_client_page')).onClick((event: ClickEvent) => {
-        DynamicsRouter.pushUri('bluetooth/BluetoothClient');
-      })
+      Button($r('app.string.ble_btn_client_page'))
+        .id('btn_ble_client')
+        .onClick((event: ClickEvent) => {
+          DynamicsRouter.pushUri('bluetooth/BluetoothClient');
+        })
         .width('50%')
 
-      Button($r('app.string.ble_btn_server_page')).onClick((event: ClickEvent) => {
-        DynamicsRouter.pushUri('bluetooth/BluetoothAdvertiser');
-      })
+      Button($r('app.string.ble_btn_server_page'))
+        .id('btn_ble_server')
+        .onClick((event: ClickEvent) => {
+          DynamicsRouter.pushUri('bluetooth/BluetoothAdvertiser');
+        })
         .width('50%')
     }
     .height('100%')

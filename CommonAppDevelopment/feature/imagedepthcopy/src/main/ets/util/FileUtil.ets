@@ -24,7 +24,7 @@ const TAG: string = 'IMAGE_DEPTHCOPY';
  * @param pm
  * @returns
  */
-export async function savePixelMap(context: Context, pm: PixelMap): Promise<string> {
+export async function savePixelMap(context: Context, pm: PixelMap, fileName: string): Promise<string> {
   if (pm === null) {
     logger.error(TAG, '传入的pm为空');
     return '';
@@ -34,7 +34,7 @@ export async function savePixelMap(context: Context, pm: PixelMap): Promise<stri
   try {
     packToFile(context, pm);
     const data: ArrayBuffer = await imagePackerApi.packing(pm, packOpts);
-    return await saveFile(context, data);
+    return await saveFile(context, data, fileName);
   } catch (err) {
     logger.error(TAG, '保存文件失败，err=' + JSON.stringify(err));
     return '';
@@ -45,14 +45,14 @@ async function packToFile(context: Context, pixelMap: PixelMap): Promise<void> {
   const fPath: string = context.cacheDir + '/' + getTimeStr() + '.jpg';
   const writeFd: fs.File = await fs.open(fPath, fs.OpenMode.CREATE | fs.OpenMode.READ_WRITE);
 
-  const opts : image.PackingOption = { format: "image/jpeg", quality: 100};
+  const opts: image.PackingOption = { format: "image/jpeg", quality: 100 };
   const imagePacker = image.createImagePacker();
   await imagePacker.packToFile(pixelMap, writeFd.fd, opts);
   fs.closeSync(writeFd.fd);
 }
 
-async function saveFile(context: Context, data: ArrayBuffer): Promise<string> {
-  let uri: string = context.filesDir + '/' + getTimeStr() + '.jpg';
+async function saveFile(context: Context, data: ArrayBuffer, fileName: string): Promise<string> {
+  let uri: string = context.filesDir + '/' + fileName + '.jpg';
   const file: fileIo.File = fs.openSync(uri, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
   fs.writeSync(file.fd, data);
   fs.closeSync(file);

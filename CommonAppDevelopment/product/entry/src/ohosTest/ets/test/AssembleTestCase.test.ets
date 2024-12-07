@@ -33,6 +33,8 @@ import bottomPanelSlideTest from './feature/BottomPanelSlide.test';
 import nativeRawfileTest from './feature/NativeRawFile.test';
 import navigationParameterTransferTest from './feature/navigationparametertransfer.test';
 import nativeSavePicToSandboxTest from './feature/nativesavepictosandbox.test';
+import imageDepthCopyTest from './feature/ImageDepthCopy.test';
+import bluetoothTest from './feature/Bluetooth.test';
 import gridExchangeTest from './feature/GridExchange.test';
 import keyboardAvoidTest from './feature/KeyboardAvoid.test';
 import chatWithExpressionTest from './feature/ChatWithExpression.test';
@@ -44,6 +46,15 @@ import akiUsePracticeTest from './feature/AkiUsePractice.test';
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+
+  // PixelMap深拷贝案例
+  imageDepthCopyTest();
+  if (deviceInfo.productModel !== 'emulator') {
+    // 模拟器不支持蓝牙验证
+    // 测试前请确保其他设备已经开启蓝牙心率服务，否则会影响部分蓝牙测试用例通过
+    // 蓝牙实现服务端和客户端通讯
+    bluetoothTest();
+  }
   // 组件随软键盘弹出避让案例
   keyboardAvoidTest();
   // 图片编辑实现马赛克效果
@@ -51,7 +62,7 @@ export default function assembleTestCase() {
   // 表情聊天案例
   chatWithExpressionTest();
   if (deviceInfo.abiList.includes('arm64-v8a')) {
-    // Native保存图片到应用沙箱
+    // Native保存图片到应用沙箱 (只能在arm64-v8a设备上运行)
     nativeSavePicToSandboxTest();
   }
   // Navigation页面跳转对象传递案例
