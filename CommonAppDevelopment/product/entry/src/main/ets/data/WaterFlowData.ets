@@ -166,5 +166,6 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.compress_file'), '文件压缩案例', 'compressfile/CompressFileView', '其他', 164, 1, $r("app.media.swiper_compress_file")),
   new SceneModuleInfo($r('app.media.decode_heif_image'), 'HEIF软解码器案例', 'decodeheifimage/DecodeHEIFImageView', 'Native', 148, 2, $r("app.media.decode_heif_image")),
   new SceneModuleInfo($r('app.media.video_create_gif'), '视频截取gif图', 'videocreategif/VideoCreateGifView', '其他', 167, 3, $r("app.media.video_create_gif")),
-  new SceneModuleInfo($r('app.media.custom_address_picker'), '自定义地址选择案例', 'customaddresspicker/AddressPickerSample', '动效', 166, 1)
+  new SceneModuleInfo($r('app.media.custom_address_picker'), '自定义地址选择案例', 'customaddresspicker/AddressPickerSample', '动效', 166, 1),
+  new SceneModuleInfo($r("app.media.read_case"), '小说阅读器案例', "readcase/ReadCaseMain", 'UI布局', 165, 2)
 ]
