@@ -1206,7 +1206,6 @@ TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不�
    |   |---miniplayeranimation               // 音乐播放转场一镜到底效果实现
    |   |---refreshtimeline                   // 下拉展开图片和时间轴效果实现案例
    |   |---webpagesnapshot                   // Web页面长截图
-   |   |---naviagtioninterceptor             // Navigation路由拦截案例
    |   |---blendmode                         // 图片混合案例
    |   |---secondfloorloadanimation          // 首页下拉进入二楼效果案例
    |   |---styledtext                        // Text实现部分文本高亮和超链接样式
