@@ -32,6 +32,7 @@ struct TransitionsAnimation {
     height: display.getDefaultDisplaySync().height
   };
   @StorageLink('isConfirmPrivacyAgreement') @Watch('isConfirm') isConfirmPrivacyAgreement: boolean = false; // 是否同意隐私弹窗
+  @State isConfirmPrivacyAgreementOpen: boolean = false; // 隐私弹窗是否打开
   private timer: number = 0;
   dialogController: CustomDialogController | null = new CustomDialogController({
     builder: PrivacyAgreementDialog(),
@@ -59,7 +60,10 @@ struct TransitionsAnimation {
   // 页面显示时打开定时器
   onPageShow() {
     if (!this.isConfirmPrivacyAgreement) {
-      this.dialogController?.open();
+      if (!this.isConfirmPrivacyAgreementOpen) {
+        this.dialogController?.open();
+        this.isConfirmPrivacyAgreementOpen = true;
+      }
     } else {
       this.timer = setInterval(() => {
         this.pageCountDown--;
