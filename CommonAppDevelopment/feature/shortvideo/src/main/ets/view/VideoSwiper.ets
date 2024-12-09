@@ -20,7 +20,7 @@ import { logger } from '@ohos/base';
 import { BasicDataSource } from '../model/BasicDataSource';
 import { CommentDataSource, VideoData } from '../model/DataModel';
 import { Constants } from '../constant/Contants';
-import { Side, VideoDes } from '../view/Side';
+import { Side, VideoDes } from './Side';
 
 const TAG = 'video_swiper';
 // 视频下标
