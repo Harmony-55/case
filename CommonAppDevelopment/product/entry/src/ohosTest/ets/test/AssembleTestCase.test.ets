@@ -36,11 +36,21 @@ import nativeSavePicToSandboxTest from './feature/nativesavepictosandbox.test';
 import gridExchangeTest from './feature/GridExchange.test';
 import chatWithExpressionTest from './feature/ChatWithExpression.test';
 import imageMosaicTest from './feature/ImageMosaic.test';
+import imageDepthCopyTest from './feature/ImageDepthCopy.test';
+import bluetoothTest from './feature/Bluetooth.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  if (deviceInfo.productModel !== 'emulator') {
+    // 模拟器不支持蓝牙验证
+    // 测试前请确保其他设备已经开启蓝牙心率服务，否则会影响部分蓝牙测试用例通过
+    // 蓝牙实现服务端和客户端通讯
+    bluetoothTest();
+  }
+  // PixelMap深拷贝案例
+  imageDepthCopyTest();
   // 图片编辑实现马赛克效果
   imageMosaicTest();
   // 表情聊天案例
