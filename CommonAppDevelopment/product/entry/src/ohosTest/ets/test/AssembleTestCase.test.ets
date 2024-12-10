@@ -39,11 +39,14 @@ import chatWithExpressionTest from './feature/ChatWithExpression.test';
 import imageMosaicTest from './feature/ImageMosaic.test';
 import multipleFilesDownloadTest from './feature/MultipleFilesDownload.test';
 import akiUsePracticeTest from './feature/AkiUsePractice.test';
+import shareButtonTest from './feature/ShareButton.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  // 分享二维码按钮案例
+  shareButtonTest()
   // 组件随软键盘弹出避让案例
   keyboardAvoidTest();
   // 图片编辑实现马赛克效果

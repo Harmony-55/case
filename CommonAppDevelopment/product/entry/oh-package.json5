@@ -316,6 +316,8 @@
     // 视频截取gif图
     "@ohos/videocreategif": "file:../../feature/videocreategif",
     // 自定义地址选择案例
-    "@ohos/customaddresspicker": "file:../../feature/customaddresspicker"
+    "@ohos/customaddresspicker": "file:../../feature/customaddresspicker",
+    // 二维码分享案例
+    "@ohos/sharebutton": "file:../../feature/sharebutton",
   }
 }
