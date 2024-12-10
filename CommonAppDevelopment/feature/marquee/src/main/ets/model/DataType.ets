@@ -44,11 +44,11 @@ export interface TripDataType {
 
 /**
  * 跑马灯滚动动画属性
- * @param iterations - 动画播放次数。默认播放一次，设置为-1时表示无限次播放。设置为0时表示无动画效果
- * @param duration - 动画持续时间，单位为毫秒
- * @param tempo - 动画播放速度，值越大动画播放越快，值越小播放越慢，为0时无动画效果
- * @param playMode - 控制跑马灯向左还是向右滚动。方向向右的时候，文本需要取反，如牌匾 -> 匾牌，这样可以给用户良好的阅读体验
- * @param delayTime - 动画延迟播放时间，单位为ms(毫秒)，默认延时1s播放
+ * @param {number} [iterations] - 动画播放次数。默认播放一次，设置为-1时表示无限次播放。设置为0时表示无动画效果
+ * @param {number} [duration] - 动画持续时间，单位为毫秒
+ * @param {number} [tempo] - 动画播放速度，值越大动画播放越快，值越小播放越慢，为0时无动画效果
+ * @param {PlayMode} [playMode] - 控制跑马灯向左还是向右滚动。方向向右的时候，文本需要取反，如牌匾 -> 匾牌，这样可以给用户良好的阅读体验
+ * @param {number} [delayTime] - 动画延迟播放时间，单位为ms(毫秒)，默认延时1s播放
  */
 export class MarqueeAnimationModifier {
   iterations: number;
@@ -69,8 +69,8 @@ export class MarqueeAnimationModifier {
 
 /**
  * 跑马灯滚动文本属性
- * @param scrollWidth - 滚动轴宽度
- * @param space - 文本间隔
+ * @param {Length} [scrollWidth] - 滚动轴宽度
+ * @param {number} [space] - 文本间隔
  */
 export class MarqueeScrollModifier {
   scrollWidth: Length;

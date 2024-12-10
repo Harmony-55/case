@@ -23,10 +23,10 @@ import { CommonConstants } from '../common/CommonConstants';
 export class WaterMarkModel {
   /**
    * 图片添加水印。通过OffscreenCanvas绘制水印，并生成一个新的pixelMap对象进行保存
-   * @param pixelMap 原图pixelMap数据
-   * @param imageInfo - 图片数据
-   * @param textModify - 水印文本属性
-   * @returns - 返回带水印pixelMap数据
+   * @param {image.PixelMap} pixelMap - 原图pixelMap数据
+   * @param {Size} imageInfo - 图片尺寸
+   * @param {TextModify} textModify - 水印文本属性
+   * @returns {image.PixelMap} 返回带水印pixelMap数据
    */
   async addImageWaterMark(pixelMap: image.PixelMap, imageInfo: Size, textModify: TextModify) {
     // TODO:知识点:通过OffscreenCanvasRenderingContext2D绘制水印
