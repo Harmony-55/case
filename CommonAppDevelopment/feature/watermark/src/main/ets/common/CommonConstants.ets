@@ -14,25 +14,25 @@
  */
 
 export class CommonConstants {
-  // 默认文本内容1
+  // 默认水印内容1
   static readonly TEXT_CONTENT1: string = '水印水印';
-  // 默认字体大小1
+  // 默认水印字体大小1
   static readonly FONT_SIZE1: string = '16vp';
-  // 默认字体颜色1
+  // 默认水印字体颜色1
   static readonly FONT_COLOR1: string = '#10000000';
-  // 默认文本内容2
+  // 默认水印内容2
   static readonly TEXT_CONTENT2: string = '追逐繁星的太阳';
-  // 默认字体大小1
+  // 默认水印字体大小1
   static readonly FONT_SIZE2: string = '32vp';
-  // 默认字体颜色1
+  // 默认水印字体颜色1
   static readonly FONT_COLOR2: string = '#FFF';
-  // 默认设置文本绘制中的文本对齐方式
+  // 默认设置水印文本绘制中的文本对齐方式
   static readonly TEXT_ALIGN: CanvasTextAlign = 'center';
-  // 默认设置文本绘制中的水平对齐方式
+  // 默认设置水印文本绘制中的水平对齐方式
   static readonly TEXT_BASE_LINE: CanvasTextBaseline = 'bottom';
-  // 设置绘制阴影时的模糊级别
+  // 默认设置水印文本绘制阴影时的模糊级别
   static readonly TEXT_SHADOW_BLUE: number = 20;
-  // 绘制阴影时的阴影颜色
+  // 默认设置水印文本绘制阴影时的阴影颜色
   static readonly TEXT_SHADOW_COLOR: string = '#F3F3F3';
   // 视图100%
   static readonly COMPONENT_VIEW_FULL:string = '100%';

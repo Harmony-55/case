@@ -46,22 +46,21 @@ const DURATION: number = 300;
  * 1. 组件添加水印。构建水印视图（WaterMarkView），使用overlay把水印视图作为组件的浮层形成水印的效果。
  * @example
  * @Builder
-contentView() {
- Stack() {
- Column() {
- ···
- }
- .height(CommonConstants.COMPONENT_VIEW_FULL)
- .overlay(createWaterMarkView(this.textModify))
- }
+   contentView() {
+     Stack() {
+       Column() {
+          ···
+       }
+    .height(CommonConstants.COMPONENT_VIEW_FULL)
+    .overlay(createWaterMarkView(this.textModify))
+    }
 
  * 方法二
  * 2. 图片添加水印。引入WaterMarkModel类，调用addImageWaterMark函数，传递文本属性参数。
  * @example
  * const IMAGE_TEXT_PARAM: TextModify = new TextModify(CommonConstants.TEXT_CONTENT2, CommonConstants.FONT_SIZE1,
- CommonConstants.FONT_COLOR2, CommonConstants.TEXT_ALIGN,
- CommonConstants.TEXT_BASE_LINE, data.size.width - 20, data.size.height - 20);
- this.pixelMap = await waterMarkModel.addImageWaterMark(pixelMap, data.size, IMAGE_TEXT_PARAM);
+   CommonConstants.FONT_COLOR2, CommonConstants.TEXT_ALIGN,CommonConstants.TEXT_BASE_LINE, data.size.width - 20, data.size.height - 20);
+   this.pixelMap = await waterMarkModel.addImageWaterMark(pixelMap, data.size, IMAGE_TEXT_PARAM);
  *
  *
  *
