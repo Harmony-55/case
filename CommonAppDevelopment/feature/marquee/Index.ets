@@ -15,4 +15,8 @@
 
 export { MarqueeViewComponent } from './src/main/ets/view/Marquee';
 
+export { MarqueeSection } from './src/main/ets/utils/MarqueeSection';
+
+export { MarqueeScrollModifier, MarqueeAnimationModifier } from './src/main/ets/model/DataType';
+
 export * from './src/main/ets/generated/RouterBuilder';

@@ -1,3 +1,15 @@
+📣📣案例已经上架应用市场，可通过下方链接或二维码进行下载，欢迎社区开发者下载使用。
+
+下载链接：https://appgallery.huawei.com/app/detail?id=com.north.cases
+
+二维码：
+
+<div style="text-align: left;">
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/share_qr_code.png" width="200">
+</div>
+
+
+
 ⏳案例会定期更新，如果认为开发案例有帮助，欢迎在页面右上角点击 Star&Watch✨，方便及时接收案例更新通知。🙏🙏🙏
 
 📣亲爱的HarmonyOS Next开发者，您好！为提升我们的鸿蒙开发案例及性能案例的质量，希望您能抽出几分钟时间，填写下方的问卷，将您的**诉求和建议**告诉我们。
@@ -1194,7 +1206,6 @@ TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不�
    |   |---miniplayeranimation               // 音乐播放转场一镜到底效果实现
    |   |---refreshtimeline                   // 下拉展开图片和时间轴效果实现案例
    |   |---webpagesnapshot                   // Web页面长截图
-   |   |---naviagtioninterceptor             // Navigation路由拦截案例
    |   |---blendmode                         // 图片混合案例
    |   |---secondfloorloadanimation          // 首页下拉进入二楼效果案例
    |   |---styledtext                        // Text实现部分文本高亮和超链接样式

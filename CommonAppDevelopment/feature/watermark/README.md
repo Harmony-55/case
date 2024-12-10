@@ -14,6 +14,75 @@
 2. 长按轮播图片，弹出半模态弹窗，点击保存按钮，图片保存在图库中，查看图片，图片显示水印。
 3. 长按轮播视频，弹出半模态弹窗，点击保存按钮，视频保存在图库中，查看视频，视频显示移动旋转水印。
 
+### 下载安装
+
+1. 模块oh-package.json5文件中引入依赖。
+```typescript
+"dependencies": {
+  "watermark": "har包地址"
+}
+```
+
+2. ets文件import自定义视图实现列表视图。
+
+```typescript
+import { WaterMarkModel, createWaterMarkView } from 'watermark';
+```
+### 快速使用
+
+本章节主要介绍了如何快速对组件和图片进行水印的添加。
+
+1. 组件添加水印。构建水印视图（WaterMarkView），使用overlay把水印视图作为组件的浮层形成水印的效果。
+
+```typescript
+@Builder
+contentView() {
+  Stack() {
+    Column() {
+      ···
+    }
+    .height(CommonConstants.COMPONENT_VIEW_FULL)
+    .overlay(createWaterMarkView(this.textModify))
+}
+```
+
+2. 图片添加水印。引入WaterMarkModel类，调用addImageWaterMark函数，传递原图pixelMap、原图信息以及文本属性参数。
+
+```typescript
+const IMAGE_TEXT_PARAM: TextModify = new TextModify(CommonConstants.TEXT_CONTENT2, CommonConstants.FONT_SIZE1,
+         CommonConstants.FONT_COLOR2, CommonConstants.TEXT_ALIGN,
+         CommonConstants.TEXT_BASE_LINE, data.size.width - 20, data.size.height - 20);
+this.pixelMap = await waterMarkModel.addImageWaterMark(pixelMap, data.size, IMAGE_TEXT_PARAM);
+```
+
+### 属性(接口)说明
+
+TextModify文本属性
+
+|      属性      |         类型         |             释义              | 默认值 |
+|:------------:|:------------------:|:---------------------------:|:---:|
+|     text     |       string       |             内容              |  -  |
+|   fontSize   |       string       |            字体大小             |  -  |
+|  fontColor   |       string       |            字体颜色             |  -  |
+|  textAlign   |  CanvasTextAlign   |        文本绘制中的文本对齐方式         |  -  |
+| textBaseline | CanvasTextBaseline |       设置文本沿水平方向的对齐方式        |  -  |
+|   offsetX    |       number       | 需要绘制的文本的左下角x坐标（图片添加水印方式中引用） |  -  |
+|   offsetY    |       number       | 需要绘制的文本的左下角y坐标（图片添加水印方式中引用） |  -  |
+
+createWaterMarkView视图参数属性
+
+|        属性         |     类型     |  释义  | 默认值 |
+|:-----------------:|:----------:|:----:|:---:|
+|    textModify     | TextModify | 文本属性 |  -  |
+
+addImageWaterMark函数参数属性
+
+|     属性     |       类型       |     释义     | 默认值 |
+|:----------:|:--------------:|:----------:|:---:|
+|  pixelMap  | image.PixelMap | 图片pixelMap |  -  |
+|    data    |      Size      |    图片尺寸    |  -  |
+| textModify |   TextModify   |    文本属性    |  -  |
+
 ### 实现思路
 
 本示例使用两种方法添加水印
@@ -24,7 +93,7 @@
 **Canvas组件绘制水印**
 1. 自定义一个WaterMarkView组件，在Canvas组件的onReady函数中执行内容的填入逻辑。context.fillStyle、context.font、context.textAlign以及textBaseline
    来实现绘制的填充色、文本绘制中的字体大小、文本绘制中的文本对齐方式以及文本绘制中的水平对齐方式。
-   源码参考[WaterMarkView.ets](./src/main/ets/view/WaterMarkView.ets)。
+   源码参考[WaterMarkView.ets](src/main/ets/utils/WaterMarkView.ets)。
 ```typescript
  Canvas(this.context)
    .width('100%')
@@ -39,7 +108,7 @@
      ...
    })
 ```
-2.通过context.fillText来进行内容的绘制，而for循环根据context.width和context.height来实现内容铺满整个画布。源码参考[WaterMarkView.ets](./src/main/ets/view/WaterMarkView.ets)。
+2.通过context.fillText来进行内容的绘制，而for循环根据context.width和context.height来实现内容铺满整个画布。源码参考[WaterMarkView.ets](src/main/ets/utils/WaterMarkView.ets)。
 ```typescript
  for (let i = 0; i < this.context.width / 120; i++) {
    this.context.translate(120, 0);
@@ -61,7 +130,7 @@
       Column() {
       }
       .height('100%')
-      .overlay(createWaterMarkView())
+      .overlay(createWaterMarkView(this.textModify))
     }
   }
 ```
@@ -93,31 +162,33 @@ addWaterMark() {
 }
 ```
 2.新增一个OffscreenCanvas对象并根据offScreenCanvas.getContext('2d')获取offscreen canvas绘图上下文信息offScreenContext，
-根据此上下文信息可以使用drawImage进行图像绘制，offScreenContext.fillText绘制内容。源码参考[MainView.ets](./src/main/ets/view/MainView.ets)
+根据此上下文信息可以使用drawImage进行图像绘制，offScreenContext.fillText绘制内容。源码参考[WaterMarkModel.ets](./src/main/ets/utils/WaterMarkModel.ets)
 ```typescript
- if (err) {
-   return;
+ async addImageWaterMark(pixelMap: image.PixelMap, imageInfo: Size, textModify: TextModify) {
+   // TODO:知识点:通过OffscreenCanvasRenderingContext2D绘制水印
+   const offScreenCanvas = new OffscreenCanvas(imageInfo.width, imageInfo.height);
+   const offScreenContext: OffscreenCanvasRenderingContext2D = offScreenCanvas.getContext('2d');
+   offScreenContext.drawImage(pixelMap, 0, 0, offScreenCanvas.width, offScreenCanvas.height);
+   offScreenContext.textAlign = textModify.textAlign;
+   offScreenContext.textBaseline = textModify.textBaseline;
+   offScreenContext.fillStyle = textModify.fontColor;
+   // 设置字体大小
+   offScreenContext.font = textModify.fontSize;
+   // 添加文字阴影
+   offScreenContext.shadowBlur = CommonConstants.TEXT_SHADOW_BLUE;
+   offScreenContext.shadowColor = CommonConstants.TEXT_SHADOW_COLOR;
+   // 绘制文本
+   offScreenContext.fillText(textModify.text, textModify.offsetX,
+      textModify.offsetY);
+   let lastPixelMap: image.PixelMap =
+      offScreenContext.getPixelMap(0, 0, offScreenCanvas.width, offScreenCanvas.height);
+   return lastPixelMap;
 }
-// TODO:知识点:通过OffscreenCanvasRenderingContext2D绘制水印
-const offScreenCanvas = new OffscreenCanvas(data.size.width, data.size.height);
-const offScreenContext: OffscreenCanvasRenderingContext2D = offScreenCanvas.getContext('2d');
-this.imageScale = offScreenCanvas.width / display.getDefaultDisplaySync().width;
-offScreenContext.drawImage(pixelMap, 0, 0, offScreenCanvas.width, offScreenCanvas.height);
-offScreenContext.textAlign = 'right';
-offScreenContext.textBaseline = 'bottom';
-offScreenContext.fillStyle = '#fffa0606';
-// 设置字体大小
-offScreenContext.font = 32 * this.imageScale + 'vp';
-// 添加文字阴影
-offScreenContext.shadowBlur = 20;
-offScreenContext.shadowColor = '#F3F3F3';
-// 绘制文本
-offScreenContext.fillText('追逐繁星的太阳', offScreenCanvas.width - 20 * this.imageScale, offScreenCanvas.height - 20 * this.imageScale);
 
 ```
 3.通过offScreenContext.getPixelMap获取新的图像像素类pixelMap。源码参考[MainView.ets](./src/main/ets/view/MainView.ets)
 ```typescript
-this.pixelMap = offScreenContext.getPixelMap(0, 0, offScreenCanvas.width, offScreenCanvas.height);
+this.pixelMap = await waterMarkModel.addImageWaterMark(pixelMap, data.size, IMAGE_TEXT_PARAM);
 ```
 4.phAccessHelper.createAsset方法生成一个图片存储地址，然后通过imagePacker.packing将新的pixelMap图像像素类生成一个buffer数据，
 最后通过fs.writeSync方法进行图片的保存。源码参考[MainView.ets](./src/main/ets/view/MainView.ets)

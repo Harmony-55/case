@@ -34,10 +34,13 @@ import nativeRawfileTest from './feature/NativeRawFile.test';
 import navigationParameterTransferTest from './feature/navigationparametertransfer.test';
 import nativeSavePicToSandboxTest from './feature/nativesavepictosandbox.test';
 import gridExchangeTest from './feature/GridExchange.test';
+import keyboardAvoidTest from './feature/KeyboardAvoid.test';
 import chatWithExpressionTest from './feature/ChatWithExpression.test';
 import imageMosaicTest from './feature/ImageMosaic.test';
 import imageDepthCopyTest from './feature/ImageDepthCopy.test';
 import bluetoothTest from './feature/Bluetooth.test';
+import multipleFilesDownloadTest from './feature/MultipleFilesDownload.test';
+import akiUsePracticeTest from './feature/AkiUsePractice.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
@@ -51,6 +54,8 @@ export default function assembleTestCase() {
   }
   // PixelMap深拷贝案例
   imageDepthCopyTest();
+  // 组件随软键盘弹出避让案例
+  keyboardAvoidTest();
   // 图片编辑实现马赛克效果
   imageMosaicTest();
   // 表情聊天案例
@@ -98,4 +103,8 @@ export default function assembleTestCase() {
   paintComponentTest();
   // 状态栏动画案例
   statusBarAnimationTest();
+  // 多文件下载监听案例
+  multipleFilesDownloadTest();
+  // 使用AKI轻松实现跨语言调用
+  akiUsePracticeTest();
 }

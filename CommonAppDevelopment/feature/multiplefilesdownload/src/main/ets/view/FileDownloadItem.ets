@@ -219,8 +219,7 @@ export struct FileDownloadItem {
           }).catch((err: BusinessError) => {
             logger.error(TAG, `Failed to pause with error message: ${err.message}, error code: ${err.code}`);
           });
-        }
-        else {
+        } else {
           if (this.downloadTask) {
             // 不满足暂停任务条件
             logger.info(TAG, `Not meeting the pause task conditions,current task state: ${taskInfo.progress.state}`);
@@ -307,7 +306,7 @@ export struct FileDownloadItem {
           left: { anchor: 'downloadVal', align: HorizontalAlign.End },
           right: { anchor: 'downloadImage', align: HorizontalAlign.Start }
         })
-        .id("state")
+        .id(this.fileName + 'state')
       // 下载进度条，用于显示从下载进度更新回调中获取到的已下载数据大小
       Progress({ value: INIT_PROGRESS, total: this.nFileSize, type: ProgressType.Capsule })
         .alignRules({
