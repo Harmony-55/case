@@ -43,25 +43,19 @@ import { MarqueeSection, MarqueeModify } from 'listexchange';
 2. 构建跑马灯视图。在代码合适的位置使用MarqueeSection组件并传入对应的参数。
 ```typescript
 
- MarqueeSection({
-   marqueeTextBuilder: () => {
-     this.marqueeTextBuilder(this.tripDataItem.ticketEntrance)
-   },
-   marqueeModify: new MarqueeModify(true, Constants.ANIMATION_DURATION, 1, false,
-     display.isFoldable() ? $r('app.string.marquee_scroll_phone_width') : $r('app.string.marquee_scroll_tablet_width'))
- })
+MarqueeSection({
+  marqueeTextBuilder: () => {
+    this.marqueeTextBuilder(this.tripDataItem.ticketEntrance)
+  },
+  marqueeAnimationModifier: new MarqueeAnimationModifier(),
+  marqueeScrollModifier: new MarqueeScrollModifier(display.isFoldable() ?
+  $r('app.string.marquee_scroll_phone_width') : $r('app.string.marquee_scroll_tablet_width'),
+     Constants.BLANK_SPACE)
+})
 
 ```
 其中MarqueeAnimationModifier参数为跑马灯滚动动画属性。
 ```typescript
-/**
- * 跑马灯滚动动画属性
- * @param iterations - 动画播放次数。默认播放一次，设置为-1时表示无限次播放。设置为0时表示无动画效果
- * @param duration - 动画持续时间，单位为毫秒
- * @param tempo - 动画播放速度，值越大动画播放越快，值越小播放越慢，为0时无动画效果
- * @param playMode - 控制跑马灯向左还是向右滚动。方向向右的时候，文本需要取反，如牌匾 -> 匾牌，这样可以给用户良好的阅读体验
- * @param delayTime - 动画延迟播放时间，单位为ms(毫秒)，默认延时1s播放
- */
 export class MarqueeAnimationModifier {
   iterations: number;
   duration: number;
@@ -82,11 +76,6 @@ export class MarqueeAnimationModifier {
 ```
 MarqueeScrollModifier参数为跑马灯滚动文本属性
 ```typescript
-/**
- * 跑马灯滚动属性
- * @param scrollWidth - 滚动轴宽度
- * @param space - 文本间隔
- */
 export class MarqueeScrollModifier {
   scrollWidth: Length;
   space: number;
@@ -102,12 +91,13 @@ export class MarqueeScrollModifier {
 
 MarqueeAnimationModifier类属性
 
-|         属性         |     类型      |                释义                 |       默认值       |
-|:------------------:|:-----------:|:---------------------------------:|:---------------:|
-|     iterations     |   number    |          执行次数，值为-1时重复执行           |       -1        |
-|      duration      |   number    |           动画持续时间，单位为毫秒            |       10s       |
-|       tempo        |   number    | 动画播放速度，值越大动画播放越快，值越小播放越慢，为0时无动画效果 |        1        |
-| isForwardDirection |  PlayMode   |           控制跑马灯向左还是向右滚动           | PlayMode.Normal |
+|     属性     |    类型    |                释义                 |       默认值       |
+|:----------:|:--------:|:---------------------------------:|:---------------:|
+| iterations |  number  |          执行次数，值为-1时重复执行           |       -1        |
+|  duration  |  number  |           动画持续时间，单位为毫秒            |       10s       |
+|   tempo    |  number  | 动画播放速度，值越大动画播放越快，值越小播放越慢，为0时无动画效果 |        1        |
+|  playMode  | PlayMode |           控制跑马灯向左还是向右滚动           | PlayMode.Normal |
+| delayTime  |  number  |    动画延迟播放时间，单位为ms(毫秒)，默认延时1s播放    |       1s        |
 
 MarqueeScrollModifier类属性
 
@@ -186,17 +176,6 @@ MarqueeSection视图属性
    if (this.ticketCheckTextWidth < this.ticketCheckScrollWidth) {
       return;
    }
-   /**
-    * 文本向左偏移动画
-    *
-    * @param duration:动画总时长
-    * @param curve:动画曲线
-    * @param delay:延迟时间
-    * @param onFinish:完成回调函数
-    * 性能：播放动画时，系统需要在一个刷新周期内完成动画变化曲线的计算，完成组件布局绘制等操作。建议使用系统提供的动画接口，
-    * 只需设置曲线类型、终点位置、时长等信息，就能够满足常用的动画功能，减少UI主线程的负载。
-    * 参考资料：https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-explicit-animation-V5
-    */
    animateTo({
      duration: this.marqueeAnimationModifier.duration,
      tempo: this.marqueeAnimationModifier.tempo,

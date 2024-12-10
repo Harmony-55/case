@@ -195,9 +195,9 @@ struct TripMessage {
           })
         /**
          * 跑马灯组件
-         * @param marqueeTextBuilder - 内容组件
-         * @param marqueeAnimationModifier - 跑马灯动画属性类
-         * @param marqueeScrollModifier -  跑马灯滚动文本属性类
+         * @param {()=>void} marqueeTextBuilder - 内容组件
+         * @param {MarqueeAnimationModifier} marqueeAnimationModifier - 跑马灯动画属性类
+         * @param {MarqueeScrollModifier} marqueeScrollModifier -  跑马灯滚动文本属性类
          */
         MarqueeSection({
           marqueeTextBuilder: () => {

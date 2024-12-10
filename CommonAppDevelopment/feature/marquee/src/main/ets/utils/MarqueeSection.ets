@@ -25,9 +25,9 @@ import { componentUtils } from '@kit.ArkUI';
  * 1. Text组件外层包裹一层Scroll组件，Scroll组件设置一定的百分比宽度值，并获取当前文本内容宽度和Scroll组件宽度，文本宽度大于Scroll组件宽度时，通过添加判断显示同样的文本，在偏移过程中可实现文本接替并显示在同一显示区的效果。
  * 2. 页面进来执行文本滚动函数scrollAnimation()，在指定的时间内完成文本的偏移，当循环一次之后，通过定时器setTimeout来实现停滞操作。
  *
- * @param marqueeTextBuilder - 跑马灯文本内容视图
- * @param marqueeAnimationModifier - 跑马灯滚动动画属性
- * @param marqueeScrollModifier - 跑马灯文本滚动属性
+ * @param {()=>void} marqueeTextBuilder - 跑马灯文本内容视图
+ * @param {MarqueeAnimationModifier} marqueeAnimationModifier - 跑马灯滚动动画属性
+ * @param {MarqueeScrollModifier} marqueeScrollModifier - 跑马灯文本滚动属性
  */
 
 @Component
@@ -58,12 +58,8 @@ export struct MarqueeSection {
       return;
     }
     /**
-     * 文本向左偏移动画
+     * 文本跑马灯动画。可以控制文本向左或者向右滚动，每隔1s再次滚动。
      *
-     * @param duration:动画总时长
-     * @param curve:动画曲线
-     * @param delay:延迟时间
-     * @param onFinish:完成回调函数
      * 性能：播放动画时，系统需要在一个刷新周期内完成动画变化曲线的计算，完成组件布局绘制等操作。建议使用系统提供的动画接口，
      * 只需设置曲线类型、终点位置、时长等信息，就能够满足常用的动画功能，减少UI主线程的负载。
      * 参考资料：https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-explicit-animation-V5

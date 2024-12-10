@@ -12,7 +12,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { font } from "@kit.ArkUI";
 
 /**
  * 轮播图数据类
@@ -56,13 +55,13 @@ export class FeatureDataType {
 
 /**
  * 水印文本属性
- * @param text - 内容
- * @param fontSize - 字体大小
- * @param fontColor - 字体颜色
- * @param textAlign - 文本绘制中的文本对齐方式
- * @param textBaseline - 设置文本绘制中的水平对齐方式
- * @param offsetY - 水印纵轴位置
- * @param offsetX - 水印横轴位置
+ * @param {string} text - 内容
+ * @param {string} [fontSize] - 字体大小
+ * @param {string} [fontColor] - 字体颜色
+ * @param {CanvasTextAlign} [textAlign] - 文本绘制中的文本对齐方式
+ * @param {CanvasTextBaseline} [textBaseline] - 设置文本沿水平方向的对齐方式
+ * @param {number} [offsetY] - 需要绘制的文本的左下角x坐标（图片添加水印方式中引用）
+ * @param {number} [offsetX] - 需要绘制的文本的左下角y坐标（图片添加水印方式中引用）
  */
 export class TextModify {
   text: string;
@@ -73,7 +72,7 @@ export class TextModify {
   offsetX: number;
   offsetY: number;
 
-  constructor(text: string, fontSize: string, fontColor: string, textAlign: CanvasTextAlign = 'center',
+  constructor(text: string, fontSize: string = '16vp', fontColor: string = '#000', textAlign: CanvasTextAlign = 'center',
     textBaseline: CanvasTextBaseline = 'middle',
     offsetX: number = 0, offsetY: number = 0) {
     this.text = text;

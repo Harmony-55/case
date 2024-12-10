@@ -22,7 +22,7 @@ import { CommonConstants } from '../common/CommonConstants';
  * 实现原理：
  * 1. Canvas组件通过设置文本属性、偏移、角度等绘制水印效果，然后将水印组件通过overlay属性将水印作为浮层放置在页面中。
  *
- * @param {非必选参数类型} textModify - 文本属性
+ * @param {TextModify} [textModify] - 文本属性
  */
 
 @Component
@@ -43,8 +43,8 @@ struct WaterMarkView {
         // TODO:知识点:通过canvas绘制水印
         this.context.fillStyle = this.textModify.fontColor;
         this.context.font = this.textModify.fontSize;
-        this.context.textAlign = 'center';
-        this.context.textBaseline = 'middle';
+        this.context.textAlign = this.textModify.textAlign;
+        this.context.textBaseline = this.textModify.textBaseline;
         // 120为每个水印文本的宽度
         for (let i = 0; i < this.context.width / 120; i++) {
           this.context.translate(120, 0);

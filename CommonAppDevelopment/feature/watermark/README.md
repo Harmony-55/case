@@ -59,15 +59,15 @@ this.pixelMap = await waterMarkModel.addImageWaterMark(pixelMap, data.size, IMAG
 
 TextModify文本属性
 
-|      属性      |         类型         |       释义       | 默认值 |
-|:------------:|:------------------:|:--------------:|:---:|
-|    text      |       string       |       内容       |  -  |
-|   fontSize   |       string       |      字体大小      |  -  |
-|  fontColor   |       string       |      字体颜色      |  -  |
-|  textAlign   |  CanvasTextAlign   |  文本绘制中的文本对齐方式  |  -  |
-| textBaseline | CanvasTextBaseline | 设置文本绘制中的水平对齐方式 |  -  |
-|   offsetX    |       number       |     水印纵轴位置     |  -  |
-|   offsetY    |       number       |     水印横轴位置     |  -  |
+|      属性      |         类型         |             释义              | 默认值 |
+|:------------:|:------------------:|:---------------------------:|:---:|
+|     text     |       string       |             内容              |  -  |
+|   fontSize   |       string       |            字体大小             |  -  |
+|  fontColor   |       string       |            字体颜色             |  -  |
+|  textAlign   |  CanvasTextAlign   |        文本绘制中的文本对齐方式         |  -  |
+| textBaseline | CanvasTextBaseline |       设置文本沿水平方向的对齐方式        |  -  |
+|   offsetX    |       number       | 需要绘制的文本的左下角x坐标（图片添加水印方式中引用） |  -  |
+|   offsetY    |       number       | 需要绘制的文本的左下角y坐标（图片添加水印方式中引用） |  -  |
 
 createWaterMarkView视图参数属性
 
@@ -77,11 +77,11 @@ createWaterMarkView视图参数属性
 
 addImageWaterMark函数参数属性
 
-|     属性     |       类型        |     释义     | 默认值 |
-|:----------:|:---------------:|:----------:|:---:|
-|  pixelMap  | image.PixelMap  | 图片pixelMap |  -  |
-|    data    | image.ImageInfo |    图片信息    |  -  |
-| textModify |   TextModify    |    文本属性    |  -  |
+|     属性     |       类型       |     释义     | 默认值 |
+|:----------:|:--------------:|:----------:|:---:|
+|  pixelMap  | image.PixelMap | 图片pixelMap |  -  |
+|    data    |      Size      |    图片尺寸    |  -  |
+| textModify |   TextModify   |    文本属性    |  -  |
 
 ### 实现思路
 
