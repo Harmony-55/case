@@ -121,14 +121,14 @@ export struct PageTurningAnimationComponent {
           rotateAngle: this.originalAngle,
           positionX: this.leftX,
           positionY: this.leftY
-        })
+        }).id('bookPageC')
         // Text组件D，用于刷新下一个翻页的页面编号
         BookPage({
           pageNum: this.nextPageNumTextD,
           rotateAngle: this.originalAngle,
           positionX: this.leftX,
           positionY: this.leftY
-        })
+        }).id('bookPageD')
       }
 
       // 上层Row
@@ -139,18 +139,22 @@ export struct PageTurningAnimationComponent {
           rotateAngle: this.rotateAngleTextA,
           positionX: this.centerX,
           positionY: this.centerY
-        })
+        }).id('bookPageA')
         // Text组件B的页面编号，用于显示翻页动画的页面编号
         BookPage({
           pageNum: this.animatePageNumTextB,
           rotateAngle: this.rotateAngleTextB,
           positionX: this.leftX,
           positionY: this.leftY
-        })
+        }).id('bookPageB')
       }
 
       // 添加两个页面间的分隔线
-      Divider().strokeWidth(5).color(Color.White).height($r('app.string.page_turning_animation_divider_height')).vertical(true)
+      Divider()
+        .strokeWidth(5)
+        .color(Color.White)
+        .height($r('app.string.page_turning_animation_divider_height'))
+        .vertical(true)
     }
     .width($r('app.string.page_turning_animation_stack_width'))
     .height($r('app.string.page_turning_animation_stack_height'))
