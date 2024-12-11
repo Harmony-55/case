@@ -17,22 +17,33 @@ import { BasicDataSource } from './BasicDataSource';
 
 // 视频数据结构
 export interface VideoData {
-  video: Resource | string;
-  name: string;
-  description: string;
-  time: string;
-  controller: VideoController;
-  auto: boolean;
+  video: ResourceStr;
+  name: string; // 博主名称
+  description: string; // 视频描述
+  time: string; // 视频日期
   duration: number; // 视频时长
-  head: Resource;
-  likeCount: string;
-  commentCount: string;
-  favoriteCount: string;
-  shareCount: string;
-  hotspot: string;
-  play: boolean;
-  index: number;
-  commentDataSource: CommentDataSource;
+  previewUri: ResourceStr, // 视频预览图
+  head: ResourceStr; // 头像路径
+  likeCount: string; // 点赞数量
+  commentCount: string; // 评论数量
+  favoriteCount: string; // 收藏数量
+  shareCount: string; // 分享次数
+  hotspot: string; // 热点
+  commentDataSource: CommentDataSource; // 评论数据
+}
+/**
+ * 视频视图模块
+ * @param {videoData} data - 视图内容数据
+ * @param {WrappedBuilder<[VideoData]>} - 视图框架UI
+ */
+export class VideoBuilder {
+  data: VideoData;
+  contentBuilder: WrappedBuilder<[VideoData]>;
+
+  constructor(data: VideoData, contentBuilder: WrappedBuilder<[VideoData]>) {
+    this.data = data;
+    this.contentBuilder = contentBuilder;
+  }
 }
 
 // 继承自BasicDataSource的子类，重写了方法
@@ -68,7 +79,7 @@ export class TopTabContent extends BasicDataSource {
 @Observed
 export class Comment {
   id?: string; // 评论id
-  avatar?: Resource; // 评论人头像
+  avatar?: ResourceStr; // 评论人头像
   name?: string; // 评论人昵称
   commentContent?: string; // 评论内容
   timeAgo?: string; // 评论时间
@@ -115,3 +126,51 @@ export class CommentDataSource extends BasicDataSource {
     this.notifyDataAdd(this.commentArray.length - 1);
   }
 }
+
+export const VIDEO_DATA: Array<VideoData> = [
+    {
+      video: $r("app.media.shortvideo_short_video1"),
+      name: '@北大是只猫',
+      description: '欢迎来到霍格莫德村',
+      time: '2024-1-3 14:52',
+      duration: 0,
+      previewUri: $r("app.media.shortvideo_photo33"),
+      head: $r("app.media.shortvideo_photo33"),
+      likeCount: '1234',
+      commentCount: '2234',
+      favoriteCount: '3234',
+      shareCount: '4234',
+      hotspot: '猫长藓要多晒太阳',
+      commentDataSource: new CommentDataSource()
+    },
+    {
+      video: $r("app.media.shortvideo_short_video2"),
+      name: '@谭 雪',
+      description: '#栈桥',
+      time: '2024-1-2 10:52',
+      duration: 0,
+      previewUri: $r("app.media.shortvideo_photo33"),
+      head: $r("app.media.shortvideo_photo35"),
+      likeCount: '7890',
+      commentCount: '8890',
+      favoriteCount: '9990',
+      shareCount: '9991',
+      hotspot: '栈桥海鸥',
+      commentDataSource: new CommentDataSource()
+    },
+    {
+      video: $r("app.media.shortvideo_short_video3"),
+      name: '@刘格格',
+      description: '生活不止眼前的苟且，还有诗和远方',
+      time: '2024-1-2 16:03',
+      duration: 0,
+      previewUri: $r("app.media.shortvideo_photo33"),
+      head: $r("app.media.shortvideo_photo37"),
+      likeCount: '4567',
+      commentCount: '5567',
+      favoriteCount: '6667',
+      shareCount: '7667',
+      hotspot: '社恐',
+      commentDataSource: new CommentDataSource()
+    }
+  ];
