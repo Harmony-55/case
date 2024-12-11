@@ -109,8 +109,16 @@
       "value": 40
     },
     {
-      "name": "image_compression_one_hundred_eighty",
-      "value": 180
+      "name": "image_compression_one_hundred_seventy",
+      "value": 170
+    },
+    {
+      "name": "image_compression_size_twenty_four",
+      "value": 24
+    },
+    {
+      "name": "image_compression_size_twenty_eight",
+      "value": 28
     }
   ]
 }
