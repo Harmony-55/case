@@ -15,9 +15,9 @@
 
 export class CommonConstants {
   // 轮播切换动画时间
-  static readonly SWIPER_ANIMATION_DURATION: number = 800;
+  static readonly SWIPER_ANIMATION_DURATION: number = 500;
   // 轮播图每5s切换一次
-  static readonly SWIPER_SWITCH_DURATION: number = 5000;
+  static readonly SWIPER_SWITCH_DURATION: number = 2000;
   // 是否循环切换
   static readonly SWIPER_IS_LOOP: boolean = true;
   // 导航点间隔
