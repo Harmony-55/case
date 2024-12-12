@@ -14,7 +14,7 @@
  */
 
 import { webview } from '@kit.ArkWeb';
-import { logger } from '@ohos/base';
+import { logger } from '../utils/logger';
 
 const START_VALUE: number = 0; // 指定当前进度值，初始化开始位置为0
 const TOTAL_VALUE: number = 100; // 指定进度总长，进度条总长度为100
