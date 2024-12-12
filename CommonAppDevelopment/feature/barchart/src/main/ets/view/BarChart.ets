@@ -39,6 +39,7 @@ import {
 } from '@ohos/mpchart';
 import { AppRouter } from '@ohos/dynamicsrouter';
 import CustomMarkerView from './CustomMarkerView';
+import { emitter } from '@kit.BasicServicesKit';
 
 const TEXT_OPACITY: number = 0.6;
 const TEXT_FONT_WEIGHT: number = 500;
@@ -414,6 +415,7 @@ export struct BarChartPage {
                   .width($r('app.integer.bar_chart_list_checkbox_size'))
                   .height($r('app.integer.bar_chart_list_checkbox_size'))
                   .checked(true)
+                  .id('normal')
                   .onChange((isChecked: boolean) => {
                     if (isChecked) {
                       this.data = this.getNormalData();
@@ -450,6 +452,7 @@ export struct BarChartPage {
                   .width($r('app.integer.bar_chart_list_checkbox_size'))
                   .height($r('app.integer.bar_chart_list_checkbox_size'))
                   .checked(false)
+                  .id('gradient')
                   .onChange((isChecked: boolean) => {
                     if (isChecked) {
                       this.data = this.getGradientData();
@@ -486,6 +489,7 @@ export struct BarChartPage {
                   .width($r('app.integer.bar_chart_list_checkbox_size'))
                   .height($r('app.integer.bar_chart_list_checkbox_size'))
                   .checked(false)
+                  .id('stack')
                   .onChange((isChecked: boolean) => {
                     if (isChecked) {
                       this.data = this.getStackData();
@@ -493,6 +497,12 @@ export struct BarChartPage {
                         this.model.setData(this.data);
                       }
                     }
+                    let stackChecked = isChecked;
+                    emitter.emit({ eventId: 0, priority: 0 }, {
+                      data: {
+                        stackChecked: stackChecked
+                      }
+                    });
                   })
               }
               .height($r('app.integer.bar_chart_list_item_height'))
@@ -536,6 +546,7 @@ export struct BarChartPage {
                     .opacity(0.4)
                     .margin({ left: $r('app.integer.bar_chart_list_card_margin') })
                 }
+                .id('xAxisLocation')
                 .bindMenu(this.xPositionMenu())
               }
               .height($r('app.integer.bar_chart_list_item_height'))
@@ -568,12 +579,19 @@ export struct BarChartPage {
 
                 Toggle({ type: ToggleType.Switch, isOn: true })
                   .selectedColor('#0A59F7')
+                  .id('xAxisToggle')
                   .onChange((isChecked: boolean) => {
                     if (this.xAxis) {
                       this.xAxis.setEnabled(isChecked);
                       this.isEnableXPosition = isChecked;
                       this.refresh();
                     }
+                    let xAxisChecked = isChecked;
+                    emitter.emit({ eventId: 0, priority: 0 }, {
+                      data: {
+                        xAxisChecked: xAxisChecked
+                      }
+                    });
                   })
               }
               .height($r('app.integer.bar_chart_list_item_height'))
@@ -617,12 +635,19 @@ export struct BarChartPage {
 
                 Toggle({ type: ToggleType.Switch, isOn: true })
                   .selectedColor('#0A59F7')
+                  .id('leftYAxisToggle')
                   .onChange((isChecked: boolean) => {
                     if (this.leftAxis) {
                       this.leftAxis.setEnabled(isChecked);
                       this.isEnableLeftYAxis = isChecked;
                       this.refresh();
                     }
+                    let leftYAxisChecked = isChecked;
+                    emitter.emit({ eventId: 0, priority: 0 }, {
+                      data: {
+                        leftYAxisChecked: leftYAxisChecked
+                      }
+                    });
                   })
               }
               .height($r('app.integer.bar_chart_list_item_height'))
@@ -656,6 +681,7 @@ export struct BarChartPage {
                 Radio({ value: 'outSideChart', group: 'leftYAxisLabelPosition' })
                   .checked(this.yAxisLeftPosition === 'leftYAxisOutSide' ? true : false)
                   .enabled(this.isEnableLeftYAxis)
+                  .id('outSideChart')
                   .onChange((isChecked: boolean) => {
                     if (this.leftAxis && isChecked) {
                       this.yAxisLeftPosition = 'leftYAxisOutSide';
@@ -687,12 +713,19 @@ export struct BarChartPage {
                 Radio({ value: 'inSideChart', group: 'leftYAxisLabelPosition' })
                   .checked(this.yAxisLeftPosition === 'leftYAxisInSide' ? true : false)
                   .enabled(this.isEnableLeftYAxis)
+                  .id('inSideChart')
                   .onChange((isChecked: boolean) => {
                     if (this.leftAxis && isChecked) {
                       this.yAxisLeftPosition = 'leftYAxisInSide';
                       this.leftAxis.setPosition(YAxisLabelPosition.INSIDE_CHART);
                       this.refresh();
                     }
+                    let inSideChartChecked = isChecked;
+                    emitter.emit({ eventId: 0, priority: 0 }, {
+                      data: {
+                        inSideChartChecked: inSideChartChecked
+                      }
+                    });
                   })
               }
               .height($r('app.integer.bar_chart_list_item_height'))
@@ -726,11 +759,18 @@ export struct BarChartPage {
                 Toggle({ type: ToggleType.Switch, isOn: $$this.toggleFlag })
                   .selectedColor('#007DFF')
                   .enabled(this.isEnableLeftYAxis)
+                  .id('isShowLimitLine')
                   .onChange((isChecked: boolean) => {
                     if (this.leftAxis) {
                       this.leftAxis.setDrawLimitLinesBehindData(isChecked);
                       this.refresh();
                     }
+                    let isShowLimitLineChecked = isChecked;
+                    emitter.emit({ eventId: 0, priority: 0 }, {
+                      data: {
+                        isShowLimitLineChecked: isShowLimitLineChecked
+                      }
+                    });
                   })
               }
               .height($r('app.integer.bar_chart_list_item_height'))
@@ -775,6 +815,7 @@ export struct BarChartPage {
                 Radio({ value: 'both', group: 'limitLinePosition' })
                   .checked(this.limitLinePosition === 'Both' ? true : false)
                   .enabled(this.isEnableLeftYAxis)
+                  .id('both')
                   .onChange((isChecked: boolean) => {
                     if (this.leftAxis && isChecked) {
                       this.limitLinePosition = 'Both';
@@ -812,6 +853,7 @@ export struct BarChartPage {
                 Radio({ value: 'none', group: 'limitLinePosition' })
                   .checked(this.limitLinePosition === 'None' ? true : false)
                   .enabled(this.isEnableLeftYAxis)
+                  .id('none')
                   .onChange((isChecked: boolean) => {
                     if (this.leftAxis && isChecked) {
                       this.limitLinePosition = 'None';
@@ -843,6 +885,7 @@ export struct BarChartPage {
                 Radio({ value: 'upper', group: 'limitLinePosition' })
                   .checked(this.limitLinePosition === 'Upper' ? true : false)
                   .enabled(this.isEnableLeftYAxis)
+                  .id('upper')
                   .onChange((isChecked: boolean) => {
                     if (this.leftAxis && isChecked) {
                       this.limitLinePosition = 'Upper';
@@ -877,6 +920,7 @@ export struct BarChartPage {
                 Radio({ value: 'lower', group: 'limitLinePosition' })
                   .checked(this.limitLinePosition === 'Lower' ? true : false)
                   .enabled(this.isEnableLeftYAxis)
+                  .id('lower')
                   .onChange((isChecked: boolean) => {
                     if (this.leftAxis && isChecked) {
                       this.limitLinePosition = 'Lower';
@@ -886,6 +930,12 @@ export struct BarChartPage {
                       }
                       this.refresh();
                     }
+                    let lowerChecked = isChecked;
+                    emitter.emit({ eventId: 0, priority: 0 }, {
+                      data: {
+                        lowerChecked: lowerChecked
+                      }
+                    });
                   })
               }
               .height($r('app.integer.bar_chart_list_item_height'))
@@ -929,12 +979,19 @@ export struct BarChartPage {
 
                 Toggle({ type: ToggleType.Switch, isOn: false })
                   .selectedColor('#0A59F7')
+                  .id('rightYAxis')
                   .onChange((isChecked: boolean) => {
                     if (this.rightAxis) {
                       this.rightAxis.setEnabled(isChecked);
                       this.isEnableRightYAxis = isChecked;
                       this.refresh();
                     }
+                    let rightYAxisChecked = isChecked;
+                    emitter.emit({ eventId: 0, priority: 0 }, {
+                      data: {
+                        rightYAxisChecked: rightYAxisChecked
+                      }
+                    });
                   })
               }
               .height($r('app.integer.bar_chart_list_item_height'))
@@ -968,6 +1025,7 @@ export struct BarChartPage {
                 Radio({ value: 'outSideChart', group: 'rightYAxisLabelPosition' })
                   .checked(this.yAxisRightPosition === 'RightYAxisOutSide' ? true : false)
                   .enabled(this.isEnableRightYAxis)
+                  .id('rightYAxisOutSide')
                   .onChange((isChecked: boolean) => {
                     if (this.rightAxis && isChecked) {
                       this.yAxisRightPosition = 'RightYAxisOutSide';
@@ -999,12 +1057,19 @@ export struct BarChartPage {
                 Radio({ value: 'inSideChart', group: 'rightYAxisLabelPosition' })
                   .checked(this.yAxisRightPosition === 'RightYAxisInSide' ? true : false)
                   .enabled(this.isEnableRightYAxis)
+                  .id('rightYAxisInSide')
                   .onChange((isChecked: boolean) => {
                     if (this.rightAxis && isChecked) {
                       this.yAxisRightPosition = 'RightYAxisInSide';
                       this.rightAxis.setPosition(YAxisLabelPosition.INSIDE_CHART);
                       this.refresh();
                     }
+                    let rightYAxisInSideChecked = isChecked;
+                    emitter.emit({ eventId: 0, priority: 0 }, {
+                      data: {
+                        rightYAxisInSideChecked: rightYAxisInSideChecked
+                      }
+                    });
                   })
               }
               .height($r('app.integer.bar_chart_list_item_height'))
@@ -1037,12 +1102,19 @@ export struct BarChartPage {
 
                 Toggle({ type: ToggleType.Switch, isOn: false })
                   .selectedColor('#007DFF')
+                  .id('isDrawBackground')
                   .onChange((isChecked: boolean) => {
                     if (this.model) {
                       this.model.setDrawGridBackground(isChecked);
                       this.model.notifyDataSetChanged();
                       this.model.invalidate();
                     }
+                    let isDrawBackgroundChecked = isChecked;
+                    emitter.emit({ eventId: 0, priority: 0 }, {
+                      data: {
+                        isDrawBackgroundChecked: isDrawBackgroundChecked
+                      }
+                    });
                   })
               }
               .height($r('app.integer.bar_chart_list_item_height'))
@@ -1075,6 +1147,7 @@ export struct BarChartPage {
 
                 Toggle({ type: ToggleType.Switch, isOn: true })
                   .selectedColor('#007DFF')
+                  .id('isShowMarkerView')
                   .onChange((isChecked: boolean) => {
                     if (this.model) {
                       // 使用setDrawMarkerViews设置true，点击柱状图中柱子会有弹窗效果
@@ -1082,6 +1155,12 @@ export struct BarChartPage {
                       this.model.notifyDataSetChanged();
                       this.model.invalidate();
                     }
+                    let isShowMarkerViewChecked = isChecked;
+                    emitter.emit({ eventId: 0, priority: 0 }, {
+                      data: {
+                        isShowMarkerViewChecked: isShowMarkerViewChecked
+                      }
+                    });
                   })
               }
               .height($r('app.integer.bar_chart_list_item_height'))
@@ -1108,6 +1187,7 @@ export struct BarChartPage {
           right: $r('app.integer.bar_chart_border_padding')
         })
       }
+      .id('scroll')
     }
     .backgroundColor($r('app.color.bar_chart_background_color'))
     .padding({ bottom: $r('app.integer.bar_chart_padding_bottom') })

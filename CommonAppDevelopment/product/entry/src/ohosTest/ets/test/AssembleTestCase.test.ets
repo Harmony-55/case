@@ -42,6 +42,8 @@ import akiUsePracticeTest from './feature/AkiUsePractice.test';
 import groupAvatarTest from './feature/GroupAvatar.test';
 import pageTurningAnimationTest from './feature/PageTurningAnimation.test';
 import imageCompressionTest from './feature/ImageCompression.test';
+import barChartTest from './feature/BarChart.test';
+import miniPlayerAnimationTest from './feature/MiniPlayerAnimation.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
@@ -106,4 +108,8 @@ export default function assembleTestCase() {
   pageTurningAnimationTest();
   // 图片压缩方案
   imageCompressionTest();
+  // MpChart图表实现案例
+  barChartTest();
+  // 音乐播放转场一镜到底效果实现
+  miniPlayerAnimationTest();
 }
