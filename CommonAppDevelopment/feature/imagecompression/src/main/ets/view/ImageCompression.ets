@@ -23,6 +23,8 @@ import { promptAction } from '@kit.ArkUI';
 import { window, KeyboardAvoidMode } from '@kit.ArkUI';
 import { inputMethod } from '@kit.IMEKit';
 import { common } from '@kit.AbilityKit';
+import { fileIo } from '@kit.CoreFileKit';
+import { emitter } from '@kit.BasicServicesKit';
 
 /**
  * 使用图片压缩组件样例
@@ -50,7 +52,7 @@ import { common } from '@kit.AbilityKit';
  */
 
 const TAG = 'IMAGE_COMPRESSION';
-const SPACE_TEN: number = 10; // 组件间距
+const SPACE_SIX: number = 6; // 组件间距
 const SPACE_THIRTY: number = 30; // 组件间距
 const FONT_WEIGHT: number = 500;
 const BYTE_CONVERSION: number = 1024; // 字节转换
@@ -72,10 +74,10 @@ export struct ImageCompressionComponent {
   @State afterCompressFmt: string = ''; // 压缩后图片格式
   @State strMaxCompressedImageSize: string = ''; // 指定图片压缩目标大小
   @State beforeCompressByteLength: number = 0; // 压缩前图片字节长度
-  @State afterCompressionSize: string = ''; // 压缩后的图片大小,单位kb
+  @State @Watch('afterCompressChange') afterCompressionSize: string = ''; // 压缩后的图片大小,单位kb
   @State showPixelMap: image.PixelMap | undefined = undefined; // 页面上显示压缩后的图片
   @State savePixelMap: image.PixelMap | undefined = undefined; // 保存压缩后的图片
-  @State showCompressFormat: string = ''; // 在页面上显示压缩后的图片格式
+  @State @Watch('compressFormatChange') showCompressFormat: string = ''; // 在页面上显示压缩后的图片格式
   @State outputFormatIndex: number = 0; // 输出格式初始项，默认原格式
   @State isAutoMode: boolean = true; // 是否自动压缩模式
   @State isQualityPriority: boolean = true; // 是否质量优先
@@ -92,6 +94,7 @@ export struct ImageCompressionComponent {
   private maxCompressedImageSize: number = 0; // 指定图片压缩目标大小，单位kb
   private outputFormat: string[] = ['原格式', 'PNG', 'JPG', 'WEBP']; // 图片输出格式
   private context: Context = getContext(this); // 获取getPhotoAccessHelper需要的context
+  private testUri: string = ''; // 测试图片uri
 
   aboutToAppear(): void {
     // 虚拟键盘抬起时，页面的避让模式设置为RESIZE模式
@@ -102,6 +105,63 @@ export struct ImageCompressionComponent {
         this.keyboardHeight = px2vp(data);
       })
     })
+  }
+
+  /**
+   * 压缩后图片大小，仅用于自动化用例验证
+   */
+  afterCompressChange() {
+    emitter.emit({ eventId: 0, priority: 0 }, {
+      data: {
+        afterCompressionSize: this.afterCompressionSize
+      }
+    });
+  }
+
+  /**
+   * 压缩后图片格式，仅用于自动化用例验证
+   */
+  compressFormatChange() {
+    emitter.emit({ eventId: 1, priority: 0 }, {
+      data: {
+        showCompressFormat: this.showCompressFormat
+      }
+    });
+  }
+
+  /**
+   * 测试图片保存到图库
+   */
+  async saveTestPhoto(context: common.UIAbilityContext) {
+    let helper = photoAccessHelper.getPhotoAccessHelper(context);
+    try {
+      this.beforeCompressFmt = 'jpeg';
+      this.afterCompressFmt = this.beforeCompressFmt;
+      // 创建图片文件
+      this.uris[0] = await helper.createAsset(photoAccessHelper.PhotoType.IMAGE, 'jpeg');
+      // 打开文件
+      let file = await fileIo.open(this.uris[0], fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE);
+      // 获取测试图片
+      context.resourceManager.getMediaContent($r('app.media.image_compression_test').id, 0)
+        .then(async value => {
+          let media = value.buffer;
+          await fileIo.write(file.fd, media);
+          this.beforeCompressByteLength = fs.statSync(file.fd).size;
+          await fileIo.close(file.fd);
+          promptAction.showToast({ message: $r('app.string.image_compression_save_test_image') });
+          // 设置photoCount，用于刷新显示压缩前图片
+          this.photoCount = 1;
+          this.testUri = this.uris[0];
+          emitter.emit({ eventId: 2, priority: 0 }, {
+            data: {
+              testUri: this.testUri
+            }
+          });
+        });
+    } catch (error) {
+      const err: BusinessError = error as BusinessError;
+      hilog.error(0x0000, TAG, `Failed to save photo. Code is ${err.code}, message is ${err.message}`);
+    }
   }
 
   /**
@@ -423,6 +483,34 @@ export struct ImageCompressionComponent {
   }
 
   /**
+   * 使用测试图片，点击按钮后测试图片会保存到相册
+   */
+  @Builder
+  useTestImage() {
+    Row() {
+      Text($r('app.string.image_compression_use_test_image'))
+        .fontWeight(FONT_WEIGHT)
+        .fontSize($r('app.integer.image_compression_font_size_sixteen'))
+      SaveButton({ text: SaveDescription.SAVE_TO_GALLERY, buttonType: ButtonType.Normal })
+        .height($r('app.integer.image_compression_size_twenty_four'))
+        .fontSize($r('app.integer.image_compression_font_size_thirteen'))
+        .borderRadius($r('app.integer.image_compression_eight'))
+        .onClick(async (event: ClickEvent, result: SaveButtonOnClickResult) => {
+          if (result === SaveButtonOnClickResult.SUCCESS) {
+            const context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
+            // 保存测试图片
+            this.saveTestPhoto(context);
+          }
+        })
+    }
+    .width($r('app.string.image_compression_full_size'))
+    .height($r('app.integer.image_compression_size_twenty_eight'))
+    .padding({
+      left: $r('app.integer.image_compression_fifteen')
+    })
+  }
+
+  /**
    * 显示压缩前和压缩后图片
    */
   @Builder
@@ -454,7 +542,7 @@ export struct ImageCompressionComponent {
           .objectFit(ImageFit.Contain)
           .onComplete((event) => {
             if (event) {
-              this.beforeCompressImgSize = ' ' + event?.width.toString() + '*' + event?.height.toString();
+              this.beforeCompressImgSize = event?.width.toString() + '*' + event?.height.toString();
             }
           })
         Text(this.beforeCompressImgSize)
@@ -514,7 +602,12 @@ export struct ImageCompressionComponent {
           .objectFit(ImageFit.Contain)
           .onComplete((event) => {
             if (event) {
-              this.afterCompressImgSize = ' ' + event?.width.toString() + '*' + event?.height.toString();
+              this.afterCompressImgSize = event?.width.toString() + '*' + event?.height.toString();
+              emitter.emit({ eventId: 3, priority: 0 }, {
+                data: {
+                  afterCompressImgSize: this.afterCompressImgSize
+                }
+              });
             }
           })
         Text(this.afterCompressImgSize)
@@ -544,6 +637,7 @@ export struct ImageCompressionComponent {
         .width($r('app.integer.image_compression_twenty'))
         .height($r('app.integer.image_compression_twenty'))
         .checked(true)
+        .id('autoMode')
         .onChange((isChecked: boolean) => {
           if (isChecked) {
             this.isAutoMode = true;
@@ -556,6 +650,7 @@ export struct ImageCompressionComponent {
         .width($r('app.integer.image_compression_twenty'))
         .height($r('app.integer.image_compression_twenty'))
         .checked(false)
+        .id('manualMode')
         .onChange((isChecked: boolean) => {
           if (isChecked) {
             this.isAutoMode = false;
@@ -584,7 +679,7 @@ export struct ImageCompressionComponent {
   @Builder
   compressSettingItems() {
     Scroll() {
-      Column({ space: SPACE_TEN }) {
+      Column({ space: SPACE_SIX }) {
         Column() {
           Row() {
             Text($r('app.string.image_compression_max_compressed_image_size'))
@@ -593,6 +688,7 @@ export struct ImageCompressionComponent {
             TextInput({
               text: $$this.strMaxCompressedImageSize // $$运算符为系统内置组件提供TS变量的引用，使得TS变量和系统内置组件的内部状态保持同步。
             })
+              .id('textInput')
               .width($r('app.integer.image_compression_hundred'))
               .height($r('app.integer.image_compression_thirty_six'))
               .fontSize($r('app.integer.image_compression_font_size_fifteen'))
@@ -633,6 +729,7 @@ export struct ImageCompressionComponent {
               style: SliderStyle.OutSet,
               step: SLIDER_ZERO_POINT_ZERO_ONE
             })
+              .id('scaleSlider')
               .enabled(this.isAutoMode)
               .width($r('app.integer.image_compression_hundred'))
               .onChange((value: number) => {
@@ -656,6 +753,7 @@ export struct ImageCompressionComponent {
               .height($r('app.integer.image_compression_twenty'))
               .enabled(this.isAutoMode)
               .checked(true)
+              .id('qualityPriority')
               .onChange((isChecked: boolean) => {
                 if (isChecked) {
                   this.isQualityPriority = true;
@@ -669,6 +767,7 @@ export struct ImageCompressionComponent {
               .height($r('app.integer.image_compression_twenty'))
               .enabled(this.isAutoMode)
               .checked(false)
+              .id('scalePriority')
               .onChange((isChecked: boolean) => {
                 if (isChecked) {
                   this.isQualityPriority = false;
@@ -693,6 +792,7 @@ export struct ImageCompressionComponent {
               max: SLIDER_THIRTY,
               style: SliderStyle.OutSet
             })
+              .id('packingSlider')
               .width($r('app.integer.image_compression_hundred'))
               .enabled(this.isAutoMode && this.isQualityPriority)
               .onChange((value: number) => {
@@ -719,6 +819,7 @@ export struct ImageCompressionComponent {
               max: SLIDER_ONE_HUNDRED,
               style: SliderStyle.OutSet
             })
+              .id('minQualitySlider')
               .width($r('app.integer.image_compression_hundred'))
               .enabled(this.isAutoMode && !this.isQualityPriority)
               .onChange((value: number) => {
@@ -762,6 +863,7 @@ export struct ImageCompressionComponent {
             })
               .enabled(!this.isAutoMode)
               .width($r('app.integer.image_compression_hundred_fifty'))
+              .id('imageQuality')
               .onChange((value: number) => {
                 this.imageQualityVal = value;
               })
@@ -786,6 +888,7 @@ export struct ImageCompressionComponent {
             })
               .enabled(!this.isAutoMode)
               .width($r('app.integer.image_compression_hundred_fifty'))
+              .id('imageScale')
               .onChange((value: number) => {
                 this.imageScaleVal = value;
               })
@@ -814,8 +917,9 @@ export struct ImageCompressionComponent {
         })
       }
     }
+    .id('setScroll')
     .scrollBar(BarState.Off)
-    .height($r('app.integer.image_compression_one_hundred_eighty'))
+    .height($r('app.integer.image_compression_one_hundred_seventy'))
   }
 
   /**
@@ -839,6 +943,7 @@ export struct ImageCompressionComponent {
           .opacity($r('app.float.image_compression_opacity_zero_point_five'))
           .margin({ left: $r('app.integer.image_compression_eight'), right: $r('app.integer.image_compression_eight') })
       }
+      .id('outputFormat')
       .bindMenu(this.outputFormatMenu(), { placement: Placement.Top })
 
       HelpDescription({ info: $r('app.string.image_compression_info_output_format_set') })
@@ -940,6 +1045,7 @@ export struct ImageCompressionComponent {
               });
               return;
             }
+            this.afterCompressionSize = '';
             if (this.maxCompressedImageSize * BYTE_CONVERSION > this.beforeCompressByteLength) {
               if (this.beforeCompressByteLength === 0) {
                 AlertDialog.show({
@@ -989,9 +1095,11 @@ export struct ImageCompressionComponent {
   }
 
   build() {
-    Column({ space: SPACE_TEN }) {
+    Column({ space: SPACE_SIX }) {
       Scroll(this.scrollerForLiftUp) {
         Column() {
+          // 使用测试图片
+          this.useTestImage()
           // 显示压缩前和压缩后图片
           this.displayImage()
         }

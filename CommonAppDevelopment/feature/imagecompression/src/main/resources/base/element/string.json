@@ -167,6 +167,14 @@
     {
       "name": "image_compression_seventy_percent",
       "value": "70%"
+    },
+    {
+      "name": "image_compression_save_test_image",
+      "value": "测试图片已保存至图库！"
+    },
+    {
+      "name": "image_compression_use_test_image",
+      "value": "使用测试图片："
     }
   ]
 }

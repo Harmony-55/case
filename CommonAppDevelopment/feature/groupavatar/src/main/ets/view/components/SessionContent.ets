@@ -41,6 +41,7 @@ export struct SessionTabContent {
         }
       }, (item: SessionData) => item.wid)
     }
+    .id('group_avatar_session_list')
     .scrollBar(BarState.Off)
     .width($r('app.string.group_avatar_full_size')).height($r('app.string.group_avatar_full_size'))
     .backgroundColor($r('app.color.group_avatar_white'))

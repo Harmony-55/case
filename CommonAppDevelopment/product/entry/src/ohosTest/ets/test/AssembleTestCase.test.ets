@@ -41,6 +41,9 @@ import imageDepthCopyTest from './feature/ImageDepthCopy.test';
 import bluetoothTest from './feature/Bluetooth.test';
 import multipleFilesDownloadTest from './feature/MultipleFilesDownload.test';
 import akiUsePracticeTest from './feature/AkiUsePractice.test';
+import groupAvatarTest from './feature/GroupAvatar.test';
+import pageTurningAnimationTest from './feature/PageTurningAnimation.test';
+import imageCompressionTest from './feature/ImageCompression.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
@@ -54,6 +57,8 @@ export default function assembleTestCase() {
   }
   // PixelMap深拷贝案例
   imageDepthCopyTest();
+  // 群头像拼接案例
+  groupAvatarTest();
   // 组件随软键盘弹出避让案例
   keyboardAvoidTest();
   // 图片编辑实现马赛克效果
@@ -107,4 +112,8 @@ export default function assembleTestCase() {
   multipleFilesDownloadTest();
   // 使用AKI轻松实现跨语言调用
   akiUsePracticeTest();
+  // 翻页动效案例
+  pageTurningAnimationTest();
+  // 图片压缩方案
+  imageCompressionTest();
 }
