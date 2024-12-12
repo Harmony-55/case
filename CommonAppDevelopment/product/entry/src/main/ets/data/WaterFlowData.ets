@@ -164,5 +164,6 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.pip_window'), '视频悬浮窗', 'pipwindow/PipWindowView', '其他', 161, 2, $r("app.media.swiper_pip_window")),
   new SceneModuleInfo($r('app.media.clock_in'), '地图定位打卡案例', 'clockin/ClockInPage', '其他', 162, 2, $r("app.media.swiper_clock_in")),
   new SceneModuleInfo($r('app.media.compress_file'), '文件压缩案例', 'compressfile/CompressFileView', '其他', 164, 1, $r("app.media.swiper_compress_file")),
-  new SceneModuleInfo($r('app.media.decode_heif_image'), 'HEIF软解码器案例', 'decodeheifimage/DecodeHEIFImageView', 'Native', 148, 2, $r("app.media.decode_heif_image"))
+  new SceneModuleInfo($r('app.media.decode_heif_image'), 'HEIF软解码器案例', 'decodeheifimage/DecodeHEIFImageView', 'Native', 148, 2, $r("app.media.decode_heif_image")),
+  new SceneModuleInfo($r('app.media.toolbox'), '悬浮工具箱案例', 'toolbox/ToolBoxComponent', 'Native', 170, 2, $r("app.media.decode_heif_image"))
 ]

@@ -16,11 +16,14 @@
 import { customAnimationTabTest } from './feature/CustomAnimationTab.test';
 import { expandTitleTest } from './feature/ExpandTitle.test';
 import statusBarAnimationTest from './feature/StatusBarAnimation.test';
+import { toolBoxTest } from './feature/ToolBox.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  // 悬浮工具箱案例
+  toolBoxTest()
   // 标题下拉案例
   expandTitleTest()
   // 自定义动效tab案例
