@@ -75,22 +75,6 @@ struct TransitionsAnimation {
     }
     // 列表数据提前排序
     waterFlowData.sort((a, b) => b.serialNumber - a.serialNumber)
-    this.changeFullScreen(true);
-  }
-
-  /**
-   * 页面显示打开沉浸式，页面销毁关闭
-   * @param isFull是否需要打开沉浸式
-   */
-  changeFullScreen(isFull: boolean) {
-    let context = getContext();
-    window.getLastWindow(context, (err, window) => {
-      if (err.code) {
-        logger.warn("changeFullScreen error, code:", err.code.toString());
-        return;
-      }
-      window.setWindowLayoutFullScreen(isFull);
-    })
   }
 
   build() {
