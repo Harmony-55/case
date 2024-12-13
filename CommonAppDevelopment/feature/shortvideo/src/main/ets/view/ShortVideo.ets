@@ -16,26 +16,111 @@
 import { promptAction } from '@kit.ArkUI';
 import { AppRouter } from '@ohos/dynamicsrouter/Index';
 import { TopTabContent } from '../model/DataModel';
-import { VideoSwiper } from './VideoSwiper';
+import { VIDEO_DATA, VideoBuilder } from '../model/DataModel';
+import { VideoNew } from '../model/BasicDataSource';
+import { VideoComponent } from './VideoMask';
+import { VideoSwiper } from '../utils/VideoSwiper';
 
 /**
+ * 功能描述：本示例介绍了如何通过Swiper、LazyForEach以及Video组件实现短视频切换的功能。
+ *
+ * 推荐场景：视频切换场景
+ *
+ * 核心组件：
+ * 1. VideoSwiper - 视频切换组件
+ * 2. VideoSection - 视频播放组件
+ *
  * 实现步骤：
- * 1. 使用Swiper组件创建一个竖直的可上下滑动的框架
- * 2. Swiper组件结合LazyForEach使用，懒加载资源
- * 3. 在Swiper组件中使用Video组件承载视频
+ * 1. 构建遮罩层视图。遮罩层内容包括视频信息以及博主头像等内容，开发者可以自定义。
+ *  @Builder
+    export function VideoComponent(videoData: VideoData) {
+      VideoMask({
+        videoData: videoData
+      })
+    }
+ * 2. 初始化数据。数据项类型为VideoBuilder，参数分别为短视频数据以及对应的遮罩层视图框架。
+ * @example
+   aboutToAppear() {
+     for (let i = 0; i < VIDEO_DATA.length; i++) {
+       // 模拟评论数据,真实场景需要请求后台获取评论数据
+       for (let j = 0; j < 100; j++) {
+         VIDEO_DATA[i].commentDataSource.pushData({
+           id: j + "",
+           avatar: VIDEO_DATA[i].head,
+           name: "精灵球收七龙珠" + j,
+           commentContent: "我没有看到后续，但总有人会看到" + j,
+           timeAgo: j + "小时前",
+           address: "广州",
+           likeCount: j + ""
+         });
+       }
+       this.data.pushData(new VideoBuilder(VIDEO_DATA[i], wrapBuilder(VideoComponent)));
+     }
+   }
+ * 3. 构建短视频视图。
+ * @example
+ * VideoSwiper({
+     data: this.data,
+     playButtonView: this.playButtonView,
+     defaultIndex: this.defaultIndex
+   })
  */
+
 
 @AppRouter({ name: "shortvideo/ShortVideo" })
 @Component
 export struct ShortVideo {
-  @State currentIndex: number = 1; // 当前tab下标
-  scroller: Scroller = new Scroller(); // scroller控制器初始化
-  private topTabListData: TopTabContent = new TopTabContent(); // 初始化顶部tab数据
+  // 当前tab下标
+  @State currentIndex: number = 1;
+  // 初始化顶部tab数据
+  private topTabListData: TopTabContent = new TopTabContent();
+  // 短视频数据
+  @State data: VideoNew = new VideoNew();
+  // 默认上次播放视频下标
+  @State defaultIndex: number = 0;
+  // scroller控制器初始化
+  scroller: Scroller = new Scroller();
+
+  // 视频数据初始化
+  aboutToAppear() {
+    for (let i = 0; i < VIDEO_DATA.length; i++) {
+      // 模拟评论数据,真实场景需要请求后台获取评论数据
+      for (let j = 0; j < 100; j++) {
+        VIDEO_DATA[i].commentDataSource.pushData({
+          id: j + "",
+          avatar: VIDEO_DATA[i].head,
+          name: "精灵球收七龙珠" + j,
+          commentContent: "我没有看到后续，但总有人会看到" + j,
+          timeAgo: j + "小时前",
+          address: "广州",
+          likeCount: j + ""
+        });
+      }
+      this.data.pushData(new VideoBuilder(VIDEO_DATA[i], wrapBuilder(VideoComponent)));
+    }
+  }
+
+  @Builder
+  playButtonView() {
+    Image($r("app.media.shortvideo_pau"))
+      .height($r("app.integer.shortvideo_play_icon_size"))
+      .width($r("app.integer.shortvideo_play_icon_size"))
+  }
 
   build() {
     Stack({ alignContent: Alignment.Top }) {
       if (this.currentIndex === 1) {
-        VideoSwiper() // 视频滑动组件
+        /**
+         * 视频切换组件
+         * @param {VideoNew} data - 短视频数据
+         * @param {()=>void} playButtonView - 播放按钮视图
+         * @param {number} defaultIndex 默认上次播放视频下标（开发者可以根据此下标来跳转上次播放视频功能）
+         */
+        VideoSwiper({
+          data: this.data,
+          playButtonView: this.playButtonView,
+          defaultIndex: this.defaultIndex
+        })
           .height('100%')
       }
       Row() {
@@ -44,7 +129,7 @@ export struct ShortVideo {
           .height($r("app.integer.shortvideo_search_icon_height"))
           .onClick(() => {
             // 调用Toast显示提示：此样式仅为案例演示
-            promptAction.showToast({ message: $r("app.string.shortvideo_demo_toast_tips")});
+            promptAction.showToast({ message: $r("app.string.shortvideo_demo_toast_tips") });
           })
         List({ scroller: this.scroller }) {
           /*
@@ -60,10 +145,11 @@ export struct ShortVideo {
                   .fontSize($r("app.integer.shortvideo_tab_font_size"))
                   .onClick(() => {
                     // 调用Toast显示提示：此样式仅为案例演示
-                    promptAction.showToast({ message: $r("app.string.shortvideo_demo_toast_tips")});
+                    promptAction.showToast({ message: $r("app.string.shortvideo_demo_toast_tips") });
                   })
                 Divider()
-                  .width(this.currentIndex === index ? $r("app.integer.shortvideo_tab_divider_width") : $r("app.integer.shortvideo_tab_divider_width_0"))
+                  .width(this.currentIndex === index ? $r("app.integer.shortvideo_tab_divider_width") :
+                  $r("app.integer.shortvideo_tab_divider_width_0"))
                   .strokeWidth(2)
                   .color(this.currentIndex === index ? Color.White : Color.Gray)
                   .margin({
@@ -84,7 +170,7 @@ export struct ShortVideo {
           .height($r("app.integer.shortvideo_add_icon_width"))
           .onClick(() => {
             // 调用Toast显示提示：此样式仅为案例演示
-            promptAction.showToast({ message: $r("app.string.shortvideo_demo_toast_tips")})
+            promptAction.showToast({ message: $r("app.string.shortvideo_demo_toast_tips") })
           })
       }
       .height($r("app.integer.shortvideo_tab_list_height"))
