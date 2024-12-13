@@ -46,6 +46,7 @@ import pageTurningAnimationTest from './feature/PageTurningAnimation.test';
 import imageCompressionTest from './feature/ImageCompression.test';
 import barChartTest from './feature/BarChart.test';
 import miniPlayerAnimationTest from './feature/MiniPlayerAnimation.test';
+import calendarSwitchTest from './feature/CalendarSwitch.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
@@ -122,4 +123,6 @@ export default function assembleTestCase() {
   barChartTest();
   // 音乐播放转场一镜到底效果实现
   miniPlayerAnimationTest();
+  // 日历切换案例
+  calendarSwitchTest();
 }

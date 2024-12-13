@@ -26,6 +26,7 @@ import { ScheduleInfo } from '../model/CalendarModel';
 import { JSON } from '@kit.ArkTS';
 import { TimeUtils } from '../utils/TimeUtils';
 import { logger } from '../utils/Logger';
+import { emitter } from '@kit.BasicServicesKit';
 
 const TAG = 'Calendar_Switch';
 const COLUMN_SPACE = 25;
@@ -228,6 +229,7 @@ export struct SchedulePoint {
             right: $r('app.integer.calendar_switch_size_eight')
           })
       }
+      .id('reminderTime')
       .bindMenu(this.reminderTimeMenu(), { placement: Placement.Top })
     }
     .width($r('app.string.calendar_switch_full_size'))
@@ -317,6 +319,13 @@ export struct SchedulePoint {
             promptAction.showToast({
               message: $r('app.string.calendar_switch_add_completed')
             });
+            // 应用是否添加日程信息，用于自动化用例
+            let isAdd = true;
+            emitter.emit({ eventId: 0, priority: 0 }, {
+              data: {
+                isAdd: isAdd
+              }
+            });
           })
       }
       .width($r('app.string.calendar_switch_full_size'))
@@ -327,6 +336,7 @@ export struct SchedulePoint {
         TextInput({ placeholder: $r('app.string.calendar_switch_title') })
           .backgroundColor(Color.White)
           .height($r('app.integer.calendar_switch_size_forty_eight'))
+          .id('title')
           .onChange((value: string) => {
             this.title = value;
           })
@@ -337,6 +347,7 @@ export struct SchedulePoint {
         TextInput({ placeholder: $r('app.string.calendar_switch_location') })
           .backgroundColor(Color.White)
           .height($r('app.integer.calendar_switch_size_forty_eight'))
+          .id('location')
           .onChange((value: string) => {
             this.location = value;
           })
@@ -358,6 +369,7 @@ export struct SchedulePoint {
           left: $r('app.integer.calendar_switch_size_sixteen'),
           right: $r('app.integer.calendar_switch_size_sixteen')
         })
+        .id('startTime')
         .onClick(() => {
           DatePickerDialog.show({
             selected: this.startTime,
@@ -391,6 +403,7 @@ export struct SchedulePoint {
           Text(this.scheduleEndTime)
             .fontSize($r('app.integer.calendar_switch_size_sixteen'))
         }
+        .id('endTime')
         .onClick(() => {
           DatePickerDialog.show({
             selected: this.endTime,
@@ -434,6 +447,7 @@ export struct SchedulePoint {
         TextArea({ placeholder: $r('app.string.calendar_switch_describe') })
           .backgroundColor(Color.White)
           .height($r('app.string.calendar_switch_full_size'))
+          .id('describe')
           .onChange((value: string) => {
             this.describe = value;
           })

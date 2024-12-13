@@ -148,6 +148,7 @@ export struct YearViewItem {
               monthItem.context.transferFromImageBitmap(IMAGE);
             })
         }
+        .id('month' + monthItem.month)
         .height($r('app.string.calendar_switch_size_twenty_three'))
         .width($r('app.string.calendar_switch_size_twenty_five'))
         .onClick(() => {
@@ -155,6 +156,7 @@ export struct YearViewItem {
         })
       }, (monthItem: OffscreenCanvas) => monthItem.year + '' + monthItem.month)
     }
+    .id(this.year.toString())
     .scrollBar(BarState.Off)
     .columnsTemplate('1fr 1fr 1fr')
     .columnsGap($r('app.integer.calendar_switch_columns_gap'))

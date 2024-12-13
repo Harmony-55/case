@@ -109,6 +109,7 @@ export struct YearView {
           },
         })
       }
+      .id('yearView')
       .onAnimationStart((index: number, targetIndex: number, extraInfo: SwiperAnimationEvent) => {
         if (this.oldYearViewIndex === targetIndex) {
           // 如果手指滑动swiper松开时，targetIndex和之前记录子组件索引oldYearViewIndex一样，说明swiper没有切换子组件，不需要切换年份

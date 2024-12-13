@@ -21,6 +21,7 @@ import {
 } from '../customcalendar/components/CustomCalendar'; // 自定义日历组件
 import { SchedulePoint } from '../customcalendar/components/SchedulePoint'; // 自定义添加日程组件
 import { display } from '@kit.ArkUI'; // 屏幕属性模块
+import { emitter } from '@kit.BasicServicesKit';
 
 // 布局权重
 const LAYOUT_WEIGHT_ONE: number = 1;
@@ -73,7 +74,7 @@ export struct CustomCalendarSamplePage {
   // 当前显示的年份
   @State currentShowYear: number = TODAY_YEAR;
   // 当前显示的月份
-  @State currentShowMonth: number = TODAY_MONTH;
+  @State @Watch('monthChange') currentShowMonth: number = TODAY_MONTH;
   // 当前月视图或周视图中选中的日期
   @State currentSelectDay: DayInfo =
     new DayInfo(new Date().getFullYear(), new Date().getMonth() + 1, new Date().getDate(), 0);
@@ -116,6 +117,19 @@ export struct CustomCalendarSamplePage {
   private readonly DEVICESIZE: number = 600;
   // 不传isPlugin，默认为true。作为插件使用。设置false，适配cases。
   isPlugin: boolean = true;
+
+  /**
+   * 当前月份信息，用于自动化用例
+   */
+  monthChange() {
+    // 当前显示的月份
+    let month = this.currentShowMonth;
+    emitter.emit({ eventId: 0, priority: 0 }, {
+      data: {
+        month: month
+      }
+    });
+  }
 
   /**
    * 获取当前屏幕宽度
@@ -166,7 +180,7 @@ export struct CustomCalendarSamplePage {
       SchedulePoint({
         monthViewController: this.calendarMonthController,
         weekViewController: this.calendarWeekController
-      })
+      }).id('schedulePoint')
     }
     .padding({ left: $r('app.integer.calendar_switch_size_ten'), right: $r('app.integer.calendar_switch_size_ten') })
     .justifyContent(FlexAlign.SpaceBetween)
@@ -241,6 +255,7 @@ export struct CustomCalendarSamplePage {
         $r('app.color.calendar_switch_segment_button_font_color'))
         .fontWeight(this.currentIndex === index ? FONT_WEIGHT_FIVE_HUNDRED : FONT_WEIGHT_FOUR_HUNDRED)
     }
+    .id(index === 0 ? 'year' : (index === 1 ? 'month' : 'week'))
     .width($r('app.string.calendar_switch_full_size'))
     .height($r('app.integer.calendar_switch_size_thirty_five'))
     .layoutWeight(LAYOUT_WEIGHT_ONE)
@@ -316,6 +331,13 @@ export struct CustomCalendarSamplePage {
               },
               onChangeYearMonth: (year: number, month: number) => {
                 this.currentShowYear = year;
+                // 当前显示的年，用于自动化用例
+                let currentYear = year;
+                emitter.emit({ eventId: 0, priority: 0 }, {
+                  data: {
+                    currentYear: currentYear
+                  }
+                });
               },
               CalendarSwitch: {
                 controller: this.calendarYearController,
@@ -357,6 +379,15 @@ export struct CustomCalendarSamplePage {
                 this.currentSelectDay.year = year;
                 this.currentSelectDay.month = month;
                 this.currentSelectDay.date = date;
+                // 当前选中的日期信息，用于自动化用例
+                let selectDate = date;
+                let selectYear = year;
+                emitter.emit({ eventId: 0, priority: 0 }, {
+                  data: {
+                    selectDate: selectDate,
+                    selectYear: selectYear
+                  }
+                });
               },
               onChangeYearMonth: (year: number, month: number) => {
                 this.currentShowYear = year;
