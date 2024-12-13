@@ -213,7 +213,7 @@ export class BluetoothClientModel {
 
           // deviceName里存在一些未知数据导致显示乱码，暂时使用deviceId替代
           deviceName = deviceId;
-          this.mAvailableDevices.push(this.getDevice(deviceId, deviceName));
+          this.mAvailableDevices.push(this.getDevice(deviceId, arr[0].deviceName));
           AppStorage.setOrCreate('availableDevices', this.mAvailableDevices);
         }
       })

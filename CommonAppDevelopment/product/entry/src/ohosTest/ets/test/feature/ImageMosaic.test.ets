@@ -43,7 +43,8 @@ export default function ImageMosaicTest() {
     // 获取绘制马赛克区域的中心位置
     const imageRect = await imageComponent.getBounds();
     let centerPoint: Point = {
-      x: (imageRect.right - imageRect.left) / 2, y: ((imageRect.bottom - imageRect.top) / 2) + 200
+      // 此处取整数，避免rk上运行报错
+      x: Math.floor((imageRect.right - imageRect.left) / 2), y: Math.floor((imageRect.bottom - imageRect.top) / 2) + 200
     };
 
     // 定义三张图片的位置，此处需要将路径替换为entry_test
