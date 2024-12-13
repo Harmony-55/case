@@ -213,6 +213,7 @@ export struct WeekView {
           controller: this.threeController
         })
       }
+      .id('weekView')
       .onAnimationStart((index: number, targetIndex: number, extraInfo: SwiperAnimationEvent) => {
         // 判断是否右滑切换周
         const IS_RIGHT_SLIDE: boolean = (index === 1 && targetIndex === 0) || (index === 0 && targetIndex === 2) ||
