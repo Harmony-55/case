@@ -218,7 +218,7 @@ export struct AddressRecognize {
         textRecognition.recognizeText(visionInfo, textConfiguration,
           (error: BusinessError, data: textRecognition.TextRecognitionResult) => {
             // 识别成功，获取对应的结果
-            if (error.code == 0) {
+            if (error?.code == 0) {
               // 将结果更新到Text中显示
               this.recognizeText = data.value;
             }
