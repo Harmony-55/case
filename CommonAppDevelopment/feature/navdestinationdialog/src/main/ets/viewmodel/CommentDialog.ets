@@ -16,6 +16,7 @@ import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
 import { logger } from '@ohos/base/Index';
 import { Comment } from './Comment';
 import Consts from '../common/Constants';
+import { emitter } from '@kit.BasicServicesKit';
 
 const TAG: string = Consts.DIALOG_PAGE_TAG;
 
@@ -31,8 +32,24 @@ export struct CommentDialog {
   @State listScrollAble: boolean = true;
 
   aboutToAppear(): void {
+    this.listenBackPress()
     this.initDialogHeight = this.ndPageHeight * Consts.COMMENT_DIALOG_SCALE;
     logger.info(TAG, `ndDialogHeight = ${this.ndDialogHeight}`);
+  }
+
+  listenBackPress() {
+    let innerEvent: emitter.InnerEvent = {
+      eventId: 4
+    };
+    // 收到eventId为4的事件后执行回调函数
+    emitter.on(innerEvent, () => {
+      animateTo({
+        duration: Consts.COMMENT_DIALOG_CLOSE_DURATION,
+        curve: Curve.FastOutLinearIn,
+      }, () => {
+        this.ndDialogHeight = 0;
+      });
+    });
   }
 
   build() {
