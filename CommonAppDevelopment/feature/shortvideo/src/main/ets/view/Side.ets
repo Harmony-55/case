@@ -20,7 +20,7 @@ import { CommentComponent } from './CommentView';
 // 展示视频播放界面右侧用户头像、视频评论数量、收藏数量、分享数量、作者是否被用户关注等信息
 @Component
 export struct Side {
-  @State head: Resource = $r("app.media.shortvideo_app_icon"); // 头像
+  @State head: ResourceStr = $r("app.media.shortvideo_app_icon"); // 头像
   @State likeCount: string = ''; // 点赞数量
   @State commentCount: string = ''; // 评论数量
   @State favoriteCount: string = ''; // 收藏数量
@@ -28,7 +28,6 @@ export struct Side {
   @State isFocus: boolean = true; // 是否关注
   @State isLike: boolean = false; // 是否点赞
   @State isFavorite: boolean = true; // 是否收藏
-  @State index: number = 0; // 用户下标
   @ObjectLink @Watch('changeCommentData') commentData: CommentDataSource; // 当评论内容更改时刷新全局弹窗
 
   changeCommentData() {
