@@ -121,6 +121,7 @@ export struct BluetoothClient {
                 })
               }
             }
+            .id('item_ble_list')
             .width('100%')
             .height($r('app.integer.ble_height_list'))
             .borderRadius($r('app.integer.ble_border_list_item'))

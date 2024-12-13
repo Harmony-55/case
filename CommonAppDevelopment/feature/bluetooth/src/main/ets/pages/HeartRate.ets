@@ -128,6 +128,7 @@ export struct HeartRate {
 
         Row() {
           Text($r('app.string.ble_tv_heart_rate_average_current', this.heartRateAverage, this.heartRate))
+            .id('Realtime_heart_rate')
             .fontColor($r('app.color.ble_text_color_primary'))
             .fontSize($r('app.float.ble_text_size_medium'))
 

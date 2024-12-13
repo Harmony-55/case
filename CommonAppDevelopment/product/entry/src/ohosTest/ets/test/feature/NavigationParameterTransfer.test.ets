@@ -26,7 +26,7 @@ export default function navigationParameterTransferTest() {
 
   const driver = Driver.create();
 
-  it("Navigation页面跳转对象传递案例", 0, async (done: Function) => {
+  it("Navigation页面跳转对象传递", 0, async (done: Function) => {
     await driver.delayMs(500);
     // 判断出发日期参数传递正确
     let component = await driver.findComponent(ON.id('departure_time'));

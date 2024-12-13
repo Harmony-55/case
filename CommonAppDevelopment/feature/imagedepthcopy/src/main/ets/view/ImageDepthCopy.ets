@@ -43,12 +43,27 @@ const TAG = 'IMAGE_DEPTHCOPY';
 @Component
 export struct ImageDepthCopyComponent {
   private imageSource: image.ImageSource | undefined = undefined;
-  private pixelMapSrc: PixelMap | undefined | null = undefined;     // 源PixelMap
-  private columnSpace: number = 24;                                 // 内容相隔距离
-  @State pixelMapDst: PixelMap | undefined | null = undefined;      // 目标PixelMap
-  @State cropIndex: number = 0;                                     // 裁剪选项索引
-  @State currentCropTask: number = CropTasks.NONE;                  // 裁剪任务
-  private toastDuration: number = 3000;                             // toast弹窗时长
+  private pixelMapSrc: PixelMap | undefined | null = undefined; // 源PixelMap
+  private columnSpace: number = 24; // 内容相隔距离
+  @State pixelMapDst: PixelMap | undefined | null = undefined; // 目标PixelMap
+  @State cropIndex: number = 0; // 裁剪选项索引
+  @State currentCropTask: number = CropTasks.NONE; // 裁剪任务
+  private toastDuration: number = 3000; // toast弹窗时长
+
+  getFileName(): string {
+    switch (this.currentCropTask) {
+      case CropTasks.ONE_ONE:
+        return '11';
+      case CropTasks.THREE_FOUR:
+        return '43';
+      case CropTasks.NINE_SIXTH:
+        return '169';
+      case CropTasks.ORIGIN:
+        return '1';
+      default:
+        return '0';
+    }
+  }
 
   /**
    * 保存图片
@@ -77,7 +92,7 @@ export struct ImageDepthCopyComponent {
           }
           if (data.index === 1) {
             // 确认保存图片
-            const uri: string = await savePixelMap(getContext(this), this.pixelMapDst!);
+            const uri: string = await savePixelMap(getContext(this), this.pixelMapDst!, this.getFileName());
             const strMsg: string = getContext(this)
               .resourceManager
               .getStringSync($r('app.string.image_depthcopy_savepath').id) + uri;
@@ -122,7 +137,8 @@ export struct ImageDepthCopyComponent {
       }
     }
     try {
-      logger.info(TAG, `imageInfo imageHeight = ${JSON.stringify(imageHeight / proportion)}, imageWith = ${JSON.stringify(imageWith)}`);
+      logger.info(TAG, `imageInfo imageHeight = ${JSON.stringify(imageHeight /
+        proportion)}, imageWith = ${JSON.stringify(imageWith)}`);
       // PixelMap按比例裁剪
       await pixelMapTemp.crop({
         size: { height: imageHeight / proportion, width: imageWith },
@@ -176,7 +192,8 @@ export struct ImageDepthCopyComponent {
                 .fontSize($r('app.float.image_depthcopy_size_14'))
                 .margin({ top: $r('app.float.image_depthcopy_size_5'), bottom: $r('app.float.image_depthcopy_size_5') })
             }
-            .backgroundColor(this.cropIndex === index ? $r('app.color.image_depthcopy_edit_image_public_background') : $r('app.color.image_depthcopy_edit_image_crop_select'))
+            .backgroundColor(this.cropIndex === index ? $r('app.color.image_depthcopy_edit_image_public_background') :
+            $r('app.color.image_depthcopy_edit_image_crop_select'))
             .justifyContent(FlexAlign.Center)
             .height('50%')
             .width('25%')
@@ -203,7 +220,7 @@ export struct ImageDepthCopyComponent {
                 console.info(TAG + 'CropTasks  (16 / 9)==' + this.currentCropTask);
               }
             })
-          }
+          }.id('listItem_' + index.toString())
         })
       }
       .listDirection(Axis.Horizontal)
@@ -222,7 +239,7 @@ export struct ImageDepthCopyComponent {
           Image($r('app.media.ic_public_save'))
             .height($r('app.float.image_depthcopy_size_32'))
             .width($r('app.float.image_depthcopy_size_32'))
-            .id('Save')
+            .id('btn_Save')
             .onClick(() => {
               this.onSave();
             })
@@ -231,6 +248,7 @@ export struct ImageDepthCopyComponent {
       .width('100%')
       .padding({ left: $r('app.float.image_depthcopy_size_14') })
       .margin({ top: $r('app.float.image_depthcopy_size_20') });
+
       // 图片编辑部分
       Row() {
         Image(this.pixelMapDst).objectFit(ImageFit.None)

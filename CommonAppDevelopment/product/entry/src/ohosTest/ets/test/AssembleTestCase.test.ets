@@ -37,6 +37,8 @@ import gridExchangeTest from './feature/GridExchange.test';
 import keyboardAvoidTest from './feature/KeyboardAvoid.test';
 import chatWithExpressionTest from './feature/ChatWithExpression.test';
 import imageMosaicTest from './feature/ImageMosaic.test';
+import imageDepthCopyTest from './feature/ImageDepthCopy.test';
+import bluetoothTest from './feature/Bluetooth.test';
 import multipleFilesDownloadTest from './feature/MultipleFilesDownload.test';
 import akiUsePracticeTest from './feature/AkiUsePractice.test';
 import groupAvatarTest from './feature/GroupAvatar.test';
@@ -47,6 +49,14 @@ import imageCompressionTest from './feature/ImageCompression.test';
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  if (deviceInfo.productModel !== 'emulator') {
+    // 模拟器不支持蓝牙验证
+    // 测试前请确保其他设备已经开启蓝牙心率服务，否则会影响部分蓝牙测试用例通过
+    // 蓝牙实现服务端和客户端通讯
+    bluetoothTest();
+  }
+  // PixelMap深拷贝案例
+  imageDepthCopyTest();
   // 群头像拼接案例
   groupAvatarTest();
   // 组件随软键盘弹出避让案例

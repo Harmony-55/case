@@ -26,7 +26,7 @@ export default function nativeRawfileTest() {
 
   const driver = Driver.create();
 
-  it("预加载so并读取RawFile文件", 0, async (done: Function) => {
+  it("读取RawFile文件部分内容", 0, async (done: Function) => {
     await driver.delayMs(200);
     const contentComponent = await driver.findComponent(ON.id('rawFileContent'));
     // 获取rawFile文件内容
