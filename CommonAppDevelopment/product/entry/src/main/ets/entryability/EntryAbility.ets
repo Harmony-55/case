@@ -172,6 +172,8 @@ export default class EntryAbility extends UIAbility {
         return;
       }
       windowClass = data;
+      // 打开沉浸式
+      windowClass.setWindowLayoutFullScreen(true);
       console.info('Success to obtain top window. Cause:' + JSON.stringify(data));
       // 窗口内容规避的顶部状态栏高度
       let statusHeight = 0;
