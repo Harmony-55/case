@@ -253,7 +253,11 @@ struct EntryView {
 
   // 屏幕尺寸发生改变时触发navMode改变
   onWindowSizeChange() {
-    this.navMode = NavMode.FoldMode;
+    if (DynamicsRouter.appRouterStack.length > 1 && DynamicsRouter.appRouterStack[1].name === 'danmakuplayer/DanmakuVideoDemo') {
+      return;
+    } else {
+      this.navMode = NavMode.FoldMode;
+    }
   }
 
   @Builder
@@ -306,6 +310,17 @@ struct EntryView {
         // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
         DynamicsRouter.getBuilder(name).builder(param);
       }
+      .onBackPressed(() => {
+        let innerEvent: emitter.InnerEvent = { eventId: 4 }
+        let eventData: emitter.EventData = {
+          data: {
+            "backPressed": true
+          }
+        }
+        emitter.emit(innerEvent, eventData);
+        DynamicsRouter.popAppRouter();
+        return true;
+      })
       // 登录页是半模态，需要背景透明，设置为DIALOG
       .mode(NavDestinationMode.DIALOG)
       .hideTitleBar(true)
