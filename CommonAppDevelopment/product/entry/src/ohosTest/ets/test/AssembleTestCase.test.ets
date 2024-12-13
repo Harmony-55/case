@@ -44,6 +44,11 @@ import akiUsePracticeTest from './feature/AkiUsePractice.test';
 import groupAvatarTest from './feature/GroupAvatar.test';
 import pageTurningAnimationTest from './feature/PageTurningAnimation.test';
 import imageCompressionTest from './feature/ImageCompression.test';
+import skeletonDiagramTest from './feature/SkeletonDiagram.test';
+import operateRDBInTaskPoolTest from './feature/OperateRDBInTaskPool.test';
+import webPDFViewerTest from './feature/WebPDFViewer';
+import componentStackTest from './feature/ComponentStack.test';
+import fitForDarkModeTest from './feature/FitForDarkMode.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
@@ -108,6 +113,16 @@ export default function assembleTestCase() {
   paintComponentTest();
   // 状态栏动画案例
   statusBarAnimationTest();
+  // 骨架屏实现案例
+  skeletonDiagramTest();
+  // 在TaskPool线程中操作关系型数据库实现案例
+  operateRDBInTaskPoolTest();
+  // Web组件预览PDF文件实现案例
+  webPDFViewerTest();
+  // 滚动吸顶效果实现案例
+  componentStackTest();
+  // 滚动吸顶效果实现案例
+  fitForDarkModeTest();
   // 多文件下载监听案例
   multipleFilesDownloadTest();
   // 使用AKI轻松实现跨语言调用

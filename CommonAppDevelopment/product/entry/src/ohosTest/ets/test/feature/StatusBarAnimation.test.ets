@@ -17,8 +17,10 @@ import { it } from '@ohos/hypium';
 import { Driver, ON } from '@ohos.UiTest';
 import { logger } from '@ohos/base';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
+import exit from '../common/Exit.test';
 
 const CASE: string = 'StatusBarAnimation'; // 案例名称
+const CASE_NAME: string = '状态栏动画实现案例'; // 案例中文名称
 const TAG: string = '[StatusBarAnimation_Test]';
 
 /**
@@ -28,7 +30,7 @@ const TAG: string = '[StatusBarAnimation_Test]';
  */
 export default function statusBarAnimationTest() {
   // 引入common文件中通用脚本
-  searchCaseClickIn('状态栏动画实现案例')
+  searchCaseClickIn(CASE_NAME);
 
   it(CASE, 0, async (done: Function) => {
     let driver = Driver.create();
@@ -39,14 +41,13 @@ export default function statusBarAnimationTest() {
     await driver.delayMs(1000);
 
     // 点击回顶部按钮
-    let scrollTop = await driver.findComponent(ON.text('回顶部'))
-    await scrollTop.click()
-    await driver.delayMs(1000)
-
-    // 退出页面
-    await driver.pressBack();
+    await driver.assertComponentExist(ON.text('回顶部').enabled(true));
+    let scrollTop = await driver.findComponent(ON.text('回顶部'));
+    await scrollTop.click();
     await driver.delayMs(1000);
 
-    done()
+    done();
   })
+  //退出案例
+  exit(CASE_NAME);
 }
