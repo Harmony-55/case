@@ -138,6 +138,7 @@ export struct DetailsPage {
               top: $r('app.float.mini_player_animation_margin_size'),
               left: $r('app.float.mini_player_animation_margin_size')
             })
+            .id('retract')
             .onClick(() => {
               if (this.animatorObject) {
                 // 启动动画。这里为收起动画
@@ -186,6 +187,7 @@ export struct DetailsPage {
       x: Constants.MINI_POSITION_X,
       y: this.animationInfo.screenHeight - this.animationInfo.detailsPageOffsetY - this.animationInfo.miniDistanceToBottom // 全屏播放页Y轴位置=屏幕高度-全屏播放页Y轴偏移距离-Mini条距离屏幕底部的高度
     })
+    .id('detailsPage')
     // 上下滑动全屏播放页触发该手势事件
     .gesture(
       PanGesture(this.panOption)

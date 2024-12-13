@@ -50,7 +50,7 @@ const context: common.UIAbilityContext = getContext(this) as common.UIAbilityCon
 @Component
 export struct MiniPlayerAnimation {
   // 动画相关参数类
-  @Provide animationData: AnimationInfo = new AnimationInfo();
+  @Provide @Watch('animationInfoChange') animationData: AnimationInfo = new AnimationInfo();
   // 动画对象
   @State animatorObject: AnimatorResult | undefined = undefined;
   // 依据cases工程Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
@@ -62,6 +62,41 @@ export struct MiniPlayerAnimation {
     // 可折叠设备的显示模式改变时(如展开或者折叠)，重新获取屏幕宽度
     this.animationData.screenWidth = this.getCurrentScreenWidth();
   };
+
+  /**
+   * 动画信息变化，用于自动化用例
+   */
+  animationInfoChange() {
+    // 全屏播放页Y轴位置
+    let detailsPageYPosition = this.animationData?.screenHeight - this.animationData?.detailsPageOffsetY -
+      this.animationData?.miniDistanceToBottom;
+    // Mini条透明度
+    let miniPlayerOpacity = this.animationData?.miniPlayerOpacity;
+    // 全屏播放页透明度
+    let detailsPageOpacity = this.animationData?.detailsPageOpacity;
+    // 歌曲封面图偏移量
+    let miniImgOffsetSize = this.animationData?.miniImgOffsetSize;
+    // 歌曲封面图X轴偏移距离
+    let miniImgOffsetX = this.animationData?.miniImgOffsetX;
+    // 设备屏幕宽度
+    let screenWidth = this.animationData?.screenWidth;
+    // 设备屏幕高度
+    let screenHeight = this.animationData?.screenHeight;
+    // 全屏播放页左上角收起按钮和右上角分享按钮图标透明度
+    let detailsPageTopOpacity = this.animationData?.detailsPageTopOpacity;
+    emitter.emit({ eventId: 0, priority: 0 }, {
+      data: {
+        detailsPageYPosition: detailsPageYPosition,
+        miniPlayerOpacity: miniPlayerOpacity,
+        detailsPageOpacity: detailsPageOpacity,
+        miniImgOffsetSize: miniImgOffsetSize,
+        miniImgOffsetX: miniImgOffsetX,
+        screenWidth: screenWidth,
+        screenHeight: screenHeight,
+        detailsPageTopOpacity: detailsPageTopOpacity
+      }
+    });
+  }
 
   /**
    * 获取当前屏幕宽度
@@ -106,13 +141,13 @@ export struct MiniPlayerAnimation {
     //定义事件ID
     let innerEvent: emitter.InnerEvent = { eventId: 1 }
     emitter.on(innerEvent, data => {
-      if(data?.data?.backPressed){
+      if (data?.data?.backPressed) {
         if (this.animatorObject) {
           // 启动动画。这里为收起动画
-          if(this.animationData.isExpand){
+          if (this.animationData.isExpand) {
             this.animatorObject.play();
             this.animationData.isAnimating = true;
-          }else{
+          } else {
             DynamicsRouter.popAppRouter();
           }
         }

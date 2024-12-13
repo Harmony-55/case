@@ -220,6 +220,7 @@ export struct HomePage {
       y: this.animationInfo.screenHeight - Constants.MINI_HEIGHT - Constants.BAR_HEIGHT -
       this.animationInfo.bottomUnsafeHeight - this.animationInfo.miniImgOffsetY
     })
+    .id('mini')
     .onClick(() => {
       if (this.animatorObject) {
         // 计算Mini条距离屏幕底部的高度（Mini条高度+TabBar高度+底部非安全区域高度（导航栏高度））
