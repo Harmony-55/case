@@ -322,7 +322,8 @@ export struct VideoComponent {
         // 设置窗口的显示方向属性，UNSPECIFIED表示未定义方向模式，由系统判定
         lastWindow.setPreferredOrientation(window.Orientation.UNSPECIFIED, () => {
           // 设置窗口全屏模式时导航栏、状态栏的可见模式
-          lastWindow.setWindowSystemBarEnable(WINDOW_SYSTEM_BAR)
+          lastWindow.setWindowSystemBarEnable(WINDOW_SYSTEM_BAR);
+          this.isLandscape = !this.isLandscape;
         });
       }
     });
