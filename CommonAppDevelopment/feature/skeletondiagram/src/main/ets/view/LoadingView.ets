@@ -41,6 +41,7 @@ export struct LoadingView {
           }
         })
       }
+      .id('skeleton_diagram')
       .layoutWeight(CommonConstants.LAYOUT_WEIGHT)
       .scrollBar(BarState.Off)
       .padding({

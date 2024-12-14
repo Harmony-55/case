@@ -71,6 +71,7 @@ export struct CommodityList {
           .margin({ top: $r("app.integer.page_loading_commodity_list_item_margin_top") })
         }, (item: CommodityDataModel) => item.id.toString())
       }
+      .id('commodity_list')
       .width('100%')
       .layoutWeight(LAYOUT_WEIGHT)
     }
