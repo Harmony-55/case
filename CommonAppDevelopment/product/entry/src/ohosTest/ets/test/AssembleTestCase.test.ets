@@ -47,11 +47,14 @@ import imageCompressionTest from './feature/ImageCompression.test';
 import barChartTest from './feature/BarChart.test';
 import miniPlayerAnimationTest from './feature/MiniPlayerAnimation.test';
 import calendarSwitchTest from './feature/CalendarSwitch.test';
+import addressRecognizeTest from './feature/AddressRecognize.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  //AI图片文字智能识别案例
+  addressRecognizeTest();
   if (deviceInfo.productModel !== 'emulator') {
     // 模拟器不支持蓝牙验证
     // 测试前请确保其他设备已经开启蓝牙心率服务，否则会影响部分蓝牙测试用例通过
