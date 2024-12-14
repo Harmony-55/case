@@ -205,6 +205,7 @@ struct SearchView {
         .fontSize($r("app.integer.component_stack_search_font_size"))
         .margin({ left: $r("app.integer.component_stack_search_text_margin_left") })
     }
+    .id('component_stack_search')
     .width('100%')
     .height(this.searchHeight)
     .backgroundColor(Color.White)
