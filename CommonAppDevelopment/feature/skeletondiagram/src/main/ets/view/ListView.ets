@@ -37,6 +37,7 @@ export struct ListView {
           })
         }, (item: Model) => item.id.toString())
       }
+      .id('skeleton_list')
       .padding({
         left: $r("app.float.ske_md_padding_margin"),
         right: $r("app.float.ske_md_padding_margin")

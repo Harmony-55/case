@@ -105,6 +105,7 @@ export struct AddressBookList {
           })
         }, (item: CategoryContact, index: number) => JSON.stringify(item) + index)
       }
+      .id('address_book_list')
       .cachedCount(CommonConstants.CACHE_COUNT)
       .width(CommonConstants.FULL_PERCENT)
       .layoutWeight(CommonConstants.LAYOUT_WEIGHT)
@@ -144,6 +145,7 @@ export struct AddressBookList {
       Image($r('app.media.operate_rdb_in_taskpool_add'))
         .width($r('app.integer.operate_rdb_in_taskpool_add_image_width'))
         .height($r('app.integer.operate_rdb_in_taskpool_add_image_height'))
+        .id('taskpool_add_button')
         .zIndex(CommonConstants.Z_INDEX)
         .position({
           bottom: CommonConstants.ADD_IMAGE_BOTTOM,
