@@ -12,6 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import { promptAction } from "@kit.ArkUI";
 
 /**
  * 功能描述: 本示例介绍使用Scroll组件的滚动事件 onScroll 实现状态栏显隐变化
@@ -47,31 +48,34 @@ export struct NavigationBarChangeView {
   build() {
     Stack() {
       Scroll(this.scroller) {
-        Column({space: this.columnSpace}) {
+        Column({ space: this.columnSpace }) {
           Text($r('app.string.navigationbarchange_text_welcome'))
             .fontSize($r('app.integer.navigationbarchange_font_size_twenty_two'))
             .width($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
             .textAlign(TextAlign.Start)
-            .margin({top: $r('app.integer.navigationbarchange_top_interval_sixty')})
+            .margin({ top: $r('app.integer.navigationbarchange_top_interval_sixty') })
 
           Text($r('app.string.navigationbarchange_text_new_user_registration'))
             .fontSize($r('app.integer.navigationbarchange_font_size_fourteen'))
-            .margin({top: $r('app.integer.navigationbarchange_top_interval_minus_five')})
+            .margin({ top: $r('app.integer.navigationbarchange_top_interval_minus_five') })
             .width($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
             .textAlign(TextAlign.Start)
 
-          Button($r('app.string.navigationbarchange_text_load'), { type: ButtonType.Capsule})
-            .margin({top: $r('app.integer.navigationbarchange_top_interval_twenty')})
+          Button($r('app.string.navigationbarchange_text_load'), { type: ButtonType.Capsule })
+            .margin({ top: $r('app.integer.navigationbarchange_top_interval_twenty') })
             .fontSize($r('app.integer.navigationbarchange_font_size_eighteen'))
             .height($r('app.integer.navigationbarchange_width_and_height_forty'))
             .width($r('app.integer.navigationbarchange_width_and_height_one_hundred_and_thirty'))
-            .position({y: $r('app.integer.navigationbarchange_positionY')})
+            .position({ y: $r('app.integer.navigationbarchange_positionY') })
 
           // "购物"功能区
           Text($r('app.string.navigationbarchange_text_shopping'))
             .fontColor(Color.Black)
             .fontSize($r('app.integer.navigationbarchange_font_size_twenty'))
-            .margin({top: $r('app.integer.navigationbarchange_top_interval_sixty'), bottom: $r('app.integer.navigationbarchange_bottom_interval_minus_five')})
+            .margin({
+              top: $r('app.integer.navigationbarchange_top_interval_sixty'),
+              bottom: $r('app.integer.navigationbarchange_bottom_interval_minus_five')
+            })
             .width($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
             .textAlign(TextAlign.Center)
 
@@ -84,7 +88,10 @@ export struct NavigationBarChangeView {
           Text($r('app.string.navigationbarchange_text_happy'))
             .fontColor(Color.Black)
             .fontSize($r('app.integer.navigationbarchange_font_size_twenty'))
-            .margin({top: $r('app.integer.navigationbarchange_top_interval_ten'), bottom: $r('app.integer.navigationbarchange_bottom_interval_minus_ten')})
+            .margin({
+              top: $r('app.integer.navigationbarchange_top_interval_ten'),
+              bottom: $r('app.integer.navigationbarchange_bottom_interval_minus_ten')
+            })
             .width($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
             .textAlign(TextAlign.Center)
 
@@ -97,7 +104,10 @@ export struct NavigationBarChangeView {
           Text($r('app.string.navigationbarchange_text_relaxation'))
             .fontColor(Color.Black)
             .fontSize($r('app.integer.navigationbarchange_font_size_twenty'))
-            .margin({top: $r('app.integer.navigationbarchange_top_interval_ten'), bottom: $r('app.integer.navigationbarchange_bottom_interval_minus_ten')})
+            .margin({
+              top: $r('app.integer.navigationbarchange_top_interval_ten'),
+              bottom: $r('app.integer.navigationbarchange_bottom_interval_minus_ten')
+            })
             .width($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
             .textAlign(TextAlign.Center)
 
@@ -105,7 +115,7 @@ export struct NavigationBarChangeView {
             .width($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
             .height($r('app.string.navigationbarchange_width_and_height_twenty_five_percent'))
             .borderRadius($r('app.integer.navigationbarchange_borderRadius_twelve'))
-            .margin({bottom: $r('app.integer.navigationbarchange_bottom_interval_five')})
+            .margin({ bottom: $r('app.integer.navigationbarchange_bottom_interval_five') })
 
         }
         .width($r('app.string.navigationbarchange_width_and_height_ninety_two_percent'))
@@ -119,7 +129,7 @@ export struct NavigationBarChangeView {
       .onScroll(() => {
         // TODO 知识点：显隐变化效果，获取Scroll偏移量，计算透明度，实现效果
         this.scrollOffset = this.scroller.currentOffset().yOffset;
-        if(this.scrollOffset <= this.opacityComputeRadix) {
+        if (this.scrollOffset <= this.opacityComputeRadix) {
           this.headOpacity = this.scrollOffset / this.opacityComputeRadix;
         } else {
           this.headOpacity = this.opacityDefaultValue;
@@ -127,9 +137,17 @@ export struct NavigationBarChangeView {
       })
 
       // 添加置顶状态栏
-      Header({headOpacity: this.headOpacity, titleBackgroundColor: $r('app.color.navigationbarchange_color_background'), isTop: false});
+      Header({
+        headOpacity: this.headOpacity,
+        titleBackgroundColor: $r('app.color.navigationbarchange_color_background'),
+        isTop: false
+      });
       // 添加置顶状态栏
-      Header({headOpacity: this.opacityDefaultValue, titleBackgroundColor: $r('app.color.navigationbarchange_transparent_color'), isTop: true});
+      Header({
+        headOpacity: this.opacityDefaultValue,
+        titleBackgroundColor: $r('app.color.navigationbarchange_transparent_color'),
+        isTop: true
+      });
     }
     .width($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
     .height($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
@@ -140,7 +158,7 @@ export struct NavigationBarChangeView {
 
 // 置顶状态栏实现
 @Component
-struct  Header{
+struct Header {
   // 状态栏组件的透明度
   @Prop headOpacity: number;
   // 状态栏的背景颜色
@@ -156,23 +174,29 @@ struct  Header{
 
   build() {
     Row() {
-      Row({space: this.columnSpace}) {
-        Button({ type: ButtonType.Normal}) {
+      Row({ space: this.columnSpace }) {
+        Button({ type: ButtonType.Normal }) {
           Image($r('app.media.navigationbarchange_button_setting_configuration'))
             .width($r('app.integer.navigationbarchange_width_and_height_thirty_five'))
             .height($r('app.integer.navigationbarchange_width_and_height_thirty_five'))
         }
+        .onClick(() => {
+          promptDialog()
+        })
         .backgroundColor($r('app.color.navigationbarchange_transparent_color'))
 
-        Button({ type: ButtonType.Normal}) {
+        Button({ type: ButtonType.Normal }) {
           Image($r('app.media.navigationbarchange_button_scan'))
             .width($r('app.integer.navigationbarchange_width_and_height_thirty'))
             .height($r('app.integer.navigationbarchange_width_and_height_thirty'))
         }
+        .onClick(() => {
+          promptDialog()
+        })
         .backgroundColor($r('app.color.navigationbarchange_transparent_color'))
       }
       .justifyContent(FlexAlign.Start)
-      .margin({left: $r('app.integer.navigationbarchange_left_interval_value')})
+      .margin({ left: $r('app.integer.navigationbarchange_left_interval_value') })
       .width($r('app.string.navigationbarchange_width_and_height_thirty_percent'))
 
       Text($r('app.string.navigationbarchange_text_mine'))
@@ -181,15 +205,18 @@ struct  Header{
         .opacity(this.isTop ? this.opacityTopValue : this.opacityUnTopValue)
 
       Row() {
-        Button({ type: ButtonType.Normal}) {
+        Button({ type: ButtonType.Normal }) {
           Image($r('app.media.navigationbarchange_button_customer_service_line'))
             .width($r('app.integer.navigationbarchange_width_and_height_thirty'))
             .height($r('app.integer.navigationbarchange_width_and_height_thirty'))
         }
+        .onClick(() => {
+          promptDialog()
+        })
         .backgroundColor($r('app.color.navigationbarchange_transparent_color'))
       }
       .justifyContent(FlexAlign.End)
-      .margin({right: $r('app.integer.navigationbarchange_right_interval_value')})
+      .margin({ right: $r('app.integer.navigationbarchange_right_interval_value') })
       .width($r('app.string.navigationbarchange_width_and_height_thirty_percent'))
     }
     .opacity(this.headOpacity)
@@ -198,6 +225,13 @@ struct  Header{
     .justifyContent(FlexAlign.SpaceAround)
     .backgroundColor(this.titleBackgroundColor)
   }
+}
+
+function promptDialog() {
+  promptAction.showToast({
+    message: $r('app.string.navigationbarchange_prompt_action'),
+    duration: 3000
+  })
 }
 
 // 功能模块结构
