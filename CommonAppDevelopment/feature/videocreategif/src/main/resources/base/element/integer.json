@@ -263,6 +263,10 @@
     {
       "name": "video_create_gif_gif_create_action_regin_offset_y",
       "value": 80
+    },
+    {
+      "name": "video_create_gif_gif_create_save_button_icon_size",
+      "value": 25
     }
   ]
 }
