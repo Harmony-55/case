@@ -42,6 +42,7 @@ export default  function gridExchangeTest() {
     expect(isShow).assertEqual(true);
     // 退出页面
     await driver.pressBack();
+    await driver.delayMs(2000);
     done();
   })
 }
