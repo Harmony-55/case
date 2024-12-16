@@ -29,6 +29,7 @@ export struct GroupAvatarAddPage {
   @State selectPersonGroup: PersonData[] = [];
   @State isLoading: boolean = false;
   sessionGroup: SessionData[] = AppStorage.get('sessionList') as SessionData[];
+  @StorageLink('avoidAreaTopToModule') avoidAreaTopToModule: number = 0;
 
   build() {
     Stack() {
@@ -36,6 +37,11 @@ export struct GroupAvatarAddPage {
         CustomLoadingComponent({ selectPersonGroup: this.selectPersonGroup })
       }
       Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.End, justifyContent: FlexAlign.End }) {
+        Column() {
+        }
+        .width($r('app.string.group_avatar_full_size'))
+        .height(px2vp(this.avoidAreaTopToModule))
+        .backgroundColor($r('app.color.group_avatar_navigation'))
         // 顶部导航栏
         NavigationBarContent({
           title: $r('app.string.group_avatar_add_page_title'),
