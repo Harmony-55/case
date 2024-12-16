@@ -119,6 +119,10 @@
     {
       "name": "group_avatar_add_button_component_height",
       "value": 70
+    },
+    {
+      "name": "group_avatar_bottom_bar_padding_top",
+      "value": 6
     }
   ]
 }
