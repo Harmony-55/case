@@ -97,17 +97,21 @@ export struct GifCreateView {
       Row() {
         // 保存至图库
         Column() {
-          Row() {
-            Image($r("app.media.video_create_gif_save"))
-              .width($r('app.integer.video_create_gif_gif_create_action_item_circle_diameter'))
-              .height($r('app.integer.video_create_gif_gif_create_action_item_circle_diameter'))
-          }.width($r('app.integer.video_create_gif_gif_create_action_item_width'))
-          .height($r('app.integer.video_create_gif_gif_create_action_item_width'))
-          .borderRadius($r('app.integer.video_create_gif_gif_create_action_item_circle_diameter'))
-          .borderWidth(1)
-          .borderColor('#ffffff')
-          .alignItems(VerticalAlign.Center)
-          .justifyContent(FlexAlign.Center)
+          SaveButton({
+            icon:SaveIconStyle.FULL_FILLED,
+          })
+            .width($r('app.integer.video_create_gif_gif_create_action_item_width'))
+            .height($r('app.integer.video_create_gif_gif_create_action_item_width'))
+            .iconSize($r('app.integer.video_create_gif_gif_create_save_button_icon_size'))
+            .iconColor(Color.White)
+            .backgroundColor($r('app.color.video_create_gif_view_save_button_background_color'))
+            .borderRadius($r('app.integer.video_create_gif_gif_create_action_item_circle_diameter'))
+            .borderWidth(1)
+            .borderColor(Color.White)
+            .borderStyle(BorderStyle.Solid)
+            .onClick(async (event: ClickEvent, result: SaveButtonOnClickResult) => {
+              this.handleSaveButtonClick(result);
+            })
 
           SaveButton({
             text: SaveDescription.SAVE_TO_GALLERY,
@@ -115,14 +119,10 @@ export struct GifCreateView {
           })
             .fontSize($r('app.integer.video_create_gif_middle_font_size'))
             .fontColor(Color.White)
-            .backgroundColor('#1a000000')
+            .backgroundColor($r('app.color.video_create_gif_view_save_button_background_color'))
             .fontWeight(600)
             .onClick(async (event: ClickEvent, result: SaveButtonOnClickResult) => {
-              if (result === SaveButtonOnClickResult.SUCCESS) {
-                this.savePhotoToGallery();
-              } else {
-                promptAction.showToast({ message: $r('app.string.video_create_gif_failed_to_set_permission') });
-              }
+              this.handleSaveButtonClick(result);
             })
         }
         .height($r('app.string.video_create_gif_full_width'))
@@ -138,7 +138,7 @@ export struct GifCreateView {
           .height($r('app.integer.video_create_gif_gif_create_action_item_width'))
           .borderRadius($r('app.integer.video_create_gif_gif_create_action_item_circle_diameter'))
           .borderWidth(1)
-          .borderColor('#ffffff')
+          .borderColor(Color.White)
           .alignItems(VerticalAlign.Center)
           .justifyContent(FlexAlign.Center)
 
@@ -206,6 +206,18 @@ export struct GifCreateView {
     .width($r('app.string.video_create_gif_full_width'))
     .height($r('app.string.video_create_gif_full_width'))
     .backgroundColor($r('app.color.video_create_gif_view_background_color'))
+  }
+
+  /**
+   * SaveButton点击处理
+   * @param result
+   */
+  private handleSaveButtonClick(result: SaveButtonOnClickResult) {
+    if (result === SaveButtonOnClickResult.SUCCESS) {
+      this.savePhotoToGallery();
+    } else {
+      promptAction.showToast({ message: $r('app.string.video_create_gif_failed_to_set_permission') });
+    }
   }
 
   /**
