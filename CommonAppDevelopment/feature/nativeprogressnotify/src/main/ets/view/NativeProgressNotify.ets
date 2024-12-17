@@ -50,6 +50,7 @@ export struct NativeProgressNotifyComponent {
         .animation({ duration: NativeProgressNotifyConstants.PROGRESS_ANIMATION_DURATION, curve: Curve.Ease })
         .style({ strokeWidth: 15 })
       Text(`当前下载进度：${this.progress}%`)
+        .id('txtProgress')
       Button(this.buttonText)
         .id('btnProgressNotify')
         .onClick(() => {
