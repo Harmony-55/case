@@ -22,9 +22,11 @@ export class TabInfo {
   // tab项标题(页签内容)
   title: string;
   // tab项内容
-  contentbuilder: WrappedBuilder<[]>;
+  contentbuilder: WrappedBuilder<[ESObject]>;
   // tabBar(页签样式)
   barBuilder?: WrappedBuilder<[TabBarItemInterface]>;
+  // tabBarIndex
+  params?: ESObject
 
   /**
    * TabInfo构造器
@@ -32,9 +34,11 @@ export class TabInfo {
    * @param contentBuilder - tab项内容
    * @param barBuilder - tabBar
    */
-  constructor(title: string, contentBuilder: WrappedBuilder<[]>, barBuilder?: WrappedBuilder<[TabBarItemInterface]>) {
+  constructor(title: string, contentBuilder: WrappedBuilder<[ESObject]>,
+    barBuilder?: WrappedBuilder<[TabBarItemInterface]>, params?: ESObject) {
     this.title = title;
     this.contentbuilder = contentBuilder;
     this.barBuilder = barBuilder;
+    this.params = params;
   }
 }
