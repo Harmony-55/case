@@ -107,6 +107,14 @@
     {
       "name": "publish_multimedia_updates_input_comment",
       "value": "请输入评论内容"
+    },
+    {
+      "name": "publish_multimedia_updates_input_video",
+      "value": "请选择视频"
+    },
+    {
+      "name": "publish_multimedia_updates_input_image",
+      "value": "请选择图片"
     }
   ]
 }
