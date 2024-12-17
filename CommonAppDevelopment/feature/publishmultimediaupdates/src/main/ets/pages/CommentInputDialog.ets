@@ -72,7 +72,7 @@ export struct CommentInputDialog {
       }
     }).catch((err: BusinessError) => {
       logger.error(TAG,
-        `getPictureFromAlbum PhotoViewPicker.select failed :, error code: ${err.code}, message: ${err.message}.`);
+        `getPictureFromAlbum PhotoViewPicker.select failed, error code: ${err.code}, message: ${err.message}.`);
     })
   }
 
@@ -90,7 +90,7 @@ export struct CommentInputDialog {
       }
     }).catch((err: BusinessError) => {
       logger.error(TAG,
-        `getVideoFromAlbum PhotoViewPicker.select failed :, error code: ${err.code}, message: ${err.message}.`);
+        `getVideoFromAlbum PhotoViewPicker.select failed, error code: ${err.code}, message: ${err.message}.`);
     })
   }
 
