@@ -18,6 +18,7 @@
 #include <GLES3/gl3.h>
 #include <EGL/egl.h>
 #include <EGL/eglext.h>
+#include <mutex>
 #include <native_vsync/native_vsync.h>
 #include <string>
 
@@ -36,6 +37,7 @@ public:
     std::string id_;
     int width_;
     int height_;
+    std::mutex mtx;
 
 private:
     void Update();
