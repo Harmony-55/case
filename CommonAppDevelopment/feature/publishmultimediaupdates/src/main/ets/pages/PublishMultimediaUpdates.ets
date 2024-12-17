@@ -12,16 +12,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
+import { promptAction, ToolBar, ToolBarOptions, ItemState } from '@kit.ArkUI';
 import { FriendMoment, CommentData } from '../model/BasicDataSource';
 import { OneMoment } from '../components/OneMoment';
 import { ListConstants } from '../constants/ListConstants';
-import { promptAction } from '@kit.ArkUI';
-import router from '@ohos.router';
-import { ToolBar, ToolBarOptions, ItemState } from '@kit.ArkUI';
 import { mockData } from '../model/mockdata';
 import { CommentInputDialog } from './CommentInputDialog';
-
 
 const typeVideo: string = 'video';
 const typeText: string = 'text';
@@ -48,8 +44,8 @@ export struct PublishMultimediaUpdates {
   listScroller: ListScroller = new ListScroller(); // scroller控制器
   @State commentList: CommentData = new CommentData(); // 评论列表
   @State textInComment: string = ""; // 评论中的文字
-  @State imageInComment: ResourceStr = ''; // 评论中的图片列表
-  @State videoInComment: ResourceStr = '' // 评论中的视频列表
+  @State imageInComment: string = ''; // 评论中的图片列表
+  @State videoInComment: string = '' // 评论中的视频列表
   @State dialogType: string = typeText; // 弹窗类型
   private scroller: ListScroller = new ListScroller();
   // 评论输入弹窗
@@ -127,29 +123,41 @@ export struct PublishMultimediaUpdates {
   }
 
   publishComment(): void {
-    if (this.textInComment) {
-      if (this.dialogType == typeText) {
-        const comment: FriendMoment =
-          new FriendMoment(this.getCurrentDate(), "我的", $r("app.media.publish_multimedia_updates_photo0"),
-            this.textInComment);
-        this.commentList.addDataFirst(comment);
-      }
-      if (this.dialogType == typeImage) {
+    // 发布图片，须有选择图片
+    if (this.dialogType == typeImage) {
+      if (this.imageInComment !== undefined && this.imageInComment !== '') {
         const comment: FriendMoment =
           new FriendMoment(this.getCurrentDate(), "我的", $r("app.media.publish_multimedia_updates_photo0"),
             this.textInComment, this.imageInComment);
         this.commentList.addDataFirst(comment);
+      } else {
+        promptAction.showToast({
+          message: $r('app.string.publish_multimedia_updates_input_image'),
+        });
       }
-      if (this.dialogType == typeVideo) {
+    } else if (this.dialogType == typeVideo) {
+      // 发布视频，须有视频
+      if (this.videoInComment !== undefined && this.videoInComment !== '') {
         const comment: FriendMoment =
           new FriendMoment(this.getCurrentDate(), "我的", $r("app.media.publish_multimedia_updates_photo0"),
             this.textInComment, '', this.videoInComment);
         this.commentList.addDataFirst(comment);
+      } else {
+        promptAction.showToast({
+          message: $r('app.string.publish_multimedia_updates_input_video'),
+        });
       }
-    } else {
-      promptAction.showToast({
-        message: $r('app.string.publish_multimedia_updates_input_comment'),
-      });
+    } else if (this.dialogType == typeText) {
+      if (this.textInComment) {
+        const comment: FriendMoment =
+          new FriendMoment(this.getCurrentDate(), "我的", $r("app.media.publish_multimedia_updates_photo0"),
+            this.textInComment);
+        this.commentList.addDataFirst(comment);
+      } else {
+        promptAction.showToast({
+          message: $r('app.string.publish_multimedia_updates_input_comment'),
+        });
+      }
     }
 
     this.scroller.scrollToIndex(0, true, ScrollAlign.START);
