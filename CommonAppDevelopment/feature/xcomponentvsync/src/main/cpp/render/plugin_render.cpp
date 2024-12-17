@@ -68,6 +68,11 @@ void OnSurfaceDestroyedCB(OH_NativeXComponent *component, void *window) {
 
 PluginRender::PluginRender(std::string &id) : id_(id) {
     eglCore_ = new EGLCore(id);
+    if (eglCore_ != nullptr) {
+        LOGI("EGLCore::new EGLCore success.");
+    } else {
+        LOGE("EGLCore::new EGLCore fail!");
+    }
     auto renderCallback = PluginRender::GetNXComponentCallback();
     renderCallback->OnSurfaceCreated = OnSurfaceCreatedCB;
     renderCallback->OnSurfaceChanged = OnSurfaceChangedCB;
@@ -107,13 +112,14 @@ void PluginRender::OnSurfaceChanged(OH_NativeXComponent *component, void *window
 }
 
 void PluginRender::OnSurfaceDestroyed(OH_NativeXComponent *component, void *window) {
-    LOGD("PluginRender::OnSurfaceDestroyed");
+    LOGD("PluginRender::OnSurfaceDestroyed begin");
     char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {};
     uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
     int32_t ret = OH_NativeXComponent_GetXComponentId(component, idStr, &idSize);
     if (ret == OH_NATIVEXCOMPONENT_RESULT_SUCCESS && nullptr != eglCore_) {
         eglCore_->OnSurfaceDestroyed();
     }
+    std:std::lock_guard<std::mutex> lock(eglCore_->mtx);
     if (nullptr != eglCore_) {
         delete eglCore_;
         eglCore_ = nullptr;
@@ -123,6 +129,7 @@ void PluginRender::OnSurfaceDestroyed(OH_NativeXComponent *component, void *wind
         instance_[id_] = nullptr;
         instance_.erase(id_);
     }
+    LOGD("PluginRender::OnSurfaceDestroyed end");
 }
 
 // Register JS API
