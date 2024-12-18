@@ -34,6 +34,116 @@
 
 12. 打开系统自带的日历应用，首次打开系统日历会弹窗，点击“同意”。然后在系统的“设置”中找到“通知和状态”，找到系统应用“日历”，打开“允许通知”选项。然后回到日历切换案例页面，点击页面右上角的“+”，进入新建日程页面，输入“标题”（必填），“地点”（非必填），选择“开始时间”，“结束时间”，“提醒时间”，填写“说明”（非必填）后，点击“添加”，即可添加日程。系统将根据添加的日程进行相应的日程提醒。
 
+### 下载安装
+
+1.模块oh-package.json5文件中引入依赖
+```typescript
+"dependencies": {
+  "calendarswitch": "har包地址"
+}
+```
+2.ets文件import自定义日历组件以及相关使用的类。
+```typescript
+import { CustomCalendar, CalendarViewType, CalendarController, DayInfo } from 'calendarswitch';
+```
+3.ets文件import自定义添加日程组件。
+```typescript
+import { SchedulePoint } from 'calendarswitch';
+```
+
+### 快速使用
+
+本章节主要介绍了如何快速使用自定义日历组件和自定义添加日程组件。
+
+1. 创建自定义日历组件，如年视图，月视图，周视图。
+
+```typescript
+CustomCalendar() // 不传参默认显示月视图
+
+CustomCalendar({ calendarViewType: CalendarViewType.YEAR }) // 年视图
+
+CustomCalendar({ calendarViewType: CalendarViewType.MONTH }) // 月视图
+
+CustomCalendar({ calendarViewType: CalendarViewType.WEEK }) // 周视图
+
+/**
+ * 自定义日历组件
+ * calendarViewType: 自定义日历类型。YEAR年视图 MONTH月视图 WEEK周视图。必选项。
+ * calendarStyle: 自定义日历样式。仅用于月、周视图。可选项。
+ * calendarSwitch: 年、月、周视图切换场景的相关设置。可选项。
+ * onDateClick: 日期点击回调。返回点击日期的年月日信息。仅用于月、周视图。可选项。
+ * onChangeYearMonth: 年、月、周视图左右滑动切换回调，返回左右切换视图后的年月信息，其中年视图切换实际只返回切换后年份信息。可选项。
+ * onMonthClick: 年视图月份点击回调。返回年视图点击的年月信息。仅用于年视图。可选项。
+ */
+CustomCalendar({ calendarViewType: CalendarViewType, calendarStyle?: CalendarStyle, calendarSwitch?: CalendarSwitch, onDateClick: (year: number, month: number, date: number)=>void, onChangeYearMonth: (year: number, month: number)=>void, onMonthClick: (year: number, month: number)=>void})
+```
+
+2. 创建自定义添加日程组件。
+
+```typescript
+// 不传参默认只添加日程，不会刷新周、月视图上添加的日程点。
+SchedulePoint()
+
+// 传参。添加日程后，会刷新周、月视图上添加的日程点。
+SchedulePoint({
+  monthViewController: this.monthViewController,
+  weekViewController: this.weekViewController
+})
+
+/**
+ * 自定义添加日程组件
+ * monthViewController: 月视图控制器，用于控制日程点刷新。可选项。
+ * weekViewController: 周视图控制器，用于控制日程点刷新。可选项。
+ */
+CustomCalendar({ monthViewController?: CalendarController, weekViewController?: CalendarController })
+```
+
+### 属性(接口)说明
+
+CustomCalendar组件属性
+
+|      属性       |              类型               |                            释义      |    默认值    |
+|:-------------:|:----------------------------:|:-----------------------------:|:---------:|
+| calendarViewType | CalendarViewType        | 自定义日历类型。YEAR年视图 MONTH月视图 WEEK周视图。必选项。     |     CalendarViewType.MONTH     |
+| calendarStyle | CalendarStyle       | 自定义日历样式。仅用于月、周视图。可选项。 |     -     |
+| calendarSwitch | CalendarSwitch       | 年、月、周视图切换场景的相关设置。可选项。 |     -     |
+| onDateClick | (year: number, month: number, date: number)=>void       | 日期点击回调。返回点击日期的年月日信息。仅用于月、周视图。可选项。 |     -     |
+| onChangeYearMonth | (year: number, month: number)=>void       | 年、月、周视图左右滑动切换回调，返回左右切换视图后的年月信息，其中年视图切换实际只返回切换后年份信息。可选项。 |     -     |
+| onChangeYearMonth | (year: number, month: number)=>void       | 年、月、周视图左右滑动切换回调，返回左右切换视图后的年月信息，其中年视图切换实际只返回切换后年份信息。可选项。 |     -     |
+
+CalendarViewType枚举
+
+| 名称  |  说明  |
+| :---: | :----: |
+| YEAR  | 年视图 |
+| MONTH | 月视图 |
+| WEEK  | 周视图 |
+
+CalendarStyle类属性
+
+|      属性       |                 类型                  |                             释义                             |   默认值    |
+| :-------------: | :-----------------------------------: | :----------------------------------------------------------: | :---------: |
+|   textScaling   |                number                 | 月视图和周视图中的公历、农历、星期、年月信息标题文字缩放比例 |      1      |
+| backgroundColor | Color \| number \| string \| Resource |                 今天选中日期的背景色页签标题                 |  Color.Red  |
+|  monthDayColor  | Color \| number \| string \| Resource |                       本月公历日期颜色                       | Color.Black |
+| noMonthDayColor | Color \| number \| string \| Resource |              非本月公历日期颜色，仅对月视图有效              | Color.Gray  |
+|   lunarColor    | Color \| number \| string \| Resource |                       本月农历字体颜色                       | Color.Gray  |
+
+CalendarSwitch类属性
+
+|       属性        |        类型        |                         释义                         | 默认值 |
+| :---------------: | :----------------: | :--------------------------------------------------: | :----: |
+|    controller     | CalendarController |      自定义日历控制器，用于视图切换后的数据刷新      |   -    |
+| currentSelectDay  |      DayInfo       |          记录月、周视图中点击选中的日期信息          |   -    |
+| isYearMonthHidden |      boolean       | 是否隐藏自定义日历年、月、周视图中自带的年月信息标题 | false  |
+
+SchedulePoint组件属性
+
+|      属性       |              类型               |                            释义      |    默认值    |
+|:-------------:|:----------------------------:|:-----------------------------:|:---------:|
+| monthViewController | CalendarController | 月视图控制器，用于控制日程点刷新。可选项。 |     -     |
+| weekViewController | CalendarController | 周视图控制器，用于控制日程点刷新。可选项。 |     -     |
+
 ### 实现思路
 
 **日历切换功能：**
