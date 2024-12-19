@@ -54,11 +54,14 @@ import componentStackTest from './feature/ComponentStack.test';
 import fitForDarkModeTest from './feature/FitForDarkMode.test';
 import pageLoadingTest from './feature/PageLoading.test';
 import nativeProgressNotifyTest from './feature/NativeProgressNotify.test';
+import photoPickAndSaveTest from './feature/PhotoPickAndSave.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  // 图片选择与下载和保存案例
+  photoPickAndSaveTest()
   // 在Native侧实现进度通知功能
   nativeProgressNotifyTest();
 
