@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 import { BottomDrawerSlideCase } from "./view/BottomDrawerSlideCase";
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from 'routermodule/Index';
 
 @AppRouter({ name: "bottomdrawerslidecase/BottomDrawerSlideComponent" })
 @Component

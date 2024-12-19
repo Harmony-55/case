@@ -88,7 +88,7 @@ addImageWaterMark函数参数属性
 本示例使用两种方法添加水印
 方法一：Canvas组件绘制水印，然后将水印组件通过overlay属性将水印作为浮层放置在页面中
 方法二：获取初始图片的pixelMap对象， 通过OffscreenCanvas绘制水印，并生成一个新的pixelMap对象进行保存。
-方法三：获取视频和水印图片存到沙箱，使用@ohos/mp4parser三方库MP4Parser.ffmpegCmd API调用为视频添加动态水印
+方法三：获取视频和水印图片存到沙箱，使用mp4parser三方库MP4Parser.ffmpegCmd API调用为视频添加动态水印
 
 **Canvas组件绘制水印**
 1. 自定义一个WaterMarkView组件，在Canvas组件的onReady函数中执行内容的填入逻辑。context.fillStyle、context.font、context.textAlign以及textBaseline
@@ -211,7 +211,7 @@ if (this.pixelMap !== undefined) {
    }
 }
 ```
-**@ohos/mp4parser给视频添加动态组件**
+**mp4parser给视频添加动态组件**
 1. 首先将视频和水印资源，存储到沙箱中并拿到路径
 ```typescript
 let getLocalDirPath = getContext(this).cacheDir + "/";

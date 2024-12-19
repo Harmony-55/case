@@ -14,7 +14,7 @@
  */
 
 import { promptAction } from '@kit.ArkUI';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from 'routermodule/Index';
 import { TopTabContent } from '../model/DataModel';
 import { VideoSwiper } from './VideoSwiper';
 

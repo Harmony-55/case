@@ -37,7 +37,7 @@ import {
   YAxis, // 图表Y轴部件
   YAxisLabelPosition // 图表Y轴标签位置枚举类
 } from '@ohos/mpchart';
-import { AppRouter } from '@ohos/dynamicsrouter';
+import { AppRouter } from 'routermodule';
 import CustomMarkerView from './CustomMarkerView';
 import { emitter } from '@kit.BasicServicesKit';
 

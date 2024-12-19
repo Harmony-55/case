@@ -1,4 +1,4 @@
-import { AppRouter } from "@ohos/dynamicsrouter";
+import { AppRouter } from "routermodule";
 import { AddressExchangeViewComponent } from "./view/AddressExchangeView";
 
 @AppRouter({ name: "addressexchange/AddressExchangeView" })

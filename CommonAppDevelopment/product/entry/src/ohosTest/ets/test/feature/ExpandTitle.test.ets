@@ -1,6 +1,6 @@
 import searchCaseClickIn from "../common/SearchCaseClickIn.test";
 import { Driver, ON, UiDirection } from "@kit.TestKit";
-import { it } from "@ohos/hypium";
+import { it } from "hypium";
 
 /**
  * 【标题下拉案例】自动化测试用例

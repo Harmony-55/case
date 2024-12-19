@@ -19,7 +19,7 @@
 1. 使用GlobalStateDialogManager来操作全局状态保留能力弹窗的布局内容以及显隐。源码参考[Side.ets](src/main/ets/view/Side.ets)。
 首先导入GlobalStateDialogManager，如下：
 ```typescript
-import { GlobalStateDialogManager } from '@ohos/base';
+import { GlobalStateDialogManager } from 'base';
 ```
 2. 初始化及评论内容更改时，使用operateGlobalStateDialog函数配置弹窗内容布局，如下：
 ```typescript

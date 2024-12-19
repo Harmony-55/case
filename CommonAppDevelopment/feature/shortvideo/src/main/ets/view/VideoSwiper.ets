@@ -15,8 +15,8 @@
 
 import curves from '@ohos.curves';
 import { promptAction } from '@kit.ArkUI';
-import { GlobalStateDialogManager } from '@ohos/base/Index';
-import { logger } from '@ohos/base';
+import { GlobalStateDialogManager } from 'utils/Index';
+import { logger } from 'utils';
 import { BasicDataSource } from '../model/BasicDataSource';
 import { CommentDataSource, VideoData } from '../model/DataModel';
 import { Constants } from '../constant/Contants';

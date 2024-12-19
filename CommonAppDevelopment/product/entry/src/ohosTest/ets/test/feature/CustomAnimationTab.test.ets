@@ -1,8 +1,8 @@
-import { expect, it } from "@ohos/hypium";
+import { expect, it } from "hypium";
 import searchCaseClickIn from "../common/SearchCaseClickIn.test";
 import { Driver, ON, UiDirection, UIEventObserver } from "@kit.TestKit";
 import { Rect, Point } from '@ohos.UiTest';
-import { logger } from "@ohos/base";
+import { logger } from "utils";
 
 /**
  * 【自定义动效tab案例】自动化测试用例

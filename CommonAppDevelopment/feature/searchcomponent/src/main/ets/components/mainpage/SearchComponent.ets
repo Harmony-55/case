@@ -12,8 +12,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { FoldableRouter } from '@ohos/dynamicsrouter/Index';
-import { SceneModuleInfo } from '@ohos/functionalscenes';
+import { FoldableRouter } from 'routermodule/Index';
+import { SceneModuleInfo } from 'functionalscenes';
 import { promptAction, ShowDialogSuccessResponse } from '@kit.ArkUI';
 import curves from '@ohos.curves';
 import window from '@ohos.window';

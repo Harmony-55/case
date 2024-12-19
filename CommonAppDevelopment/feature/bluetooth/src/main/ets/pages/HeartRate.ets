@@ -14,7 +14,7 @@
  */
 import display from '@ohos.display';
 import window from '@ohos.window';
-import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter, DynamicsRouter } from 'routermodule/Index';
 import bluetoothViewModel from '../viewmodel/BluetoothClientModel';
 import HeartRateGraph from '../uicomponents/HeartRateGraph';
 import Log from '../utils/Log';

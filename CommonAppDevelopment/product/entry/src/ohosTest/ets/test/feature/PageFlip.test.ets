@@ -14,9 +14,9 @@
  */
 
 
-import { expect, it } from '@ohos/hypium';
+import { expect, it } from 'hypium';
 import { Driver, ON, UiDirection } from '@ohos.UiTest';
-import { logger } from '@ohos/base';
+import { logger } from 'base';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 import { emitter } from '@kit.BasicServicesKit';
 

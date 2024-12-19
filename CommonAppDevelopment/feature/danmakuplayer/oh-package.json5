@@ -7,8 +7,8 @@
   "license": "Apache-2.0",
   "dependencies": {
     // 动态路由模块，用于配置动态路由
-    "@ohos/dynamicsrouter": "file:../../common/routermodule",
+    "routermodule": "file:../../common/routermodule",
     // 公共特性模块
-    "@ohos/common": "file:../../common/utils"
+    "utils": "file:../../common/utils"
   }
 }

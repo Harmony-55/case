@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { AppRouter } from "@ohos/dynamicsrouter";
+import { AppRouter } from "routermodule";
 import { WebCustomPressMenuComponent } from "./components/mainpage/MainPage";
 
 @AppRouter({ name: "webcustompressmenu/WebCustomPressMenu" })

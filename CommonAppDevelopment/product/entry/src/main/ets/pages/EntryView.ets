@@ -12,10 +12,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { SearchComponent } from '@ohos/searchcomponent/Index';
-import { DynamicsRouter, NavMode, DEFAULT_WINDOW_SIZE, FoldableRouter } from '@ohos/dynamicsrouter/Index';
-import { FunctionalScenes, SceneModuleInfo } from '@ohos/functionalscenes/Index';
-import { GlobalStateDialog, GlobalStateDialogManager } from '@ohos/base/Index';
+import { SearchComponent } from 'searchcomponent/Index';
+import { DynamicsRouter, NavMode, DEFAULT_WINDOW_SIZE, FoldableRouter } from 'routermodule/Index';
+import { FunctionalScenes, SceneModuleInfo } from 'functionalscenes/Index';
+import { GlobalStateDialog, GlobalStateDialogManager } from 'utils/Index';
 import { waterFlowData } from '../data/WaterFlowData';
 import { HelperView } from '../view/HelperView';
 import { HomePageSwiper } from '../view/HomePageSwiper';

@@ -1,4 +1,4 @@
-import { AppRouter } from "@ohos/dynamicsrouter";
+import { AppRouter } from "routermodule";
 import { VerifyCodeViewComponent } from "./view/VerifyCodeView";
 
 @AppRouter({ name: "verifycode/VerifyCodeView" })

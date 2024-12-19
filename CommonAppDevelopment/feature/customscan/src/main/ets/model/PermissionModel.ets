@@ -14,7 +14,7 @@
  */
 
 import { abilityAccessCtrl, bundleManager, common, Permissions } from '@kit.AbilityKit';
-import { logger } from '@ohos/utils/Index';
+import { logger } from 'utils/Index';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 export default class PermissionModel {

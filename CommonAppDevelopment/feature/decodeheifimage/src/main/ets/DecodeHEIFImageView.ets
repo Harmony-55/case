@@ -28,7 +28,7 @@
 
 import { heifUrls, ImageInfo, WaterFlowDataSource } from './model/WaterFlowData';
 import { ReusableFlowItem } from './components/ReusableFlowItem';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from 'routermodule/Index';
 import { executeTasks } from './model/Taskpool';
 
 

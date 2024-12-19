@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-import { expect, it } from '@ohos/hypium';
+import { expect, it } from 'hypium';
 import { Component, Driver, ON } from '@ohos.UiTest';
-import { logger } from '@ohos/base';
+import { logger } from 'base';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 
 const CASE: string = 'bottompanelslide'; // 案例名称

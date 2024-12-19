@@ -15,7 +15,7 @@
 
 import { MainPageCommonConstants, CommonConstants} from '../model/CommonConstants';
 import promptAction from '@ohos.promptAction';
-import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { DynamicsRouter } from 'routermodule/Index';
 
 // 整个页面使用Scroll作为容器，实现页面内容滑动，Scroll中第一个组件设置为透明，并设置页面的事件穿透，用于显示和操作下层地图组件
 @Component

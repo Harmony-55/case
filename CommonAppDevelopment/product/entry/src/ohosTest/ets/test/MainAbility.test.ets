@@ -13,11 +13,11 @@
  * limitations under the License.
  */
 
-import { describe, beforeAll, beforeEach, afterEach, afterAll, it, expect } from '@ohos/hypium';
+import { describe, beforeAll, beforeEach, afterEach, afterAll, it, expect } from 'hypium';
 import AbilityDelegatorRegistry from '@ohos.app.ability.abilityDelegatorRegistry';
 import { Driver, ON } from '@ohos.UiTest';
 import Want from '@ohos.app.ability.Want';
-import { logger } from '@ohos/base';
+import { logger } from 'base';
 import assembleTestCase from './AssembleTestCase.test';
 
 const BUNDLE: string = 'Cases';

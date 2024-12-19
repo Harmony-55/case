@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 import { ApplicationExceptionView } from "./view/ApplicationException";
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from 'routermodule/Index';
 
 
 @AppRouter({ name: "applicationexception/ApplicationExceptionComponent" })

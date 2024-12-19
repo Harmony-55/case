@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { AppRouter } from "@ohos/dynamicsRouter";
+import { AppRouter } from "routermodule";
 import { MultipleFilesDownloadComponent } from "./view/MultipleFilesDownload";
 
 

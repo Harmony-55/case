@@ -1,4 +1,4 @@
-import { AppRouter } from "@ohos/dynamicsrouter";
+import { AppRouter } from "routermodule";
 import { WebPageSnapshotComponent } from "./components/mainpage/MainPage";
 
 @AppRouter({ name: "webpagesnapshot/WebPageSnapshot" })

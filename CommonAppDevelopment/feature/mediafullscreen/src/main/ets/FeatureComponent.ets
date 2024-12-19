@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { AppRouter, DynamicsRouter } from "@ohos/dynamicsrouter";
+import { AppRouter, DynamicsRouter } from "routermodule";
 import { MediaFullScreenComponent } from "./view/MediaFullScreen";
 
 @AppRouter({ name: "mediafullscreen/MediaFullScreen" })

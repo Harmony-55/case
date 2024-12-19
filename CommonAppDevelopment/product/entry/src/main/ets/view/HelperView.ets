@@ -15,11 +15,11 @@
 import { PanPositionModel } from '../model/PanPositionModel';
 import { connection } from '@kit.NetworkKit';
 import { promptAction, window } from '@kit.ArkUI';
-import { createNWeb, getNWeb } from '@ohos/base';
+import { createNWeb, getNWeb } from 'utils';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { HelperConstants } from '../constants/HelperConstants';
 import { waterFlowData } from '../data/WaterFlowData';
-import { SceneModuleInfo } from '@ohos/functionalscenes';
+import { SceneModuleInfo } from 'functionalscenes';
 
 @Component
 export struct HelperView {

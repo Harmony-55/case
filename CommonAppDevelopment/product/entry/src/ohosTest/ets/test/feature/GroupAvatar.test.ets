@@ -14,8 +14,8 @@
  */
 import searchCaseClickIn from "../common/SearchCaseClickIn.test";
 import { Component, Driver, On, ON, UiDirection } from "@kit.TestKit";
-import { logger } from "@ohos/base";
-import { it } from "@ohos/hypium";
+import { logger } from "utils";
+import { it } from "hypium";
 
 const CASE: string = 'GroupAvatar'; // 案例名称
 const TAG: string = '[GroupAvatar_Test]';

@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 import { NavigationBarChangeView } from "./view/NavigationBarChange";
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from 'routermodule/Index';
 
 @AppRouter({ name: "navigationbarchange/NavigationBarChangeComponent" })
 @Component

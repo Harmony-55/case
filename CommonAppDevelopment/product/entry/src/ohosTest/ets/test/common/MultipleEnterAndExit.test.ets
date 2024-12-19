@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { it } from "@ohos/hypium";
+import { it } from "hypium";
 import searchCaseClickIn from "./SearchCaseClickIn.test";
 import { Driver } from '@ohos.UiTest';
 

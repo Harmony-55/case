@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter, DynamicsRouter } from 'routermodule/Index';
 
 @AppRouter({ name: "highlyloadedcomponentrender/MainPage" })
 @Component

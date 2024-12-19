@@ -14,9 +14,9 @@
  */
 
 import { Driver, ON } from "@kit.TestKit";
-import { expect, it } from "@ohos/hypium";
+import { expect, it } from "hypium";
 import searchCaseClickIn from "../common/SearchCaseClickIn.test";
-import { HiLogMonitorManagement } from '@ohos/hilogmonitormanagement';
+import { HiLogMonitorManagement } from 'hilogmonitormanagement';
 
 /**
  * 【监听HiLog日志实现测试用例验证】自动化测试用例

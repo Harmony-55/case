@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-import { SceneModuleInfo } from '@ohos/functionalscenes';
-import { UserBookingInfo } from '@ohos/navigationparametertransfer/Index';
+import { SceneModuleInfo } from 'functionalscenes';
+import { UserBookingInfo } from 'navigationparametertransfer/Index';
 
 const userBooking: UserBookingInfo = new UserBookingInfo('张山', '332212199507270611', '6月8日');
 const strUserBooking: string = JSON.stringify(userBooking);

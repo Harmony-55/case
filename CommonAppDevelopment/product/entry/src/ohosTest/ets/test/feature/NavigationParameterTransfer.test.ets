@@ -14,7 +14,7 @@
  */
 
 import { Driver, ON } from "@kit.TestKit";
-import { expect, it } from "@ohos/hypium";
+import { expect, it } from "hypium";
 import searchCaseClickIn from "../common/SearchCaseClickIn.test";
 
 /**

@@ -17,7 +17,7 @@ import image from '@ohos.multimedia.image'; // 导入Image模块
 import resourceManager from '@ohos.resourceManager';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { Driver, ON, MatchPattern } from "@kit.TestKit";
-import { expect, it } from "@ohos/hypium";
+import { expect, it } from "hypium";
 import { Rect, Point } from '@ohos.UiTest';
 import searchCaseClickIn from "../common/SearchCaseClickIn.test";
 

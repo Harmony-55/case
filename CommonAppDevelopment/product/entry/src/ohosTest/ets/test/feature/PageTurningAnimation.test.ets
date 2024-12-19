@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-import { it } from '@ohos/hypium';
+import { it } from 'hypium';
 import { Driver, ON } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
-import { logger } from '@ohos/base';
+import { logger } from 'base';
 
 const CASE: string = 'PageTurningAnimation'; // 案例名称
 const TAG: string = '[PageTurningAnimation_Test]';
