@@ -57,7 +57,7 @@ export struct CommentDialog {
       // 评论弹窗上部的蒙版，用于附加手势和确定评论弹窗高度
       Column()
         .width($r('app.string.navdialog_full_size'))
-        .height(this.ndPageHeight - this.ndDialogHeight - Consts.SHOP_BAR_HEIGHT)
+        .height(this.ndPageHeight - this.ndDialogHeight)
         .backgroundColor(Color.Transparent)
         .gesture(PanGesture({
           direction: PanDirection.Vertical,
