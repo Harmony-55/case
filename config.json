@@ -944,6 +944,20 @@
               "codeAnnotation": "/**\n       * 功能描述：本示例介绍如何使用bindSheet，changeIndex，onAreaChange实现带切换动效的自定义地址选择组件。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/customaddresspicker/README.md\n       */",
               "napi": false
             }
+          },
+          {
+            "name": "直播界面双击效果动画实现案例",
+            "id": "168",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/click_animation.gif",
+            "description": "本示例展示了如何通过使用LazyForEach和组件内转场 (transition)实现双击或连续快速点击时的图标动画效果，增强用户交互体验。每次用户双击或连续快速点击特定区域时，都会动态显示图标并带有生动的动画效果，如图标放大淡出或向上移动淡出等。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/clickanimation/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "ClickAnimationSamplePage()",
+              "importCode": "import { ClickAnimationSamplePage } from 'clickanimation';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例展示了如何通过使用LazyForEach和组件内转场 (transition)实现双击或连续快速点击时的图标动画效果，增强用户交互体验。每次用户双击或连续快速点击特定区域时，都会动态显示图标并带有生动的动画效果，如图标放大淡出或向上移动淡出等。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/clickanimation/README.md\n       */",
+              "napi": false
+            }
           }
         ]
       },

@@ -174,7 +174,8 @@
           "@ohos/privacyagreement",
           "@ohos/decodeheifimage",
           "@ohos/videocreategif",
-          "@ohos/customaddresspicker"
+          "@ohos/customaddresspicker",
+          "@ohos/clickanimation"
         ]
       }
     }

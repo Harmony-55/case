@@ -316,6 +316,8 @@
     // 视频截取gif图
     "@ohos/videocreategif": "file:../../feature/videocreategif",
     // 自定义地址选择案例
-    "@ohos/customaddresspicker": "file:../../feature/customaddresspicker"
+    "@ohos/customaddresspicker": "file:../../feature/customaddresspicker",
+    // 直播界面双击效果动画实现案例
+    "@ohos/clickanimation": "file:../../feature/clickanimation"
   }
 }
