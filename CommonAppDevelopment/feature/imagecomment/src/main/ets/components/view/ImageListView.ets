@@ -14,7 +14,7 @@
  */
 
 const ID_IMAGE: string = 'image';
-const ID_DELETE: string = 'delete';
+const ID_DELETE: string = 'id_image_comment_delete_pic';
 
 // 评论中显示图片的组件
 @Component
@@ -67,5 +67,6 @@ export struct ImageListView {
     })
     .listDirection(Axis.Horizontal)
     .alignSelf(ItemAlign.Start)
+    .id('id_image_comment_selected_pic')
   }
 }

@@ -96,6 +96,7 @@ export struct IconMainColorComponent {
     .padding({
       top: $r('app.integer.icon_main_color_column_padding_top')
     })
+    .id("icon_main_color_list")
   }
 }
 
