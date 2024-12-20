@@ -1,0 +1,11 @@
+{
+  "name": "readcase",
+  "version": "1.0.0",
+  "description": "小说阅读器示例 支持翻页，字体修改，换主题",
+  "main": "Index.ets",
+  "author": "liuyang",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@ohos/dynamicsrouter": "file:../../common/routermodule"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "module": {
+    "name": "readcase",
+    "type": "har",
+    "deviceTypes": [
+      "default",
+      "2in1"
+    ]
+  }
+}

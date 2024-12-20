@@ -12,6 +12,20 @@
           "typeDetail": ""
         },
         "repositoriesInfoList": [
+		 {
+            "name": "小说阅读器案例 支持翻页，字体大小修改，换主题",
+            "id": "",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/read_case.gif",
+            "description": "本案例实现了小说阅读器上下滚动，左右翻页，字体大小动态渲染，主题颜色切换功能",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/readcase/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "ReadCaseMainPage()",
+              "importCode": "import { ReadCaseMainPage } from 'readcase';",
+              "codeAnnotation": "/**\n       * 功能描述：本案例实现了小说阅读器上下滚动，左右翻页，字体大小动态渲染，主题颜色切换功能\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/readcase/README.md\n       */",
+              "napi": false
+            }
+          },
           {
             "name": "多层级轮播图切换",
             "id": "159",
