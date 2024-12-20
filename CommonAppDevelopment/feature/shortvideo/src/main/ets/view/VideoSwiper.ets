@@ -162,16 +162,11 @@ export struct VideoSwiper {
                     logger.info(TAG, 'onStart index=' + item.index.toString() + ', isplay=' + item.play.toString() +
                       ', SwiperIndex = ' + videoIndex.toString());
                     item.play = true;
-                    if (this.changeVideo) {
-                      this.changeVideo = !this.changeVideo;
-                    }
-                    this.playBoo = this.data.getData(this.index).play;
                   })
                   .onPause(() => {
                     logger.info(TAG, 'onPause index=' + item.index.toString() + ', isplay=' + item.play.toString() +
                       ', SwiperIndex = ' + videoIndex.toString());
                     item.play = false;
-                    this.playBoo = this.data.getData(this.index).play;
                   })
                   .onUpdate((e) => {
                     if (e !== undefined) {
@@ -200,6 +195,14 @@ export struct VideoSwiper {
                       item.controller.pause();
                     } else {
                       item.controller.start();
+                    }
+                    const videoStatus: boolean = this.data.getData(this.index).play;
+                    if (videoStatus) {
+                      this.changeVideo = false;
+                      this.playBoo = false;
+                    } else {
+                      this.changeVideo = true;
+                      this.playBoo = true;
                     }
                   })// 组件可见区域变化事件
                   .onVisibleAreaChange([0.0, 1.0], (isVisisble: boolean, currentRatio: number) => {
@@ -327,7 +330,6 @@ export struct VideoSwiper {
         this.index = index;
         // 跳转成功之后播放当前视频
         this.data.getData(this.index).controller.start();
-        this.playBoo = true;
         videoIndex = index;
         logger.info(TAG,
           'onChange New index=' + this.index.toString() + ', isplay=' + this.data.getData(this.index).play.toString() +
