@@ -26,7 +26,7 @@ export default function multipleEnterAndExit(caseName: string, count: number) {
   let driver = Driver.create();
   it(caseName + '_MultipleFind', 0, async (done: Function) => {
     for (let index = 0; index < count; index++) {
-      searchCaseClickIn(caseName)
+      searchCaseClickIn(caseName);
 
       // 退出页面
       await driver.pressBack();

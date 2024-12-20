@@ -70,6 +70,12 @@ export default function fitForDarkModeTest() {
     await switchButton.click();
     await driver.delayMs(1000);
 
+    await driver.pressBack();
+    await driver.delayMs(1000);
+
+    await driver.pressBack();
+    await driver.delayMs(1000);
+
     done();
   })
 
