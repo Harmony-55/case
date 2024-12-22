@@ -42,7 +42,11 @@ struct TransitionsAnimation {
     customStyle: true,
     backgroundColor: Color.White,
     alignment: DialogAlignment.Center,
-    cornerRadius: 11
+    cornerRadius: 11,
+    // 防止用户点击遮罩层、侧滑返回关闭弹窗
+    onWillDismiss: (dismissDialogAction: DismissDialogAction) => {
+      return;
+    }
   })
 
   isConfirm() {

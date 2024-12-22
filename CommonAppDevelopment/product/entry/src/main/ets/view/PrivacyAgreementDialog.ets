@@ -1,5 +1,4 @@
 import { common } from "@kit.AbilityKit";
-import { router } from "@kit.ArkUI";
 
 const PRIVACY_AGREEMENT =
   'https://agreement-drcn.hispace.dbankcloud.cn/index.html?lang=zh&agreementId=1543545320858760832';
