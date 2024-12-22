@@ -37,6 +37,7 @@ export struct WebPageSnapshotComponent {
     Navigation(this.pageInfos) {
       Column() {
         Button(Constant.WEB_PAGE_TITLE, { stateEffect: true, type: ButtonType.Capsule })
+          .id('web_page_snap_shot_web_page')
           .width($r('app.string.web_page_snap_shot_main_page_size_proportion'))
           .height($r('app.string.web_page_snap_shot_main_page_button_height'))
           .margin($r('app.string.web_page_snap_shot_main_page_button_margin'))
