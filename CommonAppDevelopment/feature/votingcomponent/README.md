@@ -11,14 +11,86 @@
 **使用说明**
 1. 加载完成后会有一个胶囊块被切割成两个等大的图形来作为投票的两个选项，中间由PK两字分隔开
 2. 点击左边选项，两个图形会随着选择人数的比例同步变化，且有变化的动画效果，PK两字消失，图形间间隙变小，选项颜色变淡，
-分别在两个图形上显示选择对应选项的人数比例，下方提示文字也会同步改成已选择的选项，且显示总参与投票人数
+   分别在两个图形上显示选择对应选项的人数比例，下方提示文字也会同步改成已选择的选项，且显示总参与投票人数
+
+### 下载安装
+
+1. 模块oh-package.json5文件中引入依赖。
+```typescript
+"dependencies": {
+  "votingcomponent": "har包地址"
+}
+```
+2. ets文件import自定义视图实现列表视图。
+
+```typescript
+import { VotingView, VotingType } from 'votingcomponent';
+```
+
+### 快速使用
+
+本章节主要介绍了如何快速实现一个投票PK的功能。
+1. 初始化投票PK内容数据。开发者可以自行传递VotingType的属性值。
+
+```typescript
+export class VotingType {
+  leftOptionChoose: number;
+  rightOptionChoose: number;
+  leftOption: string;
+  rightOption: string;
+
+  constructor(leftOptionChoose: number = 4, rightOptionChoose: number = 13, leftOption: string = Constants.LEFT_OPTION,
+    rightOption: string = Constants.RIGHT_OPTION) {
+    this.leftOptionChoose = leftOptionChoose;
+    this.rightOptionChoose = rightOptionChoose;
+    this.leftOption = leftOption;
+    this.rightOption = rightOption;
+  }
+}
+
+@State votingSource: VotingType = new VotingType();
+```
+
+2. 构建投票PK组件。
+
+```typescript
+  VotingView({
+    votingSource: this.votingSource,
+    votingHandle: (option: string) => {
+       this.notice = '已选择"' + option + '"';
+       if (!this.isClick) {
+          this.isClick = true;
+       }
+    }
+ })
+```
+
+### 属性(接口)说明
+
+VotingType属性
+
+|        属性         |   类型   |    释义    | 默认值 |
+|:-----------------:|:------:|:--------:|:---:|
+| leftOptionChoose  | number | 左边选项投票人数 |  4  |
+| rightOptionChoose | number | 右边选项投票人数 | 13  |
+|    leftOption     | string |  左边选项文本  | 早起  |
+|    rightOption    | string |  右边选项文本  | 晚起  |
+
+VotingView视图属性
+
+|      属性      |     类型     |   释义   | 默认值 |
+|:------------:|:----------:|:------:|:---:|
+| votingSource | VotingType | 投票资源属性 |  -  |
+| votingHandle |    void    |  投票逻辑  |  -  |
+
 
 ### 实现思路
-1. 使用Column绘制胶囊块图形，为实现胶囊块的切割效果以及投票后的比例变换，这里使用两个Colum分别绘制两个半个胶囊块拼接而成。源码参考[VotingComponent.ets](src/main/ets/view/VotingComponent.ets)。
+1. 使用Column绘制胶囊块图形，为实现胶囊块的切割效果以及投票后的比例变换，这里使用两个Column分别绘制两个半个胶囊块拼接而成。源码参考[VotingView.ets](src/main/ets/utils/VotingView.ets)。
 
 ```typescript
 // 使用Column绘制出胶囊块
-Column()// 设置左上和左下两个角为圆角
+Column()
+  // 设置左上和左下两个角为圆角
   .borderRadius({
     topLeft: $r("app.integer.voting_component_fillet_radius"),
     bottomLeft: $r("app.integer.voting_component_fillet_radius"),
@@ -31,7 +103,7 @@ Column()// 设置左上和左下两个角为圆角
   .height($r("app.integer.voting_component_option_background_height"))
 ```
 
-2. 使用绘制组件中的Polygon实现胶囊块中间被分割的效果。中间的间隙有两个状态：1、未投票时是个宽度比较大的平行四边形，且有PK两字；2、投票后是个宽度很窄的平行四边形，且PK两字消失。源码参考[VotingComponent.ets](src/main/ets/view/VotingComponent.ets)。
+2. 使用绘制组件中的Polygon实现胶囊块中间被分割的效果。中间的间隙有两个状态：1、未投票时是个宽度比较大的平行四边形，且有PK两字；2、投票后是个宽度很窄的平行四边形，且PK两字消失。源码参考[VotingView.ets](src/main/ets/utils/VotingView.ets)。
 
 ```typescript
 Stack() {
@@ -63,36 +135,36 @@ Stack() {
 .markAnchor({ x: $r("app.string.voting_component_mid_gap_mark_anchor") })
 ```
 
-3. 计算投票比例作为左右图形宽度，且定义动画效果。源码参考[VotingComponent.ets](src/main/ets/view/VotingComponent.ets)。
+3. 计算投票比例作为左右图形宽度，且定义动画效果。源码参考[VotingView.ets](src/main/ets/utils/VotingView.ets)。
 
 ```typescript
+/**
+ * 投票后改变属性
+ *
+ * @param {string} option - 投了左边还是右边
+ */
+changeState(option: string) {
+  this.isClick = true;
+  // 左下角文字提示投票已选择的选项
+  this.votingHandle(option);
+  this.fillOpacity = Constants.END_FILL_OPACITY;
+  // 根据投票人数来计算选项两边的比例
+  const leftOptionPercent: number =
+    this.votingSource.leftOptionChoose / (this.votingSource.leftOptionChoose + this.votingSource.rightOptionChoose) *
+    Constants.PERCENTAGE;
+  // TODO：知识点1：使用显式动画，只有在宽度变化时生效
   // 定义动画
-  animateParam: AnimateParam = {
+  let animateParam: AnimateParam = {
     duration: Constants.ANIMATE_DURATION,
     curve: Curve.EaseOut
   }
+  animateTo(animateParam, () => {
+    this.leftOptionWidth = leftOptionPercent.toFixed(0) + '%';
+    this.rightOptionWidth = (Constants.PERCENTAGE - leftOptionPercent).toFixed(0) + '%';
+    this.points = Constants.END_POINTS;
+  });
+}
 
-  /**
-   * 投票后改变属性
-   *
-   * @param option 投了左边还是右边
-   */
-  changeState(option: string) {
-    // 投票后将点击状态置为已点击，实现投票只能投一次的效果
-    this.isClick = true;
-    // 左下角文字提示投票已选择的选项
-    this.notice = '已选择"' + option + '"';
-    // 投票后设置透明度，实现颜色变浅的效果
-    this.fillOpacity = Constants.END_FILL_OPACITY;
-    // 根据投票人数来计算选项两边的比例
-    const leftOptionPercent: number = this.leftOptionChoose / (this.leftOptionChoose + this.rightOptionChoose) * Constants.PERCENTAGE;
-    // TODO：知识点1：使用显式动画，只有在宽度变化时生效
-    animateTo(this.animateParam, () => {
-      this.leftOptionWidth = leftOptionPercent.toFixed(0) + '%';
-      this.rightOptionWidth = (Constants.PERCENTAGE - leftOptionPercent).toFixed(0) + '%';
-      this.points = Constants.END_POINTS;
-    });
-  }
 ```
 ### 高性能知识点
 
@@ -100,13 +172,17 @@ Stack() {
 
 ### 工程结构&模块类型
 
-   ```
-   votingcomponent                                        // har类型
-   |---constants
-   |   |---Constants.ets                                 // 常量类
-   |---view
-   |   |---VotingComponent.ets                            // 视图层-投票组件页面 
-   ```
+```
+votingcomponent                                        // har类型
+|---constants
+|   |---Constants.ets                                  // 常量类
+|---model
+|   |---DataType.ets                                   // 数据类型
+|---utils
+|   |---VotingView.ets                                 // 投票组件工具
+|---view
+|   |---VotingComponent.ets                            // 视图层-投票组件页面 
+```
 
 ### 模块依赖
 
