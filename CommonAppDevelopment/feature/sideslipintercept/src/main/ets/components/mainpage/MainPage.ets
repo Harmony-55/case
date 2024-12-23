@@ -17,9 +17,9 @@ import { BusinessError } from '@ohos.base';
 import { common } from '@kit.AbilityKit';
 import { promptAction, ShowDialogSuccessResponse } from '@kit.ArkUI';
 
-const MYSTORE = 'myStore';  // Preferences实例名称
+const MYSTORE = 'myStore'; // Preferences实例名称
 const STARTUP = 'startup'; // 写入与读取数据的key值
-const CHANGE = 'change';  // 事件类型，固定为change
+const CHANGE = 'change'; // 事件类型，固定为change
 
 /**
  * 功能说明: 本示例介绍使用NavDestination组件的onBackPressed回调对返回事件进行拦截，提示用户保存编辑内容，并使用preferences实例持久化保存内容
@@ -41,7 +41,9 @@ export struct SideslipIntercept {
   @State text: string = '';
   @Provide pageStackForComponentSharedPages: NavPathStack = new NavPathStack();
   @State context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
-  callBack: () => void = () => {};
+  @State isBack: boolean = true; // 是否允许返回
+  callBack: () => void = () => {
+  };
 
   aboutToAppear() {
     let preferences: dataPreferences.Preferences | null = null;
@@ -53,8 +55,8 @@ export struct SideslipIntercept {
     })
   }
 
-
-  @Builder textArea(name: string) {
+  @Builder
+  textArea(name: string) {
     // TODO：知识点：功能是以har的形式集成在主工程中，没有@Entry修饰的组件，无法使用@Entry组件的onBackPress生命周期函数；而在NavDestination中实现，原因是有onBackPressed回调。
     NavDestination() {
       Column() {
@@ -68,6 +70,11 @@ export struct SideslipIntercept {
           .margin($r('app.integer.sideslipintercept_text_area_margin'))
           .fontSize($r('app.integer.sideslipintercept_text_area_font_size'))
           .onChange((value: string) => {
+            if (this.text === value) {
+              this.isBack = true;
+            } else {
+              this.isBack = false;
+            }
             this.text = value;
           })
       }
@@ -77,6 +84,11 @@ export struct SideslipIntercept {
     }
     // TODO：知识点：返回时通过弹窗拦截，点击弹窗不保存按钮直接返回主界面，点击保存按钮将数据写入到preferences实例中，持久化存储数据
     .onBackPressed(() => {
+      if (this.isBack) {
+        // 返回到主页面
+        this.callBack();
+        return true;
+      }
       promptAction.showDialog({
         message: $r('app.string.sideslipintercept_edit_prompt'),
         alignment: DialogAlignment.Center,
@@ -100,28 +112,29 @@ export struct SideslipIntercept {
         // 点击保存按钮，保存编辑返回主界面
         if (data.index === 1) {
           let preferences: dataPreferences.Preferences | null = null;
-          dataPreferences.getPreferences(this.context, MYSTORE, (err: BusinessError, val: dataPreferences.Preferences) => {
-            preferences = val;
-            // 订阅数据变更需要指定observer作为回调方法
-            const observer = (key: string):void => {
-              return;
-            }
-            preferences.on(CHANGE, observer);
-            // TODO：知识点：触发返回后点击保存通过preferences.put()方法将数据写入到preferences实例中，持久化存储数据
-            preferences.put(STARTUP, this.text, (err: BusinessError) => {
-              // 数据持久化
-              if (preferences !== null) {
-                preferences.flush((err: BusinessError) => {
-                  if (err) {
-                    return;
-                  }
-                  promptAction.showToast({
-                    message: $r('app.string.sideslipintercept_edit_toast')
-                  })
-                })
+          dataPreferences.getPreferences(this.context, MYSTORE,
+            (err: BusinessError, val: dataPreferences.Preferences) => {
+              preferences = val;
+              // 订阅数据变更需要指定observer作为回调方法
+              const observer = (key: string): void => {
+                return;
               }
+              preferences.on(CHANGE, observer);
+              // TODO：知识点：触发返回后点击保存通过preferences.put()方法将数据写入到preferences实例中，持久化存储数据
+              preferences.put(STARTUP, this.text, (err: BusinessError) => {
+                // 数据持久化
+                if (preferences !== null) {
+                  preferences.flush((err: BusinessError) => {
+                    if (err) {
+                      return;
+                    }
+                    promptAction.showToast({
+                      message: $r('app.string.sideslipintercept_edit_toast')
+                    })
+                  })
+                }
+              })
             })
-          })
           // 返回到主页面
           this.callBack();
         }
