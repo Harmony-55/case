@@ -81,6 +81,7 @@ struct EntryView {
   private readonly loginPage: string = 'multimodaltransion/HalfModalWindow';
   private readonly navdestinationdialog: string = "navdestinationdialog/CommentDialog";
   private readonly keyboardAvoid: string = 'keyboardAvoid/KeyboardAvoid';
+  private readonly verifyCode: string = 'verifycode/VerifyCodeView';
   private screenW: number = px2vp(display.getDefaultDisplaySync().width);
   private readonly DEVICESIZE: number =
     600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
@@ -361,6 +362,16 @@ struct EntryView {
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
       .onBackPressed(() => {
+        if (name === this.verifyCode) {
+          let innerEvent: emitter.InnerEvent = { eventId: 5 }
+          let eventData: emitter.EventData = {
+            data: {
+              "backPressed": true
+            }
+          }
+          emitter.emit(innerEvent, eventData);
+          return true;
+        }
         DynamicsRouter.popAppRouter();
         return true;
       })
