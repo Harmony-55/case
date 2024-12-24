@@ -55,11 +55,14 @@ import fitForDarkModeTest from './feature/FitForDarkMode.test';
 import pageLoadingTest from './feature/PageLoading.test';
 import nativeProgressNotifyTest from './feature/NativeProgressNotify.test';
 import clickAnimationTest from './feature/ClickAnimation.test';
+import collapseMenuTest from './feature/CollapseMenu.test'
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  //折叠面板案例
+  collapseMenuTest()
   // 点击图标动画效果实现案例
   clickAnimationTest();
   // 在Native侧实现进度通知功能
@@ -150,4 +153,5 @@ export default function assembleTestCase() {
   miniPlayerAnimationTest();
   // 日历切换案例
   calendarSwitchTest();
+
 }
