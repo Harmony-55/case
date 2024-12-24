@@ -21,7 +21,7 @@ export struct BottomDrawerSlideComponent {
 
   build() {
     BottomDrawerSlideCase()
-      .height($r("app.string.bottomdrawerslidecase_one_hundred_percent"))
-      .width($r("app.string.bottomdrawerslidecase_one_hundred_percent"))
+      .height($r("app.string.bottom_drawer_slide_full_percent"))
+      .width($r("app.string.bottom_drawer_slide_full_percent"))
   }
 }
