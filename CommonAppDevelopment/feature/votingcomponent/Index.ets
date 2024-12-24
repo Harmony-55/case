@@ -13,5 +13,10 @@
  * limitations under the License.
  */
 
+export { VotingType } from './src/main/ets/model/DataType';
+
+export { VotingView } from './src/main/ets/utils/VotingView';
+
 export { VotingViewComponent } from './src/main/ets/view/VotingComponent';
+
 export * from './src/main/ets/generated/RouterBuilder';
