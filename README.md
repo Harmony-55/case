@@ -1063,7 +1063,7 @@ AKI提供了极简语法糖使用方式，一行代码完成JS与C/C++的无障�
 
 本模块基于Image组件实现了简单的图片预览功能，支持双指捏合等效果。图片预览方案可参考此[详细说明文档](./CommonAppDevelopment/feature/imageviewer/README.md)。
 
-<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/image_viewer.gif" width="200">
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/picturepreview_example.gif" width="200">
 
 #### 6.主页瀑布流实现案例（0127更新）
 
