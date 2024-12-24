@@ -55,11 +55,17 @@ import fitForDarkModeTest from './feature/FitForDarkMode.test';
 import pageLoadingTest from './feature/PageLoading.test';
 import nativeProgressNotifyTest from './feature/NativeProgressNotify.test';
 import clickAnimationTest from './feature/ClickAnimation.test';
+import photoPickAndSaveTest from './feature/PhotoPickAndSave.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  if (deviceInfo.productModel !== 'emulator') {
+    // 模拟器不支持拍照
+    // 图片选择与下载保存案例
+    photoPickAndSaveTest();
+  }
   // 点击图标动画效果实现案例
   clickAnimationTest();
   // 在Native侧实现进度通知功能
