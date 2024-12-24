@@ -125,6 +125,7 @@ export struct HandWritingToImageView {
             Text($r('app.string.hand_writing_image_save_path'))
             Text(this.filePath)
               .layoutWeight(LAYOUT_WEIGHT)
+              .id('filePath')
           }
           .width('100%')
           .height($r('app.integer.hand_writing_save_row_height'))
