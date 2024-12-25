@@ -29,18 +29,21 @@ export class TabBarAttribute {
   private innerScrollable: boolean;
   // 页签条位置
   private innerBarVertical: BarPosition;
+  // 页签条边距
+  private innerBarMargin: Margin | undefined;
   // 页签条背景颜色
   private innerBarBackgroundColor: ResourceColor;
 
   constructor(barItemWidth: Length | undefined = undefined, barHeight: Length | undefined = undefined,
     scrollable: boolean = true, barEdgeEffect: EdgeEffect = EdgeEffect.Spring, barVertical: BarPosition = BarPosition.Start,
-    barBackgroundColor: ResourceColor = Color.Transparent) {
+  barMargin: Margin | undefined = undefined, barBackgroundColor: ResourceColor = Color.Transparent) {
     this.innerBarItemWidth = barItemWidth;
     this.innerBarHeight = barHeight;
     this.innerScrollable = scrollable;
     this.innerBarEdgeEffect = barEdgeEffect;
     this.innerBarVertical = barVertical;
     this.innerBarBackgroundColor = barBackgroundColor;
+    this.innerBarMargin = barMargin;
   }
 
   get barItemWidth(): Length | undefined{
@@ -65,5 +68,9 @@ export class TabBarAttribute {
 
   get barBackgroundColor(): ResourceColor {
     return this.innerBarBackgroundColor;
+  }
+
+  get barMargin(): Margin | undefined {
+    return this.innerBarMargin;
   }
 }
