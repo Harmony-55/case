@@ -12,6 +12,58 @@
 
 1. 向上滑动底部列表，支持根据滑动距离进行分阶抽屉式段滑动。
 
+### 下载安装
+
+1. 模块oh-package.json5文件中引入依赖。
+```typescript
+"dependencies": {
+  "@ohos-cases/bottomdrawerslidecase": "har包地址"
+}
+```
+
+2. ets文件import自定义视图实现抽屉视图。
+
+```typescript
+import { BottomDrawer, } from '@ohos-cases/bottomdrawerslidecase';
+```
+### 快速使用
+
+本章节主要介绍了如何快速通过BottomDrawer来实现抽屉效果。
+
+1. 构建初始数据。
+
+```typescript
+const LIST_ITEM: SettingItem[] = [
+  new SettingItem('list_item_id_first'),
+  new SettingItem('list_item_id_second'),
+  new SettingItem('list_item_id_third'),
+  new SettingItem('list_item_id_fourth'),
+  new SettingItem('list_item_id_fifth'),
+  new SettingItem('list_item_id_sixth'),
+  new SettingItem('list_item_id_seventh'),
+  new SettingItem('list_item_id_eighth'),
+  ];
+```
+2. 构建抽屉视图。其中listBuilder为列表模块，开发者可以自定义。
+
+```typescript
+BottomDrawer({
+  searchAddress: this.searchAddress,
+  listBuilder: this.listBuilder,
+  isShow: this.isShow,
+})
+```
+
+### 属性(接口)说明
+
+BottomDrawer视图属性
+
+|      属性       |    类型    |    释义     |  默认值  |
+|:-------------:|:--------:|:---------:|:-----:|
+| searchBuilder | ()=>void |   搜索视图    |   -   |
+|  listBuilder  | ()=>void |   列表视图    |   -   |
+|    isShow     | boolean  | 控制标题栏是否显示 | false |
+
 ### 实现思路
 
 本例涉及的关键特性和实现方案如下：
@@ -33,21 +85,18 @@ Stack({ alignContent: Alignment.TopStart }) {
       'right': { 'anchor': '__container__', 'align': HorizontalAlign.End },
     })
   }
-  StatusHead({
-    statusBarHeight: this.statusBarHeight,
-    topHeaderHeight: CommonConstants.PAGE_HEADER_HEIGHT,
+  TopTitle({
     isShow: this.isShow
   })
+    .id('title_bar')
 }
 ```
 
 2. 通过对List设置onTouch属性，记录手指按下和离开屏幕纵坐标，判断手势是上/下滑。
 
 ```typescript
-List({ scroller: this.listScroller }) {
-  ListItemGroup({ header: this.itemHead("安全出行季") }){
-  ...
-  }
+Column() {
+  this.listBuilder()
 }
 .onTouch((event) => {
   switch (event.type) {
@@ -92,20 +141,20 @@ switch (event.type) {
     // 列表上滑时，分阶段滑动
     if (this.isUp) {
       // 分阶段滑动，当list高度位于第一个item和第二个item之间时，滑动到第二个item
-      if (this.listHeight > CommonConstants.LIST_HEADER_HEIGHT + this.firstListItemHeight && this.listHeight <= CommonConstants.LIST_HEADER_HEIGHT + this.firstListItemHeight + this.bottomAvoidHeight + this.secondListItemHeight) {
-        this.listHeight = CommonConstants.LIST_HEADER_HEIGHT + this.firstListItemHeight + this.secondListItemHeight;
+      if (this.listHeight > this.bottomDrawerMinHeight &&
+        this.listHeight <=
+          this.bottomDrawerMinHeight + this.bottomAvoidHeight + this.secondListItemHeight) {
+        this.listHeight =
+          +this.bottomDrawerMinHeight + this.secondListItemHeight;
+        this.isScroll = false;
         this.isShow = false;
         return;
       }
       // 分阶段滑动，当list高度位于顶部和第二个item之间时，滑动到页面顶部
-      if (CommonConstants.LIST_HEADER_HEIGHT + this.firstListItemHeight + this.bottomAvoidHeight + this.secondListItemHeight < this.listHeight && this.listHeight <= maxHeight) {
+      else if (this.bottomDrawerMinHeight + this.bottomAvoidHeight +
+      this.secondListItemHeight < this.listHeight &&
+        this.listHeight <= maxHeight) {
         this.listHeight = maxHeight;
-        this.isScroll = true;
-        this.isShow = true;
-        return;
-      }
-      // 分阶段滑动，当list高度大于最大高度，list滑动到页面顶部内容可滚动
-      if (this.listHeight >= maxHeight) {
         this.isScroll = true;
         this.isShow = true;
         return;
@@ -131,9 +180,10 @@ switch (event.type) {
    |---src/main/ets/constants
    |   |---CommonConstants              // 常量
    |---src/main/ets/components
-   |   |---Component                    // 自定义组件
+   |   |---Component                    // 自定义组件 
    |---src/main/ets/utils
    |   |---ArrayUtil.ets                // 数组控制
+   |   |---BottomDrawer.ets             // 抽屉视图
    |   |---dataSource.ets               // 数据类型文件
    |   |---WindowModel.ets              // 窗口管理器
    |---src/main/ets/view
