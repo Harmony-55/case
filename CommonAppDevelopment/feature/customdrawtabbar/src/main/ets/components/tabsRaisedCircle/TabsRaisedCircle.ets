@@ -42,9 +42,9 @@ export struct TabsRaisedCircle {
   // 选中信息
   @State selectImageInfo: RaisedSelectImageInfo | undefined = undefined;
   // tabs id
-  @State tabsId: string = `nu_raisedCircle_${new Date().getTime()}`;
+  @State tabsId: string = 'bugle_tabBar';
   // 选中中间球 -- id
-  @State selectBodyId: string = `nu_tabItemSelectBody_${new Date().getTime()}`;
+  @State selectBodyId: string = `ball`;
   // 每个选项 id 的前缀
   @State tabItemId: string = `nu_tabItem_${new Date().getTime()}_`;
   // 每个选项中 image 的前缀
