@@ -18,5 +18,15 @@
  *
  */
 export class CustomAnimationTabController extends SwiperController {
+  // 状态监听器
+  private listener: (state: number) => void = (state: number) => {};
 
+  public changeIndex(index: number, useAnimation?: boolean | undefined): void {
+    this.listener(1);
+    super.changeIndex(index, useAnimation);
+  }
+
+  public setListener(func: (state: number) => void) {
+    this.listener = func;
+  }
 }
