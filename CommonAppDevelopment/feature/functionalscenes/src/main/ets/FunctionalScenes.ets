@@ -108,6 +108,7 @@ export struct FunctionalScenes {
             Row() {
               Image($r('app.media.ic_public_more'))
                 .width($r('app.integer.functional_scenes_tab_bar_image_more'))
+                .id('mainPageTabsImage')
             }
             .bindMenu(this.tabsMenu)
             .justifyContent(FlexAlign.Center)
