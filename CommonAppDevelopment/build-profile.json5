@@ -24,6 +24,21 @@
       {
         "name": "release"
       }
+    ],
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\Pangjiaxue\\.ohos\\config\\default_CommonAppDevelopment_76OS8YUDiIV5zmztZ0ZQbmMaI_YJfQ21eZp4hSS5jxE=.cer",
+          "storePassword": "0000001B7302C62FA3E7A57FEF13B21862E0E2D85D2FC865AD3C210FA69DB92E516690D674758CE0DDCD5F",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001BE741BF2C75E481CCC21D44E8336ECED89F224B411C15192DAE3E55CDD335EF73B714C765E5EA65",
+          "profile": "C:\\Users\\Pangjiaxue\\.ohos\\config\\default_CommonAppDevelopment_76OS8YUDiIV5zmztZ0ZQbmMaI_YJfQ21eZp4hSS5jxE=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\Pangjiaxue\\.ohos\\config\\default_CommonAppDevelopment_76OS8YUDiIV5zmztZ0ZQbmMaI_YJfQ21eZp4hSS5jxE=.p12"
+        }
+      }
     ]
   },
   "modules": [

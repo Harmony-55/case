@@ -68,6 +68,7 @@ export struct AddressExchangeViewComponent {
               width: $r('app.integer.address_exchange_airplane_size')
             })
           Image($r('app.media.address_exchange_recycle'))
+            .id('translate_image')
             .size({
               height: $r('app.integer.address_exchange_recycle_size'),
               width: $r('app.integer.address_exchange_recycle_size')
