@@ -21,25 +21,14 @@ import {
   SegmentButtonOptions,
   SegmentButtonTextItem
 } from '@ohos.arkui.advanced.SegmentButton'; // 分段按钮,仅用于ux展示
-
+import { downloadFilesData } from '../model/dataType';
+import HistoryItem from './HistoryItem';
+import { Context } from '@kit.AbilityKit';
+import { JSON, util } from '@kit.ArkTS';
 
 const NO_TASK: number = 0; // 0个下载任务
 
-// 配置下载参数，这里以简单配置url为例
-function downloadConfig(downloadUrl: string): request.agent.Config {
-  // TODO 知识点：配置下载参数。一个下载任务需要配置对应一套下载参数request.agent.Config。本例中使用downloadConfig方法简单配置了下载文件的url，实际业务中请按实际情况按需配置。
-  const config: request.agent.Config = {
-    action: request.agent.Action.DOWNLOAD, // 配置任务选项，这里配置为下载任务
-    url: downloadUrl, // 配置下载任务url
-    overwrite: true, // 下载过程中路径已存在时的解决方案选择。true表示覆盖已存在的文件
-    method: 'GET', // HTTP标准方法。下载时，使用GET或POST。
-    saveas: './', // 这里'./'表示下载至应用当前缓存路径下。
-    mode: request.agent.Mode.BACKGROUND, // 任务模式设置后台任务。
-    gauge: true, // 后台任务的过程进度通知策略，仅应用于后台任务。true表示发出每个进度已完成或失败的通知。
-    retry: false // 默认为true，如果没有网络或者网络不满足时，会自动暂停waiting，等网络满足时进行一次重试。设置为false时，没网直接走失败回调
-  };
-  return config;
-}
+
 /**
  * 功能描述: 多文件下载监听在应用开发中是一个非常常见的需求。本示例将介绍如何使用request上传下载模块实现多文件下载监听，如监听每个文件下载任务的进度，任务暂停，下载完成等下载情况。
  *         每个应用最多支持创建10个未完成的任务，相关规格说明请参考request.agent.create。
@@ -64,10 +53,6 @@ function downloadConfig(downloadUrl: string): request.agent.Config {
 
 @Component
 export struct MultipleFilesDownloadComponent {
-  // 文件下载链接数组
-  private downloadUrlArray: string[] = ['https://gitee.com/openharmony/applications_app_samples/raw/master/code/Solutions/Shopping/OrangeShopping/feature/navigationHome/src/main/resources/base/media/favor_list_tea.png', 'https://gitee.com/openharmony/applications_app_samples/raw/master/code/Solutions/Shopping/OrangeShopping/feature/navigationHome/src/main/resources/base/media/favor_list_tree.png'];
-  // 文件下载配置数组
-  @State downloadConfigArray: request.agent.Config[] = [];
   // 是否全部开始下载
   @State isStartAllDownload: boolean = false;
   // 待下载任务数量
@@ -76,9 +61,8 @@ export struct MultipleFilesDownloadComponent {
   @State downloadFailCount: number = 0;
   // 分段按钮，仅用于ux展示
   @State tabOptions: SegmentButtonOptions = SegmentButtonOptions.tab({
-    buttons: [{ text: $r('app.string.multiple_files_download_file_upload') }, { text: $r('app.string.multiple_files_download_list') }, {
-      text: $r('app.string.multiple_files_download_album_backup')
-    }] as ItemRestriction<SegmentButtonTextItem>,
+    buttons: [{ text: $r('app.string.multiple_files_download_file_upload') }, { text: $r('app.string.multiple_files_download_list') },
+      { text: $r('app.string.multiple_files_download_album_backup') }] as ItemRestriction<SegmentButtonTextItem>,
     backgroundBlurStyle: BlurStyle.BACKGROUND_THICK,
     selectedFontColor: Color.White,
     selectedBackgroundColor: $r('app.color.multiple_files_download_selected_background_color'),
@@ -90,28 +74,69 @@ export struct MultipleFilesDownloadComponent {
   @State downloadPageOpacity: number = 1;
   // 下载列表内容使能控制。避免隐藏后还能点击
   @State isDownloadPageEnabled: boolean = true;
+  // 历史列表的显隐控制。
+  @State historyPageVisibility: Visibility = Visibility.None;
+  // 历史列表内容使其能控制。避免隐藏后还能点击
+  @State isHistoryPageEnabled: boolean = false;
+  // 点击历史列表tab时，控制下载列表相应的内容的显隐
+  @State downloadPageVisibility: Visibility = Visibility.Visible;
+  // 下载列表数据
+  @State downloadFileArray: downloadFilesData[] = [];
+  // 下载历史列表数据
+  @State historyList: downloadFilesData[] = [];
+
 
   // 当选择"下载列表"时,显示下载列表相应内容，选择其他选项时，不显示内容，仅用于ux展示
   onSelectedChange(): void {
+    // 显示下载列表内容
     if (this.tabSelectedIndexes[0] === 1) {
       this.downloadPageOpacity = 1;
       this.isDownloadPageEnabled = true;
-    }
-    else {
+      this.downloadPageVisibility = Visibility.Visible;
+      this.historyPageVisibility = Visibility.None;
+    } else if (this.tabSelectedIndexes[0] === 2) {
+      // 不显示下载列表相应内容,并不占位
+      this.isDownloadPageEnabled = false;
+      this.downloadPageVisibility = Visibility.None;
+      // 显示历史列表相应内容
+      this.historyPageVisibility = Visibility.Visible;
+      this.isHistoryPageEnabled = true;
+    } else {
       this.downloadPageOpacity = 0;
       this.isDownloadPageEnabled = false;
+      this.historyPageVisibility = Visibility.None;
+      this.isHistoryPageEnabled = false;
+    }
+    // 点击分段按钮时，若下载数量为0，重置是否全部开始下载按钮
+    if(this.downloadCount === 0) {
+      this.isStartAllDownload = false;
     }
   }
 
   // 下载信息初始化
   aboutToAppear(): void {
-    for (let i = 0; i < this.downloadUrlArray.length; i++) {
-      const config: request.agent.Config = downloadConfig(this.downloadUrlArray[i]);
-      // 下载配置存入数组
-      this.downloadConfigArray.push(config)
-    }
+    // 初始化下载列表
+    this.loadInitializationDataSource();
+
     // 下载数量，用于显示页面上下载队列数量
-    this.downloadCount = this.downloadUrlArray.length;
+    this.downloadCount = this.downloadFileArray.length;
+  }
+
+  // 读取historyDownloadResourceData.json中的数据源
+  loadInitializationDataSource() {
+    const context: Context = getContext(this);
+    // 读取historyDownloadResourceData.json中的数据
+    let jsonData: Uint8Array = context.resourceManager.getRawFileContentSync('historyDownloadResourceData.json');
+    // 将数据解码，转成字符串
+    let stringData: string = util.TextDecoder.create('utf-8').decodeToString(jsonData);
+    let data: [] = JSON.parse(stringData) as [];
+
+    for (let i = 0; i < data.length; i++) {
+      const downloadItemData = data[i] as downloadFilesData;
+      let downloadData: downloadFilesData = new downloadFilesData(downloadItemData.url, downloadItemData.fileStatus, downloadItemData.downloadTime);
+      // 将数据存入下载列表
+      this.downloadFileArray.push(downloadData);
+    }
   }
 
   build() {
@@ -147,6 +172,7 @@ export struct MultipleFilesDownloadComponent {
         }.width($r('app.string.multiple_files_download_row_width'))
       }
       .opacity(this.downloadPageOpacity)
+      .visibility(this.downloadPageVisibility)
       .enabled(this.isDownloadPageEnabled)
       .width($r('app.string.multiple_files_download_outer_row_width'))
 
@@ -157,23 +183,50 @@ export struct MultipleFilesDownloadComponent {
          * consumer/cn/doc/harmonyos-references/js-apis-request-0000001774281338#ZH-CN_TOPIC_0000001774281338__request
          * agentcreate10。
          */
-        ForEach(this.downloadConfigArray, (item: request.agent.Config) => {
+        ForEach(this.downloadFileArray, (item: downloadFilesData) => {
           ListItem() {
             // TODO 知识点：创建多个文件下载监听实例。单个文件下载监听只需要配置下载参数，创建下载任务，注册下载任务相关监听，启动下载任务即可实现。而要实现多文件下载监听，需要每个下载任务注册独立的下载监听回调。本例通过封装自定义组件FileDownloadItem，在每个FileDownloadItem中创建各自的下载任务和监听回调，从而实现多文件下载监听。
             FileDownloadItem({
-              downloadConfig: item, // 文件下载配置
+              fileDataInfo: item, // 文件下载配置
               isStartAllDownload: this.isStartAllDownload, // 是否全部开始下载
               downloadCount: this.downloadCount, // 待下载任务数量
-              downloadFailCount: this.downloadFailCount // 下载失败任务数量
+              downloadFailCount: this.downloadFailCount, // 下载失败任务数量
+              historyArray: this.historyList,
+              downloadFileArray: this.downloadFileArray // 下载文件数据源
             })
-          }.margin({ bottom: $r('app.integer.multiple_files_download_margin_bottom_eighteen') })
+          }
+          .margin({ bottom: $r('app.integer.multiple_files_download_margin_bottom_eighteen') })
         }, (item: request.agent.Config) => JSON.stringify(item))
       }
       .opacity(this.downloadPageOpacity)
+      .visibility(this.downloadPageVisibility)
       .enabled(this.isDownloadPageEnabled)
       .width($r('app.string.multiple_files_download_list_width'))
-      .height($r('app.string.multiple_files_download_row_height'))
+      .height($r('app.string.multiple_files_download_list_height'))
       .margin({ top: $r('app.integer.multiple_files_download_margin_top_thirty') })
-    }.padding($r('app.integer.multiple_files_download_padding_fifteen')).focusable(false) // 避免SegmentButton组件在Navigator路由页面中获焦显示多余的选中框
+
+      // 下载历史列表
+      Column() {
+        List() {
+          ForEach(this.historyList, (item: downloadFilesData) =>{
+            ListItem() {
+              HistoryItem({
+                FileInfo: item,
+                downloadCount: this.downloadCount, // 待下载任务数量
+                historyArray: this.historyList,
+                downloadFileArray: this.downloadFileArray // 下载文件数据源
+              })
+            }
+          })
+        }
+      }
+      .visibility(this.historyPageVisibility)
+      .enabled(this.isHistoryPageEnabled)
+      .width($r('app.string.multiple_files_download_outer_row_width'))
+      .height($r('app.string.multiple_files_download_list_height'))
+      .margin({ top: $r('app.integer.multiple_files_download_margin_top_thirty') })
+
+    }.padding($r('app.integer.multiple_files_download_padding_fifteen'))
+    .focusable(false) // 避免SegmentButton组件在Navigator路由页面中获焦显示多余的选中框
   }
 }
