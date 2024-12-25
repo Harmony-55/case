@@ -17,6 +17,7 @@
 /**
  * IDataSource处理数据监听的基本实现
  */
+import { VideoBuilder } from '../model/DataModel';
 export abstract class BasicDataSource implements IDataSource {
   private listeners: DataChangeListener[] = [];
 
@@ -69,5 +70,30 @@ export abstract class BasicDataSource implements IDataSource {
     this.listeners.forEach((listener: DataChangeListener) => {
       listener.onDataDelete(index);
     })
+  }
+}
+export class VideoNew extends BasicDataSource {
+  videoNew: Array<VideoBuilder> = [];
+
+  // // 获取数组长度
+  public totalCount(): number {
+    return this.videoNew.length;
+  }
+
+  // 获取指定索引数据
+  public getData(index: number): VideoBuilder {
+    return this.videoNew[index];
+  }
+
+  // 改变单个数据
+  public addData(index: number, data: VideoBuilder): void {
+    this.videoNew.splice(index, 0, data);
+    this.notifyDataAdd(index);
+  }
+
+  // 添加数据
+  public pushData(data: VideoBuilder): void {
+    this.videoNew.push(data);
+    this.notifyDataAdd(this.videoNew.length - 1);
   }
 }
