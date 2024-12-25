@@ -37,6 +37,11 @@ export struct CommentDialog {
     logger.info(TAG, `ndDialogHeight = ${this.ndDialogHeight}`);
   }
 
+  aboutToDisappear(): void {
+    // 关闭事件监听
+    emitter.off(4);
+  }
+
   listenBackPress() {
     let innerEvent: emitter.InnerEvent = {
       eventId: 4

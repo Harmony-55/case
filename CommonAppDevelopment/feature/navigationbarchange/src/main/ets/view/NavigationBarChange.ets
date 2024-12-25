@@ -108,6 +108,7 @@ export struct NavigationBarChangeView {
             .margin({bottom: $r('app.integer.navigationbarchange_bottom_interval_five')})
 
         }
+        .id('navigation_bar_change_content')
         .width($r('app.string.navigationbarchange_width_and_height_ninety_two_percent'))
       }
       .width($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
@@ -131,6 +132,7 @@ export struct NavigationBarChangeView {
       // 添加置顶状态栏
       Header({headOpacity: this.opacityDefaultValue, titleBackgroundColor: $r('app.color.navigationbarchange_transparent_color'), isTop: true});
     }
+    .id('navigation_bar_change_page')
     .width($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
     .height($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
     .backgroundColor($r('app.color.navigationbarchange_mine_background'))
@@ -192,6 +194,7 @@ struct  Header{
       .margin({right: $r('app.integer.navigationbarchange_right_interval_value')})
       .width($r('app.string.navigationbarchange_width_and_height_thirty_percent'))
     }
+    .id('navigation_bar_change_title_button')
     .opacity(this.headOpacity)
     .height($r('app.integer.navigationbarchange_width_and_height_sixty'))
     .width($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))

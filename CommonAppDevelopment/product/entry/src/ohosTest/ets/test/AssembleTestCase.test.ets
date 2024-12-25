@@ -56,6 +56,8 @@ import pageLoadingTest from './feature/PageLoading.test';
 import nativeProgressNotifyTest from './feature/NativeProgressNotify.test';
 import clickAnimationTest from './feature/ClickAnimation.test';
 import collapseMenuTest from './feature/CollapseMenu.test'
+import decompressFileTest from './feature/DecompressFile.test';
+import handWritingToImageTest from './feature/HandWritingToImage.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
@@ -63,6 +65,10 @@ import collapseMenuTest from './feature/CollapseMenu.test'
 export default function assembleTestCase() {
   //折叠面板案例
   collapseMenuTest()
+  // 手写绘制及保存图片案例
+  handWritingToImageTest();
+  // Worker子线程中解压文件案例
+  decompressFileTest();
   // 点击图标动画效果实现案例
   clickAnimationTest();
   // 在Native侧实现进度通知功能

@@ -16,6 +16,7 @@
 import { inputMethod } from '@kit.IMEKit';
 import { VerifyCodeConstants } from '../constants/VerifyCodeConstants';
 import { logger } from '../utils/Logger';
+import { emitter } from '@kit.BasicServicesKit';
 
 @Extend(Text)
 function verifyCodeUnitStyle() {
@@ -40,6 +41,8 @@ struct VerifyCodeComponentWithoutCursor {
   @State codeText: string = "";
   private readonly verifyID: string = "verifyCodeComponent";
   private inputController: inputMethod.InputMethodController = inputMethod.getController();
+  // 监听键盘弹出收起状态
+  @State isKeyboardShow: boolean = false;
   private verifyCodeLength: number = 6;
   private isListen: boolean = false;
   private textConfig: inputMethod.TextConfig = {
@@ -49,16 +52,42 @@ struct VerifyCodeComponentWithoutCursor {
     },
   };
   private codeIndexArray: Array<number> = Array.from([0, 1, 2, 3, 4, 5]);
+  // 注册路由返回函数，案例插件不触发
+  popRouter: () => void = () => {};
+
+  aboutToAppear(): void {
+    // 注册返回监听，包括点击手机返回键返回与侧滑返回
+    this.listenBackPress();
+  }
 
   async attachAndListen(): Promise<void> {
     focusControl.requestFocus(this.verifyID);
     await this.inputController.attach(true, this.textConfig);
     logger.info("attached");
     this.listen();
+    this.isKeyboardShow = true;
+  }
+
+  listenBackPress() {
+    let innerEvent: emitter.InnerEvent = {
+      eventId: 5
+    };
+    // 收到eventId为5的事件后执行回调函数
+    emitter.on(innerEvent, () => {
+      if (this.isKeyboardShow) {
+        // 退出文本编辑状态
+        this.inputController.hideTextInput();
+        this.isKeyboardShow = false;
+      } else {
+        this.popRouter();
+      }
+    });
   }
 
   aboutToDisappear(): void {
     this.off();
+    // 关闭事件监听
+    emitter.off(5);
   }
 
   /**
@@ -79,6 +108,7 @@ struct VerifyCodeComponentWithoutCursor {
     logger.info("detached");
     // 退出文本编辑状态
     this.inputController.hideTextInput();
+    this.isKeyboardShow = false;
   }
 
   /**
@@ -147,9 +177,10 @@ struct VerifyCodeComponentWithoutCursor {
  */
 @Component
 export struct VerifyCodeViewComponent {
+  popRouter: () => void = () => {};
   build() {
     Column() {
-      VerifyCodeComponentWithoutCursor()
+      VerifyCodeComponentWithoutCursor({ popRouter: this.popRouter })
     }
     .height('100%')
     .width('100%')

@@ -40,7 +40,7 @@ export default function collapseMenuTest() {
     await driver.assertComponentExist(ON.text('性能文章'))
     let articleTabButton = await driver.findComponent(ON.text('性能文章'));
     await articleTabButton.click();
-    await driver.delayMs(500);
+    await driver.delayMs(1000);
 
     //展开父级菜单
     await driver.assertComponentExist(ON.text('减少卡顿丢帧'))
