@@ -57,11 +57,14 @@ import nativeProgressNotifyTest from './feature/NativeProgressNotify.test';
 import clickAnimationTest from './feature/ClickAnimation.test';
 import decompressFileTest from './feature/DecompressFile.test';
 import handWritingToImageTest from './feature/HandWritingToImage.test';
+import addressExchange from './feature/AddressExchange';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  // 地址交换动画案例
+  addressExchange();
   // 手写绘制及保存图片案例
   handWritingToImageTest();
   // Worker子线程中解压文件案例
