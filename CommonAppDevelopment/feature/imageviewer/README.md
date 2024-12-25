@@ -12,7 +12,7 @@
 
 ### 效果图预览
 
-![demo](../../product/entry/src/main/resources/base/media/image_viewer.gif)
+![demo](../../product/entry/src/main/resources/base/media/picturepreview_example.gif)
 
 ### 实现思路
 
