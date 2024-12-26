@@ -43,6 +43,7 @@ export struct OneMoment {
             .fontFamily($r('app.string.list_slide_to_history_harmony_hei_ti'))
             .fontWeight(FontWeight.Medium)
           Text(this.moment.text)
+            .id('list_slide_text')
             .fontSize($r('app.integer.list_slide_to_history_userText_fontSize'))
             .fontColor($r('app.color.list_slide_to_history_title_font_color'))
             .lineHeight($r('app.integer.list_slide_to_history_userText_line_height'))
