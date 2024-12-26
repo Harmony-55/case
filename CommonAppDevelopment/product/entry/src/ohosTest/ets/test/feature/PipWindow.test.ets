@@ -18,11 +18,13 @@ import { Driver, ON } from '@ohos.UiTest';
 import { logger } from '@ohos/base';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 import { emitter } from '@kit.BasicServicesKit';
+import exit from '../common/Exit.test';
 
 const CASE: string = 'PipWindow'; // 案例名称
 const TAG: string = '[PipWindow_Test]';
 const NETWORK_DELAY_MS: number = 4000; // 当网络状态不好时，等待四秒延时
 const DELAY_MS: number = 500; // 指定500ms的延迟
+const CASE_NANE: string = '视频悬浮窗'; // 案例中文名称
 
 /**
  * 【视频悬浮窗】自动化测试用例（注：目前测试框架暂不支持测试画中画相关功能，画中画部分需要手动测试）
@@ -35,7 +37,7 @@ const DELAY_MS: number = 500; // 指定500ms的延迟
  */
 export default function pipWindowTest() {
   // 引入common文件中通用脚本
-  searchCaseClickIn('视频悬浮窗');
+  searchCaseClickIn(CASE_NANE);
   let driver = Driver.create();
   let pipWindow_isPlaying: boolean = false;
   emitter.on({
@@ -115,9 +117,12 @@ export default function pipWindowTest() {
     // 开始的滑动的起始点为rect.right - 100,rect.bottom - 200),结束点为(rect.right - 100,rect.bottom - 700)，指的是从距离视频播放页面最右边100vp的地方开始向上滑动500vp。1000指的是滑动速率。
     await driver.swipe(rect.right - 100, rect.bottom - 200, rect.right - 100, rect.bottom - 700, 1000);
     await driver.delayMs(DELAY_MS);
-    // 退出页面
-    await driver.pressBack();
     done();
   })
+
+  /**
+   * 退出案例
+   */
+  exit(CASE_NANE)
 
 }

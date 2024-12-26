@@ -100,6 +100,7 @@ export struct SecondFloor {
               }
             }
           }
+          .id('loading')
           .justifyContent(FlexAlign.Center)
           .alignItems(VerticalAlign.Center)
           .width($r('app.string.second_floor_full_size'))
@@ -347,6 +348,7 @@ export struct SecondFloor {
       // 搜索、查询
       this.mainPageSearch();
     }
+    .id('mainPageTitle')
     .backgroundColor("#EDEDED")
     .width($r('app.string.second_floor_full_size'))
     .height($r('app.integer.second_floor_main_page_title_height'))
@@ -405,6 +407,7 @@ export struct SecondFloor {
       })
       .edgeEffect(EdgeEffect.None)
     }
+    .id('userInfo')
   }
 
   /**
