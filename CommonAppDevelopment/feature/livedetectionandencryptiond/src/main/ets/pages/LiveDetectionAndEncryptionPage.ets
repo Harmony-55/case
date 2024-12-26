@@ -56,16 +56,16 @@ export struct LiveDetectionAndEncryptionPage {
   aboutToAppear() {
     StartFacialRecognition.getDetectionResultInfo().then((data: interactiveLiveness.InteractiveLivenessResult) => {
       if (data.mPixelMap !== undefined) {
+        promptAction.showToast({
+          message: $r('app.string.decryption_image_prompt_action_success_message'),
+          duration: promptActionDuration
+        });
         const imagePackerApi = image.createImagePacker();
         let packOpts: image.PackingOption = { format: 'image/jpeg', quality: 60 };
         imagePackerApi.packing(data.mPixelMap, packOpts).then(async (data: ArrayBuffer) => {
           // data 为打包获取到的文件流，写入文件保存即可得到一张图片
           this.encodeAndUpload(arrayBufferToBase64(data));
         })
-        promptAction.showToast({
-          message: $r('app.string.decryption_image_prompt_action_success_message'),
-          duration: promptActionDuration
-        });
       } else {
         promptAction.showToast({
           message: $r('app.string.decryption_image_prompt_action_fail_message'),
