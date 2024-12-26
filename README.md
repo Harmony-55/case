@@ -105,6 +105,12 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 **下面是详细的案例列表：**
 
+#### 169.网络状态监听案例（1227更新）
+
+本示例展示如何使用[网络连接管理](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-net-connection-V5)接口监听网络状态，实现视频根据不同网络修改播放状态的功能。[详细说明文档](./CommonAppDevelopment/feature/networkstatusobserver/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/network_status_observer.gif" width="200">
+
 #### 168.直播界面双击效果动画实现案例（1219更新）
 
 本示例展示了如何通过使用[LazyForEach](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-rendering-control-lazyforeach-V5)和[组件内转场 (transition)](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-transition-animation-component-V5)实现双击或连续快速点击时的图标动画效果，增强用户交互体验。每次用户双击或连续快速点击特定区域时，都会动态显示图标并带有生动的动画效果，如图标放大淡出或向上移动淡出等。[详细说明文档](./CommonAppDevelopment/feature/clickanimation/README.md)
