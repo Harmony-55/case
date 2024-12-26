@@ -14,4 +14,8 @@
  */
 export { BottomDrawerSlideCase } from './src/main/ets/view/BottomDrawerSlideCase';
 
+export { BottomDrawer } from './src/main/ets/utils/BottomDrawer';
+
+export { BottomDrawerHeight } from './src/main/ets/model/DataType';
+
 export * from './src/main/ets/generated/RouterBuilder';
