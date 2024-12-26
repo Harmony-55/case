@@ -61,6 +61,7 @@ export struct HandleTabsComponent {
                 .backgroundColor($r('app.color.handletabs_handle_tabs_third_black'))
             }
           }
+          .id('add_tabs')
         })
       }
       .columnsTemplate('1fr 1fr 1fr 1fr')
