@@ -19,6 +19,7 @@ import { promptAction } from '@kit.ArkUI';
 import { NewsItem, NEWS_LIST_DATA } from '../model/NewsItemModel';
 import { NewsListDataSource } from '../model/NewsListDataSource';
 import hilog from '@ohos.hilog';
+import { emitter } from '@kit.BasicServicesKit';
 
 const FIRST_INDEX: number = 0; // 第一个index标志位
 const MAX_LINES: number = 1; // 文本最大行数
@@ -145,10 +146,10 @@ export struct XComponentVideo {
 
   // 视频信息上报函数
   async setSourceInfo(): Promise<void> {
+    this.isLoadingVideo = false; // 视频未加载完成
+    this.isLoading = true; // 加载动画继续加载
     // 时间上报函数
     this.avPlayer.on('timeUpdate', (time: number) => {
-      logger.info('timeUpdate called: time is :' + time);
-      logger.info('timeUpdate called: currentTime is :' + this.avPlayer.currentTime);
       this.callbackTimeUpdate(time);
     });
     // 音量变化回调函数
@@ -218,6 +219,8 @@ export struct XComponentVideo {
         // 资源初始化，avplayer设置播放源后触发该状态上报
         case 'initialized':
           logger.info('state initialized called');
+          this.isLoadingVideo = false; // 视频未加载完成
+          this.isLoading = true; // 加载动画继续加载
           this.setSurfaceID(); // 设置显示画面，当播放的资源为纯音频时无需设置
           this.avPlayer.prepare(); // 进入准备状态
           break;
@@ -229,7 +232,6 @@ export struct XComponentVideo {
           this.isLoadingVideo = true; // 视频加载完成
           // 在屏幕中间的视频开始播放
           if (this.centerIndex === this.index) {
-            this.isPlaying = true;
             this.avPlayer.play();
           }
           break;
@@ -237,10 +239,19 @@ export struct XComponentVideo {
         case 'playing':
           this.flag = true; // 视频准备完毕
           this.isLoading = false; // 取消加载
+          this.isPlaying = true; // 视频开始播放
           logger.info('state playing called');
+          emitter.emit({ eventId: 1, priority: 0 }, {
+            data: {
+              videoListAutoplay_centerIndex: this.centerIndex,
+              videoListAutoplay_index: this.index,
+              videoListAutoplay_isPlaying: this.isPlaying
+            }
+          })
           break;
         // 暂停状态
         case 'paused':
+          this.isPlaying = false; // 视频暂停播放
           logger.info('state paused called');
           break;
         // 播放至结尾状态
@@ -250,6 +261,7 @@ export struct XComponentVideo {
           break;
         // 停止状态
         case 'stopped':
+          this.isPlaying = false; // 视频暂停播放
           logger.info('state stopped called');
           break;
         // 销毁状态，销毁与当前AVPlayer关联的播放引擎，无法再进行状态转换
@@ -282,6 +294,13 @@ export struct XComponentVideo {
       if (this.centerIndex === this.index) {
         this.isPlaying = true;
         this.getPlay();
+        emitter.emit({ eventId: 1, priority: 0 }, {
+          data: {
+            videoListAutoplay_centerIndex: this.centerIndex,
+            videoListAutoplay_index: this.index,
+            videoListAutoplay_isPlaying: this.isPlaying
+          }
+        })
       } else {
         this.isPlaying = false;
         this.getPause();
@@ -356,10 +375,12 @@ export struct XComponentVideo {
           })
           .visibility(this.centerIndex === this.index && this.isPlaying ? Visibility.Hidden : Visibility.Visible)
           .onClick(() => {
-            this.isPlaying = !this.isPlaying
+            if (this.centerIndex === this.index) {
+              this.isPlaying = !this.isPlaying;
+            }
             if (this.index === FIRST_INDEX || this.index === this.arrayLength) {
-              this.imageChange = false
-              this.startOrEnd = false
+              this.imageChange = false;
+              this.startOrEnd = false;
             }
           })
           .zIndex(2)
