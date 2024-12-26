@@ -33,8 +33,20 @@
       "value": "该功能暂未开发"
     },
     {
-      "name": "bottomdrawerslidecase_one_hundred_percent",
+      "name": "bottom_drawer_slide_full_percent",
       "value": "100%"
+    },
+    {
+      "name": "bottom_drawer_slide_40_percent",
+      "value": "40%"
+    },
+    {
+      "name": "bottom_drawer_slide_80_percent",
+      "value": "80%"
+    },
+    {
+      "name": "bottom_drawer_slide_90_percent",
+      "value": "90%"
     }
   ]
 }
