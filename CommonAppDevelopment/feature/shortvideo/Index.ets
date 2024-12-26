@@ -13,5 +13,8 @@
  * limitations under the License.
  */
 
+export { VideoSwiper } from './src/main/ets/utils/VideoSwiper';
+
+export { VideoBuilder } from './src/main/ets/model/DataModel';
 
 export * from './src/main/ets/generated/RouterBuilder';
