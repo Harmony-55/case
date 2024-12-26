@@ -109,6 +109,7 @@ export struct VideoListAutoplayComponent {
           promptAction.showToast({ message: $r("app.string.video_list_autoplay_toast_tips") });
         })
     }
+    .id('customSearch')
     .padding({ top: px2vp(this.avoidAreaTopToModule) })
     .backgroundColor($r('sys.color.ohos_id_color_sub_background'))
     .clip(false)
@@ -146,6 +147,7 @@ export struct VideoListAutoplayComponent {
       .edgeEffect(EdgeEffect.Spring) // 边缘效果设置为Spring
       .width($r('app.string.video_list_autoplay_lazy_foreach_list_page_list_width'))
     }
+    .id('lazyForEachListPage')
     .width($r('app.string.video_list_autoplay_lazy_foreach_list_page_width'))
     .height($r('app.string.video_list_autoplay_lazy_foreach_list_page_width'))
     .padding({ top: $r('app.integer.video_list_autoplay_lazy_foreach_list_page_list_padding_top') })
