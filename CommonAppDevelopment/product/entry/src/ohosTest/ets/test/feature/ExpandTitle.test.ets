@@ -1,6 +1,7 @@
 import searchCaseClickIn from "../common/SearchCaseClickIn.test";
 import { Driver, ON, UiDirection } from "@kit.TestKit";
 import { it } from "@ohos/hypium";
+import { Point } from "@ohos.UiTest";
 
 /**
  * 【标题下拉案例】自动化测试用例
@@ -23,7 +24,8 @@ export function expandTitleTest() {
     const beforeTitle = await driver.findComponent(ON.id("title"));
     const beforeBounds = await beforeTitle.getBounds();
     const beforeHeight = Number.parseInt((beforeBounds.bottom - beforeBounds.top).toString());
-    await driver.swipe(500, 800, 500, 830, 200);
+    await driver.swipe(500, 600, 500, 600 + Number.parseInt(vp2px(7).toString()), 200);
+    // console.log(`zhangzihang gestureOffset: ${Number.parseInt(vp2px(10).toString())}`)
     await driver.delayMs(1000);
     const afterTitle = await driver.findComponent(ON.id("title"));
     const afterBounds = await afterTitle.getBounds();
@@ -44,7 +46,7 @@ export function expandTitleTest() {
     const beforeTitle = await driver.findComponent(ON.id("title"));
     const beforeBounds = await beforeTitle.getBounds();
     const beforeHeight = Number.parseInt((beforeBounds.bottom - beforeBounds.top).toString());
-    await driver.swipe(500, 800, 500, 850, 200);
+    await driver.swipe(500, 800, 500, 800 + Number.parseInt(vp2px(20).toString()), 200);
     await driver.delayMs(1000);
     const afterTitle = await driver.findComponent(ON.id("title"));
     const afterBounds = await afterTitle.getBounds();
@@ -57,6 +59,7 @@ export function expandTitleTest() {
 
   it("返回主页面", 0, async (done: Function)=>{
     await driver.pressBack();
+    await driver.delayMs(1000);
     done();
   })
 }
