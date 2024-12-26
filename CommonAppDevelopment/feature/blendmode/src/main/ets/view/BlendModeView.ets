@@ -110,6 +110,7 @@ struct PendantDisplay {
           .width($r('app.integer.blend_mode_avatar_image_size'))
           .height($r('app.integer.blend_mode_avatar_image_size'))
           .borderRadius($r('app.integer.blend_mode_avatar_image_border_radius'))
+          .id('pendant_' + this.currentIndex)
           .blendMode(this.currentBlendMode, BlendApplyType.OFFSCREEN) // TODO:知识点:将当前控件的内容（包含子节点内容）与下方画布（可能为离屏画布）已有内容进行混合
       }
       .width($r('app.integer.blend_mode_avatar_image_size'))

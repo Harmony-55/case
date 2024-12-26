@@ -298,8 +298,10 @@ export struct VideoSwiper {
                   item.play = true;
                   this.playBoo = true;
                 })
+                .id('pause_icon')
             }
           }.width('100%').height('100%').padding($r("app.integer.shortvideo_stack_padding"))
+          .id("short_video_" + index)
         }, (item: VideoData) => JSON.stringify(item))
       }
       .index(videoIndex) // 设置当前在容器中显示的子组件的索引值
