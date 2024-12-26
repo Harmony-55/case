@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 import { GestureGroupExample } from './pages/Index'
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from 'routermodule/Index';
 
 @AppRouter({ name: "voicerecordynamiceffect/GestureGroupComponent" })
 @Component

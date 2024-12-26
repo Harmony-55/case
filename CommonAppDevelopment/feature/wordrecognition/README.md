@@ -40,9 +40,9 @@
 
 ### 模块依赖
 
-[@ohos/routermodule(动态路由)](../../common/routermodule)
+[routermodule(动态路由)](../../common/routermodule)
 
 ### 参考资料
 
 [enableDataDetector属性](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-text-0000001821000881#ZH-CN_TOPIC_0000001821000881__%E5%B1%9E%E6%80%A7)
-[@ohos/LazyForEach](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-rendering-control-lazyforeach-0000001820879609)
+[LazyForEach](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-rendering-control-lazyforeach-0000001820879609)

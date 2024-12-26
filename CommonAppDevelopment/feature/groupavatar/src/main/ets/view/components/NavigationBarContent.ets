@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { DynamicsRouter } from '@ohos/dynamicsrouter';
+import { DynamicsRouter } from 'routermodule';
 
 /**
  * 顶部导航栏

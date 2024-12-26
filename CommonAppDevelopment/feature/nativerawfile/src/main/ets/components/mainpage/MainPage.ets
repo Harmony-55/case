@@ -23,7 +23,7 @@
 
 import promptAction from '@ohos.promptAction';
 import nativeRawfileApi from 'libnativerawfileapi.so';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from 'routermodule/Index';
 
 let rawfileTotalContent: string = "";
 

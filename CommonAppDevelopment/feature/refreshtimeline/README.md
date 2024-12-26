@@ -123,12 +123,12 @@ onAreaChange回调监听接口: 组件位置变化时，每一帧都会触发回
 
 [**utils**](../../common/utils)
 
-[@ohos/routermodule(动态路由)](../../common/routermodule)
+[routermodule(动态路由)](../../common/routermodule)
 
 ### 参考资料
 
 [List 组件](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-container-list-0000001862607449)
 
-[@ohos/PullToRefresh 组件](https://gitee.com/openharmony-sig/PullToRefresh)
+[PullToRefresh 组件](https://gitee.com/openharmony-sig/PullToRefresh)
 
 [onAreaChange 事件](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-universal-component-area-change-event-0000001862687529)

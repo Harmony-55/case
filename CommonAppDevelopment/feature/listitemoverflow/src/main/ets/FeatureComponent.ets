@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter, DynamicsRouter } from 'routermodule/Index';
 import { AboutMeComponent } from "./pages/AboutMe";
 
 

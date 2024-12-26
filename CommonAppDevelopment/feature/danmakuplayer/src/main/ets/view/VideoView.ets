@@ -17,7 +17,7 @@ import { BaseVideoPlayer, GlobalContext, StandardGSYVideoModel, } from '@ohos/gs
 import window from '@ohos.window';
 import display from '@ohos.display';
 import { DanmakuVideoPlayer } from '../model/DanmakuVideoPlayer';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from 'routermodule/Index';
 
 // 当前屏幕方向
 export enum Directions { HORIZONTAL, VERTICAL };

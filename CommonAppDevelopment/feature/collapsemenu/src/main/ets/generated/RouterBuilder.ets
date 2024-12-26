@@ -14,7 +14,7 @@
  */
 
 // auto-generated
-import { DynamicsRouter, AppRouterInfo } from '@ohos/dynamicsrouter/Index';
+import { DynamicsRouter, AppRouterInfo } from 'routermodule/Index';
 import { ArticleWebComponent } from '../model/articleWebComponent'
 
 @Builder

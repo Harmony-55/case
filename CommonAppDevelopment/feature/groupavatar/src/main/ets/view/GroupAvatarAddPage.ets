@@ -17,8 +17,8 @@ import { NavigationBarContent } from './components/NavigationBarContent';
 import { PersonContent } from './components/PersonContent';
 import { image } from '@kit.ImageKit';
 import { PersonData, SessionData } from '../datasource/GroupAvatarModel';
-import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
-import { logger } from '@ohos/base/src/main/ets/log/Logger';
+import { AppRouter, DynamicsRouter } from 'routermodule/Index';
+import { logger } from 'utils/src/main/ets/log/Logger';
 
 /**
  * 发起群聊页面，包含导航栏、搜索组件（包含群成员列表）、好友列表、底部自定义按钮

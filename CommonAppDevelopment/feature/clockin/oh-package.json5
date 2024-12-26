@@ -6,5 +6,5 @@
   "author": "",
   "license": "Apache-2.0",
   "dependencies": {
-    "@ohos/dynamicsrouter": "file:../../common/routermodule"}
+    "routermodule": "file:../../common/routermodule"}
 }

@@ -19,21 +19,21 @@ import Want from '@ohos.app.ability.Want';
 import window from '@ohos.window';
 import ConfigurationConstant from '@ohos.app.ability.ConfigurationConstant';
 // 基础公共工具类base，主要包括日志打印和主页列表数据类型以及控制器
-import { logger } from '@ohos/base/Index';
+import { logger } from 'utils/Index';
 import { Configuration } from '@ohos.app.ability.Configuration';
 import display from '@ohos.display';
 import { BusinessError } from '@ohos.base';
 // 日期数据持久化数据模块
-import { DataManager, DateModel } from '@ohos/customcalendarpickerdialog/Index';
+import { DataManager, DateModel } from 'customcalendarpickerdialog/Index';
 import webview from '@ohos.web.webview';
 
 // 引用异常处理模块
-import { eventSubscription } from '@ohos/applicationexception/Index';
-import { preloadSOByTaskPool } from '@ohos/nativerawfile/Index';
+import { eventSubscription } from 'applicationexception/Index';
+import { preloadSOByTaskPool } from 'nativerawfile/Index';
 
-import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { DynamicsRouter } from 'routermodule/Index';
 
-import { GlobalContext } from '@ohos/danmakuflamemaster';
+import { GlobalContext } from 'danmakuflamemaster';
 
 const TAG = 'EntryAbility'
 // 资源异常枚举

@@ -14,7 +14,7 @@
  */
 
 import { TakeTaxiPageCommonConstants, CommonConstants } from '../model/CommonConstants';
-import { logger } from '@ohos/utils';
+import { logger } from 'utils';
 import { display } from '@kit.ArkUI';
 import promptAction from '@ohos.promptAction';
 

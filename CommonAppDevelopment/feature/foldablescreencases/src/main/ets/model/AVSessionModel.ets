@@ -18,7 +18,7 @@ import { backgroundTaskManager } from '@kit.BackgroundTasksKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { wantAgent, WantAgent } from '@kit.AbilityKit';
 import { image } from '@kit.ImageKit';
-import { logger } from '@ohos/utils';
+import { logger } from 'utils';
 import { MusicModel } from './MusicModel';
 import CommonConstants from '../common/constants/CommonConstants';
 import { util } from '@kit.ArkTS';

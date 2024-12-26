@@ -18,7 +18,7 @@ import { readFileSync, constants } from "node:fs";
 import ts, { StringLiteral } from "typescript";
 import Handlebars from "handlebars";
 import { accessSync, existsSync, mkdirSync, readdirSync, writeFileSync } from "fs";
-import { HvigorNode, HvigorPlugin } from "@ohos/hvigor";
+import { HvigorNode, HvigorPlugin } from "hvigor";
 import { json } from "stream/consumers";
 
 const PLUGIN_ID = "etsGeneratorPlugin";

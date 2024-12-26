@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from 'routermodule/Index';
 import { TabletTitle, WebTab } from '../components/TitleBar';
 import { Browser } from '../components/Browser';
 

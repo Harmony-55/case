@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { AppRouter } from "@ohos/dynamicsrouter";
+import { AppRouter } from "routermodule";
 import { ImageDepthCopyComponent } from "./view/ImageDepthCopy";
 
 @AppRouter({ name: "imagedepthcopy/ImageDepthCopy" })

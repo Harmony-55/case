@@ -14,7 +14,7 @@
  */
 
 import promptAction from '@ohos.promptAction';
-import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { DynamicsRouter } from 'routermodule/Index';
 import { AccountLogin } from './AccountLogin';
 
 const PHONE_NUMBER_LENGTH = 11; // 最大输入字符数

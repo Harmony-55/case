@@ -26,14 +26,14 @@
 
    ```json5
    "dependencies": {
-     "@ohos/compressfile": "har包地址"
+     "compressfile": "har包地址"
    }
    ```
 
 2. ets文件import自定义视图实视频悬浮窗组件
 
    ```ts
-   import { PipWindowComponent } from '@ohos/pipwindow';
+   import { PipWindowComponent } from 'pipwindow';
    ```
 
 ### 快速使用
@@ -355,7 +355,7 @@ pipwindow                                   // har类型
 
 ### 模块依赖
 
-[@ohos/routermodule(动态路由)](../../common/routermodule)
+[routermodule(动态路由)](../../common/routermodule)
 
 ### 参考资料
 

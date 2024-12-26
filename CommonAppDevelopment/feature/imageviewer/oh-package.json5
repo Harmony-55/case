@@ -8,6 +8,6 @@
   "version": "1.0.0",
   "dynamicDependencies": {},
   "dependencies": {
-    "@ohos/dynamicsrouter": "file:../../common/routermodule"
+    "routermodule": "file:../../common/routermodule"
   }
 }

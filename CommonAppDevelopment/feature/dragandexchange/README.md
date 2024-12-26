@@ -67,7 +67,7 @@
 
 ### 模块依赖
 
-[@ohos/routermodule(动态路由)](../../common/routermodule)
+[routermodule(动态路由)](../../common/routermodule)
 
 ### 工程结构&模块类型
 
