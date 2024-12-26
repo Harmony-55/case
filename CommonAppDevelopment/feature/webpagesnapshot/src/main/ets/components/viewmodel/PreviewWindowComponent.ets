@@ -161,6 +161,7 @@ export struct PreviewWindowComponent {
             duration: Constants.ANIMATE_DURATION,
             curve: Curve.Friction
           })
+          .id('web_page_snap_shot_preview_component')
           .onClick(() => {
             // 点击打开预览大窗
             if (!this.showPreview) {

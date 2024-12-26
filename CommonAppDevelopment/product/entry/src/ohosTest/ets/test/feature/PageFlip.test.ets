@@ -212,42 +212,8 @@ export default function pageFlipTest() {
     // 判断是否成功点击左翻页
     await driver.assertComponentExist(ON.id('pageIndex1'));
 
-    // 点击中间1/3区域弹出菜单
-    await driver.click(middPointx, middPointy);
-    await driver.delayMs(1000);
-
     logger.info(TAG, `${CASE}_覆盖翻页模式 end`);
 
-    done();
-  })
-
-  /**
-   * 关联用例: 文本朗读。
-   * 执行步骤:
-   * 1. 弹出菜单，点击设置按钮。
-   * 2. 点击文本朗读按钮朗读控件起播，拉起播放器面板并开始播放。
-   */
-  it('文本朗读', 0, async (done: Function) => {
-    let isTextReader: boolean = false;
-    emitter.on({
-      eventId: 0, priority: 0
-    }, (data: emitter.EventData) => {
-      isTextReader = data.data?.isTextReader;
-    })
-
-    // 点击设置按钮
-    let clickSetting = await driver.findComponent(ON.id('setting'));
-    await clickSetting.click();
-    await driver.delayMs(1000);
-
-    // 点击文本朗读按钮
-    let clickFontSize = await driver.findComponent(ON.id('textReading'));
-    await clickFontSize.click();
-    logger.info(TAG, `${CASE}_点击文本阅读按钮`);
-    await driver.delayMs(1000);
-
-    // 判断是否点击文本阅读按钮拉起朗读面板
-    expect(isTextReader).assertEqual(true);
     done();
   })
 
@@ -405,6 +371,48 @@ export default function pageFlipTest() {
     await driver.delayMs(2000);
     done();
   })
+
+  /**
+   * 关联用例: 文本朗读。
+   * 执行步骤:
+   * 1. 弹出菜单，点击设置按钮。
+   * 2. 点击文本朗读按钮朗读控件起播，拉起播放器面板并开始播放。
+   */
+  it('文本朗读', 0, async (done: Function) => {
+    let isTextReader: boolean = false;
+    emitter.on({
+      eventId: 0, priority: 0
+    }, (data: emitter.EventData) => {
+      isTextReader = data.data?.isTextReader;
+    })
+
+    // 获取设备的大小
+    let size = await driver.getDisplaySize();
+    const middPointx = size.x / 2;
+    const middPointy = size.y / 2;
+
+    // 点击中间1/3区域弹出菜单
+    await driver.click(middPointx, middPointy);
+    await driver.delayMs(1000);
+
+    // 点击设置按钮
+    let clickSetting = await driver.findComponent(ON.id('setting'));
+    await clickSetting.click();
+    await driver.delayMs(1000);
+
+    // 点击文本朗读按钮
+    let clickFontSize = await driver.findComponent(ON.id('textReading'));
+    await clickFontSize.click();
+    logger.info(TAG, `${CASE}_点击文本阅读按钮`);
+    await driver.delayMs(1000);
+
+    // 判断是否点击文本阅读按钮拉起朗读面板
+    expect(isTextReader).assertEqual(true);
+    await driver.delayMs(2000);
+
+    done();
+  })
+
 
   it("返回主页面", 0, async (done: Function)=>{
     await driver.pressBack();

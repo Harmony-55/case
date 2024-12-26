@@ -66,9 +66,10 @@ export struct CustomAnimationTab {
     new TabInfo(CommonConstants.DEFAULT_TITLE4_TAB, wrapBuilder(baseBuilder), wrapBuilder(tabBar))
   ];
   // 背景条属性
-  indicatorBarAttribute: IndicatorBarAttribute = new IndicatorBarAttribute(indicatorBar);
+  indicatorBarAttribute: IndicatorBarAttribute = new IndicatorBarAttribute(indicatorBar, SizeMode.Normal,
+    CommonConstants.DEFAULT_INDICATOR_WIDTH, CommonConstants.DEFAULT_INDICATOR_HEIGHT);
   // 页签条属性
-  tabBarAttribute: TabBarAttribute = new TabBarAttribute(CommonConstants.DEFAULT_LIST_ITEM_WIDTH);
+  tabBarAttribute: TabBarAttribute = new TabBarAttribute(CommonConstants.DEFAULT_LIST_ITEM_WIDTH, CommonConstants.DEFAULT_BAR_HEIGHT);
   // tab控制器
   tabController: CustomAnimationTabController = new CustomAnimationTabController();
   // 页签条控制器
@@ -77,6 +78,7 @@ export struct CustomAnimationTab {
   animationDuration: number = CommonConstants.DEFAULT_ANIMATION_DURATION;
   // 起始页签索引
   startIndex: number = 0;
+
   /**
    * 手势滑动动效
    * @param {number} index - 起始页签索引
@@ -101,9 +103,10 @@ export struct CustomAnimationTab {
    * @param {number} ratio - 当前tab滑动比例
    * @returns
    */
-   autoAnimation: (index: number, targetIndex: number, elementsInfo: IndicatorAnimationInfo[], ratio: number) => void =
+  autoAnimation: (index: number, targetIndex: number, elementsInfo: IndicatorAnimationInfo[], ratio: number) => void =
     (index: number, targetIndex: number, elementsInfo: IndicatorAnimationInfo[], ratio: number): void => {
-      this.animationAttribute.left = elementsInfo[index].left + (elementsInfo[targetIndex].left - elementsInfo[index].left) * ratio;
+      this.animationAttribute.left =
+        elementsInfo[index].left + (elementsInfo[targetIndex].left - elementsInfo[index].left) * ratio;
       this.scroller!.scrollTo({
         xOffset: elementsInfo[index].offset + (elementsInfo[targetIndex].offset - elementsInfo[index].offset) * ratio,
         yOffset: 0
@@ -121,13 +124,18 @@ export struct CustomAnimationTab {
    * @param {[number, number][]} elementsInfo - 页签动效信息[背景条左端位置, 页签条偏移]
    * @returns
    */
-  clickAnimation: (targetIndex: number, targetIndexInfo: Record<string, number>, elementsInfo: IndicatorAnimationInfo[]) => void =
+  clickAnimation: (targetIndex: number, targetIndexInfo: Record<string, number>,
+    elementsInfo: IndicatorAnimationInfo[]) => void =
     (targetIndex: number, targetIndexInfo: Record<string, number>, elementsInfo: IndicatorAnimationInfo[]): void => {
       // 根据targetIndex页签当前位置获取对应的背景条位置
       this.animationAttribute.left = targetIndexInfo.center - this.elementsInfo[targetIndex].width / 2;
       this.animationAttribute.indicatorBarWidth = this.elementsInfo[targetIndex].width;
       this.animationAttribute.indicatorBarHeight = this.elementsInfo[targetIndex].height;
-      this.scroller!.scrollTo({xOffset: elementsInfo[targetIndex].offset, yOffset: 0, animation: {duration: this.animationDuration, curve: Curve.Linear}});
+      this.scroller!.scrollTo({
+        xOffset: elementsInfo[targetIndex].offset,
+        yOffset: 0,
+        animation: { duration: this.animationDuration, curve: Curve.Linear }
+      });
     };
   /**
    * 获取页签对应的背景条位置以及页签条偏移
@@ -140,7 +148,8 @@ export struct CustomAnimationTab {
       // 获取背景条位置
       let indicatorLeft: number = center - width / 2;
       // TODO: 知识点: 当背景条位置大于默认的背景条最大位置时，选取背景条最大位置作为背景条实际位置
-      let finalIndicatorLeft: number = this.maxIndicatorBarLeft >= 0 ? Math.min(indicatorLeft, this.maxIndicatorBarLeft) : indicatorLeft;
+      let finalIndicatorLeft: number =
+        this.maxIndicatorBarLeft >= 0 ? Math.min(indicatorLeft, this.maxIndicatorBarLeft) : indicatorLeft;
       // TODO: 知识点: 背景条产生的多余距离作为页签条滑动距离
       let listOffset: number = indicatorLeft - finalIndicatorLeft;
       // TODO: 知识点: 当页签条偏移大于页签条可偏移量，选取页签条可偏移量作为页签条实际偏移
@@ -149,15 +158,13 @@ export struct CustomAnimationTab {
       finalIndicatorLeft += listOffset - finalListOffset;
       return [finalIndicatorLeft, finalListOffset];
     };
-
   // --------------------私有属性----------------------------
   @State curIndex: number = 0;
   @State barTitles: string[] = [];
   @State barHeight: Length | undefined = undefined; // 页签条高度
-
   private componentUtils: ComponentUtils = this.getUIContext().getComponentUtils();
   private tabsWidth: number = 0;
-  private listTouchState: number = 0; // 1：页签条点击事件, 2：页签条滑动事件, 0：else
+  private listTouchState: number = 0; // 1：changIndex切换事件, 0：tab滑动切换事件
   private maxListOffset: number = 0; // 页签条最大可偏移长度
   private isReachBorder: boolean = true; // 判断tab是否到达边界
   private elementsInfo: IndicatorAnimationInfo[] = []; // 页签对应的背景条位置、页签条偏移、背景条高度以及背景条宽度
@@ -174,12 +181,16 @@ export struct CustomAnimationTab {
   private barTitleSize: [number, number][] = [];
   private isInit: boolean = false;
   private barItemWidth: Length | undefined = undefined; // 页签宽度
+  private leftMargin: number = 0;
+  private indicatorHeight: number = 0;
+  private indicatorWidth: number = 0;
 
   aboutToAppear(): void {
     // 检查参数是否合法及初始化
     this.checkNotLegal();
 
     // 加载页面基本数据
+    console.log(`${this.tabsInfo.length}`)
     this.tabsInfo!.forEach(info => {
       this.factory.set(info.title, info);
     });
@@ -192,6 +203,7 @@ export struct CustomAnimationTab {
     this.elementsInfo = []
     this.isAnimationStart = false;
     this.barTitles = this.factory.toArray();
+    console.log(`${this.barTitles.length}`)
     this.maxListOffset = 0;
     this.indicatorBar = this.indicatorBarAttribute!.indicatorBar;
     this.maxIndicatorBarLeft = this.indicatorBarAttribute!.maxIndicatorBarLeft;
@@ -203,11 +215,24 @@ export struct CustomAnimationTab {
     this.sizeMode = this.indicatorBarAttribute.sizeMode;
     this.barItemWidth = this.tabBarAttribute.barItemWidth;
     this.isInit = false;
+    this.indicatorHeight = this.indicatorBarAttribute.indicatorHeight;
+    this.indicatorWidth = this.indicatorBarAttribute.indicatorWidth;
     if (!this.scrollable) {
       this.barItemWidth = (100 / this.barTitles.length).toString() + "%";
     }
+    for (let i = 0; i < this.barTitles.length; i++) {
+      this.elementsInfo[i] = {
+        left: 0,
+        offset: 0,
+        width: 0,
+        height: 0,
+        flag: false
+      }
+    }
+    this.tabController.setListener((state: number) => {
+      this.listTouchState = state;
+    })
   }
-
 
   /**
    * 检查输入参数合法性
@@ -222,10 +247,11 @@ export struct CustomAnimationTab {
       ];
     }
     if (this.indicatorBarAttribute === undefined) {
-      this.indicatorBarAttribute = new IndicatorBarAttribute(indicatorBar);
+      this.indicatorBarAttribute = new IndicatorBarAttribute(indicatorBar, SizeMode.Normal,
+        CommonConstants.DEFAULT_INDICATOR_WIDTH, CommonConstants.DEFAULT_INDICATOR_HEIGHT);
     }
     if (this.tabBarAttribute === undefined) {
-      this.tabBarAttribute = new TabBarAttribute(CommonConstants.DEFAULT_LIST_ITEM_WIDTH);
+      this.tabBarAttribute = new TabBarAttribute(CommonConstants.DEFAULT_LIST_ITEM_WIDTH, CommonConstants.DEFAULT_BAR_HEIGHT);
     }
     if (this.tabController === undefined) {
       this.tabController = new CustomAnimationTabController();
@@ -237,7 +263,8 @@ export struct CustomAnimationTab {
       console.error(`IllegalArgumentException(animationDuration: ${this.animationDuration}): animationDuration cannot be less than 0.`);
     }
     if (this.startIndex < 0 || this.startIndex >= this.tabsInfo.length) {
-      console.error(`IllegalArgumentException(startIndex: ${this.startIndex}): animationDuration must take a value between [0, ${this.factory.toArray().length}].`)
+      console.error(`IllegalArgumentException(startIndex: ${this.startIndex}): animationDuration must take a value between [0, ${this.factory.toArray()
+        .length}].`)
     }
   }
 
@@ -245,8 +272,8 @@ export struct CustomAnimationTab {
     RelativeContainer() {
       // tab
       Swiper(this.tabController) {
-        ForEach(this.barTitles, (item: string) => {
-          this.factory.getContent(item)?.builder();
+        ForEach(this.barTitles, (item: string, index: number) => {
+          this.factory.getContent(item)?.builder(this.factory.getParams(item));
           // TODO: 知识点: InnerBarItem为自定义组件，使用默认的键值生成规则可能会导致JSON.stringify()无法字符串化自定义类
           // TODO(接上): 知识点: 1.可以自定义键值生成规则；2.在自定义类中引入toString或者toJSON自定义字符串化形式。
         }, (item: string, index: number) => index.toString())
@@ -257,17 +284,18 @@ export struct CustomAnimationTab {
       .index(this.startIndex)
       .duration(this.animationDuration)
       // TODO: 知识点: 动画曲线配置需要谨慎使用，因为这会影响onContentDidScroll函数调用情况，导致最终position无法接近100%
-      .curve(curves.interpolatingSpring(-1, 1, 328, 34))
+      // TODO: 知识点: 某些插值类型不受duration的控制，因此会导致duration无效
+      .curve(Curve.Ease)
       .indicator(false)
       .width(CommonConstants.FULL_PERCENT)
       .alignRules(
         {
           bottom: this.tabBarAttribute!.barVertical === BarPosition.Start ?
-            {anchor: "__container__", align: VerticalAlign.Bottom} :
-            {anchor: "tabItems", align: VerticalAlign.Top},
+            { anchor: "__container__", align: VerticalAlign.Bottom } :
+            { anchor: "tabItems", align: VerticalAlign.Top },
           top: this.tabBarAttribute!.barVertical === BarPosition.Start ?
-            {anchor: "tabItems", align: VerticalAlign.Bottom} :
-            {anchor: "__container__", align: VerticalAlign.Top}
+            { anchor: "tabItems", align: VerticalAlign.Bottom } :
+            { anchor: "__container__", align: VerticalAlign.Top }
         }
         // this.vertical ?
         //   {
@@ -288,7 +316,6 @@ export struct CustomAnimationTab {
         //   }
       )
       .onChange((index: number) => {
-        // 点击事件且发生页签切换
         if (this.listTouchState === 1 && index !== this.curIndex) {
           let targetIndexInfo: Record<string, number> = this.getElementInfo(index);
           this.clickAnimation(index, targetIndexInfo, this.elementsInfo);
@@ -350,11 +377,11 @@ export struct CustomAnimationTab {
         this.tabsWidth = Number.isNaN(width) ? 0 : width;
       })
 
-      Stack({alignContent: Alignment.Start}) {
+      Stack({ alignContent: Alignment.Start }) {
         // 背景条
         Row() {
           Column() {
-            this.indicatorBar({"curIndex": this.curIndex});
+            this.indicatorBar({ "curIndex": this.curIndex });
           }
           .id("backgroundBar")
           .height(this.animationAttribute.indicatorBarHeight)
@@ -381,12 +408,17 @@ export struct CustomAnimationTab {
                   }
                 }
                 .padding(this.sizeMode === SizeMode.Padding ?
-                  { left: this.indicatorBarAttribute.indicatorWidth, right: this.indicatorBarAttribute.indicatorWidth,
-                    top: this.indicatorBarAttribute.indicatorHeight, bottom: this.indicatorBarAttribute.indicatorHeight }
+                  {
+                    left: this.indicatorWidth,
+                    right: this.indicatorWidth,
+                    top: this.indicatorHeight,
+                    bottom: this.indicatorHeight
+                  }
                   : 0)
                 // TODO: 知识点: 通过column与padding组合获取内边距模式下背景条的尺寸
                 .onSizeChange((oldValue: SizeOptions, newValue: SizeOptions): void => {
-                  if (this.barTitleSize[index] === undefined && newValue.width !== undefined && newValue.height !== undefined) {
+                  if (this.barTitleSize[index] === undefined && newValue.width !== undefined &&
+                    newValue.height !== undefined) {
                     let width: number = Number.parseFloat(newValue.width.toString());
                     let height: number = Number.parseFloat(newValue.height.toString());
                     this.barTitleSize[index] = [width, height];
@@ -397,49 +429,57 @@ export struct CustomAnimationTab {
                 })
               }
               .id(index.toString())
+              .height(CommonConstants.FULL_PERCENT)
               .width(this.barItemWidth)
               .onClick(() => {
-                this.listTouchState = 1;
+                // this.listTouchState = 1;
                 this.tabController!.changeIndex(index);
               })
               // TODO: 知识点: 利用onSizeChange在onAreaChange前调用的性质，初始化变量
               .onSizeChange((oldValue: SizeOptions, newValue: SizeOptions) => {
                 // TODO: 知识点: 通过list内部组件宽度总和-list宽度获取list最大可偏移量
-                if (newValue.width !== undefined && !this.isInit) {
+                if (newValue.width !== undefined && newValue.height !== undefined && !this.isInit) {
                   let width: number = Number.parseFloat(newValue.width.toString());
+                  let height: number = Number.parseFloat(newValue.height.toString());
+                  if (this.sizeMode === SizeMode.Normal) {
+                    this.indicatorWidth = this.indicatorWidth === 0 ? width : this.indicatorWidth;
+                    this.indicatorHeight = this.indicatorHeight === 0 ? height : this.indicatorHeight;
+                  }
                   this.maxListOffset += width;
                   console.log(`maxListOffset: ${this.maxListOffset}`)
                 }
               })
               .onAreaChange((oldValue: Area, newValue: Area) => {
-                if (newValue.position.x !== undefined && this.elementsInfo[index] === undefined) {
+                console.log(`onAreaChange item`)
+                if (newValue.position.x !== undefined && !this.elementsInfo[index].flag) {
                   let width: number = Number.parseFloat(newValue.width.toString());
                   let positionX: number = Number.parseFloat(newValue.position.x.toString());
-                  let indicatorWidth: number = this.indicatorBarAttribute.indicatorWidth;
-                  let indicatorHeight: number = this.indicatorBarAttribute.indicatorHeight;
                   // 内边距模式下背景条的尺寸
-                  if (this.sizeMode === SizeMode.Padding || indicatorHeight === 0) {
-                    indicatorHeight = this.barTitleSize[index][1];
+                  if (this.sizeMode === SizeMode.Padding) {
+                    this.indicatorHeight = this.barTitleSize[index][1];
                   }
-                  if (this.sizeMode === SizeMode.Padding || indicatorWidth === 0) {
-                    indicatorWidth = this.barTitleSize[index][0];
+                  if (this.sizeMode === SizeMode.Padding) {
+                    this.indicatorWidth = this.barTitleSize[index][0];
                   }
                   // 计算每一个页签对应的背景条位置与页签条偏移
                   // TODO: 知识点: 当页签宽度之和小于List大小时，需要加上差值的一半
-                  let scrollInfo: [number, number] = this.getScrollInfo(positionX + width / 2 - Math.min(0, this.maxListOffset) / 2, indicatorWidth);
+                  let scrollInfo: [number, number] =
+                    this.getScrollInfo(positionX + width / 2 - Math.min(0, this.maxListOffset) / 2, this.indicatorWidth);
+                  scrollInfo[0] += this.elementsInfo[index].left;
                   this.elementsInfo[index] = {
                     left: scrollInfo[0],
                     offset: scrollInfo[1],
-                    height: indicatorHeight,
-                    width: indicatorWidth
+                    height: this.indicatorHeight,
+                    width: this.indicatorWidth,
+                    flag: true
                   };
                   // console.log(`index: ${index}, left: ${this.elementsInfo[index].left}, offset: ${this.elementsInfo[index].offset},
                   //    height: ${this.elementsInfo[index].height}, width: ${this.elementsInfo[index].width}`)
                   if (this.curIndex === index) {
                     this.animationAttribute.left = this.elementsInfo[index].left;
-                    this.scroller!.scrollTo({xOffset: this.elementsInfo[index].offset, yOffset: 0});
-                    this.animationAttribute.indicatorBarWidth = indicatorWidth;
-                    this.animationAttribute.indicatorBarHeight = indicatorHeight;
+                    this.scroller!.scrollTo({ xOffset: this.elementsInfo[index].offset, yOffset: 0 });
+                    this.animationAttribute.indicatorBarWidth = this.indicatorWidth;
+                    this.animationAttribute.indicatorBarHeight = this.indicatorHeight;
                   }
                   this.isInit = true;
                 }
@@ -451,6 +491,7 @@ export struct CustomAnimationTab {
           .scrollBar(BarState.Off)
           .height(CommonConstants.FULL_PERCENT)
         }
+        .margin(this.tabBarAttribute.barMargin)
         .edgeEffect(this.barEdgeEffect)
         .scrollable(ScrollDirection.Horizontal)
         .scrollBar(BarState.Off)
@@ -463,16 +504,22 @@ export struct CustomAnimationTab {
             console.log(`maxListOffset: ${this.maxListOffset}`)
           }
         })
+        .onAreaChange((oldValue: Area, newValue: Area) => {
+          this.leftMargin = newValue.position.x === undefined ? 0 : Number.parseFloat(newValue.position.x.toString());
+          for (let i = 0; i < this.barTitles.length; i++) {
+            this.elementsInfo[i].left += this.leftMargin;
+          }
+        })
         .onTouch((event: TouchEvent) => {
           if (event.type === TouchType.Move) {
-            this.listTouchState = 2;
+            this.listTouchState = 1;
           }
         })
         .onDidScroll((scrollOffset: number, scrollState: ScrollState) => {
-          // 非tab滑动造成的页签条滑动，则背景条跟随页签条一起滑动
+          // changIndex事件切换, 背景条跟随页签条一起滑动
           // TODO: 知识点: 使用scrollTo实现页签条动画，并通过状态变量赋值来执行背景条动画，可以使两者动画同时进行
           // TODO（接上）: 知识点: 具体可见line.111上添加动画this.startAnimateTo(index, this.animationDuration, this.elementsInfo[index][0], CommonConstants.DEFAULT_INDICATOR_WIDTH)对比效果
-          if (this.listTouchState !== 0) {
+          if (this.listTouchState === 1) {
             this.animationAttribute.left -= scrollOffset;
           }
         })
@@ -484,16 +531,21 @@ export struct CustomAnimationTab {
       .alignRules({
         top: this.tabBarAttribute!.barVertical === BarPosition.Start ?
           { anchor: "__container__", align: VerticalAlign.Top } :
-          undefined ,
+          undefined,
         bottom: this.tabBarAttribute!.barVertical === BarPosition.Start ?
           undefined :
-          { anchor: "__container__", align: VerticalAlign.Bottom},
+          { anchor: "__container__", align: VerticalAlign.Bottom },
         right: { anchor: "__container__", align: HorizontalAlign.End },
         left: { anchor: "__container__", align: HorizontalAlign.Start }
       })
     }
     .width(CommonConstants.FULL_PERCENT)
     .height(CommonConstants.FULL_PERCENT)
+    .onSizeChange((oldValue: SizeOptions, newValue: SizeOptions) => {
+      // 保证背景条最大偏移不会超出屏幕
+      let width = newValue.width === undefined ? 0 : Number.parseFloat(newValue.width.toString());
+      this.maxIndicatorBarLeft = this.maxIndicatorBarLeft > width ? (width / 2) : this.maxIndicatorBarLeft;
+    })
   }
 
   /**
@@ -507,7 +559,10 @@ export struct CustomAnimationTab {
     let center: number = rectangle.localOffset.x + width / 2;
     // TODO: 知识点: 由于页签条使用offset进行偏移，因此localOffset.x等于页签在页签条中的位置，为了得到相对于tab容器的位置，需要减去一个页签条的偏移
     // TODO: 知识点: 当页签宽度之和小于List大小时，需要加上差值的一半
-    return {"center": px2vp(center) - Math.min(0, this.maxListOffset) / 2 - this.scroller!.currentOffset().xOffset, "width": width};
+    return {
+      "center": px2vp(center) - Math.min(0, this.maxListOffset) / 2 - this.scroller!.currentOffset().xOffset + this.leftMargin,
+      "width": width
+    };
   }
 
   /**
@@ -523,7 +578,8 @@ export struct CustomAnimationTab {
     let height: number = 0;
     // 获取背景条扩展阶段的起始宽度和终止宽度
     let fromWidth: number = this.elementsInfo[fromIndex].width;
-    let toWidth: number = (this.elementsInfo[fromIndex].width + this.elementsInfo[toIndex].width) * this.indicatorExpand / 2;
+    let toWidth: number =
+      (this.elementsInfo[fromIndex].width + this.elementsInfo[toIndex].width) * this.indicatorExpand / 2;
     let fromHeight: number = this.elementsInfo[fromIndex].height;
     let toHeight: number = this.elementsInfo[toIndex].height;
     let stageRatio: number = ratio * 2;
@@ -544,8 +600,8 @@ export struct CustomAnimationTab {
  * 默认tabContent样式
  */
 @Builder
-function baseBuilder() {
-  Column(){
+function baseBuilder(params: ESObject) {
+  Column() {
     Text("Text")
       .fontSize(CommonConstants.DEFAULT_TAB_CONTENT_FONT_SIZE)
   }
@@ -561,12 +617,11 @@ function baseBuilder() {
 @Builder
 function tabBar($$: TabBarItemInterface) {
   Text($$.title)
-    .fontSize($$.curIndex === $$.index ? CommonConstants.DEFAULT_TAB_BAR_SELECT_FONT_SIZE : CommonConstants.DEFAULT_TAB_BAR_UNSELECT_FONT_SIZE)
+    .fontSize($$.curIndex === $$.index ? CommonConstants.DEFAULT_TAB_BAR_SELECT_FONT_SIZE :
+    CommonConstants.DEFAULT_TAB_BAR_UNSELECT_FONT_SIZE)
     .fontColor(CommonConstants.DEFAULT_TAB_BAR_font_color)
     .fontWeight($$.curIndex === $$.index ? FontWeight.Bold : FontWeight.Medium)
     .textAlign(TextAlign.Center)
-    .height(CommonConstants.FULL_PERCENT)
-    .width(CommonConstants.FULL_PERCENT)
 }
 
 /**
@@ -576,8 +631,8 @@ function tabBar($$: TabBarItemInterface) {
 @Builder
 function indicatorBar($$: BaseInterface) {
   Column()
-    .height(CommonConstants.DEFAULT_INDICATOR_HEIGHT)
-    .width(CommonConstants.DEFAULT_INDICATOR_WIDTH)
+    .height(CommonConstants.FULL_PERCENT)
+    .width(CommonConstants.FULL_PERCENT)
     .backgroundColor(Color.Red)
     .borderRadius(CommonConstants.DEFAULT_INDICATOR_BORDER_RADIUS)
 }

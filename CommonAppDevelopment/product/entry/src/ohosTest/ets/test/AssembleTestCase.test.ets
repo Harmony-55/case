@@ -47,14 +47,37 @@ import imageCompressionTest from './feature/ImageCompression.test';
 import barChartTest from './feature/BarChart.test';
 import miniPlayerAnimationTest from './feature/MiniPlayerAnimation.test';
 import calendarSwitchTest from './feature/CalendarSwitch.test';
-import addressRecognizeTest from './feature/AddressRecognize.test';
+import skeletonDiagramTest from './feature/SkeletonDiagram.test';
+import operateRDBInTaskPoolTest from './feature/OperateRDBInTaskPool.test';
+import webPDFViewerTest from './feature/WebPDFViewer.test';
+import componentStackTest from './feature/ComponentStack.test';
+import fitForDarkModeTest from './feature/FitForDarkMode.test';
+import pageLoadingTest from './feature/PageLoading.test';
+import nativeProgressNotifyTest from './feature/NativeProgressNotify.test';
+import clickAnimationTest from './feature/ClickAnimation.test';
+import collapseMenuTest from './feature/CollapseMenu.test'
+import decompressFileTest from './feature/DecompressFile.test';
+import handWritingToImageTest from './feature/HandWritingToImage.test';
+import compressFileTest from './feature/CompressFile.test';
+
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
-  //AI图片文字智能识别案例
-  addressRecognizeTest();
+  //折叠面板案例
+  collapseMenuTest()
+  // 手写绘制及保存图片案例
+  handWritingToImageTest();
+  // Worker子线程中解压文件案例
+  decompressFileTest();
+  // 文件压缩案例
+  compressFileTest();
+  // 点击图标动画效果实现案例
+  clickAnimationTest();
+  // 在Native侧实现进度通知功能
+  nativeProgressNotifyTest();
+
   if (deviceInfo.productModel !== 'emulator') {
     // 模拟器不支持蓝牙验证
     // 测试前请确保其他设备已经开启蓝牙心率服务，否则会影响部分蓝牙测试用例通过
@@ -114,6 +137,18 @@ export default function assembleTestCase() {
   paintComponentTest();
   // 状态栏动画案例
   statusBarAnimationTest();
+  // 骨架屏实现案例
+  skeletonDiagramTest();
+  // 在TaskPool线程中操作关系型数据库实现案例
+  operateRDBInTaskPoolTest();
+  // 页面加载效果实现案例
+  pageLoadingTest();
+  // Web组件预览PDF文件实现案例
+  webPDFViewerTest();
+  // 滚动吸顶效果实现案例
+  componentStackTest();
+  // 滚动吸顶效果实现案例
+  fitForDarkModeTest();
   // 多文件下载监听案例
   multipleFilesDownloadTest();
   // 使用AKI轻松实现跨语言调用
@@ -128,4 +163,5 @@ export default function assembleTestCase() {
   miniPlayerAnimationTest();
   // 日历切换案例
   calendarSwitchTest();
+
 }

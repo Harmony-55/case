@@ -115,6 +115,7 @@ export struct AddressBookEdit {
         Image($r("app.media.operate_rdb_in_taskpool_ok"))
           .width($r("app.integer.operate_rdb_in_taskpool_button_ok_width"))
           .height($r("app.integer.operate_rdb_in_taskpool_button_ok_height"))
+          .id('taskpool_button_ok')
       }
       .onClick(() => {
         if (!this.result.name) {
@@ -212,6 +213,7 @@ export struct AddressBookEdit {
             size: $r('app.integer.operate_rdb_in_taskpool_text_input_font_size'),
             weight: FontWeight.Bold
           })
+          .id('taskpool_textinput_name')
           .fontSize($r('app.integer.operate_rdb_in_taskpool_text_input_font_size'))
           .fontWeight(FontWeight.Bold)
           .fontColor($r('app.color.operate_rdb_in_taskpool_text_input_font_color'))
@@ -238,6 +240,7 @@ export struct AddressBookEdit {
               size: $r('app.integer.operate_rdb_in_taskpool_text_input_font_size'),
               weight: FontWeight.Bold
             })
+            .id('taskpool_textinput_phone')
             .fontSize($r('app.integer.operate_rdb_in_taskpool_text_input_font_size'))
             .fontWeight(FontWeight.Bold)
             .fontColor($r('app.color.operate_rdb_in_taskpool_text_input_font_color'))
@@ -266,6 +269,7 @@ export struct AddressBookEdit {
               size: $r('app.integer.operate_rdb_in_taskpool_text_input_font_size'),
               weight: FontWeight.Bold
             })
+            .id('taskpool_textinput_email')
             .fontSize($r('app.integer.operate_rdb_in_taskpool_text_input_font_size'))
             .fontWeight(FontWeight.Bold)
             .fontColor($r('app.color.operate_rdb_in_taskpool_text_input_font_color'))
@@ -294,6 +298,7 @@ export struct AddressBookEdit {
               size: $r('app.integer.operate_rdb_in_taskpool_text_input_font_size'),
               weight: FontWeight.Bold
             })
+            .id('taskpool_textinput_address')
             .fontSize($r('app.integer.operate_rdb_in_taskpool_text_input_font_size'))
             .fontWeight(FontWeight.Bold)
             .fontColor($r('app.color.operate_rdb_in_taskpool_text_input_font_color'))

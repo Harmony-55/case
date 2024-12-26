@@ -364,10 +364,10 @@ export class MusicPlayerViewModel {
         this.curMusicModelIndex = (this.curMusicModelIndex + 1) % this.musicModelArr.length;
         this.curMusicModelRaw = this.musicModelArr[this.curMusicModelIndex];
         await this.reset();
+        await this.avsessionModel?.setSessionInfo(this.curMusicModelRaw);
         await this.prepare(() => {
           this.play();
         });
-        this.avsessionModel?.setSessionInfo(this.curMusicModelRaw);
         break;
       }
 
@@ -383,10 +383,10 @@ export class MusicPlayerViewModel {
         this.curMusicModelIndex = (this.curMusicModelIndex + dieta) % this.musicModelArr.length;
         this.curMusicModelRaw = this.musicModelArr[this.curMusicModelIndex];
         await this.reset();
+        await this.avsessionModel?.setSessionInfo(this.curMusicModelRaw);
         await this.prepare(() => {
           this.play();
         });
-        this.avsessionModel?.setSessionInfo(this.curMusicModelRaw);
         break;
       }
     }
@@ -406,10 +406,10 @@ export class MusicPlayerViewModel {
         this.curMusicModelIndex = (this.curMusicModelIndex + this.musicModelArr.length - 1) % this.musicModelArr.length;
         this.curMusicModelRaw = this.musicModelArr[this.curMusicModelIndex];
         await this.reset();
+        await this.avsessionModel?.setSessionInfo(this.curMusicModelRaw);
         await this.prepare(() => {
           this.play();
         });
-        this.avsessionModel?.setSessionInfo(this.curMusicModelRaw);
         break;
       }
 
@@ -425,10 +425,10 @@ export class MusicPlayerViewModel {
         this.curMusicModelIndex = (this.curMusicModelIndex + dieta) % this.musicModelArr.length;
         this.curMusicModelRaw = this.musicModelArr[this.curMusicModelIndex];
         await this.reset();
+        await this.avsessionModel?.setSessionInfo(this.curMusicModelRaw);
         await this.prepare(() => {
           this.play();
         });
-        this.avsessionModel?.setSessionInfo(this.curMusicModelRaw);
         break;
       }
     }

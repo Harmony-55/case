@@ -54,10 +54,12 @@ export struct GroupAvatarMainPage {
 
   build() {
     Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.End, justifyContent: FlexAlign.End }) {
-      Column(){}
-      .width('100%')
+      Column() {
+      }
+      .width($r('app.string.group_avatar_full_size'))
       .height(px2vp(this.avoidAreaTopToModule))
       .backgroundColor($r('app.color.group_avatar_navigation'))
+
       // 顶部导航栏
       NavigationBarContent({
         title: this.currentTitle,

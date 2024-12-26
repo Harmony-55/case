@@ -158,6 +158,7 @@ export struct IconList3 {
         }
       }, (item: IconDataModel) => item.id.toString())
     }
+    .id('horizontal_list')
     .height($r("app.integer.component_stack_icon_view_height"))
     .width('100%')
     .listDirection(Axis.Horizontal)

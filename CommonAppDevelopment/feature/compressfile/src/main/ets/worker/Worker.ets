@@ -37,16 +37,11 @@ workerPort.onmessage = (e: MessageEvents): void => {
   // 压缩包输出目录
   const outFileDir: string = outFilePath.slice(0, outFilePath.lastIndexOf('/'));
   // 判断结果输出目录是否存在
-  fs.access(outFileDir, (err: BusinessError, res: boolean) => {
-    if (err) {
-      logger.error(TAG, `access failed with error message: ${err.message}, error code: ${err.code}`)
-    } else {
-      if (!res) {
-        fs.mkdirSync(outFileDir);
-        logger.info(TAG, 'mkdirSync succeed');
-      }
-    }
-  });
+  if(!fs.accessSync(outFileDir)){
+    fs.mkdirSync(outFileDir);
+    logger.info(TAG, 'mkdirSync succeed');
+  }
+
   let options: zlib.Options = {
     level: zlib.CompressLevel.COMPRESS_LEVEL_DEFAULT_COMPRESSION,
     memLevel: zlib.MemLevel.MEM_LEVEL_DEFAULT,
@@ -58,6 +53,7 @@ workerPort.onmessage = (e: MessageEvents): void => {
       if (errData !== null) {
         logger.error(TAG, `compress failed with error message: ${errData.message}, error code: ${errData.code}`);
       } else {
+        logger.info(TAG, 'compress succeed')
         workerPort.postMessage(outFileDir);
       }
     })

@@ -391,6 +391,7 @@ export struct StatusBarAnimationComponent {
           ArticlesList({ listData: this.dataSource, isTop: this.isTop });
         }
       }
+      .id('statusbar_animation_main_list')
       // 隐藏滚动条
       .scrollBar(BarState.Off)
       // 渐变蓝色背景色
