@@ -17,6 +17,7 @@ import { expect, it } from '@ohos/hypium';
 import { Driver, ON } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 import { logger } from '@ohos/base';
+import exit from '../common/Exit.test';
 
 const CASE: string = 'AddressRecognize'; // 案例名称
 const TAG: string = '[AddressRecognize_Test]';
@@ -50,7 +51,7 @@ export default function addressRecognizeTest() {
     //点击识别按钮
     let btnRecognizeToAddress = await driver.findComponent(ON.id('btnRecognizeToAddress'));
     await btnRecognizeToAddress.click();
-    //等待500ms
+    //等待1000ms
     await driver.delayMs(1000);
     //点击地址标签
     let tagFriend = await driver.findComponent(ON.text('朋友'));
@@ -71,5 +72,8 @@ export default function addressRecognizeTest() {
     await driver.delayMs(DELAY_MS);
     done();
   })
+
+  // 返回瀑布流主页面
+  exit(CASE);
 
 }
