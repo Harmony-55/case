@@ -70,6 +70,7 @@ export struct CompressFileComponent {
       compressZipPath: this.compressZipPath,
       beCompressFileDir: this.beCompressFileDir
     });
+
     // 主线程接收worker线程发送的压缩结果所在路径
     workerInstance.onmessage = (e: MessageEvents): void => {
       if (e.data) {
@@ -83,7 +84,6 @@ export struct CompressFileComponent {
       }
       // TODO：知识点：主线程使用terminate()销毁Worker线程。
       workerInstance.terminate();
-
     }
   }
 
@@ -143,6 +143,7 @@ export struct CompressFileComponent {
       Button($r('app.string.compress_file_compress_button_message'))
         .width($r('app.string.compress_file_compress_button_width'))
         .height($r('app.string.compress_file_compress_button_height'))
+        .id('compressButton')
         .onClick(() => {
           this.compressByWorker();
         })

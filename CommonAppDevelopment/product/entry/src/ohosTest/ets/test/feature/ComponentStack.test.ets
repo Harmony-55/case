@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { expect, it } from 'hypium';
+import { expect, it } from '@ohos/hypium';
 import { Driver, ON, Component } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 import exit from '../common/Exit.test';
@@ -45,7 +45,7 @@ export default function componentStackTest() {
 
     // 向上滑动
     await driver.swipe(200, 1800, 200, 1000, 1000);
-    await driver.delayMs(1000);
+    await driver.delayMs(2000);
 
     // 断言横向排版的图标快捷栏出现
     await driver.assertComponentExist(ON.id('horizontal_list'));
@@ -59,7 +59,7 @@ export default function componentStackTest() {
 
     // 向下滑动
     await driver.swipe(200, 1000, 200, 1800, 1000);
-    await driver.delayMs(1000);
+    await driver.delayMs(2000);
 
     // 搜索框恢复原有高度
     await driver.assertComponentExist(ON.id('component_stack_search'));

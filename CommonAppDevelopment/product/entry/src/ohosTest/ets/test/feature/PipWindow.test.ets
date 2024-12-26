@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-import { expect, it } from 'hypium';
+import { expect, it } from '@ohos/hypium';
 import { Driver, ON } from '@ohos.UiTest';
-import { logger } from 'base';
+import { logger } from 'utils';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 import { emitter } from '@kit.BasicServicesKit';
 

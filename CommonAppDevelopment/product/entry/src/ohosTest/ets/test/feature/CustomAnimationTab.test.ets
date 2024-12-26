@@ -1,4 +1,4 @@
-import { expect, it } from "hypium";
+import { expect, it } from "@ohos/hypium";
 import searchCaseClickIn from "../common/SearchCaseClickIn.test";
 import { Driver, ON, UiDirection, UIEventObserver } from "@kit.TestKit";
 import { Rect, Point } from '@ohos.UiTest';
@@ -127,14 +127,15 @@ export function customAnimationTabTest() {
 
   it("返回主页面", 0, async (done: Function)=>{
     await driver.pressBack();
+    await driver.delayMs(1000);
     done();
   })
 }
 
-function isPointEqual(obj1: Point, obj2: Point): boolean {
+function isPointEqual(obj1: Point, obj2: Point, offset: number = 0): boolean {
   // 给定5个像素作为误差
-  return equals(obj1.x, obj2.x, 5) &&
-    equals(obj1.y, obj2.y, 5);
+  return equals(obj1.x + offset, obj2.x, 5) &&
+  equals(obj1.y + offset, obj2.y, 5);
 }
 
 function equals(obj1: number, obj2: number, epsilon: number = Number.EPSILON): boolean {

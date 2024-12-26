@@ -2,7 +2,7 @@
 
 ### 介绍
 
-多文件下载监听在应用开发中是一个非常常见的需求。本示例将介绍如何使用request上传下载模块实现多文件下载监听，如监听每个文件下载任务的进度，任务暂停，下载完成等下载情况。每个应用最多支持创建10个未完成的任务，相关规格说明请参考[request.agent.create](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-request-0000001774281338#ZH-CN_TOPIC_0000001774281338__requestagentcreate10)。
+多文件下载监听在应用开发中是一个非常常见的需求。本示例将介绍如何使用request上传下载模块实现多文件下载监听，如监听每个文件下载任务的进度，任务暂停，下载完成等下载情况。下载历史页面展示的是下载完成的文件，可对页面中已删除的文件进行重新下载 。每个应用最多支持创建10个未完成的任务，相关规格说明请参考[request.agent.create](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-request-0000001774281338#ZH-CN_TOPIC_0000001774281338__requestagentcreate10)。
 
 ### 效果图预览
 
@@ -10,7 +10,10 @@
 
 **使用说明**
 
-1. 连接网络。进入页面，点击“全部开始”，启动所有文件的下载任务。点击“全部暂停”，暂停所有文件下载任务。再次点击“全部开始”,可重新启动未完成的下载任务。下载完成的文件会保存在应用缓存路径下。如出现下载失败，一般是网络不稳定，点击“全部开始”即可重新下载。
+1. 连接网络。进入页面，点击“全部开始”，启动所有文件的下载任务。点击“全部暂停”，暂停所有文件下载任务。再次点击“全部开始”,可重新启动未完成的下载任务。如出现下载失败，一般是网络不稳定，点击“全部开始”即可重新下载。
+2. 下载完成的文件会保存在应用缓存路径下,出现在下载历史页面中。
+3. 可点击删除按钮，在应用缓存路径下删除该文件存储的数据。
+4. 点击文件，若文件中在应用缓存路径下存在，弹窗提示用户“文件已存在”；否则弹窗提示用户“文件不存在，是否重新下载？”，点击确认按钮，该条文件数据会出现在下载列表中，可点击“全部开始“按钮重新下载。
 
 ### 实现思路
 1. 配置下载参数。一个下载任务需要配置对应一套下载参数request.agent.Config。本例中使用downloadConfig方法简单配置了下载文件的url，实际业务中请按实际情况按需配置。源码参考[MultipleFilesDownload.ets](./src/main/ets/view/MultipleFilesDownload.ets)。
@@ -66,6 +69,77 @@
      this.downloadTask = task;
    })
    ```
+      
+5. 删除文件。使用fs.unlink删除该条数据应用文件路径
+   ```typescript
+   // TODO：知识点：删除该条数据应用文件路径
+   fs.unlink(filePath).then(() => {
+      // 文件状态变为已删除
+      this.FileInfo.fileStatus = 3;
+      promptAction.showToast({
+         message: $r('app.string.multiple_files_download_history_toast_text_del'),
+         duration: 2000,
+         bottom: '50%',
+      })
+   }).catch((error: BusinessError) => {
+      logger.error("remove file failed with error:" + error);
+   });
+   ```
+
+6. 重新下载已删除的文件。使用fs.access判断文件是否已经存在，若不存在弹窗提示用户是否重新下载。
+
+   ```typescript
+   // 获取应用文件路径
+   const cacheDir = context.cacheDir;
+   const FilePath: string = `${cacheDir}/${this.fileName}`;
+
+   // TODO：知识点：使用fs.access判断目录是否已经存在。
+   fs.access(FilePath).then((res: boolean) => {
+     if (!res) {
+       // 文件已删除，弹窗提示是否重新下载
+       AlertDialog.show({
+         message: `${this.fileName}文件不存在,是否重新下载？`,
+         alignment: DialogAlignment.Center, // 弹窗在竖直方向上的对齐方式。
+         autoCancel: false, // 点击遮罩层时，是否关闭弹窗。默认值：true
+         primaryButton: {
+           value: $r('app.string.multiple_files_download_history_button_text_cancel'),
+           fontColor: $r('app.color.multiple_files_download_text_color'),
+           action: () => {
+             logger.info('已取消');
+           }
+         },
+         secondaryButton: {
+           value: $r('app.string.multiple_files_download_history_button_text_confirm'),
+           fontColor: $r('app.color.multiple_files_download_del_bgc'),
+           action: () => {
+             // 更改该条数据下载状态
+             this.FileInfo.fileStatus = 0;
+             // 该条数据加入下载列表数组中
+             this.downloadFileArray.push(this.FileInfo);
+             // 下载历史列表删除该条数据
+             this.historyArray = this.historyArray.filter( ( item: downloadFilesData ) => {
+               return item.id !== this.FileInfo.id;
+             });
+             // 更新待下载任务数量
+             this.downloadCount = this.downloadFileArray.length;
+           }
+         },
+         cornerRadius: $r('app.integer.multiple_files_download_borderRadius_twelve'), // 弹窗边框弧度
+         width: $r('app.string.multiple_files_download_list_height'), // 弹窗宽度
+         cancel: () => {
+           logger.info('点击关闭按钮');
+         }
+       });
+     } else {
+       // 文件已下载到本地，弹窗提示文件已存在
+       promptAction.showToast({
+         message: $r('app.string.multiple_files_download_history_toast_text_exist'),
+         duration: 1000,
+         bottom: '50%',
+       })
+     }
+   ```
+
 ### 高性能知识点
 
 本示例中注册了progress下载进度更新监听，不建议在下载进度更新回调中加日志打印，以减少不必要的性能损耗。
@@ -83,6 +157,7 @@
    |---view
    |   |---MultipleFilesDownload.ets                   // 视图层-文件下载页面
    |   |---FileDownloadItem.ets                        // 视图层-单个文件下载组件
+   |   |---HistoryItem.ets                             // 视图层-单个文件历史组件
    ```
 
 ### 模块依赖

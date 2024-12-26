@@ -14,8 +14,8 @@
  */
 
 import { Driver, ON, MatchPattern } from "@kit.TestKit";
-import { expect, it } from "hypium";
-import { logger } from 'base';
+import { expect, it } from "@ohos/hypium";
+import { logger } from 'utils';
 import searchCaseClickIn from "../common/SearchCaseClickIn.test";
 
 const CASE: string = 'Bluetooth'; // 案例名称

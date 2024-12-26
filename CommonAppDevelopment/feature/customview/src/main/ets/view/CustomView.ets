@@ -39,10 +39,10 @@ export struct CustomView
     Column() {
       // 页签实现
       DiscoverTopView({currentIndex: this.currentIndex, transitionX: this.transitionX,
-                       wantGoIndex: this.wantGoIndex, scroller: this.scroller, titleArray: this.titleArray})
+        wantGoIndex: this.wantGoIndex, scroller: this.scroller, titleArray: this.titleArray})
       // 内容区域实现
       DiscoverTabView({currentIndex: this.currentIndex, transitionX: this.transitionX,
-                       wantGoIndex: this.wantGoIndex, scroller: this.scroller, titleArray: this.titleArray})
+        wantGoIndex: this.wantGoIndex, scroller: this.scroller, titleArray: this.titleArray})
     }
     .width($r('app.string.custom_view_one_hundred_percent'))
     .height($r('app.string.custom_view_one_hundred_percent'))
@@ -102,6 +102,7 @@ struct DiscoverTopView {
         // TODO 高性能知识点：此处为了演示场景，列表数量只有4个，使用ForEach，列表数量较多的场景，推荐使用LazyForEach+组件复用+缓存列表项实现
         ForEach(this.titleArray, (title: string, idx: number) => {
           Text(title)
+            .id('custom_view_title_' + idx)
             .textAlign(TextAlign.Center)
             .height($r('app.integer.custom_view_width_and_height_thirty'))
             .width(this.titleLengthRadix * title.length)
@@ -134,10 +135,12 @@ struct DiscoverTopView {
             })
         })
       }
+      .id('custom_view_title')
       .height($r('app.integer.custom_view_width_and_height_thirty'))
       .width($r('app.string.custom_view_one_hundred_percent'))
 
       Row()
+        .id('custom_view_title_bar')
         .width($r('app.integer.custom_view_width_and_height_twenty'))
         .height($r('app.integer.custom_view_width_and_height_six'))
         .borderRadius($r('app.integer.custom_view_borderRadius_value'))
@@ -221,9 +224,10 @@ struct DiscoverTabView {
     List({ scroller: this.scroller }) {
       // 内容区域部分
       // TODO 高性能知识点：此处为了演示场景，列表数量只有4个，使用ForEach，列表数量较多的场景，推荐使用LazyForEach+组件复用+缓存列表项实现
-      ForEach(this.titleArray, (item: string) => {
+      ForEach(this.titleArray, (item: string, index: number) => {
         ListItem() {
           Text(item)
+            .id('custom_view_content_' + index)
             .width($r('app.string.custom_view_one_hundred_percent'))
             .height($r('app.integer.custom_view_width_and_height_fifty'))
             .fontSize($r('app.integer.custom_view_font_size_twenty_five'))
@@ -231,6 +235,7 @@ struct DiscoverTabView {
         }
       })
     }
+    .id('custom_view_content')
     .scrollBar(BarState.Off)
     .listDirection(Axis.Horizontal)
     .priorityGesture(

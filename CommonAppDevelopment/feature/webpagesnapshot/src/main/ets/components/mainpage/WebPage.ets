@@ -102,6 +102,7 @@ export struct WebPageSnapshotPage {
             .fontSize($r('app.string.web_page_snap_shot_ohos_id_text_size_headline'))
             .fontWeight(FontWeight.Medium)
           Button($r('app.string.web_page_snap_shot_web_snap_snapshot_button_title'))
+            .id('web_page_snap_shot_web_page_shot')
             .width(Constants.BUTTON_WIDTH)
             .height(Constants.BUTTON_HEIGHT)
             .onClick(() => {

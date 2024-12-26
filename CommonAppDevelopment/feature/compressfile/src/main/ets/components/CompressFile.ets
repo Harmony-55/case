@@ -136,6 +136,7 @@ export struct CompressFileViewComponent {
           Text(this.compressBundleName)
             .fontSize($r('app.string.compress_file_name_font_size'))
         }
+        .id('compressZip')
         .justifyContent(FlexAlign.Start)
         .width($r('app.string.compress_file_container_width'))
         .height($r('app.string.compress_file_list_item_height'))

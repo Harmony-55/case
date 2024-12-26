@@ -15,7 +15,6 @@
 
 import { BaseInterface } from '../model/BaseInterface';
 import { baseBuilder } from './BasePage';
-import { CustomAnimationTab } from '../utils/CustomAnimationTab';
 import { CustomAnimationTabController } from '../model/CustomAniamtionTabController';
 import { CustomAnimationTabConfigure } from './CustomAnimationTabConfigure'
 import { dyEffectBuilder } from './DyEffectPage';
@@ -30,6 +29,7 @@ import { uiBuilder } from './UIPage';
 import { MyAnimationAttribute } from './MyAnimationAttribute';
 import { SizeMode } from '../model/SizeMode';
 import ConfigurationConstant from '@ohos.app.ability.ConfigurationConstant';
+import { CustomAnimationTab } from '../utils/CustomAnimationTab';
 
 /**
  * 功能说明: 本示例介绍使用List、Text等组件，以及animateTo等接口实现自定义Tab效果
@@ -49,13 +49,13 @@ import ConfigurationConstant from '@ohos.app.ability.ConfigurationConstant';
  * 1. 数据准备: 首先构建一个TabInfo数组，然后向其中传入对应的内容
  * @example
  * this.tabsInfo = [
-     new TabInfo(CustomAnimationTabConfigure.DEFAULT_BASE_TAB, wrapBuilder(baseBuilder), wrapBuilder(tabBar)),
-     new TabInfo(CustomAnimationTabConfigure.DEFAULT_UI_TAB, wrapBuilder(uiBuilder), wrapBuilder(tabBar)),
-     new TabInfo(CustomAnimationTabConfigure.DEFAULT_DYEFFECT_TAB, wrapBuilder(dyEffectBuilder), wrapBuilder(tabBar)),
-     new TabInfo(CustomAnimationTabConfigure.DEFAULT_THIRTYPARTY_TAB, wrapBuilder(thirdPartyBuilder), wrapBuilder(tabBar)),
-     new TabInfo(CustomAnimationTabConfigure.DEFAULT_NATIVE_TAB, wrapBuilder(nativeBuilder), wrapBuilder(tabBar)),
-     new TabInfo(CustomAnimationTabConfigure.DEFAULT_OTHER_TAB, wrapBuilder(otherBuilder), wrapBuilder(tabBar))
-   ]
+ new TabInfo(CustomAnimationTabConfigure.DEFAULT_BASE_TAB, wrapBuilder(baseBuilder), wrapBuilder(tabBar)),
+ new TabInfo(CustomAnimationTabConfigure.DEFAULT_UI_TAB, wrapBuilder(uiBuilder), wrapBuilder(tabBar)),
+ new TabInfo(CustomAnimationTabConfigure.DEFAULT_DYEFFECT_TAB, wrapBuilder(dyEffectBuilder), wrapBuilder(tabBar)),
+ new TabInfo(CustomAnimationTabConfigure.DEFAULT_THIRTYPARTY_TAB, wrapBuilder(thirdPartyBuilder), wrapBuilder(tabBar)),
+ new TabInfo(CustomAnimationTabConfigure.DEFAULT_NATIVE_TAB, wrapBuilder(nativeBuilder), wrapBuilder(tabBar)),
+ new TabInfo(CustomAnimationTabConfigure.DEFAULT_OTHER_TAB, wrapBuilder(otherBuilder), wrapBuilder(tabBar))
+ ]
  * 2. 动效属性准备: 创建动效属性AnimationAttribute对象，可以通过继承添加额外动效属性
  * @example
  * @State animationAttribute: MyAnimationAttribute = new MyAnimationAttribute(CustomAnimationTabConfigure.INDICATOR_WIDTH, $r("app.color.custom_animation_tab_indicator_color"));
@@ -74,13 +74,13 @@ import ConfigurationConstant from '@ohos.app.ability.ConfigurationConstant';
  * 7. 构建自定义动效tab
  * @example
  * CustomAnimationTab({
-     animationAttribute: this.animationAttribute,
-     tabsInfo: this.tabsInfo,
-     indicatorBarAttribute: this.indicatorBarAttribute,
-     tabBarAttribute: this.tabBarAttribute,
-     tabController: this.tabController,
-     scroller: this.scroller
-   })
+ animationAttribute: this.animationAttribute,
+ tabsInfo: this.tabsInfo,
+ indicatorBarAttribute: this.indicatorBarAttribute,
+ tabBarAttribute: this.tabBarAttribute,
+ tabController: this.tabController,
+ scroller: this.scroller
+ })
  */
 @Builder
 function testBuilder() {
@@ -92,6 +92,7 @@ function testBuilder() {
 }
 
 @Component
+@Entry
 export struct CustomAnimationTabView {
   // 自定义动效属性，添加了背景条颜色变化
   @State animationAttribute: MyAnimationAttribute = new MyAnimationAttribute($r("app.color.custom_animation_tab_indicator_color"));
@@ -100,15 +101,15 @@ export struct CustomAnimationTabView {
   // tabController
   tabController: CustomAnimationTabController = new CustomAnimationTabController();
   // indicatorBar
-  indicatorBarAttribute: IndicatorBarAttribute = new IndicatorBarAttribute(this.indicatorBar, SizeMode.Padding, 20, 10,
+  indicatorBarAttribute: IndicatorBarAttribute = new IndicatorBarAttribute(this.indicatorBar, SizeMode.Normal, 0, 0,
     CustomAnimationTabConfigure.INDICATOR_MAX_LEFT, CustomAnimationTabConfigure.DEFAULT_INDICATOR_EXPAND);
   // tabBar
-  tabBarAttribute: TabBarAttribute = new TabBarAttribute(CustomAnimationTabConfigure.LIST_ITEM_WIDTH, CustomAnimationTabConfigure.TABBAR_HEIGHT);
+  tabBarAttribute: TabBarAttribute = new TabBarAttribute(CustomAnimationTabConfigure.LIST_ITEM_WIDTH, CustomAnimationTabConfigure.TABBAR_HEIGHT,
+    true, EdgeEffect.Spring, BarPosition.Start);
   // scroller
   scroller: Scroller = new Scroller();
 
   aboutToAppear(): void {
-    this.indicatorBarAttribute.maxIndicatorBarLeft = CustomAnimationTabConfigure.INDICATOR_MAX_LEFT;
     this.tabsInfo = [
       new TabInfo(CustomAnimationTabConfigure.DEFAULT_BASE_TAB, wrapBuilder(baseBuilder), wrapBuilder(tabBar)),
       new TabInfo(CustomAnimationTabConfigure.DEFAULT_UI_TAB, wrapBuilder(uiBuilder), wrapBuilder(tabBar)),
@@ -120,7 +121,11 @@ export struct CustomAnimationTabView {
   }
 
   build() {
-    this.body();
+    RelativeContainer() {
+      this.body();
+    }
+    .height("100%")
+    .width("100%")
   }
 
   @Builder
@@ -141,8 +146,7 @@ export struct CustomAnimationTabView {
         indicatorBarAttribute: this.indicatorBarAttribute,
         tabBarAttribute: this.tabBarAttribute,
         tabController: this.tabController,
-        scroller: this.scroller,
-        // startIndex: 1
+        scroller: this.scroller
       })
         .height($r("app.string.custom_animation_tab_ninety_percent"))
       // 更新自定义动效变量——背景条颜色
@@ -172,7 +176,7 @@ export struct CustomAnimationTabView {
     Column()
       .height($r("app.string.custom_animation_tab_one_hundred_percent"))
       .width($r("app.string.custom_animation_tab_one_hundred_percent"))
-      // 绑定自定义动效属性
+        // 绑定自定义动效属性
       .backgroundColor(this.animationAttribute.indicatorBarColor)
       .borderRadius($r("app.float.custom_animation_tab_indicator_border_radius"))
   }
@@ -181,9 +185,15 @@ export struct CustomAnimationTabView {
 // tabBar样式
 @Builder
 function tabBar($$: TabBarItemInterface) {
-  Text($$.title)
-    .fontSize($$.curIndex === $$.index ? $r("app.float.custom_animation_tab_list_select_font_size") : $r("app.float.custom_animation_tab_list_unselect_font_size"))
-    .fontColor($r("app.color.custom_animation_tab_list_font_color"))
-    .fontWeight($$.curIndex === $$.index ? FontWeight.Bold : FontWeight.Medium)
-    .textAlign(TextAlign.Center)
+  Column() {
+    Image($r("app.media.return_home_fill"))
+      .height(20)
+      .width(20)
+      .objectFit(ImageFit.Contain)
+    Text($$.title)
+      .fontSize($$.curIndex === $$.index ? $r("app.float.custom_animation_tab_list_select_font_size") : $r("app.float.custom_animation_tab_list_unselect_font_size"))
+      .fontColor($r("app.color.custom_animation_tab_list_font_color"))
+      .fontWeight($$.curIndex === $$.index ? FontWeight.Bold : FontWeight.Medium)
+      .textAlign(TextAlign.Center)
+  }
 }

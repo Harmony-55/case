@@ -174,7 +174,8 @@
           "privacyagreement",
           "decodeheifimage",
           "videocreategif",
-          "customaddresspicker"
+          "customaddresspicker",
+          "clickanimation"
         ]
       }
     }

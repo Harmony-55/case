@@ -55,6 +55,10 @@
     {
       "name": "navigationbarchange_text_mine",
       "value": "我的"
+    },
+    {
+      "name": "navigationbarchange_prompt_action",
+      "value": "仅演示,具体功能自行实现"
     }
   ]
 }

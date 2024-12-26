@@ -40,6 +40,7 @@ import { GlobalContext } from '@ohos/danmakuflamemaster';
 import { DynamicsRouter } from 'routermodule/Index';
 import { systemShare } from '@kit.ShareKit';
 import { SceneModuleInfo } from 'functionalscenes';
+import { BreakpointConstants } from '../common/breakpoint/BreakpointConstants';
 
 const TAG = 'EntryAbility'
 // 资源异常枚举
@@ -161,6 +162,12 @@ export default class EntryAbility extends UIAbility {
         logger.info(TAG, 'Succeeded in loading the content. Data:', JSON.stringify(data));
       });
     }
+    windowStage.getMainWindow().then((data: window.Window) => {
+      this.updateBreakpoint(data.getWindowProperties().windowRect.width);
+      data.on('windowSizeChange', (windowSize: window.Size) => {
+        this.updateBreakpoint(windowSize.width);
+      })
+    })
 
     setTopAbilityID(this.abilityID, windowStage); // napi封装ets
 
@@ -257,6 +264,19 @@ export default class EntryAbility extends UIAbility {
 
     // 获取Preferences实例
     this.getPreferencesData();
+  }
+
+  private updateBreakpoint(windowWidth: number): void {
+    let windowWidthVp = windowWidth / display.getDefaultDisplaySync().densityPixels;
+    let curBp: string = '';
+    if (windowWidthVp < BreakpointConstants.BREAKPOINT_RANGES[1]) {
+      curBp = BreakpointConstants.BREAKPOINT_SM;
+    } else if (windowWidthVp < BreakpointConstants.BREAKPOINT_RANGES[2]) {
+      curBp = BreakpointConstants.BREAKPOINT_MD;
+    } else {
+      curBp = BreakpointConstants.BREAKPOINT_LG;
+    }
+    AppStorage.setOrCreate('currentBreakpoint', curBp);
   }
 
   onWindowStageDestroy(): void {

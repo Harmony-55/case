@@ -16,8 +16,8 @@
 import image from '@ohos.multimedia.image'; // 导入Image模块
 import { BusinessError } from '@kit.BasicServicesKit';
 import { Driver, ON } from "@kit.TestKit";
-import { expect, it } from "hypium";
-import { logger } from 'base';
+import { expect, it } from "@ohos/hypium";
+import { logger } from 'utils';
 import searchCaseClickIn from "../common/SearchCaseClickIn.test";
 import { Size } from 'slidetohideanddisplace/src/main/ets/model/Util';
 

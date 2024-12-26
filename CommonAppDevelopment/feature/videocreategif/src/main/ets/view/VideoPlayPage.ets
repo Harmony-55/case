@@ -147,7 +147,7 @@ export struct VideoPlayPage {
           left: $r('app.integer.video_create_gif_video_play_back_button_left_margin')
         })
         .onClick(() => {
-          DynamicsRouter.navPathStack.pop();
+          DynamicsRouter.popAppRouter();
         })
 
       Row() {

@@ -14,11 +14,11 @@
  */
 
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { describe, beforeAll, beforeEach, afterEach, afterAll, it, expect } from 'hypium';
+import { describe, beforeAll, beforeEach, afterEach, afterAll, it, expect } from '@ohos/hypium';
 import AbilityDelegatorRegistry from '@ohos.app.ability.abilityDelegatorRegistry';
 import { Component, Driver, ON, MatchPattern } from '@ohos.UiTest';
 import Want from '@ohos.app.ability.Want';
-import { logger } from 'base';
+import { logger } from 'utils';
 import { HiLogMonitorManagement } from 'hilogmonitormanagement';
 
 const BUNDLE: string = 'Cases';

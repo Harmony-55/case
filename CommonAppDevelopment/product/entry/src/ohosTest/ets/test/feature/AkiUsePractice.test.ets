@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-import { expect, it } from 'hypium';
+import { expect, it } from '@ohos/hypium';
 import { Driver, ON } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
-import { logger } from 'base';
+import { logger } from 'utils';
 import { emitter } from '@kit.BasicServicesKit';
 
 const CASE: string = 'AkiUsePractice'; // 案例名称

@@ -216,6 +216,7 @@ export struct HighLightGuideMainComponent {
           }
         })
     }
+    .id('high_light_guide_introduction_dialog')
     .width('100%')
     .height('100%')
     .alignItems(HorizontalAlign.Center)
@@ -225,6 +226,7 @@ export struct HighLightGuideMainComponent {
   @Builder
   thirdIndicator() {
     Column()
+      .id('high_light_guide_finish_dialog')
       .onAppear(() => {
         promptAction.showDialog({
           message: $r('app.string.highlightguide_show_prompt'),

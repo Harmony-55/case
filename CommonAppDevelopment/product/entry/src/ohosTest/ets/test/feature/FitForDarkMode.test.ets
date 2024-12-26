@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-import { expect, it } from 'hypium';
+import { expect, it } from '@ohos/hypium';
 import { Driver, ON } from '@ohos.UiTest';
-import { logger } from 'base';
+import { logger } from 'utils';
 import Want from '@ohos.app.ability.Want';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 import AbilityDelegatorRegistry from '@ohos.app.ability.abilityDelegatorRegistry';
@@ -68,6 +68,12 @@ export default function fitForDarkModeTest() {
     await driver.assertComponentExist(ON.text('全天开启')); // 断言是否存在全天开启项
     const switchButton = await driver.findComponent(ON.isAfter(ON.text('全天开启')).type('Toggle'));
     await switchButton.click();
+    await driver.delayMs(1000);
+
+    await driver.pressBack();
+    await driver.delayMs(1000);
+
+    await driver.pressBack();
     await driver.delayMs(1000);
 
     done();

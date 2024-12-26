@@ -19,6 +19,10 @@
     {
       "name": "multiple_files_download_text_color",
       "value": "#418AF3"
+    },
+    {
+      "name": "multiple_files_download_del_bgc",
+      "value": "#F55A42"
     }
   ]
 }

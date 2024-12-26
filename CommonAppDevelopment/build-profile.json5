@@ -689,6 +689,10 @@
     {
       "name": "videocreategif",
       "srcPath": "./feature/videocreategif"
+    },
+    {
+      "name": "clickanimation",
+      "srcPath": "./feature/clickanimation",
     }
   ]
 }
