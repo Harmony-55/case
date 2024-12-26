@@ -64,11 +64,13 @@ export struct DecorationComparisonView {
       .width(this.leftImageWidth) // 将左侧Stack的width设置为leftImageWidth，这样左侧Stack的width随leftImageWidth的变化而变化。
       .clip(true)
       .alignContent(Alignment.TopStart)
+      .id('left_picture')
 
       Column() {
         Image($r("app.media.dragtoswitchpictures_drag_button"))
           .width($r('app.integer.dragtoswitchpictures_drag_button_image_width'))
           .height($r('app.integer.dragtoswitchpictures_decoration_height'))
+          .id('drag_switch')
           .draggable(false)
           .gesture(// TODO: 知识点：拖动手势事件设置一个手指，滑动的最小距离设置为1vp，实现滑动时按钮跟手动效。
             PanGesture({ fingers: CONFIGURATION.PANGESTURE_FINGERS, distance: CONFIGURATION.PANGESTURE_DISTANCE })
@@ -144,6 +146,7 @@ export struct DecorationComparisonView {
       .clip(true)
       .width(this.rightImageWidth)
       .alignContent(Alignment.TopEnd)
+      .id('right_picture')
     }
     .margin({ top: $r('app.integer.dragtoswitchpictures_margin_length') })
     .justifyContent(FlexAlign.Center)

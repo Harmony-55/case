@@ -49,10 +49,11 @@ export struct ListExchange {
   build() {
     Column() {
       List() {
-        ForEach(this.appInfoList, (item: Object) => {
+        ForEach(this.appInfoList, (item: Object, index: number) => {
           ListItem() {
             this.deductionView(item)
           }
+          .id('list_exchange_' + index)
           .zIndex(this.currentListItem === item ? 2 : 1) // 层级属性
           .swipeAction({ end: this.defaultDeleteBuilder(item) }) // 用于设置ListItem的划出组件
           .transition(TransitionEffect.OPACITY)
@@ -110,6 +111,7 @@ export struct ListExchange {
       .objectFit(ImageFit.Cover)
       .margin({ right: $r('app.integer.list_exchange_delete_icon_margin_right') })
       .interpolation(ImageInterpolation.High)// 抗锯齿
+      .id('delete_button')
       .onClick(() => {
         this.listExchangeCtrl.deleteItem(item);
       })
