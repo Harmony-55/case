@@ -59,12 +59,18 @@ import collapseMenuTest from './feature/CollapseMenu.test'
 import decompressFileTest from './feature/DecompressFile.test';
 import handWritingToImageTest from './feature/HandWritingToImage.test';
 import compressFileTest from './feature/CompressFile.test';
+import photoPickAndSaveTest from './feature/PhotoPickAndSave.test';
 
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  if (deviceInfo.productModel !== 'emulator') {
+    // 模拟器不支持拍照
+    // 图片选择与下载保存案例
+    photoPickAndSaveTest();
+  }
   //折叠面板案例
   collapseMenuTest()
   // 手写绘制及保存图片案例
