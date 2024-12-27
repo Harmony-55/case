@@ -39,9 +39,6 @@ export class ComponentFactory {
    * @param content - tab项内容
    */
   public set(name: string, tabInfo: TabInfo) {
-    if (this.tabsInfo.has(name)) {
-      this.keys.push(name);
-    }
     this.tabsInfo.set(name, tabInfo);
   }
 
@@ -50,7 +47,7 @@ export class ComponentFactory {
    * @param name - tab项标题
    * @returns: tab项内容
    */
-  public getContent(name: string): WrappedBuilder<[]> | undefined {
+  public getContent(name: string): WrappedBuilder<[ESObject]> | undefined {
     return this.tabsInfo.get(name)?.contentbuilder;
   }
 
@@ -61,6 +58,15 @@ export class ComponentFactory {
    */
   public getBar(name: string): WrappedBuilder<[TabBarItemInterface]> | undefined {
     return this.tabsInfo.get(name)?.barBuilder;
+  }
+
+  /**
+   * 获取输入参数
+   * @param name - tab项标题
+   * @returns: 输入参数
+   */
+  public getParams(name: string): ESObject {
+    return this.tabsInfo.get(name)?.params;
   }
 
   /**

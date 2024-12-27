@@ -1,7 +1,7 @@
 import { common } from "@kit.AbilityKit";
 
 const PRIVACY_AGREEMENT =
-  'https://agreement-drcn.hispace.dbankcloud.cn/index.html?lang=zh&agreementId=1543545320858760832';
+  'https://agreement-drcn.hispace.dbankcloud.cn/index.html?lang=zh&agreementId=1584819685117945088';
 const USER_AGREEMENT = 'http://113.44.157.14/user-agreement/';
 
 /**

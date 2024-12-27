@@ -15,7 +15,7 @@
 import Constants from '../../common/Constants';
 import { sleep } from '../../common/Utils';
 import webview from '@ohos.web.webview';
-import { BusinessError, print } from '@kit.BasicServicesKit';
+import { BusinessError, emitter, print } from '@kit.BasicServicesKit';
 import { componentSnapshot, display, promptAction } from '@kit.ArkUI';
 import { image } from '@kit.ImageKit';
 import { logger } from '../../utils/Logger';
@@ -91,6 +91,19 @@ export struct WebPageSnapshotPage {
     const displayData = display.getDefaultDisplaySync();
     this.displayWidth = px2vp(displayData.width);
     this.displayHeight = px2vp(displayData.height);
+
+    // 注册事件返回按钮点击
+    this.listenBackPress();
+  }
+
+  listenBackPress() {
+    let innerEvent: emitter.InnerEvent = {
+      eventId: 6
+    };
+    // 收到eventId为6的事件后执行回调函数
+    emitter.on(innerEvent, () => {
+      this.pageInfos.pop();
+    });
   }
 
   build() {
@@ -102,6 +115,7 @@ export struct WebPageSnapshotPage {
             .fontSize($r('app.string.web_page_snap_shot_ohos_id_text_size_headline'))
             .fontWeight(FontWeight.Medium)
           Button($r('app.string.web_page_snap_shot_web_snap_snapshot_button_title'))
+            .id('web_page_snap_shot_web_page_shot')
             .width(Constants.BUTTON_WIDTH)
             .height(Constants.BUTTON_HEIGHT)
             .onClick(() => {
