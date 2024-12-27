@@ -190,6 +190,7 @@ export struct CustomCalendarPickerDialog {
           }
         })
       }
+      .id('calender_data_list')
       .height($r('app.string.customcalendarpickerdialog_calendar_height'))
       .width('100%')
       .edgeEffect(EdgeEffect.None)
