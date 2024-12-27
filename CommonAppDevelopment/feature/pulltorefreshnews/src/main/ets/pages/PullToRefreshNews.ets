@@ -44,6 +44,7 @@ const LOAD_TEXT_PULL_UP_1: string = '正在上拉刷新...'; // 上拉1阶段文
 const LOAD_TEXT_PULL_UP_2: string = '放开刷新'; // 上拉2阶段文本
 const NEWS_MAX_LIST: number = 4; // 数据列表总页数
 const LOAD_PULL_STATE_CHANGE: number = 0.75; // 根据组件动画配置的上拉阶段改变临界值
+const PAGE_LIST_ID:string = 'pageList';
 
 @Component
 export struct PullToRefreshNewsComponent {
@@ -250,6 +251,7 @@ export struct PullToRefreshNewsComponent {
         .borderRadius($r('app.integer.pull_refresh_list_border_radius'))
       }, (item: NewsData, index?: number) => JSON.stringify(item) + index);
     }
+    .id(PAGE_LIST_ID)
     .width($r('app.string.pull_refresh_List_width'))
     .backgroundColor($r('app.color.pull_refresh_listColor'))
     // TODO: 知识点：必须设置列表为滑动到边缘无效果，否则无法触发pullToRefresh组件的上滑下拉方法。
