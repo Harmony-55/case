@@ -96,8 +96,8 @@ export struct TabViewComponent {
       .layoutWeight(1)
       .backgroundColor('#ffdbd9d9')
       .barHeight($r('app.integer.custom_tab_common_size_0'))
-      .onChange((index: number) => {
-        this.selectedIndex = index;
+      .onAnimationStart((index: number, targetIndex: number) => {
+        this.selectedIndex = targetIndex;
       })
 
       /**
