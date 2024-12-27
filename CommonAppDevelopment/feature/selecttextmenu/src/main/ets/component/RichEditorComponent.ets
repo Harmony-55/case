@@ -46,7 +46,8 @@
 
 import { CreateMenuCallback, MenuItemClickCallback } from '../model/SelectMenuOption';
 
-const PRESETS_TEXT: string = '请长按本文打开编辑菜单' // 预置文本内容
+const PRESETS_TEXT: string = '请长按本文打开编辑菜单'; // 预置文本内容
+const RICH_EDITOR_ID:string = 'RichEditor';
 
 @Component
 export struct RichEditorComponent {
@@ -99,6 +100,7 @@ export struct RichEditorComponent {
           .editMenuOptions({
             onCreateMenu: this.onCreatMenu, onMenuItemClick: this.onMenuItemClick
           })
+          .id(RICH_EDITOR_ID)
           // 在富文本组件渲染完成后修改文字大小等基础属性
           .onReady(() => {
             this.controller?.setTypingStyle({

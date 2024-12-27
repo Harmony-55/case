@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 import { PrivacyAgreement } from './components/PrivacyAgreement';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from 'routermodule/Index';
 
 @AppRouter({ name: "privacyagreement/PrivacyAgreementComponent" })
 @Component

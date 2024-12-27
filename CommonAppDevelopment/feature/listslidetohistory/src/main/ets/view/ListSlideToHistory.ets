@@ -110,6 +110,7 @@ export struct ListSlideToHistoryComponent {
           }
         }, (moment: FriendMoment) => moment.id)
       }
+      .id("slide_to_history_list")
       // TODO：高性能知识点：为保证滑动流畅，采用cachedCount缓存前后节点。
       .cachedCount(this.cachedCountNumber)
       .width($r('app.string.list_slide_to_history_layout_100'))
@@ -131,6 +132,7 @@ export struct ListSlideToHistoryComponent {
       }){
         Image(this.firstIndex < this.SWITCH_BUTTON ?$r("app.media.list_slide_to_history_location"):$r('app.media.list_slide_to_top'))
       }
+      .id("slide_to_history_button")
       .fontColor($r('app.color.list_slide_to_history_jump_button_font_color'))
       .height($r('app.integer.list_slide_to_history_jump_button_height'))
       .borderRadius($r('app.integer.list_slide_to_history_jump_button_radius'))

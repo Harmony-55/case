@@ -66,7 +66,7 @@ export struct CustomTabBar {
     // 检查输入参数
     this.checkParam();
     // 私有变量初始化
-    this.iconOffset = 0;
+    this.iconOffset = -3;
   }
 
   /**

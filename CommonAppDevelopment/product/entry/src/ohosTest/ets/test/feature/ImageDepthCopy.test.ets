@@ -17,9 +17,9 @@ import image from '@ohos.multimedia.image'; // 导入Image模块
 import { BusinessError } from '@kit.BasicServicesKit';
 import { Driver, ON } from "@kit.TestKit";
 import { expect, it } from "@ohos/hypium";
-import { logger } from '@ohos/base';
+import { logger } from 'utils';
 import searchCaseClickIn from "../common/SearchCaseClickIn.test";
-import { Size } from '@ohos/slidetohideanddisplace/src/main/ets/model/Util';
+import { Size } from 'slidetohideanddisplace/src/main/ets/model/Util';
 
 const CASE: string = 'ImageDepthCopy'; // 案例名称
 const TAG: string = '[ImageDepthCopy_Test]';

@@ -64,7 +64,7 @@ export struct BottomBarContent {
       }, (item: number) => item.toString())
     }
     .id('group_avatar_bottom_bar')
-    .padding({ bottom: px2vp(this.avoidAreaBottomToModule) })
+    .padding({ top: $r('app.integer.group_avatar_bottom_bar_padding_top'), bottom: px2vp(this.avoidAreaBottomToModule) })
     .width($r('app.string.group_avatar_full_size')).height($r('app.integer.group_avatar_bottom_height'))
     .backgroundColor($r('app.color.group_avatar_navigation'))
   }

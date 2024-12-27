@@ -216,6 +216,7 @@ export struct HighLightGuideMainComponent {
           }
         })
     }
+    .id('high_light_guide_introduction_dialog')
     .width('100%')
     .height('100%')
     .alignItems(HorizontalAlign.Center)
@@ -224,23 +225,31 @@ export struct HighLightGuideMainComponent {
 
   @Builder
   thirdIndicator() {
-    Column()
-      .onAppear(() => {
-        promptAction.showDialog({
-          message: $r('app.string.highlightguide_show_prompt'),
-          buttons: [
-            {
-              text: $r('app.string.highlightguide_agree'),
-              color: $r('app.color.highlightguide_toast_success_back_ground')
-            }
-          ],
-          isModal: false
-        }).then(() => {
+    Column() {
+      Text($r('app.string.highlightguide_show_prompt'))
+        .fontColor(Color.Black)
+        .backgroundColor($r('app.color.highlightguide_module_back_ground'))
+        .textAlign(TextAlign.Center)
+        .width($r('app.integer.highlightguide_first_indicator_width'))
+        .height($r('app.integer.highlightguide_search_height'))
+
+      Text($r('app.string.highlightguide_agree'))
+        .fontColor(Color.Black)
+        .backgroundColor($r('app.color.highlightguide_module_back_ground'))
+        .textAlign(TextAlign.Center)
+        .width($r('app.integer.highlightguide_first_indicator_width'))
+        .height($r('app.integer.highlightguide_search_height'))
+        .padding({ top: $r('app.integer.highlightguide_common_margin_top') })
+        .onClick(() => {
           if (this.controller) {
             this.controller.remove();
           }
         })
-      })
-
+    }
+    .id('high_light_guide_finish_dialog')
+    .width('100%')
+    .height('100%')
+    .alignItems(HorizontalAlign.Center)
+    .justifyContent(FlexAlign.Center)
   }
 }

@@ -1,4 +1,4 @@
-import { AppRouter } from "@ohos/dynamicsrouter";
+import { AppRouter } from "routermodule";
 import { PullToRefreshNewsComponent } from "./pages/PullToRefreshNews";
 
 @AppRouter({ name: "pulltorefreshnews/PullToRefreshNews" })

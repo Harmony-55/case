@@ -20,4 +20,8 @@ export class CommonConstants {
   static readonly LIST_HEADER_HEIGHT: number = 60;
   // 页面状态栏标题高度
   static readonly PAGE_HEADER_HEIGHT: number = 62;
+  // 抽屉视图最小高度
+  static readonly BOTTOM_DRAWER_MIN_HEIGHT: number = 195
+  // 抽屉视图第二阶段高度
+  static readonly BOTTOM_DRAWER_MIDDLE_HEIGHT: number = 400;
 }

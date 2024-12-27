@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 import { PublishMultimediaUpdates } from './pages/PublishMultimediaUpdates';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from 'routermodule/Index';
 
 @AppRouter({ name: "publishmultimediaupdates/PublishMultimediaUpdatesComponent" })
 @Component

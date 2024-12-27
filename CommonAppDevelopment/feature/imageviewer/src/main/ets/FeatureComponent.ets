@@ -14,7 +14,7 @@
  */
 
 
-import { AppRouter } from '@ohos/dynamicsrouter';
+import { AppRouter } from 'routermodule';
 import { PicturePreviewSample } from './picturepreviewsample/PicturePreviewSample';
 
 @AppRouter({ name: "imageviewer/ImageViewerView" })

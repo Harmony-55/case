@@ -77,6 +77,7 @@ export struct VideoCacheViewComponent {
     // 初始化代理服务器
     const server: HttpProxyCacheServer = new HttpProxyCacheServerBuilder(getContext()).build();
     GlobalProxyServer?.getInstance()?.setServer(server);
+    AppStorage.setOrCreate('VideoCacheCurrentPercent', 0);
   }
 
   /**
@@ -136,6 +137,7 @@ export struct VideoCacheViewComponent {
               .initPlayer(getContext(this) as common.UIAbilityContext, this.surfaceId, (avPlayer: media.AVPlayer) => {
                 avPlayer.on('timeUpdate', (time: number) => {
                   this.currentTime = time;
+                  AppStorage.setOrCreate('VideoCacheCurrentPercent', this.currentTime / this.total);
                 });
                 this.videoDuration = handleTime(avPlayer.duration);
                 this.total = avPlayer.duration;
@@ -147,6 +149,7 @@ export struct VideoCacheViewComponent {
           .height($r('app.integer.video_cache_loading_image_size'))
           .rotate({ angle: this.rotateAngle })// 视频未加载，显示加载动画，加载完成之后隐藏动画
           .visibility(this.currentTime === 0 && this.isPlaying ? Visibility.Visible : Visibility.None)
+          .id('loading_view')
       }
 
       Row() {

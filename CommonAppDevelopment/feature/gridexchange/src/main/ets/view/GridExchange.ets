@@ -98,6 +98,7 @@ export struct GridExchangeComponent {
             x: $r('app.string.grid_exchange_add_sign_x_size'),
             y: $r('app.string.grid_exchange_add_sign_y_size')
           })
+          .id('add_button')
       }
     }
 
@@ -419,6 +420,7 @@ struct IconWithNameView {
             .height($r('app.string.grid_exchange_remove_icon_size'))
             .markAnchor({ x: '-40%', y: '40%' })
             .draggable(false)
+            .id('delete_button')
         }
       }
 

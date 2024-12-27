@@ -22,7 +22,7 @@ import GlobalProxyServer from '../model/GlobalProxyServer';
 import { GifCreateView } from '../components/GifCreateView';
 import { getTimeString } from '../util/TimeTools';
 import { logger } from '../util/Logger';
-import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter';
+import { AppRouter, DynamicsRouter } from 'routermodule';
 import { CustomLoadingDialog } from '../components/CustomLoadingDialog';
 
 const WINDOW_SYSTEM_BAR: Array<'status' | 'navigation'> = ['navigation', 'status'];
@@ -147,7 +147,7 @@ export struct VideoPlayPage {
           left: $r('app.integer.video_create_gif_video_play_back_button_left_margin')
         })
         .onClick(() => {
-          DynamicsRouter.navPathStack.pop();
+          DynamicsRouter.popAppRouter();
         })
 
       Row() {

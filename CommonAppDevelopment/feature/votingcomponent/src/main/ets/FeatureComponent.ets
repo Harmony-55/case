@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { AppRouter } from "@ohos/dynamicsrouter";
+import { AppRouter } from "routermodule";
 import { VotingViewComponent } from "./view/VotingComponent";
 
 @AppRouter({ name: "votingcomponent/VotingComponent" })

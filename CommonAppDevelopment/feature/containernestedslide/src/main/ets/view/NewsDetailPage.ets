@@ -274,7 +274,7 @@ export struct NewsDetailPage {
     }
     .alignListItem(ListItemAlign.Center)
     .scrollBar(BarState.Off)
-    .maintainVisibleContentPosition(true)
+    .maintainVisibleContentPosition(false) // false: 显示区域上方插入或删除数据时可见内容位置会跟随变化。
     .enableScrollInteraction(false) // TODO：知识点：禁用List组件的手势
     .width(CommonConstants.FULL_PERCENT)
     .height(CommonConstants.FULL_PERCENT)

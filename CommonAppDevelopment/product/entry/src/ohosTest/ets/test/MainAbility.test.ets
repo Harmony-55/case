@@ -17,7 +17,7 @@ import { describe, beforeAll, beforeEach, afterEach, afterAll, it, expect } from
 import AbilityDelegatorRegistry from '@ohos.app.ability.abilityDelegatorRegistry';
 import { Driver, ON } from '@ohos.UiTest';
 import Want from '@ohos.app.ability.Want';
-import { logger } from '@ohos/base';
+import { logger } from 'utils';
 import assembleTestCase from './AssembleTestCase.test';
 
 const BUNDLE: string = 'Cases';
@@ -50,7 +50,32 @@ export default function mainAbilityTest() {
 
       // 等待开机广告结束
       await driver.delayMs(6000);
-      done()
+
+      try {
+        // 判断是否有小艺弹框
+        await driver.assertComponentExist(ON.type('Search'))
+        const search = await driver.findComponent(ON.type('Search'))
+        await search.click();
+        await driver.delayMs(2000);
+
+        await driver.assertComponentExist(ON.text('同意'));
+        const xYAgreeButton = await driver.findComponent(ON.text('同意'));
+        await xYAgreeButton.click();
+        await driver.delayMs(1000);
+
+        await driver.assertComponentExist(ON.text('下一步'));
+        const xYNextButton = await driver.findComponent(ON.text('下一步'));
+        await xYNextButton.click();
+        await driver.delayMs(1000);
+
+        await driver.pressBack();
+        await driver.delayMs(1000);
+
+      } catch (error) {
+        logger.error(TAG, error.message);
+      }
+
+      done();
     })
 
     // 自定义组装测试用例

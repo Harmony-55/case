@@ -17,8 +17,8 @@ import { NavigationBarContent } from './components/NavigationBarContent';
 import { PersonContent } from './components/PersonContent';
 import { image } from '@kit.ImageKit';
 import { PersonData, SessionData } from '../datasource/GroupAvatarModel';
-import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
-import { logger } from '@ohos/base/src/main/ets/log/Logger';
+import { AppRouter, DynamicsRouter } from 'routermodule/Index';
+import { logger } from 'utils/src/main/ets/log/Logger';
 
 /**
  * 发起群聊页面，包含导航栏、搜索组件（包含群成员列表）、好友列表、底部自定义按钮
@@ -29,6 +29,7 @@ export struct GroupAvatarAddPage {
   @State selectPersonGroup: PersonData[] = [];
   @State isLoading: boolean = false;
   sessionGroup: SessionData[] = AppStorage.get('sessionList') as SessionData[];
+  @StorageLink('avoidAreaTopToModule') avoidAreaTopToModule: number = 0;
 
   build() {
     Stack() {
@@ -36,6 +37,11 @@ export struct GroupAvatarAddPage {
         CustomLoadingComponent({ selectPersonGroup: this.selectPersonGroup })
       }
       Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.End, justifyContent: FlexAlign.End }) {
+        Column() {
+        }
+        .width($r('app.string.group_avatar_full_size'))
+        .height(px2vp(this.avoidAreaTopToModule))
+        .backgroundColor($r('app.color.group_avatar_navigation'))
         // 顶部导航栏
         NavigationBarContent({
           title: $r('app.string.group_avatar_add_page_title'),

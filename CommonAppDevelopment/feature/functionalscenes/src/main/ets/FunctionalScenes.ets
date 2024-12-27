@@ -14,11 +14,11 @@
  */
 
 import { display } from '@kit.ArkUI';
-import { DynamicsRouter, FoldableRouter } from '@ohos/dynamicsrouter/Index';
+import { DynamicsRouter, FoldableRouter } from 'routermodule/Index';
 import { SceneModuleInfo } from './model/SceneModuleInfo';
 import { WaterFlowDataSource } from './model/WaterFlowDataSource';
 import { TAB_DATA, TabDataModel } from './model/TabsData';
-import { CollapseMenu } from '@ohos/collapseMenu';
+import { CollapseMenu } from 'collapsemenu';
 
 /**
  * 主页瀑布流列表
@@ -108,6 +108,7 @@ export struct FunctionalScenes {
             Row() {
               Image($r('app.media.ic_public_more'))
                 .width($r('app.integer.functional_scenes_tab_bar_image_more'))
+                .id('mainPageTabsImage')
             }
             .bindMenu(this.tabsMenu)
             .justifyContent(FlexAlign.Center)

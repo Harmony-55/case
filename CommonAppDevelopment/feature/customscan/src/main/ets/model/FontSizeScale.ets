@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { logger } from "@ohos/utils";
+import { logger } from "utils";
 
 export class FontSizeScale {
   public static getLimitFontSize(fontSizeScale: number, maxScale: number, res: Resource): number | string | Resource {

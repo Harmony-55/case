@@ -14,7 +14,7 @@
  */
 import Constants from '../../common/Constants';
 import { sleep } from '../../common/Utils';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { BusinessError, emitter } from '@kit.BasicServicesKit';
 import { componentSnapshot, display, promptAction } from '@kit.ArkUI';
 import { image } from '@kit.ImageKit';
 import { logger } from '../../utils/Logger';
@@ -106,6 +106,19 @@ export struct ScrollableComponentSnapshotPage {
     // 初始化List组件数据
     this.commentData = mockData();
     this.commentArray = this.commentData.getDataArray();
+
+    // 注册事件返回按钮点击
+    this.listenBackPress();
+  }
+
+  listenBackPress() {
+    let innerEvent: emitter.InnerEvent = {
+      eventId: 6
+    };
+    // 收到eventId为6的事件后执行回调函数
+    emitter.on(innerEvent, () => {
+      this.pageInfos.pop();
+    });
   }
 
   build() {

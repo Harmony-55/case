@@ -14,10 +14,12 @@
  */
 import searchCaseClickIn from "../common/SearchCaseClickIn.test";
 import { Component, Driver, On, ON, UiDirection } from "@kit.TestKit";
-import { logger } from "@ohos/base";
+import { logger } from "utils";
 import { it } from "@ohos/hypium";
+import exit from "../common/Exit.test";
 
-const CASE: string = 'GroupAvatar'; // 案例名称
+const CASE: string = 'GroupAvatar'; // 案例
+const CASE_NAME: string = '群头像拼接案例'; // 案例名称
 const TAG: string = '[GroupAvatar_Test]';
 
 /**
@@ -28,7 +30,7 @@ const TAG: string = '[GroupAvatar_Test]';
  */
 export default function groupAvatarTest() {
   // 引入common文件中通用脚本,进入要验证的案例
-  searchCaseClickIn('群头像拼接案例');
+  searchCaseClickIn(CASE_NAME);
 
   const driver: Driver = Driver.create();
 
@@ -42,7 +44,7 @@ export default function groupAvatarTest() {
   showAddSessionPageCase(driver);
 
   // 返回瀑布流主页面
-  back(driver);
+  exit(CASE_NAME);
 }
 
 /**
@@ -188,18 +190,6 @@ function showAddSessionPageCase(driver: Driver) {
 
     logger.info(TAG, `${CASE}_新增会话数据 end`);
 
-    done();
-  })
-}
-
-/**
- * 返回瀑布流主页面
- * @param driver
- */
-function back(driver: Driver) {
-  it('返回主页面', 0, async (done: Function)=>{
-    await driver.pressBack();
-    await driver.delayMs(1000);
     done();
   })
 }

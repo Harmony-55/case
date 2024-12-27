@@ -24,8 +24,8 @@ import { MusicPlayerViewModel } from '../viewmodel/MusicPlayViewModel';
 import { MusicPlayerCtrlComp } from '../components/MusicPlayerCtrlComp';
 import { MusicPlayerInfoComp } from '../components/MusicPlayerInfoComp';
 
-import { logger } from '@ohos/utils';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { logger } from 'utils';
+import { AppRouter } from 'routermodule/Index';
 
 /**
  * 音乐播放器页面

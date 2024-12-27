@@ -213,6 +213,7 @@ export struct TabsConcaveCircle {
             x: this.circleInfo.positionX,
             y: this.circleInfo.positionY
           })
+          .id('ball')
       }
       // 菜单选项
       Row() {
@@ -225,5 +226,6 @@ export struct TabsConcaveCircle {
     }
     .width("100%")
     .height(this.tabHeight)
+    .id('concavity_tabBar')
   }
 }

@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 import Constant from '../../common/Constants';
+import { emitter } from '@kit.BasicServicesKit';
 
 /**
  * 功能说明：示例入口，通过Navigation跳转至Web页面和滚动组件页面
@@ -30,13 +31,40 @@ import Constant from '../../common/Constants';
 
 @Component
 export struct WebPageSnapshotComponent {
+  // 注册路由返回函数，案例插件不触发
+  popRouter: () => void = () => {
+  };
   // Navigation路由栈
   pageInfos: NavPathStack = new NavPathStack()
+
+  aboutToAppear(): void {
+    this.listenBackPress();
+  }
+
+  listenBackPress() {
+    let innerEvent: emitter.InnerEvent = {
+      eventId: 6
+    };
+    // 收到eventId为6的事件后执行回调函数
+    emitter.on(innerEvent, () => {
+      // 在案例主页时，返回瀑布流
+      if (this.pageInfos.size() === 0) {
+        this.popRouter();
+      }
+    });
+
+  }
+
+  aboutToDisappear(): void {
+    // 销毁事件监听
+    emitter.off(6);
+  }
 
   build() {
     Navigation(this.pageInfos) {
       Column() {
         Button(Constant.WEB_PAGE_TITLE, { stateEffect: true, type: ButtonType.Capsule })
+          .id('web_page_snap_shot_web_page')
           .width($r('app.string.web_page_snap_shot_main_page_size_proportion'))
           .height($r('app.string.web_page_snap_shot_main_page_button_height'))
           .margin($r('app.string.web_page_snap_shot_main_page_button_margin'))

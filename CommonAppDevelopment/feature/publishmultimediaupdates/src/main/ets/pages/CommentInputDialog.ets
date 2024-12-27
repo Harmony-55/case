@@ -13,7 +13,9 @@
  * limitations under the License.
  */
 
+import { BusinessError } from '@kit.BasicServicesKit';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
+import { logger } from '../utils/Logger';
 
 // TODO：扁平化ID设置
 const ID_TEXT_INPUT: string = "id_text_input";
@@ -21,6 +23,7 @@ const ID_TEXT_PUSH: string = "id_text_publish";
 
 const typeVideo: string = 'video';
 const typeImage: string = 'image';
+const TAG: string = 'publishmultimediaupdates';
 
 /** 输入评论弹窗，用于输入文字和图片评论
  * 实现步骤：
@@ -40,8 +43,8 @@ export struct CommentInputDialog {
   @State text: string = "";
   // 使用@Link将CustomDialog内的数据进行链接
   @Link textInComment: string;
-  @Link imagesInComment: ResourceStr;
-  @Link videoInComment: ResourceStr;
+  @Link imagesInComment: string;
+  @Link videoInComment: string;
   // 设置自定义弹窗类型
   @Link dialogType: string;
   maxSelectMedia: number = 1;
@@ -61,10 +64,16 @@ export struct CommentInputDialog {
     // 创建photoPicker
     let photoPicker = new photoAccessHelper.PhotoViewPicker();
     // 使用photoAccessHelper获取媒体资源信息
-    let photoSelectResult: photoAccessHelper.PhotoSelectResult = await photoPicker.select(PhotoSelectOptions);
-    // 获取对应资源文件uri地址
-    this.selectedImages = photoSelectResult.photoUris[0];
-
+    photoPicker.select(PhotoSelectOptions).then((photoSelectResult) => {
+      if (photoSelectResult !== null && photoSelectResult !== undefined) {
+        // 获取对应资源文件uri地址
+        this.selectedImages = photoSelectResult.photoUris[0];
+        this.imagesInComment = photoSelectResult.photoUris[0];
+      }
+    }).catch((err: BusinessError) => {
+      logger.error(TAG,
+        `getPictureFromAlbum PhotoViewPicker.select failed, error code: ${err.code}, message: ${err.message}.`);
+    })
   }
 
   async getVideoFromAlbum() {
@@ -73,9 +82,16 @@ export struct CommentInputDialog {
     PhotoSelectOptions.MIMEType = photoAccessHelper.PhotoViewMIMETypes.VIDEO_TYPE;
     PhotoSelectOptions.maxSelectNumber = this.maxSelectMedia;
     let photoPicker = new photoAccessHelper.PhotoViewPicker();
-    let photoSelectResult: photoAccessHelper.PhotoSelectResult = await photoPicker.select(PhotoSelectOptions);
-    this.selectedVideo = photoSelectResult.photoUris[0];
-
+    photoPicker.select(PhotoSelectOptions).then((photoSelectResult) => {
+      if (photoSelectResult !== null && photoSelectResult !== undefined) {
+        // 获取对应资源文件uri地址
+        this.selectedVideo = photoSelectResult.photoUris[0];
+        this.videoInComment = photoSelectResult.photoUris[0];
+      }
+    }).catch((err: BusinessError) => {
+      logger.error(TAG,
+        `getVideoFromAlbum PhotoViewPicker.select failed, error code: ${err.code}, message: ${err.message}.`);
+    })
   }
 
   build() {
@@ -113,8 +129,6 @@ export struct CommentInputDialog {
           .onClick(() => {
             if (this.controller) {
               this.textInComment = this.text;
-              this.imagesInComment = this.selectedImages;
-              this.videoInComment = this.selectedVideo
               this.publish();
               this.controller.close();
               this.textInComment = '';
