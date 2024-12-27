@@ -18,15 +18,16 @@
 #include <GLES3/gl3.h>
 #include <EGL/egl.h>
 #include <EGL/eglext.h>
+#include <mutex>
 #include <native_vsync/native_vsync.h>
 #include <string>
 
 class EGLCore {
 public:
     explicit EGLCore(std::string &id) : id_(id){};
-    void switchAmbient();
+    bool switchAmbient();
     void switchDiffuse();
-    void switchSpecular();
+    bool switchSpecular();
     void DrawSquare();
     void OnSurfaceCreated(void *window, int w, int h);
     void OnSurfaceChanged(void *window, int w, int h);
@@ -36,6 +37,7 @@ public:
     std::string id_;
     int width_;
     int height_;
+    std::mutex mtx;
 
 private:
     void Update();
@@ -52,5 +54,5 @@ private:
     GLfloat iTime;
     GLint iTimeHandle;
     GLint positionHandle;
-    OH_NativeVSync *mVsync;
+    OH_NativeVSync *mVsync = nullptr;
 };

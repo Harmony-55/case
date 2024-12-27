@@ -39,12 +39,11 @@ export struct XcomponentVsyncComponent {
         libraryname: 'entry'
       })
         .onLoad(() => {
-          logger.info('testTag surface onLoad')
+          logger.info('PluginRender:: surface onLoad')
         })
         .onDestroy(() => {
-          logger.info('testTag surface onDestroy');
+          logger.info('PluginRender:: surface onDestroy');
         })
-        .id("xcomponentId")
         .width('100%')
         .height('100%')
     }

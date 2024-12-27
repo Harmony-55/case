@@ -132,7 +132,7 @@ static EGLConfig getConfig(EGLDisplay eglDisplay) {
     EGLConfig configs = NULL;
     int configsNum;
     if (!eglChooseConfig(eglDisplay, attribList, &configs, 1, &configsNum)) {
-        LOGE("eglChooseConfig ERROR");
+        LOGE("EGLCore::eglChooseConfig ERROR");
         return NULL;
     }
     return configs;
@@ -140,25 +140,33 @@ static EGLConfig getConfig(EGLDisplay eglDisplay) {
 
 // 创建 EGLSurface 实例，绘制信息先绘制到 EGLSurface 上，通过 EGLDisplay 显示
 void EGLCore::OnSurfaceCreated(void *window, int w, int h) {
-    LOGD("EGLCore::GLContextInit window = %{public}p, w = %{public}d, h = %{public}d.", window, w, h);
+    LOGD("EGLCore::OnSurfaceCreated window = %{public}p, w = %{public}d, h = %{public}d.", window, w, h);
+
     width_ = w;
     height_ = h;
     iTime = 0;
     SyncParam *param = new SyncParam();
     param->eglCore = this;
     param->window = window;
+
     mVsync = OH_NativeVSync_Create(GAME_SYNC_NAME, 3);
     if (!mVsync) {
+        if (param != nullptr) {
+            delete param;
+            param = nullptr;
+        }
         LOGE("EGLCore:: Create mVsync failed");
         return;
     }
-    
+    LOGW("EGLCore::OnSurfaceCreated. create mVsync success");
+
     // 高性能知识点：frame callback 回调的执行线程不是当前申请 OH_NativeVSync_RequestFrame 的线程，
     // 而是 vsync 实例中申请的 eventlooper 线程
     OH_NativeVSync_RequestFrame(
         mVsync,
         [](long long timestamp, void *data) {
-            LOGI("EGLCore::OH_NativeVSync_RequestFrame timestamp = %{public}lld", timestamp);
+            LOGW("EGLCore::OH_NativeVSync_RequestFrame timestamp = %{public}lld", timestamp);
+
             SyncParam *syncParam = (SyncParam *)data;
             if (syncParam == nullptr) {
                 return;
@@ -166,6 +174,10 @@ void EGLCore::OnSurfaceCreated(void *window, int w, int h) {
             EGLCore *eglCore = syncParam->eglCore;
             void *window = syncParam->window;
             if (eglCore == nullptr || window == nullptr) {
+                if (syncParam != nullptr) {
+                    delete syncParam;
+                    syncParam = nullptr;
+                }
                 return;
             }
             eglCore->mEglWindow = static_cast<EGLNativeWindowType>(window);
@@ -173,22 +185,37 @@ void EGLCore::OnSurfaceCreated(void *window, int w, int h) {
             // 1. create sharedcontext
             eglCore->mEGLDisplay = eglGetDisplay(EGL_DEFAULT_DISPLAY);
             if (eglCore->mEGLDisplay == EGL_NO_DISPLAY) {
+                if (syncParam != nullptr) {
+                    delete syncParam;
+                    syncParam = nullptr;
+                }
                 LOGE("EGLCore::unable to get EGL display.");
                 return;
             }
+            LOGI("EGLCore::OnSurfaceCreated eglGetDisplay success.");
 
             EGLint eglMajVers, eglMinVers;
             if (!eglInitialize(eglCore->mEGLDisplay, &eglMajVers, &eglMinVers)) {
                 eglCore->mEGLDisplay = EGL_NO_DISPLAY;
+                if (syncParam != nullptr) {
+                    delete syncParam;
+                    syncParam = nullptr;
+                }
                 LOGE("EGLCore::unable to initialize display");
                 return;
             }
+            LOGI("EGLCore::OnSurfaceCreated eglInitialize success.");
 
             eglCore->mEGLConfig = getConfig(eglCore->mEGLDisplay);
             if (eglCore->mEGLConfig == nullptr) {
+                if (syncParam != nullptr) {
+                    delete syncParam;
+                    syncParam = nullptr;
+                }
                 LOGE("EGLCore::GLContextInit config ERROR");
                 return;
             }
+            LOGI("EGLCore::OnSurfaceCreated getConfig success.");
 
             // 2. Create EGL Surface from Native Window
             EGLint winAttribs[] = {EGL_GL_COLORSPACE_KHR, EGL_GL_COLORSPACE_SRGB_KHR, EGL_NONE};
@@ -196,28 +223,62 @@ void EGLCore::OnSurfaceCreated(void *window, int w, int h) {
                 eglCore->mEGLSurface =
                     eglCreateWindowSurface(eglCore->mEGLDisplay, eglCore->mEGLConfig, eglCore->mEglWindow, winAttribs);
                 if (eglCore->mEGLSurface == nullptr) {
+                    if (syncParam != nullptr) {
+                        delete syncParam;
+                        syncParam = nullptr;
+                    }
                     LOGE("EGLCore::eglCreateContext eglSurface is null");
                     return;
                 }
             }
+            LOGI("EGLCore::OnSurfaceCreated eglCreateWindowSurface success.");
 
             // 3. Create EGLContext from
             int attrib3_list[] = {EGL_CONTEXT_CLIENT_VERSION, 2, EGL_NONE};
             eglCore->mEGLContext =
-                eglCreateContext(eglCore->mEGLDisplay, eglCore->mEGLConfig, eglCore->mSharedEGLContext, attrib3_list);
+                eglCreateContext(eglCore->mEGLDisplay, eglCore->mEGLConfig, eglCore->mEGLContext, attrib3_list);
             if (!eglMakeCurrent(eglCore->mEGLDisplay, eglCore->mEGLSurface, eglCore->mEGLSurface,
                                 eglCore->mEGLContext)) {
-                LOGE("EGLCore::eglMakeCurrent error = %{public}d", eglGetError());
+                if (syncParam != nullptr) {
+                    delete syncParam;
+                    syncParam = nullptr;
+                }
+                LOGE("EGLCore::OnSurfaceCreated eglMakeCurrent error = %{public}d", eglGetError());
+                return;
             }
+            LOGI("EGLCore::OnSurfaceCreated eglCreateContext success.");
             eglCore->mProgramHandle = eglCore->CreateProgram(vertexShader, fragmentShader);
             if (!eglCore->mProgramHandle) {
+                if (syncParam != nullptr) {
+                    delete syncParam;
+                    syncParam = nullptr;
+                }
                 LOGE("EGLCore::Could not create CreateProgram");
                 return;
             }
-
+            LOGI("EGLCore::OnSurfaceCreated CreateProgram success.");
             eglCore->DrawSquare();
-            eglCore->switchSpecular();
-            eglCore->switchAmbient();
+            LOGI("EGLCore::OnSurfaceCreated DrawSquare success.");
+
+            if (!eglCore->switchSpecular()) {
+                if (syncParam != nullptr) {
+                    delete syncParam;
+                    syncParam = nullptr;
+                }
+                LOGE("EGLCore::OnSurfaceCreated switchSpecular fail.");
+                return;
+            }
+            LOGI("EGLCore::OnSurfaceCreated switchSpecular success.");
+            if (eglCore->switchAmbient()) {
+                LOGI("EGLCore::OnSurfaceCreated switchAmbient success.");
+            } else {
+                LOGE("EGLCore::OnSurfaceCreated switchAmbient fail.");
+            }
+            if (syncParam != nullptr) {
+                delete syncParam;
+                syncParam = nullptr;
+                LOGW("EGLCore::OH_NativeVSync_RequestFrame release syncParam");
+            }
         },
         param);
 }
@@ -280,9 +341,10 @@ void EGLCore::switchDiffuse() {
 
 
 // EGL实现环境光效果
-void EGLCore::switchAmbient() {
+bool EGLCore::switchAmbient() {
     if (!eglMakeCurrent(mEGLDisplay, mEGLSurface, mEGLSurface, mEGLContext)) {
-        LOGE("EGLCore::eglMakeCurrent error = %{public}d", eglGetError());
+        LOGE("EGLCore::switchAmbient eglMakeCurrent error = %{public}d", eglGetError());
+        return false;
     }
     iTime++;
     if (iTime > 500.0f) {
@@ -306,18 +368,22 @@ void EGLCore::switchAmbient() {
     glDrawArrays(GL_TRIANGLES, 0, 3);
     glDisableVertexAttribArray(positionHandle);
     Update();
+    LOGI("EGLCore::switchAmbient  success");
+    return true;
 }
 
 // EGL实现镜面光照效果
-void EGLCore::switchSpecular() {
+bool EGLCore::switchSpecular() {
+    std::lock_guard<std::mutex> lock(mtx);
     if (!eglMakeCurrent(mEGLDisplay, mEGLSurface, mEGLSurface, mEGLContext)) {
         LOGE("EGLCore::eglMakeCurrent switchSpecular error = %{public}d", eglGetError());
+        return false;
     }
     LOGI("EGLCore::mEGLDisplay iTime %{public}f", iTime);
 
     iTime++;
     GLfloat tempColor = sin(iTime / 100);
-    LOGI("EGLCore::switchAmbient tempColor = %{public}f", tempColor);
+    LOGI("EGLCore::switchSpecular tempColor = %{public}f", tempColor);
 
     glClearColor(0.0, 0.0, 0.0, 1.0);
     glClear(GL_COLOR_BUFFER_BIT);
@@ -329,13 +395,19 @@ void EGLCore::switchSpecular() {
     glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
     glDisableVertexAttribArray(positionHandle);
     Update();
-    OH_NativeVSync_RequestFrame(
-        mVsync,
-        [](long long timestamp, void *data) {
-            LOGI("EGLCore::OH_NativeVSync_RequestFrame error = %{public}lld", timestamp);
-            (reinterpret_cast<EGLCore *>(data))->switchSpecular();
-        },
-        (void *)this);
+    if (mVsync) {
+        OH_NativeVSync_RequestFrame(
+            mVsync,
+            [](long long timestamp, void *data) {
+                LOGI("EGLCore::switchSpecular, OH_NativeVSync_RequestFrame timestamp = %{public}lld", timestamp);
+                (reinterpret_cast<EGLCore *>(data))->switchSpecular();
+            },
+            (void *)this);
+    } else {
+        LOGE("EGLCore:: switchSpecular fail, mVsync is null");
+        return false;
+    }
+    return true;
 }
 
 /*  描述：把内存 EGLSurface 中画布中的数据交换到 EGLDisplay ，输出到屏幕显示绘制的内容
@@ -351,25 +423,25 @@ GLuint EGLCore::LoadShader(GLenum type, const char *shaderSrc) {
     GLint compiled_;
 
     shader_ = glCreateShader(type);
-    LOGI(" Create the shader object");
+    LOGI(" EGLCore::Create the shader object");
     if (shader_ == 0) {
-        LOGE("LoadShader shader_ error");
+        LOGE("EGLCore::LoadShader shader_ error");
         return 0;
     }
     glShaderSource(shader_, 1, &shaderSrc, nullptr);
-    LOGI("Load the shader source success");
+    LOGI("EGLCore::Load the shader source success");
     glCompileShader(shader_);
-    LOGI("Compile the shader success");
+    LOGI("EGLCore::Compile the shader success");
     glGetShaderiv(shader_, GL_COMPILE_STATUS, &compiled_);
-    LOGI("Check the  Compile status success");
+    LOGI("EGLCore::Check the  Compile status success");
     if (!compiled_) {
-        LOGE("the  Compile is null");
+        LOGE("EGLCore::the  Compile is null");
         GLint infoLen = 0;
         glGetShaderiv(shader_, GL_INFO_LOG_LENGTH, &infoLen);
         if (infoLen > 1) {
             char *infoLog = (char *)malloc(sizeof(char) * infoLen);
             glGetShaderInfoLog(shader_, infoLen, nullptr, infoLog);
-            LOGE("glGetShaderInfoLog success");
+            LOGE("EGLCore::glGetShaderInfoLog success");
             free(infoLog);
         }
         glDeleteShader(shader_);
@@ -393,19 +465,27 @@ GLuint EGLCore::CreateProgram(const char *vertexShader, const char *fragShader) 
     fragment_ = LoadShader(GL_FRAGMENT_SHADER, fragShader);
     program_ = glCreateProgram();
     if (vertex_ == 0 || fragment_ == 0 || program_ == 0) {
-        CreateProgramError(vertexShader, fragShader);
+        if (vertex_ != 0) {
+            glDeleteShader(vertex_);
+        }
+        if (fragment_ != 0) {
+            glDeleteShader(fragment_);
+        }
+        if (program_ != 0) {
+            glDeleteProgram(program_);
+        }
         return 0;
     }
     glAttachShader(program_, vertex_);
-    LOGI("glAttachShader  success");
+    LOGI("EGLCore::glAttachShader  success");
     glAttachShader(program_, fragment_);
-    LOGI("glAttachShader2  success");
+    LOGI("EGLCore::glAttachShader2  success");
     glLinkProgram(program_);
-    LOGI("glLinkProgram  success");
+    LOGI("EGLCore::glLinkProgram  success");
     glGetProgramiv(program_, GL_LINK_STATUS, &linked_);
-    LOGI("glGetProgramiv  success");
+    LOGI("EGLCore::glGetProgramiv  success");
     if (!linked_) {
-        LOGE("CreateProgram linked error");
+        LOGE("EGLCore::CreateProgram linked error");
         GLint infoLen = 0;
         glGetProgramiv(program_, GL_INFO_LOG_LENGTH, &infoLen);
         if (infoLen > 1) {
@@ -420,50 +500,65 @@ GLuint EGLCore::CreateProgram(const char *vertexShader, const char *fragShader) 
     }
     glDeleteShader(vertex_);
     glDeleteShader(fragment_);
+    LOGI("EGLCore::CreateProgram  success");
 
     return program_;
 }
 
 GLuint EGLCore::CreateProgramError(const char *vertexShader, const char *fragShader) {
+    LOGD("EGLCore::CreateProgramError begin");
     GLuint vertex;
     GLuint fragment;
     GLuint program;
 
     vertex = LoadShader(GL_VERTEX_SHADER, vertexShader);
     if (vertex == 0) {
-        LOGE("CreateProgram vertex error");
+        LOGE("EGLCore::CreateProgram vertex error");
         return 0;
     }
 
     fragment = LoadShader(GL_FRAGMENT_SHADER, fragShader);
     if (fragment == 0) {
-        LOGE("CreateProgram fragment error");
+        LOGE("EGLCore::CreateProgram fragment error");
         glDeleteShader(vertex);
         return 0;
     }
 
     program = glCreateProgram();
     if (program == 0) {
-        LOGE("CreateProgram program error");
+        LOGE("EGLCore::CreateProgram program error");
         glDeleteShader(vertex);
         glDeleteShader(fragment);
         return 0;
     }
+    LOGD("EGLCore::CreateProgramError end");
     return 0;
 }
 
 // 销毁 vsyunc 示例
 void EGLCore::OnSurfaceDestroyed() {
-    LOGI("EGLCore::OnSurfaceDestroyed");
+    LOGW("EGLCore::OnSurfaceDestroyed begin");
+    std::lock_guard<std::mutex> lock(mtx);
     if (nullptr != mVsync) {
         OH_NativeVSync_Destroy(mVsync);
         mVsync = nullptr;
+        LOGI("EGLCore::OH_NativeVSync_Destroy. mVsync is null");
     }
+
     if (!eglDestroyContext(mEGLDisplay, mEGLContext)) {
-        LOGE("EGLCore::OnSurfaceDestroyed error = %{public}x", eglGetError());
+        LOGE("EGLCore::OnSurfaceDestroyed mEGLContext error = %{public}x", eglGetError());
     }
+
+    if (!eglDestroySurface(mEGLDisplay, mEGLSurface)) {
+        LOGE("EGLCore::OnSurfaceDestroyed mEGLSurface error = %{public}x", eglGetError());
+    }
+
+    if (mProgramHandle != 0) {
+        glDeleteProgram(mProgramHandle);
+        LOGI("EGLCore::OnSurfaceDestroyed glDeleteProgram success.");
+    }
+
+    LOGW("EGLCore::OnSurfaceDestroyed end");
 }
 
-void EGLCore::OnSurfaceChanged(void *window, int32_t w, int32_t h) {
-    LOGI("EGLCore::OnSurfaceDestroyed"); 
-}
+void EGLCore::OnSurfaceChanged(void *window, int32_t w, int32_t h) { LOGI("EGLCore::OnSurfaceChanged"); }
