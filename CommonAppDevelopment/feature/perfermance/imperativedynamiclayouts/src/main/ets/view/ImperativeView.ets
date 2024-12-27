@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { FrameNode, NodeController, UIContext } from '@kit.ArkUI';
+import { FrameNode, NodeController, promptAction, UIContext } from '@kit.ArkUI';
 import data from '../jsonpage/foo.json';
 import { typeNode } from '@ohos.arkui.node';
 
@@ -69,6 +69,10 @@ function FrameNodeFactory(vm: VM, context: UIContext): FrameNode | null {
     node.attribute.height(vm.css.height);
     node.attribute.borderRadius(vm.css.borderRadius);
     node.attribute.objectFit(ImageFit.Fill);
+    node.attribute.onClick(() => {
+      // 调用Toast显示提示：此样式仅为案例演示
+      promptAction.showToast({ message: $r("app.string.imperative_demo_toast_tips") });
+    });
     node.initialize($r(vm.content));
     carouselNodes.push(node);
     return node;
@@ -94,6 +98,11 @@ function FrameNodeFactory(vm: VM, context: UIContext): FrameNode | null {
         carouselNodes[5].initialize($r('app.media.movie10'));
         node.attribute.visibility(Visibility.Hidden);
       })
+    } else {
+      node.attribute.onClick(() => {
+        // 调用Toast显示提示：此样式仅为案例演示
+        promptAction.showToast({ message: $r("app.string.imperative_demo_toast_tips") });
+      });
     }
     node.initialize(vm.content);
     return node;
