@@ -14,7 +14,7 @@
  */
 
 import window from '@ohos.window';
-import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { DynamicsRouter } from 'routermodule/Index';
 
 export interface Action {
   id: string;

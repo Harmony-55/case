@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 import { TextExpand } from './view/TextExpand'
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from 'routermodule/Index';
 
 @AppRouter({ name: "textexpand/TextExpandComponent" })
 @Component

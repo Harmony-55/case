@@ -16,7 +16,7 @@
 import { expect, it } from '@ohos/hypium';
 import { Driver, ON } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
-import { logger } from '@ohos/base';
+import { logger } from 'utils';
 import { emitter } from '@kit.BasicServicesKit';
 
 const CASE: string = 'MiniPlayerAnimation';

@@ -1,4 +1,4 @@
-import { AppRouter } from '@ohos/dynamicsrouter';
+import { AppRouter } from 'routermodule';
 import { PictureManagerComponent } from './components/PictureManager';
 
 @AppRouter({ name: "photopickandsave/PictureManager" })

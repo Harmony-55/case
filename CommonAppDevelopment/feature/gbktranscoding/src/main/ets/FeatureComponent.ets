@@ -1,4 +1,4 @@
-import { AppRouter } from "@ohos/dynamicsrouter";
+import { AppRouter } from "routermodule";
 import { FriendsBookComponent } from "./pages/FriendsBook";
 
 @AppRouter({ name: "gbktranscoding/FriendsBook" })

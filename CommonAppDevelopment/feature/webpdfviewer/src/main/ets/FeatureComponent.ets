@@ -1,4 +1,4 @@
-import { AppRouter } from "@ohos/dynamicsrouter";
+import { AppRouter } from "routermodule";
 import { WebPDFViewerComponent } from "./view/WebPDFViewer";
 
 @AppRouter({ name: "webpdfviewer/WebPDFViewer" })

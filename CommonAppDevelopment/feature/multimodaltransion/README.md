@@ -26,7 +26,7 @@
 
 1、通过配置NavDestinationMode类型为[DIALOG](../../product/entry/src/main/ets/pages/EntryView.ets)，实现半模态的背景为透明的效果。
 ```typescript
-import { RouterInfo } from '@ohos/dynamicsRouter/Index';
+import { RouterInfo } from 'routermodule/Index';
 pageMap(name: string, param: ESObject) {
   NavDestination() {}
   // 按需将NavDestinationMode配置为DIALOG类型，此时背景默认透明
@@ -127,7 +127,7 @@ build() {
 ### 模块依赖
 
 [har包-common库中UX标准](../../common/utils/src/main/resources/base/element)  
-[@ohos/routermodule(动态路由)](../../common/routermodule)
+[routermodule(动态路由)](../../common/routermodule)
 
 ### 参考资料
 

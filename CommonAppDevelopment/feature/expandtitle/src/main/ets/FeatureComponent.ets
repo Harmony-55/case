@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 import { TitleExpansionView } from './page/TitleExpansionView';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from 'routermodule/Index';
 
 @AppRouter({ name: "expandtitle/TitleExpansionComponent" })
 @Component

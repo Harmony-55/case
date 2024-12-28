@@ -70,7 +70,7 @@ build() {
 ### 模块依赖
 
 [har包-common库中UX标准](../../common/utils/src/main/resources/base/element)  
-[@ohos/routermodule(动态路由)](../../common/routermodule)
+[routermodule(动态路由)](../../common/routermodule)
 
 ### 参考资料
 

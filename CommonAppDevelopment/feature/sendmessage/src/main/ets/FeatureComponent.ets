@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 import { MessageView } from "./components/mainpage/MessageView";
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from 'routermodule/Index';
 
 
 @AppRouter({ name: "sendmessage/MessageComponent" })

@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { AppRouter, DynamicsRouter } from "@ohos/dynamicsrouter";
+import { AppRouter, DynamicsRouter } from "routermodule";
 import { SwiperMainPage } from "./components/mainpage/SwiperMainPage";
 import { SwiperData } from './components/model/SwiperData';
 

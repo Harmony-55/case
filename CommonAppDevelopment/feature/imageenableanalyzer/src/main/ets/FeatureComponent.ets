@@ -1,4 +1,4 @@
-import { AppRouter } from "@ohos/dynamicsrouter";
+import { AppRouter } from "routermodule";
 import { ImageViewComponent } from "./view/ImageView";
 
 @AppRouter({ name: "imageenableanalyzer/ImageView" })

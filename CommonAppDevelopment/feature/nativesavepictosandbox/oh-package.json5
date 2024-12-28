@@ -21,6 +21,6 @@
   "license": "Apache-2.0",
   "dependencies": {
     "libnativesavepictosandbox.so": "file:./src/main/cpp/types/libnativesavepictosandbox",
-    "@ohos/dynamicsrouter": "file:../../common/routermodule"
+    "routermodule": "file:../../common/routermodule"
   }
 }

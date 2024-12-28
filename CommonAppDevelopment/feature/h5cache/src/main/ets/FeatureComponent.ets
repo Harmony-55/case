@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 import { H5Cache } from "./pages/H5Cache";
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from 'routermodule/Index';
 
 @AppRouter({ name: 'h5cache/H5CacheComponent' })
 @Component

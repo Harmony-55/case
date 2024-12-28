@@ -15,7 +15,7 @@
 
 import { window, display } from '@kit.ArkUI';
 import { BusinessError } from '@kit.BasicServicesKit';
-import { logger } from '@ohos/utils';
+import { logger } from 'utils';
 
 /**
  * 窗口管理模型

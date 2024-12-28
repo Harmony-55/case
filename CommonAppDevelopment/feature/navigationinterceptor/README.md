@@ -69,7 +69,7 @@ export class Interceptor {
 public static pushUri(name: string, param?: ESObject) {
   // 如果是第一次跳转，则需要动态引入模块
   if (!DynamicsRouter.builderMap.has(name)) {
-    // 动态引用模块，如“@ohos/addressexchange”，和entry/oh-package.json中配置的模块名相同
+    // 动态引用模块，如“addressexchange”，和entry/oh-package.json中配置的模块名相同
     import(`${DynamicsRouter.config.libPrefix}/${routerInfo.pageModule}`)
       .then((module: ESObject) => {
         // 通过路由注册方法注册路由
@@ -188,7 +188,7 @@ Button($r('app.string.naviagtion_interceptor_loginout'))
 ### 模块依赖
 
 [har包-common库中UX标准](../../common/utils/src/main/resources/base/element)  
-[@ohos/routermodule(动态路由)](../../common/routermodule)
+[routermodule(动态路由)](../../common/routermodule)
 
 ### 参考资料
 

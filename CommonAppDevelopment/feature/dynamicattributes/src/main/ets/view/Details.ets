@@ -14,7 +14,7 @@
  */
 import { BarModifier, ButtonModifier, CommodityText, ImageModifier, TextType } from '../common/AttributeModifier';
 import { BarType, BottomBar, CommonText } from '../common/CommonText';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from 'routermodule/Index';
 import { promptAction } from '@kit.ArkUI';
 
 const COLUMN_SPACE = 20; // column间隙

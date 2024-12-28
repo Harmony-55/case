@@ -1,4 +1,4 @@
-import { AppRouter } from '@ohos/dynamicsrouter';
+import { AppRouter } from 'routermodule';
 import { TabViewComponent } from './view/TabView';
 
 @AppRouter({ name: "customtabbar/TabView" })
