@@ -53,6 +53,7 @@ export struct TabSheets {
           Stack() {
             if (this.tabArray.length < HIDE_CLOSE_SHEET_COUNT || this.middleIndex === index) {
               Image($r('app.media.handle_tabs_ic_public_cancel_filled'))
+                .id('tabs_cancel')
                 .width(STYLE_CONFIGURATION.BIG_ICON_SIZE)
                 .aspectRatio(1)
                 .padding(STYLE_CONFIGURATION.BIG_ICON_PADDING)
@@ -98,6 +99,7 @@ export struct TabSheets {
       })
 
       Image($r('app.media.handle_tabs_ic_public_add_filled'))
+        .id('tabs_filled')
         .width(STYLE_CONFIGURATION.BIG_ICON_SIZE)
         .aspectRatio(1)
         .padding(STYLE_CONFIGURATION.BIG_ICON_PADDING)
