@@ -90,6 +90,7 @@ export struct ClockInSamplePage {
   @Builder
   customInfoWindowSlot(marker: map.Marker) {
     Text(marker.getTitle())
+      .id('userAddress')
       .lineHeight($r('app.integer.clock_in_info_window_line_height'))
       .textAlign(TextAlign.Center)
       .fontColor(Color.Black)
@@ -166,14 +167,17 @@ export struct ClockInSamplePage {
                 .margin({ left: $r('app.integer.clock_in_detail_margin_left') })
             }
 
-            Text() {
-              ImageSpan($r('app.media.clock_in_map_badge_local'))
+            Row() {
+              Image($r('app.media.clock_in_map_badge_local'))
                 .height($r('app.integer.clock_in_icon_height'))
                 .margin({ right: $r('app.integer.clock_in_icon_margin_right') })
-              Span(this.clockInInfo.address)
+              Text(this.clockInInfo.address)
                 .fontColor($r('app.color.clock_in_detail_text_color'))
                 .fontSize($r('app.integer.clock_in_detail_text_font_size'))
+                .id('clockInAddress')
             }
+            .id('clockInInfo')
+
           }
           .alignItems(HorizontalAlign.Start)
         }
@@ -191,14 +195,16 @@ export struct ClockInSamplePage {
                 .margin({ left: $r('app.integer.clock_in_detail_margin_left') })
             }
 
-            Text() {
-              ImageSpan($r('app.media.clock_in_map_badge_local'))
+            Row() {
+              Image($r('app.media.clock_in_map_badge_local'))
                 .height($r('app.integer.clock_in_icon_height'))
                 .margin({ right: $r('app.integer.clock_in_icon_margin_right') })
-              Span(this.clockOutInfo.address)
+              Text(this.clockOutInfo.address)
                 .fontColor($r('app.color.clock_in_detail_text_color'))
                 .fontSize($r('app.integer.clock_in_detail_text_font_size'))
+                .id('clockOutAddress')
             }
+            .id('clockOutInfo')
           }
           .alignItems(HorizontalAlign.Start)
         }
