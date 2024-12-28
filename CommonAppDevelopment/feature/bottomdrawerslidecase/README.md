@@ -117,10 +117,10 @@ Column() {
          if (yEnd < this.yStart) {
            this.isUp = true;
            const temHeight = this.listHeight + height;
-           if (temHeight >= maxHeight) {
+           if (temHeight >= this.bottomDrawerHeight.maxHeight) {
              this.isScroll = true;
              this.isShow = true;
-             this.listHeight = maxHeight;
+             this.listHeight = this.bottomDrawerHeight.maxHeight;
            } else {
              this.isScroll = false;
              this.listHeight = temHeight;
@@ -134,7 +134,7 @@ Column() {
              // 列表高度随滑动高度变化
              this.listHeight = temHeight;
            } else {
-             this.listHeight = maxHeight;
+             this.listHeight = this.bottomDrawerHeight.maxHeight;
            }
          }
          this.yStart = event?.offsetY;
@@ -169,23 +169,23 @@ this.listHeight = temHeight;
     }
     // 分阶段滑动，当list高度位于顶部和第二个item之间时，滑动到页面顶部
     else if (this.bottomDrawerHeight.middleHeight + this.bottomAvoidHeight < this.listHeight &&
-      this.listHeight <= maxHeight) {
-      this.listHeight = maxHeight;
+      this.listHeight <= this.bottomDrawerHeight.maxHeight) {
+      this.listHeight = this.bottomDrawerHeight.maxHeight;
       this.isShow = true;
       return;
     }
   }
   // 列表下滑时，分阶段滑动
   else {
-    if (this.listHeight === maxHeight) {
+    if (this.listHeight === this.bottomDrawerHeight.maxHeight) {
       this.isShow = true;
       this.isScroll = true;
-      this.listHeight = maxHeight;
+      this.listHeight = this.bottomDrawerHeight.maxHeight;
     }
     // 分阶段滑动，当list高度位于顶部和第二个item之间时,滑动到第二个item
     else if (this.listHeight >=
     this.bottomDrawerHeight.middleHeight &&
-      this.listHeight <= maxHeight) {
+      this.listHeight <= this.bottomDrawerHeight.maxHeight) {
       this.listHeight =
         this.bottomDrawerHeight.middleHeight;
       this.isShow = false;
