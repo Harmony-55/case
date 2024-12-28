@@ -22,7 +22,7 @@ import GlobalProxyServer from '../model/GlobalProxyServer';
 import { GifCreateView } from '../components/GifCreateView';
 import { getTimeString } from '../util/TimeTools';
 import { logger } from '../util/Logger';
-import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter';
+import { AppRouter, DynamicsRouter } from 'routermodule';
 import { CustomLoadingDialog } from '../components/CustomLoadingDialog';
 
 const WINDOW_SYSTEM_BAR: Array<'status' | 'navigation'> = ['navigation', 'status'];

@@ -15,7 +15,7 @@
 
 import { VideoBuilder } from '../model/DataModel';
 import { logger } from './Logger';
-import { GlobalStateDialogManager } from '@ohos/base/Index';
+import { GlobalStateDialogManager } from 'utils/Index';
 import { Constants } from '../constant/Contants';
 
 const TAG: string = 'VideoSection';

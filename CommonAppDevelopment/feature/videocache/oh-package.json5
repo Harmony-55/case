@@ -21,7 +21,7 @@
   "author": "",
   "license": "Apache-2.0",
   "dependencies": {
-    "@ohos/dynamicsrouter": "file:../../common/routermodule",
+    "routermodule": "file:../../common/routermodule",
     // 边播放边缓存模块
     "@ohos/video-cache": "^1.0.0"
   }

@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 import { SecondaryLinkExample } from "./pages/SecondaryLinkExample";
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from 'routermodule/Index';
 
 
 @AppRouter({ name: "secondarylinkage/SecondaryLinkComponent" })

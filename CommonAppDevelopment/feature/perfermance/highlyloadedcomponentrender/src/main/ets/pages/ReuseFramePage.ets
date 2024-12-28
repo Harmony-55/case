@@ -17,7 +17,7 @@ import { dateToLunar, getMonthDate } from './GetDate';
 import hiTraceMeter from '@ohos.hiTraceMeter';
 import { displaySync } from '@kit.ArkGraphics2D';
 import { Month, MonthDataSource } from './MonthDataSource';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from 'routermodule/Index';
 
 const MONDAY = '一';
 const TUESDAY = '二';

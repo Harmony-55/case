@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter';
+import { AppRouter, DynamicsRouter } from 'routermodule';
 
 @AppRouter({ name: "bluetooth/BluetoothView" })
 @Component

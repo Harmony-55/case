@@ -20,7 +20,7 @@ import { image } from '@kit.ImageKit';
 import { arrayBufferToBase64, encryptMessagePromise } from '../components/Encode';
 import { promptAction } from '@kit.ArkUI';
 import { util } from '@kit.ArkTS';
-import { AppRouter } from '@ohos/dynamicsrouter';
+import { AppRouter } from 'routermodule';
 import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 
 interface userInformation {

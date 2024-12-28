@@ -15,6 +15,7 @@
 
 import { display, window } from '@kit.ArkUI';
 import { emitter } from '@kit.BasicServicesKit';
+import { onEventObject } from '@umeng/analytics';
 import { DynamicsRouter } from '../router/DynamicsRouter';
 
 // 默认手机窗口尺寸
@@ -62,6 +63,10 @@ export class FoldableRouter {
       width: displayInfo.width,
       height: displayInfo.height
     } as window.Size;
+    // 友盟进入案例埋点
+    onEventObject('enterCase', {
+      'enterCase': uri
+    });
     // 宽屏条件下跳转
     if (windowSize!.width > DEFAULT_WINDOW_SIZE.width) {
       DynamicsRouter.clear();

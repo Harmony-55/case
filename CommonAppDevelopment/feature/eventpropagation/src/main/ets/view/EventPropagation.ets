@@ -12,8 +12,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { FunctionDescription } from '@ohos/base';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { FunctionDescription } from 'utils';
+import { AppRouter } from 'routermodule/Index';
 import { display } from '@kit.ArkUI';
 
 @AppRouter({ name: "eventpropagation/EventPropagation" })

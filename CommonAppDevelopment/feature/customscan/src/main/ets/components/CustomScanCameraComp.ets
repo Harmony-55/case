@@ -15,7 +15,7 @@
 
 import CustomScanViewModel from '../viewmodel/CustomScanViewModel';
 import CommonConstants from '../common/constants/CommonConstants';
-import { logger } from '@ohos/utils';
+import { logger } from 'utils';
 
 /**
  * 扫码相机流组件
