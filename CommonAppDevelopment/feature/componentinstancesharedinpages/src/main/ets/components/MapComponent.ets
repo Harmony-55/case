@@ -14,7 +14,7 @@
  */
 
 import { MapCommonConstants } from '../model/CommonConstants';
-import { LocationAndPopUpComponent, ThumbTackState } from '@ohos/mapthumbtack';
+import { LocationAndPopUpComponent, ThumbTackState } from 'mapthumbtack';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { promptAction } from '@kit.ArkUI';
 

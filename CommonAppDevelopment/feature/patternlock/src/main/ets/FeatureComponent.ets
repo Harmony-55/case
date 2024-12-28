@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 import { PatternLockMainPage } from './components/PatternLockMainPage';
-import { AppRouter } from '@ohos/dynamicsrouter';
+import { AppRouter } from 'routermodule';
 
 @AppRouter({ name: 'patternlock/PatternLockComponent' })
 @Component

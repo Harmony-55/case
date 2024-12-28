@@ -5,6 +5,7 @@
     "type": "entry",
     "description": "$string:module_desc",
     "mainElement": "EntryAbility",
+    "srcEntry": "./ets/abilityStage/MyAbilityStage.ets",
     "deviceTypes": [
       "phone",
       "tablet"

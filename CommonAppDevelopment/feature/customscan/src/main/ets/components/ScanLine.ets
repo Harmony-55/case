@@ -14,7 +14,7 @@
  */
 
 import { AnimatorResult, curves, Animator } from '@kit.ArkUI';
-import { logger } from '@ohos/utils';
+import { logger } from 'utils';
 import { BreakpointConstants } from '../common/constants/BreakpointConstants';
 
 /**

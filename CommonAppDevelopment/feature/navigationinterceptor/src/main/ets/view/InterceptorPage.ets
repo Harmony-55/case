@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { AppRouter, DynamicsRouter, Interceptor, InterceptorExecute } from '@ohos/dynamicsrouter/Index';
+import { AppRouter, DynamicsRouter, Interceptor, InterceptorExecute } from 'routermodule/Index';
 import { IconList, IconList2, IconList3, IconListType, IconListsType, IconType } from '../model/DataModel';
 import promptAction from '@ohos.promptAction';
 

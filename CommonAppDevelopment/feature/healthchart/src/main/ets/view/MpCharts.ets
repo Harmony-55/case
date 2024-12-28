@@ -15,7 +15,7 @@
 
 import { LineCharts } from './LineCharts';
 import { BarCharts } from './BarCharts';
-import { AppRouter } from '@ohos/dynamicsRouter/Index';
+import { AppRouter } from 'routermodule/Index';
 
 const HEART_RATE: string = 'heartRate';
 const STEP_NUMBER: string = 'stepNumber';
@@ -37,6 +37,7 @@ const STEP_NUMBER_REFERENCE_DATA: Array<number> = [0, 0, 0, 0, 0, 0, 230, 706, 8
 @Preview
 @Component
 export struct MpCharts {
+
   build() {
     List() {
       ListItem() {

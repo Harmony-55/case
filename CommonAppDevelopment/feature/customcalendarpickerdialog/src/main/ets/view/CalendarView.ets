@@ -16,7 +16,7 @@
 import { CustomCalendarPickerDialog } from './CustomCalendarPickerDialog';
 import { DateModel } from '../components/DateModel';
 import { getRealTimeDate } from '../components/GetDate';
-import { AppRouter } from '@ohos/dynamicsrouter';
+import { AppRouter } from 'routermodule';
 import promptAction from '@ohos.promptAction';
 
 /**

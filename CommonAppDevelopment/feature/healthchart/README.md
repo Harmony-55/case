@@ -197,10 +197,10 @@ MpChart是一个包含各种类型图表的图表库，主要用于业务数据�
 
 ### 模块依赖
 
-[@ohos/routermodule(动态路由)](../../common/routermodule)
+[routermodule(动态路由)](../../common/routermodule)
 
 ### 参考资料
 
-[@ohos/barchart(柱状图配置)](../barchart/src/main/ets/view/BarChart.ets)
+[barchart(柱状图配置)](../barchart/src/main/ets/view/BarChart.ets)
 
 [MpChart](https://gitee.com/openharmony-sig/ohos-MPChart)

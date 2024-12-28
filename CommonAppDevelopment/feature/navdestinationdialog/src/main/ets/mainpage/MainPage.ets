@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-import { DynamicsRouter, AppRouter } from '@ohos/dynamicsrouter/Index';
+import { DynamicsRouter, AppRouter } from 'routermodule/Index';
 import { showCaseOnly } from '../common/Utils';
 import Consts from '../common/Constants';
-import { logger } from '@ohos/base/Index';
+import { logger } from 'utils/Index';
 
 /**
  * 实现思路：

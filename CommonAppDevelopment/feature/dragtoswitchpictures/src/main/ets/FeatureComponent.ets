@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { AppRouter } from "@ohos/dynamicsrouter";
+import { AppRouter } from "routermodule";
 import { DragToSwitchPicturesComponent } from "./components/mainpage/DragToSwitchPictures";
 
 @AppRouter({ name: "dragtoswitchpictures/DragToSwitchPictures" })

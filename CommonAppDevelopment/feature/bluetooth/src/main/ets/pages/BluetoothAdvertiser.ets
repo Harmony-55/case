@@ -26,7 +26,7 @@ import common from '@ohos.app.ability.common';
 import DurationConstants from '../constants/DurationConstants.ts';
 import Log from '../utils/Log';
 import MathUtils from '../utils/MathUtils';
-import { AppRouter } from '@ohos/dynamicsrouter';
+import { AppRouter } from 'routermodule';
 
 const TAG = '[Sample_AdvertiserBluetooth]';
 const MIN_HEART_RATE = 40; // 最小心率

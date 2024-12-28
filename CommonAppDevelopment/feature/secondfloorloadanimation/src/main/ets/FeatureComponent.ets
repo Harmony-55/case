@@ -1,4 +1,4 @@
-import { AppRouter } from "@ohos/dynamicsrouter";
+import { AppRouter } from "routermodule";
 import { SecondFloorLoadAnimationComponent } from "./view/SecondFloorLoadAnimation";
 
 @AppRouter({ name: "secondfloorloadanimation/SecondFloorLoadAnimation" })

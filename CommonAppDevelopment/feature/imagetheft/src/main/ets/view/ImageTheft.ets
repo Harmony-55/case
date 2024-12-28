@@ -57,6 +57,7 @@ export struct ImageTheftComponent {
   };
   @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
   emptyPixel: image.PixelMap | null = null; // 存储重置用的空白图片
+  focusController = this.getUIContext().getFocusController(); // 组件焦点控制器
 
   build() {
     Column() {
@@ -92,11 +93,15 @@ export struct ImageTheftComponent {
             .clickEffect({ level: ClickEffectLevel.HEAVY, scale: IMAGE_THEFT_BUTTON_CLICK_SCALE })
             .onClick(() => {
               this.sendRequest(this.imgUrl, this.refer);
+              // 清除输入框焦点
+              this.focusController.clearFocus();
             })
           Button($r("app.string.image_theft_button_reset"))
             .width($r("app.integer.image_theft_button_width"))
             .clickEffect({ level: ClickEffectLevel.HEAVY, scale: IMAGE_THEFT_BUTTON_CLICK_SCALE })
             .onClick(() => {
+              // 清除输入框焦点
+              this.focusController.clearFocus();
               this.imgUrl = DEFAULT_IMG_URL;
               this.refer = DEFAULT_REFER;
               if (this.emptyPixel) { // 如果已经有空白Pixel，则将其赋值，否则生成空白Pixel

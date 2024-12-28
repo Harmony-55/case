@@ -1,4 +1,5 @@
 import { common } from "@kit.AbilityKit";
+import { emitter } from "@kit.BasicServicesKit";
 
 const PRIVACY_AGREEMENT =
   'https://agreement-drcn.hispace.dbankcloud.cn/index.html?lang=zh&agreementId=1584819685117945088';
@@ -95,6 +96,7 @@ export struct PrivacyAgreementDialog {
           .onClick(() => {
             this.isConfirmPrivacyAgreement = true;
             this.dialogController?.close();
+            emitter.emit('agreedPrivacyAgreement');
           })
         Text($r('app.string.privacy_agreement_dialog_refuse'))
           .fontSize($r('app.integer.privacy_agreement_dialog_button_refuse_font_size'))

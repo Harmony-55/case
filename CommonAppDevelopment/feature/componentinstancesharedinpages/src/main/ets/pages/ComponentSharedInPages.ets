@@ -16,7 +16,7 @@
 import { MapComponent } from '../components/MapComponent';
 import { MainPageComponent } from './MainPage';
 import { TakeTaxiDetailPage } from './TakeTaxiDetailPage';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from 'routermodule/Index';
 
 // 壳页面，Stack组件下层放地图组件，上层是navigation用来管理页面，页面中需要显示地图的区域设置透明
 // navigation是空的，在onAppear回调时直接跳转到主页面

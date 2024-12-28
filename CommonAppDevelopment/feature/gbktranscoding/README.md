@@ -46,7 +46,7 @@
 
 ### 模块依赖
 
-[@ohos/axios](https://gitee.com/openharmony-sig/axios)
+[axios](https://gitee.com/openharmony-sig/axios)
 
 ### 参考资料
 

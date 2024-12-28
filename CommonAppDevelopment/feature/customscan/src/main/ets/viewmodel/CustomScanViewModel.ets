@@ -17,7 +17,7 @@ import { display, promptAction, window } from '@kit.ArkUI';
 import { customScan, scanBarcode, scanCore } from '@kit.ScanKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-import { logger } from '@ohos/utils';
+import { logger } from 'utils';
 
 import CommonConstants from '../common/constants/CommonConstants';
 import PermissionModel from '../model/PermissionModel';

@@ -1,4 +1,4 @@
-import { AppRouter } from "@ohos/dynamicsrouter";
+import { AppRouter } from "routermodule";
 import { VideoCacheViewComponent } from "./view/VideoCacheView";
 
 @AppRouter({ name: "videocache/VideoCacheView" })

@@ -54,7 +54,7 @@ Swiper(this.swiperController) {
 ### 模块依赖
 
 [**utils**](../../common/utils)
-[@ohos/routermodule(动态路由)](../../common/routermodule)
+[routermodule(动态路由)](../../common/routermodule)
 
 ### 参考资料
 

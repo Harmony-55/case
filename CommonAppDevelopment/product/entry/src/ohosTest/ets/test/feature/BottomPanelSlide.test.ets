@@ -15,7 +15,7 @@
 
 import { expect, it } from '@ohos/hypium';
 import { Component, Driver, ON } from '@ohos.UiTest';
-import { logger } from '@ohos/base';
+import { logger } from 'utils';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 
 const CASE: string = 'bottompanelslide'; // 案例名称

@@ -84,7 +84,7 @@ Navigation的路由切换的方式有两种：
 
     ```
     "dependencies": {
-      "@ohos/event-propagation": "file:../../feature/eventpropagation",
+      "event-propagation": "file:../../feature/eventpropagation",
       ...
     }
     ```
@@ -97,7 +97,7 @@ Navigation的路由切换的方式有两种：
       "arkOptions": {
         "runtimeOnly": {
           "packages": [
-            "@ohos/event-propagation",
+            "event-propagation",
             ...
           ]
         }
@@ -118,7 +118,7 @@ Navigation的路由切换的方式有两种：
       }
     
       ...
-      static readonly EVENT_TRANSMISSION_SOLUTION: RouterInfo = new RouterInfo('@ohos/event-propagation', 'EventPropagation');
+      static readonly EVENT_TRANSMISSION_SOLUTION: RouterInfo = new RouterInfo('event-propagation', 'EventPropagation');
       ...
     }
     ```
@@ -139,7 +139,7 @@ Navigation的路由切换的方式有两种：
     ...
     "dependencies": {
       ...
-      "@ohos/dynamicsrouter": "file:../../common/routermodule"
+      "routermodule": "file:../../common/routermodule"
     }
     ```
 
@@ -192,7 +192,7 @@ Navigation的路由切换的方式有两种：
 
 **案例适配说明**
 
-为确保案例正确显示其README，请确保entry模块的依赖中`@ohos/xxx`中的`xxx`与案例目录名相同
+为确保案例正确显示其README，请确保entry模块的依赖中`xxx`中的`xxx`与案例目录名相同
 
 ## 实现思路
 
