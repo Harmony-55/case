@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 import { TransitionAnimationPage } from "./components/pages/TransitionAnimationPage";
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from 'routermodule/Index';
 
 @AppRouter({ name: "transitionanimation/TransitionAnimationComponent" })
 @Component

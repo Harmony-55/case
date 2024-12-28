@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { AppRouter } from "@ohos/dynamicsrouter";
+import { AppRouter } from "routermodule";
 import { NativeProgressNotifyComponent } from "./view/NativeProgressNotify";
 
 @AppRouter({ name: "nativeprogressnotify/NativeProgressNotify" })

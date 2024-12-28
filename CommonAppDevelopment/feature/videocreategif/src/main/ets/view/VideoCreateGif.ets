@@ -18,7 +18,7 @@ import { VideoInfo } from '../model/VideoInfo';
 import { promptAction } from '@kit.ArkUI';
 import { fileIo as fs } from '@kit.CoreFileKit';
 import resourceManager from '@ohos.resourceManager';
-import { DynamicsRouter } from '@ohos/dynamicsrouter';
+import { DynamicsRouter } from 'routermodule';
 
 /**
  * 功能描述: 本示例介绍了如何截取视频的一段内容制作gif图片，使用FFmpeg命令对视频进行截取gif图

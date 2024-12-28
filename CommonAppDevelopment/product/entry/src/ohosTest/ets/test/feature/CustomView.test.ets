@@ -14,7 +14,7 @@
  */
 import searchCaseClickIn from "../common/SearchCaseClickIn.test";
 import { Component, Driver, ON } from "@kit.TestKit";
-import { logger } from "@ohos/base";
+import { logger } from "utils";
 import { it } from "@ohos/hypium";
 import exit from "../common/Exit.test";
 

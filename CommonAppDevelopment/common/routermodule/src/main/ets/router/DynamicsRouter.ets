@@ -18,7 +18,7 @@ import { HOME_PAGE, RouterConfig, AppRouterInfo } from '../model/AppRouterInfo';
 import { Context } from '@kit.AbilityKit';
 import { RouterLoader } from '../util/RouterLoader';
 import { BusinessError, emitter } from '@kit.BasicServicesKit';
-import { logger } from '@ohos/base/Index';
+import { logger } from 'utils/Index';
 import { display, window } from '@kit.ArkUI';
 
 /**
@@ -97,8 +97,8 @@ export class DynamicsRouter {
     let routerInfo: AppRouterInfo = DynamicsRouter.routerMap.get(name)!;
     // 如果是第一次跳转，则需要动态引入模块
     if (!DynamicsRouter.builderMap.has(name)) {
-      // 动态引用模块，如“@ohos/addressexchange”，和entry/oh-package.json中配置的模块名相同
-      import(`${DynamicsRouter.config.libPrefix}/${routerInfo.pageModule}`)
+      // 动态引用模块，如“addressexchange”，和entry/oh-package.json中配置的模块名相同
+      import(`${routerInfo.pageModule}`)
         .then((module: ESObject) => {
           // 通过路由注册方法注册路由
           module[routerInfo.registerFunction!](routerInfo);

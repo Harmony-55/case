@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 import { SideslipIntercept } from "./components/mainpage/MainPage";
-import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter, DynamicsRouter } from 'routermodule/Index';
 
 
 @AppRouter({ name: "sideslipintercept/SideslipInterceptComponent" })

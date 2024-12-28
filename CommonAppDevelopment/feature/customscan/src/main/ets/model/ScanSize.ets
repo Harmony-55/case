@@ -14,7 +14,7 @@
  */
 
 import { display, window } from '@kit.ArkUI';
-import { logger } from '@ohos/utils';
+import { logger } from 'utils';
 import { GlobalContext} from '../common/util/GlobalUtil';
 import { BreakpointConstants } from '../common/constants/BreakpointConstants';
 import CommonConstants from '../common/constants/CommonConstants';

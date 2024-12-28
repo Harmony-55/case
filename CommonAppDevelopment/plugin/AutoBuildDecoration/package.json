@@ -11,7 +11,7 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@ohos/hvigor": "^5.2.2",
+    "hvigor": "^5.2.2",
     "@ohos/hvigor-ohos-plugin": "^5.2.2",
     "@types/node": "^20.14.10"
   },

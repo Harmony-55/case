@@ -1,4 +1,4 @@
-import { AppRouter } from '@ohos/dynamicsrouter';
+import { AppRouter } from 'routermodule';
 import { CustomDialogComponent } from './view/CustomDialog';
 
 @AppRouter({ name: "customdialog/CustomDialog" })

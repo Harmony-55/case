@@ -1,4 +1,4 @@
-import { AppRouter } from "@ohos/dynamicsrouter";
+import { AppRouter } from "routermodule";
 import { CustomSafeKeyboardViewComponent } from "./view/CustomSafeKeyboardView";
 
 @AppRouter({ name: "customsafekeyboard/CustomSafeKeyboardView" })

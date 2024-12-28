@@ -1,5 +1,5 @@
 {
-  "name": "@ohos-cases/custom_animation_tab",
+  "name": "customanimationtab",
   "version": "1.0.3",
   "description": "CustomAnimationTab实现自定义动效Tab，背景条跟随手势移动、点击等交互产生动效",
   "keywords": [
@@ -15,6 +15,6 @@
   "homepage": "https://gitee.com/harmonyos-cases/cases",
   "repository": "https://gitee.com/harmonyos-cases/cases/tree/master/CommonAppDevelopment/feature/customanimationtab",
   "dependencies": {
-    "@ohos/dynamicsrouter": "file:../../common/routermodule"
+    "routermodule": "file:../../common/routermodule"
   }
 }

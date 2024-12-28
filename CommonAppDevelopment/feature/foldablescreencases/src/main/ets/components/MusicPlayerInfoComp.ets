@@ -14,8 +14,8 @@
  */
 
 import { display, mediaquery } from '@kit.ArkUI';
-import { logger } from '@ohos/utils';
-import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { logger } from 'utils';
+import { DynamicsRouter } from 'routermodule/Index';
 
 import CommonConstants from '../common/constants/CommonConstants';
 import { MusicPlayerViewModel } from '../viewmodel/MusicPlayViewModel';

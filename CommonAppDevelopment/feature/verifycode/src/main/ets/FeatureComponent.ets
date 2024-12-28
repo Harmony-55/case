@@ -1,4 +1,4 @@
-import { AppRouter, DynamicsRouter } from "@ohos/dynamicsrouter";
+import { AppRouter, DynamicsRouter } from "routermodule";
 import { VerifyCodeViewComponent } from "./view/VerifyCodeView";
 import { emitter } from "@kit.BasicServicesKit";
 

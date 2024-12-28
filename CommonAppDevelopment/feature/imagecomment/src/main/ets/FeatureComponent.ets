@@ -1,4 +1,4 @@
-import { AppRouter } from "@ohos/dynamicsrouter";
+import { AppRouter } from "routermodule";
 import { ImageCommentViewComponent } from "./components/view/ImageCommentView";
 
 @AppRouter({ name: "imagecomment/ImageCommentView" })

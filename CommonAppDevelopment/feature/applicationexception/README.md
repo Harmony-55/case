@@ -34,7 +34,7 @@
    并通过AppStorage.setOrCreate('appEventGroups',异常信息数据)双向绑定异常信息，源码参考代码可参考[EventSubscription.ets](./src/main/ets/model/EventSubscription.ets)
 ```
 import hiAppEvent from '@ohos.hiviewdfx.hiAppEvent';
-import { logger } from '@ohos/base';
+import { logger } from 'utils';
 
 const TAG: string = 'eventSubscription';
 

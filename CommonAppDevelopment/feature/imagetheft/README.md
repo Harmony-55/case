@@ -86,7 +86,7 @@
 
 1. 本实例依赖common模块来实现[公共组件FunctionDescription](../../common/utils/src/main/ets/component/FunctionDescription.ets)。
 2. 本实例依赖路由模块来[注册路由](../routermodule/src/main/ets/router/DynamicsRouter.ets)。
-3. 本实例依赖[@ohos/imageknife](https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fimageknife)的2.1.2-rc.6及以上版本。
+3. 本实例依赖[imageknife](https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fimageknife)的2.1.2-rc.6及以上版本。
 
 ### 工程结构&模块类型
 
@@ -100,4 +100,4 @@ imagetheft                                      // har类型
 
 ### 参考资料
 
-1. [@ohos/imageknife](https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fimageknife)
+1. [imageknife](https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fimageknife)

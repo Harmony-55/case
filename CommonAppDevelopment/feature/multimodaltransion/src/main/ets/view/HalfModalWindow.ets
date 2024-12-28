@@ -15,7 +15,7 @@
 
 import { display } from '@kit.ArkUI';
 import { CaptchaLogin } from '../model/CaptchaLogin';
-import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { DynamicsRouter } from 'routermodule/Index';
 import promptAction from '@ohos.promptAction';
 
 const SPACE_THIRTY = 30;
