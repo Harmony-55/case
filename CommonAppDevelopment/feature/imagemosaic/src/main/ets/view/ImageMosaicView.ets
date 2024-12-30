@@ -43,7 +43,6 @@ async function applyMosaic(dataArray: Uint8Array, imageWidth: number, imageHeigh
     // 计算横排和纵排的块数
     let xBlocks = Math.floor((Math.abs(offMaxX - offMinX)) / blockSize);
     let yBlocks = Math.floor((Math.abs(offMaxY - offMinY)) / blockSize);
-    logger.info(MosaicConstants.TAG, 'xBlocks: ' + xBlocks.toString() + ' ,yBlocks:' + yBlocks.toString());
     // 不足一块的，按一块计算
     if (xBlocks < 1) {
       xBlocks = 1;
@@ -227,7 +226,7 @@ export struct ImageMosaicViewComponent {
       .backgroundColor(Color.White)
       .gesture(
         GestureGroup(GestureMode.Exclusive,
-          PanGesture()
+          PanGesture({ distance: 20 })
             .onActionStart((event: GestureEvent) => {
               const finger: FingerInfo = event.fingerList[0];
               if (finger == undefined) {
@@ -253,7 +252,8 @@ export struct ImageMosaicViewComponent {
 
       Button($r('app.string.mosaic_btn_restore'))
         .id('btn_restore_pic')
-        .fontSize($r('app.integer.image_mosaic_font_size')).width($r('app.string.mosaic_percent_50'))
+        .fontSize($r('app.integer.image_mosaic_font_size'))
+        .width($r('app.string.mosaic_percent_50'))
         .margin({ top: $r('app.integer.image_mosaic_padding') })
         .onClick(async () => {
           if (this.isMosaic) {
