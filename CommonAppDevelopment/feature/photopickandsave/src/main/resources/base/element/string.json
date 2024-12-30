@@ -99,6 +99,74 @@
     {
       "name": "ohos_id_card_margin_start",
       "value": "12"
+    },
+    {
+      "name": "photo_pick_and_save_success_message",
+      "value": "保存成功"
+    },
+    {
+      "name": "photo_pick_and_save_bind_popup_width",
+      "value": "170"
+    },
+    {
+      "name": "photo_pick_and_save_bind_popup_offset_y",
+      "value": "300"
+    },
+    {
+      "name": "photo_pick_and_save_bind_popup_message_font_size",
+      "value": "20"
+    },
+    {
+      "name": "photo_pick_and_save_bind_popup_message_font_weight",
+      "value": "20"
+    },
+    {
+      "name": "photo_pick_and_save_tab_width",
+      "value": "400"
+    },
+    {
+      "name": "photo_pick_and_save_tab_height",
+      "value": "40"
+    },
+    {
+      "name": "photo_pick_and_save_is_save_picture",
+      "value": "是否保存图片"
+    },
+    {
+      "name": "photo_pick_and_save_picture_message",
+      "value": "保存图片"
+    },
+    {
+      "name": "photo_pick_and_save_cancel_save",
+      "value": "取消"
+    },
+    {
+      "name": "photo_pick_and_save_is_save_picture_message_font_size",
+      "value": "24"
+    },
+    {
+      "name": "photo_pick_and_save_is_save_picture_message_height",
+      "value": "100"
+    },
+    {
+      "name": "photo_pick_and_save_button_width",
+      "value": "110"
+    },
+    {
+      "name": "photo_pick_and_save_button_font_size",
+      "value": "16"
+    },
+    {
+      "name": "photo_pick_and_save_button_container_width",
+      "value": "270"
+    },
+    {
+      "name": "photo_pick_and_save_pop_container_width",
+      "value": "320"
+    },
+    {
+      "name": "photo_pick_and_save_pop_container_height",
+      "value": "160"
     }
   ]
 }

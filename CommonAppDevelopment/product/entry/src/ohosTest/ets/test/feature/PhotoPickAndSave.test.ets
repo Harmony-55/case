@@ -26,6 +26,7 @@ const TAG: string = '[photopickandsave_Test]';
  * 1. 点击'下载保存图片'tab下的'下载'按钮，下载图片到图库。
  * 2. 点击'下载保存图片'tab下的'下载到指定路径'按钮，下载图片到用户选择的路径。
  * 3. 点击'选择图片'tab下的'+'图片，从图库选择相片并展示在页面中。
+ * 4. 长按web图片，弹出“是否保存图片”弹窗，点击“保存图片”后，弹出权限获取弹窗，点击允许，保存图片到图库。
  */
 export default function photoPickAndSaveTest() {
   // 引入common文件中通用脚本
@@ -106,7 +107,37 @@ export default function photoPickAndSaveTest() {
     done();
   })
 
+  /**
+   * 执行步骤：
+   * 1. 长按web图片
+   * 2. 弹出“是否保存图片”弹窗，点击“保存图片”
+   * 3. 弹出权限获取弹窗，点击允许
+   * 4. 判断是否出现“保存成功”的弹窗
+   */
+  it(CASE + '从web页面下载图片到图库', 0, async (done: Function) => {
+    await driver.assertComponentExist(ON.text('从web页面下载保存图片'));
+    const downloadButton = await driver.findComponent(ON.text('从web页面下载保存图片'));
+    await driver.delayMs(1000);
+
+    await downloadButton.click();
+    await driver.delayMs(200);
+    const webComponent = await driver.findComponent(ON.id('web'));
+    await webComponent.longClick();
+    await driver.delayMs(2000);
+
+    const saveButton = await driver.findComponent(ON.text('保存图片'));
+    await saveButton.click();
+    await driver.delayMs(2000);
+
+    const allowButton = await driver.findComponent(ON.text('允许'));
+    await allowButton.click();
+    await driver.delayMs(1000);
+    // 通过断言是否弹出“保存成功”弹窗来验证
+    await driver.assertComponentExist(ON.text('保存成功'));
+
+    done();
+  })
+
   // 退出案例
   exit('图片选择和下载保存案例');
-
 }
