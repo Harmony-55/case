@@ -43,7 +43,7 @@ import { logger } from '../utils/Logger';
          new SettingItem('list_item_id_sixth'),
          new SettingItem('list_item_id_seventh'),
          new SettingItem('list_item_id_eighth'),
-       ];
+ ];
  *
  * 2. 构建抽屉视图。其中listBuilder为列表模块，开发者可以自定义。
  * @example
@@ -73,10 +73,9 @@ const LIST_ITEM: SettingItem[] = [
 @Component
 export struct BottomDrawerSlideCase {
   @State isShow: boolean = false; // 顶部遮蔽导航栏区域是否显示
-  @State drawerHeight: number = 0; // 抽屉组件高度
+  @State bottomDrawerHeight: BottomDrawerHeight = new BottomDrawerHeight() // 抽屉组件阶段高度属性
   windowHeight: number = 0; // window高度
   statusBarHeight: number = 0; // 顶部状态栏高度
-  bottomDrawerHeight: BottomDrawerHeight = new BottomDrawerHeight() // 抽屉组件阶段高度属性
   private windowModel: WindowModel = WindowModel.getInstance(); // 窗口管理model
 
   build() {
@@ -99,13 +98,7 @@ export struct BottomDrawerSlideCase {
           listBuilder: this.listBuilder,
           isShow: this.isShow,
           bottomDrawerHeight: this.bottomDrawerHeight
-        }).id('scrollPart')
-          .alignRules({
-            'bottom': { 'anchor': '__container__', 'align': VerticalAlign.Bottom },
-            'left': { 'anchor': '__container__', 'align': HorizontalAlign.Start },
-            'right': { 'anchor': '__container__', 'align': HorizontalAlign.End },
-          })
-          .height(this.drawerHeight)
+        })
       }
 
       /**
@@ -229,7 +222,7 @@ export struct BottomDrawerSlideCase {
     // 获取窗口高度
     this.windowModel.getWindowHeight().then(s => {
       this.windowHeight = s;
-      this.drawerHeight = this.windowHeight - this.statusBarHeight - CommonConstants.LIST_HEADER_HEIGHT; // 设置list最大高度
+      this.bottomDrawerHeight.maxHeight = this.windowHeight - this.statusBarHeight - CommonConstants.LIST_HEADER_HEIGHT; // 设置list最大高度
     })
   }
 }

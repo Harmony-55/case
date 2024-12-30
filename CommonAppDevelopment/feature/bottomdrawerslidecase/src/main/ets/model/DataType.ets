@@ -19,14 +19,17 @@ import { CommonConstants } from '../constants/CommonConstants';
  * 列表视图阶段高度
  * @param {number} minHeight - 最小高度
  * @param {number} middleHeight - 第二阶段高度
+ * @param {number} maxHeight - 最大高度
  */
 export class BottomDrawerHeight {
   minHeight: number;
   middleHeight: number;
+  maxHeight: number;
 
   constructor(minHeight: number = CommonConstants.BOTTOM_DRAWER_MIN_HEIGHT,
-    middleHeight: number = CommonConstants.BOTTOM_DRAWER_MIDDLE_HEIGHT) {
+    middleHeight: number = CommonConstants.BOTTOM_DRAWER_MIDDLE_HEIGHT, maxHeight: number = 0) {
     this.minHeight = minHeight;
     this.middleHeight = middleHeight;
+    this.maxHeight = maxHeight;
   }
 }
