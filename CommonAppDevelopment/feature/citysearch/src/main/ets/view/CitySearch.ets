@@ -101,6 +101,7 @@ export struct CitySearch {
     Column() {
       // 搜索框
       Search({ value: this.changeValue, placeholder: this.placeholder, controller: this.controller })
+        .id('searchCity')
         .searchButton(SEARCH_BUTTON_TEXT)
         .width(CommonConstants.VIEW_FULL)
         .height($r('app.integer.citysearch_search_height'))

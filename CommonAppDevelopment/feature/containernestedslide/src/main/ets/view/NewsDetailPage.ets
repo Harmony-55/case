@@ -279,6 +279,7 @@ export struct NewsDetailPage {
     .width(CommonConstants.FULL_PERCENT)
     .height(CommonConstants.FULL_PERCENT)
     .backgroundColor($r('app.color.container_nested_note_nested_list_bgc_color'))
+    .id('commentList')
   }
 
   build() {
@@ -327,6 +328,7 @@ export struct NewsDetailPage {
               this.dialogController.open();
             }
           })
+          .id('publishComment')
         PublishView();
       }
       .id('relative_publish')
