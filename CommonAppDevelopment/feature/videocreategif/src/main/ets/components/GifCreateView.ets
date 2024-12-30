@@ -76,6 +76,7 @@ export struct GifCreateView {
             this.back();
           }
         })
+        .id('gif_create_back')
 
       // 显示创建的gif图片
       Image(this.gifFilePath)

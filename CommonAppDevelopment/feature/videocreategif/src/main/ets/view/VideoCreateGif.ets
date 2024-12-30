@@ -168,6 +168,7 @@ export struct VideoCreateGifComponent {
     }
     .width($r('app.string.video_create_gif_full_width'))
     .alignItems(HorizontalAlign.Start)
+    .id(index === 0 ? "first_video" : (index === 1 ? "second_video" : "other_video"))
     .onClick(() => {
       if (index === 0) {    // 名称为本地视频截取gif
         this.copyFile2Sandbox('flower.mp4');
