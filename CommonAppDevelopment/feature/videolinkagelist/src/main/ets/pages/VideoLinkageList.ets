@@ -128,6 +128,7 @@ export struct VideoLinkageListView {
             }
             .height(`calc(${Constants.VIDEO_HEIGHT}vp + 100%)`)
           }
+          .id('videoLinkageListScroll')
           .width($r('app.string.video_linkage_list_full_size'))
           .layoutWeight(Constants.LAYOUT_WEIGHT)
           .scrollBar(BarState.Off)
@@ -200,64 +201,68 @@ struct NewsVideoView {
 
   build() {
     Column() {
-      Stack({ alignContent: Alignment.Bottom }) {
-        Video({
-          src: this.currentPlayNews.newsVideoSrc,
-          controller: this.controller
-        })
-          .controls(false)
-          .autoPlay(true)
-          .height($r('app.string.video_linkage_list_full_size'))
-          .borderRadius({
-            topLeft: $r('app.string.video_linkage_corner_radius_default_l'),
-            topRight: $r('app.string.video_linkage_corner_radius_default_l')
+      if (!this.isHideVideo) {
+        Stack({ alignContent: Alignment.Bottom }) {
+          Video({
+            src: this.currentPlayNews.newsVideoSrc,
+            controller: this.controller
           })
-          .onPrepared((event: Record<string, number>) => {
-            this.videoDuration = event.duration;
-          })
-          .onStart(() => {
-            // 视频初始化播放时暂停，解决黑屏问题
-            if (!this.isPlaying) {
-              this.controller.pause();
-            }
-          })
-          .onUpdate((event: Record<string, number>) => {
-            this.currentTime = event.time;
-          })
-          .onFinish(() => {
-            this.isPlaying = false;
-          })
-        Row() {
-          Text(this.timeFormat(this.currentTime))
-            .fontColor($r('app.color.video_linkage_color_background'))
-          Progress({ value: this.currentTime, total: this.videoDuration, type: ProgressType.Linear })
-            .style({
-              strokeWidth: $r('app.integer.video_linkage_list_progress_stroke_width'),
-              enableSmoothEffect: false
+            .id('videoLinkageListVideo')
+            .controls(false)
+            .autoPlay(true)
+            .height($r('app.string.video_linkage_list_full_size'))
+            .borderRadius({
+              topLeft: $r('app.string.video_linkage_corner_radius_default_l'),
+              topRight: $r('app.string.video_linkage_corner_radius_default_l')
             })
-            .layoutWeight(Constants.LAYOUT_WEIGHT)
-            .color($r('app.color.video_linkage_color_background'))
-            .backgroundColor($r('app.color.video_linkage_list_progress_background'))
-            .padding({
-              left: $r('app.string.video_linkage_card_padding_start'),
-              right: $r('app.string.video_linkage_card_padding_start')
+            .onPrepared((event: Record<string, number>) => {
+              this.videoDuration = event.duration;
             })
-          Text(this.timeFormat(this.videoDuration))
-            .fontColor($r('app.color.video_linkage_color_background'))
+            .onStart(() => {
+              // 视频初始化播放时暂停，解决黑屏问题
+              if (!this.isPlaying) {
+                this.controller.pause();
+              }
+            })
+            .onUpdate((event: Record<string, number>) => {
+              this.currentTime = event.time;
+            })
+            .onFinish(() => {
+              this.isPlaying = false;
+            })
+          Row() {
+            Text(this.timeFormat(this.currentTime))
+              .fontColor($r('app.color.video_linkage_color_background'))
+              .id('currentTime')
+            Progress({ value: this.currentTime, total: this.videoDuration, type: ProgressType.Linear })
+              .style({
+                strokeWidth: $r('app.integer.video_linkage_list_progress_stroke_width'),
+                enableSmoothEffect: false
+              })
+              .layoutWeight(Constants.LAYOUT_WEIGHT)
+              .color($r('app.color.video_linkage_color_background'))
+              .backgroundColor($r('app.color.video_linkage_list_progress_background'))
+              .padding({
+                left: $r('app.string.video_linkage_card_padding_start'),
+                right: $r('app.string.video_linkage_card_padding_start')
+              })
+            Text(this.timeFormat(this.videoDuration))
+              .fontColor($r('app.color.video_linkage_color_background'))
+          }
+          .width($r('app.string.video_linkage_list_full_size'))
+          .padding({
+            left: $r('app.string.video_linkage_card_padding_start'),
+            right: $r('app.string.video_linkage_card_padding_start')
+          })
+          .margin({ bottom: $r('app.string.video_linkage_card_margin_start') })
         }
         .width($r('app.string.video_linkage_list_full_size'))
-        .padding({
-          left: $r('app.string.video_linkage_card_padding_start'),
-          right: $r('app.string.video_linkage_card_padding_start')
-        })
-        .margin({ bottom: $r('app.string.video_linkage_card_margin_start') })
+        // 修改视频的高度实现显隐控制
+        .height(Constants.VIDEO_HEIGHT)
       }
-      .width($r('app.string.video_linkage_list_full_size'))
-      // 修改视频的高度实现显隐控制
-      .height(this.isHideVideo ? 0 : Constants.VIDEO_HEIGHT)
-
       // 新闻标题
       Text(this.currentPlayNews.newsName)
+        .id('newsName')
         .width($r('app.string.video_linkage_list_full_size'))
         .fontSize($r('app.string.video_linkage_text_size_headline'))
         .fontWeight(FontWeight.Bolder)
@@ -280,6 +285,7 @@ struct NewsVideoView {
         Row() {
           // 上一条
           Image($r('app.media.video_linkage_list_play_previous'))
+            .id('prev')
             .height($r('app.integer.video_linkage_list_control_previous_next_height'))
             .onClick(() => {
               // 如果不是第一条，切换至上一条
@@ -293,28 +299,37 @@ struct NewsVideoView {
               }
             })
           // 暂停/播放
-          Image(this.isPlaying ? $r('app.media.video_linkage_list_pause_norm') :
-          $r('app.media.video_linkage_list_play_norm'))
-            .width($r('app.integer.video_linkage_list_control_play_size'))
-            .height($r('app.integer.video_linkage_list_control_play_size'))
-            .onClick(() => {
-              // 切换播放状态
-              if (this.isPlaying) {
+          if (this.isPlaying) {
+            Image($r('app.media.video_linkage_list_pause_norm'))
+              .id('pause')
+              .width($r('app.integer.video_linkage_list_control_play_size'))
+              .height($r('app.integer.video_linkage_list_control_play_size'))
+              .onClick(() => {
+                // 切换播放状态
                 this.controller.pause();
                 this.isPlaying = false;
-              } else {
+              })
+          } else {
+            Image($r('app.media.video_linkage_list_play_norm'))
+              .id('play')
+              .width($r('app.integer.video_linkage_list_control_play_size'))
+              .height($r('app.integer.video_linkage_list_control_play_size'))
+              .onClick(() => {
                 this.controller.start();
                 this.isPlaying = true;
-              }
-            })
+              })
+          }
+
           // 下一条
           Image($r('app.media.video_linkage_list_play_next'))
+            .id('next')
             .height($r('app.integer.video_linkage_list_control_previous_next_height'))
             .onClick(() => {
               // 如果不是最后一条，切换至下一条
               if (this.currentIndex < this.newsList.totalCount() - 1) {
                 this.currentIndex++;
                 this.currentPlayNews = this.newsList.getData(this.currentIndex);
+                this.currentTime = 0;
               } else {
                 promptAction.showToast({
                   message: $r('app.string.video_linkage_list_last_data_toast')
@@ -350,6 +365,7 @@ struct NewsVideoView {
     .width($r('app.string.video_linkage_list_video_card_width'))
     .borderRadius($r('app.string.video_linkage_corner_radius_default_l'))
     .backgroundColor($r('app.color.video_linkage_color_background'))
+    .id('newsVideoView')
   }
 }
 
@@ -402,9 +418,11 @@ struct NewsListView {
             this.currentPlayNews = news;
           })
         }
+        .id(`videoLinkageListItem${index}`)
         .height(Constants.NEWS_LIST_ITEM_HEIGHT)
       })
     }
+    .id('videoLinkageListList')
     .width($r('app.string.video_linkage_list_full_size'))
     .layoutWeight(Constants.LAYOUT_WEIGHT)
     .padding($r('app.integer.video_linkage_list_news_list_padding'))
