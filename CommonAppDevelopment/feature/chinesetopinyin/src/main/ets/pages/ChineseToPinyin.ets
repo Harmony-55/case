@@ -22,6 +22,7 @@ const LIST_SPACE: number = 16;
 const PINYIN_ARRAY: number = 0; // 拼音列表项在数组中的位置
 const STROKE_WIDTH: number = 1;
 const MAX_LINE: number = 1; // text显示的最大行数
+const CHINESE_INPUT_ID:string = 'chineseInput'; // 中文输入框id
 
 // 列表结构对象
 @Observed
@@ -102,6 +103,7 @@ export struct ChineseToPinyinComponent {
                 const pinyin: string = pinyin4js.convertToPinyinString(value, '', pinyin4js.WITHOUT_TONE);
                 this.userGroup[PINYIN_ARRAY].content = pinyin.toUpperCase();
               })
+              .id(CHINESE_INPUT_ID)
           }
           .height($r('app.integer.pinyin_pinyin_height'))
           .borderRadius($r('app.integer.pinyin_list_radius'))
