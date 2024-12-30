@@ -183,6 +183,9 @@ export struct FunctionalScenes {
         this.scrollController.scrollToIndex(targetIndex, true, ScrollAlign.START);
       })
       .onAreaChange((_oldValue: Area, newValue: Area) => {
+        if (_oldValue.width === newValue.width) {
+          return;
+        }
         // TODO：知识点：组件区域变化后根据窗口宽度和折叠屏折叠态计算瀑布流展示item列数
         // 折叠屏下item显示宽度
         let foldableWidth = getContext(this).resourceManager.getNumber($r('app.integer.functional_scenes_item_foldable_width'));
