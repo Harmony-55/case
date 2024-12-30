@@ -63,5 +63,6 @@ export struct SubSwiper {
     .width($r('app.string.customreusablepool_percent_100'))
     .height($r('app.integer.customreusablepool_flow_swiper_height'))
     .nestedScroll(SwiperNestedScrollMode.SELF_FIRST)
+    .id("id_custom_reusable_pool_banner")
   }
 }

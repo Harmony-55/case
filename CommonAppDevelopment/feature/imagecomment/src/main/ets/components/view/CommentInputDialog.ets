@@ -20,9 +20,9 @@ import { ImageListView } from './ImageListView';
 
 // 选择图片的最大数量
 const MAX_SELECT_IMAGE: number = 9;
-const ID_TEXT_INPUT: string = "id_text_input";
-const ID_IMAGE_CAMERA: string = "id_image_camera";
-const ID_TEXT_PUSH: string = "id_text_publish";
+const ID_TEXT_INPUT: string = "id_image_comment_text_input";
+const ID_IMAGE_CAMERA: string = "id_image_comment_image_camera";
+const ID_TEXT_PUSH: string = "id_image_comment_text_publish";
 
 /** 输入评论弹窗，用于输入文字和图片评论
  * 实现步骤：
