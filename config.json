@@ -1251,13 +1251,13 @@
             "name": "Text实现部分文本高亮和超链接样式",
             "id": "109",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/styled_text.gif",
-            "description": "本示例通过自定义Span类型，在Text组件中使用ForEach遍历，根据不同的Span类型生成不同样式和功能的Span组件，实现部分文本高亮和超链接。",
+            "description": "本示例通过自定义Span类型，在Text组件中使用ForEach遍历，根据不同的Span类型生成不同样式和功能的Span组件，实现部分文本高亮和超链接。此外还可以通过属性字符串灵活设置文本样式实现同样效果。",
             "codeInfo": {
               "casePath": "CommonAppDevelopment/feature/styledtext/",
               "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
               "insertCode": "StyledTextMainPageComponent()",
               "importCode": "import { StyledTextMainPageComponent } from 'styledtext';",
-              "codeAnnotation": "/**\n       * 功能描述：本示例通过自定义Span类型，在Text组件中使用ForEach遍历，根据不同的Span类型生成不同样式和功能的Span组件，实现部分文本高亮和超链接。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/styledtext/README.md\n       */",
+              "codeAnnotation": "/**\n       * 功能描述：本示例通过自定义Span类型，在Text组件中使用ForEach遍历，根据不同的Span类型生成不同样式和功能的Span组件，实现部分文本高亮和超链接。此外还可以通过属性字符串灵活设置文本样式实现同样效果。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/styledtext/README.md\n       */",
               "napi": false
             }
           },
