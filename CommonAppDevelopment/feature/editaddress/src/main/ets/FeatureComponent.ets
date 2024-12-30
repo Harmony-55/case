@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 import { EditAddressView } from './view/EditAddressView';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from 'routermodule/Index';
 
 @AppRouter({ name: "editaddress/EditAddressComponent" })
 @Component

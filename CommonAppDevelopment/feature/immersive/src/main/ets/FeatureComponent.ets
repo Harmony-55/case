@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { AppRouter } from '@ohos/dynamicsrouter';
+import { AppRouter } from 'routermodule';
 import { NavImmersive } from './view/NavImmersive';
 
 @AppRouter({ name: "immersive/ImmersiveView" })

@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { AppRouter } from "@ohos/dynamicsrouter";
+import { AppRouter } from "routermodule";
 import { BottomPanelSlideComponent } from "./view/BottomPanelSlide";
 
 

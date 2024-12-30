@@ -1,4 +1,4 @@
-import { AppRouter } from '@ohos/dynamicsrouter';
+import { AppRouter } from 'routermodule';
 import { TabsSample } from './pages/TabsSample';
 
 @AppRouter({ name: "backgroundblur/BackgroundBlurView" })

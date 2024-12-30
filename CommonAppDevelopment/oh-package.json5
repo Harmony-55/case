@@ -12,7 +12,10 @@
   "dependencies": {
     "@ohos/axios": "^2.1.1",
     "@ohos/danmakuflamemaster": "2.0.1",
-    "@ohos/gsyvideoplayer": "^1.0.0"
+    "@ohos/gsyvideoplayer": "^1.0.0",
+    "@umeng/common": "^1.1.2",
+    "@umeng/analytics": "^1.2.2",
+    "@umeng/apm": "^1.1.0"
   },
   "dynamicDependencies": {}
 }

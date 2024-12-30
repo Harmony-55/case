@@ -14,7 +14,7 @@
  */
 
 import { CompressFileViewComponent } from './components/CompressFile';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from 'routermodule/Index';
 
 @AppRouter({ name: "compressfile/CompressFileView" })
 @Component

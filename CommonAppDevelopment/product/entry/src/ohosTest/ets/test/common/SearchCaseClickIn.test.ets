@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-import { logger } from "@ohos/base";
+import { logger } from "utils";
 import { it } from "@ohos/hypium";
-import { Driver, ON } from '@ohos.UiTest';
+import { Driver, ON, MatchPattern } from '@ohos.UiTest';
 
 const TAG: string = '[Case_Test]';
 

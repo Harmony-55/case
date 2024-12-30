@@ -170,7 +170,7 @@ videocache                                         // har类型
 ### 模块依赖
 
 本实例依赖common模块来实现[日志](../../common/utils/src/main/ets/log/Logger.ets)的打印、[资源](../../common/utils/src/main/resources/base/element)
-的调用、[动态路由模块](../../common/routermodule/src/main/ets/router/DynamicsRouter.ets)来实现页面的动态加载以及[video-cache](oh-package.json5)，版本为1.0.0。
+的调用、[动态路由模块](../../common/routermodule/src/main/ets/router/DynamicsRouter.ets)来实现页面的动态加载以及[@ohos/video-cache](oh-package.json5)，版本为1.0.0。
 
 ### 参考资料
 

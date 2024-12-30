@@ -22,7 +22,7 @@ interface agreementData {
 
 const agreementDataArr: agreementData[] = [{
   name: '隐私协议',
-  uri: 'https://agreement-drcn.hispace.dbankcloud.cn/index.html?lang=zh&agreementId=1543545320858760832'
+  uri: 'https://agreement-drcn.hispace.dbankcloud.cn/index.html?lang=zh&agreementId=1584819685117945088'
 }, {
   name: '用户协议',
   uri: 'http://113.44.157.14/user-agreement/'

@@ -12,10 +12,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { SwiperComponent } from '@ohos/swipercomponent/Index';
-import { SearchComponent } from '@ohos/searchcomponent/Index';
-import { DynamicsRouter } from '@ohos/dynamicsRouter/Index';
-import { FunctionalScenes, SceneModuleInfo } from '@ohos/functionalscenes/Index';
+import { SwiperComponent } from 'swipercomponent/Index';
+import { SearchComponent } from 'searchcomponent/Index';
+import { DynamicsRouter } from 'routermodule/Index';
+import { FunctionalScenes, SceneModuleInfo } from 'functionalscenes/Index';
 import { waterFlowData } from '../../data/WaterFlowData';
 import { HelperView } from '../../view/HelperView';
 import { window } from '@kit.ArkUI';

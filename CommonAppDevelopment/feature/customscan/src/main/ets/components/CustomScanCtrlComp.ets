@@ -15,7 +15,7 @@
 
 import { display } from '@kit.ArkUI';
 import { Callback } from '@ohos.base';
-import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { DynamicsRouter } from 'routermodule/Index';
 import { BreakpointConstants } from '../common/constants/BreakpointConstants';
 import CommonConstants from '../common/constants/CommonConstants';
 import CustomScanViewModel, { ScanResults } from '../viewmodel/CustomScanViewModel';

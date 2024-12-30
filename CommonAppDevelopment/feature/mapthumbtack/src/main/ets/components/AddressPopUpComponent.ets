@@ -14,7 +14,7 @@
  */
 
 import { AddressPopupCommonConstants } from '../model/CommonConstants';
-import { AppRouter } from "@ohos/dynamicsrouter";
+import { AppRouter } from "routermodule";
 
 /**
  * 地址弹窗组件

@@ -1,4 +1,4 @@
-import { AppRouter } from "@ohos/dynamicsrouter";
+import { AppRouter } from "routermodule";
 import { HalfModalWindowComponent } from "./view/HalfModalWindow";
 
 @AppRouter({ name: "multimodaltransion/HalfModalWindow" })

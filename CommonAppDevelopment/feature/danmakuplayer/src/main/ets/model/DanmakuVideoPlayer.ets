@@ -43,7 +43,7 @@ import {
 import { SegmentButton, SegmentButtonOptions, SegmentButtonItemTuple } from '@kit.ArkUI';
 import { DanmakuParser } from './DanmakuParser';
 import { sourceData } from './DanmakuData';
-import { logger } from '@ohos/common';
+import { logger } from 'utils';
 import { Directions } from '../view/VideoView';
 import { Constants } from '../common/Constants';
 
