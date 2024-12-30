@@ -1,5 +1,4 @@
 import { common } from "@kit.AbilityKit";
-import { router } from "@kit.ArkUI";
 import { emitter } from "@kit.BasicServicesKit";
 
 const PRIVACY_AGREEMENT =

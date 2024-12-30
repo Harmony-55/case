@@ -143,15 +143,16 @@ export default class EntryAbility extends UIAbility {
       this.currentWindowStage = windowStage;
     }
     //  点击卡片后进行页面跳转
-    if (this.selectPage) {
-      this.storage.setOrCreate('formNavigationRouter', this.selectPage);
-      windowStage.loadContent('pages/EntryView', this.storage, (err, data) => {
+    if (this.selectPage && AppStorage.get('isConfirmPrivacyAgreement')! === true) {
+      AppStorage.setOrCreate('formNavigationRouter', this.selectPage);
+      windowStage.loadContent('pages/EntryView', (err, data) => {
         if (err.code) {
           logger.info(TAG, 'Failed to load the content. Cause:', JSON.stringify(err));
           return;
         }
       });
     } else {
+      AppStorage.setOrCreate('formNavigationRouter', this.selectPage);
       // 加载应用入口页面
       windowStage.loadContent('pages/AdvertisingPage', (err, data) => {
         if (err.code) {
