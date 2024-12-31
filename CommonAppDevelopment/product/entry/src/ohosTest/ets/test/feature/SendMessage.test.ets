@@ -15,14 +15,13 @@
 
 import { Driver, ON } from '@ohos.UiTest';
 import { expect, it } from '@ohos/hypium';
-import { logger } from 'utils';
 import { inputMethod } from '@kit.IMEKit';
+import { logger } from 'utils';
+import AbilityDelegatorRegistry from '@ohos.app.ability.abilityDelegatorRegistry';
 import exit from '../common/Exit.test';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 import Want from '@ohos.app.ability.Want';
-import AbilityDelegatorRegistry from '@ohos.app.ability.abilityDelegatorRegistry';
 
-const CASE: string = 'SendMessage';
 const TAG: string = '[SendMessage_Test]';
 const delegator: AbilityDelegatorRegistry.AbilityDelegator = AbilityDelegatorRegistry.getAbilityDelegator();
 
@@ -68,6 +67,7 @@ export default function sendMessageTest() {
     // 收起键盘
     let inputMethodController = inputMethod.getController();
     inputMethodController.stopInputSession();
+    await driver.delayMs(1000);
     done();
   })
 

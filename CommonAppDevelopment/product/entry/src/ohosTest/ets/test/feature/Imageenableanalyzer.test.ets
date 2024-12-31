@@ -13,11 +13,11 @@
  * limitations under the License.
  */
 
-import { expect, it } from '@ohos/hypium';
 import { Driver, ON } from '@ohos.UiTest';
+import { it } from '@ohos/hypium';
+import { logger } from 'utils';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 import exit from '../common/Exit.test';
-import { logger } from 'utils';
 
 const CASE: string = 'ImageEnableAnalyzer';
 const TAG: string = '[ImageEnableAnalyzer_Test]';
@@ -47,7 +47,7 @@ export default function imageEnableAnalyzerTest() {
     let imageAnalyzeComponent = await driver.findComponent(ON.id('imageAnalyze'));
     // 拿到需要抠图的元素上的坐标
     let rect = await imageAnalyzeComponent.getBoundsCenter();
-    logger.info(TAG, JSON.stringify(rect));
+    logger.info(TAG, CASE, JSON.stringify(rect));
     // 以被抠元素上的某一坐标作为起始坐标点拖拽至目的坐标点。
     const position = await driver.mouseDrag({ x: rect.x, y: rect.y }, { x: rect.x + 100, y: rect.y - 50 }, 600);
     logger.info(TAG, JSON.stringify(position));

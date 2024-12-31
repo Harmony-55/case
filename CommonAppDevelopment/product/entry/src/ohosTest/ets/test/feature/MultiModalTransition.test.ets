@@ -13,13 +13,10 @@
  * limitations under the License.
  */
 
-import { expect, it } from '@ohos/hypium';
+import { it } from '@ohos/hypium';
 import { Driver, ON } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 import exit from '../common/Exit.test';
-
-const CASE: string = 'MultiModalTransition';
-const TAG: string = '[MultiModalTransition_Test]';
 
 /**
  * 【多模态页面转场动效实现案例】自动化测试用例
@@ -93,6 +90,7 @@ export default function multiModalTransitionTest() {
     await driver.delayMs(100);
     // 断言已跳转至"手机验证码登录页面"
     await driver.assertComponentExist(ON.id('phoneLoginPage'));
+    await driver.delayMs(1000);
     done();
   })
 

@@ -17,11 +17,9 @@ import { expect, it } from '@ohos/hypium';
 import { emitter } from '@kit.BasicServicesKit';
 import { Driver, ON } from '@ohos.UiTest';
 import { MouseButton } from '@kit.TestKit';
-import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 import exit from '../common/Exit.test';
+import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 
-const CASE: string = 'TextOverflow';
-const TAG: string = '[TextOverflow_Test]';
 const inputMsg: string = '是棉的吗'; // 需要评论的内容
 const inputMsg2: string = '我是一条单独的评论'; // 需要评论的内容
 

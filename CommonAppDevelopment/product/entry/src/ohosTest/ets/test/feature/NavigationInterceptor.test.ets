@@ -18,9 +18,6 @@ import { Driver, ON } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 import exit from '../common/Exit.test';
 
-const CASE: string = 'NavigationInterceptor';
-const TAG: string = '[NavigationInterceptor_Test]';
-
 /**
  * 【Navigation路由拦截案例】自动化测试用例
  * 主要功能：
@@ -32,7 +29,7 @@ const TAG: string = '[NavigationInterceptor_Test]';
  * 2. 在"我的页面"点击返回上级页面按钮，返回上级页面，此时重新进入案例，可直接进入"我的页面"，不需要重复登录。
  * 3. 在进入"我的页面"状态，点击"退出登录"按钮，退出案例，重新点击进入案例，此时重新进入案例，需要重新登录。
  */
-export default function citySearchTest() {
+export default function navigationInterceptorTest() {
   // 引入common文件中通用脚本,进入要验证的案例
   searchCaseClickIn('Navigation路由拦截案例');
   const driver = Driver.create();
@@ -124,6 +121,7 @@ export default function citySearchTest() {
 
     // 断言重新跳转到半模态弹窗的登录页面(半模态标题唯一且存在)，需重新登录
     await driver.assertComponentExist(ON.id('bindSheetExist'));
+    await driver.delayMs(1000);
     done();
   })
   exit('Navigation路由拦截案例');

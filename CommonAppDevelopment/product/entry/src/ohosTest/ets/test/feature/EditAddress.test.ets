@@ -14,21 +14,18 @@
  */
 
 import { it } from '@ohos/hypium';
-import { Driver, ON } from '@ohos.UiTest';
-import searchCaseClickIn from '../common/SearchCaseClickIn.test';
-import exit from '../common/Exit.test';
-import { emitter } from '@kit.BasicServicesKit';
 import { inputMethod } from '@kit.IMEKit';
-import { hilog } from '@kit.PerformanceAnalysisKit';
+import { Driver, ON } from '@ohos.UiTest';
+import exit from '../common/Exit.test';
+import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 
-const TAG: string = '[EditAddress_Test]';
 const Address: string = '辽宁省沈阳市浑南区';
 const inputRecipientMsg: string = '小明'; // 收件人名字
 const inputPhoneNumber: string = '13111111111'; // 手机号
 const detailAddress: string = '圣诞小区一颗大树下3号门23号1402'; // 详细地址
 
 /**
- * 【编辑收获地址案例】自动化测试用例
+ * 【编辑收货地址案例】自动化测试用例
  * 主要功能：
  * 1. 省市区地区的数据在滑动选择器中选择确认后可以回填到输入框。
  * 2. 输入框中可以输入内容，并做表单必填内容校验。
@@ -109,6 +106,7 @@ export default function editAddressTest() {
     await driver.delayMs(100);
     // 断言保存成功
     await driver.assertComponentExist(ON.text('保存成功，此样式仅为案例展示'));
+    await driver.delayMs(1000);
     done();
   })
 

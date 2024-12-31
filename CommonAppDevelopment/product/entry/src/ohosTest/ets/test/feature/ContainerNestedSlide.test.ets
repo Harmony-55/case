@@ -13,11 +13,11 @@
  * limitations under the License.
  */
 
-import { it } from '@ohos/hypium';
 import { Driver, ON } from '@ohos.UiTest';
+import { it } from '@ohos/hypium';
+import { logger } from 'utils';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 import exit from '../common/Exit.test';
-import { logger } from 'utils';
 
 const CASE: string = 'ContainerNestedSlide';
 const TAG: string = '[ContainerNestedSlide_Test]';
@@ -66,6 +66,8 @@ export default function containerNestedSlideTest() {
    * 执行步骤：
    * 1、断言底部存在"发布评论"输入框，输入内容.
    * 2、点击发布按钮，断言新增评论在评论顶最新一条出现。
+   * 3、点击一条已有评论，点击"回复"。
+   * 4、断言评论的文字成功显示，即回复评论成功。
    **/
   it('验证评论功能', 0, async (done: Function) => {
     await driver.delayMs(3000);
@@ -112,6 +114,7 @@ export default function containerNestedSlideTest() {
     await publishComponent1.click(); // 发布
     // 断言成功评论了新发布的评论
     await driver.assertComponentExist(ON.text(inputMsg2));
+    await driver.delayMs(1000);
     done();
   })
 

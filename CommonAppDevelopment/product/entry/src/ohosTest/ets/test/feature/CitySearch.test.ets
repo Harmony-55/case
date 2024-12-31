@@ -13,12 +13,12 @@
  * limitations under the License.
  */
 
-import { expect, it } from '@ohos/hypium';
 import { Driver, ON } from '@ohos.UiTest';
+import { expect, it } from '@ohos/hypium';
+import { inputMethod } from '@kit.IMEKit';
+import { logger } from 'utils';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 import exit from '../common/Exit.test';
-import { logger } from 'utils';
-import { inputMethod } from '@kit.IMEKit';
 
 const CASE: string = 'CitySearch';
 const TAG: string = '[CitySearch_Test]';
@@ -98,6 +98,7 @@ export default function citySearchTest() {
     await driver.click(rect2.x, rect2.y);
     await driver.delayMs(100);
     await driver.assertComponentExist(ON.text('兰州'));
+    await driver.delayMs(1000);
     done();
   })
   exit('城市选择案例');
