@@ -62,12 +62,18 @@ import compressFileTest from './feature/CompressFile.test';
 import waterRipplesTest from './feature/WaterRipples.test';
 import listSlideToHistoryTest from './feature/ListSlideToHistory.test';
 import imageTheftTest from './feature/ImageTheft.test';
+import photoPickAndSaveTest from './feature/PhotoPickAndSave.test';
 
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  if (deviceInfo.productModel !== 'emulator') {
+    // 模拟器不支持拍照
+    // 图片选择与下载保存案例
+    photoPickAndSaveTest();
+  }
   // 配置ImageKnife请求头实现防盗链功能
   imageTheftTest();
   // 长列表滑动到指定列表项动效实现案例
