@@ -62,6 +62,7 @@ export struct SelectPictures {
 
       Column() {
         Image(this.photoCount > 0 ? this.uris[0] : $r("app.media.photopickandsave_add"))
+          .id('select_photo')
           .objectFit(this.photoCount > 0 ? ImageFit.Contain : ImageFit.None)
           .width('50%')
           .height('30%')
