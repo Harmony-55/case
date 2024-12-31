@@ -114,6 +114,7 @@ export struct TabNode {
           scrollForward: NestedScrollMode.PARENT_FIRST,
           scrollBackward: NestedScrollMode.SELF_FIRST
         })
+        .id("id_custom_reusable_pool_list")
       }
     }
     .width($r('app.string.customreusablepool_percent_100'))

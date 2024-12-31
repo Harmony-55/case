@@ -1,4 +1,4 @@
-import { AppRouter } from "@ohos/dynamicsrouter";
+import { AppRouter } from "routermodule";
 import { MainViewComponent } from "./view/MainView";
 
 @AppRouter({ name: "watermark/MainView" })

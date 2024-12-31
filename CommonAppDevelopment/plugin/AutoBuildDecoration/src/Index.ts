@@ -3,7 +3,7 @@ import { readFileSync, constants } from "node:fs";
 import ts, { ExpressionStatement, Identifier, PropertyName, StringLiteral } from "typescript";
 import Handlebars from "handlebars";
 import { accessSync, existsSync, mkdirSync, readdirSync, writeFileSync } from "fs";
-import { HvigorNode, HvigorPlugin } from "@ohos/hvigor";
+import { HvigorNode, HvigorPlugin } from "hvigor";
 import { json } from "stream/consumers";
 
 // 配置文件，在hvigor中配置

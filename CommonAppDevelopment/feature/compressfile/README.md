@@ -19,14 +19,14 @@
 
    ```json5
    "dependencies": {
-     "@ohos/compressfile": "har包地址"
+     "compressfile": "har包地址"
    }
    ```
 
 2. ets文件import自定义视图实现文件压缩效果组件
 
    ```ts
-   import { CompressFileComponent } from '@ohos/compressfile';
+   import { CompressFileComponent } from 'compressfile';
    ```
 
 ### 快速使用
@@ -174,7 +174,7 @@ compressFile                                  // har类型
 
 ### 模块依赖
 
-   [@ohos/routermodule(动态路由)](../../common/routermodule)
+   [routermodule(动态路由)](../../common/routermodule)
 
 ### 参考资料
 

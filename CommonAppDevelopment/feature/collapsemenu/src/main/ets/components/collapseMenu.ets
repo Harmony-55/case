@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { FoldableRouter } from '@ohos/dynamicsrouter/Index';
+import { FoldableRouter } from 'routermodule/Index';
 import { ARTICLE_TYPE, ArticleList } from '../model/articleList';
 import { ThirdLevelCategory, FourthLevelCategory } from '../model/categoricalDataType';
 

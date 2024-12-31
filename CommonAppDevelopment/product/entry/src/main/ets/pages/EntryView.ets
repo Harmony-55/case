@@ -12,10 +12,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { SearchComponent } from '@ohos/searchcomponent/Index';
-import { DynamicsRouter, NavMode, DEFAULT_WINDOW_SIZE, FoldableRouter } from '@ohos/dynamicsrouter/Index';
-import { FunctionalScenes, SceneModuleInfo } from '@ohos/functionalscenes/Index';
-import { GlobalStateDialog, GlobalStateDialogManager } from '@ohos/base/Index';
+import { SearchComponent } from 'searchcomponent/Index';
+import { DynamicsRouter, NavMode, DEFAULT_WINDOW_SIZE, FoldableRouter } from 'routermodule/Index';
+import { FunctionalScenes, SceneModuleInfo } from 'functionalscenes/Index';
+import { GlobalStateDialog, GlobalStateDialogManager } from 'utils/Index';
 import { waterFlowData } from '../data/WaterFlowData';
 import { HelperView } from '../view/HelperView';
 import { HomePageSwiper } from '../view/HomePageSwiper';
@@ -54,7 +54,7 @@ const USER_AGREEMENT = '用户协议';
   // 获取从卡片处点击时的LocalStorage，用于跳转具体案例名称
 @Component
 struct EntryView {
-  @LocalStorageLink('formNavigationRouter') formRouter: string = '';
+  @StorageLink('formNavigationRouter') formRouter: string = '';
   // Navigation路由栈,控制页面跳转
   @Provide('pageStack') pageStack: NavPathStack = DynamicsRouter.navPathStack;
   // TODO:需求：路由栈信息，待后续封装路由管理HAR

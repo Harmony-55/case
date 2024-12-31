@@ -132,8 +132,8 @@
 
     ```
     "dependencies": {
-      "@ohos/dynamicsrouter": "file:../../common/routermodule",    
-      "@ohos/event-propagation": "file:../../feature/eventpropagation",
+      "routermodule": "file:../../common/routermodule",    
+      "event-propagation": "file:../../feature/eventpropagation",
       ...
     }
     ```
@@ -146,7 +146,7 @@
       "arkOptions": {
         "runtimeOnly": {
           "packages": [
-            "@ohos/event-propagation",
+            "event-propagation",
             ...
           ]
         }
@@ -199,7 +199,7 @@
     ...
     "dependencies": {
       ...
-      "@ohos/dynamicsrouter": "file:../../common/routermodule"
+      "routermodule": "file:../../common/routermodule"
     }
     ```
 
@@ -213,7 +213,7 @@
      "dependencies": {
        ...
        // 动态路由模块，用于配置动态路由
-       "@ohos/dynamicsrouter": "file:../../common/routermodule"
+       "routermodule": "file:../../common/routermodule"
      }
    }
    ```

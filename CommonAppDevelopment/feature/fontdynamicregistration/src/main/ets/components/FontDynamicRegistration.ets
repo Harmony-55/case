@@ -13,12 +13,12 @@
  * limitations under the License.
  */
 
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from 'routermodule/Index';
 import { request } from '@kit.BasicServicesKit';
 import { font, promptAction } from '@kit.ArkUI';
 import { connection } from '@kit.NetworkKit';
 import fs from '@ohos.file.fs';
-import { logger } from '@ohos/common';
+import { logger } from 'utils';
 
 // 常量定义
 

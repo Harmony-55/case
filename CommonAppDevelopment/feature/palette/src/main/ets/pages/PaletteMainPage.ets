@@ -179,6 +179,7 @@ export struct PaletteComponent {
 
       // 展示当前选中的画笔颜色
       Row()
+        .id('selectedColor')
         .backgroundColor(this.selectedColor)
         .width($r('app.integer.palette_pen_color_circle_size'))
         .height($r('app.integer.palette_pen_color_circle_size'))
@@ -199,9 +200,10 @@ export struct PaletteComponent {
          * TODO: 性能知识点：此处列表项确定且数量较少，使用了ForEach，在列表项多的情况下，推荐使用LazyForeEach
          * 文档参考链接：https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-rendering-control-lazyforeach-0000001820879609
          */
-        ForEach(this.hexHues, (color: string) => {
+        ForEach(this.hexHues, (color: string, index: number) => {
           GridItem() {
           }
+          .id(`presetColor${index}`)
           .border({
             width: this.selectedColor === color ? $r('app.integer.palette_color_block_border_width_selected') :
             $r('app.integer.palette_color_block_border_width'),
@@ -294,6 +296,7 @@ export struct PaletteComponent {
             gradientEndPoint: Constants.GRADIENT_END_POINT,
             selectedColor: this.selectedColor
           })
+            .id('palette')
         }
         .width($r('app.string.palette_hsl_palette_container_width'))
         .height($r('app.integer.palette_hsl_palette_container_height'))

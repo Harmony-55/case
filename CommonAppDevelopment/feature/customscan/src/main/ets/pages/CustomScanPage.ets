@@ -15,7 +15,7 @@
 
 import { display, uiObserver, UIObserver } from '@kit.ArkUI';
 import { Callback } from '@ohos.base';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from 'routermodule/Index';
 import CustomScanViewModel, { ScanResults } from '../viewmodel/CustomScanViewModel';
 import CustomScanCameraComp from '../components/CustomScanCameraComp';
 import CustomScanCtrlComp from '../components/CustomScanCtrlComp';

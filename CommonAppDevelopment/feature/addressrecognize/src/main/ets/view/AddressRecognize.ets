@@ -419,6 +419,7 @@ export struct AddressRecognize {
 
           Column() {
             TextArea({ text: this.recognizeText, placeholder: $r('app.string.addressrecognize_address_placeholder') })
+              .id("addressTextArea")
               .placeholderFont({ size: $r('app.integer.addressrecognize_font_size_12') })
               .fontSize($r('app.integer.addressrecognize_font_size_12'))
               .maxLength(CommonConstants.ADDRESS_MAX_LENGTH)
@@ -447,6 +448,7 @@ export struct AddressRecognize {
                 .height($r('app.integer.addressrecognize_recognize_button_height'))
 
               }
+              .id("btnImageSelect")
               .type(ButtonType.Normal)
               .backgroundColor($r('app.color.addressrecognize_secondary'))
               .borderColor($r('app.color.addressrecognize_recognize_background'))
@@ -462,6 +464,7 @@ export struct AddressRecognize {
               })
 
               Button($r('app.string.addressrecognize_transfer_address_button'))
+                .id("btnRecognizeToAddress")
                 .height($r('app.integer.addressrecognize_recognize_button_height'))
                 .fontSize($r('app.integer.addressrecognize_font_size_12'))
                 .type(ButtonType.Normal)
@@ -485,6 +488,7 @@ export struct AddressRecognize {
         Column() {
           Column() {
             UserInfoTextInput({
+              componentId: "inputName",
               text: this.name,
               contentType: ContentType.PERSON_FULL_NAME,
               label: $r('app.string.addressrecognize_input_placeholder_name'),
@@ -495,6 +499,7 @@ export struct AddressRecognize {
 
           Column() {
             UserInfoTextInput({
+              componentId: "inputPhone",
               text: this.phone,
               contentType: ContentType.PHONE_NUMBER,
               label: $r('app.string.addressrecognize_input_placeholder_tel'),
@@ -505,6 +510,7 @@ export struct AddressRecognize {
 
           Column() {
             UserInfoTextInput({
+              componentId: "inputAddress",
               text: this.address,
               contentType: ContentType.FORMAT_ADDRESS,
               label: $r('app.string.addressrecognize_input_placeholder_address'),
@@ -589,6 +595,7 @@ export struct AddressRecognize {
         // 保存按钮
         Row() {
           Button($r('app.string.addressrecognize_ok_button'))
+            .id("btnSaveAddress")
             .width($r('app.integer.addressrecognize_bottom_button_width'))
             .backgroundColor(Color.Red)
             .onClick(() => {
@@ -701,6 +708,7 @@ struct AddressItem {
 
 @Component
 struct UserInfoTextInput {
+  componentId: string = "";
   @Link text: string;
   contentType: ContentType | undefined = undefined;
   label: Resource | undefined = undefined;
@@ -711,6 +719,7 @@ struct UserInfoTextInput {
   build() {
     Stack({ alignContent: Alignment.Center }) {
       TextInput({ text: this.text })
+        .id(this.componentId)
         .width($r('app.string.addressrecognize_width_percent_full'))
         .backgroundColor(Color.White)
         .contentType(this.contentType)
@@ -766,7 +775,7 @@ struct TitleBar {
   @Link isShowPanel: boolean
 
   @Builder
-  labelText(src: Resource, desc: Resource, click?: () => void) {
+  labelText(id: string, src: Resource, desc: Resource, click?: () => void) {
     Row() {
       Image(src)
         .width($r('app.integer.addressrecognize_icon_size_lg'))
@@ -775,7 +784,9 @@ struct TitleBar {
       Text(desc)
         .fontSize($r('app.integer.addressrecognize_font_size_16'))
         .fontColor($r('app.color.addressrecognize_orange'))
-    }.onClick(click)
+    }
+    .id(id)
+    .onClick(click)
   }
 
   build() {
@@ -784,8 +795,8 @@ struct TitleBar {
         .fontSize($r('app.integer.addressrecognize_font_size_16'))
         .fontWeight(FontWeight.Medium)
       Blank()
-      this.labelText($r('app.media.ic_public_edit'), $r('app.string.addressrecognize_editAddress'),)
-      this.labelText($r('app.media.ic_public_add'), $r('app.string.addressrecognize_addAddress'), () => {
+      this.labelText("toolbarManage", $r('app.media.ic_public_edit'), $r('app.string.addressrecognize_editAddress'),)
+      this.labelText("toolbarAdd", $r('app.media.ic_public_add'), $r('app.string.addressrecognize_addAddress'), () => {
         this.isShowPanel = true;
       })
     }

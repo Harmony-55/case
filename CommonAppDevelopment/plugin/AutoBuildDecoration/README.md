@@ -16,7 +16,7 @@
 
    ```shell
    npm init
-   npm install --save-dev @types/node @ohos/hvigor @ohos/hvigor-ohos-plugin
+   npm install --save-dev @types/node hvigor @ohos/hvigor-ohos-plugin
    npm install typescript handlebars
    ```
 

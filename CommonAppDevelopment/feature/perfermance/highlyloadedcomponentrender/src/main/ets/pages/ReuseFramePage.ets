@@ -17,7 +17,7 @@ import { dateToLunar, getMonthDate } from './GetDate';
 import hiTraceMeter from '@ohos.hiTraceMeter';
 import { displaySync } from '@kit.ArkGraphics2D';
 import { Month, MonthDataSource } from './MonthDataSource';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from 'routermodule/Index';
 
 const MONDAY = '一';
 const TUESDAY = '二';
@@ -86,6 +86,7 @@ export struct ReuseFramePage {
         .fontColor(Color.Black)
         .backgroundColor($r("app.color.highlyloadedcomponentrender_color_year_background"))
         .textAlign(TextAlign.Center)
+        .id('id_highly_loaded_component_render_title')
       List() {
         LazyForEach(this.contentData, (monthItem: Month) => {
           // 每个月的日期
@@ -106,6 +107,7 @@ export struct ReuseFramePage {
         left: $r('app.integer.highlyloadedcomponentrender_list_padding_left'),
         right: $r('app.integer.highlyloadedcomponentrender_list_padding_right')
       })
+      .id('id_highly_loaded_component_render_list')
     }
     .padding({ bottom: $r('app.integer.highlyloadedcomponentrender_column_padding_bottom') })
     .width($r('app.string.percent_100'))

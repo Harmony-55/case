@@ -30,29 +30,22 @@ class PluginManager {
 public:
     ~PluginManager() {}
 
-    static PluginManager* GetInstance()
-    {
-        return &PluginManager::manager_;
-    }
-
-    static napi_value GetContext(napi_env env, napi_callback_info info);
-    
-    OH_NativeXComponent* GetNativeXComponent(std::string& id);
-    void SetNativeXComponent(std::string& id, OH_NativeXComponent* nativeXComponent);
-    PluginRender* GetRender(std::string& id);
+    static PluginManager *GetInstance() { return &PluginManager::manager_; }
+    void SetNativeXComponent(std::string &id, OH_NativeXComponent *nativeXComponent);
+    PluginRender *GetRender(std::string &id);
 
     bool Export(napi_env env, napi_value exports);
     napi_env mainEnv_ = nullptr;
-    uv_loop_t* mainLoop_ = nullptr;
-    uv_async_t mainOnMessageSignal_ {};
+    uv_loop_t *mainLoop_ = nullptr;
+    uv_async_t mainOnMessageSignal_{};
 
 private:
-    static void MainOnMessage(const uv_async_t* req);
+    static void MainOnMessage(const uv_async_t *req);
     static PluginManager manager_;
 
     std::string id_;
-    std::unordered_map<std::string, OH_NativeXComponent*> nativeXComponentMap_;
-    std::unordered_map<std::string, PluginRender*> pluginRenderMap_;
+    std::unordered_map<std::string, OH_NativeXComponent *> nativeXComponentMap_;
+    std::unordered_map<std::string, PluginRender *> pluginRenderMap_;
 };
 
 #endif // _PLUGIN_MANAGER_H_

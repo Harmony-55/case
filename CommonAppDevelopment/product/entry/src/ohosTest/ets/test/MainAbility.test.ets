@@ -17,7 +17,7 @@ import { describe, beforeAll, beforeEach, afterEach, afterAll, it, expect } from
 import AbilityDelegatorRegistry from '@ohos.app.ability.abilityDelegatorRegistry';
 import { Driver, ON } from '@ohos.UiTest';
 import Want from '@ohos.app.ability.Want';
-import { logger } from '@ohos/base';
+import { logger } from 'utils';
 import assembleTestCase from './AssembleTestCase.test';
 
 const BUNDLE: string = 'Cases';

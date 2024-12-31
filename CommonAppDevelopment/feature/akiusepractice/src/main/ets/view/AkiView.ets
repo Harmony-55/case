@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-import libaki from 'libaki_use_practice.so'; // 导入自定义AKI插件
-import { FunctionDescription } from '@ohos/base';
-import { AppRouter } from '@ohos/dynamicsrouter';
+import libaki from 'libakiusepractice.so'; // 导入自定义AKI插件
+import { FunctionDescription } from 'utils';
+import { AppRouter } from 'routermodule';
 import { emitter } from '@kit.BasicServicesKit';
 
 /**

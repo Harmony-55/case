@@ -24,7 +24,7 @@
 import { promptAction } from '@kit.ArkUI';
 // TODO: 导入第三方插件class-transformer
 import { plainToClass } from 'class-transformer';
-import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter, DynamicsRouter } from 'routermodule/Index';
 import { logger } from '../utils/Logger';
 import { UserBookingInfo } from '../components/UserBookingInfo';
 

@@ -18,7 +18,7 @@ import { BottomBarContent } from './components/BottomBarContent';
 import { SessionTabContent } from './components/SessionContent';
 import { SESSION_LIST } from '../datasource/DataSource';
 import { SessionData } from '../datasource/GroupAvatarModel';
-import { AppRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter } from 'routermodule/Index';
 
 /**
  * 案例首页

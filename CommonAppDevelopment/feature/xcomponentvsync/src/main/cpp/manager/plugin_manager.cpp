@@ -22,36 +22,6 @@
 
 PluginManager PluginManager::manager_;
 
-napi_value PluginManager::GetContext(napi_env env, napi_callback_info info) {
-    napi_status status;
-    napi_value exports;
-    size_t argc = 1;
-    napi_value args[1];
-    NAPI_CALL(env, napi_get_cb_info(env, info, &argc, args, nullptr, nullptr));
-
-    if (argc != 1) {
-        napi_throw_type_error(env, NULL, "Wrong number of arguments");
-        return nullptr;
-    }
-
-    napi_valuetype valuetype;
-    status = napi_typeof(env, args[0], &valuetype);
-    if (status != napi_ok) {
-        return nullptr;
-    }
-    if (valuetype != napi_number) {
-        napi_throw_type_error(env, NULL, "Wrong arguments");
-        return nullptr;
-    }
-
-    int64_t value;
-    NAPI_CALL(env, napi_get_value_int64(env, args[0], &value));
-
-    NAPI_CALL(env, napi_create_object(env, &exports));
-
-    return exports;
-}
-
 bool PluginManager::Export(napi_env env, napi_value exports) {
     napi_status status;
     napi_value exportInstance = nullptr;
@@ -62,19 +32,19 @@ bool PluginManager::Export(napi_env env, napi_value exports) {
 
     status = napi_get_named_property(env, exports, OH_NATIVE_XCOMPONENT_OBJ, &exportInstance);
     if (status != napi_ok) {
-        LOGE("napi_get_named_property fail，status = %{public}d", status);
+        LOGE("PluginRender::napi_get_named_property fail，status = %{public}d", status);
         return false;
     }
 
     status = napi_unwrap(env, exportInstance, reinterpret_cast<void **>(&nativeXComponent));
     if (status != napi_ok) {
-        LOGE("napi_unwrap fail，status = %{public}d", status);
+        LOGE("PluginRender::napi_unwrap fail，status = %{public}d", status);
         return false;
     }
 
     ret = OH_NativeXComponent_GetXComponentId(nativeXComponent, idStr, &idSize);
     if (ret != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
-        LOGE("OH_NativeXComponent_GetXComponentId fail，ret = %{public}d", ret);
+        LOGE("PluginRender::OH_NativeXComponent_GetXComponentId fail，ret = %{public}d", ret);
         return false;
     }
 
@@ -84,13 +54,12 @@ bool PluginManager::Export(napi_env env, napi_value exports) {
         context->SetNativeXComponent(id, nativeXComponent);
         auto render = context->GetRender(id);
         render->SetNativeXComponent(nativeXComponent);
-        render->Export(env, exports);
         return true;
     }
     return false;
 }
 
-void PluginManager::SetNativeXComponent(std::string& id, OH_NativeXComponent* nativeXComponent) {
+void PluginManager::SetNativeXComponent(std::string &id, OH_NativeXComponent *nativeXComponent) {
     if (nativeXComponent == nullptr) {
         return;
     }
@@ -105,7 +74,7 @@ void PluginManager::SetNativeXComponent(std::string& id, OH_NativeXComponent* na
     }
 }
 
-PluginRender *PluginManager::GetRender(std::string& id) {
+PluginRender *PluginManager::GetRender(std::string &id) {
     if (pluginRenderMap_.find(id) == pluginRenderMap_.end()) {
         PluginRender *instance = PluginRender::GetInstance(id);
         pluginRenderMap_[id] = instance;

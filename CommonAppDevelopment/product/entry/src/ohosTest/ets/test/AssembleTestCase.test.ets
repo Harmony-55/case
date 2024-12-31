@@ -59,6 +59,9 @@ import collapseMenuTest from './feature/CollapseMenu.test'
 import decompressFileTest from './feature/DecompressFile.test';
 import handWritingToImageTest from './feature/HandWritingToImage.test';
 import compressFileTest from './feature/CompressFile.test';
+import waterRipplesTest from './feature/WaterRipples.test';
+import listSlideToHistoryTest from './feature/ListSlideToHistory.test';
+import imageTheftTest from './feature/ImageTheft.test';
 import photoPickAndSaveTest from './feature/PhotoPickAndSave.test';
 
 
@@ -71,6 +74,12 @@ export default function assembleTestCase() {
     // 图片选择与下载保存案例
     photoPickAndSaveTest();
   }
+  // 配置ImageKnife请求头实现防盗链功能
+  imageTheftTest();
+  // 长列表滑动到指定列表项动效实现案例
+  listSlideToHistoryTest();
+  // 水波纹动画案例
+  waterRipplesTest();
   //折叠面板案例
   collapseMenuTest()
   // 手写绘制及保存图片案例

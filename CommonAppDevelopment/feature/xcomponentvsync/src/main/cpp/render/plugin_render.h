@@ -33,14 +33,6 @@ public:
     void SetNativeXComponent(OH_NativeXComponent *component);
 
 public:
-    // NAPI interface
-    napi_value Export(napi_env env, napi_value exports);
-
-    // Exposed to JS developers by NAPI
-    static napi_value NapiSwitchAmbient(napi_env env, napi_callback_info info);
-    static napi_value NapiSwitchDiffuse(napi_env env, napi_callback_info info);
-    static napi_value NapiSwitchSpecular(napi_env env, napi_callback_info info);
-
     // Callback, called by ACE XComponent
     void OnSurfaceCreated(OH_NativeXComponent *component, void *window);
     void OnSurfaceChanged(OH_NativeXComponent *component, void *window);
