@@ -99,6 +99,34 @@
     {
       "name": "ohos_id_card_margin_start",
       "value": "12"
+    },
+    {
+      "name": "photo_pick_and_save_success_message",
+      "value": "保存成功"
+    },
+    {
+      "name": "photo_pick_and_save_bind_popup_width",
+      "value": "170"
+    },
+    {
+      "name": "photo_pick_and_save_bind_popup_offset_y",
+      "value": "300"
+    },
+    {
+      "name": "photo_pick_and_save_bind_popup_message_font_size",
+      "value": "20"
+    },
+    {
+      "name": "photo_pick_and_save_bind_popup_message_font_weight",
+      "value": "20"
+    },
+    {
+      "name": "photo_pick_and_save_tab_width",
+      "value": "400"
+    },
+    {
+      "name": "photo_pick_and_save_tab_height",
+      "value": "40"
     }
   ]
 }
