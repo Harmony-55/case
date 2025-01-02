@@ -13,12 +13,13 @@
  * limitations under the License.
  */
 
-import promptAction from '@ohos.promptAction';
-import util from '@ohos.util';
 import { curUser, mockData } from '../mock/DetailData';
 import { CommentData, CommentModel } from '../model/TextFlowMode';
 import { CommentInputDialog } from './CommentInputDialog';
 import { CommentPage } from './CommentPage';
+import { emitter } from '@kit.BasicServicesKit';
+import promptAction from '@ohos.promptAction';
+import util from '@ohos.util';
 
 const FONT_WEIGHT_FIVE_HUNDRED = 500; // 字体粗细
 const FONT_WEIGHT_FOUR_HUNDRED = 400; // 字体粗细
@@ -97,6 +98,14 @@ export struct TextOverflowPageComponent {
     this.replyUser = "";
     // 滑动置顶
     this.scroller.scrollToIndex(0, true, ScrollAlign.START);
+    let newId = this.commentList.getData(0).id;
+    let newId2 = uuid;
+    emitter.emit({ eventId: 0, priority: 0 }, {
+      data: {
+        newId: newId,
+        newId2: newId2
+      }
+    })
   }
 
   aboutToAppear(): void {
@@ -204,6 +213,7 @@ export struct TextOverflowPageComponent {
               this.dialogController.open();
             }
           })
+          .id('inputComment')
       }
       .width($r('app.string.text_flow_percent_100'))
       .height($r('app.integer.text_flow_row_input_hint_height'))

@@ -112,6 +112,7 @@ export struct CommentPage {
                   .objectFit(ImageFit.Contain)
                   .width($r('app.integer.text_flow_font_size'))
                   .height($r('app.integer.text_flow_font_size'))
+                  .id('reply')
                 Text(reply.replyUser)
                   .fontSize($r('app.integer.text_flow_font_size'))
                   .fontWeight(FONT_WEIGHT_FIVE_HUNDRED)

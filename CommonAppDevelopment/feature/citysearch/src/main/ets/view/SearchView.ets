@@ -47,6 +47,7 @@ export struct SearchView {
       })
       .listDirection(Axis.Vertical)
       .sticky(StickyStyle.Header)
+      .id('searchCityResult')
     }
     .width("100%")
     .height("100%")
