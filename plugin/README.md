@@ -8,7 +8,7 @@
 
 ### 安装插件
 
-1. 通过[下载地址](case_plugin-1.0.4-Alpha.zip)下载插件zip，无需解压。
+1. 通过[下载地址](case_plugin-1.0.5-Alpha.zip)下载插件zip，无需解压。
 
 2. 在DevEco Studio中，选择左上角File→Setting。
 
@@ -50,6 +50,10 @@
 2024/10/26：v1.0.2-Alpha
 
 ## Releate Note
+
+v1.0.5-Alpha：
+
+​    bug fix
 
 v1.0.4-Alpha：
 
