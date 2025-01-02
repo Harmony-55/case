@@ -46,7 +46,8 @@
 
 import { CreateMenuCallback, MenuItemClickCallback } from '../model/SelectMenuOption';
 
-const PRESETS_TEXT: string = '请长按本文打开编辑菜单' // 预置文本内容
+const PRESETS_TEXT: string = '请长按本文打开编辑菜单'; // 预置文本内容
+const EDITOR_ID: string = 'RichEditor'; // 富文本ID
 
 @Component
 export struct RichEditorComponent {
@@ -108,6 +109,7 @@ export struct RichEditorComponent {
             this.controller.addTextSpan(PRESETS_TEXT,
               { style: { fontSize: $r('app.integer.select_text_menu_editor_fontsize') } })
           })
+          .id(EDITOR_ID)
           .caretColor(Color.Black)
           .padding({
             left: $r('app.integer.select_text_menu_editor_margin_left'),

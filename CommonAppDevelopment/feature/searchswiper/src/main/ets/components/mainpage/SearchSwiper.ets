@@ -36,6 +36,9 @@ const LIST_LENGTH: number = 5;
 const MAX_LINE: number = 1;
 const TEXT_OPACITY: number = 0.6;
 const SWIPER_INTERVAL: number = 2000;
+const SEARCH_TEXT_ID: string = 'searchText'; // 热搜词文本ID
+const SEARCH_SWIPER_ID: string = 'searchSwiper'; // swiper组件ID
+const SEARCH_INPUT_ID: string = 'searchInput'; // 搜索框ID
 
 class SearchTextModel {
   id: number;
@@ -105,8 +108,10 @@ export struct SearchSwiperComponent {
                 .fontFamily('HarmonyHeiTi')
                 .textAlign(TextAlign.Start)
                 .width($r('app.string.search_swiper_full_width'))
+                .id(SEARCH_TEXT_ID)
             }, (item: SearchTextModel) => item.id.toString())
           }
+          .id(SEARCH_SWIPER_ID)
           .displayMode(SwiperDisplayMode.STRETCH)
           // 根据搜索框是否有内容控制显示隐藏
           .visibility(this.textData ? Visibility.Hidden : Visibility.Visible)
@@ -132,6 +137,7 @@ export struct SearchSwiperComponent {
                 this.isAutoPlay = false
               }
             })
+            .id(SEARCH_INPUT_ID)
             .maxLines(MAX_LINE)
             .width($r('app.string.search_swiper_full_width'))
             .height($r('app.integer.search_swiper_input_height'))
