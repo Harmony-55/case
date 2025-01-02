@@ -109,6 +109,7 @@ export struct SideBarContentView {
       Image(this.isShowSideBar ? $r("sys.media.ohos_ic_public_arrow_right") : $r("sys.media.ohos_ic_public_arrow_left"))
         .autoResize(SideBarAnimationViewConstants.SIDEBAR_IS_BUTTON_AUTORESIZE)
         .objectFit(ImageFit.Cover)
+        .id(this.isShowSideBar ? 'ohos_ic_public_arrow_right_id' : 'ohos_ic_public_arrow_left_id')
         .onClick(() => {
           this.switchTabBar();
         })

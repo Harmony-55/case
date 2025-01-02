@@ -56,6 +56,7 @@ export struct SideBarView {
         .padding($r("sys.float.ohos_id_card_margin_start"))
       this.buildList()
     }
+    .id('side_bar_view_id')
     .backgroundColor($r("app.color.sidebaranimation_color_sub_background"))
     .width($r("app.string.sidebaranimation_full_size"))
     .height($r("app.string.sidebaranimation_full_size"))
