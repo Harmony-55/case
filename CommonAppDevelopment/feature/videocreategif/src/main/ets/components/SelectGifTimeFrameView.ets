@@ -214,6 +214,7 @@ export struct SelectGifTimeFrameView {
               this.back();
             }
           })
+          .id('select_gif_time_frame_back')
 
         // 标题
         Text($r('app.string.video_create_gif_truncate_gif'))
@@ -466,8 +467,3 @@ export struct SelectGifTimeFrameView {
   }
 
 }
-
-
-
-
-

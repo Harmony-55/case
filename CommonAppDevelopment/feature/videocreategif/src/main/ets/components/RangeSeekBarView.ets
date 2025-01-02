@@ -153,12 +153,14 @@ export struct RangeSeekBarView {
           .width(this.leftThumbWidth)
           .height($r('app.string.video_create_gif_full_width'))
           .position(this.leftThumbPosition)
+          .id("left_gif_thumb_handle")
 
         Image($r("app.media.video_create_gif_thumb_handle"))
           .objectFit(ImageFit.Fill)
           .width(this.leftThumbWidth)
           .height($r('app.string.video_create_gif_full_width'))
           .position(this.rightThumbPosition)
+          .id("right_gif_thumb_handle")
 
         // 左侧阴影蒙层
         Row() {

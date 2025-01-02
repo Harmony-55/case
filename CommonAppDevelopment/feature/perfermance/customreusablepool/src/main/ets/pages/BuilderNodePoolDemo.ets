@@ -85,6 +85,7 @@ export struct BuilderNodePoolDemoComponent {
       }
       .height($r('app.integer.customreusablepool_title_view_list_height'))
       .listDirection(Axis.Horizontal)
+      .id('id_custom_reusable_pool_title_list')
 
       Swiper(this.swiperController) {
         LazyForEach(this.array, (item: string, index: number) => {
@@ -101,6 +102,7 @@ export struct BuilderNodePoolDemoComponent {
         }
       })
       .cachedCount(0)
+      .id('id_custom_reusable_pool_main_swiper')
     }
   }
 }

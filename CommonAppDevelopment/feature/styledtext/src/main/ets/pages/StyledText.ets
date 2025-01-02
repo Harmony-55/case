@@ -13,107 +13,229 @@
  * limitations under the License.
  */
 
-import { CustomMessage, CustomSpan, CustomSpanType } from '../model/TextModel';
+import { CustomMessage, MyCustomSpan, MyCustomSpanType } from '../model/TextModel';
 import { MessageListDataSource } from '../model/DataSource';
 import { MESSAGES_DATA } from '../mock/MockData';
 import { promptAction } from '@kit.ArkUI';
+import { image } from '@kit.ImageKit';
+import { TextAndSpanComponent } from '../components/TextAndSpanComponent';
+import { StyledStringComponent } from '../components/StyledStringComponent';
 
 /**
+ * 本示例针对多行文字实现部分文本高亮和超链接的场景，提供了以下两种实现方案：
+ *
+ * 实现方案一
+ *
+ * 功能描述: Text组件中使用ForEach遍历自定义Span对象数组，根据Span类型生成不同样式和功能的Span组件，实现部分文本高亮和超链接。
+ *
+ * 核心组件:
+ * 1. Text/Span/ContainerSpan 组件
+ * 2. MyCustomSpanType 自定义Span类型枚举
+ * 3. MyCustomSpan 自定义Span类
+ *
  * 实现步骤：
- * 1. 定义 CustomSpanType 枚举类型，此处定义了 Normal、Hashtag、Mention、VideoLink 和 DetailLink 五种类型。
- * 2. 创建 CustomSpan 数据类，用于表示不同类型的 Span 对象。
- * 3. 使用 Text 组件结合 ForEach 方法遍历 spans 中的 CustomSpan 对象，根据不同的 Span 类型生成不同样式和功能的 Span 组件。
- * 4. 对于 Normal 类型的 Span，直接使用 Span 组件展示文本内容，并设置相应的样式。
- * 5. 对于 Hashtag、Mention 和 DetailLink 类型的 Span，使用 TextLinkSpan 生成带有超链接功能的 Span 组件，根据 CustomSpan 的类型和内容，实现对应的样式和交互功能，例如显示提示信息或执行其他操作。
- * 6. 对于 VideoLink 类型的 Span，使用 VideoLinkSpan 组件添加图标和超链接功能，在点击事件中显示提示信息或执行跳转视频页操作。
+ * 1. 初始化MyCustomSpan[]类型的数组spans。
+ * 2. 定义点击回调函数，根据点击的文本超链接类型做相应处理。
+ * 3. 导入并构建TextAndSpanComponent组件。
+ *
+ * 实现方案二
+ *
+ * 功能描述: 遍历自定义Span对象数组生成不同样式和功能的属性字符串，并将拼接后的属性字符串通过TextController控制器绑定到Text组件上，实现部分文本高亮和超链接。
+ *
+ * 核心组件:
+ * 1. Text 组件
+ * 2. MyCustomSpanType 自定义Span类型枚举
+ * 3. MyCustomSpan 自定义Span类
+ * 4. MutableStyledString 继承于StyledString的属性字符串类，用于构建属性字符串和为指定范围内容设置指定类型样式。
+ * 5. TextController Text组件控制器，用于绑定或更新属性字符串。
+ *
+ * 实现步骤：
+ * 1. 初始化MyCustomSpan[]类型的数组spans。
+ * 2. 初始化视频链接图标的pixelMap。
+ * 2. 定义点击回调函数，根据点击的文本超链接类型做相应处理。
+ * 3. 导入并构建StyledStringComponent组件。
  */
 
-const BACKGROUND_CHANGE_DELAY: number = 100; // 链接变色延迟
-const BORDER_RADIUS: number = 24; // 用户头像圆角
-const CACHED_COUNT: number = 2; // 消息列表懒加载数量
+const CACHED_COUNT: number = 0; // 消息列表懒加载数量
 const LAYOUT_WEIGHT: number = 1; // 组件自动分配剩余空间
-const MAX_STRING_LENGTH: number = 140; // 正文内容最大字符长度
+const STROKE_WIDTH: number = 2; // tab下划线线宽
+
+/**
+ * tab标签类
+ */
+class TabData {
+  id: number; // 标签的唯一标识符
+  name: string | Resource; // 标签的名称，可以是字符串或资源对象
+
+  constructor(id: number, name: string | Resource) {
+    this.id = id;
+    this.name = name;
+  }
+}
 
 @Component
 export struct StyledTextMainPageComponent {
+  @State currentIndex: number = 0; // 当前tab索引
+  private imagePixelMap: image.PixelMap | undefined = undefined; // 链接图标的PixelMap值
   private mockMessages: MessageListDataSource = new MessageListDataSource(); // 消息列表数据
+  private controller: TabsController = new TabsController();
+  // tab标签列表
+  tabData: TabData[] = [
+    new TabData(0, $r('app.string.styled_text_tab_bar_one')),
+    new TabData(1, $r('app.string.styled_text_tab_bar_two'))
+  ];
 
-  aboutToAppear(): void {
+  async aboutToAppear(): Promise<void> {
+    // 获取视频链接图标的PixelMap
+    await this.getPixelMapFromMedia($r('app.media.styled_text_ic_public_video'));
     // 初始化数据
     this.loadData();
   }
 
+  /**
+   * 从指定的媒体资源中获取PixelMap
+   *
+   * @param {Resource} resource - 要获取图像的媒体资源，包含资源的 bundle 名称、模块名称和 ID。
+   */
+  private async getPixelMapFromMedia(resource: Resource) {
+    let unit8Array = await getContext(this).resourceManager.getMediaContent({
+      bundleName: resource.bundleName,
+      moduleName: resource.moduleName,
+      id: resource.id
+    });
+    let imageSource = image.createImageSource(unit8Array.buffer.slice(0, unit8Array.buffer.byteLength));
+    this.imagePixelMap = await imageSource.createPixelMap({
+      desiredPixelFormat: image.PixelMapFormat.RGBA_8888
+    });
+  }
+
+  /**
+   * 加载数据
+   */
   loadData() {
-    MESSAGES_DATA.forEach((item => {
-      this.mockMessages.pushData(item);
-    }))
+    let totalCount: number = this.mockMessages.totalCount();
+    MESSAGES_DATA.forEach((item: CustomMessage, index: number) => {
+      this.mockMessages.pushData(new CustomMessage(totalCount + index, item.profile, item.userName, item.subTitle,
+        item.spans, item.media));
+    })
+  }
+
+  // 顶部tab
+  @Builder
+  tabBuilder(index: number, name: string | Resource) {
+    Column() {
+      Text(name)
+        .fontColor(this.currentIndex === index ? $r('app.color.styled_text_selected_tab_name') :
+        $r('app.color.styled_text_tab_name'))
+        .font({
+          weight: this.currentIndex === index ? FontWeight.Bold : FontWeight.Regular
+        })
+        .lineHeight($r('app.integer.styled_text_line_height'))
+        .margin({
+          top: $r('app.integer.styled_text_tab_bar_margin_top'),
+          bottom: $r('app.integer.styled_text_tab_bar_margin_bottom')
+        })
+      Divider()
+        .strokeWidth(STROKE_WIDTH)
+        .color($r('app.color.styled_text_selected_tab_name'))
+        .visibility(this.currentIndex === index ? Visibility.Visible : Visibility.Hidden)
+    }
+    .width($r('app.string.styled_text_layout_full_size'))
+    .onClick(() => {
+      this.currentIndex = index;
+      this.controller.changeIndex(index);
+    })
   }
 
   build() {
-    List() {
-      /**
-       * 性能知识点：列表中数据较多且不确定的情况下，使用LazyForEach进行数据循环渲染。
-       * 当组件滑出可视区域外时，框架会进行组件销毁回收以降低内存占用。
-       * 文档参考链接：https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-rendering-control-lazyforeach-0000001820879609
-       */
-      LazyForEach(this.mockMessages, (messageItem: CustomMessage) => {
-        ListItem() {
-          MessageItem({ messageItem: messageItem })
+    Tabs({
+      barPosition: BarPosition.Start, index: this.currentIndex, controller: this.controller
+    }) {
+      ForEach(this.tabData, (item: TabData, index: number) => {
+        TabContent() {
+          List() {
+            /**
+             * 性能知识点：列表中数据较多且不确定的情况下，使用LazyForEach进行数据循环渲染。
+             * 当组件滑出可视区域外时，框架会进行组件销毁回收以降低内存占用。
+             * 文档参考链接：https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/arkts-rendering-control-lazyforeach-V5
+             */
+            LazyForEach(this.mockMessages, (messageItem: CustomMessage, index: number) => {
+              ListItem() {
+                MessageItem({
+                  currentIndex: this.currentIndex,
+                  messageItem: messageItem,
+                  imagePixelMap: this.imagePixelMap
+                })
+                  .id(this.currentIndex === 0 ? `textAndSpanItem${index}` : `styledStringItem${index}`)
+              }
+            }, (messageItem: CustomMessage, index: number) => {
+              return messageItem.id.toString();
+            })
+          }
+          .divider({
+            strokeWidth: $r('app.integer.styled_text_list_divider_width'),
+            color: $r('app.color.styled_text_list_divider_color'),
+            startMargin: $r('app.string.styled_text_card_margin_start'),
+            endMargin: $r('app.string.styled_text_card_margin_start')
+          })
+          .cachedCount(CACHED_COUNT)
+          .width($r('app.string.styled_text_layout_full_size'))
+          .height($r('app.string.styled_text_layout_full_size'))
+          .onReachEnd(() => {
+            this.loadData();
+          })
         }
-      })
+        .tabBar(this.tabBuilder(item.id, item.name))
+      }, (item: TabData, index: number) => item.id.toString())
     }
-    .cachedCount(CACHED_COUNT)
-    .width($r('app.string.styled_text_layout_100'))
-    .height($r('app.string.styled_text_layout_100'))
-    .divider({
-      strokeWidth: $r('app.integer.styled_text_list_divider_width'),
-      color: $r('app.color.styled_text_list_divider_color'),
-      startMargin: $r('app.string.ohos_id_card_margin_start'),
-      endMargin: $r('app.string.ohos_id_card_margin_start')
+    .vertical(false)
+    .barMode(BarMode.Fixed)
+    .barWidth($r('app.integer.styled_text_tab_bar_width'))
+    .barHeight($r('app.integer.styled_text_tab_bar_height'))
+    .onAnimationStart((index: number, targetIndex: number) => {
+      this.mockMessages.clearData();
+      this.currentIndex = targetIndex;
     })
-    .onReachEnd(() => {
-      this.loadData();
-    })
+    .width($r('app.string.styled_text_layout_full_size'))
+    .height($r('app.string.styled_text_layout_full_size'))
+    .backgroundColor($r('app.color.styled_text_bar_background_color'))
   }
 }
 
 // 消息组件
+@Reusable
 @Component
 struct MessageItem {
-  @State messageBackgroundColor: Color | Resource = $r('app.color.ohos_id_color_background'); // 消息卡片背景色
-  private messageItem: CustomMessage = new CustomMessage($r('app.media.styled_text_user_image1'), ``, ``, []);
-  private spans: CustomSpan[] = []; // 经过处理后的自定义span列表数据
-
-  aboutToAppear(): void {
-    this.processCustomMessage(this.messageItem);
-  }
-
-  // 判断正文内容是否超过140字符，超过140需要截取字符串并显示...全文
-  processCustomMessage(customMessage: CustomMessage): void {
-    let charCount = 0; // 遍历拼接customMessage.spans，记录已拼接的字符串长度
-    let spans: CustomSpan[] = []; // 用于存储处理后的文本
-
-    customMessage.spans.forEach((span, index) => {
-      if (charCount >= MAX_STRING_LENGTH) {
-        return;
-      }
-      if (charCount + span.content.length >= MAX_STRING_LENGTH) {
-        if (span.type === CustomSpanType.Normal) {
-          // 正文内容下标140处为普通文本，截取该文本到下标140的字符串并拼接...
-          spans.push(new CustomSpan(CustomSpanType.Normal, `${span.content.substring(0, MAX_STRING_LENGTH - charCount)}...`));
-        } else {
-          // 正文内容下标140处为非普通文本，不截断直接拼接...
-          spans.push(new CustomSpan(CustomSpanType.Normal, '...'));
-        }
-        // 添加全文链接文本
-        spans.push(new CustomSpan(CustomSpanType.DetailLink, '全文'));
-        return;
+  @State messageBackgroundColor: Color | Resource = $r('app.color.styled_text_color_background'); // 消息卡片背景色
+  @State messageItem: CustomMessage = new CustomMessage(0, $r('app.media.styled_text_user_image1'), ``, ``, []);
+  @State spans: MyCustomSpan[] = []; // 自定义span列表数据
+  @Link currentIndex: number; // 当前选中tab索引
+  private imagePixelMap: image.PixelMap | undefined; // 视频链接图标的pixelMap
+  // 超链接点击回调
+  private linkClickCallback: (span: MyCustomSpan) => void =
+    (span: MyCustomSpan) => {
+      // 根据文本超链接的类型做相应处理
+      if (span.type === MyCustomSpanType.Hashtag) {
+        promptAction.showToast({
+          message: $r('app.string.styled_text_hashtag_toast_message')
+        });
+      } else if (span.type === MyCustomSpanType.Mention) {
+        promptAction.showToast({
+          message: $r('app.string.styled_text_user_page_toast_message')
+        });
+      } else if (span.type === MyCustomSpanType.VideoLink) {
+        promptAction.showToast({
+          message: $r('app.string.styled_text_video_function_message')
+        });
       } else {
-        spans.push(span);
+        promptAction.showToast({
+          message: $r('app.string.styled_text_content_details_toast_message')
+        });
       }
-      charCount += span.content.length;
-    })
-    this.spans = spans;
+    };
+
+  aboutToReuse(params: Record<string, CustomMessage>): void {
+    this.messageItem = params.messageItem;
   }
 
   // 分享、点赞、评论UI组件
@@ -126,7 +248,7 @@ struct MessageItem {
         .objectFit(ImageFit.Contain)
         .autoResize(false)
       Text(text)
-        .fontSize($r('app.string.ohos_id_text_size_body2'))
+        .fontSize($r('app.string.styled_text_card_margin_start'))
         .fontColor($r('app.color.styled_text_default_font_color'))
         .fontFamily('HarmonyHeiTi')
         .opacity($r('app.string.styled_text_other_function_text_opacity'))
@@ -147,48 +269,57 @@ struct MessageItem {
         Image(this.messageItem.profile)
           .width($r('app.integer.styled_text_profile_image_width'))
           .height($r('app.integer.styled_text_profile_image_width'))
-          .borderRadius(BORDER_RADIUS)
+          .borderRadius($r('app.integer.styled_text_profile_image_radius'))
           .margin({ right: $r('app.integer.styled_text_profile_image_right') })
         Column() {
           Text(this.messageItem.userName)
-            .fontSize($r('app.string.ohos_id_text_size_headline'))
+            .fontSize($r('app.string.styled_text_headline_font_size'))
             .fontColor($r('app.color.styled_text_user_name_color'))
           Text(this.messageItem.subTitle)
-            .fontSize($r('app.string.ohos_id_text_size_body1'))
+            .fontSize($r('app.string.styled_text_font_size_default'))
             .fontColor($r('app.color.styled_text_subtitle_color'))
         }
         .layoutWeight(LAYOUT_WEIGHT)
-        .height($r('app.string.styled_text_layout_100'))
+        .height($r('app.string.styled_text_layout_full_size'))
         .justifyContent(FlexAlign.SpaceBetween)
         .alignItems(HorizontalAlign.Start)
       }
-      .width($r('app.string.styled_text_layout_100'))
+      .width($r('app.string.styled_text_layout_full_size'))
       .height($r('app.integer.styled_text_profile_height'))
+      .margin({ bottom: $r('app.string.styled_text_card_margin_start') })
 
-      // 文本消息，一次加载完成，不使用LazyForEach
-      // TODO：知识点：Text组件通过ForEach遍历文本数据，根据文本数据的类型渲染相应的组件，实现部分文本的特殊样式和点击处理。
-      Text() {
-        ForEach(this.spans, (item: CustomSpan) => {
-          if (item.type === CustomSpanType.Normal) {
-            Span(item.content)
-              .fontSize($r('app.string.ohos_id_text_size_body1'))
-          } else if (item.type === CustomSpanType.Hashtag || item.type === CustomSpanType.Mention || item.type === CustomSpanType.DetailLink) {
-            TextLinkSpan({ item: item })
-          } else {
-            VideoLinkSpan({ item: item })
-          }
+      if (this.currentIndex === 0) {
+        // 实现方案一：Text组件中使用ForEach遍历自定义Span对象数组，根据Span类型生成不同样式和功能的Span组件
+        /**
+         * 构建TextAndSpanComponent组件
+         * spans: 包含不同类型文本片段的数组（如普通文本、超链接等）
+         * linkClickCallback: 超链接点击回调
+         */
+        TextAndSpanComponent({
+          spans: this.messageItem.spans,
+          linkClickCallback: this.linkClickCallback
+        })
+      } else {
+        // 实现方案二：遍历自定义Span对象数组生成不同样式和功能的属性字符串，并将拼接后的属性字符串通过TextController控制器绑定到Text组件上
+        /**
+         * 构建StyledStringComponent组件
+         * spans: 包含不同类型文本片段的数组（如普通文本、超链接等）
+         * imagePixelMap: 视频链接图标的pixelMap
+         * linkClickCallback: 超链接点击回调
+         */
+        StyledStringComponent({
+          spans: this.messageItem.spans,
+          imagePixelMap: this.imagePixelMap,
+          linkClickCallback: this.linkClickCallback
         })
       }
-      .width($r('app.string.styled_text_layout_100'))
-      .fontSize($r('app.string.ohos_id_text_size_body1'))
-      .margin({ top: $r('app.string.ohos_id_card_margin_start') })
 
       // 附图
       Stack() {
         if (this.messageItem.media) {
           Image(this.messageItem.media)
             .width($r('app.integer.styled_text_message_media'))
-            .margin({ top: $r('app.string.ohos_id_card_margin_start') })
+            .margin({ top: $r('app.string.styled_text_card_margin_start') })
         }
       }
 
@@ -199,13 +330,13 @@ struct MessageItem {
         this.otherFunction($r('app.media.styled_text_ic_message'), $r('app.string.styled_text_message'))
       }
       .justifyContent(FlexAlign.SpaceBetween)
-      .width($r('app.string.styled_text_layout_100'))
+      .width($r('app.string.styled_text_layout_full_size'))
       .margin({
         top: $r('app.integer.styled_text_other_function_margin_top')
       })
     }
     .backgroundColor(this.messageBackgroundColor)
-    .padding($r('app.string.ohos_id_card_padding_start'))
+    .padding($r('app.string.styled_text_card_padding_start'))
     .onClick(() => {
       promptAction.showToast({
         message: $r('app.string.styled_text_content_details_toast_message')
@@ -221,90 +352,12 @@ struct MessageItem {
               message: $r('app.string.styled_text_demo_function_message')
             });
           }
-        })// 长按动作一结束触发
+        })
         .onActionEnd(() => {
-          this.messageBackgroundColor = $r('app.color.ohos_id_color_background');
+          // 长按动作结束触发
+          this.messageBackgroundColor = $r('app.color.styled_text_color_background');
         })
     )
     .alignItems(HorizontalAlign.Start)
-  }
-}
-
-// 仅文本的超链接Span组件
-@Component
-struct TextLinkSpan {
-  @State linkBackgroundColor: Color | Resource = Color.Transparent; // 超链接背景色
-  private item: CustomSpan = new CustomSpan(CustomSpanType.Normal, '');
-  @State myItem: CustomSpan = this.item;
-
-  aboutToAppear(): void {
-    // LazyForEach中Text组件嵌套自定义组件会有数据初次不渲染问题，异步修改状态变量更新视图
-    setTimeout(() => {
-      this.myItem = this.item;
-    })
-  }
-
-  build() {
-    Span(this.myItem.content)
-      .fontColor($r('app.color.styled_text_link_font_color'))// 超链接字体颜色
-      .fontSize($r('app.string.ohos_id_text_size_body1'))
-      .textBackgroundStyle({ color: this.linkBackgroundColor })
-      .onClick(() => {
-        this.linkBackgroundColor = $r('app.color.styled_text_link_clicked_background_color'); // 点击后的背景色
-        setTimeout(() => {
-          this.linkBackgroundColor = Color.Transparent;
-        }, BACKGROUND_CHANGE_DELAY)
-        // 根据文本超链接的类型做相应处理
-        if (this.myItem.type === CustomSpanType.Hashtag) {
-          promptAction.showToast({
-            message: $r('app.string.styled_text_hashtag_toast_message')
-          });
-        } else if (this.myItem.type === CustomSpanType.Mention) {
-          promptAction.showToast({
-            message: $r('app.string.styled_text_user_page_toast_message')
-          });
-        } else {
-          promptAction.showToast({
-            message: $r('app.string.styled_text_content_details_toast_message')
-          });
-        }
-      })
-  }
-}
-
-
-// 带有图标的视频链接Span组件
-@Component
-struct VideoLinkSpan {
-  @State linkBackgroundColor: Color | Resource = Color.Transparent;
-  private item: CustomSpan = new CustomSpan(CustomSpanType.Normal, '');
-  @State myItem: CustomSpan = this.item;
-
-  aboutToAppear(): void {
-    // LazyForEach中Text组件嵌套自定义组件会有数据初次不渲染问题，异步修改状态变量更新视图
-    setTimeout(() => {
-      this.myItem = this.item;
-    })
-  }
-
-  build() {
-    ContainerSpan() {
-      ImageSpan($r('app.media.styled_text_ic_public_video'))
-        .height($r('app.integer.styled_text_video_link_icon_height'))
-        .verticalAlign(ImageSpanAlignment.CENTER)
-      Span(this.myItem.content)
-        .fontColor($r('app.color.styled_text_link_font_color'))
-        .fontSize($r('app.string.ohos_id_text_size_body1'))
-        .onClick(() => {
-          this.linkBackgroundColor = $r('app.color.styled_text_link_clicked_background_color');
-          setTimeout(() => {
-            this.linkBackgroundColor = Color.Transparent;
-          }, BACKGROUND_CHANGE_DELAY)
-          promptAction.showToast({
-            message: $r('app.string.styled_text_video_function_message')
-          });
-        })
-    }
-    .textBackgroundStyle({ color: this.linkBackgroundColor })
   }
 }

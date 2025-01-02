@@ -54,7 +54,7 @@ const USER_AGREEMENT = '用户协议';
   // 获取从卡片处点击时的LocalStorage，用于跳转具体案例名称
 @Component
 struct EntryView {
-  @LocalStorageLink('formNavigationRouter') formRouter: string = '';
+  @StorageLink('formNavigationRouter') formRouter: string = '';
   // Navigation路由栈,控制页面跳转
   @Provide('pageStack') pageStack: NavPathStack = DynamicsRouter.navPathStack;
   // TODO:需求：路由栈信息，待后续封装路由管理HAR
