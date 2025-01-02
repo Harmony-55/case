@@ -512,6 +512,20 @@
             }
           },
           {
+            "name": "悬浮工具箱案例",
+            "id": "169",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/toolbox.gif",
+            "description": "本示例介绍使用zIndex、gesture等接口实现悬浮工具箱效果。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/toolbox/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "ToolBoxView()",
+              "importCode": "import { ToolBoxView } from 'toolbox';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用zIndex、gesture等接口实现悬浮工具箱效果。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/toolbox/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
             "name": "听歌识曲水波纹特效案例",
             "id": "35",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/water_ripples.gif",
