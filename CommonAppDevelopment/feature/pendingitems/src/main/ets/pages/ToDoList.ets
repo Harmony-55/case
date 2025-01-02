@@ -51,6 +51,7 @@ export struct ToDoListComponent {
           .fontSize($r('sys.float.ohos_id_text_size_headline7'))
         Blank()
         Image($r('app.media.pendingitems_ic_public_add_filled'))
+          .id('add_items')
           .width(STYLE_CONFIG.MENU_IMAGE_SIZE)
           .aspectRatio(1)
           .onClick(() => {
@@ -138,6 +139,7 @@ export struct ToDoListComponent {
           promptAction.showToast({ message: $r('app.string.pendingitems_incomplete') });
         })
       Image($r('app.media.pendingitems_ic_public_delete_filled')).imageStyle()
+        .id('delete_item')
         .onClick(() => {
           this.deleteTodoItem(item);
         })

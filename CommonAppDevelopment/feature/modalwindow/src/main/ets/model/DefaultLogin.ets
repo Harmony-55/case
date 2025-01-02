@@ -76,6 +76,7 @@ export struct DefaultLogin {
 
       Row() {
         Checkbox({ name: 'checkbox1' })
+          .id('default_agreement')
           .select(this.isConfirmed)
           .onChange((value: boolean) => {
             this.isConfirmed = value
@@ -137,6 +138,7 @@ export struct DefaultLogin {
           .transition(this.effect) // 此处涉及到组件的显示和消失，所以使用transition属性设置出现/消失转场
       }
       Image($r('app.media.arrow_back'))// 通过Stack组件，两个页面只实现一个back
+        .id('login_back')
         .width($r('app.integer.modalwindow_height_twenty_five')).height($r('app.integer.modalwindow_height_twenty_five'))
         .margin({ top: $r('app.integer.modalwindow_margin_mid') })
         .onClick(() => {
