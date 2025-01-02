@@ -57,7 +57,10 @@ export struct OtherWaysToLogin {
       Row() {
         Text($r('app.string.modalwindow_86'))
         Image($r('app.media.arrow_right'))
-          .size({ width: $r('app.integer.modalwindow_arrow_right_height'), height: $r('app.integer.modalwindow_arrow_right_height') })
+          .size({
+            width: $r('app.integer.modalwindow_arrow_right_height'),
+            height: $r('app.integer.modalwindow_arrow_right_height')
+          })
           .margin($r('app.integer.modalwindow_margin_default'))
         TextInput({ placeholder: $r('app.string.modalwindow_input_phone_number') })
           .inputFilter('[0-9]')// 正则表达式，输入的是数字0-9则允许显示，不是则被过滤
@@ -112,6 +115,7 @@ export struct OtherWaysToLogin {
 
       Row() {
         Checkbox({ name: 'agreement' })// $$运算符为系统内置组件提供TS变量的引用，使得TS变量和系统内置组件的内部状态保持同步
+          .id('other_agreement')
           .select($$this.isAgree)
         ReadAgreement()
       }
