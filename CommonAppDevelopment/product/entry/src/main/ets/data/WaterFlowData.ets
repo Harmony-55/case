@@ -168,4 +168,5 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.video_create_gif'), '视频截取gif图', 'videocreategif/VideoCreateGifView', '其他', 167, 3, $r("app.media.video_create_gif")),
   new SceneModuleInfo($r('app.media.custom_address_picker'), '自定义地址选择案例', 'customaddresspicker/AddressPickerSample', '动效', 166, 1),
   new SceneModuleInfo($r('app.media.click_animation'), '直播界面双击效果动画实现案例', 'clickanimation/ClickAnimationPage', '动效', 168, 2),
+  new SceneModuleInfo($r('app.media.network_status_observer'), '网络状态监听', 'networkstatusobserver/NetworkStatusObserverComponent', '其他', 169, 2)
 ]

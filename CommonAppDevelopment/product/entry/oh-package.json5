@@ -318,6 +318,8 @@
     // 自定义地址选择案例
     "customaddresspicker": "file:../../feature/customaddresspicker",
     // 直播界面双击效果动画实现案例
-    "clickanimation": "file:../../feature/clickanimation"
+    "clickanimation": "file:../../feature/clickanimation",
+    // 网络状态监听案例
+    "networkstatusobserver": "file:../../feature/networkstatusobserver"
   }
 }
