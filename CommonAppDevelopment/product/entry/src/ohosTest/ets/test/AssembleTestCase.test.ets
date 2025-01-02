@@ -63,7 +63,7 @@ import waterRipplesTest from './feature/WaterRipples.test';
 import listSlideToHistoryTest from './feature/ListSlideToHistory.test';
 import imageTheftTest from './feature/ImageTheft.test';
 import photoPickAndSaveTest from './feature/PhotoPickAndSave.test';
-
+import { toolBoxTest } from './feature/ToolBox.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
@@ -101,6 +101,8 @@ export default function assembleTestCase() {
   }
   // PixelMap深拷贝案例
   imageDepthCopyTest();
+  // 悬浮工具箱案例
+  toolBoxTest();
   // 群头像拼接案例
   groupAvatarTest();
   // 组件随软键盘弹出避让案例
