@@ -28,7 +28,7 @@ const TAG: string = '[WebCustomPressMenu_Test]';
  * 2. 长按"链接元素"按钮，查询是否弹出菜单弹框"浏览器打开","复制链接"。
  * 3. 长按页面中间图标，查询是否弹出菜单弹框"复制图片"。
  */
-export default function WebCustomPressMenuTest() {
+export default function webCustomPressMenuTest() {
   // 引入common文件中通用脚本,进入要验证的案例
   searchCaseClickIn(CASE_NAME);
 
