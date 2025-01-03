@@ -34,11 +34,11 @@ import { mockData } from '../model/MockCommentData';
  * 3.点击发布，将评论添加到列表中
  */
 
-const ID_ROW_PUBLISH: string = "id_row_publish";
-const ID_TEXT_EMPTY: string = "id_text_empty";
-const ID_LIST: string = "id_list";
-const ID_TEXT_TITLE: string = "id_text_title";
-const ID_IMAGE: string = "id_image";
+const ID_ROW_PUBLISH: string = "id_image_comment_row_publish";
+const ID_TEXT_EMPTY: string = "id_image_comment_text_empty";
+const ID_LIST: string = "id_image_comment_list";
+const ID_TEXT_TITLE: string = "id_image_comment_text_title";
+const ID_IMAGE: string = "id_image_comment_top_image";
 
 @Component
 export struct ImageCommentViewComponent {

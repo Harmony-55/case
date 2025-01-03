@@ -53,9 +53,11 @@ export struct TabSheets {
           Stack() {
             if (this.tabArray.length < HIDE_CLOSE_SHEET_COUNT || this.middleIndex === index) {
               Image($r('app.media.handle_tabs_ic_public_cancel_filled'))
+                .id('tabs_cancel')
                 .width(STYLE_CONFIGURATION.BIG_ICON_SIZE)
                 .aspectRatio(1)
                 .padding(STYLE_CONFIGURATION.BIG_ICON_PADDING)
+                .margin(this.tabArray.length === MAX_SHEET_COUNT ? { right: STYLE_CONFIGURATION.IMAGE_MARGIN } : 0)
                 .onClick(() => {
                   // 关闭页签
                   if (this.tabArray.length > 1) {
@@ -77,7 +79,8 @@ export struct TabSheets {
         })
         .borderRadius($r('sys.float.ohos_id_corner_radius_default_xs'))
         .height('100%')
-        .backgroundColor(this.middleIndex === index ? $r('sys.color.ohos_id_color_background') : $r('sys.color.ohos_id_color_sub_background'))
+        .backgroundColor(this.middleIndex === index ? $r('sys.color.ohos_id_color_background') :
+        $r('sys.color.ohos_id_color_sub_background'))
         .onClick(() => {
           this.controller.changeIndex(index);
           this.focusIndex = index;
@@ -96,6 +99,7 @@ export struct TabSheets {
       })
 
       Image($r('app.media.handle_tabs_ic_public_add_filled'))
+        .id('tabs_filled')
         .width(STYLE_CONFIGURATION.BIG_ICON_SIZE)
         .aspectRatio(1)
         .padding(STYLE_CONFIGURATION.BIG_ICON_PADDING)

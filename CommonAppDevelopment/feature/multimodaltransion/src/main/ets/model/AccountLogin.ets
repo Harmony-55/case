@@ -46,6 +46,7 @@ export struct AccountLogin {
         .fontSize($r('app.integer.multimodaltransion_font_size_middle'))
         .fontWeight(70)
         .width($r('app.string.multimodaltransion_size_eighty_percent'))
+        .id('AccountLoginPage')
       TextInput({ text: this.accountText, placeholder: $r('app.string.multimodaltransion_place_holder') })
         .showUnderline(true)
         .type(InputType.Normal)
@@ -91,6 +92,7 @@ export struct AccountLogin {
             this.isDefaultLogin = true;
             this.isShowTransition = true;
           })
+          .id('switchPhoneNumberLogin')
       }
       .width($r('app.string.multimodaltransion_size_eighty_percent'))
       .padding({ bottom: $r('app.integer.multimodaltransion_row_padding_bottom'), top: $r('app.integer.multimodaltransion_row_padding_top') })

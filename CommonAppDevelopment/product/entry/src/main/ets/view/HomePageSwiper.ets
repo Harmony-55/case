@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-import { SceneModuleInfo } from '@ohos/functionalscenes';
-import { DynamicsRouter, FoldableRouter } from '@ohos/dynamicsrouter/Index';
+import { SceneModuleInfo } from 'functionalscenes';
+import { DynamicsRouter, FoldableRouter } from 'routermodule/Index';
 import { display, window } from '@kit.ArkUI';
 import { waterFlowData } from '../data/WaterFlowData';
 

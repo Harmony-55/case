@@ -47,7 +47,7 @@ export struct IndicatorBelowSwiperComponent {
     Column() {
       Swiper(this.swiperController) {
         // TODO 高性能知识点：此处为了演示场景，列表数量只有3个，使用ForEach，列表数量较多的场景，推荐使用LazyForEach+组件复用+缓存列表项实现
-        ForEach(this.swiperData, (item: Resource) => {
+        ForEach(this.swiperData, (item: Resource, index: number) => {
           Column() {
             // TODO 知识点：将swiper区域分割成内容区和空白区
             Image(item)
@@ -59,8 +59,10 @@ export struct IndicatorBelowSwiperComponent {
               .width($r('app.string.indicatorbelowswiper_one_hundred_percent'))
               .height($r('app.integer.indicatorbelowswiper_blank_space_height'))
           }
+          .id('indicator_below_swiper_image_' + index)
         })
       }
+      .id('indicator_below_swiper_component')
       .width($r('app.string.indicatorbelowswiper_ninety_five_percent'))
       .loop(true)
       .autoPlay(true)

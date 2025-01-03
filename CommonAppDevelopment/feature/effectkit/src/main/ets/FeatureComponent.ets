@@ -1,4 +1,4 @@
-import { AppRouter } from "@ohos/dynamicsrouter";
+import { AppRouter } from "routermodule";
 import { MainPageComponent } from "./components/mainpage/MainPage";
 
 @AppRouter({ name: "effectKit/MainPage" })

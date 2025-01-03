@@ -34,7 +34,7 @@
  * 13.从缓存栈cacheStack中取出栈顶的pixelMap，重新放入历史记录栈pixelMapHistory中，刷新currentImageNode节点恢复上次撤销之前的状态。
  */
 
-import { AppRouter } from '@ohos/dynamicsrouter';
+import { AppRouter } from 'routermodule';
 import { componentSnapshot } from '@kit.ArkUI';
 import { Constants } from '../constants/Contants';
 import { drawing } from '@kit.ArkGraphics2D';

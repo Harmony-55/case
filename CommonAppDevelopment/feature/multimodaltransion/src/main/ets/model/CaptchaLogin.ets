@@ -14,7 +14,7 @@
  */
 
 import promptAction from '@ohos.promptAction';
-import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { DynamicsRouter } from 'routermodule/Index';
 import { AccountLogin } from './AccountLogin';
 
 const PHONE_NUMBER_LENGTH = 11; // 最大输入字符数
@@ -82,6 +82,7 @@ export struct CaptchaLogin {
                 .fontColor($r('app.color.multimodaltransion_grey_3'))
                 .fontWeight(20)
                 .opacity(0.5)
+                .id('phoneLoginPage')
             }
             .alignItems(HorizontalAlign.Start)
           }
@@ -130,6 +131,7 @@ export struct CaptchaLogin {
               // 5、切换到账号登录
               this.isDefaultLogin = false;
             })
+            .id('switchAccountLogin')
 
           Button($r('app.string.multimodaltransion_captcha_get'))
             .fontColor(Color.White)

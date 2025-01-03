@@ -1,4 +1,4 @@
-import { AppRouter } from "@ohos/dynamicsrouter";
+import { AppRouter } from "routermodule";
 import { ChatWithExpressionComponent } from "./view/ChatWithExpression";
 
 @AppRouter({ name: "chatwithexpression/ChatWithExpression" })

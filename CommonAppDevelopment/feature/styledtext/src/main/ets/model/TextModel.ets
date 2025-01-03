@@ -17,13 +17,15 @@
  * 自定义Message类
  */
 export class CustomMessage {
+  id: number | string;
   profile: string | Resource; // 头像
   userName: string; // 用户名
   subTitle: string; // 副标题
-  spans: CustomSpan[]; // Text组件中展示的 Span 列表
+  spans: MyCustomSpan[]; // Text组件中展示的 Span 列表
   media?: Resource; // 内容
 
-  constructor(profile: string | Resource, userName: string, subTitle: string, spans: CustomSpan[], media?: Resource) {
+  constructor(id: number | string, profile: string | Resource, userName: string, subTitle: string, spans: MyCustomSpan[], media?: Resource) {
+    this.id = id;
     this.profile = profile;
     this.userName = userName;
     this.subTitle = subTitle;
@@ -37,12 +39,14 @@ export class CustomMessage {
 /**
  * 自定义Span类
  */
-export class CustomSpan {
-  type: CustomSpanType; // 文本类型
+export class MyCustomSpan {
+  id: number | string; // 文本id
+  type: MyCustomSpanType; // 文本类型
   content: string; // 文本内容
   url?: string; // 跳转的链接地址
 
-  constructor(type: CustomSpanType = CustomSpanType.Normal, content: string, url?: string) {
+  constructor(id: number | string, type: MyCustomSpanType = MyCustomSpanType.Normal, content: string, url?: string) {
+    this.id = id;
     this.type = type;
     this.content = content;
     if (url) {
@@ -54,7 +58,7 @@ export class CustomSpan {
 /**
  * 定义Span类型的枚举
  */
-export enum CustomSpanType {
+export enum MyCustomSpanType {
   Normal, // 普通文本，不含任何特殊格式或标记
   Mention, // @提及
   Hashtag, // 话题标签

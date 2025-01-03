@@ -13,18 +13,16 @@
  * limitations under the License.
  */
 
-import AbilityConstant from '@ohos.app.ability.AbilityConstant';
-import UIAbility from '@ohos.app.ability.UIAbility';
-import Want from '@ohos.app.ability.Want';
+import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
 import window from '@ohos.window';
 import ConfigurationConstant from '@ohos.app.ability.ConfigurationConstant';
 // 基础公共工具类base，主要包括日志打印和主页列表数据类型以及控制器
-import { logger } from '@ohos/base/Index';
+import { logger } from 'utils/Index';
 import { Configuration } from '@ohos.app.ability.Configuration';
 import display from '@ohos.display';
 import { BusinessError } from '@ohos.base';
 // 日期数据持久化数据模块
-import { DataManager, DateModel } from '@ohos/customcalendarpickerdialog/Index';
+import { DataManager, DateModel } from 'customcalendarpickerdialog/Index';
 import webview from '@ohos.web.webview';
 
 import { waterFlowData } from '../data/WaterFlowData'
@@ -36,12 +34,13 @@ import {
   addUIContext,
   setTopAbilityID,
   removeUIContext
-} from '@ohos/etswrapper/Index';
-import { preloadSOByTaskPool } from '@ohos/nativerawfile/Index';
+} from 'etswrapper/Index';
+import { preloadSOByTaskPool } from 'nativerawfile/Index';
 import { GlobalContext } from '@ohos/danmakuflamemaster';
-import { DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { DynamicsRouter } from 'routermodule/Index';
 import { systemShare } from '@kit.ShareKit';
-import { SceneModuleInfo } from '@ohos/functionalscenes';
+import { SceneModuleInfo } from 'functionalscenes';
+import { BreakpointConstants } from '../common/breakpoint/BreakpointConstants';
 
 const TAG = 'EntryAbility'
 // 资源异常枚举
@@ -75,8 +74,9 @@ export default class EntryAbility extends UIAbility {
       let params: Record<string, Object> = JSON.parse(want.parameters.params as string);
       this.selectPage = params.targetPage as string;
     }
+
     DynamicsRouter.routerInit({
-      libPrefix: "@ohos", mapPath: "routerMap"
+      libPrefix: "", mapPath: "routerMap"
     }, this.context);
     // TODO：需求：待系统查杀类型需求开发，补充查杀系统枚举类型
     if (launchParam.lastExitReason === RESOURCE_CONTROL) {
@@ -143,15 +143,16 @@ export default class EntryAbility extends UIAbility {
       this.currentWindowStage = windowStage;
     }
     //  点击卡片后进行页面跳转
-    if (this.selectPage) {
-      this.storage.setOrCreate('formNavigationRouter', this.selectPage);
-      windowStage.loadContent('pages/EntryView', this.storage, (err, data) => {
+    if (this.selectPage && AppStorage.get('isConfirmPrivacyAgreement')! === true) {
+      AppStorage.setOrCreate('formNavigationRouter', this.selectPage);
+      windowStage.loadContent('pages/EntryView', (err, data) => {
         if (err.code) {
           logger.info(TAG, 'Failed to load the content. Cause:', JSON.stringify(err));
           return;
         }
       });
     } else {
+      AppStorage.setOrCreate('formNavigationRouter', this.selectPage);
       // 加载应用入口页面
       windowStage.loadContent('pages/AdvertisingPage', (err, data) => {
         if (err.code) {
@@ -162,6 +163,12 @@ export default class EntryAbility extends UIAbility {
         logger.info(TAG, 'Succeeded in loading the content. Data:', JSON.stringify(data));
       });
     }
+    windowStage.getMainWindow().then((data: window.Window) => {
+      this.updateBreakpoint(data.getWindowProperties().windowRect.width);
+      data.on('windowSizeChange', (windowSize: window.Size) => {
+        this.updateBreakpoint(windowSize.width);
+      })
+    })
 
     setTopAbilityID(this.abilityID, windowStage); // napi封装ets
 
@@ -258,6 +265,19 @@ export default class EntryAbility extends UIAbility {
 
     // 获取Preferences实例
     this.getPreferencesData();
+  }
+
+  private updateBreakpoint(windowWidth: number): void {
+    let windowWidthVp = windowWidth / display.getDefaultDisplaySync().densityPixels;
+    let curBp: string = '';
+    if (windowWidthVp < BreakpointConstants.BREAKPOINT_RANGES[1]) {
+      curBp = BreakpointConstants.BREAKPOINT_SM;
+    } else if (windowWidthVp < BreakpointConstants.BREAKPOINT_RANGES[2]) {
+      curBp = BreakpointConstants.BREAKPOINT_MD;
+    } else {
+      curBp = BreakpointConstants.BREAKPOINT_LG;
+    }
+    AppStorage.setOrCreate('currentBreakpoint', curBp);
   }
 
   onWindowStageDestroy(): void {

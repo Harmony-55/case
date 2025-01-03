@@ -72,6 +72,7 @@ export struct FloorView {
     Column() {
       this.floorViewBuilder();
     }
+    .id('floorView')
     .width($r('app.string.second_floor_full_size'))
     .height(this.floorHeight)
     // 固定二楼刚开始位置

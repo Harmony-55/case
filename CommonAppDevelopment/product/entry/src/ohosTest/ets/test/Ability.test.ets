@@ -18,8 +18,8 @@ import { describe, beforeAll, beforeEach, afterEach, afterAll, it, expect } from
 import AbilityDelegatorRegistry from '@ohos.app.ability.abilityDelegatorRegistry';
 import { Component, Driver, ON, MatchPattern } from '@ohos.UiTest';
 import Want from '@ohos.app.ability.Want';
-import { logger } from '@ohos/base';
-import { HiLogMonitorManagement } from '@ohos/hilogmonitormanagement';
+import { logger } from 'utils';
+import { HiLogMonitorManagement } from 'hilogmonitormanagement';
 
 const BUNDLE: string = 'Cases';
 const TAG: string = '[Cases_Test]';

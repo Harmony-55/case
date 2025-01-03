@@ -14,7 +14,6 @@
  */
 
 #include <cstdint>
-
 #include "common/plugin_common.h"
 #include "manager/plugin_manager.h"
 #include "render/plugin_render.h"
@@ -25,7 +24,7 @@ OH_NativeXComponent_Callback PluginRender::callback_;
 
 // 根据 surfaceID 创建 EGLsurface
 void OnSurfaceCreatedCB(OH_NativeXComponent *component, void *window) {
-    LOGD("OnSurfaceCreatedCB");
+    LOGD("PluginRender::OnSurfaceCreatedCB");
     int32_t ret;
     char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {};
     uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
@@ -40,6 +39,7 @@ void OnSurfaceCreatedCB(OH_NativeXComponent *component, void *window) {
 
 // 监听 surfaceID 变化，变换 EGLsurface
 void OnSurfaceChangedCB(OH_NativeXComponent *component, void *window) {
+    LOGD("PluginRender::OnSurfaceChangedCB");
     int32_t ret;
     char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {};
     uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
@@ -54,6 +54,7 @@ void OnSurfaceChangedCB(OH_NativeXComponent *component, void *window) {
 
 // 监听 surfaceID 销毁，销毁 EGLsurface
 void OnSurfaceDestroyedCB(OH_NativeXComponent *component, void *window) {
+    LOGD("PluginRender::OnSurfaceDestroyedCB");
     int32_t ret;
     char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {};
     uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
@@ -68,6 +69,11 @@ void OnSurfaceDestroyedCB(OH_NativeXComponent *component, void *window) {
 
 PluginRender::PluginRender(std::string &id) : id_(id) {
     eglCore_ = new EGLCore(id);
+    if (eglCore_ != nullptr) {
+        LOGI("PluginRender::new EGLCore success.");
+    } else {
+        LOGE("PluginRender::new EGLCore fail!");
+    }
     auto renderCallback = PluginRender::GetNXComponentCallback();
     renderCallback->OnSurfaceCreated = OnSurfaceCreatedCB;
     renderCallback->OnSurfaceChanged = OnSurfaceChangedCB;
@@ -76,10 +82,12 @@ PluginRender::PluginRender(std::string &id) : id_(id) {
 
 PluginRender *PluginRender::GetInstance(std::string &id) {
     if (instance_.find(id) == instance_.end()) {
+        LOGI("PluginRender::PluginRender::GetInstance new id: [%{public}s]", &id);
         PluginRender *instance = new PluginRender(id);
         instance_[id] = instance;
         return instance;
     } else {
+        LOGI("PluginRender::PluginRender::GetInstance old id:[%{public}s]", &id);
         return instance_[id];
     }
 }
@@ -107,13 +115,14 @@ void PluginRender::OnSurfaceChanged(OH_NativeXComponent *component, void *window
 }
 
 void PluginRender::OnSurfaceDestroyed(OH_NativeXComponent *component, void *window) {
-    LOGD("PluginRender::OnSurfaceDestroyed");
+    LOGW("PluginRender::OnSurfaceDestroyed begin");
     char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {};
     uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
     int32_t ret = OH_NativeXComponent_GetXComponentId(component, idStr, &idSize);
     if (ret == OH_NATIVEXCOMPONENT_RESULT_SUCCESS && nullptr != eglCore_) {
         eglCore_->OnSurfaceDestroyed();
     }
+    std::lock_guard<std::mutex> lock(eglCore_->mtx);
     if (nullptr != eglCore_) {
         delete eglCore_;
         eglCore_ = nullptr;
@@ -123,127 +132,5 @@ void PluginRender::OnSurfaceDestroyed(OH_NativeXComponent *component, void *wind
         instance_[id_] = nullptr;
         instance_.erase(id_);
     }
-}
-
-// Register JS API
-napi_value PluginRender::Export(napi_env env, napi_value exports) {
-    LOGI("PluginRender::Export");
-    napi_property_descriptor desc[] = {
-        DECLARE_NAPI_FUNCTION("switchAmbient", PluginRender::NapiSwitchAmbient),
-        DECLARE_NAPI_FUNCTION("switchDiffuse", PluginRender::NapiSwitchDiffuse),
-        DECLARE_NAPI_FUNCTION("switchSpecular", PluginRender::NapiSwitchSpecular),
-    };
-    NAPI_CALL(env, napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc));
-    return exports;
-}
-
-// NAPI 桥接层，JS调用EGL，实现漫反射效果
-napi_value PluginRender::NapiSwitchAmbient(napi_env env, napi_callback_info info) {
-    LOGD("NapiSwitchAmbient");
-    napi_value exportInstance;
-    napi_value thisArg;
-    napi_status status;
-    OH_NativeXComponent *nativeXComponent = nullptr;
-
-    int32_t ret;
-    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {};
-    uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
-
-    NAPI_CALL(env, napi_get_cb_info(env, info, NULL, NULL, &thisArg, NULL));
-
-    status = napi_get_named_property(env, thisArg, OH_NATIVE_XCOMPONENT_OBJ, &exportInstance);
-    if (status != napi_ok) {
-        return nullptr;
-    };
-
-    status = napi_unwrap(env, exportInstance, reinterpret_cast<void **>(&nativeXComponent));
-    if (status != napi_ok) {
-        return nullptr;
-    }
-
-    ret = OH_NativeXComponent_GetXComponentId(nativeXComponent, idStr, &idSize);
-    if (ret != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
-        return nullptr;
-    }
-
-    std::string id(idStr);
-    PluginRender *instance = PluginRender::GetInstance(id);
-    if (instance) {
-        instance->eglCore_->switchAmbient();
-    }
-    return nullptr;
-}
-
-// NAPI 桥接层，JS调用EGL，实现环境光效果
-napi_value PluginRender::NapiSwitchDiffuse(napi_env env, napi_callback_info info) {
-    LOGD("NapiSwitchDiffuse");
-    napi_value exportInstance;
-    napi_value thisArg;
-    napi_status status;
-    OH_NativeXComponent *nativeXComponent = nullptr;
-
-    int32_t ret;
-    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {};
-    uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
-
-    NAPI_CALL(env, napi_get_cb_info(env, info, NULL, NULL, &thisArg, NULL));
-
-    status = napi_get_named_property(env, thisArg, OH_NATIVE_XCOMPONENT_OBJ, &exportInstance);
-    if (status != napi_ok) {
-        return nullptr;
-    };
-
-    status = napi_unwrap(env, exportInstance, reinterpret_cast<void **>(&nativeXComponent));
-    if (status != napi_ok) {
-        return nullptr;
-    }
-
-    ret = OH_NativeXComponent_GetXComponentId(nativeXComponent, idStr, &idSize);
-    if (ret != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
-        return nullptr;
-    }
-
-    std::string id(idStr);
-    PluginRender *instance = PluginRender::GetInstance(id);
-    if (instance) {
-        instance->eglCore_->switchDiffuse();
-    }
-    return nullptr;
-}
-
-// NAPI 桥接层，JS调用EGL，实现镜面光照效果
-napi_value PluginRender::NapiSwitchSpecular(napi_env env, napi_callback_info info) {
-    LOGD("NapiSwitchSpecular");
-    napi_value exportInstance;
-    napi_value thisArg;
-    napi_status status;
-    OH_NativeXComponent *nativeXComponent = nullptr;
-
-    int32_t ret;
-    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {};
-    uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
-
-    NAPI_CALL(env, napi_get_cb_info(env, info, NULL, NULL, &thisArg, NULL));
-
-    status = napi_get_named_property(env, thisArg, OH_NATIVE_XCOMPONENT_OBJ, &exportInstance);
-    if (status != napi_ok) {
-        return nullptr;
-    }
-
-    status = napi_unwrap(env, exportInstance, reinterpret_cast<void **>(&nativeXComponent));
-    if (status != napi_ok) {
-        return nullptr;
-    }
-
-    ret = OH_NativeXComponent_GetXComponentId(nativeXComponent, idStr, &idSize);
-    if (ret != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
-        return nullptr;
-    }
-
-    std::string id(idStr);
-    PluginRender *instance = PluginRender::GetInstance(id);
-    if (instance) {
-        instance->eglCore_->switchSpecular();
-    }
-    return nullptr;
+    LOGW("PluginRender::OnSurfaceDestroyed end");
 }

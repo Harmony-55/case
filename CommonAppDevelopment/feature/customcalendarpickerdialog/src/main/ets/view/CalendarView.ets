@@ -16,7 +16,7 @@
 import { CustomCalendarPickerDialog } from './CustomCalendarPickerDialog';
 import { DateModel } from '../components/DateModel';
 import { getRealTimeDate } from '../components/GetDate';
-import { AppRouter } from '@ohos/dynamicsrouter';
+import { AppRouter } from 'routermodule';
 import promptAction from '@ohos.promptAction';
 
 /**
@@ -95,6 +95,7 @@ export struct CalendarView {
         Text(`星期${this.week[this.dateModel.week]}`)
           .fontSize($r('app.string.ohos_id_text_size_body1'))
       }
+      .id('calender_click')
       .justifyContent(FlexAlign.Start)
       .width('100%')
       .onClick(() => {

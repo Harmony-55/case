@@ -201,6 +201,7 @@ export struct Tab {
         Text($r('app.string.highlightguide_custom_text'))
           .width('100%').height('100%')
       }
+      .id('high_light_guide_tab_2')
       .tabBar(this.tabBuilder(1, $r('app.string.highlightguide_tab_bar2'), $r('app.media.ic_contacts_company')))
 
       TabContent() {

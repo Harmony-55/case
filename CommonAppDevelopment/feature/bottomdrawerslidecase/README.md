@@ -12,6 +12,60 @@
 
 1. 向上滑动底部列表，支持根据滑动距离进行分阶抽屉式段滑动。
 
+### 下载安装
+
+1. 模块oh-package.json5文件中引入依赖。
+```typescript
+"dependencies": {
+  "@ohos-cases/bottomdrawerslidecase": "har包地址"
+}
+```
+
+2. ets文件import自定义视图实现抽屉视图。
+
+```typescript
+import { BottomDrawer, BottomDrawerHeight } from '@ohos-cases/bottomdrawerslidecase';
+```
+### 快速使用
+
+本章节主要介绍了如何快速通过BottomDrawer来实现抽屉效果。
+
+1. 构建初始数据。
+
+```typescript
+const LIST_ITEM: SettingItem[] = [
+  new SettingItem('list_item_id_first'),
+  new SettingItem('list_item_id_second'),
+  new SettingItem('list_item_id_third'),
+  new SettingItem('list_item_id_fourth'),
+  new SettingItem('list_item_id_fifth'),
+  new SettingItem('list_item_id_sixth'),
+  new SettingItem('list_item_id_seventh'),
+  new SettingItem('list_item_id_eighth'),
+  ];
+```
+2. 构建抽屉视图。其中listBuilder为列表模块，开发者可以自定义。
+
+```typescript
+ BottomDrawer({
+  searchAddress: this.searchAddress,
+  listBuilder: this.listBuilder,
+  isShow: this.isShow,
+  bottomDrawerHeight: this.bottomDrawerHeight
+})
+```
+
+### 属性(接口)说明
+
+BottomDrawer视图属性
+
+|         属性         |         类型         |    释义     |  默认值  |
+|:------------------:|:------------------:|:---------:|:-----:|
+|   searchBuilder    |      ()=>void      |   搜索视图    |   -   |
+|    listBuilder     |      ()=>void      |   列表视图    |   -   |
+|       isShow       |      boolean       | 控制标题栏是否显示 | false |
+| bottomDrawerHeight | BottomDrawerHeight | 控制标题栏是否显示 | false |
+
 ### 实现思路
 
 本例涉及的关键特性和实现方案如下：
@@ -24,55 +78,73 @@ Stack({ alignContent: Alignment.TopStart }) {
     // Image地图
     ImageMapView()
     // 底部可变分阶段滑动列表
-    List({ scroller: this.listScroller }) {
-    ...
-    }
-    .alignRules({
-      'bottom': { 'anchor': '__container__', 'align': VerticalAlign.Bottom },
-      'left': { 'anchor': '__container__', 'align': HorizontalAlign.Start },
-      'right': { 'anchor': '__container__', 'align': HorizontalAlign.End },
-    })
+    BottomDrawer({
+      searchAddress: this.searchAddress,
+      listBuilder: this.listBuilder,
+      isShow: this.isShow,
+      bottomDrawerHeight: this.bottomDrawerHeight
+    }).id('scrollPart')
+      .alignRules({
+        'bottom': { 'anchor': '__container__', 'align': VerticalAlign.Bottom },
+        'left': { 'anchor': '__container__', 'align': HorizontalAlign.Start },
+        'right': { 'anchor': '__container__', 'align': HorizontalAlign.End },
+      })
   }
-  StatusHead({
-    statusBarHeight: this.statusBarHeight,
-    topHeaderHeight: CommonConstants.PAGE_HEADER_HEIGHT,
+  TopTitle({
     isShow: this.isShow
   })
+    .id('title_bar')
 }
 ```
 
-2. 通过对List设置onTouch属性，记录手指按下和离开屏幕纵坐标，判断手势是上/下滑。
+2. 通过对List设置组合手势，记录手指按下和离开屏幕纵坐标，判断手势是上/下滑。
 
 ```typescript
-List({ scroller: this.listScroller }) {
-  ListItemGroup({ header: this.itemHead("安全出行季") }){
-  ...
+Column() {
+  List(){
+    ...
   }
-}
-.onTouch((event) => {
-  switch (event.type) {
-    // 手指按下触摸屏幕
-    case TouchType.Down: {
-      this.yStart = event.touches[0].y;  // 手指按压屏幕的纵坐标
-      break;
-    }
-    // 手指在屏幕移动      
-    case TouchType.Move: {
-      let yEnd = event.touches[0].y; // 手指离开屏幕的纵坐标
-      let height = Math.abs(Math.abs(yEnd) - Math.abs(this.yStart)); // 手指在屏幕上的滑动距离
-      let maxHeight = this.windowHeight - this.statusBarHeight; // list列表的最大高度
-      // 判断上滑，且list跟随手势滑动
-      if (yEnd < this.yStart) {
-        this.isUp = true;
-        ...
-      }
-      else {
-        this.isUp = false;
-        ...
-      }
-    }
-  }
-})
+}.gesture(
+  // 以下组合手势为顺序识别，当长按手势事件未正常触发时则不会触发拖动手势事件
+   GestureGroup(GestureMode.Sequence,
+     PanGesture()
+       .onActionStart((event: GestureEvent) => {
+         this.yStart = event.offsetY;
+      })
+       .onActionUpdate((event: GestureEvent) => {
+         const yEnd = event.offsetY; // 手指离开屏幕的纵坐标
+         const height = Math.abs(Math.abs(yEnd) - Math.abs(this.yStart)); // 手指在屏幕上的滑动距离
+         if (yEnd < this.yStart) {
+           this.isUp = true;
+           const temHeight = this.listHeight + height;
+           if (temHeight >= this.bottomDrawerHeight.maxHeight) {
+             this.isScroll = true;
+             this.isShow = true;
+             this.listHeight = this.bottomDrawerHeight.maxHeight;
+           } else {
+             this.isScroll = false;
+             this.listHeight = temHeight;
+           }
+         }
+         // 判断下滑，且list跟随手势滑动
+         else {
+           this.isUp = false;
+           const temHeight = this.listHeight - height;
+           if (this.itemNumber === 0) {
+             // 列表高度随滑动高度变化
+             this.listHeight = temHeight;
+           } else {
+             this.listHeight = this.bottomDrawerHeight.maxHeight;
+           }
+         }
+         this.yStart = event?.offsetY;
+      })
+       .onActionEnd(() => {
+         ...
+       })
+   )
+ )
+
 ```
 
 3. 根据手指滑动的长度对列表高度进行改变（以上滑为例）。
@@ -85,39 +157,52 @@ this.listHeight = temHeight;
 4. 在手指滑动结束离开屏幕后，通过判断此时列表高度处于哪个区间，为列表赋予相应的高度（以上滑为例）。
 
 ```typescript
-switch (event.type) {
-  case TouchType.Up: {
-    this.yStart = event.touches[0].y;
-    let maxHeight = this.windowHeight - this.statusBarHeight; // 设置list最大高度
-    // 列表上滑时，分阶段滑动
-    if (this.isUp) {
-      // 分阶段滑动，当list高度位于第一个item和第二个item之间时，滑动到第二个item
-      if (this.listHeight > CommonConstants.LIST_HEADER_HEIGHT + this.firstListItemHeight && this.listHeight <= CommonConstants.LIST_HEADER_HEIGHT + this.firstListItemHeight + this.bottomAvoidHeight + this.secondListItemHeight) {
-        this.listHeight = CommonConstants.LIST_HEADER_HEIGHT + this.firstListItemHeight + this.secondListItemHeight;
-        this.isShow = false;
-        return;
-      }
-      // 分阶段滑动，当list高度位于顶部和第二个item之间时，滑动到页面顶部
-      if (CommonConstants.LIST_HEADER_HEIGHT + this.firstListItemHeight + this.bottomAvoidHeight + this.secondListItemHeight < this.listHeight && this.listHeight <= maxHeight) {
-        this.listHeight = maxHeight;
-        this.isScroll = true;
-        this.isShow = true;
-        return;
-      }
-      // 分阶段滑动，当list高度大于最大高度，list滑动到页面顶部内容可滚动
-      if (this.listHeight >= maxHeight) {
-        this.isScroll = true;
-        this.isShow = true;
-        return;
-      }
+.onActionEnd(() => {
+  if (this.isUp) {
+    // 分阶段滑动，当list高度位于第一个item和第二个item之间时，滑动到第二个item
+    if (this.listHeight > this.bottomDrawerHeight.minHeight &&
+      this.listHeight <= this.bottomDrawerHeight.middleHeight + this.bottomAvoidHeight) {
+      this.listHeight = this.bottomDrawerHeight.middleHeight;
+      this.isScroll = false;
+      this.isShow = false;
+      return;
     }
-    else {
-      // 下滑阶段
-      ...
+    // 分阶段滑动，当list高度位于顶部和第二个item之间时，滑动到页面顶部
+    else if (this.bottomDrawerHeight.middleHeight + this.bottomAvoidHeight < this.listHeight &&
+      this.listHeight <= this.bottomDrawerHeight.maxHeight) {
+      this.listHeight = this.bottomDrawerHeight.maxHeight;
+      this.isShow = true;
+      return;
     }
-    break;
   }
-}
+  // 列表下滑时，分阶段滑动
+  else {
+    if (this.listHeight === this.bottomDrawerHeight.maxHeight) {
+      this.isShow = true;
+      this.isScroll = true;
+      this.listHeight = this.bottomDrawerHeight.maxHeight;
+    }
+    // 分阶段滑动，当list高度位于顶部和第二个item之间时,滑动到第二个item
+    else if (this.listHeight >=
+    this.bottomDrawerHeight.middleHeight &&
+      this.listHeight <= this.bottomDrawerHeight.maxHeight) {
+      this.listHeight =
+        this.bottomDrawerHeight.middleHeight;
+      this.isShow = false;
+      this.isScroll = false;
+      return;
+    }
+    // 分阶段滑动，当list高度位于第一个item和第二个item之间时，滑动到第一个item
+    else if (this.listHeight <=
+      this.bottomDrawerHeight.middleHeight + this.bottomAvoidHeight ||
+      this.listHeight <= this.bottomDrawerHeight.minHeight) {
+      this.listHeight = this.bottomDrawerHeight.minHeight;
+      this.isShow = false;
+      this.isScroll = false;
+      return;
+    }
+  }
+})
 ```
 
 ### 高性能知识点
@@ -131,9 +216,12 @@ switch (event.type) {
    |---src/main/ets/constants
    |   |---CommonConstants              // 常量
    |---src/main/ets/components
-   |   |---Component                    // 自定义组件
+   |   |---Component                    // 自定义组件 
+   |  |---src/main/ets/model
+   |   |---DataType.ets                 // 数据类型
    |---src/main/ets/utils
    |   |---ArrayUtil.ets                // 数组控制
+   |   |---BottomDrawer.ets             // 抽屉视图
    |   |---dataSource.ets               // 数据类型文件
    |   |---WindowModel.ets              // 窗口管理器
    |---src/main/ets/view

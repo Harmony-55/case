@@ -15,7 +15,7 @@
 
 import { expect, it } from '@ohos/hypium';
 import { Driver, ON } from '@ohos.UiTest';
-import { logger } from '@ohos/base';
+import { logger } from 'utils';
 import Want from '@ohos.app.ability.Want';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 import AbilityDelegatorRegistry from '@ohos.app.ability.abilityDelegatorRegistry';

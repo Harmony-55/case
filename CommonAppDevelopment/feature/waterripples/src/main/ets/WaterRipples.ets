@@ -101,6 +101,7 @@ struct ButtonWithWaterRipples {
           .width(50)
           .fillColor(Color.White)
       }
+      .id('ripplesButton')
       .clickEffect({ level: ClickEffectLevel.HEAVY, scale: this.BUTTON_CLICK_SCALE })
       .backgroundColor($r("app.color.water_ripples_music_icon"))
       .type(ButtonType.Circle)

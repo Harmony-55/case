@@ -113,8 +113,8 @@
 
     ```
     "dependencies": {
-      "@ohos/dynamicsrouter": "file:../../common/routermodule",    
-      "@ohos/event-propagation": "file:../../feature/eventpropagation",
+      "routermodule": "file:../../common/routermodule",    
+      "event-propagation": "file:../../feature/eventpropagation",
       ...
     }
     ```
@@ -127,7 +127,7 @@
       "arkOptions": {
         "runtimeOnly": {
           "packages": [
-            "@ohos/event-propagation",
+            "event-propagation",
             ...
           ]
         }
@@ -147,7 +147,7 @@
         this.pageName = pageName;
       }
       ...
-      static readonly EVENT_TRANSMISSION_SOLUTION: RouterInfo = new RouterInfo('@ohos/event-propagation', 'EventPropagation');
+      static readonly EVENT_TRANSMISSION_SOLUTION: RouterInfo = new RouterInfo('event-propagation', 'EventPropagation');
       ...
     }
     ```
@@ -196,7 +196,7 @@
     ...
     "dependencies": {
       ...
-      "@ohos/dynamicsrouter": "file:../../common/routermodule"
+      "routermodule": "file:../../common/routermodule"
     }
     ```
 

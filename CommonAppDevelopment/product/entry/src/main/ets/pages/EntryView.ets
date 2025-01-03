@@ -12,10 +12,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { SearchComponent } from '@ohos/searchcomponent/Index';
-import { DynamicsRouter, NavMode, DEFAULT_WINDOW_SIZE, FoldableRouter } from '@ohos/dynamicsrouter/Index';
-import { FunctionalScenes, SceneModuleInfo } from '@ohos/functionalscenes/Index';
-import { GlobalStateDialog, GlobalStateDialogManager } from '@ohos/base/Index';
+import { SearchComponent } from 'searchcomponent/Index';
+import { DynamicsRouter, NavMode, DEFAULT_WINDOW_SIZE, FoldableRouter } from 'routermodule/Index';
+import { FunctionalScenes, SceneModuleInfo } from 'functionalscenes/Index';
+import { GlobalStateDialog, GlobalStateDialogManager } from 'utils/Index';
 import { waterFlowData } from '../data/WaterFlowData';
 import { HelperView } from '../view/HelperView';
 import { HomePageSwiper } from '../view/HomePageSwiper';
@@ -23,6 +23,7 @@ import { display, promptAction, window } from '@kit.ArkUI';
 import { emitter } from '@kit.BasicServicesKit';
 import { deviceInfo } from '@kit.BasicServicesKit';
 import { common } from '@kit.AbilityKit';
+import { BreakpointConstants } from '../common/breakpoint/BreakpointConstants';
 
 const CANCEL_ROUTE_TITLE: string[] =
   ['mediafullscreen/MediaFullScreen', 'fitfordarkmode/FitForDarkMode',
@@ -53,7 +54,7 @@ const USER_AGREEMENT = '用户协议';
   // 获取从卡片处点击时的LocalStorage，用于跳转具体案例名称
 @Component
 struct EntryView {
-  @LocalStorageLink('formNavigationRouter') formRouter: string = '';
+  @StorageLink('formNavigationRouter') formRouter: string = '';
   // Navigation路由栈,控制页面跳转
   @Provide('pageStack') pageStack: NavPathStack = DynamicsRouter.navPathStack;
   // TODO:需求：路由栈信息，待后续封装路由管理HAR
@@ -74,6 +75,7 @@ struct EntryView {
   @StorageLink('avoidAreaTop') avoidAreaTop: number = 0;
   @StorageLink('avoidAreaBottom') avoidAreaBottom: number = 0;
   @StorageLink('avoidAreaTopToModule') avoidAreaTopToModule: number = 0;
+  @StorageLink('currentBreakpoint') @Watch('onWindowSizeChange') currentBreakpoint: string = '';
   private readonly statusBarAnimation: string = 'statusbaranimation/StatusBarAnimation';
   private readonly pageFlipPage: string = 'pageflip/PageFlip';
   private readonly miniPlayerAnimationPage: string = 'miniplayeranimation/MiniPlayerAnimation';
@@ -81,6 +83,8 @@ struct EntryView {
   private readonly loginPage: string = 'multimodaltransion/HalfModalWindow';
   private readonly navdestinationdialog: string = "navdestinationdialog/CommentDialog";
   private readonly keyboardAvoid: string = 'keyboardAvoid/KeyboardAvoid';
+  private readonly verifyCode: string = 'verifycode/VerifyCodeView';
+  private readonly webPageSnapShot: string = 'webpagesnapshot/WebPageSnapshot';
   private screenW: number = px2vp(display.getDefaultDisplaySync().width);
   private readonly DEVICESIZE: number =
     600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
@@ -91,6 +95,7 @@ struct EntryView {
   private isFoldable: boolean = false; // 是否为折叠屏
 
   aboutToAppear(): void {
+    this.onWindowSizeChange()
     // 存储初始数据用于搜索筛选
     AppStorage.setOrCreate('listData', this.listData);
     // 初始化登录状态
@@ -200,7 +205,7 @@ struct EntryView {
           this.navigationMode = NavigationMode.Stack;
           break;
         }
-        if (this.windowSize.width > DEFAULT_WINDOW_SIZE.width) {
+        if (this.currentBreakpoint !== BreakpointConstants.BREAKPOINT_SM) {
           if (this.pageStack.size() > 0) {
             // 宽屏条件下且展示了子路由，NavigationMode为Split
             this.navigationMode = NavigationMode.Split;
@@ -223,7 +228,7 @@ struct EntryView {
           break;
         }
         // 根据屏幕宽度决定NavigationMode
-        if (this.windowSize.width > DEFAULT_WINDOW_SIZE.width) {
+        if (this.currentBreakpoint !== BreakpointConstants.BREAKPOINT_SM) {
           this.navigationMode = NavigationMode.Split;
         } else {
           this.navigationMode = NavigationMode.Stack;
@@ -232,7 +237,7 @@ struct EntryView {
         break;
     // 当应用返回首页时响应以下逻辑
       case NavMode.HomePageMode:
-        if (this.windowSize.width > DEFAULT_WINDOW_SIZE.width) {
+        if (this.currentBreakpoint !== BreakpointConstants.BREAKPOINT_SM) {
           this.navigationMode = NavigationMode.Stack;
           this.swiperDisplayCount = 2;
         } else {
@@ -253,8 +258,8 @@ struct EntryView {
 
   // 屏幕尺寸发生改变时触发navMode改变
   onWindowSizeChange() {
-    if (DynamicsRouter.appRouterStack.length > 1 && DynamicsRouter.appRouterStack[1].name === 'danmakuplayer/DanmakuVideoDemo') {
-      return;
+    if (this.currentBreakpoint === BreakpointConstants.BREAKPOINT_SM) {
+      this.navMode = NavMode.HomePageMode;
     } else {
       this.navMode = NavMode.FoldMode;
     }
@@ -361,6 +366,16 @@ struct EntryView {
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
       .onBackPressed(() => {
+        if (name === this.verifyCode) {
+          let innerEvent: emitter.InnerEvent = { eventId: 5 }
+          let eventData: emitter.EventData = {
+            data: {
+              "backPressed": true
+            }
+          }
+          emitter.emit(innerEvent, eventData);
+          return true;
+        }
         DynamicsRouter.popAppRouter();
         return true;
       })
@@ -385,6 +400,11 @@ struct EntryView {
               // 若子路由还发生了跳转,继续返回
               if (this.pageStack.size() > 1) {
                 DynamicsRouter.popAppRouter();
+                return;
+              } else if (name === this.webPageSnapShot) {
+                // 页面长截图案例中，拦截左上角返回按钮点击事件
+                let innerEvent: emitter.InnerEvent = { eventId: 6 };
+                emitter.emit(innerEvent);
                 return;
               }
               this.getWindowAvoidArea();

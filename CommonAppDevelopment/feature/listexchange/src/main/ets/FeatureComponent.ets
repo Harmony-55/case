@@ -1,4 +1,4 @@
-import { AppRouter } from "@ohos/dynamicsrouter";
+import { AppRouter } from "routermodule";
 import { ListExchangeViewComponent } from "./view/ListExchangeView";
 
 @AppRouter({ name: "listexchange/ListExchangeView" })

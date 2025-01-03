@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { AppRouter, DynamicsRouter, Interceptor, InterceptorExecute } from '@ohos/dynamicsrouter/Index';
+import { AppRouter, DynamicsRouter, Interceptor, InterceptorExecute } from 'routermodule/Index';
 import { IconList, IconList2, IconList3, IconListType, IconListsType, IconType } from '../model/DataModel';
 import promptAction from '@ohos.promptAction';
 
@@ -178,6 +178,7 @@ export struct InterceptorPage {
             message: $r('app.string.naviagtion_interceptor_prompt_text')
           });
         })
+        .id('homePage')
 
       Text($r('app.string.naviagtion_interceptor_self_page'))
         .fontSize($r('app.integer.naviagtion_interceptor_self_page_font_size'))
@@ -278,6 +279,7 @@ export struct InterceptorPage {
           promptAction.showToast({ message: $r('app.string.naviagtion_interceptor_logout') });
         })
         .width($r('app.string.naviagtion_interceptor_row_width'))
+        .id('exitHomePage')
     }
     .backgroundColor($r('app.color.naviagtion_interceptor_bgc_color'))
     .width($r('app.string.naviagtion_interceptor_layout_100'))

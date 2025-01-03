@@ -22,7 +22,7 @@ import {
   TextType
 } from '../common/AttributeModifier';
 import { BottomBar, ImageText } from '../common/CommonText';
-import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
+import { AppRouter, DynamicsRouter } from 'routermodule/Index';
 import { window } from '@kit.ArkUI';
 
 /*

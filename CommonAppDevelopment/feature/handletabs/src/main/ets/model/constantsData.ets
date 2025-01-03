@@ -30,6 +30,7 @@ export const STYLE_CONFIGURATION: Record<string, number> = {
   'TEXT_WIDTH': 48, // 文本宽度
   'SEARCH_HEIGHT': 28, // 工具栏搜索框高度
   'BIG_ICON_SIZE': 30, // 添加和删除按钮的尺寸
-  'BIG_ICON_PADDING': 7 // 添加和删除按钮的padding值
+  'BIG_ICON_PADDING': 7, // 添加和删除按钮的padding值
+  'IMAGE_MARGIN':12 // 当添加到第六个标签删除按钮的margin值
 }
 

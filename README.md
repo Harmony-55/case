@@ -24,11 +24,11 @@
 
 # HarmonyOS NEXT开源组件市场
 
-[HarmonyOS NEXT开源组件市场](plugin/case_plugin-1.0.4-Alpha.zip)，是一个辅助开发者进行应用开发的工具，提供了丰富的鸿蒙开发组件，可以帮助开发者快速进行功能开发，提升开发效率。**HarmonyOS NEXT应用开发案例集**中的组件会逐步上架到组件市场中，开发者可通过组件市场获取鸿蒙组件，添加到业务代码中可以直接编译运行。预览效果如下：
+[HarmonyOS NEXT开源组件市场](plugin/case_plugin-1.0.5-Alpha.zip)，是一个辅助开发者进行应用开发的工具，提供了丰富的鸿蒙开发组件，可以帮助开发者快速进行功能开发，提升开发效率。**HarmonyOS NEXT应用开发案例集**中的组件会逐步上架到组件市场中，开发者可通过组件市场获取鸿蒙组件，添加到业务代码中可以直接编译运行。预览效果如下：
 
 ![](plugin/doc/image/pull_code.gif)
 
-HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studio进行安装，可以[点击下载](plugin/case_plugin-1.0.4-Alpha.zip)，无需解压，直接通过zip进行安装，具体安装和使用方法可参考[HarmonyOS NEXT组件市场使用说明](plugin/README.md)。
+HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studio进行安装，可以[点击下载](plugin/case_plugin-1.0.5-Alpha.zip)，无需解压，直接通过zip进行安装，具体安装和使用方法可参考[HarmonyOS NEXT组件市场使用说明](plugin/README.md)。
 
 在HarmonyOS NEXT组件市场的使用过程中，如果遇到问题或者改进意见，可通过[调查问卷](https://wj.qq.com/s2/15658343/4734)进行反馈~
 
@@ -105,9 +105,15 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 **下面是详细的案例列表：**
 
+#### 169.悬浮工具箱（1228更新）
+
+本示例介绍使用zIndex、gesture等接口实现悬浮工具箱效果。[详细说明文档](./CommonAppDevelopment/feature/toolbox/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/toolbox.gif" width="200">
+
 #### 168.直播界面双击效果动画实现案例（1219更新）
 
-本示例展示了如何通过使用[LazyForEach](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-rendering-control-lazyforeach-V5)和[组件内转场 (transition)](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-transition-animation-component-V5)实现双击或连续快速点击时的图标动画效果，增强用户交互体验。每次用户双击或连续快速点击特定区域时，都会动态显示图标并带有生动的动画效果，如图标放大淡出或向上移动淡出等。
+本示例展示了如何通过使用[LazyForEach](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-rendering-control-lazyforeach-V5)和[组件内转场 (transition)](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-transition-animation-component-V5)实现双击或连续快速点击时的图标动画效果，增强用户交互体验。每次用户双击或连续快速点击特定区域时，都会动态显示图标并带有生动的动画效果，如图标放大淡出或向上移动淡出等。[详细说明文档](./CommonAppDevelopment/feature/clickanimation/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/click_animation.gif" width="200">
 
@@ -1070,7 +1076,7 @@ AKI提供了极简语法糖使用方式，一行代码完成JS与C/C++的无障�
 
 本模块基于Image组件实现了简单的图片预览功能，支持双指捏合等效果。图片预览方案可参考此[详细说明文档](./CommonAppDevelopment/feature/imageviewer/README.md)。
 
-<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/image_viewer.gif" width="200">
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/picturepreview_example.gif" width="200">
 
 #### 6.主页瀑布流实现案例（0127更新）
 

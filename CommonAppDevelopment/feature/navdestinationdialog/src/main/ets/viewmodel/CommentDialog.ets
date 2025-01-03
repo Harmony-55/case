@@ -12,8 +12,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter/Index';
-import { logger } from '@ohos/base/Index';
+import { AppRouter, DynamicsRouter } from 'routermodule/Index';
+import { logger } from 'utils/Index';
 import { Comment } from './Comment';
 import Consts from '../common/Constants';
 import { emitter } from '@kit.BasicServicesKit';
@@ -35,6 +35,11 @@ export struct CommentDialog {
     this.listenBackPress()
     this.initDialogHeight = this.ndPageHeight * Consts.COMMENT_DIALOG_SCALE;
     logger.info(TAG, `ndDialogHeight = ${this.ndDialogHeight}`);
+  }
+
+  aboutToDisappear(): void {
+    // 关闭事件监听
+    emitter.off(4);
   }
 
   listenBackPress() {

@@ -22,7 +22,7 @@
 import abilityAccessCtrl, { Permissions } from '@ohos.abilityAccessCtrl';
 import common from '@ohos.app.ability.common';
 import window from '@ohos.window';
-import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter';
+import { AppRouter, DynamicsRouter } from 'routermodule';
 import bluetoothViewModel, { ConnectionState } from '../viewmodel/BluetoothClientModel';
 import BluetoothDevice from '../model/BluetoothDevice';
 import Log from '../utils/Log';

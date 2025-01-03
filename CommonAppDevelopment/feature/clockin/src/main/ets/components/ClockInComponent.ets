@@ -377,6 +377,7 @@ export struct ClockInComponent {
             middle: { anchor: '__container__', align: HorizontalAlign.Center }
           })
       }
+      .id('customInfoWindowContainer')
       .height($r('app.integer.clock_in_height'))
       .constraintSize({
         maxWidth: $r('app.integer.clock_in_max_width')
@@ -394,11 +395,13 @@ export struct ClockInComponent {
           this.customInfoWindowBuilder(markerDelegate);
         }
       })
+        .id('map')
         .width($r('app.string.clock_in_full_size'))
         .height($r('app.string.clock_in_full_size'))
       // 右下角定位按钮
       if (this.isLocationButtonVisible) {
         Image($r('app.media.clock_in_position'))
+          .id('locatingButton')
           .width($r('app.integer.clock_in_image_width'))
           .height($r('app.integer.clock_in_image_height'))
           .objectFit(ImageFit.Contain)

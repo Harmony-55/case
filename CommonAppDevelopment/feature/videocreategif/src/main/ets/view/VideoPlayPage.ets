@@ -22,7 +22,7 @@ import GlobalProxyServer from '../model/GlobalProxyServer';
 import { GifCreateView } from '../components/GifCreateView';
 import { getTimeString } from '../util/TimeTools';
 import { logger } from '../util/Logger';
-import { AppRouter, DynamicsRouter } from '@ohos/dynamicsrouter';
+import { AppRouter, DynamicsRouter } from 'routermodule';
 import { CustomLoadingDialog } from '../components/CustomLoadingDialog';
 
 const WINDOW_SYSTEM_BAR: Array<'status' | 'navigation'> = ['navigation', 'status'];
@@ -129,6 +129,8 @@ export struct VideoPlayPage {
         top: {anchor: "__container__", align: VerticalAlign.Top},
         left: {anchor: "__container__", align: HorizontalAlign.Start}
       })
+      .id('video_x_component')
+      .enabled(this.isPlaying)   // 这里设置enabled是为了在自动化测试中判断视频是否可以播放。移除设置enabled对功能无影响。
 
       // 返回按钮
       Image($r("app.media.video_create_gif_back"))
@@ -147,8 +149,9 @@ export struct VideoPlayPage {
           left: $r('app.integer.video_create_gif_video_play_back_button_left_margin')
         })
         .onClick(() => {
-          DynamicsRouter.navPathStack.pop();
+          DynamicsRouter.popAppRouter();
         })
+        .id('video_play_back')
 
       Row() {
         // 播放按钮

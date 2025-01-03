@@ -15,8 +15,9 @@
 
 import { display, router, window } from '@kit.ArkUI';
 import { waterFlowData } from '../data/WaterFlowData';
-import { logger } from '@ohos/base';
+import { logger } from 'utils';
 import { PrivacyAgreementDialog } from '../view/PrivacyAgreementDialog';
+import { emitter } from '@kit.BasicServicesKit';
 
 // 持久化存储是否同意隐私弹窗
 PersistentStorage.persistProp('isConfirmPrivacyAgreement', false);
@@ -42,7 +43,11 @@ struct TransitionsAnimation {
     customStyle: true,
     backgroundColor: Color.White,
     alignment: DialogAlignment.Center,
-    cornerRadius: 11
+    cornerRadius: 11,
+    // 防止用户点击遮罩层、侧滑返回关闭弹窗
+    onWillDismiss: (dismissDialogAction: DismissDialogAction) => {
+      return;
+    }
   })
 
   isConfirm() {
@@ -65,6 +70,7 @@ struct TransitionsAnimation {
         this.isConfirmPrivacyAgreementOpen = true;
       }
     } else {
+      emitter.emit('agreedPrivacyAgreement');
       this.timer = setInterval(() => {
         this.pageCountDown--;
         if (this.pageCountDown === 0) {

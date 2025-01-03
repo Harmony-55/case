@@ -2,7 +2,7 @@
 
 ### 介绍
 
-本示例通过自定义Span类型，在Text组件中使用ForEach遍历，根据不同的Span类型生成不同样式和功能的Span组件，实现部分文本高亮和超链接。
+本示例通过自定义Span类型，在Text组件中使用ForEach遍历，根据不同的Span类型生成不同样式和功能的Span组件，实现部分文本高亮和超链接。此外还可以通过属性字符串灵活设置文本样式实现同样效果，详情可见[属性字符串实现部分文本高亮和超链接样式](./STYLEDSTRING.md)。
 
 ### 效果图预览
 
@@ -15,10 +15,12 @@
 
 ### 实现思路
 
-1. 定义 CustomSpanType 枚举类型，此处定义了 Normal、Hashtag、Mention、VideoLink 和 DetailLink 五种类型。
+TextAndSpanComponent 组件通过自定义Span对象区分不同类型的文本，在Text组件中遍历自定义Span对象数组并检查字符长度，根据自定义Span对象的类型生成不同样式和功能的Span组件。
+
+1. 定义 MyCustomSpanType 枚举类型，此处定义了 Normal、Hashtag、Mention、VideoLink 和 DetailLink 五种类型。源码参考[TextModel.ets](./src/main/ets/model/TextModel.ets)。
 
 ```ts
-export enum CustomSpanType {
+export enum MyCustomSpanType {
   Normal, // 普通文本，不含任何特殊格式或标记
   Hashtag, // 话题标签
   Mention, // @提及
@@ -27,15 +29,17 @@ export enum CustomSpanType {
 }
 ```
 
-2. 创建 CustomSpan 数据类，用于表示不同类型的 Span 对象。
+2. 创建 MyCustomSpan 数据类，用于表示不同类型的 Span 对象。源码参考[TextModel.ets](./src/main/ets/model/TextModel.ets)。
 
 ```ts
-export class CustomSpan {
-  type: CustomSpanType; // 文本类型
+export class MyCustomSpan {
+  id: number | string; // 文本id
+  type: MyCustomSpanType; // 文本类型
   content: string; // 文本内容
   url?: string; // 跳转的链接地址
 
-  constructor(type: CustomSpanType = CustomSpanType.Normal, content: string, url?: string) {
+  constructor(id: number | string, type: MyCustomSpanType = MyCustomSpanType.Normal, content: string, url?: string) {
+    this.id = id;
     this.type = type;
     this.content = content;
     if (url) {
@@ -45,114 +49,128 @@ export class CustomSpan {
 }
 ```
 
-3. 使用 Text 组件结合 ForEach 方法遍历 spans 中的 CustomSpan 对象，根据不同的 Span 类型生成不同样式和功能的 Span 组件。
+3. 使用 Text 组件结合 ForEach 方法遍历 spans 中的 MyCustomSpan 对象，根据不同的 Span 类型生成不同样式和功能的 Span 组件。源码参考[TextAndSpanComponent.ets](./src/main/ets/components/TextAndSpanComponent.ets)。
 
 ```ts
 Text() {
-  ForEach(this.spans, (item: CustomSpan) => {
-    if (item.type === CustomSpanType.Normal) {
+  ForEach(this.spans, (item: MyCustomSpan) => {
+    if (item.type === MyCustomSpanType.Normal) {
       Span(item.content)
-        .fontSize($r('app.string.ohos_id_text_size_body1'))
-    } else if (item.type === CustomSpanType.Hashtag || item.type === CustomSpanType.Mention || item.type === CustomSpanType.DetailLink) {
-      TextLinkSpan({ item: item })
+    } else if (item.type === MyCustomSpanType.Hashtag || item.type === MyCustomSpanType.Mention || item.type === MyCustomSpanType.DetailLink) {
+      this.textLinkSpanBuilder(item)
     } else {
-      VideoLinkSpan({ item: item })
+      this.videoLinkSpanBuilder(item)
     }
-  })
+  }, (item: MyCustomSpan, index: number) => `${index}_${JSON.stringify(item)}`)
 }
-.width($r('app.string.styled_text_layout_100'))
-.fontSize($r('app.string.ohos_id_text_size_body1'))
-.margin({ top: $r('app.string.ohos_id_card_margin_start') })
+.width($r('app.string.styled_text_layout_full_size'))
+.fontSize(this.defaultFontSize)
+.fontColor(this.defaultFontColor)
 ```
 
-4. 对于 Normal 类型的 Span，直接使用 Span 组件展示文本内容，并设置相应的样式。
+4. 对于 Normal 类型的 Span，直接使用 Span 组件展示文本内容，样式跟随父组件Text。源码参考[TextAndSpanComponent.ets](./src/main/ets/components/TextAndSpanComponent.ets)。
 
 ```ts
 Span(item.content)
-  .fontSize($r('app.string.ohos_id_text_size_body1'))
 ```
-5. 对于 Hashtag、Mention 和 DetailLink 类型的 Span，在 TextLinkSpan 组件中添加带有超链接功能的 Span 组件，根据 CustomSpan 的类型和内容，实现对应的样式和交互功能，例如显示提示信息或执行其他操作。
+5. 对于 Hashtag、Mention 和 DetailLink 类型的 Span，在Builder函数 textLinkSpanBuilder 中添加带有超链接功能的 Span 组件，在 Span 组件的点击事件中调用父组件传入的点击回调函数，父组件可以根据点击的 Span 类型做相应处理。源码参考[TextAndSpanComponent.ets](./src/main/ets/components/TextAndSpanComponent.ets)。
 
 ```ts
-@Component
-struct TextLinkSpan {
-  @State linkBackgroundColor: Color | Resource = Color.Transparent; // 超链接背景色
-  private item: CustomSpan = new CustomSpan(CustomSpanType.Normal, '');
-  @State myItem: CustomSpan = this.item;
-
-  aboutToAppear(): void {
-    // LazyForEach中Text组件嵌套自定义组件会有数据初次不渲染问题，异步修改状态变量更新视图
-    setTimeout(() => {
-      this.myItem = this.item;
+@Builder
+textLinkSpanBuilder(item: MyCustomSpan) {
+  Span(item.content)
+    .fontColor(this.linkColor)
+    .fontSize(this.linkFontSize)
+    .textBackgroundStyle({
+      color: this.clickSpanId === item.id ? $r('app.color.styled_text_link_clicked_background_color') :
+      Color.Transparent
     })
-  }
+    .onClick(() => {
+      setTimeout(() => {
+        this.clickSpanId = '';
+      }, this.backgroundChangeDelay)
+      this.clickSpanId = item.id;
+      if(this.linkClickCallback){
+        this.linkClickCallback(item);
+      }
+    })
+}
+```
 
-  build(){
-    Span(this.myItem.content)
-      .fontColor($r('app.color.styled_text_link_font_color'))// 超链接字体颜色
-      .fontSize($r('app.string.ohos_id_text_size_body1'))
-      .textBackgroundStyle({ color: this.linkBackgroundColor })
+6. 对于 VideoLink 类型的 Span，使用Builder函数 videoLinkSpanBuilder 添加图标和超链接功能，点击时调用父组件传入的点击回调函数，父组件可以根据点击的 Span 类型做相应处理。源码参考[TextAndSpanComponent.ets](./src/main/ets/components/TextAndSpanComponent.ets)。
+
+```ts
+@Builder
+videoLinkSpanBuilder(item: MyCustomSpan) {
+  ContainerSpan() {
+    ImageSpan(this.videoLinkIcon)
+      .height($r('app.integer.styled_text_video_link_icon_height'))
+      .verticalAlign(ImageSpanAlignment.CENTER)
       .onClick(() => {
-        this.linkBackgroundColor = $r('app.color.styled_text_link_clicked_background_color'); // 点击后的背景色
         setTimeout(() => {
-          this.linkBackgroundColor = Color.Transparent;
-        }, BACKGROUND_CHANGE_DELAY)
-        // 根据文本超链接的类型做相应处理
-        if (this.myItem.type === CustomSpanType.Hashtag) {
-          promptAction.showToast({
-            message: $r('app.string.styled_text_hashtag_toast_message')
-          });
-        } else if (this.myItem.type === CustomSpanType.Mention) {
-          promptAction.showToast({
-            message: $r('app.string.styled_text_user_page_toast_message')
-          });
-        } else {
-          promptAction.showToast({
-            message: $r('app.string.styled_text_content_details_toast_message')
-          });
+          this.clickSpanId = '';
+        }, this.backgroundChangeDelay)
+        this.clickSpanId = item.id;
+        if(this.linkClickCallback){
+          this.linkClickCallback(item);
+        }
+      })
+    Span(item.content)
+      .fontColor(this.linkColor)
+      .fontSize(this.linkFontSize)
+      .onClick(() => {
+        setTimeout(() => {
+          this.clickSpanId = '';
+        }, this.backgroundChangeDelay)
+        this.clickSpanId = item.id;
+        if(this.linkClickCallback){
+          this.linkClickCallback(item);
         }
       })
   }
+  .textBackgroundStyle({
+    color: this.clickSpanId === item.id ? $r('app.color.styled_text_link_clicked_background_color') :
+    Color.Transparent
+  })
 }
 ```
 
-6. 对于 VideoLink 类型的 Span，使用 VideoLinkSpan 组件添加图标和超链接功能，在点击事件中显示提示信息或执行跳转视频页操作。
+StyledTextMainPageComponent实现了一个消息列表场景，当选择tab页签为Text&Span时，消息组件MessageItem基于TextAndSpanComponent组件实现多行文本中部分文本高亮和超链接效果。源码参考[StyledText.ets](./src/main/ets/pages/StyledText.ets)。
+
+1. 引入功能组件TextAndSpanComponent，并初始化相关参数，其中spans为MyCustomSpan对象数组，linkClickCallback为链接点击回调。
 
 ```ts
-@Component
-struct VideoLinkSpan {
-  @State linkBackgroundColor: Color | Resource = Color.Transparent;
-  private item: CustomSpan = new CustomSpan(CustomSpanType.Normal, '');
-  @State myItem: CustomSpan = this.item;
+TextAndSpanComponent({
+  spans: this.messageItem.spans,
+  linkClickCallback: this.linkClickCallback
+})
+```
 
-  aboutToAppear(): void {
-    // LazyForEach中Text组件嵌套自定义组件会有数据初次不渲染问题，异步修改状态变量更新视图
-    setTimeout(() => {
-      this.myItem = this.item;
-    })
-  }
+2. 通过设置点击回调linkClickCallback，可以根据点击的span类型，执行对应操作，例如跳转详情页或视频页。
 
-  build() {
-    ContainerSpan() {
-      ImageSpan($r('app.media.styled_text_ic_public_video'))
-        .height($r('app.integer.styled_text_video_link_icon_height'))
-        .verticalAlign(ImageSpanAlignment.CENTER)
-      Span(this.myItem.content)
-        .fontColor($r('app.color.styled_text_link_font_color'))
-        .fontSize($r('app.string.ohos_id_text_size_body1'))
-        .onClick(() => {
-          this.linkBackgroundColor = $r('app.color.styled_text_link_clicked_background_color');
-          setTimeout(() => {
-            this.linkBackgroundColor = Color.Transparent;
-          }, BACKGROUND_CHANGE_DELAY)
-          promptAction.showToast({
-            message: $r('app.string.styled_text_video_function_message')
-          });
-        })
+```ts
+// 超链接点击回调
+private linkClickCallback: (span: MyCustomSpan) => void =
+  (span: MyCustomSpan) => {
+    // 根据文本超链接的类型做相应处理
+    if (span.type === MyCustomSpanType.Hashtag) {
+      promptAction.showToast({
+        message: $r('app.string.styled_text_hashtag_toast_message')
+      });
+    } else if (span.type === MyCustomSpanType.Mention) {
+      promptAction.showToast({
+        message: $r('app.string.styled_text_user_page_toast_message')
+      });
+    } else if (span.type === MyCustomSpanType.VideoLink) {
+      promptAction.showToast({
+        message: $r('app.string.styled_text_video_function_message')
+      });
+    } else {
+      promptAction.showToast({
+        message: $r('app.string.styled_text_content_details_toast_message')
+      });
     }
-    .textBackgroundStyle({ color: this.linkBackgroundColor })
-  }
-}
+  };
 ```
 
 ### 高性能知识点
@@ -163,19 +181,21 @@ struct VideoLinkSpan {
 
    ```
    styledtext                                   // har类型
+   |---/src/main/ets/components                        
+   |   |---StyledStringComponent.ets            // 视图层-Text设置属性字符串的功能组件
+   |   |---TextAndSpanComponent.ets             // 视图层-Text循环生成Span的功能组件
    |---/src/main/ets/mock                        
    |   |---MockData.ets                         // mock数据
    |---/src/main/ets/model                        
    |   |---DataSource.ets                       // 列表数据模型                        
    |   |---TextModel.ets                        // 数据类型定义
    |---/src/main/ets/pages                        
-   |   |---StyledText.ets                       // 视图层-主页面
+   |   |---StyledText.ets                       // 视图层-场景页面
    ```
 
 ### 模块依赖
 
-1. 本实例依赖[common模块](../../common/utils/src/main/resources)中的资源文件。
-2. 本示例依赖[动态路由模块](../../common/routermodule/src/main/ets/router/DynamicsRouter.ets)来实现页面的动态加载。
+1. 本示例依赖[动态路由模块](../../common/routermodule/src/main/ets/router/DynamicsRouter.ets)来实现页面的动态加载。
 
 ### 参考资料
 

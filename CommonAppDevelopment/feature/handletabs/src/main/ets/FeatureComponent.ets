@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { AppRouter } from "@ohos/dynamicsrouter";
+import { AppRouter } from "routermodule";
 import { HandleTabsComponent } from "./pages/HandleTabs";
 
 @AppRouter({ name: "handletabs/HandleTabs" })

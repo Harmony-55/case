@@ -47,6 +47,10 @@
     {
       "name": "shortvideo_hundred_percent",
       "value": "100%"
+    },
+    {
+      "name": "shortvideo_upgrade_hot_width",
+      "value": "66%"
     }
   ]
 }

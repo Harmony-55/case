@@ -5,7 +5,12 @@
         "name": "default",
         "signingConfig": "default",
         "compatibleSdkVersion": '5.0.0(12)',
-        "runtimeOS": "HarmonyOS"
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "useNormalizedOHMUrl": true
+          }
+        }
       },
       {
         "name": "tablet_product",
@@ -24,7 +29,8 @@
       {
         "name": "release"
       }
-    ]
+    ],
+    "signingConfigs": []
   },
   "modules": [
     {
@@ -687,7 +693,11 @@
     },
     {
       "name": "clickanimation",
-      "srcPath": "./feature/clickanimation",
+      "srcPath": "./feature/clickanimation"
+    },
+    {
+      "name": "toolbox",
+      "srcPath": "./feature/toolbox"
     }
   ]
 }

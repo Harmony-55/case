@@ -22,6 +22,7 @@ const LIST_SPACE: number = 16;
 const PINYIN_ARRAY: number = 0; // 拼音列表项在数组中的位置
 const STROKE_WIDTH: number = 1;
 const MAX_LINE: number = 1; // text显示的最大行数
+const INPUT_ID: string = 'chineseInput'; // 输入框ID
 
 // 列表结构对象
 @Observed
@@ -90,6 +91,7 @@ export struct ChineseToPinyinComponent {
             TextInput({
               text: this.userName
             })
+              .id(INPUT_ID)
               .textAlign(TextAlign.End)
               .backgroundColor($r('app.color.pinyin_text_input_background'))
               .fontSize($r('app.integer.pinyin_list_content_size'))
@@ -138,7 +140,7 @@ export struct ChineseToPinyinComponent {
       Button($r('app.string.pinyin_button_content'))
         .width($r('app.string.pinyin_button_width'))
         .margin({ top: $r('app.integer.pinyin_button_margin_top') })
-        .onClick(()=>{
+        .onClick(() => {
           promptAction.showToast({ message: $r('app.string.pinyin_only_show') });
         })
     }
