@@ -277,6 +277,7 @@ export struct SlideToHideAndDisplaceComponent {
           .height(this.userImageHeight)// userImageHeight控制头像尺寸
             // userImageMarginTop和userImageMarginLeft控制头像在父容器内的位置
           .margin({ top: this.userImageMarginTop, left: this.userImageMarginLeft })
+          .id('slidetohanddisplace_batman_id')
 
         Column() {
           Text($r("app.string.slidetohideanddisplace_user_name"))

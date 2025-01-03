@@ -10,7 +10,7 @@ import { Point } from "@ohos.UiTest";
  * 2.拖拽悬浮球，悬浮球跟随手势滑动
  * 3.长按悬浮球，禁用/启用悬浮球，不再响应/再次响应悬浮球本身的点击事件
  */
-export function toolBoxTest() {
+export default function toolBoxTest() {
   // 引入common文件中通用脚本
   searchCaseClickIn('悬浮工具箱案例')
 
