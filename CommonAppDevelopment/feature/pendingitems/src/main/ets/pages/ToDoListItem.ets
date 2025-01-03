@@ -30,6 +30,7 @@ export struct ToDoListItem {
           Row() {
             if (this.toDoItem.isFinished) {
               Image($r('app.media.pendingitems_ic_public_ok_filled'))
+                .id('complete_image')
                 .width(STYLE_CONFIG.IMAGE_ICON_OK_SIZE)
                 .aspectRatio(1)
                 .borderRadius(STYLE_CONFIG.IMAGE_ICON_OK_SIZE)
@@ -37,11 +38,13 @@ export struct ToDoListItem {
                 .transition(TransitionEffect.IDENTITY)
             }
           }
+          .id('choose_border')
           .width(STYLE_CONFIG.CUSTOM_CHECKBOX_SIZE)
           .justifyContent(FlexAlign.Center)
           .aspectRatio(1)
           .borderRadius(STYLE_CONFIG.CUSTOM_CHECKBOX_SIZE)
-          .backgroundColor(this.toDoItem.isFinished ? $r('sys.color.ohos_id_color_floating_button_bg_normal') : Color.Transparent)
+          .backgroundColor(this.toDoItem.isFinished ? $r('sys.color.ohos_id_color_floating_button_bg_normal') :
+          Color.Transparent)
           .borderWidth(1)
           .borderColor($r('sys.color.ohos_id_color_focused_content_tertiary'))
           .onClick(() => {
@@ -55,10 +58,9 @@ export struct ToDoListItem {
             .layoutWeight(1)
             .maxLines(3)
             .textAlign(TextAlign.JUSTIFY)
-            .textOverflow({overflow: TextOverflow.Ellipsis})
+            .textOverflow({ overflow: TextOverflow.Ellipsis })
             .decoration({ type: this.toDoItem.isFinished ? TextDecorationType.LineThrough : TextDecorationType.None })
-        }
-        else {
+        } else {
           TextInput({ text: `${this.toDoItem.name}` })
             .maxLines(1)
             .fontSize($r('sys.float.ohos_id_text_size_headline9'))
@@ -75,6 +77,7 @@ export struct ToDoListItem {
         Blank()
         if (this.isEdited) {
           Image($r('app.media.pendingitems_ic_public_ok_filled'))
+            .id('edit_complete')
             .width(STYLE_CONFIG.MENU_IMAGE_SIZE)
             .aspectRatio(1)
             .onClick(() => {

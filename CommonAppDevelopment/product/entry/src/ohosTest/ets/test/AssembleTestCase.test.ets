@@ -87,7 +87,7 @@ import videoLinkageListTest from './feature/VideoLinkageList.test';
 import videoListAutoplayTest from './feature/VideoListAutoplay.test';
 import webCustomPressMenuTest from './feature/WebCustomPressMenu.test';
 import webPageSnapShotTest from './feature/WebPageSnapShot.test';
-
+import toolBoxTest from './feature/ToolBox.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
@@ -163,6 +163,8 @@ export default function assembleTestCase() {
   nativeProgressNotifyTest();
   // PixelMap深拷贝案例
   imageDepthCopyTest();
+  // 悬浮工具箱案例
+  toolBoxTest();
   // 群头像拼接案例
   groupAvatarTest();
   // 组件随软键盘弹出避让案例
