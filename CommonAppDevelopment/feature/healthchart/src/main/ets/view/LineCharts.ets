@@ -235,6 +235,7 @@ export struct LineCharts {
       // 自定义ui的位置信息
       customUiInfo: this.customUiInfo,
     })
+      .id(this.type === HEART_RATE ? 'heartRate' : 'stepNumber')
       .width($r('app.string.bar_chart_health_layout_full_size'))
       .height($r('app.string.bar_chart_health_layout_forty'))
       .margin({ top: $r('app.integer.bar_chart_health_margin_five'), bottom: $r('app.integer.bar_chart_health_margin_twenty') })

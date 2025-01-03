@@ -66,6 +66,7 @@ struct Widget_DynamicCard {
                     .textAlign(TextAlign.Center)
                 }
               }
+              .id('casesStack')
               .alignContent(Alignment.Bottom)
               .width($r('app.string.widget_display_full_width_percent'))
               .height($r('app.string.widget_display_full_height_percent'))
@@ -79,6 +80,7 @@ struct Widget_DynamicCard {
               })
             })
           }
+          .id('casesWidgetCardSwiper')
           .autoPlay(true)
         }
         Image($r('app.media.widget_card_refresh'))

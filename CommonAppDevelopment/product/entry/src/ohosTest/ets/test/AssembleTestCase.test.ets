@@ -55,6 +55,11 @@ import fitForDarkModeTest from './feature/FitForDarkMode.test';
 import pageLoadingTest from './feature/PageLoading.test';
 import nativeProgressNotifyTest from './feature/NativeProgressNotify.test';
 import clickAnimationTest from './feature/ClickAnimation.test';
+import healthChartTest from './feature/HealthChart.test';
+import mediaFullScreenTest from  './feature/MediaFullScreen.test';
+import textExpandTest from  './feature/TextExpand.test';
+import videoScreenDirectionSwitchingTest from './feature/VideoScreenDirectionSwitching.test';
+import widgetCardTest from './feature/WidgetCard.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
@@ -150,4 +155,14 @@ export default function assembleTestCase() {
   miniPlayerAnimationTest();
   // 日历切换案例
   calendarSwitchTest();
+  // MpChart运动健康案例
+  healthChartTest();
+  // 视频全屏切换案例
+  mediaFullScreenTest();
+  // 文字展开收起案例
+  textExpandTest();
+  // 视频横竖屏切换及进度条热区拖动案例
+  videoScreenDirectionSwitchingTest();
+  // 卡片进入案例
+  widgetCardTest();
 }
