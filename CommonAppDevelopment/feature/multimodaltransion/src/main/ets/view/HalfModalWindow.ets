@@ -116,6 +116,7 @@ export struct HalfModalWindowComponent {
         .fontColor(Color.Black)
         .fontSize(18)
         .padding({ top: 60 })
+        .id('bindSheetExist')
 
       Text($r('app.string.multimodaltransion_user_phone_number'))
         .fontColor(Color.Black)
@@ -147,6 +148,7 @@ export struct HalfModalWindowComponent {
         .width("90%")
         .height($r('app.integer.multimodaltransion_height_fifty'))
         .margin({ left: 12, right: 12, bottom: 10 })
+        .id('phoneNumberLogin')
 
       Button($r('app.string.multimodaltransion_captcha_login_text'))
         .fontColor(Color.Black)
@@ -171,6 +173,7 @@ export struct HalfModalWindowComponent {
         .width("90%")
         .height($r('app.integer.multimodaltransion_height_fifty'))
         .margin({ bottom: 30 })
+        .id('verificationLogin')
       Blank() // 在容器主轴方向上自动填充容器空余部分
       Row({ space: SPACE_THIRTY }) {
         Image($r("app.media.multimodaltransion_app_logo1"))
@@ -205,6 +208,7 @@ export struct HalfModalWindowComponent {
           .onChange((value: boolean) => {
             this.isConfirmed = value;
           })
+          .id('isChecked')
         Text() {
           Span($r('app.string.multimodaltransion_read_and_agree'))
             .fontColor($r('app.color.multimodaltransion_grey_9'))

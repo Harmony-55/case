@@ -117,6 +117,7 @@ export struct ImageViewComponent  {
               .width('100%')
               .height(400)
               .draggable(false) // 禁止整张图片拖动
+              .id('imageAnalyze')
           })
         }
         .height(400)

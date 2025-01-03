@@ -123,6 +123,7 @@ export struct AlphabetListView {
         .onScrollIndex((firstIndex: number, lastIndex: number) => {
           this.stabIndex = firstIndex;
         })
+        .id('CityList')
       }
       .alignItems(HorizontalAlign.Start)
 
@@ -150,6 +151,7 @@ export struct AlphabetListView {
         .onSelect((tabIndex: number) => {
           this.scroller.scrollToIndex(tabIndex);
         })
+        .id('AlphabetIndexer')
     }
     .flexShrink(1)
     .flexGrow(1)

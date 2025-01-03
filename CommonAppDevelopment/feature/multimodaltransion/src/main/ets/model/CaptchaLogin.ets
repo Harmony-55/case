@@ -82,6 +82,7 @@ export struct CaptchaLogin {
                 .fontColor($r('app.color.multimodaltransion_grey_3'))
                 .fontWeight(20)
                 .opacity(0.5)
+                .id('phoneLoginPage')
             }
             .alignItems(HorizontalAlign.Start)
           }
@@ -130,6 +131,7 @@ export struct CaptchaLogin {
               // 5、切换到账号登录
               this.isDefaultLogin = false;
             })
+            .id('switchAccountLogin')
 
           Button($r('app.string.multimodaltransion_captcha_get'))
             .fontColor(Color.White)
