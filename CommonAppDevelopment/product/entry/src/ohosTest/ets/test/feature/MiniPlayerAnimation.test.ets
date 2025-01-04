@@ -18,6 +18,7 @@ import { Driver, ON } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 import { logger } from 'utils';
 import { emitter } from '@kit.BasicServicesKit';
+import exit from '../common/Exit.test';
 
 const CASE: string = 'MiniPlayerAnimation';
 const TAG: string = '[MiniPlayerAnimation_Test]';
@@ -207,10 +208,8 @@ export default function akiUsePracticeTest() {
     expect(true).assertEqual(detailsPageOpacity === 0);
     // 3.Mini条从透明逐渐变成不透明
     expect(true).assertEqual(miniPlayerOpacity === 1);
-    // 退出
-    logger.info(TAG, `${CASE} end`);
-    await driver.pressBack();
-    await driver.delayMs(DELAY_MS);
     done();
   })
+
+  exit('音乐播放转场一镜到底效果实现');
 }

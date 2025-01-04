@@ -19,6 +19,7 @@ import { Driver, ON, UiDirection } from '@ohos.UiTest';
 import { logger } from 'utils';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 import { emitter } from '@kit.BasicServicesKit';
+import exit from '../common/Exit.test';
 
 const CASE: string = 'PageFilp'; // 案例名称
 const TAG: string = '[PageFilp_Test]';
@@ -413,10 +414,5 @@ export default function pageFlipTest() {
     done();
   })
 
-
-  it("返回主页面", 0, async (done: Function)=>{
-    await driver.pressBack();
-    await driver.delayMs(2000);
-    done();
-  })
+  exit('阅读翻页方式案例');
 }

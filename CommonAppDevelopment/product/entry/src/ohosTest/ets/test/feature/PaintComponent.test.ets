@@ -16,6 +16,7 @@
 import { it } from '@ohos/hypium';
 import { Driver, ON } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
+import exit from '../common/Exit.test';
 
 const CASE: string = 'PaintComponent'; // 案例名称
 const CASE_NAME: string = '使用绘制组件实现自定义进度动画';
@@ -57,10 +58,8 @@ export default function paintComponentTest() {
 
     // 断言：进度已经0%
     await driver.assertComponentExist(ON.text('0%'));
-
-    await driver.pressBack();
-    await driver.delayMs(200);
-
     done();
   })
+
+  exit(CASE_NAME);
 }

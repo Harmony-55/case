@@ -17,6 +17,7 @@ import { expect, it } from '@ohos/hypium';
 import { Component, Driver, ON } from '@ohos.UiTest';
 import { logger } from 'utils';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
+import exit from '../common/Exit.test';
 
 const CASE: string = 'bottomdrawerslidecase'; // 案例名称
 const TAG: string = '[bottomdrawerslidecase_Test]';
@@ -28,7 +29,7 @@ const TAG: string = '[bottomdrawerslidecase_Test]';
  */
 export default function bottomDrawerSlideCaseTest() {
   // 引入common文件中通用脚本
-  searchCaseClickIn('底部抽屉滑动效果案例')
+  searchCaseClickIn('底部抽屉滑动效果案例');
   const driver = Driver.create();
 
   /**
@@ -63,17 +64,5 @@ export default function bottomDrawerSlideCaseTest() {
     done()
   })
 
-  /**
-   * 执行步骤：
-   * 1、点击顶部导航栏返回
-   * 2、通过判断是否出现搜索框组件来验证
-   **/
-  it(CASE + '返回首页', 0, async (done: Function) => {
-    // 退出页面
-    await driver.pressBack();
-    await driver.delayMs(1000);
-    await driver.assertComponentExist(ON.id('searchCaseTitle'));
-    done()
-  })
-
+  exit('底部抽屉滑动效果案例');
 }

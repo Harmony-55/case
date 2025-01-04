@@ -20,6 +20,7 @@ import { expect, it } from "@ohos/hypium";
 import { logger } from 'utils';
 import searchCaseClickIn from "../common/SearchCaseClickIn.test";
 import { Size } from 'slidetohideanddisplace/src/main/ets/model/Util';
+import exit from '../common/Exit.test';
 
 const CASE: string = 'ImageDepthCopy'; // 案例名称
 const TAG: string = '[ImageDepthCopy_Test]';
@@ -105,11 +106,10 @@ export default function imageDepthCopyTest() {
     isEqual = (size43.width === sizeInit.width && size43.height === Math.floor((sizeInit.height * 3 / 4)));
     expect(isEqual).assertEqual(true);
 
-    // 退出页面
-    await driver.pressBack();
-    await driver.delayMs(500);
     done();
   })
+
+  exit('PixelMap深拷贝案例');
 }
 
 /**
