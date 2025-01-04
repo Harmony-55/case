@@ -17,6 +17,7 @@ import { Driver, ON } from "@kit.TestKit";
 import { expect, it } from "@ohos/hypium";
 import searchCaseClickIn from "../common/SearchCaseClickIn.test";
 import { HiLogMonitorManagement } from 'hilogmonitormanagement';
+import exit from "../common/Exit.test";
 
 /**
  * 【监听HiLog日志实现测试用例验证】自动化测试用例
@@ -50,9 +51,9 @@ export default function hiLogMonitorManagementTest() {
     expect(isMonitorLogPrint).assertEqual(true);
     // 验证完后关闭侦听
     hiLogMonitor.cancelCallback();
-    // 退出页面
-    await driver.pressBack();
-    await driver.delayMs(200);
+
     done();
   })
+
+  exit('在Native侧实现进度通知功能');
 }

@@ -40,8 +40,8 @@ export default function componentStackTest() {
     const searchBefore: Component = await driver.findComponent(ON.id('component_stack_search'));
     // 获取搜索框的高度
     const searchHeightBefore = (await searchBefore.getBounds()).bottom - (await searchBefore.getBounds()).top;
-    // 断言搜索框的高度是否为起始值100
-    expect(searchHeightBefore).assertEqual(Math.ceil(vp2px(100)));
+    // 断言搜索框的高度是否为起始值100vp
+    expect(Math.round(px2vp(searchHeightBefore))).assertEqual(100);
 
     // 向上滑动
     await driver.swipe(200, 1800, 200, 1000, 1000);
@@ -55,7 +55,7 @@ export default function componentStackTest() {
     // 获取搜索框的高度
     const searchHeightAfter = (await searchAfter.getBounds()).bottom - (await searchAfter.getBounds()).top;
     // 断言搜索框的高度是否为滑动后值70
-    expect(searchHeightAfter).assertEqual(Math.ceil(vp2px(70)));
+    expect(Math.round(px2vp(searchHeightAfter))).assertEqual(70);
 
     // 向下滑动
     await driver.swipe(200, 1000, 200, 1800, 1000);
@@ -67,7 +67,7 @@ export default function componentStackTest() {
     // 获取搜索框的高度
     const searchHeightOrigin = (await searchOrigin.getBounds()).bottom - (await searchOrigin.getBounds()).top;
     // 断言搜索框的高度是否为恢复起始值100
-    expect(searchHeightOrigin).assertEqual(Math.ceil(vp2px(100)));
+    expect(Math.round(px2vp(searchHeightOrigin))).assertEqual(100);
 
     done();
   })

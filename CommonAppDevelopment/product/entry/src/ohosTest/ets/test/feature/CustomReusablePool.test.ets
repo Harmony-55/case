@@ -73,5 +73,5 @@ export default async function customReusablePoolTest() {
     done();
   })
 
-  exit(CASE);
+  exit('全局自定义组件复用实现案例');
 }

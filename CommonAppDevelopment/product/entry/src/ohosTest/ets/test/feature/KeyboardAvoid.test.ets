@@ -16,6 +16,7 @@
 import { expect, it } from '@ohos/hypium';
 import { Driver, ON } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
+import exit from '../common/Exit.test';
 
 
 const CASE: string = 'KeyboardAvoid'; // 案例名称
@@ -104,10 +105,10 @@ export default function keyboardAvoidTest() {
     }
     // 退出输入法
     await driver.pressBack();
-    await driver.delayMs(200);
-    // 退出页面
-    await driver.pressBack();
-    await driver.delayMs(200);
+    await driver.delayMs(1000);
+
     done();
   })
+
+  exit('组件随软键盘弹出避让案例');
 }

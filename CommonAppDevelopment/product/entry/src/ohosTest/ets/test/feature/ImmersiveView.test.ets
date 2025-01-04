@@ -16,6 +16,7 @@
 import { it } from '@ohos/hypium';
 import { Driver, ON } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
+import exit from '../common/Exit.test';
 
 const CASE: string = 'ImmersiveView'; // 案例名称
 const CASE_NAME: string = '沉浸式适配案例';
@@ -106,10 +107,10 @@ export default function immersiveViewTest() {
     await driver.delayMs(200);
 
     await driver.pressBack();
-    await driver.delayMs(200);
-    await driver.pressBack();
-    await driver.delayMs(200);
+    await driver.delayMs(1000);
 
     done();
   })
+
+  exit(CASE_NAME);
 }

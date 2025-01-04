@@ -168,5 +168,4 @@ export default async function imageCommentComponentTest() {
   })
 
   exit(CASE);
-
 }

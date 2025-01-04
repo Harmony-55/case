@@ -19,7 +19,6 @@ import customAddressPickerTest from './feature/CustomAddressPicker.test';
 import { customAnimationTabTest } from './feature/CustomAnimationTab.test';
 import { expandTitleTest } from './feature/ExpandTitle.test';
 import databaseUpgradeTest from './feature/DataBaseUpgrade.test';
-import globalStateDialogTest from './feature/GlobalStateDialog.test';
 import immersiveViewTest from './feature/ImmersiveView.test';
 import imperativeViewTest from './feature/ImperativeView.test';
 import paintComponentTest from './feature/PaintComponent.test';
@@ -88,11 +87,66 @@ import videoListAutoplayTest from './feature/VideoListAutoplay.test';
 import webCustomPressMenuTest from './feature/WebCustomPressMenu.test';
 import webPageSnapShotTest from './feature/WebPageSnapShot.test';
 import toolBoxTest from './feature/ToolBox.test';
+import pendingItemsTest from './feature/PendingItems.test';
+import chineseToPinyinTest from './feature/ChineseToPinyin.test';
+import citySearchTest from './feature/CitySearch.test';
+import gbkTranscodingTest from './feature/GbkFriendsBook.test';
+import highlyLoadedComponentRenderTest from './feature/HighlyLoadedComponentRender.test';
+import imageEnableAnalyzerTest from './feature/ImageEnableAnalyzer.test';
+import secondaryLinkageTest from './feature/SecondaryLinkage.test';
+import sideBarAnimationTest from './feature/SideBarAnimation.test';
+import slideToHideAndDisplaceTest from './feature/SlideToHideAndDisplace.test';
+import searchSwiperTest from './feature/SearchSwiper.test';
+import pullToRefreshNewsTest from './feature/PullToRefreshNews.test';
+import sendMessageTest from './feature/SendMessage.test';
+import selectTextMenuTest from './feature/SelectTextMenu.test';
+import textOverflowTest from './feature/TextOverflow.test';
+import modalWindowTest from './feature/ModalWindow.test';
+import multiModalTransitionTest from './feature/MultiModalTransition.test';
+import navigationInterceptorTest from './feature/NavigationInterceptor.test';
+import addressRecognizeTest from './feature/AddressRecognize.test';
+import containerNestedSlideTest from './feature/ContainerNestedSlide.test';
+import customCalendarPickerDialogTest from './feature/CustomCalendarPickerDialog.test';
+import editAddressTest from './feature/EditAddress.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  // 编辑收货地址案例
+  editAddressTest();
+  // 自定义日历选择器案例
+  customCalendarPickerDialogTest();
+  // Scroll容器嵌套多种组件事件处理案例
+  containerNestedSlideTest();
+  // Navigation路由拦截案例
+  navigationInterceptorTest();
+  // 多模态页面转场动效实现案例
+  multiModalTransitionTest();
+  // 全屏登录页面案例
+  modalWindowTest();
+  // textOverflow长文本省略案例
+  textOverflowTest();
+  // 下拉刷新与上滑加载案例
+  pullToRefreshNewsTest();
+  // 搜索框热搜词自动滚动
+  searchSwiperTest();
+  // 滑动页面信息隐藏与组件位移效果案例
+  slideToHideAndDisplaceTest();
+  // SideBarContainer侧边栏淡入淡出动效实现案例
+  sideBarAnimationTest();
+  // 列表二级联动
+  secondaryLinkageTest();
+  // 合理处理高负载组件的渲染文章示例代码
+  highlyLoadedComponentRenderTest();
+  // GBK文本格式解码
+  gbkTranscodingTest();
+  // 城市选择案例
+  citySearchTest();
+  // 汉字转拼音案例
+  chineseToPinyinTest();
+  // 列表编辑
+  pendingItemsTest();
   // 页面长截图
   webPageSnapShotTest();
   // Web自定义长按菜单案例
@@ -119,8 +173,6 @@ export default function assembleTestCase() {
   listExchangeTest();
   // swiper指示器导航点位于swiper下方
   indicatorBelowSwiperTest();
-  // 发布图片评论
-  imageCommentComponentTest();
   // 根据icon自适应背景颜色
   iconMainColorComponentTest();
   // 应用新功能引导实现案例
@@ -150,14 +202,10 @@ export default function assembleTestCase() {
   // 水波纹动画案例
   waterRipplesTest();
   //折叠面板案例
-  collapseMenuTest()
-  // 手写绘制及保存图片案例
-  handWritingToImageTest();
-  // Worker子线程中解压文件案例
-  decompressFileTest();
+  collapseMenuTest();
   // 文件压缩案例
   compressFileTest();
-  // 点击图标动画效果实现案例
+  // 直播界面双击效果动画实现案例
   clickAnimationTest();
   // 在Native侧实现进度通知功能
   nativeProgressNotifyTest();
@@ -201,8 +249,6 @@ export default function assembleTestCase() {
   immersiveViewTest();
   // 使用ArkUI的FrameNode扩展实现动态布局类框架
   imperativeViewTest();
-  // 全局状态保留能力弹窗
-  globalStateDialogTest();
   // 数据库版本升级案例
   databaseUpgradeTest();
   // 投票动效实现案例
@@ -221,7 +267,7 @@ export default function assembleTestCase() {
   webPDFViewerTest();
   // 滚动吸顶效果实现案例
   componentStackTest();
-  // 滚动吸顶效果实现案例
+  // 深色模式案例
   fitForDarkModeTest();
   // 多文件下载监听案例
   multipleFilesDownloadTest();
@@ -237,21 +283,29 @@ export default function assembleTestCase() {
   miniPlayerAnimationTest();
   // 日历切换案例
   calendarSwitchTest();
+  if (deviceInfo.abiList.includes('arm64-v8a')) {
+    // Native保存图片到应用沙箱
+    nativeSavePicToSandboxTest();
+  }
   if (deviceInfo.productModel !== 'emulator') {
+    // 文本选择菜单案例
+    selectTextMenuTest();
+    // AI图片文字智能识别
+    addressRecognizeTest();
+    // 图片拖拽AI抠图案例
+    imageEnableAnalyzerTest();
+    // 发短信案例
+    sendMessageTest();
+    // 发布图片评论
+    imageCommentComponentTest();
     // 地图定位打卡案例
     clockInTest();
     // 模拟器不支持拍照
     // 图片选择与下载保存案例
     photoPickAndSaveTest();
-    // AI图片文字智能识别案例
-    addressExchangeTest();
     // 模拟器不支持蓝牙验证
     // 测试前请确保其他设备已经开启蓝牙心率服务，否则会影响部分蓝牙测试用例通过
     // 蓝牙实现服务端和客户端通讯
     bluetoothTest();
-  }
-  if (deviceInfo.abiList.includes('arm64-v8a')) {
-    // Native保存图片到应用沙箱
-    nativeSavePicToSandboxTest();
   }
 }

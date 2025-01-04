@@ -20,6 +20,7 @@ import { Driver, ON, MatchPattern } from "@kit.TestKit";
 import { expect, it } from "@ohos/hypium";
 import { Rect, Point } from '@ohos.UiTest';
 import searchCaseClickIn from "../common/SearchCaseClickIn.test";
+import exit from '../common/Exit.test';
 
 /**
  * 【图片编辑实现马赛克效果】自动化测试用例
@@ -104,11 +105,10 @@ export default function ImageMosaicTest() {
     await driver.delayMs(200);
     expect(isEqual).assertEqual(true);
 
-    // 退出页面
-    await driver.pressBack();
-    await driver.delayMs(500);
     done();
   })
+
+  exit('图片编辑实现马赛克效果');
 }
 
 /**

@@ -16,6 +16,7 @@
 import { it } from '@ohos/hypium';
 import { Driver, ON } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
+import exit from '../common/Exit.test';
 
 const CASE: string = 'DatabaseUpgrade'; // 案例名称
 const CASE_NAME: string = '数据库版本升级案例';
@@ -125,10 +126,8 @@ export default function databaseUpgradeTest() {
     // 断言，回退到V1，'回退到V2'按钮不可点击
     await driver.assertComponentExist(ON.text('回退到V2').enabled(false));
 
-    // 退出页面
-    await driver.pressBack();
-    await driver.delayMs(200);
-
     done();
   })
+
+  exit(CASE_NAME);
 }

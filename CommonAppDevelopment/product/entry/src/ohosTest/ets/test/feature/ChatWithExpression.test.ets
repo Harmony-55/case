@@ -15,6 +15,7 @@
 
 import { Driver, ON, MatchPattern } from "@kit.TestKit";
 import { expect, it } from "@ohos/hypium";
+import exit from "../common/Exit.test";
 import searchCaseClickIn from "../common/SearchCaseClickIn.test";
 
 /**
@@ -66,9 +67,8 @@ export default function chatWithExpressionTest() {
     await listComponent.scrollToBottom(40000);
     await driver.assertComponentExist(ON.text(inputMsg, MatchPattern.CONTAINS));
 
-    // 退出页面
-    await driver.pressBack();
-    await driver.delayMs(500);
     done();
   })
+
+  exit('表情聊天案例');
 }

@@ -20,7 +20,6 @@ import exit from '../common/Exit.test';
 
 
 const CASE: string = 'customcalendarpickerdialog'; // 案例名称
-const TAG: string = '[customcalendarpickerdialog_Test]';
 
 /**
  * 【自定义日历选择器案例】自动化测试用例

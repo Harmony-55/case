@@ -18,6 +18,7 @@ import { Driver, ON } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 import { logger } from 'utils';
 import { emitter } from '@kit.BasicServicesKit';
+import exit from '../common/Exit.test';
 
 const CASE: string = 'BarChart';
 const TAG: string = '[BarChart_Test]';
@@ -344,10 +345,8 @@ export default function akiUsePracticeTest() {
     // 断言打开是否设置MarkerView开关
     expect(true).assertEqual(isShowMarkerViewChecked);
     await driver.delayMs(DELAY_MS);
-    logger.info(TAG, `${CASE} end`);
-    // 退出
-    await driver.pressBack();
-    await driver.delayMs(DELAY_MS);
     done();
   })
+
+  exit('MpChart图表实现案例');
 }

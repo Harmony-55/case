@@ -2,6 +2,7 @@ import searchCaseClickIn from "../common/SearchCaseClickIn.test";
 import { Component, Driver, On, ON } from "@kit.TestKit";
 import { expect, it } from "@ohos/hypium";
 import { Point } from "@ohos.UiTest";
+import exit from "../common/Exit.test";
 
 
 /**
@@ -12,7 +13,7 @@ import { Point } from "@ohos.UiTest";
  */
 export default function toolBoxTest() {
   // 引入common文件中通用脚本
-  searchCaseClickIn('悬浮工具箱案例')
+  searchCaseClickIn('悬浮工具箱案例');
 
   const driver= Driver.create();
 
@@ -31,9 +32,9 @@ export default function toolBoxTest() {
     await button.click();
     const toolBox = await driver.findComponent(ON.id("1"));
     await driver.delayMs(1000);
-    console.log(`单击悬浮窗, ${toolBox}`)
+    console.log(`单击悬浮窗, ${toolBox}`);
     if (toolBox !== null) {
-      throw new Error("测试用例出错")
+      throw new Error("测试用例出错");
     }
     await driver.delayMs(500);
     done();
@@ -52,17 +53,17 @@ export default function toolBoxTest() {
     await button.click();
     let toolBox: Component = await driver.findComponent(ON.id("1"));
     if (toolBox !== null) {
-      throw new Error("测试用例出错")
+      throw new Error("测试用例出错");
     }
     button = await driver.findComponent(ON.id("button"));
     await button.click();
-    await driver.delayMs(500)
+    await driver.delayMs(500);
     button = await driver.findComponent(ON.id("button"));
     await button.longClick();
     await driver.delayMs(500);
     await button.click();
     await driver.assertComponentExist(ON.id("1"));
-    await driver.delayMs(500)
+    await driver.delayMs(500);
     done();
   })
 
@@ -87,13 +88,7 @@ export default function toolBoxTest() {
     done();
   })
 
-  it("返回主页面", 0, async (done: Function) => {
-    await driver.pressBack();
-    await driver.delayMs(1000);
-    done();
-  })
-
-
+  exit('悬浮工具箱案例')
 }
 
 function isPointEqual(obj1: Point, obj2: Point, offset: number): boolean {

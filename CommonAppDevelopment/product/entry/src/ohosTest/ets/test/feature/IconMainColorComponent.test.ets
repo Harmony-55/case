@@ -50,5 +50,5 @@ export default async function iconMainColorComponentTest() {
     done();
   })
 
-  exit(CASE);
+  exit('根据icon自适应背景颜色');
 }
