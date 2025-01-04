@@ -13,6 +13,20 @@
         },
         "repositoriesInfoList": [
           {
+            "name": "分享二维码按钮案例",
+            "id": "170",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/share_button.gif",
+            "description": "本示例介绍如何在应用中，通过url自动生成二维码，并通过Share Kit的接口拉起系统分享。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/sharebutton/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "ShareButton()",
+              "importCode": "import { ShareButton } from 'sharebutton';",
+              "codeAnnotation": "/**\n       * 功能描述：通过url自动生成二维码，实现二维码图片分享按钮。\n       * 参数介绍：url:需要生成的网址, slot：自定义组件样式。\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/sharebutton/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
             "name": "多层级轮播图切换",
             "id": "159",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/swiper_component.gif",

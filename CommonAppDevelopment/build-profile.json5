@@ -698,6 +698,10 @@
     {
       "name": "toolbox",
       "srcPath": "./feature/toolbox"
+    },
+    {
+      "name": "sharebutton",
+      "srcPath": "./feature/sharebutton"
     }
   ]
 }

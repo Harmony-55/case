@@ -43,7 +43,7 @@ const NO_NEED_PULL_UP_KEYBOARD: string[] = ['miniplayeranimation/MiniPlayerAnima
 export const FULL_SCREEN_ROUTE = ['foldablescreencases/MusicPlayerPage', 'mediafullscreen/MediaFullScreen',
   'multimodaltransion/HalfModalWindow', 'customscan/CustomScanPage', 'videocache/VideoCacheView',
   'videoscreendirectionswitching/VideoScreenDirectionSwitching', 'collapsemenu/ArticleWebComponent',
-  'bluetooth/HeartRate', 'videocreategif/VideoPlayPage']; // 需要全屏的路由信息
+  'bluetooth/HeartRate', 'videocreategif/VideoPlayPage',"sharebutton/MockSharePage"]; // 需要全屏的路由信息
 
 const LAYOUT_WEIGHT: number = 1; // layoutWeight值
 let storage = LocalStorage.getShared(); // 从卡片处点击时获取的LocalStorage
@@ -81,6 +81,7 @@ struct EntryView {
   private readonly miniPlayerAnimationPage: string = 'miniplayeranimation/MiniPlayerAnimation';
   private readonly bottomDrawerSlideCase: string = 'bottomdrawerslidecase/BottomDrawerSlideCase';
   private readonly loginPage: string = 'multimodaltransion/HalfModalWindow';
+  private readonly sharePage: string = "sharebutton/MockSharePage";
   private readonly navdestinationdialog: string = "navdestinationdialog/CommentDialog";
   private readonly keyboardAvoid: string = 'keyboardAvoid/KeyboardAvoid';
   private readonly verifyCode: string = 'verifycode/VerifyCodeView';
@@ -309,7 +310,7 @@ struct EntryView {
       })
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
-    } else if (this.navdestinationdialog === name) {
+    } else if (this.navdestinationdialog === name || this.sharePage === name) {
       // navdestinationdialog需要设置成dialog
       NavDestination() {
         // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
