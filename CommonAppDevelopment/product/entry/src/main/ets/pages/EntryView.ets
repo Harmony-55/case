@@ -127,21 +127,7 @@ struct EntryView {
     }
   }
 
-  async getWindowAvoidArea() {
-    let context = getContext() as common.UIAbilityContext
-    const mainWindow = await window.getLastWindow(context);
-    const avoidAreaSys = mainWindow.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM);
-    const avoidAreaBottom = mainWindow.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR);
-    this.avoidAreaTop = avoidAreaSys.topRect.height;
-    this.avoidAreaBottom = avoidAreaBottom.bottomRect.height;
-    AppStorage.setOrCreate('avoidAreaTop', avoidAreaSys.topRect.height);
-    AppStorage.setOrCreate('avoidAreaBottom', avoidAreaBottom.bottomRect.height);
-    AppStorage.setOrCreate('avoidAreaTopToModule', avoidAreaSys.topRect.height);
-    AppStorage.setOrCreate('avoidAreaBottomToModule', avoidAreaBottom.bottomRect.height);
-  }
-
   onPageShow(): void {
-    this.getWindowAvoidArea()
     let shareImageUri: string | undefined = AppStorage.get('imageUri');
     if (shareImageUri !== '' && shareImageUri !== undefined) {
       if (DynamicsRouter.appRouterStack.find(item => (item.name === 'shareimagepage/ShareImagePage')) === undefined) {
@@ -258,10 +244,13 @@ struct EntryView {
 
   // 屏幕尺寸发生改变时触发navMode改变
   onWindowSizeChange() {
-    if (this.currentBreakpoint === BreakpointConstants.BREAKPOINT_SM) {
-      this.navMode = NavMode.HomePageMode;
-    } else {
-      this.navMode = NavMode.FoldMode;
+    if (DynamicsRouter.appRouterStack.length > 1 &&
+      DynamicsRouter.appRouterStack[1].name === 'danmakuplayer/DanmakuVideoDemo') {
+      if (this.currentBreakpoint === BreakpointConstants.BREAKPOINT_SM) {
+        this.navMode = NavMode.HomePageMode;
+      } else {
+        this.navMode = NavMode.FoldMode;
+      }
     }
   }
 
@@ -407,7 +396,6 @@ struct EntryView {
                 emitter.emit(innerEvent);
                 return;
               }
-              this.getWindowAvoidArea();
               DynamicsRouter.popAppRouter();
             })
             .justifyContent(FlexAlign.Center)
