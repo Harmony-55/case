@@ -17,6 +17,7 @@ import { it } from '@ohos/hypium';
 import { Driver, ON } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 import { logger } from 'utils';
+import exit from '../common/Exit.test';
 
 const CASE: string = 'PageTurningAnimation'; // 案例名称
 const TAG: string = '[PageTurningAnimation_Test]';
@@ -43,8 +44,8 @@ export default function akiUsePracticeTest() {
     await driver.assertComponentExist(ON.id('bookPageC'));
     await driver.assertComponentExist(ON.id('bookPageD'));
     logger.info(TAG, `${CASE} end`);
-    await driver.pressBack();
-    await driver.delayMs(DELAY_MS);
     done();
   })
+
+  exit('翻页动效案例');
 }

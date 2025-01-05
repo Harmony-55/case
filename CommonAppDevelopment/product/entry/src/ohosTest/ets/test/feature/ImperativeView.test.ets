@@ -16,6 +16,7 @@
 import { expect, it } from '@ohos/hypium';
 import { Driver, ON } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
+import exit from '../common/Exit.test';
 
 const CASE: string = 'ImperativeView'; // 案例名称
 const CASE_NAME: string = '使用ArkUI的FrameNode扩展实现动态布局类框架';
@@ -43,10 +44,8 @@ export default function imperativeViewTest() {
     // 断言：'刷新'按钮已不不存在
     expect(chargeNew).assertNull(null);
 
-    // 退出页面
-    await driver.pressBack();
-    await driver.delayMs(200);
-
     done();
   })
+
+  exit(CASE_NAME);
 }

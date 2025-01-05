@@ -85,6 +85,7 @@ export struct OtherWaysToLogin {
         .border({ radius: $r('app.integer.modalwindow_border_radius') })
         .width($r('app.string.modalwindow_size_full'))
         .backgroundColor(this.buttonColor)
+        .id('send_button_id')
         .onClick(() => {
           if (this.countdownSeconds > 0) { // 处于可再次发送的读秒倒计时状态下，点击按钮不响应
             return;

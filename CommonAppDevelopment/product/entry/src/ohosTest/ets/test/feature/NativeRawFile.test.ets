@@ -15,6 +15,7 @@
 
 import { Driver, ON } from "@kit.TestKit";
 import { expect, it } from "@ohos/hypium";
+import exit from "../common/Exit.test";
 import searchCaseClickIn from "../common/SearchCaseClickIn.test";
 
 /**
@@ -69,10 +70,9 @@ export default function nativeRawfileTest() {
 
     // 退出输入法
     await driver.pressBack();
-    await driver.delayMs(500);
-    // 退出页面
-    await driver.pressBack();
-    await driver.delayMs(500);
+    await driver.delayMs(1000);
     done();
   })
+
+  exit('预加载so并读取RawFile文件');
 }

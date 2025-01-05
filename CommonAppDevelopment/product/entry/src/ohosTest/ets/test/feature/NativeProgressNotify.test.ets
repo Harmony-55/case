@@ -16,6 +16,7 @@
 import { expect, it } from '@ohos/hypium';
 import { Driver, ON } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
+import exit from '../common/Exit.test';
 
 /**
  * 【在Native侧实现进度通知功能】自动化测试用例
@@ -42,9 +43,8 @@ export default function nativeProgressNotifyTest() {
     const endProgress: string = await txtProgress!.getText();
     expect(endProgress).assertEqual('当前下载进度：100%');
 
-    // 退出页面
-    await driver.pressBack();
-    await driver.delayMs(200);
     done();
   })
+
+  exit('在Native侧实现进度通知功能');
 }

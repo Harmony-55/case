@@ -16,6 +16,7 @@
 import { it } from '@ohos/hypium';
 import { Driver, ON } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
+import exit from '../common/Exit.test';
 
 const CASE: string = 'GlobalStateDialog'; // 案例名称
 const CASE_NAME: string = '短视频切换';
@@ -34,9 +35,9 @@ export default function globalStateDialogTest() {
    */
   it(CASE + "open_comment", 0, async (done: Function) => {
     // 点击评论按钮
-    let commentButton = await driver.findComponent(ON.id("comment_button"));
+    let commentButton = await driver.findComponent(ON.id('comment_button'));
     await commentButton.click();
-    await driver.delayMs(200);
+    await driver.delayMs(1000);
     // 断言：需存在id为‘comment_list’的组件
     await driver.assertComponentExist(ON.id('comment_list'));
 
@@ -64,7 +65,7 @@ export default function globalStateDialogTest() {
   it(CASE + "close_comment", 0, async (done: Function) => {
     let closeButton = await driver.findComponent(ON.id('close_global_state_dialog'));
     await closeButton.click();
-    await driver.delayMs(200);
+    await driver.delayMs(1000);
     // 断言：需存在id为‘comment_button’的组件
     await driver.assertComponentExist(ON.id('comment_button'));
 
@@ -78,7 +79,7 @@ export default function globalStateDialogTest() {
     // 点击评论按钮
     let commentButton = await driver.findComponent(ON.id("comment_button"));
     await commentButton.click();
-    await driver.delayMs(200);
+    await driver.delayMs(1000);
     // 断言：需存在id为‘close_global_state_dialog’的组件
     await driver.assertComponentExist(ON.id('close_global_state_dialog'));
     // 断言：需存评论列表尾项组件
@@ -87,12 +88,13 @@ export default function globalStateDialogTest() {
     // 关闭评论列表
     let closeButton = await driver.findComponent(ON.id('close_global_state_dialog'));
     await closeButton.click();
-    await driver.delayMs(200);
+    await driver.delayMs(1000);
 
-    // 退出页面
     await driver.pressBack();
-    await driver.delayMs(200);
+    await driver.delayMs(1000);
 
     done();
   })
+
+  exit(CASE_NAME);
 }

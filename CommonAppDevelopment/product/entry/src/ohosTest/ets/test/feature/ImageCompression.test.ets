@@ -18,6 +18,7 @@ import { Driver, ON } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 import { logger } from 'utils';
 import { emitter } from '@kit.BasicServicesKit';
+import exit from '../common/Exit.test';
 
 const CASE: string = 'ImageCompression';
 const TAG: string = '[ImageCompression_Test]';
@@ -321,10 +322,8 @@ export default function imageCompressionTest() {
     await driver.delayMs(DELAY_MS);
     // 断言图片尺寸设置越低，图片尺寸越小
     expect(true).assertEqual(width < 2000 && height < 1500);
-    // 退出
-    logger.info(TAG, `${CASE} end`);
-    await driver.pressBack();
-    await driver.delayMs(DELAY_MS);
     done();
   })
+
+  exit('图片压缩方案');
 }

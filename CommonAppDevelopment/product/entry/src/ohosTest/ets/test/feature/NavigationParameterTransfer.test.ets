@@ -15,6 +15,7 @@
 
 import { Driver, ON } from "@kit.TestKit";
 import { expect, it } from "@ohos/hypium";
+import exit from "../common/Exit.test";
 import searchCaseClickIn from "../common/SearchCaseClickIn.test";
 
 /**
@@ -65,9 +66,7 @@ export default function navigationParameterTransferTest() {
       // 重新赋值座位号
       seatNo = newSeatNo;
     }
-    // 退出页面
-    await driver.pressBack();
-    await driver.delayMs(500);
     done();
   })
+  exit('Navigation页面跳转对象传递');
 }

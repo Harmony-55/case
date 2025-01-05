@@ -16,6 +16,7 @@
 import { it } from '@ohos/hypium';
 import { Driver, ON } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
+import exit from '../common/Exit.test';
 
 const CASE: string = 'VotingComponent'; // 案例名称
 const CASE_NAME: string = '投票动效实现案例';
@@ -43,7 +44,7 @@ export default function votingComponentTest() {
 
     // 退出页面
     await driver.pressBack();
-    await driver.delayMs(200);
+    await driver.delayMs(1000);
 
     done();
   })
@@ -65,10 +66,8 @@ export default function votingComponentTest() {
     // 断言：已选择"晚起"
     await driver.assertComponentExist(ON.text('已选择"晚起"'));
 
-    // 退出页面
-    await driver.pressBack();
-    await driver.delayMs(200);
-
     done();
   })
+
+  exit(CASE_NAME);
 }
