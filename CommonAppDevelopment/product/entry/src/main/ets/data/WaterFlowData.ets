@@ -97,7 +97,7 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.custom_scan'), '折叠屏扫描二维码方案', 'customscan/CustomScanPage', 'UI布局', 82, 3),
   new SceneModuleInfo($r('app.media.image_depthcopy'), 'PixelMap深拷贝案例', 'imagedepthcopy/ImageDepthCopy', '其他', 77),
   new SceneModuleInfo($r('app.media.page_flip'), '阅读翻页方式案例', 'pageflip/PageFlip', '动效', 91, 3),
-  new SceneModuleInfo($r('app.media.video_cache'), '边缓存边播放案例', 'videocache/VideoCacheView', '其他', 3),
+  new SceneModuleInfo($r('app.media.video_cache'), '边缓存边播放案例', 'videocache/VideoCacheView', '其他', 86, 3),
   new SceneModuleInfo($r('app.media.icon_main_color'), '根据icon自适应背景颜色', 'iconmaincolor/MainPage', '其他', 83, 3),
   new SceneModuleInfo($r('app.media.color_picker'), '使用colorPicker实现背景跟随主题颜色转换', 'effectKit/MainPage', '其他', 85, 3),
   new SceneModuleInfo($r("app.media.high_light_guide"), '应用新功能引导实现案例', 'highlightguide/HighLightGuide', '其他', 73),
