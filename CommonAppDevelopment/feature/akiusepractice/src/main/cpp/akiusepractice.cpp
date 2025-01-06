@@ -39,8 +39,8 @@ void AkiThreadsCallJs(int value) {
     return;
 }
 
-// TODO：知识点：使用JSBIND_ADDON注册OpenHarmony Native插件，可从JavaScript import导入插件。注册AKI插件名:即为编译*.so名称，规则与NAPI一致。这里注册AKI插件名为:aki_use_practice
-JSBIND_ADDON(aki_use_practice)
+// TODO：知识点：使用JSBIND_ADDON注册OpenHarmony Native插件，可从JavaScript import导入插件。注册AKI插件名:即为编译*.so名称，规则与NAPI一致。这里注册AKI插件名为:akiusepractice
+JSBIND_ADDON(akiusepractice)
 
 // TODO：知识点：使用JSBIND_GLOBAL注册FFI特性。用于圈定需要绑定的全局函数作用域。
 JSBIND_GLOBAL() {

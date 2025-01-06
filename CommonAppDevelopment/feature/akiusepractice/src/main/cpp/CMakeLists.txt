@@ -18,8 +18,8 @@ set(CMAKE_MODULE_PATH ${AKI_ROOT_PATH})
 # 用于查找并加载名为"Aki"的库
 find_package(Aki REQUIRED)
 
-# 创建并编译一个aki_use_practice库
-add_library(aki_use_practice SHARED akiusepractice.cpp)
+# 创建并编译一个akiusepractice库
+add_library(akiusepractice SHARED akiusepractice.cpp)
 
-# 将Aki::libjsbind库链接到aki_use_practice
-target_link_libraries(aki_use_practice PUBLIC Aki::libjsbind)
+# 将Aki::libjsbind库链接到akiusepractice
+target_link_libraries(akiusepractice PUBLIC Aki::libjsbind)
