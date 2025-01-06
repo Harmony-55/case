@@ -18,7 +18,7 @@
     },
     {
       "name": "share_image_page_list_height",
-      "value": "80%"
+      "value": "86%"
     },
     {
       "name": "share_image_page_input_text_input_background_color",
@@ -35,6 +35,10 @@
     {
       "name": "share_image_page_divider_color",
       "value": "#f3f3f3"
+    },
+    {
+      "name": "share_image_page_other_function",
+      "value": "仅演示，可自行实现业务功能"
     }
   ]
 }
