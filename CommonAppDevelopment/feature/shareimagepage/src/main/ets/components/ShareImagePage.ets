@@ -14,7 +14,7 @@
  */
 import { AppRouter } from 'routermodule/Index';
 import { ListDataSource } from './ListDataSource';
-import { window } from '@kit.ArkUI';
+import { promptAction, window } from '@kit.ArkUI';
 import { common } from '@kit.AbilityKit';
 
 // 聊天item数据类型
@@ -47,7 +47,9 @@ export struct ShareImagePage {
   }];
   @StorageLink('imageUri') @Watch('shareImageDataChange') shareImageUri: string | undefined = ''; //分享的图片路径
   private dataSource: ListDataSource = new ListDataSource(this.textDetailData); // lazyForeach控制器
-  @State textInputContent: string = '';
+  listScroller: ListScroller = new ListScroller();
+  // toast弹窗时长
+  private toastDuration: number = 2000;
 
   shareImageDataChange() {
     if (AppStorage.get('imageUri') !== undefined) {
@@ -60,6 +62,8 @@ export struct ShareImagePage {
       });
       // 通知lazyForeach重新加载数据
       this.dataSource.modifyAllData(this.textDetailData);
+      // 数据更新后，滚动到列表底部
+      this.listScroller.scrollEdge(Edge.Bottom);
     }
   }
 
@@ -120,7 +124,7 @@ export struct ShareImagePage {
 
   build() {
     Column() {
-      List() {
+      List({ scroller: this.listScroller }) {
         // 性能知识点：使用懒加载组件渲染数据。参考资料：https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/arkts-rendering-control-lazyforeach-V5
         LazyForEach(this.dataSource, (data: textDetailData, index: number) => {
           ListItem() {
@@ -149,15 +153,25 @@ export struct ShareImagePage {
             left: $r('app.integer.share_image_page_input_image_left_margin'),
             right: $r('app.integer.share_image_page_input_image_left_margin')
           })
-
-        TextInput({ text: this.textInputContent })
-          .onChange((value: string) => {
-            this.textInputContent = value;
+          .onClick(() => {
+            promptAction.showToast({
+              message: $r('app.string.share_image_page_other_function'),
+              duration: this.toastDuration
+            });
           })
+
+        TextInput()
+          .focusable(false)
           .width($r('app.integer.share_image_page_input_text_input_width'))
           .height($r('app.integer.share_image_page_input_text_input_height'))
           .borderRadius($r('app.integer.share_image_page_input_text_input_border_radius'))
           .backgroundColor($r('app.string.share_image_page_input_text_input_background_color'))
+          .onClick(() => {
+            promptAction.showToast({
+              message: $r('app.string.share_image_page_other_function'),
+              duration: this.toastDuration
+            });
+          })
 
         Button($r('app.string.share_image_page_send_button'))
           .height($r('app.integer.share_image_page_input_button_height'))
@@ -170,17 +184,10 @@ export struct ShareImagePage {
           .fontColor(Color.White)
           .backgroundColor(Color.Green)
           .onClick(() => {
-            if (this.textInputContent !== '') {
-              this.textDetailData.push({
-                userId: 0,
-                profilePicture: $r('app.media.photo0'),
-                shareImageUri: '',
-                content: this.textInputContent
-              });
-              // 通知lazyForeach重新加载数据
-              this.dataSource.modifyAllData(this.textDetailData);
-              this.textInputContent = ''
-            }
+            promptAction.showToast({
+              message: $r('app.string.share_image_page_other_function'),
+              duration: this.toastDuration
+            });
           })
       }
       .justifyContent(FlexAlign.SpaceBetween)
