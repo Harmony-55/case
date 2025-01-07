@@ -22,6 +22,7 @@ import { promptAction } from '@kit.ArkUI';
 import { util } from '@kit.ArkTS';
 import { AppRouter } from 'routermodule';
 import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 interface userInformation {
   title: string
@@ -51,9 +52,22 @@ export struct LiveDetectionAndEncryptionPage {
     [{ title: '证件类型', content: '居民身份证' }, { title: '证件号', content: '1****************0' },
       { title: '手机号', content: '181****8676' }, { title: '姓名', content: '王**' }];
   private array: Array<Permissions> = ['ohos.permission.CAMERA']; // 相机权限
+  @State timeoutId: number = 1;
 
   // 每次页面显示查询活体检测结果，未进行活体检测imageData值为undefined不处理
   aboutToAppear() {
+    this.timeoutId = setInterval(() => {
+      // TODO: 活体检测窗口打开及关闭时不会触发自定义组件生命周期函数，所以此处需要使用定时器轮询检测结果
+      this.getDetectionResult();
+    }, 500);
+  }
+
+  aboutToDisappear(): void {
+    // 页面销毁时关闭定时器
+    clearInterval(this.timeoutId);
+  }
+
+  getDetectionResult() {
     StartFacialRecognition.getDetectionResultInfo().then((data: interactiveLiveness.InteractiveLivenessResult) => {
       if (data.mPixelMap !== undefined) {
         const imagePackerApi = image.createImagePacker();
@@ -72,7 +86,14 @@ export struct LiveDetectionAndEncryptionPage {
           duration: promptActionDuration
         });
       }
+      // 数据获取成功后关闭定时器
+      clearInterval(this.timeoutId);
     })
+      .catch((error: BusinessError) => {
+        if (error.code !== 1008302000) {
+          clearInterval(this.timeoutId);
+        }
+      })
   }
 
   /**
@@ -185,6 +206,10 @@ export struct LiveDetectionAndEncryptionPage {
         })
         .onClick(() => {
           this.identifyIsShow = true;
+          this.timeoutId = setInterval(() => {
+            // TODO: 活体检测窗口打开及关闭时不会触发自定义组件生命周期函数，所以此处需要使用定时器轮询检测结果
+            this.getDetectionResult();
+          }, 500);
         })
     }
     .padding($r('app.integer.identifyPatterns_title_font_size'))
