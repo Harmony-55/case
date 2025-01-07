@@ -411,7 +411,7 @@ struct EntryView {
               if (this.pageStack.size() > 1) {
                 DynamicsRouter.popAppRouter();
                 return;
-              } else if (name === this.webPageSnapShot) {
+              } else if (name === this.webPageSnapShot || name === "networkstatusobserver/NetworkStatusObserverComponent") {
                 // 页面长截图案例中，拦截左上角返回按钮点击事件
                 let innerEvent: emitter.InnerEvent = { eventId: 6 };
                 emitter.emit(innerEvent);
