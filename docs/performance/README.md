@@ -1484,6 +1484,8 @@ struct PositiveOfOnClick {
     - [小程序场景性能优化开发指导](performance-optimization-miniapp.md)
     - [在线视频播放卡顿优化实践](online_video_playback_lags_practice.md)
     - [音画同步最佳实践](audio-video-synchronization.md)
+  - 优化应用内存
+    - [使用合理尺寸的图片优化应用内存](reasonable-image-size.md)
   - 性能工具
     - [性能分析工具CPU Profiler](application-performance-analysis.md)
     - [页面布局检查器ArkUI Inspector](arkUI-inspector.md)
