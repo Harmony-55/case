@@ -109,9 +109,10 @@ export struct MediaFullScreenComponent {
 
         WaterFlow() {
           // 性能知识点: LazyForEach 懒加载优化，详情请见 https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/performance/lazyforeach_optimization.md/
-          LazyForEach(this.contentData, (moment: FlowItemContent) => {
+          LazyForEach(this.contentData, (moment: FlowItemContent, index: number) => {
             FlowItem() {
               ReusableComponent({
+                index,
                 moment,
                 selectedVideo: this.selectedVideo,
                 videoLocation: this.videoLocation,
@@ -160,6 +161,7 @@ export struct MediaFullScreenComponent {
 @Reusable
 @Component
 struct ReusableComponent {
+  @Prop index: number;
   @Prop moment: FlowItemContent;
   @Link selectedVideo: string;
   @Link videoLocation: Area;
@@ -175,6 +177,7 @@ struct ReusableComponent {
           .width($r('app.integer.media_full_screen_main_page_icon_play_width'))
           .height($r('app.integer.media_full_screen_main_page_icon_play_height'))
       }
+      .id(`mediaPic${this.index}`)
       .onClick((event?: ClickEvent) => {
         if (this.selectedVideo !== '') {
           return;
