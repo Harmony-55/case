@@ -15,6 +15,7 @@
 
 import { SelectPictures } from './SelectPictures';
 import { SaveNetWorkPictures } from './SaveNetWorkPictures';
+import { SavePictureFromWeb } from './SavePictureFromWeb';
 
 /**
  * 使用图片选择和下载保存样例
@@ -22,10 +23,13 @@ import { SaveNetWorkPictures } from './SaveNetWorkPictures';
  * 核心组件:
  * 1. SaveNetWorkPictures
  * 2. SelectPictures
+ * 3. SavePictureFromWeb
  *
  * 实现步骤：
  * 1. 通过photoViewPicker.select()拉起图库界面，用户可以预览并选择一个或多个文件，即可实现拉起手机相册并进行图片的预览与选择
  * 2. 通过http中request方法获取在线图片数据，使用createPixelMap方法将获取到的图片数据转换成pixelmap展示到页面中，将图片保存到图库或者用户选择的路径
+ * 3. 通过Web.onContextMenuShow长按图片获取图片链接，通过request.download将图片下载到沙箱路径，使用phAccessHelper.showAssetsCreationDialog获取将图片写入相册的权限，
+ * 将沙箱路径下的图片转为buffer，写入路径
  */
 
 @Component
@@ -44,6 +48,7 @@ export struct PictureManagerComponent {
         .fontWeight(this.currentIndex === index ? 500 : 400)
         .margin({ bottom: 7 })
         .opacity(this.currentIndex === index ? 1 : 0.6)
+        .textOverflow({ overflow: TextOverflow.MARQUEE })
       Divider()
         .strokeWidth(2)
         .width(48)
@@ -67,11 +72,17 @@ export struct PictureManagerComponent {
         SelectPictures();
       }.tabBar(this.TabBuilder(1, "选择图片"))
 
+      TabContent() {
+        // 从web页面下载保存图片
+        SavePictureFromWeb();
+      }.tabBar(this.TabBuilder(2, "从web页面下载保存图片"))
+      .id('downloadFromWeb')
+
     }
     .onChange((index: number) => {
       this.currentIndex = index
     })
-    .barWidth(200)
-    .barHeight(40)
+    .barWidth($r('app.string.photo_pick_and_save_tab_width'))
+    .barHeight($r('app.string.photo_pick_and_save_tab_height'))
   }
 }
