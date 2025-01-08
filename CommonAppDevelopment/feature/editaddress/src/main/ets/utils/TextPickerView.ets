@@ -74,6 +74,7 @@ export struct TextPickerView {
           .onClick(() => {
             this.selectHandle(this.indexArr)
           })
+          .id('verify')
       }
       .padding({ top: CommonConstants.PADDING_TOP })
       .backgroundColor($r('app.color.editaddress_bind_sheet_title_bgc'))
@@ -82,24 +83,27 @@ export struct TextPickerView {
       TextPicker({
         range: this.cascade,
         selected: this.indexArr
-      })/**
-       * TODO:知识点：滑动选中TextPicker文本内容后，触发onChange()回调。当显示文本或图片加文本列表时，value值为选中项中的文本值，当显示图片列表时，value值为空。
-       * index为当前选中项的索引值。多列的情况，index为数组类型。
-       * TextPicker参考文档：
-       * https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-basic-components-textpicker-V5
-       */
+      })
+        /**
+         * TODO:知识点：滑动选中TextPicker文本内容后，触发onChange()回调。当显示文本或图片加文本列表时，value值为选中项中的文本值，当显示图片列表时，value值为空。
+         * index为当前选中项的索引值。多列的情况，index为数组类型。
+         * TextPicker参考文档：
+         * https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-basic-components-textpicker-V5
+         */
         .onChange((value: string | string[], index: number | number[]) => {
           if (index instanceof Array) {
             this.indexArr = index;
           }
-        })// 设置所有选项中除了最上、最下及选中项以外的文本颜色、字号、字体粗细。
+        })
+        // 设置所有选项中除了最上、最下及选中项以外的文本颜色、字号、字体粗细。
         .textStyle({
           color: $r('app.color.editaddress_textStyle_font_color'),
           font: {
             size: $r('app.string.editaddress_textStyle_font_size'),
             weight: FontWeight.Regular
           }
-        })// 设置选中项的文本颜色、字号、字体粗细。
+        })
+        // 设置选中项的文本颜色、字号、字体粗细。
         .selectedTextStyle({
           color: $r('app.color.editaddress_selectedTextStyle_font_color'),
           font: {
@@ -108,6 +112,7 @@ export struct TextPickerView {
           }
         })
         .padding({ top: CommonConstants.PADDING })
+        .id('chooseAddressPicker')
     }
   }
 }
