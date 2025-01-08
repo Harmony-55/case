@@ -70,6 +70,7 @@ export struct ProductList {
         }
       }, (item: ProductDataModel) => item.id.toString())
     }
+    .id('water_flow_id')
     .nestedScroll({
       scrollForward: NestedScrollMode.PARENT_FIRST,
       scrollBackward: NestedScrollMode.SELF_FIRST

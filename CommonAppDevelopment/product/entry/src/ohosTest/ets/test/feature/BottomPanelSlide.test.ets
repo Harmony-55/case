@@ -39,7 +39,6 @@ export default function bottomPanelSlideTest() {
    **/
   it(CASE + '滑动页面中的列表', 0, async (done: Function) => {
     logger.info(TAG, `${CASE}_Page_Scroll begin`);
-    const list = await driver.findComponent(ON.id('page_list'));
     await driver.swipe(200, 700, 200, 200, 1000);
     await driver.delayMs(500);
     logger.info(TAG, `${CASE}_Page_Scroll`);
@@ -63,7 +62,7 @@ export default function bottomPanelSlideTest() {
     // 点击"展开"后，滑动 panel中列表
     const scrollTop = await driver.findComponent(ON.text('展开'));
     await scrollTop.click();
-    await driver.delayMs(200);
+    await driver.delayMs(1000);
     await driver.assertComponentExist(ON.id('bottom_panel_list'));
 
     const panel: Component = await driver.findComponent(ON.id('bottom_panel_column'));

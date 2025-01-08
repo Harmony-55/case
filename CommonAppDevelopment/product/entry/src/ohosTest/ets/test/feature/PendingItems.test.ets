@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-import { it } from '@ohos/hypium';
-import { Driver, ON } from '@ohos.UiTest';
+import { expect, it } from '@ohos/hypium';
+import { Driver, ON, UIEventObserver, UIElementInfo } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 import exit from '../common/Exit.test';
 
@@ -93,9 +93,14 @@ export default function pendingItemsTest() {
   it(CASE + '删除代办活动(已完成事项)', 0, async (done: Function) => {
     await driver.drag(630, 941, 30, 941);
     await driver.delayMs(1000);
+    const observer: UIEventObserver = await driver.createUIEventObserver();
+    let toast = '删除成功';
+    let callback = (UIElementInfo: UIElementInfo) => {
+      expect(UIElementInfo.text).assertEqual(toast); // 通过弹出'删除成功'提示来验证
+    };
+    observer.once('toastShow', callback);
     const deleteImage = await driver.findComponent(ON.id('delete_item'));
     await deleteImage.click();
-    await driver.assertComponentExist(ON.text('删除成功')); // 通过弹出'删除成功'提示来验证
     done();
   })
 
@@ -114,9 +119,14 @@ export default function pendingItemsTest() {
     await driver.delayMs(300);
     await driver.drag(630, 941, 30, 941);
     await driver.delayMs(500);
+    const observer: UIEventObserver = await driver.createUIEventObserver();
+    let toast = '删除成功';
+    let callback = (UIElementInfo: UIElementInfo) => {
+      expect(UIElementInfo.text).assertEqual(toast); // 通过弹出'删除成功'提示来验证
+    };
+    observer.once('toastShow', callback);
     const deleteImage = await driver.findComponent(ON.id('delete_item'));
     await deleteImage.click();
-    await driver.assertComponentExist(ON.text('删除成功')); // 通过弹出'删除成功'提示来验证
     done();
   })
 

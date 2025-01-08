@@ -57,10 +57,9 @@ export default async function highlyLoadedComponentRenderTest() {
       await driver.delayMs(DELAY_MS_500);
       // 设置列表滑动速度
       await listComponent.scrollToBottom(SCROLL_SPEED);
-      await driver.delayMs(DELAY_MS_500);
       await driver.pressBack();
+      await driver.delayMs(1000);
     }
-    await driver.delayMs(DELAY_MS_500);
     logger.info(TAG, `${CASE} end`);
     done();
   })

@@ -1,6 +1,6 @@
 import searchCaseClickIn from "../common/SearchCaseClickIn.test";
-import { Component, Driver, On, ON } from "@kit.TestKit";
-import { expect, it } from "@ohos/hypium";
+import { Component, Driver, ON } from "@ohos.UiTest";
+import { it } from "@ohos/hypium";
 import { Point } from "@ohos.UiTest";
 import exit from "../common/Exit.test";
 
@@ -15,7 +15,7 @@ export default function toolBoxTest() {
   // 引入common文件中通用脚本
   searchCaseClickIn('悬浮工具箱案例');
 
-  const driver= Driver.create();
+  const driver = Driver.create();
 
   /**
    * 关联用例: 点击悬浮球，工具栏动效展开/关闭
