@@ -224,7 +224,6 @@ export struct VideoPage {
       NavDestination() {
         SettingPage()
       }.hideTitleBar(true)
-      .hideToolBar(true)
     }
   }
 
