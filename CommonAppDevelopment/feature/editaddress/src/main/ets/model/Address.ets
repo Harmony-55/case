@@ -15,12 +15,12 @@
 
 /**
  * 表单验证的数据结构
- * @param name 收件人
- * @param areaName 省市区
- * @param provinceArr 处理后的省市区数组
- * @param area 详细地址
- * @param phone 手机号
- * @param tag 地址标签
+ * @param {string} name 收件人
+ * @param {string} areaName 省市区
+ * @param {number | number []} provinceArr 处理后的省市区数组
+ * @param {string} area 详细地址
+ * @param {string} phone 手机号
+ * @param {string} tag 地址标签
  */
 export class Address {
   name: string = '';

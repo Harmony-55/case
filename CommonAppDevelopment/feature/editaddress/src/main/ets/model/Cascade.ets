@@ -14,15 +14,14 @@
  */
 
 /**
- * 省市区的数据结构
- * @param text 省名称（一级联动名称）
- * @param children 省对应的市区名称（二三级联动名称）
+ * @param {string} text 一级联动名称
+ * @param {Array<Cascade>} children 下级联动数组
  */
 export class Cascade {
   text: string = '';
-  children: Array<Cascade> = [];
+  children?: Array<Cascade> = [];
 
-  constructor(text: string, children: Array<Cascade>) {
+  constructor(text: string, children?: Array<Cascade>) {
     this.text = text;
     this.children = children;
   }
