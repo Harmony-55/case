@@ -14,7 +14,7 @@
  */
 
 import window from '@ohos.window';
-import * as api  from '../components/SubWindowApi'; // 导入命名路由页面
+import * as api from '../components/SubWindowApi'; // 导入命名路由页面
 import { showApiSubWindow } from '../components/SubWindowFunction';
 import { common } from '@kit.AbilityKit';
 import { Dialog } from '../components/Dialog'
@@ -24,7 +24,8 @@ const context = getContext(this) as common.UIAbilityContext; // 获取当前页�
 @Component
 export struct CustomDialogComponent {
   @State visible: boolean = false;
-  @StorageLink('windowStage') windowStage: window.WindowStage | undefined = AppStorage.get('windowStage'); //获取windowStage
+  @StorageLink('windowStage') windowStage: window.WindowStage | undefined =
+    AppStorage.get('windowStage'); //获取windowStage
   private SubWindowApi: api.SubWindowApi | null = null; //初始化SubWindowApi对象
 
   aboutToAppear() {
@@ -51,6 +52,7 @@ export struct CustomDialogComponent {
             .fontSize($r('app.integer.custom_dialog_content_font_size2'))
             .fontColor($r('app.color.ohos_id_color_background'))
         }
+
         Button($r('app.string.custom_dialog_withdrawal'))
           .fontSize($r('app.integer.custom_dialog_content_font_size2'))
           .fontColor($r('app.color.ohos_id_color_foreground'))
@@ -71,6 +73,7 @@ export struct CustomDialogComponent {
             .fontSize($r('app.integer.custom_dialog_content_font_size2'))
             .fontColor($r('app.color.ohos_id_color_background'))
         }
+
         Button($r('app.string.custom_dialog_withdrawal'))
           .fontSize($r('app.integer.custom_dialog_content_font_size2'))
           .fontColor($r('app.color.ohos_id_color_foreground'))
@@ -89,6 +92,7 @@ export struct CustomDialogComponent {
       .width($r('app.integer.custom_dialog_row_width'))
       .borderRadius($r('app.integer.custom_dialog_border_radius'))
       .backgroundColor($r('app.color.ohos_id_color_text_secondary'))
+
       Stack({ alignContent: Alignment.Top }) {
         Column() {
           Button($r('app.string.custom_dialog_content'))
@@ -114,6 +118,7 @@ export struct CustomDialogComponent {
           y: $r('app.integer.custom_dialog_offset_y')
         })
         .justifyContent(FlexAlign.End)
+
         Column() {
           Text($r('app.string.custom_dialog_content2'))
             .fontSize($r('app.integer.custom_dialog_content_font_size'))

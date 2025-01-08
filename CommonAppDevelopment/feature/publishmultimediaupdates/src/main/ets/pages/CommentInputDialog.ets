@@ -155,6 +155,7 @@ export struct CommentInputDialog {
             // 选取照片
             this.getPictureFromAlbum()
           })
+          .id('select_picture_button')
       }
 
       if (this.dialogType == typeVideo) {
@@ -175,6 +176,7 @@ export struct CommentInputDialog {
             ///选取视频
             this.getVideoFromAlbum()
           })
+          .id('select_video_button')
 
       }
 

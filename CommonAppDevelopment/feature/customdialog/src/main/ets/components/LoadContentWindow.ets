@@ -41,6 +41,7 @@ export struct LoadContent {
             // 触发回调，关闭弹窗
             emitter.emit(event);
           })
+          .id('close_button')
       }
       .height($r('app.integer.custom_dialog_row_height2'))
       .width($r('app.integer.custom_dialog_row_width2'))

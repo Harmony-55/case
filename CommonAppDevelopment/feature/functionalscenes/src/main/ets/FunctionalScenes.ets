@@ -56,6 +56,7 @@ export struct FunctionalScenes {
         .fontColor(this.tabsIndex === index ? Color.White : Color.Black)
         .opacity(this.tabsIndex === index ? 1 : 0.8)
         .height('100%')
+        .id('section')
     }
     .margin(index !== 0 && index !== TAB_DATA.length ? { left: $r('app.integer.functional_scenes_tab_bar_margin') } : {
       left: 0,
@@ -77,6 +78,7 @@ export struct FunctionalScenes {
             this.tabsIndex = item.id;
             this.tabsController.changeIndex(item.id);
           })
+          .id('menu_item')
       })
     }
   }
@@ -116,6 +118,7 @@ export struct FunctionalScenes {
             .height($r('app.integer.functional_scenes_tab_bar_image_more_background_size'))
             .borderRadius($r('app.integer.functional_scenes_tab_bar_image_more_border_radius'))
             .backgroundColor('#D8D8D8')
+            .id('menu_button')
           }
           .linearGradient({
             angle: 90,

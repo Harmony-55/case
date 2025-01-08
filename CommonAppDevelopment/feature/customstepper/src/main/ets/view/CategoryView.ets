@@ -43,6 +43,7 @@ export struct CategoryView {
                     this.submitInfo.category = index;
                   }
                 })
+                .id('option')
               Text(item)
                 .layoutWeight(1)
                 .fontSize($r("app.integer.stepper_category_font_size"))

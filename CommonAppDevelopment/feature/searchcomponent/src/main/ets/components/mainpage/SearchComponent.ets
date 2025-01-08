@@ -291,6 +291,7 @@ export struct SearchComponent {
           Blank()
           Image($r('app.media.search_component_ic_public_delete'))
             .width($r('app.string.search_component_search_history_delete_size'))
+            .id('delete_history')
             .onClick(() => {
               // 清空历史记录-确认弹框
               promptAction.showDialog({
@@ -451,6 +452,7 @@ export struct SearchComponent {
       .chainAnimation(false)
       .transition({ opacity: 0 })
       .scrollBar(BarState.Off)
+      .id('search_result_list')
     }
     .transition(TransitionEffect.opacity(0))
     .backgroundColor(Color.White)
