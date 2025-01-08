@@ -79,6 +79,7 @@ export struct FontDynamicRegistration {
             Span($r('app.string.fontdynamicregistration_target_font'))
             Span(this.targetFont)
           }
+          .id('text_font')
 
           Divider()
             .margin($r('app.integer.fontdynamicregistration_divider_margin'))
@@ -94,6 +95,7 @@ export struct FontDynamicRegistration {
                 this.targetFont = $r('app.string.fontdynamicregistration_font_sans');
               })
             Button(this.buttonContent)
+              .id('change_font')
               .enabled(this.buttonEnabled)
               .width($r('app.integer.fontdynamicregistration_bt_width'))
               .height($r('app.integer.fontdynamicregistration_bt_height'))

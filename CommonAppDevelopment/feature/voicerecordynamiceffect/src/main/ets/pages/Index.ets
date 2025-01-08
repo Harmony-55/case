@@ -192,6 +192,7 @@ export struct GestureGroupExample {
           //语音消息
           Row() {
             Image($r("app.media.voice_record_dynamic_effect_volume"))
+              .id('voice_add_image')
               .width($r("app.integer.voice_record_dynamic_effect_width_image"))
               .height($r("app.integer.voice_record_dynamic_effect_height_image"))
             Text(message.content)

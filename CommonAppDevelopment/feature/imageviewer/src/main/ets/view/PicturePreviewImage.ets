@@ -62,9 +62,11 @@ export struct PicturePreviewImage {
   @Prop imageMaxLength: number = 0;
   // 设置偏移尺寸
   setListOffset: (offset: number, animationDuration?: number) => void =
-    (offset: number, animationDuration?: number) => {};
+    (offset: number, animationDuration?: number) => {
+    };
   // 切换图片
-  setListToIndex: (index: number) => void = (index: number) => {};
+  setListToIndex: (index: number) => void = (index: number) => {
+  };
   // 图片旋转信息
   @State imageRotateInfo: RotateModel = new RotateModel();
   // 图片缩放信息
@@ -101,7 +103,6 @@ export struct PicturePreviewImage {
    * - 30 为可看到 next 图片，良好的距离
    */
   private moveMaxOffset: 30 = 30;
-
 
   /**
    * 根据图片宽高比及窗口大小计算图片的默认宽高，即，图片最适配屏幕的大小
@@ -248,7 +249,7 @@ export struct PicturePreviewImage {
     // list当前没有在移动 &&  交叉轴时候如果没有放大也不移动
     let isScale = this.imageScaleInfo.scaleValue !== this.imageScaleInfo.defaultScaleValue;
     let listOffset = Math.abs(this.imageListOffset);
-    if(listOffset > this.moveMaxOffset){
+    if (listOffset > this.moveMaxOffset) {
       this.isMoveCrossAxis = false;
     }
     if (this.isMoveCrossAxis && isScale) {
@@ -327,8 +328,10 @@ export struct PicturePreviewImage {
   build() {
     Stack() {
       Image(this.imageUrl)// TODO：知识点：宽高只根据其尺寸设置一个，通过保持宽高比来设置另一个属性
+        .id('scale_image')
         .width(this.imageWH === ImageFitType.TYPE_WIDTH ? $r("app.string.imageviewer_image_default_width") : undefined)
-        .height(this.imageWH === ImageFitType.TYPE_HEIGHT ? $r("app.string.imageviewer_image_default_height") : undefined)
+        .height(this.imageWH === ImageFitType.TYPE_HEIGHT ? $r("app.string.imageviewer_image_default_height") :
+          undefined)
         .aspectRatio(this.imageWHRatio)
         .objectFit(ImageFit.Cover)// TODO：知识点：保持宽高比进行缩放，可以超出父组件，以便实现多图切换的增强功能
         .autoResize(false)
