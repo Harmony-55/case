@@ -23,7 +23,7 @@
    ```c++
    ...
    // 使用JSBIND_ADDON注册Native插件，可从JavaScript import导入插件。注册AKI插件名:即为编译*.so名称，规则与NAPI一致。
-   JSBIND_ADDON(aki_use_practice)
+   JSBIND_ADDON(akiusepractice)
    // 使用JSBIND_GLOBAL注册FFI特性。用于圈定需要绑定的全局函数作用域。
    JSBIND_GLOBAL() {
      // 在JSBIND_GLOBAL作用域下使用JSBIND_FUNCTION绑定C++全局函数后，可从JavaScript直接调用。

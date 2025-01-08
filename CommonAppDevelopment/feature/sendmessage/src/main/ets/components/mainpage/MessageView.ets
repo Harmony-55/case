@@ -189,6 +189,7 @@ export struct MessageView {
           bottom: $r('app.integer.send_message_btn_margin_bottom'),
           top: $r('app.integer.send_message_btn_margin_top')
         })
+        .id('sendMessage')
 
       Button($r('app.string.send_message_already_sent'))
         .fontColor(Color.Black)

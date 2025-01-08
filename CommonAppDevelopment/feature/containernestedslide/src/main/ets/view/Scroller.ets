@@ -88,5 +88,6 @@ export struct MyScroller {
       bottom: { anchor: "relative_publish", align: VerticalAlign.Top },
       middle: { anchor: "__container__", align: HorizontalAlign.Center },
     })
+    .id('scrollContainer')
   }
 }

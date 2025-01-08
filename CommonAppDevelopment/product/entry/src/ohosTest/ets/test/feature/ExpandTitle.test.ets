@@ -2,6 +2,7 @@ import searchCaseClickIn from "../common/SearchCaseClickIn.test";
 import { Driver, ON, UiDirection } from "@kit.TestKit";
 import { it } from "@ohos/hypium";
 import { Point } from "@ohos.UiTest";
+import exit from "../common/Exit.test";
 
 /**
  * 【标题下拉案例】自动化测试用例
@@ -57,10 +58,7 @@ export function expandTitleTest() {
     done();
   })
 
-  it("返回主页面", 0, async (done: Function)=>{
-    await driver.pressBack();
-    done();
-  })
+  exit('标题下拉缩放案例');
 }
 
 function equals(obj1: number, obj2: number, epsilon: number = Number.EPSILON): boolean {

@@ -16,4 +16,7 @@
 
 
 export { ImageGridLayoutComponent } from './src/main/ets/components/mainpage/ImageGridLayout';
+
+export { MultiImageGrid } from './src/main/ets/utils/MultiGrid';
+
 export * from './src/main/ets/generated/RouterBuilder';

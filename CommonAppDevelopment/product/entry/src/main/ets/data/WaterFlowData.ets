@@ -97,7 +97,7 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.custom_scan'), '折叠屏扫描二维码方案', 'customscan/CustomScanPage', 'UI布局', 82, 3),
   new SceneModuleInfo($r('app.media.image_depthcopy'), 'PixelMap深拷贝案例', 'imagedepthcopy/ImageDepthCopy', '其他', 77),
   new SceneModuleInfo($r('app.media.page_flip'), '阅读翻页方式案例', 'pageflip/PageFlip', '动效', 91, 3),
-  new SceneModuleInfo($r('app.media.video_cache'), '边缓存边播放案例', 'videocache/VideoCacheView', '其他', 3),
+  new SceneModuleInfo($r('app.media.video_cache'), '边缓存边播放案例', 'videocache/VideoCacheView', '其他', 86, 3),
   new SceneModuleInfo($r('app.media.icon_main_color'), '根据icon自适应背景颜色', 'iconmaincolor/MainPage', '其他', 83, 3),
   new SceneModuleInfo($r('app.media.color_picker'), '使用colorPicker实现背景跟随主题颜色转换', 'effectKit/MainPage', '其他', 85, 3),
   new SceneModuleInfo($r("app.media.high_light_guide"), '应用新功能引导实现案例', 'highlightguide/HighLightGuide', '其他', 73),
@@ -168,5 +168,6 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.video_create_gif'), '视频截取gif图', 'videocreategif/VideoCreateGifView', '其他', 167, 3, $r("app.media.video_create_gif")),
   new SceneModuleInfo($r('app.media.custom_address_picker'), '自定义地址选择案例', 'customaddresspicker/AddressPickerSample', '动效', 166, 1),
   new SceneModuleInfo($r('app.media.click_animation'), '直播界面双击效果动画实现案例', 'clickanimation/ClickAnimationPage', '动效', 168, 2),
-  new SceneModuleInfo($r('app.media.toolbox'), '悬浮工具箱案例', 'toolbox/ToolBoxComponent', 'Native', 170, 2, $r("app.media.decode_heif_image"))
+  new SceneModuleInfo($r('app.media.toolbox'), '悬浮工具箱案例', 'toolbox/ToolBoxComponent', 'Native', 169, 3, $r("app.media.toolbox")),
+  new SceneModuleInfo($r('app.media.network_status_observer'), '网络状态监听', 'networkstatusobserver/NetworkStatusObserverComponent', '其他', 170, 2)
 ]

@@ -96,6 +96,7 @@ export struct SecondaryLinkExample {
 
           this.contentListNoMoreBuilder();
         }
+        .id('list_content')
         .scrollBar(BarState.Off)
         .listDirection(Axis.Vertical) // 列表排列方向水平
         .flexShrink(1)
@@ -172,6 +173,7 @@ export struct SecondaryLinkExample {
       .backgroundColor($r('app.color.secondarylinkage_white'))
       .height(COMPONENT_STYLE.SUB_ITEM_HEIGHT)
     }
+    .id('content_' + index)
     .padding({
       left: $r('sys.float.ohos_id_card_margin_start'),
       right: $r('sys.float.ohos_id_card_margin_end'),
@@ -204,6 +206,7 @@ export struct SecondaryLinkExample {
           this.scroller.scrollToIndex(itemIndex, true);
         })
     }
+    .id(this.currentTagIndex === index ? 'type_' + index : 'type_' + index + '_selected')
   }
 
   /**

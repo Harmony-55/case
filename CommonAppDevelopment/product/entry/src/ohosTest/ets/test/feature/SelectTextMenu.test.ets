@@ -105,7 +105,7 @@ export default function selectTextMenuTest() {
    * 2、点击更多按钮
    * 3、验证是否成功打开拓展菜单
    **/
-  it(CASE + '验证文字转拼音', 0, async (done: Function) => {
+  it(CASE + '验证是否成功打开拓展菜单', 0, async (done: Function) => {
     logger.info(TAG, `${CASE}SelectTextMenu expend  begin`);
     await driver.assertComponentExist(ON.text('请长按本文打开编辑菜单'));
     await driver.doubleClick(500,1000);

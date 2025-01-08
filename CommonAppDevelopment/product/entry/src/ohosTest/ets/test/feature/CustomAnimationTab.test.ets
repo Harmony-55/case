@@ -3,6 +3,7 @@ import searchCaseClickIn from "../common/SearchCaseClickIn.test";
 import { Driver, ON, UiDirection, UIEventObserver } from "@kit.TestKit";
 import { Rect, Point } from '@ohos.UiTest';
 import { logger } from "utils";
+import exit from "../common/Exit.test";
 
 /**
  * 【自定义动效tab案例】自动化测试用例
@@ -125,11 +126,8 @@ export function customAnimationTabTest() {
     done();
   })
 
-  it("返回主页面", 0, async (done: Function)=>{
-    await driver.pressBack();
-    await driver.delayMs(1000);
-    done();
-  })
+  exit('自定义动效tab');
+
 }
 
 function isPointEqual(obj1: Point, obj2: Point, offset: number = 0): boolean {

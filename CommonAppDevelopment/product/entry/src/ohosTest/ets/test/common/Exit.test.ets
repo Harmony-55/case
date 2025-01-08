@@ -14,7 +14,7 @@
  */
 
 import { it } from "@ohos/hypium";
-import { Driver } from '@ohos.UiTest';
+import { Driver, ON } from '@ohos.UiTest';
 
 /**
  * 主要功能：退出案例
@@ -26,6 +26,7 @@ export default function exit(CaseName: string) {
     // 退出页面
     await driver.pressBack();
     await driver.delayMs(1000);
+    await driver.assertComponentExist(ON.type('Search')); // 断言回到瀑布流页面
 
     done();
   })

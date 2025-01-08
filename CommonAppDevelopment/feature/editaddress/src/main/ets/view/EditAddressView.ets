@@ -278,7 +278,7 @@ export struct EditAddressView {
                 .onEditChange(() => {
                   this.isClicked = !this.isClicked;
                 })
-
+                .id('recipient')
             }
             .width(CommonConstants.FULL_PERCENT)
             .height(CommonConstants.LIST_ITEM_ROW_HEIGHT)
@@ -325,6 +325,7 @@ export struct EditAddressView {
                   .onEditChange(() => {
                     this.isClicked1 = !this.isClicked1;
                   })
+                  .id('phoneNumber')
               }
               .border({
                 color: this.isClicked1 ? $r('app.color.editaddress_editaddress_save_bgc_color') : Color.Transparent,
@@ -373,6 +374,7 @@ export struct EditAddressView {
                     this.isPresent = true;
                     this.isTextViewClicked = true;
                   })
+                  .id('selectAddress')
 
                 Image($r('app.media.editaddress_right'))
                   .aspectRatio(1)
@@ -417,6 +419,7 @@ export struct EditAddressView {
                   .onEditChange(() => {
                     this.isClicked3 = !this.isClicked3;
                   })
+                  .id('detailAddress')
                 Image($r('app.media.editaddres_loaction'))
                   .aspectRatio(1)
                   .width(CommonConstants.IMAGE_HEIGHT_TWO)

@@ -986,6 +986,20 @@
               "codeAnnotation": "/**\n       * 功能描述：本示例展示了如何通过使用LazyForEach和组件内转场 (transition)实现双击或连续快速点击时的图标动画效果，增强用户交互体验。每次用户双击或连续快速点击特定区域时，都会动态显示图标并带有生动的动画效果，如图标放大淡出或向上移动淡出等。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/clickanimation/README.md\n       */",
               "napi": false
             }
+          },
+          {
+            "name": "网络监听案例",
+            "id": "169",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/network_status_observer.gif",
+            "description": "本示例展示如何使用网络连接管理接口监听网络状态，实现视频根据不同网络修改播放状态的功能。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/networkstatusobserver/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "NetworkStatusObserverComponent()",
+              "importCode": "import { NetworkStatusObserverComponent } from 'networkstatusobserver';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例展示如何使用网络连接管理接口监听网络状态，实现视频根据不同网络修改播放状态的功能。。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/networkstatusobserver/README.md\n       */",
+              "napi": false
+            }
           }
         ]
       },

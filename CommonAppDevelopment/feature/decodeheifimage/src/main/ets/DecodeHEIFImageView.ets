@@ -55,6 +55,7 @@ export struct DecodeHEIFImageView {
             top: $r("app.integer.decode_heif_image_flow_item_margin_top"),
             bottom: $r("app.integer.decode_heif_image_flow_item_margin_bottom")
           })
+          .id(item.description)
         }, (item: ImageInfo, index: number) => index + JSON.stringify(item))
       }
       .cachedCount(1)  // 当前案例数据量少设置为1，如果数据量较多可适当调整
