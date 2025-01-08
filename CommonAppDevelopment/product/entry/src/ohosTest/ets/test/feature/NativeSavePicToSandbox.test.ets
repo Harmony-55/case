@@ -15,6 +15,7 @@
 
 import { Driver, ON } from "@kit.TestKit";
 import { expect, it } from "@ohos/hypium";
+import exit from "../common/Exit.test";
 import searchCaseClickIn from "../common/SearchCaseClickIn.test";
 
 /**
@@ -67,9 +68,8 @@ export default function nativeSavePicToSandboxTest() {
     let internet_path_new: string = await txt_internet_path!.getText();
     // 判断已经获取图片的沙箱路径
     expect(internet_path_new.includes('.jpg')).assertEqual(true);
-    // 退出页面
-    await driver.pressBack();
-    await driver.delayMs(500);
     done();
   })
+
+  exit('Native保存图片到应用沙箱');
 }

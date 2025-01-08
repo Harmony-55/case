@@ -16,7 +16,8 @@
 import { it } from '@ohos/hypium';
 import { Driver, MatchPattern, ON } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
-import { logger } from '@ohos/base';
+import { logger } from 'utils';
+import exit from '../common/Exit.test';
 
 const CASE: string = 'TextExpand'; // 案例名称
 const TAG: string = '[TextExpand_Test]';
@@ -64,11 +65,5 @@ export default function textExpandTest() {
     done();
   })
 
-
-  it(CASE + '返回主页面', 0, async (done: Function) => {
-    logger.info(TAG, `${CASE} end`);
-    await driver.pressBack();
-    await driver.delayMs(DELAY_MS);
-    done();
-  })
+  exit('文字展开收起案例');
 }

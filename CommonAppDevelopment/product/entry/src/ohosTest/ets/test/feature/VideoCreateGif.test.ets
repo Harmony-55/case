@@ -279,9 +279,11 @@ function saveGif(driver: Driver) {
 
     await driver.delayMs(1000);
 
-    // 点击"允许"按钮
-    const allowButton = await driver.findComponent(ON.text('允许'));
-    await allowButton.click();
+    const btnPermission = await driver.findComponent(ON.text('允许'));
+    if (btnPermission !== null && btnPermission !== undefined) {
+      await btnPermission!.click();
+      await driver.delayMs(1000);
+    }
 
     // 判断"保存成功"的Toast是否存在，如果存在，说明保存至图库成功
     const saveSuccessPromptComponent = await driver.waitForComponent(ON.text('保存成功'), 2000);

@@ -698,6 +698,10 @@
     {
       "name": "toolbox",
       "srcPath": "./feature/toolbox"
+    },
+    {
+      "name": "networkstatusobserver",
+      "srcPath": "./feature/networkstatusobserver"
     }
   ]
 }

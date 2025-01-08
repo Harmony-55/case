@@ -16,6 +16,7 @@ import { CardData } from '../../model/CardData';
 import { CardPage } from './CardPage';
 import { display } from '@kit.ArkUI';
 import { WaterFlowDataSource } from '../../model/WaterFlowDataSource';
+import { emitter } from '@kit.BasicServicesKit';
 
 /**
  * 场景描述: 本方案做的是页面点击卡片跳转到详情预览的转场动画效果
@@ -49,10 +50,36 @@ export struct TransitionAnimationPage {
   // 记录被点击的CardId
   @State expandCardId: number = -1;
   dataSource: WaterFlowDataSource = new WaterFlowDataSource();
+  // 注册路由返回函数，案例插件不触发
+  popRouter: () => void = () => {
+  };
+
+  listenBackPress() {
+    let innerEvent: emitter.InnerEvent = {
+      eventId: 7
+    };
+    // 收到eventId为7的事件后执行回调函数
+    emitter.on(innerEvent, () => {
+      // DetailPage渲染被点击卡片组件时，不触发路由返回
+      if (this.clickedCardIndex > -1) {
+        this.onBack();
+      } else {
+        this.popRouter();
+      }
+    });
+
+  }
 
   aboutToAppear() {
     this.currentDisplayWidth = display.getDefaultDisplaySync().width;
     this.currentDisplayHeight = display.getDefaultDisplaySync().height;
+    // 注册事件监听
+    this.listenBackPress();
+  }
+
+  aboutToDisappear(): void {
+    // 销毁事件监听
+    emitter.off(7);
   }
 
   @Builder

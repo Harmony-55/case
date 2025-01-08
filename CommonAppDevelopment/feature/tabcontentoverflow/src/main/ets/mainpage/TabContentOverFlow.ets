@@ -257,6 +257,9 @@ export struct TabContentOverFlowComponent {
         top: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_VIDEO, align: VerticalAlign.Bottom },
         left: { anchor: STRINGCONFIGURATION.TABCONTENT_OVERFLOW_CONTAINER, align: HorizontalAlign.Start },
       })
+      .margin({
+        top: $r('app.integer.tabcontentoverflow_relativecontainer_margin_top'),
+      })
       .width(this.screenW)
       .height($r('app.integer.tabcontentoverflow_tabbar_height'))
       // 左右拖动触发该手势事件

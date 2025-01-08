@@ -30,26 +30,26 @@ export default function collapseMenuTest() {
   const driver = Driver.create();
 
   it('切换到性能文章tab', 0, async (done: Function) => {
-    await driver.pressBack()
+    await driver.pressBack();
 
     //切换到性能文章tab
-    await driver.assertComponentExist(ON.id('mainPageTabsImage'))
+    await driver.assertComponentExist(ON.id('mainPageTabsImage'));
     let extraImage = await driver.findComponent(ON.id('mainPageTabsImage'));
     await extraImage.click();
     await driver.delayMs(500);
-    await driver.assertComponentExist(ON.text('性能文章'))
+    await driver.assertComponentExist(ON.text('性能文章'));
     let articleTabButton = await driver.findComponent(ON.text('性能文章'));
     await articleTabButton.click();
     await driver.delayMs(1000);
 
     //展开父级菜单
-    await driver.assertComponentExist(ON.text('减少卡顿丢帧'))
+    await driver.assertComponentExist(ON.text('减少卡顿丢帧'));
     let tabButton = await driver.findComponent(ON.text('减少卡顿丢帧'));
     await tabButton.click();
     await driver.delayMs(500);
 
     //打开gitee链接预览
-    await driver.assertComponentExist(ON.text('组件复用四板斧'))
+    await driver.assertComponentExist(ON.text('组件复用四板斧'));
     let innerButton = await driver.findComponent(ON.text('组件复用四板斧'));
     await innerButton.click();
     await driver.delayMs(1500);
@@ -58,11 +58,11 @@ export default function collapseMenuTest() {
     await driver.swipe(0, 300, 0, 1800, 600);
     await driver.delayMs(500);
     await driver.swipe(0, 1800, 0, 300, 600);
-    await driver.pressBack()
+    await driver.pressBack();
     await tabButton.click();
 
     //打开子菜单gitee链接预览
-    await driver.assertComponentExist(ON.text('性能优化实操宝典'))
+    await driver.assertComponentExist(ON.text('性能优化实操宝典'));
     let outButton = await driver.findComponent(ON.text('性能优化实操宝典'));
     await outButton.click();
     await driver.delayMs(1500);
@@ -71,13 +71,14 @@ export default function collapseMenuTest() {
     await driver.swipe(0, 300, 0, 1800, 600);
     await driver.delayMs(500);
     await driver.swipe(0, 1800, 0, 300, 600);
-    await driver.pressBack()
+    await driver.pressBack();
     await extraImage.click();
     await driver.delayMs(500);
     await driver.assertComponentExist(ON.text('全部'))
     let allContentButton = await driver.findComponent(ON.text('全部'));
     await allContentButton.click();
-    done()
+    await driver.delayMs(1000);
+    done();
   })
 
 }

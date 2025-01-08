@@ -137,14 +137,20 @@ function saveWebShotCases(driver: Driver): void {
 
       // 获取安全弹窗"允许"按钮
       const allowComponent: Component = await driver.findComponent(ON.text('允许'));
-      // 点击"允许"按钮，若可获取保存按钮，点击后即可关闭预览框
-      await allowComponent.click();
-      await driver.delayMs(1000);
+      if (allowComponent !== null && allowComponent !== undefined) {
+        // 点击"允许"按钮，若可获取保存按钮，点击后即可关闭预览框
+        await allowComponent!.click();
+        await driver.delayMs(1000);
+      }
     } else {
       // 若无法获取按钮，需要通过返回功能关闭预览框
       await driver.pressBack();
       await driver.delayMs(1000);
     }
+
+    // 返回页面长截图案例主页
+    await driver.pressBack();
+    await driver.delayMs(1000);
 
     logger.info(TAG, `${CASE}_保存截图到相册 end`);
 

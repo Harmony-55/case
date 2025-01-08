@@ -105,6 +105,14 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 **下面是详细的案例列表：**
 
+
+
+#### 170.网络状态监听案例（1227更新）
+
+本示例展示如何使用[网络连接管理](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-net-connection-V5)接口监听网络状态，实现视频根据不同网络修改播放状态的功能。[详细说明文档](./CommonAppDevelopment/feature/networkstatusobserver/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/network_status_observer.gif" width="200">
+
 #### 169.悬浮工具箱（1228更新）
 
 本示例介绍使用zIndex、gesture等接口实现悬浮工具箱效果。[详细说明文档](./CommonAppDevelopment/feature/toolbox/README.md)

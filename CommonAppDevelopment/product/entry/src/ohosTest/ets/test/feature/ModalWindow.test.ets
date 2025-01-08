@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { it } from '@ohos/hypium';
+import { expect, it } from '@ohos/hypium';
 import { Driver, ON } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 import exit from '../common/Exit.test';
@@ -33,7 +33,7 @@ export default function modalWindowTest() {
 
   /**
    * 执行步骤：
-   * 启动【Next全屏登录页面案例】
+   * 启动【全屏登录页面案例】
    * 点击'点击跳转到全屏登录页'
    * 不选中'请先阅读并同意协议'
    * 点击手机号码一键登录
@@ -52,7 +52,7 @@ export default function modalWindowTest() {
 
   /**
    * 执行步骤：
-   * 启动【Next全屏登录页面案例】
+   * 启动【全屏登录页面案例】
    * 点击'点击跳转到全屏登录页'
    * 选中'请先阅读并同意协议'
    * 点击手机号码一键登录
@@ -76,7 +76,7 @@ export default function modalWindowTest() {
 
   /**
    * 执行步骤：
-   * 启动【Next全屏登录页面案例】
+   * 启动【全屏登录页面案例】
    * 点击'点击跳转到全屏登录页'
    * 点击'其他登录方式'
    * 在输入框中输入11位手机号
@@ -102,21 +102,22 @@ export default function modalWindowTest() {
 
   /**
    * 执行步骤：
-   * 启动【Next全屏登录页面案例】
+   * 启动【全屏登录页面案例】
    * 点击'点击跳转到全屏登录页'
    * 点击'其他登录方式'
    * 在输入框中输入11位手机号
    * 选中'请先阅读并同意协议'
    * 点击发送验证码
-   * 通过弹窗提示'验证码已发送'来验证
+   * 通过发送按钮文字发生变化来验证
    **/
   it(CASE + '手机号验证码登录效果+同意协议', 0, async (done: Function) => {
     const agreement = await driver.findComponent(ON.id('other_agreement'));
     await agreement.click();
-    const login = await driver.findComponent(ON.text('发送短信验证码'));
+    const login = await driver.findComponent(ON.id('send_button_id'));
     await login.click();
-    await driver.delayMs(50);
-    await driver.assertComponentExist(ON.text('验证码已发送')); // 通过弹窗提示'请先阅读并同意服务协议及个人信息处理规则'来验证
+    await driver.delayMs(1000);
+    const send = await driver.findComponent(ON.id('send_button_id'));
+    expect(await send.getText() !== '发送短信验证码').assertEqual(true) // 通过弹窗提示'请先阅读并同意服务协议及个人信息处理规则'来验证
     const back = await driver.findComponent(ON.id('login_back'));
     await back.click();
     await driver.delayMs(500);
@@ -127,6 +128,5 @@ export default function modalWindowTest() {
   })
 
   // 退出案例
-  exit('全屏登录页面案例');
-
+  exit('全屏登录页面');
 }

@@ -13,14 +13,18 @@
  * limitations under the License.
  */
 import { TransitionAnimationPage } from "./components/pages/TransitionAnimationPage";
-import { AppRouter } from 'routermodule/Index';
+import { AppRouter, DynamicsRouter } from 'routermodule/Index';
 
 @AppRouter({ name: "transitionanimation/TransitionAnimationComponent" })
 @Component
 export struct TransitionAnimationComponent {
+  // 路由返回
+  popRouter() {
+    DynamicsRouter.popAppRouter();
+  }
 
   build() {
-    TransitionAnimationPage()
+    TransitionAnimationPage({ popRouter: this.popRouter })
       .height($r("app.string.transition_animation_one_hundred_percent"))
       .width($r("app.string.transition_animation_one_hundred_percent"))
   }

@@ -85,6 +85,7 @@ struct EntryView {
   private readonly keyboardAvoid: string = 'keyboardAvoid/KeyboardAvoid';
   private readonly verifyCode: string = 'verifycode/VerifyCodeView';
   private readonly webPageSnapShot: string = 'webpagesnapshot/WebPageSnapshot';
+  private readonly transitionAnimation: string = 'transitionanimation/TransitionAnimationComponent';
   private screenW: number = px2vp(display.getDefaultDisplaySync().width);
   private readonly DEVICESIZE: number =
     600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
@@ -375,6 +376,15 @@ struct EntryView {
           }
           emitter.emit(innerEvent, eventData);
           return true;
+        } else if (name === this.transitionAnimation) {
+          let innerEvent: emitter.InnerEvent = { eventId: 7 }
+          let eventData: emitter.EventData = {
+            data: {
+              "backPressed": true
+            }
+          }
+          emitter.emit(innerEvent, eventData);
+          return true;
         }
         DynamicsRouter.popAppRouter();
         return true;
@@ -401,7 +411,7 @@ struct EntryView {
               if (this.pageStack.size() > 1) {
                 DynamicsRouter.popAppRouter();
                 return;
-              } else if (name === this.webPageSnapShot) {
+              } else if (name === this.webPageSnapShot || name === "networkstatusobserver/NetworkStatusObserverComponent") {
                 // 页面长截图案例中，拦截左上角返回按钮点击事件
                 let innerEvent: emitter.InnerEvent = { eventId: 6 };
                 emitter.emit(innerEvent);

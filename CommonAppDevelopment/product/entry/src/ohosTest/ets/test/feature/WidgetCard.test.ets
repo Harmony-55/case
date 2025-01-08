@@ -15,8 +15,8 @@
 
 import { expect, it } from '@ohos/hypium';
 import { DisplayRotation, Driver, MatchPattern, ON, UiDirection } from '@ohos.UiTest';
-import searchCaseClickIn from '../common/SearchCaseClickIn.test';
-import { logger } from '@ohos/base';
+import { logger } from 'utils';
+import exit from '../common/Exit.test';
 
 const CASE: string = 'WidgetCard'; // 案例名称
 const TAG: string = '[WidgetCard_Test]';
@@ -80,12 +80,5 @@ export default function widgetCardTest() {
     done();
   })
 
-
-
-  it(CASE + '返回主页面', 0, async (done: Function) => {
-    logger.info(TAG, `${CASE} end`);
-    await driver.pressBack();
-    await driver.delayMs(DELAY_MS);
-    done();
-  })
+  exit('卡片进入案例');
 }

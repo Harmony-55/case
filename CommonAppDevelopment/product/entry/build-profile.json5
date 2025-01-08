@@ -176,7 +176,8 @@
           "videocreategif",
           "customaddresspicker",
           "clickanimation",
-          "toolbox"
+          "toolbox",
+          "networkstatusobserver"
         ]
       }
     }

@@ -18,6 +18,7 @@ import { expect, it } from '@ohos/hypium';
 import { Driver, ON, Component, UiDirection } from '@ohos.UiTest';
 
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
+import exit from '../common/Exit.test';
 
 const CASE: string = 'VerticalHorizontalLinkage'; // 案例名称
 const DELAY_MS: number = 500; // 指定500ms的延迟
@@ -75,9 +76,9 @@ export default function verticalHorizontalLinkageTest() {
     let bottomRightListItemRectBottom: number = (await bottomRightListItem.getBounds()).bottom;
     // 判断同一行listItem的y轴坐标是否一致
     expect(bottomLeftListItemRectBottom).assertEqual(bottomRightListItemRectBottom);
-    // 退出页面
-    await driver.pressBack();
-    await driver.delayMs(200);
+
     done();
   })
+
+  exit('纵向横向列表联动');
 }

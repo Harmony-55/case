@@ -16,6 +16,7 @@
 import { Driver, ON, MatchPattern } from "@kit.TestKit";
 import { expect, it } from "@ohos/hypium";
 import { logger } from 'utils';
+import exit from "../common/Exit.test";
 import searchCaseClickIn from "../common/SearchCaseClickIn.test";
 
 const CASE: string = 'Bluetooth'; // 案例名称
@@ -243,9 +244,8 @@ export default function bluetoothTest() {
     await driver.pressBack();
     await driver.delayMs(500);
 
-    // 退出蓝牙场景
-    await driver.pressBack();
-    await driver.delayMs(500);
     done();
   })
+
+  exit('蓝牙实现服务端和客户端通讯');
 }

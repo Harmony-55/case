@@ -18,6 +18,7 @@ import { Driver, ON } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 import { logger } from 'utils';
 import { emitter } from '@kit.BasicServicesKit';
+import exit from '../common/Exit.test';
 
 const CASE: string = 'CalendarSwitch';
 const TAG: string = '[CalendarSwitch_Test]';
@@ -324,10 +325,8 @@ export default function akiUsePracticeTest() {
     await driver.delayMs(2000);
     // 断言应用是否添加日程信息
     expect(true).assertEqual(isAdd);
-    // 退出
-    logger.info(TAG, `${CASE} end`);
-    await driver.pressBack();
-    await driver.delayMs(DELAY_MS);
     done();
   })
+
+  exit('日历切换案例');
 }

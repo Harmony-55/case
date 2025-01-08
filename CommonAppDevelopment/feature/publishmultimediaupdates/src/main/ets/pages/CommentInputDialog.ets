@@ -160,6 +160,7 @@ export struct CommentInputDialog {
       if (this.dialogType == typeVideo) {
         Video({
           src: this.selectedVideo,
+          previewUri: this.selectedImages,
           controller: this.videoController
         })
           .width($r('app.integer.publish_multimedia_updates_single_image_width'))

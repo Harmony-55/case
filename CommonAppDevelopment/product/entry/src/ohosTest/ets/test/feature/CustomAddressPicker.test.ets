@@ -18,6 +18,7 @@ import { Driver, ON } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 import { logger } from 'utils';
 import { emitter } from '@kit.BasicServicesKit';
+import exit from '../common/Exit.test';
 
 const CASE: string = 'CustomAddressPicker'; // 案例名称
 const TAG: string = '[CustomAddressPicker_Test]';
@@ -141,9 +142,8 @@ export default function customAddressPickerTest() {
     expect(addressInfo)
       .assertEqual('{"province":"河北省","city":"保定市","region":"清苑区","provinceId":"13","cityId":"1306","regionId":"130608"}');
     logger.info(TAG, `${CASE} end`);
-    // Driver对象进行点击BACK键的操作
-    await driver.pressBack();
-    await driver.delayMs(DELAY_MS);
     done();
   })
+
+  exit('自定义地址选择案例');
 }
