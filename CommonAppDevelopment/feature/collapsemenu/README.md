@@ -11,67 +11,166 @@
 **使用说明**
 
 定义好菜单各层级的数据源，可以由父级传入也可以固定，本案例为固定数据源。
-根据当前层级节点是否存在children判断是否可展开，以此实现折叠效果，本案例使用三级四级效果。
+
+根据当前层级节点是否存在children判断是否可展开，以此实现折叠效果。
+
 1. 打开《我的开发案例》进入到首页，进入性能文章标签页面。
 2. 点击多层级列表，展开子列表。
 3. 点击相关子列表跳转到对应文章的web页面。
 
-### 实现思路
+### 下载安装
 
-#### 场景：通过children字段判断是否可展开
+1.模块oh-package.json5文件中引入依赖。
+
+```typescript
+"dependencies": {
+  "@ohos-cases/collapsemenu": "har包地址"
+}
+```
+
+2.ets文件import自定义视图实现折叠面板视图。
+
+```typescript
+import { CollapseMenu, TreeNode } from '@ohos-cases/collapsemenu';
+```
+
+### 快速使用
+
+本章主要介绍了如何快速使用CollapseMenu组件和ArticleNode类属性实现折叠面板视图。
+
+1.定义面板数据类TreeNode，开发者可以自行扩展数据属性。
+
+```typescript
+@Observed
+class TreeNode {
+  expand: boolean = false;
+  type: number | string | ESObject = 0
+  title: string = ''
+  url?: string = ''
+  children?: TreeNode[] = [];
+}
+
+```
+
+2.初始化数据。
+
+```typescript
+@State articleNodes: ArticleNode[] = [];
+
+aboutToAppear() {
+  this.articleNodes = [...ARTICLE_DATA];
+}
+
+```
+
+3.构建折叠面板列表视图。
+
+```typescript
+
+CollapseMenuSection({
+  articleNodes: this.articleNodes,
+  articleItemBuilder: this.articleItemBuilder,
+  articleHeaderBuilder: this.articleHeaderBuilder
+})
+
+```
+
+### 属性(接口)说明
+
+TreeNode属性-面板数据类
+
+|    属性    |     类型     |  释义   | 默认值 |
+|:--------:|:----------:|:-----:|:---:|
+|  expand  |  boolean   | 控制折叠  |  -  |
+|   type   |   number   |  数据类  |  -  |
+|  title   |   string   | 数据标题  |  -  |
+|   url    |   string   | 文章地址  |  -  |
+| children | TreeNode[] | 子数据列表 |  -  |
+
+CollapseMenuSection-折叠面板视图
+
+|          属性          |                       类型                        |   释义    | 默认值 |
+|:--------------------:|:-----------------------------------------------:|:-------:|:---:|
+|     articleNodes     |                     number                      | 视频组件数据  |  -  |
+|  articleItemBuilder  |          (articleNode: TreeNode)=>void          | 视频遮罩层信息 |  -  |
+| articleHeaderBuilder | (articleNode: TreeNode, isExpand:boolean)=>void | 列表头部视图  |  -  |
+
+
+### 实现思路
 
 折叠面板的列表项传入固定数据源。
 
-- 根据当前层级节点是否存在children判断是否可展开，再根据isUnfold判断当前是否展开，从而控制右侧箭头的显隐及切换。
+- 根据当前层级节点是否存在children判断是否可展开，再根据isExpand判断当前是否展开，从而控制右侧箭头的显隐及切换。
 
+```typescript
+ Image(articleNode.expand ? $r('app.media.ic_down_arrow') : $r('app.media.ic_right_arrow'))
+  .width(articleNode.expand  ? $r('app.integer.collapse_menu_arrow_unfold_width') :
+  $r('app.integer.collapse_menu_arrow_width'))
+  .height(articleNode.expand  ? $r('app.integer.collapse_menu_arrow_width') :
+  $r('app.integer.collapse_menu_arrow_unfold_width'))
+  .margin({ right: articleNode.expand  ? 0 : $r('app.integer.collapse_menu_arrow_fold_margin_right') })
 ```
-if (this.thirdLevelCategory.childNodes?.length > 0) {
-  Image(this.isUnfold ? $r('app.media.ic_down_arrow') : $r('app.media.ic_right_arrow'))
-    .width(this.isUnfold ? 24 : 12)
-    .height(this.isUnfold ? 12 : 24)
-    .margin({ right: this.isUnfold ? 0 : 6 })
+
+- 用户点击普通列表，跳转到对应的文章网页，点击折叠列表项时，通过visibility来控制子列表的显示。
+
+```typescript
+ Column() {
+   Column() {
+     if (this.articleNode.type === 2) {
+       Column() {
+         this.articleHeaderBuilder({
+           expand: this.articleNode.expand,
+           type: this.articleNode.type,
+           title: this.articleNode.title,
+           url: this.articleNode.url,
+           children: this.articleNode.children,
+         })
+       }
+       .onClick(() => {
+         this.articleNode.expand = !this.articleNode.expand;
+         this.articleSource.notifyDataChange(this.articleGroupIndex);
+       })
+     } else {
+       this.articleItemBuilder(this.articleNode);
+     }
+   }.padding({
+     left: 12 * this.count
+   })
+   .width('100%')
+
+   Divider()
+     .height(1)
+     .opacity(COLLAPSE_MENU_DIVIDER_OPACITY)
+     .color($r('app.color.font_color_dark'))
 }
-```
-
-- 当用户点击菜单时，判断是否有子级，若没有则进行跳转逻辑，若有则把子级菜单展开。
 
 ```
-Row() {
-  Text(this.thirdLevelCategory.title)
-    .fontSize(16)
-    .margin({ left: 16 })
-    .fontFamily('HarmonyHeiTi-Medium')
-    .fontColor($r('app.color.font_color_dark'))
 
-    Blank()
+### 高性能知识点
 
-  if (this.thirdLevelCategory.childNodes?.length > 0) {
-    Image(this.isUnfold ? $r('app.media.ic_down_arrow') : $r('app.media.ic_right_arrow'))
-      .width(this.isUnfold ? 24 : 12)
-      .height(this.isUnfold ? 12 : 24)
-      .margin({ right: this.isUnfold ? 0 : 6 })
-  }
-}
-.height(56)
-.width('100%')
-.onClick(() => {
-  if (this.thirdLevelCategory.childNodes?.length === 0) {
-    DynamicsRouter.pushUri('collapsemenu/ArticleWebComponent', this.thirdLevelCategory);
-    AppStorage.setOrCreate('articleWebUrl', this.thirdLevelCategory.url)
-  } else {
-    this.isUnfold = !this.isUnfold;
-  }
-})
-```
+不涉及。
 
 ### 工程结构&模块类型
 
    ```
    collapsemenu                                     // har类型
-   |---src/main/ets/component
-   |   |---collapseMenu.ets                         // 视图层-主页 
    |---src/main/ets/model
-   |   |---articleList.ets                          // 模型层-性能文章列表 
-   |   |---articleWebComponent.ets                  // 视图层-web页面
-   |   |---categoricalDataType.ets                  // 模型层-类型定义
+   |   |---ArticleNode.ets                          // 模型层-数据类型
+   |   |---MockData.ets                             // 模型层-模拟数据
+   |---src/main/ets/utils
+   |   |---CollapseMenuSection.ets                  // 视图层-折叠面板组件
+   |---src/main/ets/view
+   |   |---ArticleWebComponent.ets                  // 视图层-网页 
+   |   |---CollapseMenu.ets                         // 视图层-主页 
    ```
+### 模块依赖
+
+本示例依赖[动态路由模块](../../common/routermodule/src/main/ets/router/DynamicsRouter.ets)
+
+### 参考资料
+
+[List](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-container-list-V5)
+
+[ListGroup](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-container-listitemgroup-V5)
+
+[visibility](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-universal-attributes-visibility-V5#visibility)
