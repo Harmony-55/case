@@ -23,6 +23,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
  */
 @Component
 export struct ItemPartWithIcon {
+  @Prop index: string;
   @State desc: string = '';
   private shortDesc: string = '';
   private longDesc: string = '';
@@ -124,6 +125,7 @@ export struct ItemPartWithIcon {
           .fontSize($r('app.integer.text_expand_item_main_body_font'))
           .maxLines(this.isMoreDescExpend ? undefined : this.shortMaxLines)
           .wordBreak(WordBreak.BREAK_ALL)
+          .id(this.isMoreDescExpend ?`expendIcon${this.index}`:`collapseIcon${this.index}`)
           .onClick(() => {
             this.isMoreDescExpend = !this.isMoreDescExpend;
             this.desc = this.isMoreDescExpend ? this.longDesc : this.shortDesc;
