@@ -1,3 +1,5 @@
+import { waterFlowData } from '../../data/WaterFlowData';
+
 // 自定义卡片对象格式
 export interface CASES {
   name: string,
@@ -11,17 +13,27 @@ const CASES_MAX_LENGTH: number = 6; // 卡片展示最大案例数
 export class CaseCardUtils {
   // 案例字符串格式化
   public static formatData(data: string) {
+    let waterDataUrl: string[] = [];
+    waterFlowData.forEach((item) => {
+      waterDataUrl.push(item.appUri.split('/')[0])
+    })
     let result: CASES[] = [];
     if (data.indexOf('**下面是详细的案例列表：**') > -1) {
       let casesArray: string[] = data.split('**下面是详细的案例列表：**')[1].split('####');
-      for (let i = 1; i < CASES_MAX_LENGTH; i++) {
-        const cases: CASES = {
-          name: CaseCardUtils.nameFormat(casesArray[i]),
-          url: CaseCardUtils.urlFormat(casesArray[i]),
-          describe: CaseCardUtils.introduceFormat(casesArray[i]),
-          img: CaseCardUtils.imageFormat(casesArray[i])
+      for (let i = 1; i < waterFlowData.length; i++) {
+        if (waterDataUrl.includes(CaseCardUtils.urlFormat(casesArray[i]).toString())) {
+          const cases: CASES = {
+            name: CaseCardUtils.nameFormat(casesArray[i]),
+            url: CaseCardUtils.urlFormat(casesArray[i]),
+            describe: CaseCardUtils.introduceFormat(casesArray[i]),
+            img: CaseCardUtils.imageFormat(casesArray[i])
+          }
+          if (result.length === CASES_MAX_LENGTH) {
+            return result;
+          } else {
+            result.push(cases);
+          }
         }
-        result.push(cases);
       }
     }
     return result;
