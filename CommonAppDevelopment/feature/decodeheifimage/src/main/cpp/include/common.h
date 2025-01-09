@@ -19,8 +19,12 @@
 #include <cstddef>
 #include <cstdlib>
 #include <hilog/log.h>
+
+const int GLOBAL_RESMGR = 0xFF00;
+const char *TAG = "[decodeheifimage]";
+
 struct MemoryStruct {
-    char *memory;
+    char *memory = nullptr;
     size_t size;
 
     // 构造函数
@@ -32,7 +36,9 @@ struct MemoryStruct {
     }
 
     // 析构函数
-    ~MemoryStruct() {}
+    ~MemoryStruct() { 
+        OH_LOG_Print(LOG_APP, LOG_INFO, GLOBAL_RESMGR, TAG, "析构 MemoryStruct"); 
+    }
 };
 
 struct DecodeResult {
@@ -50,7 +56,7 @@ struct DecodeResult {
 
     ~DecodeResult() {
         this->data = nullptr;
-        OH_LOG_INFO(LOG_APP, "析构DecodeResult");
+        OH_LOG_Print(LOG_APP, LOG_INFO, GLOBAL_RESMGR, TAG, "析构 DecodeResult");
     }
 };
 
