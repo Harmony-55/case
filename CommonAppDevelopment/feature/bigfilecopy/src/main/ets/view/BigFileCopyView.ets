@@ -17,6 +17,7 @@ import { BigFileCopyConstants } from '../constants/BigFileCopyConstants';
 import { common } from '@kit.AbilityKit';
 import { resourceManager } from '@kit.LocalizationKit';
 import fs from '@ohos.file.fs';
+const IMAGE_ID:string = 'bigFileImage';
 
 
 @Extend(Button)
@@ -99,6 +100,7 @@ export struct BigFileCopyViewComponent {
             .width(BigFileCopyConstants.COMPONENT_SIZE)
             .height(BigFileCopyConstants.COMPONENT_SIZE)
             .borderRadius($r("sys.float.ohos_id_corner_radius_default_m"))
+            .id(IMAGE_ID)
         }
       }
 

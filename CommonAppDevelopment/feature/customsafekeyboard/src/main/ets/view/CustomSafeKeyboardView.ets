@@ -38,6 +38,7 @@ import {
   upperCaseKeyData
 } from '../model/Constants';
 import { logger } from '../utils/Logger';
+const TEXT_INPUT_ID:string = 'textInput';
 
 @Component
 export struct CustomSafeKeyboardViewComponent {
@@ -125,6 +126,7 @@ export struct CustomSafeKeyboardViewComponent {
         placeholder: $r("app.string.customsafekeyboard_placeholder"),
         controller: this.controller
       })
+        .id(TEXT_INPUT_ID)
         .type(InputType.Password)
         .customKeyboard(this.customKeyboardBuilder()) // TODO:知识点: 绑定自定义安全键盘
         .height($r("app.integer.customsafekeyboard_text_input_height"))
