@@ -15,6 +15,106 @@
 3. 继续下拉，标题与菜单都下拉一段距离，并放大，达到阈值距离后标题大小不再发生变化；松手后回弹至第一次下拉后的状态。
 4. 向上滑动，标题随手势折叠，回到初始时的状态。
 
+### 下载安装
+
+1.下载标题下拉缩放三方库
+
+```typescript
+ohpm install @ohos-cases/expandtitle
+```
+
+2.ets文件import引入自定义视图标题缩放视图。
+
+```typescript
+import { TitleExpansion, AnimationAttribute, TitleAttribute } from '@ohos-cases/expandtitle';
+
+```
+
+### 快速使用
+
+1.构建主标题与子标题属性。
+
+```typescript
+private titleAttribute: TitleAttribute = new TitleAttribute($r("app.string.expanded_title_memo_title"), new TitleAttributeModifier());
+private subTitleAttribute: TitleAttribute = new TitleAttribute($r("app.string.expanded_title_memo_counts"), new SubTitleAttributeModifier());
+```
+
+2.构建动效属性。
+
+```typescript
+private animationAttribute: AnimationAttribute = new AnimationAttribute(Configure.NORMAL_TITLE_HEIGHT, Configure.EXPAND_TITLE_HEIGHT,
+ Configure.CONTINUE_PULL_THRESHOLD, Configure.TITLE_SCALE_MAX_VALUE, Configure.ANIMATION_DURATION);
+```
+
+3.设置主标题及子标题位置。
+
+```typescript
+private titlePostion: HorizontalAlign = HorizontalAlign.Start;
+```
+
+4.构建菜单栏样式。
+
+```typescript
+@Builder
+export function titleMenu(): void {
+  TitleMenu();
+}
+```
+
+5.构建页面内容
+
+```typescript
+@Builder
+export function titleContent() {
+  TitleContent();
+}
+```
+
+6.构建标题扩展组件。
+
+```typescript
+TitleExpansion({
+  titleAttribute: this.titleAttribute,
+  subTitleAttribute: this.subTitleAttribute,
+  titlePosition: this.titlePostion,
+  animationAttribute: this.animationAttribute,
+  menu: titleMenu,
+  content: titleContent
+})
+```
+
+### 属性（接口）说明
+
+TitleAttribute标题属性
+
+|      属性      |                类型                |  释义  | 默认值 |
+|:------------:|:--------------------------------:|:----:|:---:|
+|   textTmp    |           ResourceStr            | 标题内容 |  -  |
+| attributeTmp | AttributeModifier<TextAttribute> | 标题样式 |  -  |
+
+
+AnimationAttribute动效属性
+
+|            属性            |   类型   |     释义      | 默认值 |
+|:------------------------:|:------:|:-----------:|:---:|
+|   normalTitleHeightVar   | number |   标准标题栏高度   |  -  |
+|   expandTitleHeightVar   | number |   扩展标题栏高度   |  -  |
+| continuePullThresholdVar | number | 扩展后标题继续下拉阈值 |  -  |
+|      titleScaleVar       | number |   标题放缩系数    |  -  |
+|   animationDurationVar   | number |   动画持续时间    |  -  |
+
+
+TitleExpansion标题扩展组件
+
+|         属性         |         类型         |    释义     | 默认值 |
+|:------------------:|:------------------:|:---------:|:---:|
+|   titleAttribute   |   TitleAttribute   |   主标题属性   |  -  |
+| subTitleAttribute  |   TitleAttribute   |   子标题属性   |  -  |
+|   titlePosition    |  HorizontalAlign   | 主标题及子标题位置 |  -  |
+| animationAttribute | AnimationAttribute |   动效属性    |  -  |
+|        menu        |     () => void     |   菜单栏样式   |  -  |
+|      content       |     () => void     |   页面内容    |  -  |
+
 ### 实现思路
 
 1. 标题高度变化，通过状态变量heightValue控制，通过onScrollFrameBegin获取list偏移，并将其分配给标题高度变化和实际list偏移。源码参考[TitleExpansion.ets](./src/main/ets/page/TitleExpansionView.ets)。
