@@ -15,7 +15,8 @@
 
 // auto-generated
 import { DynamicsRouter, AppRouterInfo } from 'routermodule/Index';
-import { ArticleWebComponent } from '../model/articleWebComponent'
+import { ArticleWebComponent } from '../view/ArticleWebComponent'
+import { CollapseMenu } from '../view/CollapseMenu'
 
 @Builder
 function articleWebComponentBuilder(param: ESObject) {
@@ -24,5 +25,14 @@ function articleWebComponentBuilder(param: ESObject) {
 
 export function articleWebComponentRegister(routerInfo: AppRouterInfo) {
   DynamicsRouter.registerAppRouterPage(routerInfo, wrapBuilder(articleWebComponentBuilder));
+}
+
+@Builder
+function collapseMenuBuilder() {
+  CollapseMenu();
+}
+
+export function collapseMenuRegister(routerInfo: AppRouterInfo) {
+  DynamicsRouter.registerAppRouterPage(routerInfo, wrapBuilder(collapseMenuBuilder));
 }
 
