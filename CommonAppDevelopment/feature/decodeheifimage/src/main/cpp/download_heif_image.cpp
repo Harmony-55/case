@@ -41,7 +41,7 @@ size_t DownloadHEIFImage::HttpPostWriteBack(void *contents, size_t size, size_t 
 
     char *ptr = (char *)realloc(mem->memory, mem->size + realsize + 1); // 增加1字节用于结束符
     if (ptr == nullptr) {
-        OH_LOG_ERROR(LOG_APP, "not enough memory (realloc returned NULL)\n");
+        OH_LOG_Print(LOG_APP, LOG_ERROR, GLOBAL_RESMGR, TAG, "not enough memory (realloc returned NULL)");
         return 0; // 返回0表示错误
     }
 
@@ -57,8 +57,12 @@ MemoryStruct DownloadHEIFImage::get(std::string imageUrl) {
     // 获取数据
     MemoryStruct chunk;
     if (!curl) {
-        OH_LOG_ERROR(LOG_APP, "Failed to initial Image");
+        OH_LOG_Print(LOG_APP, LOG_ERROR, GLOBAL_RESMGR, TAG, "Failed to init curl!");
         chunk.size = -1;
+        if (chunk.memory) {
+            free(chunk.memory);
+            chunk.memory = nullptr;
+        }
         return chunk;
     }
 
@@ -74,10 +78,13 @@ MemoryStruct DownloadHEIFImage::get(std::string imageUrl) {
     // 运行
     CURLcode res = curl_easy_perform(curl);
     if (res != CURLE_OK) {
-        OH_LOG_ERROR(LOG_APP, "curl_easy_perform() failed: %{public}s", curl_easy_strerror(res));
-        free(chunk.memory);     // 释放内存
-        chunk.memory = nullptr; // 防止悬空指针
-        chunk.size = 0;         // 清空大小
+        OH_LOG_Print(LOG_APP, LOG_ERROR, GLOBAL_RESMGR, TAG, "curl_easy_perform() failed: %{public}s",
+                     curl_easy_strerror(res));
+        if (chunk.memory) {
+            free(chunk.memory);     // 释放内存
+            chunk.memory = nullptr; // 防止悬空指针
+            chunk.size = 0;         // 清空大小
+        }
     }
     curl_easy_cleanup(curl); // 释放句柄
 
