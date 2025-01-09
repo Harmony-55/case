@@ -127,12 +127,14 @@ export struct TextExpand {
                 ForEach(item.ItemList, (itemData: ItemData, index2: number) => {
                   if (index % 2 === 0) {
                     ItemPart({
+                      index: `${index}${index2}`,
                       profileImg: itemData.profileImg,
                       imgUrlList: itemData.imgUrlList,
                       rawTitle: itemData.rawTitle
                     })
                   } else {
                     ItemPartWithIcon({
+                      index: `${index}${index2}`,
                       profileImg: itemData.profileImg,
                       imgUrlList: itemData.imgUrlList,
                       rawTitle: itemData.rawTitle
