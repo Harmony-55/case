@@ -113,6 +113,7 @@ export struct CustomTabBar {
           .margin({ top: CommonConstants.ARC_MARGIN_TOP })
           .backgroundColor(Color.White)
           .justifyContent(FlexAlign.Center)
+          .id('tab_button_' + tabBarIndex)
         } else {
           Column() {
             // 通过被选中的tabBar下标值和tabBar的默认下标值来改变图片显示
@@ -134,6 +135,7 @@ export struct CustomTabBar {
                 iterations: CommonConstants.CUSTOM_ANIMATION_ITERATIONS,
                 playMode: PlayMode.Normal
               })
+              .id('tab_button_' + tabBarIndex)
           }
           .width($r('app.integer.custom_tab_image_container_size'))
           .height($r('app.integer.custom_tab_image_container_size'))

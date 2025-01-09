@@ -182,6 +182,7 @@ export struct PublishMultimediaUpdates {
             this.dialogController.open();
           }
         })
+        .id('Post')
       MenuItem({
         startIcon: $r("sys.media.save_button_picture"),
         content: $r('app.string.publish_multimedia_updates_photo')
@@ -193,6 +194,7 @@ export struct PublishMultimediaUpdates {
             this.dialogController.open();
           }
         })
+        .id('Photo')
       MenuItem({
         startIcon: $r("sys.media.ohos_ic_public_video"),
         content: $r('app.string.publish_multimedia_updates_video')
@@ -204,6 +206,7 @@ export struct PublishMultimediaUpdates {
             this.dialogController.open();
           }
         })
+        .id('Video')
       MenuItem({
         startIcon: $r("app.media.camera"),
         content: $r('app.string.publish_multimedia_updates_review')
@@ -233,6 +236,7 @@ export struct PublishMultimediaUpdates {
       .width($r('app.string.publish_multimedia_updates_layout_40'))
       .height($r('app.string.publish_multimedia_updates_layout_40'))
       .position({ top: 20, right: 5 })
+      .id('add_button')
   }
 
   @Builder

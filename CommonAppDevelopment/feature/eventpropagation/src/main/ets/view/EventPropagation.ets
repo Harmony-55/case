@@ -46,8 +46,10 @@ export struct EventPropagation {
 
       // 点击事件组件
       ClickEvent()
+        .id('click_event')
       // 触摸事件组件
       TouchEvent()
+        .id('touch_event')
     }.padding($r('app.string.ohos_id_card_padding_start'))
   }
 }
@@ -85,6 +87,7 @@ struct ClickEvent {
         Row() {
           Text($r('app.string.event_propagation_parent_component_response_times_text'))
           Text(`${this.parentCompResponseTimes}`)
+            .id('click_parent_result')
         }
         .margin({
           top: $r('app.string.ohos_id_elements_margin_vertical_m'),
@@ -150,6 +153,7 @@ struct TouchEvent {
         Row() {
           Text($r('app.string.event_propagation_parent_component_response_times_text'))
           Text(`${this.parentCompResponseTimes}`)
+            .id('touch_parent_result')
         }
         .margin({
           top: $r('app.string.ohos_id_elements_margin_vertical_m'),
@@ -160,6 +164,7 @@ struct TouchEvent {
         Row() {
           Text($r('app.string.event_propagation_child_component_response_times_text'))
           Text(`${this.childCompResponseTimes}`)
+            .id('touch_child_result')
         }.margin({ bottom: $r('app.string.ohos_id_elements_margin_vertical_m') })
 
         Text($r('app.string.event_propagation_child_touch_component_response'))
