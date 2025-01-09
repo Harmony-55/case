@@ -112,6 +112,7 @@ export struct ShareImagePage {
 
       // 分享的图片
       Image(data.shareImageUri)
+        .id('shared_image')
         .height($r('app.integer.share_image_page_user_share_image_height'))
         .objectFit(ImageFit.Contain)
         .visibility(data.shareImageUri === '' ? Visibility.None : Visibility.Visible)

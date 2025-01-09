@@ -41,6 +41,7 @@ export struct MainPageComponent {
           // 模拟页面的内容区域
           Column() {
             Image($r("app.media.componentinstancesharedinpages_main_page_grid"))
+              .id('taxi_button')
               .margin({top:CommonConstants.titleTextMargin})
               .width('100%')
               .onClick(() => {
