@@ -146,6 +146,7 @@ export struct MpCharts {
         .padding($r('app.integer.bar_chart_health_padding_twenty'))
       }
     }
+    .id('mpChartList')
     .height($r('app.string.bar_chart_health_layout_full_size'))
     .backgroundColor(Color.Gray)
     .padding($r('app.integer.bar_chart_health_padding_ten'))

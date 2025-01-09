@@ -407,6 +407,7 @@ export struct XVideoComponent {
           // 播放icon
           Image(this.isPlaying ? $r("app.media.media_full_screen_icon_play") :
           $r("app.media.media_full_screen_icon_pause"))
+            .id(this.isPlaying ? 'playingIcon' : 'pauseIcon')
             .width($r('app.integer.media_full_screen_video_icon_play_width'))
             .height($r('app.integer.media_full_screen_video_icon_play_height'))
             .margin({
@@ -448,6 +449,7 @@ export struct XVideoComponent {
 
           // 全屏icon
           Image($r("app.media.media_full_screen_icon_large"))
+            .id('collapseVideoButton')
             .width($r('app.integer.media_full_screen_icon_large_width'))
             .height($r('app.integer.media_full_screen_icon_large_height'))
             .margin({

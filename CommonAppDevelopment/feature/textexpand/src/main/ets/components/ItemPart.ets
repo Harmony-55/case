@@ -22,6 +22,7 @@ const MEASURE_ELLIPSIS: string = '...'; // 省略符
 
 @Component
 export struct ItemPart {
+  @Prop index: string;
   @State needProcess: boolean = true; // 是否展示展开收起按钮
   @State expanded: boolean = true; // 是否展开
   @State lastSpan: string | Resource = ''; // 最后位置的文字
@@ -147,6 +148,7 @@ export struct ItemPart {
               .fontColor(Color.Orange)
           }
         }
+        .id(`textClick${this.index}`)
         .onClick(() => {
           this.process();
         })

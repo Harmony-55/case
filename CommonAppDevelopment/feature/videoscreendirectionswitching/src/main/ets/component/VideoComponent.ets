@@ -387,6 +387,7 @@ export struct VideoComponent {
         if (this.isLandscape) {
           Row() {
             Image($r("app.media.video_screen_direction_switching_ic_back1"))
+              .id('fullScreenBackButton')
               .width($r('app.integer.video_screen_direction_switching_video_icon_play_width'))
               .height($r('app.integer.video_screen_direction_switching_video_icon_play_height'))
               .margin({ right: $r('app.integer.video_screen_direction_switching_video_icon_play_margin') })
@@ -420,6 +421,7 @@ export struct VideoComponent {
         if (!this.verticalVideo && !this.isLandscape) {
           Row() {
             Button($r('app.string.video_screen_direction_switching_full_screen'))
+              .id('fullScreenPlayButton')
               .fontSize($r('app.integer.video_screen_direction_switching_full_screen_font_size'))
               .backgroundColor($r('app.string.video_screen_direction_switching_full_screen_color'))
               .width($r('app.integer.video_screen_direction_switching_full_screen_width'))
