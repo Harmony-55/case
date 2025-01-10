@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 import { SearchComponent } from 'searchcomponent/Index';
-import { DynamicsRouter, NavMode, DEFAULT_WINDOW_SIZE, FoldableRouter } from 'routermodule/Index';
+import { DynamicsRouter, NavMode, FoldableRouter } from 'routermodule/Index';
 import { FunctionalScenes, SceneModuleInfo } from 'functionalscenes/Index';
 import { GlobalStateDialog, GlobalStateDialogManager } from 'utils/Index';
 import { waterFlowData } from '../data/WaterFlowData';
@@ -44,6 +44,8 @@ export const FULL_SCREEN_ROUTE = ['foldablescreencases/MusicPlayerPage', 'mediaf
   'multimodaltransion/HalfModalWindow', 'customscan/CustomScanPage', 'videocache/VideoCacheView',
   'videoscreendirectionswitching/VideoScreenDirectionSwitching', 'collapsemenu/ArticleWebComponent',
   'bluetooth/HeartRate', 'videocreategif/VideoPlayPage']; // 需要全屏的路由信息
+
+const FULL_SCREEN_COMPONENT: string[] = ['danmakuplayer/DanmakuVideoDemo', 'toolbox/ToolBoxComponent'];
 
 const LAYOUT_WEIGHT: number = 1; // layoutWeight值
 let storage = LocalStorage.getShared(); // 从卡片处点击时获取的LocalStorage
@@ -95,6 +97,7 @@ struct EntryView {
   private readonly OPEN_EMULATOR_TOAST_DURATION: number = 2000; // 模拟器打开应用toast提示时长
   private isFoldable: boolean = false; // 是否为折叠屏
 
+
   aboutToAppear(): void {
     this.onWindowSizeChange()
     // 存储初始数据用于搜索筛选
@@ -128,21 +131,7 @@ struct EntryView {
     }
   }
 
-  async getWindowAvoidArea() {
-    let context = getContext() as common.UIAbilityContext
-    const mainWindow = await window.getLastWindow(context);
-    const avoidAreaSys = mainWindow.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM);
-    const avoidAreaBottom = mainWindow.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR);
-    this.avoidAreaTop = avoidAreaSys.topRect.height;
-    this.avoidAreaBottom = avoidAreaBottom.bottomRect.height;
-    AppStorage.setOrCreate('avoidAreaTop', avoidAreaSys.topRect.height);
-    AppStorage.setOrCreate('avoidAreaBottom', avoidAreaBottom.bottomRect.height);
-    AppStorage.setOrCreate('avoidAreaTopToModule', avoidAreaSys.topRect.height);
-    AppStorage.setOrCreate('avoidAreaBottomToModule', avoidAreaBottom.bottomRect.height);
-  }
-
   onPageShow(): void {
-    this.getWindowAvoidArea()
     let shareImageUri: string | undefined = AppStorage.get('imageUri');
     if (shareImageUri !== '' && shareImageUri !== undefined) {
       if (DynamicsRouter.appRouterStack.find(item => (item.name === 'shareimagepage/ShareImagePage')) === undefined) {
@@ -259,10 +248,13 @@ struct EntryView {
 
   // 屏幕尺寸发生改变时触发navMode改变
   onWindowSizeChange() {
-    if (this.currentBreakpoint === BreakpointConstants.BREAKPOINT_SM) {
-      this.navMode = NavMode.HomePageMode;
-    } else {
-      this.navMode = NavMode.FoldMode;
+    if (DynamicsRouter.appRouterStack.length > 1 &&
+      !FULL_SCREEN_COMPONENT.includes(DynamicsRouter.appRouterStack[1].name)) {
+      if (this.currentBreakpoint === BreakpointConstants.BREAKPOINT_SM) {
+        this.navMode = NavMode.HomePageMode;
+      } else {
+        this.navMode = NavMode.FoldMode;
+      }
     }
   }
 
@@ -417,7 +409,6 @@ struct EntryView {
                 emitter.emit(innerEvent);
                 return;
               }
-              this.getWindowAvoidArea();
               DynamicsRouter.popAppRouter();
             })
             .justifyContent(FlexAlign.Center)
