@@ -1731,22 +1731,2369 @@
       {
         "typeInfo": {
           "typeName": "animation",
-          "typeDesc": "动效",
-          "typeDetail": "动画效果"
+          "typeDesc": "",
+          "typeDetail": ""
         },
         "repositoriesInfoList": [
           {
-            "name": "自定义视图实现Tab效果",
-            "id": "151",
-            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/customanimationtabs.gif",
-            "description": "CustomAnimationTab 实现自定义动效tab组件，跟随手势滑动、点击等交互事件产生对应动效。",
+            "name": "lottie",
+            "id": "1",
+            "image": "",
+            "description": "Lottie is an animation library for OpenHarmony that parses Adobe After Effects animations, exported as JSON files with Bodymovin, and renders them natively on mobile devices.",
             "codeInfo": {
-              "insertCode": "CustomAnimationTab({\n  tabsInfo: this.tabsInfo,\n  indicatorBarAttribute: this.indicatorBarAttribute,\n  tabBarAttribute: this.tabBarAttribute,\n  animationAttribute: this.animationAttribute,\n  tabController: this.tabController,\n  scroller: this.scroller,\n})",
-              "importCode": "import { CustomAnimationTab } from '@ohos-cases/custom_animation_tab';",
-              "dependenciesName": "@ohos-cases/custom_animation_tab",
+              "insertCode": "Canvas(this.politeChickyController)\n        .width(150)\n        .height(150)\n        .backgroundColor(\"#46B1E3\")\n        .borderRadius(12)\n        .onReady(() => {\n          // TODO:知识点:必须要Canvas组件初始化之后才能执行lottie.loadAnimation方法去加载动画。\n          this.initAnimation();\n        })\n        .onClick(() => {\n          this.animateItem?.goToAndPlay(0);\n        })",
+              "importCode": "import lottie, { AnimationItem } from '@ohos/lottie';",
+              "dependenciesName": "@ohos/lottie",
+              "dependenciesVersion": "2.0.14",
+              "codeAnnotation": "/**\n       * 功能描述：Lottie is an animation library for OpenHarmony that parses Adobe After Effects animations, exported as JSON files with Bodymovin, and renders them natively on mobile devices.\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Flottie\n       */",
+              "napi": false,
+              "permissions":[
+                "ohos.permission.INTERNET"
+              ],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"// TODO:知识点:页面销毁时需要调用lottie的资源回收\n    if (this.animateItem !== undefined) {\n      this.animateItem.destroy();\n    }",
+                "methodName":"aboutToDisappear"
+              },
+                {
+                  "fileType":2,
+                  "methodPosition":0,
+                  "code":"private politeChickyController: CanvasRenderingContext2D = new CanvasRenderingContext2D(); // CanvasRenderingContext2D对象\n  private politeChicky: string = 'politeChicky'; // 动画名称\n  private politeChickyPath: string = '请填入lottie动画资源文件路径'; // hap包内动画资源文件路径，仅支持json格式\n  private animateItem: AnimationItem | undefined = undefined; // 初始化loadAnimation接口的返回对象\n/**\n   * 加载动画\n   * @param autoplay 控制动画是否自动播放参数\n   */\n   initAnimation() {\n     // TODO:知识点:lottie.loadAnimation将json数据生成动画\n     this.animateItem = lottie.loadAnimation({\n       container: this.politeChickyController,\n       renderer: 'canvas',\n       loop: false,\n       autoplay: false,\n       name: this.politeChicky,\n       path: this.politeChickyPath,\n       initialSegment: [60, 120]\n     })\n   }\n ",
+                  "methodName":""
+                }
+              ]
+            }
+          },
+          {
+            "name": "ImageKnife",
+            "id": "2",
+            "image": "",
+            "description": "专门为OpenHarmony打造的一款图像加载缓存库，致力于更高效、更轻便、更简单。",
+            "codeInfo": {
+              "insertCode": "ImageKnifeComponent({\n  imageKnifeOption: new ImageKnifeOption({\n    loadSrc: \"https://www.openharmony.cn/_nuxt/img/logo.dcf95b3.png\",\n    objectFit: ImageFit.Auto\n  })\n}).width(100).height(100)",
+              "importCode": "import { ImageKnifeComponent ,ImageKnifeOption} from '@ohos/imageknife';",
+              "dependenciesName": "@ohos/imageknife",
+              "dependenciesVersion": "3.1.0",
+              "codeAnnotation": "/**\n       * 功能描述：专门为OpenHarmony打造的一款图像加载缓存库，致力于更高效、更轻便、更简单。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fimageknife\n       */",
+              "napi": false,
+              "permissions":[
+                "ohos.permission.INTERNET"
+              ],
+              "extraInfos":[]
+            }
+          },
+          {
+            "name": "MMKV for HarmonyOS NEXT",
+            "id": "3",
+            "image": "",
+            "description": "MMKV is an efficient, small, easy-to-use mobile key-value storage framework used in the WeChat application. It's now available on HarmonyOS NEXT.",
+            "codeInfo": {
+              "insertCode": "",
+              "importCode": "import { MMKV } from '@tencent/mmkv';",
+              "dependenciesName": "@tencent/mmkv",
+              "dependenciesVersion": "2.0.1",
+              "codeAnnotation": "/**\n       * 功能描述：MMKV is an efficient, small, easy-to-use mobile key-value storage framework used in the WeChat application. It's now available on HarmonyOS NEXT.\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@tencent%2Fmmkv\n       */",
+              "napi": false,
+              "extraInfos":[
+                {
+                  "fileType":1,
+                  "methodPosition":0,
+                  "code":"let appCtx = this.context.getApplicationContext();\n    let mmkvRootDir = MMKV.initialize(appCtx);\n    console.info('mmkv rootDir: ', mmkvRootDir);",
+                  "methodName":"onCreate"
+                },{
+                  "fileType":1,
+                  "methodPosition":0,
+                  "code":"import { MMKV } from '@tencent/mmkv';",
+                  "methodName":""
+                },
+                {
+                  "fileType":2,
+                  "methodPosition":0,
+                  "code":"let mmkv = MMKV.defaultMMKV();\nmmkv.encodeBool('bool', true);\nconsole.info('bool = ', mmkv.decodeBool('bool'));",
+                  "methodName":"aboutToAppear"
+                }
+              ]
+            }
+          },
+          {
+            "name": "crypto-js",
+            "id": "4",
+            "image": "",
+            "description": "本软件是移植开源软件 crypto-js 源码在OpenHarmony上进行功能适配，在OpenHarmony上已支持原库crypto-js的功能，目前crypto-js已支持的算法有：MD5、SHA-1、SHA-256、HMAC、HMAC-MD5、HMAC-SHA1、HMAC-SHA256、PBKDF2、AES、RC4、DES等。",
+            "codeInfo": {
+              "insertCode": "",
+              "importCode": "import { CryptoJS } from '@ohos/crypto-js';",
+              "dependenciesName": "@ohos/crypto-js",
+              "dependenciesVersion": "2.0.4",
+              "codeAnnotation": "/**\n       * 功能描述：本软件是移植开源软件 crypto-js 源码在OpenHarmony上进行功能适配，在OpenHarmony上已支持原库crypto-js的功能，目前crypto-js已支持的算法有：MD5、SHA-1、SHA-256、HMAC、HMAC-MD5、HMAC-SHA1、HMAC-SHA256、PBKDF2、AES、RC4、DES等。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fcrypto-js\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[
+                {
+                  "fileType":2,
+                  "methodPosition":0,
+                  "code":"let hash: CryptoJS.lib.WordArray = CryptoJS.MD5(\"123456\");\nlet key: string = 'secret key 1234';\n// 在需要使用AES加密的业务逻辑，调用AES加密\nlet encrypted: string = CryptoJS.AES.encrypt('hello world', key).toString();\n// 在需要把上面的加密块解密的业务逻辑，调用AES解密，注意key必须相同\nlet decrypted: CryptoJS.lib.WordArray = CryptoJS.AES.decrypt(encrypted, key);",
+                  "methodName":"aboutToAppear"
+                }
+              ]
+            }
+          },
+          {
+            "name": "Axios",
+            "id": "5",
+            "image": "",
+            "description": "Axios is a promise-based network request library that runs in Node.js and browsers. By adapting Axios v1.3.4, this library works with OpenHarmony while retaining the following features inherent in Axios.",
+            "codeInfo": {
+              "insertCode": "",
+              "importCode": "import axios, { Axios,AxiosResponse,AxiosError } from '@ohos/axios';",
+              "dependenciesName": "@ohos/axios",
+              "dependenciesVersion": "2.2.4",
+              "codeAnnotation": "/**\n       * 功能描述：Axios is a promise-based network request library that runs in Node.js and browsers. By adapting Axios v1.3.4, this library works with OpenHarmony while retaining the following features inherent in Axios.\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Faxios\n       */",
+              "napi": false,
+              "permissions":[
+                "ohos.permission.INTERNET"
+              ],
+              "extraInfos":[
+                {
+                  "fileType":2,
+                  "methodPosition":0,
+                  "code":"// Send a GET request.\naxios<string, AxiosResponse<string>, null>({\n  method: 'get',\n  url: 'https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Faxios'\n}).then((res: AxiosResponse) => {\n  console.info('result:' + JSON.stringify(res.data));\n}).catch((error: AxiosError) => {\n  console.error(error.message);\n})",
+                  "methodName":"aboutToAppear"
+                }
+              ]
+            }
+          },
+          {
+            "name": "PullToRefresh",
+            "id": "6",
+            "image": "",
+            "description": "PullToRefresh is an OpenHarmony UI component which allows users to pull down on a list or a page to trigger a refresh action and pull up to trigger a load action. You can set built-in animation properties, customize animations, and use lazyForEarch data as the data source.",
+            "codeInfo": {
+              "insertCode": "PullToRefresh({\n        // (Mandatory) Data source of the list component.\n        data: $data,\n        // (Mandatory) List or grid component in the main layout.\n        scroller: this.scroller,\n        // (Mandatory) Custom list or grid view.\n        customList: () => {\n          // A UI method decorated by @Builder.\n          this.getListView();\n        },\n        // (Optional) Callback used to handle the pull-down refresh action.\n        onRefresh: () => {\n          return new Promise<string>((resolve, reject) => {\n            // Simulate a network request operation. When data is obtained 2 seconds after the network request, inform the component to refresh the list data.\n            setTimeout(() => {\n              resolve('Refresh successful');\n              this.data = [...this.dataNumbers];\n            }, 2000);\n          });\n        },\n        // (Optional) Callback used to handle the pull-up loading action.\n        onLoadMore: () => {\n          return new Promise<string>((resolve, reject) => {\n            // Simulate a network request operation. When data is obtained 2 seconds after the network request, inform the component to update the list data.\n            setTimeout(() => {\n              resolve('');\n              this.data.push(\"Added items\" + this.data.length);\n            }, 2000);\n          });\n        },\n        customLoad: null,\n        customRefresh: null,\n      })",
+              "importCode": "import { PullToRefresh } from '@ohos/pulltorefresh';",
+              "dependenciesName": "@ohos/pulltorefresh",
+              "dependenciesVersion": "2.1.1",
+              "codeAnnotation": "/**\n       * 功能描述：PullToRefresh is an OpenHarmony UI component which allows users to pull down on a list or a page to trigger a refresh action and pull up to trigger a load action. You can set built-in animation properties, customize animations, and use lazyForEarch data as the data source.\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Faxios\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[
+                {
+                  "fileType":2,
+                  "methodPosition":0,
+                  "code":"private scroller: Scroller = new Scroller();\n  @State data: string[] = [];\n  private dataNumbers: string[] =\n    ['Item 1', 'Item 2', 'Item 3', 'Item 4', 'Item 5', 'Item 6', 'Item 7', 'Item 8', 'Item 9', 'Item 10'];\n\n  @Builder\n  private getListView() {\n    List({ space: 20, scroller: this.scroller }) {\n      ForEach(this.data, (item: string) => {\n        ListItem() {\n          Text(item)\n            .width('100%')\n            .height(150)\n            .fontSize(20)\n            .textAlign(TextAlign.Center)\n            .backgroundColor('#95efd2')\n        }\n      })\n    }\n    .backgroundColor('#eeeeee')\n    .divider({ strokeWidth: 1, color: 0x222222 })\n    .edgeEffect(EdgeEffect.None) // 必须设置列表为滑动到边缘无效果\n  }",
+                  "methodName":""
+                }
+              ]
+            }
+          },
+          {
+            "name": "gpu_transform",
+            "id": "7",
+            "image": "",
+            "description": "该module通过获取图片的buffer数据，使用openGL、着色器（Shader），操作GPU，达到图片滤波器的效果。",
+            "codeInfo": {
+              "insertCode": "",
+              "importCode": "import { GPUImageVignetterFilter } from '@ohos/gpu_transform';\nimport { image } from '@kit.ImageKit';",
+              "dependenciesName": "@ohos/gpu_transform",
+              "dependenciesVersion": "1.0.4",
+              "codeAnnotation": "/**\n       * 功能描述：该module通过获取图片的buffer数据，使用openGL、着色器（Shader），操作GPU，达到图片滤波器的效果。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fgpu_transform\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[
+                {
+                  "fileType":2,
+                  "methodPosition":0,
+                  "code":"let imageSource: image.ImageSource = image.createImageSource(\"替换为本地沙箱文件路径\");\n    let bitmap: image.PixelMap = imageSource.createPixelMapSync();\n    //获取像素点数据\n    let bufferData: ArrayBuffer = new ArrayBuffer(bitmap.getPixelBytesNumber());\n    bitmap.readPixelsToBufferSync(bufferData);\n    // 使用GPUImageVignetterFilter过滤器\n    let filter = new GPUImageVignetterFilter();\n    filter.setImageData(bufferData, this.targetWidth, this.targetHeight);\n    //获取经过gpu处理的像素点数据\n    let buf =await filter.getPixelMapBuf(0, 0, this.targetWidth, this.targetHeight);\n    //像素点数据写入\n    bitmap.writeBufferToPixels(buf);",
+                  "methodName":"aboutToAppear"
+                },
+                {
+                  "fileType":2,
+                  "methodPosition":0,
+                  "code":"private targetWidth: number = 100;\n  private targetHeight: number = 100;",
+                  "methodName":""
+                }
+              ]
+            }
+          },
+          {
+            "name": "AGConnect Core SDK for HarmonyOS",
+            "id": "8",
+            "image": "",
+            "description": "AppGalleryConnect Core 是AGC业务的基础核心SDK，提供以下能力：\n提供AGC 上层业务SDK(Serverless、增长类服务)初始化\n提供读取agconnect-services.json配置文件的接口\n提供AAID获取接口\n提供对接AGC端侧网关的能力，SDK提供接口获取网关的认证凭据。",
+            "codeInfo": {
+              "insertCode": "",
+              "importCode": "import { getString ,getRegion,getClientSecret,getApiKey,getAaid ,getToken } from \"@hw-agconnect/hmcore\";",
+              "dependenciesName": "@hw-agconnect/hmcore",
+              "dependenciesVersion": "1.0.2",
+              "codeAnnotation": "/**\n       * 功能描述：AppGalleryConnect Core 是AGC业务的基础核心SDK，提供以下能力：\n       * 提供AGC 上层业务SDK(Serverless、增长类服务)初始化\n       * 提供读取agconnect-services.json配置文件的接口\n       * 提供AAID获取接口\n       * 提供对接AGC端侧网关的能力，SDK提供接口获取网关的认证凭据。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fgpu_transform\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[
+                {
+                  "fileType":1,
+                  "methodPosition":0,
+                  "code":"//请确认agconnect-services.json文件是否存在，文件位置不做约束，由开发者自行导入\n   initialize(this.context, json);",
+                  "methodName":"onCreate"
+                },
+                {
+                  "fileType":1,
+                  "methodPosition":0,
+                  "code":"import { initialize } from \"@hw-agconnect/hmcore\";\n// 导入你在AGC网站上下载的agconnect-services.json文件\nimport json from '../agconnect-services.json';",
+                  "methodName":""
+                },
+                {
+                  "fileType":2,
+                  "methodPosition":0,
+                  "code":"//采用通用方法获取\nlet client_id:string = getString('/client/client_id');\n// 直接通过SDK提供的方法获取\nlet region = getRegion();\n// 获取agconnect-services.json中的加密数据\nlet clientSecret = await getClientSecret();\nlet apiKey = await getApiKey();\n// SDK完成初始化后，获取AAID\nlet aaid = await getAaid();\n// 获取AGC网关的认证凭据\nlet token = await getToken();",
+                  "methodName":"aboutToAppear"
+                }
+              ]
+            }
+          },
+          {
+            "name": "Refresh",
+            "id": "9",
+            "image": "",
+            "description": "一款简单，高效的上拉下拉刷新组件，支持列表、网格、瀑布流、支持各种任意组件刷新，支持侧滑删除、条目吸顶，下滑二楼等功能。",
+            "codeInfo": {
+              "insertCode": "ListView({\n  lazyDataSource: this.dataSource,\n  itemLayout: (item, index) => this.itemLayout(item, index), //条目布局\n  controller: this.controller, //控制器，负责关闭下拉和上拉\n  onRefresh: () => {\n    //下拉刷新\n    //数据懒加载使用：\n    //0、数据初始化，this.dataSource.initData()\n    // 1、数组数据添加，this.dataSource.pushDataArray()，\n    // 2、单个数据添加，this.dataSource.pushData()\n    this.controller.finishRefresh() //关闭下拉刷新，在数据请求回后进行关闭\n  },\n  onLoadMore: () => {\n    //上拉加载\n    //数据懒加载使用：1、数组数据添加，this.dataSource.pushDataArray()，2、单个数据添加，this.dataSource.pushData()\n    this.controller.finishLoadMore() //关闭上拉加载,在数据请求回后进行关闭\n  }\n})\nGridView({\n  lazyDataSource: this.dataSource,\n  itemLayout: (item, index) => this.itemLayout(item, index), //条目布局\n  controller: this.controller, //控制器，负责关闭下拉和上拉\n  onRefresh: () => {\n    //下拉刷新\n    //数据懒加载使用：1、数组数据添加，this.dataSource.pushDataArray()，2、单个数据添加，this.dataSource.pushData()\n    this.controller.finishRefresh() //关闭下拉刷新，在数据请求回后进行关闭\n  },\n  onLoadMore: () => {\n    //上拉加载\n    //数据懒加载使用：1、数组数据添加，this.dataSource.pushDataArray()，2、单个数据添加，this.dataSource.pushData()\n    this.controller.finishLoadMore() //关闭上拉加载,在数据请求回后进行关闭\n  }\n})",
+              "importCode": "import {GridView, ListView, RefreshController, RefreshDataSource } from '@abner/refresh';",
+              "dependenciesName": "@abner/refresh",
+              "dependenciesVersion": "1.3.8",
+              "codeAnnotation": "/**\n       * 功能描述：一款简单，高效的上拉下拉刷新组件，支持列表、网格、瀑布流、支持各种任意组件刷新，支持侧滑删除、条目吸顶，下滑二楼等功能。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@abner%2Frefresh\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[
+                {
+                  "fileType":2,
+                  "methodPosition":0,
+                  "code":"/**\n * Author:AbnerMing\n * Describe:条目布局\n * @param item  数据对象\n * @param index  数据索引\n */\n@Builder\nitemLayout(item: Object, index: number): void {\n  //条目视图，任意组件\n}",
+                  "methodName":""
+                },{
+                  "fileType":2,
+                  "methodPosition":0,
+                  "code":"controller: RefreshController = new RefreshController() //刷新控制器，声明全局变量\ndataSource: RefreshDataSource = new RefreshDataSource()//数据懒加载操作对象，执行数据增删改查",
+                  "methodName":""
+                }
+              ]
+            }
+          },
+          {
+            "name": "httpclient",
+            "id": "10",
+            "image": "",
+            "description": "HTTP是现代应用程序通过网络交换数据和媒体的的主要方式。httpclient是OpenHarmony 里一个高效执行的HTTP客户端，使用它可使您的内容加载更快，并节省您的流量。httpclient以人们耳熟能详的OKHTTP为基础，整合android-async-http，AutobahnAndroid，OkGo等库的功能特性，致力于在OpenHarmony 打造一款高效易用，功能全面的网络请求库。",
+            "codeInfo": {
+              "insertCode": "",
+              "importCode": "import {Response, HttpClient,TimeUnit ,Request,Logger} from '@ohos/httpclient';",
+              "dependenciesName": "@ohos/httpclient",
+              "dependenciesVersion": "2.0.4",
+              "codeAnnotation": "/**\n       * 功能描述：HTTP是现代应用程序通过网络交换数据和媒体的的主要方式。httpclient是OpenHarmony 里一个高效执行的HTTP客户端，使用它可使您的内容加载更快，并节省您的流量。httpclient以人们耳熟能详的OKHTTP为基础，整合android-async-http，AutobahnAndroid，OkGo等库的功能特性，致力于在OpenHarmony 打造一款高效易用，功能全面的网络请求库。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fhttpclient\n       */",
+              "napi": false,
+              "permissions":["ohos.permission.INTERNET","ohos.permission.GET_NETWORK_INFO"],
+              "extraInfos":[
+                {
+                  "fileType":2,
+                  "methodPosition":0,
+                  "code":"let status: string = '' // 响应码\n    let content: string | Object | ArrayBuffer = '' // 响应内容\n    let client: HttpClient = new HttpClient.Builder()\n      .setConnectTimeout(10, TimeUnit.SECONDS)\n      .setReadTimeout(10, TimeUnit.SECONDS)\n      .setWriteTimeout(10, TimeUnit.SECONDS)\n      .build();\n    let request: Request = new Request.Builder()\n      .get(\"https://postman-echo.com/get?foo1=bar1&foo2=bar2\")\n      .addHeader(\"Content-Type\", \"application/json\")\n      .params(\"testKey1\",\"testValue1\")\n      .build();\n    // 发起请求\n    client.newCall(request).enqueue((result: Response) => {\n      if (result) {\n        status = result.responseCode.toString();\n      }\n      if (result.result) {\n        content = result.result;\n      } else {\n        content = JSON.stringify(result);\n      }\n      Logger.info(\"onComplete -> Status : \" + status);\n      Logger.info(\"onComplete -> Content : \" + JSON.stringify(content));\n    }, (error: ESObject) => {\n      status = error.code.toString();\n      content = error.data;\n      Logger.info(\"onError -> Error : \" + content);\n    });",
+                  "methodName":"aboutToAppear"
+                }
+              ]
+            }
+          },
+          {
+            "name": "zxing",
+            "id": "11",
+            "image": "",
+            "description": "zxing是一个解析/生成一维码/二维码的库。",
+            "codeInfo": {
+              "insertCode": "",
+              "importCode": "import {MultiFormatReader, BarcodeFormat, DecodeHintType, RGBLuminanceSource, BinaryBitmap, HybridBinarizer , MultiFormatWriter, BitMatrix, ZXingStringEncoding, EncodeHintType} from \"@ohos/zxing\";\nimport { image } from \"@kit.ImageKit\";",
+              "dependenciesName": "@ohos/zxing",
+              "dependenciesVersion": "2.1.0",
+              "codeAnnotation": "/**\n       * 功能描述：zxing是一个解析/生成一维码/二维码的库。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fzxing\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[
+                {
+                  "fileType":2,
+                  "methodPosition":0,
+                  "code":"let width: number = 100;\n    let height: number = 100;\n    // 解码（二维码转数据）\n    const hints: Map<DecodeHintType, BarcodeFormat[]> = new Map();\n    const formats = [BarcodeFormat.QR_CODE];\n    hints.set(DecodeHintType.POSSIBLE_FORMATS, formats);\n    const reader = new MultiFormatReader();\n    reader.setHints(hints);\n    let pic:image.PixelMap = image.createImageSource(\"替换为二维码图片路径\").createPixelMapSync();\n    let num:number = pic.getPixelBytesNumber();\n    let arrayBuffer: ArrayBuffer = new ArrayBuffer(num);\n    const luminances = new Int32Array(arrayBuffer);\n    const luminanceSource = new RGBLuminanceSource(luminances, width, height);\n    const binaryBitmap = new BinaryBitmap(new HybridBinarizer(luminanceSource));\n    let result = reader.decode(binaryBitmap);\n    let text = result.getText();\n    // 编码（数据转二维码）\n    let content: string = \"123456\";\n    const encodeHintTypeMap: Map<EncodeHintType, number> = new Map();\n    //设置二维码边空白的宽度\n    encodeHintTypeMap.set(EncodeHintType.MARGIN, 0);\n    const writer: MultiFormatWriter = new MultiFormatWriter();\n    let matrix: BitMatrix = writer.encode(content, BarcodeFormat.QR_CODE, width, height, encodeHintTypeMap);",
+                  "methodName":"aboutToAppear"
+                }
+              ]
+            }
+          },
+          {
+            "name": "ohos-svg",
+            "id": "12",
+            "image": "",
+            "description": "ohos-svg is used to parse and render SVG images on pages. This project supports most SVG 1.1 specifications, including basic shape, path, text, style, and gradient, and can render most standard SVG images. It features good performance and low memory usage.",
+            "codeInfo": {
+              "insertCode": "SVGImageView({ model: this.model })",
+              "importCode": "import { SVGImageView } from '@ohos/svg';",
+              "dependenciesName": "@ohos/svg",
+              "dependenciesVersion": "2.2.1",
+              "codeAnnotation": "/**\n       * 功能描述：ohos-svg is used to parse and render SVG images on pages. This project supports most SVG 1.1 specifications, including basic shape, path, text, style, and gradient, and can render most standard SVG images. It features good performance and low memory usage.\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fsvg\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[
+                {
+                  "fileType":1,
+                  "methodPosition":0,
+                  "code":"GlobalContext.getContext().setObject(\"context\", this.context);",
+                  "methodName":"onCreate"
+                },
+                {
+                  "fileType":1,
+                  "methodPosition":0,
+                  "code":"import { GlobalContext } from '@ohos/svg/src/main/ets/components/GlobalContext';",
+                  "methodName":""
+                },
+                {
+                  "fileType":2,
+                  "methodPosition":0,
+                  "code":"model: SVGImageView.SVGImageViewModel = new SVGImageView.SVGImageViewModel();",
+                  "methodName":""
+                }
+              ]
+            }
+          },
+          {
+            "name": "DiskLruCache",
+            "id": "13",
+            "image": "",
+            "description": "专门为OpenHarmony打造的一款磁盘缓存库，通过LRU算法进行磁盘数据存取。",
+            "codeInfo": {
+              "insertCode": "",
+              "importCode": "import { DiskLruCache } from '@ohos/disklrucache';\nimport fs from '@ohos.file.fs';",
+              "dependenciesName": "@ohos/disklrucache",
+              "dependenciesVersion": "2.0.2",
+              "codeAnnotation": "/**\n       * 功能描述：专门为OpenHarmony打造的一款磁盘缓存库，通过LRU算法进行磁盘数据存取。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fdisklrucache\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[
+                {
+                  "fileType":2,
+                  "methodPosition":0,
+                  "code":"// 使用应用缓存路径创建文件夹名称为diskLruCache,设置磁盘缓存大小为3M(可选参数，默认设置缓存大小为300M，最大设置不能超过300M)\nthis.testDiskLruCache = DiskLruCache.create(getContext(), 3 * 1024 * 1024)\n// 同步设置字符串缓存数据。\nlet data: string = \"Hello World Simple Example.\";\nthis.testDiskLruCache.set('test', data);\n// 同步读取字符串磁盘缓存数据。\nlet dataRead:ArrayBuffer = this.testDiskLruCache.get('test');",
+                  "methodName":"aboutToAppear"
+                },
+                {
+                  "fileType":2,
+                  "methodPosition":0,
+                  "code":"testDiskLruCache: DiskLruCache | undefined = undefined;",
+                  "methodName":""
+                }
+              ]
+            }
+          },
+          {
+            "name": "AGConnect Serverless SDK for HarmonyOS",
+            "id": "14",
+            "image": "",
+            "description": "AppGallery Connect Serverless针对应用开发领域做了深度支持。提供了主流应用平台的支持，完善的用户认证体系，以及丰富的应用领域微解决方案，可帮助开发者高效构建应用。 面向鸿蒙开发者，提供了端云一体化开发的开发体验。开发者可以在DevEco Studio中基于统一的技术栈，高效、协同地完成端、云代码的编写、调试、编译和部署，极大提高开发者构建鸿蒙应用和元服务的效率。",
+            "codeInfo": {
+              "insertCode": "",
+              "importCode": "import cloud ,{ SignInResult, VerifyCodeAction }  from '@hw-agconnect/cloud';",
+              "dependenciesName": "@hw-agconnect/cloud",
+              "dependenciesVersion": "1.0.2",
+              "codeAnnotation": "/**\n       * 功能描述：AppGallery Connect Serverless针对应用开发领域做了深度支持。提供了主流应用平台的支持，完善的用户认证体系，以及丰富的应用领域微解决方案，可帮助开发者高效构建应用。 面向鸿蒙开发者，提供了端云一体化开发的开发体验。开发者可以在DevEco Studio中基于统一的技术栈，高效、协同地完成端、云代码的编写、调试、编译和部署，极大提高开发者构建鸿蒙应用和元服务的效率。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@hw-agconnect%2Fcloud\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[
+                {
+                  "fileType":2,
+                  "methodPosition":0,
+                  "code":"async init() {\n// 申请验证码\ncloud.auth().requestVerifyCode({\n  action: VerifyCodeAction.RESET_PASSWORD,\n   lang: 'zh_CN',\n   sendInterval: 60,\n   verifyCodeType: {\n     phoneNumber: \"188********\",\n     countryCode: \"86\", \n   kind: \"phone\",\n  }\n})\n// 登录\nlet signInResult: SignInResult = await cloud.auth().signIn({\n  autoCreateUser: true,\n  credentialInfo: {\n    kind: \"phone\",\n    phoneNumber:\"188********\",\n    countryCode: \"86\",\n    verifyCode: \"验证码\"\n  }\n})\nlet user = signInResult.getUser();\ncloud.auth().getCurrentUser().then((user) => {\n  if (user == null) {\n   console.info('no user login in')\n  } else {\n  console.info('getcurrentUser success: getUid' + user.getUid())\n}\n})\n}",
+                  "methodName":""
+                },
+                {
+                  "fileType":2,
+                  "methodPosition":0,
+                  "code":"this.init();",
+                  "methodName":"aboutToAppear"
+                }
+              ]
+            }
+          },
+          {
+            "name": "ef_ui",
+            "id": "15",
+            "image": "",
+            "description": "ef_ui是eftool的UI组件相关包.封装了常用的通知、拍照、定位、预览、全局loading、toast、alert、confirm等,提供丰富的UI组件。",
+            "codeInfo": {
+              "insertCode": "",
+              "importCode": "import { Cascade, ToastUtil, TipsUtil, AuthUtil, CameraUtil } from '@yunkss/ef_ui';import { fileUri } from '@kit.CoreFileKit';import fs from '@ohos.file.fs';",
+              "dependenciesName": "@yunkss/ef_ui",
               "dependenciesVersion": "1.0.0",
-              "codeAnnotation": "/**\n       * 功能描述：CustomAnimationTab 实现自定义动效tab组件，跟随手势滑动、点击等交互事件产生对应动效。\n       * 参数介绍：tabsInfo: tab基本信息，indicatorBarAttribute: 背景条属性，tabBarAttribute: 页签条属性，animationAttribute: 动效属性，tabController： 控制器\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos-cases%2Fcustom_animation_tab\n       */",
-              "napi": false
+              "codeAnnotation": "/**\n       * 功能描述：ef_ui是eftool的UI组件相关包.封装了常用的通知、拍照、定位、预览、全局loading、toast、alert、confirm等,提供丰富的UI组件。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@yunkss%2Fef_ui\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[
+                {
+                  "fileType":2,
+                  "methodPosition":0,
+                  "code":"// 单次校验一个权限,入参为需要校验的权限\n    let result = await AuthUtil.checkPermissions('ohos.permission.APPROXIMATELY_LOCATION');\n    if (!result) {\n     //此处可调用拉起授权方法\n     ToastUtil.showToast('用户未授权~');\n    } else {\n      ToastUtil.showToast('用户已授权~');\n    }\n// picker 调起照相和录屏\n    let bufferImg = new ArrayBuffer(40960000);\n    //调起拍照\n    let res = await CameraUtil.picker();\n    if (res) {\n      //此处只是举例操作\n      let str = res.resultUri;\n      let fileUriObject = new fileUri.FileUri(str);\n      let name = fileUriObject.name;\n      let file = fs.openSync(str, fs.OpenMode.READ_ONLY);\n      fs.closeSync(file);\n    }",
+                  "methodName":"aboutToAppear"
+                }
+              ]
+            }
+          },
+          {
+            "name": "APMS Harmony SDK",
+            "id": "16",
+            "image": "",
+            "description": "自动收集鸿蒙应用崩溃、挂起、打开性能、运行性能的日志和堆栈，在AGC上生成应用质量报告。 通过质量报告，您可以观察应用程序的用户体验，并相应地改进它们。",
+            "codeInfo": {
+              "insertCode": "",
+              "importCode": "",
+              "dependenciesName": "@hw-agconnect/ohos-apms",
+              "dependenciesVersion": "1.0.0",
+              "codeAnnotation": "/**\n       * 功能描述：自动收集鸿蒙应用崩溃、挂起、打开性能、运行性能的日志和堆栈，在AGC上生成应用质量报告。 通过质量报告，您可以观察应用程序的用户体验，并相应地改进它们。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@hw-agconnect%2Fohos-apms\n       */",
+              "napi": false,
+              "permissions":["ohos.permission.GET_BUNDLE_INFO","ohos.permission.INTERNET"],
+              "extraInfos":[
+                {
+                  "fileType":1,
+                  "methodPosition":0,
+                  "code":"import { APMS } from '@hw-agconnect/ohos-apms';\n//导入您在AGC网站上下载的agconnect-services.json文件\nimport json from \"../XXX/agconnect-services.json\";",
+                  "methodName":""
+                },
+                {
+                  "fileType":1,
+                  "methodPosition":0,
+                  "code":"// 初始化\nAPMS.getInstance().start(this.context, json);\n// 自定义用户标识\nAPMS.getInstance().setUserIdentifier(\"自定义用户标识\");\n// 启动APMS\nAPMS.getInstance().setAPMSEnable(true);",
+                  "methodName":"onCreate"
+                }
+              ]
+            }
+          },
+          {
+            "name": "pinyin4js",
+            "id": "17",
+            "image": "",
+            "description": "适配了OpenHarmony的一款汉字转拼音的Javascript开源库，零依赖，词库灵活导入、打包，准确、完善的字库，拼音转换速度快，多拼音格式输出支持，常见多音字识别，简繁体中文转换，支持添加自定义字典。",
+            "codeInfo": {
+              "insertCode": "",
+              "importCode": "import {pinyin4js} from '@ohos/pinyin4js';",
+              "dependenciesName": "@ohos/pinyin4js",
+              "dependenciesVersion": "2.0.0",
+              "codeAnnotation": "/**\n       * 功能描述：适配了OpenHarmony的一款汉字转拼音的Javascript开源库，零依赖，词库灵活导入、打包，准确、完善的字库，拼音转换速度快，多拼音格式输出支持，常见多音字识别，简繁体中文转换，支持添加自定义字典。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fpinyin4js\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[
+                {
+                  "fileType":2,
+                  "methodPosition":0,
+                  "code":"// more detail methods in test\n    // WITH_TONE_NUMBER--数字代表声调，WITHOUT_TONE--不带声调，WITH_TONE_MARK--带声调\n    // output: xià#mén#nǐ#hǎo#dà#shà#xià#mén\n    console.info(\"00771-\" + pinyin4js.convertToPinyinString('校对', '#', pinyin4js.WITH_TONE_MARK));\n    console.info(\"00771-\" + pinyin4js.convertToPinyinString('學校', '#', pinyin4js.WITH_TONE_MARK));\n    console.info(\"00772-\" + pinyin4js.convertToPinyinString('厦门你好大厦厦门', '#', pinyin4js.WITHOUT_TONE));\n    // 首字母风格\n    // output: xmnhdsxm\n    console.info(\"00773-\" + pinyin4js.convertToPinyinString('厦门你好大厦厦门', '', pinyin4js.FIRST_LETTER));\n// 繁体转简体\n    console.info(\"00775-\" + pinyin4js.convertToSimplifiedChinese('歲月時光'));\n    // 简体转繁体\n    console.info(\"00776-\" + pinyin4js.convertToTraditionalChinese('岁月时光'));",
+                  "methodName":"aboutToAppear"
+                }
+              ]
+            }
+          },
+          {
+            "name": "mcCharts",
+            "id": "18",
+            "image": "",
+            "description": "mcCharts(莓创图表)是McUI提供的一款开箱即用的图表工具库。作为HarmonyOS一款开源的图表组件库，组件库将会提供以下图表：折线图、柱状图、饼图、散点图、雷达图等等。 并提供了配套的设计资源，充分满足可定制化的需求。",
+            "codeInfo": {
+              "insertCode": "McLineChart({\n            options: this.seriesOption\n          })",
+              "importCode": "import { McLineChart, Options } from '@mcui/mccharts';",
+              "dependenciesName": "@mcui/mccharts",
+              "dependenciesVersion": "2.8.4",
+              "codeAnnotation": "/**\n       * 功能描述：mcCharts(莓创图表)是McUI提供的一款开箱即用的图表工具库。作为HarmonyOS一款开源的图表组件库，组件库将会提供以下图表：折线图、柱状图、饼图、散点图、雷达图等等。 并提供了配套的设计资源，充分满足可定制化的需求。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@mcui%2Fmccharts\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[
+                {
+                  "fileType":2,
+                  "methodPosition":0,
+                  "code":"setTimeout(() => {\n          // 传递需要修改的属性与数值，不需要全部传\n          this.seriesOption.setVal({\n            series:[\n                {\n                  name:'最高气温',\n                  data:[110, 110, 150, 130, 120, 190, 100]\n                }\n            ]\n          })\n        }, 2000)",
+                  "methodName":"aboutToAppear"
+                },
+                {
+                  "fileType":2,
+                  "methodPosition":0,
+                  "code":"// 初始化数据\n    @State seriesOption: Options = new Options({\n      xAxis:{\n        data:['周一','周二','周三','周四','周五','周六','周日']\n      },\n      yAxis:{\n        name:'温度'\n      },\n      series:[\n        {\n          name:'最高气温',\n          data:[11, 11, 15, 13, 12, 130, 10]\n        },\n        {\n          name:'最低气温',\n          data:[1, -20, 2, 5, 3, 2, 0]\n        }\n      ]\n    })",
+                  "methodName":""
+                }
+              ]
+            }
+          },
+          {
+            "name": "cjcalendar",
+            "id": "19",
+            "image": "",
+            "description": "cjcalendar 是一款日常开发常用的日历组件，内部集成常规、单选、时间范围选择、多选、自定义日期每项显示等。",
+            "codeInfo": {
+              "insertCode": "CJCalendar()",
+              "importCode": "import { CJCalendar } from 'cjcalendar';",
+              "dependenciesName": "cjcalendar",
+              "dependenciesVersion": "2.2.6",
+              "codeAnnotation": "/**\n       * 功能描述：cjcalendar 是一款日常开发常用的日历组件，内部集成常规、单选、时间范围选择、多选、自定义日期每项显示等。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/cjcalendar\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[]
+            }
+          },
+          {
+            "name": "LoadingDialog",
+            "id": "20",
+            "image": "",
+            "description": "简单易用的 Harmony LoadingDialog。",
+            "codeInfo": {
+              "insertCode": "",
+              "importCode": "import LoadingDialog from '@lyb/loading-dialog';",
+              "dependenciesName": "@lyb/loading-dialog",
+              "dependenciesVersion": "2.1.5",
+              "codeAnnotation": "/**\n       * 功能描述：简单易用的 Harmony LoadingDialog。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@lyb%2Floading-dialog\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"LoadingDialog.showLoading({\n                msg: '这是一个loading',\n                tintColor: Color.Red,\n                textColor: Color.Yellow,\n              })",
+                "methodName":"aboutToAppear"
+              }]
+            }
+          },
+          {
+            "name": "lv-markdown-in",
+            "id": "21",
+            "image": "",
+            "description": "鸿蒙原生Markdown解析预览库，可在OpenHarmony、HarmonyOS系统运行，兼容api9（1.x.x版本）、api10及以上（2.x.x版本），支持3种内容加载模式（纯文本、资源文件、沙箱文件） ，支持html常用标签解析，致力于更便捷的OpenHarmony设备的Markdown内容解析。",
+            "codeInfo": {
+              "insertCode": "LvMarkdownIn({\n    text: \"替换为需要加载的md文本内容\", // content为文本内容\n    loadMode: \"text\", // 默认text可省略\n    loadCallBack: { // loadCallBack回调可省略\n      success(r: LMICallBack) {\n        console.log(\"luvi-markdown-in > \" + r.code, r.message)\n      },\n      fail(r: LMICallBack) {\n        console.error(\"luvi-markdown-in > \" + r.code, r.message);\n      }\n    }\n})",
+              "importCode": "import { LvMarkdownIn, LMICallBack } from '@luvi/lv-markdown-in';",
+              "dependenciesName": "@luvi/lv-markdown-in",
+              "dependenciesVersion": "2.0.12",
+              "codeAnnotation": "/**\n       * 功能描述：鸿蒙原生Markdown解析预览库，可在OpenHarmony、HarmonyOS系统运行，兼容api9（1.x.x版本）、api10及以上（2.x.x版本），支持3种内容加载模式（纯文本、资源文件、沙箱文件） ，支持html常用标签解析，致力于更便捷的OpenHarmony设备的Markdown内容解析。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@luvi%2Flv-markdown-in\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[]
+            }
+          },
+          {
+            "name": "LiveEventBus",
+            "id": "22",
+            "image": "",
+            "description": "LiveEventBus是一款消息总线，具有生命周期感知能力，支持Sticky，支持跨进程，支持跨APP发送消息。",
+            "codeInfo": {
+              "insertCode": "Column() {\n      Text('LiveEventBus Demo')\n        .fontSize(30)\n        .fontWeight(FontWeight.Bold)\n         Button('关闭All').onClick(event => {\n            //发送消息\n    LiveEventBus.get(\"KEY_TEST_CLOSE_ALL_PAGE\").post(true);\n          })\n     }",
+              "importCode": "import { LiveEventBus,Lifecycle,MState } from '@ohos/liveeventbus';",
+              "dependenciesName": "@ohos/liveeventbus",
+              "dependenciesVersion": "2.1.1",
+              "codeAnnotation": "/**\n       * 功能描述：LiveEventBus是一款消息总线，具有生命周期感知能力，支持Sticky，支持跨进程，支持跨APP发送消息。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fliveeventbus\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"this.mLifecycle.markState(MState.DESTROYED);",
+                "methodName":"aboutToDisappear"
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"//订阅消息\n  LiveEventBus\n      .get<boolean>(\"KEY_TEST_CLOSE_ALL_PAGE\")\n      .observe(this, {\n        onChanged(b:boolean) {\n        }\n      });",
+                "methodName":"aboutToAppear"
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"//创建生命周期感知对象\nprivate mLifecycle: Lifecycle= new Lifecycle(MState.STARTED);\n//生命周期感知对象\n getLifecycle(): Lifecycle{\n    return this.mLifecycle\n  }",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "AGConnect Base SDK",
+            "id": "23",
+            "image": "",
+            "description": "AGConnect Base SDK提供基础工具类的接口能力：\n哈希算法：支持MD5和SHA256\nAES加解密\n数据本地存储：支持文件和Preference。",
+            "codeInfo": {
+              "insertCode": "",
+              "importCode": "import { Hash } from \"@hw-agconnect/base-ohos\";",
+              "dependenciesName": "@hw-agconnect/base-ohos",
+              "dependenciesVersion": "1.1.2",
+              "codeAnnotation": "/**\n       * 功能描述：AGConnect Base SDK提供基础工具类的接口能力：哈希算法，支持MD5和SHA256；AES加解密；数据本地存储，支持文件和Preference。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@hw-agconnect%2Fapi-ohos\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"let str = Hash.md5(\"Hello, world!\");",
+                "methodName":"aboutToAppear"
+              }]
+            }
+          },{
+            "name": "hp-richtext",
+            "id": "24",
+            "image": "",
+            "description": "hp-richtext 是一个适用于 HarmonyOS 的富文本解析组件。",
+            "codeInfo": {
+              "insertCode": "HPRichTextV2({\n          richTextModel: this.richTextModel\n        })",
+              "importCode": "import { HPRichTextV2, RichTextOptionModelV2 } from '@ohasasugar/hp-richtext';",
+              "dependenciesName": "@ohasasugar/hp-richtext",
+              "dependenciesVersion": "3.0.4",
+              "codeAnnotation": "/**\n       * 功能描述：hp-richtext 是一个适用于 HarmonyOS 的富文本解析组件。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohasasugar%2Fhp-richtext\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"this.richTextModel.richTextOption = {\n        content: '我是 ComponentV2 的 HPRichText 组件',\n        imageProp: {\n          webp: true,\n        }\n      }",
+                "methodName":"aboutToAppear"
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"richTextModel: RichTextOptionModelV2 = new RichTextOptionModelV2();",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "Log4a",
+            "id": "25",
+            "image": "",
+            "description": "轻量、易集成、易使用，有时甚至可以不需写代码的HarmonyOS log系统，灵感来自log4j。",
+            "codeInfo": {
+              "insertCode": "",
+              "importCode": "import { LogManager, Logger } from '@pie/log4a';",
+              "dependenciesName": "@pie/log4a",
+              "dependenciesVersion": "1.5.13",
+              "codeAnnotation": "/**\n       * 功能描述：轻量、易集成、易使用，有时甚至可以不需写代码的HarmonyOS log系统，灵感来自log4j。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@pie%2Flog4a\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"const logger: Logger = LogManager.getLogger(this);\nlogger.info('log message from log4a');",
+                "methodName":"aboutToAppear"
+              }]
+            }
+          },{
+            "name": "wtr",
+            "id": "26",
+            "image": "",
+            "description": "基本快捷方法、下拉刷新、上拉加载，可自定义刷新加载风格(refresh)；加载弹框、消息弹框、成功提示、失败提示；JSON转对应模型；WTRRefresh 下拉刷新、上拉加载，支持自定义；WTRHUD 加载弹框、消息弹框；wtrhttp 系统http简单封装",
+            "codeInfo": {
+              "insertCode": "WTRRefresh({\n        controller: this.refreshController,\n        contentBuilder: (scroller: Scroller) => {\n          this.contentBuilder(scroller);\n        },\n        // 自定义刷新加载显示\n        // customHeaderBuilder:($$:WTRRefreshBuilderParam)=>{\n        //\n        // },\n        // customFooterBuilder:($$:WTRRefreshBuilderParam)=>{\n        //\n        // }\n      })\n      .layoutWeight(1)\n       //.margin({ bottom: 60 + WTR.safeTop() }) //顶部标题高度多少这里就设置多少或者用layoutWeight(1)",
+              "importCode": "import {  WTRRefresh,  WTRRefreshController,  WTRRefreshControllerOptions,  WTRRefreshState,  WTRRefreshBuilderParam,  WTR} from 'wtr';",
+              "dependenciesName": "wtr",
+              "dependenciesVersion": "1.3.8",
+              "codeAnnotation": "/**\n       * 功能描述：基本快捷方法、下拉刷新、上拉加载，可自定义刷新加载风格(refresh)；加载弹框、消息弹框、成功提示、失败提示；JSON转对应模型；WTRRefresh 下拉刷新、上拉加载，支持自定义；WTRHUD 加载弹框、消息弹框；wtrhttp 系统http简单封装\n       * README：https://ohpm.openharmony.cn/#/cn/detail/wtr\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"@State arr: Array<number> = [];\nrefreshController: WTRRefreshController = new WTRRefreshController({\n    contentEndOffset: WTR.safeBottom(), //需要和List的contentEndOffset一样\n    onRefresh: () => {\n      console.log(\"开始刷新\");\n      setTimeout(() => {\n        this.arr.reverse();\n        this.refreshController.endRefresh();\n      }, 1000)\n    },\n    onLoad: () => {\n      console.log(\"开始加载\");\n      setTimeout(() => {\n        for (let i = 0; i < 5; i++) {\n          this.arr.push(Math.round((Math.random() * 100) % 100));\n        }\n        //noMoreData 是否显示已加载全部  dataAdded数据是否已加载更多，如果没有数据增加，内容高度不变，dataAdded需要设置成false\n        this.refreshController.endLoad(false, true);\n      }, 1000)\n    }\n  })",
+                "methodName":""
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"@Builder\n  contentBuilder(scroller: Scroller) {\n    List({ scroller: scroller }) {\n      ForEach(this.arr, (item: number) => {\n        ListItem() {\n          Text(\"哈哈哈哈:\" + item)\n            .height(50)\n        }\n        .width(\"100%\")\n        .backgroundColor(item % 2 == 0 ? Color.Orange : WTR.randomColor())\n        .onClick(() => {\n          console.log(\"点击cell:\", item);\n        })\n      })\n    }\n    .width(\"100%\")\n    .height(\"100%\")\n    .contentEndOffset(WTR.safeBottom()) //需要和WTRRefreshController内的一样\n  }",
+                "methodName":""
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"setTimeout(() => {\n      this.refreshController.beginRefresh()\n    }, 500)",
+                "methodName":"onPageShow"
+              }]
+            }
+          },{
+            "name": "@open_9527/titlebar",
+            "id": "27",
+            "image": "",
+            "description": "自定义Component实现TitleBar\n支持自定义左边,中间,右边,图标,文本\n支持自定义状态栏高度,颜色\n支持自定义下划线配置\n支持全局配置属性",
+            "codeInfo": {
+              "insertCode": "TitleBarView({\n        config: this.titleBarConfig\n      })\n        .width('100%')",
+              "importCode": "import { TitleBarConfig, TitleBarView } from '@open_9527/titlebar';",
+              "dependenciesName": "@open_9527/titlebar",
+              "dependenciesVersion": "2.0.3",
+              "codeAnnotation": "/**\n       * 功能描述：自定义Component实现TitleBar，支持自定义左边,中间,右边,图标,文本；支持自定义状态栏高度,颜色；支持自定义下划线配置；支持全局配置属性\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@open_9527%2Ftitlebar\n       */",
+              "napi": true,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"this.titleBarConfig.centerTextContent = \"标题\";",
+                "methodName":"aboutToAppear"
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"@State titleBarConfig: TitleBarConfig = new TitleBarConfig();",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "lunar",
+            "id": "28",
+            "image": "",
+            "description": "lunar是一款无第三方依赖的公历(阳历)、农历(阴历、老黄历)、佛历和道历工具，支持星座、儒略日、干支、生肖、节气、节日、彭祖百忌、每日宜忌、吉神宜趋、凶煞宜忌、吉神(喜神/福神/财神/阳贵神/阴贵神)方位、胎神方位、冲煞、纳音、星宿、八字、五行、十神、建除十二值星、青龙名堂等十二神、黄道日及吉凶等。",
+            "codeInfo": {
+              "insertCode": "",
+              "importCode": "import {Solar} from 'lunar';",
+              "dependenciesName": "lunar",
+              "dependenciesVersion": "1.0.0",
+              "codeAnnotation": "/**\n       * 功能描述：lunar是一款无第三方依赖的公历(阳历)、农历(阴历、老黄历)、佛历和道历工具，支持星座、儒略日、干支、生肖、节气、节日、彭祖百忌、每日宜忌、吉神宜趋、凶煞宜忌、吉神(喜神/福神/财神/阳贵神/阴贵神)方位、胎神方位、冲煞、纳音、星宿、八字、五行、十神、建除十二值星、青龙名堂等十二神、黄道日及吉凶等。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/lunar\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"const solar: Solar = Solar.fromYmd(1986, 5, 29);\nconsole.log(solar.toFullString());\nconsole.log(solar.getLunar().toFullString());",
+                "methodName":"aboutToAppear"
+              }]
+            }
+          },{
+            "name": "materialprogressbar",
+            "id": "29",
+            "image": "",
+            "description": "MaterialProgressBar是一个自定义ProgressBar效果。本库基于 materialish-progress、 MaterialProgressBar、 SmoothProgressBar 原库进行适配，使其可以运行在 OpenHarmony，并沿用其现有用法和特性。",
+            "codeInfo": {
+              "insertCode": "MaterialProgressBar({ style: MaterialProgressStyle.MaterialHorizontal,\n           modelBuild: {\n             color: '#009688',\n             secondColor: '#9fc6c2',\n             secondProgress: 60,\n             bgColor: \"#b3ddd9\"\n           } })",
+              "importCode": "import { MaterialProgressBar , MaterialProgressStyle} from \"@ohos/materialprogressbar\";",
+              "dependenciesName": "@ohos/materialprogressbar",
+              "dependenciesVersion": "2.1.1",
+              "codeAnnotation": "/**\n       * 功能描述：MaterialProgressBar是一个自定义ProgressBar效果。本库基于 materialish-progress、 MaterialProgressBar、 SmoothProgressBar 原库进行适配，使其可以运行在 OpenHarmony，并沿用其现有用法和特性。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fmaterialprogressbar\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[]
+            }
+          },{
+            "name": "calendar",
+            "id": "30",
+            "image": "",
+            "description": "一个支持三种模式的轻量级日历组件：\n支持常规日历，全月日期、切换月份、点击反馈、标注显示、controller控制、选中样式、国际化、深色模式\n支持超级迷你日历，全月日期、当前时间\n支持单周日历，当周日期、当前时间",
+            "codeInfo": {
+              "insertCode": "HmCalendar({\n        color: '#00aa00',\n        selectedDays: [\n          { date: '2024-01-01' },\n          { date: '2024-01-10' },\n          { date: '2024-01-20' },\n        ]\n      })\n        .borderRadius(8)\n        .border({ width: 0.5, color: '#ededed' })\n        .shadow({ color: '#ededed', radius: 16 })",
+              "importCode": "import { HmCalendar } from '@ohmos/calendar';",
+              "dependenciesName": "@ohmos/calendar",
+              "dependenciesVersion": "2.1.4",
+              "codeAnnotation": "/**\n       * 功能描述：一个支持三种模式的轻量级日历组件：支持常规日历，全月日期、切换月份、点击反馈、标注显示、controller控制、选中样式、国际化、深色模式；支持超级迷你日历，全月日期、当前时间；支持单周日历，当周日期、当前时间。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohmos%2Fcalendar\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[]
+            }
+          },{
+            "name": "high_light_guide",
+            "id": "31",
+            "image": "",
+            "description": "基于OpenHarmony的高亮型新手引导组件，通过高亮区域与蒙版背景的明暗度对比，使用户快速锁定重点功能，快速掌握应用基本使用方法。",
+            "codeInfo": {
+              "insertCode": "// 添加引导页布局\n      HighLightGuideComponent({\n        highLightContainer: this.HighLightComponent, // 引导页覆盖时的内容布局插槽\n        currentHLIndicator: null, // 引导页的引导层插槽\n        builder: this.builder, // 引导页的通用配置构建类\n        onReady: (controller: Controller) => { // 引导页准备好的回调，获取引导页控制器\n          this.controller = controller; \n        }\n      })",
+              "importCode": "import { HighLightGuideBuilder,HighLightGuideComponent,Controller,GuidePage,HighLightShape,RectF} from '@ohos/high_light_guide';",
+              "dependenciesName": "@ohos/high_light_guide",
+              "dependenciesVersion": "1.0.2",
+              "codeAnnotation": "/**\n       * 功能描述：基于OpenHarmony的高亮型新手引导组件，通过高亮区域与蒙版背景的明暗度对比，使用户快速锁定重点功能，快速掌握应用基本使用方法。       \n* README：https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fhigh_light_guide\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"private builder: HighLightGuideBuilder | null = null;\nprivate controller: Controller | null = null;\n@Builder\nprivate HighLightComponent() {\n  Column() {\n    ... // 布局内容\n  }.alignItems(HorizontalAlign.Start)\n  .width('100%')\n  .height('100%');\n}\n\n@Builder\nprivate SimpleIndicator() {\n  ... // 引导层内容\n}",
+                "methodName":""
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"this.builder = new HighLightGuideBuilder()\n    .setLabel('guide1')\n    .alwaysShow(true)\n    .addGuidePage(GuidePage.newInstance()\n      .addHighLight('Simple')\n      .addHighLight(new RectF(0, 310, 200, 360))\n      .setHighLightIndicator(this.SimpleIndicator))",
+                "methodName":"aboutToAppear"
+              }]
+            }
+          },{
+            "name": "json5",
+            "id": "32",
+            "image": "",
+            "description": "移植 JSON5 解析库。",
+            "codeInfo": {
+              "insertCode": "",
+              "importCode": "import { JSON5 } from '@wolfx/json5';",
+              "dependenciesName": "@wolfx/json5",
+              "dependenciesVersion": "2.2.3-rc.1",
+              "codeAnnotation": "/**\n       * 功能描述：移植 JSON5 解析库。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@wolfx%2Fjson5\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"const message: string = JSON5.stringify(JSON5.parse(`{ a: 1, b: '2' } // comment`));",
+                "methodName":"aboutToAppear"
+              }]
+            }
+          },{
+            "name": "rapid_kit_foundation",
+            "id": "33",
+            "image": "",
+            "description": "RAPID缩写自Real-time Audio-visual Platform for IoT Devices，致力于为物联网视觉设备提供一个高效的跨平台音视频解决方案。rapid_kit_foundation是RAPID针对鸿蒙平台的适配，你可在TIVS平台中查阅更多文档。",
+            "codeInfo": {
+              "insertCode": "",
+              "importCode": "import { Rapid } from 'rapid_kit_foundation';",
+              "dependenciesName": "rapid_kit_foundation",
+              "dependenciesVersion": "1.0.6",
+              "codeAnnotation": "/**\n       * 功能描述：RAPID缩写自Real-time Audio-visual Platform for IoT Devices，致力于为物联网视觉设备提供一个高效的跨平台音视频解决方案。rapid_kit_foundation是RAPID针对鸿蒙平台的适配，你可在TIVS平台中查阅更多文档。       \n* README：https://ohpm.openharmony.cn/#/cn/detail/rapid_kit_foundation\n       */",
+              "napi": false,
+              "permissions":["ohos.permission.INTERNET"],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"Rapid.initialize();",
+                "methodName":"aboutToAppear"
+              }]
+            }
+          },{
+            "name": "ohos_smart_dialog",
+            "id": "34",
+            "image": "",
+            "description": "强大的SmartDialog\n单次初始化后即可使用，无需多处配置相关Component\n优雅，极简的用法\n非UI区域内使用，自定义Component\n返回事件处理，优化的跨页面交互\n多弹窗能力，多位置弹窗：上下左右中间\n定位弹窗：自动定位目标Component\n极简用法的loading弹窗\n鸿蒙版本的SmartDialog，功能会逐步和 flutter_smart_dialog 对齐（长期），api会尽量保持一致",
+            "codeInfo": {
+              "insertCode": "Button(\"show dialog\").onClick(() => {\n        SmartDialog.show({\n          builder: this.dialogArgs,\n          builderArgs: Math.random(),\n        })\n      })\n      OhosSmartDialog()",
+              "importCode": "import { OhosSmartDialog, SmartDialog } from 'ohos_smart_dialog';",
+              "dependenciesName": "ohos_smart_dialog",
+              "dependenciesVersion": "1.7.5",
+              "codeAnnotation": "/**\n       * 功能描述：强大的SmartDialog；单次初始化后即可使用，无需多处配置相关Component；优雅，极简的用法；非UI区域内使用，自定义Component；返回事件处理，优化的跨页面交互；多弹窗能力，多位置弹窗：上下左右中间；定位弹窗：自动定位目标Component；极简用法的loading弹窗；鸿蒙版本的SmartDialog，功能会逐步和 flutter_smart_dialog 对齐（长期），api会尽量保持一致\n       * README：https://ohpm.openharmony.cn/#/cn/detail/ohos_smart_dialog\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"@Builder\n dialogArgs(args: number) {\n  Text(args.toString()).padding(50).backgroundColor(Color.White)\n}",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "harmony-dialog",
+            "id": "35",
+            "image": "",
+            "description": "harmony-dialog 一款极为简单易用的零侵入弹窗，仅需一行代码即可轻松实现，无论在何处都能够轻松弹出。其涵盖了 AlertDialog、TipsDialog、ConfirmDialog、SelectDialog、CustomContentDialog、TextInputDialog、TextAreaDialog、BottomSheetDialog、ActionSheetDialog、TextPickerDialog、DatePickerDialog、CustomDialog、LoadingDialog、LoadingProgress、Toast、ToastTip 等多种类型，能够满足各种不同的弹窗开发需求。",
+            "codeInfo": {
+              "insertCode": "",
+              "importCode": "import { DialogAction, DialogHelper, ToastUtil } from '@pura/harmony-dialog';",
+              "dependenciesName": "@pura/harmony-dialog",
+              "dependenciesVersion": "1.1.0",
+              "codeAnnotation": "/**\n       * 功能描述：harmony-dialog 一款极为简单易用的零侵入弹窗，仅需一行代码即可轻松实现，无论在何处都能够轻松弹出。其涵盖了 AlertDialog、TipsDialog、ConfirmDialog、SelectDialog、CustomContentDialog、TextInputDialog、TextAreaDialog、BottomSheetDialog、ActionSheetDialog、TextPickerDialog、DatePickerDialog、CustomDialog、LoadingDialog、LoadingProgress、Toast、ToastTip 等多种类型，能够满足各种不同的弹窗开发需求。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@pura%2Fharmony-dialog\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":1,
+                "methodPosition":0,
+                "code":"DialogHelper.setDefaultConfig((config) => {\n     config.uiAbilityContext = this.context;\n   })",
+                "methodName":"onCreate"
+              },{
+                "fileType":1,
+                "methodPosition":0,
+                "code":"import { DialogHelper } from '@pura/harmony-dialog';",
+                "methodName":""
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"//操作确认类弹出框\n   DialogHelper.showAlertDialog({\n     content: \"确定保存该WPS文件吗？\",\n     onAction: (action) => {\n       if (action == DialogAction.CANCEL) {\n         console.info(`您点击了取消按钮`);\n       } else if (action == DialogAction.SURE) {\n         console.info(`您点击了确认按钮`);\n       }\n     }\n   })",
+                "methodName":"aboutToAppear"
+              }]
+            }
+          },{
+            "name": "@visactor/harmony-vchart",
+            "id": "36",
+            "image": "",
+            "description": "VChart 是 VisActor 可视化系统中的图表组件库。它基于可视化语法库 VGrammar 和基于可视化渲染引擎 VRender 的组件封装，封装了基于可视化语法库的图表逻辑。其核心能力如下：\n跨平台：自动适应桌面、H5 和多个小程序环境 叙事：全面的注释、动画、流程控制、叙事模板等增强功能，用于视觉叙事 场景：将视觉叙事能力传递给最终用户，提高开发者的生产力\nHarmonyOS 是华为研发的智能终端操作系统，以 ArkTS 为主要开发语言，VChart 从 1.11.1 版本开始，支持兼容 HarmonyOS 的图表开发（支持 HarmonyOS API 11 以上）。\nOpenHarmony 是由开放原子开源基金会（OpenAtom Foundation）孵化及运营的开源项目，目标是面向全场景、全连接、全智能时代，基于开源的方式，搭建一个智能终端设备操作系统的框架和平台，促进万物互联产业的繁荣发展。VChart 同时也兼容 OpenHarmony 应用开发的图表开发（支持 API 10 Release 以上）",
+            "codeInfo": {
+              "insertCode": "VChart({\n          spec: this.spec, w: 300, h: 300,\n          onChartInitCb: (vchart) => {\n            return;\n          },\n          onChartReadyCb: (vchart) => {\n            vchart.on('touchstart', {level: 'mark', type: 'bar'}, (e: ESObject) => {\n              e.item.addState('aaa')\n            })\n          },\n          initOption: {\n            beforeRender: () => {\n              // this.t = Date.now();\n            },\n            afterRender: () => {\n              // this.delta = Date.now() - this.t;\n            }\n          }\n        });",
+              "importCode": "import { VChart } from '@visactor/harmony-vchart';",
+              "dependenciesName": "@visactor/harmony-vchart",
+              "dependenciesVersion": "1.13.1",
+              "codeAnnotation": "/**\n       * 功能描述：VChart 是 VisActor 可视化系统中的图表组件库。它基于可视化语法库 VGrammar 和基于可视化渲染引擎 VRender 的组件封装，封装了基于可视化语法库的图表逻辑。其核心能力如下：\n       * 跨平台：自动适应桌面、H5 和多个小程序环境 叙事：全面的注释、动画、流程控制、叙事模板等增强功能，用于视觉叙事 场景：将视觉叙事能力传递给最终用户，提高开发者的生产力\n       * HarmonyOS 是华为研发的智能终端操作系统，以 ArkTS 为主要开发语言，VChart 从 1.11.1 版本开始，支持兼容 HarmonyOS 的图表开发（支持 HarmonyOS API 11 以上）。\n       * OpenHarmony 是由开放原子开源基金会（OpenAtom Foundation）孵化及运营的开源项目，目标是面向全场景、全连接、全智能时代，基于开源的方式，搭建一个智能终端设备操作系统的框架和平台，促进万物互联产业的繁荣发展。VChart 同时也兼容 OpenHarmony 应用开发的图表开发（支持 API 10 Release 以上）      * README：https://ohpm.openharmony.cn/#/cn/detail/@visactor%2Fharmony-vchart\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"@State spec:Record<string, string|ESObject> = {\n    'type': 'bar',\n    'data': {\n      values: ([\n        {\n          \"type\": \"Autocracies\",\n          \"year\": \"1930\",\n          \"value\": 129\n        },\n        {\n          \"type\": \"Autocracies\",\n          \"year\": \"1940\",\n          \"value\": 133\n        },\n        {\n          \"type\": \"Autocracies\",\n          \"year\": \"1950\",\n          \"value\": 130\n        }\n      ]) as ESObject\n    },\n    'xField': ['year', 'type'],\n    'yField': 'value',\n    'seriesField': 'type',\n    'bar': {\n      'state': ({\n        'aaa': ({\n          'fill': 'red'\n        } as ESObject)\n      } as ESObject),\n      'style': ({\n        \"stroke\": \"#000\",\n        \"lineWidth\": 1\n      } as ESObject)\n    },\n    'legends': {\n      \"visible\": true,\n      \"position\": \"start\",\n      \"orient\": \"top\"\n    }\n  }\n",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "svga",
+            "id": "37",
+            "image": "",
+            "description": "SVGA SVGA动画播放器 harmonyOSNext版本，不兼容1.x版本资源",
+            "codeInfo": {
+              "insertCode": "SvgaPlayer({\n        url: \"替换为需要播放的SVGA动画资源路径，如$('app.media.svga')\"\n      })\n        .width(300)\n        .aspectRatio(0.5)",
+              "importCode": "import { SvgaPlayer } from '@tb-open/svga';",
+              "dependenciesName": "@tb-open/svga",
+              "dependenciesVersion": "1.2.8",
+              "codeAnnotation": "/**\n       * 功能描述：SVGA SVGA动画播放器 harmonyOSNext版本，不兼容1.x版本资源\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@tb-open%2Fsvga\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[]
+            }
+          },{
+            "name": "ohos_videocompressor",
+            "id": "38",
+            "image": "",
+            "description": "videoCompressor是一款ohos高性能视频压缩器。",
+            "codeInfo": {
+              "insertCode": "",
+              "importCode": "import { CompressorResponseCode, CompressQuality, VideoCompressor } from '@ohos/videocompressor';\nimport { BusinessError } from '@kit.BasicServicesKit';",
+              "dependenciesName": "@ohos/videocompressor",
+              "dependenciesVersion": "1.0.4",
+              "codeAnnotation": "/**\n       * 功能描述：videoCompressor是一款ohos高性能视频压缩器。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fvideocompressor\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"let videoCompressor = new VideoCompressor();\nvideoCompressor.compressVideo(getContext(),\"替换为需要压缩的视频路径\",CompressQuality.COMPRESS_QUALITY_HIGH).then((data) => {\n    if (data.code == CompressorResponseCode.SUCCESS) {\n        console.log(\"videoCompressor HIGH message:\" + data.message + \"--outputPath:\" + data.outputPath);\n    } else {\n        console.log(\"videoCompressor HIGH code:\" + data.code + \"--error message:\" + data.message);\n    }\n    }).catch((err:BusinessError) => {\n        console.log(\"videoCompressor HIGH get error message\" + err.message);\n    })",
+                "methodName":"aboutToAppear"
+              }]
+            }
+          },{
+            "name": "XTHUD",
+            "id": "39",
+            "image": "",
+            "description": "V3.0.0 新增 XTPromptHUD 工具类，HUD 支持在任意位置显示，不再受限于 ArkUI 的 @Component 上下文环境\n基于ArkUI封装的通用型 LoadingHUD、ToastHUD、ProgressHUD 组件库\n适配 API11 和 API12 beta1\n代码测试完成度高，整体 API 简单易用\nV1.1.0 新增 XTEasyHUD 工具类，HUD 无需挂载即可直接使用\nHUD 组件基于 CustomDialogController/ComponentContent 定制开发，兼容了物理返回事件导致的 Dialog 关闭问题\nHUD 支持多种默认样式，样式支持高度自定义\nHUD 支持响应式更新自定义样式和 text，且不会重复创建 Dialog 实例\n单类型 HUD 为全局唯一 Dialog 实例，避免重复创建导致的内存消耗问题，避免叠加显示和切换显示闪烁问题\nToastHUD 除了支持常规模式，还支持队列弹出模式\nLoadingHUD 支持 ArkUI 的 LoadingProgress 样式，支持自定义加载样式，支持 SVG 动效\nProgressHUD 基于 Progress 组件做了逻辑封装",
+            "codeInfo": {
+              "insertCode": "Button('show toast')\n        .onClick(() => {\n          XTPromptHUD.showToast('toast')\n        })",
+              "importCode": "import { XTHUDToastOptions, XTPromptHUD } from '@jxt/xt_hud';\nimport { window } from '@kit.ArkUI';",
+              "dependenciesName": "@jxt/xt_hud",
+              "dependenciesVersion": "3.3.0",
+              "codeAnnotation": "/**\n       * 功能描述：V3.0.0 新增 XTPromptHUD 工具类，HUD 支持在任意位置显示，不再受限于 ArkUI 的 @Component 上下文环境\n       * 基于ArkUI封装的通用型 LoadingHUD、ToastHUD、ProgressHUD 组件库\n       * 适配 API11 和 API12 beta1\n       * 代码测试完成度高，整体 API 简单易用\n       * V1.1.0 新增 XTEasyHUD 工具类，HUD 无需挂载即可直接使用\n       * HUD 组件基于 CustomDialogController/ComponentContent 定制开发，兼容了物理返回事件导致的 Dialog 关闭问题\n       * HUD 支持多种默认样式，样式支持高度自定义\n       * HUD 支持响应式更新自定义样式和 text，且不会重复创建 Dialog 实例\n       * 单类型 HUD 为全局唯一 Dialog 实例，避免重复创建导致的内存消耗问题，避免叠加显示和切换显示闪烁问题\n       * ToastHUD 除了支持常规模式，还支持队列弹出模式\n       * LoadingHUD 支持 ArkUI 的 LoadingProgress 样式，支持自定义加载样式，支持 SVG 动效\n       * ProgressHUD 基于 Progress 组件做了逻辑封装\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@jxt%2Fxt_hud\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"window.getLastWindow(getContext()).then((window) => {\n      XTPromptHUD.globalConfigToast(window.getUIContext(), (options: XTHUDToastOptions) => {\n        options.isQueueMode = true\n      })\n    })",
+                "methodName":"aboutToAppear"
+              }]
+            }
+          },{
+            "name": "image-preview",
+            "id": "40",
+            "image": "",
+            "description": "image-preview 提供图片预览组件，支持缩放和平移，提供一些自定义属性和事件监听。",
+            "codeInfo": {
+              "insertCode": "OneImagePreview({image: \"替换为需要预览的图片\",controller: this.controller})",
+              "importCode": "import { ImagePreviewController , OneImagePreview } from '@rv/image-preview';",
+              "dependenciesName": "@rv/image-preview",
+              "dependenciesVersion": "1.0.14",
+              "codeAnnotation": "/**\n       * 功能描述：image-preview 提供图片预览组件，支持缩放和平移，提供一些自定义属性和事件监听。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@jxt%2Fxt_hud\n       */",
+              "napi": false,
+              "permissions":["ohos.permission.INTERNET"],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"private readonly controller: ImagePreviewController = new ImagePreviewController();",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "customtabbar",
+            "id": "41",
+            "image": "",
+            "description": "TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不一样的TabBar样式，Tab组件自带的TabBar属性对于部分效果无法满足，如页签中间显示一圈圆弧外轮廓等， 因此我们需要去自己定义一个TabBar页签来满足开发的需要。",
+            "codeInfo": {
+              "insertCode": "CustomTabBar({ selectedIndex: this.selectedIndex, tabsInfo: this.tabsInfoArr })",
+              "importCode": "import { CustomTabBar, TabBarInfo } from '@ohos-cases/customtabbar';",
+              "dependenciesName": "@ohos-cases/customtabbar",
+              "dependenciesVersion": "1.0.1",
+              "codeAnnotation": "/**\n       * 功能描述：TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不一样的TabBar样式，Tab组件自带的TabBar属性对于部分效果无法满足，如页签中间显示一圈圆弧外轮廓等， 因此我们需要去自己定义一个TabBar页签来满足开发的需要。      * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos-cases%2Fcustomtabbar\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"private tabsInfoArr: TabBarInfo[] = [\n  new TabBarInfo(0, $r('app.string.custom_tab_home'), $r(\"app.media.custom_tab_home_selected\"),\n    $r(\"app.media.custom_tab_home\"), $r('app.color.custom_tab_selected_text_color'),\n    $r('app.color.custom_tab_text_color')),\n  new TabBarInfo(1, $r('app.string.custom_tab_news'), $r(\"app.media.custom_tab_new_selected\"),\n    $r(\"app.media.custom_tab_new\"), $r('app.color.custom_tab_selected_text_color'),\n    $r('app.color.custom_tab_text_color')),\n  new TabBarInfo(2, $r(\"app.string.custom_tab_video\"), $r(\"app.media.custom_tab_video_selected\"),\n    $r(\"app.media.custom_tab_video\"), $r('app.color.custom_tab_selected_text_color'),\n    $r('app.color.custom_tab_text_color')),\n  new TabBarInfo(3, $r(\"app.string.custom_tab_friend\"), $r(\"app.media.custom_tab_friend_selected\"),\n    $r(\"app.media.custom_tab_friend\"), $r('app.color.custom_tab_selected_text_color'),\n    $r('app.color.custom_tab_text_color')),\n  new TabBarInfo(4, $r('app.string.custom_tab_mine'), $r(\"app.media.custom_tab_user_selected\"),\n    $r(\"app.media.custom_tab_user\"), $r('app.color.custom_tab_selected_text_color'),\n    $r('app.color.custom_tab_text_color'))];\n@State selectedIndex: number = 0;",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "listexchange",
+            "id": "42",
+            "image": "",
+            "description": "本案例通过List组件、组合手势GestureGroup、swipeAction属性以及attributeModifier属性等实现了列表项的交换和删除。",
+            "codeInfo": {
+              "insertCode": "ListExchange({\n        appInfoList: this.appInfoList,\n        listExchangeCtrl: this.listExchangeCtrl,\n        deductionView: (listItemInfo: Object) => {\n          this.deductionView(listItemInfo as ListInfo)\n        }\n      })",
+              "importCode": "import { ListExchange, ListExchangeCtrl } from '@ohos-cases/listexchange';\nimport { ListInfo } from './LibraryExtraFile';",
+              "dependenciesName": "@ohos-cases/listexchange",
+              "dependenciesVersion": "1.0.1",
+              "codeAnnotation": "/**\n       * 功能描述：本案例通过List组件、组合手势GestureGroup、swipeAction属性以及attributeModifier属性等实现了列表项的交换和删除。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos-cases%2Flistexchange\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"this.listExchangeCtrl.initData(this.appInfoList);",
+                "methodName":"aboutToAppear"
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"@State appInfoList: ListInfo[] = [\n    new ListInfo($r(\"app.media.list_exchange_ic_public_cards_filled\"), '账户余额'),\n    new ListInfo($r(\"app.media.list_exchange_ic_public_cards_filled2\"), 'xx银行储蓄卡（1234）'),\n    new ListInfo($r(\"app.media.list_exchange_ic_public_cards_filled3\"), 'xx银行储蓄卡（1238）'),\n    new ListInfo($r(\"app.media.list_exchange_ic_public_cards_filled4\"), 'xx银行储蓄卡（1236）')  ];\n  // 列表项交换类\n  @State listExchangeCtrl: ListExchangeCtrl<ListInfo> = new ListExchangeCtrl();\n  // 列表项数据信息\n  @Builder\n  deductionView(listItemInfo: ListInfo) {\n    Row() {\n      Image(listItemInfo.icon)\n        .width(48)\n        .height(48)\n      Text(listItemInfo.name)\n        .fontSize(16)\n}\n    .width('100%')\n  }",
+                "methodName":""
+              },{
+                "fileType":3,
+                "methodPosition":0,
+                "code":"export class ListInfo {\n  icon: ResourceStr = '';\n  name: ResourceStr = '';\n \n  constructor(icon: ResourceStr = '', name: ResourceStr = '') {\n    this.icon = icon;\n    this.name = name;\n   }\n }",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "imagegridlayout",
+            "id": "43",
+            "image": "",
+            "description": "本示例介绍使用(Flex) 组件实现图片在不同个数情况下的布局效果(默认布局和自定义布局)。该场景多用于社交类应用。",
+            "codeInfo": {
+              "insertCode": "MultiImageGrid({\n  imageSource: this.imageArray9,\n  clickImageHandle: (image: ResourceStr) => {\n    // 点击图片事件\n  }\n})",
+              "importCode": "import { MultiImageGrid } from '@ohos-cases/imagegridlayout';",
+              "dependenciesName": "@ohos-cases/imagegridlayout",
+              "dependenciesVersion": "1.0.0",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用(Flex) 组件实现图片在不同个数情况下的布局效果(默认布局和自定义布局)。该场景多用于社交类应用。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos-cases%2Fimagegridlayout\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"private imageArray9: Resource[] =[$r(\"app.media.a\"), $r(\"app.media.b\"), $r(\"app.media.c\"), $r(\"app.media.d\"),\n$r(\"app.media.e\"), $r(\"app.media.f\"),$r(\"app.media.g\"), $r(\"app.media.h\"), $r(\"app.media.i\")];",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "marquee",
+            "id": "44",
+            "image": "",
+            "description": "本示例介绍了文本宽度过宽时，如何实现文本首尾相接循环滚动并显示在可视区，以及每循环滚动一次之后会停滞一段时间后再滚动。",
+            "codeInfo": {
+              "insertCode": "MarqueeSection({\n  marqueeTextBuilder: () => {\n    this.marqueeTextBuilder(\"替换为需要跑马灯显示的长文字\")\n  },\n  marqueeAnimationModifier: new MarqueeAnimationModifier(),\n  marqueeScrollModifier: new MarqueeScrollModifier( $r('app.string.marquee_scroll_phone_width'),\n     Constants.BLANK_SPACE)\n})",
+              "importCode": "import { MarqueeSection, MarqueeScrollModifier, MarqueeAnimationModifier } from '@ohos-cases/marquee';\nimport Constants from '@ohos-cases/marquee/src/main/ets/common/Constants';",
+              "dependenciesName": "@ohos-cases/marquee",
+              "dependenciesVersion": "1.0.2",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍了文本宽度过宽时，如何实现文本首尾相接循环滚动并显示在可视区，以及每循环滚动一次之后会停滞一段时间后再滚动。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos-cases%2Fmarquee\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"@Builder\n marqueeTextBuilder(marqueeText: ResourceStr) {\n   Text(marqueeText)\n }",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "citysearch",
+            "id": "45",
+            "image": "",
+            "description": "本示例介绍城市选择场景的使用：通过AlphabetIndexer实现首字母快速定位城市的索引条导航。",
+            "codeInfo": {
+              "insertCode": "AlphabetListView({\n  hotSelectList: this.hotCityList,\n  hotSelectListTitle: $r('app.string.citysearch_hotCity'),\n  alphabetSelectList: this.cityList,\n  hotSelectHandle: (hotSelectValue: string) => {\n     },\n  alphabetSelectHandle: (alphabetSelectValue: string) => {\n      }\n})",
+              "importCode": "import { AlphabetListView, AlphabetListItemView, HotListItemView, AlphabetListItemType } from '@ohos-cases/citysearch';\nimport { city, hotCity } from './LibraryExtraFile';",
+              "dependenciesName": "@ohos-cases/citysearch",
+              "dependenciesVersion": "1.0.3",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍城市选择场景的使用：通过AlphabetIndexer实现首字母快速定位城市的索引条导航。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos-cases%2Fcitysearch\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"// 热门城市列表\nhotCityList: HotListItemView[] = [new HotListItemView('北京', wrapBuilder(hotCity))];\n // 城市列表\ncityList: AlphabetListItemView[] = [new AlphabetListItemView(new AlphabetListItemType('A', ['北京', '上海', '广州', '深圳']), wrapBuilder(city)),\n    new AlphabetListItemView(new AlphabetListItemType('B', ['杭州']), wrapBuilder(city))];",
+                "methodName":""
+              },{
+                "fileType":3,
+                "methodPosition":0,
+                "code":"@Builder\nexport function hotCity(city: string) {\n  Text(city)\n}\n\n@Builder\nexport function city(city: string) {\n  Text(city)\n    .width('100%')\n    .textAlign(TextAlign.Start)\n}",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "watermark",
+            "id": "46",
+            "image": "",
+            "description": "在很多的场景中，如保存图片以及容器封面都能够见到水印，本案例通过Canvas组件以及OffscreenCanvas实现了页面添加水印以及保存图片时添加水印的功能。",
+            "codeInfo": {
+              "insertCode": "Image($r('app.media.water_mark_image_1'))\n        .overlay(createWaterMarkView(this.textModify))",
+              "importCode": "import { createWaterMarkView, TextModify } from '@ohos-cases/watermark'\nimport { CommonConstants } from '@ohos-cases/watermark/src/main/ets/common/CommonConstants';",
+              "dependenciesName": "@ohos-cases/watermark",
+              "dependenciesVersion": "1.0.4",
+              "codeAnnotation": "/**\n       * 功能描述：在很多的场景中，如保存图片以及容器封面都能够见到水印，本案例通过Canvas组件以及OffscreenCanvas实现了页面添加水印以及保存图片时添加水印的功能。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos-cases%2Fwatermark\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"private textModify: TextModify = new TextModify(CommonConstants.TEXT_CONTENT2, CommonConstants.FONT_SIZE1,\n    CommonConstants.FONT_COLOR2, CommonConstants.TEXT_ALIGN,\n    CommonConstants.TEXT_BASE_LINE, 100, 100);",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "bottomdrawerslidecase",
+            "id": "47",
+            "image": "",
+            "description": "本示例主要介绍了利用List实现底部抽屉滑动效果场景，并将界面沉浸式（全屏）显示，及背景地图可拖动。",
+            "codeInfo": {
+              "insertCode": "RelativeContainer() {\n        Image($r('app.media.bottomdrawerslidecase_map'))\n          .height('100%')\n          .width('100%')\n          .id('image')\n        // 底部可变分阶段滑动列表\n        BottomDrawer({\n          searchAddress: this.searchAddress,\n          listBuilder: this.listBuilder,\n          isShow: this.isShow,\n          bottomDrawerHeight: this.bottomDrawerHeight\n        }).id('scrollPart')\n          .alignRules({\n            'bottom': { 'anchor': '__container__', 'align': VerticalAlign.Bottom },\n            'left': { 'anchor': '__container__', 'align': HorizontalAlign.Start },\n            'right': { 'anchor': '__container__', 'align': HorizontalAlign.End },\n          })\n      }",
+              "importCode": "import { BottomDrawer, BottomDrawerHeight } from '@ohos-cases/bottomdrawerslidecase';",
+              "dependenciesName": "@ohos-cases/bottomdrawerslidecase",
+              "dependenciesVersion": "1.0.2",
+              "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍了利用List实现底部抽屉滑动效果场景，并将界面沉浸式（全屏）显示，及背景地图可拖动。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos-cases%2Fbottomdrawerslidecase\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"@State bottomDrawerHeight: BottomDrawerHeight = new BottomDrawerHeight(200, 400, 600);\n  @State isShow: boolean = true;\n  @Builder\n  searchAddress() {\n Text(\"可拖拽区域\")\n }\n  @Builder\n  listBuilder() {\n  }",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "votingcomponent",
+            "id": "48",
+            "image": "",
+            "description": "本示例介绍使用绘制组件中的Polygon组件配合使用显式动画以及borderRadius实现投票pk组件。",
+            "codeInfo": {
+              "insertCode": "VotingView({\n        votingSource: this.votingSource,\n        votingHandle: (option: string) => {\n          this.notice = '已选择\"' + option + '\"';\n        }\n      })\n      Text(this.notice)",
+              "importCode": "import { VotingView, VotingType } from '@ohos-cases/votingcomponent';",
+              "dependenciesName": "@ohos-cases/votingcomponent",
+              "dependenciesVersion": "1.0.2",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用绘制组件中的Polygon组件配合使用显式动画以及borderRadius实现投票pk组件。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos-cases%2Fvotingcomponent\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"@State votingSource: VotingType = new VotingType(100, 200, \"left\", \"right\");\n  @State notice: string = \"\";",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "calendarswitch",
+            "id": "49",
+            "image": "",
+            "description": "本示例介绍使用Swiper实现自定义日历年视图、月视图、周视图左右滑动切换年、月、周的效果。同时使用Tabs实现年视图、月视图、周视图之间的切换效果。还有使用Calendar Kit日历服务实现日程提醒的功能。",
+            "codeInfo": {
+              "insertCode": "Column(){\nCustomCalendar() // 不传参默认显示月视图\nSchedulePoint()\n}\n",
+              "importCode": "import { CustomCalendar, SchedulePoint } from '@ohos-cases/calendarswitch';",
+              "dependenciesName": "@ohos-cases/calendarswitch",
+              "dependenciesVersion": "1.0.1",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用Swiper实现自定义日历年视图、月视图、周视图左右滑动切换年、月、周的效果。同时使用Tabs实现年视图、月视图、周视图之间的切换效果。还有使用Calendar Kit日历服务实现日程提醒的功能。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos-cases%2Fcalendarswitch\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "自定义动效tab",
+            "id": "50",
+            "image": "",
+            "description": "本示例介绍使用List、Text等组件，以及animateTo等接口实现自定义Tab效果",
+            "codeInfo": {
+              "insertCode": "CustomAnimationTab({\n  animationAttribute: this.animationAttribute,\n  tabsInfo: this.tabsInfo,\n  indicatorBarAttribute: this.indicatorBarAttribute,\n  tabBarAttribute: this.tabBarAttribute,\n  tabController: this.tabController,\n  scroller: this.scroller\n})",
+              "importCode": "import { CustomAnimationTab,  CustomAnimationTabController,  IndicatorBarAttribute, SizeMode,  TabBarAttribute,  TabInfo } from '@ohos-cases/custom_animation_tab';\nimport { MyAnimationAttribute } from '@ohos-cases/custom_animation_tab/src/main/ets/view/MyAnimationAttribute';\nimport { CustomAnimationTabConfigure } from '@ohos-cases/custom_animation_tab/src/main/ets/view/CustomAnimationTabConfigure';",
+              "dependenciesName": "@ohos-cases/custom_animation_tab",
+              "dependenciesVersion": "1.0.5",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用List、Text等组件，以及animateTo等接口实现自定义Tab效果\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos-cases%2Fcustom_animation_tab\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"  @State animationAttribute:MyAnimationAttribute=new MyAnimationAttribute(Color.Blue);\n  tabsInfo: TabInfo[] = [];\n  indicatorBarAttribute: IndicatorBarAttribute = new IndicatorBarAttribute(this.indicatorBar, SizeMode.Padding, 20, 10,\n    CustomAnimationTabConfigure.INDICATOR_MAX_LEFT, CustomAnimationTabConfigure.DEFAULT_INDICATOR_EXPAND);\n  tabBarAttribute: TabBarAttribute = new TabBarAttribute(CustomAnimationTabConfigure.LIST_ITEM_WIDTH, CustomAnimationTabConfigure.TABBAR_HEIGHT);\n  // tabController\n  tabController: CustomAnimationTabController = new CustomAnimationTabController();\n  // scroller\n  scroller: Scroller = new Scroller();\n  @Builder\n  indicatorBar() {\n    Column()\n      .height($r(\"app.string.custom_animation_tab_one_hundred_percent\"))\n      .width($r(\"app.string.custom_animation_tab_one_hundred_percent\"))\n      .backgroundColor(this.animationAttribute.indicatorBarColor)\n      .borderRadius($r(\"app.float.custom_animation_tab_indicator_border_radius\"))\n  }",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "storm",
+            "id": "51",
+            "image": "",
+            "description": "Storm是直接基于纯TypeScript编写的高效简洁的轻量级OpenHarmonyOS SQL ORM框架，提供了强类型的SQL DSL ，直接将低级bug暴露在编译期。",
+            "codeInfo": {
+              "insertCode": "",
+              "importCode": "import { Bookcase, myDatabase } from './LibraryExtraFile';",
+              "dependenciesName": "@zxhhyj/storm",
+              "dependenciesVersion": "2.0.2",
+              "codeAnnotation": "/**\n       * 功能描述：Storm是直接基于纯TypeScript编写的高效简洁的轻量级OpenHarmonyOS SQL ORM框架，提供了强类型的SQL DSL ，直接将低级bug暴露在编译期。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@zxhhyj%2Fstorm\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":3,
+                "methodPosition":0,
+                "code":"export class BookcaseTable extends Table<Bookcase> {\n  readonly tableName = 't_bookcase'\n\n  readonly id = Column.integer('id').primaryKey(true).bindTo(this, 'id')\n  readonly name = Column.text('name').notNull().bindTo(this, 'name');\n}\n\nexport const TableBookcase = new BookcaseTable();\nclass AppDatabase extends Database {\n  initDb(context: Context) {\n    return relationalStore.getRdbStore(context, { name: \"app.db\", securityLevel: relationalStore.SecurityLevel.S1 });\n    //重写`AppDatabase`中的`initDb`函数，在此返回你的`RdbStore`\n  }\nreadonly bookcaseDao = TableBookcase;\n}\n\nexport const myDatabase = Storm\n  .databaseBuilder(AppDatabase)\n  .setVersion(1)//设置数据库的版本\n  .addMigrations(AutoMigration)//设置当数据库未初始化时自动初始化，初始化后的版本号为 setVersion 设置版本号，即 1\n  .build();\nexport interface Bookcase {\nid?: number;\nname: string;\n}",
+                "methodName":""
+              },{
+                "fileType":3,
+                "methodPosition":0,
+                "code":"import { AutoMigration, Database, Storm } from '@zxhhyj/storm';\nimport { relationalStore } from '@kit.ArkData';\nimport { Context } from '@kit.AbilityKit';\nimport { Column, Table } from '@zxhhyj/storm';",
+                "methodName":""
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"await myDatabase.init(getContext());\nmyDatabase.bookcaseDao.add(this.bookcase);",
+                "methodName":"aboutToAppear"
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"private bookcase: Bookcase = {\n    name: \"科幻小说\"\n  };",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "@abner/dialog",
+            "id": "52",
+            "image": "",
+            "description": "HarmonyOsDialog是一个便捷的弹窗，一行代码便可以搞定，无须初始化，便在任何地方都可以弹出，Dialog中也封装了包含常见的弹窗样式，并且支持自定义组件形式。",
+            "codeInfo": {
+              "insertCode": "Button(\"show dialog\").onClick(()=>{\nshowDialogInfo({\n  title: \"我是标题\",\n  message: \"我是一段描述\",\n  clickConfirm: () => {\n    //确认\n    console.log(\"===确认\")\n     hide() //隐藏\n  }\n})\n})",
+              "importCode": "import { hide, initDialog, showDialogInfo } from '@abner/dialog';\nimport { FusionAttribute } from '@abner/dialog/src/main/ets/attr/FusionAttribute';",
+              "dependenciesName": "@abner/dialog",
+              "dependenciesVersion": "1.1.3",
+              "codeAnnotation": "/**\n       * 功能描述：HarmonyOsDialog是一个便捷的弹窗，一行代码便可以搞定，无须初始化，便在任何地方都可以弹出，Dialog中也封装了包含常见的弹窗样式，并且支持自定义组件形式。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@abner%2Fdialog\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"initDialog(new FusionAttribute())",
+                "methodName":"aboutToAppear"
+              }]
+            }
+          },{
+            "name": "@pura/spinkit",
+            "id": "53",
+            "image": "",
+            "description": "SpinKit 是一个适用于OpenHarmony/HarmonyOS的加载动画库。",
+            "codeInfo": {
+              "insertCode": " SpinKit({\n    spinType: SpinType.spinA,\n    spinColor: Color.Pink,\n    spinSize: 70\n })",
+              "importCode": "import { SpinKit, SpinType } from '@pura/spinkit';",
+              "dependenciesName": "@pura/spinkit",
+              "dependenciesVersion": "1.0.4",
+              "codeAnnotation": "/**\n       * 功能描述：SpinKit 是一个适用于OpenHarmony/HarmonyOS的加载动画库。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@pura%2Fspinkit\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[]
+            }
+          },{
+            "name": "@ohos/apng",
+            "id": "54",
+            "image": "",
+            "description": "ohos_apng是以开源库apng-js为参考，基于1.1.2版本，通过重构解码算法，拆分出apng里各个帧图层的数据；使用arkts能力，将每一帧数据组合成imagebitmap，使用定时器调用每一帧数据 通过canvas渲染，从而达到帧动画效果.对外提供解码渲染能力。",
+            "codeInfo": {
+              "insertCode": "apng({\n        src: $r('app.media.stack'), //图片资源\n        speedRate: 1 //动画倍速\n    })",
+              "importCode": "import {apng} from '@ohos/apng';",
+              "dependenciesName": "@ohos/apng",
+              "dependenciesVersion": "1.1.1",
+              "codeAnnotation": "/**\n       * 功能描述：ohos_apng是以开源库apng-js为参考，基于1.1.2版本，通过重构解码算法，拆分出apng里各个帧图层的数据；使用arkts能力，将每一帧数据组合成imagebitmap，使用定时器调用每一帧数据 通过canvas渲染，从而达到帧动画效果.对外提供解码渲染能力。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fapng\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[]
+            }
+          },{
+            "name": "@lidary/markdown",
+            "id": "55",
+            "image": "",
+            "description": "基于marked的鸿蒙端markdown渲染库",
+            "codeInfo": {
+              "insertCode": "Markdown({\n  content: \"替换为需要显示的md文本\",\n  lineSpace: 6,\n  // 覆盖掉通过markConfig.setTheme设置的全局theme(优先级最高)\n  theme: {\n    themeColor: Color.Orange,\n    link: {\n      fontColor: Color.Orange\n    }\n  },\n  fontStyle: {\n    fontColor: Color.Black\n  }\n}).backgroundColor(Color.White)",
+              "importCode": "import { Markdown } from '@lidary/markdown';",
+              "dependenciesName": "@lidary/markdown",
+              "dependenciesVersion": "2.0.0",
+              "codeAnnotation": "/**\n       * 功能描述：基于marked的鸿蒙端markdown渲染库\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@lidary%2Fmarkdown\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[]
+            }
+          },{
+            "name": "@lvnanqing/lvdialog",
+            "id": "56",
+            "image": "",
+            "description": "提供一种弹窗封装能力以及一些基础的弹窗，与页面进行解耦，使用简单，支持使用builder构建弹窗布局样式（当弹窗逻辑特别复杂时可以自定义一个弹窗组件然后放入builder里，示例写法点这里），支持自定义弹窗关闭回调， 支持自定义点击事件回调，支持设置点击蒙层是否关闭弹窗，且支持定制侧滑事件，支持弹窗外部关闭弹窗，使用时只需要show一下就ok了。",
+            "codeInfo": {
+              "insertCode": "Text('底部弹窗')\n  .fontSize(50)\n  .fontWeight(FontWeight.Bold)\n  .onClick(() => {\n    DialogUtil.showCustomDialog({\n      builder: wrapBuilder(MyBuilder),\n      dialogType: DialogTypeEnum.BOTTOM,\n      dialogBuilderParam: {\n        closeDialog: () => {\n          console.log(\"关闭弹窗回调触发\")\n        },\n        onConfirm: (isCloseDialog?: boolean, data?: ESObject) => {\n          console.log(\"isCloseDialog用来控制点击完后是否关闭弹窗, 默认为false, isCloseDialog: \" + isCloseDialog);\n          console.log(\"点击事件回调触发，data: {}\" + JSON.stringify(data));\n        }\n      }\n    })\n  })",
+              "importCode": "import { DialogUtil, DialogBuilderParam, DialogTypeEnum } from '@lvnanqing/lvdialog';\nimport { MyBuilder } from './LibraryExtraFile';\nimport { window } from '@kit.ArkUI';",
+              "dependenciesName": "@lvnanqing/lvdialog",
+              "dependenciesVersion": "1.1.6",
+              "codeAnnotation": "/**\n       * 功能描述：提供一种弹窗封装能力以及一些基础的弹窗，与页面进行解耦，使用简单，支持使用builder构建弹窗布局样式（当弹窗逻辑特别复杂时可以自定义一个弹窗组件然后放入builder里，示例写法点这里），支持自定义弹窗关闭回调， 支持自定义点击事件回调，支持设置点击蒙层是否关闭弹窗，且支持定制侧滑事件，支持弹窗外部关闭弹窗，使用时只需要show一下就ok了。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@lidary%2Fmarkdown\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":3,
+                "methodPosition":0,
+                "code":"@Builder\nexport function MyBuilder(param: DialogBuilderParam) {\n  Column() {\n    Text('我是测试弹窗')\n      .fontSize(20)\n    Button('点我关闭弹窗')\n      .onClick(() => {\n        param.closeDialog!();\n      })\n    Button('点击事件')\n      .onClick(() => {\n        param.onConfirm!(true, \"我被点击了\");\n      })\n  }.height('40%')\n    .backgroundColor(Color.White)\n    .width('100%')\n    .justifyContent(FlexAlign.Center)\n}",
+                "methodName":""
+              },{
+                "fileType":3,
+                "methodPosition":0,
+                "code":"import { DialogBuilderParam } from \"@lvnanqing/lvdialog\";",
+                "methodName":""
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"window.getLastWindow(getContext()).then((window:window.Window)=>{\n      DialogUtil.setUIContext(window.getUIContext());\n    });",
+                "methodName":"aboutToAppear"
+              }]
+            }
+          },{
+            "name": "ohpm_king_custom_navtion",
+            "id": "57",
+            "image": "",
+            "description": "ohpm_king_custom_navtion是一个自定义导航栏的组件 功能丰富且易用的兼容最新API12",
+            "codeInfo": {
+              "insertCode": "ApplicationTitle({\n        tStateHeight:0,\n        tHeight:60,\n        hiddeBackButton:true,\n        hiddenBottomLine:false,\n        bottomLineColor: Color.Green,\n        tBgColor:'#f5f5f5',\n        title: '标题',\n        titleTextAlign:TextAlign.Center,\n        titleOverflow:TextOverflow.Ellipsis,\n        rightFirstButtonWidth:50,\n        rightFirstButtonStr: '保存',\n        rightFirstAction:()=>{\n          \n          Prompt.showToast({message:'点击事件'});\n        }\n      })",
+              "importCode": "import { ApplicationTitle } from 'ohpm_king_custom_navtion';\nimport { Prompt } from '@kit.ArkUI';",
+              "dependenciesName": "ohpm_king_custom_navtion",
+              "dependenciesVersion": "1.1.7",
+              "codeAnnotation": "/**\n       * 功能描述：ohpm_king_custom_navtion是一个自定义导航栏的组件 功能丰富且易用的兼容最新API12\n       * README：https://ohpm.openharmony.cn/#/cn/detail/ohpm_king_custom_navtion\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[]
+            }
+          },{
+            "name": "@liushengyi/smartdb",
+            "id": "58",
+            "image": "",
+            "description": "SmartDB (Room 鸿蒙版本)持久性库在 SQLite 的基础上提供了一个抽象层，让用户能够在充分利用 SQLite 的强大功能的同时，获享更强健的数据库访问机制",
+            "codeInfo": {
+              "insertCode": "Button('点击插入数据').onClick(() => {\n        userDao.insert(100, \"name100\");\n      })\n      Button('点击获取数据').onClick(() => {\n        userDao.findUser(100).then((user: User) => {\n          this.result = user.name;\n        })\n      })\n      Text(this.result)",
+              "importCode": "import appDB, { User, userDao } from './LibraryExtraFile';",
+              "dependenciesName": "@liushengyi/smartdb",
+              "dependenciesVersion": "4.0.1",
+              "codeAnnotation": "/**\n       * 功能描述：SmartDB (Room 鸿蒙版本)持久性库在 SQLite 的基础上提供了一个抽象层，让用户能够在充分利用 SQLite 的强大功能的同时，获享更强健的数据库访问机制\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@liushengyi%2Fsmartdb\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":3,
+                "methodPosition":0,
+                "code":"export class User {\n  @sql.SqlColumn(sql.ColumnType.INTEGER)\n  id: number;\n  @sql.SqlColumn(sql.ColumnType.TEXT)\n  name: string;\n\n  constructor(id: number, name: string) {\n    this.id = id;\n    this.name = name;\n  }\n}\nclass UserDao {\n  constructor() {\n  }\n\n  @sql.Sql(\"create table if not exists db_user ( id INTEGER  PRIMARY KEY AUTOINCREMENT ,name TEXT not null)\")\n  createDb(): Promise<void> {\n    return sql.PromiseNull()\n  }\n@sql.SqlInsert(\"replace into db_user (id,name) values (#{id},#{name}) \")\n  insert(@sql.Param(\"id\") id: number, @sql.Param(\"name\") name: string): Promise<void> {\n    return sql.PromiseNull()\n  }\n @sql.SqlQuery(\"select * from db_user where id=#{id}\")\n  @sql.ReturnType(User)\n  findUser(@sql.Param(\"id\") id: number): Promise<User> {\n    return sql.PromiseNull()\n  }\n}\nexport const userDao = new UserDao()\n",
+                "methodName":""
+              },{
+                "fileType":3,
+                "methodPosition":0,
+                "code":"class AppDB {\n  static DB_VERSION: number = 3;\n\n  initDb(context: Context) {\n    sql.dbHelper.initDb(context, \"test.db\", AppDB.DB_VERSION, new AppDbOpenHelper());\n    //配置RdbStore属性\n    //sql.dbHelper.initDbWithConfig\n  }\n}\nclass AppDbOpenHelper extends sql.DbOpenHelper {\n  constructor() {\n    super();\n  }\n\n  async onCreate(db: relationalStore.RdbStore) {\n    //用户表\n    await userDao.createDb()\n  }\n\n  async onUpgrade(db: relationalStore.RdbStore, oldVersion: number, newVersion: number) {\n    if (oldVersion <= 2) {\n      //升级操作\n    }\n  }\n}\n\nexport default new AppDB()",
+                "methodName":""
+              },{
+                "fileType":3,
+                "methodPosition":0,
+                "code":"import sql from \"@liushengyi/smartdb\";\nimport { relationalStore } from \"@kit.ArkData\";",
+                "methodName":""
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"appDB.initDb(getContext());",
+                "methodName":"aboutToAppear"
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"@State result: string = \"no data\";",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "@zyc/tablayout",
+            "id": "59",
+            "image": "",
+            "description": "专门为OpenHarmony打造的一款TabLayout库",
+            "codeInfo": {
+              "insertCode": "TabLayout({\n  tabs: this.tabsInfo,\n  gapContinuousAnimation: false,\n  smartToIndex: this.smartIndex,\n  indicatorStyle: {\n    warpTab: true,\n    type: \"line\",\n   colorGradient: {\n      angle: 90,\n      direction: GradientDirection.Left,\n      colors: [[\"#ff9a9e\", 0], [\"#fad0c4\", 1]],\n    }\n  },\n})\n  .width(\"100%\")",
+              "importCode": "import { TabItem, TabLayout } from '@zyc/tablayout';",
+              "dependenciesName": "@zyc/tablayout",
+              "dependenciesVersion": "1.0.15",
+              "codeAnnotation": "/**\n       * 功能描述：专门为OpenHarmony打造的一款TabLayout库\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@zyc%2Ftablayout\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"for (let i = 0; i < 5; i++) {\n      let tabItem: TabItem = new TabItem(\"标题\" + i);\n      this.tabsInfo.push(tabItem);\n    }",
+                "methodName":"aboutToAppear"
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"  @State smartIndex: number = 0;\n  @State tabsInfo: TabItem[] = [];",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "@easy_refresh/easy_refresh",
+            "id": "60",
+            "image": "",
+            "description": "EasyRefresh上拉，下拉刷新工具。主要希望构建一种对使用者来说使用快捷，方便的工具，不要使用者在使用过程中感到复杂，繁琐的操作。",
+            "codeInfo": {
+              "insertCode": "EasyRefresh({\n        refreshType: EasyRefreshType.ListType, //使用类型\n        finished: this.dataArray.length < this.total ? true : false, //是否有下一页\n        dataSource: this.dataArray,\n        isCustomNoMore: false, //是否自定义没有更多内容\n        isCustomEmptyView: false, //是否自定义空白页\n        refreshing: this.isRefresh, //主动触发下拉刷新\n        // isShowAutoEmptyView: false, //是否启用默认空白页，默认启动\n        //自定义没有更多的显示内，如果不需要自定义的话，就不需要实现这个\n        customNoMoreView: () => {\n          this.noMoreView();\n        },\n        customEmptyView: () => {\n          this.customEmptyView(); //自定义空白页\n        },\n        contentItem: (item?: Object, index?: number) => {\n          this.contentItem(item); //主内容\n        },\n        refreshCallBack: (async () => {\n          await this.getData(false); //下拉网络请求的回调\n        }),\n        loadMoreCallBack: (async () => {\n          await this.getData(true); //上拉加载更多的回调\n        })\n      })\n        .width('100%')\n        .height('100%')",
+              "importCode": "import { EasyRefresh, EasyRefreshType } from '@easy_refresh/easy_refresh';",
+              "dependenciesName": "@easy_refresh/easy_refresh",
+              "dependenciesVersion": "1.1.4",
+              "codeAnnotation": "/**\n       * 功能描述：EasyRefresh上拉，下拉刷新工具。主要希望构建一种对使用者来说使用快捷，方便的工具，不要使用者在使用过程中感到复杂，繁琐的操作。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@easy_refresh%2Feasy_refresh\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"@Builder\n  noMoreView() {\n    Row() {\n      Text('我是list自定义的没有更多内容了')\n        .fontColor(Color.White)\n    }\n    .justifyContent(FlexAlign.Center)\n    .backgroundColor(Color.Brown)\n    .width('100%')\n    .height(60)\n  }\n@Builder\n  customEmptyView(){\n    Row(){\n      Text('我是list自定义的空白页')\n        .fontSize(16)\n        .fontColor(Color.Red)\n    }\n    .width('100%')\n    .height('100%')\n    .justifyContent(FlexAlign.Center)\n  }\n@Builder\n  contentItem(item?: Object) {\n    Row() {\n      Text(item?.toString())\n        .fontSize(16)\n        .fontColor(Color.Red)\n    }\n    .width('100%')\n    .height(50)\n    .justifyContent(FlexAlign.Center)\n  }",
+                "methodName":""
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"@State dataArray: number[] = [];\n@State total: number = 30;\n@State title: string = '';\n@State page: number = 1;\n@State isRefresh:boolean = false; //主动触发的设置条件--如果无此需要可以不用设置\n//网络请求方法：\nasync getData(append: boolean) {\n    setTimeout(() => {\n      if (!append) {\n        this.page = 1;\n      }\n      let array: number[] = [];\n      let startIndex = (this.page - 1) * 10;\n      let endIndex = this.page * 10;\n      for (let index = startIndex; index < endIndex; index++) {\n        array.push(index);\n      }\n\n      if(append){\n        this.dataArray.push(...array);\n      }else {\n        this.dataArray = [];\n        this.dataArray = array;\n      }\n      this.page ++;\n    }, 500)\n  }",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "@yidun/captcha",
+            "id": "61",
+            "image": "",
+            "description": "全新人机验证方式，高效拦截机器行为，业务安全第一道防线。搭载风险感知引擎，智能切换验证难度，安全性高，极致用户体验。读屏软件深度适配，视障群体也可轻松使用，符合工信部无障碍适配要求",
+            "codeInfo": {
+              "insertCode": "Text(\"易盾行为式验证码\")\n        .fontSize(\"35fp\")\n        .fontWeight(FontWeight.Bold)\n\n      Button(\"显示验证码\")\n        .width(\"50%\")\n        .height(48)\n        .backgroundColor(Color.Blue)\n        .type(ButtonType.Capsule)\n        .stateEffect(true)\n        .margin({\n          top: 64\n        })\n        .onClick(() => {\n            this.showCaptcha();\n        })",
+              "importCode": "import { Captcha, CaptchaConfiguration, CaptchaListener, CloseType } from '@yidun/captcha';",
+              "dependenciesName": "@yidun/captcha",
+              "dependenciesVersion": "1.0.7",
+              "codeAnnotation": "/**\n       * 功能描述：全新人机验证方式，高效拦截机器行为，业务安全第一道防线。搭载风险感知引擎，智能切换验证难度，安全性高，极致用户体验。读屏软件深度适配，视障群体也可轻松使用，符合工信部无障碍适配要求\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@yidun%2Fcaptcha\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"private listener: CaptchaListener = {\n    onValidate: (result: string, validate: string, _msg: string, _captchaType:string, _errorValidate:string) => {\n      if (result === \"true\") {\n        AlertDialog.show(\n          {\n            title: \"验证成功\",\n            message: `校验码为：${validate}`,\n            alignment: DialogAlignment.Center\n          }\n        )\n      }\n    },\n    onError: (code: number, msg: string) => {\n      AlertDialog.show(\n        {\n          title: \"验证码报错\",\n          message: `错误code为${code} 错误信息为${msg}`,\n          alignment: DialogAlignment.Center\n        }\n      )\n    },\n    onCaptchaShow: () => {\n    },\n                  onClose:(closeType:CloseType)=>{\n    }\n  }\n\n  showCaptcha() {\n    let configuration = new CaptchaConfiguration();\n    configuration.setCaptchaId(\"易盾验证码业务id\");\n    configuration.setListener(this.listener);\n    Captcha.getInstance().init(this.getUIContext(), configuration);\n    Captcha.getInstance().showCaptcha();\n  }",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "@abner/net",
+            "id": "62",
+            "image": "",
+            "description": "HarmonyOS网络库，基于http封装而来，简化了请求方式，增加了常见的业务功能，支持同步、异步、装饰器模式，支持多种返回数据类型，Json、对象、数组，支持数据缓存，支持dialog加载，支持控制台请求信息格式化输出……",
+            "codeInfo": {
+              "insertCode": "",
+              "importCode": "import { Net } from '@abner/net';\nimport { MyNetErrorInterceptor, TestModel } from './LibraryExtraFile';",
+              "dependenciesName": "@abner/net",
+              "dependenciesVersion": "1.1.2",
+              "codeAnnotation": "/**\n       * 功能描述：HarmonyOS网络库，基于http封装而来，简化了请求方式，增加了常见的业务功能，支持同步、异步、装饰器模式，支持多种返回数据类型，Json、对象、数组，支持数据缓存，支持dialog加载，支持控制台请求信息格式化输出……\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@abner%2Fnet\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"Net.getInstance().init({\n  baseUrl: \"https://www.vipandroid.cn\", //设置全局baseurl\n  connectTimeout: 10000, //设置连接超时\n  readTimeout: 10000, //设置读取超时\n  netErrorInterceptor: new MyNetErrorInterceptor(), //设置全局错误拦截,需要自行创建,可在这里进行错误处理\n  header: {}, //头参数\n  resultTag: [],//接口返回数据data层参数，比如data,items等等\n  plugin:[]//插件，类似于拦截器\n})Net.get(\"url\").request<TestModel>((data) => {\n  //data 就是返回的TestModel对象\n})",
+                "methodName":"aboutToAppear"
+              },{
+                "fileType":3,
+                "methodPosition":0,
+                "code":"export class MyNetErrorInterceptor extends NetErrorInterceptor {\n  httpError(error: NetError) {\n    //这里进行拦截错误信息\n  }\n}export class TestModel {\n  name: string='';\n  age: number=0;\n}",
+                "methodName":""
+              },{
+                "fileType":3,
+                "methodPosition":0,
+                "code":"import { NetError, NetErrorInterceptor } from '@abner/net';",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "@ohos/gif-drawable",
+            "id": "63",
+            "image": "",
+            "description": "本项目是OpenHarmony系统的一款GIF图像渲染库，基于Canvas进行绘制，主要能力如下:\n支持播放GIF图片。\n支持控制GIF播放/暂停。\n支持重置GIF播放动画。\n支持调节GIF播放速率。\n支持监听GIF所有帧显示完成后的回调。\n支持设置显示大小。\n支持7种不同的展示类型。\n支持设置显示区域背景颜色。",
+            "codeInfo": {
+              "insertCode": "GIFComponent({model:$model, autoPlay:$gifAutoPlay, resetGif: $gifReset})",
+              "importCode": "import { GIFComponent, ResourceLoader } from '@ohos/gif-drawable';",
+              "dependenciesName": "@ohos/gif-drawable",
+              "dependenciesVersion": "2.1.0",
+              "codeAnnotation": "/**\n       * 功能描述：本项目是OpenHarmony系统的一款GIF图像渲染库，基于Canvas进行绘制，主要能力如下:支持播放GIF图片，支持控制GIF播放/暂停，支持重置GIF播放动画，支持调节GIF播放速率，支持监听GIF所有帧显示完成后的回调，支持设置显示大小，支持7种不同的展示类型，支持设置显示区域背景颜色。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fgif-drawable\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"// gif绘制组件用户属性设置\n@State model:GIFComponent.ControllerOptions = new GIFComponent.ControllerOptions();\n// 是否自动播放\n@State gifAutoPlay:boolean = true;\n// 重置GIF播放，每次取反都能生效\n@State gifReset:boolean = true;",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "@chawloo/state-layout",
+            "id": "64",
+            "image": "",
+            "description": "StateLayout ，是一个针对HarmonyOS Next系统开发的缺省页框架，简单、实用、高效。",
+            "codeInfo": {
+              "insertCode": "SelectTitleBar({\n      options: [\n        { value: '加载中' },\n        { value: '空白页（全局文案和图标）' },\n        { value: '空白页（单例文案和图标）' },\n        { value: '错误页' },\n        { value: '加载成功' },\n      ],\n      subtitle: '如果设置了全局Builder,则完全自定义',\n      onSelected: (index:number) => {\n        switch (index) {\n          case 0:\n            this.controller.loading();\n            break\n          case 1:\n            this.controller.empty();\n            break\n          case 2:\n            this.controller.empty({\n              emptyStr: '我是单例空白文案',\n            })\n            break\n          case 3:\n            this.controller.error()\n            break\n          case 10:\n            this.controller.content()\n            break\n        }\n      },\n      hidesBackButton: true\n    })\nRow() {\n        StateLayout({\n          controller: this.controller,\n          retry: () => {\n            promptAction.showToast({ message: '我是最初重试事件' })\n            this.loading();\n          },\n        }) {\n          Column() {\n            Text(`加载成功后的内容:::(点击文案跳转直接修改的方案)`)\n              .fontSize(30)\n              .fontColor(Color.Black)\n              .onClick(() => {\n                })\n          }\n          .justifyContent(FlexAlign.Center)\n          .alignItems(HorizontalAlign.Center)\n          .width('100%')\n        }\n      }\n      .layoutWeight(1)",
+              "importCode": "import StateLayout from '@chawloo/state-layout/src/main/ets/components/StateLayout';\nimport StateController from '@chawloo/state-layout/src/main/ets/components/StateController';\nimport { promptAction, SelectTitleBar } from '@kit.ArkUI';",
+              "dependenciesName": "@chawloo/state-layout",
+              "dependenciesVersion": "1.2.2",
+              "codeAnnotation": "/**\n       * 功能描述：StateLayout ，是一个针对HarmonyOS Next系统开发的缺省页框架，简单、实用、高效。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@chawloo%2Fstate-layout\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":1,
+                "methodPosition":0,
+                "code":"//全局配置缺省页的各种图标和文案\n  GlobalStateConfig.progressColor = Color.Red// 设置加载中进度条的颜色\n  GlobalStateConfig.emptyStr = '我是全局配置的空白提示文案'// 设置空白文案\n  GlobalStateConfig.emptyIcon = $r('app.media.startIcon')// 设置空白Icon图标\n  GlobalStateConfig.retryStr = '立即重试'// 设置默认重试按钮文案（网络错误和错误共享）\n  GlobalStateConfig.defaultState = StateEnum.LOADING// 设置默认缺省页为加载中\n  GlobalStateConfig.showLoadingWhenRetry = false// 关闭点击重试按钮自动切换加载中",
+                "methodName":"onCreate"
+              },{
+                "fileType":1,
+                "methodPosition":0,
+                "code":"import GlobalStateConfig from '@chawloo/state-layout';\nimport { StateEnum } from '@chawloo/state-layout/src/main/ets/components/StateEnum';",
+                "methodName":""
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"controller: StateController = new StateController() //初始化StateController\n//模拟网络加载\n  loading() {\n    setTimeout(() => {\n      //简单设置状态\n      this.controller.content();\n    }, 2000)\n  }",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "@lyb/media-preview",
+            "id": "65",
+            "image": "",
+            "description": "简单易用的媒资预览框架,可自定义支持各种预览，仿微信一镜到底效果",
+            "codeInfo": {
+              "insertCode": "Button('打开preview').onClick(()=>{\nMediaPreview.open(this.getUIContext(), this.options)\n})",
+              "importCode": "import { DefaultMediaModel, MediaPreview, MediaPreviewOptions } from '@lyb/media-preview';",
+              "dependenciesName": "@lyb/media-preview",
+              "dependenciesVersion": "1.1.3",
+              "codeAnnotation": "/**\n       * 功能描述：简单易用的媒资预览框架,可自定义支持各种预览，仿微信一镜到底效果\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@lyb%2Fmedia-preview\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"this.resources = [new DefaultMediaModel(\n      'https://mh.storage.shmedia.tech/86f0a492ec0e40b2bb7665e8c1c3f578.jpg',\n      'https://mh.storage.shmedia.tech/86f0a492ec0e40b2bb7665e8c1c3f578.jpg?imageMogr2/auto-orient/thumbnail/300x300>',),\n      new DefaultMediaModel(\n        'https://mh.storage.shmedia.tech/98d8ab5e066047aa913c11f6d47136ad.jpg',\n        'https://mh.storage.shmedia.tech/98d8ab5e066047aa913c11f6d47136ad.jpg?imageMogr2/auto-orient/thumbnail/300x300>')\n    ];\nthis.options\n    .setInitIndex(0)\n    .setMedias(this.resources);",
+                "methodName":"aboutToAppear"
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"@State options: MediaPreviewOptions = new MediaPreviewOptions();\n  @State resources: DefaultMediaModel[] = [];",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "@seagazer/ccplayer",
+            "id": "66",
+            "image": "",
+            "description": "CcPlayer 是一个为 OpenHarmony和HarmonyOS Next 设计，支持音视频媒体的轻量级播放器应用框架。需要使用API13",
+            "codeInfo": {
+              "insertCode": "// 注意：Overlay面板采用层叠的组合方式，需要使用Stack或者RelativeContainer作为根容器\n            Stack() {\n// 4.引用CcPlayerView视频播放组件，设置参数，绑定CcPlayer\n                CcPlayerView({\n                    player: this.player,\n                    asRatio: this.videoRatio,\n                    onGestureAction: (type: GestureType, percent: number, isTouchUp: boolean) => {\n                        // 刷新手势UI面板参数\n                        this.gestureOverlay.setGestureType(type)\n                        this.gestureOverlay.setGesturePercent(percent)\n                    },\n                    onGestureUIListener: (visible) => {\n                        // 刷新手势UI面板参数\n                        this.gestureOverlay.setVisible(visible)\n                    },    \n                })\n                // 5.使用NodeContainer结合CcGestureOverlay默认手势面板\n                NodeContainer(this.gestureOverlay)    \n                // 6.参照上面的手势Overlay使用其他Overlay进行组合  \nButton(\"play\")\n                .onClick(() => {\n                    this.play();\n                })\n.layoutWeight(1)\n}",
+              "importCode": "import { GestureType,AspectRatio, CcGestureOverlay, CcPlayer, CcPlayerView, MediaSourceFactory } from '@seagazer/ccplayer';",
+              "dependenciesName": "@seagazer/ccplayer",
+              "dependenciesVersion": "1.1.4",
+              "codeAnnotation": "/**\n       * 功能描述：CcPlayer 是一个为 OpenHarmony和HarmonyOS Next 设计，支持音视频媒体的轻量级播放器应用框架。需要使用API13\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@seagazer%2Fccplayer\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"// 10.释放资源\n        this.player.release()",
+                "methodName":"aboutToDisappear"
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"// 3.设置手势UI面板各项参数\n        this.gestureOverlay.setTextSize(18);\n        this.gestureOverlay.setTextColor('#ffead981');",
+                "methodName":"aboutToAppear"
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"// 视频画面比例模式\n    @State videoRatio: AspectRatio = AspectRatio.AUTO;\n     // 1.实例化CcPlayer\n    private player: CcPlayer = new CcPlayer(getContext(this));\n    // 2.实例化手势UI面板\n    private gestureOverlay: CcGestureOverlay = new CcGestureOverlay(this.player);\nprivate async play() {\n        // 7.创建mediaSource\n        let src = await MediaSourceFactory.createFile(getContext(this).filesDir + \"替换为视频地址\", \"替换为视频名\")\n        // 8.设置mediaSource\n        this.player!.setMediaSource(src, () => {\n            // 9.设置成功回调，开始播放\n            this.player.start();\n        })\n    }",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "桃夭",
+            "id": "67",
+            "image": "",
+            "description": "桃夭是鸿蒙系统上的一款权限请求框架，封装了权限请求逻辑，采用链式调用的方式请求权限，极大的简化了权限请求的代码，同时支持在UI、UIAbility、UIExtensionAbility里面申请权限。需要注意的是，应用在UIExtensionAbility申请授权时，需要在onWindowStageCreate函数执行结束后或在onWindowStageCreate函数回调中申请权限。",
+            "codeInfo": {
+              "insertCode": "Button('获取权限').onClick(()=> { \n    TaoYao.with(getContext(this) as common.UIAbilityContext)\n      .runtime()\n      // 要申请的权限\n      .permission(this.permissions)\n      .onGranted(() => {\n        // 权限申请成功\npromptAction.showToast({ message: \"权限申请成功\" })\n      })\n      .onDenied(() => {\n        // 权限申请失败\npromptAction.showToast({ message: \"权限申请失败\" })\n      })\n      .request()\n})",
+              "importCode": "import { TaoYao } from \"@shijing/taoyao\";\nimport { common, Permissions } from \"@kit.AbilityKit\";",
+              "dependenciesName": "@shijing/taoyao",
+              "dependenciesVersion": "1.0.8",
+              "codeAnnotation": "/**\n       * 功能描述：桃夭是鸿蒙系统上的一款权限请求框架，封装了权限请求逻辑，采用链式调用的方式请求权限，极大的简化了权限请求的代码，同时支持在UI、UIAbility、UIExtensionAbility里面申请权限。需要注意的是，应用在UIExtensionAbility申请授权时，需要在onWindowStageCreate函数执行结束后或在onWindowStageCreate函数回调中申请权限。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@shijing%2Ftaoyao\n       */",
+              "napi": false,
+              "permissions":["ohos.permission.READ_CALENDAR"],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"private permissions: Array<Permissions> = [\"ohos.permission.READ_CALENDAR\"];",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "PullToRefresh",
+            "id": "68",
+            "image": "",
+            "description": "PullToRefresh 实现垂直列表下拉刷新,上拉加载，横向列表左拉刷新，右拉加载。",
+            "codeInfo": {
+              "insertCode": "PullToRefreshLayout({\n        /*必传，记录刷新时间的key*/\n        viewKey: \"列表标识\",\n        /*必传，RefreshLayout控制器*/\n        controller: this.controller,\n        /*必传，设置和列表相关的Scroller，比如List,Grid,Scroll,WaterFlow等组件*/\n        scroller: this.scroller,\n        /*如果contentView是Web组件时必传，必须设置WebviewController，不用设置scroller*/\n        webviewController: this.webviewController,\n        /*设置列表内容布局*/\n        contentView: () => {\n          this.contentView();\n        },\n        /*根据当前列表滑动距离或者其他业务逻辑判断是否可以下拉，true:可以下拉刷新，false:不能下拉*/\n        onCanPullRefresh: () => {\n          //判断列表是否滑到顶部\n          /*默认带弹性效果的列表需要关闭弹性滑动，.edgeEffect(EdgeEffect.None)*/\n          return (this.scroller.currentOffset()?.yOffset ?? 0) <= 0;\n        },\n        /*根据当前列表滑动距离或者其他业务逻辑判断是否可以上拉，true:可以上拉加载，false:不能上拉*/\n        onCanPullLoad: () => {\n          //判断列表是否滑到底部\n          return this.scroller.isAtEnd();\n        },\n        /*触发刷新*/\n        onRefresh: () => {\n          //可以执行刷新数据的操作\n        },\n        /*触发加载*/\n        onLoad: () => {\n          //可以执行加载数据的操作\n        },\n        /*下拉触发打开页面的通知*/\n        onOpenPage: () => {\n          //可以执行跳转页面或者其他业务逻辑操作\n        },\n        /*上拉触发打开页面的通知*/\n        onLoadOpenPage: () => {\n          //可以执行跳转页面或者其他业务逻辑操作\n        },\n      })\n        .width(\"100%\").height(\"100%\")",
+              "importCode": "import { PullToRefreshLayout, RefreshController, RefreshLayoutConfig } from '@zhongrui/pull_to_refresh';\nimport { webview } from '@kit.ArkWeb';",
+              "dependenciesName": "@zhongrui/pull_to_refresh",
+              "dependenciesVersion": "1.1.1",
+              "codeAnnotation": "/**\n       * 功能描述：PullToRefresh 实现垂直列表下拉刷新,上拉加载，横向列表左拉刷新，右拉加载。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@zhongrui%2Fpull_to_refresh\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"/*RefreshLayout控制器*/\n  controller: RefreshController = new RefreshController();\n  /*RefreshLayout配置*/\n  config: RefreshLayoutConfig = new RefreshLayoutConfig();\n  /*需要将scroller设置给列表组件*/\n  scroller: Scroller = new Scroller();\n  /*webview配置器*/\n  webviewController: webview.WebviewController = new webview.WebviewController();\n@Builder\n  contentView() {\n    List({ scroller: this.scroller }) {\n    }.width(\"100%\").height(\"100%\").edgeEffect(EdgeEffect.None)\n  }",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "SVRefresh",
+            "id": "69",
+            "image": "",
+            "description": "SVRefresh 是一款 OpenHarmony 环境下，基于 ArkUI 封装的下拉刷新、上拉加载组件。\n支持主动触发刷新、开启/关闭刷新。上拉加载支持拖拽触发和完全展示自动触发",
+            "codeInfo": {
+              "insertCode": "SVRefresh({\n        /// 状态双向同步\n        refreshStatus: this.refreshStatus,\n        loadMoreStatus: this.loadMoreStatus,\n        /// 参数 Scroller 必须绑定滚动组件\n        childList: (scroller) => {\n          this.listViewBuilder(scroller);\n        },\n        /// 可选：传入已经初始化的 Scroller | ListScroller。不传则由 SVRefresh 内部自行初始化 Scroller\n        /// scroller: this.scroller,\n        /// 可选配置\n        refreshOptions: {\n          /// 底部完全露出即加载更多，无需拖拽。不传默认为 true\n          isAutoLoadMore: true,\n          /// 深度刷新，下拉更多距离时触发。不传默认为 false\n          deepRefreshEnable: false,\n        },\n        /// 触发刷新的回调\n        onRefreshing: () => {\n\n        },\n        /// 触发深度下拉刷新\n        onDeepRefreshing: () => {\n          this.refreshStatus = HeaderRefreshStatus.inactive;\n        },\n        /// 触发加载的回调\n        onLoadingMore: () => {\n\n        },\n        /// 自定义 header\n        headerUI: (state) => {\n          this.testHeaderBuilder(state);\n        },\n        /// header 背景 view\n        headerBackgroundUI: () => {\n          this.headerBackgroundView();\n        }\n      }).height('100%')",
+              "importCode": "import { FooterLoadMoreStatus, HeaderRefreshStatus, RefreshStateImp, SVRefresh } from '@mervin/svrefresh';\nimport { TestRefreshHeader } from './LibraryExtraFile';",
+              "dependenciesName": "@mervin/svrefresh",
+              "dependenciesVersion": "1.1.63",
+              "codeAnnotation": "/**\n       * 功能描述：SVRefresh 是一款 OpenHarmony 环境下，基于 ArkUI 封装的下拉刷新、上拉加载组件。支持主动触发刷新、开启/关闭刷新。上拉加载支持拖拽触发和完全展示自动触发。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@mervin%2Fsvrefresh\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"// 用来控制刷新状态\n  @State private refreshStatus: HeaderRefreshStatus = HeaderRefreshStatus.inactive;\n  // 用来控制加载状态\n  @State private loadMoreStatus: FooterLoadMoreStatus = FooterLoadMoreStatus.inactive;\n@Builder\n  private listViewBuilder(scroller: Scroller) {\n    List({ space: 20, scroller: scroller })\n      .height(\"100%\")\n      .edgeEffect(EdgeEffect.Spring, { alwaysEnabled: true }) /*不要设置为 Fade，拖动至边缘会一直显示 Fade 效果，很难看*/\n  }\n  @Builder\n  testHeaderBuilder($$: RefreshStateImp) {\n    TestRefreshHeader({ state: $$.state })\n  }\n  @Builder\n  headerBackgroundView() {\n    Text('backgroundView')\n      .fontColor('#FF2E43')\n      .fontSize(18)\n      .linearGradient({\n        direction: GradientDirection.Top,\n        colors: [['#551A1A1A', 0.0], ['#221A1A1A', 0.3], ['#001A1A1A', 1.0]]\n      })\n      .textAlign(TextAlign.Center)\n      .width('100%')\n      .height(250)\n  }",
+                "methodName":""
+              },{
+                "fileType":3,
+                "methodPosition":0,
+                "code":"@Component\nexport struct TestRefreshHeader {\n  @Link state: RefreshState\n  ///...\n  build() {\n  }\n}",
+                "methodName":""
+              },{
+                "fileType":3,
+                "methodPosition":0,
+                "code":"import { RefreshState } from \"@mervin/svrefresh\";",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "PJTabBar",
+            "id": "70",
+            "image": "",
+            "description": "PJTabBar是一个用于替换系统Tabs的控件，支持自定义指示器，Tabbar item, Tabbar item的布局(居左居中居右), Tabbar的左右附加额外视图等",
+            "codeInfo": {
+              "insertCode": "PJTabComponent({\n        items: this.items,\n        tabBarOptions: this.options,\n        // 注意contentBuilder的传值方式，这种方式下contentBuilder中的this才是正确的。\n        contentBuilder: ($$: PJReferenceTabBarItemInterface) => {\n          this.contentBuilder($$);\n        },\n      })",
+              "importCode": "import {  PJTabComponent,  PJTabBarOptionsInterface,  PJTabBarOptions,  PJTabBarItem,  PJReferenceTabBarItemInterface,} from '@piaojin/pjtabbar';",
+              "dependenciesName": "@piaojin/pjtabbar",
+              "dependenciesVersion": "1.1.1",
+              "codeAnnotation": "/**\n       * 功能描述：PJTabBar是一个用于替换系统Tabs的控件，支持自定义指示器，Tabbar item, Tabbar item的布局(居左居中居右), Tabbar的左右附加额外视图等。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@piaojin%2Fpjtabbar\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"private options: PJTabBarOptionsInterface = new PJTabBarOptions();\n@State items: PJTabBarItem[] = [];\n@Builder\n contentBuilder(item: PJReferenceTabBarItemInterface) {\n   Text(JSON.stringify(item))\n    .width('100%')\n    .height('100%')\n    .textAlign(TextAlign.Center)\n    .backgroundColor(Color.Green)\n}",
+                "methodName":""
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"this.items.push(new PJTabBarItem(\"title0\"))\n    this.items.push(new PJTabBarItem(\"title1\"))\n    this.items.push(new PJTabBarItem(\"title2\"))\nthis.options.indicatorWidth = 30;\nthis.options.indicatorHeight = 6;\nthis.options.indicatorColor= Color.Orange;\nthis.options.tabBarBackGround = Color.Pink;\nthis.options.selectedFontSize = 16;\nthis.options.selectedFontColor = Color.Orange;\nthis.options.tabBarContentMargin = {left: 10, right: 10};\n",
+                "methodName":"aboutToAppear"
+              }]
+            }
+          },{
+            "name": "鸿蒙扫一扫组件",
+            "id": "71",
+            "image": "",
+            "description": "利用鸿蒙系统customScan能力，实现二维码识别\n支持多码识别\n支持选择图库扫码能力\n支持开启关闭闪光灯\n支持UI定制\n手指撑开缩小控制镜头缩放倍数",
+            "codeInfo": {
+              "insertCode": "Scanner({\n  controller: this.scannerController,\n  onScanResult: (code: ResultState, value: string) => {\n    if (code == ResultState.Success) {\n      promptAction.showToast({ message: value });\n    }\n  },\n  onCameraReject: () => {\n    promptAction.showToast({ message: '摄像头权限被拒绝' });\n  }\n}).layoutWeight(1)",
+              "importCode": "import { Scanner, ScannerController ,ResultState} from '@coner/scanner';\nimport { promptAction } from '@kit.ArkUI';",
+              "dependenciesName": "@coner/scanner",
+              "dependenciesVersion": "1.1.5",
+              "codeAnnotation": "/**\n       * 功能描述：利用鸿蒙系统customScan能力，实现二维码识别，支持多码识别，支持选择图库扫码能力，支持开启关闭闪光灯，支持UI定制，手指撑开缩小控制镜头缩放倍数。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@coner%2Fscanner\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"scannerController: ScannerController = new ScannerController();",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "Checksum",
+            "id": "72",
+            "image": "",
+            "description": "用于计算最典型的散列函数，如 md5 或 sha1",
+            "codeInfo": {
+              "insertCode": "Button(\"sha1 编码文字 dshaw \").width(200).height(50).onClick((event: ClickEvent) => {\n        this.mArguments.algorithm = \"sha1\";\n        let mChecksum = new Checksum();\n      \n\n        this.mgs = mChecksum.checksum(\"dshaw\", this.mArguments);\n      })\n\n      Button(\"md5 编码文字 dshaw \").width(200).height(50).onClick((event: ClickEvent) => {\n        this.mArguments.algorithm = \"md5\";\n        let mChecksum = new Checksum();\n\n        this.mgs = mChecksum.checksum(\"dshaw\", this.mArguments);\n      })\nText(this.mgs)",
+              "importCode": "import { Checksum, Options } from '@ohos/checksum';",
+              "dependenciesName": "@ohos/checksum",
+              "dependenciesVersion": "2.0.0",
+              "codeAnnotation": "/**\n       * 功能描述：用于计算最典型的散列函数，如 md5 或 sha1\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fchecksum\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"@State mgs: string = \"空\";\n  @State mArguments:Options = new Options();",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "Tyme ",
+            "id": "73",
+            "image": "",
+            "description": "Tyme是一个非常强大的日历工具库，可以看作 Lunar 的升级版，拥有更优的设计和扩展性，支持公历和农历、星座、干支、生肖、节气、法定假日等。",
+            "codeInfo": {
+              "insertCode": "",
+              "importCode": "import {SolarDay} from 'tyme4oh';",
+              "dependenciesName": "tyme4oh",
+              "dependenciesVersion": "1.1.8",
+              "codeAnnotation": "/**\n       * 功能描述：Tyme是一个非常强大的日历工具库，可以看作 Lunar 的升级版，拥有更优的设计和扩展性，支持公历和农历、星座、干支、生肖、节气、法定假日等。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/tyme4oh\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"const solar = SolarDay.fromYmd(1986, 5, 29);\n// 1986年5月29日\nconsole.log(solar.toString());\n// 农历丙寅年四月廿一\nconsole.log(solar.getLunarDay().toString());",
+                "methodName":"aboutToAppear"
+              }]
+            }
+          },{
+            "name": "ImmersionBar",
+            "id": "74",
+            "image": "",
+            "description": "ImmersionBar ，是一个针对HarmonyOS Next系统开发的沉浸式框架，采用官方底层API，简单、实用、高效。",
+            "codeInfo": {
+              "insertCode": "",
+              "importCode": "import  immersionBar  from '@chawloo/immersion-bar';",
+              "dependenciesName": "@chawloo/immersion-bar",
+              "dependenciesVersion": "1.1.0",
+              "codeAnnotation": "/**\n       * 功能描述：ImmersionBar ，是一个针对HarmonyOS Next系统开发的沉浸式框架，采用官方底层API，简单、实用、高效。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@chawloo%2Fimmersion-bar\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":1,
+                "methodPosition":0,
+                "code":"immersionBar.init(windowStage.getMainWindowSync());",
+                "methodName":"onWindowStageCreate"
+              },{
+                "fileType":1,
+                "methodPosition":0,
+                "code":"import immersionBar from '@chawloo/immersion-bar';",
+                "methodName":""
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"immersionBar.immersion({\n    statusBarColor: \"#3369E7\",\n    statusBarContentColor: \"#FFFFFF\"\n  })",
+                "methodName":"aboutToAppear"
+              }]
+            }
+          },{
+            "name": "HarmonyOsLog",
+            "id": "75",
+            "image": "",
+            "description": "HarmonyOsLog是一个日志打印工具，支持hilog和console两种工具打印，支持各种类型包含JSON格式化打印，非常的方便！",
+            "codeInfo": {
+              "insertCode": "Button('点击打印日志').onClick(()=>{\nLog.info(\"我是一个info类型日志\");\nLog.info(\"我是一个info类型日志\", \"testTag\");\nLog.info(JSON.stringify({ \"code\": 0, \"message\": \"打印一个json字符串\", \"data\": \"\" }));\n})",
+              "importCode": "import {Log} from '@abner/log';",
+              "dependenciesName": "@abner/log",
+              "dependenciesVersion": "1.0.3",
+              "codeAnnotation": "/**\n       * 功能描述：HarmonyOsLog是一个日志打印工具，支持hilog和console两种工具打印，支持各种类型包含JSON格式化打印，非常的方便！\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@abner%2Flog\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"Log.init({\n  tag: \"HarmonyOSLog\",\n  domain: 0x0000,\n  close: false,\n  isHilog: true,\n  showLogLocation: true,\n  logSize: 800\n})",
+                "methodName":"aboutToAppear"
+              }]
+            }
+          },{
+            "name": "ohos_multi_navigation",
+            "id": "76",
+            "image": "",
+            "description": "提供高级分栏组件，给三方应用快速接入大尺寸设备的方案",
+            "codeInfo": {
+              "insertCode": "MultiNavigation({navDestination: this.PageMap, multiStack: this.pageStack})",
+              "importCode": "import { MultiNavigation, MultiNavPathStack, SplitPolicy } from '@ohos/multinavigation';\nimport { PageHome1 } from './LibraryExtraFile';",
+              "dependenciesName": "@ohos/multinavigation",
+              "dependenciesVersion": "1.0.4",
+              "codeAnnotation": "/**\n       * 功能描述：提供高级分栏组件，给三方应用快速接入大尺寸设备的方案\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fmultinavigation\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"this.pageStack.pushPath({ name : 'PageHome1', param: \"paramTest\"}, false, SplitPolicy.HOME_PAGE);",
+                "methodName":"aboutToAppear"
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"@Provide('pageStack')pageStack: MultiNavPathStack = new MultiNavPathStack();\n  @Builder\n  PageMap(name: string, param?: object) {\n    if (name === 'PageHome1') {\n      PageHome1()\n    }\n  }",
+                "methodName":""
+              },{
+                "fileType":3,
+                "methodPosition":0,
+                "code":"@Component\nexport struct PageHome1 {\n  @State message: string = 'PageHome1';\n  @Consume('pageStack') pageStack: MultiNavPathStack;\n  build() {\n          NavDestination() {\n        Column() {\n          Button('pop', { stateEffect: true, type: ButtonType.Capsule})\n            .width('50%')\n            .height(40)\n            .margin(20)\n            .onClick(() => {\n              if (this.pageStack !== undefined && this.pageStack !== null) {\n                this.pageStack.pop();\n              }\n            })\n        }\n      }\n      .hideTitleBar(true)\n    }\n    }",
+                "methodName":""
+              },{
+                "fileType":3,
+                "methodPosition":0,
+                "code":"import { MultiNavPathStack } from \"@ohos/multinavigation\";",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "@ohos/vlayout",
+            "id": "77",
+            "image": "",
+            "description": "vlayout能够处理列表、网格和其他布局在同一个视图的复杂情况，使用者可以使用已设定好的容器布局组件，也可以在此基础上自定义容器布局组件。",
+            "codeInfo": {
+              "insertCode": "GRID_LAYOUT({\n     vLayoutContent: (item: layoutDataType, position: number, gridItemHeight: number) => {\n       this.gridLayoutContent(item, position, gridItemHeight)\n     },\n     vLayoutData: [\n       { layoutText: 1 }, { layoutText: 2 }, { layoutText: 3 }, { layoutText: 4 },\n       { layoutText: 5 }, { layoutText: 6 }, { layoutText: 7 }, { layoutText: 8 },\n     ],\n     vLayoutAttribute: {\n       range: [0, 7],\n       spanCount: 3,\n       weights: [25, 25],\n       layoutHeight: 300,\n       bgColor: Color.Pink,\n       gap: 10,\n       padding: [10, 10, 10, 10],\n       margin: [10, 10, 10, 10],\n     }\n   })",
+              "importCode": "import { GRID_LAYOUT, layoutDataType } from '@ohos/vlayout';",
+              "dependenciesName": "@ohos/vlayout",
+              "dependenciesVersion": "2.1.0",
+              "codeAnnotation": "/**\n       * 功能描述：vlayout能够处理列表、网格和其他布局在同一个视图的复杂情况，使用者可以使用已设定好的容器布局组件，也可以在此基础上自定义容器布局组件。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fvlayout\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"@Builder \ngridLayoutContent(item: layoutDataType, position: number, gridItemHeight: number) {\n Text(`${item.layoutText}`)\n   .width('100%')\n   .height(200)\n   .backgroundColor(0x33EEEEEE)\n   .border({ width: 1, color: '#000000', radius: 0, style: BorderStyle.Solid })\n   .fontColor(0x999999)\n   .fontSize(50)\n   .fontWeight(FontWeight.Bold)\n   .textAlign(TextAlign.Center)\n   .onClick(() => {\n     console.info('position = ' + position)\n   })\n}",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "@open_9527/dialog",
+            "id": "78",
+            "image": "",
+            "description": "基于PromptAction 开发自定义dialog，简单好用，拒绝CustomDialog繁琐操作",
+            "codeInfo": {
+              "insertCode": "Button('点击显示加载动画').onClick(()=>{\nTipsDialogManager.showLoading();\nsetTimeout(() => {\n          TipsDialogManager.dismiss();\n        },2000)\n})\nButton('点击显示dialog').onClick(()=>{\nPromptActionUtils.getInstance().openCustomDialog<PromptSettings>(wrapBuilder(customDialogComponent),\n            {\n             //配置动画\n              hasAnimation: true,\n              animationDelay: 300,\n              maskColor: Color.Transparent,\n              transition: PromptActionUtils.getInstance().transitionInDown(),\n              alignment: DialogAlignment.Center,\n              onWillDismiss: () => {\n              }\n            })\n})",
+              "importCode": "import { PromptActionUtils, PromptSettings, TipsDialogManager } from '@open_9527/dialog';\nimport { customDialogComponent } from './LibraryExtraFile';",
+              "dependenciesName": "@open_9527/dialog",
+              "dependenciesVersion": "2.1.0",
+              "codeAnnotation": "/**\n       * 功能描述：基于PromptAction 开发自定义dialog，简单好用，拒绝CustomDialog繁琐操作。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@open_9527%2Fdialog\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":3,
+                "methodPosition":0,
+                "code":" @Builder\n export function customDialogComponent(setting: PromptSettings) {\n  Column() {\n    Text('弹窗').fontSize(30)\n    Row({ space: 50 }) {\n      Button(\"确认\").onClick(() => {\n        PromptActionUtils.getInstance().closeCustomDialog(setting.dialogId);\n      })\n      Button(\"取消\").onClick(() => {\n        PromptActionUtils.getInstance().closeCustomDialog(setting.dialogId);\n      })\n    }\n  }.height(200).padding(5).justifyContent(FlexAlign.SpaceBetween).backgroundColor(Color.Gray)\n }\n",
+                "methodName":""
+              },{
+                "fileType":3,
+                "methodPosition":0,
+                "code":"import { PromptActionUtils, PromptSettings } from \"@open_9527/dialog\";",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "CircleIndicator",
+            "id": "79",
+            "image": "",
+            "description": "CircleIndicator是一款UI组件库，为Tabs/Swiper容器提供了多种自定义风格的指示器",
+            "codeInfo": {
+              "insertCode": "TriangularIndicator({ itemIndex: this.itemIndex, count: this.data.length, model: this.model })\n   Tabs({ index: this.itemIndex, controller: this.controller }) {\n     this.TabContentSample(0);\n        this.TabContentSample(1);\n        this.TabContentSample(2)\n   }\n   .barWidth(0)\n   .onTouch((event: TouchEvent) => {\n     this.model.notifyTouch(event, this.itemIndex);\n   }).onChange((index)=>{\n        this.itemIndex = index;\n      })",
+              "importCode": "import { TriangularIndicator, TriangularModel } from '@ohos/circleindicator';",
+              "dependenciesName": "@ohos/circleindicator",
+              "dependenciesVersion": "2.1.0",
+              "codeAnnotation": "/**\n       * 功能描述：CircleIndicator是一款UI组件库，为Tabs/Swiper容器提供了多种自定义风格的指示器。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fcircleindicator\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"this.model\n   .setReverse(true)\n   .setLineHeight(4)\n   .setTriangleHeight(10)\n   .setLineColor(\"#e94220\")\n   .setBackgroundColor(\"#eeeeee\")\n   .setChangeListener((itemIndex: number) => {\n     console.info(\"change page to \" + this.data[itemIndex])\n   })",
+                "methodName":"aboutToAppear"
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"private controller: TabsController = new TabsController();\n model: TriangularModel = new TriangularModel(this.controller);\n@State itemIndex: number = 0;private data: Array<string> = [\"CUPCAKE\", \"DONUT\", \"ECLAIR\", \"GINGERBREAD\", \"NOUGAT\", \"DONUT\"];\n@Builder \nTabContentSample(index: number) {\n    TabContent() {\n      Text(this.data[index]).fontSize(30).textAlign(TextAlign.Center)\n    }\n  }",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "@nzy/logger",
+            "id": "80",
+            "image": "",
+            "description": "HarmonyOS使用的日志库，具备轻量、美观强大、可扩展的特性。使用API 12，点击可以跳转到源文件",
+            "codeInfo": {
+              "insertCode": "",
+              "importCode": "import { FileStrategy, Logger } from '@nzy/logger';",
+              "dependenciesName": "@nzy/logger",
+              "dependenciesVersion": "1.0.7",
+              "codeAnnotation": "/**\n       * 功能描述：HarmonyOS使用的日志库，具备轻量、美观强大、可扩展的特性。使用API 12，点击可以跳转到源文件。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@nzy%2Flogger\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"// 或者传递过去，如果要是写入文件 jsonWrite = true ，必须传递parentPath，必须传递 FileStrategy\nLogger.init({\n  domain: 0x0000, // domain\n  isEnable: true, // 是否打印，默认是 true，是否打印，不影响写文件\n  isShowFile: true, // 是否显示打印日志文件的位置 默认 true\n  tag: 'MyTag', // 全局TAG 默认是 Logger\n  jsonWrite: true, // 是否写入文件 默认是 true\n  debugLevelWrite: true, // debug级别的是否写入文件 默认是 true\n  parentPath: '' // 写入文件的 parent 路径\n},\n  new FileStrategy(`${Date.now()}.txt`)// 要写入文件策略模式，自己也可以去实现\n);\nLogger.debug('hello world');",
+                "methodName":"aboutToAppear"
+              }]
+            }
+          },{
+            "name": "@wuyan/html_parse",
+            "id": "81",
+            "image": "",
+            "description": "一款轻量级富文本解析器-支持自定义主题色-支持事件回调-支持调整字体大小等，支持标签嵌套等复杂显示逻辑。",
+            "codeInfo": {
+              "insertCode": "Scroll(this.scroller) {\n      HmParseHTML({\n        htmlStr:this.htmlStr,  // 富文本内容-必传\n      });\n    }",
+              "importCode": "import  {HmParseHTML} from \"@wuyan/html_parse\";",
+              "dependenciesName": "@wuyan/html_parse",
+              "dependenciesVersion": "1.0.7",
+              "codeAnnotation": "/**\n       * 功能描述：一款轻量级富文本解析器-支持自定义主题色-支持事件回调-支持调整字体大小等，支持标签嵌套等复杂显示逻辑。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@wuyan%2Fhtml_parse\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"this.htmlStr='<h1>h1标签</h1><h2>h2标签</h2><p>p标签</p><a href=\"http://www.baidu.com\">a标签</a><img style=\"width: 750px;height: 500px;\" src=\"https://img2.baidu.com/it/u=1544882228,2394903552&fm=253&fmt=auto&app=138&f=JPEG?w=889&h=500\" /><img style=\"width: 750px;height: 500px;\" src=\"https://img0.baidu.com/it/u=3422287847,344441285&fm=253&fmt=auto&app=138&f=JPEG?w=604&h=500\" ><input style=\"color:red\" placeholder=\"请输入...\" type=\"number\" maxlength=\"2\" value=\"我是input标签\"/><div>无序列表</div><ul><li>无序列表1</li><li>无序列表2</li></ul><p>有序列表</p><ol><li>有序列表1</li><li>有序列表2</li></ol>'",
+                "methodName":"aboutToAppear"
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"scroller: Scroller = new Scroller();\n  @State htmlStr:string =``;",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "@abner/banner",
+            "id": "82",
+            "image": "",
+            "description": "HarmonyOsBanner是一个基于系统Api的Swiper而封装的一个轮播图，旨在简化代码，扩展相关功能，使用非常简单！",
+            "codeInfo": {
+              "insertCode": "Banner({\n        data: this.data, //数据源，任意类型\n        itemPage: this.itemPage, //轮播组件 @Builder\n        onChange: (position) => {\n          //页面改变回调\n          this.currentPosition = position;\n        }\n      })",
+              "importCode": "import  {Banner} from \"@abner/banner\";",
+              "dependenciesName": "@abner/banner",
+              "dependenciesVersion": "1.0.3",
+              "codeAnnotation": "/**\n       * 功能描述：HarmonyOsBanner是一个基于系统Api的Swiper而封装的一个轮播图，旨在简化代码，扩展相关功能，使用非常简单！\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@abner%2Fbanner\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"@State data: string[] = [\"1\", \"2\", \"3\", \"4\", \"5\", \"6\"];\n  @State currentPosition: number = 0;\n\n  @Builder\n  itemPage(index: number, item: Object) {\n    Column() {\n      Text(this.data[index])\n    }.backgroundColor(Color.Pink)\n    .height('100%')\n    .width('100%')\n  }",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "@ohos/photoview",
+            "id": "83",
+            "image": "",
+            "description": "图片缩放浏览组件，图片可缩放，平移，旋转",
+            "codeInfo": {
+              "insertCode": "PhotoView({model: this.data})",
+              "importCode": "import {PhotoView} from '@ohos/photoview';",
+              "dependenciesName": "@ohos/photoview",
+              "dependenciesVersion": "2.1.0",
+              "codeAnnotation": "/**\n       * 功能描述：图片缩放浏览组件，图片可缩放，平移，旋转\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fphotoview\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"this.data\n.setImageResource($r('app.media.app_icon'))\n.setScale(1, false)\n.setImageFit(ImageFit.Contain)\n.setOnPhotoTapListener({\nonPhotoTap(x:number,y:number){\n}\n})",
+                "methodName":"aboutToAppear"
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"data: PhotoView.Model = new PhotoView.Model();",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "FFmpeg for HarmonyOS",
+            "id": "84",
+            "image": "",
+            "description": "目前移植了 fftools/ffmpeg, fftools/ffprobe, 可以在App中执行 ffmpeg 及 ffprobe 相关的脚本命令",
+            "codeInfo": {
+              "insertCode": "Button('执行命令').onClick(()=>{\nlet commands:string[] = [\"ffmpeg\", \"-i\", \"原视频地址\", \"输出视频地址\", \"-y\"];\nFFmpeg.execute(commands, {\n  logCallback: (logLevel: number, logMessage: string) => console.log(`[${logLevel}]${logMessage}`),\n  progressCallback: (message: string) => console.log(`[progress]${JSON.stringify(FFProgressMessageParser.parse(message))}`),\n}).then(() => {\n  console.info(\"FFmpeg execution succeeded.\");\n}).catch((error: Error) => {\n  console.error(`FFmpeg execution failed with error: ${error.message}`);\n});\n})",
+              "importCode": "import { FFProgressMessageParser, FFmpeg } from '@sj/ffmpeg';",
+              "dependenciesName": "@sj/ffmpeg",
+              "dependenciesVersion": "1.0.8",
+              "codeAnnotation": "/**\n       * 功能描述：目前移植了 fftools/ffmpeg, fftools/ffprobe, 可以在App中执行 ffmpeg 及 ffprobe 相关的脚本命令\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@sj%2Fffmpeg\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[]
+            }
+          },{
+            "name": "ARCVIEW",
+            "id": "85",
+            "image": "",
+            "description": "gauge with gradient clip",
+            "codeInfo": {
+              "insertCode": "ArcProgressView({\n          isDebug: true,\n          steps: 15,\n          bgColor: '#0f000000',\n          maxAngleDegree: this.maxAngleDegree,\n          curAngleDegree: this.curAngleDegree,\n          enableGesture: true,\n          widthVp: pp(280),\n          heightVp: pp(280),\n          arcBgStrokeWidthVp: pp(50 + 1 + 0.5),\n          arcOuterStrokeWidthVp: pp(20),\n          arcInnerStrokeWidthVp: pp(30),\n          arcIndicatorStrokeWidthVp: pp(42),\n          arcBgWidthVp: pp(280),\n          arcOuterWidthVp: pp(280) - pp(1 * 2),\n          arcInnerWidthVp: pp(280) - pp(1 * 2) - pp(20) * 2,\n          arcIndicatorWidthVp: pp(280) - pp(1 * 2 + 4),\n          arcBgColors: [[\"#CCd0dae4\", 0.00], [\"#EEd0dae4\", 1.00]],\n          arcOuterColors: ArcColors.arcOuterColors,\n          arcInnerColors: ArcColors.arcInnerColors,\n          enableIndicator: true,\n          arcIndicatorColors: [[\"#00000000\", 0.00], [\"#00000000\", 1.00]],\n          buttonPlusEnable: true,\n          buttonMinusEnable: true,\n          buttonBgSize: pp(50 + 1 + 0.5) + pp(5),\n          buttonIconSize: pp(25),\n          buttonMinusOffsetX: undefined,\n          buttonMinusOffsetY: undefined,\n          buttonPlusOffsetX: undefined,\n          buttonPlusOffsetY: undefined,\n          onButtonClicked: (isMinusButtonClicked: boolean, angleDegree: ANGLE_DEGREE) => {\n            console.info('onButtonClicked isMinus=' + isMinusButtonClicked + ', angleDegree=' + angleDegree);\n          },\n          onAngleDegreeChanged: (angleDegree: ANGLE_DEGREE) => {\n            console.info('onAngleDegreeChanged angleDegree=' + angleDegree);\n          },\n          onTouchChanged: (isTouching: boolean, event: GestureEvent) => {\n            let fingerInfo = event.fingerList[0];\n            let localX = fingerInfo?.localX;\n            let localY = fingerInfo?.localY;\n            console.info('onTouchChanged isTouch=' + isTouching + ', event=(' + localX + ',' + localY + ')');\n          }\n        })\n          .margin(pp(32))\n          .alignRules({\n            center: { anchor: '__container__', align: VerticalAlign.Center },\n            middle: { anchor: '__container__', align: HorizontalAlign.Center }\n          })\n",
+              "importCode": "import { ANGLE_DEGREE, ArcColors, ArcProgressView, ArcView, pp } from 'arcview';",
+              "dependenciesName": "arcview",
+              "dependenciesVersion": "1.0.2",
+              "codeAnnotation": "/**\n       * 功能描述：gauge with gradient clip\n       * README：https://ohpm.openharmony.cn/#/cn/detail/arcview\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"public steps: number = 15;\n  public maxAngleDegree: ANGLE_DEGREE = 220;\n  @Watch('onCurAngleDegreeChanged')\n  @State\n  public curAngleDegree: ANGLE_DEGREE = this.maxAngleDegree / this.steps * 5;\n  public onCurAngleDegreeChanged() {\n    console.log('onCurAngleDegreeChanged curAngleDegree=' + this.curAngleDegree);\n  }\n",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "@happay/happay_hud",
+            "id": "86",
+            "image": "",
+            "description": "利用Window子窗口承载各种类型弹窗、提供了丰富的提示-操作弹框。dialog、aleart、 sheet、 toast、 progress、 confirm 、 input弹框组件，从简单一行代码开始。",
+            "codeInfo": {
+              "insertCode": "Button('点击显示loading').onClick(()=>{\nhappayHUD.showLoad({\n      message:\"loading\",\n      maskType:HudMaskType.Black,\n      onClickDismiss:true\n  })\n})\nButton('点击显示dialog').onClick(()=>{\n   happayDialog.showAlert({\n          gridCount: 4,\n          title: '标题',\n          content: \"标题、内容 均可修改位置、大小、颜色、字体、边距。按钮可修改字体颜色大小内容，按钮背景色默认白色\",\n          confirm: (index: number) => {\n            console.debug(\"点击了第\", +index + \"个\");\n          },\n          cancel: () => { // 消失回调\n            console.debug(\"窗口消失\");\n          }\n        })\n\n})",
+              "importCode": "import {HudMaskType,happayHUD,happayDialog} from '@happay/happay_hud';",
+              "dependenciesName": "@happay/happay_hud",
+              "dependenciesVersion": "2.1.0",
+              "codeAnnotation": "/**\n       * 功能描述：利用Window子窗口承载各种类型弹窗、提供了丰富的提示-操作弹框。dialog、aleart、 sheet、 toast、 progress、 confirm 、 input弹框组件，从简单一行代码开始。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@happay%2Fhappay_hud\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":1,
+                "methodPosition":0,
+                "code":"happayWindow.setWindowStage(windowStage);",
+                "methodName":"onWindowStageCreate"
+              },{
+                "fileType":1,
+                "methodPosition":0,
+                "code":"happayWindow.release();",
+                "methodName":"onDestroy()"
+              },{
+                "fileType":1,
+                "methodPosition":0,
+                "code":"import {happayWindow} from '@happay/happay_hud';",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "@candies/image_cropper",
+            "id": "87",
+            "image": "",
+            "description": "一个图片裁剪组件，支持裁剪、旋转、缩放、拖动、镜像、撤消、重做、获取裁剪数据等操作。",
+            "codeInfo": {
+              "insertCode": "if (this.image != undefined) {\n        ImageCropper(\n          {\n            image: this.image,\n            config: this.config,\n          }\n        )\n      }",
+              "importCode": "import * as image_cropper from \"@candies/image_cropper\";\nimport { ImageCropper } from \"@candies/image_cropper\";\nimport { image } from '@kit.ImageKit';\nimport { resourceManager } from \"@kit.LocalizationKit\";",
+              "dependenciesName": "@candies/image_cropper",
+              "dependenciesVersion": "1.1.0",
+              "codeAnnotation": "/**\n       * 功能描述：一个图片裁剪组件，支持裁剪、旋转、缩放、拖动、镜像、撤消、重做、获取裁剪数据等操作。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@candies%2Fimage_cropper\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"@State image: image.ImageSource | undefined = undefined;\n  private controller: image_cropper.ImageCropperController = new image_cropper.ImageCropperController();\n  @State config: image_cropper.ImageCropperConfig = new image_cropper.ImageCropperConfig(\n    {\n      maxScale: 8,\n      cropRectPadding: image_cropper.geometry.EdgeInsets.all(20),\n      controller: this.controller,\n      initCropRectType: image_cropper.InitCropRectType.imageRect,\n      cropAspectRatio: image_cropper.CropAspectRatios.custom,\n    }\n  );\nasync init(): Promise<void> {\n    const context: Context = getContext(this);\n    const resourceMgr: resourceManager.ResourceManager = context.resourceManager;\n    let rfd = await resourceMgr.getRawFd('替换为rawfile目录下的图片路径');\n    this.image = image.createImageSource(rfd);\n  }",
+                "methodName":""
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"this.init();",
+                "methodName":"aboutToAppear"
+              }]
+            }
+          },{
+            "name": "hm_image_select_view",
+            "id": "88",
+            "image": "",
+            "description": "Harmony Next 图片选择库，可设置最大选择数量、单行显示数量、横向竖向间隔；点击图片后全屏预览",
+            "codeInfo": {
+              "insertCode": "ImageSelectView({\n            maxSelect: 9, // 最大选择数\n            columns: 4, // 一行显示数\n            gutterX: 10, // 横向间隔\n            gutterY: 10, // 竖向间隔\n            MIMEType: photoAccessHelper.PhotoViewMIMETypes.IMAGE_TYPE, // IMAGE_TYPE：图片（默认）；VIDEO_TYPE：视频；IMAGE_VIDEO_TYPE：图片+视频；MOVING_PHOTO_IMAGE_TYPE：动态照片\n            isOriginalSupported: true, // 是否显示选择原图按钮\n            isEditSupported: true, // 是否支持编辑照片\n            subWindowName: '子窗窗口名称', // 子窗窗口名称\n            imageList: this.imgList, // 提前传入部分图片，则选择数减少\n            onImageListChange: (images) => {\n\n            }\n          })",
+              "importCode": "import { ImageSelectView } from 'image_select_view';\nimport { photoAccessHelper } from '@kit.MediaLibraryKit';",
+              "dependenciesName": "image_select_view",
+              "dependenciesVersion": "1.0.8",
+              "codeAnnotation": "/**\n       * 功能描述：Harmony Next 图片选择库，可设置最大选择数量、单行显示数量、横向竖向间隔；点击图片后全屏预览\n       * README：https://ohpm.openharmony.cn/#/cn/detail/image_select_view\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"this.imgList = [\n        \"https://hm-pzr.obs.cn-east-3.myhuaweicloud.com/hm/image_select1.png\",\n        \"https://hm-pzr.obs.cn-east-3.myhuaweicloud.com/hm/image_select2.png\",\n        \"https://hm-pzr.obs.cn-east-3.myhuaweicloud.com/hm/image_select1.png\",\n        \"https://hm-pzr.obs.cn-east-3.myhuaweicloud.com/hm/image_select1.png\",\n        \"https://hm-pzr.obs.cn-east-3.myhuaweicloud.com/hm/image_select1.png\",\n        \"https://hm-pzr.obs.cn-east-3.myhuaweicloud.com/hm/image_select1.png\"]",
+                "methodName":"aboutToAppear"
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"@State imgList: string[] = []",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "@abner/tab",
+            "id": "89",
+            "image": "",
+            "description": "HarmonyOsTab是一个封装了主页底部按钮和通用的指示器tab，优化了系统tab，支持指示器跟随手势滑动,支持自定义指示器，支持右侧添加按钮。",
+            "codeInfo": {
+              "insertCode": "BottomTabLayout({\n        itemPage: this.itemPage, //tab对应的页面\n        tabSelectedColor: \"#D81E06\", //文字选择颜色\n        tabNormalColor: Color.Black, //文字未选择颜色\n        tabLabelMarginTop: 10, //文字距离图片的高度\n        tabScrollable: false, //是否可以滑动\n        tabMarginBottom: 30, //距离底部的距离，一般可以获取底部导航栏的高度，然后进行设置\n        onChangePage: (position) => {\n          //页面切换\n          console.log(\"===========页面切换:\" + position)\n        },\n        onTabBarClick: (position) => {\n          //tab点击\n          console.log(\"===========单击:\" + position)\n        },\n        onDoubleClick: (position) => {\n          //双击\n          console.log(\"===========双击:\" + position)\n        },\n        tabBar: [\n          new TabBar(\"首页\", $r(\"app.media.startIcon\"), $r(\"app.media.startIcon\")),\n          new TabBar(\"网络\", $r(\"app.media.startIcon\"), $r(\"app.media.startIcon\")),\n          new TabBar(\"列表\", $r(\"app.media.startIcon\"), $r(\"app.media.startIcon\")),\n          new TabBar(\"组件\", $r(\"app.media.startIcon\"), $r(\"app.media.startIcon\"))\n        ],\n      })",
+              "importCode": "import {BottomTabLayout, TabBar} from '@abner/tab';",
+              "dependenciesName": "@abner/tab",
+              "dependenciesVersion": "1.0.5",
+              "codeAnnotation": "/**\n       * 功能描述：HarmonyOsTab是一个封装了主页底部按钮和通用的指示器tab，优化了系统tab，支持指示器跟随手势滑动,支持自定义指示器，支持右侧添加按钮。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@abner%2Ftab\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"@Builder\n  itemPage(index: number, item: TabBar) {\n    Text(item.title)\n  }",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "@ohos/base64",
+            "id": "90",
+            "image": "",
+            "description": "数据加解密工具。",
+            "codeInfo": {
+              "insertCode": "",
+              "importCode": "import {Base64} from '@ohos/base64';",
+              "dependenciesName": "@ohos/base64",
+              "dependenciesVersion": "2.0.1",
+              "codeAnnotation": "/**\n       * 功能描述：数据加解密工具。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fbase64\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":" let test: number[] = [1,2,3,4,5,6,7,8,9]\n let encode = Base64.encode(new Uint8Array(test));\n console.info(\"base64  encode:\"+Base64.bytesToString(encode));\n console.info(\"base64  decode:\"+Base64.bytesToString(Base64.decode(encode)));\n let input='AABDCDHFAGA23';\n let encodeString = Base64.encodeToString(Base64.stringToBytes(input));\n let decodeString =  Base64.bytesToString(Base64.decode(encodeString));",
+                "methodName":"aboutToAppear"
+              }]
+            }
+          },{
+            "name": "HPTDialog",
+            "id": "91",
+            "image": "",
+            "description": "HPTDialog 一款极简的弹框库，基于自定义弹框CustomDialog进行封装，并简化了其调用方式（在任何地方只需要调用show()方法即可），帮助开发者快速实现自定义的弹框效果，目前包含 HPTDialog 和 HPTBottomSheet 以及 HPTLoading",
+            "codeInfo": {
+              "insertCode": "HPTPopup() \n{Button('显示dialog').onClick(()=>{\nHPTDialogUtil.show({\n  title: '是否确认退出登录？',\n  cancel: \"取消\",\n  message: \"退出说明xxxxx\",\n  confirm: \"确认退出\",\n  confirmOnClick: () => {\n    // 执行退出登录逻辑\n  }\n})\n})\n}",
+              "importCode": "import {HPTDialogUtil, HPTPopup} from '@gancao/hptdialog';",
+              "dependenciesName": "@gancao/hptdialog",
+              "dependenciesVersion": "1.0.5",
+              "codeAnnotation": "/**\n       * 功能描述：HPTDialog 一款极简的弹框库，基于自定义弹框CustomDialog进行封装，并简化了其调用方式（在任何地方只需要调用show()方法即可），帮助开发者快速实现自定义的弹框效果，目前包含 HPTDialog 和 HPTBottomSheet 以及 HPTLoading\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@gancao%2Fhptdialog\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":1,
+                "methodPosition":0,
+                "code":"// 获取应用主窗口\nlet windowClass: window.Window = windowStage.getMainWindowSync();\n// 配置（获取安全区域）\nHPTPopup.init(windowClass);",
+                "methodName":"onWindowStageCreate"
+              },{
+                "fileType":1,
+                "methodPosition":0,
+                "code":"import { HPTPopup } from '@gancao/hptdialog';",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "cclyric",
+            "id": "92",
+            "image": "",
+            "description": "cclyric 是一个为 OpenHarmony 和 HarmonyOS 设计的音乐歌词组件库。",
+            "codeInfo": {
+              "insertCode": "LyricView2({ controller: this.lyricController,\n                    enableSeek: true, // 开启滑动歌词seek能力\n                    seekUIColor: \"#ff0000\",// 滑动定位的按钮和文本颜色\n                    seekLineColor: \"#80ffffff\",// 滑动定位线颜色\n                    seekUIStyle: \"listItem\",// 滑动定位样式（seekLine传统样式，listItem类似抖音汽水音乐样式）\n                    onSeekAction: (position) => { // 滑动歌词触发seek定位回调\n                        return true;\n                    }\n                }).width(\"100%\").layoutWeight(1)",
+              "importCode": "import {LyricController, LyricParser,LyricView2} from '@seagazer/cclyric';",
+              "dependenciesName": "@seagazer/cclyric",
+              "dependenciesVersion": "1.0.7",
+              "codeAnnotation": "/**\n       * 功能描述：cclyric 是一个为 OpenHarmony 和 HarmonyOS 设计的音乐歌词组件库。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@seagazer%2Fcclyric\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"// 2.自定义样式属性\n        this.lyricController\n            .setTextSize(24)\n            .setCacheSize(4)\n            .setTextColor(\"#8c000000\")\n            .setHighlightColor(\"#ff000000\")\n            .setLineSpace(16)\n            .setHighlightScale(1.3)\n            .setHighlightBold(true)\n            .setHighlightBold(false).setEmptyHint(\"当前没有歌词\")\n            .setAlignMode(\"center\")\n        // 3.解析歌词\n        let lyric = this.parser.parse(this.data);\n        // 4.设置歌词\n        this.lyricController.setLyric(lyric);",
+                "methodName":"aboutToAppear"
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"// 1.初始化controller\n    private lyricController: LyricController = new LyricController();\n    private parser = new LyricParser();\nprivate data: string[] = ['[00:00.00] 作词 : 宁缺',\n    '[00:01.00] 作曲 : 宁缺',\n    '[00:02.00] 编曲 : 曲比阿且',\n    '[00:26.70]可能南方的阳光  照着北方的风',\n    '[00:31.47]可能时光被吹走  从此无影无踪',\n    '[00:36.55]可能故事只剩下  一个难忘的人',\n  '[00:41.50]'];",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "@chinalike/popup",
+            "id": "93",
+            "image": "",
+            "description": "零侵入弹窗XPopup",
+            "codeInfo": {
+              "insertCode": "Button('点击显示').onClick(()=>{\nXPopup.Builder().asLoading().show();\n})",
+              "importCode": "import {XPopup} from '@chinalike/popup';",
+              "dependenciesName": "@chinalike/popup",
+              "dependenciesVersion": "0.0.7",
+              "codeAnnotation": "/**\n       * 功能描述：零侵入弹窗XPopup\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@chinalike%2Fpopup\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "@coremail/mail_base",
+            "id": "94",
+            "image": "",
+            "description": "本SDK为方便开发邮件客户端而开发。提供了标准邮件协议解析，MIME格式解析，MSG格式解析等邮件客户端相关的功能。",
+            "codeInfo": {
+              "insertCode": "",
+              "importCode": "import { MailEngine } from \"@coremail/mail_base\";\nimport { BusinessError } from \"@kit.BasicServicesKit\";",
+              "dependenciesName": "@coremail/mail_base",
+              "dependenciesVersion": "1.0.1",
+              "codeAnnotation": "/**\n       * 功能描述：本SDK为方便开发邮件客户端而开发。提供了标准邮件协议解析，MIME格式解析，MSG格式解析等邮件客户端相关的功能。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@coremail%2Fmail_base\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"async libraryExample(){\nconst engine = new MailEngine();\nengine.setProperties({\n  imap: { host: \"host地址\", port: 993, secure: true },\n  smtp: { host: \"host地址\", port: 25, secure: false },\n  userInfo: { username: \"用户名\", password: \"用户密码\" },\n});\nconst store = engine.getStore();\nconst transport = engine.getTransport();\n// 是否登录成功\nconst success = await Promise.all([store.check(), transport.check()]).then(v => true)\n  .catch((e:BusinessError) => false);\n// 得到收件箱对象\nconst inbox = await engine.getInbox();\n}",
+                "methodName":""
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"this.libraryExample();",
+                "methodName":"aboutToAppear"
+              }]
+            }
+          },{
+            "name": "HarmonyOsDataStore",
+            "id": "95",
+            "image": "",
+            "description": "HarmonyOsDataStore是一个用于数据存储的工具库，支持用户首选项存储、键值型数据库存储、支持关系型数据库操作，让数据存储使用变得更加的简单。",
+            "codeInfo": {
+              "insertCode": "Button('点击存储').onClick(()=>{\nDataPreferences.getInstance().put(\"key\", \"value\", (isSuccess: boolean, error:BusinessError) => {\n  if (isSuccess) {\n    console.log(\"存储成功\")\n  } else {\n    console.log(\"存储失败\" + error?.message)\n  }\n})\n})",
+              "importCode": "import {DataPreferences} from '@abner/datastore';\nimport { BusinessError } from '@kit.BasicServicesKit';",
+              "dependenciesName": "@abner/datastore",
+              "dependenciesVersion": "1.0.4",
+              "codeAnnotation": "/**\n       * 功能描述：HarmonyOsDataStore是一个用于数据存储的工具库，支持用户首选项存储、键值型数据库存储、支持关系型数据库操作，让数据存储使用变得更加的简单。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@abner%2Fdatastore\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"//使用用户首选项存储，此初始化必须\nDataPreferences.getInstance().init(getContext());",
+                "methodName":"aboutToAppear"
+              }]
+            }
+          },{
+            "name": "HarmonyOS Debug Database",
+            "id": "96",
+            "image": "",
+            "description": "HarmonyOS Debug Database 是一款功能强大的鸿蒙应用数据库调试工具，方便开发人员在应用程序 Debug 版本下快速调试关系型数据库 (RdbStore)、用户首选项 (Preferences)、键值数据库 (KVStore)、AppStorage。",
+            "codeInfo": {
+              "insertCode": "",
+              "importCode": "import {DebugDB} from '@hadss/debug-db';\nimport { common } from '@kit.AbilityKit';",
+              "dependenciesName": "@hadss/debug-db",
+              "dependenciesVersion": "1.0.0-rc.6",
+              "codeAnnotation": "/**\n       * 功能描述：HarmonyOS Debug Database 是一款功能强大的鸿蒙应用数据库调试工具，方便开发人员在应用程序 Debug 版本下快速调试关系型数据库 (RdbStore)、用户首选项 (Preferences)、键值数据库 (KVStore)、AppStorage。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@hadss%2Fdebug-db\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"const context = getContext(this) as common.UIAbilityContext;\nDebugDB.initialize(context); // 在浏览器中访问 http://XXX.XXX.XXX.XXX:8080/index.html (详细地址请在 Log 中查看)",
+                "methodName":"aboutToAppear"
+              }]
+            }
+          },{
+            "name": "video_trimmer",
+            "id": "97",
+            "image": "",
+            "description": "video_trimmer is a third-party library that provides the video clip capability on OpenHarmony.",
+            "codeInfo": {
+              "insertCode": "VideoTrimmerView( {videoTrimmerOption:this.videoTrimmerOption})",
+              "importCode": "import { VideoTrimmerOption, VideoTrimmerView } from '@ohos/videotrimmer';\nimport { image } from '@kit.ImageKit';",
+              "dependenciesName": "@ohos/videotrimmer",
+              "dependenciesVersion": "1.1.2",
+              "codeAnnotation": "/**\n       * 功能描述：video_trimmer is a third-party library that provides the video clip capability on OpenHarmony.\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fvideotrimmer\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"getContext(this).resourceManager.getMediaContent($r('app.media.app_icon'))\n      .then(uint8 =>{\n        let imageSource = image.createImageSource(uint8.buffer as Uint8Array); // Step 1: Convert a file into a pixelMap and converting the pixelMap to an Image component.\n        imageSource.createPixelMap().then(pixelmap => {\n          this.videoTrimmerOption = {\n            srcFilePath: '视频文件路径',\n            listener:{\n              onStartTrim: ()=>{\n                console.log ('dodo  Started clipping');\n               },\n              onFinishTrim:(path:string) => {\n                console.log ('dodo Clipping success path='+path);\n                },\n              onCancel:()=>{\n                console.log ('dodo Canceled by user');\n                }\n            },\n            loadFrameListener:{\n              onStartLoad:()=>{\n                console.log('dodo Started obtaining frame data.');\n                },\n              onFinishLoad:()=>{\n                console.log('dodo Obtaining frame data ended');\n                }\n            },\n            frameBackground: \"#FF669900\",\n            framePlaceholder: pixelmap\n          }\n        })\n     })",
+                "methodName":"aboutToAppear"
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"videoTrimmerOption:VideoTrimmerOption=new VideoTrimmerOption();",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "rdb-plus ",
+            "id": "98",
+            "image": "",
+            "description": "这是一个sqlite的增强工具，无需编写sql代码，通过继承BaseMapper类，一行搞定增删改查，为简化开发、提高效率而生。",
+            "codeInfo": {
+              "insertCode": "Button('查询全部数据').onClick(async () => {\n       // 查询全部\n       let list:Employee[]  = await this.empMapper.getList(new Wapper());\n       // 条件查询\n       let list2: Employee[]  = await this.empMapper.getList(new Wapper().eq('name', '李四'));\n       // 统计总数\n       const num:number = await this.empMapper.count(new Wapper());\n    })",
+              "importCode": "import { Wapper } from 'rdbplus';\nimport { Employee, EmpMapper } from './LibraryExtraFile';",
+              "dependenciesName": "rdbplus",
+              "dependenciesVersion": "1.0.8",
+              "codeAnnotation": "/**\n       * 功能描述：这是一个sqlite的增强工具，无需编写sql代码，通过继承BaseMapper类，一行搞定增删改查，为简化开发、提高效率而生。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/rdbplus\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":3,
+                "methodPosition":0,
+                "code":"export class Employee {\n  id: number=0;\n  name: string='';\n  constructor() {\n  }\n}\nconst getRow = (res: relationalStore.ResultSet) => {\n  const emp = new Employee();\n  emp.id = res.getLong(res.getColumnIndex('id'));\n  emp.name = res.getString(res.getColumnIndex('name'));\n  return emp;\n}\n\nexport class EmpMapper extends BaseMapper<Employee> {\n  constructor() {\n    super(\n      { tableName: 't_emp', primaryKey: 'id' },\n      getRow,\n      // 可选参数\n      { name: 'demo.db', securityLevel: relationalStore.SecurityLevel.S1 }\n    )\n  }\n}",
+                "methodName":""
+              },{
+                "fileType":3,
+                "methodPosition":0,
+                "code":"import { relationalStore } from '@kit.ArkData';\nimport { BaseMapper } from 'rdbplus';",
+                "methodName":""
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"empMapper = new EmpMapper();",
+                "methodName":""
+              }]
+            }
+          },{
+            "name": "subsampling-scale-image-view",
+            "id": "99",
+            "image": "",
+            "description": "深度缩放视图，图像显示，手势平移缩放双击等。",
+            "codeInfo": {
+              "insertCode": "//使用SubsamplingScaleImageView组件\n   SubsamplingScaleImageView({ model: this.model })",
+              "importCode": "import {SubsamplingScaleImageView} from '@ohos/subsampling-scale-image-view';",
+              "dependenciesName": "@ohos/subsampling-scale-image-view",
+              "dependenciesVersion": "2.1.0",
+              "codeAnnotation": "/**\n       * 功能描述：深度缩放视图，图像显示，手势平移缩放双击等。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fsubsampling-scale-image-view\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"//创建model对象\nmodel: SubsamplingScaleImageView.Model  = new SubsamplingScaleImageView.Model();",
+                "methodName":""
+              },{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"this.model.setImage($r('app.media.app_icon'));",
+                "methodName":"aboutToAppear"
+              }]
+            }
+          },{
+            "name": "UIAlertView",
+            "id": "100",
+            "image": "",
+            "description": "一个仿iOS alert组件创建的弹窗库，已支持弹窗输入框样式。",
+            "codeInfo": {
+              "insertCode": "Button('点击显示弹窗').onClick(()=>{\nlet controller = new UIAlertView('弹窗提示', '这是一个系统弹窗，仿iOS风格是吗', UIAlertControllerStyle.Alert, this);\n  let confirmAction = new UIAlertAction('确定', UIAlertActionStyle.Destructive, (action) => {\n    controller.close();\n  });\n  let okAction = new UIAlertAction('知道了', UIAlertActionStyle.Default, (action) => {\n    controller.close();\n  });\n  let cancelAction = new UIAlertAction('取消', UIAlertActionStyle.Cancel, (action) => {\n    controller.close();\n  })\n  controller.addAction(confirmAction);\n  // controller.addAction(okAction);\n  controller.addAction(cancelAction);\n  controller.show();\n})",
+              "importCode": "import {UIAlertView,UIAlertAction} from '@yung/uialertview';import { UIAlertControllerStyle} from '@yung/uialertview//src/main/ets/components/UIAlertController';\nimport { UIAlertActionStyle} from '@yung/uialertview//src/main/ets/components/UIAlertAction';",
+              "dependenciesName": "@yung/uialertview",
+              "dependenciesVersion": "1.0.11",
+              "codeAnnotation": "/**\n       * 功能描述：一个仿iOS alert组件创建的弹窗库，已支持弹窗输入框样式。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@yung%2Fuialertview\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[]
+            }
+          },{
+            "name": "@xinyansoft/oh-crop",
+            "id": "101",
+            "image": "",
+            "description": "oh-crop: OpenHarmony/HarmonyOS上的简单的图片剪裁库，可用于头像剪裁等常见场景。",
+            "codeInfo": {
+              "insertCode": "CropView({\n  model: this.model,\n})\n  .layoutWeight(1)\n  .width('100%')",
+              "importCode": "import {CropView,CropModel} from '@xinyansoft/oh-crop';",
+              "dependenciesName": "@xinyansoft/oh-crop",
+              "dependenciesVersion": "1.0.3",
+              "codeAnnotation": "/**\n       * 功能描述：oh-crop: OpenHarmony/HarmonyOS上的简单的图片剪裁库，可用于头像剪裁等常见场景。\n       * README：https://ohpm.openharmony.cn/#/cn/detail/@xinyansoft%2Foh-crop\n       */",
+              "napi": false,
+              "permissions":[],
+              "extraInfos":[{
+                "fileType":2,
+                "methodPosition":0,
+                "code":"@State private model: CropModel = new CropModel()\n  .setFrameWidth(1000)\n    // 如果要矩形取景框，把这个设置删掉\n  .setEllipseFrame(true)\n    // 如果要圆形，把比例设置成1\n  .setFrameRatio(0.8)\n.setImage('替换为图片地址');",
+                "methodName":""
+              }]
             }
           }
         ]
