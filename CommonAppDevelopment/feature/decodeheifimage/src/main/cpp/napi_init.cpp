@@ -30,7 +30,7 @@
 static napi_value DecodeHeifImageFromInternet(napi_env env, napi_callback_info info) {
     napi_value pixel_map = nullptr;
 
-    OH_LOG_INFO(LOG_APP, "Beginning DecodeInternetHeifImage！");
+    OH_LOG_Print(LOG_APP, LOG_INFO, GLOBAL_RESMGR, TAG, "Beginning DecodeInternetHeifImage！");
 
     // 解析参数JS -> C++
     size_t argc = 1;
@@ -41,24 +41,36 @@ static napi_value DecodeHeifImageFromInternet(napi_env env, napi_callback_info i
     char filenameBuffer[512];
     napi_get_value_string_utf8(env, argv[0], filenameBuffer, sizeof(filenameBuffer), &filenameSize);
     std::string imageUrl(filenameBuffer, filenameSize);
-    OH_LOG_INFO(LOG_APP, "url:  %{public}s", imageUrl.c_str());
+    OH_LOG_Print(LOG_APP, LOG_INFO, GLOBAL_RESMGR, TAG, "DecodeHeifImageFromInternet, url:%{public}s",
+                 imageUrl.c_str());
 
     // 获取网络HEIF
     DownloadHEIFImage downloadHEIFImage;
     MemoryStruct chunk = downloadHEIFImage.get(imageUrl);
 
     if (chunk.size == -1) {
-        OH_LOG_ERROR(LOG_APP, "Fail to download!");
+        OH_LOG_Print(LOG_APP, LOG_ERROR, GLOBAL_RESMGR, TAG, "DecodeInternetHeifImage, download Fail!");
         return nullptr;
     }
 
-    OH_LOG_INFO(LOG_APP, "DownloadFromInternet sucess！%{public}d", chunk.size);
+    OH_LOG_Print(LOG_APP, LOG_INFO, GLOBAL_RESMGR, TAG,
+                 "DecodeInternetHeifImage DownloadFromInternet success, size:%{public}d", chunk.size);
 
     DecodeHEIFImage decodeHEIFImage;
 
     DecodeResult *decodeResult = decodeHEIFImage.decode_heif_image(chunk);
+    if (!decodeResult) {
+        OH_LOG_Print(LOG_APP, LOG_ERROR, GLOBAL_RESMGR, TAG, "DecodeInternetHeifImage, decodeResult is null.");
+        if (chunk.memory) {
+            free(chunk.memory);
+            chunk.memory = nullptr;
+            chunk.size = 0;
+        }
+        return nullptr;
+    }
 
-    OH_LOG_INFO(LOG_APP, "DecodeHEIFImage sucess！%{public}d", decodeResult->heif_image_height);
+    OH_LOG_Print(LOG_APP, LOG_INFO, GLOBAL_RESMGR, TAG, "DecodeInternetHeifImage success, image height:%{public}d",
+                 decodeResult->heif_image_height);
 
     const size_t bpp = 4;
     const size_t pixel_count = decodeResult->heif_image_width * decodeResult->heif_image_height; // 像素总数
@@ -75,7 +87,15 @@ static napi_value DecodeHeifImageFromInternet(napi_env env, napi_callback_info i
     // TODO: 知识点：调用NDK接口OH_PixelMap_CreatePixelMap创建PixelMap
     int32_t res = OH_PixelMap_CreatePixelMap(env, createOps, (void *)decodeResult->data, total_size, &pixel_map);
     if (res != IMAGE_RESULT_SUCCESS || pixel_map == nullptr) {
-        OH_LOG_ERROR(LOG_APP, "创建pixelMap错误");
+        OH_LOG_Print(LOG_APP, LOG_ERROR, GLOBAL_RESMGR, TAG, "创建pixelMap错误");
+        if (chunk.memory) {
+            free(chunk.memory);
+            chunk.memory = nullptr;
+            chunk.size = 0;
+        }
+        if (decodeResult->data != nullptr) {
+            delete[] decodeResult->data;
+        }
         return nullptr;
     }
 
@@ -88,20 +108,19 @@ static napi_value DecodeHeifImageFromInternet(napi_env env, napi_callback_info i
     napi_value result;
     napi_create_object_with_named_properties(env, &result, 3, keys, values);
 
-    OH_LOG_INFO(LOG_APP, "napi_create_object_with_named_properties success");
+    OH_LOG_Print(LOG_APP, LOG_INFO, GLOBAL_RESMGR, TAG, "napi_create_object_with_named_properties success");
     // 清理资源
-    if (needAlignment && decodeResult->data != nullptr) {
+    if (decodeResult->data != nullptr) {
         delete[] decodeResult->data;
     }
 
     // 释放chunk
     if (chunk.memory) {
-        OH_LOG_INFO(LOG_APP, "释放chunk");
+        OH_LOG_Print(LOG_APP, LOG_INFO, GLOBAL_RESMGR, TAG, "释放chunk");
         free(chunk.memory);
         chunk.memory = nullptr;
         chunk.size = 0;
     }
-    
     return result;
 }
 
