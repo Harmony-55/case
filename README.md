@@ -105,7 +105,11 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 **下面是详细的案例列表：**
 
+#### 171.限制高度底部弹窗（20250110更新）
 
+本示例介绍了如何实现一个限制高度的底部弹窗，以购物应用的“我的”页面来呈现。当给一个底部弹窗的可滚动区域设置最大高度后，如果弹窗内部视图的高度超过了这个最大高度，弹窗可滚动区域的高度就是这个最大高度，视图内容不会展示完全，需要滚动查看；如果弹窗内部视图的高度没有超过这个最大高度，弹窗可滚动区域高度就是视图的高度，视图内容展示完全。[详细说明文档](./CommonAppDevelopment/feature/limitedheightbottomdialog/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/limited_height_bottom_dialog.gif" width="200">
 
 #### 170.网络状态监听案例（1227更新）
 
@@ -1271,7 +1275,11 @@ TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不�
    |   |---publishmultimediaupdates          // 多媒体发布案例
    |   |---compressfile                      // 文件压缩案例
    |   |---customaddresspicker               // 自定义地址选择案例
-   |   |---videocreategif                    // 视频截取gif图
+   |   |---videocreategif                       // 视频截取gif图
+   |   |---clickanimation                      // 直播界面双击效果动画实现案例
+   |   |---toolbox                                // 悬浮工具箱
+   |   |---networkstatusobserver         // 网络状态监听案例
+   |   |---limitedheightbottomdialog   // 限制高度底部弹窗
    |---libs
    |---product 
    |   |---entry                             // 产品定制层-应用入口

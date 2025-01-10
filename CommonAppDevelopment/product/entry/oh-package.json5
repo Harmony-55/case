@@ -322,6 +322,8 @@
     // 悬浮工具箱
     "toolbox": "file:../../feature/toolbox",
     // 网络状态监听案例
-    "networkstatusobserver": "file:../../feature/networkstatusobserver"
+    "networkstatusobserver": "file:../../feature/networkstatusobserver",
+    // 限制高度底部弹窗
+    "limitedheightbottomdialog": "file:../../feature/limitedheightbottomdialog"
   }
 }
