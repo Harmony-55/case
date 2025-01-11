@@ -13,14 +13,16 @@
  * limitations under the License.
  */
 
-import { Cascade } from '../model/Cascade';
 import { Address, Label } from '../model/Address';
 import { promptAction } from '@kit.ArkUI';
-import { ADDRESS_LABEL, CommonConstants } from '../common/CommonConstants';
+import { ADDRESS_LABEL } from '../common/CommonConstants';
+import CommonConstants from '../common/CommonConstants'
 import { BusinessError } from '@kit.BasicServicesKit';
 import { util } from '@kit.ArkTS';
+import { Cascade } from '../model/Cascade';
+import { TextPickerView } from '../utils/TextPickerView'
 
-const SPACE_THIRTY = 70; // 标题字体间距值
+
 const PHONE_NUMBER_LENGTH = 11; // 最大输入字符数
 
 /**
@@ -29,31 +31,88 @@ const PHONE_NUMBER_LENGTH = 11; // 最大输入字符数
  * 推荐场景: 需要填写地址的场景，如：快递收获地址选择等
  *
  * 核心组件:
- * 1. EditAddressView.halfModalLogin
+ * 1. TextPickerView 滑动选择文本内容组件
  *
  * 实现步骤：
- * 1. 通过给TextInput组件绑定半模态转场，与TextPicker组件结合，实现点击所在地区的输入框时，弹出半模态页面里选择省市区的样式
- * 2. 定义省市区的json格式数据存放在文件中，通过在aboutToAppear()中调用loadRegion()，从文件中读取省市区json数据
- * 3. 当滑动选中TextPicker文本内容后，通过.onChange((value: string | string[])触发回调，通过返回的当前选中项的索引值Index选中项数组对象进行循环处理，
- *    得到处理好的省市区字符串，点击"确认"时赋值给TextInput，完成回填
+ * 1. 初始化textPicker标题。
+ *
+ * @example
+ * title: string | Resource = $r('app.string.editaddress_bind_sheet_title');
+ *
+ * 2. 读取文件中的省市区json数据。
+ *
+ * @example
+ * async loadRegion(): Promise<void> {
+ *   try {
+ *     // 通过getRawFileContent()获取resources/rawfile目录下对应的文件内容，得到一个字节数组
+ *     getContext(this).resourceManager.getRawFileContent(this.fileName, (error: BusinessError, value: Uint8Array) => {
+ *       let rawFile = value;
+ *       let textDecoder = util.TextDecoder.create('utf-8', { ignoreBOM: true });
+ *       let retStr =
+ *         textDecoder.decodeToString(rawFile, { stream: false }); // 再用@ohos.util (util工具函数)的TextDecoder给它解析出来
+ *       this.cascade = JSON.parse(retStr);
+ *       console.log('pqz' + this.cascade)
+ *     })
+ *   } catch (error) {
+ *     let code = (error as BusinessError).code;
+ *     let message = (error as BusinessError).message;
+ *     console.error(`callback getRawFileContent failed, error code: ${code}, message: ${message}.`);
+ *   }
+ * }
+ *
+ * 3.构建TextPickerView视图组件
+ *
+ *  @example
+ *  @Builder
+ *  textPickerBuild(cascade: Array<Cascade>,
+ *    selectHandle: (selectArr: number | number []) => void,
+ *    cancelHandle: () => void,
+ *    indexArr: number | number [], title: string | Resource) {
+ *    Column() {
+ *      TextPickerView({
+ *        cascade,
+ *        selectHandle,
+ *        cancelHandle,
+ *        indexArr,
+ *        title
+ *      });
+ *    }
+ *  }
+ *
+ *  4.将组件绑定在半模态
+ *
+ *  @example
+ *  .bindSheet($$this.isPresent,
+ *    this.textPickerBuild(this.cascade,
+ *      (selectArr: number | number []) => {
+ *        this.getSelectedPlace(selectArr);
+ *        this.isPresent = false;
+ *        this.isTextViewClicked = false;
+ *      }, () => {
+ *        this.isPresent = false;
+ *        this.isTextViewClicked = false;
+ *      }, this.addressForm.provinceArr, this.title), {
+ *      // TextInput绑定半模态转场
+ *      height: this.sheetHeight, // 半模态高度
+ *      dragBar: this.showDragBar, // 是否显示控制条
+ *      // 平板或折叠屏展开态在中间显示
+ *      preferType: this.isCenter ? SheetType.CENTER : SheetType.POPUP,
+ *      backgroundColor: $r('app.color.editaddress_btn_bgc'),
+ *      showClose: false, // 是否显示关闭图标
+ *      shouldDismiss: ((sheetDismiss: SheetDismiss) => { // 半模态页面交互式关闭回调函数
+ *        sheetDismiss.dismiss();
+ *      })
+ *    })
  */
 @Component
 export struct EditAddressView {
   @StorageLink('keyboardHeight') keyboardHeight: number = 0;
-  // 是否显示半屏模态页面
-  @State isPresent: boolean = false;
-  // 半模态高度
-  @State sheetHeight: number = 300;
-  // 是否显示控制条
-  @State showDragBar: boolean = true;
-  // 平板或折叠屏展开态在中间显示
-  @State isCenter: boolean = true;
   // 收件人输入框是否被选中
   @State isClicked: boolean = false;
   // 手机号输入框是否被选中
   @State isClicked1: boolean = false;
   // 所在地区输入框是否被选中
-  @State isClicked2: boolean = false;
+  @State isTextViewClicked?: boolean = false;
   // 详细地址输入框是否被选中
   @State isClicked3: boolean = false;
   // 地址标签是否被选中
@@ -64,15 +123,25 @@ export struct EditAddressView {
   @State addressString: string = "";
   // 省市区数据
   @State addressForm: Address = new Address("", "", [0, 0, 0], "", "", "");
-  // 滚动控制器
-  scroller: ListScroller = new ListScroller();
   // 标识是否需要软键盘避让
   @State flag: boolean = false;
+  // 是否显示半屏模态页面
+  @State isPresent: boolean = false;
+  // 半模态高度
+  @State sheetHeight: number = 300;
+  // 是否显示控制条
+  @State showDragBar: boolean = true;
+  // 平板或折叠屏展开态在中间显示
+  @State isCenter: boolean = true;
   // 省市区数据存放文件地址
   fileName: string = 'regionsdata.json';
-  // 存放省市区数据
-  cascade: Array<Cascade> = [];
   @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
+  // 存放省市区数据
+  @State cascade: Array<Cascade> = [];
+  // 滚动控制器
+  scroller: ListScroller = new ListScroller();
+  // textPicker标题
+  title: string | Resource = $r('app.string.editaddress_bind_sheet_title');
 
   aboutToAppear(): void {
     this.loadRegion();
@@ -95,30 +164,6 @@ export struct EditAddressView {
       let code = (error as BusinessError).code;
       let message = (error as BusinessError).message;
       console.error(`callback getRawFileContent failed, error code: ${code}, message: ${message}.`);
-    }
-  }
-
-  /**
-   * 从TextPicker返回选中的数据中逐级查找省、市、区的名称，并将其组合成一个完整的地址字符串。
-   */
-  getSelectedPlace() {
-    if (this.addressForm.provinceArr instanceof Array) {
-      let province = this.cascade[this.addressForm.provinceArr[0]]; // 获取省信息
-      let areaName = ""; // 存储最终构建的省市区名称
-      if (province) {
-        areaName += this.cascade[this.addressForm.provinceArr[0]].text; // 省的名称添加到容器里
-        if (province.children) { // 检查是否有市的信息
-          let city = province.children[this.addressForm.provinceArr[1]]; // 市的名称添加到容器里
-          if (city) {
-            areaName += city.text;
-            if (city.children) { // 检查是否有区的信息
-              areaName += city.children[this.addressForm.provinceArr[2]].text; // 区的名称添加到容器里
-            }
-          }
-        }
-      }
-      this.addressForm.areaName = areaName; // 将取出的省市区拼接的字符串回填给TextInput
-      return;
     }
   }
 
@@ -149,71 +194,52 @@ export struct EditAddressView {
     return true;
   }
 
-  @Builder
-  halfModalLogin() { // 半模态窗口页面
-    Column() {
-      Row({ space: SPACE_THIRTY }) {
-        Text($r('app.string.editaddress_bind_sheet_cancel'))
-          .fontColor($r('app.color.editaddress_font_color'))
-          .fontSize(CommonConstants.HALF_FONTSIZE)
-          .fontWeight(CommonConstants.HALF_FONT_WEIGHT)
-          .padding({ bottom: CommonConstants.HALF_PADDING_BOTTOM, left: 50 })
-          .onClick(() => {
-            this.isPresent = !this.isPresent;
-            this.isClicked2 = !this.isClicked2;
-          })
-
-        Text($r('app.string.editaddress_bind_sheet_title'))
-          .fontColor(Color.Black)
-          .fontSize(CommonConstants.HALF_FONTSIZE_TITLE)
-          .padding({ bottom: CommonConstants.HALF_PADDING_BOTTOM })
-
-        Text($r('app.string.editaddress_bind_sheet_verify'))
-          .fontColor($r('app.color.editaddress_halfModalLogin_font_color'))
-          .fontSize(CommonConstants.HALF_FONTSIZE)
-          .fontWeight(CommonConstants.HALF_FONT_WEIGHT)
-          .padding({ bottom: CommonConstants.HALF_PADDING_BOTTOM })
-          .onClick(() => {
-            this.isPresent = !this.isPresent; // 关闭半模态
-            this.isClicked2 = !this.isClicked2;
-            this.getSelectedPlace();
-          })
-          .id('verify')
+  /**
+   * 从TextPicker返回选中的数据中逐级查找省、市、区的名称，并将其组合成一个完整的地址字符串。
+   */
+  getSelectedPlace(selectArr: number | number []) {
+    if (selectArr instanceof Array) {
+      let province = this.cascade[selectArr[0]]; // 获取省信息
+      let areaName = ""; // 存储最终构建的省市区名称
+      if (province) {
+        areaName += this.cascade[selectArr[0]].text; // 省的名称添加到容器里
+        if (province.children) { // 检查是否有市的信息
+          let city = province.children[selectArr[1]]; // 市的名称添加到容器里
+          if (city) {
+            areaName += city.text;
+            if (city.children) { // 检查是否有区的信息
+              areaName += city.children[selectArr[2]].text; // 区的名称添加到容器里
+            }
+          }
+        }
       }
-      .padding({ top: CommonConstants.PADDING_TOP })
-      .backgroundColor($r('app.color.editaddress_bind_sheet_title_bgc'))
-      .width(CommonConstants.FULL_PERCENT)
+      this.addressForm.areaName = areaName; // 将取出的省市区拼接的字符串回填给TextInput
+      return;
+    }
+  }
 
-      TextPicker({
-        range: this.cascade,
-        selected: this.addressForm.provinceArr
-      })/**
-       * TODO:知识点：滑动选中TextPicker文本内容后，触发onChange()回调。当显示文本或图片加文本列表时，value值为选中项中的文本值，当显示图片列表时，value值为空。
-       * index为当前选中项的索引值。多列的情况，index为数组类型。
-       * TextPicker参考文档：
-       * https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-basic-components-textpicker-V5
-       */
-        .onChange((value: string | string[], index: number | number[]) => {
-          if (index instanceof Array) {
-            this.addressForm.provinceArr = index;
-          }
-        })// 设置所有选项中除了最上、最下及选中项以外的文本颜色、字号、字体粗细。
-        .textStyle({
-          color: $r('app.color.editaddress_textStyle_font_color'),
-          font: {
-            size: $r('app.string.editaddress_textStyle_font_size'),
-            weight: FontWeight.Regular
-          }
-        })// 设置选中项的文本颜色、字号、字体粗细。
-        .selectedTextStyle({
-          color: $r('app.color.editaddress_selectedTextStyle_font_color'),
-          font: {
-            size: $r('app.string.editaddress_selectedTextStyle_font_size'),
-            weight: FontWeight.Medium
-          }
-        })
-        .padding({ top: CommonConstants.PADDING })
-        .id('chooseAddressPicker')
+  /**
+   * TextPickerView视图
+   *
+   * @param {Array<Cascade>} cascade - 联动资源属性
+   * @param {void} selectHandle - 点击确定逻辑
+   * @param {void} cancelHandle - 点击取消逻辑
+   * @param {number | number []} indexArr - 默认选中项在数组中的索引值
+   * @param {string | Resource} title - TextPickerView标题
+   */
+  @Builder
+  textPickerBuild(cascade: Array<Cascade>,
+    selectHandle: (selectArr: number | number []) => void,
+    cancelHandle: () => void,
+    indexArr: number | number [], title: string | Resource) {
+    Column() {
+      TextPickerView({
+        cascade,
+        selectHandle,
+        cancelHandle,
+        indexArr,
+        title
+      });
     }
   }
 
@@ -323,34 +349,30 @@ export struct EditAddressView {
                   .backgroundColor($r('app.color.editaddress_textInput_bgc_color'))
                   .borderRadius(CommonConstants.BORDER_RADIUS_THREE)
                   .enableKeyboardOnFocus(false)
-                  .placeholderFont({
-                    size: CommonConstants.PLACE_HOLDER_FONTSIZE,
-                    weight: CommonConstants.PLACE_HOLDER_FONT_WEIGHT
-                  })/**
-                   * TODO: 知识点: 通过bindSheet属性为组件绑定半模态页面，由于半模态必须绑定组件，
-                   * 此处绑定TextInput组件配合TextPicker作为半模态展示。
-                   * isPresent：是否显示半模态页面
-                   */
-                  .bindSheet($$this.isPresent, this.halfModalLogin(), {
-                    // TextInput绑定半模态转场
-                    height: this.sheetHeight, // 半模态高度
-                    dragBar: this.showDragBar, // 是否显示控制条
-                    // 平板或折叠屏展开态在中间显示
-                    preferType: this.isCenter ? SheetType.CENTER : SheetType.POPUP,
-                    backgroundColor: $r('app.color.editaddress_btn_bgc'),
-                    showClose: false, // 是否显示关闭图标
-                    shouldDismiss: ((sheetDismiss: SheetDismiss) => { // 半模态页面交互式关闭回调函数
-                      sheetDismiss.dismiss();
+                  .bindSheet($$this.isPresent,
+                    this.textPickerBuild(this.cascade,
+                      (selectArr: number | number []) => {
+                        this.getSelectedPlace(selectArr);
+                        this.isPresent = false;
+                        this.isTextViewClicked = false;
+                      }, () => {
+                        this.isPresent = false;
+                        this.isTextViewClicked = false;
+                      }, this.addressForm.provinceArr, this.title), {
+                      // TextInput绑定半模态转场
+                      height: this.sheetHeight, // 半模态高度
+                      dragBar: this.showDragBar, // 是否显示控制条
+                      // 平板或折叠屏展开态在中间显示
+                      preferType: this.isCenter ? SheetType.CENTER : SheetType.POPUP,
+                      backgroundColor: $r('app.color.editaddress_btn_bgc'),
+                      showClose: false, // 是否显示关闭图标
+                      shouldDismiss: ((sheetDismiss: SheetDismiss) => { // 半模态页面交互式关闭回调函数
+                        sheetDismiss.dismiss();
+                      })
                     })
-                  })
-                  .onBlur(() => {
-                    if (!this.isPresent) { // 当省市区输入框失焦且半模态关闭，将点击状态置为false
-                      this.isClicked2 = false;
-                    }
-                  })
                   .onClick(() => {
                     this.isPresent = true;
-                    this.isClicked2 = true;
+                    this.isTextViewClicked = true;
                   })
                   .id('selectAddress')
 
@@ -366,7 +388,8 @@ export struct EditAddressView {
               .height(CommonConstants.STACK_HEIGHT_TWO)
               .margin({ left: CommonConstants.MARGIN_LEFT })
               .border({
-                color: this.isClicked2 ? $r('app.color.editaddress_editaddress_save_bgc_color') : Color.Transparent,
+                color: this.isTextViewClicked ? $r('app.color.editaddress_editaddress_save_bgc_color') :
+                Color.Transparent,
                 width: 1,
                 radius: CommonConstants.BUBBLE_BORDER_RADIUS_TWO
               })

@@ -12,6 +12,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+export { Cascade } from './src/main/ets/model/Cascade';
+
+export { TextPickerView } from './src/main/ets/utils/TextPickerView';
+
 export { EditAddressView } from './src/main/ets/view/EditAddressView';
 
 export * from './src/main/ets/generated/RouterBuilder';
