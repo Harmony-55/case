@@ -169,5 +169,6 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.custom_address_picker'), '自定义地址选择案例', 'customaddresspicker/AddressPickerSample', '动效', 166, 1),
   new SceneModuleInfo($r('app.media.click_animation'), '直播界面双击效果动画实现案例', 'clickanimation/ClickAnimationPage', '动效', 168, 2),
   new SceneModuleInfo($r('app.media.toolbox'), '悬浮工具箱案例', 'toolbox/ToolBoxComponent', 'Native', 169, 3, $r("app.media.toolbox")),
-  new SceneModuleInfo($r('app.media.network_status_observer'), '网络状态监听', 'networkstatusobserver/NetworkStatusObserverComponent', '其他', 170, 2)
+  new SceneModuleInfo($r('app.media.network_status_observer'), '网络状态监听', 'networkstatusobserver/NetworkStatusObserverComponent', '其他', 170, 2),
+  new SceneModuleInfo($r('app.media.limited_height_bottom_dialog'), '限制高度底部弹窗', 'limitedheightbottomdialog/LimitedHeightBottomDialogView', 'UI布局', 171, 1, $r("app.media.limited_height_bottom_dialog"))
 ]
