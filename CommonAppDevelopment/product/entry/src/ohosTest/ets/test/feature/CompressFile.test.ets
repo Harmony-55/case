@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-import { expect, it } from '@ohos/hypium';
-import { Driver, ON, Component } from '@ohos.UiTest';
+import { it } from '@ohos/hypium';
+import { Driver, ON } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 import exit from '../common/Exit.test';
 

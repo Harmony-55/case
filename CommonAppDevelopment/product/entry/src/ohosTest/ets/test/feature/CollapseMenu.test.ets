@@ -30,13 +30,11 @@ export default function collapseMenuTest() {
   const driver = Driver.create();
 
   it('切换到性能文章tab', 0, async (done: Function) => {
-    await driver.pressBack();
-
     //切换到性能文章tab
     await driver.assertComponentExist(ON.id('mainPageTabsImage'));
     let extraImage = await driver.findComponent(ON.id('mainPageTabsImage'));
     await extraImage.click();
-    await driver.delayMs(500);
+    await driver.delayMs(1000);
     await driver.assertComponentExist(ON.text('性能文章'));
     let articleTabButton = await driver.findComponent(ON.text('性能文章'));
     await articleTabButton.click();
@@ -46,7 +44,7 @@ export default function collapseMenuTest() {
     await driver.assertComponentExist(ON.text('减少卡顿丢帧'));
     let tabButton = await driver.findComponent(ON.text('减少卡顿丢帧'));
     await tabButton.click();
-    await driver.delayMs(500);
+    await driver.delayMs(1000);
 
     //打开gitee链接预览
     await driver.assertComponentExist(ON.text('组件复用四板斧'));
@@ -59,7 +57,11 @@ export default function collapseMenuTest() {
     await driver.delayMs(500);
     await driver.swipe(0, 1800, 0, 300, 600);
     await driver.pressBack();
-    await tabButton.click();
+
+    // 收起父级菜单
+    await driver.assertComponentExist(ON.text('减少卡顿丢帧'));
+    let tabButton2 = await driver.findComponent(ON.text('减少卡顿丢帧'));
+    await tabButton2.click();
 
     //打开子菜单gitee链接预览
     await driver.assertComponentExist(ON.text('性能优化实操宝典'));
@@ -72,8 +74,12 @@ export default function collapseMenuTest() {
     await driver.delayMs(500);
     await driver.swipe(0, 1800, 0, 300, 600);
     await driver.pressBack();
-    await extraImage.click();
-    await driver.delayMs(500);
+    await driver.delayMs(1000);
+
+    await driver.assertComponentExist(ON.id('mainPageTabsImage'));
+    let extraImage2 = await driver.findComponent(ON.id('mainPageTabsImage'));
+    await extraImage2.click();
+    await driver.delayMs(1000);
     await driver.assertComponentExist(ON.text('全部'))
     let allContentButton = await driver.findComponent(ON.text('全部'));
     await allContentButton.click();

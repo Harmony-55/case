@@ -1,7 +1,7 @@
-import { expect, it } from "@ohos/hypium";
+import { it } from "@ohos/hypium";
 import searchCaseClickIn from "../common/SearchCaseClickIn.test";
-import { Driver, ON, UiDirection, UIEventObserver } from "@kit.TestKit";
-import { Rect, Point } from '@ohos.UiTest';
+import { Driver, ON, UiDirection } from "@kit.TestKit";
+import { Point } from '@ohos.UiTest';
 import { logger } from "utils";
 import exit from "../common/Exit.test";
 
@@ -13,11 +13,11 @@ import exit from "../common/Exit.test";
  * 4. 点击页签，背景条跳转至对应页签
  * 5. 背景条跟随页签条滑动
  */
-export function customAnimationTabTest() {
+export default function customAnimationTabTest() {
   // 引入common文件中通用脚本
   searchCaseClickIn('自定义动效tab')
 
-  const driver= Driver.create();
+  const driver = Driver.create();
 
   /**
    * 关联用例: 快速滑动，背景条自动左右滑动
@@ -25,7 +25,7 @@ export function customAnimationTabTest() {
    * 1. 快速滑动tab页
    * 2. 通过对比背景条中心点与下一页签中心点是否相等进行验证
    */
-  it("短距离脱手滑动", 0 , async (done: Function)=>{
+  it("短距离脱手滑动", 0, async (done: Function) => {
     await driver.fling(UiDirection.RIGHT, 4000);
     await driver.delayMs(1000);
     // 验证背景条滑动至下一页签
@@ -45,7 +45,7 @@ export function customAnimationTabTest() {
    * 1. 短距离缓慢滑动tab页并松手
    * 2. 通过对比背景条中心点与当前页签中心点是否相等进行验证
    */
-  it("短距离滑动", 0 , async (done: Function)=>{
+  it("短距离滑动", 0, async (done: Function) => {
     await driver.swipe(1000, 1000, 600, 1000, 400);
     await driver.delayMs(1000);
     // 验证背景条回弹至当前页签
@@ -65,7 +65,7 @@ export function customAnimationTabTest() {
    * 1. 长距离缓慢滑动tab页并松手
    * 2. 通过对比背景条中心点与下一页签中心点是否相等进行验证
    */
-  it("长距离滑动", 0 , async (done: Function)=>{
+  it("长距离滑动", 0, async (done: Function) => {
     await driver.swipe(1000, 1000, 200, 1000, 400);
     await driver.delayMs(1000);
     // 验证背景条跳转至下个页签位置
@@ -73,7 +73,8 @@ export function customAnimationTabTest() {
     const afterTabCenter = await afterTabBar.getBoundsCenter();
     const afterBackgroundBar = await driver.findComponent(ON.id("backgroundBar"));
     const afterBackgroundCenter = await afterBackgroundBar.getBoundsCenter();
-    logger.info("CustomAnimationTab", `left: ${afterTabCenter.x}, right: ${afterTabCenter.y}, left: ${afterBackgroundCenter.x}, right: ${afterBackgroundCenter.y}`)
+    logger.info("CustomAnimationTab",
+      `left: ${afterTabCenter.x}, right: ${afterTabCenter.y}, left: ${afterBackgroundCenter.x}, right: ${afterBackgroundCenter.y}`)
     if (!isPointEqual(afterTabCenter, afterBackgroundCenter)) {
       throw new Error();
     }
@@ -97,7 +98,8 @@ export function customAnimationTabTest() {
     const afterTabCenter = await afterTabBar.getBoundsCenter();
     const afterBackgroundBar = await driver.findComponent(ON.id("backgroundBar"));
     const afterBoundCenter = await afterBackgroundBar.getBoundsCenter();
-    if (!equals(Math.abs(beforeBoundCenter.x - afterBoundCenter.x), Math.abs(beforeTabCenter.x - afterTabCenter.x), 5)) {
+    if (!equals(Math.abs(beforeBoundCenter.x - afterBoundCenter.x), Math.abs(beforeTabCenter.x - afterTabCenter.x),
+      5)) {
       throw new Error();
     }
     await driver.delayMs(1000);

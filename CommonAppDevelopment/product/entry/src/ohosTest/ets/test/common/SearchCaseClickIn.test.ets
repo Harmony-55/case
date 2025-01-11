@@ -15,7 +15,7 @@
 
 import { logger } from "utils";
 import { it } from "@ohos/hypium";
-import { Driver, ON, MatchPattern } from '@ohos.UiTest';
+import { Driver, ON } from '@ohos.UiTest';
 
 const TAG: string = '[Case_Test]';
 
