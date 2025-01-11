@@ -13,16 +13,18 @@
  * limitations under the License.
  */
 
-// auto-generated
-import { DynamicsRouter, AppRouterInfo } from 'routermodule/Index';
-import { ArticleWebComponent } from '../model/articleWebComponent'
+/**
+ * 数据类型(开发者可以自行扩展数据属性)
+ *
+ * @param {number} type - 数据类型
+ * @param {string} title - 数据标题
+ * @param {string} url - 文章地址
+ * @param {ArticleNode[]} children - 子数据列表
+ */
 
-@Builder
-function articleWebComponentBuilder(param: ESObject) {
-  ArticleWebComponent();
+export class ArticleNode  {
+  type: number = 0
+  title: string = ''
+  url?: string = ''
+  children?:ArticleNode[] = []
 }
-
-export function articleWebComponentRegister(routerInfo: AppRouterInfo) {
-  DynamicsRouter.registerAppRouterPage(routerInfo, wrapBuilder(articleWebComponentBuilder));
-}
-
