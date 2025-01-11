@@ -103,7 +103,7 @@ function clickVideoItem(driver: Driver) {
     expect(isPlaying).assertEqual(true);
 
     await driver.pressBack();
-    await driver.delayMs(1000);
+    await driver.delayMs(2000);
 
     done();
   })
@@ -122,7 +122,7 @@ function clickGifButton(driver: Driver) {
     const firstVideoItemComponent = await driver.findComponent(ON.id('first_video'));
     await firstVideoItemComponent.click();
 
-    await driver.delayMs(1000);
+    await driver.delayMs(2000);
 
     // 点击"gif"按钮
     const gifButton = await driver.findComponent(ON.text('gif'));

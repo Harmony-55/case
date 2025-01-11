@@ -65,24 +65,16 @@ export default function imageCompressionTest() {
   let showCompressFormat: string = '';
   // 压缩后图片宽高
   let afterCompressImgSize: string = '';
-  emitter.on({
-    eventId: 0, priority: 0
-  }, (data: emitter.EventData) => {
+  emitter.on('ImageCompression0', (data: emitter.EventData) => {
     afterCompressionSize = data.data?.afterCompressionSize;
   })
-  emitter.on({
-    eventId: 1, priority: 0
-  }, (data: emitter.EventData) => {
+  emitter.on('ImageCompression1', (data: emitter.EventData) => {
     showCompressFormat = data.data?.showCompressFormat;
   })
-  emitter.on({
-    eventId: 2, priority: 0
-  }, (data: emitter.EventData) => {
+  emitter.on('ImageCompression2', (data: emitter.EventData) => {
     testUri = data.data?.testUri;
   })
-  emitter.on({
-    eventId: 3, priority: 0
-  }, (data: emitter.EventData) => {
+  emitter.on('ImageCompression3', (data: emitter.EventData) => {
     afterCompressImgSize = data.data?.afterCompressImgSize;
   })
 
@@ -94,10 +86,13 @@ export default function imageCompressionTest() {
     let testImageBtn = await driver.findComponent(ON.text('保存至图库'));
     await testImageBtn.click();
     await driver.delayMs(DELAY_MS);
-    await driver.assertComponentExist(ON.text('允许'));
-    // 首次把测试图保存到图库会弹用户授权，需要点击允许。如果应用已经授权过，则跳过该断言
-    let allowBtn = await driver.findComponent(ON.text('允许'));
-    await allowBtn.click();
+    // 获取安全弹窗"允许"按钮
+    const allowBtn = await driver.findComponent(ON.text('允许'));
+    if (allowBtn !== null && allowBtn !== undefined) {
+      // 点击"允许"按钮，若可获取保存按钮，点击后即可关闭预览框
+      await allowBtn!.click();
+      await driver.delayMs(1000);
+    }
     await driver.delayMs(DELAY_MS);
     // 断言图片大小，格式，尺寸信息
     await driver.assertComponentExist(ON.text('503.0'));

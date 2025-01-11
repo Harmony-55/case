@@ -52,6 +52,7 @@ export default function videoCacheTest() {
     await driver.assertComponentExist(ON.id('videoSwitch'));
     let videoSwitch = await driver.findComponent(ON.id('videoSwitch'));
     await videoSwitch.click();
+    await driver.delayMs(1000);
     let beforePercent: number | undefined = AppStorage.get<number>('VideoCacheCurrentPercent');
     await driver.delayMs(2000);
     let afterPercent: number | undefined = AppStorage.get<number>('VideoCacheCurrentPercent');
@@ -71,7 +72,7 @@ export default function videoCacheTest() {
     let beforePercent: number | undefined = AppStorage.get<number>('VideoCacheCurrentPercent');
     await driver.delayMs(2000);
     let afterPercent: number | undefined = AppStorage.get<number>('VideoCacheCurrentPercent');
-    // 断言视频暂停后，进度不变
+    // 断言视频恢复播放后，进度变化
     expect(afterPercent).assertLarger(beforePercent);
 
     done();

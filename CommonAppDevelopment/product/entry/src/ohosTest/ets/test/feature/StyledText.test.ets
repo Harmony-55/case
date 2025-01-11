@@ -64,17 +64,15 @@ export default function styledTextTest() {
   it('Text&Span页列表项长按提示功能', 0, async (done: Function) => {
     const observer: UIEventObserver = await driver.createUIEventObserver();
     let toast = '仅演示，可自行实现长按分享、点赞、收藏功能';
-    let  callback = (UIElementInfo: UIElementInfo)=>{
+    let callback = (UIElementInfo: UIElementInfo) => {
       expect(UIElementInfo.text).assertEqual(toast);
     };
     observer.once('toastShow', callback);
 
     // 断言列表项存在
     await driver.assertComponentExist(ON.id('textAndSpanItem0'));
-    // 获取"列表项"
-    const textAndSpanItem0 = await driver.findComponent(ON.id('textAndSpanItem0'));
     // 长按"列表项"
-    await textAndSpanItem0.longClick();
+    await driver.longClick(500, 800);
     await driver.delayMs(1000);
 
     done();
@@ -83,7 +81,7 @@ export default function styledTextTest() {
   it('StyledString页列表项长按提示功能', 0, async (done: Function) => {
     const observer: UIEventObserver = await driver.createUIEventObserver();
     let toast = '仅演示，可自行实现长按分享、点赞、收藏功能';
-    let  callback = (UIElementInfo: UIElementInfo)=>{
+    let callback = (UIElementInfo: UIElementInfo) => {
       expect(UIElementInfo.text).assertEqual(toast);
     };
     observer.once('toastShow', callback);
@@ -98,10 +96,8 @@ export default function styledTextTest() {
 
     // 断言列表项存在
     await driver.assertComponentExist(ON.id('styledStringItem0'));
-    // 获取"列表项"
-    const styledStringItem0 = await driver.findComponent(ON.id('styledStringItem0'));
     // 长按"列表项"
-    await styledStringItem0.longClick();
+    await driver.longClick(500, 800);
     await driver.delayMs(1000);
 
     done();

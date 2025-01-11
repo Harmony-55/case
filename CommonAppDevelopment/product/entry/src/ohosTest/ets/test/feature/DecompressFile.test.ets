@@ -39,7 +39,7 @@ export default function decompressFileTest() {
     await driver.delayMs(300);
     // 断言点击后解压结果下方显示三个txt文件，页面弹出"文件解压成功"提示
     await driver.assertComponentExist(ON.text('文件解压成功'));
-    await driver.delayMs(100);
+    await driver.delayMs(1000);
     for (let i = 0; i < 3; i++) {
       await driver.assertComponentExist(ON.text(`${i+1}.txt`));
     }

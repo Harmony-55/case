@@ -111,7 +111,7 @@ export struct ImageCompressionComponent {
    * 压缩后图片大小，仅用于自动化用例验证
    */
   afterCompressChange() {
-    emitter.emit({ eventId: 0, priority: 0 }, {
+    emitter.emit('ImageCompression0', {
       data: {
         afterCompressionSize: this.afterCompressionSize
       }
@@ -122,7 +122,7 @@ export struct ImageCompressionComponent {
    * 压缩后图片格式，仅用于自动化用例验证
    */
   compressFormatChange() {
-    emitter.emit({ eventId: 1, priority: 0 }, {
+    emitter.emit('ImageCompression1', {
       data: {
         showCompressFormat: this.showCompressFormat
       }
@@ -152,7 +152,7 @@ export struct ImageCompressionComponent {
           // 设置photoCount，用于刷新显示压缩前图片
           this.photoCount = 1;
           this.testUri = this.uris[0];
-          emitter.emit({ eventId: 2, priority: 0 }, {
+          emitter.emit('ImageCompression2', {
             data: {
               testUri: this.testUri
             }
@@ -603,7 +603,7 @@ export struct ImageCompressionComponent {
           .onComplete((event) => {
             if (event) {
               this.afterCompressImgSize = event?.width.toString() + '*' + event?.height.toString();
-              emitter.emit({ eventId: 3, priority: 0 }, {
+              emitter.emit('ImageCompression3', {
                 data: {
                   afterCompressImgSize: this.afterCompressImgSize
                 }
