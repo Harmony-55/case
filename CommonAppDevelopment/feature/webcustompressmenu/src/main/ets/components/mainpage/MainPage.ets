@@ -19,6 +19,7 @@ import { common, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { logger } from '../../utils/logger';
 import webview from '@ohos.web.webview';
+import { JSON } from '@kit.ArkTS';
 
 /**
  * 功能描述：本示例介绍了给Webview页面中可点击元素（超链接/图片）绑定长按/鼠标右击时的自定义菜单的方案。
@@ -192,7 +193,7 @@ export struct WebCustomPressMenuComponent {
 
   build() {
     Column() {
-      Web({ src: $rawfile('index.html'), controller: this.controller })
+      Web({ src: $rawfile('webCustomPressMenu.html'), controller: this.controller })
         .width('100%')
         .height('100%')
         .onAreaChange((oldArea, newArea) => {
