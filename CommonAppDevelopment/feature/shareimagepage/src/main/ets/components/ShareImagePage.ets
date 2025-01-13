@@ -52,7 +52,7 @@ export struct ShareImagePage {
   private toastDuration: number = 2000;
 
   shareImageDataChange() {
-    if (AppStorage.get('imageUri') !== undefined) {
+    if (AppStorage.get('imageUri') && AppStorage.get('imageUri') !== '') {
       this.shareImageUri = AppStorage.get('imageUri');
       this.textDetailData.push({
         userId: 0,
