@@ -14,6 +14,8 @@
  */
 export { CollapseMenu } from './src/main/ets/view/CollapseMenu';
 
+export { CollapseMenuSection } from './src/main/ets/utils/CollapseMenuSection';
+
 export { TreeNode } from  './src/main/ets/model/TreeNode';
 
 export * from './src/main/ets/generated/RouterBuilder';

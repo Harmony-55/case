@@ -31,12 +31,12 @@
 2.ets文件import自定义视图实现折叠面板视图。
 
 ```typescript
-import { CollapseMenu, TreeNode } from '@ohos-cases/collapsemenu';
+import { CollapseMenuSection, TreeNode } from '@ohos-cases/collapsemenu';
 ```
 
 ### 快速使用
 
-本章主要介绍了如何快速使用CollapseMenu组件和ArticleNode类属性实现折叠面板视图。
+本章主要介绍了如何快速使用CollapseMenu组件和TreeNode类属性实现折叠面板视图。
 
 1.定义面板数据类TreeNode，开发者可以自行扩展数据属性。
 
@@ -79,13 +79,13 @@ CollapseMenuSection({
 
 TreeNode属性-面板数据类
 
-|    属性    |     类型     |  释义   | 默认值 |
-|:--------:|:----------:|:-----:|:---:|
-|  expand  |  boolean   | 控制折叠  |  -  |
-|   type   |   number   |  数据类  |  -  |
-|  title   |   string   | 数据标题  |  -  |
-|   url    |   string   | 文章地址  |  -  |
-| children | TreeNode[] | 子数据列表 |  -  |
+|    属性    |           类型           |  释义   | 默认值 |
+|:--------:|:----------------------:|:-----:|:---:|
+|  expand  |        boolean         | 控制折叠  |  -  |
+|   type   | number/string/ESObject |  数据类  |  -  |
+|  title   |         string         | 数据标题  |  -  |
+|   url    |         string         | 文章地址  |  -  |
+| children |       TreeNode[]       | 子数据列表 |  -  |
 
 CollapseMenuSection-折叠面板视图
 
@@ -111,12 +111,12 @@ CollapseMenuSection-折叠面板视图
   .margin({ right: articleNode.expand  ? 0 : $r('app.integer.collapse_menu_arrow_fold_margin_right') })
 ```
 
-- 用户点击普通列表，跳转到对应的文章网页，点击折叠列表项时，通过visibility来控制子列表的显示。
+- 用户点击普通列表，跳转到对应的文章网页，点击折叠列表项时，控制子列表的折叠和展开。
 
 ```typescript
  Column() {
    Column() {
-     if (this.articleNode.type === 2) {
+     if (this.articleNode.type === Constants.COLLAPSE_MENU) {
        Column() {
          this.articleHeaderBuilder({
            expand: this.articleNode.expand,
@@ -173,4 +173,3 @@ CollapseMenuSection-折叠面板视图
 
 [ListGroup](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-container-listitemgroup-V5)
 
-[visibility](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-universal-attributes-visibility-V5#visibility)
