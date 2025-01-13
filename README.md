@@ -106,13 +106,17 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 **下面是详细的案例列表：**
 
+#### 172.多段混合数据展示案例（2025/01/14更新）
+
+本示例介绍了如何使用[WaterFlow](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V13/ts-container-waterflow-V13)组件展示多列不同数据，通过设置sections属性来配置不同数据的列间距、行间距等信息。
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/multi_column_display.gif" width="200">
+
 #### 171.多重筛选案例（2025/01/13更新）
 
 本示例主要介绍多重筛选场景，利用数组方法过滤满足条件的数据，利用LazyForEach实现列表信息的渲染以及刷新。[详细说明文档](./CommonAppDevelopment/feature/multiplescreening/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/multiple_screening.gif" width="200">
-
-
 
 #### 170.网络状态监听案例（1227更新）
 
@@ -1279,6 +1283,7 @@ TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不�
    |   |---compressfile                      // 文件压缩案例
    |   |---customaddresspicker               // 自定义地址选择案例
    |   |---videocreategif                    // 视频截取gif图
+   |   |---multicolumndisplay                // 多段混合数据展示
    |---libs
    |---product 
    |   |---entry                             // 产品定制层-应用入口
