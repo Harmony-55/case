@@ -121,9 +121,7 @@ export struct HighLightGuideMainComponent {
         .setHighLightIndicator(this.firstIndicator.bind(this)))
       .addGuidePage(GuidePage.newInstance()// 设定第二处提示
         .setEverywhereCancelable(false)// 要求用户点击"我知道了"才能关闭提示
-        .setHighLightIndicator(this.secondIndicator)
-        .setEnterAnimation(this.enterAnimatorParam)
-        .setExitAnimation(this.exitAnimatorParam))
+        .setHighLightIndicator(this.secondIndicator))
       .addGuidePage(GuidePage.newInstance()// 设定第三处提示
         .setEverywhereCancelable(false)
         .setHighLightIndicator(this.thirdIndicator));
