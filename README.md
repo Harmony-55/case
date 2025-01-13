@@ -106,6 +106,12 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 **下面是详细的案例列表：**
 
+#### 171.多重筛选案例（2025/01/13更新）
+
+本示例主要介绍多重筛选场景，利用数组方法过滤满足条件的数据，利用LazyForEach实现列表信息的渲染以及刷新。[详细说明文档](./CommonAppDevelopment/feature/multiplescreening/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/multiple_screening.gif" width="200">
+
 
 
 #### 170.网络状态监听案例（1227更新）

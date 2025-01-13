@@ -13,6 +13,20 @@
         },
         "repositoriesInfoList": [
           {
+            "name": "多重筛选案例",
+            "id": "171",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/multiple_screening.gif",
+            "description": "本示例主要介绍多重筛选场景，利用数组方法过滤满足条件的数据，利用LazyForEach实现列表信息的渲染以及刷新。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/multiplescreening/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "MultipleScreeningComponent()",
+              "importCode": "import { MultipleScreeningComponent } from 'multiplescreening';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍多重筛选场景，利用数组方法过滤满足条件的数据，利用LazyForEach实现列表信息的渲染以及刷新。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/multiplescreening/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
             "name": "多层级轮播图切换",
             "id": "159",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/swiper_component.gif",

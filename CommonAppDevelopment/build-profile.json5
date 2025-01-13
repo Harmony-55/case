@@ -702,6 +702,10 @@
     {
       "name": "networkstatusobserver",
       "srcPath": "./feature/networkstatusobserver"
+    },
+    {
+      "name": "multiplescreening",
+      "srcPath": "./feature/multiplescreening",
     }
   ]
 }
