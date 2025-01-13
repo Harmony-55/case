@@ -36,7 +36,8 @@ const CANCEL_ROUTE_TITLE: string[] =
     'imagecompression/ImageCompression', 'statusbaranimation/StatusBarAnimation',
     'statusbaranimation/StatusBarAnimation', 'collapsemenu/ArticleWebComponent', 'groupavatar/GroupAvatarMainPage',
     'groupavatar/GroupAvatarAddPage', 'immersive/ImmersiveView',
-    'containernestedslide/NewsDetailPageComponent', 'videocreategif/VideoPlayPage']; // 取消相关页面路由标题的路由信息
+    'containernestedslide/NewsDetailPageComponent', 'videocreategif/VideoPlayPage',
+    'multiplescreening/MultipleScreening']; // 取消相关页面路由标题的路由信息
 
 const NO_NEED_PULL_UP_KEYBOARD: string[] = ['miniplayeranimation/MiniPlayerAnimation']; // 不需要拉起键盘，取消相关页面路由标题的路由信息
 
@@ -403,7 +404,8 @@ struct EntryView {
               if (this.pageStack.size() > 1) {
                 DynamicsRouter.popAppRouter();
                 return;
-              } else if (name === this.webPageSnapShot || name === "networkstatusobserver/NetworkStatusObserverComponent") {
+              } else if (name === this.webPageSnapShot ||
+                name === "networkstatusobserver/NetworkStatusObserverComponent") {
                 // 页面长截图案例中，拦截左上角返回按钮点击事件
                 let innerEvent: emitter.InnerEvent = { eventId: 6 };
                 emitter.emit(innerEvent);
