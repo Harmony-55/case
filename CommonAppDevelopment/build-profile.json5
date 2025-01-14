@@ -705,7 +705,11 @@
     },
     {
       "name": "multiplescreening",
-      "srcPath": "./feature/multiplescreening",
+      "srcPath": "./feature/multiplescreening"
+    },
+    {
+      "name": "limitedheightbottomdialog",
+      "srcPath": "./feature/limitedheightbottomdialog"
     }
   ]
 }
