@@ -1,0 +1,92 @@
+{
+  "string": [
+    {
+      "name": "water_flow_section_item_margin_left",
+      "value": "4"
+    },
+    {
+      "name": "water_flow_section_item_margin_right",
+      "value": "4"
+    },
+    {
+      "name": "water_flow_section_item_margin_bottom",
+      "value": "15"
+    },
+    {
+      "name": "water_flow_section_item_border_radius",
+      "value": "10"
+    },
+    {
+      "name": "water_flow_section_item_one_column_columns_gap",
+      "value": "5vp"
+    },
+    {
+      "name": "water_flow_section_item_two_column_columns_gap",
+      "value": "8vp"
+    },
+    {
+      "name": "water_flow_section_padding",
+      "value": "8"
+    },
+    {
+      "name": "water_flow_section_width",
+      "value": "100%"
+    },
+    {
+      "name": "water_flow_section_height",
+      "value": "100%"
+    },
+    {
+      "name": "water_flow_item_width",
+      "value": "100%"
+    },
+    {
+      "name": "water_flow_item_image_width",
+      "value": "100%"
+    },
+    {
+      "name": "water_flow_item_text_height",
+      "value": "16"
+    },
+    {
+      "name": "water_flow_item_text_font_size",
+      "value": "13"
+    },
+    {
+      "name": "water_flow_item_text_margin_size",
+      "value": "6"
+    },
+    {
+      "name": "water_flow_item_describe_text_height",
+      "value": "10"
+    },
+    {
+      "name": "water_flow_item_describe_text_font_size",
+      "value": "8"
+    },
+    {
+      "name": "water_flow_item_describe_text_line_height",
+      "value": "10"
+    },
+    {
+      "name": "water_flow_item_image_border_radius_size",
+      "value": "10"
+    },
+    {
+      "name": "water_flow_item_container_radius_size",
+      "value": "10"
+    },
+    {
+      "name": "water_flow_item_container_width",
+      "value": "100%"
+    },
+    {
+      "name": "water_flow_container_width",
+      "value": "100%"
+    },
+    {
+      "name": "water_flow_container_height",
+      "value": "100%"
+    }
+  ]
+}
