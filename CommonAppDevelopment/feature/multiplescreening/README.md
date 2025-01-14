@@ -116,7 +116,7 @@ Button('确认')
   })
 ```
 
-4. 使用filter过滤出来符合条件的数据，筛选出来的数组构建一个新的Set，使用Set中的has判断列表中相关数据是否存在，源码参考[PipWindowComponent.ets](./src/main/ets/components/PipWindowComponent.ets)。
+4. 使用filter过滤出来符合条件的数据，筛选出来的数组构建一个新的Set，使用Set中的has判断列表中相关数据是否存在，源码参考[SiteListDataSource.ets](./src/main/ets/model/SiteListDataSource.ets)。
 
 ```typescript
 public multiFilter(changData: Array<string>) {
