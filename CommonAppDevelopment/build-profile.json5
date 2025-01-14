@@ -702,6 +702,10 @@
     {
       "name": "networkstatusobserver",
       "srcPath": "./feature/networkstatusobserver"
+    },
+    {
+      "name": "videotrimmer",
+      "srcPath": "./feature/videotrimmer",
     }
   ]
 }

@@ -322,6 +322,8 @@
     // 悬浮工具箱
     "toolbox": "file:../../feature/toolbox",
     // 网络状态监听案例
-    "networkstatusobserver": "file:../../feature/networkstatusobserver"
+    "networkstatusobserver": "file:../../feature/networkstatusobserver",
+    // 视频剪辑
+    "videotrimmer": "file:../../feature/videotrimmer"
   }
 }

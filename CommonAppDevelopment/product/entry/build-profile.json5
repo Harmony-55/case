@@ -177,7 +177,8 @@
           "customaddresspicker",
           "clickanimation",
           "toolbox",
-          "networkstatusobserver"
+          "networkstatusobserver",
+          "videotrimmer"
         ]
       }
     }
