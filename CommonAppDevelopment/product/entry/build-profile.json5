@@ -178,7 +178,8 @@
           "clickanimation",
           "toolbox",
           "networkstatusobserver",
-          "multiplescreening"
+          "multiplescreening",
+          "cuberotateanimation"
         ]
       }
     }
