@@ -106,6 +106,7 @@ struct IconWithNameView {
   build() {
     Column() {
       Image(this.app.icon)
+        .id(`${this.app.name}`)
         .width($r("app.string.drag_and_exchange_icon_square_size"))
         .height($r("app.string.drag_and_exchange_icon_square_size"))
         .objectFit(ImageFit.Cover)

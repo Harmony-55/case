@@ -65,6 +65,7 @@ export struct SideslipIntercept {
           placeholder: 'input your word...',
           controller: this.controller
         })
+          .id('sideSlipInterceptTextArea')
           .width($r('app.integer.sideslipintercept_text_area_width'))
           .height($r('app.integer.sideslipintercept_text_area_height'))
           .margin($r('app.integer.sideslipintercept_text_area_margin'))
