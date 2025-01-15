@@ -326,6 +326,8 @@
     // 多重筛选案例
     "multiplescreening": "file:../../feature/multiplescreening",
     // 限制高度底部弹窗
-    "limitedheightbottomdialog": "file:../../feature/limitedheightbottomdialog"
+    "limitedheightbottomdialog": "file:../../feature/limitedheightbottomdialog",
+    // 二维码分享案例
+    "sharebutton": "file:../../feature/sharebutton"
   }
 }
