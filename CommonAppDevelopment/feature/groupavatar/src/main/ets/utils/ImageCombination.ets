@@ -12,60 +12,51 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { GroupAvatarModel, PersonData } from '../../datasource/GroupAvatarModel';
+
+import { GroupAvatarModel, PersonData } from '../datasource/GroupAvatarModel';
+import { SnapShotModel } from '../model/SnapShotModel';
+import { image } from '@kit.ImageKit';
 
 /**
- * 自定义loading组件，包含群头像绘制组件和loading动画组件
+ * 功能描述：点击完成之后，将选定的用户头像进行拼接，最终合成一个图片进行渲染。
  *
- * 实现逻辑：
- *  1.使用Stack堆叠组件进行loading组件布局
- *  2.绘制组件
+ * 实现原理：
+ *   绘制组件
  *    1)使用divideImage2Group函数分割选择的用户头像数据，生成二维数组，已达到群头像排列方式，并设置图片宽高
  *    2)结合二位数组，嵌套2层ForEach组件实现纵向与横向的线性布局，绘制群头像
  *    3)设置id与visibility属性，用于隐藏组件及后续的组件截图
- *  3.使用LoadingProgress实现loading动画
  *
+ * @param {PersonData} imageArr - 已选择的联系人头像
+ * @param {SnapShotModel | null} snapShotModel - 组件截图属性类
  */
 @Component
-export struct CustomLoadingComponent {
-  @Link selectPersonGroup: PersonData[];
+export struct ImageCombination {
+  // ---------------对外暴露变量-----------------
+  // 已选择的联系人头像
+  imageArr: (ResourceStr | image.PixelMap)[] = [];
+  // 组件截图属性类
+  snapShotModel: SnapShotModel | null = null;
+
+  aboutToAppear(): void {
+    if (!this.snapShotModel) {
+      this.snapShotModel = new SnapShotModel();
+    }
+  }
 
   build() {
-    // 使用堆叠组件，实现绘制组件在loading动画后执行
-    Stack() {
-      // 绘制组件，用于绘制群组头像
-      Column({ space: 2 }) {
-        ForEach(divideImage2Group(this.selectPersonGroup), (item: GroupAvatarModel[]) => {
-          RowComponent(item)
-        })
-      }
-      // 设置组件ID，用于进行组件截图
-      .id('avatar_group')
-      .width($r('app.integer.group_avatar_custom_loading_drawing_size'))
-      .height($r('app.integer.group_avatar_custom_loading_drawing_size'))
-      .justifyContent(FlexAlign.Center)
-      // 设置组件隐藏
-      .visibility(Visibility.Hidden)
-
-      // loading弹框
-      Column() {
-        LoadingProgress()
-          .color(Color.White)
-          .width($r('app.integer.group_avatar_custom_loading_progress_size'))
-          .height($r('app.integer.group_avatar_custom_loading_progress_size'))
-        Text($r('app.string.group_avatar_loading_message'))
-          .fontSize($r('app.integer.group_avatar_custom_loading_font_size'))
-          .fontColor(Color.White)
-      }
-      .width($r('app.integer.group_avatar_custom_loading_size'))
-      .height($r('app.integer.group_avatar_custom_loading_size'))
-      .border({ radius: 20 })
-      .backgroundColor($r('app.color.group_avatar_loading_background_color'))
-      .justifyContent(FlexAlign.Center)
+    // 绘制组件，用于绘制群组头像
+    Column({ space: 2 }) {
+      ForEach(divideImage2Group(this.imageArr), (item: GroupAvatarModel[]) => {
+        RowComponent(item)
+      })
     }
-    .width($r('app.string.group_avatar_full_size'))
-    .height($r('app.string.group_avatar_full_size'))
-    .zIndex(2)
+    // 设置组件ID，用于进行组件截图
+    .id(this.snapShotModel?.getComponentId())
+    .width($r('app.integer.group_avatar_custom_loading_drawing_size'))
+    .height($r('app.integer.group_avatar_custom_loading_drawing_size'))
+    .justifyContent(FlexAlign.Center)
+    // 设置组件隐藏
+    .visibility(Visibility.Hidden)
   }
 }
 
@@ -77,7 +68,7 @@ export struct CustomLoadingComponent {
 function RowComponent(imageArray: GroupAvatarModel[]) {
   Row({ space: 2 }) {
     ForEach(imageArray, (item: GroupAvatarModel) => {
-      Image(typeof item.src === 'string' ? $rawfile(item.src) : item.src)
+      Image(item.src)
         .height(item.height)
         .width(item.width)
     })
@@ -91,7 +82,7 @@ function RowComponent(imageArray: GroupAvatarModel[]) {
  * @param images
  * @returns
  */
-function divideImage2Group(personGroup: PersonData[]): GroupAvatarModel[][] {
+function divideImage2Group(personGroup: (ResourceStr | image.PixelMap)[]): GroupAvatarModel[][] {
   let imageGroup: GroupAvatarModel[][] = [];
   if (personGroup.length <= 4) {
     // 人数少于等于4时，显示两行两列
@@ -114,7 +105,7 @@ function divideImage2Group(personGroup: PersonData[]): GroupAvatarModel[][] {
  * @param rowSize
  * @returns
  */
-function divideGroupBySize(personData: PersonData[], rowSize: number): GroupAvatarModel[][] {
+function divideGroupBySize(personData: (ResourceStr | image.PixelMap)[], rowSize: number): GroupAvatarModel[][] {
   const imageCount: number = personData.length;
   const imageGroup: GroupAvatarModel[][] = [];
   let imageWidth: number = 0;
@@ -139,7 +130,7 @@ function divideGroupBySize(personData: PersonData[], rowSize: number): GroupAvat
   const firstRowGroup: GroupAvatarModel[] = [];
   for (let i = 0; i < firstRowCount; i++) {
     firstRowGroup.push({
-      src: personData[i].headImg,
+      src: personData[i],
       width: imageWidth,
       height: imageHeight
     });
@@ -151,12 +142,12 @@ function divideGroupBySize(personData: PersonData[], rowSize: number): GroupAvat
 
   // 根据排列方式与非首行数，组装剩余的图片数据
   for (let i = 0; i < rowCount; i++) {
-    const fullRowImages: PersonData[] =
+    const fullRowImages: (ResourceStr | image.PixelMap)[] =
       personData.slice(firstRowCount + i * rowSize, firstRowCount + (i + 1) * rowSize);
     const fullRowGroup: GroupAvatarModel[] = [];
-    fullRowImages.forEach((img: PersonData) => {
+    fullRowImages.forEach((img:ResourceStr | image.PixelMap) => {
       fullRowGroup.push({
-        src: img.headImg,
+        src: img,
         width: imageWidth,
         height: imageHeight
       });
