@@ -179,7 +179,8 @@
           "toolbox",
           "networkstatusobserver",
           "multiplescreening",
-          "limitedheightbottomdialog"
+          "limitedheightbottomdialog",
+          "sharebutton"
         ]
       }
     }

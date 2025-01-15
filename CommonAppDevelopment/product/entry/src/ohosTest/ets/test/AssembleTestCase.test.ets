@@ -108,11 +108,14 @@ import addressRecognizeTest from './feature/AddressRecognize.test';
 import containerNestedSlideTest from './feature/ContainerNestedSlide.test';
 import customCalendarPickerDialogTest from './feature/CustomCalendarPickerDialog.test';
 import editAddressTest from './feature/EditAddress.test';
+import shareButtonTest from './feature/ShareButton.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  // 分享二维码按钮案例
+  shareButtonTest()
   // 编辑收货地址案例
   editAddressTest();
   // 自定义日历选择器案例

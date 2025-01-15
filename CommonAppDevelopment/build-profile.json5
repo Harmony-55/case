@@ -710,6 +710,10 @@
     {
       "name": "limitedheightbottomdialog",
       "srcPath": "./feature/limitedheightbottomdialog"
+    },
+    {
+      "name": "sharebutton",
+      "srcPath": "./feature/sharebutton"
     }
   ]
 }
