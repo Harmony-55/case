@@ -106,6 +106,13 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 **下面是详细的案例列表：**
 
+#### 172.人脸指纹解锁案例（2025/01/16更新）
+
+本示例介绍了使用[@ohos.userIAM.userAuth](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-useriam-userauth-V5)用户认证服务实现人脸或指纹识别的功能。
+该场景多用于需要人脸或指纹识别的安全场景。[详细说明文档](./CommonAppDevelopment/feature/faceandfingerprintunlocking/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/face_and_finger_print_unlocking.PNG" width="200">
+
 #### 172.限制高度底部弹窗（2025/01/14更新）
 
 本示例介绍了如何实现一个限制高度的底部弹窗，以购物应用的“我的”页面来呈现。当给一个底部弹窗的可滚动区域设置最大高度后，如果弹窗内部视图的高度超过了这个最大高度，弹窗可滚动区域的高度就是这个最大高度，视图内容不会展示完全，需要滚动查看；如果弹窗内部视图的高度没有超过这个最大高度，弹窗可滚动区域高度就是视图的高度，视图内容展示完全。[详细说明文档](./CommonAppDevelopment/feature/limitedheightbottomdialog/README.md)
