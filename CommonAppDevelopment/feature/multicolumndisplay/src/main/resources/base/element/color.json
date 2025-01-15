@@ -1,0 +1,16 @@
+{
+  "color": [
+    {
+      "name": "start_window_background",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "water_flow_section_item_name_font_color",
+      "value": "#000"
+    },
+    {
+      "name": "water_flow_section_item_description_font_color",
+      "value": "#A6A6A6"
+    }
+  ]
+}

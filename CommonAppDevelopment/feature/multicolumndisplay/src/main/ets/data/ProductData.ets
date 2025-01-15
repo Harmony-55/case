@@ -1,0 +1,102 @@
+/*
+ * Copyright (c) 2025 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+import { ProductInfo } from './ProductDataFormat';
+
+// 瀑布流mock数据
+export const waterFlowData: ProductInfo[] = [
+  new ProductInfo(1, '', $r("app.media.product_image_top"), ''),
+  new ProductInfo(2, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(3, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(4, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(5, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(6, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(7, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(8, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(9, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(10, '', $r("app.media.product_image_top"), ''),
+  new ProductInfo(11, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(12, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(13, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(14, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(15, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(16, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(17, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(18, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(19, '', $r("app.media.product_image_top"), ''),
+  new ProductInfo(20, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(21, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(22, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(23, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(24, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(25, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(26, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(27, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(28, '', $r("app.media.product_image_top"), ''),
+  new ProductInfo(29, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(30, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(31, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(32, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(33, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(34, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(35, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(36, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(37, '', $r("app.media.product_image_top"), ''),
+  new ProductInfo(38, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(39, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(40, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(41, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(42, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(43, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(44, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(45, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(46, '', $r("app.media.product_image_top"), ''),
+  new ProductInfo(47, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(48, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(49, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(50, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(51, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(52, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(53, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(54, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(55, '', $r("app.media.product_image_top"), ''),
+  new ProductInfo(56, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(57, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(58, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(59, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(60, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(61, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(62, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(63, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(64, '', $r("app.media.product_image_top"), ''),
+  new ProductInfo(65, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(66, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(67, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(68, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(69, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(70, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(71, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(72, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(73, '', $r("app.media.product_image_top"), ''),
+  new ProductInfo(74, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(75, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(76, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(77, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(78, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(79, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(80, 'HUAWEI Mate 70 Pro+16GB', $r("app.media.product_image_one"), '鸿蒙AI，高亮钛玄武架构，红枫原色'),
+  new ProductInfo(81, '鸿蒙AI - 高亮钛玄武架构', $r("app.media.produce_image_two"), '构建万物互联的智能世界'),
+  new ProductInfo(82, '', $r("app.media.product_image_top"), ''),
+]

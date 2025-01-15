@@ -106,6 +106,12 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 **下面是详细的案例列表：**
 
+#### 175.多段混合数据展示案例（2025/01/18更新）
+
+本示例介绍了如何使用[WaterFlow](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V13/ts-container-waterflow-V13)组件展示多列不同数据，通过设置sections属性来配置不同数据的列间距、行间距等信息。
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/multi_column_display.gif" width="200">
+
 #### 174.3D立方体旋转轮播实现案例（2025/01/17更新）
 
 本示例展示了如何通过使用[Swiper](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-container-swiper-V5)组件的[customContentTransition](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-container-swiper-V5#customcontenttransition12)属性和[rotate](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-universal-attributes-transformation-V5#rotate)属性实现3D立方体旋转轮播效果，增强用户交互体验。每次用户滑动轮播项时，都会展示生动的3D立方体旋转过渡效果。组件支持通过控制器对象动态更新轮播数据，包括添加、删除、替换等操作。[详细说明文档](./CommonAppDevelopment/feature/cuberotateanimation/README.md)
@@ -1300,9 +1306,14 @@ TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不�
    |   |---toolbox                           // 悬浮工具箱
    |   |---networkstatusobserver             // 网络状态监听案例
    |   |---multiplescreening                 // 多重筛选案例
+<<<<<<< HEAD
    |   |---limitedheightbottomdialog         // 限制高度底部弹窗
    |   |---faceandfingerprintunlocking       // 人脸指纹解锁案例
    |   |---cuberotateanimation               // 3D立方体旋转轮播实现案例
+=======
+   |   |---limitedheightbottomdialog   // 限制高度底部弹窗
+   |   |---multicolumndisplay               // 多段混合数据展示案例
+>>>>>>> b52fc1ce (新增多段混合数据展示案例)
    |---libs
    |---product 
    |   |---entry                             // 产品定制层-应用入口
