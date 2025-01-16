@@ -3,6 +3,7 @@
     "products": [
       {
         "name": "default",
+        "bundleName": "com.north.cases.debug",
         "signingConfig": "default",
         "compatibleSdkVersion": '5.0.0(12)',
         "runtimeOS": "HarmonyOS",
@@ -20,6 +21,18 @@
         "signingConfig": "tablet",
         "compatibleSdkVersion": '5.0.0(12)',
         "runtimeOS": "HarmonyOS"
+      },
+      {
+        "name": "phone_target_product",
+        "bundleName": "com.north.cases",
+        "signingConfig": "product",
+        "compatibleSdkVersion": '5.0.0(12)',
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "useNormalizedOHMUrl": true
+          }
+        }
       }
     ],
     "buildModeSet": [
@@ -40,7 +53,7 @@
       "targets": [
         {
           // 将default target 打包到default版本的APP中
-          "name": "default",
+          "name": "phone_target_debug",
           "applyToProducts": [
             "default"
           ]
@@ -51,6 +64,12 @@
           // 设置该target适用于平板版本的APP
           "applyToProducts": [
             "tablet_product"
+          ]
+        },
+        {
+          "name": "phone_target_product",
+          "applyToProducts": [
+            "phone_target_product"
           ]
         }
       ]
