@@ -326,6 +326,8 @@
     // 多重筛选案例
     "multiplescreening": "file:../../feature/multiplescreening",
     // 限制高度底部弹窗
-    "limitedheightbottomdialog": "file:../../feature/limitedheightbottomdialog"
+    "limitedheightbottomdialog": "file:../../feature/limitedheightbottomdialog",
+    // 人脸指纹解锁案例
+    "faceandfingerprintunlocking": "file:../../feature/faceandfingerprintunlocking"
   }
 }

@@ -1694,6 +1694,20 @@
               "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用web组件加载用户协议、隐私协议等场景。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/privacyagreement/README.md\n       */",
               "napi": false
             }
+          },
+          {
+            "name": "人脸指纹解锁案例",
+            "id": "172",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/face_and_finger_print_unlocking.PNG",
+            "description": "本示例介绍了使用@ohos.userIAM.userAuth用户认证服务实现人脸或指纹识别的功能。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/faceandfingerprintunlocking/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "FaceAndFingerprintUnlockingComponent()",
+              "importCode": "import { FaceAndFingerprintUnlockingComponent } from 'faceandfingerprintunlocking';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍了使用@ohos.userIAM.userAuth用户认证服务实现人脸或指纹识别的功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/faceandfingerprintunlocking/README.md\n       */",
+              "napi": false
+            }
           }
         ]
       },
