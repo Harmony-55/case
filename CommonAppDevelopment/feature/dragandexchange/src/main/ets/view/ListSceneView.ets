@@ -30,7 +30,7 @@ export struct ListSceneView {
   aboutToAppear() {
     for (let index = 0; index < ICON_NUM_IN_LIST; index++) {
       this.dataSource.pushData(new AppInfo($r(`app.media.drag_and_exchange_ic_public_game${index + 1}`),
-        `item${index + 1}`, true));
+        `Item${index + 1}`, true));
     }
   }
 
@@ -67,7 +67,7 @@ export struct ListSceneView {
           }, (item: AppInfo) => item.name.toString())
         }
         .scrollBar(BarState.Off)
-        .height($r("app.string.drag_and_exchange_layout_70"))
+        .height($r("app.string.drag_and_exchange_layout_90"))
         .listDirection(Axis.Horizontal)
         .alignListItem(ListItemAlign.Center)
         .onDrop((event: DragEvent, extraParams: string) => { // TODO：知识点：在List层，通过onDrop实现拖拽结束后的回调行为
@@ -88,7 +88,7 @@ export struct ListSceneView {
         })
       }
       .justifyContent(FlexAlign.Center)
-      .height($r("app.string.drag_and_exchange_layout_70"))
+      .height($r("app.string.drag_and_exchange_layout_90"))
       .width($r("app.string.drag_and_exchange_layout_90_percent"))
       .borderRadius($r("app.string.drag_and_exchange_layout_20"))
       .opacity($r("app.string.drag_and_exchange_background_opacity"))
@@ -108,11 +108,18 @@ struct IconNoNameView {
   build() {
     Column() {
       Image(this.app.icon)
+        .id(`${this.app.name}`)
         .width($r("app.string.drag_and_exchange_icon_square_size"))
         .height($r("app.string.drag_and_exchange_icon_square_size"))
         .objectFit(ImageFit.Cover)
         .borderRadius($r("app.string.drag_and_exchange_layout_10"))
         .draggable(false) // TODO：知识点：保持默认值true时，图片有默认拖拽效果，会影响List子组件拖拽动效，所以修改为false
+      Text(this.app.name)
+        .width($r("app.string.drag_and_exchange_icon_square_size"))
+        .fontColor(Color.White)
+        .textAlign(TextAlign.Center)
+        .margin({ top: $r("app.string.drag_and_exchange_layout_1") })
+        .fontSize($r("app.string.drag_and_exchange_app_name_font_size"))
     }
     .visibility(this.app.visible ? Visibility.Visible :
     Visibility.Hidden) // 消失时需要占位，所以使用显隐控制而非条件渲染。（条件渲染与显隐控制区别，参考资料：https://docs.openharmony.cn/pages/v4.0/zh-cn/application-dev/performance/proper-choice-between-if-and-visibility.md/）
