@@ -5,7 +5,7 @@ import * as path from 'path';
 const mModule = getHvigorNode(__filename);
 const ohosPlugin = hapTasks(mModule);
 
-let curTargetName = "default";
+let curTargetName = "phone_target_debug";
 const config = hvigor.getExtraConfig();
 const productName = config.get('product');
 const mModuleName = mModule.getName();
@@ -23,8 +23,11 @@ ohosPlugin.getNeedExecTargetServiceList().forEach(targetServices => {
   // 判断target中name是否是tablet。
   if (curTargetName.startsWith('tablet')) {
     bundleNameJson.app.bundleName = 'com.north.casestablet';
-  } else {
+  } else if (curTargetName.endsWith('product')) {
+    // 构建发布版本时，使用生产环境
     bundleNameJson.app.bundleName = 'com.north.cases';
+  } else {
+    bundleNameJson.app.bundleName = 'com.north.cases.debug';
   }
   let outData = JSON.stringify(bundleNameJson, null, 2);
   fs.writeFileSync(bundleNamePath, outData);
