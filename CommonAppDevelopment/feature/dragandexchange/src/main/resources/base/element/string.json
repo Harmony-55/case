@@ -29,6 +29,10 @@
       "value": "70"
     },
     {
+      "name": "drag_and_exchange_layout_90",
+      "value": "90"
+    },
+    {
       "name": "drag_and_exchange_icon_square_size",
       "value": "50"
     },
