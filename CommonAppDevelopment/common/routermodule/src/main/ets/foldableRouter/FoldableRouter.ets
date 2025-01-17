@@ -63,10 +63,14 @@ export class FoldableRouter {
       width: displayInfo.width,
       height: displayInfo.height
     } as window.Size;
+
     // 友盟进入案例埋点
-    onEventObject('enterCase', {
-      'enterCase': uri
-    });
+    let enterCaseData: emitter.EventData = {
+      data: {
+        uri: uri
+      }
+    };
+    emitter.emit('enterCase', enterCaseData);
     // 宽屏条件下跳转
     if (windowSize!.width > DEFAULT_WINDOW_SIZE.width) {
       DynamicsRouter.clear();
