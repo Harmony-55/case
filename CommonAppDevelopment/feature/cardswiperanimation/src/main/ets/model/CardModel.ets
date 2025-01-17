@@ -48,6 +48,7 @@ export class CardsSource implements IDataSource {
   /**
    * Register data change listener
    */
+  
   registerDataChangeListener(): void {
   }
 

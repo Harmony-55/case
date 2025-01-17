@@ -12,11 +12,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import Constants from '../../utils/Constants';
-import CardComponent from './CardViewModel';
+import Constants from '../common/Constants';
+import CardComponent from './CardComponent';
 import { CardInfo, CardsSource } from '../model/CardModel';
 import { display } from '@kit.ArkUI';
-import { logger } from '../../utils/Logger';
+import { logger } from './Logger';
 import { resourceManager } from '@kit.LocalizationKit';
 import { image } from '@kit.ImageKit';
 import { effectKit } from '@kit.ArkGraphics2D';

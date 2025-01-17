@@ -15,7 +15,7 @@
 
 import { display } from '@kit.ArkUI';
 import { CardInfo } from '../model/CardModel';
-import Constants from '../../utils/Constants';
+import Constants from '../common/Constants';
 
 /**
  * 功能描述：

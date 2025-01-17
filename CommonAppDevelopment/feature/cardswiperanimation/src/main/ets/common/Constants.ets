@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { CardInfo } from '../components/model/CardModel';
+import { CardInfo } from '../model/CardModel';
 
 /**
  * 默认属性及常量值
