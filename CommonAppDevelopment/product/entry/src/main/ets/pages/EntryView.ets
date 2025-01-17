@@ -89,6 +89,7 @@ struct EntryView {
   private readonly verifyCode: string = 'verifycode/VerifyCodeView';
   private readonly webPageSnapShot: string = 'webpagesnapshot/WebPageSnapshot';
   private readonly transitionAnimation: string = 'transitionanimation/TransitionAnimationComponent';
+  private readonly shortVideo: string = 'shortvideo/ShortVideo';
   private screenW: number = px2vp(display.getDefaultDisplaySync().width);
   private readonly DEVICESIZE: number =
     600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
@@ -371,6 +372,15 @@ struct EntryView {
           return true;
         } else if (name === this.transitionAnimation) {
           let innerEvent: emitter.InnerEvent = { eventId: 7 }
+          let eventData: emitter.EventData = {
+            data: {
+              "backPressed": true
+            }
+          }
+          emitter.emit(innerEvent, eventData);
+          return true;
+        } else if (name === this.shortVideo) {
+          let innerEvent: emitter.InnerEvent = { eventId: 8 }
           let eventData: emitter.EventData = {
             data: {
               "backPressed": true
