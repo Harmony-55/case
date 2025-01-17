@@ -61,25 +61,34 @@ class RequestUpload {
       return;
     }
     let context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
+    // 获取本地上传文件
     this.config.data = await this.getFilesAndData(context.cacheDir, fileUris);
-
+    // TODO : 知识点 将视频上传到服务器地址
+    // 获取服务器地址
     this.config.url = await urlUtils.getUrl(context);
+    // 前台模式
     this.config.mode = request.agent.Mode.FOREGROUND;
     try {
+      // 创建上传任务
       this.uploadTask = await request.agent.create(context, this.config);
       logger.info(TAG, `create uploadTask success, TaskID= ${this.uploadTask.tid}`);
+      // 监听上传进度
       this.uploadTask.on('progress', this.progressCallback = (progress: request.agent.Progress) => {
         logger.info(TAG, `progress,  progress = ${progress.processed} ${progress.state}`);
         let processed = Number(progress.processed.toString()).valueOf();
         let size = progress.sizes[0];
         let process: number = Math.floor(processed / size * CommonConstants.PROGRESS_MAX);
         if (process < CommonConstants.PROGRESS_MAX) {
+          // 进度通知
           callback(process, false);
         }
       });
+      // 下载完成事件
       this.uploadTask.on('completed', this.completedCallback = (progress: request.agent.Progress) => {
         logger.info(TAG, `complete,  progress = ${progress.processed}, state= ${progress.state}`);
+        // 通知下载完成
         callback(CommonConstants.PROGRESS_MAX, true);
+        // 删除任务
         this.deleteTask();
       });
       this.uploadTask.on('failed', this.failedCallback = async (progress: request.agent.Progress) => {

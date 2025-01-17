@@ -25,6 +25,10 @@
       "value": "15%"
     },
     {
+      "name": "video_trimmer_bottom_height",
+      "value": "25%"
+    },
+    {
       "name": "video_trimmer_half_height",
       "value": "50%"
     },

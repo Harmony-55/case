@@ -205,6 +205,18 @@
       "value": 40
     },
     {
+      "name": "video_trimmer_btn_width",
+      "value": 80
+    },
+    {
+      "name": "video_trimmer_btn_height",
+      "value": 40
+    },
+    {
+      "name": "video_trimmer_hit_height",
+      "value": 20
+    },
+    {
       "name": "video_trimmer_video_item_news_image_width",
       "value": 30
     },
@@ -265,7 +277,11 @@
       "value": 12
     },
     {
-      "name": "video_trimmer_share_margin_30",
+      "name": "video_trimmer_share_margin_bottom",
+      "value": 30
+    },
+    {
+      "name": "video_trimmer_share_oprate_padding",
       "value": 30
     },
     {

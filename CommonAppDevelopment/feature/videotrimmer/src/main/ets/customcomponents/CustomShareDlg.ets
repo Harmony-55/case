@@ -223,13 +223,13 @@ export struct CustomShareDlg {
         }, (item: ShareInfo) => item.title)
       }
       .padding({
-        left: $r("app.integer.video_trimmer_share_margin_30"),
+        left: $r("app.integer.video_trimmer_share_oprate_padding"),
         bottom: $r("app.integer.video_trimmer_share_margin_10")
       })
       .width($r('app.string.video_trimmer_full_size'))
       .justifyContent(FlexAlign.Start).alignItems(VerticalAlign.Top)
     }
-    .margin({ bottom: $r("app.integer.video_trimmer_share_margin_30") })
+    .margin({ bottom: $r("app.integer.video_trimmer_share_margin_bottom") })
     .backgroundColor($r('app.color.video_trimmer_list_detail_color'))
     .width($r('app.string.video_trimmer_full_size'))
   }

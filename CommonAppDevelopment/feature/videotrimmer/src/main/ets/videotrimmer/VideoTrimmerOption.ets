@@ -18,7 +18,7 @@ import { VideoLoadFramesListener } from './VideoLoadFramesListener';
 import { VideoTrimListener } from './VideoTrimListener';
 
 /**
- * 视频剪辑选项
+ * 视频剪辑参数选项
  */
 @Observed
 export class VideoTrimmerOption {

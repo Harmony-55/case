@@ -1,8 +1,8 @@
-# 视频剪辑
+# 视频下载保存及剪辑压缩上传
 
 ### 介绍
 
-本示例主要介绍视频的剪辑、压缩、以及上传到服务器进行保存。从相册中选择一个视频保存到沙箱中，再使用FFmpeg命令对沙箱中的视频进行压缩、剪辑。最后并使用request.agent将剪辑后的视频上传到服务器进行保存。
+本示例主要介绍从网上下载视频到相册，以及从相册中选择视频进行剪辑、压缩、以及上传到服务器进行保存。从相册中选择一个视频保存到沙箱中，再使用FFmpeg命令对沙箱中的视频进行压缩、剪辑。最后使用request.agent将剪辑后的视频上传到服务器进行保存。
 
 ### 效果图预览
 
@@ -10,7 +10,7 @@
 
 **使用说明**
 
-1. 点击加载完成的视频的背景图片，进入到视频播放界面。
+1. 点击视频列表的背景图片，进入到该视频播放界面。
 2. 在视频播放界面，点击右上角的图片按钮，进入到视频分享弹窗。
 3. 在视频分享弹窗点击“下载”按钮，将视频下载到相册。
 4. 在首页点击右上角的“添加”按钮，从相册中选择要剪辑的视频。
@@ -20,33 +20,27 @@
 
 ### 实现步骤  
 
-1. 下载视频。点击视频列表中某个视频，进入视频播放界面。点击播放界面右上角的图片按钮，进行视频分享界面。点击视频分享界面中的下载按钮，将视频下载到相册保存。源码参考[RequestDownload.ets](./src/main/ets/uploadanddownload/RequestDownload.ets)。
+**下载视频：**  
+点击视频列表中某个视频，进入视频播放界面。点击播放界面右上角的图片按钮，进行视频分享界面。点击视频分享界面中的下载按钮，将视频下载到相册保存。    
+1. 定义下载配置参数 request.agent.Config。源码参考[RequestDownload.ets](./src/main/ets/uploadanddownload/RequestDownload.ets)。   
+    ```typescript   
+    let downloadConfig: request.agent.Config = {
+      action: request.agent.Action.DOWNLOAD,   // 下载
+      url: url,  // 下载地址
+      method: 'GET',
+      title: 'download',
+      mode: request.agent.Mode.BACKGROUND,  // 下载模式（前台或后台）
+      retry: true,  // 是否支持重试
+      network: request.agent.Network.ANY,  // 支持的网络类型
+      saveas: `./${localPath}`,   // 保存路径
+      overwrite: true             // 是否覆盖已存在文件
+   }
+   ```
+2. 通过配置创建下载任务，并监听下载进度。当下载完成后通过callback进行回调通知，并删除下载任务。源码参考[RequestDownload.ets](./src/main/ets/uploadanddownload/RequestDownload.ets)。            
 
-    ```typescript    
-      let tasks = await request.agent.search({
-        state: request.agent.State.RUNNING,
-        action: request.agent.Action.DOWNLOAD,
-        mode: request.agent.Mode.FOREGROUND
-      });
-  
-      let splitUrl = url.split('//')[1].split('/');
-      let context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
-      // 下载保存的本地路径
-      let localPath = `${folder}/${splitUrl[splitUrl.length-1]}`;
-      logger.info(TAG, 'downloadFile, localPath:' + localPath);
-      let downloadConfig: request.agent.Config = {
-        action: request.agent.Action.DOWNLOAD,
-        url: url,
-        method: 'GET',
-        title: 'download',
-        mode: request.agent.Mode.BACKGROUND,
-        retry: true,
-        network: request.agent.Network.ANY,
-        saveas: `./${localPath}`,
-        overwrite: true
-      }
-  
+    ```typescript  
       try {
+        // 创建下载任务
         this.downloadTask = await request.agent.create(context, downloadConfig);
         // 监听下载进度
         this.downloadTask.on('progress', this.progressCallback = (progress: request.agent.Progress) => {
@@ -58,13 +52,15 @@
             callback(process, false, '');
           }
         })
-        // 监听下载完成
+        // 通过‘completed’监听下载完成
         this.downloadTask.on('completed', this.completedCallback = (progress: request.agent.Progress) => {
           logger.info(TAG, `download complete, file= ${url}, progress = ${progress.processed}, localPath=${localPath}`);
+          // 通过回调函数传递下载进度和下载保存的地址
           callback(CommonConstants.PROGRESS_MAX, true, localPath);
+          // 删除任务
           this.deleteTask();
         })
-   
+        // 启动下载任务   
         await this.downloadTask.start();
       } catch (error) {
         const err: BusinessError = error as BusinessError;
@@ -73,8 +69,9 @@
       }
     }
     
-    ```    
-  
+    ```  
+3. 界面收到下载成功的消息后，通过showAssetsCreationDialog拉起权限弹窗，将下载到沙箱中的视频文件通过写数据的方式保存到相册。源码参考[CustomShareDlg.ets](./src/main/ets/customcomponents/CustomShareDlg.ets)。        
+
     ```typescript
     let phAccessHelper = photoAccessHelper.getPhotoAccessHelper(this.context);
     try {
@@ -120,9 +117,33 @@
     } catch (err) {
       logger.error(TAG, `showAssetsCreationDialog failed, errCode is: ${err.code}, message is: ${err.message}`);
     }
-      ```   
+    ```   
 
-2. 选择相册中的视频并存入沙箱。源码参考[VideoTrimmer.ets](./src/main/ets/pages/VideoTrimmer.ets)。
+**视频剪辑：**  
+点击首页右上角的"添加"按钮，从相册中选择一个视频存入沙箱。通过MP4Parser.getFrameAtTimeRang接口，传入起始时间，获取视频的第一张图片进行展示。点击该图片进入视频剪辑界面，视频剪辑完成后自动回到本界面，点击右上角的保存按钮，将剪辑后的视频上传到配置好的服务器。  
+
+1. 通过photoViewPicker从相册中选择一个视频。源码参考[VideoTrimmer.ets](./src/main/ets/pages/VideoTrimmer.ets)。   
+     ```typescript    
+     // 创建图库选项实例
+        const photoSelectOptions = new photoAccessHelper.PhotoSelectOptions();
+        // 设置选择的媒体文件类型
+        photoSelectOptions.MIMEType = photoAccessHelper.PhotoViewMIMETypes.VIDEO_TYPE;
+        // 设置选择媒体文件的最大数目
+        photoSelectOptions.maxSelectNumber = 1;
+        // 创建图库选择器实例
+        const photoViewPicker = new photoAccessHelper.PhotoViewPicker();
+        // 调用photoViewPicker.select()接口拉起图库界面进行图片选择，图片选择成功后，返回photoSelectResult结果集。
+        photoViewPicker.select(photoSelectOptions).then((photoSelectResult) => {
+          if (photoSelectResult !== null && photoSelectResult !== undefined) {
+            // 将视频保存到沙箱中
+            this.saveFileToSandbox(photoSelectResult.photoUris[0]);
+          }
+        }).catch((err: BusinessError) => {
+        logger.error(TAG,
+          `selectPhotoFromAlbum PhotoViewPicker.select failed :, error code: ${err.code}, message: ${err.message}.`);
+        })
+    ```
+2. 将选择的视频写入到沙箱中,写入成功后跳转到视频上传展示界面。源码参考[VideoTrimmer.ets](./src/main/ets/pages/VideoTrimmer.ets)。    
 
       ```typescript    
        /**
@@ -143,41 +164,222 @@
           logger.info(TAG,
           `selectPhotoFromAlbum, VideoUpload url:${this.localSelectVideoUrl[0].toString()}`);
           if (this.localSelectVideoUrl[0] !== undefined && this.localSelectVideoUrl[0] !== '') {
-            // 进入到视频剪辑页面
+            // 进入到视频上传展示页面
             DynamicsRouter.pushUri("videotrimmer/VideoUpload", this.localSelectVideoUrl[0]);
           }
         } catch (err) {
           logger.error(TAG, `selectPhotoFromAlbum.select failed :, error code: ${err.code}, message: ${err.message}.`);
         }
       }
-      
-      /**
-       * 拉起图库选择视频
-       */
-      async selectVideoFromAlbum(): Promise<void> {
-        // 创建图库选项实例
-        const photoSelectOptions = new photoAccessHelper.PhotoSelectOptions();
-        // 设置选择的媒体文件类型
-        photoSelectOptions.MIMEType = photoAccessHelper.PhotoViewMIMETypes.VIDEO_TYPE;
-        // 设置选择媒体文件的最大数目
-        photoSelectOptions.maxSelectNumber = 1;
-        // 创建图库选择器实例
-        const photoViewPicker = new photoAccessHelper.PhotoViewPicker();
-        // 调用photoViewPicker.select()接口拉起图库界面进行图片选择，图片选择成功后，返回photoSelectResult结果集。
-        photoViewPicker.select(photoSelectOptions).then((photoSelectResult) => {
-          if (photoSelectResult !== null && photoSelectResult !== undefined) {
-            // 将相册图片保存到沙箱中
-            this.saveFileToSandbox(photoSelectResult.photoUris[0]);
-          }
-        }).catch((err: BusinessError) => {
-        logger.error(TAG,
-          `selectPhotoFromAlbum PhotoViewPicker.select failed :, error code: ${err.code}, message: ${err.message}.`);
-        })
-      }
       ```
+3. 视频上传展示界面初始时，通过MP4Parser.getFrameAtTimeRang接口获取沙箱中视频的首页图片进行展示。源码参考[VideoUpload.ets](./src/main/ets/pages/VideoUpload.ets)。   
+    ```typescript
+    let callBack: ICallBack = {
+      //  回调函数
+      callBackResult: (code: number) => {
+        if (code == 0) {
+          let frameCallBack: IFrameCallBack = {
+            callBackResult: async (data: ArrayBuffer, timeUs: number) => {
+              const imageSource: image.ImageSource = image.createImageSource(data);
 
-3. 选择要截取的时间范围，源码参考[RangeSeekBarView.ets](./src/main/ets/videotrimmer/RangeSeekBarView.ets)。
+              let decodingOptions: image.DecodingOptions = {
+                sampleSize: 1,
+                editable: true,
+                desiredSize: { width: CommonConstants.firstImageWidth, height: CommonConstants.firstImageHeight },
+                desiredPixelFormat: image.PixelMapFormat.RGBA_8888
+              };
+              await imageSource.createPixelMap(decodingOptions).then(async (px: image.PixelMap) => {
+                this.workItem.firstImage = px;
+                imageSource.release();
+              })
+            }
+          }
+          let startTimeUs = CommonConstants.FIRST_IMAGE_START_TIME + '';
+          let endTimeUs = CommonConstants.FIRST_IMAGE_END_TIME + '';
+          // TODO: 知识点：传入起始时间，通过MP4Parser的getFrameAtTimeRang接口获取视频的首页图片
+          MP4Parser.getFrameAtTimeRang(startTimeUs, endTimeUs, MP4Parser.OPTION_CLOSEST, frameCallBack);
+        }
+      }
+    }
+    // TODO: 知识点：设置MP4Parser视频源地址及回调函数
+    MP4Parser.setDataSource(this.workItem.videoSrc, callBack);
+    ```
+4. 视频上传展示界面初始时，配置视频剪辑参数mVideoTrimmerOption。源码参考[VideoUpload.ets](./src/main/ets/pages/VideoUpload.ets)和[视频剪辑参数](./src/main/ets/videotrimmer/VideoTrimmerOption.ets)。  
 
+   ```typescript
+   // 视频剪辑参数类
+    export class VideoTrimmerOption {
+    constructor() {
+    this.scaleNum = 100;
+    this.video_max_time = 8;
+    this.video_min_time = 3;
+    this.max_count_range = 8;
+    this.thumb_width = 30;
+    this.padding_line_height = 10;
+    }
+    
+    // 源文件路径
+    @Track srcFilePath: string = '';
+    // 视频剪辑回调接口
+    @Track listener: VideoTrimListener = {
+    onStartTrim() {
+    },
+    onFinishTrim(outputFile: string) {
+    },
+    onCancel() {
+    }
+    };
+    // 视频帧加载回调接口
+    @Track loadFrameListener: VideoLoadFramesListener = {
+    onStartLoad() {
+    },
+    onFinishLoad() {
+    }
+    }
+    // 裁剪事件长度 默认值8秒
+    @Track video_max_time?: number = 8;
+    // 最小剪辑时间
+    @Track video_min_time?: number = 3;
+    // seekBar的区域内一共有多少张图片
+    @Track max_count_range?: number = 8;
+    // 裁剪视频预览长方形条状左右边缘宽度
+    @Track thumb_width?: number = 30;
+    // 裁剪视频预览长方形条状上下边缘高度
+    @Track padding_line_height?: number = 10;
+    // 当加载帧没有完成，默认的占位图
+    @Track framePlaceholder?: PixelMap;
+    // 裁剪视频预览长方形条状区域背景颜色
+    @Track frameBackground?: string;
+    @Track context?: common.UIAbilityContext;
+    // 裁剪时压缩比率，100 为1：1，即不压缩
+    @Track scaleNum?: number = 100;
+    }
+   ```
+   ```typescript
+   // 视频剪辑参数选项
+   let tempOption = new VideoTrimmerOption();
+   tempOption.listener = this.initListener;
+   tempOption.loadFrameListener = this.initLoadFrameListener;
+   tempOption.srcFilePath = this.workItem.videoSrc;
+   this.mVideoTrimmerOption = tempOption;
+   ```
+
+5. 点击视频图片进入到视频剪辑模块，剪辑成功后自动回到本模块。源码参考[VideoUpload.ets](./src/main/ets/pages/VideoUpload.ets)。     
+
+    ```typescript
+    @State isTrimmer: boolean = false;  // 是否处于剪辑状态
+   
+    if (!this.isTrimmer) {
+      this.VideoUpdateInfo();
+    } else {
+      // TODO: 知识点: 视频剪辑组件VideoTrimmerView。 videoTrimmerOption：视频剪辑相关参数
+      VideoTrimmerView({ videoTrimmerOption: this.mVideoTrimmerOption!! })
+    }
+   ```
+
+6. 视频剪辑模块初始化时，根据参数中小图的个数，通过MP4Parser.getFrameAtTimeRang命令循环生成小图列表以便用户选择剪辑时间段。其中在生成第一张小图的时候，根据压缩比率参数，生成视频压缩命令。源码参考[VideoTrimmerView.ets](./src/main/ets/videotrimmer/VideoTrimmerView.ets)。。
+
+     ```typescript
+     initImageList() {
+       // 将视频长度分割为一秒一张图片
+       let videoThumbs = new Array<ThumbContent>()
+       for (let i = 0; i < this.mDuration; i = i + CommonConstants.MS_ONE_SECOND) {
+       let temp = new ThumbContent();
+
+         if (this.videoTrimmerOption.framePlaceholder) {
+           temp.framePlaceholder = this.videoTrimmerOption.framePlaceholder;
+         }
+         if (this.videoTrimmerOption.frameBackground) {
+           temp.frameBackground = this.videoTrimmerOption.frameBackground;
+         }
+         videoThumbs.push(temp);
+       }
+
+       let firstLoadMax = this.max_count_range;
+       if (this.mDuration / CommonConstants.MS_ONE_SECOND < this.max_count_range) {
+         firstLoadMax = Math.ceil(this.mDuration / CommonConstants.MS_ONE_SECOND);
+       }
+
+       let callBack: ICallBack = {
+         callBackResult: (code: number) => {
+           if (code == 0) {
+             let count = 0;
+
+             let frameCallBack: IFrameCallBack = {
+               callBackResult: async (data: ArrayBuffer, timeUs: number) => {
+                 const imageSource: image.ImageSource = image.createImageSource(data);
+                 // TODO: 知识点: 如果要压缩分辨率，则加载第一张图时，获取视频的压缩分辨率相关参数信息，生成视频压缩命令
+                 if (this.videoTrimmerOption!.scaleNum! > 0 &&
+                   this.videoTrimmerOption!.scaleNum !== CommonConstants.SCALE_NUM &&
+                   this.imageWidth !== 0) {
+                   // 读取图片信息
+                   const imageInfo: image.ImageInfo = await imageSource!.getImageInfo();
+                   this.imageWidth = imageInfo.size.width;
+                   this.imageHeight = imageInfo.size.height;
+                   // 生成视频压缩命令
+                   this.scaleCmd =
+                     'scale=' +
+                     ((this.imageWidth / CommonConstants.SCALE_NUM) * this.videoTrimmerOption!.scaleNum!).toString() +
+                       ':' +
+                     ((this.imageHeight / CommonConstants.SCALE_NUM) * this.videoTrimmerOption!.scaleNum!).toString()
+                 }
+
+                 let videoThumbWidth: number = vp2px((this.mSeekBarWidth - 2 * this.thumb_width) / this.max_count_range);
+                 let videoThumbHeight: number = vp2px(this.mSeekBarHeight);
+                 let decodingOptions: image.DecodingOptions = {
+                   sampleSize: 1,
+                   editable: true,
+                   desiredSize: { width: videoThumbWidth, height: videoThumbHeight },
+                   desiredPixelFormat: image.PixelMapFormat.RGBA_8888
+                 };
+                 // TODO: 知识点: 在回调函数中循环生成小图，更新到小图列表中
+                 imageSource.createPixelMap(decodingOptions).then((px: image.PixelMap) => {
+                   let second = timeUs / CommonConstants.US_ONE_SECOND;
+                   let framePos = count;
+                   if (second == framePos) {
+                     logger.info(TAG,
+                       'framePos equal second, second=' + second + ' timeUs=' + timeUs + ' length=' + videoThumbs.length);
+                     videoThumbs[second].pixelMap = px;
+                     this.updateList(videoThumbs);
+                     count++;
+                     imageSource.release();
+                   } else {
+                     logger.info(TAG, 'framePos not equal second, framePos=' + framePos + ' timeUs=' + timeUs);
+                     videoThumbs[framePos].pixelMap = px;
+                     this.updateList(videoThumbs);
+                     count++;
+                     imageSource.release();
+                   }
+                   if (count == firstLoadMax) {
+                     this.videoTrimmerOption.loadFrameListener.onFinishLoad();
+                   }
+                 }).catch((err: Error) => {
+                   // 部分视频创建图片异常，直接返回
+                   console.error("createPixelMap Failed, err = " + err.name + ", message = " + err.message);
+                   this.videoTrimmerOption.loadFrameListener.onFinishLoad();
+                 })
+               }
+             }
+             // TODO: 知识点: 根据开始、结束时间，通过MP4Parser.getFrameAtTimeRang命令循环生成小图
+             let startTime = 0 * CommonConstants.US_ONE_SECOND + '';
+             let endTime = (firstLoadMax - 1) * CommonConstants.US_ONE_SECOND + '';
+            // 通过开始、结束时间，回调函数，获取视频小图
+             MP4Parser.getFrameAtTimeRang(startTime, endTime, MP4Parser.OPTION_CLOSEST, frameCallBack);
+           } else {
+             logger.info(TAG, 'setDataSource fail, error code =' + code.toString());
+           }
+         }
+       }
+       this.videoTrimmerOption.loadFrameListener.onStartLoad();
+       // 设置视频源和回调函数
+       MP4Parser.setDataSource(this.videoTrimmerOption.srcFilePath, callBack);
+       logger.info(TAG, "initList list size=" + videoThumbs.length);
+       this.updateList(videoThumbs);
+     }
+     ```
+
+7. 在视频剪辑界面，拉动左右进度条，根据拉动后的位置，计算选择要剪辑的时间范围，源码参考[RangeSeekBarView.ets](./src/main/ets/videotrimmer/RangeSeekBarView.ets)。    
+获取拉动位置：
     ```typescript
     .onActionUpdate((event?: GestureEvent) => {
       let touchXNew: number = this.clearUndefined(event?.offsetX);
@@ -199,28 +401,67 @@
       this.onRangeStopScrollChanged();
     })
     ```
-
-4. 根据压缩参数，生成压缩命令，源码参考[VideoTrimmerView.ets](./src/main/ets/videotrimmer/VideoTrimmerView.ets)。
-
+   根据拉动位置计算选择的时间段：
     ```typescript
-    // TODO: 知识点: 如果要压缩分辨率，则加载第一张图时，获取视频的压缩分辨率相关参数信息
-    if (this.videoTrimmerOption!.scaleNum! > 0 && this.videoTrimmerOption!.scaleNum !== CommonConstants.SCALE_NUM &&
-      this.imageWidth === 0) {
-      // 读取图片信息
-      const imageInfo: image.ImageInfo = await imageSource!.getImageInfo();
-      this.imageWidth = imageInfo.size.width;
-      this.imageHeight = imageInfo.size.height;
-      this.scaleCmd =
-        'scale=' + ((this.imageWidth / CommonConstants.SCALE_NUM) * this.videoTrimmerOption!.scaleNum!).toString() + ':' +
-        ((this.imageHeight / CommonConstants.SCALE_NUM) * this.videoTrimmerOption!.scaleNum!).toString()
-      logger.info(TAG,
-        'init imageSize width = ' + this.imageWidth.toString() + ' height =' + this.imageHeight.toString() +
-          ', scaleNum = ' + this.videoTrimmerOption!.scaleNum?.toString());
-    }
-    ```
+   // 选取时间变动事件
+   onRangeValueChanged() {
+     let x0: number = this.scroller.currentOffset().xOffset;
+     let start: number = x0 + this.leftThumbRect[2] - this.leftThumbWidth;
+     let end: number = start + this.transparentWidth;
 
-5. 点击完成按钮，对视频进行压缩和剪辑。源码参考[VideoTrimmerView.ets](./src/main/ets/videotrimmer/VideoTrimmerView.ets)。
+     let startTime: number = start * CommonConstants.US_ONE_SECOND / this.msPxAvg;
+     this.leftText = this.showThumbText(startTime);
+     let endTime: number = end * CommonConstants.US_ONE_SECOND / this.msPxAvg;
+     this.rightText = this.showThumbText(endTime);
 
+     if (this.mRangSeekBarListener) {
+       this.mRangSeekBarListener.onRangeSeekBarValuesChanged(startTime, endTime);
+     }
+   }
+   ```
+
+8. 点击完成按钮，使用MP4Parser.ffmpegCmd接口，根据选择的起始时间和视频压缩命令，对视频进行压缩和剪辑，并保存到本地沙箱。源码参考[VideoTrimmerView.ets](./src/main/ets/videotrimmer/VideoTrimmerView.ets)。
+
+   ```typescript
+	  // 最后一帧保护
+	  let sTime1 = 0;
+	  let eTime1 = 0;
+	  let lastFrameTime =
+		Math.floor(this.mDuration / CommonConstants.MS_ONE_SECOND) * CommonConstants.MS_ONE_SECOND;
+	  if (this.endTruncationTime > lastFrameTime) {
+		eTime1 = lastFrameTime;
+		sTime1 = eTime1 - (this.endTruncationTime - this.startTruncationTime);
+		eTime1 += CommonConstants.MS_ONE_SECOND; // 补偿1s
+	  } else {
+		sTime1 = this.startTruncationTime;
+		eTime1 = this.endTruncationTime;
+	  }
+	  // 选取的裁剪时间段
+	  let sTime = TimeUtils.msToHHMMSS(sTime1);
+	  let eTime = TimeUtils.msToHHMMSS(eTime1);
+      // 原视频
+	  let srcFilePath = this.videoTrimmerOption.srcFilePath;
+	  // 保留原来的文件名
+	  let fileName: string | undefined = srcFilePath!.split('/').pop()!.split('.')[0];
+	  // 组装剪辑后的文件路径(以 原来的文件名+当前时间 命名)
+	  let outFilePath: string =
+		getContext(this).cacheDir + '/' + fileName + '_' + TimeUtils.format(new Date()) + '.mp4';
+	  // 剪辑回调函数
+	  let callback: ICallBack = {   
+		callBackResult: (code: number) => {
+		  if (code == 0) {
+			if (this.videoTrimmerOption) {
+			  // 通知上层调用
+			  this.videoTrimmerOption.listener.onFinishTrim(outFilePath);
+			  this.isTrimming = false;
+			}
+          }
+		}
+	  }
+	  // TODO: // 知识点： 根据开始、结束时间，视频源以及目标文件地址对视频进行剪辑
+	  this.videoClip(sTime, eTime, srcFilePath, outFilePath, this.scaleCmd, callback);
+   ```
+   
     ```typescript
       // TODO: 知识点: 视频剪辑。  scaleCmd为视频压缩命令
     videoClip(sTime: string, eTime: string, srcFilePath: string, outFilePath: string, scaleCmd: string,
@@ -237,53 +478,113 @@
       logger.info(TAG, 'videoClip cmd: ' + ffmpegCmd);
       MP4Parser.ffmpegCmd(ffmpegCmd, callback);
     }
-    ```
+    ```   
 
-6. 参照[environment](./environment/README.md)配置服务器地址,视频剪辑完成后点击“保存”，上传到服务器时需要该服务器地址。
+**视频上传：**     
+视频剪辑成功后自动跳转到视频上传界面。点击右上角的“保存”按钮，如果检测到没有配置服务器，则弹窗提示设置服务器地址，设置后重新点击右上角“保存”按钮，上传视频到服务器进行保存。
+1. 参照[environment](./environment/README.md)配置服务器地址，视频剪辑完成后点击“保存”，视频将上传到该服务器地址。
 
-7. 剪辑成功自动返回上传界面，点击右上角的保存按钮，将剪辑过后的视频上传到服务器。源码参考[VideoUpload.ets](./src/main/ets/uploadanddownload/VideoUpload.ets)。
-  
-    ```typescript
-    let tasks = await request.agent.search({
-      state: request.agent.State.RUNNING,
-      action: request.agent.Action.UPLOAD,
-      mode: request.agent.Mode.FOREGROUND
-    });
-  
-    let context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
+2. 点击保存时，检测是否配置了服务器。源码参考[VideoUpload.ets](./src/main/ets/pages/VideoUpload.ets)。
+   ```typescript
+   // 获取服务器地址
+   this.serverUrl = await urlUtils.getUrl(getContext(this) as common.UIAbilityContext);
+   if (this.serverUrl === undefined || this.serverUrl === '') {
+     // 打开自定义对话框，配置服务器地址
+     await this.customSetServerDlg.open();
+   }
+   this.serverUrl = await urlUtils.getUrl(getContext(this) as common.UIAbilityContext);
+   logger.info(TAG, 'serverUrl is = ' + this.serverUrl);
+   if (this.serverUrl !== undefined && this.serverUrl.length > 1) {
+     return true;
+   } else {
+     return false;
+   }
+   ```
+
+3. 定义上传配置参数 request.agent.Config。源码参考[RequestUpload.ets](./src/main/ets/uploadanddownload/RequestUpload.ets)。
+    ```typescript   
+    private config: request.agent.Config = {
+      action: request.agent.Action.UPLOAD,  // 上传
+      headers: HEADER,
+      url: '',                              // 上传服务器地址
+      mode: request.agent.Mode.FOREGROUND,  // 前台方式
+      method: 'POST',
+      title: 'upload',
+      network: request.agent.Network.ANY,   // 网络类型
+      data: [],
+      token: UPLOAD_TOKEN
+    }
+   ```
+   
+4. 根据配置创建上传任务，并监听上传进度。当上传完成后通过callback进行回调通知，并删除上传任务。源码参考[RequestUpload.ets](./src/main/ets/uploadanddownload/RequestUpload.ets)。
+    ```typescript   
+    private uploadTask: request.agent.Task | undefined = undefined; // 上传任务
+
+      // 获取本地上传文件
     this.config.data = await this.getFilesAndData(context.cacheDir, fileUris);
-    
+    // TODO : 知识点 将视频上传到服务器地址
+    // 获取服务器地址
     this.config.url = await urlUtils.getUrl(context);
+    // 前台模式
     this.config.mode = request.agent.Mode.FOREGROUND;
     try {
+      // 创建上传任务
       this.uploadTask = await request.agent.create(context, this.config);
+      logger.info(TAG, `create uploadTask success, TaskID= ${this.uploadTask.tid}`);
+      // 监听上传进度
       this.uploadTask.on('progress', this.progressCallback = (progress: request.agent.Progress) => {
+        logger.info(TAG, `progress,  progress = ${progress.processed} ${progress.state}`);
         let processed = Number(progress.processed.toString()).valueOf();
         let size = progress.sizes[0];
         let process: number = Math.floor(processed / size * CommonConstants.PROGRESS_MAX);
         if (process < CommonConstants.PROGRESS_MAX) {
+          // 进度通知
           callback(process, false);
         }
       });
+      // 下载完成事件
       this.uploadTask.on('completed', this.completedCallback = (progress: request.agent.Progress) => {
         logger.info(TAG, `complete,  progress = ${progress.processed}, state= ${progress.state}`);
+        // 通知下载完成
         callback(CommonConstants.PROGRESS_MAX, true);
+        // 删除任务
         this.deleteTask();
       });
-      this.uploadTask.on('failed', this.failedCallback = async (progress: request.agent.Progress) => {
-        if (this.uploadTask) {
-          let taskInfo = await request.agent.touch(this.uploadTask.tid, UPLOAD_TOKEN);
-          logger.error(TAG, `fail,  resean = ${taskInfo.reason}, faults = ${JSON.stringify(taskInfo.faults)}`);
-        }
-        this.deleteTask();
-        callback(CommonConstants.PROGRESS_MAX, false);
-      });
-      await this.uploadTask.start();
-    } catch (err) {
-      logger.error(TAG, `task  err, err  = ${JSON.stringify(err)}`);
-      callback(CommonConstants.PROGRESS_MAX, false);
-    }
-    ```
+   }
+   ```
+
+5. 视频上传成功后，删除本地裁剪的视频，然后返回视频列表首页。源码参考[VideoUpload.ets](./src/main/ets/pages/VideoUpload.ets)。
+    ```typescript  
+    // 上传成功后删除裁剪的视频
+    fs.unlinkSync(this.workItem.videoSrc);
+   // 视频地址替换为服务器上的视频
+   this.workItem.videoSrc = this.serverUrl + this.workItem.videoSrc.split('/').pop();
+   
+   //  保存首页背景图
+   async saveFirstImage() {
+     const url = await savePixelMap(getContext(this), this.workItem.firstImage as PixelMap, getTimeStr());
+     this.workItem.firstImage = fileUri.getUriFromPath(url);
+     this.workItem.date = TimeUtils.getCurrentTime();
+     // 通知视频列表首页更新上传的数据
+     AppStorage.setOrCreate('addWorkItem', this.workItem);
+     await this.customSetServerDlg.close();
+     DynamicsRouter.popAppRouter();
+   }
+   ```
+
+6. 视频列表首页监听“addWorkItem”数据，更新上传的视频数据。源码参考[VideoTrimmer.ets](./src/main/ets/pages/VideoTrimmer.ets)。
+    ```typescript  
+   @StorageLink('addWorkItem') @Watch('getUploadWorkItem') addWorkItem: WorkItem =
+     new WorkItem('', '', '', '', '', true); // 上传到服务器的视频信息
+
+   // 获取并添加新发表的视频信息
+   getUploadWorkItem(): void {
+     if (this.addWorkItem.videoSrc !== undefined && this.addWorkItem.videoSrc !== '') {
+       this.workList.addData(0, this.addWorkItem);
+       AppStorage.setOrCreate('addWorkItem', new WorkItem('', '', '', '', '', false));
+     }
+   }
+   ```
 
 ### 高性能知识点
 
@@ -301,7 +602,6 @@ videotrimmer                                 // har类型
 |   |---CustomSetServerDlg.ets               // 设置上传下载服务器
 |   |---CustomShareDlg.ets                   // 视频分享
 |   |---CustomTabBar.ets                     // 首页底部自定义组件
-|   |---CustomTabBar.ets                     // 首页底部自定义组件
 |---model 
 |   |---ShareInfo.ets                        // 分享信息数据
 |   |---TabBarModel.ets                      // Tab组件信息  
@@ -309,7 +609,7 @@ videotrimmer                                 // har类型
 |   |---WorkItemModel.ets                    // 单条视频信息模型  
 |---pages
 |   |---VideoDetail.ets                      // 视图层-视频播放界面
-|   |---VideoTrimmerHomePage.ets             // 视图层-应用主页面
+|   |---VideoTrimmer.ets                     // 视图层-应用主页面
 |   |---VideoUpload.ets                      // 视图层-视频保存上传界面
 |---uploadanddownload                        // 上传下载
 |   |---RequestDownload.ets                  // 下载类
@@ -344,5 +644,6 @@ videotrimmer                                 // har类型
 ### 参考资料  
 
   [video_trimmer](https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fvideotrimmer)源码      
-  [XComponent](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-basic-components-xcomponent-V5)   
-  [mp4parser](https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fmp4parser)   
+  [XComponent组件](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-basic-components-xcomponent-V5)   
+  [mp4parser](https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fmp4parser)    
+  [上传下载](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-request-V5#requestagentcreate10)

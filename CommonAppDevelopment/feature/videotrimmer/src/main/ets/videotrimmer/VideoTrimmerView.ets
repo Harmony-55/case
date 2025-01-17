@@ -57,6 +57,12 @@ export struct VideoTrimmerView {
   private mVideoParentWidth: number = 0;
   private mSeekBarWidth: number = 0;
   private mSeekBarHeight: number = 0;
+  @State thumb_width: number = 30; // 滑动宽度
+  private thumbLimitLow: number = 6; // 滑动最低限制
+  @State padding_line_height: number = 10; // 滑动条边框
+  private padLimitHigh: number = 20; // 滑动条边框最高限制
+  private padLimitLow: number = 2; // 滑动条边框最低限制
+  private thumbLimitRate: number = 0.15;
   // 视频总时长
   private mDuration: number = 0;
   // 是否是restore
@@ -72,14 +78,9 @@ export struct VideoTrimmerView {
   // XComponent 加载状态
   private isLoaded: boolean = false;
   private isTrimming: boolean = false;
-  @State video_max_time: number = 10; // 10秒
+  @State video_max_time: number = 8; // 8秒
   @State video_min_time: number = 3; // 最小剪辑时间3s
   @State max_count_range: number = 10; //seekBar的区域内一共有多少张图片
-  @State thumb_width: number = 30; // 滑动宽度
-  private thumbLimitLow: number = 6; // 滑动最低限制
-  @State padding_line_height: number = 10; // 滑动条边框
-  private padLimitHigh: number = 20; // 滑动条边框最高限制
-  private padLimitLow: number = 2; // 滑动条边框最低限制
   // 小图选项
   @State mVideoThumbOption: VideoThumbOption = {
     videoThumbWidth: 0,
@@ -275,7 +276,7 @@ export struct VideoTrimmerView {
     }
     // 滑动条设置
     if (this.mVideoParentWidth > 0) {
-      let thumbLimitHigh = this.mVideoParentWidth * 0.15;
+      let thumbLimitHigh = this.mVideoParentWidth * this.thumbLimitRate;
       if (this.thumb_width > thumbLimitHigh) {
         this.thumb_width = thumbLimitHigh;
       }
@@ -620,11 +621,6 @@ export struct VideoTrimmerView {
 
   // 界面初始化函数
   aboutToAppear() {
-    this.video_max_time = 8; // 最大剪辑8秒
-    this.video_min_time = 3; // 最小剪辑时间3s
-    this.max_count_range = 8; //seekBar的区域内一共有多少张图片
-    this.thumb_width = 30; // 滑动thumb宽度
-    this.padding_line_height = 10; // 滑动thumb 的 高度padding
     this.configUIInfo();
     this.isPausePreview = true;
     this.waitLoadedInitAVPlayer();
@@ -679,13 +675,13 @@ export struct VideoTrimmerView {
       // Text(`拖动选择你要发表的${this.video_max_time}秒以内片段`)
       Text(this.hintText)
         .fontColor(Color.White)
-        .height(20)
+        .height($r('app.integer.video_trimmer_hit_height'))
       this.userSelectContent()
       this.bottomClickContent()
     }
     .alignItems(HorizontalAlign.Center)
     .width($r('app.string.video_trimmer_full_size'))
-    .height('25%')
+    .height($r('app.string.video_trimmer_bottom_height'))
   }
 
   @State isPausePreview: boolean = true;
@@ -697,8 +693,8 @@ export struct VideoTrimmerView {
         .id("txt_trimmer_cancel")
         .fontColor(Color.White)
         .textAlign(TextAlign.Center)
-        .width(80)
-        .height(40)
+        .width($r("app.integer.video_trimmer_btn_width"))
+        .height($r("app.integer.video_trimmer_btn_height"))
 
         .onClick(() => {
           if (this.videoTrimmerOption) {
@@ -740,8 +736,8 @@ export struct VideoTrimmerView {
         .fontColor($r("app.color.video_trimmer_finish_color"))
         .id("txt_trimmer_finish")
         .textAlign(TextAlign.Center)
-        .width(80)
-        .height(40)
+        .width($r("app.integer.video_trimmer_btn_width"))
+        .height($r("app.integer.video_trimmer_btn_height"))
         .onClick(() => {
           if (this.isTrimming) {
             return;
@@ -780,13 +776,14 @@ export struct VideoTrimmerView {
             callBackResult: (code: number) => {
               if (code == 0) {
                 if (this.videoTrimmerOption) {
-                  this.videoTrimmerOption.listener.onFinishTrim(outFilePath)
+                  // 通知上层调用
+                  this.videoTrimmerOption.listener.onFinishTrim(outFilePath);
                   this.isTrimming = false;
                 }
               }
             }
           }
-          // TODO: // 知识点： 对视频进行剪辑
+          // TODO: // 知识点： 根据开始、结束时间，视频源以及目标文件地址对视频进行剪辑
           this.videoClip(sTime, eTime, srcFilePath, outFilePath, this.scaleCmd, callback);
         })
     }
@@ -894,15 +891,19 @@ export struct VideoTrimmerView {
           let frameCallBack: IFrameCallBack = {
             callBackResult: async (data: ArrayBuffer, timeUs: number) => {
               const imageSource: image.ImageSource = image.createImageSource(data);
-              // TODO: 知识点: 如果要压缩分辨率，则加载第一张图时，获取视频的压缩分辨率相关参数信息
-              if (this.videoTrimmerOption!.scaleNum! > 0 && this.videoTrimmerOption!.scaleNum !== CommonConstants.SCALE_NUM &&
-                this.imageWidth === 0) {
+              // TODO: 知识点: 如果要压缩分辨率，则加载第一张图时，获取视频的压缩分辨率相关参数信息，生成视频压缩命令
+              if (this.videoTrimmerOption!.scaleNum! > 0 &&
+                this.videoTrimmerOption!.scaleNum !== CommonConstants.SCALE_NUM &&
+                this.imageWidth !== 0) {
                 // 读取图片信息
                 const imageInfo: image.ImageInfo = await imageSource!.getImageInfo();
                 this.imageWidth = imageInfo.size.width;
                 this.imageHeight = imageInfo.size.height;
+                // 生成视频压缩命令
                 this.scaleCmd =
-                  'scale=' + ((this.imageWidth / CommonConstants.SCALE_NUM) * this.videoTrimmerOption!.scaleNum!).toString() + ':' +
+                  'scale=' +
+                  ((this.imageWidth / CommonConstants.SCALE_NUM) * this.videoTrimmerOption!.scaleNum!).toString() +
+                    ':' +
                   ((this.imageHeight / CommonConstants.SCALE_NUM) * this.videoTrimmerOption!.scaleNum!).toString()
                 logger.info(TAG,
                   'init imageSize width = ' + this.imageWidth.toString() + ' height =' + this.imageHeight.toString() +
@@ -917,6 +918,7 @@ export struct VideoTrimmerView {
                 desiredSize: { width: videoThumbWidth, height: videoThumbHeight },
                 desiredPixelFormat: image.PixelMapFormat.RGBA_8888
               };
+              // TODO: 知识点: 在回调函数中循环生成小图，更新到小图列表中
               imageSource.createPixelMap(decodingOptions).then((px: image.PixelMap) => {
                 let second = timeUs / CommonConstants.US_ONE_SECOND;
                 let framePos = count;
@@ -944,8 +946,10 @@ export struct VideoTrimmerView {
               })
             }
           }
+          // TODO: 知识点: 根据开始、结束时间，通过MP4Parser.getFrameAtTimeRang命令循环生成小图
           let startTime = 0 * CommonConstants.US_ONE_SECOND + '';
           let endTime = (firstLoadMax - 1) * CommonConstants.US_ONE_SECOND + '';
+          // 通过开始、结束时间，回调函数，获取视频小图
           MP4Parser.getFrameAtTimeRang(startTime, endTime, MP4Parser.OPTION_CLOSEST, frameCallBack);
         } else {
           logger.info(TAG, 'setDataSource fail, error code =' + code.toString());
@@ -953,6 +957,7 @@ export struct VideoTrimmerView {
       }
     }
     this.videoTrimmerOption.loadFrameListener.onStartLoad();
+    // 设置视频源和回调函数
     MP4Parser.setDataSource(this.videoTrimmerOption.srcFilePath, callBack);
     logger.info(TAG, "initList list size=" + videoThumbs.length);
     this.updateList(videoThumbs);

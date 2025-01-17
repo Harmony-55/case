@@ -339,7 +339,6 @@ export struct XComponentVideo {
     Column() {
       this.XComponentVideo(this.work)
     }
-    .backgroundColor(Color.Red)
     .width($r('app.string.video_trimmer_full_size'))
   }
 
@@ -354,8 +353,6 @@ export struct XComponentVideo {
         controller: this.xComponentController
       })
         .aspectRatio(this.videoRatio)
-        .width($r('app.string.video_trimmer_full_size'))
-        .height('auto')
         .onLoad(async () => {
           this.surfaceID = this.xComponentController.getXComponentSurfaceId();
           // 初始化AVPlayer

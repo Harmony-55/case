@@ -114,7 +114,7 @@ import videoTrimmerTest from './feature/VideoTrimmer.test';
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
-  // 视频剪辑
+  // 视频下载保存及剪辑压缩上传(测试前需参照feature模块readme配置http服务器，并修改VideoTrimmer.test.ets文件中server_url的地址)
   videoTrimmerTest();
   // 编辑收货地址案例
   editAddressTest();

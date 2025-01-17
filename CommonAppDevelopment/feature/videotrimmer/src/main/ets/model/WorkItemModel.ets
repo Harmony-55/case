@@ -59,21 +59,3 @@ export const WORK_LIST_DATA = [
     'https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/feature/mediafullscreen/src/main/resources/rawfile/media_full_screen_video2.MP4',
     $r("app.media.video_trimmer_autoplay_preview2"), '北高峰，杭州'),
 ]
-
-export const WORK_LIST_DATA5 = [
-  new WorkItem('12月9日', '11-09 16:35',
-    'http://10.56.237.239/media_full_screen_video2.MP4',
-    $r("app.media.video_trimmer_autoplay_preview2"), '北高峰，杭州', true),
-  new WorkItem('12月9日', '11-09 16:40',
-    'http://10.56.237.239/media_full_screen_video1.MP4',
-    $r("app.media.video_trimmer_autoplay_preview1"), '北高峰，杭州', false),
-  new WorkItem('12月9日', '11-09 16:10',
-    'http://10.56.237.239/media_full_screen_video3.MP4',
-    $r("app.media.video_trimmer_autoplay_preview3"), '北高峰，杭州', false),
-  new WorkItem('12月8日', '11-08 15:40',
-    'http://10.56.237.239/media_full_screen_video4.MP4',
-    $r("app.media.video_trimmer_autoplay_preview4"), '北高峰，杭州', true),
-  new WorkItem('12月7日', '11-07 20:40',
-    'http://10.56.237.239/media_full_screen_video2.MP4',
-    $r("app.media.video_trimmer_autoplay_preview2"), '北高峰，杭州', false)
-]

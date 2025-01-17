@@ -84,9 +84,9 @@ export struct VideoTrimmerHomePage {
     },
   }
 
-  // 获取并添加发表的视频信息
+  // 获取并添加新发表的视频信息
   getUploadWorkItem(): void {
-    if (this.addWorkItem.address !== undefined && this.addWorkItem.videoSrc !== '') {
+    if (this.addWorkItem.videoSrc !== undefined && this.addWorkItem.videoSrc !== '') {
       logger.info(TAG,
         `videoTrimmer_upload back, isDayTop:${this.addWorkItem.isDayTop}, date: ${this.addWorkItem.date}`);
       this.workList.addData(0, this.addWorkItem);
@@ -112,7 +112,7 @@ export struct VideoTrimmerHomePage {
       logger.info(TAG,
         `selectPhotoFromAlbum, VideoUpload url:${this.localSelectVideoUrl[0].toString()}`);
       if (this.localSelectVideoUrl[0] !== undefined && this.localSelectVideoUrl[0] !== '') {
-        // 进入到视频剪辑页面
+        // 进入到视频上传展示页面
         DynamicsRouter.pushUri("videotrimmer/VideoUpload", this.localSelectVideoUrl[0]);
       }
     } catch (err) {
@@ -135,7 +135,7 @@ export struct VideoTrimmerHomePage {
     // 调用photoViewPicker.select()接口拉起图库界面进行图片选择，图片选择成功后，返回photoSelectResult结果集。
     photoViewPicker.select(photoSelectOptions).then((photoSelectResult) => {
       if (photoSelectResult !== null && photoSelectResult !== undefined) {
-        // 将相册图片保存到沙箱中
+        // 将视频保存到沙箱中
         this.saveFileToSandbox(photoSelectResult.photoUris[0]);
       }
     }).catch((err: BusinessError) => {

@@ -16,6 +16,8 @@
 /**
  * 视频剪辑时间长度选择组件
  */
+
+import CommonConstants from '../constants/Constants';
 import { logger } from '../utils/Logger';
 import { RangSeekBarListener } from './RangSeekBarListener';
 import { RangSeekBarOption } from './RangSeekBarOption';
@@ -231,17 +233,17 @@ export struct RangeSeekBarView {
         })
         .onActionUpdate((event?: GestureEvent) => {
           let touchXNew: number = this.clearUndefined(event?.offsetX);
-          let deltax: number = touchXNew - this.touchXOld;
+          let delTax: number = touchXNew - this.touchXOld;
           // 左边滑块移动
           if (this.touchStatus == this.touch_left_thumb) {
-            this.leftThumbUpdate(deltax);
+            this.leftThumbUpdate(delTax);
           } else if (this.touchStatus == this.touch_right_thumb) {
             // 右边滑块移动
-            this.rightThumbUpdate(deltax);
+            this.rightThumbUpdate(delTax);
           } else if (this.touchStatus == this.touch_hor_scroll) {
-            this.scrollUpdate(deltax);
+            this.scrollUpdate(delTax);
           }
-          this.touchDeltaX = deltax;
+          this.touchDeltaX = delTax;
           this.touchXOld = this.clearUndefined(event?.offsetX);
         })
         .onActionEnd((event?: GestureEvent) => {
@@ -361,9 +363,9 @@ export struct RangeSeekBarView {
     let start: number = x0 + this.leftThumbRect[2] - this.leftThumbWidth;
     let end: number = start + this.transparentWidth;
 
-    let startTime: number = start * 1000000.0 / this.msPxAvg;
+    let startTime: number = start * CommonConstants.US_ONE_SECOND / this.msPxAvg;
     this.leftText = this.showThumbText(startTime);
-    let endTime: number = end * 1000000.0 / this.msPxAvg;
+    let endTime: number = end * CommonConstants.US_ONE_SECOND / this.msPxAvg;
     this.rightText = this.showThumbText(endTime);
 
     if (this.mRangSeekBarListener) {

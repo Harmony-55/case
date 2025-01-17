@@ -44,7 +44,7 @@ const TAG: string = 'videoTrimmer_upload';
 @Component
 export struct VideoUpload {
   @State centerIndex: number = 0; // List显示区域内中间子组件索引值
-  @State isTrimmer: boolean = false;
+  @State isTrimmer: boolean = false;  // 是否处于剪辑状态
   private upload_times_max: number = 5; // 上传重试次数
   @State serverUrl: string = ''; // 服务器地址
   @State workItem: WorkItem = new WorkItem('1月3日', '15:40', '', '', '北高峰', true);
@@ -63,13 +63,14 @@ export struct VideoUpload {
     onErrorUpdate(error: string) {
     },
   }
-  @State mvideoTrimmerOption: VideoTrimmerOption = new VideoTrimmerOption();
+  @State mVideoTrimmerOption: VideoTrimmerOption = new VideoTrimmerOption();
 
   /**
    * 获取视频第一张图片
    */
   async getVideoFirstImage(): Promise<void> {
     let callBack: ICallBack = {
+      //  回调函数
       callBackResult: (code: number) => {
         if (code == 0) {
           let frameCallBack: IFrameCallBack = {
@@ -90,7 +91,7 @@ export struct VideoUpload {
           }
           let startTimeUs = CommonConstants.FIRST_IMAGE_START_TIME + '';
           let endTimeUs = CommonConstants.FIRST_IMAGE_END_TIME + '';
-          // TODO: 知识点：通过MP4Parser获取视频的首页图片
+          // TODO: 知识点：传入起始时间，通过MP4Parser获取视频的首页图片
           MP4Parser.getFrameAtTimeRang(startTimeUs, endTimeUs, MP4Parser.OPTION_CLOSEST, frameCallBack);
         }
       }
@@ -187,17 +188,17 @@ export struct VideoUpload {
       logger.info(TAG, 'the source video path is:' + this.workItem.videoSrc);
       // 获取视频第一张图片
       await this.getVideoFirstImage();
-      // 裁剪选项
+      // 视频剪辑参数选项
       let tempOption = new VideoTrimmerOption();
       tempOption.listener = this.initListener;
       tempOption.loadFrameListener = this.initLoadFrameListener;
       tempOption.srcFilePath = this.workItem.videoSrc;
-      this.mvideoTrimmerOption = tempOption;
+      this.mVideoTrimmerOption = tempOption;
     }
   }
 
   async aboutToDisappear(): Promise<void> {
-    fs.unlinkSync(this.mvideoTrimmerOption.srcFilePath);
+    fs.unlinkSync(this.mVideoTrimmerOption.srcFilePath);
     this.customSetServerDlg.close();
   }
 
@@ -243,7 +244,7 @@ export struct VideoUpload {
         this.VideoUpdateInfo();
       } else {
         // TODO: 知识点: 视频剪辑组件VideoTrimmerView。 videoTrimmerOption：视频剪辑相关参数
-        VideoTrimmerView({ videoTrimmerOption: this.mvideoTrimmerOption!! })
+        VideoTrimmerView({ videoTrimmerOption: this.mVideoTrimmerOption!! })
       }
     }
     .backgroundColor(Color.Black)

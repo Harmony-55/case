@@ -323,7 +323,11 @@
     "toolbox": "file:../../feature/toolbox",
     // 网络状态监听案例
     "networkstatusobserver": "file:../../feature/networkstatusobserver",
-    // 视频剪辑
-    "videotrimmer": "file:../../feature/videotrimmer"
+    // 视频下载保存及剪辑压缩上传
+    "videotrimmer": "file:../../feature/videotrimmer",
+    // 多重筛选案例
+    "multiplescreening": "file:../../feature/multiplescreening",
+    // 限制高度底部弹窗
+    "limitedheightbottomdialog": "file:../../feature/limitedheightbottomdialog"
   }
 }

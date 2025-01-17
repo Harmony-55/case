@@ -19,7 +19,7 @@ import exit from "../common/Exit.test";
 import searchCaseClickIn from "../common/SearchCaseClickIn.test";
 
 /**
- * 【表情聊天案例】自动化测试用例
+ * 【视频下载保存及剪辑压缩上传】自动化测试用例
  */
 export default function videoTrimmerTest() {
   // 引入common文件中通用脚本,进入要验证的案例
