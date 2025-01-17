@@ -733,6 +733,10 @@
     {
       "name": "faceandfingerprintunlocking",
       "srcPath": "./feature/faceandfingerprintunlocking",
+    },
+    {
+      "name": "cuberotateanimation",
+      "srcPath": "./feature/cuberotateanimation",
     }
   ]
 }
