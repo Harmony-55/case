@@ -106,7 +106,13 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 **下面是详细的案例列表：**
 
-#### 172.人脸指纹解锁案例（2025/01/16更新）
+#### 174.3D立方体旋转轮播实现案例（2025/01/17更新）
+
+本示例展示了如何通过使用[Swiper](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-container-swiper-V5)组件的[customContentTransition](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-container-swiper-V5#customcontenttransition12)属性和[rotate](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-universal-attributes-transformation-V5#rotate)属性实现3D立方体旋转轮播效果，增强用户交互体验。每次用户滑动轮播项时，都会展示生动的3D立方体旋转过渡效果。组件支持通过控制器对象动态更新轮播数据，包括添加、删除、替换等操作。[详细说明文档](./CommonAppDevelopment/feature/cuberotateanimation/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/cube_rotate_animation.gif" width="200">
+
+#### 173.人脸指纹解锁案例（2025/01/16更新）
 
 本示例介绍了使用[@ohos.userIAM.userAuth](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-useriam-userauth-V5)用户认证服务实现人脸或指纹识别的功能。
 该场景多用于需要人脸或指纹识别的安全场景。[详细说明文档](./CommonAppDevelopment/feature/faceandfingerprintunlocking/README.md)
@@ -1289,12 +1295,14 @@ TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不�
    |   |---publishmultimediaupdates          // 多媒体发布案例
    |   |---compressfile                      // 文件压缩案例
    |   |---customaddresspicker               // 自定义地址选择案例
-   |   |---videocreategif                       // 视频截取gif图
-   |   |---clickanimation                      // 直播界面双击效果动画实现案例
-   |   |---toolbox                                // 悬浮工具箱
-   |   |---networkstatusobserver         // 网络状态监听案例
+   |   |---videocreategif                    // 视频截取gif图
+   |   |---clickanimation                    // 直播界面双击效果动画实现案例
+   |   |---toolbox                           // 悬浮工具箱
+   |   |---networkstatusobserver             // 网络状态监听案例
    |   |---multiplescreening                 // 多重筛选案例
-   |   |---limitedheightbottomdialog   // 限制高度底部弹窗
+   |   |---limitedheightbottomdialog         // 限制高度底部弹窗
+   |   |---faceandfingerprintunlocking       // 人脸指纹解锁案例
+   |   |---cuberotateanimation               // 3D立方体旋转轮播实现案例
    |---libs
    |---product 
    |   |---entry                             // 产品定制层-应用入口

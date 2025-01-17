@@ -1028,6 +1028,20 @@
               "codeAnnotation": "/**\n       * 功能描述：本示例展示如何使用网络连接管理接口监听网络状态，实现视频根据不同网络修改播放状态的功能。。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/networkstatusobserver/README.md\n       */",
               "napi": false
             }
+          },
+          {
+            "name": "3D立方体旋转轮播实现案例",
+            "id": "174",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/cube_rotate_animation.gif",
+            "description": "本示例展示了如何通过使用Swiper组件的customContentTransition属性和rotate属性实现3D立方体旋转轮播效果，增强用户交互体验。每次用户滑动轮播项时，都会展示生动的3D立方体旋转过渡效果。组件支持通过控制器对象动态更新轮播数据，包括添加、删除、替换等操作。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/cuberotateanimation/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "CubeRotateAnimationSamplePage()",
+              "importCode": "import { CubeRotateAnimationSamplePage } from 'cuberotateanimation';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例展示了如何通过使用Swiper组件的customContentTransition属性和rotate属性实现3D立方体旋转轮播效果，增强用户交互体验。每次用户滑动轮播项时，都会展示生动的3D立方体旋转过渡效果。组件支持通过控制器对象动态更新轮播数据，包括添加、删除、替换等操作。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/cuberotateanimation/README.md\n       */",
+              "napi": false
+            }
           }
         ]
       },
@@ -1697,7 +1711,7 @@
           },
           {
             "name": "人脸指纹解锁案例",
-            "id": "172",
+            "id": "173",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/face_and_finger_print_unlocking.PNG",
             "description": "本示例介绍了使用@ohos.userIAM.userAuth用户认证服务实现人脸或指纹识别的功能。",
             "codeInfo": {

@@ -180,7 +180,8 @@
           "networkstatusobserver",
           "multiplescreening",
           "limitedheightbottomdialog",
-          "faceandfingerprintunlocking"
+          "faceandfingerprintunlocking",
+          "cuberotateanimation"
         ]
       }
     }
