@@ -14,11 +14,9 @@
  */
 
 import image from '@ohos.multimedia.image'; // 导入Image模块
-import resourceManager from '@ohos.resourceManager';
 import { BusinessError } from '@kit.BasicServicesKit';
-import { Driver, ON, MatchPattern } from "@kit.TestKit";
+import { Driver, ON, Point } from "@ohos.UiTest";
 import { expect, it } from "@ohos/hypium";
-import { Rect, Point } from '@ohos.UiTest';
 import searchCaseClickIn from "../common/SearchCaseClickIn.test";
 import exit from '../common/Exit.test';
 

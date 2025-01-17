@@ -34,7 +34,7 @@
     },
     {
       "name": "address_exchange_address_width",
-      "value": "40%"
+      "value": "16%"
     },
     {
       "name": "address_exchange_image_width",
@@ -54,11 +54,19 @@
     },
     {
       "name": "ohos_id_card_margin_start",
-      "value": "12"
+      "value": "15"
     },
     {
       "name": "ohos_id_text_size_headline",
       "value": "20"
+    },
+    {
+      "name": "address_exchange_font_size",
+      "value": "20"
+    },
+    {
+      "name": "address_exchange_flex_margin_top_size",
+      "value": "15"
     }
   ]
 }

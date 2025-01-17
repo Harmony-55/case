@@ -16,7 +16,7 @@
 /**
  * Common constants for common component.
  */
-export class CommonConstants {
+export default class CommonConstants {
   // opacity
   static readonly FIRST_LEVEL_OPACITY: number = 0.9;
   static readonly SECOND_LEVEL_OPACITY: number = 0.6;

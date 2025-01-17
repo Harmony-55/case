@@ -43,6 +43,7 @@ export struct ClickAnimationSamplePage {
   private animationType: IconAnimationType = IconAnimationType.ScaleUpAndFadeOut; // 点击动画类型
   private listScroller: ListScroller = new ListScroller(); // 评论列表滚动控制器
   private reviewList: ReviewListDataSource = new ReviewListDataSource(); // 评论列表数据源
+  private controller: VideoController = new VideoController();
   // 点击回调
   private clickCallback: () => void =
     () => {
@@ -59,12 +60,26 @@ export struct ClickAnimationSamplePage {
   // 背景视频插槽
   @Builder
   videoBackgroundSlotParam() {
-    Video({ src: $r('app.media.click_animation_test_video'), previewUri: $r('app.media.click_animation_cover')  })
+    Video({
+      src: $r('app.media.click_animation_test_video'),
+      previewUri: $r('app.media.click_animation_cover'),
+      controller: this.controller
+    })
       .height($r('app.string.click_animation_full_size'))
       .width($r('app.string.click_animation_full_size'))
       .autoPlay(true)
       .loop(true)
       .controls(false)
+      .onVisibleAreaChange([0.0, 1.0], (isVisible: boolean, currentRatio: number) => {
+        if (isVisible) {
+          // 组件显示时播放视频
+          this.controller.start();
+        }
+        if (!isVisible && currentRatio <= 0.0) {
+          // 组件完全隐藏时暂停视频
+          this.controller.pause();
+        }
+      })
   }
 
   // 其他功能模块
@@ -299,7 +314,9 @@ export struct ClickAnimationSamplePage {
        */
       ClickAnimationComponent({
         animationType: this.animationType,
-        videoBackgroundSlotParam: this.videoBackgroundSlotParam,
+        videoBackgroundSlotParam: () => {
+          this.videoBackgroundSlotParam();
+        },
         otherFunctionModuleSlotParam: () => {
           this.otherFunctionModuleSlotParam();
         },

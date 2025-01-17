@@ -16,8 +16,8 @@
 import { deviceInfo } from '@kit.BasicServicesKit';
 import pageFlipTest from './feature/PageFlip.test';
 import customAddressPickerTest from './feature/CustomAddressPicker.test';
-import { customAnimationTabTest } from './feature/CustomAnimationTab.test';
-import { expandTitleTest } from './feature/ExpandTitle.test';
+import customAnimationTabTest from './feature/CustomAnimationTab.test';
+import expandTitleTest from './feature/ExpandTitle.test';
 import databaseUpgradeTest from './feature/DataBaseUpgrade.test';
 import immersiveViewTest from './feature/ImmersiveView.test';
 import imperativeViewTest from './feature/ImperativeView.test';

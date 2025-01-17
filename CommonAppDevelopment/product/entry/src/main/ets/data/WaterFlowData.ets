@@ -173,4 +173,7 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.video_trimmer'), '视频下载保存及剪辑压缩上传', 'videotrimmer/VideoTrimmer', '其他', 174, 4),
   new SceneModuleInfo($r('app.media.multiple_screening'), '多重筛选案例', 'multiplescreening/MultipleScreening', 'UI布局', 171, 2, $r("app.media.multiple_screening")),
   new SceneModuleInfo($r('app.media.limited_height_bottom_dialog'), '限制高度底部弹窗', 'limitedheightbottomdialog/LimitedHeightBottomDialogView', 'UI布局', 172, 1, $r("app.media.limited_height_bottom_dialog"))
+  new SceneModuleInfo($r('app.media.multiple_screening'), '多重筛选案例', 'multiplescreening/MultipleScreening', 'UI布局', 171, 2, $r("app.media.multiple_screening")),
+  new SceneModuleInfo($r('app.media.limited_height_bottom_dialog'), '限制高度底部弹窗', 'limitedheightbottomdialog/LimitedHeightBottomDialogView', 'UI布局', 172, 1, $r("app.media.limited_height_bottom_dialog")),
+  new SceneModuleInfo($r('app.media.face_and_finger_print_unlocking'), '人脸指纹解锁案例', 'faceandfingerprintunlocking/FaceAndFingerprintUnlockingComponent', '其他', 171, 2)
 ]

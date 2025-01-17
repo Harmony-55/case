@@ -2,7 +2,7 @@ import { harTasks } from '@ohos/hvigor-ohos-plugin';
 import { PluginConfig, etsGeneratorPlugin } from '@app/ets-generator';
 
 const config: PluginConfig = {
-    scanFiles: ["src/main/ets/model/articleWebComponent"],
+    scanFiles: ["src/main/ets/view/ArticleWebComponent","src/main/ets/view/CollapseMenu"],
 }
 
 export default {

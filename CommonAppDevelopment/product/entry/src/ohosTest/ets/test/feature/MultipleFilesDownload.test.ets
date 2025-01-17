@@ -86,8 +86,6 @@ export default function multipleFilesDownloadTest() {
     let downloadBtn = await driver.findComponent(ON.id('download'));
     // 点击“全部开始”开始下载
     await downloadBtn.click();
-    // 停顿300ms
-    await driver.delayMs(300);
     // 点击“全部暂停”暂停下载
     await downloadBtn.click();
     await driver.delayMs(DELAY_MS);

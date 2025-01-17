@@ -267,6 +267,7 @@ export default function videoLinkageListTest() {
     await driver.assertComponentExist(ON.id('videoLinkageListItem2'));
     let thirdItem = await driver.findComponent(ON.id('videoLinkageListItem2'));
     await thirdItem.click();
+    await driver.delayMs(1000);
     // 断言点击后第一个列表项存在，列表滚动到头部
     await driver.assertComponentExist(ON.id('videoLinkageListItem0'));
 

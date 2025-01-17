@@ -14,6 +14,34 @@
         },
         "repositoriesInfoList": [
           {
+            "name": "限制高度底部弹窗",
+            "id": "172",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/limited_height_bottom_dialog.gif",
+            "description": "本示例介绍了如何实现一个限制高度的底部弹窗，以购物应用的“我的”页面来呈现。当给一个底部弹窗的可滚动区域设置最大高度后，如果弹窗内部视图的高度超过了这个最大高度，弹窗可滚动区域的高度就是这个最大高度，视图内容不会展示完全，需要滚动查看；如果弹窗内部视图的高度没有超过这个最大高度，弹窗可滚动区域高度就是视图的高度，视图内容展示完全。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/limitedheightbottomdialog/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "LimitedHeightBottomDialogComponent()",
+              "importCode": "import { LimitedHeightBottomDialogComponent } from 'limitedheightbottomdialog';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍了如何实现一个限制高度的底部弹窗，以购物应用的“我的”页面来呈现。当给一个底部弹窗的可滚动区域设置最大高度后，如果弹窗内部视图的高度超过了这个最大高度，弹窗可滚动区域的高度就是这个最大高度，视图内容不会展示完全，需要滚动查看；如果弹窗内部视图的高度没有超过这个最大高度，弹窗可滚动区域高度就是视图的高度，视图内容展示完全。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/limitedheightbottomdialog/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "多重筛选案例",
+            "id": "171",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/multiple_screening.gif",
+            "description": "本示例主要介绍多重筛选场景，利用数组方法过滤满足条件的数据，利用LazyForEach实现列表信息的渲染以及刷新。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/multiplescreening/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "MultipleScreeningComponent()",
+              "importCode": "import { MultipleScreeningComponent } from 'multiplescreening';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍多重筛选场景，利用数组方法过滤满足条件的数据，利用LazyForEach实现列表信息的渲染以及刷新。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/multiplescreening/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
             "name": "多层级轮播图切换",
             "id": "159",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/swiper_component.gif",
@@ -1679,6 +1707,20 @@
               "insertCode": "PrivacyAgreementComponent()",
               "importCode": "import { PrivacyAgreementComponent } from 'privacyagreement';",
               "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用web组件加载用户协议、隐私协议等场景。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/privacyagreement/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "人脸指纹解锁案例",
+            "id": "172",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/face_and_finger_print_unlocking.PNG",
+            "description": "本示例介绍了使用@ohos.userIAM.userAuth用户认证服务实现人脸或指纹识别的功能。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/faceandfingerprintunlocking/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "FaceAndFingerprintUnlockingComponent()",
+              "importCode": "import { FaceAndFingerprintUnlockingComponent } from 'faceandfingerprintunlocking';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍了使用@ohos.userIAM.userAuth用户认证服务实现人脸或指纹识别的功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/faceandfingerprintunlocking/README.md\n       */",
               "napi": false
             }
           }

@@ -44,8 +44,9 @@ export default function componentStackTest() {
     expect(Math.round(px2vp(searchHeightBefore))).assertEqual(100);
 
     // 向上滑动
-    await driver.swipe(200, 1800, 200, 1000, 1000);
-    await driver.delayMs(2000);
+    const scrollBottom: Component = await driver.findComponent(ON.id('water_flow_id'));
+    await scrollBottom.scrollToBottom();
+    await driver.delayMs(1000);
 
     // 断言横向排版的图标快捷栏出现
     await driver.assertComponentExist(ON.id('horizontal_list'));
@@ -58,8 +59,9 @@ export default function componentStackTest() {
     expect(Math.round(px2vp(searchHeightAfter))).assertEqual(70);
 
     // 向下滑动
-    await driver.swipe(200, 1000, 200, 1800, 1000);
-    await driver.delayMs(2000);
+    const scrollTop: Component = await driver.findComponent(ON.id('water_flow_id'));
+    await scrollTop.scrollToTop();
+    await driver.delayMs(1000);
 
     // 搜索框恢复原有高度
     await driver.assertComponentExist(ON.id('component_stack_search'));

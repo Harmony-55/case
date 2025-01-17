@@ -12,6 +12,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-export { CollapseMenu } from './src/main/ets/components/collapseMenu'
+export { CollapseMenu } from './src/main/ets/view/CollapseMenu';
+
+export { CollapseMenuSection } from './src/main/ets/utils/CollapseMenuSection';
+
+export { TreeNode } from  './src/main/ets/model/TreeNode';
 
 export * from './src/main/ets/generated/RouterBuilder';

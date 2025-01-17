@@ -15,11 +15,68 @@
 2. 在**发起群聊页面**中，点击下方用户列表前的选择框，选中多个用户，点击右下方**完成**按钮，添加会话数据。
 3. 在案例首页可以查看新增的会话数据，并可根据选择的用户自行展示群头像。
 
+### 下载安装
+
+1.模块oh-package.json5文件中引入依赖。
+
+```typescript
+"dependencies": {
+  "@ohos-cases/groupavatar": "har包地址"
+}
+```
+
+2.ets文件import自定义视图实现组件拼接。
+
+```typescript
+import { ImageCombination, SnapShotModel } from '@ohos-cases/groupavatar';
+```
+
+### 快速使用
+
+1.当前组件默认id为avatar_group，开发者也可以通过SnapShotModel的setComponentId函数来设置组件id值。
+
+```typescript
+this.snapShotModel.setComponentId('id名称')
+```
+
+2.构建图片拼接组件视图。
+
+```typescript
+ImageCombination({
+  imageArr: this.imageArr,
+  snapShotModel: this.snapShotModel
+})
+```
+
+3.执行组件截图逻辑。
+
+```typescript
+let imagePixelMap = this.snapShotModel?.getSnapShot();
+```
+
+### 属性(对外)接口
+
+SnapShotModel - 组件截图类
+
+|       属性       |              类型               |   释义   | 默认值 |
+|:--------------:|:-----------------------------:|:------:|:---:|
+| setComponentId | (componentId: string) => void |  设置id  |  -  |
+|  getSnapShot   |          () => void           | 获取组件截图 |  -  |
+| getComponentId |          () => void           | 获取组件Id |  -  |
+
+ImageCombination - 组件拼接视图
+
+
+|      属性       |               类型               |    释义     | 默认值 |
+|:-------------:|:------------------------------:|:---------:|:---:|
+|   imageArr    | ResourceStr[]\image.PixelMap[] | 已选择的联系人头像 |  -  |
+| snapShotModel |         SnapShotModel          |  组件截图属性类  |  -  |
+
 ### 实现思路
 
 利用组件截图能力获取群头像绘制组件图像。当组件的visibility属性不为None时，均可进行组件截图。
 
-1. 通过选择的数据，组装群头像布局组件数据。源码参考[CustomLoadingComponent.ets](./src/main/ets/view/components/CustomLoadingComponent.ets)
+1. 通过选择的数据，组装群头像布局组件数据。源码参考[ImageCombination](src/main/ets/utils/ImageCombination.ets)
 
 ```typescript
 /**
@@ -27,7 +84,7 @@
  * @param images
  * @returns
  */
-function divideImage2Group(personGroup: PersonData[]): GroupAvatarModel[][] {
+function divideImage2Group(personGroup: (ResourceStr | image.PixelMap)[]): GroupAvatarModel[][] {
   let imageGroup: GroupAvatarModel[][] = [];
   if (personGroup.length <= 4) {
     // 人数少于等于4时，显示两行两列
@@ -50,7 +107,7 @@ function divideImage2Group(personGroup: PersonData[]): GroupAvatarModel[][] {
  * @param rowSize
  * @returns
  */
-function divideGroupBySize(personData: PersonData[], rowSize: number): GroupAvatarModel[][] {
+function divideGroupBySize(personData: (ResourceStr | image.PixelMap)[], rowSize: number): GroupAvatarModel[][] {
   const imageCount: number = personData.length;
   const imageGroup: GroupAvatarModel[][] = [];
   let imageWidth: number = 0;
@@ -75,7 +132,7 @@ function divideGroupBySize(personData: PersonData[], rowSize: number): GroupAvat
   const firstRowGroup: GroupAvatarModel[] = [];
   for (let i = 0; i < firstRowCount; i++) {
     firstRowGroup.push({
-      src: personData[i].headImg,
+      src: personData[i],
       width: imageWidth,
       height: imageHeight
     });
@@ -87,12 +144,12 @@ function divideGroupBySize(personData: PersonData[], rowSize: number): GroupAvat
 
   // 根据排列方式与非首行数，组装剩余的图片数据
   for (let i = 0; i < rowCount; i++) {
-    const fullRowImages: PersonData[] =
+    const fullRowImages: (ResourceStr | image.PixelMap)[] =
       personData.slice(firstRowCount + i * rowSize, firstRowCount + (i + 1) * rowSize);
     const fullRowGroup: GroupAvatarModel[] = [];
-    fullRowImages.forEach((img: PersonData) => {
+    fullRowImages.forEach((img: ResourceStr | image.PixelMap) => {
       fullRowGroup.push({
-        src: img.headImg,
+        src: img,
         width: imageWidth,
         height: imageHeight
       });
@@ -103,17 +160,17 @@ function divideGroupBySize(personData: PersonData[], rowSize: number): GroupAvat
 }
 ```
 
-2. 通过嵌套两层ForEach组件，实现纵向与横向的线性布局。源码参考[CustomLoadingComponent.ets](./src/main/ets/view/components/CustomLoadingComponent.ets)
+2. 通过嵌套两层ForEach组件，实现纵向与横向的线性布局。源码参考[ImageCombination](src/main/ets/utils/ImageCombination.ets)
 
 ```typescript
 // 绘制组件，用于绘制群组头像
 Column({ space: 2 }) {
-  ForEach(divideImage2Group(this.selectPersonGroup), (item: GroupAvatarModel[]) => {
+  ForEach(divideImage2Group(this.imageArr), (item: GroupAvatarModel[]) => {
     RowComponent(item)
   })
 }
 // 设置组件ID，用于进行组件截图
-.id('avatar_group')
+.id(this.snapShotModel?.getComponentId())
 .width(64)
 .height(64)
 .justifyContent(FlexAlign.Center)
@@ -128,7 +185,7 @@ Column({ space: 2 }) {
 function RowComponent(imageArray: GroupAvatarModel[]) {
   Row({ space: 2 }) {
     ForEach(imageArray, (item: GroupAvatarModel) => {
-      Image(typeof item.src === 'string' ? $rawfile(item.src) : item.src)
+      Image(item.src)
         .height(item.height)
         .width(item.width)
     })
@@ -138,7 +195,7 @@ function RowComponent(imageArray: GroupAvatarModel[]) {
 }
 ```
 
-3. 使用Stack组件与visibility属性控制组件不显示，设置id属性，用于后续的组件截图操作。源码参考[CustomLoadingComponent.ets](./src/main/ets/view/components/CustomLoadingComponent.ets)
+3. 使用Stack组件与visibility属性控制组件不显示，设置id属性，用于后续的组件截图操作。源码参考[ImageCombination.ets](src/main/ets/utils/ImageCombination.ets)
 
 ```typescript
 // 使用堆叠组件，实现绘制组件在loading动画后执行
@@ -160,14 +217,16 @@ Stack() {
 }
 ```
 
-4. 使用[@ohos.arkui.componentSnapshot](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-arkui-componentsnapshot-V5)接口实现组件截图，并获取群头像资源。源码参考[GroupAvatarAddPage.ets](./src/main/ets/view/GroupAvatarAddPage.ets)
+4. 使用[@ohos.arkui.componentSnapshot](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V13/js-apis-arkui-componentsnapshot-V13#snapshotoptions12)接口实现组件截图，并获取群头像资源。源码参考[SnapShotModel.ets](./src/main/ets/model/SnapShotModel.ets)
 
 ```typescript
-this.getUIContext()
-  .getComponentSnapshot()
-  .get('avatar_group', (error: Error, pixelMap: image.PixelMap) => {
-    ...
-  })
+getSnapShot(scale: number = 1, waitUntilRenderFinished?: boolean): image.PixelMap {
+  let snapshotOptions: componentSnapshot.SnapshotOptions = {
+    scale,
+    waitUntilRenderFinished
+  }
+  return componentSnapshot.getSync(this.componentId, snapshotOptions);
+}
 ```
 
 ### 高性能知识点
@@ -181,10 +240,13 @@ this.getUIContext()
    |---datasource
    |   |---DataSource.ets                          // 本地数据 
    |   |---GroupAvatarModel.ets                    // 数据模型
+   |---model
+   |   |---SnapShotModel.ets                       // 图片截图类
+   |---utils
+   |   |---ImageCombination.ets                    // 图片拼接组件
    |---view
    |   |---components
    |   |   |---BottomBarContent.ets                // 底部Tab组件
-   |   |   |---CustomLoadingComponent.ets          // loading弹框&群头像绘制组件
    |   |   |---NavigationBarContent.ets            // 顶部导航栏
    |   |   |---PersonContent.ets                   // 用户列表页面
    |   |   |---SessionContent.ets                  // 会话列表页面

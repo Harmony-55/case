@@ -14,6 +14,7 @@
  */
 import curves from '@ohos.curves';
 import { promptAction } from '@kit.ArkUI';
+import { AddressExchangeComponent } from './AddressExchangeComponent';
 
 /**
  * 使用交换元素组件样例
@@ -25,87 +26,200 @@ import { promptAction } from '@kit.ArkUI';
  * 2. 点击中间的图标时，修改是否切换的状态变量值和通过animateTo修改偏移量的值，来实现动态更新左右两边地址的显示，完成动画效果
  */
 
+
+/**
+ * 功能描述：左右两侧图标可以进行交换，图标也会旋转，伴随着动画效果
+ *
+ * 推荐场景： 购票软件选择地址时使用
+ *
+ * 核心组件：
+ * 1. AddressExchangeComponent： 地址交换组件
+ *
+ * 实现步骤：
+ * 1. 自定义左侧地址模块样式
+ * @example
+ * @Builder
+ * leftAddressBuilder() {
+ *   Text($r('app.string.address_exchange_address_left'))
+ *     .width($r('app.string.address_exchange_address_width'))
+ *     .textAlign(TextAlign.Center)
+ *     .fontSize($r('app.string.address_exchange_font_size'))
+ *     .onClick(() => {
+ *       promptAction.showToast({
+ *       message: $r('app.string.address_exchange_other_function'),
+ *       duration: this.toastDuration
+ *       });
+ *     })
+ * }
+ * 2. 自定义右侧地址模块样式
+ * @example
+ * @Builder
+ * rightAddressBuilder() {
+ *   Text($r('app.string.address_exchange_address_left'))
+ *     .width($r('app.string.address_exchange_address_width'))
+ *     .textAlign(TextAlign.Center)
+ *     .fontSize($r('app.string.address_exchange_font_size'))
+ *     .onClick(() => {
+ *       promptAction.showToast({
+ *       message: $r('app.string.address_exchange_other_function'),
+ *       duration: this.toastDuration
+ *       });
+ *     })
+ * }
+ * 3. 自定义交换图标模块样式
+ * @example
+ * @Builder
+ * exchangeIcon() {
+ *   Image($r('app.media.address_exchange_airplane'))
+ *     .size({
+ *       height: $r('app.integer.address_exchange_airplane_size'),
+ *       width: $r('app.integer.address_exchange_airplane_size')
+ *     })
+ *  Image($r('app.media.address_exchange_recycle'))
+ *    .id('translate_image')
+ *    .size({
+ *       height: $r('app.integer.address_exchange_recycle_size'),
+ *       width: $r('app.integer.address_exchange_recycle_size')
+ *     })
+ *     .rotate({ angle: this.rotateAngle })
+ * }
+ * 4. 初始化地址交换动画配置（可选参数）
+ * @example
+ * private translateAnimationParam: AnimateParam = { curve: curves.springMotion() };
+ * 5. 定义单次偏移距离
+ * @example
+ * @State distance: number = this.rowWidth * 0.84;
+ * 6. 初始化地址交换组件容器Flex内组件的排列方向（可选参数，默认为横向）
+ * @example
+ * private flexDirection: FlexDirection = FlexDirection.Row;
+ * 7. 定义交换图标动画执行函数（可选参数，若无动画可以不进行定义）
+ * @example
+ * exchangeIconAnimationFunction(): void {
+ *   // 图标一次旋转的角度
+ *   const rotateAddAngle: number = 180;
+ *   animateTo({ curve: curves.springMotion() }, () => {
+ *   this.rotateAngle += rotateAddAngle;
+ *   })
+ *  }
+ * 8. 构建地址交换组件
+ * @example
+ * AddressExchangeComponent({
+ *   leftAddressBuilderParam: this.leftAddressBuilder,
+ *   rightAddressBuilderParam: this.rightAddressBuilder,
+ *   translateAnimationParam: this.translateAnimationParam,
+ *   exchangeIconBuilderParam: this.exchangeIcon.bind(this),
+ *   exchangeIconAnimationFunction: this.exchangeIconAnimationFunction.bind(this),
+ *   distance: this.distance,
+ *   flexDirection: this.flexDirection
+ * })
+ */
+
 @Component
 export struct AddressExchangeViewComponent {
   // 旋转角度
   @State rotateAngle: number = 0;
-  // 偏移量
-  @State translateX: number = 0;
-  // 是否已交换
-  @State swap: boolean = false;
   // 整体内容区宽度
   private rowWidth: number = 300;
-  // 单次偏移距离
-  private distance: number = this.rowWidth * 0.6;
   // 内容相隔距离
   private columnSpace: number = 16;
-  // 初始化偏移距离
-  private zeroTranslate: number = 0;
-  // 单次旋转180°
-  private rotateAddAngle: number = 180;
   // toast弹窗时长
   private toastDuration: number = 2000;
+  // 地址交换动画的配置，可由开发者自定义
+  private translateAnimationParam: AnimateParam = { curve: curves.springMotion() };
+  // 地址交换组件容器Flex的排列方向
+  private flexDirection: FlexDirection = FlexDirection.Row;
+  // 单次偏移距离
+  @State distance: number = this.rowWidth * 0.84;
+
+  /**
+   * 左侧的地址
+   */
+  @Builder
+  leftAddressBuilder() {
+    Text($r('app.string.address_exchange_address_left'))
+      .width($r('app.string.address_exchange_address_width'))
+      .textAlign(TextAlign.Center)
+      .fontSize($r('app.string.address_exchange_font_size'))
+      .onClick(() => {
+        promptAction.showToast({
+          message: $r('app.string.address_exchange_other_function'),
+          duration: this.toastDuration
+        });
+      })
+  }
+
+  /**
+   * 右侧的地址
+   */
+  @Builder
+  rightAddressBuilder() {
+    Text($r('app.string.address_exchange_address_right'))
+      .width($r('app.string.address_exchange_address_width'))
+      .textAlign(TextAlign.Center)
+      .fontSize($r('app.string.address_exchange_font_size'))
+      .onClick(() => {
+        promptAction.showToast({
+          message: $r('app.string.address_exchange_other_function'),
+          duration: this.toastDuration
+        });
+      })
+  }
+
+  /**
+   * 点击即可交换的图标
+   */
+  @Builder
+  exchangeIcon() {
+    Image($r('app.media.address_exchange_airplane'))
+      .size({
+        height: $r('app.integer.address_exchange_airplane_size'),
+        width: $r('app.integer.address_exchange_airplane_size')
+      })
+    Image($r('app.media.address_exchange_recycle'))
+      .id('translate_image')
+      .size({
+        height: $r('app.integer.address_exchange_recycle_size'),
+        width: $r('app.integer.address_exchange_recycle_size')
+      })
+      .rotate({ angle: this.rotateAngle })
+  }
+
+  /**
+   * 图标旋转动画
+   */
+  exchangeIconAnimationFunction(): void {
+    // 图标一次旋转的角度
+    const rotateAddAngle: number = 180;
+    animateTo({ curve: curves.springMotion() }, () => {
+      this.rotateAngle += rotateAddAngle;
+    })
+  }
 
   build() {
     // 地址交换
     Column({ space: this.columnSpace }) {
-      Row() {
-        Text($r('app.string.address_exchange_address_left'))
-          .translate({ x: this.translateX })
-          .width($r('app.string.address_exchange_address_width'))
-          .textAlign(this.swap ? TextAlign.End : TextAlign.Start)
-          .onClick(() => {
-            promptAction.showToast({
-              message: $r('app.string.address_exchange_other_function'),
-              duration: this.toastDuration
-            });
-          })
-
-        Stack() {
-          Image($r('app.media.address_exchange_airplane'))
-            .size({
-              height: $r('app.integer.address_exchange_airplane_size'),
-              width: $r('app.integer.address_exchange_airplane_size')
-            })
-          Image($r('app.media.address_exchange_recycle'))
-            .id('translate_image')
-            .size({
-              height: $r('app.integer.address_exchange_recycle_size'),
-              width: $r('app.integer.address_exchange_recycle_size')
-            })
-            .rotate({ angle: this.rotateAngle })
-            .animation({
-              curve: Curve.EaseOut,
-              playMode: PlayMode.Normal,
-            })
-        }
-        .width($r('app.string.address_exchange_image_width'))
-        .onClick(() => {
-          this.swap = !this.swap
-          // TODO 知识点：动画效果，修改偏移量，修改旋转角度，实现效果
-          animateTo({ curve: curves.springMotion() }, () => {
-            if (this.swap) {
-              this.translateX = this.distance;
-            } else {
-              this.translateX = this.zeroTranslate;
-            }
-          })
-          this.rotateAngle += this.rotateAddAngle;
+      Column() {
+        /**
+         * 构建地址交换组件
+         * leftAddressBuilderParam：左侧地址模块
+         * rightAddressBuilderParam：右侧地址模块
+         * translateAnimationConfig：地址交换动画的配置
+         * exchangeIconBuilderParam：交换图标模块
+         * exchangeIconAnimationFunction：图标旋转动画执行函数
+         * distance：单次偏移距离
+         * flexDirection：地址交换组件容器Flex的排列方向
+         */
+        AddressExchangeComponent({
+          leftAddressBuilderParam: this.leftAddressBuilder,
+          rightAddressBuilderParam: this.rightAddressBuilder,
+          translateAnimationParam: this.translateAnimationParam,
+          exchangeIconBuilderParam: this.exchangeIcon.bind(this),
+          exchangeIconAnimationFunction: this.exchangeIconAnimationFunction.bind(this),
+          distance: this.distance,
+          flexDirection: this.flexDirection
         })
-
-        Text($r('app.string.address_exchange_address_right'))
-          .translate({ x: -this.translateX })
-          .width($r('app.string.address_exchange_address_width'))
-          .textAlign(this.swap ? TextAlign.Start : TextAlign.End)
-          .onClick(() => {
-            promptAction.showToast({
-              message: $r('app.string.address_exchange_other_function'),
-              duration: this.toastDuration
-            });
-          })
       }
       .width(this.rowWidth)
-      .height($r('app.integer.address_exchange_content_height'))
 
       Row({ space: this.columnSpace }) {
         Text($r('app.string.address_exchange_date'))
@@ -141,3 +255,6 @@ export struct AddressExchangeViewComponent {
     .margin($r('app.string.ohos_id_card_margin_start'))
   }
 }
+
+
+

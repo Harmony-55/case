@@ -12,4 +12,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+export { ImageCombination } from './src/main/ets/utils/ImageCombination';
+
+export { SnapShotModel } from './src/main/ets/model/SnapShotModel';
+
 export * from './src/main/ets/generated/RouterBuilder';

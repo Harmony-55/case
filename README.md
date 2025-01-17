@@ -53,6 +53,7 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 | **提升应用启动和响应速度** | [提升应用冷启动速度](docs/performance/improve-application-cold-start-speed.md)、[提升应用响应速度](docs/performance/improve-application-response.md)、[Flex布局性能提升使用指导](docs/performance/flex-development-performance-boost.md)、[优化布局性能](docs/performance/reduce-view-nesting-levels.md)、[合理选择条件渲染和显隐控制](docs/performance/proper-choice-between-if-and-visibility.md)、[合理使用IPC通信](docs/performance/reasonable-using-ipc.md)、[文件上传下载性能提升指导](docs/performance/improve-file-upload-and-download-performance.md)、[减少首帧绘制时的冗余操作](docs/performance/reduce-redundant-operations-when-render-first-frame.md)、[列表场景性能提升实践](docs/performance/list-perf-improvment.md)、[动效能力实践](docs/performance/animation_practice.md)、[性能提升的其他方法](docs/performance/arkts-performance-improvement-recommendation.md)、[运行时动态加载页面提升性能](docs/performance/performance-dynamic-import.md)、[合理运行后台任务](docs/performance/reasonable-running-backgroundTask.md)、[Web组件开发性能提升指导](docs/performance/performance-web-import.md)、[减小应用包大小](docs/performance/reduce-package-size.md) 、[使用同层渲染在Web上渲染原生组件](docs/performance/webview-render-app-components.md)、[全局自定义组件复用实现](docs/performance/node_custom_component_reusable_pool.md)、[在线短视频流畅切换](docs/performance/performance-quick-switch-short-video.md)、[合理使用缓存提升性能](docs/performance/reasonable_using_cache_improve_performance.md)、[滑动白块问题解决指导](docs/performance/resolve_sliding_white_blocks.md)、[相机分段式拍照性能提升实践](docs/performance/performance-camera-shot2see.md)、[小程序场景性能优化开发指导](docs/performance/performance-optimization-miniapp.md)、[在线视频播放卡顿优化实践](docs/performance/online_video_playback_lags_practice.md)、[音画同步最佳实践](docs/performance/audio-video-synchronization.md)  |
 | **性能工具**        | [性能分析工具CPU Profiler](docs/performance/application-performance-analysis.md)、[页面布局检查器ArkUI Inspector](docs/performance/arkUI-inspector.md)、[内存分析器Allocation Profiler](docs/performance/profiler-allocation.md)、 [帧率分析工具 Frame Profiler](docs/performance/profiler-frame.md)、[启动分析工具Launch Profiler](docs/performance/profiler-launch.md)、[内存快照Snapshot Profiler](docs/performance/profiler-snapshot.md)、[耗时分析器Time Profiler](docs/performance/profiler-time.md)、[性能优化工具HiDumper](docs/performance/performance-optimization-using-hidumper.md)、[性能优化工具SmartPerf-Host](docs/performance/performance-optimization-using-smartperf-host.md)、[状态变量组件定位工具实践](docs/performance/state_variable_dfx_pratice.md)、[应用滑动场景帧率问题分析实践](docs/performance/long-frame-optimization.md)、[Web性能问题分析案例](docs/performance/web-analyse.md)、[时延类性能问题分析实践](docs/performance/delay_related_performance.md)、[跨线程序列化耗时点分析工具使用指导](docs/performance/cross-thread-serialization-time-consumption-analysis.md) |
 | **功耗**        | [高效利用HWC的低功耗设计](docs/performance/utilize_hwc_effiently.md) |
+| **优化应用内存** | [使用合理尺寸的图片优化应用内存](docs/performance/optimize-application-memory.md) |
 
 # HarmonyOS NEXT应用开发案例集
 
@@ -105,7 +106,24 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 **下面是详细的案例列表：**
 
+#### 172.人脸指纹解锁案例（2025/01/16更新）
 
+本示例介绍了使用[@ohos.userIAM.userAuth](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-useriam-userauth-V5)用户认证服务实现人脸或指纹识别的功能。
+该场景多用于需要人脸或指纹识别的安全场景。[详细说明文档](./CommonAppDevelopment/feature/faceandfingerprintunlocking/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/face_and_finger_print_unlocking.PNG" width="200">
+
+#### 172.限制高度底部弹窗（2025/01/14更新）
+
+本示例介绍了如何实现一个限制高度的底部弹窗，以购物应用的“我的”页面来呈现。当给一个底部弹窗的可滚动区域设置最大高度后，如果弹窗内部视图的高度超过了这个最大高度，弹窗可滚动区域的高度就是这个最大高度，视图内容不会展示完全，需要滚动查看；如果弹窗内部视图的高度没有超过这个最大高度，弹窗可滚动区域高度就是视图的高度，视图内容展示完全。[详细说明文档](./CommonAppDevelopment/feature/limitedheightbottomdialog/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/limited_height_bottom_dialog.gif" width="200">
+
+#### 171.多重筛选案例（2025/01/13更新）
+
+本示例主要介绍多重筛选场景，利用数组方法过滤满足条件的数据，利用LazyForEach实现列表信息的渲染以及刷新。[详细说明文档](./CommonAppDevelopment/feature/multiplescreening/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/multiple_screening.gif" width="200">
 
 #### 170.网络状态监听案例（1227更新）
 
@@ -1271,7 +1289,12 @@ TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不�
    |   |---publishmultimediaupdates          // 多媒体发布案例
    |   |---compressfile                      // 文件压缩案例
    |   |---customaddresspicker               // 自定义地址选择案例
-   |   |---videocreategif                    // 视频截取gif图
+   |   |---videocreategif                       // 视频截取gif图
+   |   |---clickanimation                      // 直播界面双击效果动画实现案例
+   |   |---toolbox                                // 悬浮工具箱
+   |   |---networkstatusobserver         // 网络状态监听案例
+   |   |---multiplescreening                 // 多重筛选案例
+   |   |---limitedheightbottomdialog   // 限制高度底部弹窗
    |---libs
    |---product 
    |   |---entry                             // 产品定制层-应用入口
