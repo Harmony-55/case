@@ -105,6 +105,11 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/functional_scenes.gif" width="200">
 
 **下面是详细的案例列表：**
+#### 173.分享二维码按钮案例（2025/01/15更新）
+
+本示例介绍如何在应用中，通过url自动生成二维码，并通过Share Kit的接口拉起系统分享。[详细说明文档](./CommonAppDevelopment/feature/sharebutton/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/share_button.gif" width="200">
 
 #### 172.人脸指纹解锁案例（2025/01/16更新）
 
@@ -1295,6 +1300,7 @@ TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不�
    |   |---networkstatusobserver         // 网络状态监听案例
    |   |---multiplescreening                 // 多重筛选案例
    |   |---limitedheightbottomdialog   // 限制高度底部弹窗
+   |   |---sharebutton                       // 分享二维码按钮案例
    |---libs
    |---product 
    |   |---entry                             // 产品定制层-应用入口

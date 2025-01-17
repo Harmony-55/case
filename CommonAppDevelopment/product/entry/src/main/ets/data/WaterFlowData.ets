@@ -172,5 +172,6 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.network_status_observer'), '网络状态监听', 'networkstatusobserver/NetworkStatusObserverComponent', '其他', 170, 2),
   new SceneModuleInfo($r('app.media.multiple_screening'), '多重筛选案例', 'multiplescreening/MultipleScreening', 'UI布局', 171, 2, $r("app.media.multiple_screening")),
   new SceneModuleInfo($r('app.media.limited_height_bottom_dialog'), '限制高度底部弹窗', 'limitedheightbottomdialog/LimitedHeightBottomDialogView', 'UI布局', 172, 1, $r("app.media.limited_height_bottom_dialog")),
-  new SceneModuleInfo($r('app.media.face_and_finger_print_unlocking'), '人脸指纹解锁案例', 'faceandfingerprintunlocking/FaceAndFingerprintUnlockingComponent', '其他', 171, 2)
+  new SceneModuleInfo($r('app.media.face_and_finger_print_unlocking'), '人脸指纹解锁案例', 'faceandfingerprintunlocking/FaceAndFingerprintUnlockingComponent', '其他', 171, 2),
+  new SceneModuleInfo($r('app.media.share_button'), '分享二维码按钮案例', 'sharebutton/MockSharePage', '其他', 173, 2),
 ]
