@@ -1,0 +1,18 @@
+{
+  "module": {
+    "name": "customphotopicker",
+    "type": "har",
+    "deviceTypes": [
+      "default",
+      "tablet",
+      "2in1"
+    ],
+    "requestPermissions": [
+      {
+        "name": "ohos.permission.READ_IMAGEVIDEO",
+        "reason": "$string:custom_photo_picker_permission_reason",
+        "usedScene": {}
+      }
+    ]
+  }
+}

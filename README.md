@@ -106,6 +106,12 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 **下面是详细的案例列表：**
 
+#### 175.自定义PhotoPicker（2025/01/18更新）
+
+本示例展示了如何使用[系统提供](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/photoaccesshelper-resource-guidelines-V5)的接口，获取图库中的媒体数据，实现自定义的PhotoPicker。[详细说明文档](./CommonAppDevelopment/feature/customphotopicker/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_photo_picker.gif" width="200">
+
 #### 174.3D立方体旋转轮播实现案例（2025/01/17更新）
 
 本示例展示了如何通过使用[Swiper](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-container-swiper-V5)组件的[customContentTransition](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-container-swiper-V5#customcontenttransition12)属性和[rotate](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-universal-attributes-transformation-V5#rotate)属性实现3D立方体旋转轮播效果，增强用户交互体验。每次用户滑动轮播项时，都会展示生动的3D立方体旋转过渡效果。组件支持通过控制器对象动态更新轮播数据，包括添加、删除、替换等操作。[详细说明文档](./CommonAppDevelopment/feature/cuberotateanimation/README.md)

@@ -1042,6 +1042,20 @@
               "codeAnnotation": "/**\n       * 功能描述：本示例展示了如何通过使用Swiper组件的customContentTransition属性和rotate属性实现3D立方体旋转轮播效果，增强用户交互体验。每次用户滑动轮播项时，都会展示生动的3D立方体旋转过渡效果。组件支持通过控制器对象动态更新轮播数据，包括添加、删除、替换等操作。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/cuberotateanimation/README.md\n       */",
               "napi": false
             }
+          },
+          {
+            "name": "自定义PhotoPicker",
+            "id": "175",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_photo_picker.gif",
+            "description": "本示例展示了如何使用系统提供的接口，获取图库中的媒体数据，实现自定义的PhotoPicker。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/customphotopicker/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "PhotoPickerResultPage()",
+              "importCode": "import { PhotoPickerResultPage } from 'customphotopicker';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例展示了如何使用系统提供的接口，获取图库中的媒体数据，实现自定义的PhotoPicker。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/customphotopicker/README.md\n       */",
+              "napi": false
+            }
           }
         ]
       },

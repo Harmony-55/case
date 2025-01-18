@@ -1,0 +1,40 @@
+{
+  "color": [
+    {
+      "name": "custom_photo_picker_color_F7F7F7",
+      "value": "#F7F7F7"
+    },
+    {
+      "name": "custom_photo_picker_color_E7E7E7",
+      "value": "#E7E7E7"
+    },
+    {
+      "name": "custom_photo_picker_color_377DF6",
+      "value": "#377DF6"
+    },
+    {
+      "name": "custom_photo_picker_color_44000000",
+      "value": "#44000000"
+    },
+    {
+      "name": "custom_photo_picker_color_474447",
+      "value": "#474447"
+    },
+    {
+      "name": "custom_photo_picker_color_204885",
+      "value": "#204885"
+    },
+    {
+      "name": "custom_photo_picker_color_718FB3",
+      "value": "#718FB3"
+    },
+    {
+      "name": "custom_photo_picker_color_39393B",
+      "value": "#39393B"
+    },
+    {
+      "name": "custom_photo_picker_color_66ffffff",
+      "value": "#66ffffff"
+    }
+  ]
+}
