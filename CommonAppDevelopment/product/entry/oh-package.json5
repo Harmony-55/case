@@ -330,6 +330,8 @@
     // 人脸指纹解锁案例
     "faceandfingerprintunlocking": "file:../../feature/faceandfingerprintunlocking",
     // 3D立方体旋转轮播实现案例
-    "cuberotateanimation": "file:../../feature/cuberotateanimation"
+    "cuberotateanimation": "file:../../feature/cuberotateanimation",
+    // 多段混合数据展示案例
+    "multicolumndisplay": "file:../../feature/multicolumndisplay"
   }
 }
