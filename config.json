@@ -13,6 +13,20 @@
         },
         "repositoriesInfoList": [
           {
+            "name": "多段混合数据展示案例",
+            "id": "175",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/multi_column_display.gif",
+            "description": "本示例为多段混合数据展示案例",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/multicolumndisplay/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "MultiColumnDisplayComponent()",
+              "importCode": "import { MultiColumnDisplayComponent } from 'multicolumndisplay';",
+              "codeAnnotation": "/**\n       * 功能描述：使用WaterFlow组件展示多列不同数据，通过设置sections属性来配置不同数据的列间距、行间距等信息。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/multicolumndisplay/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
             "name": "限制高度底部弹窗",
             "id": "172",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/limited_height_bottom_dialog.gif",
