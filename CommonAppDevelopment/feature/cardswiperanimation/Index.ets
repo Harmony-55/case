@@ -12,6 +12,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-export { CardSwiperAnimationComponent } from './src/main/ets/components/mainpage/CardSwiper';
+export { CardSwiperAnimationComponent } from './src/main/ets/view/CardSwiper';
 
 export * from './src/main/ets/generated/RouterBuilder';

@@ -6,6 +6,88 @@
 ### 效果图预览
 ![效果图预览](../../product/entry/src/main/resources/base/media/card_swiper_animation.gif)
 
+### 下载安装
+
+1.ohpm安装cardswiperanimation库。
+```typescript
+ohpm install @ohos-cases/cardswiperanimation
+```
+
+2.模块oh-package.json5文件中引入依赖。
+```typescript
+"dependencies": {
+  "@ohos-cases/cardswiperanimation": "har包地址"
+}
+```
+3.ets文件import实现卡片组件滚动切换组件。
+
+```typescript
+import { CardSwiperAnimationComponent } from '@ohos-cases/cardswiperanimation';
+```
+
+### 快速使用
+
+本章节主要介绍了如何快速实现一个卡片组件滚动切换组件。
+1. 初始化CardSwiperAnimationComponent的内容数据。
+
+```typescript
+  // 卡片列表
+initCardsList : CardInfo[] = [];
+// 边缘渐变
+isEdgeFading : boolean = true;
+// 主题背景渐变
+isBackgroundColorChange : boolean = true;
+// 开启预览大图
+isShowPreviewImage : boolean = true;
+
+aboutToAppear() :void {
+  this.initCardsList = [
+  // 卡片比例 1 x 1
+    { src: $r('app.media.panda'), width: Constants.CARD_UNIT_LENGTH, height: Constants.CARD_UNIT_LENGTH },
+    // 卡片比例 1 x 2
+    { src: $r('app.media.kangaroo'), width: Constants.CARD_UNIT_LENGTH, height: 2 * Constants.CARD_UNIT_LENGTH },
+    // 卡片比例 2 x 1
+    { src: $r('app.media.bear'), width: 2 * Constants.CARD_UNIT_LENGTH, height: Constants.CARD_UNIT_LENGTH },
+    // 卡片比例 2 x 2
+    { src: $r('app.media.parrot'), width: 2 * Constants.CARD_UNIT_LENGTH, height: 2 * Constants.CARD_UNIT_LENGTH },
+  ];
+}
+```
+
+2. 构建CardSwiperComponent视图组件。
+
+```typescript
+Column() {
+  /**
+   * 卡片组件滚动切换
+   * initCardsList: 初始化数据列表
+   * isEdgeFading: 边缘渐变开启
+   * isBackgroundColorChange: 主题背景渐变开启
+   * isShowPreviewImage : 预览大图开启
+   */
+  CardSwiperComponent({
+    initCardsList : this.initCardsList,
+    isEdgeFading : this.isEdgeFading,
+    isBackgroundColorChange: this.isBackgroundColorChange,
+    isShowPreviewImage : this.isShowPreviewImage
+  })
+    .height($r('app.string.card_swiper_component_size'))
+}
+.height($r('app.string.card_swiper_animation_component_size'))
+.width($r('app.string.card_swiper_animation_component_size'))
+```
+
+### 属性(接口)说明
+
+CardSwiperComponent视图属性
+
+|      属性      |         类型          |     释义      | 默认值 |
+|:------------:|:-------------------:|:-----------:|:---:|
+|  initCardsList     |   CardInfo[]    |   初始化数据列表   |  -  |
+| isEdgeFading |        boolean         |  是否开启边缘渐变   |  true  |
+| isBackgroundColorChange |        boolean         |   是否开启主题背景渐变    |  true  |
+|   isShowPreviewImage   | boolean |    是否开启预览大图     |  true  |
+
 ### 实现思路
 本解决方案通过维护所有卡片偏移的数组，实时更新卡片的偏移量，以实现swiper子组件内图片居中展示，两边等长露出。
 
@@ -236,7 +318,7 @@ Image(this.cardInfo.src)
 ...
 // 全屏模态组件
 @Builder
-photoShowBuilder(img: Resource, id: string) {
+photoShowBuilder(img: ResourceStr, id: string) {
   Column() {
     Image(img)
       .borderRadius($r('app.integer.card_swiper_photo_radius'))
@@ -316,7 +398,7 @@ fadingOverlay() {
 const context = getContext(this);
 //获取resourceManager资源管理器
 const resourceMgr: resourceManager.ResourceManager = context.resourceManager;
-const fileData: Uint8Array = await resourceMgr.getMediaContent(this.imgData[targetIndex]);
+const fileData: Uint8Array = await resourceMgr.getMediaContent(this.imgData[targetIndex] as Resourse);
 //获取图片的ArrayBuffer
 const buffer = fileData.buffer;
 //创建imageSource
@@ -358,18 +440,18 @@ linearGradient({
 
 ### 工程结构&模块类型
 
-```shell
-cardswiperanimation                  // har包
- ├─components
- │  ├─mainpage
- │  │  └─ CardSwiper.ets             // 卡片滑动组件入口
- │  ├─model
- │  │  └─ CardModel.ets              // 定义卡片类型
- │  ├─viewmodel
- │     └─ CardSwiperComponent.ets    // 卡片组件滚动切换组件
-  │    └─ CardViewModel.ets          // 定义卡片组件
- ├─utils
- │  ├─ Constants.ets                 // 常量数据
+```
+   cardswiperanimation                       // har类型
+   |---src/main/ets/common
+   |   |---Constants.ets                     // 常量
+   |---src/main/ets/model
+   |   |---CardModel.ets                     // 模型层-保存卡片信息列表的懒加载类
+   |---src/main/ets/utils                  
+   |   |---CardComponent.ets                 // 卡片组件
+   |   |---CardSwiperComponent.ets           // 卡片滑动组件
+   |   |---Logger.ets                        // 日志类
+   |---src/main/ets/view                  
+   |   |---CardSwiper.ets                    // 视图层-主页
 ```
 
 ### 模块依赖
