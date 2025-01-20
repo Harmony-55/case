@@ -184,7 +184,8 @@
           "cuberotateanimation",
           "multicolumndisplay",
           "dealstridesolution",
-          "videotrimmer"
+          "videotrimmer",
+          "encapsulationdialog",
         ]
       }
     }
