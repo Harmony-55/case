@@ -147,11 +147,14 @@ import multipleScreeningTest from './feature/MultipleScreening.test';
 import nativeEmbedTest from './feature/NativeEmbed.test';
 import sideSlipInterceptTest from './feature/SideSlipIntercept.test';
 import transitionAnimationTest from './feature/TransitionAnimation.test';
+import dealStrideSolutionTest from './feature/DealStrideSolution.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  // 解决相机预览花屏案例
+  dealStrideSolutionTest();
   // 短视频切换
   shortVideoTest();
   // 页面间共享组件实例
