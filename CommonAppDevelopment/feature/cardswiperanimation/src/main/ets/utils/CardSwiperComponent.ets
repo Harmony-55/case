@@ -12,11 +12,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import Constants from '../../utils/Constants';
-import CardComponent from './CardViewModel';
+import Constants from '../common/Constants';
+import CardComponent from './CardComponent';
 import { CardInfo, CardsSource } from '../model/CardModel';
 import { display } from '@kit.ArkUI';
-import { logger } from '../../utils/Logger';
+import { logger } from './Logger';
 import { resourceManager } from '@kit.LocalizationKit';
 import { image } from '@kit.ImageKit';
 import { effectKit } from '@kit.ArkGraphics2D';
@@ -46,7 +46,7 @@ const TAG: string = '[CardSwiper]:';
  */
 @Component
 export struct CardSwiperComponent {
-  // 初始化数据列表
+  // 初始化数据列表 (可以传入本地图片资源或者网络图片地址)
   initCardsList: CardInfo[] = [];
   // 是否开启边缘渐变
   isEdgeFading: boolean = true;
@@ -129,7 +129,7 @@ export struct CardSwiperComponent {
     // TODO 知识点：初始化页面获取第一张图片的颜色
     const context = getContext(this);
     const resourceMgr: resourceManager.ResourceManager = context.resourceManager;
-    const fileData: Uint8Array = await resourceMgr.getMediaContent(this.cardsList[0].src);
+    const fileData: Uint8Array = await resourceMgr.getMediaContent(this.cardsList[0].src as Resource);
     const buffer = fileData.buffer as ArrayBuffer;
     const imageSource: image.ImageSource = image.createImageSource(buffer);
     const pixelMap: image.PixelMap = await imageSource.createPixelMap();
@@ -378,11 +378,11 @@ export struct CardSwiperComponent {
   /**
    * 切换动画过程中获取当前图片的平均颜色
    */
-  async getAverageColor(picSrc: Resource) {
+  async getAverageColor(picSrc: ResourceStr) {
     const context = getContext(this);
     // 获取resourceManager资源管理器
     const resourceMgr: resourceManager.ResourceManager = context.resourceManager;
-    const fileData: Uint8Array = await resourceMgr.getMediaContent(picSrc);
+    const fileData: Uint8Array = await resourceMgr.getMediaContent(picSrc as Resource);
     // 获取图片的ArrayBuffer
     const buffer = fileData.buffer as ArrayBuffer;
     // 创建imageSource

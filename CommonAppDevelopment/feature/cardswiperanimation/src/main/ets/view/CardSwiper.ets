@@ -12,8 +12,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import Constants from '../../utils/Constants';
-import { CardSwiperComponent } from '../viewmodel/CardSwiperComponent';
+import Constants from '../common/Constants';
+import { CardSwiperComponent } from '../utils/CardSwiperComponent';
 import { CardInfo } from '../model/CardModel';
 
 /**
@@ -47,6 +47,7 @@ import { CardInfo } from '../model/CardModel';
  * isBackgroundColorChange : boolean = true;
  * isShowPreviewImage : boolean = true;
  * 3. 构建 CardSwiperComponent 卡片组件滚动切换组件
+ * @example
  * CardSwiperComponent({
     initCardsList : this.initCardsList
     isEdgeFading : this.isEdgeFading,
@@ -81,11 +82,6 @@ export struct CardSwiperAnimationComponent {
   }
 
   build() {
-    this.body();
-  }
-
-  @Builder
-  body() {
     Column() {
       /**
        * 卡片组件滚动切换
