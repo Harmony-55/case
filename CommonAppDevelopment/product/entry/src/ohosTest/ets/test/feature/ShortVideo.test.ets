@@ -68,8 +68,8 @@ export default function shortVideoTest() {
     // 断言：暂停图标出现
     await driver.assertComponentExist(ON.id("pause_icon"));
 
-    await video.click();
-    await driver.click(200, 200);
+    let video2 = await driver.findComponent(ON.type('Video'));
+    await video2.click();
     await driver.delayMs(200);
     let pauseIcon = await driver.findComponent(ON.id("pause_icon"));
     // 断言：'暂停图标'按钮已不不存在

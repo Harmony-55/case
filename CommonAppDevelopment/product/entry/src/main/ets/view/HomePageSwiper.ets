@@ -80,6 +80,7 @@ export struct HomePageSwiper {
               .padding({
                 left: $r('app.string.swipercomponent_main_page_padding5')
               })
+              .id('case_title')
           }
         }
         .alignContent(Alignment.Bottom)
