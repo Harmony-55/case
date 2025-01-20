@@ -15,7 +15,7 @@
 import { SearchComponent } from 'searchcomponent/Index';
 import { DynamicsRouter, NavMode, FoldableRouter } from 'routermodule/Index';
 import { FunctionalScenes, SceneModuleInfo } from 'functionalscenes/Index';
-import { GlobalStateDialog, GlobalStateDialogManager } from 'utils/Index';
+import { createNWeb, GlobalStateDialog, GlobalStateDialogManager } from 'utils/Index';
 import { waterFlowData } from '../data/WaterFlowData';
 import { HelperView } from '../view/HelperView';
 import { HomePageSwiper } from '../view/HomePageSwiper';
@@ -24,6 +24,7 @@ import { emitter } from '@kit.BasicServicesKit';
 import { deviceInfo } from '@kit.BasicServicesKit';
 import { common } from '@kit.AbilityKit';
 import { BreakpointConstants } from '../common/breakpoint/BreakpointConstants';
+import { HelperConstants } from '../constants/HelperConstants';
 
 const CANCEL_ROUTE_TITLE: string[] =
   ['mediafullscreen/MediaFullScreen', 'fitfordarkmode/FitForDarkMode',
@@ -99,9 +100,10 @@ struct EntryView {
   private readonly OPEN_EMULATOR_TOAST_DURATION: number = 2000; // 模拟器打开应用toast提示时长
   private isFoldable: boolean = false; // 是否为折叠屏
 
-
   aboutToAppear(): void {
-    this.onWindowSizeChange()
+    this.onWindowSizeChange();
+    // 更新helperUrl
+    this.updateHelperUri();
     // 存储初始数据用于搜索筛选
     AppStorage.setOrCreate('listData', this.listData);
     // 初始化登录状态
@@ -131,6 +133,8 @@ struct EntryView {
         duration: this.OPEN_EMULATOR_TOAST_DURATION
       });
     }
+    // TODO：知识点： 默认加载一个空白的Web组件，预先拉起Web渲染进程
+    createNWeb('about://blank', this.getUIContext());
   }
 
   onPageShow(): void {
@@ -258,6 +262,17 @@ struct EntryView {
         this.navMode = NavMode.FoldMode;
       }
     }
+  }
+
+  updateHelperUri(): void {
+    this.listData.forEach((data: SceneModuleInfo) => {
+      let moduleName: string = data.appUri.split('/')[0];
+      if (data.category.includes('性能示例')) {
+        data.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE_PERFERMANCE.replace("{placeholder}", moduleName);
+      } else {
+        data.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE.replace("{placeholder}", moduleName);
+      }
+    });
   }
 
   @Builder

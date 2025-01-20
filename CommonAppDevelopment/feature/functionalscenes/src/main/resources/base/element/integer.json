@@ -71,6 +71,22 @@
     {
       "name": "functional_scenes_item_foldable_width",
       "value": 158
+    },
+    {
+      "name": "functional_scenes_readme_width",
+      "value": 60
+    },
+    {
+      "name": "functional_scenes_readme_height",
+      "value": 25
+    },
+    {
+      "name": "functional_scenes_readme_font_size",
+      "value": 12
+    },
+    {
+      "name": "functional_scenes_rating_width",
+      "value": 70
     }
   ]
 }

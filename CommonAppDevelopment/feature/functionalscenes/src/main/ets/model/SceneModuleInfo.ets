@@ -33,16 +33,19 @@ export class SceneModuleInfo {
   serialNumber: number;
   // 首页轮播静态图
   swiperImage: ResourceStr;
+  // 案例README地址
+  helperUrl: string;
 
   constructor(imageSrc: ResourceStr, name: string, appUri: string, category: string, serialNumber: number,
-    ratingNumber?: number, swiperImage?: ResourceStr, param?: string) {
+    ratingNumber?: number, swiperImage?: ResourceStr, param?: string, helperUrl?: string) {
     this.imageSrc = imageSrc;
     this.name = name;
     this.appUri = appUri;
     this.param = param === undefined ? '' : param;
     this.ratingNumber = ratingNumber === undefined ? 2 : ratingNumber;
     this.category = category;
-    this.serialNumber = serialNumber
-    this.swiperImage = swiperImage === undefined ? '' : swiperImage
+    this.serialNumber = serialNumber;
+    this.swiperImage = swiperImage === undefined ? '' : swiperImage;
+    this.helperUrl = helperUrl === undefined ? '' : helperUrl;
   }
 }
