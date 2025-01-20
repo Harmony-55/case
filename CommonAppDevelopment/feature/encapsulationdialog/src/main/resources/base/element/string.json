@@ -1,0 +1,36 @@
+{
+  "string": [
+    {
+      "name": "encapsulation_dialog_title",
+      "value": "文件管理"
+    },
+    {
+      "name": "encapsulation_dialog_hundred_percent",
+      "value": "100%"
+    },
+    {
+      "name": "encapsulation_dialog_divider_stroke_width",
+      "value": "1px"
+    },
+    {
+      "name": "encapsulation_dialog_title_bar_height",
+      "value": "66px"
+    },
+    {
+      "name": "encapsulation_dialog_title_bar_padding",
+      "value": "20px"
+    },
+    {
+      "name": "encapsulation_dialog_add_icon_size",
+      "value": "28px"
+    },
+    {
+      "name": "encapsulation_dialog_title_size",
+      "value": "20px"
+    },
+    {
+      "name": "encapsulation_dialog_sift_icon_size",
+      "value": "28px"
+    }
+  ]
+}

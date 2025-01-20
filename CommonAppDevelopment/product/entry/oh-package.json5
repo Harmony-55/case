@@ -334,6 +334,8 @@
     // 多段混合数据展示案例
     "multicolumndisplay": "file:../../feature/multicolumndisplay",
     // 解决相机预览花屏案例
-    "dealstridesolution": "file:../../feature/dealstridesolution"
+    "dealstridesolution": "file:../../feature/dealstridesolution",
+    // 弹窗封装
+    "encapsulationdialog": "file:../../feature/encapsulationdialog",
   }
 }
