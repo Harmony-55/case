@@ -15,7 +15,7 @@
 
 import { display } from '@kit.ArkUI';
 import { CardInfo } from '../model/CardModel';
-import Constants from '../../utils/Constants';
+import Constants from '../common/Constants';
 
 /**
  * 功能描述：
@@ -139,7 +139,7 @@ export default struct CardComponent {
    * 全屏模态展示图片组件
    */
   @Builder
-  photoShowBuilder(img: Resource, id: string) {
+  photoShowBuilder(img: ResourceStr, id: string) {
     Column() {
       Image(img)
         .borderRadius($r('app.integer.card_swiper_photo_radius'))

@@ -48,6 +48,7 @@ export class CardsSource implements IDataSource {
   /**
    * Register data change listener
    */
+  
   registerDataChangeListener(): void {
   }
 
@@ -63,7 +64,7 @@ export class CardsSource implements IDataSource {
  */
 export interface CardInfo {
   // 图片路径
-  src: Resource,
+  src: ResourceStr,
   // 卡片中图片展示宽度
   width: number,
   // 卡片中图片展示高度
