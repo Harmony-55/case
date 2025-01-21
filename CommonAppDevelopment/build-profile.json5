@@ -737,6 +737,10 @@
     {
       "name": "cuberotateanimation",
       "srcPath": "./feature/cuberotateanimation",
+    },
+    {
+      "name": "multicolumndisplay",
+      "srcPath": "./feature/multicolumndisplay"
     }
   ]
 }
