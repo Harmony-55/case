@@ -1,0 +1,64 @@
+{
+  "string": [
+    {
+      "name": "custom_photo_picker_permission_reason",
+      "value": "浏览图库中的多媒体数据"
+    },
+    {
+      "name": "custom_photo_picker_tips_main_page",
+      "value": "点击右侧按钮进入自定义photoPicker选择图片"
+    },
+    {
+      "name": "custom_photo_picker_percent_100",
+      "value": "100%"
+    },
+    {
+      "name": "custom_photo_picker_percent_70",
+      "value": "70%"
+    },
+    {
+      "name": "custom_photo_picker_percent_90",
+      "value": "90%"
+    },
+    {
+      "name": "custom_photo_picker_percent_85",
+      "value": "85%"
+    },
+    {
+      "name": "custom_photo_picker_percent_15",
+      "value": "15%"
+    },
+    {
+      "name": "custom_photo_picker_cancel",
+      "value": "取消"
+    },
+    {
+      "name": "custom_photo_picker_preview",
+      "value": "预览"
+    },
+    {
+      "name": "custom_photo_picker_preview_image",
+      "value": "预览原图"
+    },
+    {
+      "name": "custom_photo_picker_origin_image",
+      "value": "原图"
+    },
+    {
+      "name": "custom_photo_picker_use_origin_image",
+      "value": "使用原图"
+    },
+    {
+      "name": "custom_photo_picker_unuse_origin_image",
+      "value": "不使用原图"
+    },
+    {
+      "name": "custom_photo_picker_send_with_text",
+      "value": "输入文字一起发送"
+    },
+    {
+      "name": "custom_photo_picker_send",
+      "value": "发送"
+    }
+  ]
+}
