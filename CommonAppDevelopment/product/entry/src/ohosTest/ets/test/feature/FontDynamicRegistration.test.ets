@@ -46,7 +46,6 @@ export default function fontDynamicRegistrationTest() {
     done();
   })
 
-
   // 退出案例
   exit(CASE_NAME);
 }

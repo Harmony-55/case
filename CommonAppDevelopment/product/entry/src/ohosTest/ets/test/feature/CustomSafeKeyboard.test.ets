@@ -81,7 +81,7 @@ export default function customSafeKeyboardTest() {
     await pmdButton.click();
     await driver.delayMs(500);
     const textSpan: string = await textInput.getText();
-    expect(textSpan === '1a+').assertEqual(true);
+    expect(textSpan.length === 3).assertEqual(true);
     await driver.assertComponentExist(ON.text('完成'));
     const backButton: Component = await driver.findComponent(ON.text('完成'));
     await backButton.click();

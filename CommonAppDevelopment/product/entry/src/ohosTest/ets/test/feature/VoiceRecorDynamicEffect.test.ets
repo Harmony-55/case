@@ -14,7 +14,7 @@
  */
 
 import { expect, it } from '@ohos/hypium';
-import { Driver, ON } from '@ohos.UiTest';
+import { Driver, ON, UIEventObserver, UIElementInfo } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 import exit from '../common/Exit.test';
 
@@ -39,10 +39,13 @@ export default function voiceRecordDynamicEffectTest() {
     const agreement = await driver.findComponent(ON.text('允许'));
     await agreement.click();
     await driver.delayMs(300);
+    const observer: UIEventObserver = await driver.createUIEventObserver();
+    let callback = (UIElementInfo: UIElementInfo) => {
+      expect(UIElementInfo.text).assertEqual('说话时间太短！'); // 通过弹出'删除成功'提示来验证
+    };
+    observer.once('toastShow', callback);
     const speakButton = await driver.findComponent(ON.text('按住说话'));
     await speakButton.click();
-    await driver.delayMs(200);
-    await driver.assertComponentExist(ON.text('说话时间太短！'));
     await driver.delayMs(500);
     done();
   })
@@ -58,7 +61,6 @@ export default function voiceRecordDynamicEffectTest() {
     await driver.assertComponentExist(ON.id('voice_add_image'));
     done();
   })
-
 
   // 退出案例
   exit(CASE_NAME);

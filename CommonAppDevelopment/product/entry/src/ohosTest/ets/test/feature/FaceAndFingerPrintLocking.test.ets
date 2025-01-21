@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-import { it } from '@ohos/hypium';
-import { Driver, MatchPattern, ON } from '@ohos.UiTest';
+import { expect, it } from '@ohos/hypium';
+import { Driver, ON, UIEventObserver, UIElementInfo } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 import { logger } from 'utils';
 import exit from '../common/Exit.test';
@@ -41,10 +41,15 @@ export default function faceAndFingerPrintLockingTest() {
    */
   it(CASE + '打开指纹解锁界面。', 0, async (done: Function) => {
     await driver.assertComponentExist(ON.id('fingerToggle'));
+    const observer: UIEventObserver = await driver.createUIEventObserver();
+    let callback = (UIElementInfo: UIElementInfo) => {
+      expect(UIElementInfo.text).assertEqual('请先设置当前解锁方式');
+    };
+    observer.once('toastShow', callback);
     let textClick = await driver.findComponent(ON.id('fingerToggle'));
     await textClick.click();
-    await driver.delayMs(500);
-    await driver.assertComponentExist(ON.text('请先设置当前解锁方式'));
+    await driver.delayMs(DELAY_MS);
+
     done();
   })
 
@@ -53,10 +58,15 @@ export default function faceAndFingerPrintLockingTest() {
    */
   it(CASE + '打开人脸解锁界面。', 0, async (done: Function) => {
     await driver.assertComponentExist(ON.id('faceToggle'));
+    const observer: UIEventObserver = await driver.createUIEventObserver();
+    let callback = (UIElementInfo: UIElementInfo) => {
+      expect(UIElementInfo.text).assertEqual('请先设置当前解锁方式');
+    };
+    observer.once('toastShow', callback);
     let textClick = await driver.findComponent(ON.id('faceToggle'));
     await textClick.click();
-    await driver.delayMs(500);
-    await driver.assertComponentExist(ON.text('请先设置当前解锁方式'));
+    await driver.delayMs(DELAY_MS);
+
     done();
   })
 

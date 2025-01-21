@@ -32,21 +32,29 @@ export default function tabContentOverFlowTest() {
    * 1、滑动进度按钮
    */
   it(CASE_NAME + '_drag_process_button', 0, async (done: Function) => {
+    let videoImageStart: Component = await driver.findComponent(ON.id('image'));
+    await videoImageStart.click(); // 播放视频
+    await driver.delayMs(2000);
+    let videoImagePause: Component = await driver.findComponent(ON.id('video'));
+    await videoImagePause.click(); // 暂停视频
+
     let process: Component = await driver.findComponent(ON.id('text2'));
     let process1Width: number = getComponentWidth(await process.getBounds());
     let processButton: Component = await driver.findComponent(ON.id('text3'));
     let processButtonPoint: Point = await processButton.getBoundsCenter();
-    let y: number = (await processButton.getBounds()).bottom;
-    await driver.drag(processButtonPoint.x, y, processButtonPoint.x + 400, y, 2000);
+    // let y: number = (await processButton.getBounds()).bottom;
+    await driver.drag(processButtonPoint.x, processButtonPoint.y, processButtonPoint.x + 400, processButtonPoint.y,
+      2000);
     await driver.delayMs(1000);
-    process = await driver.findComponent(ON.id('text2'));
-    let process2Width: number = getComponentWidth(await process.getBounds());
+    let process2 = await driver.findComponent(ON.id('text2'));
+    let process2Width: number = getComponentWidth(await process2.getBounds());
     // 断言：向右滑动后的进度条比滑动前的要宽
     expect(process2Width).assertLarger(process1Width);
 
     processButton = await driver.findComponent(ON.id('text3'));
     processButtonPoint = await processButton.getBoundsCenter();
-    await driver.drag(processButtonPoint.x, y, processButtonPoint.x - 200, y, 2000);
+    await driver.drag(processButtonPoint.x, processButtonPoint.y, processButtonPoint.x - 200, processButtonPoint.y,
+      2000);
     await driver.delayMs(1000);
     process = await driver.findComponent(ON.id('text2'));
     let process3Width: number = getComponentWidth(await process.getBounds());

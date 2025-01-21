@@ -43,12 +43,16 @@ export default function componentInstanceSharedInPagesTest() {
     await driver.swipe(902, 894, 600, 894);
     const taxi = await driver.findComponent(ON.id('taxi_button'));
     await taxi.click();
+    await driver.delayMs(500);
     await driver.assertComponentExist(ON.id('ThumbTackComponent'));
     await driver.pressBack();
-    await driver.delayMs(500);
+    await driver.delayMs(1000);
+
+    await driver.pressBack();
+    await driver.delayMs(1000);
+
     done();
   })
-
 
   // 退出案例
   exit(CASE_NAME);
