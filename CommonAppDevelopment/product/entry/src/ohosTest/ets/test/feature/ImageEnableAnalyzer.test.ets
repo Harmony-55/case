@@ -52,9 +52,11 @@ export default function imageEnableAnalyzerTest() {
     const position = await driver.mouseDrag({ x: rect.x, y: rect.y }, { x: rect.x + 100, y: rect.y - 50 }, 600);
     logger.info(TAG, JSON.stringify(position));
     await driver.delayMs(500);
+    await driver.pressBack(); // 首次退出中转站模式
+    await driver.delayMs(1000);
+
     done();
   })
 
-  exit('图片拖拽AI抠图'); // 首次退出中转站模式
   exit('图片拖拽AI抠图'); // 退出案例
 }
