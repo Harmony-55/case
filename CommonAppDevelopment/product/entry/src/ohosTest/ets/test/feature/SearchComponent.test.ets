@@ -45,7 +45,7 @@ export default function searchComponentTest() {
     let searchResult = await driver.findComponent(ON.id('itemId'));
     await searchResult.click();
     await driver.delayMs(1000);
-    let case1: Component = await driver.findComponent(ON.id('case_title'));
+    let case1: Component = await driver.findComponent(ON.id('case_name'));
     let case1Name: string = await case1.getText();
     expect(case1Name).assertEqual('短视频切换');
 
@@ -78,7 +78,7 @@ export default function searchComponentTest() {
     let searchResult = await driver.findComponent(ON.id('itemId'));
     await searchResult.click();
     await driver.delayMs(1000);
-    let case1: Component = await driver.findComponent(ON.id('case_title'));
+    let case1: Component = await driver.findComponent(ON.id('case_name'));
     let case1Name: string = await case1.getText();
     expect(case1Name.indexOf('弹窗') !== -1).assertTrue();
 
@@ -102,7 +102,7 @@ export default function searchComponentTest() {
     let history: Component = await driver.findComponent(ON.text('短视频切换'));
     await history.click();
     await driver.delayMs(500);
-    let case1: Component = await driver.findComponent(ON.id('case_title'));
+    let case1: Component = await driver.findComponent(ON.id('case_name'));
     let case1Name: string = await case1.getText();
     expect(case1Name).assertEqual('短视频切换');
 
@@ -150,7 +150,7 @@ export default function searchComponentTest() {
     let item: Component = await driver.findComponent(ON.text('4.MpChart图表实现案例'));
     await item.click();
     await driver.delayMs(500);
-    let case1: Component = await driver.findComponent(ON.id('case_title'));
+    let case1: Component = await driver.findComponent(ON.id('case_name'));
     let case1Name: string = await case1.getText();
     expect(case1Name).assertEqual('MpChart图表实现案例');
 

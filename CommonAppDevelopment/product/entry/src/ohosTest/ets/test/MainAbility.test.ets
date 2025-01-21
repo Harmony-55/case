@@ -23,7 +23,7 @@ import assembleTestCase from './AssembleTestCase.test';
 const BUNDLE: string = 'Cases';
 const TAG: string = '[Cases_Test]';
 const delegator: AbilityDelegatorRegistry.AbilityDelegator = AbilityDelegatorRegistry.getAbilityDelegator();
-
+const bundleName: string = AbilityDelegatorRegistry.getArguments().bundleName;
 
 export default function mainAbilityTest() {
   describe('ActsAbilityTest', () => {
@@ -34,7 +34,7 @@ export default function mainAbilityTest() {
     it(BUNDLE + '_startAbility', 0, async (done: Function) => {
       logger.info(TAG, BUNDLE + '_startAbility start')
       let want: Want = {
-        bundleName: 'com.north.cases',
+        bundleName: bundleName,
         abilityName: 'EntryAbility'
       };
       delegator.startAbility(want, (err) => {

@@ -14,7 +14,7 @@
  */
 
 import { expect, it } from '@ohos/hypium';
-import { Driver, MatchPattern, ON } from '@ohos.UiTest';
+import { Driver, ON, UIEventObserver, UIElementInfo } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 import { logger } from 'utils';
 import exit from '../common/Exit.test';
@@ -48,6 +48,11 @@ export default function sideSlipInterceptTest() {
     await driver.pressBack();
     await driver.delayMs(DELAY_MS);
     await driver.assertComponentExist(ON.text('保存'));
+    const observer: UIEventObserver = await driver.createUIEventObserver();
+    let callback = (UIElementInfo: UIElementInfo) => {
+      expect(UIElementInfo.text).assertEqual('保存成功');
+    };
+    observer.once('toastShow', callback);
     let confirmBtn = await driver.findComponent(ON.text('保存'));
     await confirmBtn.click();
     await driver.delayMs(2000);

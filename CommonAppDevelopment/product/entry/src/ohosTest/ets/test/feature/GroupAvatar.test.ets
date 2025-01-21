@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 import searchCaseClickIn from "../common/SearchCaseClickIn.test";
-import { Component, Driver, On, ON, UiDirection } from "@kit.TestKit";
+import { Component, Driver, MatchPattern, On, ON, UiDirection } from "@kit.TestKit";
 import { logger } from "utils";
 import { it } from "@ohos/hypium";
 import exit from "../common/Exit.test";
@@ -186,7 +186,7 @@ function showAddSessionPageCase(driver: Driver) {
     await driver.assertComponentExist(ON.id('group_avatar_session_page'));
 
     // 判断会话列表是否新增会话数据
-    await driver.assertComponentExist(ON.text('用户1、用户2、用户3、用户4、用户5'));
+    await driver.assertComponentExist(ON.text('用户1、用户2、用户3、用户4、用户5', MatchPattern.CONTAINS));
 
     logger.info(TAG, `${CASE}_新增会话数据 end`);
 

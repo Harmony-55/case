@@ -108,11 +108,118 @@ import addressRecognizeTest from './feature/AddressRecognize.test';
 import containerNestedSlideTest from './feature/ContainerNestedSlide.test';
 import customCalendarPickerDialogTest from './feature/CustomCalendarPickerDialog.test';
 import editAddressTest from './feature/EditAddress.test';
+import addressPopUpTest from './feature/AddressPopUp.test';
+import decodeHEIFImageTest from './feature/DecodeHEIFImage.test';
+import bigFileCopyTest from './feature/BigFileCopy.test';
+import customDialogTest from './feature/CustomDialog.test';
+import customSafeKeyboardTest from './feature/CustomSafeKeyboard.test';
+import customStepperTest from './feature/CustomStepper.test';
+import customTabBarTest from './feature/CustomTabBar.test';
+import eventPropagationTest from './feature/EventPropagation.test';
+import fontDynamicRegistrationTest from './feature/FontDynamicRegistration.test';
+import functionalScenesTest from './feature/FunctionalScenes.test';
+import h5CacheTest from './feature/H5Cache.test';
+import healthChartTest from './feature/HealthChart.test';
+import imageViewerTest from './feature/ImageViewer.test';
+import liveDetectionAndEncryptiondTest from './feature/LiveDetectionAndEncryptiond.test';
+import mediaFullScreenTest from './feature/MediaFullScreen.test';
+import listItemOverflowTest from './feature/ListItemOverflow.test';
+import preRenderingTest from './feature/PreRendering.test';
+import publishMultimediaUpdatesTest from './feature/PublishMultimediaUpdates.test';
+import searchComponentTest from './feature/SearchComponent.test';
+import shareImagePageTest from './feature/ShareImagePage.test';
+import swiperComponentTest from './feature/SwiperComponent.test';
+import swiperSmoothVariationTest from './feature/SwiperSmoothVariation.test';
+import tabContentOverFlowTest from './feature/TabContentOverFlow.test';
+import textExpandTest from './feature/TextExpand.test';
+import variableWatchTest from './feature/VariableWatch.test';
+import videoScreenDirectionSwitchingTest from './feature/VideoScreenDirectionSwitching.test';
+import voiceRecordDynamicEffectTest from './feature/VoiceRecorDynamicEffect.test';
+import networkStatusObserverTest from './feature/NetworkStatusObserverView.test';
+import componentInstanceSharedInPagesTest from './feature/ComponentInstanceSharedInPages.test';
+import dragAndExchangeTest from './feature/DragAndExchange.test';
+import dynamicAttributesTest from './feature/DynamicAttributes.test';
+import etsWrapperTest from './feature/EtsWrapper.test';
+import faceAndFingerPrintLockingTest from './feature/FaceAndFingerPrintLocking.test';
+import imageGridLayoutTest from './feature/ImageGridLayout.test';
+import limitedHeightBottomDialogTest from './feature/LimitedHeightBottomDialog.test';
+import multipleScreeningTest from './feature/MultipleScreening.test';
+import nativeEmbedTest from './feature/NativeEmbed.test';
+import sideSlipInterceptTest from './feature/SideSlipIntercept.test';
+import transitionAnimationTest from './feature/TransitionAnimation.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  // 短视频切换
+  shortVideoTest();
+  // 页面间共享组件实例
+  componentInstanceSharedInPagesTest();
+  // Grid和List内拖拽交换子组件位置
+  dragAndExchangeTest();
+  // 跨文件样式复用和组件复用
+  dynamicAttributesTest();
+  // 图片九宫格封装案例用
+  imageGridLayoutTest();
+  // 限制高度底部弹窗
+  limitedHeightBottomDialogTest();
+  // 滑动视频自动播放
+  multipleScreeningTest();
+  // ArkWeb同层渲染
+  nativeEmbedTest();
+  // 侧滑返回事件拦截
+  sideSlipInterceptTest();
+  // 页面转场一镜到底动画
+  transitionAnimationTest();
+  // 大文件拷贝案例
+  bigFileCopyTest();
+  // 全局弹窗封装案例
+  customDialogTest();
+  // 自定义安全键盘案例
+  customSafeKeyboardTest();
+  // 自定义Stepper
+  customStepperTest();
+  // 自定义TabBar页签案例
+  customTabBarTest();
+  // 阻塞事件冒泡
+  eventPropagationTest();
+  // 动态注册字体案例
+  fontDynamicRegistrationTest();
+  // 主页瀑布流实现案例
+  functionalScenesTest();
+  // H5页面资源离线缓存案例
+  h5CacheTest();
+  // MpChart运动健康
+  healthChartTest();
+  // 图片缩放效果实现案例
+  imageViewerTest();
+  // 人脸识别验证案例
+  liveDetectionAndEncryptiondTest();
+  // 元素超出List区域
+  listItemOverflowTest();
+  // 网络状态监听
+  networkStatusObserverTest();
+  // 使用预渲染实现Web页面顺开效果实践
+  preRenderingTest();
+  // 搜索功能实现案例
+  searchComponentTest();
+  // 多层级轮播图案例
+  swiperComponentTest();
+  // Swiper高度可变化效果实现
+  swiperSmoothVariationTest();
+  // tabContent内容可以在tabBar上显示并响应滑动事件案例
+  tabContentOverFlowTest();
+  // 文字展开收起案例
+  textExpandTest();
+  // 多层嵌套类对象监听
+  variableWatchTest();
+  // 视频横竖屏切换及进度条热区拖动案例
+  videoScreenDirectionSwitchingTest();
+  // 语音录制和声音动效实现案例
+  voiceRecordDynamicEffectTest();
+  // 页面间共享组件实例的案例
+  addressPopUpTest();
   // 编辑收货地址案例
   editAddressTest();
   // 自定义日历选择器案例
@@ -161,8 +268,6 @@ export default function assembleTestCase() {
   videoCacheTest();
   // Text实现部分文本高亮和超链接样式
   styledTextTest();
-  // 短视频切换
-  shortVideoTest();
   // 首页下拉进入二楼效果案例
   secondFloorLoadAnimationTest();
   // 画笔调色板案例
@@ -288,6 +393,18 @@ export default function assembleTestCase() {
     nativeSavePicToSandboxTest();
   }
   if (deviceInfo.productModel !== 'emulator') {
+    // 人脸指纹解锁案例
+    faceAndFingerPrintLockingTest();
+    // NAPI封装ArkTS接口
+    etsWrapperTest();
+    // 图片分享案例
+    shareImagePageTest();
+    // 视频全屏切换案例
+    mediaFullScreenTest();
+    // HEIF软解码器案例
+    decodeHEIFImageTest();
+    // 多媒体发布
+    publishMultimediaUpdatesTest();
     // 文本选择菜单案例
     selectTextMenuTest();
     // AI图片文字智能识别

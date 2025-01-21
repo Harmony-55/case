@@ -37,15 +37,16 @@ export default function listItemOverflowTest() {
     logger.info(TAG, `${CASE}listItemOverflow scroll begin`);
     const observer: UIEventObserver = await driver.createUIEventObserver();
     const callback = (UIElementInfo: UIElementInfo) => {
-      expect(UIElementInfo.text === '元素超出List区域案例').assertEqual(true);
+      expect(UIElementInfo.text).assertEqual('元素超出List区域案例');
     }
     await driver.swipe(400, 1000, 400, 0, 1000);
     await driver.delayMs(1500);
     await driver.assertComponentExist(ON.text('关于'));
+    observer.once('toastShow', callback);
     const aboutMeButton: Component = await driver.findComponent(ON.text('关于'));
     await aboutMeButton.click();
-    await driver.delayMs(500);
-    observer.once('toastShow', callback);
+
+
     done();
   })
 

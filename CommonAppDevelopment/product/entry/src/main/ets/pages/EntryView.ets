@@ -445,7 +445,7 @@ struct EntryView {
                 }, 5000)
               })
               .textOverflow(this.isMarquee ? { overflow: TextOverflow.MARQUEE } : { overflow: TextOverflow.None })
-              .id('case_title')
+              .id('case_name')
           }
 
           HelperView({ name: name })

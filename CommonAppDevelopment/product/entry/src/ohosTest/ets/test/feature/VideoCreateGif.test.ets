@@ -32,7 +32,8 @@ const CASE_NAME: string = '视频截取gif图'; // 案例中文名称
  * 7.点击生成gif页面的返回按钮
  * 8.点击生成gif页面的返回按钮
  */
-export default function videoCreateGifTest() {
+export default function
+videoCreateGifTest() {
   // 搜索并进入
   searchCaseClickIn(CASE_NAME);
 
