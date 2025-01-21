@@ -68,10 +68,13 @@ export default function sendMessageTest() {
     let inputMethodController = inputMethod.getController();
     inputMethodController.stopInputSession();
     await driver.delayMs(1000);
+    await driver.pressBack();// 首次退出系统短信详情页，返回短信列表
+    await driver.delayMs(1000);
+    await driver.pressBack();// 返回上级页面，即回到发短信案例
+    await driver.delayMs(1000);
+
     done();
   })
 
-  exit('发短信案例'); // 首次退出系统短信详情页，返回短信列表
-  exit('发短信案例'); // 返回上级页面，即回到发短信案例
   exit('发短信案例'); // 返回上级页面，即回到瀑布流首页
 }
