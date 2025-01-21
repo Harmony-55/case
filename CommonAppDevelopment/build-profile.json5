@@ -53,7 +53,7 @@
       "targets": [
         {
           // 将default target 打包到default版本的APP中
-          "name": "phone_target_debug",
+          "name": "default",
           "applyToProducts": [
             "default"
           ]
@@ -737,6 +737,14 @@
     {
       "name": "faceandfingerprintunlocking",
       "srcPath": "./feature/faceandfingerprintunlocking",
+    },
+    {
+      "name": "cuberotateanimation",
+      "srcPath": "./feature/cuberotateanimation",
+    },
+    {
+      "name": "multicolumndisplay",
+      "srcPath": "./feature/multicolumndisplay"
     }
   ]
 }

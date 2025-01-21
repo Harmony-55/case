@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-import { it } from '@ohos/hypium';
+import { expect, it } from '@ohos/hypium';
 import { inputMethod } from '@kit.IMEKit';
-import { Driver, ON } from '@ohos.UiTest';
+import { Driver, ON, UIEventObserver, UIElementInfo } from '@ohos.UiTest';
 import exit from '../common/Exit.test';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 
@@ -83,13 +83,13 @@ export default function editAddressTest() {
     let recipientComponent = await driver.findComponent(ON.id('recipient'));
     // 在"收件人"输入框，输入"小明"
     await recipientComponent.inputText(inputRecipientMsg);
-    await driver.delayMs(100);
+    await driver.delayMs(1000);
     // 断言存在"手机号"输入框。
     await driver.assertComponentExist(ON.id('phoneNumber'));
     let phoneNumberComponent = await driver.findComponent(ON.id('phoneNumber'));
     // 在"手机号"输入框，输入"13111111111"
     await phoneNumberComponent.inputText(inputPhoneNumber);
-    await driver.delayMs(100);
+    await driver.delayMs(1000);
     // 断言存在"详细地址"输入框。
     await driver.assertComponentExist(ON.id('detailAddress'));
     let detailAddressComponent = await driver.findComponent(ON.id('detailAddress'));
@@ -98,15 +98,21 @@ export default function editAddressTest() {
     // 收起键盘
     let inputMethodController = inputMethod.getController();
     inputMethodController.stopInputSession();
-    await driver.delayMs(100);
+    await driver.delayMs(1000);
     // 断言存在保存按钮，并点击
     await driver.assertComponentExist(ON.text('保存'));
+    // 断言保存成功
+    const observer: UIEventObserver = await driver.createUIEventObserver();
+    let callback = (UIElementInfo: UIElementInfo) => {
+      expect(UIElementInfo.text).assertEqual('保存成功，此样式仅为案例展示');
+    };
+    observer.once('toastShow', callback);
     let saveButtonComponent = await driver.findComponent(ON.text('保存'));
     await saveButtonComponent.click();
-    await driver.delayMs(100);
-    // 断言保存成功
-    await driver.assertComponentExist(ON.text('保存成功，此样式仅为案例展示'));
     await driver.delayMs(1000);
+
+    await driver.delayMs(1000);
+
     done();
   })
 

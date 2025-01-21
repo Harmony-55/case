@@ -14,12 +14,14 @@
  */
 
 import { promptAction } from '@kit.ArkUI';
-import { AppRouter } from 'routermodule/Index';
+import { AppRouter, DynamicsRouter } from 'routermodule/Index';
 import { TopTabContent } from '../model/DataModel';
 import { VIDEO_DATA, VideoBuilder } from '../model/DataModel';
 import { VideoNew } from '../model/BasicDataSource';
 import { VideoComponent } from './VideoMask';
 import { VideoSwiper } from '../utils/VideoSwiper';
+import { GlobalStateDialogManager } from 'utils';
+import { emitter } from '@kit.BasicServicesKit';
 
 /**
  * 功能描述：本示例介绍了如何通过Swiper、LazyForEach以及Video组件实现短视频切换的功能。
@@ -78,6 +80,23 @@ export struct ShortVideo {
   // scroller控制器初始化
   scroller: Scroller = new Scroller();
 
+  listenBackPress() {
+    let innerEvent: emitter.InnerEvent = {
+      eventId: 8
+    };
+    // 收到eventId为8的事件后执行回调函数
+    emitter.on(innerEvent, () => {
+      if (AppStorage.get('isShowGlobalStateDialog')) {
+        // 路由发生改变时，隐藏全局弹窗
+        GlobalStateDialogManager.operateGlobalStateDialog({ isShowGlobalStateDialog: false });
+      } else {
+        // 弹窗未打开时，退出当前页面
+        //  TODO：需求：插件化时，需要将路由返回接口通过参数传入
+        DynamicsRouter.popAppRouter();
+      }
+    });
+  }
+
   // 视频数据初始化
   aboutToAppear() {
     for (let i = 0; i < VIDEO_DATA.length; i++) {
@@ -95,6 +114,15 @@ export struct ShortVideo {
       }
       this.data.pushData(new VideoBuilder(VIDEO_DATA[i], wrapBuilder(VideoComponent)));
     }
+    // 注册事件监听
+    this.listenBackPress();
+  }
+
+  aboutToDisappear(): void {
+    // 销毁事件监听
+    emitter.off(8);
+    // 页面销毁时，隐藏全局弹窗
+    GlobalStateDialogManager.operateGlobalStateDialog({ isShowGlobalStateDialog: false });
   }
 
   @Builder

@@ -38,7 +38,7 @@ export default function paintComponentTest() {
     let charge = await driver.findComponent(ON.text('充电'));
     await charge.click();
     // 特殊场景，需要等进度变化完成
-    await driver.delayMs(20000);
+    await driver.delayMs(21000);
 
     // 断言：进度已经100%
     await driver.assertComponentExist(ON.text('100%'));
@@ -54,7 +54,8 @@ export default function paintComponentTest() {
     let consumer = await driver.findComponent(ON.text('耗电'));
     await consumer.click();
     // 特殊场景，需要等进度变化完成
-    await driver.delayMs(20000);
+    await driver.delayMs(21000);
+
 
     // 断言：进度已经0%
     await driver.assertComponentExist(ON.text('0%'));

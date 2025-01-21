@@ -1,5 +1,5 @@
 import { AppRouter } from "routermodule";
-import { CardSwiperAnimationComponent } from "./components/mainpage/CardSwiper";
+import { CardSwiperAnimationComponent } from "./view/CardSwiper";
 
 @AppRouter({ name: "cardswiperanimation/CardSwiperAnimation" })
 @Component

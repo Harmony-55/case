@@ -26,6 +26,7 @@ const CASE_NAME: string = '深色模式案例'; // 案例中文名称
 const TAG: string = '[FitForDarkMode_Test]';
 const SETTING: string = 'SETTINGS'; // 案例名称
 const delegator: AbilityDelegatorRegistry.AbilityDelegator = AbilityDelegatorRegistry.getAbilityDelegator();
+const bundleName: string = AbilityDelegatorRegistry.getArguments().bundleName;
 
 /**
  * 【深色模式案例】自动化测试用例
@@ -86,7 +87,7 @@ export default function fitForDarkModeTest() {
     let driver = Driver.create();
 
     const caseWant: Want = {
-      bundleName: 'com.north.cases',
+      bundleName: bundleName,
       abilityName: 'EntryAbility'
     };
     delegator.startAbility(caseWant, (err) => {

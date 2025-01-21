@@ -26,18 +26,12 @@ const CASE_NAME: string = '使用预渲染实现Web页面顺开效果实践'; //
 export default function preRenderingTest() {
   let driver = Driver.create();
 
+  searchCaseClickIn('骨架屏实现案例');
+
   /**
    * 1、访问任意案例，点击‘源码网页’按钮
    */
   it(CASE_NAME + '_open_web', 0, async (done: Function) => {
-    let text: Component = await driver.findComponent(ON.text('搜索指定内容'));
-    if (text !== null) {
-      await driver.pressBack();
-      await driver.delayMs(200);
-    }
-    let items: Component[] = await driver.findComponents(ON.type('FlowItem'))
-    await items[0].click();
-    await driver.delayMs(1000);
     let button: Component = await driver.findComponent(ON.text('源码网页'));
     await button.click();
     await driver.delayMs(500);
@@ -61,4 +55,6 @@ export default function preRenderingTest() {
     await driver.delayMs(200);
     done();
   })
+
+  exit('骨架屏实现案例')
 }

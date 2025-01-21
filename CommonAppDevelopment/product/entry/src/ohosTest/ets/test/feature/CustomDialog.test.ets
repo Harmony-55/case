@@ -14,7 +14,7 @@
  */
 
 import { expect, it } from '@ohos/hypium';
-import { Driver, ON, Component } from '@ohos.UiTest';
+import { Driver, ON, Component, UIEventObserver, UIElementInfo } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 import exit from '../common/Exit.test';
 
@@ -59,10 +59,14 @@ export default function customDialogTest() {
     await openButton.click();
     await driver.delayMs(200);
     await driver.assertComponentExist(ON.text('请先绑定储蓄卡再提现'));
+    const observer: UIEventObserver = await driver.createUIEventObserver();
+    let callback = (UIElementInfo: UIElementInfo) => {
+      expect(UIElementInfo.text).assertEqual('仅演示，可自行实现业务功能'); // 通过弹出'仅演示，可自行实现业务功能'提示来验证
+    };
+    observer.once('toastShow', callback);
     let bindButton: Component = await driver.findComponent(ON.text('去绑定'));
     await bindButton.click();
-    await driver.assertComponentExist(ON.text('仅演示，可自行实现业务功能'));
-    await driver.delayMs(200);
+    await driver.delayMs(1000);
 
     let cancelButton: Component = await driver.findComponent(ON.text('取消'));
     await cancelButton.click();

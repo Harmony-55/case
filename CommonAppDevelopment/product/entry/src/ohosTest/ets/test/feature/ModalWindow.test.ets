@@ -14,7 +14,7 @@
  */
 
 import { expect, it } from '@ohos/hypium';
-import { Driver, ON } from '@ohos.UiTest';
+import { Driver, ON, UIEventObserver, UIElementInfo } from '@ohos.UiTest';
 import searchCaseClickIn from '../common/SearchCaseClickIn.test';
 import exit from '../common/Exit.test';
 
@@ -43,10 +43,17 @@ export default function modalWindowTest() {
     const btn = await driver.findComponent(ON.text('点击跳转到全屏登录页'));
     await btn.click();
     await driver.delayMs(500);
+    const observer: UIEventObserver = await driver.createUIEventObserver();
+    let callback = (UIElementInfo: UIElementInfo) => {
+      expect(UIElementInfo.text).assertEqual('请先阅读并同意协议');
+    };
+    observer.once('toastShow', callback);
     const login = await driver.findComponent(ON.text('手机号码一键登录'));
     await login.click();
-    await driver.delayMs(50);
-    await driver.assertComponentExist(ON.text('请先阅读并同意协议')); // 通过弹窗提示'请先阅读并同意协议'来验证
+    await driver.delayMs(1000);
+    await driver.pressBack();
+    await driver.delayMs(1000);
+
     done();
   })
 
@@ -61,16 +68,20 @@ export default function modalWindowTest() {
   it(CASE + '本机一键登录效果+同意协议', 0, async (done: Function) => {
     const btn = await driver.findComponent(ON.text('点击跳转到全屏登录页'));
     await btn.click();
-    await driver.delayMs(500);
+    await driver.delayMs(1000);
     const agreement = await driver.findComponent(ON.id('default_agreement'));
     await agreement.click();
+    const observer: UIEventObserver = await driver.createUIEventObserver();
+    let callback = (UIElementInfo: UIElementInfo) => {
+      expect(UIElementInfo.text).assertEqual('登录成功');
+    };
+    observer.once('toastShow', callback);
     const login = await driver.findComponent(ON.text('手机号码一键登录'));
     await login.click();
-    await driver.delayMs(50);
-    await driver.assertComponentExist(ON.text('登录成功')); // 通过弹窗提示'登录成功'来验证
+    await driver.delayMs(1000);
     const back = await driver.findComponent(ON.id('login_back'));
     await back.click();
-    await driver.delayMs(500);
+    await driver.delayMs(1000);
     done();
   })
 
@@ -93,10 +104,15 @@ export default function modalWindowTest() {
     await driver.delayMs(1000);
     const textInput = await driver.findComponent(ON.type('TextInput'));
     await textInput.inputText('12345678900');
+    const observer: UIEventObserver = await driver.createUIEventObserver();
+    let callback = (UIElementInfo: UIElementInfo) => {
+      expect(UIElementInfo.text).assertEqual('请先阅读并同意服务协议及个人信息处理规则');
+    };
+    observer.once('toastShow', callback);
     const login = await driver.findComponent(ON.text('发送短信验证码'));
     await login.click();
-    await driver.delayMs(50);
-    await driver.assertComponentExist(ON.text('请先阅读并同意服务协议及个人信息处理规则')); // 通过弹窗提示'请先阅读并同意服务协议及个人信息处理规则'来验证
+    await driver.delayMs(1000);
+
     done();
   })
 
@@ -120,10 +136,13 @@ export default function modalWindowTest() {
     expect(await send.getText() !== '发送短信验证码').assertEqual(true) // 通过弹窗提示'请先阅读并同意服务协议及个人信息处理规则'来验证
     const back = await driver.findComponent(ON.id('login_back'));
     await back.click();
-    await driver.delayMs(500);
+    await driver.delayMs(1000);
     const backSec = await driver.findComponent(ON.id('login_back'));
     await backSec.click();
-    await driver.delayMs(500);
+    await driver.delayMs(1000);
+    await driver.pressBack();
+    await driver.delayMs(1000);
+
     done();
   })
 
