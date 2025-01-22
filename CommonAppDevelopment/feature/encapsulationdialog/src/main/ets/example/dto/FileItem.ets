@@ -13,10 +13,14 @@
  * limitations under the License.
  */
 
+@Observed
 export class FileItem {
   name: string = '';
   type: FileType = FileType.UN_KNOWN;
-  icon: Resource = $r("app.media.encapsulation_dialog_txt");
+  icon: Resource = $r("app.media.encapsulation_dialog_png");
+  size: string = '';
+  time: string = '';
+  isSelected: boolean = false;
 
   constructor(name: string, type?: FileType) {
     if (type === undefined) {
@@ -24,47 +28,39 @@ export class FileItem {
     } else {
       this.initByNameAndType(name, type);
     }
+    this.size = (Math.random() * 10).toFixed(1) + 'MB';
+    this.time = "2025.01.20";
   }
 
   private initByNameAndType(name: string, type: FileType) {
     this.name = name;
     this.type = type;
     switch (type) {
-      case FileType.TXT:
-        this.icon = $r("app.media.encapsulation_dialog_txt");
-        break;
       case FileType.WORD:
         this.icon = $r("app.media.encapsulation_dialog_word");
         break;
-      case FileType.PPT:
-        this.icon = $r("app.media.encapsulation_dialog_ppt");
+      case FileType.IMAGE:
+        this.icon = $r("app.media.encapsulation_dialog_png");
         break;
       case FileType.EXCEL:
         this.icon = $r("app.media.encapsulation_dialog_excel");
         break;
-      case FileType.PDF:
-        this.icon = $r("app.media.encapsulation_dialog_pdf");
+      case FileType.PPT:
+        this.icon = $r("app.media.encapsulation_dialog_ppt");
         break;
       default:
-        this.icon = $r("app.media.encapsulation_dialog_txt");
+        this.icon = $r("app.media.encapsulation_dialog_png");
         break;
     }
   }
 
   private initOnlyName(name: string) {
+    this.name = name;
     let arr: string[] = name.split('.');
     switch (arr[arr.length - 1]) {
-      case FileNameSuffix.TXT:
-        this.type = FileType.TXT;
-        this.icon = $r("app.media.encapsulation_dialog_txt");
-        break;
       case FileNameSuffix.WORD:
         this.type = FileType.WORD;
         this.icon = $r("app.media.encapsulation_dialog_word");
-        break;
-      case FileNameSuffix.PDF:
-        this.type = FileType.PDF;
-        this.icon = $r("app.media.encapsulation_dialog_pdf");
         break;
       case FileNameSuffix.PPT:
         this.type = FileType.PPT;
@@ -74,30 +70,36 @@ export class FileItem {
         this.type = FileType.EXCEL;
         this.icon = $r("app.media.encapsulation_dialog_excel");
         break;
+      case FileNameSuffix.IMAGE:
+        this.type = FileType.IMAGE;
+        this.icon = $r("app.media.encapsulation_dialog_png");
+        break;
       default:
         this.type = FileType.UN_KNOWN;
-        this.icon = $r("app.media.encapsulation_dialog_txt");
+        this.icon = $r("app.media.encapsulation_dialog_png");
         break;
     }
-    for (let i = 0; i < arr.length - 1; i++) {
-      this.name += arr[i];
+  }
+
+  equal(item: FileItem): boolean {
+    if (this.name === item.name && this.type === item.type && this.size === item.size && this.time === item.time) {
+      return true;
     }
+    return false;
   }
 }
 
 export enum FileType {
   UN_KNOWN = 'UN_KNOWN',
-  PPT = 'PPT',
-  PDF = 'PDF',
-  WORD = 'Word',
-  TXT = 'TXT',
-  EXCEL = 'Excel'
+  PPT = 'ppt',
+  WORD = 'word',
+  IMAGE = 'image',
+  EXCEL = 'excel'
 }
 
 enum FileNameSuffix {
-  TXT = 'txt',
   WORD = 'doc',
-  PDF = 'pdf',
   PPT = 'ppt',
+  IMAGE = 'png',
   EXCEL = 'xls'
 }

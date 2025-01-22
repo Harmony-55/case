@@ -20,9 +20,9 @@ import { DialogTypeEnum } from '../enum/DialogTypeEnum';
 export function DialogBuilder(param: EncapsulateDialogBuilderParam) {
   Stack({ alignContent: getAlignment(param.dialogType) }) {
     Stack()
-      .width('100%')
-      .height('300%')
-      .backgroundColor(0x33000000)
+      .width($r('app.string.encapsulation_dialog_hundred_percent'))
+      .height($r('app.string.encapsulation_dialog_percent_300'))
+      .backgroundColor($r('app.color.encapsulation_dialog_color_33000000'))
       .onClick(() => {
         if (param.isModalClosedByOverlayClick) {
           param.closeDialog!();
@@ -30,8 +30,8 @@ export function DialogBuilder(param: EncapsulateDialogBuilderParam) {
       })
     param.builder.builder({ onConfirm: param.onConfirm, closeDialog: param.closeDialog, data: param.data })
 
-  }.width('100%')
-  .height('100%')
+  }.width($r('app.string.encapsulation_dialog_hundred_percent'))
+  .height($r('app.string.encapsulation_dialog_hundred_percent'))
 }
 
 function getAlignment(dialogType: DialogTypeEnum): Alignment {
