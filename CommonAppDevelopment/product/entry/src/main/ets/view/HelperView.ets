@@ -62,6 +62,11 @@ export struct HelperView {
     })
   }
 
+  aboutToDisappear(): void {
+    // 页面销毁时，加载空白页面，防止主页瀑布流源码页面显示混乱
+    getNWeb('about://blank');
+  }
+
   build() {
     Column() {
       Text('源码网页')
