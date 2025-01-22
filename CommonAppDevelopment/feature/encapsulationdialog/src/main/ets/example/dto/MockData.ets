@@ -17,14 +17,14 @@ import { FileItem } from "./FileItem";
 
 // Mock数据
 export const MEMO_DATA: FileItem[] = [
-  new FileItem('test1.txt'),
-  new FileItem('test2.pdf'),
+  new FileItem('test1.png'),
+  new FileItem('test2.ppt'),
   new FileItem('test3.doc'),
-  new FileItem('test4.ppt'),
+  new FileItem('test4.xls'),
   new FileItem('test5.xls'),
   new FileItem('test6.xls'),
   new FileItem('test7.doc'),
-  new FileItem('test8.pdf'),
+  new FileItem('test8.ppt'),
   new FileItem('test9.doc'),
-  new FileItem('test5.txt')
+  new FileItem('test5.png')
 ];

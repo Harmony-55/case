@@ -25,96 +25,125 @@ export function addFileDialogBuilder(param: DialogBuilderParam) {
 @Builder
 export function siftFileDialogBuilder(param: DialogBuilderParam) {
   Column() {
-    Text('文件类型')
-      .fontSize(24)
+    Text($r('app.string.encapsulation_dialog_file_type'))
+      .margin({
+        top: $r('app.integer.encapsulation_dialog_integer_10')
+      })
+      .fontSize($r('app.integer.encapsulation_dialog_integer_20'))
+      .fontColor(Color.Black)
     Divider()
-      .width('100%')
-      .strokeWidth('1px')
-      .color(Color.Black)
+      .margin({
+        top: $r('app.integer.encapsulation_dialog_integer_15')
+      })
+      .width($r('app.string.encapsulation_dialog_hundred_percent'))
+      .strokeWidth(1)
+      .color($r('app.color.encapsulation_dialog_color_E5E5E5'))
     Row() {
-      siftItem(param, $r("app.media.encapsulation_dialog_sift_ppt"), FileType.PPT)
-      siftItem(param, $r("app.media.encapsulation_dialog_sift_word"), FileType.WORD)
-      siftItem(param, $r("app.media.encapsulation_dialog_sift_excel"), FileType.EXCEL)
-      siftItem(param, $r("app.media.encapsulation_dialog_sift_pdf"), FileType.PDF)
-      siftItem(param, $r("app.media.encapsulation_dialog_sift_txt"), FileType.TXT)
+      siftItem(param, $r("app.media.encapsulation_dialog_ppt"), FileType.PPT)
+      siftItem(param, $r("app.media.encapsulation_dialog_png"), FileType.IMAGE)
+      siftItem(param, $r("app.media.encapsulation_dialog_word"), FileType.WORD)
+      siftItem(param, $r("app.media.encapsulation_dialog_excel"), FileType.EXCEL)
     }
-    .width('100%')
-    .layoutWeight(1)
-    .padding({ left: 20, right: 20 })
+    .width($r('app.string.encapsulation_dialog_hundred_percent'))
+    .margin({
+      top: $r('app.integer.encapsulation_dialog_integer_15')
+    })
+    .padding({
+      left: $r('app.integer.encapsulation_dialog_integer_20'),
+      right: $r('app.integer.encapsulation_dialog_integer_20')
+    })
     .justifyContent(FlexAlign.SpaceBetween)
     .alignItems(VerticalAlign.Center)
 
-    Text('清除筛选')
+    Button($r('app.string.encapsulation_dialog_clear'))
+      .backgroundColor($r('app.color.encapsulation_dialog_color_3C7CFC'))
+      .fontColor(Color.White)
+      .fontSize($r('app.integer.encapsulation_dialog_integer_18'))
+      .height($r('app.integer.encapsulation_dialog_integer_42'))
+      .width($r('app.integer.encapsulation_dialog_integer_137'))
+      .margin({
+        top: $r('app.integer.encapsulation_dialog_integer_13')
+      })
       .onClick(() => {
         param.onConfirm!(true, FileType.UN_KNOWN);
       })
-  }.width('100%')
-  .height('20%')
+  }
+  .borderRadius($r('app.integer.encapsulation_dialog_integer_10'))
+  .width($r('app.string.encapsulation_dialog_hundred_percent'))
+  .height($r('app.string.encapsulation_dialog_percent_32'))
   .backgroundColor(Color.White)
-  .padding({ top: px2vp(param.data.topHeight) })
+  .padding({
+    top: px2vp(param.data.topHeight),
+    bottom: $r('app.integer.encapsulation_dialog_integer_16')
+  })
 }
 
 @Builder
 function siftItem(param: DialogBuilderParam, icon: Resource, fileType: FileType) {
   Column({ space: 5 }) {
     Image(icon)
-      .height(30)
-      .width(30)
+      .height($r('app.integer.encapsulation_dialog_integer_48'))
+      .width($r('app.integer.encapsulation_dialog_integer_48'))
     Text(fileType)
-      .fontSize(14)
+      .fontSize($r('app.integer.encapsulation_dialog_integer_18'))
+      .fontColor(param.data.siftType === fileType ? Color.White : Color.Black)
   }
   .onClick(() => {
     param.onConfirm!(true, fileType);
   })
+  .padding($r('app.integer.encapsulation_dialog_integer_10'))
+  .borderRadius($r('app.integer.encapsulation_dialog_integer_10'))
   .backgroundColor(param.data.siftType === fileType ? Color.Green : undefined)
-  .height(60)
-  .width(60)
-  .padding({ top: 5 })
 }
 
 @Builder
 export function deleteConfirmDialogBuilder(param: DialogBuilderParam) {
   Column({ space: 8 }) {
-    Text('提示')
-      .fontSize(16)
-      .fontWeight(FontWeight.Bold)
-    Text('确认删除该文件吗？')
-      .fontSize(16)
+    Text($r('app.string.encapsulation_dialog_tips'))
+      .fontSize($r('app.integer.encapsulation_dialog_integer_24'))
+      .fontColor(Color.Black)
+      .margin({
+        top: $r('app.integer.encapsulation_dialog_integer_22')
+      })
+    Text($r('app.string.encapsulation_dialog_sure_to_delete'))
+      .fontSize($r('app.integer.encapsulation_dialog_integer_20'))
+      .fontColor($r('app.color.encapsulation_dialog_color_383838'))
+      .margin({
+        top: $r('app.integer.encapsulation_dialog_integer_26')
+      })
     Row() {
-      Button('确认')
-        .height(40)
-        .width('45%')
-        .type(ButtonType.Normal)
-        .backgroundColor(Color.White)
-        .fontColor('#FFFF0000')
+      Button($r('app.string.encapsulation_dialog_ok'))
+        .width($r('app.integer.encapsulation_dialog_integer_88'))
+        .height($r('app.integer.encapsulation_dialog_integer_42'))
+        .backgroundColor($r('app.color.encapsulation_dialog_color_3C7CFC'))
+        .fontColor(Color.White)
+        .borderRadius($r('app.integer.encapsulation_dialog_integer_30'))
         .onClick(() => {
           param.onConfirm!(true);
         })
-      Divider()
-        .width('2px')
-        .height(24)
-        .color(Color.Gray)
-      Button('取消')
-        .height(40)
-        .width('45%')
-        .type(ButtonType.Normal)
+
+      Button($r('app.string.encapsulation_dialog_cancel'))
+        .width($r('app.integer.encapsulation_dialog_integer_88'))
+        .height($r('app.integer.encapsulation_dialog_integer_42'))
+        .fontColor(Color.Black)
         .backgroundColor(Color.White)
-        .fontColor('#FF0A59F7')
+        .borderRadius($r('app.integer.encapsulation_dialog_integer_30'))
+        .fontColor(Color.Black)
+        .margin({
+          left: $r('app.integer.encapsulation_dialog_integer_40')
+        })
         .onClick(() => {
           param.closeDialog!();
         })
     }
-    .height(64)
-    .width('100%')
-    .padding(16)
-    .alignItems(VerticalAlign.Center)
-    .justifyContent(FlexAlign.SpaceAround)
+    .margin({ top: $r('app.integer.encapsulation_dialog_integer_25') })
+    .width($r('app.string.encapsulation_dialog_hundred_percent'))
+    .justifyContent(FlexAlign.Center)
   }
   .backgroundColor(Color.White)
-  .width(356)
-  .height(187)
-  .borderRadius(20)
-  .justifyContent(FlexAlign.SpaceAround)
+  .width($r('app.integer.encapsulation_dialog_integer_340'))
+  .height($r('app.integer.encapsulation_dialog_integer_200'))
+  .borderRadius($r('app.integer.encapsulation_dialog_integer_20'))
 }
 
 @Builder
@@ -124,36 +153,45 @@ export function fileInfoDialogBuilder(param: DialogBuilderParam) {
       // 关闭按钮
       Button({ type: ButtonType.Circle, stateEffect: true }) {
         Image($r("app.media.encapsulation_dialog_close_button"))
-          .width(20)
-          .height(20)
+          .width($r('app.integer.encapsulation_dialog_integer_32'))
+          .height($r('app.integer.encapsulation_dialog_integer_32'))
       }
-      .backgroundColor('#fefefe')
-      .width(20)
-      .height(20)
-      .margin({ left: 300 })
+      .backgroundColor($r('app.color.encapsulation_dialog_color_FEFEFE'))
+      .width($r('app.integer.encapsulation_dialog_integer_20'))
+      .height($r('app.integer.encapsulation_dialog_integer_20'))
+      .margin({ left: $r('app.integer.encapsulation_dialog_integer_300') })
       .onClick(() => {
         param.closeDialog!();
       })
-    }.margin({ top: 10 })
+    }.margin({ top: $r('app.integer.encapsulation_dialog_integer_25') })
 
-    Column({ space: 10 }) {
+    Column() {
       Image(param.data.icon)
-        .width(100)
-        .height(100)
+        .width($r('app.integer.encapsulation_dialog_integer_100'))
+        .height($r('app.integer.encapsulation_dialog_integer_100'))
       Text(param.data.name)
-        .fontSize(16)
-      Text('文件类型：' + param.data.type)
-        .fontSize(14)
-      Text('文件大小：25kb')
-        .fontSize(14)
-      Text('更新日期：' + new Date().toString())
-        .fontSize(10)
-        .margin({ top: 20 })
+        .fontColor(Color.Black)
+        .fontSize($r('app.integer.encapsulation_dialog_integer_18'))
+        .margin({ top: $r('app.integer.encapsulation_dialog_integer_23') })
+      Text($r('app.string.encapsulation_dialog_file_type_', param.data.type))
+        .fontColor(Color.Black)
+        .fontSize($r('app.integer.encapsulation_dialog_integer_16'))
+        .margin({ top: $r('app.integer.encapsulation_dialog_integer_30') })
+      Text($r('app.string.encapsulation_dialog_file_size_', param.data.size))
+        .fontColor(Color.Black)
+        .fontSize($r('app.integer.encapsulation_dialog_integer_16'))
+        .margin({ top: $r('app.integer.encapsulation_dialog_integer_8') })
+      Text($r('app.string.encapsulation_dialog_file_update_time_', param.data.time))
+        .fontSize($r('app.integer.encapsulation_dialog_integer_14'))
+        .fontColor($r('app.color.encapsulation_dialog_color_A6A6A6'))
+        .margin({ top: $r('app.integer.encapsulation_dialog_integer_20') })
     }
-    .alignItems(HorizontalAlign.Center)
     .layoutWeight(1)
-  }.width('100%')
-  .height('40%')
+  }.width($r('app.string.encapsulation_dialog_hundred_percent'))
+  .height($r('app.string.encapsulation_dialog_percent_40'))
   .backgroundColor(Color.White)
-  .borderRadius({ topLeft: 20, topRight: 20 })
+  .borderRadius({
+    topLeft: $r('app.integer.encapsulation_dialog_integer_10'),
+    topRight: $r('app.integer.encapsulation_dialog_integer_10')
+  })
 }
