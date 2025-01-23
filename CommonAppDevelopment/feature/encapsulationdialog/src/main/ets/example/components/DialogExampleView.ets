@@ -15,7 +15,6 @@
 
 import { FileItem, FileType } from '../dto/FileItem';
 import { MEMO_DATA } from '../dto/MockData';
-import { ListExchangeCtrl } from '../util/ListExchangeCtrl';
 import { DialogUtil } from '../../dialog/util/DialogUtil';
 import {
   addFileDialogBuilder,
@@ -52,6 +51,7 @@ export struct DialogExampleView {
         Image($r("app.media.encapsulation_dialog_add"))
           .width($r("app.string.encapsulation_dialog_add_icon_size"))
           .height($r("app.string.encapsulation_dialog_add_icon_size"))
+          .id("add_file_button")
           .onClick(() => {
             this.addFile();
           })
@@ -65,6 +65,7 @@ export struct DialogExampleView {
           .width($r("app.string.encapsulation_dialog_sift_icon_size"))
           .height($r("app.string.encapsulation_dialog_sift_icon_size"))
           .fillColor(this.siftFileType !== FileType.UN_KNOWN ? Color.Green : undefined)
+          .id("sift_button")
           .onClick(() => {
             this.siftFile();
           })
@@ -85,7 +86,7 @@ export struct DialogExampleView {
             ListItem() {
               FileItemComponent({
                 fileItem: item,
-              })
+              }).id("file_item")
             }
             .bindContextMenu(this.popupBuilder, ResponseType.LongPress,
               {
@@ -123,6 +124,7 @@ export struct DialogExampleView {
     }.width($r('app.string.encapsulation_dialog_hundred_percent'))
     .height($r('app.string.encapsulation_dialog_hundred_percent'))
     .backgroundColor($r('app.color.encapsulation_dialog_color_F5F7FA'))
+    .padding({ top: px2vp(this.avoidAreaTop) })
   }
 
   @Builder
@@ -131,7 +133,6 @@ export struct DialogExampleView {
       Text($r('app.string.encapsulation_dialog_detail'))
         .fontColor($r('app.color.encapsulation_dialog_color_383838'))
         .fontSize($r('app.integer.encapsulation_dialog_integer_20'))
-        // .backgroundColor($r('app.color.encapsulation_dialog_color_F7F7F7'))
         .textAlign(TextAlign.Center)
         .onClick(() => {
           this.showFileInfo(this.currentListItem);
@@ -146,11 +147,9 @@ export struct DialogExampleView {
           this.deleteFile(this.currentListItem);
         })
         .textAlign(TextAlign.Center)
-        // .backgroundColor($r('app.color.encapsulation_dialog_color_F7F7F7'))
         .width($r('app.string.ohos_global_state_dialog_hundred_percent'))
         .layoutWeight(1)
     }
-    // .backgroundColor($r('app.color.encapsulation_dialog_color_F7F7F7'))
     .width($r('app.integer.encapsulation_dialog_integer_155'))
     .height($r('app.integer.encapsulation_dialog_integer_96'))
   }
@@ -193,7 +192,7 @@ export struct DialogExampleView {
       dialogType: DialogTypeEnum.CENTER,
       dialogBuilderParam: {
         onConfirm: (isCloseDialog?: boolean, data?: ESObject) => {
-          this.fileList.push(data as FileItem);
+          this.fileList.unshift(data as FileItem);
         }
       }
     });
@@ -238,6 +237,7 @@ export struct FileItemComponent {
           .fontSize($r('app.integer.encapsulation_dialog_integer_15'))
           .fontWeight(400)
           .textAlign(TextAlign.Start)
+          .id("file_name")
 
         Text(this.fileItem.time)
           .fontSize($r('app.integer.encapsulation_dialog_integer_13'))

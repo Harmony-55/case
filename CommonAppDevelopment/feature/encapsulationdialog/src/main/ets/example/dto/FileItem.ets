@@ -18,8 +18,8 @@ export class FileItem {
   name: string = '';
   type: FileType = FileType.UN_KNOWN;
   icon: Resource = $r("app.media.encapsulation_dialog_png");
-  size: string = '';
-  time: string = '';
+  size: string = (Math.random() * 10).toFixed(1) + 'MB';
+  time: string = Date.now().toString();
   isSelected: boolean = false;
 
   constructor(name: string, type?: FileType) {
@@ -28,8 +28,6 @@ export class FileItem {
     } else {
       this.initByNameAndType(name, type);
     }
-    this.size = (Math.random() * 10).toFixed(1) + 'MB';
-    this.time = "2025.01.20";
   }
 
   private initByNameAndType(name: string, type: FileType) {
