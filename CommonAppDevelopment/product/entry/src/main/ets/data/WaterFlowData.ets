@@ -178,4 +178,5 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.deal_stride_solution'), '解决相机预览花屏案例', 'dealstridesolution/DealStrideSolution', '性能示例', 176, 2),
   new SceneModuleInfo($r('app.media.video_trimmer'), '视频下载保存及剪辑压缩上传', 'videotrimmer/VideoTrimmer', '其他', 177, 3),
   new SceneModuleInfo($r("app.media.encapsulation_dialog"), '弹窗封装', 'encapsulationdialog/DialogExample', 'UI布局', 178, 5, $r("app.media.encapsulation_dialog")),
+  new SceneModuleInfo($r('app.media.smart_fill'), '智能填充案例', 'smartfill/SmartFillComponent', '其他', 179, 2)
 ]
