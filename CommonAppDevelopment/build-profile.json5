@@ -745,6 +745,10 @@
     {
       "name": "dealstridesolution",
       "srcPath": "./feature/dealstridesolution",
+    },
+    {
+      "name": "videotrimmer",
+      "srcPath": "./feature/videotrimmer"
     }
   ]
 }
