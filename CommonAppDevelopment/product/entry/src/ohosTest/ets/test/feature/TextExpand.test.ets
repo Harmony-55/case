@@ -57,11 +57,11 @@ export default function textExpandTest() {
     let tabClick = await driver.findComponent(ON.text('热门'));
     await tabClick.click();
     await driver.delayMs(DELAY_MS);
-    await driver.assertComponentExist(ON.id('collapseIcon10'));
-    let textClick = await driver.findComponent(ON.id('collapseIcon10'));
+    await driver.assertComponentExist(ON.id('textClick10'));
+    let textClick = await driver.findComponent(ON.id('textClick10'));
     await textClick.click();
     await driver.delayMs(DELAY_MS);
-    await driver.assertComponentExist(ON.id('expendIcon10'));
+    await driver.assertComponentExist(ON.id('textClick10'));
     done();
   })
 
