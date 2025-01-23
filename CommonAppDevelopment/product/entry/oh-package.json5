@@ -339,5 +339,7 @@
     "videotrimmer": "file:../../feature/videotrimmer",
     // 弹窗封装
     "encapsulationdialog": "file:../../feature/encapsulationdialog",
+    // 智能填充案例
+    "smartfill": "file:../../feature/smartfill"
   }
 }
