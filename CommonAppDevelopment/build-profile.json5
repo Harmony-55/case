@@ -723,6 +723,10 @@
       "srcPath": "./feature/networkstatusobserver"
     },
     {
+      "name": "videotrimmer",
+      "srcPath": "./feature/videotrimmer"
+    },
+    {
       "name": "multiplescreening",
       "srcPath": "./feature/multiplescreening"
     },
