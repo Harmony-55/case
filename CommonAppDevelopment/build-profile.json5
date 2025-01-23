@@ -740,7 +740,11 @@
     },
     {
       "name": "multicolumndisplay",
-      "srcPath": "./feature/multicolumndisplay"
+      "srcPath": "./feature/multicolumndisplay",
+    },
+    {
+      "name": "dealstridesolution",
+      "srcPath": "./feature/dealstridesolution",
     }
   ]
 }
