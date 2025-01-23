@@ -148,11 +148,14 @@ import nativeEmbedTest from './feature/NativeEmbed.test';
 import sideSlipInterceptTest from './feature/SideSlipIntercept.test';
 import transitionAnimationTest from './feature/TransitionAnimation.test';
 import dealStrideSolutionTest from './feature/DealStrideSolution.test';
+import videoTrimmerTest from './feature/VideoTrimmer.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  // 视频下载保存及剪辑压缩上传(测试前需参照feature模块readme配置http服务器，并修改VideoTrimmer.test.ets文件中server_url的地址)
+  videoTrimmerTest();
   // 解决相机预览花屏案例
   dealStrideSolutionTest();
   // 短视频切换
