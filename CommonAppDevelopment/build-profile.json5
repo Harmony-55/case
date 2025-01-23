@@ -749,6 +749,10 @@
     {
       "name": "videotrimmer",
       "srcPath": "./feature/videotrimmer"
-    }
+    },
+    {
+      "name": "encapsulationdialog",
+      "srcPath": "./feature/encapsulationdialog",
+    },
   ]
 }
