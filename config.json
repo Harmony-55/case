@@ -13,6 +13,20 @@
         },
         "repositoriesInfoList": [
           {
+            "name": "封装弹窗",
+            "id": "178",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/encapsulation_dialog.gif",
+            "description": "本示例介绍如何封装弹窗，以及如何使用这种封装后的弹窗",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/encapsulationdialog",
+              "caseRepositoriesInfo": "",
+              "insertCode": "DialogExampleView()",
+              "importCode": "import { DialogExampleView } from 'encapsulationdialog';",
+              "codeAnnotation": "/**\n       * 功能描述：使用WaterFlow组件展示多列不同数据，通过设置sections属性来配置不同数据的列间距、行间距等信息。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/multicolumndisplay/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
             "name": "多段混合数据展示案例",
             "id": "175",
             "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/multi_column_display.gif",
@@ -1179,6 +1193,20 @@
           "typeDetail": ""
         },
         "repositoriesInfoList": [
+          {
+            "name": "视频下载保存及剪辑压缩上传",
+            "id": "177",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/video_trimmer.gif",
+            "description": "本示例主要介绍从网上下载视频到相册，以及从相册中选择视频进行剪辑、压缩、以及上传到服务器进行保存。从相册中选择一个视频保存到沙箱中，再使用FFmpeg命令对沙箱中的视频进行压缩、剪辑。最后使用request.agent将剪辑后的视频上传到服务器进行保存。主要用于在平台上发布视频。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/videotrimmer/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "VideoTrimmerHomePage()",
+              "importCode": "import { VideoTrimmerHomePage } from 'videotrimmer';",
+              "codeAnnotation": "/**\n       * 功能描述：通过MP4Parser的ffmpegCmd方法截取视频的首页图片以及对某一个时间段的视频进行截取、压缩，并通过request.agent将剪辑后的视频保存到服务器。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/videotrimmer/README.md\n       */",
+              "napi": false
+            }
+          },
           {
             "name": "数据库版本升级案例",
             "id": "74",

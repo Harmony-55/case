@@ -747,6 +747,14 @@
       "srcPath": "./feature/dealstridesolution",
     },
     {
+      "name": "videotrimmer",
+      "srcPath": "./feature/videotrimmer"
+    },
+    {
+      "name": "encapsulationdialog",
+      "srcPath": "./feature/encapsulationdialog",
+    },
+    {
       "name": "smartfill",
       "srcPath": "./feature/smartfill",
     }

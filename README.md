@@ -105,6 +105,18 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/functional_scenes.gif" width="200">
 
 **下面是详细的案例列表：**
+#### 178.弹窗封装（2025/01/23更新）
+
+本示例介绍如何封装弹窗，以及如何使用这种封装后的弹窗
+[详细说明文档](./CommonAppDevelopment/feature/encapsulationdialog/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/encapsulation_dialog.gif" width="200">
+
+#### 177.视频下载保存及剪辑压缩上传（2025/01/23更新）
+
+本示例主要介绍从网上下载视频到相册，以及从相册中选择视频进行剪辑、压缩、以及上传到服务器进行保存。从相册中选择一个视频保存到沙箱中，再使用FFmpeg命令对沙箱中的视频进行压缩、剪辑。最后使用[request.agent](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-request-V5#requestagentcreate10)将剪辑后的视频上传到服务器进行保存。
+[详细说明文档](./CommonAppDevelopment/feature/videotrimmer/README.md)
+
 
 #### 178.人脸指纹解锁案例（2025/01/23更新）
 
