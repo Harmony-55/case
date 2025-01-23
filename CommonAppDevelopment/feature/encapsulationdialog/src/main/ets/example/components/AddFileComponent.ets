@@ -51,10 +51,10 @@ export struct AddFileComponent {
       Row() {
         Text($r('app.string.encapsulation_dialog_file_type_',""))
           .fontSize($r('app.integer.encapsulation_dialog_integer_18'))
-        Select([{ value: FileType.IMAGE },
+        Select([{ value: FileType.PPT },
           { value: FileType.WORD },
           { value: FileType.EXCEL },
-          { value: FileType.PPT }])
+          { value: FileType.IMAGE }])
           .selected(0)
           .value(FileType.WORD)
           .font({ size: $r('app.integer.encapsulation_dialog_integer_14'), weight: 500 })

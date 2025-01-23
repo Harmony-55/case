@@ -173,10 +173,6 @@ export struct AddFileComponent {
    |---|---dto
    |---|---|---FileItem.ets
    |---|---|---MockData.ets
-   |---|---util
-   |---|---|---AttributeModifier.ets
-   |---|---|---ListExchangeCtrl.ets
-   |---|---|---Logger.ets
    |---FeatureComponent.ets                             // 案例视图入口
    ```
 

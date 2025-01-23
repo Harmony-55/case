@@ -155,6 +155,7 @@ export function fileInfoDialogBuilder(param: DialogBuilderParam) {
         Image($r("app.media.encapsulation_dialog_close_button"))
           .width($r('app.integer.encapsulation_dialog_integer_32'))
           .height($r('app.integer.encapsulation_dialog_integer_32'))
+          .id("close_button")
       }
       .backgroundColor($r('app.color.encapsulation_dialog_color_FEFEFE'))
       .width($r('app.integer.encapsulation_dialog_integer_20'))

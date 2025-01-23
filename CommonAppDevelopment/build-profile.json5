@@ -43,7 +43,21 @@
         "name": "release"
       }
     ],
-    "signingConfigs": []
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "/Users/lvnanqing/.ohos/config/default_CommonAppDevelopment_VDYoP1elluBFPP3v7uc12MZiAo1M1s6yUKG6K1h5W5E=.cer",
+          "storePassword": "0000001B8DD152088D25E85910DB007A237E462D05C95CF0E73720A5F0E88FCF8C9E7645A118A036D7DC97",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001B8724A16BAA6574DD17AA3295A24E14BF3F2F473D0E8B99983EB75A4E2775E25A8AF3BD4CCBB8FA",
+          "profile": "/Users/lvnanqing/.ohos/config/default_CommonAppDevelopment_VDYoP1elluBFPP3v7uc12MZiAo1M1s6yUKG6K1h5W5E=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "/Users/lvnanqing/.ohos/config/default_CommonAppDevelopment_VDYoP1elluBFPP3v7uc12MZiAo1M1s6yUKG6K1h5W5E=.p12"
+        }
+      }
+    ]
   },
   "modules": [
     {
