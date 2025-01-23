@@ -55,7 +55,7 @@
    }
    ```
 
-2. 按照不同列数数据的出现顺序将分组信息存放到数组中。[源码参考](build-profile.json5)
+2. 按照不同列数数据的出现顺序将分组信息存放到数组中。[源码参考](./src/main/ets/components/MultiColumnDisplayPage.ets)
 
    ```ts
    aboutToAppear() {
@@ -79,7 +79,7 @@
    }
    ```
 
-3. 使用WaterFlow组件构造页面，根据id构建不同的组件。[源码参考](./src/main/ets/components/WaterFlowComponent.ets)
+3. 使用WaterFlow组件构造页面，根据id构建不同的组件。[源码参考](./src/main/ets/components/MultiColumnDisplayPage.ets)
 
    ```ts
    WaterFlow({ scroller: this.scroller, sections: this.sections }) {

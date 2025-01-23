@@ -332,6 +332,8 @@
     // 3D立方体旋转轮播实现案例
     "cuberotateanimation": "file:../../feature/cuberotateanimation",
     // 多段混合数据展示案例
-    "multicolumndisplay": "file:../../feature/multicolumndisplay"
+    "multicolumndisplay": "file:../../feature/multicolumndisplay",
+    // 解决相机预览花屏案例
+    "dealstridesolution": "file:../../feature/dealstridesolution"
   }
 }

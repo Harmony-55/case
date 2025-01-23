@@ -1154,6 +1154,22 @@
               "napi": false
             }
           }
+        ],
+        "repositoriesInfoList": [
+          {
+            "name": "解决相机预览花屏案例",
+            "id": "176",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/deal_stride_solution.gif",
+            "description": "本示例用于开发者在使用相机服务时，如果仅用于预览流展示，通常使用XComponent组件实现，如果需要获取每帧图像做二次处理（例如获取每帧图像完成二维码识别或人脸识别场景），可以通过ImageReceiver中imageArrival事件监听预览流每帧数据，解析图像内容。在解析图像内容时，如果未考虑stride，直接通过使用width*height读取图像内容去解析图像，会导致相机预览异常，从而出现相机预览花屏的现象。当预览流图像stride与width不一致时，需要对stride进行无效像素的去除处理。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/dealstridesolution/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "DealStrideSolutionComponent()",
+              "importCode": "import { DealStrideSolutionComponent } from 'dealstridesolution';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例用于开发者在使用相机服务时，如果仅用于预览流展示，通常使用XComponent组件实现，如果需要获取每帧图像做二次处理（例如获取每帧图像完成二维码识别或人脸识别场景），可以通过ImageReceiver中imageArrival事件监听预览流每帧数据，解析图像内容。在解析图像内容时，如果未考虑stride，直接通过使用width*height读取图像内容去解析图像，会导致相机预览异常，从而出现相机预览花屏的现象。当预览流图像stride与width不一致时，需要对stride进行无效像素的去除处理。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/feature/dealstridesolution/README.md\n       */",
+              "napi": false
+            }
+          }
         ]
       },
       {
