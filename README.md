@@ -106,6 +106,13 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 **下面是详细的案例列表：**
 
+#### 178.人脸指纹解锁案例（2025/01/23更新）
+
+本示例介绍了使用[智能填充](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V13/scenario-fusion-introduction-to-smart-fill-V13)自动补充表单的功能。
+该场景多用于需要使用多个填充相同表单的场景。[详细说明文档](./CommonAppDevelopment/feature/smartfill/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/smart_fill.gif" width="200">
+
 #### 176.解决相机预览花屏案例（2025/01/21更新）
 
 本示例用于开发者在[使用相机服务](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/camera-kit-V5)时，如果仅用于预览流展示，通常使用[XComponent](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-basic-components-xcomponent-V5)组件实现，如果需要获取每帧图像做二次处理（例如获取每帧图像完成二维码识别或人脸识别场景），可以通过[ImageReceiver](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-image-V5#imagereceiver9)中imageArrival事件监听预览流每帧数据，解析图像内容。在解析图像内容时，如果未考虑stride，直接通过使用width*height读取图像内容去解析图像，会导致相机预览异常，从而出现相机预览花屏的现象。当预览流图像stride与width不一致时，需要对stride进行无效像素的去除处理。[详细说明文档](./CommonAppDevelopment/feature/dealstridesolution/README.md)

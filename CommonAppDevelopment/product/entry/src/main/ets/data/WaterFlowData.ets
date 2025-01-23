@@ -175,5 +175,6 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.face_and_finger_print_unlocking'), '人脸指纹解锁案例', 'faceandfingerprintunlocking/FaceAndFingerprintUnlockingComponent', '其他', 173, 2),
   new SceneModuleInfo($r('app.media.cube_rotate_animation'), '3D立方体旋转轮播实现案例', 'cuberotateanimation/CubeRotateAnimationPage', '动效', 174, 2),
   new SceneModuleInfo($r('app.media.multi_column_display'), ' 多段混合数据展示', 'multicolumndisplay/MultiColumnDisplayPage', 'UI布局', 175, 1),
-  new SceneModuleInfo($r('app.media.deal_stride_solution'), '解决相机预览花屏案例', 'dealstridesolution/DealStrideSolution', '性能示例', 176, 2)
+  new SceneModuleInfo($r('app.media.deal_stride_solution'), '解决相机预览花屏案例', 'dealstridesolution/DealStrideSolution', '性能示例', 176, 2),
+  new SceneModuleInfo($r('app.media.smart_fill'), '智能填充案例', 'smartfill/SmartFillComponent', '其他', 178, 2)
 ]

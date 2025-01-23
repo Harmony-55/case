@@ -183,7 +183,8 @@
           "faceandfingerprintunlocking",
           "cuberotateanimation",
           "multicolumndisplay",
-          "dealstridesolution"
+          "dealstridesolution",
+          "smartfill"
         ]
       }
     }
