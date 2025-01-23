@@ -139,6 +139,10 @@
     {
       "name": "privacy_agreement_dialog_refuse",
       "value": "不同意"
+    },
+    {
+      "name": "entry_quick_share",
+      "value": "分享一下"
     }
   ]
 }

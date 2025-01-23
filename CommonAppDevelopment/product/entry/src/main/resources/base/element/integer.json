@@ -81,6 +81,10 @@
       "value": 40
     },
     {
+      "name": "readme_sheet_button_margin",
+      "value": 10
+    },
+    {
       "name": "readme_sheet_cancel_image_width",
       "value": 20
     },
@@ -89,8 +93,16 @@
       "value": 17
     },
     {
+      "name": "readme_sheet_padding_top_bottom",
+      "value": 5
+    },
+    {
       "name": "readme_sheet_margin",
       "value": 16
+    },
+    {
+      "name": "readme_sheet_margin_bottom",
+      "value": 5
     },
     {
       "name": "nav_destination_padding_bottom",
