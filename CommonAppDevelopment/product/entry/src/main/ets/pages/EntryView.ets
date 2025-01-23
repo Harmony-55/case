@@ -13,18 +13,18 @@
  * limitations under the License.
  */
 import { SearchComponent } from 'searchcomponent/Index';
-import { DynamicsRouter, NavMode, FoldableRouter } from 'routermodule/Index';
+import { DynamicsRouter, FoldableRouter, NavMode } from 'routermodule/Index';
 import { FunctionalScenes, SceneModuleInfo } from 'functionalscenes/Index';
 import { createNWeb, GlobalStateDialog, GlobalStateDialogManager } from 'utils/Index';
 import { waterFlowData } from '../data/WaterFlowData';
 import { HelperView } from '../view/HelperView';
 import { HomePageSwiper } from '../view/HomePageSwiper';
 import { display, promptAction, window } from '@kit.ArkUI';
-import { emitter } from '@kit.BasicServicesKit';
-import { deviceInfo } from '@kit.BasicServicesKit';
+import { deviceInfo, emitter } from '@kit.BasicServicesKit';
 import { common } from '@kit.AbilityKit';
 import { BreakpointConstants } from '../common/breakpoint/BreakpointConstants';
 import { HelperConstants } from '../constants/HelperConstants';
+import { ShareButton } from 'sharebutton';
 
 const CANCEL_ROUTE_TITLE: string[] =
   ['mediafullscreen/MediaFullScreen', 'fitfordarkmode/FitForDarkMode',
@@ -45,7 +45,7 @@ const NO_NEED_PULL_UP_KEYBOARD: string[] = ['miniplayeranimation/MiniPlayerAnima
 export const FULL_SCREEN_ROUTE = ['foldablescreencases/MusicPlayerPage', 'mediafullscreen/MediaFullScreen',
   'multimodaltransion/HalfModalWindow', 'customscan/CustomScanPage', 'videocache/VideoCacheView',
   'videoscreendirectionswitching/VideoScreenDirectionSwitching', 'collapsemenu/ArticleWebComponent',
-  'bluetooth/HeartRate', 'videocreategif/VideoPlayPage']; // 需要全屏的路由信息
+  'bluetooth/HeartRate', 'videocreategif/VideoPlayPage', "sharebutton/MockSharePage"]; // 需要全屏的路由信息
 
 const FULL_SCREEN_COMPONENT: string[] = ['danmakuplayer/DanmakuVideoDemo', 'toolbox/ToolBoxComponent'];
 
@@ -53,6 +53,8 @@ const LAYOUT_WEIGHT: number = 1; // layoutWeight值
 let storage = LocalStorage.getShared(); // 从卡片处点击时获取的LocalStorage
 const PRIVACY_AGREEMENT = '隐私协议';
 const USER_AGREEMENT = '用户协议';
+const AGC_APP_LINK = "https://appgallery.huawei.com/app/detail?id=com.north.cases"
+const SHARE_TITLE = getContext().resourceManager.getStringSync($r("app.string.EntryAbility_label"));
 
 @Entry(storage)
   // 获取从卡片处点击时的LocalStorage，用于跳转具体案例名称
@@ -85,6 +87,7 @@ struct EntryView {
   private readonly miniPlayerAnimationPage: string = 'miniplayeranimation/MiniPlayerAnimation';
   private readonly bottomDrawerSlideCase: string = 'bottomdrawerslidecase/BottomDrawerSlideCase';
   private readonly loginPage: string = 'multimodaltransion/HalfModalWindow';
+  private readonly sharePage: string = "sharebutton/MockSharePage";
   private readonly navdestinationdialog: string = "navdestinationdialog/CommentDialog";
   private readonly keyboardAvoid: string = 'keyboardAvoid/KeyboardAvoid';
   private readonly verifyCode: string = 'verifycode/VerifyCodeView';
@@ -99,7 +102,6 @@ struct EntryView {
   private readonly EXIT_PRESS_BACK_DURATION: number = 1000; // 两次侧滑事件间隔时长
   private readonly OPEN_EMULATOR_TOAST_DURATION: number = 2000; // 模拟器打开应用toast提示时长
   private isFoldable: boolean = false; // 是否为折叠屏
-
 
   aboutToAppear(): void {
     this.onWindowSizeChange();
@@ -320,7 +322,7 @@ struct EntryView {
       })
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
-    } else if (this.navdestinationdialog === name) {
+    } else if (this.navdestinationdialog === name || this.sharePage === name) {
       // navdestinationdialog需要设置成dialog
       NavDestination() {
         // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
@@ -559,6 +561,15 @@ struct EntryView {
                   FoldableRouter.pushUri('privacyagreement/PrivacyAgreementComponent', '');
                 })
               })
+            ShareButton({
+              url: AGC_APP_LINK,
+              linkTitle: SHARE_TITLE
+            }) {
+              Button($r('app.string.entry_quick_share'))
+                .width('100%')
+                .backgroundColor(Color.White)
+                .fontColor(Color.Black)
+            }
           }
 
           Text($r('app.string.cases_version_number'))
