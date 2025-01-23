@@ -46,8 +46,10 @@ export default function photoPickAndSaveTest() {
     await driver.assertComponentExist(ON.type('Button').text('允许'));
     await driver.delayMs(500);
     const permission = await driver.findComponent(ON.type('Button').text('允许'));
-    await permission.click();
-    await driver.delayMs(500);
+    if (permission !== null && permission !== undefined) {
+      await permission!.click();
+      await driver.delayMs(1000);
+    }
     await driver.assertComponentExist(ON.text('图片下载成功')); // 通过断言是否弹出‘图片下载到图库成功’弹窗来验证
     await driver.delayMs(500);
     done();
