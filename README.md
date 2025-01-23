@@ -111,7 +111,7 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/share_button.gif" width="200">
 
-#### 179.人脸指纹解锁案例（2025/01/23更新）
+#### 179.智能填充案例（2025/01/23更新）
 
 本示例介绍了使用[智能填充](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V13/scenario-fusion-introduction-to-smart-fill-V13)自动补充表单的功能。
 该场景多用于需要使用多个填充相同表单的场景。[详细说明文档](./CommonAppDevelopment/feature/smartfill/README.md)
