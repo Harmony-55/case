@@ -105,6 +105,19 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/functional_scenes.gif" width="200">
 
 **下面是详细的案例列表：**
+#### 180.分享二维码按钮案例（2025/01/22更新）
+
+本示例介绍如何在应用中，通过url自动生成二维码，并通过Share Kit的接口拉起系统分享。[详细说明文档](./CommonAppDevelopment/feature/sharebutton/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/share_button.gif" width="200">
+
+#### 179.人脸指纹解锁案例（2025/01/23更新）
+
+本示例介绍了使用[智能填充](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V13/scenario-fusion-introduction-to-smart-fill-V13)自动补充表单的功能。
+该场景多用于需要使用多个填充相同表单的场景。[详细说明文档](./CommonAppDevelopment/feature/smartfill/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/smart_fill.gif" width="200">
+
 #### 178.弹窗封装（2025/01/23更新）
 
 本示例介绍如何封装弹窗，以及如何使用这种封装后的弹窗
@@ -117,13 +130,7 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 本示例主要介绍从网上下载视频到相册，以及从相册中选择视频进行剪辑、压缩、以及上传到服务器进行保存。从相册中选择一个视频保存到沙箱中，再使用FFmpeg命令对沙箱中的视频进行压缩、剪辑。最后使用[request.agent](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-request-V5#requestagentcreate10)将剪辑后的视频上传到服务器进行保存。
 [详细说明文档](./CommonAppDevelopment/feature/videotrimmer/README.md)
 
-
-#### 178.人脸指纹解锁案例（2025/01/23更新）
-
-本示例介绍了使用[智能填充](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V13/scenario-fusion-introduction-to-smart-fill-V13)自动补充表单的功能。
-该场景多用于需要使用多个填充相同表单的场景。[详细说明文档](./CommonAppDevelopment/feature/smartfill/README.md)
-
-<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/smart_fill.gif" width="200">
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/video_trimmer.gif" width="200">
 
 #### 176.解决相机预览花屏案例（2025/01/21更新）
 
@@ -1137,7 +1144,7 @@ AKI提供了极简语法糖使用方式，一行代码完成JS与C/C++的无障�
 
 #### 7.图片缩放效果实现（0127更新）
 
-本模块基于Image组件实现了简单的图片预览功能，支持双指捏合等效果。图片预览方案可参考此[详细说明文档](./CommonAppDevelopment/feature/imageviewer/README.md)。
+本模块基于Image组件实现了简单的图片预览功能，支持双指捏合等效果。图片预览方案可参考此[详细说明文档](./CommonAppDevelopment/feature/imageviewer/README_PREVIEW_IMAGE.md)。
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/picturepreview_example.gif" width="200">
 
@@ -1334,7 +1341,8 @@ TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不�
    |   |---limitedheightbottomdialog         // 限制高度底部弹窗
    |   |---faceandfingerprintunlocking       // 人脸指纹解锁案例
    |   |---cuberotateanimation               // 3D立方体旋转轮播实现案例
-   |   |---multicolumndisplay               // 多段混合数据展示案例
+   |   |---multicolumndisplay                // 多段混合数据展示案例
+   |   |---sharebutton                       // 分享二维码按钮案例
    |---libs
    |---product 
    |   |---entry                             // 产品定制层-应用入口
