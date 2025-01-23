@@ -177,5 +177,5 @@ export const waterFlowData: SceneModuleInfo[] = [
   new SceneModuleInfo($r('app.media.multi_column_display'), ' 多段混合数据展示', 'multicolumndisplay/MultiColumnDisplayPage', 'UI布局', 175, 1),
   new SceneModuleInfo($r('app.media.deal_stride_solution'), '解决相机预览花屏案例', 'dealstridesolution/DealStrideSolution', '性能示例', 176, 2),
   new SceneModuleInfo($r('app.media.video_trimmer'), '视频下载保存及剪辑压缩上传', 'videotrimmer/VideoTrimmer', '其他', 177, 3),
-  new SceneModuleInfo($r('app.media.limited_height_bottom_dialog'), '弹窗封装', 'encapsulationdialog/DialogExampleView', 'UI布局', 173, 5, $r("app.media.limited_height_bottom_dialog")),
+  new SceneModuleInfo($r("app.media.encapsulation_dialog"), '弹窗封装', 'encapsulationdialog/DialogExample', 'UI布局', 178, 5, $r("app.media.encapsulation_dialog")),
 ]
