@@ -1,4 +1,7 @@
 import { MeasureText } from '@kit.ArkUI';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let context = getContext(this);
 
 export class TextUtils {
   /**
@@ -11,7 +14,8 @@ export class TextUtils {
    * @param lastSpan   展开收起按钮
    * @returns          短段落字符串
    */
-  public static getShortText(text: string, fontSize: Resource, maxLines: number, textWidth: number | Resource,
+  public static getShortText(text: string, fontSize: Resource | number | string, maxLines: number,
+    textWidth: string | number | Resource,
     suffix: string, lastSpan: string): string {
     const minLinesTextSize: SizeOptions = MeasureText.measureTextSize({
       textContent: text,
@@ -55,6 +59,21 @@ export class TextUtils {
         break;
       }
     }
-    return text.substring(0, cursor) + suffix;
+    // 这里由于添加空格 所以cursor需要减1
+    return text.substring(0, cursor - 1) + suffix + '  ';
+  }
+
+  public static getStringFromResource(source: Resource | string): string {
+    try {
+      if (typeof source === 'string') {
+        return source;
+      }
+      return context.resourceManager.getStringSync(source);
+    } catch (error) {
+      let code = (error as BusinessError).code;
+      let message = (error as BusinessError).message;
+      console.log('getStringFromResource' + code + message);
+      return '';
+    }
   }
 }

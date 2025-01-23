@@ -15,18 +15,17 @@
 
 import promptAction from '@ohos.promptAction';
 import { ItemPart } from '../components/ItemPart';
-import { ItemPartWithIcon } from '../components/ItemPartWithIcon';
 
 const SEARCH_BUTTON: string = '搜索'; // 搜索按钮文字
 
 // 单条信息对象
 class ItemData {
-  profileImg: Resource = $r('app.string.text_expand_url1');
+  profileImg: Resource = $r('app.media.text_expand_img1');
   rawTitle: Resource = $r('app.string.text_expand_long_title');
   imgUrlList: Resource[] | string[] = [
-    $r('app.string.text_expand_url2'),
-    $r('app.string.text_expand_url3'),
-    $r('app.string.text_expand_url4')
+    $r('app.media.text_expand_img2'),
+    $r('app.media.text_expand_img3'),
+    $r('app.media.text_expand_img4')
   ];
 }
 
@@ -47,18 +46,68 @@ class TabData {
 }
 
 /**
- * 功能描述: 本示例介绍了使用@ohos.measure 组件接口实现文字段落展开收起的功能，且同时介绍了如何解决图文混排的问题
  *
- * 推荐场景: 文字内容过多的场景
+ * 功能描述：本示例介绍了使用@ohos.measure组件接口实现文字段落展开收起的功能，且同时介绍了如何解决图文混排的问题。该场景多用于等。
  *
- * 核心组件:
- * 1. ItemPart
+ * 推荐场景：文字内容过多的场景
  *
- * 实现步骤:
- * 1. 使用measure.measureTextSize方法来判断总体文字的高度
- * 2. 使用measure.measureTextSize方法来判断两行文字的高度，当前为两行文字的高度
- * 3. 减少接收文字字符数。当接收文字高度小于指定行数高度时，使文字显示两行，达到实现收起状态的目的。否则继续计算直到小于指定行数的高度
+ * 核心组件：TextExpandView
+ *
+ * 实现步骤：
+ * 1.设置TextSectionAttribute属性，可以设置文本的最大行数、字体颜色、字体大小、行高以及文本行所占宽度。
+ * @example
+ * class TextSectionAttribute {
+ *     maxLines: number;
+ *     fontColor: ResourceStr;
+ *     fontSize: Resource | number | string;
+ *     lineHeight:number;
+ *     constraintWidth: Resource | number | string;
+ *
+ *     constructor(maxLines: number = 2, fontColor: ResourceStr = '#000',
+ *       fontSize: Resource | number | string = '16vp', lineHeight: number = 16,
+ *       constraintWidth: Resource | number | string = 350) {
+ *       this.maxLines = maxLines;
+ *       this.fontColor = fontColor;
+ *       this.fontSize = fontSize;
+ *       this.lineHeight = lineHeight;
+ *       this.constraintWidth = constraintWidth;
+ *     }
+ *   }
+ *
+ * 2.设置控制文本段落展开和收齐的文本或者图片属性。参数有文本或者图片的字符所占数、类型(0代表文本，1代表图片)、内容、字体大小或者图片大小、字体颜色
+ *   @example
+ *   class LastSpanAttribute {
+ *     lastSpanType: number;
+ *     charactersNumber: number;
+ *     content: ResourceStr[];
+ *     size: ResourceStr | number;
+ *     color: ResourceStr | Color;
+ *
+ *     constructor(lastSpanType: number, charactersNumber: number = 1,
+ *       content: ResourceStr[], size: ResourceStr | number, color: ResourceStr | Color = Color.Orange) {
+ *       this.lastSpanType = lastSpanType;
+ *       this.charactersNumber = charactersNumber;
+ *       this.content = content;
+ *       this.size = size;
+ *       this.color = color;
+ *     }
+ *   }
+ *
+ * 3.引用文本展开收起组件。
+ * @example
+ *
+ * TextExpandView({
+ *   rawTitle: this.rawTitle,
+ *   textSectionAttribute: this.tabItemIndex % 2 === 0 ? new TextSectionAttribute() :
+ *     new TextSectionAttribute(),
+ *   lastSpanAttribute: this.tabItemIndex % 2 === 0 ? new LastSpanAttribute(0, 2,
+ *     [$r('app.string.text_expand_expand_title'), $r('app.string.text_expand_collapse_title')], 16,
+ *     Color.Orange) :
+ *     new LastSpanAttribute(1, 1, [$r("app.media.text_expand_arrow_down"), $r('app.media.text_expand_arrow_right')],
+ *       16, Color.Orange)
+ * }).id(`textClick${this.index}`)
  */
+
 @Component
 export struct TextExpand {
   @State currentIndex: number = 0; // 当前索引
@@ -125,21 +174,13 @@ export struct TextExpand {
             Column() {
               List({ space: 20, initialIndex: 0 }) {
                 ForEach(item.ItemList, (itemData: ItemData, index2: number) => {
-                  if (index % 2 === 0) {
-                    ItemPart({
-                      index: `${index}${index2}`,
-                      profileImg: itemData.profileImg,
-                      imgUrlList: itemData.imgUrlList,
-                      rawTitle: itemData.rawTitle
-                    })
-                  } else {
-                    ItemPartWithIcon({
-                      index: `${index}${index2}`,
-                      profileImg: itemData.profileImg,
-                      imgUrlList: itemData.imgUrlList,
-                      rawTitle: itemData.rawTitle
-                    })
-                  }
+                  ItemPart({
+                    index: `${index}${index2}`,
+                    profileImg: itemData.profileImg,
+                    imgUrlList: itemData.imgUrlList,
+                    rawTitle: itemData.rawTitle,
+                    tabItemIndex:index
+                  })
                 }, (itemData: ItemData, index2: number) => index2.toString())
               }
               .layoutWeight(1)
