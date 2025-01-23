@@ -757,6 +757,10 @@
     {
       "name": "smartfill",
       "srcPath": "./feature/smartfill",
+    },
+    {
+      "name": "sharebutton",
+      "srcPath": "./feature/sharebutton"
     }
   ]
 }

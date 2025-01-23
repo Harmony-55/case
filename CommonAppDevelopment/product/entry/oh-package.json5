@@ -340,6 +340,8 @@
     // 弹窗封装
     "encapsulationdialog": "file:../../feature/encapsulationdialog",
     // 智能填充案例
-    "smartfill": "file:../../feature/smartfill"
+    "smartfill": "file:../../feature/smartfill",
+    // 二维码分享案例
+    "sharebutton": "file:../../feature/sharebutton"
   }
 }

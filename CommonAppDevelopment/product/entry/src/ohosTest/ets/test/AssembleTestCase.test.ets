@@ -149,6 +149,7 @@ import sideSlipInterceptTest from './feature/SideSlipIntercept.test';
 import transitionAnimationTest from './feature/TransitionAnimation.test';
 import dealStrideSolutionTest from './feature/DealStrideSolution.test';
 import videoTrimmerTest from './feature/VideoTrimmer.test';
+import shareButtonTest from './feature/ShareButton.test';
 
 /**
  * 主要功能：引入添加feature中编写的测试用例
@@ -399,6 +400,8 @@ export default function assembleTestCase() {
     nativeSavePicToSandboxTest();
   }
   if (deviceInfo.productModel !== 'emulator') {
+    // 分享二维码按钮案例
+    shareButtonTest()
     // 人脸指纹解锁案例
     faceAndFingerPrintLockingTest();
     // NAPI封装ArkTS接口
