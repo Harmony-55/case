@@ -13,12 +13,15 @@
  * limitations under the License.
  */
 
-import { display } from '@kit.ArkUI';
+import { display, promptAction } from '@kit.ArkUI';
 import { DynamicsRouter, FoldableRouter } from 'routermodule/Index';
 import { SceneModuleInfo } from './model/SceneModuleInfo';
 import { WaterFlowDataSource } from './model/WaterFlowDataSource';
 import { TAB_DATA, TabDataModel } from './model/TabsData';
 import { CollapseMenu } from 'collapsemenu';
+import { connection } from '@kit.NetworkKit';
+import { getNWeb } from 'utils';
+import { webview } from '@kit.ArkWeb';
 
 /**
  * 主页瀑布流列表
@@ -191,7 +194,8 @@ export struct FunctionalScenes {
         }
         // TODO：知识点：组件区域变化后根据窗口宽度和折叠屏折叠态计算瀑布流展示item列数
         // 折叠屏下item显示宽度
-        let foldableWidth = getContext(this).resourceManager.getNumber($r('app.integer.functional_scenes_item_foldable_width'));
+        let foldableWidth =
+          getContext(this).resourceManager.getNumber($r('app.integer.functional_scenes_item_foldable_width'));
         // 其他情况下item显示宽度
         let itemWidth = getContext(this).resourceManager.getNumber($r('app.integer.functional_scenes_item_width'));
         // 根据屏幕宽度计算展示item列数
@@ -218,7 +222,8 @@ export struct FunctionalScenes {
 struct methodPoints {
   @State listData: SceneModuleInfo =
     new SceneModuleInfo($r("app.media.functional_scenes_address_exchange"), '地址交换动画',
-      'addressexchange/AddressExchangeView', '动效', 1)
+      'addressexchange/AddressExchangeView', '动效', 1);
+  @State helperUrl: string = 'https://gitee.com/harmonyos-cases/cases/blob/master/README.md';
   @State screenW: number = px2vp(display.getDefaultDisplaySync().width);
   @State isNeedClear: boolean = false;
   private deviceSize: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
@@ -226,9 +231,11 @@ struct methodPoints {
   curFoldStatus: display.FoldStatus = display.FoldStatus.FOLD_STATUS_UNKNOWN;
   // 从AppStorage中获取设别类别，判断是否为折叠屏
   isFoldable: boolean | undefined = AppStorage.get('isFoldable');
-  @Consume itemWidth: number
+  @Consume itemWidth: number;
+  @State @Watch("onShowReadMeChange") isShowReadMe: boolean = false;
 
   aboutToAppear(): void {
+    // this.changeHelpUrl();
     if (display.isFoldable()) {
       this.regDisplayListener();
     } else {
@@ -273,6 +280,70 @@ struct methodPoints {
     }
   }
 
+  changeHelpUrl(): void {
+    this.helperUrl = this.listData.helperUrl;
+  }
+
+  onShowReadMeChange(): void {
+    if (!this.isShowReadMe) {
+      // 半模态弹窗关闭时，加载空白页面，防止主页瀑布流源码页面显示混乱
+      getNWeb('about://blank');
+    }
+  }
+
+  // 帮助功能：半模态弹窗显示对应案例README
+  @Builder
+  buildReadMeSheet(): void {
+    Column() {
+      Row() {
+        Row() {
+          Text(this.listData.name)
+            .textOverflow({ overflow: TextOverflow.Clip })
+            .fontColor(Color.White)
+            .fontWeight(700)
+            .fontSize($r('app.integer.nav_destination_title_text_size'))
+        }
+        .width($r('app.integer.readme_sheet_text_size'))
+
+        Column() {
+          Stack() {
+            Column() {
+            }
+            .width($r('app.integer.readme_sheet_size'))
+            .height($r('app.integer.readme_sheet_size'))
+            .borderRadius($r('app.integer.nav_destination_title_image_border_radius'))
+            .backgroundColor(Color.White)
+            .opacity(0.05)
+
+            Image($r('app.media.ic_public_cancel'))
+              .fillColor(Color.White)
+              .width($r('app.integer.readme_sheet_cancel_image_width'))
+          }
+        }
+        .onClick(() => {
+          this.isShowReadMe = false;
+        })
+        .justifyContent(FlexAlign.Center)
+        .width($r('app.integer.readme_sheet_size'))
+        .height($r('app.integer.readme_sheet_size'))
+        .borderRadius($r('app.integer.nav_destination_title_image_border_radius'))
+      }
+      .padding({ left: $r('app.integer.readme_sheet_padding'), right: $r('app.integer.readme_sheet_padding') })
+      .margin({ top: $r('app.integer.readme_sheet_margin'), })
+      .justifyContent(FlexAlign.SpaceBetween)
+      .width('100%')
+
+      NodeContainer(getNWeb(this.helperUrl))
+        .width('100%')
+        .height('100%')
+        .onAppear(() => {
+          this.changeHelpUrl();
+        })
+    }
+    .width('100%')
+    .height('100%')
+  }
+
   build() {
     Column() {
       Image(this.listData.imageSrc)
@@ -300,6 +371,39 @@ struct methodPoints {
         })
         .textOverflow({ overflow: TextOverflow.Ellipsis })
       Row() {
+        Button() {
+          Text($r('app.string.functional_scenes_readme'))
+            .fontSize($r('app.integer.functional_scenes_readme_font_size'))
+            .fontColor(Color.White)
+        }
+        .height($r('app.integer.functional_scenes_readme_height'))
+        .width($r('app.integer.functional_scenes_readme_width'))
+        .margin({ left: 6, right: 10 })
+        .gesture(
+          GestureGroup(
+            GestureMode.Exclusive,
+            TapGesture({ fingers: 1, count: 1 })
+              .onAction(() => {
+                if (connection.hasDefaultNetSync()) {
+                  this.isShowReadMe = !this.isShowReadMe;
+                } else {
+                  promptAction.showToast({ message: $r("app.string.functional_scenes_network_message") });
+                }
+              })
+          )
+        )
+        .bindSheet($$this.isShowReadMe, this.buildReadMeSheet(), {
+          detents: [SheetSize.MEDIUM, SheetSize.LARGE],
+          showClose: false,
+          dragBar: true,
+          backgroundColor: $r("app.color.helper_bindsheet_bgc"),
+          preferType: SheetType.CENTER,
+          // 设置为false时不允许与背景页面交互，显示蒙层
+          enableOutsideInteractive: false,
+          // 设置半模态高度变化过程中持续更新内容
+          scrollSizeMode: ScrollSizeMode.CONTINUOUS
+        })
+
         Text($r('app.string.functional_scenes_difficulty'))
           .fontColor(Color.Black)
           .opacity(0.6)
@@ -307,19 +411,22 @@ struct methodPoints {
           .maxLines(1)
           .height($r('app.string.functional_scenes_main_page_text_height'))
           .fontSize($r('app.string.functional_scenes_main_page_text_font_size'))
+          .width($r('app.string.functional_scenes_main_page_text_width'))
         Rating({
           rating: this.listData.ratingNumber,
           indicator: true
         })
           .stars(5)
+          .width($r('app.integer.functional_scenes_rating_width'))
       }
       .margin({ bottom: $r('app.string.functional_scenes_main_page_padding6') })
-      .padding({
-        left: $r('app.string.functional_scenes_main_page_padding6'),
-        right: $r('app.string.functional_scenes_main_page_padding6')
-      })
-      .width('100%')
-      .justifyContent(FlexAlign.End)
+      // .padding({
+      //   left: $r('app.string.functional_scenes_main_page_padding6'),
+      //   right: $r('app.string.functional_scenes_main_page_padding6')
+      // })
+
+      .width($r('app.string.functional_scenes_full_size'))
+      .justifyContent(FlexAlign.Start)
     }
     .shadow(ShadowStyle.OUTER_DEFAULT_XS)
     .backgroundColor(Color.White)
