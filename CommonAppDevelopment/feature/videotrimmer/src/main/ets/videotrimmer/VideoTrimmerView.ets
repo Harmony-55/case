@@ -48,6 +48,7 @@ export struct VideoTrimmerView {
     this.waitLoadedInitAVPlayer();
   }
 
+  private isLoadFrame: boolean = false;  // 是否在加载帧数据
   // 视频图片预览区选择区域相关参数
   @State hintText?: string = '拖动选择你要发表的10秒以内片段';
   // 播放进度条位置
@@ -131,6 +132,12 @@ export struct VideoTrimmerView {
       this.seekTo(this.startTruncationTime);
     },
     onRangeSeekBarScrollChanged: (startPos, endPos) => {
+      // 其他操作正在加载帧数据的话，返回
+      if(this.isLoadFrame) {
+        logger.warn(TAG, 'other operate is LoadFrame, please wait a moment!');
+        return;
+      }
+      this.isLoadFrame = true;
       logger.info(TAG,
         "RangSeekBarListener onRangeSeekBarScrollChanged startPos=" + startPos + " endPos=" + endPos);
       let videoThumbs = this.mVideoThumbOption.videoThumbs;
@@ -199,11 +206,13 @@ export struct VideoTrimmerView {
                     }
                     if (count == reqCount) {
                       this.videoTrimmerOption.loadFrameListener.onFinishLoad();
+                      this.isLoadFrame = false;
                     }
                   }).catch((err: Error) => {
                     // 部分视频创建图片异常，直接返回
                     logger.error(TAG, 'createPixelMap Failed, err = ' + err.name + ', message = ' + err.message);
                     this.videoTrimmerOption.loadFrameListener.onFinishLoad();
+                    this.isLoadFrame = false;
                   })
                 }
               }
@@ -215,6 +224,7 @@ export struct VideoTrimmerView {
               logger.error(TAG, 'setDataSource fail, error code =' + code.toString());
               // 部分视频创建图片异常，直接返回
               this.videoTrimmerOption.loadFrameListener.onFinishLoad();
+              this.isLoadFrame = false;
             }
           }
         }
@@ -883,6 +893,7 @@ export struct VideoTrimmerView {
       firstLoadMax = Math.ceil(this.mDuration / CommonConstants.MS_ONE_SECOND);
     }
 
+    this.isLoadFrame = true;
     let callBack: ICallBack = {
       callBackResult: (code: number) => {
         if (code === 0) {
@@ -939,11 +950,13 @@ export struct VideoTrimmerView {
                 // 获取到所需的图片数量后，停止获取
                 if (count == firstLoadMax) {
                   this.videoTrimmerOption.loadFrameListener.onFinishLoad();
+                  this.isLoadFrame = false;
                 }
               }).catch((err: Error) => {
                 // 部分视频创建图片异常，直接返回
                 logger.error(TAG, 'createPixelMap Failed, err = ' + err.name + ', message = ' + err.message);
                 this.videoTrimmerOption.loadFrameListener.onFinishLoad();
+                this.isLoadFrame = false;
               })
             }
           }
