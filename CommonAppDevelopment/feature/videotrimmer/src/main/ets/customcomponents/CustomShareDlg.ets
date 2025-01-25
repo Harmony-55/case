@@ -38,6 +38,7 @@ const TAG: string = 'videoTrimmer_share';
 @CustomDialog
 export struct CustomShareDlg {
   private videoSrc: string = ''; // 视频地址
+  @State isDownload: boolean = false;  // 是否处于下载中
   private context = getContext(this) as common.UIAbilityContext;
   controller: CustomDialogController; // 自定义弹窗
   cancel: () => void = () => {
@@ -45,6 +46,7 @@ export struct CustomShareDlg {
   // 分享对象
   private sharePlant: ShareInfo[] = [
     {
+      isDownloadType: false,
       image: $r("app.media.video_trimmer_app_logo1"), title: getContext(this)
       .resourceManager
       .getStringSync($r("app.string.video_trimmer_plats")), onClick: () => {
@@ -52,6 +54,7 @@ export struct CustomShareDlg {
       }
     },
     {
+      isDownloadType: false,
       image: $r("app.media.video_trimmer_app_logo2"), title: getContext(this)
       .resourceManager
       .getStringSync($r("app.string.video_trimmer_spaces")), onClick: () => {
@@ -59,6 +62,7 @@ export struct CustomShareDlg {
       }
     },
     {
+      isDownloadType: false,
       image: $r("app.media.video_trimmer_app_logo3"), title: getContext(this)
       .resourceManager
       .getStringSync($r("app.string.video_trimmer_myHome")), onClick: () => {
@@ -66,6 +70,7 @@ export struct CustomShareDlg {
       }
     },
     {
+      isDownloadType: false,
       image: $r("app.media.video_trimmer_app_logo1"), title: getContext(this)
       .resourceManager
       .getStringSync($r("app.string.video_trimmer_garden")), onClick: () => {
@@ -73,6 +78,7 @@ export struct CustomShareDlg {
       }
     },
     {
+      isDownloadType: false,
       image: $r("app.media.video_trimmer_app_logo2"), title: getContext(this)
       .resourceManager
       .getStringSync($r("app.string.video_trimmer_friends")), onClick: () => {
@@ -82,6 +88,7 @@ export struct CustomShareDlg {
   // 操作对象
   private shareOperate: ShareInfo[] = [
     {
+      isDownloadType: true,  // 下载
       image: $r("app.media.video_trimmer_download"), title: getContext(this)
       .resourceManager
       .getStringSync($r("app.string.video_trimmer_download")), onClick: () => {
@@ -89,6 +96,7 @@ export struct CustomShareDlg {
       }
     },
     {
+      isDownloadType: false,
       image: $r("app.media.video_trimmer_delete"), title: getContext(this)
       .resourceManager
       .getStringSync($r("app.string.video_trimmer_delete")), onClick: () => {
@@ -104,6 +112,7 @@ export struct CustomShareDlg {
 
   // 点击下载事件
   onDownLoadClick() {
+    this.isDownload = true;
     requestDownload.downloadFile('', this.videoSrc, this.downloadFileCallback);
   };
 
@@ -173,6 +182,7 @@ export struct CustomShareDlg {
     } catch (err) {
       logger.error(TAG, `showAssetsCreationDialog failed, errCode is: ${err.code}, message is: ${err.message}`);
     }
+    this.isDownload = false;
   }
 
   // 自定义日历选取器内容
@@ -210,11 +220,12 @@ export struct CustomShareDlg {
             Image(item.image)
               .width($r("app.integer.video_trimmer_share_image_width"))
               .borderRadius($r("app.integer.video_trimmer_share_borderRadius"))
-            Text(item.title)
+            Text((item.isDownloadType && this.isDownload) ? $r("app.string.video_trimmer_download_status") : item.title)
               .fontSize($r('app.integer.video_trimmer_video_item_news_performer_font_size'))
               .margin({ top: $r('app.float.video_trimmer_tab_title_margin') })
               .fontColor(Color.White)
           }
+          .enabled(this.isDownload ? false : true)
           .onClick(() => {
             if (item.onClick) {
               item.onClick();

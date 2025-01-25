@@ -18,6 +18,9 @@
  */
 
 export interface ShareInfo {
+  // 是否下载类别
+  isDownloadType: boolean;
+
   // 图片
   image: Resource;
 
