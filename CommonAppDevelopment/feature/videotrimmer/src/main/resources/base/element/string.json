@@ -219,6 +219,10 @@
     {
       "name": "video_trimmer_delete",
       "value": "删除"
+    },
+    {
+      "name": "video_trimmer_download_status",
+      "value": "下载中"
     }
   ]
 }
