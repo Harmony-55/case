@@ -36,6 +36,7 @@ import { DynamicsRouter } from 'routermodule';
  */
 @Component
 export struct VideoCreateGifComponent {
+  @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
   popPage: (() => void) | undefined = undefined;
 
   private bannerInfoArray: BannerInfo[] = [{image: $r("app.media.video_create_gif_preview1"), title: "鹅鹅鹅"},
@@ -108,6 +109,7 @@ export struct VideoCreateGifComponent {
       .alignItems(HorizontalAlign.Start)
     }.height($r('app.string.video_create_gif_full_width'))
     .width($r('app.string.video_create_gif_full_width'))
+    .padding({ bottom: px2vp(this.avoidAreaBottomToModule) })
     .edgeEffect(EdgeEffect.Spring)
   }
 
