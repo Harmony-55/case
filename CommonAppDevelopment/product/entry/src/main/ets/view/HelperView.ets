@@ -46,7 +46,8 @@ export struct HelperView {
   changeHelpUrl(): void {
     const size: number = this.pageStack.size();
     let moduleName: string = this.pageStack.getAllPathName()[size-1].split('/')[0];
-    if (this.currentSceneModuleInfo?.category.includes('性能示例')) {
+    if (this.currentSceneModuleInfo?.category.includes('性能示例') &&
+      this.currentSceneModuleInfo?.name !== '解决相机预览花屏案例') {
       this.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE_PERFERMANCE.replace("{placeholder}", moduleName);
     } else {
       this.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE.replace("{placeholder}", moduleName);

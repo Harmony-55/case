@@ -270,7 +270,7 @@ struct EntryView {
   updateHelperUri(): void {
     this.listData.forEach((data: SceneModuleInfo) => {
       let moduleName: string = data.appUri.split('/')[0];
-      if (data.category.includes('性能示例')) {
+      if (data.category.includes('性能示例') && data.name !== '解决相机预览花屏案例') {
         data.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE_PERFERMANCE.replace("{placeholder}", moduleName);
       } else {
         data.helperUrl = HelperConstants.HELPER_URL_PROTOTYPE.replace("{placeholder}", moduleName);
