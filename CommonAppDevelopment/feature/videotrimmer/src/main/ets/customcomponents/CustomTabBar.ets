@@ -37,7 +37,6 @@ export struct CustomTabBar {
     .padding({ bottom: px2vp(this.avoidAreaBottomToModule) })
     .backgroundColor($r('sys.color.ohos_id_color_sub_background'))
     .clip(false)
-    .height($r('app.integer.video_trimmer_custom_tab_bar_height'))
     .width($r('app.string.video_trimmer_custom_tab_bar_width'))
   }
 
