@@ -5,7 +5,7 @@
 本示例介绍如何封装弹窗，以及如何使用这种封装后的弹窗
 ### 效果图预览
 
-<img src="../../product/entry/src/main/resources/base/media/color_picker.gif" width="200">
+<img src="../../product/entry/src/main/resources/base/media/encapsulation_dialog.gif" width="200">
 
 **使用说明**
 1. 进入案例，点击右上角筛选按钮，顶部弹出筛选框，点击一种文件类型进行筛选
