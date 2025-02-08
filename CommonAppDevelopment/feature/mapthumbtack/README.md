@@ -9,16 +9,9 @@
 
 **使用说明**
 
-该大头针选择位置并显示弹窗组件入参详细说明如下：
-- thumbTackState：用于设置大头针状态，ThumbTackState.EMPTY、ThumbTackState.LOADING、ThumbTackState.SHOWING。
-- address：组件处于ThumbTackState.SHOWING状态时，需要显示的地址文本；组件处于其他状态时，需设置为null。
-- tip：组件处于ThumbTackState.SHOWING状态时，需要显示的当前地址的一些提示，组件处于其他状态或无提示文本时，需设置为null。
-- tipBackgroundColor：组件处于ThumbTackState.SHOWING状态时，提示文本的背景色。
-- addrImage：组件处于ThumbTackState.SHOWING状态时，要展示的地址实景图，组件处于其他状态或无实景图时，需设置为null。
-- onImageClickCallback：实景图被点击时回调
-- onAddrClickCallback：地址被点击时回调
-- thumbTackWidth：用于设置大头针的宽度
-- animationFinishCallback：大头针跳动动画结束时回调
+1. 打开案例后，地图上会显示一个加载状态的大头针，显示波纹动画，表示正在获取该位置的地址信息，动画结束后大头针上方会弹出地址信息窗口，显示详细地址和地址实景图。
+2. 大头针加载和静止时都可以拖动地图选择位置，按住拖动时大头针无动画且信息窗口消失，松手后大头针显示波纹动画，动画结束后大头针上方会弹出地址信息窗口，显示详细地址和地址实景图。
+3. 地址信息窗口中实景图片和地址信息可以点击，点击后出现相应提示。
 
 ### 实现思路
 #### 场景：大头针选择位置并显示弹窗组件
