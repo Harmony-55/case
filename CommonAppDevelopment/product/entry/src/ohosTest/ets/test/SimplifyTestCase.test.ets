@@ -54,7 +54,8 @@ const Cases =
     'Scroll容器嵌套多种组件事件处理案例', '背景模糊效果的自定义TabBar实现案例', '图片分享案例', '文本选择菜单案例',
     '视频悬浮窗', '地图定位打卡案例', '文件压缩案例', '自定义地址选择案例', '视频截取gif图',
     '直播界面双击效果动画实现案例', '悬浮工具箱', '网络状态监听', '多重筛选案例', '限制高度底部弹窗',
-    '人脸指纹解锁案例', '3D立方体旋转轮播实现案例', '多段混合数据展示案例'];
+    '人脸指纹解锁案例', '3D立方体旋转轮播实现案例', '多段混合数据展示', '视频下载保存及剪辑压缩上传', '弹窗封装',
+    '智能填充案例'];
 
 /**
  * 主要功能：全量自动化测试用例（只验证应用是否可以正常进入和退出）
@@ -96,7 +97,7 @@ export default function simplifyTestCase() {
   searchCaseClickIn('全局弹窗封装案例');
   it('Pop', 0, async (done: Function) => {
     await driver.assertComponentExist(ON.text('领取红包'));
-    let closeButton= await driver.findComponent(ON.id('close_button'));
+    let closeButton = await driver.findComponent(ON.id('close_button'));
     await closeButton.click();
     await driver.delayMs(1000);
     done();
@@ -124,4 +125,16 @@ export default function simplifyTestCase() {
     done();
   });
   exit('组件随软键盘弹出避让案例');
+
+  // 解决相机预览花屏案例
+  searchCaseClickIn('解决相机预览花屏案例');
+  it('Pop', 0, async (done: Function) => {
+    const permission = await driver.findComponent(ON.text('允许'));
+    if (permission !== null && permission !== undefined) {
+      await permission!.click();
+      await driver.delayMs(1000);
+    }
+    done();
+  });
+  exit('解决相机预览花屏案例');
 }
