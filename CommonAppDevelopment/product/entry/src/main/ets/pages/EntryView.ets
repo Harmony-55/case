@@ -55,6 +55,7 @@ const PRIVACY_AGREEMENT = '隐私协议';
 const USER_AGREEMENT = '用户协议';
 const AGC_APP_LINK = "https://appgallery.huawei.com/app/detail?id=com.north.cases"
 const SHARE_TITLE = getContext().resourceManager.getStringSync($r("app.string.EntryAbility_label"));
+const SEARCH_HEIGHT = 192; // 首页搜索框高度
 
 @Entry(storage)
   // 获取从卡片处点击时的LocalStorage，用于跳转具体案例名称
@@ -616,6 +617,7 @@ struct EntryView {
               right: $r('app.integer.search_component_search_foldable_padding1')
             })
             .width('100%')
+            .height(px2vp(SEARCH_HEIGHT))
 
             Scroll() {
               Column() {
