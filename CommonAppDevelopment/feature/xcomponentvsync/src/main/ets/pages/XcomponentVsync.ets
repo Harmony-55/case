@@ -34,7 +34,7 @@ export struct XcomponentVsyncComponent {
   build() {
     Stack() {
       XComponent({
-        id: 'xcomponentId',
+        id: Date.now().toString(),
         type: XComponentType.SURFACE,
         libraryname: 'entry'
       })
