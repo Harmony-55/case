@@ -172,7 +172,6 @@ export struct BottomPanelSlideComponent {
     }
     .width(Constants.FULL_SIZE)
     .height(Constants.FULL_SIZE)
-    .margin({ top: $r("app.integer.bottompanelslide_number_10") })
     .backgroundColor(Color.White)
   }
 

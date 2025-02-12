@@ -29,6 +29,7 @@ export struct CustomKeyboard {
   private rowCount: number = 4; // 行数
   private columnSpace: number = 5; // 列间距
   private itemHeight: number = 42; // Item尺寸
+  @StorageLink('bottomHeight') bottomHeight: number = 0; // 底部导航栏高度
 
   @Builder
   myGridItem(item: IKeyAttribute) {
@@ -100,7 +101,7 @@ export struct CustomKeyboard {
           })
         }, (item: IKeyAttribute, index: number) => JSON.stringify(item) + index)
       }
-      .margin({ bottom: $r("app.integer.custom_keyboard_to_h5_keyboard_marin_bottom") })
+      .margin({ bottom: this.bottomHeight + 'px' })
       .columnsTemplate(this.curKeyboardType === EKeyboardType.NUMERIC ? "1fr 1fr 1fr" :
         "1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr")
       .rowsTemplate("1fr 1fr 1fr 1fr") // Grid高度均分成4份

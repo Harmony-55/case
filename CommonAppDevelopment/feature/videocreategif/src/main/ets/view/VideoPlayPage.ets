@@ -281,8 +281,8 @@ export struct VideoPlayPage {
         .width($r('app.string.video_create_gif_full_width'))
         .height($r('app.string.video_create_gif_full_width'))
         .alignRules({
-          top: {anchor: "__container__", align: VerticalAlign.Top},
-          left: {anchor: "__container__", align: HorizontalAlign.Start}
+          top: { anchor: "__container__", align: VerticalAlign.Top },
+          left: { anchor: "__container__", align: HorizontalAlign.Start }
         }).visibility(this.isShowGifCreateView ? Visibility.Hidden : Visibility.Visible)
       }
 
@@ -466,11 +466,14 @@ export struct VideoPlayPage {
           lastWindow.setPreferredOrientation(window.Orientation.AUTO_ROTATION_LANDSCAPE);
         });
       } else {
-        // 设置窗口的显示方向属性，UNSPECIFIED表示未定义方向模式，由系统判定
-        lastWindow.setPreferredOrientation(window.Orientation.UNSPECIFIED, () => {
-          // 设置窗口全屏模式时导航栏、状态栏的可见模式
-          lastWindow.setWindowSystemBarEnable(WINDOW_SYSTEM_BAR);
-        });
+        // 取消窗口全屏
+        lastWindow.setWindowLayoutFullScreen(false).then(() => {
+          // 设置窗口的显示方向属性，UNSPECIFIED表示未定义方向模式，由系统判定
+          lastWindow.setPreferredOrientation(window.Orientation.UNSPECIFIED, () => {
+            // 设置窗口全屏模式时导航栏、状态栏的可见模式
+            lastWindow.setWindowSystemBarEnable(WINDOW_SYSTEM_BAR);
+          });
+        })
       }
     });
   }

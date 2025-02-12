@@ -224,6 +224,7 @@ export struct KeyboardAvoid {
       }
       .justifyContent(FlexAlign.SpaceAround)
       .width($r('app.string.key_board_components_weight'))
+      .margin({ bottom: $r('app.integer.key_board_scenes_tab_bar_image_more_row_margin') })
     }
     .id('KeyboardAvoidBlank')
     .padding({ bottom: px2vp(this.avoidAreaBottomToModule) })

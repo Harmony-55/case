@@ -48,6 +48,7 @@ export struct AddressBookList {
   @State sourceArray: ContactDataSource = new ContactDataSource();
   @StorageProp('categoryArray') categoryArray: Array<string> = [];
   @State selectIndex: number = 0;
+  @StorageLink('bottomHeight') bottomHeight: number = 0; // 底部导航栏高度
 
   @Builder
   itemHead(text: string) {
@@ -118,6 +119,7 @@ export struct AddressBookList {
       .onScrollIndex((firstIndex: number) => {
         this.selectIndex = firstIndex;
       })
+      .padding({ bottom: this.bottomHeight + 'px' })
 
       /* TODO：知识点：可以与容器组件联动用于按逻辑结构快速定位容器显示区域的组件，arrayValue为字母索引字符串数组，selected为初始选中项索引值。
        * 1. 当用户滑动List组件，list组件onScrollIndex监听到firstIndex的改变，绑定赋值给AlphabetIndexer的selected属性，从而定位到字母索引。

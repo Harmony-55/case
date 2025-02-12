@@ -23,6 +23,7 @@ export struct CardPage {
   @Prop @Watch('onExpandCardIdChange') expandCardId?: number = -1;
   @State isCardExpand: boolean = false;
   @Consume pageInfos: NavPathStack;
+  @StorageLink('bottomHeight') bottomHeight: number = 0; // 底部导航栏高度
 
   onExpandCardIdChange() {
     // expandCardId 发生变化时，意味着展开状态发生变化，从而改变this.isCardExpand值
@@ -142,6 +143,7 @@ export struct CardPage {
       }
       .alignItems(HorizontalAlign.Start)
       .justifyContent(FlexAlign.Start)
+      .padding({ bottom: this.bottomHeight + 'px' })
     }
     .align(Alignment.TopStart)
     .scrollable(this.isCardExpand ? ScrollDirection.Vertical : ScrollDirection.None)

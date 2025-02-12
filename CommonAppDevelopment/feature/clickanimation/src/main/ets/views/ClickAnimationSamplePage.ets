@@ -292,10 +292,6 @@ export struct ClickAnimationSamplePage {
         bottom: { anchor: '__container__', align: VerticalAlign.Bottom },
         middle: { anchor: '__container__', align: HorizontalAlign.Center }
       })
-      .offset({
-        x: 0,
-        y: $r('app.integer.click_animation_bottom_row_offset_y')
-      })
     }
     .height($r('app.string.click_animation_full_size'))
     .width($r('app.string.click_animation_full_size'))

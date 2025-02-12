@@ -39,6 +39,7 @@ export struct CommentInputDialog {
   @State text: string = "";
   @Link textInComment: string;
   @Link imagesInComment: string[];
+  @StorageLink('bottomHeight') bottomHeight: number = 0; // 底部导航栏高度
   controller?: CustomDialogController;
   // 发布接口，用于主页面更新评论数据
   publish: () => void = (): void => {
@@ -122,7 +123,12 @@ export struct CommentInputDialog {
         ImageListView({ selectedImages: this.selectedImages, imageEnableDelete: true })
       }
     }
-    .padding($r('app.integer.image_comment_column_input_padding'))
+    .padding({
+      top: $r('app.integer.image_comment_column_input_padding'),
+      left: $r('app.integer.image_comment_column_input_padding'),
+      right: $r('app.integer.image_comment_column_input_padding'),
+      bottom: this.bottomHeight + 'px'
+    })
     .backgroundColor(Color.White)
     .offset({
       y: $r('app.integer.image_comment_column_input_dialog_offset_y')

@@ -55,7 +55,6 @@ export struct PaletteComponent {
   private hexHues: string[] = HEX_HUES_DATA;
   // 渐变基本色相（HSL格式）
   private hslHues: HslType[] = HSL_HUES_DATA;
-  @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
 
   aboutToAppear(): void {
     if (this.hexHues.length !== 0) {
@@ -236,7 +235,7 @@ export struct PaletteComponent {
       top: $r('app.string.palette_card_padding_start'),
       right: $r('app.string.palette_card_padding_start'),
       left: $r('app.string.palette_card_padding_start'),
-      bottom: px2vp(this.avoidAreaBottomToModule)
+      bottom: $r('app.string.palette_card_padding_start')
     })
     .backgroundColor($r('app.color.palette_top_and_bottom_line_background_color'))
     .alignRules({

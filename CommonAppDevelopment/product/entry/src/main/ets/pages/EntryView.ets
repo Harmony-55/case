@@ -45,9 +45,17 @@ const NO_NEED_PULL_UP_KEYBOARD: string[] = ['miniplayeranimation/MiniPlayerAnima
 export const FULL_SCREEN_ROUTE = ['foldablescreencases/MusicPlayerPage', 'mediafullscreen/MediaFullScreen',
   'multimodaltransion/HalfModalWindow', 'customscan/CustomScanPage', 'videocache/VideoCacheView',
   'videoscreendirectionswitching/VideoScreenDirectionSwitching', 'collapsemenu/ArticleWebComponent',
-  'bluetooth/HeartRate', 'videocreategif/VideoPlayPage', "sharebutton/MockSharePage"]; // 需要全屏的路由信息
+  'bluetooth/HeartRate', 'videocreategif/VideoPlayPage', "sharebutton/MockSharePage"]; // 折叠屏展开时需要全屏的路由信息
 
 const FULL_SCREEN_COMPONENT: string[] = ['danmakuplayer/DanmakuVideoDemo', 'toolbox/ToolBoxComponent'];
+
+const NEED_WINDOW_FULL_SCREEN: string[] =
+  ['pageflip/PageFlip', 'bottomdrawerslidecase/BottomDrawerSlideComponent', 'customscan/CustomScanPage',
+    'diggingholescreen/DiggingHoleScreen', 'effectKit/MainPage', 'immersive/ImmersiveView',
+    'mediafullscreen/MediaFullScreen', 'secondfloorloadanimation/SecondFloorLoadAnimation',
+    'statusbaranimation/StatusBarAnimation', 'videocreategif/VideoCreateGifView',
+    'videoscreendirectionswitching/VideoScreenDirectionSwitching',
+    'miniplayeranimation/MiniPlayerAnimation', 'dynamicattributes/ShoppingCart','foldablescreencases/MusicPlayerPage']; // 需要设置窗口全屏的案例
 
 const LAYOUT_WEIGHT: number = 1; // layoutWeight值
 let storage = LocalStorage.getShared(); // 从卡片处点击时获取的LocalStorage
@@ -78,9 +86,7 @@ struct EntryView {
   @State privacyAgreementUri: string = 'privacyagreement/PrivacyAgreementComponent';
   @State sideBarIsShow: boolean = false;
   @State isMarquee: boolean = false;
-  @StorageLink('avoidAreaTop') avoidAreaTop: number = 0;
-  @StorageLink('avoidAreaBottom') avoidAreaBottom: number = 0;
-  @StorageLink('avoidAreaTopToModule') avoidAreaTopToModule: number = 0;
+  @StorageLink('bottomHeight') bottomHeight: number = 0;
   @StorageLink('currentBreakpoint') @Watch('onWindowSizeChange') currentBreakpoint: string = '';
   private readonly statusBarAnimation: string = 'statusbaranimation/StatusBarAnimation';
   private readonly pageFlipPage: string = 'pageflip/PageFlip';
@@ -89,7 +95,7 @@ struct EntryView {
   private readonly loginPage: string = 'multimodaltransion/HalfModalWindow';
   private readonly sharePage: string = "sharebutton/MockSharePage";
   private readonly navdestinationdialog: string = "navdestinationdialog/CommentDialog";
-  private readonly keyboardAvoid: string = 'keyboardAvoid/KeyboardAvoid';
+  private readonly keyboardAvoid: string = 'keyboardavoid/KeyboardAvoidComponent';
   private readonly verifyCode: string = 'verifycode/VerifyCodeView';
   private readonly webPageSnapShot: string = 'webpagesnapshot/WebPageSnapshot';
   private readonly transitionAnimation: string = 'transitionanimation/TransitionAnimationComponent';
@@ -102,8 +108,13 @@ struct EntryView {
   private readonly EXIT_PRESS_BACK_DURATION: number = 1000; // 两次侧滑事件间隔时长
   private readonly OPEN_EMULATOR_TOAST_DURATION: number = 2000; // 模拟器打开应用toast提示时长
   private isFoldable: boolean = false; // 是否为折叠屏
+  private windowClass?: window.Window; // 窗口实例
 
   aboutToAppear(): void {
+    // 获取应用窗口实例
+    window.getLastWindow(getContext(this)).then((data: window.Window) => {
+      this.windowClass = data;
+    });
     this.onWindowSizeChange();
     // 更新helperUrl
     this.updateHelperUri();
@@ -278,6 +289,16 @@ struct EntryView {
     });
   }
 
+  // 取消全屏
+  cancelFullScreen(name: string): void {
+    if (NEED_WINDOW_FULL_SCREEN.includes(name)) {
+      this.windowClass?.setWindowLayoutFullScreen(false)
+        .then(() => {
+          this.windowClass?.setWindowSystemBarEnable(['status', 'navigation']);
+        })
+    }
+  }
+
   @Builder
   pageMap(name: string, param: ESObject) {
     if (CANCEL_ROUTE_TITLE.includes(name)) {
@@ -287,6 +308,10 @@ struct EntryView {
       }
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
+      .onHidden(() => {
+        // 设置了全屏的案例在退出时取消全屏
+        this.cancelFullScreen(name);
+      })
       .onBackPressed(() => {
         if (this.pageFlipPage === name || this.statusBarAnimation === name) {
           let innerEvent: emitter.InnerEvent = { eventId: 2 };
@@ -306,7 +331,14 @@ struct EntryView {
         // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
         DynamicsRouter.getBuilder(name).builder(param);
       }
-      .padding({ bottom: px2vp(this.avoidAreaBottom) })
+      .padding({ bottom: px2vp(this.bottomHeight) })
+      .onShown(() => {
+        this.windowClass?.setWindowLayoutFullScreen(true);
+      })
+      .onHidden(() => {
+        // 设置了全屏的案例在退出时取消全屏
+        this.cancelFullScreen(name);
+      })
       .onBackPressed(() => {
         if (this.miniPlayerAnimationPage === name || this.bottomDrawerSlideCase === name) {
           let innerEvent: emitter.InnerEvent = { eventId: 1 }
@@ -328,6 +360,10 @@ struct EntryView {
         // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
         DynamicsRouter.getBuilder(name).builder(param);
       }
+      .onHidden(() => {
+        // 设置了全屏的案例在退出时取消全屏
+        this.cancelFullScreen(name);
+      })
       .onBackPressed(() => {
         let innerEvent: emitter.InnerEvent = { eventId: 4 }
         let eventData: emitter.EventData = {
@@ -347,6 +383,10 @@ struct EntryView {
         // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
         DynamicsRouter.getBuilder(name).builder(param);
       }
+      .onHidden(() => {
+        // 退出时取消全屏
+        this.cancelFullScreen(name);
+      })
       // 登录页是半模态，需要背景透明，设置为DIALOG
       .mode(NavDestinationMode.DIALOG)
       .hideTitleBar(true)
@@ -357,8 +397,12 @@ struct EntryView {
         // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
         DynamicsRouter.getBuilder(name).builder(param);
       }
+      .onHidden(() => {
+        // 设置了全屏的案例在退出时取消全屏
+        this.cancelFullScreen(name);
+      })
       .padding({
-        bottom: 64 + px2vp(this.avoidAreaTop)
+        bottom: 64
       })
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
@@ -373,8 +417,12 @@ struct EntryView {
         // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
         DynamicsRouter.getBuilder(name).builder(param);
       }
+      .onHidden(() => {
+        // 设置了全屏的案例在退出时取消全屏
+        this.cancelFullScreen(name);
+      })
       .padding({
-        bottom: 64 + px2vp(this.avoidAreaTop)
+        bottom: 64
       })
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
@@ -416,10 +464,6 @@ struct EntryView {
   @Builder
   navDestinationTitle(name: string) {
     Column() {
-      Column() {
-      }
-      .height(px2vp(this.avoidAreaTop))
-
       Row() {
         Row() {
           Row() {
@@ -580,20 +624,15 @@ struct EntryView {
         .padding({
           left: $r('app.integer.nav_destination_title_padding'),
           right: $r('app.integer.nav_destination_title_padding'),
-          top: px2vp(this.avoidAreaTopToModule),
-          bottom: $r('app.integer.advertising_page_font_size')
         })
         .backgroundColor($r('app.color.advertising_backgroundColor'))
         .width('100%')
         .height('100%')
+        .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
 
         Navigation(this.pageStack) {
           // 使用规避手段增加外层嵌套，待系统问题修复后去除
           Column() {
-            Column() {
-            }
-            .height(px2vp(this.avoidAreaTop))
-
             Row() {
               // 首页搜索组件
               SearchComponent()
@@ -624,12 +663,15 @@ struct EntryView {
                 // 首页列表组件
                 FunctionalScenes({ listData: this.listData })
               }
+              .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
             }
             .width('100%')
-            .height('100%')
+            .layoutWeight(LAYOUT_WEIGHT)
             .scrollBar(BarState.Off)
             .scrollable(ScrollDirection.Vertical)
+            .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
           }
+          .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
         }
         .overlay(this.OverlayNode())
         .backgroundColor($r('app.color.main_background_color'))
@@ -638,11 +680,13 @@ struct EntryView {
         .hideNavBar(this.isFullScreen)
         .navDestination(this.pageMap)
         .mode(this.navigationMode)
+        .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
       }
       .sideBarWidth(180)
       .showSideBar($$this.sideBarIsShow)
       .showControlButton(false)
       .sideBarPosition(SideBarPosition.End)
+      .clip(false)
 
 
       // 全局状态保留能力弹窗
