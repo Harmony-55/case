@@ -278,7 +278,7 @@ export struct GestureGroupExample {
         .backgroundColor($r("app.color.voice_record_dynamic_effect_color_all"))
         .justifyContent(FlexAlign.Start)
         .width($r('app.string.voice_record_dynamic_effect_width_full'))
-        .height($r("app.string.voice_record_dynamic_effect_width_nine"))
+        .layoutWeight(1)
 
         //底部按钮行
         Row() {
@@ -374,7 +374,6 @@ export struct GestureGroupExample {
       .backgroundColor($r("app.color.voice_record_dynamic_effect_color_row"))
       .width($r('app.string.voice_record_dynamic_effect_width_full'))
       .height($r("app.string.voice_record_dynamic_effect_height_full"))
-      .padding({ bottom: this.bottomHeight + px2vp(this.avoidAreaBottomToModule) })
 
       if (this.flagUpOpacity === 1) {
         Column() {

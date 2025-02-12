@@ -17,6 +17,7 @@ import { AddressType, CommonAddressList, Location, Province } from "../model/Add
 import Constants from "../constant/Constants";
 import { JsonUtils } from "../utils/JsonUtils";
 import { emitter } from '@kit.BasicServicesKit';
+import { window } from '@kit.ArkUI';
 
 /**
  * 自定义地址选择组件CustomAddressPicker
@@ -48,6 +49,8 @@ import { emitter } from '@kit.BasicServicesKit';
  */
 @Component
 export struct CustomAddressPicker {
+  // 底部导航条区域高度
+  @State bottomHeight: number = 0;
   // 选择的省市区
   @State provinceCityRegion: string = '省、市、区';
   // 地址选择半模态弹窗显隐标志位
@@ -96,6 +99,11 @@ export struct CustomAddressPicker {
   }
 
   aboutToAppear(): void {
+    // 获取导航条高度，半模态弹窗内容进行避让
+    window.getLastWindow(getContext(), (err, data) => {
+      const avoidAreaBottom = data.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR);
+      this.bottomHeight = avoidAreaBottom.bottomRect.height;
+    })
     // 从json文件读取省市区数据
     const addressData: Array<Province> = JsonUtils.getAddressJson(Constants.JSON_FILE);
     for (let i = 0; i < addressData.length; i++) {
@@ -515,6 +523,7 @@ export struct CustomAddressPicker {
     .width($r('app.string.custom_address_picker_full_size'))
     .height($r('app.string.custom_address_picker_full_size'))
     .backgroundColor(Color.White)
+    .padding({ bottom: this.bottomHeight + 'px' })
   }
 
   build() {

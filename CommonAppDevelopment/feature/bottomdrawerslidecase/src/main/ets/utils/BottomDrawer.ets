@@ -52,6 +52,7 @@ export struct BottomDrawer {
   private itemNumber: number = 0; // 列表项下标
   private yStart: number = 0; // list触摸事件起始纵坐标
   listScroller = new ListScroller(); // list滚动控制器
+  @StorageLink('bottomHeight') bottomHeight: number = 0; // 底部导航栏高度
 
   build() {
     List({ scroller: this.listScroller, space: 16 }) {
@@ -74,6 +75,7 @@ export struct BottomDrawer {
     .scrollBar(BarState.Off) // 滚动条不显示
     .width(CommonConstants.FULL_SIZE)
     .height(this.listHeight)
+    .padding({ bottom: this.bottomHeight + 'px' })
     .onReachStart(() => {
       this.itemNumber = 0;
     })

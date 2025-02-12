@@ -179,9 +179,6 @@ export default class EntryAbility extends UIAbility {
         return;
       }
       windowClass = data;
-      // 打开沉浸式
-      windowClass.setWindowLayoutFullScreen(true);
-      console.info('Success to obtain top window. Cause:' + JSON.stringify(data));
       // 窗口内容规避的顶部状态栏高度
       let statusHeight = 0;
       // 窗口内容规避的底部安全区高度
@@ -258,6 +255,18 @@ export default class EntryAbility extends UIAbility {
       console.info(`onWindowSizeChange: size = ${JSON.stringify(size)}`);
       AppStorage.setOrCreate('windowSize', size);
     });
+
+    // 安全区域变化时更新状态栏和导航栏高度
+    this.mWindow.on('avoidAreaChange',(data) => {
+      if(data.type === window.AvoidAreaType.TYPE_SYSTEM){
+        // 存储窗口内容规避的状态栏高度
+        AppStorage.setOrCreate('statusHeight', data.area.topRect.height);
+      }else if(data.type === window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR){
+        // 存储窗口内容规避的底部安全区高度
+        AppStorage.setOrCreate('bottomHeight', data.area.bottomRect.height);
+      }
+    })
+
     // 获取当前的颜色模式并保存
     AppStorage.setOrCreate('currentColorMode', this.context.config.colorMode);
     // 保存windowStage供fitfordarkmode的har包中FitForDarkPage.ets中setStatusBar方法修改状态栏颜色。

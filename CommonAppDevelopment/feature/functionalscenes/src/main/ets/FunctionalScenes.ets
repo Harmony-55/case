@@ -159,6 +159,9 @@ export struct FunctionalScenes {
               .columnsTemplate(this.tabColumns)
               .columnsGap($r('app.string.functional_scenes_main_page_water_flow_gap'))
               .width('100%')
+              .clip(false)
+              .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
+              .padding({ bottom: $r('app.integer.functional_scenes_water_flow_padding_bottom') })
             } else {
               Scroll() {
                 CollapseMenu()
@@ -168,19 +171,23 @@ export struct FunctionalScenes {
                 scrollBackward: NestedScrollMode.SELF_FIRST
               })
               .scrollBar(BarState.Off)
+              .clip(false)
+              .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
+              .padding({ bottom: $r('app.integer.functional_scenes_water_flow_padding_bottom') })
             }
           }
-          .backgroundColor("#F1F1F1")
+          .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
           .align(Alignment.TopStart)
           .alignSelf(ItemAlign.Start)
         })
       }
       .margin({ top: $r('app.integer.functional_scenes_tab_bar_image_more_row_margin') })
-      .barBackgroundColor(Color.White)
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
       .padding({
         left: $r('app.integer.functional_scenes_tab_bar_image_more_row_padding'),
         right: $r('app.integer.functional_scenes_tab_bar_image_more_row_padding')
       })
+      .height('100%')
       .barWidth(0)
       .barHeight(0)
       .onAnimationStart((index: number, targetIndex: number) => {
@@ -193,7 +200,8 @@ export struct FunctionalScenes {
         }
         // TODO：知识点：组件区域变化后根据窗口宽度和折叠屏折叠态计算瀑布流展示item列数
         // 折叠屏下item显示宽度
-        let foldableWidth = getContext(this).resourceManager.getNumber($r('app.integer.functional_scenes_item_foldable_width'));
+        let foldableWidth =
+          getContext(this).resourceManager.getNumber($r('app.integer.functional_scenes_item_foldable_width'));
         // 其他情况下item显示宽度
         let itemWidth = getContext(this).resourceManager.getNumber($r('app.integer.functional_scenes_item_width'));
         // 根据屏幕宽度计算展示item列数
@@ -201,9 +209,9 @@ export struct FunctionalScenes {
         this.tabColumns = '1fr' + ' 1fr'.repeat(maxItemCount - 1);
       })
     }
-    .padding({ bottom: $r('app.integer.functional_scenes_water_flow_padding_bottom') })
     .height('100%')
     .backgroundColor("#F1F1F1")
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 }
 

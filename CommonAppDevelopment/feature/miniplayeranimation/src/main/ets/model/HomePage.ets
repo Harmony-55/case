@@ -116,7 +116,7 @@ export struct HomePage {
   @Link animatorObject: AnimatorResult;
   // 数据源
   private data: MyDataSource = new MyDataSource();
-  @StorageLink('avoidAreaTopToModule') avoidAreaTopToModule: number = 0;
+  @StorageLink('statusHeight') statusHeight: number = 0; // 顶部状态栏高度
 
   // 获取tabBar选中和未选中时的图片
   getTabBarImage(index: number): Resource {
@@ -335,7 +335,7 @@ export struct HomePage {
             .height($r('app.float.mini_player_animation_recommendation_height'))
             .padding({
               left: $r('app.float.mini_player_animation_padding_left'),
-              top: px2vp(this.avoidAreaTopToModule)
+              top: this.statusHeight + 'px'
             })
             .margin({ bottom: $r('app.float.mini_player_animation_size_ten') })
 
