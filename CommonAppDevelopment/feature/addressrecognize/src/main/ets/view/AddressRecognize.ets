@@ -278,8 +278,13 @@ export struct AddressRecognize {
       };
       let pickerResult: cameraPicker.PickerResult = await cameraPicker.pick(this.context,
         [cameraPicker.PickerMediaType.PHOTO, cameraPicker.PickerMediaType.VIDEO], pickerProfile);
-      // 打开照片裁剪弹窗
-      this.openSnapshotEditDialog(pickerResult.resultUri);
+      if (pickerResult.resultCode === CommonConstants.CAMERA_PICKER_RESULT_CODE_FAILURE) {
+        // 当进入拍照页面点击X，直接返回原页面
+        return;
+      } else if (pickerResult.resultCode === CommonConstants.CAMERA_PICKER_RESULT_CODE_SUCCESS) {
+        // 打开照片裁剪弹窗
+        this.openSnapshotEditDialog(pickerResult.resultUri);
+      }
     }
   }
 
