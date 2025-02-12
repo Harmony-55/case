@@ -44,23 +44,6 @@ export struct ShoppingCart {
     for (let i = 1; i <= 20; i++) {
       this.data.pushData(`商品 ${i}`);
     }
-    window.getLastWindow(getContext(this), (err, data) => {
-      if (err.code !== 0) {
-        return;
-      }
-      // 设置沉浸式布局
-      data.setWindowSystemBarEnable([]);
-    });
-  }
-
-  // 退出当前页面时将窗口重新设置成初始状态
-  aboutToDisappear() {
-    window.getLastWindow(getContext(this), async (err, data) => {
-      if (err.code !== 0) {
-        return;
-      }
-      data.setWindowSystemBarEnable(['status', 'navigation']);
-    });
   }
 
   build() {
@@ -90,6 +73,7 @@ export struct ShoppingCart {
         }
         .backgroundColor($r('sys.color.ohos_id_color_component_normal'))
         .height($r('app.string.dynamicattributes_list_height'))
+        .padding({ bottom: $r('app.float.dynamicattributes_float_60') })
       }
 
       BottomBar({

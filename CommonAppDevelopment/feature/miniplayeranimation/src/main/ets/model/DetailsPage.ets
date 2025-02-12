@@ -33,7 +33,7 @@ export struct DetailsPage {
   @ObjectLink animationInfo: AnimationInfo;
   // 动画对象
   @Link animatorObject: AnimatorResult;
-  @StorageLink('avoidAreaTopToModule') avoidAreaTopToModule: number = 0;
+  @StorageLink('statusHeight') statusHeight: number = 0; // 顶部状态栏高度
 
   // 自定义播放组件。仅用于UX展示
   @Builder
@@ -176,7 +176,7 @@ export struct DetailsPage {
         // 自定义播放组件。仅用于UX展示
         this.playComponent()
       }
-      .padding({ top: px2vp(this.avoidAreaTopToModule) })
+      .padding({ top: this.statusHeight + 'px' })
       .width($r('app.string.mini_player_animation_full_size'))
       .height($r('app.string.mini_player_animation_full_size'))
     }

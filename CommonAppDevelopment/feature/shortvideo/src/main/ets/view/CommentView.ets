@@ -58,6 +58,7 @@ export struct CommentView {
 export struct CommentComponent {
   listScroll: ListScroller = new ListScroller();
   commentData: CommentDataSource = new CommentDataSource();
+  @StorageLink('bottomHeight') bottomHeight: number = 0; // 底部导航栏高度
 
   build() {
     Column() {
@@ -79,7 +80,9 @@ export struct CommentComponent {
       }.height($r('app.string.shortvideo_hundred_percent'))
       .id('comment_list')
       .width($r('app.string.shortvideo_hundred_percent'))
+      .padding({ bottom: this.bottomHeight + 'px' })
     }
     .height($r('app.string.shortvideo_hundred_percent'))
+    .backgroundColor(Color.White)
   }
 }

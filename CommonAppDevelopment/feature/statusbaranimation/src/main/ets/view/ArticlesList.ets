@@ -25,6 +25,7 @@ export struct ArticlesList {
   private listScroller = new ListScroller(); // list滚动控制器
   @State selectedId: number = -1; // 刚加载完成无选中状态
   @Link @Watch('scrollToTop') isTop: boolean; // 是否通过按钮点击回到顶部
+  @StorageLink('bottomHeight') bottomHeight: number = 0; // 底部导航栏高度
 
   scrollToTop() {
     if (this.isTop) {
@@ -62,7 +63,7 @@ export struct ArticlesList {
       .padding({
         left: $r('app.integer.status_bar_animation_articles_list_padding_left'),
         right: $r('app.integer.status_bar_animation_articles_list_padding_right'),
-        bottom: $r('app.integer.status_bar_animation_articles_list_padding_bottom')
+        bottom: this.bottomHeight + 'px'
       })
       .width(Constants.FULL_PERCENT)
       .height(Constants.FULL_PERCENT)

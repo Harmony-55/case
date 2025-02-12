@@ -23,6 +23,7 @@ export struct Comment {
   close: () => void = () => {};
   private data: CommentDataSource = new CommentDataSource([]);
   private scroller: Scroller = new Scroller();
+  @StorageLink('bottomHeight') bottomHeight: number = 0; // 底部导航栏高度
 
   aboutToAppear(): void {
     // 加载示例评论
@@ -103,7 +104,7 @@ export struct Comment {
     }
     .width($r('app.string.navdialog_full_size'))
     .height($r('app.string.navdialog_full_size'))
-    .padding({ bottom: $r('app.integer.navdialog_comment_padding') })
+    .padding({ bottom: this.bottomHeight + 'px' })
   }
 
   @Builder

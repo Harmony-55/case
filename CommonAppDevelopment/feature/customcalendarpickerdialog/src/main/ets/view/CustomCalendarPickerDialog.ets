@@ -53,6 +53,7 @@ export struct CustomCalendarPickerDialog {
   }; //点击遮障层退出时的回调
   private week: string[] = [SUNDAY, MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY]; // 设置日历周，从周日开始
   @State customY: number = 0;
+  @StorageLink('bottomHeight') bottomHeight: number = 0; // 底部导航栏高度
 
   readyToClose() {
     setTimeout(() => {
@@ -197,6 +198,7 @@ export struct CustomCalendarPickerDialog {
       .edgeEffect(EdgeEffect.None)
       .scrollBar(BarState.Off)
       .sticky(StickyStyle.Header)
+      .padding({ bottom: this.bottomHeight + 'px' })
     }
     .padding({ top: ELEMENTS_MARGIN })
     .width('100%')

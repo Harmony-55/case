@@ -45,80 +45,84 @@ export struct FadingEdgeComponent {
   }
 
   build() {
-    Column({ space: Const.ROOT_GAP }) {
-      Row({ space: Const.MENU_ITEM_SPACE }) {
-        this.controlBarItem($r("app.media.fadingedge_order"), $r('app.string.fadingedge_order'));
-        this.controlBarItem($r("app.media.fadingedge_coupon"), $r('app.string.fadingedge_coupon'));
-        this.controlBarItem($r("app.media.fadingedge_footprint"), $r('app.string.fadingedge_footprint'));
-        this.controlBarItem($r("app.media.fadingedge_tip"), $r('app.string.fadingedge_tip'));
-        this.controlBarItem($r("app.media.fadingedge_wallet"), $r('app.string.fadingedge_wallet'));
-      }
-      .width($r('app.string.fadingedge_fill_size'))
-      .justifyContent(FlexAlign.SpaceAround)
-      .backgroundColor($r('app.color.fadingedge_menu_background_color'))
-      .padding($r('app.integer.fadingedge_menu_padding'))
-      .borderRadius($r('app.integer.fadingedge_menu_border_radius'))
-      .onClick(() => {
-        this.promptToast();
-      })
-
-      // 广告图片banner
-      Image($r("app.media.fadingedge_example3"))
-        .width($r('app.string.fadingedge_fill_size'))
-        .borderRadius($r('app.integer.fadingedge_banner_border_radius'))
-        .backgroundColor($r('app.color.fadingedge_banner_background_color'))
-        .padding($r('app.integer.fadingedge_banner_padding'))
-        .onClick(() => {
-          this.promptToast();
-        })
-
-      // 主体
-      List({ space: Const.EXAMPLE_IMAGE_GAP, scroller: this.scroller }) {
-        ForEach(this.textArray, () => {
-          ListItem() {
-            Image($r("app.media.fadingedge_example1"))
-              .width($r('app.integer.fadingedge_example_image_width'))
-              .height($r('app.integer.fadingedge_example_image_height'))
-              .borderRadius($r('app.integer.fadingedge_example_image_border_radius'))
-          }
-        }, (item: number) => item.toString())
-      }
-      .listDirection(Axis.Horizontal)
-      .width($r('app.string.fadingedge_fill_size'))
-      .height($r('app.integer.fadingedge_list_height'))
-      .overlay(this.fadingOverlay())
-      .edgeEffect(EdgeEffect.None)
-      .scrollBar(BarState.Off)
-      .onReachStart(() => {
-        this.linearGradientBeginColor = Const.BEGIN_COLOR;
-        this.linearGradientEndColor = Const.END_COLOR;
-      })
-      .onReachEnd(() => {
-        this.linearGradientBeginColor = Const.END_COLOR;
-        this.linearGradientEndColor = Const.BEGIN_COLOR;
-      })
-      .onDidScroll((scrollOffset: number, scrollState: ScrollState)=>{
-        // 列表滑动到于中间位置时，两侧都有边缘渐变效果
-        if(this.scroller.currentOffset().xOffset !== 0 && !this.scroller.isAtEnd()){
-          this.linearGradientBeginColor = Const.END_COLOR;
-          this.linearGradientEndColor = Const.END_COLOR;
+    Scroll(){
+      Column({ space: Const.ROOT_GAP }) {
+        Row({ space: Const.MENU_ITEM_SPACE }) {
+          this.controlBarItem($r("app.media.fadingedge_order"), $r('app.string.fadingedge_order'));
+          this.controlBarItem($r("app.media.fadingedge_coupon"), $r('app.string.fadingedge_coupon'));
+          this.controlBarItem($r("app.media.fadingedge_footprint"), $r('app.string.fadingedge_footprint'));
+          this.controlBarItem($r("app.media.fadingedge_tip"), $r('app.string.fadingedge_tip'));
+          this.controlBarItem($r("app.media.fadingedge_wallet"), $r('app.string.fadingedge_wallet'));
         }
-      })
-
-      // 其余填充
-      Image($r("app.media.fadingedge_example2"))
-        .objectFit(ImageFit.Contain)
-        .borderRadius($r('app.integer.fadingedge_other_border_radius'))
         .width($r('app.string.fadingedge_fill_size'))
-        .backgroundColor($r('app.color.fadingedge_others_background_color'))
-        .borderRadius($r('app.integer.fadingedge_other_border_radius'))
+        .justifyContent(FlexAlign.SpaceAround)
+        .backgroundColor($r('app.color.fadingedge_menu_background_color'))
+        .padding($r('app.integer.fadingedge_menu_padding'))
+        .borderRadius($r('app.integer.fadingedge_menu_border_radius'))
         .onClick(() => {
           this.promptToast();
         })
+
+        // 广告图片banner
+        Image($r("app.media.fadingedge_example3"))
+          .width($r('app.string.fadingedge_fill_size'))
+          .borderRadius($r('app.integer.fadingedge_banner_border_radius'))
+          .backgroundColor($r('app.color.fadingedge_banner_background_color'))
+          .padding($r('app.integer.fadingedge_banner_padding'))
+          .onClick(() => {
+            this.promptToast();
+          })
+
+        // 主体
+        List({ space: Const.EXAMPLE_IMAGE_GAP, scroller: this.scroller }) {
+          ForEach(this.textArray, () => {
+            ListItem() {
+              Image($r("app.media.fadingedge_example1"))
+                .width($r('app.integer.fadingedge_example_image_width'))
+                .height($r('app.integer.fadingedge_example_image_height'))
+                .borderRadius($r('app.integer.fadingedge_example_image_border_radius'))
+            }
+          }, (item: number) => item.toString())
+        }
+        .listDirection(Axis.Horizontal)
+        .width($r('app.string.fadingedge_fill_size'))
+        .height($r('app.integer.fadingedge_list_height'))
+        .overlay(this.fadingOverlay())
+        .edgeEffect(EdgeEffect.None)
+        .scrollBar(BarState.Off)
+        .onReachStart(() => {
+          this.linearGradientBeginColor = Const.BEGIN_COLOR;
+          this.linearGradientEndColor = Const.END_COLOR;
+        })
+        .onReachEnd(() => {
+          this.linearGradientBeginColor = Const.END_COLOR;
+          this.linearGradientEndColor = Const.BEGIN_COLOR;
+        })
+        .onDidScroll((scrollOffset: number, scrollState: ScrollState)=>{
+          // 列表滑动到于中间位置时，两侧都有边缘渐变效果
+          if(this.scroller.currentOffset().xOffset !== 0 && !this.scroller.isAtEnd()){
+            this.linearGradientBeginColor = Const.END_COLOR;
+            this.linearGradientEndColor = Const.END_COLOR;
+          }
+        })
+
+        // 其余填充
+        Image($r("app.media.fadingedge_example2"))
+          .objectFit(ImageFit.Contain)
+          .borderRadius($r('app.integer.fadingedge_other_border_radius'))
+          .width($r('app.string.fadingedge_fill_size'))
+          .backgroundColor($r('app.color.fadingedge_others_background_color'))
+          .borderRadius($r('app.integer.fadingedge_other_border_radius'))
+          .onClick(() => {
+            this.promptToast();
+          })
+      }
+      .width($r('app.string.fadingedge_fill_size'))
+      .padding($r('app.integer.fadingedge_root_padding'))
     }
     .width($r('app.string.fadingedge_fill_size'))
     .height($r('app.string.fadingedge_fill_size'))
-    .padding($r('app.integer.fadingedge_root_padding'))
+    .scrollBar(BarState.Off)
   }
 
   /**

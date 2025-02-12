@@ -115,6 +115,7 @@ export struct WebPDFViewerComponent {
         this.tabsIndex = targetIndex;
         this.tabsController.changeIndex(targetIndex);
       })
+      .layoutWeight(1)
     }
   }
 }

@@ -179,7 +179,7 @@ export struct WebPageSnapshotPage {
       }
       .width($r('app.string.web_page_snap_shot_web_snap_full_size'))
       .height($r('app.string.web_page_snap_shot_web_snap_full_size'))
-      .margin($r('app.string.web_page_snap_shot_web_page_card_margin_start'))
+      .padding({ top: $r('app.string.web_page_snap_shot_ohos_id_card_padding_start') })
     }.title(Constants.WEB_PAGE_TITLE)
     .hideTitleBar(Constants.HIDE_TITLE_BAR)
     .onBackPressed(() => {

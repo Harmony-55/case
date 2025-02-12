@@ -26,6 +26,7 @@ export struct LimitedHeightBottomDialog {
   maxScrollHeight: Length = '90%';     // 最大可滚动区域高度
   wrapBuilder?: WrappedBuilder<[]>;    // 自定义视图创建方式
   @Link showFlag: Visibility;          // 视图是否显示，用于底部弹窗出现与消失时的动效处理
+  @StorageLink('bottomHeight') bottomHeight: number = 0; // 底部导航栏高度
 
   build() {
     Column() {
@@ -64,6 +65,7 @@ export struct LimitedHeightBottomDialog {
             this.wrapBuilder.builder()
           }
         }.width($r('app.string.limited_height_bottom_dialog_full_width'))
+        .padding({ bottom: this.bottomHeight + 'px' })
       }.width($r('app.string.limited_height_bottom_dialog_full_width'))
       // TODO：知识点：使用constraintSize方法可以设置约束尺寸，组件布局时，进行尺寸范围限制。这里设置Scroll组件的高度限制。
       .constraintSize({maxHeight: this.maxScrollHeight})

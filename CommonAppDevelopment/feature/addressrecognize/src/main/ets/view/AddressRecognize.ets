@@ -612,7 +612,8 @@ export struct AddressRecognize {
     }
     .padding({
       left: $r('app.integer.addressrecognize_padding_24'),
-      right: $r('app.integer.addressrecognize_padding_24')
+      right: $r('app.integer.addressrecognize_padding_24'),
+      bottom: $r('app.integer.addressrecognize_padding_24')
     })
     .backgroundColor(Color.White)
     .height($r('app.string.addressrecognize_width_percent_full'))

@@ -53,18 +53,9 @@ export default class WindowModel {
         logger.error(`Failed to obtain the main window. Code:${err.code}, message:${err.message}`);
         return;
       }
-      windowClass.setWindowLayoutFullScreen(true, (err) => {
-        if (err.code) {
-          logger.error(`Failed to set full-screen mode. Code:${err.code}, message:${err.message}`);
-          return;
-        }
-      });
-      windowClass.setWindowSystemBarEnable(enable ? [] : ['status', 'navigation'], (err) => {
-        if (err.code) {
-          logger.error(`Failed to set the system bar to be invisible. Code:${err.code}, message:${err.message}`);
-          return;
-        }
-      });
+      windowClass.setWindowLayoutFullScreen(enable).then(()=>{
+        windowClass.setWindowSystemBarEnable(enable ? [] : ['status', 'navigation']);
+      })
     });
   }
 

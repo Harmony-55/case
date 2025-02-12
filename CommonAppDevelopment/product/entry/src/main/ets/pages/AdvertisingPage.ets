@@ -62,20 +62,8 @@ struct TransitionsAnimation {
     }
   }
 
-  async getWindowAvoidArea() {
-    let context = getContext() as common.UIAbilityContext;
-    const mainWindow = await window.getLastWindow(context);
-    const avoidAreaSys = mainWindow.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM);
-    const avoidAreaBottom = mainWindow.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR);
-    AppStorage.setOrCreate('avoidAreaTop', avoidAreaSys.topRect.height);
-    AppStorage.setOrCreate('avoidAreaBottom', avoidAreaBottom.bottomRect.height);
-    AppStorage.setOrCreate('avoidAreaTopToModule', avoidAreaSys.topRect.height);
-    AppStorage.setOrCreate('avoidAreaBottomToModule', avoidAreaBottom.bottomRect.height);
-  }
-
   // 页面显示时打开定时器
   onPageShow() {
-    this.getWindowAvoidArea();
     if (!this.isConfirmPrivacyAgreement) {
       if (!this.isConfirmPrivacyAgreementOpen) {
         this.dialogController?.open();
@@ -132,8 +120,7 @@ struct TransitionsAnimation {
           .margin({ left: $r('app.integer.advertising_description_pageCountDown_margin') })
       }
       .position({
-        x: px2vp(this.windowSize.width - OFFSET_RIGHT_LEN),
-        y: $r('app.integer.advertising_description_skip_position_y')
+        x: px2vp(this.windowSize.width - OFFSET_RIGHT_LEN)
       })
       .width($r('app.integer.advertising_description_skip_width'))
       .aspectRatio(2.4)
@@ -147,5 +134,6 @@ struct TransitionsAnimation {
     }
     .width('100%')
     .backgroundColor($r('app.color.advertising_backgroundColor'))
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
   }
 }

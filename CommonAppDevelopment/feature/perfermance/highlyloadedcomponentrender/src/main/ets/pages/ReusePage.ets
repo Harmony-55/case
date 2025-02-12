@@ -43,6 +43,7 @@ export struct ReusePage {
   currentDay: number = this.nowDate.getDate(); // 当前日
   currentYear: number = this.nowDate.getFullYear(); // 当前年份
   currentWeekDay: number = new Date(this.currentYear, this.currentMonth - 1, this.currentDay).getDay(); // 当前周几
+  @StorageLink('bottomHeight') bottomHeight: number = 0; // 底部导航栏高度
 
   // 初始化日历中一年的数据
   initCalenderData() {
@@ -105,7 +106,8 @@ export struct ReusePage {
       .scrollBar(BarState.Off)
       .padding({
         left: $r('app.integer.highlyloadedcomponentrender_list_padding_left'),
-        right: $r('app.integer.highlyloadedcomponentrender_list_padding_right')
+        right: $r('app.integer.highlyloadedcomponentrender_list_padding_right'),
+        bottom: this.bottomHeight + 'px'
       })
       .id('id_highly_loaded_component_render_list')
     }
