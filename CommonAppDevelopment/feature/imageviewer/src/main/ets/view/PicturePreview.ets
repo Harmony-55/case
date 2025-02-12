@@ -128,6 +128,8 @@ export struct PicturePreview {
           .width("100%")
         })
       }
+      .enableScrollInteraction(false) // PicturePreviewImage中根据自定义手势控制滑动，需要禁止List本身的滑动，否则会出现滑动冲突
+      .scrollSnapAlign(ScrollSnapAlign.START)
       .width("100%")
       .height("100%")
       .cachedCount(1)
