@@ -34,4 +34,8 @@ export class CommonConstants {
   static readonly ANIMATION_DURATION = 200;
 
   static readonly DEFAULT_TEXT: string = '粘贴文本到此处，将自动识别收货信息 例：涛涛，18888888888，浙江省杭州市西湖区某小区';
+  // 相机选择器处理成功
+  static readonly CAMERA_PICKER_RESULT_CODE_SUCCESS: number = 0;
+  // 相机选择器处理失败
+  static readonly CAMERA_PICKER_RESULT_CODE_FAILURE: number = -1;
 }
