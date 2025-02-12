@@ -8,6 +8,24 @@
 
 ### 安装插件
 
+**在线安装**
+
+1. 安装DevEco Studio 5.0.7.200版本。
+
+2. 在DevEco Studio中点击File->Settings。
+
+3. 点击Plugins->Marketplace。
+
+4. 搜索HarmonyOS NEXT Component Market。
+
+5. 点击Install按钮进行下载安装。
+
+6. 安装成功后重启DevEco Studio即可使用插件。
+
+   ![install](doc/image/install_online.gif)
+
+**本地安装**
+
 1. 通过[下载地址](case_plugin-1.0.7-Alpha.zip)下载插件zip，无需解压。
 
 2. 在DevEco Studio中，选择左上角File→Setting。
