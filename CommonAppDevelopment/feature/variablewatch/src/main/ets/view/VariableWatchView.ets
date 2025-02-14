@@ -90,6 +90,7 @@ export struct VariableWatchViewComponent {
           })
       }
     }
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     .height($r('app.string.variablewatch_full_size'))
     .width($r('app.string.variablewatch_full_size'))
     .backgroundColor($r('app.color.variablewatch_color_sub_background'))
