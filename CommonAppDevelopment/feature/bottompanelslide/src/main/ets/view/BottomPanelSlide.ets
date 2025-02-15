@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-import { VideoDataSource, VideoDataType, PanelDataType, PanelDataSource } from '../model/DataSource';
-import { PanelListItem, ListItemView } from '../components/Component'
+import { PanelDataSource, PanelDataType, VideoDataSource, VideoDataType } from '../model/DataSource';
+import { ListItemView, PanelListItem } from '../components/Component';
 import promptAction from '@ohos.promptAction';
-import { Constants } from '../Constants/Constant'
+import { Constants } from '../Constants/Constant';
 
 /**
  * 功能描述: 本示例主要介绍了利用panel实现底部面板内嵌套列表，分阶段滑动效果场景。
@@ -173,6 +173,7 @@ export struct BottomPanelSlideComponent {
     .width(Constants.FULL_SIZE)
     .height(Constants.FULL_SIZE)
     .backgroundColor(Color.White)
+    .expandSafeArea([SafeAreaType.SYSTEM],[SafeAreaEdge.BOTTOM])
   }
 
   @Builder

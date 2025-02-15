@@ -109,6 +109,8 @@ export struct TabsWaterFlowView {
     .columnsTemplate('1fr 1fr')
     .columnsGap($r('app.integer.dragtoswitchpictures_waterflow_columnsgap'))
     .width($r('app.string.dragtoswitchpictures_full_size'))
+    .clip(false)
+    .expandSafeArea([SafeAreaType.SYSTEM],[SafeAreaEdge.BOTTOM])
   }
 
   @Builder

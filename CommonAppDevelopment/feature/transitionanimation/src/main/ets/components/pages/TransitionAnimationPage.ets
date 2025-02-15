@@ -102,7 +102,8 @@ export struct TransitionAnimationPage {
       }
       .onReachEnd(() => {
         // 即将触底时提前增加数据
-        let cardData: CardData = JSON.parse(JSON.stringify(this.dataSource.getData(Math.floor(Math.random() * 6)))) as CardData;
+        let cardData: CardData =
+          JSON.parse(JSON.stringify(this.dataSource.getData(Math.floor(Math.random() * 6)))) as CardData;
         cardData.id = Date.now();
         this.dataSource.addLastItem(cardData);
       })
@@ -113,7 +114,12 @@ export struct TransitionAnimationPage {
       .width('100%')
       .height('100%')
       .padding(8)
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
+      .edgeEffect(EdgeEffect.Fade)
+      .clip(false)
     }
+    .clip(true)
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     .zIndex(1)
   }
 
@@ -142,10 +148,13 @@ export struct TransitionAnimationPage {
           onBack: () => {
             this.onBack();
           },
-          onBackAnimationFinish: () => {}
+          onBackAnimationFinish: () => {
+          }
         })
-          .width(this.expandCardId > -1 ? px2vp(this.currentDisplayWidth as number) : this.dataSource.getData(this.clickedCardIndex).cardArea.width)
-          .height(this.expandCardId > -1 ? px2vp(this.currentDisplayHeight as number) : this.dataSource.getData(this.clickedCardIndex)
+          .width(this.expandCardId > -1 ? px2vp(this.currentDisplayWidth as number) :
+          this.dataSource.getData(this.clickedCardIndex).cardArea.width)
+          .height(this.expandCardId > -1 ? px2vp(this.currentDisplayHeight as number) :
+          this.dataSource.getData(this.clickedCardIndex)
             .cardArea
             .height)
           .position({
@@ -177,6 +186,7 @@ export struct TransitionAnimationPage {
       }
     }
     .hideTitleBar(true)
+
   }
 
   build() {
