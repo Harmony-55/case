@@ -1,9 +1,9 @@
 [
     {
-      "version": "1.0.7",
-      "packageUrl": "https://gitee.com/harmonyos-cases/cases/raw/master/plugin/case_plugin-1.0.7-Alpha.zip",
+      "version": "1.0.8",
+      "packageUrl": "https://gitee.com/harmonyos-cases/cases/raw/master/plugin/case_plugin-1.0.8-Alpha.zip",
       "info": {
-        "content": "1.添加三方库引入功能\n2.添加Ability中插入代码功能\n3.添加代码写入日志输出\n4.修改版本更新时版本号显示问题\n5.修改插件图标"
+        "content": "bug fix"
       }
     }
   ]
