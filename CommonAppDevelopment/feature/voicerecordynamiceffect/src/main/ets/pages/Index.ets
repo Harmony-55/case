@@ -77,6 +77,7 @@ export struct GestureGroupExample {
   AVRecord = new AudioRecorder();
   AVPlayer = new AVPlayer();
   @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
+  private scroller: ListScroller = new ListScroller();
 
   aboutToAppear() {
     const context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
@@ -168,6 +169,8 @@ export struct GestureGroupExample {
       this.flagInfoOpacity = Const.OPACITY_TRUE;
     }
     this.AVRecord.stopRecordingProcess();
+    // 手势业务结束消息列表滚动到底部
+    this.scroller.scrollEdge(Edge.Bottom);
   }
 
   @Builder
@@ -265,7 +268,7 @@ export struct GestureGroupExample {
         .padding($r("app.integer.voice_record_dynamic_effect_padding_row"))
 
         Column() {
-          List() {
+          List({ scroller: this.scroller }) {
             ForEach(this.messages, (item: Message) => {
               ListItem() {
                 this.buildMessage(item)
