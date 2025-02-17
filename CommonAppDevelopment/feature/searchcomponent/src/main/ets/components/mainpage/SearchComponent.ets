@@ -465,35 +465,32 @@ export struct SearchComponent {
 
   build() {
     // 顶部搜索框
-    Column() {
-      Search({ placeholder: $r('app.string.search_component_search_placeholder') })
-        .id("searchCaseTitle")
-        .backgroundColor(Color.Black)
-        .focusOnTouch(false)
-        .focusable(false)
-        .enableKeyboardOnFocus(false)
-        .backgroundColor('#E7E9E8')
-        .width(this.searchInputWidth)
-        .height($r('app.integer.search_component_home_search_height'))
-        .onClick(() => {
-          this.onSearchClicked();
-        })
-        .geometryTransition(this.geometryId, { follow: true })
-        .transition(TransitionEffect.OPACITY.animation({
-          duration: 200,
-          curve: curves.cubicBezierCurve(0.33, 0, 0.67, 1)// 搜索框转场过渡动画，cubicBezierCurve为三阶贝塞尔曲线动画
-        }))
-        .backgroundColor('#E7E9E8')
-        .borderRadius($r('app.integer.search_component_search_border_radius'))
-    }
-    // TODO：知识点：通过bindContentCover属性为组件绑定全屏模态页面，在组件插入和删除时可通过设置转场参数ModalTransition显示过渡动效
-    .bindContentCover(this.isSearchPageShow, this.searchPage(), {
-      modalTransition: ModalTransition.NONE,
-      onDisappear: () => {
-        this.onArrowClicked();
-        this.searchContext = '';
-      }
-    })
-    .alignItems(HorizontalAlign.Start)
+    Search({ placeholder: $r('app.string.search_component_search_placeholder') })
+      .id("searchCaseTitle")
+      .backgroundColor(Color.Black)
+      .focusOnTouch(false)
+      .focusable(false)
+      .enableKeyboardOnFocus(false)
+      .backgroundColor('#E7E9E8')
+      .width(this.searchInputWidth)
+      .height($r('app.integer.search_component_home_search_height'))
+      .onClick(() => {
+        this.onSearchClicked();
+      })
+      .geometryTransition(this.geometryId, { follow: true })
+      .transition(TransitionEffect.OPACITY.animation({
+        duration: 200,
+        curve: curves.cubicBezierCurve(0.33, 0, 0.67, 1)// 搜索框转场过渡动画，cubicBezierCurve为三阶贝塞尔曲线动画
+      }))
+      .backgroundColor('#E7E9E8')
+      .borderRadius($r('app.integer.search_component_search_border_radius'))
+      // TODO：知识点：通过bindContentCover属性为组件绑定全屏模态页面，在组件插入和删除时可通过设置转场参数ModalTransition显示过渡动效
+      .bindContentCover(this.isSearchPageShow, this.searchPage(), {
+        modalTransition: ModalTransition.NONE,
+        onDisappear: () => {
+          this.onArrowClicked();
+          this.searchContext = '';
+        }
+      })
   }
 }
