@@ -380,5 +380,12 @@ export struct AddressBookDetail {
     }
     .backgroundColor(Color.White)
     .hideTitleBar(true)
+    .onBackPressed(()=>{
+      if (this.isChange) {
+        this.isChange = false;
+        this.editCallback!(this.sourceData)
+      }
+      return false;
+    })
   }
 }
