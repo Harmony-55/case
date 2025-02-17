@@ -140,6 +140,7 @@ export struct HandWritingToImageView {
     .alignItems(HorizontalAlign.Center)
     .padding($r('app.integer.hand_writing_view_padding'))
     .backgroundColor($r('app.color.hand_writing_color_background'))
+    .expandSafeArea([SafeAreaType.SYSTEM],[SafeAreaEdge.BOTTOM])
   }
 
   /**

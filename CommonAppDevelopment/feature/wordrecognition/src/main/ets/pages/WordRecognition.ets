@@ -80,9 +80,10 @@ export struct WordRecognitionComponent {
         .height($r('app.integer.recognition_title_height'))
         .lineHeight($r('app.integer.recognition_title_line_height'))
         .textAlign(TextAlign.Start)
-        .margin({
+        .padding({
           left: $r('app.integer.recognition_title_margin')
         })
+        .backgroundColor($r('app.color.recognition_message_body_background'))
       Scroll(this.scrollerForLiftUp) {
         Column() {
           List({
@@ -117,75 +118,79 @@ export struct WordRecognitionComponent {
       }
       .scrollBar(BarState.Off)
       .layoutWeight(LAYOUT_WEIGHT)
+      .backgroundColor($r('app.color.recognition_message_body_background'))
 
       // 底部输入框
-      Row() {
-        Image($r("app.media.recognition_chatting_mode_voice"))
-          .height($r('app.integer.recognition_voice_image_height'))
-          .margin({
-            left: $r('app.integer.recognition_search_font_size'),
-            right: $r('app.integer.recognition_search_font_size')
-          })
-        TextInput({ placeholder: '', text: this.keyboardStr })
-          .id('searchInput')
-          .height($r('app.integer.recognition_input_height'))
-          .layoutWeight(LAYOUT_WEIGHT)
-          .borderRadius($r('app.integer.recognition_input_border_radius'))
-          .backgroundColor($r('app.string.recognition_input_background'))
-          .enterKeyType(EnterKeyType.Send)
-          .onChange((value: string) => {
-            this.keyboardStr = value;
-          })
-          .defaultFocus(false)
-          .onSubmit(() => {
-            if (this.keyboardStr) {
-              let msgBody = new MessageBase(this.keyboardStr);
-              this.textDetailData.pushData(msgBody);
-              this.msgLength = this.textDetailData.totalCount();
-              this.keyboardStr = '';
-              // 退出编辑态
-              this.textAreaController.stopEditing();
-            }
-          })
-        Button($r('app.string.recognition_input_button'))
-          .height($r('app.integer.recognition_input_height'))
-          .borderRadius($r('app.integer.recognition_input_border_radius'))
-          .width($r('app.integer.recognition_input_button_width'))
-          .margin({
-            left: $r('app.integer.recognition_search_font_size'),
-            right: $r('app.integer.recognition_search_font_size')
-          })
-          .fontColor(Color.White)
-          .backgroundColor(Color.Green)
-          .onClick(() => {
-            if (this.keyboardStr) {
-              let msgBody = new MessageBase(this.keyboardStr);
-              this.textDetailData.pushData(msgBody);
-              this.msgLength = this.textDetailData.totalCount();
-              // 控制列表滚动条到底部
-              this.scroller.scrollEdge(Edge.Bottom);
-              this.keyboardStr = '';
-              // 退出编辑态
-              this.textAreaController.stopEditing();
-            }
-          })
-      }
-      .justifyContent(FlexAlign.SpaceBetween)
-      .alignItems(VerticalAlign.Center)
-      .borderRadius({
-        topLeft: $r('app.integer.recognition_search_border_radius'),
-        topRight: $r('app.integer.recognition_search_border_radius')
-      })
-      .backgroundColor(Color.White)
-      .width($r('app.string.recognition_layout_100'))
-      .height($r('app.integer.recognition_outline_height'))
+      Column(){
+        Row() {
+          Image($r("app.media.recognition_chatting_mode_voice"))
+            .height($r('app.integer.recognition_voice_image_height'))
+            .margin({
+              left: $r('app.integer.recognition_search_font_size'),
+              right: $r('app.integer.recognition_search_font_size')
+            })
+          TextInput({ placeholder: '', text: this.keyboardStr })
+            .id('searchInput')
+            .height($r('app.integer.recognition_input_height'))
+            .layoutWeight(LAYOUT_WEIGHT)
+            .borderRadius($r('app.integer.recognition_input_border_radius'))
+            .backgroundColor($r('app.string.recognition_input_background'))
+            .enterKeyType(EnterKeyType.Send)
+            .onChange((value: string) => {
+              this.keyboardStr = value;
+            })
+            .defaultFocus(false)
+            .onSubmit(() => {
+              if (this.keyboardStr) {
+                let msgBody = new MessageBase(this.keyboardStr);
+                this.textDetailData.pushData(msgBody);
+                this.msgLength = this.textDetailData.totalCount();
+                this.keyboardStr = '';
+                // 退出编辑态
+                this.textAreaController.stopEditing();
+              }
+            })
+          Button($r('app.string.recognition_input_button'))
+            .height($r('app.integer.recognition_input_height'))
+            .borderRadius($r('app.integer.recognition_input_border_radius'))
+            .width($r('app.integer.recognition_input_button_width'))
+            .margin({
+              left: $r('app.integer.recognition_search_font_size'),
+              right: $r('app.integer.recognition_search_font_size')
+            })
+            .fontColor(Color.White)
+            .backgroundColor(Color.Green)
+            .onClick(() => {
+              if (this.keyboardStr) {
+                let msgBody = new MessageBase(this.keyboardStr);
+                this.textDetailData.pushData(msgBody);
+                this.msgLength = this.textDetailData.totalCount();
+                // 控制列表滚动条到底部
+                this.scroller.scrollEdge(Edge.Bottom);
+                this.keyboardStr = '';
+                // 退出编辑态
+                this.textAreaController.stopEditing();
+              }
+            })
+        }
+        .justifyContent(FlexAlign.SpaceBetween)
+        .alignItems(VerticalAlign.Center)
+        .borderRadius({
+          topLeft: $r('app.integer.recognition_search_border_radius'),
+          topRight: $r('app.integer.recognition_search_border_radius')
+        })
+        .backgroundColor(Color.White)
+        .width($r('app.string.recognition_layout_100'))
+        .height($r('app.integer.recognition_outline_height'))
+      }.backgroundColor($r('app.color.recognition_message_body_background'))
     }
     .onClick(() => {
       // 点击收起键盘
       inputMethod.getController().stopInputSession();
     })
-    .backgroundColor($r('app.color.recognition_message_body_background'))
+    .backgroundColor(Color.White)
     .height($r('app.string.recognition_layout_100'))
+    .expandSafeArea([SafeAreaType.SYSTEM],[SafeAreaEdge.BOTTOM])
   }
 }
 

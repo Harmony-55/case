@@ -49,5 +49,7 @@ export struct DragToSwitchPicturesComponent {
     .scrollBar(BarState.Off)
     .scrollable(ScrollDirection.Vertical)
     .zIndex(CONFIGURATION.ZINDEX1)
+    .backgroundColor($r('app.color.dragtoswitchpictures_home_page_backgroundcolor'))
+    .expandSafeArea([SafeAreaType.SYSTEM],[SafeAreaEdge.BOTTOM])
   }
 }
