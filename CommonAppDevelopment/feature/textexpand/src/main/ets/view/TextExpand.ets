@@ -188,11 +188,13 @@ export struct TextExpand {
                 strokeWidth: $r('app.integer.text_expand_divider_stroke_width'),
                 color: $r('app.color.text_expand_divider_0c_color')
               })
+              .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
             }
             .width($r('app.string.text_expand_layout_100'))
             .height($r('app.string.text_expand_layout_100'))
           }
           .tabBar(this.tabBuilder(item.id, item.name))
+          .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
         }, (item: TabData, index: number) => index.toString())
       }
       .vertical(false)
@@ -207,6 +209,7 @@ export struct TextExpand {
       .width($r('app.string.text_expand_layout_100'))
       .layoutWeight(1)
       .backgroundColor($r('app.color.text_expand_bar_background_color'))
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     }
     .width($r('app.string.text_expand_layout_100'))
     .height($r('app.string.text_expand_layout_100'))

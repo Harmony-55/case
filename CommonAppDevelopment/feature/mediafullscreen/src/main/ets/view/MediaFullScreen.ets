@@ -57,8 +57,6 @@ export struct MediaFullScreenComponent {
     position: { x: 0, y: 0 },
     globalPosition: { x: 0, y: 0 }
   };
-  @StorageLink('avoidAreaTopToModule') avoidAreaTopToModule: number = 0;
-  @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
 
   async aboutToAppear() {
     // 获取JSON中的列表数据
@@ -122,17 +120,19 @@ export struct MediaFullScreenComponent {
             .width($r('app.string.media_full_screen_video_width'))
           }, (moment: FlowItemContent) => moment.id)
         }
-        .padding({ top: px2vp(this.avoidAreaTopToModule), bottom: px2vp(this.avoidAreaBottomToModule) })
         .columnsTemplate('1fr 1fr')
         .columnsGap($r('app.integer.media_full_screen_main_page_row_padding_left'))
         .rowsGap($r('app.integer.media_full_screen_main_page_row_padding_left'))
         .cachedCount(this.cachedCountNumber) // 懒加载缓存配置
         .width($r('app.string.media_full_screen_layout_100'))
         .height($r('app.string.media_full_screen_layout_100'))
+        .clip(false)
       }
       .backgroundColor($r('app.color.media_full_screen_search_border_color'))
       .height($r('app.string.media_full_screen_layout_100'))
       .layoutWeight(LAYOUT_WEIGHT)
+      .clip(true)
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     }
     .hideTitleBar(true)
     // TODO：知识点：返回时进行判断，如果在非全屏状态则返回首页，否则仅退出全屏

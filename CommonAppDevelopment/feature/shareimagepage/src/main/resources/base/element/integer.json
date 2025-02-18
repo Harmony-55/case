@@ -77,8 +77,8 @@
       "value": 16
     },
     {
-      "name": "share_image_page_column_height",
-      "value": 74
+      "name": "share_image_page_column_padding",
+      "value": 17
     }
   ]
 }

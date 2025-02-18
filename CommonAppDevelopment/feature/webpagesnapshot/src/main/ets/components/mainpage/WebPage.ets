@@ -145,6 +145,7 @@ export struct WebPageSnapshotPage {
             .width($r('app.string.web_page_snap_shot_web_snap_full_size'))
             .height($r('app.string.web_page_snap_shot_web_snap_full_size'))
             .id(Constants.WEB_ID)
+            .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
             .onAreaChange((oldValue, newValue) => {
               // TODO: 高性能知识点: onAreaChange为高频回调，组件变动时每帧都会调用，避免冗余和耗时操作。
               this.webWidth = newValue.width as number;

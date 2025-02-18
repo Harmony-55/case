@@ -341,7 +341,11 @@ export struct ChatWithExpressionComponent {
       })
       .backgroundColor(Color.White)
       .width($r('app.string.chat_with_expression_layout_100'))
-      .height($r('app.integer.chat_with_expression_chat_outline_height'))
+      .padding({
+        top: $r('app.integer.chat_with_expression_chat_outline_padding'),
+        bottom: $r('app.integer.chat_with_expression_chat_outline_padding')
+      })
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
 
       // TODO 知识点：通过变量控制表情键盘的显示
       if (this.isFaceDlgOpen) {

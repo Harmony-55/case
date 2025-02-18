@@ -49,5 +49,6 @@ export struct DragToSwitchPicturesComponent {
     .scrollBar(BarState.Off)
     .scrollable(ScrollDirection.Vertical)
     .zIndex(CONFIGURATION.ZINDEX1)
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 }

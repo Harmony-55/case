@@ -285,6 +285,7 @@ export struct WebTab {
     })
       .layoutWeight(1)
       .domStorageAccess(true)
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
       .onPageEnd((event) => {
         this.browser.webController.runJavaScript('adapterDevice()');
         this.registerFunc(this.browser); // 注册方法到h5的js中

@@ -18,7 +18,7 @@ import fs from '@ohos.file.fs';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { photoAccessHelper } from '@kit.MediaLibraryKit'; // 相册管理模块
 import { promptAction } from '@kit.ArkUI';
-import { AppRouter, DynamicsRouter } from 'routermodule';
+import { DynamicsRouter } from 'routermodule';
 import { CustomTabBar } from '../customcomponents/CustomTabBar';
 import { logger } from '../utils/Logger';
 import { TabBarType } from '../model/TabBarModel';

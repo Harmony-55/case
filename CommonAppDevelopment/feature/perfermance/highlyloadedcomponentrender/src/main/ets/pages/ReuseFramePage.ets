@@ -43,7 +43,6 @@ export struct ReuseFramePage {
   currentDay: number = this.nowDate.getDate(); // 当前日
   currentYear: number = this.nowDate.getFullYear(); // 当前年份
   currentWeekDay: number = new Date(this.currentYear, this.currentMonth - 1, this.currentDay).getDay(); // 当前周几
-  @StorageLink('bottomHeight') bottomHeight: number = 0; // 底部导航栏高度
 
   // 初始化日历中一年的数据
   initCalenderData() {
@@ -100,18 +99,17 @@ export struct ReuseFramePage {
           }
         })
       }
-      .height('100%')
+      .layoutWeight(1)
       .width('100%')
       .edgeEffect(EdgeEffect.None)
       .scrollBar(BarState.Off)
       .padding({
         left: $r('app.integer.highlyloadedcomponentrender_list_padding_left'),
-        right: $r('app.integer.highlyloadedcomponentrender_list_padding_right'),
-        bottom: this.bottomHeight + 'px'
+        right: $r('app.integer.highlyloadedcomponentrender_list_padding_right')
       })
       .id('id_highly_loaded_component_render_list')
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     }
-    .padding({ bottom: $r('app.integer.highlyloadedcomponentrender_column_padding_bottom') })
     .width($r('app.string.percent_100'))
     .height($r('app.string.percent_100'))
     .borderRadius({
@@ -120,6 +118,7 @@ export struct ReuseFramePage {
     })
     .backgroundColor($r('app.color.ohos_id_color_background'))
     .alignItems(HorizontalAlign.Center)
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 }
 

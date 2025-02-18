@@ -14,7 +14,7 @@
  */
 
 import { ClickAnimationComponent } from '../components/ClickAnimationComponent';
-import { promptAction } from '@kit.ArkUI';
+import { promptAction, window } from '@kit.ArkUI';
 import { ReviewListDataSource } from '../model/ReviewDataModel';
 import { ReviewItem } from '../model/ReviewDataModel';
 import { REVIEW_DATA } from '../mock/MockData';
@@ -39,11 +39,14 @@ import { IconAnimationType } from '../model/ClickIconDataModel';
  */
 @Component
 export struct ClickAnimationSamplePage {
+  @State statusHeight: number = 0; // 状态栏高度
+  @State bottomHeight: number = 0; // 导航条高度
   @State likeNumber: number = 0; // 已点赞数
   private animationType: IconAnimationType = IconAnimationType.ScaleUpAndFadeOut; // 点击动画类型
   private listScroller: ListScroller = new ListScroller(); // 评论列表滚动控制器
   private reviewList: ReviewListDataSource = new ReviewListDataSource(); // 评论列表数据源
   private controller: VideoController = new VideoController();
+  windowClass?: window.Window;
   // 点击回调
   private clickCallback: () => void =
     () => {
@@ -51,10 +54,22 @@ export struct ClickAnimationSamplePage {
       this.likeNumber++;
     };
 
-  aboutToAppear(): void {
+  async aboutToAppear(): Promise<void> {
     REVIEW_DATA.forEach((item: ReviewItem, index: number) => {
       this.reviewList.pushData(item);
     })
+    this.windowClass = await window.getLastWindow(getContext(this));
+    // 获取状态栏高度
+    const avoidAreaTop = this.windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM);
+    this.statusHeight = avoidAreaTop.topRect.height;
+    // 获取导航条的高度
+    const avoidAreaBottom = this.windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR);
+    this.bottomHeight = avoidAreaBottom.bottomRect.height;
+    this.windowClass.setWindowLayoutFullScreen(true);
+  }
+
+  aboutToDisappear(): void {
+    this.windowClass?.setWindowLayoutFullScreen(false);
   }
 
   // 背景视频插槽
@@ -295,7 +310,12 @@ export struct ClickAnimationSamplePage {
     }
     .height($r('app.string.click_animation_full_size'))
     .width($r('app.string.click_animation_full_size'))
-    .padding($r('app.integer.click_animation_other_function_module_padding'))
+    .padding({
+      left: $r('app.integer.click_animation_other_function_module_padding'),
+      right: $r('app.integer.click_animation_other_function_module_padding'),
+      top: this.statusHeight + 'px',
+      bottom: this.bottomHeight + 'px'
+    })
     .hitTestBehavior(HitTestMode.None) // 屏蔽组件自身触摸测试
   }
 

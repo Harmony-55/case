@@ -75,6 +75,8 @@ export struct SecondaryLinkExample {
             this.tagListItemBuilder(item, index);
           })
         }
+        .backgroundColor($r('sys.color.ohos_id_color_component_normal'))
+        .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
         .onScrollIndex((start: number, end: number) => {
           this.tagIndexPosition = { start, end };
         })
@@ -96,6 +98,7 @@ export struct SecondaryLinkExample {
 
           this.contentListNoMoreBuilder();
         }
+        .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
         .id('list_content')
         .scrollBar(BarState.Off)
         .listDirection(Axis.Vertical) // 列表排列方向水平
@@ -121,6 +124,7 @@ export struct SecondaryLinkExample {
           }
         })
       }
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
       .width('100%')
       .layoutWeight(1)
     }
@@ -192,8 +196,7 @@ export struct SecondaryLinkExample {
         .fontWeight(FontWeight.Regular)
         .fontColor($r('sys.color.ohos_fa_text_secondary'))
         .textAlign(TextAlign.Center)
-        .backgroundColor(this.currentTagIndex === index ? $r('sys.color.ohos_id_color_background') :
-        $r('sys.color.ohos_id_color_component_normal'))
+        .backgroundColor(this.currentTagIndex === index ? $r('sys.color.ohos_id_color_background') : '')
         .onTouch((event: TouchEvent) => {
           if (event.type === TouchType.Down) {
             this.isClickTagList = true; // 当前点击的是一级列表

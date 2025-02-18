@@ -149,7 +149,12 @@ export struct MpCharts {
     .id('mpChartList')
     .height($r('app.string.bar_chart_health_layout_full_size'))
     .backgroundColor(Color.Gray)
-    .padding($r('app.integer.bar_chart_health_padding_ten'))
+    .padding({
+      top: $r('app.integer.bar_chart_health_padding_ten'),
+      left: $r('app.integer.bar_chart_health_padding_ten'),
+      right: $r('app.integer.bar_chart_health_padding_ten')
+    })
     .width($r('app.string.bar_chart_health_layout_full_size'))
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 }

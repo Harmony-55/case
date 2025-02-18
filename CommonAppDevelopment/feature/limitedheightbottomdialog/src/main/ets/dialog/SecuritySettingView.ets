@@ -37,8 +37,7 @@ export struct SecuritySettingView {
     .padding({
       left: $r('app.integer.limited_height_bottom_dialog_common_setting_left_and_right_padding'),
       right: $r('app.integer.limited_height_bottom_dialog_common_setting_left_and_right_padding'),
-      top: $r('app.integer.limited_height_bottom_dialog_common_setting_top_padding'),
-      bottom: $r('app.integer.limited_height_bottom_dialog_common_setting_bottom_padding')
+      top: $r('app.integer.limited_height_bottom_dialog_common_setting_top_padding')
     })
   }
 

@@ -37,8 +37,8 @@ export struct CustomTabBar {
     .id('customTabBar')
     .backgroundColor(Color.White)
     .clip(false)
-    .height($r('app.integer.multiple_screening_custom_tab_bar_height'))
     .width($r('app.string.multiple_screening_all_percentage'))
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 
   @Builder
@@ -67,6 +67,7 @@ export struct CustomTabBar {
       top: $r('app.integer.multiple_screening_custom_tab_bar_item_padding'),
       bottom: $r('app.integer.multiple_screening_custom_tab_bar_item_padding')
     })
+    .height($r('app.integer.multiple_screening_custom_tab_bar_height'))
     .layoutWeight(1)
     .justifyContent(FlexAlign.Center)
     .onClick(() => {

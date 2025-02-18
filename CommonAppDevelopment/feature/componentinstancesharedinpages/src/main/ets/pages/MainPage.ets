@@ -57,8 +57,10 @@ export struct MainPageComponent {
           .borderRadius(MainPageCommonConstants.contentAreaRadius)
           .backgroundColor(MainPageCommonConstants.backgroundColor)
           .width('100%')
+          .expandSafeArea([SafeAreaType.SYSTEM],[SafeAreaEdge.BOTTOM])
         }
       }
+      .expandSafeArea([SafeAreaType.SYSTEM],[SafeAreaEdge.BOTTOM])
       .height('100%')
       .width('100%')
       .scrollBar(BarState.Off)

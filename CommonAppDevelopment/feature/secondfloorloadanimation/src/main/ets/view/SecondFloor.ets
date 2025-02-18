@@ -17,12 +17,9 @@ import { promptAction, Scale } from '@kit.ArkUI';
 import { Animator as animator, AnimatorResult } from '@kit.ArkUI';
 import { FloorView } from './FloorView'; // 二楼视图、动画、时长
 import { UserInformation } from '../model/UserInformation';
-import { http } from '@kit.NetworkKit';
 
 const ICON_NUM_IN_USER: number = 6; // 示例中用户信息数目
-const EXPAND_FLOOR_INTERVAL_TIME: number = 50; // 展开二楼的时间
 const FLING_FACTOR: number = 1.5; // 阻尼系数，可根据不同设备摩擦系数设置
-const OFFSET_STEP: number = 30; // 用于计算下拉距离不够自动收起的常量
 const TRIGGER_HEIGHT: number = 200; // 触发动画高度或者动效消失高度
 const MINI_SHOW_DISTANCE: number = 3; // 动效最小展示距离
 const ANIMATION_DURATION: number = 500; // 加载动画总时长
@@ -31,6 +28,7 @@ const UPDATE_HEIGHT: number = 150; // 更新数据时悬停的高度
 const BACK_HEIGHT: number = 100; // 回弹回一楼的高度
 const UPDATE_TIME: number = 2000; // 模拟加载数据耗时2s
 const EXPAND_SECOND_FLOOR_TIME: number = 500; // 展开二楼动效时间
+const TITLE_HEIGHT_CHANG_TIME: number = 500; // 一楼/二楼标题高度变化动效时间
 const SCROLL_BY_TOP: number = 500; // 回弹一楼动效时间
 const SCROLL_BY_UPDATE: number = 300; // 回弹固定高度动效时间
 
@@ -141,15 +139,6 @@ export struct SecondFloor {
         }
         event.stopPropagation(); // 阻止冒泡
       })
-
-      // 下导航键
-      if (this.screenHeight && this.bottomRectHeight) {
-        Blank()
-          .width($r('app.string.second_floor_full_size'))
-          .height(px2vp(this.bottomRectHeight))
-          .position({ x: 0, y: px2vp(this.screenHeight - this.bottomRectHeight) })// 使用屏幕高度减去下导航键高度获得Y轴的值
-          .backgroundColor(Color.White)
-      }
     }
   }
 
@@ -343,6 +332,7 @@ export struct SecondFloor {
     Row() {
       Blank()
         .width($r('app.integer.second_floor_main_page_title_blank_width'))
+        .height($r('app.integer.second_floor_main_page_title_height'))
       Text($r('app.string.second_floor_main_page_title'))
         .fontSize($r('app.integer.second_floor_main_page_title_blank_font_size'))
       // 搜索、查询
@@ -351,7 +341,8 @@ export struct SecondFloor {
     .id('mainPageTitle')
     .backgroundColor("#EDEDED")
     .width($r('app.string.second_floor_full_size'))
-    .height($r('app.integer.second_floor_main_page_title_height'))
+    .padding({ bottom: this.offsetY === 0 ? this.bottomRectHeight : 0 })
+    .animation({ duration: TITLE_HEIGHT_CHANG_TIME, curve: Curve.EaseInOut })
     .justifyContent(FlexAlign.SpaceEvenly)
     .onClick(event => {
       // 点击触发startPackUp方法，收起二楼页面

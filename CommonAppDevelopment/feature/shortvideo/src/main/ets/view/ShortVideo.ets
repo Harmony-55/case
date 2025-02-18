@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { promptAction } from '@kit.ArkUI';
+import { promptAction, window } from '@kit.ArkUI';
 import { AppRouter, DynamicsRouter } from 'routermodule/Index';
 import { TopTabContent } from '../model/DataModel';
 import { VIDEO_DATA, VideoBuilder } from '../model/DataModel';
@@ -71,6 +71,8 @@ import { emitter } from '@kit.BasicServicesKit';
 @AppRouter({ name: "shortvideo/ShortVideo" })
 @Component
 export struct ShortVideo {
+  @State statusHeight: number = 0; // 系统状态栏高度
+  @State bottomHeight: number = 0; // 系统导航栏高度
   // 当前tab下标
   @State currentIndex: number = 1;
   // 初始化顶部tab数据
@@ -79,6 +81,7 @@ export struct ShortVideo {
   @State data: VideoNew = new VideoNew();
   // scroller控制器初始化
   scroller: Scroller = new Scroller();
+  windowClass?: window.Window;
 
   listenBackPress() {
     let innerEvent: emitter.InnerEvent = {
@@ -98,7 +101,18 @@ export struct ShortVideo {
   }
 
   // 视频数据初始化
-  aboutToAppear() {
+  async aboutToAppear() {
+    // 进入沉浸式
+    this.windowClass = await window.getLastWindow(getContext(this));
+    let sysBarProps: window.SystemBarProperties = {
+      statusBarContentColor: '#FFFFFF'
+    };
+    this.windowClass?.setWindowSystemBarProperties(sysBarProps);
+    this.statusHeight = this.windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM).topRect.height;
+    this.bottomHeight = this.windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR).bottomRect.height;
+    AppStorage.setOrCreate('statusHeight', this.statusHeight);
+    AppStorage.setOrCreate('bottomHeight', this.bottomHeight);
+    this.windowClass.setWindowLayoutFullScreen(true);
     for (let i = 0; i < VIDEO_DATA.length; i++) {
       // 模拟评论数据,真实场景需要请求后台获取评论数据
       for (let j = 0; j < 100; j++) {
@@ -119,6 +133,12 @@ export struct ShortVideo {
   }
 
   aboutToDisappear(): void {
+    // 退出沉浸式
+    this.windowClass?.setWindowLayoutFullScreen(false);
+    let sysBarProps: window.SystemBarProperties = {
+      statusBarContentColor: '#000000'
+    };
+    this.windowClass?.setWindowSystemBarProperties(sysBarProps);
     // 销毁事件监听
     emitter.off(8);
     // 页面销毁时，隐藏全局弹窗
@@ -205,5 +225,10 @@ export struct ShortVideo {
     }
     .width('100%')
     .height('100%')
+    .backgroundColor(Color.Black)
+    .padding({
+      top: this.statusHeight + 'px',
+      bottom: this.bottomHeight + 'px'
+    })
   }
 }

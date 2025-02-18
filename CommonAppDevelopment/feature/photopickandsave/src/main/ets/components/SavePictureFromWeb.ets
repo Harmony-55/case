@@ -181,7 +181,9 @@ export struct SavePictureFromWeb {
         })
         .draggable(false)
         .id('web')
+        .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     }
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     .align(Alignment.Center)
   }
 }

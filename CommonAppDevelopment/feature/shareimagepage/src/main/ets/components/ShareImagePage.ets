@@ -197,9 +197,13 @@ export struct ShareImagePage {
         topLeft: $r('app.integer.share_image_page_input_text_input_border_radius'),
         topRight: $r('app.integer.share_image_page_input_text_input_border_radius')
       })
+      .padding({
+        top: $r('app.integer.share_image_page_column_padding'),
+        bottom: $r('app.integer.share_image_page_column_padding')
+      })
       .backgroundColor(Color.White)
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
       .width($r('app.string.share_image_page_width'))
-      .height($r('app.integer.share_image_page_column_height'))
     }
     .width($r('app.string.share_image_page_width'))
     .height($r('app.string.share_image_page_width'))

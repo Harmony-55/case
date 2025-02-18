@@ -74,12 +74,14 @@ export struct CommodityList {
       .id('commodity_list')
       .width('100%')
       .layoutWeight(LAYOUT_WEIGHT)
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     }
     // 设置背景颜色渐变
     .linearGradient({
       angle: ANGLE,
       colors: [[0xFFFFFF, 0.0], [0xdddddd, 1.0]]
     })
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 }
 

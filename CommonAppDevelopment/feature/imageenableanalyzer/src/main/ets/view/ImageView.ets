@@ -53,7 +53,9 @@ export struct ImageViewComponent  {
       this.Content()
     }
     .width('100%')
+    .height('100%')
     .backgroundColor(Color.White)
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 
   private async getPixmapFromMedia(resource: Resource) {
@@ -177,7 +179,7 @@ export struct ImageViewComponent  {
       .alignItems(HorizontalAlign.Start)
     }
     .width('100%')
-    .height('100%')
+    .layoutWeight(1)
   }
 }
 
