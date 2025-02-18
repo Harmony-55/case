@@ -16,6 +16,7 @@
 
 import { VideoComponent } from '../component/VideoComponent';
 import { FlowItemContent, FlowItemContentsData, JsonObject } from '../model/BasicDataSource';
+import { window } from '@kit.ArkUI';
 
 const JSON_URI: string = 'video_screen_direction_switching_mockData.json'; // 获取mock数据的json名称
 
@@ -44,8 +45,20 @@ export struct VideoScreenDirectionSwitchingComponent {
   @State selectedIndex: number = 0; // 选择的视频index
   @State isLandscape: boolean = false; // 是否横屏状态
   @State isLandscapeStart: boolean = false; // 是否开始横屏动画
+  @State statusHeight: number = 0; // 系统状态栏高度
+  @State bottomHeight: number = 0; // 系统导航栏高度
+  windowClass?: window.Window;
 
   async aboutToAppear() {
+    // 进入沉浸式
+    this.windowClass = await window.getLastWindow(getContext(this));
+    let sysBarProps: window.SystemBarProperties = {
+      statusBarContentColor: '#FFFFFF'
+    };
+    this.windowClass?.setWindowSystemBarProperties(sysBarProps);
+    this.statusHeight = this.windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM).topRect.height;
+    this.bottomHeight = this.windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR).bottomRect.height;
+    this.windowClass.setWindowLayoutFullScreen(true);
     // 获取JSON中的列表数据
     const jsonObj: JsonObject = new JsonObject(JSON_URI);
     const array = await jsonObj.getFlowItemContentObj();
@@ -54,6 +67,12 @@ export struct VideoScreenDirectionSwitchingComponent {
   }
 
   aboutToDisappear() {
+    // 退出沉浸式
+    let sysBarProps: window.SystemBarProperties = {
+      statusBarContentColor: '#000000'
+    };
+    this.windowClass?.setWindowSystemBarProperties(sysBarProps);
+    this.windowClass?.setWindowLayoutFullScreen(false);
     this.isLandscapeStart = false;
     this.isLandscape = false;
   }
@@ -82,5 +101,10 @@ export struct VideoScreenDirectionSwitchingComponent {
     }
     .height($r('app.string.video_screen_direction_switching_layout_100'))
     .width($r('app.string.video_screen_direction_switching_layout_100'))
+    .backgroundColor(Color.Black)
+    .padding({
+      top: this.statusHeight + 'px',
+      bottom: this.bottomHeight + 'px'
+    })
   }
 }

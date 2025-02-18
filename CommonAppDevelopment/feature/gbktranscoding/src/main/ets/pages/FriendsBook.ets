@@ -88,6 +88,7 @@ export struct FriendsBookComponent {
             }
           })
         }
+        .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
         .layoutWeight(LAYOUT_WEIGHT)
         .divider({
           strokeWidth: $r('app.integer.gbk_friends_page_divider_width'),
@@ -95,8 +96,10 @@ export struct FriendsBookComponent {
           startMargin: $r('app.integer.gbk_friends_page_search_divider_start_margin')
         })
       }
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
       .layoutWeight(LAYOUT_WEIGHT)
     }
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     .backgroundColor($r('app.color.gbk_friends_page_background'))
     .width($r('app.string.gbk_layout_100'))
     .height($r('app.string.gbk_layout_100'))

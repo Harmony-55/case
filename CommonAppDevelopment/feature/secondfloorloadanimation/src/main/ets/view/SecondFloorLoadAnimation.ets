@@ -28,7 +28,7 @@ if (!windowStage) {
     AppStorage.setOrCreate('statusHeight',
       windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM).topRect.height);
     AppStorage.setOrCreate('bottomHeight',
-      windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM).bottomRect.height);
+      windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR).bottomRect.height);
     AppStorage.setOrCreate('screenHeight', display.getDefaultDisplaySync().height);
   });
 }
@@ -76,6 +76,7 @@ export struct SecondFloorLoadAnimationComponent {
     }
     .width($r('app.string.second_floor_full_size'))
     .height($r('app.string.second_floor_full_size'))
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 
   aboutToDisappear(): void {

@@ -190,6 +190,7 @@ export struct AboutMeComponent {
       .backgroundColor($r("app.color.listitem_overflow_aboubtme_pageBcColor"))
       .width($r("app.string.listitem_overflow_full_size"))
       .height($r("app.string.listitem_overflow_full_size"))
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     }
     .width($r("app.string.listitem_overflow_full_size"))
     .height($r("app.string.listitem_overflow_full_size"))

@@ -196,6 +196,7 @@ export struct WebCustomPressMenuComponent {
       Web({ src: $rawfile('webCustomPressMenu.html'), controller: this.controller })
         .width('100%')
         .height('100%')
+        .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
         .onAreaChange((oldArea, newArea) => {
           // TODO: 性能关注点: onAreaChange为高频系统调用，不要进行冗余的操作
           this.webWidth = newArea.width as number;

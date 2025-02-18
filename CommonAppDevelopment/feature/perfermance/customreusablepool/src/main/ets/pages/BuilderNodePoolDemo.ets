@@ -42,7 +42,6 @@ export struct BuilderNodePoolDemoComponent {
   @State array: TitleDataSource = new TitleDataSource();
   swiperController: SwiperController = new SwiperController();
   @State selectIndex: number = 0;
-  @StorageLink('bottomHeight') bottomHeight: number = 0; // 底部导航栏高度
 
   aboutToAppear(): void {
     // 添加标题模拟数据
@@ -102,9 +101,10 @@ export struct BuilderNodePoolDemoComponent {
           this.selectIndex = index;
         }
       })
+      .indicator(false)
       .cachedCount(0)
       .id('id_custom_reusable_pool_main_swiper')
-      .padding({ bottom: this.bottomHeight + 'px' })
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     }
   }
 }

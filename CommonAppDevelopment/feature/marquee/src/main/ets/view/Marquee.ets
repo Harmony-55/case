@@ -95,6 +95,7 @@ export struct MarqueeViewComponent {
       // 行程信息组件
       TripView()
     }
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     .width('100%')
     .height('100%')
     .padding($r('app.string.ohos_id_card_padding_start'))

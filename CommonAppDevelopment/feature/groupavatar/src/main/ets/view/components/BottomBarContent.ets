@@ -22,7 +22,6 @@ import { TabItem } from '../../datasource/GroupAvatarModel';
 export struct BottomBarContent {
   private tabSrc: number[] = [0, 1, 2, 3];
   @Link bottomTabIndex: number;
-  @StorageLink('avoidAreaBottomToModule') avoidAreaBottomToModule: number = 0;
   private tabItemArray: Array<TabItem> = [
     {
       imgSrcNomral: $r("app.media.group_avatar_message_normal"),
@@ -56,6 +55,8 @@ export struct BottomBarContent {
             .fontSize($r('app.integer.group_avatar_bottom_font_size'))
             .margin({ top: $r('app.integer.group_avatar_bottom_margin_top') })
         }
+        .height($r('app.integer.group_avatar_bottom_height'))
+        .justifyContent(FlexAlign.Center)
         .onClick(() => {
           promptAction.showToast({
             message: $r('app.string.group_avatar_toast_message_no_supported')
@@ -64,8 +65,8 @@ export struct BottomBarContent {
       }, (item: number) => item.toString())
     }
     .id('group_avatar_bottom_bar')
-    .padding({ top: $r('app.integer.group_avatar_bottom_bar_padding_top'), bottom: px2vp(this.avoidAreaBottomToModule) })
-    .width($r('app.string.group_avatar_full_size')).height($r('app.integer.group_avatar_bottom_height'))
+    .width($r('app.string.group_avatar_full_size'))
     .backgroundColor($r('app.color.group_avatar_navigation'))
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 }

@@ -123,6 +123,7 @@ export struct FadingEdgeComponent {
     .width($r('app.string.fadingedge_fill_size'))
     .height($r('app.string.fadingedge_fill_size'))
     .scrollBar(BarState.Off)
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 
   /**

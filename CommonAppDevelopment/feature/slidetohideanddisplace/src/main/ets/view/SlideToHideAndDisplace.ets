@@ -332,6 +332,7 @@ export struct SlideToHideAndDisplaceComponent {
         }
         .width($r('app.string.slidetohideanddisplace_size_full'))
       }
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
       .layoutWeight(1)
       .margin({ top: this.scrollMarginTop })
       .scrollBar(BarState.Off)
@@ -358,8 +359,13 @@ export struct SlideToHideAndDisplaceComponent {
         }
       })
     }
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     .width($r('app.string.slidetohideanddisplace_size_full'))
-    .padding($r('app.integer.slidetohideanddisplace_margin_default'))
+    .padding({
+      top: $r('app.integer.slidetohideanddisplace_margin_default'),
+      left: $r('app.integer.slidetohideanddisplace_margin_default'),
+      right: $r('app.integer.slidetohideanddisplace_margin_default')
+    })
     .backgroundColor('#F1F3F5')
   }
 }

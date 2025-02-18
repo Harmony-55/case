@@ -142,5 +142,6 @@ export struct CustomDialogComponent {
     .backgroundImage($r('app.media.custom_dialog_background'))
     .backgroundImageSize(ImageSize.Cover)
     .padding($r('app.integer.custom_dialog_padding'))
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 }

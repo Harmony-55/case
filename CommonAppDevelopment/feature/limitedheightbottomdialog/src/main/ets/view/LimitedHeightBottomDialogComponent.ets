@@ -191,6 +191,7 @@ export struct LimitedHeightBottomDialogComponent {
       top: $r('app.integer.limited_height_bottom_dialog_top_padding')
     })
     .backgroundColor($r('app.color.limited_height_bottom_dialog_background_color'))
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
   }
 
 }

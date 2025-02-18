@@ -172,6 +172,7 @@ export struct RefreshTimeLine {
     }
     .backgroundColor($r('app.color.refreshtimeline_back_color'))
     .clip(this.clipValue)
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 
   @Builder
@@ -192,6 +193,8 @@ export struct RefreshTimeLine {
     }
     .width($r('app.string.refreshtimeline_one_hundred_percent'))
     .height($r('app.string.refreshtimeline_one_hundred_percent'))
+    .clip(false)
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     // TODO: 性能知识点：onDidScroll属于频繁回调接口，应该避免在内部进行冗余和耗时操作，例如避免打印日志
     .onDidScroll((scrollOffset: number) => {
       // 获取List上滑的高度，控制图片上滑的高度

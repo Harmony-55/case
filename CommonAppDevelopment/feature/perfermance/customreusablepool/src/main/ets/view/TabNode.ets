@@ -41,6 +41,7 @@ export struct TabNode {
   private itemHeightArray: number[] = [];
   // FlowItem组件宽度列表
   private itemWidthArray: number[] = [];
+  @StorageLink('bottomHeight') bottomHeight: number = 0; // 底部导航栏高度
 
   // 计算FlowItem宽/高
   getSize() {
@@ -108,6 +109,9 @@ export struct TabNode {
         .columnsGap($r('app.integer.customreusablepool_flow_columns_Gap'))
         .rowsGap($r('app.integer.customreusablepool_flow_rows_Gap'))
         .backgroundColor($r('app.string.customreusablepool_water_flow_background_color'))
+        .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
+        .clip(false)
+        .padding({ bottom: this.bottomHeight + 'px' })
         .width($r('app.string.customreusablepool_percent_100'))
         .height($r('app.string.customreusablepool_percent_100'))
         .nestedScroll({
@@ -116,8 +120,11 @@ export struct TabNode {
         })
         .id("id_custom_reusable_pool_list")
       }
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     }
     .width($r('app.string.customreusablepool_percent_100'))
     .height($r('app.string.customreusablepool_percent_100'))
+    .clip(false)
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 }

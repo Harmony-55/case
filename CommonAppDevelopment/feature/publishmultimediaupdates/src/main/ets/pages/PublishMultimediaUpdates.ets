@@ -267,7 +267,7 @@ export struct PublishMultimediaUpdates {
             // TODO：高性能知识点：为保证滑动流畅，采用cachedCount缓存前后节点。
             .cachedCount(this.cachedCountNumber)
             .width($r('app.string.publish_multimedia_updates_layout_100'))
-            .height($r('app.string.publish_multimedia_updates_layout_94'))
+            .layoutWeight(1)
             .listDirection(Axis.Vertical)
             .divider({
               strokeWidth: $r('app.integer.publish_multimedia_updates_divider_width'),
@@ -330,7 +330,6 @@ export struct PublishMultimediaUpdates {
     .alignItems(VerticalAlign.Center)
     .height($r('app.string.publish_multimedia_updates_layout_100'))
     .width($r('app.string.publish_multimedia_updates_layout_100'))
-
   }
 }
 
