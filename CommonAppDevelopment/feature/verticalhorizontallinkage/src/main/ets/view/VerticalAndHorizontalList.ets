@@ -88,7 +88,8 @@ export struct VerticalAndHorizontalListComponent {
         this.bottomLeftComponent();
         this.bottomRightComponent();
       }
-      .height(CALCULATED_SIZE)
+      .layoutWeight(1)
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     }
   }
 
@@ -181,6 +182,11 @@ export struct VerticalAndHorizontalListComponent {
           this.bottomLeftList(item);
 
         }
+        .border({
+          width: { right: '2px' },
+          color: $r('app.color.vertical_horizontal_linkage_list_item_divider_line_color'),
+          style: BorderStyle.Solid
+        })
       }, (item: ShowData, index: number) => item.sticky + index);
     }
     .onScrollFrameBegin((offset: number, state: ScrollState) => {
@@ -199,12 +205,7 @@ export struct VerticalAndHorizontalListComponent {
     .sticky(StickyStyle.Header) // 设置ListItemGroup标题的吸顶效果
     .width($r('app.string.vertical_horizontal_linkage_list_item_width'))
     .height($r('app.string.vertical_horizontal_linkage_bottom_left_list_height_size'))
-
-    // 分隔线
-    Line()
-      .height($r('app.string.vertical_horizontal_linkage_bottom_left_list_height_size'))
-      .width($r('app.string.vertical_horizontal_linkage_vertical_divider_line_width'))
-      .backgroundColor($r('app.color.vertical_horizontal_linkage_list_item_divider_line_color'))
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 
   /**
@@ -289,6 +290,7 @@ export struct VerticalAndHorizontalListComponent {
     .edgeEffect(EdgeEffect.None) // 将边缘滑动效果设置为无
     .listDirection(Axis.Vertical) // 设置滚动方向为纵向滚动
     .sticky(StickyStyle.Header) // 设置ListItemGroup标题的吸顶效果
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 
   /**

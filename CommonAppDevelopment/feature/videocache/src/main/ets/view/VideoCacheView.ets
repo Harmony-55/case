@@ -190,10 +190,10 @@ export struct VideoCacheViewComponent {
       .margin({ top: $r('app.string.ohos_id_elements_margin_vertical_m') })
     }
     .justifyContent(FlexAlign.Center)
-    .layoutWeight(1)
     .backgroundColor(Color.Black)
     .height($r('app.string.video_cache_container_height_size'))
     .width($r('app.string.video_cache_container_width_size'))
     .padding($r('app.string.ohos_id_card_padding_start'))
+    .expandSafeArea([SafeAreaType.SYSTEM],[SafeAreaEdge.BOTTOM])
   }
 }

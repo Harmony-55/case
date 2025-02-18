@@ -118,6 +118,7 @@ export struct TitleExpansion {
       }
       .scrollBar(BarState.Off)
       .width(Constants.ONE_HUNDRED_PERCENT)
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
       // 获取标题展开后，标题继续下拉及下拉回弹偏移
       .onDidScroll((scrollOffset: number, scrollState: ScrollState) => {
         this.curOffset = this.scroller.currentOffset().yOffset;

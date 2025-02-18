@@ -74,6 +74,7 @@ const LIST_ITEM: SettingItem[] = [
 export struct BottomDrawerSlideCase {
   @State isShow: boolean = false; // 顶部遮蔽导航栏区域是否显示
   @State bottomDrawerHeight: BottomDrawerHeight = new BottomDrawerHeight() // 抽屉组件阶段高度属性
+  @State bottomHeight: number = 0; // 底部导航栏高度
   windowHeight: number = 0; // window高度
   statusBarHeight: number = 0; // 顶部状态栏高度
   private windowModel: WindowModel = WindowModel.getInstance(); // 窗口管理model
@@ -95,7 +96,9 @@ export struct BottomDrawerSlideCase {
          */
         BottomDrawer({
           searchAddress: this.searchAddress,
-          listBuilder: this.listBuilder,
+          listBuilder: ()=>{
+            this.listBuilder();
+          },
           isShow: this.isShow,
           bottomDrawerHeight: this.bottomDrawerHeight
         })
@@ -163,12 +166,15 @@ export struct BottomDrawerSlideCase {
   // 列表视图
   @Builder
   listBuilder() {
-    ForEach(LIST_ITEM, () => {
+    ForEach(LIST_ITEM, (item: SettingItem, index: number) => {
       ListItem() {
         SettingItemView()
       }
       .backgroundColor(Color.White)
       .width(CommonConstants.FULL_SIZE)
+      .margin({
+        bottom: index === LIST_ITEM.length - 1 ? this.bottomHeight : 0
+      })
     }, (item: SettingItem) => item.id.toString())
   }
 
@@ -210,7 +216,7 @@ export struct BottomDrawerSlideCase {
     // 初始化窗口管理model
     let context = getContext() as common.UIAbilityContext;
     const windowStage: window.WindowStage | undefined = context.windowStage;
-
+    this.windowModel.setWindowStage(windowStage);
     // 没有windowStage将无法执行下列逻辑
     if (!windowStage) {
       logger.warn('windowStage init error!');
@@ -218,6 +224,9 @@ export struct BottomDrawerSlideCase {
     }
     this.windowModel.getStatusBarHeight((statusBarHeight) => {
       this.statusBarHeight = px2vp(statusBarHeight);
+    })
+    this.windowModel.getBottomAvoidHeight((bottomHeight) => {
+      this.bottomHeight = px2vp(bottomHeight);
     })
     // 获取窗口高度
     this.windowModel.getWindowHeight().then(s => {
