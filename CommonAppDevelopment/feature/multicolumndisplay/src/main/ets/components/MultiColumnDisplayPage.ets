@@ -163,9 +163,13 @@ export struct MultiColumnDisplayComponent {
         left: $r('app.string.water_flow_section_padding'),
         right: $r('app.string.water_flow_section_padding')
       })
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
+      .clip(false)
     }
     .width($r('app.string.water_flow_section_width'))
     .height($r('app.string.water_flow_section_height'))
+    .clip(true)
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 }
 

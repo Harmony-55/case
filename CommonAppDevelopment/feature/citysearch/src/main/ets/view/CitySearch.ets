@@ -168,6 +168,7 @@ export struct CitySearch {
          * https://gitee.com/harmonyos-cases/cases/blob/master/docs/performance/proper-choice-between-if-and-visibility.md
          */
         .visibility(this.isSearchState ? Visibility.None : Visibility.Visible)
+        .layoutWeight(1)
 
       /**
        * 搜索组件，将数据传递到搜索列表
@@ -185,6 +186,7 @@ export struct CitySearch {
     .backgroundColor($r('app.color.citysearch_bgc'))
     .justifyContent(FlexAlign.Center)
     .alignItems(HorizontalAlign.Start)
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 
   // 搜索城市展示逻辑

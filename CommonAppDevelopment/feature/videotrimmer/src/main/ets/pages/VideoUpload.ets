@@ -253,6 +253,7 @@ export struct VideoUpload {
     .backgroundColor(Color.Black)
     .width($r('app.string.video_trimmer_full_size'))
     .height($r('app.string.video_trimmer_full_size'))
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
   }
 
   /**

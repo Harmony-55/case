@@ -44,6 +44,7 @@ export struct GlobalStateDialog {
 
       // 弹窗的布局与内容，使用NodeContainer提前占位
       NodeContainer(GlobalStateDialogManager.getGlobalStateDialogNodeController())
+        .layoutWeight(1)
     }
     .visibility(this.isShowGlobalStateDialog ? Visibility.Visible : Visibility.Hidden)
     .backgroundColor($r('app.color.ohos_global_state_dialog_background_color'))

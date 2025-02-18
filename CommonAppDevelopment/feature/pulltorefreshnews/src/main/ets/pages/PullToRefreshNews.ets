@@ -182,6 +182,8 @@ export struct PullToRefreshNewsComponent {
         })
       }
       .backgroundColor($r('app.color.pull_refresh_listColor'))
+      .layoutWeight(1)
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     }
     .height($r('app.string.pull_refresh_page_height'))
   }
@@ -256,6 +258,7 @@ export struct PullToRefreshNewsComponent {
     .backgroundColor($r('app.color.pull_refresh_listColor'))
     // TODO: 知识点：必须设置列表为滑动到边缘无效果，否则无法触发pullToRefresh组件的上滑下拉方法。
     .edgeEffect(EdgeEffect.None)
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 
   aboutToDisappear() {

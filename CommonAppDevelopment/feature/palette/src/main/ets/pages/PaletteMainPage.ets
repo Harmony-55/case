@@ -145,7 +145,10 @@ export struct PaletteComponent {
     }
     .width($r('app.string.palette_full_size'))
     .height($r('app.integer.palette_top_button_line_height'))
-    .padding($r('app.string.palette_card_padding_start'))
+    .padding({
+      left: $r('app.string.palette_card_padding_start'),
+      right: $r('app.string.palette_card_padding_start')
+    })
     .backgroundColor($r('app.color.palette_top_and_bottom_line_background_color'))
     .alignRules({
       top: { anchor: Constants.CONTAINER_ID, align: VerticalAlign.Top },
@@ -175,6 +178,7 @@ export struct PaletteComponent {
         .strokeWidth(Constants.DIVIDER_STROKE_WIDTH)
         .color($r('app.color.palette_divider_color'))
         .margin({ left: $r('app.integer.palette_divider_margin'), right: $r('app.integer.palette_divider_margin') })
+        .height($r('app.integer.palette_bottom_pen_shape_content_height'))
 
       // 展示当前选中的画笔颜色
       Row()
@@ -226,18 +230,13 @@ export struct PaletteComponent {
         left: $r('app.string.palette_card_padding_start'),
         right: $r('app.string.palette_card_padding_start')
       })
-      .height($r('app.string.palette_full_size'))
+      .height($r('app.integer.palette_bottom_pen_shape_content_height'))
       .width($r('app.integer.palette_common_color_block_gird_width'))
     }
     .width($r('app.string.palette_full_size'))
-    .height($r('app.integer.palette_bottom_pen_shape_height'))
-    .padding({
-      top: $r('app.string.palette_card_padding_start'),
-      right: $r('app.string.palette_card_padding_start'),
-      left: $r('app.string.palette_card_padding_start'),
-      bottom: $r('app.string.palette_card_padding_start')
-    })
+    .padding($r('app.string.palette_card_padding_start'))
     .backgroundColor($r('app.color.palette_top_and_bottom_line_background_color'))
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     .alignRules({
       bottom: { anchor: Constants.CONTAINER_ID, align: VerticalAlign.Bottom },
       left: { anchor: Constants.CONTAINER_ID, align: HorizontalAlign.Start }
@@ -318,6 +317,7 @@ export struct PaletteComponent {
     .height($r('app.string.palette_full_size'))
     .width($r('app.string.palette_full_size'))
     .backgroundColor($r('app.color.palette_color_foreground'))
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 }
 

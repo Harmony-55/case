@@ -74,5 +74,6 @@ export struct CustomTitle {
     }
     .id('customTitle')
     .backgroundColor(Color.White)
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP])
   }
 }

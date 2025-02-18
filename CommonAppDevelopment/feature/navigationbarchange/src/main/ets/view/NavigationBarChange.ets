@@ -123,6 +123,7 @@ export struct NavigationBarChangeView {
       }
       .width($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
       .height($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
       .scrollable(ScrollDirection.Vertical)
       .scrollBar(BarState.Off)
       .edgeEffect(EdgeEffect.None)
@@ -155,6 +156,7 @@ export struct NavigationBarChangeView {
     .height($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
     .backgroundColor($r('app.color.navigationbarchange_mine_background'))
     .alignContent(Alignment.Top)
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 }
 

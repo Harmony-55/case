@@ -34,21 +34,29 @@ export struct ProductWaterFlowPageComponent {
   @State productsDataSource: ProductsDataSource = new ProductsDataSource();
 
   build() {
-    WaterFlow() {
-      LazyForEach(this.productsDataSource, (item: Product) => {
-        FlowItem() {
-          // TODO: 性能知识点：使用@Reusable修饰可复用的组件，并通过设置reuseId提供瀑布流滑动场景中的组件复用能力
-          ProductItemComp({
-            product: item
-          })
-            .reuseId(item.type)
-        }
-        .width('100%')
-      })
+    Column(){
+      WaterFlow() {
+        LazyForEach(this.productsDataSource, (item: Product) => {
+          FlowItem() {
+            // TODO: 性能知识点：使用@Reusable修饰可复用的组件，并通过设置reuseId提供瀑布流滑动场景中的组件复用能力
+            ProductItemComp({
+              product: item
+            })
+              .reuseId(item.type)
+          }
+          .width('100%')
+        })
+      }
+      .columnsTemplate(CommonConstants.MAIN_PAGE_WATERFLOW_COLUMNS_TEMPLATE)
+      .width('100%')
+      .height('100%')
+      .edgeEffect(EdgeEffect.Fade)
+      .clip(false)
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     }
-    .columnsTemplate(CommonConstants.MAIN_PAGE_WATERFLOW_COLUMNS_TEMPLATE)
     .width('100%')
     .height('100%')
-    .edgeEffect(EdgeEffect.Fade)
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
+    .clip(true)
   }
 }

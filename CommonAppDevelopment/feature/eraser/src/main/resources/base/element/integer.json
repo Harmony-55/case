@@ -21,8 +21,8 @@
       "value": 20
     },
     {
-      "name": "eraser_bottom_line_height",
-      "value": 80
+      "name": "eraser_bottom_line_content_height",
+      "value": 56
     },
     {
       "name": "eraser_bottom_pen_shape_margin_right",

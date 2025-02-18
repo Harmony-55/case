@@ -149,6 +149,7 @@ export struct DefaultLogin {
           }
         })
     }
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     .size({ width: $r('app.string.modalwindow_size_full'), height: $r('app.string.modalwindow_size_full') })
     .padding({
       top: $r('app.integer.modalwindow_padding_default'),

@@ -1187,10 +1187,11 @@ export struct BarChartPage {
           right: $r('app.integer.bar_chart_border_padding')
         })
       }
+      .padding({ bottom: $r('app.integer.bar_chart_padding_bottom') })
       .id('scroll')
     }
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     .backgroundColor($r('app.color.bar_chart_background_color'))
-    .padding({ bottom: $r('app.integer.bar_chart_padding_bottom') })
     .width('100%')
     .height('100%')
   }

@@ -81,13 +81,6 @@ export struct MultipleScreeningComponent {
   build() {
     Column() {
       Column() {
-        Column() {
-
-        }
-        .width($r('app.string.multiple_screening_all_percentage'))
-        .height(px2vp(this.avoidAreaTopToModule))
-        .backgroundColor(Color.White)
-
         /**
          * 标题组件
          */

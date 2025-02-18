@@ -78,6 +78,8 @@ export struct ProductList {
     .columnsTemplate("1fr 1fr")
     .columnsGap(COLUMNSGAP)
     .rowsGap(ROWSGAP)
+    .clip(false)
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 }
 

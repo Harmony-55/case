@@ -34,7 +34,6 @@ export struct DialogExampleView {
   // // 当前选定的列表项
   @State currentListItem: FileItem | undefined = undefined;
   @State topHeight: number = 0;
-  @StorageLink('avoidAreaTop') avoidAreaTop: number = 0;
   @State showPop: boolean = false;
 
   aboutToAppear(): void {
@@ -115,16 +114,17 @@ export struct DialogExampleView {
       .padding({
         left: $r('app.integer.encapsulation_dialog_integer_15'),
         right: $r('app.integer.encapsulation_dialog_integer_15'),
-        bottom: $r('app.integer.encapsulation_dialog_integer_24'),
         top: $r('app.integer.encapsulation_dialog_integer_24')
       })
       .width($r('app.string.encapsulation_dialog_hundred_percent'))
       .layoutWeight(1)
       .scrollBar(BarState.Off)
+      .backgroundColor($r('app.color.encapsulation_dialog_color_F5F7FA'))
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     }.width($r('app.string.encapsulation_dialog_hundred_percent'))
     .height($r('app.string.encapsulation_dialog_hundred_percent'))
-    .backgroundColor($r('app.color.encapsulation_dialog_color_F5F7FA'))
-    .padding({ top: px2vp(this.avoidAreaTop) })
+    .backgroundColor($r('sys.color.comp_background_list_card'))
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP])
   }
 
   @Builder
@@ -137,7 +137,7 @@ export struct DialogExampleView {
         .onClick(() => {
           this.showFileInfo(this.currentListItem);
         })
-        .width($r('app.string.ohos_global_state_dialog_hundred_percent'))
+        .width($r('app.string.encapsulation_dialog_hundred_percent'))
         .layoutWeight(1)
       Divider().height($r('app.integer.encapsulation_dialog_integer_1'))
       Text($r('app.string.encapsulation_dialog_delete'))
@@ -147,7 +147,7 @@ export struct DialogExampleView {
           this.deleteFile(this.currentListItem);
         })
         .textAlign(TextAlign.Center)
-        .width($r('app.string.ohos_global_state_dialog_hundred_percent'))
+        .width($r('app.string.encapsulation_dialog_hundred_percent'))
         .layoutWeight(1)
     }
     .width($r('app.integer.encapsulation_dialog_integer_155'))

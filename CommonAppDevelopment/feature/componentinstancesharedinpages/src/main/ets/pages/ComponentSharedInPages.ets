@@ -39,6 +39,7 @@ export struct ComponentSharedInPages {
     Stack({alignContent: Alignment.Bottom}) {
       // 地图组件放在底层，navigation组件放在上层，navigation中的页面需要显示地图组件的位置处设置透明和事件透传
       MapComponent()
+        .expandSafeArea([SafeAreaType.SYSTEM],[SafeAreaEdge.BOTTOM])
       // 应用主页用NavDestination承载，Navigation为空页面直接跳转到MainPage主页面
       Navigation(this.pageStackForComponentSharedPages) {
       }
@@ -53,5 +54,7 @@ export struct ComponentSharedInPages {
     }
     .width('100%')
     .height('100%')
+    .backgroundColor("#e2e2e2")
+    .expandSafeArea([SafeAreaType.SYSTEM],[SafeAreaEdge.BOTTOM])
   }
 }

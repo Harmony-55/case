@@ -70,7 +70,7 @@ export struct VideoDetail {
     this.customShareDlg.close();
   }
 
-  aboutToAppear(): void {
+  async aboutToAppear(): Promise<void> {
     this.workItem.videoSrc = DynamicsRouter.navPathStack.getParamByName("videotrimmer/VideoDetail")[0] as string;
   }
 
@@ -96,6 +96,7 @@ export struct VideoDetail {
       .justifyContent(FlexAlign.Center)
       .alignItems(VerticalAlign.Center)
       .backgroundColor(Color.Black)
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
       .alignRules({
         top: { anchor: "__container__", align: VerticalAlign.Top },
         left: { anchor: "__container__", align: HorizontalAlign.Start }

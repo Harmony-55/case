@@ -38,7 +38,7 @@ export struct NavDestinationDialog {
 
   aboutToAppear() {
     // 计算窗口高度
-    this.ndPageHeight = px2vp(this.screenHeight - this.statusHeight - this.bottomHeight) - Consts.BOTTOM_STATUS_HEIGHT;
+    this.ndPageHeight = px2vp(this.screenHeight - this.statusHeight) - Consts.TOP_TITLE_HEIGHT;
     logger.debug(TAG, `window's height: ${this.ndPageHeight}vp`);
   }
 
@@ -47,6 +47,9 @@ export struct NavDestinationDialog {
       this.goodsItem()
     }
     .width($r('app.string.navdialog_full_size'))
+    .height($r('app.string.navdialog_full_size'))
+    .backgroundColor(Color.Gray)
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 
   @Builder
@@ -69,7 +72,6 @@ export struct NavDestinationDialog {
     }
     .width($r('app.string.navdialog_full_size'))
     .height(this.ndPageHeight - this.ndDialogHeight)
-    .backgroundColor(Color.Gray)
     .justifyContent(FlexAlign.SpaceBetween)
   }
 
@@ -157,6 +159,6 @@ export struct NavDestinationDialog {
       right: $r('app.integer.navdialog_comment_padding')
     })
     .alignItems(VerticalAlign.Center)
-    .margin({ bottom: 64 })
+    .margin({ bottom: this.bottomHeight + 'px' })
   }
 }

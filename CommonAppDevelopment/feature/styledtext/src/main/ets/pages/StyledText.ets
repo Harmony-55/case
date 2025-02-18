@@ -181,11 +181,13 @@ export struct StyledTextMainPageComponent {
           .cachedCount(CACHED_COUNT)
           .width($r('app.string.styled_text_layout_full_size'))
           .height($r('app.string.styled_text_layout_full_size'))
+          .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
           .onReachEnd(() => {
             this.loadData();
           })
         }
         .tabBar(this.tabBuilder(item.id, item.name))
+        .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
       }, (item: TabData, index: number) => item.id.toString())
     }
     .vertical(false)
@@ -199,6 +201,7 @@ export struct StyledTextMainPageComponent {
     .width($r('app.string.styled_text_layout_full_size'))
     .height($r('app.string.styled_text_layout_full_size'))
     .backgroundColor($r('app.color.styled_text_bar_background_color'))
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 }
 

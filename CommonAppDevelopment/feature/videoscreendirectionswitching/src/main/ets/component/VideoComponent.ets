@@ -595,7 +595,6 @@ export struct VideoComponent {
         .justifyContent(FlexAlign.Center)
       }
     }
-    .padding(this.isLandscape ? { top: 0 } : { top: this.systemHeight })
     .width($r('app.string.video_screen_direction_switching_video_width'))
     .height($r('app.string.video_screen_direction_switching_video_height'))
     .backgroundColor(Color.Black)

@@ -38,7 +38,8 @@ const CANCEL_ROUTE_TITLE: string[] =
     'statusbaranimation/StatusBarAnimation', 'collapsemenu/ArticleWebComponent', 'groupavatar/GroupAvatarMainPage',
     'groupavatar/GroupAvatarAddPage', 'immersive/ImmersiveView',
     'containernestedslide/NewsDetailPageComponent', 'videocreategif/VideoPlayPage',
-    'multiplescreening/MultipleScreening', 'encapsulationdialog/DialogExample']; // 取消相关页面路由标题的路由信息
+    'multiplescreening/MultipleScreening', 'encapsulationdialog/DialogExample', 'videotrimmer/VideoDetail',
+    'videotrimmer/VideoUpload', 'clickanimation/ClickAnimationPage', 'shortvideo/ShortVideo']; // 取消相关页面路由标题的路由信息
 
 const NO_NEED_PULL_UP_KEYBOARD: string[] = ['miniplayeranimation/MiniPlayerAnimation']; // 不需要拉起键盘，取消相关页面路由标题的路由信息
 
@@ -55,7 +56,9 @@ const NEED_WINDOW_FULL_SCREEN: string[] =
     'mediafullscreen/MediaFullScreen', 'secondfloorloadanimation/SecondFloorLoadAnimation',
     'statusbaranimation/StatusBarAnimation', 'videocreategif/VideoCreateGifView',
     'videoscreendirectionswitching/VideoScreenDirectionSwitching',
-    'miniplayeranimation/MiniPlayerAnimation', 'dynamicattributes/ShoppingCart','foldablescreencases/MusicPlayerPage']; // 需要设置窗口全屏的案例
+    'miniplayeranimation/MiniPlayerAnimation', 'dynamicattributes/ShoppingCart','foldablescreencases/MusicPlayerPage',
+    'videotrimmer/VideoDetail', 'videotrimmer/VideoUpload', 'clickanimation/ClickAnimationPage',
+    'videoscreendirectionswitching/VideoScreenDirectionSwitching', 'shortvideo/ShortVideo']; // 需要设置窗口全屏的案例
 
 const LAYOUT_WEIGHT: number = 1; // layoutWeight值
 let storage = LocalStorage.getShared(); // 从卡片处点击时获取的LocalStorage
@@ -295,6 +298,10 @@ struct EntryView {
       this.windowClass?.setWindowLayoutFullScreen(false)
         .then(() => {
           this.windowClass?.setWindowSystemBarEnable(['status', 'navigation']);
+          let sysBarProps: window.SystemBarProperties = {
+            statusBarContentColor: '#000000'
+          };
+          this.windowClass?.setWindowSystemBarProperties(sysBarProps);
         })
     }
   }
@@ -308,13 +315,22 @@ struct EntryView {
       }
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
-      .onHidden(() => {
+      .onWillDisappear(() => {
         // 设置了全屏的案例在退出时取消全屏
         this.cancelFullScreen(name);
       })
       .onBackPressed(() => {
         if (this.pageFlipPage === name || this.statusBarAnimation === name) {
           let innerEvent: emitter.InnerEvent = { eventId: 2 };
+          let eventData: emitter.EventData = {
+            data: {
+              'backPressed': true
+            }
+          }
+          emitter.emit(innerEvent, eventData);
+          return true;
+        } else if (name === this.shortVideo) {
+          let innerEvent: emitter.InnerEvent = { eventId: 8 }
           let eventData: emitter.EventData = {
             data: {
               'backPressed': true
@@ -335,7 +351,7 @@ struct EntryView {
       .onShown(() => {
         this.windowClass?.setWindowLayoutFullScreen(true);
       })
-      .onHidden(() => {
+      .onWillDisappear(() => {
         // 设置了全屏的案例在退出时取消全屏
         this.cancelFullScreen(name);
       })
@@ -360,7 +376,7 @@ struct EntryView {
         // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
         DynamicsRouter.getBuilder(name).builder(param);
       }
-      .onHidden(() => {
+      .onWillDisappear(() => {
         // 设置了全屏的案例在退出时取消全屏
         this.cancelFullScreen(name);
       })
@@ -383,7 +399,7 @@ struct EntryView {
         // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
         DynamicsRouter.getBuilder(name).builder(param);
       }
-      .onHidden(() => {
+      .onWillDisappear(() => {
         // 退出时取消全屏
         this.cancelFullScreen(name);
       })
@@ -397,7 +413,7 @@ struct EntryView {
         // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
         DynamicsRouter.getBuilder(name).builder(param);
       }
-      .onHidden(() => {
+      .onWillDisappear(() => {
         // 设置了全屏的案例在退出时取消全屏
         this.cancelFullScreen(name);
       })
@@ -438,15 +454,6 @@ struct EntryView {
           return true;
         } else if (name === this.transitionAnimation) {
           let innerEvent: emitter.InnerEvent = { eventId: 7 }
-          let eventData: emitter.EventData = {
-            data: {
-              "backPressed": true
-            }
-          }
-          emitter.emit(innerEvent, eventData);
-          return true;
-        } else if (name === this.shortVideo) {
-          let innerEvent: emitter.InnerEvent = { eventId: 8 }
           let eventData: emitter.EventData = {
             data: {
               "backPressed": true

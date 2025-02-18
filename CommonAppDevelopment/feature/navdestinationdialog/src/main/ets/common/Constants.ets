@@ -54,6 +54,6 @@ export default class Consts {
   public static readonly DIALOG_PAGE_TAG: string = this.MAIN_PAGE_TAG + '[DialogPage]';
   /** 评论页面名 */
   public static readonly DIALOG_PAGE_NAME: string = 'CommentDialog';
-  /** 底部栏缺失的高度 */
-  public static readonly BOTTOM_STATUS_HEIGHT: number = 25;
+  /** 顶部页面标题高度 */
+  public static readonly TOP_TITLE_HEIGHT: number = 64;
 }

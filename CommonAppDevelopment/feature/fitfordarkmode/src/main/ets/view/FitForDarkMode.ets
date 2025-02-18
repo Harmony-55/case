@@ -145,14 +145,15 @@ export struct FitForDarkModeComponent {
           GoodsList()
         }
       }
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
       .backgroundColor($r("app.color.fit_for_dark_mode_list_bg_color"))
-      .padding({ bottom: $r("app.integer.fit_for_dark_mode_column_padding_bottom") })
       .width('100%')
       .height('100%')
       .layoutWeight(LAYOUT_WEIGHT)
       .scrollBar(BarState.Off)
       .align(Alignment.Top)
     }
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     .backgroundColor($r("app.color.fit_for_dark_mode_page_bg_color"))
     .width('100%')
     .height('100%')

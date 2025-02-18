@@ -133,6 +133,7 @@ export struct EraserMainPage {
         .strokeWidth(Constants.DIVIDER_STROKE_WIDTH)
         .color($r('app.color.eraser_divider_color'))
         .margin({ left: $r('app.integer.eraser_divider_margin'), right: $r('app.integer.eraser_divider_margin') })
+        .height($r('app.integer.eraser_bottom_line_content_height'))
       // 可选的线宽列表
       Row() {
         // TODO：性能知识点：此处列表项确定且数量较少，使用了ForEach，在列表项多的情况下，推荐使用LazyForeEach
@@ -152,9 +153,9 @@ export struct EraserMainPage {
       .justifyContent(FlexAlign.SpaceAround)
     }
     .width($r('app.string.eraser_full_size'))
-    .height($r('app.integer.eraser_bottom_line_height'))
     .padding($r('app.string.ohos_id_card_padding_start'))
     .backgroundColor($r('app.color.eraser_top_and_bottom_line_background_color'))
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     .alignRules({
       bottom: { anchor: Constants.CONTAINER_ID, align: VerticalAlign.Bottom },
       left: { anchor: Constants.CONTAINER_ID, align: HorizontalAlign.Start }
@@ -226,6 +227,7 @@ export struct EraserMainPage {
     .height($r('app.string.eraser_full_size'))
     .width($r('app.string.eraser_full_size'))
     .backgroundColor($r('app.color.ohos_id_color_foreground'))
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 
   /**
