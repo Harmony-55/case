@@ -107,10 +107,10 @@ export struct AlphabetListView {
         }
         .width(CommonConstants.VIEW_FULL)
         .margin({
-          left: $r('app.integer.citysearch_txt_margin_left'),
-          bottom: $r('app.integer.citysearch_txt_margin_bottom')
+          left: $r('app.integer.citysearch_txt_margin_left')
         })
         .layoutWeight(1)
+        .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
         .edgeEffect(EdgeEffect.None)
         .divider({
           strokeWidth: $r('app.integer.citysearch_divider_strokeWidth'),
@@ -155,7 +155,6 @@ export struct AlphabetListView {
     }
     .flexShrink(1)
     .flexGrow(1)
-    .padding({ bottom: $r('app.integer.citysearch_padding_bottom') })
   }
 
   aboutToAppear(): void {

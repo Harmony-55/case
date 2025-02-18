@@ -184,6 +184,7 @@ export struct ScrollableComponentSnapshotPage {
           .width($r('app.string.web_page_snap_shot_web_snap_full_size'))
           .height($r('app.string.web_page_snap_shot_web_snap_full_size'))
           .backgroundColor($r('app.string.web_page_snap_shot_scrollable_component_background_color'))
+          .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
           .onDidScroll(() => {
             this.curYOffset = this.scroller.currentOffset().yOffset;
           })
@@ -204,9 +205,14 @@ export struct ScrollableComponentSnapshotPage {
       }
       .backgroundColor($r('app.string.web_page_snap_shot_scrollable_component_background_color'))
       .alignItems(HorizontalAlign.Center)
-      .padding($r('app.string.web_page_snap_shot_ohos_id_card_padding_start'))
+      .padding({
+        top: $r('app.string.web_page_snap_shot_ohos_id_card_padding_start'),
+        left: $r('app.string.web_page_snap_shot_ohos_id_card_padding_start'),
+        right: $r('app.string.web_page_snap_shot_ohos_id_card_padding_start')
+      })
       .width($r('app.string.web_page_snap_shot_web_snap_full_size'))
       .height($r('app.string.web_page_snap_shot_web_snap_full_size'))
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     }.title(Constants.COMPONENT_PAGE_TITLE)
     .hideTitleBar(Constants.HIDE_TITLE_BAR)
     .onBackPressed(() => {

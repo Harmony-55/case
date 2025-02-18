@@ -167,6 +167,7 @@ export struct VideoLinkageListView {
     .height($r('app.string.video_linkage_list_full_size'))
     .divider({ strokeWidth: Constants.STROKE_WIDTH })
     .barBackgroundColor($r('app.color.video_linkage_color_background'))
+    .backgroundColor($r('app.color.video_linkage_color_background'))
   }
 }
 

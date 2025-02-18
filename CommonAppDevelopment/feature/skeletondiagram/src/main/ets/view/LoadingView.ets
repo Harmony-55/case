@@ -48,6 +48,7 @@ export struct LoadingView {
         left: $r("app.float.ske_md_padding_margin"),
         right: $r("app.float.ske_md_padding_margin")
       })
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     }
     .alignItems(VerticalAlign.Top)
     .height(CommonConstants.FULL_PERCENT)

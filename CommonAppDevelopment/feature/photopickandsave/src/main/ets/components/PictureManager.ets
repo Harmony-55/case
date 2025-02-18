@@ -77,6 +77,7 @@ export struct PictureManagerComponent {
         SavePictureFromWeb();
       }.tabBar(this.TabBuilder(2, "从web页面下载保存图片"))
       .id('downloadFromWeb')
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
 
     }
     .onChange((index: number) => {

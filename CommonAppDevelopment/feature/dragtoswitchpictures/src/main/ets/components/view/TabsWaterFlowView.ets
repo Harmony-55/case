@@ -30,6 +30,7 @@ export struct TabsWaterFlowView {
   @State tabsIndex: number = 0;
   private dataSource: WaterFlowDataSource = new WaterFlowDataSource(this.listData);
   private tabsController: TabsController = new TabsController();
+  @StorageLink('bottomHeight') bottomHeight: number = 0; // 底部导航栏高度
 
   /**
    * 瀑布流列表项组件布局
@@ -109,6 +110,8 @@ export struct TabsWaterFlowView {
     .columnsTemplate('1fr 1fr')
     .columnsGap($r('app.integer.dragtoswitchpictures_waterflow_columnsgap'))
     .width($r('app.string.dragtoswitchpictures_full_size'))
+    .clip(false)
+    .padding({ bottom: this.bottomHeight + 'px' })
   }
 
   @Builder
@@ -177,6 +180,7 @@ export struct TabsWaterFlowView {
     .height($r('app.string.dragtoswitchpictures_full_size'))
     .justifyContent(FlexAlign.Center)
     .backgroundColor($r('app.color.dragtoswitchpictures_waterflow_column_backgroundcolor'))
+    .margin({ bottom: -this.bottomHeight + 'px' })
   }
 }
 

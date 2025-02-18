@@ -73,5 +73,6 @@ export struct LoadingHUD {
     .height('100%')
     .backgroundColor($r("app.color.page_loading_progress_background"))
     .justifyContent(FlexAlign.Center)
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 }

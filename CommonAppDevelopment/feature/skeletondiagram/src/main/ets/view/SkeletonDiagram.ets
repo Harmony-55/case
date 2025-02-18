@@ -103,5 +103,6 @@ export struct SkeletonDiagramComponent {
     .backgroundColor($r("app.color.ske_list_back_ground_color"))
     .height(CommonConstants.FULL_PERCENT)
     .width(CommonConstants.FULL_PERCENT)
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
   }
 }

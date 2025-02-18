@@ -112,6 +112,7 @@ export struct ToDoListComponent {
           .swipeAction({ end: this.itemEnd(toDoItem), edgeEffect: SwipeEdgeEffect.Spring })
         }, (toDoItem: ToDo, index: number) => toDoItem.key)
       }
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
       .layoutWeight(1)
       .listDirection(Axis.Vertical)
       .edgeEffect(EdgeEffect.Spring)
@@ -121,6 +122,7 @@ export struct ToDoListComponent {
         right: $r('sys.float.ohos_id_default_padding_end'),
       })
     }
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     .backgroundColor($r('app.color.pendingitems_pageBcColor'))
     .width($r('app.string.pendingitems_max_size'))
     .height($r('app.string.pendingitems_max_size'))

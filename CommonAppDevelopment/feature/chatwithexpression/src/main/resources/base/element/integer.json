@@ -89,6 +89,10 @@
       "value": 74
     },
     {
+      "name": "chat_with_expression_chat_outline_padding",
+      "value": 17
+    },
+    {
       "name": "chat_with_expression_chat_text_height",
       "value": 22
     },

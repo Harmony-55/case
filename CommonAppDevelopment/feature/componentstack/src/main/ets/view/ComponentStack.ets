@@ -81,6 +81,7 @@ export struct ComponentStackComponent {
     .width('100%')
     .height('100%')
     .backgroundColor($r('app.color.component_stack_product_background'))
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 }
 
@@ -131,6 +132,7 @@ struct ScrollView {
           // 自身和子节点都响应触摸测试，不会阻塞兄弟节点的触摸测试。
           .hitTestBehavior(HitTestMode.Transparent)
           .width('100%')
+          .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
           .scrollBar(BarState.Off)
           // TODO: 知识点：嵌套滚动选项。设置向前向后两个方向上的嵌套滚动模式，实现与父组件的滚动联动。
           .nestedScroll({
@@ -177,6 +179,7 @@ struct ScrollView {
     })
     .width('100%')
     .height('100%')
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     .scrollBar(BarState.Off)
     // Scroll滚动父组件函数回调
     .onDidScroll(() => {

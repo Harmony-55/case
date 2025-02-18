@@ -219,6 +219,7 @@ export struct ClockInSamplePage {
       })
       .width($r('app.string.clock_in_full_size'))
       .backgroundColor(Color.White)
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
       .borderRadius({
         topLeft: $r('app.integer.clock_in_detail_border_radius'),
         topRight: $r('app.integer.clock_in_detail_border_radius')

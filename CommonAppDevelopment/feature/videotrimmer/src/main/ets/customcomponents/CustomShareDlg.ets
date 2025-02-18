@@ -240,7 +240,7 @@ export struct CustomShareDlg {
       .width($r('app.string.video_trimmer_full_size'))
       .justifyContent(FlexAlign.Start).alignItems(VerticalAlign.Top)
     }
-    .margin({ bottom: $r("app.integer.video_trimmer_share_margin_bottom") })
+    .padding({ bottom: $r("app.integer.video_trimmer_share_margin_bottom") })
     .backgroundColor($r('app.color.video_trimmer_list_detail_color'))
     .width($r('app.string.video_trimmer_full_size'))
   }

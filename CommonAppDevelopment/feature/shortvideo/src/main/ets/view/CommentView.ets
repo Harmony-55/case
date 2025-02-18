@@ -58,7 +58,7 @@ export struct CommentView {
 export struct CommentComponent {
   listScroll: ListScroller = new ListScroller();
   commentData: CommentDataSource = new CommentDataSource();
-  @StorageLink('bottomHeight') bottomHeight: number = 0; // 底部导航栏高度
+  @StorageLink('bottomHeight') bottomHeight: number | undefined = AppStorage.get('bottomHeight'); // 底部系统导航栏高度
 
   build() {
     Column() {
@@ -76,11 +76,11 @@ export struct CommentComponent {
                 promptAction.showToast({ message: $r('app.string.shortvideo_demo_toast_tips') });
               })
           }
+          .margin({ bottom: index === this.commentData.totalCount() - 1 ? this.bottomHeight + 'px' : 0 })
         }, (item: Comment) => item.id)
       }.height($r('app.string.shortvideo_hundred_percent'))
       .id('comment_list')
       .width($r('app.string.shortvideo_hundred_percent'))
-      .padding({ bottom: this.bottomHeight + 'px' })
     }
     .height($r('app.string.shortvideo_hundred_percent'))
     .backgroundColor(Color.White)
