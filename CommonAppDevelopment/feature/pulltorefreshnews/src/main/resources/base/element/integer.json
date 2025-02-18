@@ -27,6 +27,10 @@
     {
       "name": "pull_refresh_page_text_line_height",
       "value": 40
+    },
+    {
+      "name": "pull_refresh_padding_bottom",
+      "value": 25
     }
   ]
 }

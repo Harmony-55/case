@@ -181,10 +181,12 @@ export struct PullToRefreshNewsComponent {
           }
         })
       }
+      .padding({ bottom: $r('app.integer.pull_refresh_padding_bottom') })
       .backgroundColor($r('app.color.pull_refresh_listColor'))
       .layoutWeight(1)
       .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     }
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     .height($r('app.string.pull_refresh_page_height'))
   }
 
