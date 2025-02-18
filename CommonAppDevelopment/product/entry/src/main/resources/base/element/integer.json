@@ -251,6 +251,10 @@
     {
       "name": "privacy_agreement_dialog_width",
       "value": 372
+    },
+    {
+      "name": "home_option_badge_padding_right",
+      "value": 4
     }
   ]
 }
