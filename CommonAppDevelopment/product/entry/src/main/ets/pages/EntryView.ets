@@ -25,6 +25,7 @@ import { common } from '@kit.AbilityKit';
 import { BreakpointConstants } from '../common/breakpoint/BreakpointConstants';
 import { HelperConstants } from '../constants/HelperConstants';
 import { ShareButton } from 'sharebutton';
+import { HashMap } from '@kit.ArkTS';
 
 const CANCEL_ROUTE_TITLE: string[] =
   ['mediafullscreen/MediaFullScreen', 'fitfordarkmode/FitForDarkMode',
@@ -66,6 +67,9 @@ const PRIVACY_AGREEMENT = '隐私协议';
 const USER_AGREEMENT = '用户协议';
 const AGC_APP_LINK = "https://appgallery.huawei.com/app/detail?id=com.north.cases"
 const SHARE_TITLE = getContext().resourceManager.getStringSync($r("app.string.EntryAbility_label"));
+
+PersistentStorage.persistProp('home_option_badge_clicked', false);
+PersistentStorage.persistProp('home_option_plugin_button_clicked', false);
 
 @Entry(storage)
   // 获取从卡片处点击时的LocalStorage，用于跳转具体案例名称
@@ -112,6 +116,9 @@ struct EntryView {
   private readonly OPEN_EMULATOR_TOAST_DURATION: number = 2000; // 模拟器打开应用toast提示时长
   private isFoldable: boolean = false; // 是否为折叠屏
   private windowClass?: window.Window; // 窗口实例
+  private pluginText: HashMap<string, ESObject> = new HashMap<string, ESObject>();
+  @StorageLink('home_option_badge_clicked') homeOptionBadgeClicked: boolean = false;
+  @StorageLink('home_option_plugin_button_clicked') homeOptionPluginButtonClicked: boolean = false;
 
   aboutToAppear(): void {
     // 获取应用窗口实例
@@ -152,6 +159,7 @@ struct EntryView {
     }
     // TODO：知识点： 默认加载一个空白的Web组件，预先拉起Web渲染进程
     createNWeb('about://blank', this.getUIContext());
+    this.initPluginText();
   }
 
   onPageShow(): void {
@@ -211,7 +219,7 @@ struct EntryView {
     // 获取路由栈最后一个路由的名称
     let lastRouteName = DynamicsRouter.appRouterStack.slice(-1)[0].name;
     switch (this.navMode) {
-    // 当设备折叠态发生改变或屏幕旋转时响应以下逻辑
+      // 当设备折叠态发生改变或屏幕旋转时响应以下逻辑
       case NavMode.FoldMode:
         // 全屏案例在折叠态变化时不需要切换NavigationMode
         if (FULL_SCREEN_ROUTE.includes(lastRouteName)) {
@@ -574,6 +582,13 @@ struct EntryView {
     return null;
   }
 
+  initPluginText() {
+    this.pluginText.set('text', '开发插件');
+    this.pluginText.set('fontColor', Color.Black);
+    this.pluginText.set('backgroundColor', Color.White);
+    this.pluginText.set('width', '100%');
+  }
+
   build() {
     Stack() {
       SideBarContainer(SideBarContainerType.Overlay) {
@@ -621,6 +636,11 @@ struct EntryView {
                 .backgroundColor(Color.White)
                 .fontColor(Color.Black)
             }
+
+            HelperView({
+              helperUrl: HelperConstants.IDE_PLUGIN_URL,
+              textInfoMap: this.pluginText
+            })
           }
 
           Text($r('app.string.cases_version_number'))
@@ -644,17 +664,42 @@ struct EntryView {
               // 首页搜索组件
               SearchComponent()
 
-              Image($r('app.media.ic_public_drawer_filled'))
-                .margin({ left: $r('app.integer.privacy_agreement_dialog_button_margin_left') })
-                .width($r('app.integer.advertising_page_font_size'))
-                .height($r('app.integer.advertising_page_font_size'))
-                .onClick(() => {
-                  animateTo({
-                    duration: 300
-                  }, () => {
-                    this.sideBarIsShow = true
+              if (this.homeOptionBadgeClicked && this.homeOptionPluginButtonClicked) {
+                Image($r('app.media.ic_public_drawer_filled'))
+                  .margin({ left: $r('app.integer.privacy_agreement_dialog_button_margin_left') })
+                  .width($r('app.integer.advertising_page_font_size'))
+                  .height($r('app.integer.advertising_page_font_size'))
+                  .onClick(() => {
+                    animateTo({
+                      duration: 300
+                    }, () => {
+                      this.sideBarIsShow = true;
+                    })
                   })
+              } else {
+                Badge({
+                  value: '',
+                  style: { badgeSize: 10, badgeColor: $r('app.color.home_option_badge_color') },
+                }) {
+                  Image($r('app.media.ic_public_drawer_filled'))
+                    .margin({ left: $r('app.integer.privacy_agreement_dialog_button_margin_left') })
+                    .width($r('app.integer.advertising_page_font_size'))
+                    .height($r('app.integer.advertising_page_font_size'))
+                    .onClick(() => {
+                      animateTo({
+                        duration: 300
+                      }, () => {
+                        this.sideBarIsShow = true;
+                        AppStorage.setOrCreate('home_option_badge_clicked', true);
+                        PersistentStorage.persistProp('home_option_badge_clicked', true);
+                      })
+                    })
+                }
+                .padding({
+                  right: $r('app.integer.home_option_badge_padding_right')
                 })
+              }
+
             }
             .justifyContent(FlexAlign.SpaceBetween)
             .padding({

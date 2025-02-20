@@ -31,6 +31,12 @@ export default class MyAbilityStage extends AbilityStage {
               'enterCase': caseObj?.data?.uri
             });
           });
+          emitter.on('pluginClicked', () => {
+            // 埋点：插件红点点击
+            onEventObject('pluginClicked', {
+              'pluginClicked': "开发插件按钮点击"
+            });
+          });
         } else if (data?.appInfo?.appProvisionType === 'debug') {
           // debug版本不调用友盟
           emitter.on('agreedPrivacyAgreement', () => {});

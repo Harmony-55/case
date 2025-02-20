@@ -15,12 +15,13 @@
 import { PanPositionModel } from '../model/PanPositionModel';
 import { connection } from '@kit.NetworkKit';
 import { promptAction, window } from '@kit.ArkUI';
-import { createNWeb, getNWeb } from 'utils';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { createNWeb, getNWeb, logger } from 'utils';
+import { BusinessError, emitter } from '@kit.BasicServicesKit';
 import { HelperConstants } from '../constants/HelperConstants';
 import { waterFlowData } from '../data/WaterFlowData';
 import { SceneModuleInfo } from 'functionalscenes';
 import { ShareButton } from 'sharebutton';
+import { HashMap } from '@kit.ArkTS';
 
 @Component
 export struct HelperView {
@@ -29,8 +30,10 @@ export struct HelperView {
   @Consume('pageStack') @Watch("onPageStackChange") pageStack: NavPathStack;
   @State @Watch("onHelperUrlChange") helperUrl: string = HelperConstants.HELPER_URL_HOME;
   @State helperIconOffset: PanPositionModel = new PanPositionModel();
+  @State textInfoMap: HashMap<string, ESObject> | undefined = undefined;
   private name: string = '';
   private currentSceneModuleInfo: SceneModuleInfo | undefined;
+  @StorageLink('home_option_plugin_button_clicked') homeOptionPluginButtonClicked: boolean = false;
 
   onPageStackChange(): void {
     if (this.pageStack.size()) {
@@ -40,11 +43,15 @@ export struct HelperView {
 
   onHelperUrlChange(): void {
     createNWeb(this.helperUrl, this.getUIContext());
-    console.debug(`[onHelperUrlChange]${this.helperUrl}`);
+    logger.debug(`[onHelperUrlChange]${this.helperUrl}`);
   }
 
   changeHelpUrl(): void {
     const size: number = this.pageStack.size();
+    if (size === 0) {
+      this.helperUrl = HelperConstants.IDE_PLUGIN_URL;
+      return;
+    }
     let moduleName: string = this.pageStack.getAllPathName()[size-1].split('/')[0];
     if (this.currentSceneModuleInfo?.category.includes('性能示例') &&
       this.currentSceneModuleInfo?.name !== '解决相机预览花屏案例') {
@@ -54,7 +61,18 @@ export struct HelperView {
     }
   }
 
+  initText() {
+    if (!this.textInfoMap) {
+      this.textInfoMap = new HashMap<string, ESObject>();
+      this.textInfoMap.set('text', '源码网页');
+      this.textInfoMap.set('fontColor', Color.Black);
+      this.textInfoMap.set('backgroundColor', $r('app.color.nav_destination_title_image_background_color'));
+      this.textInfoMap.set('width', 72);
+    }
+  }
+
   aboutToAppear(): void {
+    this.initText();
     this.currentSceneModuleInfo = this.getModuleInfo(this.name)
     this.changeHelpUrl();
     window.getLastWindow(getContext(this), (err: BusinessError, data: window.Window) => {
@@ -70,39 +88,91 @@ export struct HelperView {
   }
 
   build() {
-    Column() {
-      Text('源码网页')
-        .fontSize(16)
-        .fontWeight(FontWeight.Medium)
-        .backgroundColor($r('app.color.nav_destination_title_image_background_color'))
-        .offset({ x: this.helperIconOffset.currentX, y: this.helperIconOffset.currentY })
-        .gesture(
-          GestureGroup(
-            GestureMode.Exclusive,
-            TapGesture({ fingers: 1, count: 1 })
-              .onAction(() => {
-                if (connection.hasDefaultNetSync()) {
-                  this.isShowReadMe = !this.isShowReadMe;
-                } else {
-                  promptAction.showToast({ message: $r("app.string.no_network_prompt_msg") });
-                }
-              })
+    if (this.homeOptionPluginButtonClicked) {
+      Column() {
+        Text(this.textInfoMap?.get('text'))
+          .fontSize(16)
+          .fontWeight(FontWeight.Medium)
+          .fontColor(this.textInfoMap?.get('fontColor'))
+          .textAlign(TextAlign.Center)
+          .width(this.textInfoMap?.get('width'))
+          .margin($r("sys.float.ohos_id_card_margin_start"))
+          .offset({ x: this.helperIconOffset.currentX, y: this.helperIconOffset.currentY })
+          .gesture(
+            GestureGroup(
+              GestureMode.Exclusive,
+              TapGesture({ fingers: 1, count: 1 })
+                .onAction(() => {
+                  if (connection.hasDefaultNetSync()) {
+                    this.isShowReadMe = !this.isShowReadMe;
+                    AppStorage.setOrCreate('home_option_plugin_button_clicked', true);
+                    PersistentStorage.persistProp('home_option_plugin_button_clicked', true);
+                  } else {
+                    promptAction.showToast({ message: $r("app.string.no_network_prompt_msg") });
+                  }
+                })
+            )
           )
-        )
-        .margin($r("sys.float.ohos_id_card_margin_start"))
-        .bindSheet($$this.isShowReadMe, this.buildReadMeSheet(), {
-          detents: ["80%", SheetSize.MEDIUM, SheetSize.LARGE],
-          showClose: false,
-          dragBar: true,
-          backgroundColor: $r("app.color.helper_bindsheet_bgc"),
-          preferType: SheetType.CENTER,
-          enableOutsideInteractive: false,
-          // 设置半模态高度变化过程中持续更新内容
-          scrollSizeMode: ScrollSizeMode.CONTINUOUS
-        })
+          .bindSheet($$this.isShowReadMe, this.buildReadMeSheet(), {
+            detents: ["80%", SheetSize.MEDIUM, SheetSize.LARGE],
+            showClose: false,
+            dragBar: true,
+            backgroundColor: $r("app.color.helper_bindsheet_bgc"),
+            preferType: SheetType.CENTER,
+            enableOutsideInteractive: true,
+            // 设置半模态高度变化过程中持续更新内容
+            scrollSizeMode: ScrollSizeMode.CONTINUOUS
+          })
+      }
+      .backgroundColor(this.textInfoMap?.get('backgroundColor'))
+      .borderRadius($r('app.integer.helper_border_radius'))
+    } else {
+      Badge({
+        value: '',
+        style: { badgeSize: 10, badgeColor: $r('app.color.home_option_badge_color') },
+      }) {
+        Column() {
+          Text(this.textInfoMap?.get('text'))
+            .fontSize(16)
+            .fontWeight(FontWeight.Medium)
+            .fontColor(this.textInfoMap?.get('fontColor'))
+            .textAlign(TextAlign.Center)
+            .width(this.textInfoMap?.get('width'))
+            .margin($r("sys.float.ohos_id_card_margin_start"))
+            .offset({ x: this.helperIconOffset.currentX, y: this.helperIconOffset.currentY })
+            .gesture(
+              GestureGroup(
+                GestureMode.Exclusive,
+                TapGesture({ fingers: 1, count: 1 })
+                  .onAction(() => {
+                    if (connection.hasDefaultNetSync()) {
+                      this.isShowReadMe = !this.isShowReadMe;
+                      if (this.helperUrl === HelperConstants.IDE_PLUGIN_URL) {
+                        emitter.emit('pluginClicked');
+                      }
+                      AppStorage.setOrCreate('home_option_plugin_button_clicked', true);
+                      PersistentStorage.persistProp('home_option_plugin_button_clicked', true);
+                    } else {
+                      promptAction.showToast({ message: $r("app.string.no_network_prompt_msg") });
+                    }
+                  })
+              )
+            )
+            .bindSheet($$this.isShowReadMe, this.buildReadMeSheet(), {
+              detents: ["80%", SheetSize.MEDIUM, SheetSize.LARGE],
+              showClose: false,
+              dragBar: true,
+              backgroundColor: $r("app.color.helper_bindsheet_bgc"),
+              preferType: SheetType.CENTER,
+              enableOutsideInteractive: true,
+              // 设置半模态高度变化过程中持续更新内容
+              scrollSizeMode: ScrollSizeMode.CONTINUOUS
+            })
+        }
+        .backgroundColor(this.textInfoMap?.get('backgroundColor'))
+        .borderRadius($r('app.integer.helper_border_radius'))
+      }
     }
-    .backgroundColor('#E5E7E9')
-    .borderRadius($r('app.integer.helper_border_radius'))
   }
 
   getModuleInfo(name: string): SceneModuleInfo | undefined {
