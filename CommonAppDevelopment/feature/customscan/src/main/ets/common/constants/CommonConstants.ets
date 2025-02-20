@@ -102,5 +102,14 @@ export default class CommonConstants {
   static readonly GLOBAL_SCAN_SELECT_A_PICTURE: string = 'scan_select_a_picture';
   static readonly EVENT_SCREEN_OFF: boolean = false;
   static readonly EVENT_SCREEN_ON: boolean = true;
+
+  /**
+   * 图像识别结果页面
+   */
+  static readonly SUB_PAGE_DETECT_BARCODE: string = 'detectBarcodePage';
+  /**
+   * 提示文案：图像识别无二维码信息
+   */
+  static readonly DETECT_NO_RESULT: string = '未识别到有效的二维码';
 }
 

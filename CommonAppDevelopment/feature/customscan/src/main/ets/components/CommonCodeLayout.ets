@@ -44,6 +44,7 @@ function selected(scanState: boolean, x: number, y: number) {
  */
 @Component
 export struct CodeLayout {
+  @Consume('subPageStack') subPageStack: NavPathStack;
   @ObjectLink xComponentSize: XComponentSize;
   @Prop navHeight: number;
   @State scanResults: ScanResults = {
@@ -354,29 +355,11 @@ export struct CodeLayout {
    * @returns {Promise<void>}
    */
   async showScanResult(scanResult: scanBarcode.ScanResult): Promise<void> {
-    // dialog显示内容
-    let showMsg = '';
     // 码源信息
     const originalValue: string = scanResult.originalValue;
-    // 二维码在屏幕上的位置
-    const scanCodeRect: scanBarcode.ScanCodeRect | undefined = scanResult.scanCodeRect;
-    if (scanCodeRect) {
-      showMsg += `内容: ${originalValue}\n坐标: ${JSON.stringify(scanCodeRect)}\n`;
-    }
-    // 关闭存在的扫描结果对话框
-    this.customScanVM.closeScanResult();
-    // 打开当前扫描结果对话框
-    this.customScanVM.scanResultDialogId = await promptAction.openCustomDialog({
-      builder: this.scanResultDialogBuilder.bind(this, {
-        msg: showMsg,
-        restartCb: () => {
-          this.customScanVM.closeScanResult();
-          this.customScanVM.initCustomScan();
-        },
-      }),
-      alignment: DialogAlignment.Bottom,
-      autoCancel: false,
-      offset: { dx: 0, dy: $r('app.string.custom_scan_result_dialog_offset_y') }
-    })
+    // 二维码识别结果展示
+    this.subPageStack.pushPathByName(CommonConstants.SUB_PAGE_DETECT_BARCODE, {
+      detectResult: originalValue
+    } as ESObject, true);
   }
 }

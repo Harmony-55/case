@@ -68,6 +68,7 @@ export default struct CustomScanCameraComp {
           this.customScanVM.initCustomScan();
         })
         .clip(true)
+        .expandSafeArea([SafeAreaType.SYSTEM],[SafeAreaEdge.BOTTOM])
     }
     .height('100%')
     .width('100%')

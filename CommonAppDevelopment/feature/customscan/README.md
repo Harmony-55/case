@@ -2,7 +2,7 @@
 
 ### 介绍
 
-本示例介绍使用自定义界面扫码能力在折叠屏设备中实现折叠态切换适配。自定义界面扫码使用系统能力customScan，其提供相机流的初始化、启动扫码、识别、停止扫码、释放相机流资源等能力。折叠屏折叠状态通过监听display的foldStatusChange事件实现。
+本示例介绍使用自定义界面扫码能力在折叠屏设备中实现折叠态切换适配。自定义界面扫码使用系统能力customScan，其提供相机流的初始化、启动扫码、识别、停止扫码、释放相机流资源等能力。支持访问系统图库，选择照片进行识别。折叠屏折叠状态通过监听display的foldStatusChange事件实现。
 
 ### 效果图预览
 
@@ -14,6 +14,8 @@
 2. 对准二维码即可识别展示，支持多二维码识别。
 3. 支持打开相机闪光灯。
 4. 折叠态不同，相机流的尺寸也不同，因此折叠态变更时，扫码服务会重新初始化。
+5. 支持图库照片识别。
+6. 展示识别结果，如果是可访问的网页，直接打开网页展示，如果不是url，或网页无法展示，显示识别结果文本。
 
 ### 实现思路
 
@@ -75,8 +77,6 @@ customScanCallback(result: scanBarcode.ScanResult[]): void {
     this.scanResult.data = result || [];
     let resultLength: number = result ? result.length : 0;
     if (resultLength) {
-      // 关闭相机闪光灯
-      this.tryCloseFlashLight();
       // 停止扫描
       this.stopCustomScan();
       // 标记扫描状态，触发UI刷新
@@ -132,38 +132,59 @@ Row() {
 ```
 源码请参考[CommonCodeLayout.ets](./src/main/ets/components/CommonCodeLayout.ets)
 
-7. 选中二维码后，读取二维码内容，然后弹窗展示
+7. 选中二维码后，读取二维码内容，然后跳转路由展示
 ```typescript
 async showScanResult(scanResult: scanBarcode.ScanResult): Promise<void> {
-  // dialog显示内容
-  let showMsg = '';
   // 码源信息
   const originalValue: string = scanResult.originalValue;
-  // 二维码在屏幕上的位置
-  const scanCodeRect: scanBarcode.ScanCodeRect | undefined = scanResult.scanCodeRect;
-  if (scanCodeRect) {
-    showMsg += `内容: ${originalValue}\n坐标: ${JSON.stringify(scanCodeRect)}\n`;
-  }
-  // 关闭存在的扫描结果对话框
-  this.customScanVM.closeScanResult();
-  // 打开当前扫描结果对话框
-  this.customScanVM.scanResultDialogId = await promptAction.openCustomDialog({
-    builder: this.scanResultDialogBuilder.bind(this, {
-      msg: showMsg,
-      restartCb: () => {
-        this.customScanVM.closeScanResult();
-        this.customScanVM.initCustomScan();
-      },
-    }),
-    alignment: DialogAlignment.Bottom,
-    autoCancel: false,
-    offset: { dx: 0, dy: $r('app.string.custom_scan_result_dialog_offset_y') }
-  })
+  // 二维码识别结果展示
+  this.subPageStack.pushPathByName(CommonConstants.SUB_PAGE_DETECT_BARCODE, {
+    detectResult: originalValue
+  } as ESObject, true);
 }
 ```
 源码请参考[CommonCodeLayout.ets](./src/main/ets/components/CommonCodeLayout.ets)
 
-8. 折叠屏设备上，依赖display的屏幕状态事件，监听屏幕折叠状态变更，通过对折叠状态的分析，更新XComponent尺寸并重新启动扫码服务。
+8. 通过系统picker拉起系统相册选择需要进行二维码识别的照片，通过系统二维码识别库detectBarcode进行二维码识别
+```typescript
+async detectFromPhotoPicker(): Promise<string> {
+  const photoSelectOptions = new photoAccessHelper.PhotoSelectOptions();
+  photoSelectOptions.MIMEType = photoAccessHelper.PhotoViewMIMETypes.IMAGE_TYPE;
+  photoSelectOptions.maxSelectNumber = 1;
+  const photoViewPicker = new photoAccessHelper.PhotoViewPicker();
+  const photoSelectResult: photoAccessHelper.PhotoSelectResult = await photoViewPicker.select(photoSelectOptions);
+  const uris: Array<string> = photoSelectResult.photoUris;
+  if (uris.length === 0) {
+    return '';
+  }
+    
+  // 识别结果
+  let retVal = CommonConstants.DETECT_NO_RESULT;
+  const inputImage: detectBarcode.InputImage = { uri: uris[0] };
+  try {
+    // 定义识码参数options
+    let options: scanBarcode.ScanOptions = {
+      scanTypes: [scanCore.ScanType.QR_CODE],
+      enableMultiMode: true,
+      enableAlbum: true,
+    }
+    // 调用图片识码接口
+    const decodeResult: Array<scanBarcode.ScanResult> = await detectBarcode.decode(inputImage, options);
+    if (decodeResult.length > 0) {
+      retVal = decodeResult[0].originalValue;
+    }
+    logger.error('[customscan]', `Failed to get ScanResult by promise with options.`);
+  } catch (error) {
+    logger.error('[customscan]', `Failed to detectBarcode. Code: ${error.code}, message: ${error.message}`);
+  }
+    
+  // 停止扫描
+  this.stopCustomScan();
+  return retVal;
+}
+```
+
+9. 折叠屏设备上，依赖display的屏幕状态事件，监听屏幕折叠状态变更，通过对折叠状态的分析，更新XComponent尺寸并重新启动扫码服务。
 ```typescript
 // 监听折叠屏状态变更，更新折叠态，修改窗口显示方向
 display.on('foldStatusChange', async (curFoldStatus: display.FoldStatus) => {
