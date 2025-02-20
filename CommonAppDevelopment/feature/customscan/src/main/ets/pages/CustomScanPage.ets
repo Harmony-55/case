@@ -21,6 +21,7 @@ import CustomScanCameraComp from '../components/CustomScanCameraComp';
 import CustomScanCtrlComp from '../components/CustomScanCtrlComp';
 import CommonConstants from '../common/constants/CommonConstants';
 import { CommonTipsDialog } from '../components/CommonTipsDialog';
+import { DetectBarcodePage } from './DetectBarcodePage';
 
 /**
  * 二维码扫描页面
@@ -31,6 +32,7 @@ import { CommonTipsDialog } from '../components/CommonTipsDialog';
 @AppRouter({ name: "customscan/CustomScanPage" })
 @Component
 export struct CustomScanPage {
+  @Provide('subPageStack') subPageStack: NavPathStack = new NavPathStack();
   // 自定义扫码vm实例
   @Provide('customScanVM') customScanVM: CustomScanViewModel = CustomScanViewModel.getInstance();
   // 授权标志
@@ -38,21 +40,7 @@ export struct CustomScanPage {
   @State isGranted: boolean = false;
   // 提示授权弹框
   @State isDialogShow: boolean = false;
-  // 通知Navigation组件隐藏导航栏
-  @Consume('isFullScreen') isFullScreen: boolean;
-  @State curFoldStatus: display.FoldStatus = 0;
-  private screenW: number = px2vp(display.getDefaultDisplaySync().width);
-  private readonly DEVICESIZE: number =
-    600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
-  private callBack: Callback<display.FoldStatus> = async (curFoldStatus: display.FoldStatus) => {
-    // 同一个状态重复触发不做处理
-    if (this.curFoldStatus === curFoldStatus) {
-      return;
-    }
-    // 缓存当前折叠状态
-    this.curFoldStatus = curFoldStatus;
-    this.hideNavBar(this.curFoldStatus);
-  }
+
   dialogController: CustomDialogController = new CustomDialogController({
     builder: CommonTipsDialog({
       isDialogShow: this.isDialogShow
@@ -72,21 +60,21 @@ export struct CustomScanPage {
     }
   }
 
+  @Builder
+  pageMap(name: string) {
+    if (name === CommonConstants.SUB_PAGE_DETECT_BARCODE) {
+      NavDestination() {
+        DetectBarcodePage()
+      }
+      .hideTitleBar(true)
+    }
+  }
+
   async aboutToAppear() {
     // 注册routerPage更新监听
     let uiObserver: UIObserver = this.getUIContext().getUIObserver();
     uiObserver.on('routerPageUpdate', this.listener);
-    if (display.isFoldable()) {
-      this.regDisplayListener();
-    } else {
-      if (this.screenW >= this.DEVICESIZE) {
-        // 进入窗口沉浸式
-        this.customScanVM.setMainWindowImmersive(true);
-        this.navigationAnimation(true);
-      } else {
-        this.navigationAnimation(false);
-      }
-    }
+
     this.onComponentShow()
   }
 
@@ -104,43 +92,10 @@ export struct CustomScanPage {
     this.isGranted = isGranted;
   }
 
-  /**
-   * 注册屏幕状态监听
-   * @returns {void}
-   */
-  regDisplayListener(): void {
-    this.hideNavBar(display.getFoldStatus());
-    display.on('foldStatusChange', this.callBack);
-  }
-
-  hideNavBar(status: number): void {
-    if (status === display.FoldStatus.FOLD_STATUS_FOLDED) {
-      this.navigationAnimation(false);
-    } else {
-      // 进入窗口沉浸式
-      this.customScanVM.setMainWindowImmersive(true);
-      this.navigationAnimation(true);
-    }
-  }
-
-  // 隐藏navigation导航栏，设置为全屏。
-  navigationAnimation(isFullScreen: boolean): void {
-    animateTo({
-      duration: CommonConstants.SCAN_DURATION,
-      curve: Curve.EaseInOut,
-    }, () => {
-      this.isFullScreen = isFullScreen;
-    })
-  }
-
   aboutToDisappear() {
     // 取消监听
     let uiObserver: UIObserver = this.getUIContext().getUIObserver();
     uiObserver.off('routerPageUpdate', this.listener);
-    this.navigationAnimation(false);
-    if (display.isFoldable()) {
-      display.off('foldStatusChange', this.callBack);
-    }
   }
 
   /**
@@ -156,16 +111,19 @@ export struct CustomScanPage {
   }
 
   build() {
-    Stack() {
-      if (this.isGranted) {
-        CustomScanCameraComp()
+    Navigation(this.subPageStack) {
+      Stack() {
+        if (this.isGranted) {
+          CustomScanCameraComp()
+        }
+        CustomScanCtrlComp()
       }
-      CustomScanCtrlComp({ callBack: this.callBack })
+      .alignContent(Alignment.Center)
+      .backgroundColor(Color.Black)
+      .expandSafeArea([SafeAreaType.SYSTEM],[SafeAreaEdge.BOTTOM])
     }
-    .alignContent(Alignment.Center)
-    .width('100%')
-    .height('100%')
-    .backgroundColor(Color.Black)
-    .expandSafeArea([SafeAreaType.SYSTEM],[SafeAreaEdge.BOTTOM])
+    .navDestination(this.pageMap)
+    .mode(NavigationMode.Stack)
+    .hideTitleBar(true)
   }
 }

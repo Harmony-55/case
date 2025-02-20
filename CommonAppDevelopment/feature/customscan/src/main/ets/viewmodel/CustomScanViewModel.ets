@@ -14,8 +14,9 @@
  */
 
 import { display, promptAction, window } from '@kit.ArkUI';
-import { customScan, scanBarcode, scanCore } from '@kit.ScanKit';
+import { customScan, detectBarcode, scanBarcode, scanCore } from '@kit.ScanKit';
 import { BusinessError } from '@kit.BasicServicesKit';
+import { photoAccessHelper } from '@kit.MediaLibraryKit';
 
 import { logger } from 'utils';
 
@@ -341,6 +342,10 @@ export default class CustomScanViewModel {
    * @returns {void}
    */
   stopCustomScan(): void {
+    // 关闭相机闪光灯
+    this.tryCloseFlashLight();
+
+    // 关闭自定义扫码
     try {
       this.isScanLine = false;
       customScan.stop().then(() => {
@@ -394,8 +399,6 @@ export default class CustomScanViewModel {
       this.scanResult.data = result || [];
       let resultLength: number = result ? result.length : 0;
       if (resultLength) {
-        // 关闭相机闪光灯
-        this.tryCloseFlashLight();
         // 停止扫描
         this.stopCustomScan();
         // 标记扫描状态，触发UI刷新
@@ -421,15 +424,43 @@ export default class CustomScanViewModel {
   }
 
   /**
-   * 打开系统相册（待开发）
-   * @returns {void}
+   * 打开系统相册，选择照片进行二维码识别
+   * @returns {string}
    */
-  openSysPicture(): void {
-    // TODO：需求：打开系统相册
-    promptAction.showToast({
-      message: $r('app.string.custom_scan_toast_sys_pic'),
-      duration: CommonConstants.TOAST_PERMISSIONS_DENIED
-    });
+  async detectFromPhotoPicker(): Promise<string> {
+    const photoSelectOptions = new photoAccessHelper.PhotoSelectOptions();
+    photoSelectOptions.MIMEType = photoAccessHelper.PhotoViewMIMETypes.IMAGE_TYPE;
+    photoSelectOptions.maxSelectNumber = 1;
+    const photoViewPicker = new photoAccessHelper.PhotoViewPicker();
+    const photoSelectResult: photoAccessHelper.PhotoSelectResult = await photoViewPicker.select(photoSelectOptions);
+    const uris: Array<string> = photoSelectResult.photoUris;
+    if (uris.length === 0) {
+      return '';
+    }
+
+    // 识别结果
+    let retVal = CommonConstants.DETECT_NO_RESULT;
+    const inputImage: detectBarcode.InputImage = { uri: uris[0] };
+    try {
+      // 定义识码参数options
+      let options: scanBarcode.ScanOptions = {
+        scanTypes: [scanCore.ScanType.QR_CODE],
+        enableMultiMode: true,
+        enableAlbum: true,
+      }
+      // 调用图片识码接口
+      const decodeResult: Array<scanBarcode.ScanResult> = await detectBarcode.decode(inputImage, options);
+      if (decodeResult.length > 0) {
+        retVal = decodeResult[0].originalValue;
+      }
+      logger.error('[customscan]', `Failed to get ScanResult by promise with options.`);
+    } catch (error) {
+      logger.error('[customscan]', `Failed to detectBarcode. Code: ${error.code}, message: ${error.message}`);
+    }
+
+    // 停止扫描
+    this.stopCustomScan();
+    return retVal;
   }
 }
 
