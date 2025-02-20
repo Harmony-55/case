@@ -35,6 +35,10 @@
     {
       "name": "privacy_agreement_dialog_button_refuse_font_color",
       "value": "#A6A6A6"
+    },
+    {
+      "name": "home_option_badge_color",
+      "value": "#FA2A2D"
     }
   ]
 }
