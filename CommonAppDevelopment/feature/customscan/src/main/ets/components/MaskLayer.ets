@@ -36,6 +36,8 @@ function maskStyle() {
 export struct MaskLayer {
   build() {
     Column() {
-    }.maskStyle()
+    }
+    .maskStyle()
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }
 }

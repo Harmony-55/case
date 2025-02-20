@@ -32,18 +32,15 @@ import { common } from '@kit.AbilityKit';
 @Component
 export default struct CustomScanCtrlComp {
   @StorageLink('currentBreakpoint') currentBreakpoint: string = BreakpointConstants.BREAKPOINT_SM;
+  @Consume('subPageStack') subPageStack: NavPathStack;
   // 自定义扫码vm实例
   @Consume('customScanVM') customScanVM: CustomScanViewModel;
   @State scanSize: ScanSize = ScanSize.getInstance();
   @State xComponentSize: XComponentSize = this.scanSize.xComponentSize;
   // 相机闪光灯开启状态
   @State isCameraLightOpen: boolean = false;
-
+  // 识别音效播放器
   @State avPlayer: PromptTone = PromptTone.getInstance(getContext(this) as common.UIAbilityContext)
-  // 通知Navigation组件隐藏导航栏
-  @Consume('isFullScreen') isFullScreen: boolean;
-  callBack: Callback<display.FoldStatus> = () => {
-  };
 
   aboutToAppear() {
     // 注册闪光灯状态回调
@@ -75,16 +72,6 @@ export default struct CustomScanCtrlComp {
             }))
             .onClick(() => {
               DynamicsRouter.popAppRouter();
-              // 呈现navigation导航栏，设置为半屏。
-              animateTo({
-                duration: CommonConstants.SCAN_DURATION,
-                curve: Curve.EaseInOut,
-              }, () => {
-                this.isFullScreen = false;
-              })
-              if (display.isFoldable()) {
-                display.off('foldStatusChange', this.callBack);
-              }
             })
           // 自定义图库按钮
           Image($r('app.media.custom_scan_picture'))
@@ -102,8 +89,17 @@ export default struct CustomScanCtrlComp {
               width: CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE,
               height: CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE
             }))
-            .onClick(() => {
-              this.customScanVM.openSysPicture();
+            .onClick(async () => {
+              // 识别图库照片
+              const detectResult = await this.customScanVM.detectFromPhotoPicker();
+              if (!detectResult) {
+                return;
+              }
+
+              // 二维码识别结果展示
+              this.subPageStack.pushPathByName(CommonConstants.SUB_PAGE_DETECT_BARCODE, {
+                detectResult: detectResult
+              } as ESObject, true);
             })
         }
 
@@ -134,7 +130,6 @@ export default struct CustomScanCtrlComp {
     }
     .width('100%')
     .height('100%')
-
   }
 
   /**
