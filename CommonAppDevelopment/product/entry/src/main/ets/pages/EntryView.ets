@@ -40,7 +40,7 @@ const CANCEL_ROUTE_TITLE: string[] =
     'groupavatar/GroupAvatarAddPage', 'immersive/ImmersiveView',
     'containernestedslide/NewsDetailPageComponent', 'videocreategif/VideoPlayPage',
     'multiplescreening/MultipleScreening', 'encapsulationdialog/DialogExample', 'videotrimmer/VideoDetail',
-    'videotrimmer/VideoUpload', 'clickanimation/ClickAnimationPage', 'shortvideo/ShortVideo']; // 取消相关页面路由标题的路由信息
+    'videotrimmer/VideoUpload', 'clickanimation/ClickAnimationPage', 'shortvideo/ShortVideo', 'toolbox/ToolBoxComponent']; // 取消相关页面路由标题的路由信息
 
 const NO_NEED_PULL_UP_KEYBOARD: string[] = ['miniplayeranimation/MiniPlayerAnimation']; // 不需要拉起键盘，取消相关页面路由标题的路由信息
 
