@@ -119,7 +119,7 @@ export struct HelperView {
             dragBar: true,
             backgroundColor: $r("app.color.helper_bindsheet_bgc"),
             preferType: SheetType.CENTER,
-            enableOutsideInteractive: true,
+            enableOutsideInteractive: false,
             // 设置半模态高度变化过程中持续更新内容
             scrollSizeMode: ScrollSizeMode.CONTINUOUS
           })
@@ -164,7 +164,7 @@ export struct HelperView {
               dragBar: true,
               backgroundColor: $r("app.color.helper_bindsheet_bgc"),
               preferType: SheetType.CENTER,
-              enableOutsideInteractive: true,
+              enableOutsideInteractive: false,
               // 设置半模态高度变化过程中持续更新内容
               scrollSizeMode: ScrollSizeMode.CONTINUOUS
             })
