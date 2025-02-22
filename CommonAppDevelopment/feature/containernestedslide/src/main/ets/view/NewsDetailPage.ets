@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 
+import { BusinessError } from '@kit.BasicServicesKit';
 import { curUser, mockData } from '../mock/NewsDetailData';
 import { CommonConstants } from '../common/CommonConstants';
 import { CommentInputDialog } from './CommentInputDialog';
@@ -249,6 +250,14 @@ export struct NewsDetailPage {
           return GestureJudgeResult.REJECT; // 禁用Web的鼠标滚轮和触摸板的双指滑动操作
         }
         return GestureJudgeResult.CONTINUE;
+      })
+      .onAppear(() => {
+        try {
+          // TODO：知识点：预加载图片资源，加快页面加载速度。
+          this.webviewController.prefetchPage('https://bpic.588ku.com/back_origin_min_pic/21/04/07/23c8806be022255931d5dcb04c762f37.jpg');
+        } catch (error) {
+          console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+        }
       })
       .verticalScrollBarAccess(false) // 关闭Web的纵向滚动条
       .onClick(() => {
