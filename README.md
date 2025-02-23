@@ -8,19 +8,29 @@
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/share_qr_code.png" width="200">
 </div>
 
+为了给广大开发者提供“更好用”、“更懂你”的性能工具体验，特别邀请您参加关于【DevEco Studio】性能工具的问卷调查，请您得空时帮忙填写反馈，谢谢！
+
+
+
+再次感谢各位开发者们对性能工具的支持！鸿蒙有你更精彩！
 
 
 ⏳案例会定期更新，如果认为开发案例有帮助，欢迎在页面右上角点击 Star&Watch✨，方便及时接收案例更新通知。🙏🙏🙏
 
-📣亲爱的HarmonyOS Next开发者，您好！为提升我们的鸿蒙开发案例及性能案例的质量，希望您能抽出几分钟时间，填写下方的问卷，将您的**诉求和建议**告诉我们。
+📣 亲爱的开发者，为了给广大开发者提供“更好用”、“更懂你”的性能工具体验，特别邀请您参加关于【DevEco Studio】性能工具的问卷调查，请您得空时帮忙填写反馈，谢谢！
 
-## [----------> 点此进入问卷 <----------](https://wj.qq.com/s2/14902222/p87a/)
+## [----------> 点此进入问卷 <----------](https://developer.huawei.com/consumer/cn/service/josp/agc/cqp/#/replyQuestionnaire?preview=false&questionnaireId=1617331536875495616&fromOper=true&needLogin=0)
 
-## [----------> 点此进入问卷 <----------](https://wj.qq.com/s2/14902222/p87a/)
+## [----------> 点此进入问卷 <----------](https://developer.huawei.com/consumer/cn/service/josp/agc/cqp/#/replyQuestionnaire?preview=false&questionnaireId=1617331536875495616&fromOper=true&needLogin=0)
 
-## [----------> 点此进入问卷 <----------](https://wj.qq.com/s2/14902222/p87a/)
 
-同时欢迎各位HarmonyOS Next开发者加入[**微信交流群**](https://wj.qq.com/s2/14902222/p87a/)🔥🔥，群里有应用开发专家、各种Top应用开发者等等，提出的问题可以得到及时交流和解答。👉[**群二维码在上方问卷的最后方**](https://wj.qq.com/s2/14902222/p87a/)👈。感谢大家加入。
+
+## [----------> 扫描二维码也可以： <----------](https://developer.huawei.com/consumer/cn/service/josp/agc/cqp/#/replyQuestionnaire?preview=false&questionnaireId=1617331536875495616&fromOper=true&needLogin=0)
+
+<div style="text-align: left;">
+<img src="./docs/performance/share_qr_code.png" width="200">
+</div>
+
 
 # HarmonyOS NEXT开源组件市场
 
