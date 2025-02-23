@@ -44,10 +44,14 @@ import { FloatingWindow } from '@ohos-cases/toolbox'
  * content: 工具箱内容
  * floatBall: 悬浮球样式
  * toolBoxAttribute: 工具箱属性
+ * toolItemHeight: 工具项高度
+ * maximumDistance: 工具项至悬浮球中心的最远距离
  */
 FloatingWindow({
   toolList: this.toolList,
   floatBall: this.toolTouch,
+  toolItemHeight: CommonConstants.TOOL_ITEM_HEIGHT,
+  maximumDistance: CommonConstants.MAXIMUM_DISTANCE,
   clickListener: {
     onAction: (event: GestureEvent) => {
       animateTo({
@@ -76,7 +80,7 @@ FloatingWindow({
 @Builder
 function tool($$: ToolInterface) {
   Image(($$.params as ImgParams).imgRes)
-    .height(40)
+    .height(CommonConstants.TOOL_ITEM_HEIGHT)
     .width(40)
     .objectFit(ImageFit.Fill)
     .visibility(($$.animation as VisibleAnimation).visible)
@@ -135,13 +139,16 @@ export class ImgParams extends CustomParams {
 
 5.构建一个工具项
 
-新建一个CustomTool类，向其中传入三个参数——工具项UI、工具项相对于悬浮球的偏移以及属性集AttributeSet。
+新建一个CustomTool类，向其中传入四个参数——工具项UI、工具项相对于悬浮球的偏移、悬浮球位于角落时工具项相对于悬浮球中心的偏移以及属性集AttributeSet。
 
 ```typescript
-this.toolList[0] = new CustomTool(wrapBuilder(tool), {x: 60, y: 40}, new AttributeSet(this.animationAttribute, new ImgParams($r("app.media.AI_circle_viewfinder"))));
+this.toolList[0] =
+  new CustomTool(wrapBuilder(tool), { x: 60, y: CommonConstants.MAXIMUM_DISTANCE / 2 },
+    { x: CommonConstants.MAXIMUM_DISTANCE / 2, y: CommonConstants.MAXIMUM_DISTANCE * Math.cos(30 / 180 * Math.PI) },
+  new AttributeSet(this.animationAttribute, new ImgParams($r('app.media.AI_circle_viewfinder'))));
 ```
 
-5.悬浮球初始化
+6.悬浮球初始化
 
 本小节主要介绍了如何绘制悬浮球样式。本示例中主要实现了两个button嵌套来实现悬浮球样式的绘制，其中需要传入一个ToolTouchInterface参数，内部包含了悬浮球是否禁用的属性。
 ```typescript
@@ -165,24 +172,27 @@ toolTouch($$: ToolTouchInterface) {
 
 FloatingWindow组件属性
 
-|        属性         |        类型         |           释义           |       默认值        |
-|:-----------------:|:-----------------:|:----------------------:|:----------------:|
-|     toolList      |   CustomTool[]    |         工具箱UI          |        -         |
-|     floatBall     |    () => void     |         悬浮球UI          |        -         |
-| toolBoxAttribute  | ToolBoxAttribute  |         工具箱属性          |        -         |
-|     threshold     | number or string  | 悬浮球开始吸边的距离阈值（以手机宽度为基准） |       18%        |
-|       level       |      number       |       悬浮球的堆叠优先级        | Number.MAX_VALUE |
-|   clickListener   |   ClickListener   |       悬浮球点击事件监听器       |        -         |
-| longClickListener | LongClickListener |       悬浮球长按事件监听器       |        -         |
-|   dragListener    |   DragListener    |       悬浮球拖拽事件监听器       |        -         |
+|         属性         |        类型         |           释义           |       默认值        |
+|:------------------:|:-----------------:|:----------------------:|:----------------:|
+|      toolList      |   CustomTool[]    |         工具箱UI          |        -         |
+|     floatBall      |    () => void     |         悬浮球UI          |        -         |
+|  toolBoxAttribute  | ToolBoxAttribute  |         工具箱属性          |        -         |
+|     threshold      | number or string  | 悬浮球开始吸边的距离阈值（以手机宽度为基准） |       18%        |
+|   toolItemHeight   |      number       |       工具项高度        |        40        |
+|  maximumDistance   |      number       |       工具项至悬浮球中心的最远距离        |        80        |
+|       level        |      number       |       悬浮球的堆叠优先级        | Number.MAX_VALUE |
+|   clickListener    |   ClickListener   |       悬浮球点击事件监听器       |        -         |
+| longClickListener  | LongClickListener |       悬浮球长按事件监听器       |        -         |
+|    dragListener    |   DragListener    |       悬浮球拖拽事件监听器       |        -         |
 
 CustomTool类属性
 
-|      属性      |               类型                |      释义      |    默认值    |
-|:------------:|:-------------------------------:|:------------:|:---------:|
-|   builder    | WrappedBuilder<[ToolInterface]> |    工具项UI     |     -     |
-|    offset    |             Offset              | 工具项相对于悬浮窗的偏移 |     -     |
-| attributeSet |          AttributeSet           |    工具项属性集    | undefined |
+|        属性         |               类型                |           释义           |    默认值    |
+|:-----------------:|:-------------------------------:|:----------------------:|:---------:|
+|      builder      | WrappedBuilder<[ToolInterface]> |         工具项UI          |     -     |
+|      offset       |             Offset              |      工具项相对于悬浮窗的偏移      |     -     |
+|   cornerOffset    |             Offset              | 悬浮球位于角落时工具项相对于悬浮球中心的偏移 |     -     |
+|   attributeSet    |          AttributeSet           |         工具项属性集         | undefined |
 
 Offset属性
 
@@ -234,8 +244,6 @@ ToolInterface属性
 | animation | CustomAnimation | 动效参数 | undefined |
 
 ### 实现思路
-
-本案例主要分为两部分内容：一部分是悬浮球手势交互实现；一部分是悬浮球横竖屏切换位置等效变动实现。
 
 #### 1.悬浮球手势交互
 
@@ -325,75 +333,36 @@ PanGesture()
   })
   .onActionUpdate((event: GestureEvent) => {
     // 保证悬浮球保持在屏幕内
-    let curX = Math.max(this.offsetX! + event.offsetX - this.offsetX_, 0);
-    let curY = Math.max(this.offsetY! + event.offsetY - this.offsetY_, 0);
-    curX = Math.min(curX, this.screenW - this.cW);
-    curY = Math.min(curY, this.screenH - this.cH);
+    let curX = Math.max(this.offsetX! + event.offsetX - this.offsetX_, -this.leftMargin);
+    let curY = Math.max(this.offsetY! + event.offsetY - this.offsetY_, this.topMargin);
+    curX = Math.min(curX, this.screenW - this.cW - this.leftMargin - this.initialX);
+    curY = Math.min(curY, this.screenH - this.cH - this.avoidSysHeight - this.avoidNavHeight - this.initialY);
     this.offsetX_ += curX - this.offsetX!;
     this.offsetY_ += curY - this.offsetY!;
     this.offsetX = curX;
     this.offsetY = curY;
-  })
-  .onActionEnd((event: GestureEvent) => {
+    // 更新工具栏水平展开方向和垂直方向位置，用于动态调整工具项偏移量
     let left: number = this.offsetX!;
     let leftMargin: number = left;
     let rightMargin: number = this.screenW - leftMargin - this.cW;
-    // 更新工具栏展开方向
     this.unfoldDirection = leftMargin <= rightMargin ? Direction.RIGHT : Direction.LEFT;
+    // 当悬浮球工具项超过上下边界时重排工具项
+    if (this.offsetX !== undefined && this.offsetY !== undefined) {
+      if (this.offsetY + this.cH / 2 - this.toolItemHeight / 2 - this.maximumDistance  <= this.topMargin) {
+        this.verticalAlignment = VerticalAlignment.TOP;
+      } else if (this.offsetY - this.cH / 2 + this.toolItemHeight / 2 + this.maximumDistance >=
+        this.screenH - this.cH - this.avoidSysHeight - this.avoidNavHeight - this.initialY) {
+        this.verticalAlignment = VerticalAlignment.BOTTOM;
+      } else {
+        this.verticalAlignment = VerticalAlignment.DEFAULT;
+      }
+    }
+  })
+  .onActionEnd((event: GestureEvent) => {
+    let left: number = this.offsetX!;
     // 吸附效果实现
     this.closeToBorder(left, left + this.cW, 0, this.screenW, this.realThreshold);
   })
-```
-
-#### 2. 悬浮球横竖屏切换位置等效变动
-
-本节主要介绍了如何实现横竖屏切换时悬浮球位置等效变动。为了能够判断是否发生了横竖屏切换，本案例主要通过onAreaChange接口来进行监听，这是因为屏幕发生横竖屏变换的时候，悬浮球位置必然会发生变化。然后主要是实现悬浮球的位置等效变换，这一点主要是通过判断悬浮球与左右屏之间的距离，来判断是使用左边距还是右边距执行百分比等效转换（上下边距转换也是一样）。
-
-```typescript
-Column() {
-  this.floatBall({disable: this.disable});
-}
-.onAreaChange((oldValue: Area, newValue: Area) => {
-  // console.log(`onAreaChange`)
-  this.cW = Number.parseFloat(newValue.width.toString());
-  this.cH = Number.parseFloat(newValue.height.toString());
-  let left: number = 0;
-  let right: number = 0;
-  if (this.offsetX === undefined || this.offsetY === undefined) {
-    this.offsetX =
-      newValue.globalPosition.x === undefined ? 0 : Number.parseFloat(newValue.globalPosition.x.toString());
-    this.offsetY =
-      newValue.globalPosition.y === undefined ? 0 : Number.parseFloat(newValue.globalPosition.y.toString());
-    left = this.offsetX;
-    right = this.screenW - left - this.cW;
-  } else if ((1 & display.getDefaultDisplaySync().orientation) !== this.screenOrientation) { // 横竖屏切换
-    this.screenOrientation ^= 1;
-    // console.log(`${this.offsetX}, ${this.offsetY}, ${this.screenW}, ${this.screenH}`)
-    left = this.offsetX;
-    right = this.screenW - left - this.cW;
-    let top: number = this.offsetY;
-    let bottom: number = this.screenH - top - this.cH;
-    this.unfoldDirection = left <= right ? Direction.RIGHT : Direction.LEFT;
-    // console.log(`onAreaChange: ${(left / this.screenW)}`)
-    // console.log(`onAreaChange, ${top / this.screenH}`)
-    let newScreenW = this.screenOrientation === 0 ? this.initialW : this.initialH;
-    let newScreenH = this.screenOrientation === 0 ? (this.initialH - this.avoidSysHeight - this.avoidNavHeight) : (this.initialW - this.avoidNavHeight);
-    // TODO: 知识点: 通过悬浮球与左右屏之间的大小比例，来判断是使用左边距百分比还是右边距百分比实现等效转换
-    this.offsetX = left <= right ? (left / this.screenW * newScreenW) : (newScreenW - (right / this.screenW) * newScreenW - this.cW);
-    // TODO: 知识点: 通过悬浮球与上下屏之间的大小比例，来判断是使用上边距百分比还是下边距百分比实现等效转换
-    this.offsetY = top <= bottom ? (top / this.screenH * newScreenH) : (newScreenH - (bottom / this.screenH) * newScreenH - this.cH);
-    this.screenH = newScreenH;
-    this.screenW = newScreenW;
-  }
-  this.unfoldDirection = left <= right ? Direction.RIGHT : Direction.LEFT;
-  // TODO: 百分比转换
-  this.threshold = this.threshold.toString();
-  if (this.threshold.includes("%")) {
-    this.adpThreshold = Number.parseFloat(this.threshold.replace("%", "")) / 100 * this.screenW;
-    return;
-  }
-  this.adpThreshold = Number.parseFloat(this.threshold.toString());
-})
 ```
 
 ### 高性能知识点

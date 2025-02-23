@@ -55,7 +55,7 @@ toolTouch($$: ToolTouchInterface) {
  * @Builder
 function tool($$: ToolInterface) {
  Image(($$.params as ImgParams).imgRes)
- .height(40)
+ .height(CommonConstants.TOOL_ITEM_HEIGHT)
  .width(40)
  .objectFit(ImageFit.Fill)
  .visibility(($$.animation as VisibleAnimation).visible)
@@ -70,13 +70,18 @@ function tool($$: ToolInterface) {
  * @State animationAttribute: VisibleAnimation = new VisibleAnimation();
  *
  * 4. 构建每一个工具项
- * this.toolList[0] = new CustomTool(wrapBuilder(tool), {x: 60, y: 40}, new AttributeSet(this.animationAttribute, new ImgParams($r("app.media.AI_circle_viewfinder"))));
+ * this.toolList[0] =
+ *    new CustomTool(wrapBuilder(tool), { x: 60, y: CommonConstants.MAXIMUM_DISTANCE / 2 },
+ *      { x: CommonConstants.MAXIMUM_DISTANCE / 2, y: CommonConstants.MAXIMUM_DISTANCE * Math.cos(30 / 180 * Math.PI) },
+ *    new AttributeSet(this.animationAttribute, new ImgParams($r('app.media.AI_circle_viewfinder'))));
  *
  * 5. 构建悬浮工具箱
  * @example
  * FloatingWindow({
  toolList: this.toolList,
  floatBall: this.toolTouch,
+ toolItemHeight: CommonConstants.TOOL_ITEM_HEIGHT,
+ maximumDistance: CommonConstants.MAXIMUM_DISTANCE,
  clickListener: {
  onAction: (event: GestureEvent) => {
  animateTo({
@@ -98,13 +103,10 @@ function tool($$: ToolInterface) {
 @Entry
 @Component
 export struct ToolBoxView {
-
   private windowClass: window.Window | undefined = undefined;
-
   @State progress: number = 49;
   toolList: CustomTool[] = [];
   @State animationAttribute: VisibleAnimation = new VisibleAnimation();
-
 
   aboutToAppear(): void {
     let windowStage: window.WindowStage = (
@@ -119,10 +121,22 @@ export struct ToolBoxView {
       this.windowClass = data;
       this.setOrientation(window.Orientation.USER_ROTATION_PORTRAIT);
     });
-    this.toolList[0] = new CustomTool(wrapBuilder(tool), {x: 60, y: 40}, new AttributeSet(this.animationAttribute, new ImgParams($r("app.media.AI_circle_viewfinder"))));
-    this.toolList[1] = new CustomTool(wrapBuilder(tool), {x: 0, y: 80}, new AttributeSet(this.animationAttribute, new ImgParams($r("app.media.AI_form"))));
-    this.toolList[2] = new CustomTool(wrapBuilder(tool), {x: 60, y: -40}, new AttributeSet(this.animationAttribute, new ImgParams($r("app.media.AI_keyboard"))));
-    this.toolList[3] = new CustomTool(wrapBuilder(tool), {x: 0, y: -80}, new AttributeSet(this.animationAttribute, new ImgParams($r("app.media.AI_lightbulb_max"))));
+    this.toolList[0] =
+      new CustomTool(wrapBuilder(tool), { x: 60, y: CommonConstants.MAXIMUM_DISTANCE / 2 },
+        { x: CommonConstants.MAXIMUM_DISTANCE / 2, y: CommonConstants.MAXIMUM_DISTANCE * Math.cos(30 / 180 * Math.PI) },
+        new AttributeSet(this.animationAttribute, new ImgParams($r('app.media.AI_circle_viewfinder'))));
+    this.toolList[1] =
+      new CustomTool(wrapBuilder(tool), { x: 0, y: CommonConstants.MAXIMUM_DISTANCE },
+        { x: 0, y: CommonConstants.MAXIMUM_DISTANCE },
+        new AttributeSet(this.animationAttribute, new ImgParams($r('app.media.AI_form'))));
+    this.toolList[2] =
+      new CustomTool(wrapBuilder(tool), { x: 60, y: -CommonConstants.MAXIMUM_DISTANCE / 2 },
+        { x: CommonConstants.MAXIMUM_DISTANCE * Math.cos(30 / 180 * Math.PI), y: CommonConstants.MAXIMUM_DISTANCE / 2 },
+        new AttributeSet(this.animationAttribute, new ImgParams($r('app.media.AI_keyboard'))));
+    this.toolList[3] =
+      new CustomTool(wrapBuilder(tool), { x: 0, y: -CommonConstants.MAXIMUM_DISTANCE },
+        { x: CommonConstants.MAXIMUM_DISTANCE, y: 0 },
+        new AttributeSet(this.animationAttribute, new ImgParams($r('app.media.AI_lightbulb_max'))));
   }
 
   aboutToDisappear(): void {
@@ -135,24 +149,29 @@ export struct ToolBoxView {
         nowProgress: this.progress
       })
         .alignRules({
-          center: {anchor: "__container__", align: VerticalAlign.Center},
-          middle: {anchor: "__container__", align: HorizontalAlign.Center}
+          center: { anchor: "__container__", align: VerticalAlign.Center },
+          middle: { anchor: "__container__", align: HorizontalAlign.Center }
         })
       /**
        * 构建悬浮工具箱
        *
-       * content: 工具箱内容
+       * toolList: 工具箱内容
        * floatBall: 悬浮球样式
+       * toolItemHeight: 工具项高度
+       * maximumDistance: 工具项至悬浮球中心的最远距离
        */
       FloatingWindow({
         toolList: this.toolList,
         floatBall: this.toolTouch,
+        toolItemHeight: CommonConstants.TOOL_ITEM_HEIGHT,
+        maximumDistance: CommonConstants.MAXIMUM_DISTANCE,
         clickListener: {
           onAction: (event: GestureEvent) => {
             animateTo({
               duration: 200
             }, () => {
-              this.animationAttribute.visible = this.animationAttribute.visible === Visibility.Visible ? Visibility.Hidden : Visibility.Visible;
+              this.animationAttribute.visible =
+                this.animationAttribute.visible === Visibility.Visible ? Visibility.Hidden : Visibility.Visible;
             })
           }
         },
@@ -160,8 +179,10 @@ export struct ToolBoxView {
           onAction: (event: GestureEvent, isDisable: boolean) => {
             this.animationAttribute.visible = Visibility.Hidden;
           },
-          onActionEnd: (event: GestureEvent, isDisable: boolean) => {},
-          onActionCancel: (isDisable: boolean) => {}
+          onActionEnd: (event: GestureEvent, isDisable: boolean) => {
+          },
+          onActionCancel: (isDisable: boolean) => {
+          }
         }
       })
         .height("250px")
@@ -200,7 +221,7 @@ export struct ToolBoxView {
    */
   @Builder
   toolTouch($$: ToolTouchInterface) {
-    Button(){
+    Button() {
       Button()
         .height(CommonConstants.EIGHTY_PERCENT)
         .width(CommonConstants.EIGHTY_PERCENT)
@@ -212,7 +233,6 @@ export struct ToolBoxView {
     .backgroundColor($$.isDisable ? 0xFFA28F : 0xD3D3D3)
     .opacity(0.5)
   }
-
 }
 
 /**
@@ -224,7 +244,7 @@ export struct ToolBoxView {
 function tool($$: ToolInterface) {
   Image(($$.params as ImgParams).imgRes)
     .id("1")
-    .height(40)
+    .height(CommonConstants.TOOL_ITEM_HEIGHT)
     .width(40)
     .objectFit(ImageFit.Fill)
     .visibility(($$.animation as VisibleAnimation).visible)

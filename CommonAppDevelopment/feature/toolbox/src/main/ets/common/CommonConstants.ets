@@ -34,4 +34,8 @@ export class CommonConstants {
   static readonly LEFT_PADDING: number = 0.8;
   // 吸边动画时延
   static readonly ANIMATION_DURATION = 240;
+  // 工具项高度
+  static readonly TOOL_ITEM_HEIGHT = 40;
+  // 工具项至悬浮球中心的最远距离
+  static readonly MAXIMUM_DISTANCE = 80;
 }
