@@ -284,10 +284,6 @@ export struct PublishMultimediaUpdates {
 
 
           }
-          .padding({
-            top: $r('app.integer.publish_multimedia_updates_toolbar_padding_top'),
-            bottom: $r('app.integer.publish_multimedia_updates_toolbar_padding_bottom')
-          })
           .height($r('app.string.publish_multimedia_updates_layout_100'))
           .width($r('app.string.publish_multimedia_updates_layout_100'))
         }.tabBar($r('app.string.publish_multimedia_updates_following'))
@@ -324,13 +320,9 @@ export struct PublishMultimediaUpdates {
       .width($r('app.string.publish_multimedia_updates_layout_100'))
       .barWidth($r('app.integer.publish_multimedia_updates_list_barwidth'))
       .barHeight($r('app.integer.publish_multimedia_updates_list_barheight'))
-      .padding({ top: $r('app.integer.publish_multimedia_updates_list_bar_padding_top') })
-
     }
     .alignItems(VerticalAlign.Center)
     .height($r('app.string.publish_multimedia_updates_layout_100'))
     .width($r('app.string.publish_multimedia_updates_layout_100'))
   }
 }
-
-

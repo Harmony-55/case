@@ -25,12 +25,15 @@ export class CustomTool {
   private builder_: WrappedBuilder<[ToolInterface]>;
   // 工具项相对于悬浮球中心的偏移
   private offset_: Offset;
+  // 悬浮球位于角落时工具项相对于悬浮球中心的偏移
+  private cornerOffset_: Offset;
   // 工具项属性集
   private attributeSet_?: AttributeSet;
 
-  constructor(builder: WrappedBuilder<[ToolInterface]>, offset: Offset, attributeSet?: AttributeSet) {
+  constructor(builder: WrappedBuilder<[ToolInterface]>, offset: Offset, cornerOffset: Offset,attributeSet?: AttributeSet) {
     this.builder_ = builder;
     this.offset_ = offset;
+    this.cornerOffset_ = cornerOffset;
     this.attributeSet_ = attributeSet;
   }
 
@@ -40,6 +43,10 @@ export class CustomTool {
 
   get offset(): Offset {
     return this.offset_;
+  }
+
+  get cornerOffset(): Offset {
+    return this.cornerOffset_;
   }
 
   get attributeSet(): AttributeSet | undefined {
