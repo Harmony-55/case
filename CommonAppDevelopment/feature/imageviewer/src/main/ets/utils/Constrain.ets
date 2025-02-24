@@ -55,7 +55,10 @@ export interface ConstrainOffsetAndAnimationType {
    */
   TogglePercent: number
   //  List 偏移量
-  imageListOffset: number
+  imageListOffset: number,
+
+  // 主轴方向
+  listDirection: Axis
 }
 
 
@@ -99,9 +102,12 @@ function isToggle(offset: number, winSize: number, imageSize: number, scale: num
 }
 
 // 查询当前是尺寸
-export function getImgSize(imageSize: image.Size, rotate: number, dimensionWH: ImageFitType.TYPE_WIDTH | ImageFitType.TYPE_HEIGHT): number {
+export function getImgSize(imageSize: image.Size, rotate: number,
+  dimensionWH: ImageFitType.TYPE_WIDTH | ImageFitType.TYPE_HEIGHT): number {
   const isStandardRotation = [90, 270].includes(Math.abs(rotate % 360));
-  const Key = isStandardRotation ? (dimensionWH == ImageFitType.TYPE_WIDTH ? ImageFitType.TYPE_HEIGHT : ImageFitType.TYPE_WIDTH) : dimensionWH;
+  const Key =
+    isStandardRotation ? (dimensionWH == ImageFitType.TYPE_WIDTH ? ImageFitType.TYPE_HEIGHT : ImageFitType.TYPE_WIDTH) :
+      dimensionWH;
   // return px2vp(imageSize[Key])
   return imageSize[Key]
 }
@@ -127,15 +133,21 @@ export function constrainOffsetAndAnimation(info: ConstrainOffsetAndAnimationTyp
   const WIN_AXIS_SIZE = WIN_SIZE[info.dimensionWH];
   // 获取图片在该轴上的最后偏移量
   let currentOffset: number =
-    (info.imageOffsetInfo as object)[`last${info.dimensionWH == ImageFitType.TYPE_WIDTH ? 'X' : 'Y'}`];
-  // 最后的图片的偏移量需要加上list偏移量来计算
-  currentOffset += info.imageListOffset;
+    (info.imageOffsetInfo as object)[`last${info.dimensionWH === ImageFitType.TYPE_WIDTH ? 'X' : 'Y'}`];
+  // 计算最后的图片偏移量
+  // 主轴方向是Horizontal时，计算X偏移量时需要加上list偏移量
+  // 主轴方向是Vertical时，计算Y偏移量时需要加上list偏移量
+  if (info.dimensionWH ===
+    (info.listDirection === Axis.Horizontal ? ImageFitType.TYPE_WIDTH : ImageFitType.TYPE_HEIGHT)) {
+    currentOffset += info.imageListOffset;
+  }
   const CLAMPED_OFFSET = constrainOffset(currentOffset, WIN_AXIS_SIZE, IMG_SIZE, info.scaleValue);
   // 如果偏移量发生了变化（即需要修正）
   if (CLAMPED_OFFSET !== currentOffset) {
     let updateFn =
       () => {
-        (info.imageOffsetInfo as object)[`current${info.dimensionWH == ImageFitType.TYPE_WIDTH ? 'X' : 'Y'}`] = CLAMPED_OFFSET;
+        (info.imageOffsetInfo as object)[`current${info.dimensionWH == ImageFitType.TYPE_WIDTH ? 'X' : 'Y'}`] =
+          CLAMPED_OFFSET;
         // 保存当前的偏移状态
         info.imageOffsetInfo.stash();
       }
