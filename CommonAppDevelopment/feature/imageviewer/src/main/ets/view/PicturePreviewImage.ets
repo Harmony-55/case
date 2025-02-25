@@ -193,9 +193,9 @@ export struct PicturePreviewImage {
       scaleValue: this.imageScaleInfo.scaleValue,
       rotate: this.imageRotateInfo.lastRotate,
       TogglePercent: this.TogglePercent,
-      imageListOffset: this.imageListOffset
+      imageListOffset: this.imageListOffset,
+      listDirection: this.listDirection
     });
-
     const yBol = constrainOffsetAndAnimation({
       dimensionWH: ImageFitType.TYPE_HEIGHT,
       imageDefaultSize: this.imageDefaultSize,
@@ -203,7 +203,8 @@ export struct PicturePreviewImage {
       scaleValue: this.imageScaleInfo.scaleValue,
       rotate: this.imageRotateInfo.lastRotate,
       TogglePercent: this.TogglePercent,
-      imageListOffset: this.imageListOffset
+      imageListOffset: this.imageListOffset,
+      listDirection: this.listDirection
     });
     if (this.listDirection === Axis.Horizontal) {
       if (xBol[0] || xBol[1]) {
