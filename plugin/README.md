@@ -26,7 +26,7 @@
 
 **本地安装**
 
-1. 通过[下载地址](case_plugin-1.0.8-Alpha.zip)下载插件zip，无需解压。
+1. 通过[下载地址](case_plugin-1.0.9-Alpha.zip)下载插件zip，无需解压。
 
 2. 在DevEco Studio中，选择左上角File→Setting。
 
@@ -95,6 +95,8 @@
 
 ## 版本号
 
+2025/2/28：v1.0.9-Alpha
+
 2025/2/17：v1.0.8-Alpha
 
 2025/1/10：v1.0.7-Alpha
@@ -106,6 +108,11 @@
 2024/10/26：v1.0.2-Alpha
 
 ## Releate Note
+
+v1.09-Alpha：
+
+1. 添加配置文件缓存
+2. 修复已知问题
 
 v1.08-Alpha：
 
@@ -144,4 +151,4 @@ v1.0.3-Alpha：
 
 ##  链接地址
 
-[下载地址](case_plugin-1.0.8-Alpha.zip)
+[下载地址](case_plugin-1.0.9-Alpha.zip)
