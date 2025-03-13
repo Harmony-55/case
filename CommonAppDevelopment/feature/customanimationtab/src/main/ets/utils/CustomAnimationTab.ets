@@ -433,7 +433,7 @@ export struct CustomAnimationTab {
               .width(this.barItemWidth)
               .onClick(() => {
                 // this.listTouchState = 1;
-                this.tabController!.changeIndex(index);
+                this.tabController!.changeTabIndex(index);
               })
               // TODO: 知识点: 利用onSizeChange在onAreaChange前调用的性质，初始化变量
               .onSizeChange((oldValue: SizeOptions, newValue: SizeOptions) => {
