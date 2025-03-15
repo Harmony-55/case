@@ -197,4 +197,4 @@ export async function pixelMapProcessByTaskPool(pixelMap: image.PixelMap, lastAd
 
 ## 相关示例
 
-[ArrayBuffer序列化和转移示例代码](https://gitee.com/openharmony/applications_app_samples/tree/master/code/Performance/PerformanceLibrary/feature/ThreadDataTransfer)
+[ArrayBuffer序列化和转移示例代码](../../test/performance/thread_data_transfer/)
