@@ -1,9 +1,9 @@
 [
     {
-      "version": "1.0.9",
-      "packageUrl": "https://gitee.com/harmonyos-cases/cases/raw/master/plugin/case_plugin-1.0.9-Alpha.zip",
+      "version": "1.0.10",
+      "packageUrl": "https://gitee.com/harmonyos-cases/cases/raw/master/plugin/case_plugin-1.0.10-Alpha.zip",
       "info": {
-        "content": "更新说明：\n1. 添加配置文件缓存\n2. 修复已知问题"
+        "content": "更新说明：\n修复已知问题"
       }
     }
   ]

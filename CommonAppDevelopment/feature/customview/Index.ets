@@ -13,4 +13,6 @@
  * limitations under the License.
  */
 
+export { CustomView } from './src/main/ets/view/CustomView';
+
 export * from './src/main/ets/generated/RouterBuilder';

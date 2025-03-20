@@ -39,7 +39,7 @@ import {CustomAnimationTab} from '@ohos-cases/custom_animation_tab'
 
 1.构建Tab
 
-在代码合适的位置使用CustomAnimationTab组件并传入对应的参数（animationAttribute必须设置，其余参数可以使用默认值），后续将分别介绍对应参数的初始化。
+在代码合适的位置使用CustomAnimationTab组件并传入对应的参数（animationAttribute必须设置，其余参数可以使用默认值），后续将分别介绍对应参数的初始化。详细代码可参考[CustomAnimationTabView](src/main/ets/view/CustomAnimationTabView.ets)。
 ```typescript
 /**
  * 构建自定义Tab
@@ -400,7 +400,6 @@ Swiper(this.swiperController) {
   } else if (curOffset > 0) { // tab左滑
     targetIndex = index - 1;
   }
-  // 获取背景条位置及页签条偏移
   // 获取背景条位置及页签条偏移
   this.gestureAnimation(index, targetIndex, this.elementsInfo, ratio);
 })

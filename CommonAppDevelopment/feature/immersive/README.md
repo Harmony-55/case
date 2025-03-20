@@ -71,7 +71,7 @@ Scroll() {
 ```
 ###### Web沉浸式适配
 Web场景则需要分为两块，title以及Web页，分别对其进行处理，然后在Web页中设置网页元素对安全区进行避让
-1. 设置Web组件绘制延伸至状态栏和导航条。详情见[WebImmersive.ets](./src/main/ets/components/WebImmersive.ets)。
+1. 设置Web组件绘制延伸至状态栏和导航条。详情见[WebImmersive.ets](./src/main/ets/view/WebImmersive.ets)。
 ```typescript
 Web({ src: $rawfile('web_immersive.html'), controller: this.controller })
    .width('100%')

@@ -12,4 +12,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+export { RefreshTimeLine } from './src/main/ets/view/RefreshTimeLine';
+
 export * from './src/main/ets/generated/RouterBuilder';

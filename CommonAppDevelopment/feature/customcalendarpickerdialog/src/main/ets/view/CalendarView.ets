@@ -16,7 +16,6 @@
 import { CustomCalendarPickerDialog } from './CustomCalendarPickerDialog';
 import { DateModel } from '../components/DateModel';
 import { getRealTimeDate } from '../components/GetDate';
-import { AppRouter } from 'routermodule';
 import promptAction from '@ohos.promptAction';
 
 /**
@@ -30,7 +29,6 @@ const ELEMENTS_MARGIN_L = 24;
 const ELEMENTS_MARGIN_M = 8;
 const TRANSITION_DURATION = 200;
 
-@AppRouter({ name: "customcalendarpickerdialog/CalendarView" })
 @Component
 export struct CalendarView {
   private week: string[] = ['日', '一', '二', '三', '四', '五', '六']; // 设置日历周，从周日开始

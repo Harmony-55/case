@@ -14,8 +14,7 @@
  */
 
 import libaki from 'libakiusepractice.so'; // 导入自定义AKI插件
-import { FunctionDescription } from 'utils';
-import { AppRouter } from 'routermodule';
+import { FunctionDescription } from './FunctionDescription';
 import { emitter } from '@kit.BasicServicesKit';
 
 /**
@@ -24,7 +23,6 @@ import { emitter } from '@kit.BasicServicesKit';
  * 线程去调用JS侧函数akiAccumulate，从而实现对变量value的加10操作，为开发者使用AKI提供参考。
  */
 
-@AppRouter({ name: "akiusepractice/AkiView" })
 @Component
 export struct AkiView {
   @StorageLink('akiViewValue') akiViewValue: number = 0;

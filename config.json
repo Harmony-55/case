@@ -543,6 +543,80 @@
               "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用图案密码锁组件与振动接口实现图形锁屏场景。该场景多用于桌面及系统类应用。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/patternlock/README.md\n       */",
               "napi": false
             }
+          },
+          {
+            "name": "MpChart图表实现案例",
+            "id": "4",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/bar_chart.gif",
+            "description": "MpChart是一个包含各种类型图表的图表库，主要用于业务数据汇总，例如销售数据走势图，股价走势图等场景中使用，方便开发者快速实现图表UI。本示例主要介绍如何使用三方库MpChart实现柱状图UI效果。如堆叠数据类型显示，Y轴是否显示，左Y轴位置，右Y轴位置，是否显示X轴，是否绘制背景色，是否设置MarkerView等。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/barchart/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "BarChartPage()",
+              "importCode": "import { BarChartPage } from 'barchart';",
+              "codeAnnotation": "/**\n       * 功能描述：MpChart是一个包含各种类型图表的图表库，主要用于业务数据汇总，例如销售数据走势图，股价走势图等场景中使用，方便开发者快速实现图表UI。本示例主要介绍如何使用三方库MpChart实现柱状图UI效果。如堆叠数据类型显示，Y轴是否显示，左Y轴位置，右Y轴位置，是否显示X轴，是否绘制背景色，是否设置MarkerView等。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/barchart/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "自定义日历选择器",
+            "id": "34",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_calendar_picker_dialog.gif",
+            "description": "本示例介绍通过CustomDialogController类显示自定义日历选择器。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/customcalendarpickerdialog/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "CalendarView()",
+              "importCode": "import { CalendarView } from 'customcalendarpickerdialog';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍通过CustomDialogController类显示自定义日历选择器。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/customcalendarpickerdialog/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "自定义视图实现Tab效果",
+            "id": "32",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_view.gif",
+            "description": "本示例介绍使用Text、List等组件，添加点击事件onclick,动画，animationTo实现自定义Tab效果。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/customview/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "CustomView()",
+              "importCode": "import { CustomView } from 'customview';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用Text、List等组件，添加点击事件onclick,动画，animationTo实现自定义Tab效果。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/customview/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "深色模式案例",
+            "id": "18",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/fit_for_dark_mode.gif",
+            "description": "本示例介绍在开发应用以适应深色模式时，对于深色和浅色模式的适配方案，采取了多种策略。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/fitfordarkmode/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "FitForDarkModeComponent()",
+              "importCode": "import { FitForDarkModeComponent } from 'fitfordarkmode';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍在开发应用以适应深色模式时，对于深色和浅色模式的适配方案，采取了多种策略。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/fitfordarkmode/README.md\n       */",
+              "napi": false,
+              "extraInfos":[{
+                "fileType":1,
+                "methodPosition":0,
+                "code":"// 获取当前的颜色模式并保存\n    AppStorage.setOrCreate('currentColorMode', this.context.config.colorMode);",
+                "methodName":"onWindowStageCreate"
+              },
+              {
+                "fileType":1,
+                "methodPosition":0,
+                "code":"// 获取最新的变更颜色并更新到AppStorage\n    AppStorage.setOrCreate('currentColorMode', newConfig.colorMode);",
+                "methodName":"onConfigurationUpdate"
+              },
+              {
+                "fileType":1,
+                "methodPosition":0,
+                "code":"import { Configuration } from '@ohos.app.ability.Configuration';",
+                "methodName":""
+              }]
+            }
           }
         ]
       },
@@ -1070,6 +1144,34 @@
               "codeAnnotation": "/**\n       * 功能描述：本示例展示了如何通过使用Swiper组件的customContentTransition属性和rotate属性实现3D立方体旋转轮播效果，增强用户交互体验。每次用户滑动轮播项时，都会展示生动的3D立方体旋转过渡效果。组件支持通过控制器对象动态更新轮播数据，包括添加、删除、替换等操作。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/cuberotateanimation/README.md\n       */",
               "napi": false
             }
+          },
+          {
+            "name": "多模态页面转场动效实现案例",
+            "id": "69",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/multi_modal_transition.gif",
+            "description": "本示例介绍多模态页面转场动效实现：通过半模态转场实现半模态登录界面， 通过配置NavDestinationMode类型为DIALOG，实现半模态的背景为透明，再与 全屏模态和组件转场结合实现多模态组合登录场景，其中手机验证码登录与账号密码登录都为组件， 通过TransitionEffect.asymmetric()和TransitionEffect.move()实现组件间转场达到近似页面转场的效果。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/multimodaltransion/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "HalfModalWindowComponent()",
+              "importCode": "import { HalfModalWindowComponent } from 'multimodaltransion';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍多模态页面转场动效实现：通过半模态转场实现半模态登录界面， 通过配置NavDestinationMode类型为DIALOG，实现半模态的背景为透明，再与 全屏模态和组件转场结合实现多模态组合登录场景，其中手机验证码登录与账号密码登录都为组件， 通过TransitionEffect.asymmetric()和TransitionEffect.move()实现组件间转场达到近似页面转场的效果。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/multimodaltransion/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "下拉展开图片和时间轴效果实现案例",
+            "id": "104",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/refresh_time_line.gif",
+            "description": "下拉展开图片效果：初始时顶部图片只显示中间部分，其余部分，分别隐藏在屏幕上边缘和时间轴模块下方，随着下拉，图片会逐渐展开。 时间轴效果：位于左边，虚线贯穿整个List，每个内容模块前都有一个时间轴节点。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/refreshtimeline/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "RefreshTimeLine()",
+              "importCode": "import { RefreshTimeLine } from 'refreshtimeline';",
+              "codeAnnotation": "/**\n       * 功能描述：下拉展开图片效果：初始时顶部图片只显示中间部分，其余部分，分别隐藏在屏幕上边缘和时间轴模块下方，随着下拉，图片会逐渐展开。 时间轴效果：位于左边，虚线贯穿整个List，每个内容模块前都有一个时间轴节点。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/refreshtimeline/README.md\n       */",
+              "napi": false
+            }
           }
         ]
       },
@@ -1121,6 +1223,46 @@
               "codeAnnotation": "/**\n       * 功能描述： XComponent 提供了应用在 native 侧调用 OpenGLES 图形接口的能力，本文主要介绍如何配合 Vsync 事件，完成自定义动画。在这种实现方式下，自定义动画的绘制不在 UI 主线程中完成，即使主线程卡顿，动画效果也不会受影响。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/xcomponentvsync/README.md\n       */",
               "napi": true
             }
+          },
+          {
+            "name": "预加载so并读取RawFile文件",
+            "id": "11",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/raw_file.gif",
+            "description": "本示例主要介绍在TaskPool子线程中使用 dlopen 预加载 so 库并使用句柄调用库函数的方法，以及在Native中使用 pread 系统函数读取Rawfile文件的部分文本内容，并添加 HiLog 日志。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/nativerawfile/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "NativeRawfileDemo()",
+              "importCode": "import { NativeRawfileDemo } from 'nativerawfile';",
+              "codeAnnotation": "/**\n       * 功能描述： 本示例主要介绍在TaskPool子线程中使用 dlopen 预加载 so 库并使用句柄调用库函数的方法，以及在Native中使用 pread 系统函数读取Rawfile文件的部分文本内容，并添加 HiLog 日志。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/nativerawfile/README.md\n       */",
+              "napi": true,
+              "extraInfos":[{
+                "fileType":1,
+                "methodPosition":0,
+                "code":"/**\n     * 在Ability的onCreate周期函数中和后续的应用声明周期函数中可以使用TaskPool子线程预加载so库，后续通过句柄调用库中的native方法。\n     * 此处在Ability的onCreate周期函数中使用TaskPool子线程预加载so库，加载完成后在nativerawfile模块中使用。\n     */\n    preloadSOByTaskPool();",
+                "methodName":"onCreate"
+              },
+              {
+                "fileType":1,
+                "methodPosition":0,
+                "code":"import { preloadSOByTaskPool } from 'nativerawfile';",
+                "methodName":""
+              }]
+            }
+          },
+          {
+            "name": "NAPI封装ArkTS接口案例",
+            "id": "65",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/ets_wrapper.gif",
+            "description": "部分应用的主要开发语言为C/C++，但是HarmonyOS的部分接口仅以ArkTS的形式暴露，因此需要将ArkTS的接口封装为Native接口。本例以DocumentViewPicker的Select方法为例，提供了Napi封装ArkTS API的通用方法。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/etswrapper/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "MockNativeCallPickerViewComponent()",
+              "importCode": "import { MockNativeCallPickerViewComponent } from 'etswrapper';",
+              "codeAnnotation": "/**\n       * 功能描述： 部分应用的主要开发语言为C/C++，但是HarmonyOS的部分接口仅以ArkTS的形式暴露，因此需要将ArkTS的接口封装为Native接口。本例以DocumentViewPicker的Select方法为例，提供了Napi封装ArkTS API的通用方法。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/etswrapper/README.md\n       */",
+              "napi": true
+            }
           }
         ]
       },
@@ -1142,6 +1284,48 @@
               "insertCode": "ImageTheftComponent()",
               "importCode": "import { ImageTheftComponent } from 'imagetheft';",
               "codeAnnotation": "/**\n       * 功能描述：使用第三方库imageknife，通过在请求头中添加Referer来实现防盗链图片的功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/imagetheft/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "使用AKI轻松实现跨语言调用",
+            "id": "14",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/aki_use_practice.gif",
+            "description": "针对JS与C/C++跨语言访问场景，NAPI使用比较繁琐。而AKI提供了极简语法糖使用方式，一行代码完成JS与C/C++的无障碍跨语言互调，使用方便。本示例将介绍使用AKI编写C++跨线程调用JS函数场景。通过调用C++全局函数，创建子线程来调用JS函数，实现对变量value的加10操作，为开发者使用AKI提供参考。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/akiusepractice/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "AkiView()",
+              "importCode": "import { AkiView } from 'akiusepractice';",
+              "codeAnnotation": "/**\n       * 功能描述：针对JS与C/C++跨语言访问场景，NAPI使用比较繁琐。而AKI提供了极简语法糖使用方式，一行代码完成JS与C/C++的无障碍跨语言互调，使用方便。本示例将介绍使用AKI编写C++跨线程调用JS函数场景。通过调用C++全局函数，创建子线程来调用JS函数，实现对变量value的加10操作，为开发者使用AKI提供参考。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/akiusepractice/README.md\n       */",
+              "napi": true
+            }
+          },
+          {
+            "name": "视频弹幕功能",
+            "id": "94",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/danmaku_example.gif",
+            "description": "本示例介绍如何使用@ohos.danmakuflamemaster和@ohos.gsyvideoplayer开发支持视频弹幕的播放器。可以自定义弹幕样式、占据屏幕宽度，发送弹幕，开关弹幕视图。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/danmakuplayer/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "DanmakuVideoDemo()",
+              "importCode": "import { DanmakuVideoDemo } from 'danmakuplayer';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍如何使用@ohos.danmakuflamemaster和@ohos.gsyvideoplayer开发支持视频弹幕的播放器。可以自定义弹幕样式、占据屏幕宽度，发送弹幕，开关弹幕视图。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/danmakuplayer/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "MpChart运动健康",
+            "id": "54",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/mp_charts.gif",
+            "description": "MpChart是一个包含各种类型图表的图表库，主要用于业务数据汇总，例如销售数据走势图，股价走势图等场景中使用，方便开发者快速实现图表UI，MpChart主要包括线形图、柱状图、饼状图、蜡烛图、气泡图、雷达图、瀑布图等自定义图表库。 本示例介绍了MpChart图表组件的使用方法。 该组件多用于可视化等场景。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/healthchart/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "MpCharts()",
+              "importCode": "import { MpCharts } from 'healthchart';",
+              "codeAnnotation": "/**\n       * 功能描述：MpChart是一个包含各种类型图表的图表库，主要用于业务数据汇总，例如销售数据走势图，股价走势图等场景中使用，方便开发者快速实现图表UI，MpChart主要包括线形图、柱状图、饼状图、蜡烛图、气泡图、雷达图、瀑布图等自定义图表库。 本示例介绍了MpChart图表组件的使用方法。 该组件多用于可视化等场景。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/healthchart/README.md\n       */",
               "napi": false
             }
           }
@@ -1167,9 +1351,7 @@
               "codeAnnotation": "/**\n       * 功能描述：本示例是全局自定义组件复用实现的示例代码，主要讲解如何通过BuilderNode创建全局的自定义组件复用池，实现跨页面的组件复用。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/perfermance/customreusablepool/README.md\n       */",
               "napi": false
             }
-          }
-        ],
-        "repositoriesInfoList": [
+          },
           {
             "name": "解决相机预览花屏案例",
             "id": "176",
@@ -1181,6 +1363,48 @@
               "insertCode": "DealStrideSolutionComponent()",
               "importCode": "import { DealStrideSolutionComponent } from 'dealstridesolution';",
               "codeAnnotation": "/**\n       * 功能描述：本示例用于开发者在使用相机服务时，如果仅用于预览流展示，通常使用XComponent组件实现，如果需要获取每帧图像做二次处理（例如获取每帧图像完成二维码识别或人脸识别场景），可以通过ImageReceiver中imageArrival事件监听预览流每帧数据，解析图像内容。在解析图像内容时，如果未考虑stride，直接通过使用width*height读取图像内容去解析图像，会导致相机预览异常，从而出现相机预览花屏的现象。当预览流图像stride与width不一致时，需要对stride进行无效像素的去除处理。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/feature/dealstridesolution/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "使用ArkUI的FrameNode扩展实现动态布局类框架",
+            "id": "135",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/imperative_dynamic_layouts.gif",
+            "description": "本实例主要讲解如何使用ArkUI的FrameNode扩展实现动态布局类框架。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/perfermance/imperativedynamiclayouts/",
+              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
+              "insertCode": "ImperativeViewComponent()",
+              "importCode": "import { ImperativeViewComponent } from 'imperativedynamiclayouts';",
+              "codeAnnotation": "/**\n       * 功能描述：本实例主要讲解如何使用ArkUI的FrameNode扩展实现动态布局类框架。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/perfermance/imperativedynamiclayouts/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "在TaskPool线程中操作关系型数据库实现案例",
+            "id": "126",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/operate_rdb_in_taskpool.gif",
+            "description": "本示例通过通讯录场景实例进行讲解，介绍了在 TaskPool 线程中操作关系型数据库的方法，涵盖了单条插入（新增联系人）、批量插入（通讯录同步）、删除（删除联系人）、修改（更新联系人信息）和查询等基本操作。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/perfermance/operaterdbintaskpool/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "OperateRDBInTaskPool()",
+              "importCode": "import { OperateRDBInTaskPool } from 'operaterdbintaskpool';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例通过通讯录场景实例进行讲解，介绍了在 TaskPool 线程中操作关系型数据库的方法，涵盖了单条插入（新增联系人）、批量插入（通讯录同步）、删除（删除联系人）、修改（更新联系人信息）和查询等基本操作。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/perfermance/operaterdbintaskpool/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "自定义动效tab",
+            "id": "126",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/customanimationtabs.gif",
+            "description": "本示例介绍使用List、Text等组件，以及animateTo等接口实现自定义Tab效果。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/customanimationtab/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "CustomAnimationTabView()",
+              "importCode": "import { CustomAnimationTabView } from 'customanimationtab';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用List、Text等组件，以及animateTo等接口实现自定义Tab效果。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/perfermance/customanimationtab/README.md\n       */",
               "napi": false
             }
           }
@@ -1794,55 +2018,94 @@
               "codeAnnotation": "/**\n       * 功能描述：本示例介绍了使用智能填充自动补充表单的功能。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/smartfill/README.md\n       */",
               "napi": false
             }
-          }
-        ]
-      },
-      {
-        "typeInfo": {
-          "typeName": "perfermance",
-          "typeDesc": "性能示例",
-          "typeDetail": ""
-        },
-        "repositoriesInfoList": [
+          },
           {
-            "name": "使用ArkUI的FrameNode扩展实现动态布局类框架",
-            "id": "135",
-            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/imperative_dynamic_layouts.gif",
-            "description": "本实例主要讲解如何使用ArkUI的FrameNode扩展实现动态布局类框架。",
+            "name": "阻塞事件冒泡",
+            "id": "8",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/event_propagation.gif",
+            "description": "本示例主要介绍在点击事件中，子组件enabled属性设置为false的时候，如何解决点击子组件模块区域会触发父组件的点击事件问题；以及触摸事件中当子组件触发触摸事件的时候，父组件如果设置触摸事件的话，如何解决父组件也会被触发的问题。",
             "codeInfo": {
-              "casePath": "CommonAppDevelopment/feature/perfermance/imperativedynamiclayouts/",
-              "caseRepositoriesInfo": "https://gitee.com/sephyrothcloud/cases.git",
-              "insertCode": "ImperativeViewComponent()",
-              "importCode": "import { ImperativeViewComponent } from 'imperativedynamiclayouts';",
-              "codeAnnotation": "/**\n       * 功能描述：本实例主要讲解如何使用ArkUI的FrameNode扩展实现动态布局类框架。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/perfermance/imperativedynamiclayouts/README.md\n       */",
+              "casePath": "CommonAppDevelopment/feature/eventpropagation/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "EventPropagation()",
+              "importCode": "import { EventPropagation } from 'eventpropagation';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例主要介绍在点击事件中，子组件enabled属性设置为false的时候，如何解决点击子组件模块区域会触发父组件的点击事件问题；以及触摸事件中当子组件触发触摸事件的时候，父组件如果设置触摸事件的话，如何解决父组件也会被触发的问题。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/eventpropagation/README.md\n       */",
               "napi": false
             }
           },
           {
-            "name": "在TaskPool线程中操作关系型数据库实现案例",
-            "id": "126",
-            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/operate_rdb_in_taskpool.gif",
-            "description": "本示例通过通讯录场景实例进行讲解，介绍了在 TaskPool 线程中操作关系型数据库的方法，涵盖了单条插入（新增联系人）、批量插入（通讯录同步）、删除（删除联系人）、修改（更新联系人信息）和查询等基本操作。",
+            "name": "边缓存边播放案例",
+            "id": "86",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/video_cache.gif",
+            "description": "OhosVideoCache是一个支持边播放边缓存的库，只需要将音视频的url传递给OhosVideoCache处理之后再设置给播放器， OhosVideoCache就可以一边下载音视频数据并保存在本地，一边读取本地缓存返回给播放器，使用者无需进行其他操作。",
             "codeInfo": {
-              "casePath": "CommonAppDevelopment/feature/perfermance/operaterdbintaskpool/",
+              "casePath": "CommonAppDevelopment/feature/videocache/",
               "caseRepositoriesInfo": "",
-              "insertCode": "OperateRDBInTaskPool()",
-              "importCode": "import { OperateRDBInTaskPool } from 'operaterdbintaskpool';",
-              "codeAnnotation": "/**\n       * 功能描述：本示例通过通讯录场景实例进行讲解，介绍了在 TaskPool 线程中操作关系型数据库的方法，涵盖了单条插入（新增联系人）、批量插入（通讯录同步）、删除（删除联系人）、修改（更新联系人信息）和查询等基本操作。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/perfermance/operaterdbintaskpool/README.md\n       */",
+              "insertCode": "VideoCacheViewComponent()",
+              "importCode": "import { VideoCacheViewComponent } from 'videocache';",
+              "codeAnnotation": "/**\n       * 功能描述：OhosVideoCache是一个支持边播放边缓存的库，只需要将音视频的url传递给OhosVideoCache处理之后再设置给播放器， OhosVideoCache就可以一边下载音视频数据并保存在本地，一边读取本地缓存返回给播放器，使用者无需进行其他操作。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/videocache/README.md\n       */",
               "napi": false
             }
           },
           {
-            "name": "自定义动效tab",
-            "id": "126",
-            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/customanimationtabs.gif",
-            "description": "本示例介绍使用List、Text等组件，以及animateTo等接口实现自定义Tab效果。",
+            "name": "动态注册字体案例",
+            "id": "87",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/font_registration.gif",
+            "description": "本示例介绍利用上传下载 模块和注册自定义字体模块实现从网络上下载字体并注册应用字体的功能，该场景多用于由特殊字体要求的场景。",
             "codeInfo": {
-              "casePath": "CommonAppDevelopment/feature/customanimationtab/",
+              "casePath": "CommonAppDevelopment/feature/fontdynamicregistration/",
               "caseRepositoriesInfo": "",
-              "insertCode": "CustomAnimationTabView()",
-              "importCode": "import { CustomAnimationTabView } from 'customanimationtab';",
-              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用List、Text等组件，以及animateTo等接口实现自定义Tab效果。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/perfermance/customanimationtab/README.md\n       */",
+              "insertCode": "FontDynamicRegistration()",
+              "importCode": "import { FontDynamicRegistration } from 'fontdynamicregistration';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍利用上传下载 模块和注册自定义字体模块实现从网络上下载字体并注册应用字体的功能，该场景多用于由特殊字体要求的场景。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/fontdynamicregistration/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "全局弹窗封装案例",
+            "id": "111",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_dialog.gif",
+            "description": "本示例介绍两种弹窗的封装案例。一种是自定义弹窗封装成自定义组件的方式，使用一句代码即可控制显示；一种是使用子窗口的方式实现弹窗，使用一句代码即可展示。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/customdialog/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "CustomDialogComponent()",
+              "importCode": "import { CustomDialogComponent } from 'customdialog';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍两种弹窗的封装案例。一种是自定义弹窗封装成自定义组件的方式，使用一句代码即可控制显示；一种是使用子窗口的方式实现弹窗，使用一句代码即可展示。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/customdialog/README.md\n       */",
+              "napi": false,
+              "extraInfos":[{
+                "fileType":1,
+                "methodPosition":0,
+                "code":"AppStorage.setOrCreate('windowStage', windowStage);",
+                "methodName":"onWindowStageCreate"
+              }]
+            }
+          },
+          {
+            "name": "H5页面调用自定义输入法案例",
+            "id": "124",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/custom_keyboard_to_h5.gif",
+            "description": "本示例介绍了@ohos.web.webview组件和Web以及CustomDialog接口实现H5页面调用自定义输入法的功能。 该场景多用于浏览器需要使用安全输入法时。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/customkeyboardtoh5/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "CustomKeyboardToH5()",
+              "importCode": "import { CustomKeyboardToH5 } from 'customkeyboardtoh5';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍了@ohos.web.webview组件和Web以及CustomDialog接口实现H5页面调用自定义输入法的功能。 该场景多用于浏览器需要使用安全输入法时。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/customkeyboardtoh5/README.md\n       */",
+              "napi": false
+            }
+          },
+          {
+            "name": "人脸识别验证案例",
+            "id": "150",
+            "image": "https://gitee.com/harmonyos-cases/cases/raw/master/CommonAppDevelopment/product/entry/src/main/resources/base/media/live_detection_encryption.gif",
+            "description": "本示例介绍使用VisionKit(视觉服务)实现活体检测，使用CryptoArchitectureKit(加解密算法框架服务)实现加解密。该案例多用于实名认证、身份证上传等场景。",
+            "codeInfo": {
+              "casePath": "CommonAppDevelopment/feature/livedetectionandencryptiond/",
+              "caseRepositoriesInfo": "",
+              "insertCode": "LiveDetectionAndEncryptionPage()",
+              "importCode": "import { LiveDetectionAndEncryptionPage } from 'livedetectionandencryptiond';",
+              "codeAnnotation": "/**\n       * 功能描述：本示例介绍使用VisionKit(视觉服务)实现活体检测，使用CryptoArchitectureKit(加解密算法框架服务)实现加解密。该案例多用于实名认证、身份证上传等场景。\n       * 参数介绍：无\n       * README：https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/livedetectionandencryptiond/README.md\n       */",
               "napi": false
             }
           }
