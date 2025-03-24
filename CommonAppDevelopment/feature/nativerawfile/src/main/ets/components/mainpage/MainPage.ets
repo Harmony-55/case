@@ -23,11 +23,9 @@
 
 import promptAction from '@ohos.promptAction';
 import nativeRawfileApi from 'libnativerawfileapi.so';
-import { AppRouter } from 'routermodule/Index';
 
 let rawfileTotalContent: string = "";
 
-@AppRouter({ name: "nativerawfile/NativeRawfileDemo" })
 @Component
 export struct NativeRawfileDemo {
   @State ReadStartPos: number = 2;

@@ -13,12 +13,11 @@
  * limitations under the License.
  */
 
-import { AppRouter } from 'routermodule/Index';
 import { request } from '@kit.BasicServicesKit';
 import { font, promptAction } from '@kit.ArkUI';
 import { connection } from '@kit.NetworkKit';
 import fs from '@ohos.file.fs';
-import { logger } from 'utils';
+import { logger } from '../utils/Logger';
 
 // 常量定义
 
@@ -35,12 +34,12 @@ const CACHE_DIR: string = getContext().cacheDir;
 const DOWNLOAD_HEADER: string = 'file://';
 const DIVIDER_STROKEWIDTH: number = 1;
 
-@AppRouter({ name: "fontdynamicregistration/FontDynamicRegistration" })
+
 @Preview
 @Component
 export struct FontDynamicRegistration {
-  @State buttonEnabled :boolean = true;
-  @State buttonSelection :number = 0;
+  @State buttonEnabled: boolean = true;
+  @State buttonSelection: number = 0;
   @State targetFont: ResourceStr = $r('app.string.fontdynamicregistration_font_sans');
   @State buttonContent: ResourceStr = $r('app.string.fontdynamicregistration_font_SourceHanSerif');
 
@@ -126,7 +125,7 @@ export struct FontDynamicRegistration {
 
   downloadAndRegister() {
     // 检查字体是否注册
-    if(font.getFontByName('思源宋体')){
+    if (font.getFontByName('思源宋体')) {
       this.targetFont = $r('app.string.fontdynamicregistration_font_SourceHanSerif');
       return;
     }
@@ -172,7 +171,7 @@ export struct FontDynamicRegistration {
           })
           this.buttonEnabled = true;
           this.buttonContent = $r('app.string.fontdynamicregistration_font_SourceHanSerif')
-          if(this.buttonSelection ===1){
+          if (this.buttonSelection === 1) {
             this.targetFont = $r('app.string.fontdynamicregistration_font_SourceHanSerif');
           }
         })

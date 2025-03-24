@@ -12,7 +12,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { AppRouter } from 'routermodule/Index';
 
 
 /**
@@ -20,7 +19,7 @@ import { AppRouter } from 'routermodule/Index';
  * 1. 页签实现：添加onClick方法，记录点击的index，index变化后，改变页签颜色、字体大小，使用animateTo方法实现页签切换动画
  * 2. 内容区实现：使用List，添加滑动手势来进行页面的切换，手势响应后，使用scrollToIndex方法来实现平滑的滑动到相应index
  */
-@AppRouter({ name: "customview/CustomView" })
+
 @Component
 export struct CustomView
 {

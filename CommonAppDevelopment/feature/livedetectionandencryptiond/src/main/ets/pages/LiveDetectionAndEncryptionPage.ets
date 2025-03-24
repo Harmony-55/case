@@ -15,12 +15,11 @@
 
 import { Permissions } from '@kit.AbilityKit';
 import { interactiveLiveness } from '@kit.VisionKit';
-import { StartFacialRecognition } from '../components/StartFacialFecognition'
+import { StartFacialRecognition } from '../components/StartFacialFecognition';
 import { image } from '@kit.ImageKit';
 import { arrayBufferToBase64, encryptMessagePromise } from '../components/Encode';
 import { promptAction } from '@kit.ArkUI';
 import { util } from '@kit.ArkTS';
-import { AppRouter } from 'routermodule';
 import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -40,7 +39,6 @@ interface userInformation {
  */
 const promptActionDuration: number = 2000;
 
-@AppRouter({ name: 'livedetectionandencryptiond/LiveDetectionAndEncryptionPage' })
 @Component
 export struct LiveDetectionAndEncryptionPage {
   @State uploadContent: string = ''; // 模拟接收上传的数据

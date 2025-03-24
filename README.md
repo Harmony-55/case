@@ -34,11 +34,11 @@
 
 # HarmonyOS NEXT开源组件市场
 
-[HarmonyOS NEXT开源组件市场](plugin/case_plugin-1.0.9-Alpha.zip)，是一个辅助开发者进行应用开发的工具，提供了丰富的鸿蒙开发组件，可以帮助开发者快速进行功能开发，提升开发效率。**HarmonyOS NEXT应用开发案例集**中的组件会逐步上架到组件市场中，开发者可通过组件市场获取鸿蒙组件，添加到业务代码中可以直接编译运行。预览效果如下：
+[HarmonyOS NEXT开源组件市场](plugin/case_plugin-1.0.10-Alpha.zip)，是一个辅助开发者进行应用开发的工具，提供了丰富的鸿蒙开发组件，可以帮助开发者快速进行功能开发，提升开发效率。**HarmonyOS NEXT应用开发案例集**中的组件会逐步上架到组件市场中，开发者可通过组件市场获取鸿蒙组件，添加到业务代码中可以直接编译运行。预览效果如下：
 
 ![](plugin/doc/image/pull_code.gif)
 
-HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studio进行安装，可以[点击下载](plugin/case_plugin-1.0.9-Alpha.zip)，无需解压，直接通过zip进行本地安装，也可以通过DevEco Studio（5.0.7.200）中的插件市场进行下载，具体安装和使用方法可参考[HarmonyOS NEXT组件市场使用说明](plugin/README.md)。
+HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studio进行安装，可以[点击下载](plugin/case_plugin-1.0.10-Alpha.zip)，无需解压，直接通过zip进行本地安装，也可以通过DevEco Studio（5.0.7.200）中的插件市场进行下载，具体安装和使用方法可参考[HarmonyOS NEXT组件市场使用说明](plugin/README.md)。
 
 在HarmonyOS NEXT组件市场的使用过程中，如果遇到问题或者改进意见，可通过[调查问卷](https://wj.qq.com/s2/15658343/4734)进行反馈~
 
@@ -873,7 +873,7 @@ OhosVideoCache是一个支持边播放边缓存的库，只需要将音视频的
 
 #### 54.MpChart运动健康（0304更新）
 
-MpChart是一个包含各种类型图表的图表库，主要用于业务数据汇总，例如销售数据走势图，股价走势图等场景中使用，方便开发者快速实现图表UI，MpChart主要包括线形图、柱状图、饼状图、蜡烛图、气泡图、雷达图、瀑布图等自定义图表库。 本示例介绍了MpChart图表组件的使用方法。 该组件多用于可视化等场景。[详细说明文档](./CommonAppDevelopment/feature/barchart/src/main/ets/health/README.md)
+MpChart是一个包含各种类型图表的图表库，主要用于业务数据汇总，例如销售数据走势图，股价走势图等场景中使用，方便开发者快速实现图表UI，MpChart主要包括线形图、柱状图、饼状图、蜡烛图、气泡图、雷达图、瀑布图等自定义图表库。 本示例介绍了MpChart图表组件的使用方法。 该组件多用于可视化等场景。[详细说明文档](./CommonAppDevelopment/feature/healthchart/README.md)
 
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/mp_charts.gif" width="200">
 

@@ -62,8 +62,6 @@ export struct VideoCacheViewComponent {
   @StorageLink('playStatus') @Watch('updateImageStatus') playStatus: string = '';
   @StorageLink('currentCachePercent') currentCachePercent: number = 0;
   @State curFoldStatus: display.FoldStatus = 0;
-  // 通知Navigation组件隐藏导航栏
-  @Consume('isFullScreen') isFullScreen: boolean;
 
   aboutToAppear() {
     // 执行加载动画

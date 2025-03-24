@@ -23,7 +23,7 @@ import {
   upperCaseKeyData
 } from '../model/Constants';
 import { CustomKeyboard } from './CustomKeyboard';
-import { logger } from 'utils';
+import { logger } from '../utils/Logger';
 import promptAction from '@ohos.promptAction';
 
 const BROWSER_PROGRESS: number = 100;

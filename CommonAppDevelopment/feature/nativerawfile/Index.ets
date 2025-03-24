@@ -15,4 +15,6 @@
 
 export { preloadSOByTaskPool } from './src/main/ets/utils/TaskPool';
 
+export { NativeRawfileDemo } from './src/main/ets/components/mainpage/MainPage';
+
 export * from './src/main/ets/generated/RouterBuilder';

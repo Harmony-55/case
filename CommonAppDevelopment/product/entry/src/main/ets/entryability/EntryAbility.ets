@@ -36,7 +36,6 @@ import {
   removeUIContext
 } from 'etswrapper/Index';
 import { preloadSOByTaskPool } from 'nativerawfile/Index';
-import { GlobalContext } from '@ohos/danmakuflamemaster';
 import { DynamicsRouter } from 'routermodule/Index';
 import { systemShare } from '@kit.ShareKit';
 import { SceneModuleInfo } from 'functionalscenes';
@@ -88,7 +87,6 @@ export default class EntryAbility extends UIAbility {
      * 此处在Ability的onCreate周期函数中使用TaskPool子线程预加载so库，加载完成后在nativerawfile模块中使用。
      */
     preloadSOByTaskPool();
-    GlobalContext.getContext().setValue("path", this.context.filesDir);
     // 全局设置为浅色模式
     let applicationContext = this.context.getApplicationContext();
     applicationContext.setColorMode(ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT);

@@ -12,5 +12,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+export { CustomKeyboardToH5 } from './src/main/ets/view/CustomKeyboardToH5';
 
 export * from './src/main/ets/generated/RouterBuilder';

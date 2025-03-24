@@ -17,7 +17,7 @@ import { BaseVideoPlayer, GlobalContext, StandardGSYVideoModel, } from '@ohos/gs
 import window from '@ohos.window';
 import display from '@ohos.display';
 import { DanmakuVideoPlayer } from '../model/DanmakuVideoPlayer';
-import { AppRouter } from 'routermodule/Index';
+import { GlobalContext as GlobalContextDanmaku} from '@ohos/danmakuflamemaster';
 
 // 当前屏幕方向
 export enum Directions { HORIZONTAL, VERTICAL };
@@ -25,7 +25,6 @@ export enum Directions { HORIZONTAL, VERTICAL };
 // 当前视频宽度
 let screenWidth = 0;
 
-@AppRouter({ name: 'danmakuplayer/DanmakuVideoDemo' })
 @Component
 export struct DanmakuVideoDemo {
   // 设置视频高度
@@ -71,6 +70,7 @@ export struct DanmakuVideoDemo {
   }
 
   async aboutToAppear() {
+    GlobalContextDanmaku.getContext().setValue("path", getContext().filesDir);
     window.getLastWindow(this.context).then((lastWindow) => {
       this.windowClass = lastWindow;
       // 监听窗口尺寸变化

@@ -2,7 +2,7 @@ import Constants from './Constants';
 import napi from 'libpreloadso.so';
 import taskpool from '@ohos.taskpool';
 import { BusinessError } from '@ohos.base';
-import { logger } from 'utils';
+import { logger } from './Logger';
 
 const TAG = 'TaskPool';
 
