@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-import { AppRouter } from 'routermodule';
 import { PullToRefresh, PullToRefreshConfigurator } from '@ohos/pulltorefresh';
 
 // 定义时间轴类型
@@ -31,7 +30,6 @@ const IMAGE_TOP_INIT_VALUE = -100;
  * 1. 下拉刷新效果：通过 PullToRefresh 组件实现，通过onAreaChange接口计算图片下拉高度。
  * 2. 时间轴效果：时间轴部分：通过设置Column的bordier属性，只设置左边框实现。时间轴节点：样式通过设置borderRadius属性实现，位置通过设置margin的top实现偏移显示。
  */
-@AppRouter({ name: "refreshtimeline/RefreshTimeLine" })
 @Component
 export struct RefreshTimeLine {
   // PullToRefresh组件必需参数

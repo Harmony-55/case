@@ -297,23 +297,6 @@ export struct CustomAnimationTab {
             { anchor: "tabItems", align: VerticalAlign.Bottom } :
             { anchor: "__container__", align: VerticalAlign.Top }
         }
-        // this.vertical ?
-        //   {
-        //     bottom: this.tabBarAttribute!.barVertical === BarPosition.Start ?
-        //       {anchor: "__container__", align: VerticalAlign.Bottom} :
-        //       {anchor: "tabItems", align: VerticalAlign.Top},
-        //     top: this.tabBarAttribute!.barVertical === BarPosition.Start ?
-        //       {anchor: "tabItems", align: VerticalAlign.Bottom} :
-        //       {anchor: "__container__", align: VerticalAlign.Top}
-        //   } :
-        //   {
-        //     right: this.tabBarAttribute!.barVertical === BarPosition.Start ?
-        //       {anchor: "__container__", align: HorizontalAlign.End} :
-        //       {anchor: "tabItems", align: HorizontalAlign.Start},
-        //     left: this.tabBarAttribute!.barVertical === BarPosition.Start ?
-        //       {anchor: "tabItems", align: HorizontalAlign.End} :
-        //       {anchor: "__container__", align: HorizontalAlign.Start}
-        //   }
       )
       .onChange((index: number) => {
         if (this.listTouchState === 1 && index !== this.curIndex) {

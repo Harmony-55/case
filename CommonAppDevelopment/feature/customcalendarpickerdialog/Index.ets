@@ -14,7 +14,9 @@
  */
 
 export { DataManager } from './src/main/ets/components/DataManager';
+
 export { DateModel } from './src/main/ets/components/DateModel';
 
+export { CalendarView } from './src/main/ets/view/CalendarView';
 
 export * from './src/main/ets/generated/RouterBuilder';

@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-import { AppRouter } from 'routermodule/Index';
 import { TabletTitle, WebTab } from '../components/TitleBar';
 import { Browser } from '../components/Browser';
 
@@ -28,7 +27,6 @@ const FLEX_SHRINK_NUMBER: number = 0; // Divider压缩比例
  * 4. 构建一个h5页面，在js层中调用注册进入的arkTS方法。
  */
 
-@AppRouter({ name: "customkeyboardtoh5/CustomKeyboardToH5" })
 @Component
 export struct CustomKeyboardToH5 {
   @State browser: Browser = new Browser(); // 浏览器对象

@@ -29,7 +29,6 @@ import {
   Legend, // 图表Legend(图例)部件
   LimitLabelPosition, // 图表的LimitLine标签位置枚举类
   LimitLine, // 图表LimitLine
-  MarkerView, // 图表的Marker(标志气泡)部件
   OnChartGestureListener, // 手势事件监听
   OnChartValueSelectedListener, // 数据选择监听
   XAxis, // 图表X轴部件
@@ -37,14 +36,13 @@ import {
   YAxis, // 图表Y轴部件
   YAxisLabelPosition // 图表Y轴标签位置枚举类
 } from '@ohos/mpchart';
-import { AppRouter } from 'routermodule';
 import CustomMarkerView from './CustomMarkerView';
 import { emitter } from '@kit.BasicServicesKit';
 
 const TEXT_OPACITY: number = 0.6;
 const TEXT_FONT_WEIGHT: number = 500;
 
-@AppRouter({ name: "barchart/BarChartPage" })
+
 @Component
 export struct BarChartPage {
   private model: BarChartModel | null = null; // 柱状图配置构建类

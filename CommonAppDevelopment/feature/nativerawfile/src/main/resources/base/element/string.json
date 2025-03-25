@@ -51,6 +51,10 @@
     {
       "name": "nativerawfile_ReadButton",
       "value": "开始读取"
+    },
+    {
+      "name": "ohos_id_elements_margin_vertical_m",
+      "value": "8"
     }
   ]
 }
