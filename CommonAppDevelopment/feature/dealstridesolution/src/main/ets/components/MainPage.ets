@@ -23,6 +23,7 @@ import { abilityAccessCtrl, common, PermissionRequestResult } from '@kit.Ability
 import { BusinessError } from '@kit.BasicServicesKit';
 import { promptAction } from '@kit.ArkUI';
 import { Constants } from '../common/Constants';
+import { PermissionUtils } from '../utils/PermissionUtils';
 
 const FONT_WEIGHT_CHANGE = 500; // 选中的字体宽度
 const FONT_WEIGHT = 400; // 未选中的字体宽度
@@ -83,9 +84,9 @@ export struct DealStrideSolutionComponent {
   private controller: TabsController = new TabsController(); // 构建Tabs组件的控制器
 
   async aboutToAppear(): Promise<void> {
-    let atManager: abilityAccessCtrl.AtManager = abilityAccessCtrl.createAtManager();
-    let result = await atManager.requestPermissionsFromUser(getContext(this), ['ohos.permission.CAMERA'])
-    if (result.authResults[0] === 0) {
+    let result =
+      await PermissionUtils.checkPermission(getContext(this) as common.UIAbilityContext, ['ohos.permission.CAMERA'])
+    if (result) {
       CameraServiceCrop.initCamera(this.cameraDeviceIndex);
     } else {
       promptAction.showDialog({

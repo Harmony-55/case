@@ -13,11 +13,11 @@
  * limitations under the License.
  */
 import { AppRouter } from "routermodule";
-import { AnalogClockComponent } from "./pages/AnalogClock";
+import { AnalogClockComponent } from "./pages/AnalogClockComponent";
 
-@AppRouter({ name: "analogclock/AnalogClock", hasParam: true })
+@AppRouter({ name: "analogclock/AnalogClockPage", hasParam: true })
 @Component
-export struct AnalogClock {
+export struct AnalogClockPage {
   build() {
     AnalogClockComponent();
   }

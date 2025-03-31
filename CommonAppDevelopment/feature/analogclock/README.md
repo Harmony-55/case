@@ -20,7 +20,7 @@
 - 利用CanvasRenderingContext2D中的drawImage将表盘和表针绘制出来；
 - 利用定时器每秒刷新一次，计算好时针、分针、秒针对应的偏移量，重新绘制表盘和表针，实现表针的转动。
 
-本例中代码详情可参考[AnalogClock.ets](src/main/ets/pages/AnalogClock.ets)和[TimeChangeListener.ets](src/main/ets/pages/TimeChangeListener.ets)
+本例中代码详情可参考[AnalogClockComponent.ets](src/main/ets/pages/AnalogClockComponent.ets)和[TimeChangeListener.ets](src/main/ets/pages/TimeChangeListener.ets)
 
 
 1.在aboutToAppear中执行init函数，初始化表盘和表针对应的pixelMap，并首次绘制表盘和表针，保证进入页面即展示时钟。
