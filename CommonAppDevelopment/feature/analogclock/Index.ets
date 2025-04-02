@@ -13,6 +13,6 @@
  * limitations under the License.
  */
 
-export { AnalogClockComponent } from './src/main/ets/pages/AnalogClock';
+export { AnalogClockComponent } from './src/main/ets/pages/AnalogClockComponent';
 
 export * from './src/main/ets/generated/RouterBuilder';
