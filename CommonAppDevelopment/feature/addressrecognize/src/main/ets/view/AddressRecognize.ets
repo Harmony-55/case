@@ -62,7 +62,7 @@ export struct AddressRecognize {
   //识别文本
   @State recognizeText: string = "";
   @State name: string = "";
-  @State textError: string = ''
+  @State textError: string = '';
   @State address: string = "";
   @State isDefault: boolean = false;
   avoidAreaType: number = window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR;
@@ -778,7 +778,7 @@ struct UserInfoTextInput {
 
 @Component
 struct TitleBar {
-  @Link isShowPanel: boolean
+  @Link isShowPanel: boolean;
 
   @Builder
   labelText(id: string, src: Resource, desc: Resource, click?: () => void) {

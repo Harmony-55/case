@@ -122,7 +122,7 @@ export default class LazyDataSource<T> extends BasicDataSource<T> {
 }
 
 /**
- * ÈÕÖ¾´òÓ¡Àà
+ * æ—¥å¿—æ‰“å°ç±»
  */
 class Logger {
   private domain: number;

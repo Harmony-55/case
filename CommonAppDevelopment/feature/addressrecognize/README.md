@@ -98,14 +98,14 @@ imagePicker(): void {
    photoSelectOptions.maxSelectNumber = 1;
    const photoViewPicker = new photoAccessHelper.PhotoViewPicker();
    photoViewPicker.select(photoSelectOptions).then((photoSelectResult: photoAccessHelper.PhotoSelectResult) => {
-   let uris = photoSelectResult.photoUris;
-   if (uris.length > 0) {
-   //打开照片裁剪弹窗
-   this.openSnapshotEditDialog(uris[0]);
-}
-}).catch((err: BusinessError) => {
-   console.error(`Invoke photoViewPicker.select failed, code is ${err.code}, message is ${err.message}`);
-})
+     let uris = photoSelectResult.photoUris;
+     if (uris.length > 0) {
+       //打开照片裁剪弹窗
+       this.openSnapshotEditDialog(uris[0]);
+     }
+  }).catch((err: BusinessError) => {
+    console.error(`Invoke photoViewPicker.select failed, code is ${err.code}, message is ${err.message}`);
+  })
 }
 
 /**
@@ -113,78 +113,78 @@ imagePicker(): void {
  * @param uri
  */
 openSnapshotEditDialog(uri: string): void {
-   DialogUtil.showCustomDialog({
-      dialogId: this.dialogId,
+  DialogUtil.showCustomDialog({
+    dialogId: this.dialogId,
       builder: wrapBuilder(imageEditDialogBuilder),
       dialogType: DialogTypeEnum.BOTTOM,
       dialogBuilderParam: {
-         onConfirm: (isCloseDialog?: boolean, data?: ESObject) => {
-            if (isCloseDialog) {
-               DialogUtil.closeCustomDialogById(this.dialogId);
-               this.loadingId = loading($r('app.string.recognize_text'));
-               this.recognizeImageToText(data);
-            } else {
-               promptAction.showToast({
-                  message: data,
-                  duration: CommonConstants.TOAST_DURATION
-               });
-            }
+        onConfirm: (isCloseDialog?: boolean, data?: ESObject) => {
+          if (isCloseDialog) {
+            DialogUtil.closeCustomDialogById(this.dialogId);
+            this.loadingId = loading($r('app.string.recognize_text'));
+            this.recognizeImageToText(data);
+          } else {
+            promptAction.showToast({
+              message: data,
+              duration: CommonConstants.TOAST_DURATION
+            });
+          }
          },
          data: new ImageEditParam(uri, this.bottomHeight)
       },
       isSlideToClose: false,
       isModalClosedByOverlayClick: false
-   });
+  });
 }
 
 ```
 3. 加载选择的图片，使用Canvas绘制蒙层、裁剪框等。
 ```typescript
 Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center }) {
-   Image(this.pixelMap)
-      .width($r('app.string.width_percent_full'))
-      .height($r('app.string.width_percent_full'))
-      .objectFit(ImageFit.Contain)
-   // 蒙层
-   Canvas(this.canvasContext3)
-      .position({
-         x: this.initPosition.x,
-         y: this.initPosition.y
-      })
-      .width(px2vp(this.imageInfo?.size.width))
-      .height(px2vp(this.imageInfo?.size.height))
+  Image(this.pixelMap)
+    .width($r('app.string.width_percent_full'))
+    .height($r('app.string.width_percent_full'))
+    .objectFit(ImageFit.Contain)
+  // 蒙层
+  Canvas(this.canvasContext3)
+    .position({
+      x: this.initPosition.x,
+      y: this.initPosition.y
+    })
+    .width(px2vp(this.imageInfo?.size.width))
+    .height(px2vp(this.imageInfo?.size.height))
    // 裁剪框
-   Canvas(this.canvasContext2)
-      .position({
-         x: this.clipRect.x,
-         y: this.clipRect.y
-      })
-      .width(this.clipRect.width)
-      .height(this.clipRect.height)
-      .onReady(() => {
-         this.drawClipImage()
-      })
-      .onTouch(event => {
-         if (event.type === TouchType.Down) {
-            this.isMove(event.target.area, event.touches[0]);
-            this.touchPosition = {
-               x: event.touches[0].screenX,
-               y: event.touches[0].screenY
-            }
-         } else if (event.type === TouchType.Move) {
-            let moveX = event.changedTouches[0].screenX - this.touchPosition.x;
-            let moveY = event.changedTouches[0].screenY - this.touchPosition.y;
-            this.touchPosition = {
-               x: event.changedTouches[0].screenX,
-               y: event.changedTouches[0].screenY
-            }
-            this.moveClipCanvas(moveX, moveY);
-         }
-      })
+  Canvas(this.canvasContext2)
+    .position({
+      x: this.clipRect.x,
+      y: this.clipRect.y
+    })
+    .width(this.clipRect.width)
+    .height(this.clipRect.height)
+    .onReady(() => {
+      this.drawClipImage()
+    })
+    .onTouch(event => {
+      if (event.type === TouchType.Down) {
+        this.isMove(event.target.area, event.touches[0]);
+        this.touchPosition = {
+          x: event.touches[0].screenX,
+          y: event.touches[0].screenY
+        }
+      } else if (event.type === TouchType.Move) {
+        let moveX = event.changedTouches[0].screenX - this.touchPosition.x;
+        let moveY = event.changedTouches[0].screenY - this.touchPosition.y;
+        this.touchPosition = {
+          x: event.changedTouches[0].screenX,
+          y: event.changedTouches[0].screenY
+        }
+        this.moveClipCanvas(moveX, moveY);
+      }
+    })
 }
 .width($r('app.string.width_percent_full'))
-   .height($r('app.string.size_percent_ninety'))
-   .backgroundColor($r('sys.color.black'))
+.height($r('app.string.size_percent_ninety'))
+.backgroundColor($r('sys.color.black'))
 
 ```
 4. 点击完成。调用pixelMap.crop完成图片裁剪，将裁剪后的pixelMap返回到主页面进行识别。
@@ -193,54 +193,54 @@ Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyCon
 /**
  * 裁剪图片
  */
-  async clipImage() {
-    let x = this.clipRect.x - this.initPosition.x;
-    let y = this.clipRect.y - this.initPosition.y;
-    this.pixelMap?.crop({
-      x: vp2px(x),
-      y: vp2px(y),
-      size: { height: vp2px(this.clipRect.height), width: vp2px(this.clipRect.width) }
-    }).then(() => {
-      this.param.onConfirm!(true, this.pixelMap);
-    }).catch(() => {
-      this.param.onConfirm!(false, $r('app.string.crop_area_fail_text'));
-    })
-  }
+async clipImage() {
+  let x = this.clipRect.x - this.initPosition.x;
+  let y = this.clipRect.y - this.initPosition.y;
+  this.pixelMap?.crop({
+    x: vp2px(x),
+    y: vp2px(y),
+    size: { height: vp2px(this.clipRect.height), width: vp2px(this.clipRect.width) }
+  }).then(() => {
+    this.param.onConfirm!(true, this.pixelMap);
+  }).catch(() => {
+    this.param.onConfirm!(false, $r('app.string.crop_area_fail_text'));
+  })
+}
 
 /**
  * 识别图片转文字
  * @param pixelMap
  */
 recognizeImageToText(pixelMap: image.PixelMap) {
-   if (!pixelMap) {
-      promptAction.showToast({
-         message: $r('app.string.recognize_image_fail_text'),
-         duration: CommonConstants.TOAST_DURATION
-      });
-      //清除loading
-      clearLoading(this.loadingId);
-      return;
-   }
-   // 调用文本识别接口
-   let visionInfo: textRecognition.VisionInfo = {
-      pixelMap: pixelMap
-   };
-   let textConfiguration: textRecognition.TextRecognitionConfiguration = {
-      isDirectionDetectionSupported: false
-   };
-   setTimeout(() => {
-      textRecognition.recognizeText(visionInfo, textConfiguration,
-         (error: BusinessError, data: textRecognition.TextRecognitionResult) => {
-            // 识别成功，获取对应的结果
-            if (error.code == 0) {
-               // 将结果更新到Text中显示
-               this.recognizeText = data.value;
-            }
-         });
-      //清除loading
-      clearLoading(this.loadingId);
-   }, CommonConstants.TOAST_DURATION);
-}  
+  if (!pixelMap) {
+    promptAction.showToast({
+      message: $r('app.string.recognize_image_fail_text'),
+      duration: CommonConstants.TOAST_DURATION
+    });
+    //清除loading
+    clearLoading(this.loadingId);
+    return;
+  }
+  // 调用文本识别接口
+  let visionInfo: textRecognition.VisionInfo = {
+    pixelMap: pixelMap
+  };
+  let textConfiguration: textRecognition.TextRecognitionConfiguration = {
+    isDirectionDetectionSupported: false
+  };
+  setTimeout(() => {
+    textRecognition.recognizeText(visionInfo, textConfiguration,
+      (error: BusinessError, data: textRecognition.TextRecognitionResult) => {
+        // 识别成功，获取对应的结果
+        if (error.code == 0) {
+          // 将结果更新到Text中显示
+          this.recognizeText = data.value;
+        }
+    });
+    //清除loading
+    clearLoading(this.loadingId);
+  }, CommonConstants.TOAST_DURATION);
+}
 ```
 5. 点击【识别】，调用AI接口智能将文本内容转换为姓名、电话、地址等信息，填充到联系人信息。
 主要方法为textProcessing.getEntity，参数为需要识别的文本text以及需要识别的实体配置项entityConfig。
@@ -252,31 +252,31 @@ recognizeImageToText(pixelMap: image.PixelMap) {
  * 识别文本
  */
 recognizeAddress(): void {
-   if (!this.recognizeText) {
-   promptAction.showToast({
+  if (!this.recognizeText) {
+    promptAction.showToast({
       message: $r('app.string.address_recognize_toast'),
       duration: CommonConstants.TOAST_DURATION,
       textColor: Color.Red
-   });
-   return;
-}
-this.loadingId = loading($r('app.string.recognize_text'));
-this.doEntityRecognition();
+    });
+    return;
+  }
+  this.loadingId = loading($r('app.string.recognize_text'));
+  this.doEntityRecognition();
 }
 
 /**
  * 智能识别
  */
 doEntityRecognition(): void {
-   textProcessing.getEntity(this.recognizeText, {
-   entityTypes: [EntityType.NAME, EntityType.PHONE_NO, EntityType.LOCATION]
-}).then(result => {
-   this.formatEntityResult(result);
-}).catch((err: BusinessError) => {
-   console.error(`getEntity errorCode: ${err.code} errorMessage: ${err.message}`);
-   //清除loading
-   clearLoading(this.loadingId);
-})
+  textProcessing.getEntity(this.recognizeText, {
+    entityTypes: [EntityType.NAME, EntityType.PHONE_NO, EntityType.LOCATION]
+  }).then(result => {
+    this.formatEntityResult(result);
+  }).catch((err: BusinessError) => {
+    console.error(`getEntity errorCode: ${err.code} errorMessage: ${err.message}`);
+    //清除loading
+    clearLoading(this.loadingId);
+  })
 }
 
 /**
@@ -284,30 +284,30 @@ doEntityRecognition(): void {
  * @param entities
  */
 formatEntityResult(entities: textProcessing.Entity[]): void {
-   if (!entities || !entities.length) {
-   promptAction.showToast({
+  if (!entities || !entities.length) {
+    promptAction.showToast({
       message: $r('app.string.recognize_fail_text'),
       duration: CommonConstants.TOAST_DURATION
-   });
-   // 清除loading
-   clearLoading(this.loadingId);
-   return;
-}
-for (let i = 0; i < entities.length; i++) {
-   let entity = entities[i];
-   if (entity.type === EntityType.NAME) {
+    });
+    // 清除loading
+    clearLoading(this.loadingId);
+    return;
+  }
+  for (let i = 0; i < entities.length; i++) {
+    let entity = entities[i];
+    if (entity.type === EntityType.NAME) {
       // 姓名
       this.name = entity.text;
-   } else if (entity.type === EntityType.PHONE_NO) {
+    } else if (entity.type === EntityType.PHONE_NO) {
       // 电话
       this.phone = entity.text;
-   } else if (entity.type === EntityType.LOCATION) {
+    } else if (entity.type === EntityType.LOCATION) {
       // 地址
       this.address = entity.text;
-   }
-}
-//清除loading
-clearLoading(this.loadingId);
+    }
+  }
+  //清除loading
+  clearLoading(this.loadingId);
 }
 ```
 

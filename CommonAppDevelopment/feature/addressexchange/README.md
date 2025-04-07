@@ -21,7 +21,7 @@
    }
    ```
 
-2. ets文件import自定义视图实现文件压缩效果组件
+2. ets文件import自定义视图实现文件压缩效果组件。
 
    ```ts
    import { AddressExchangeComponent } from './AddressExchangeComponent';
@@ -31,7 +31,7 @@
 
 本节主要介绍如何快速上手使用地址交换组件，包括构建地址交换组件以及常见自定义参数的初始化。
 
-1. 数据准备，自定义左侧地址、右侧地址以及交换图标的样式
+1. 数据准备，自定义左侧地址、右侧地址以及交换图标的样式。
 
    ```ts
    /**
@@ -90,7 +90,7 @@
    }
    ```
    
-2. 初始化地址交换动画配置（可选参数），默认动画曲线是弹性动画曲线，其余未配置。通过配置，可以更改动画的持续时间、播放速度、动画曲线等属性，参考文档：[AnimateParam对象说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V13/ts-explicit-animation-V13#animateparam对象说明)
+2. 初始化地址交换动画配置（可选参数），默认动画曲线是弹性动画曲线，其余未配置。通过配置，可以更改动画的持续时间、播放速度、动画曲线等属性，参考文档：[AnimateParam对象说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V13/ts-explicit-animation-V13#animateparam对象说明)。
 
    ```ts
    private translateAnimationParam: AnimateParam = { curve: curves.springMotion() };
@@ -110,18 +110,18 @@
    }
    ```
    
-4. 初始化组件的排列方向（可选参数，默认为横向排列）
+4. 初始化组件的排列方向（可选参数，默认为横向排列）。
    ```ts
    private flexDirection: FlexDirection = FlexDirection.Row;
    ```
    
-5. 定义单次偏移距离
+5. 定义单次偏移距离。
    ```ts
    // 单次偏移距离
    @State distance: number = this.rowWidth * 0.84;
    ```
 
-6. 构建组件
+6. 构建组件。
 
    ```ts
    /**
@@ -144,8 +144,6 @@
      flexDirection: this.flexDirection
    })
    ```
-
-   
 
 ### 属性(接口)说明
 

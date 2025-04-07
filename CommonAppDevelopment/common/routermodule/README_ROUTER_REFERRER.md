@@ -6,13 +6,13 @@
 
 **使用说明**
 
-无特殊使用说明，其他使用说明参考[动态路由的相关说明](README.md)
+无特殊使用说明，其他使用说明参考[动态路由的相关说明](README.md)。
 
 ### 实现思路
 
 **[路由来源页的实现](src/main/ets/router/DynamicsRouter.ets)**
 
-1. 新增来源页字段
+1. 新增来源页字段。
 
 ```typescript
 export class DynamicsRouter {
@@ -24,7 +24,7 @@ export class DynamicsRouter {
 }
 ```
 
-2. 注册路由
+2. 注册路由。
 
 ```typescript
 public static createRouter(router: NavPathStack): void {
@@ -38,7 +38,7 @@ public static createRouter(router: NavPathStack): void {
 }
 ```
 
-3. 获取路由来源页面栈
+3. 获取路由来源页面栈。
 
 ```typescript
 public static getRouterReferrer(): string[] {
@@ -46,8 +46,7 @@ public static getRouterReferrer(): string[] {
 }
 ```
 
-
-4. 通过页面栈跳转到指定页面
+4. 通过页面栈跳转到指定页面。
 
 ```typescript
 public static async push(router: RouterModel): Promise<void> {
@@ -75,7 +74,7 @@ public static async push(router: RouterModel): Promise<void> {
   logger.info(`From DynamicsRouter.routerStack push preview module name is + ${DynamicsRouter.referrer[0]}, path is ${DynamicsRouter.referrer[1]}`);
 }
 ```
-5. 通过页面栈返回上一页
+5. 通过页面栈返回上一页。
 
 ```typescript
 // 通过获取页面栈并pop

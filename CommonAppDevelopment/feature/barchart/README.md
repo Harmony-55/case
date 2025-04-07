@@ -19,9 +19,9 @@ MpChart是一个包含各种类型图表的图表库，主要用于业务数据�
    ```typescript
    // 图表数据初始化
    aboutToAppear() {
-       // 初始化图表配置构建类
-       this.model = new BarChartModel();
-       ...
+     // 初始化图表配置构建类
+     this.model = new BarChartModel();
+     // ...
    }
    ```
 
@@ -30,12 +30,12 @@ MpChart是一个包含各种类型图表的图表库，主要用于业务数据�
    ```typescript
    // 图表数据初始化
    aboutToAppear() {
-       // 为图表添加数据选择的监听器。
-       this.model.setOnChartValueSelectedListener(this.valueSelectedListener);
-       ...
-       // 配置图表指定样式：如启用绘制网格背景。
-       this.model.setDrawGridBackground(false);
-       ...
+     // 为图表添加数据选择的监听器。
+     this.model.setOnChartValueSelectedListener(this.valueSelectedListener);
+     // ...
+     // 配置图表指定样式：如启用绘制网格背景。
+     this.model.setDrawGridBackground(false);
+     // ...
    }
    ```
 
@@ -44,12 +44,12 @@ MpChart是一个包含各种类型图表的图表库，主要用于业务数据�
    ```typescript
    // 图表数据初始化
    aboutToAppear() {
-       ...
-       // 生成单一颜色数据
-       this.data = this.getNormalData();
-       // 将数据与图表配置类绑定
-       this.model.setData(this.data);
-       ...
+     // ...
+     // 生成单一颜色数据
+     this.data = this.getNormalData();
+     // 将数据与图表配置类绑定
+     this.model.setData(this.data);
+     // ...
    }
    ```
 
@@ -57,12 +57,12 @@ MpChart是一个包含各种类型图表的图表库，主要用于业务数据�
 
    ```typescript
    build() {
-       Column() {
-       ...
+     Column() { 
+       // ...
        // 为组件设置配置构建类。
        BarChart({ model: this.model })
-       ...
-       }
+       // ...
+     }
    }
    ```
 

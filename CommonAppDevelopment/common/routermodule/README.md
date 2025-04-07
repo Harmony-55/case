@@ -9,13 +9,13 @@
 1. 通过动态import的方式，在需要进入页面时加载对应的模块。
 2. 配置动态路由，通过WrapBuilder接口，动态创建页面并跳转。
 3. 动态import变量表达式，需要DevEco Studio NEXT Developer Preview1 （4.1.3.500）版本IDE，配合hvigor 4.0.2版本使用。
-4. 支持自定义路由栈管理，相关内容请参考[路由来源页的相关说明](README_ROUTER_REFERRER.md)
+4. 支持自定义路由栈管理，相关内容请参考[路由来源页的相关说明](README_ROUTER_REFERRER.md)。
 
 ### 实现思路
 
 **[动态路由的实现](src/main/ets/router/DynamicsRouter.ets)**
 
-1. 注册路由
+1. 注册路由。
 
     ```ts
     public static createNavPathStack(router: NavPathStack): void {
@@ -23,7 +23,7 @@
     }
     ```
 
-2. 获取路由
+2. 获取路由。
 
     ```ts
     private static getNavPathStack(): NavPathStack {
@@ -31,7 +31,7 @@
     }
     ```
 
-3. 通过builderName，注册WrappedBuilder对象，用于动态创建页面
+3. 通过builderName，注册WrappedBuilder对象，用于动态创建页面。
 
     ```ts
     private static registerBuilder(builderName: string, builder: WrappedBuilder<[object]>): void {
@@ -39,7 +39,7 @@
     }
     ```
    
-4. 通过builderName，获取注册的WrappedBuilder对象
+4. 通过builderName，获取注册的WrappedBuilder对象。
 
     ```ts
     public static getBuilder(builderName: string): WrappedBuilder<[object]> {
@@ -52,7 +52,7 @@
     }
     ```
 
-5. 通过页面栈跳转到指定页面
+5. 通过页面栈跳转到指定页面。
 
     ```ts
     public static async push(routerInfo: RouterInfo, param?: string): Promise<void> {
@@ -72,7 +72,7 @@
     }
     ```
 
-6. 注册动态路由跳转的页面信息
+6. 注册动态路由跳转的页面信息。
 
     ```ts
     public static registerRouterPage(routerInfo: RouterInfo, wrapBuilder: WrappedBuilder<[object]>) {

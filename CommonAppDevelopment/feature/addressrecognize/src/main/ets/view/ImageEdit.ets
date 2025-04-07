@@ -14,7 +14,7 @@
  */
 
 import image from '@ohos.multimedia.image';
-import { RectPosition, ActionType, Position, InitPosition } from '../models/Bean'
+import { RectPosition, ActionType, Position, InitPosition } from '../models/Bean';
 import fs from '@ohos.file.fs';
 import { getScreenWidth } from '../utils/WindowUtil';
 import { DialogBuilderParam } from '@lvnanqing/lvdialog';
