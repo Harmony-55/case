@@ -15,24 +15,24 @@
 
 ### 实现思路
 
-1. 构建应用异常。源码参考[ApplicationException.ets](./src/main/ets/view/ApplicationException.ets)
-```
- handleOperate(index: number) {
-    switch (index) {
-      case 0:
+1. 构建应用异常。源码参考[ApplicationException.ets](./src/main/ets/view/ApplicationException.ets)。
+```typescript
+handleOperate(index: number) {
+  switch (index) {
+    case 0: 
       // 在按钮点击函数中构造一个APP_CRASH场景，触发应用崩溃事件
-        const result: object = JSON.parse('');
-        break;
-      case 1:
+      const result: object = JSON.parse('');
+      break; 
+    case 1:
       // 在按钮点击函数中构造一个APP_FREEZE场景，触发应用卡死事件,500ms之后执行无限循环
-        while (true) {
-        }
-    }
+      while (true) {
+      }
   }
+}
 ```
 2. 应用退出后，进入本页面，等待订阅消息通知，待收到订阅消息后，通过EventSubscription.ets中的onReceive函数，接收到异常信息数据，
-   并通过AppStorage.setOrCreate('appEventGroups',异常信息数据)双向绑定异常信息，源码参考代码可参考[EventSubscription.ets](./src/main/ets/model/EventSubscription.ets)
-```
+   并通过AppStorage.setOrCreate('appEventGroups',异常信息数据)双向绑定异常信息，源码参考代码可参考[EventSubscription.ets](./src/main/ets/model/EventSubscription.ets)。
+```typescript
 import hiAppEvent from '@ohos.hiviewdfx.hiAppEvent';
 import { logger } from 'utils';
 
@@ -61,7 +61,7 @@ export function eventSubscription() {
 ```
 3. @StorageLink('appEventGroups')接收订阅事件函数传递的事件组信息，调用getFaultMessage函数对信息进行处理，将处理后的信息通过 this.faultDataSource.pushData(message)
    添加到懒加载数据源中，并通过this.faultDataSource.persistenceStorage()执行持久化存储，最后通过使用LazyForEach将数据信息加载到页面上。
-   具体源码参考[ApplicationException.ets](./src/main/ets/view/ApplicationException.ets)
+   具体源码参考[ApplicationException.ets](./src/main/ets/view/ApplicationException.ets)。
 ```typescript
 @Component
 struct FaultArea {
@@ -146,7 +146,7 @@ struct FaultArea {
 ```
 4. 以上代码中有引用懒加载数据类和持久化存储类，源码可参考[DataSource.ets](./src/main/ets/model/DataSource.ets)和
    [PreferencesManager.ets](./src/main/ets/model/PreferencesManager.ets)。
-```
+```typescript
 // DataSource.ets
 export class FaultDataSource extends BasicDataSource {
   // 懒加载数据
@@ -177,54 +177,54 @@ export class FaultDataSource extends BasicDataSource {
 }
 
 // PreferencesManager.ets
- /**
-   * 存储数据异常信息
-   * @param faultMessage 异常信息集合
-   */
-  public static putFaultMessage(faultMessage: Array<string>): void {
-    logger.info(`putMessage start`);
-    try {
-      // TODO：知识点：通过 dataPreferencesManager.put方法存储数据
-      dataPreferencesManager.put('faultMessage', JSON.stringify(faultMessage), async (err: BusinessError) => {
-        if (err) {
-          logger.error("Failed to put value of 'faultMessage'. code =" + err.code + ", message =" + err.message);
-          return;
-        }
-        logger.info('Succeeded in putting value of faultMessage.');
-        dataPreferencesManager.flush();
-      })
-    } catch (err) {
-      const code = (err as BusinessError).code;
-      const message = (err as BusinessError).message;
-      logger.error("Failed to put value of 'catch err'. code =" + err.code + ", message =" + err.message);
-    }
+/**
+ * 存储数据异常信息
+ * @param faultMessage 异常信息集合
+ */
+public static putFaultMessage(faultMessage: Array<string>): void {
+  logger.info(`putMessage start`);
+  try {
+    // TODO：知识点：通过 dataPreferencesManager.put方法存储数据
+    dataPreferencesManager.put('faultMessage', JSON.stringify(faultMessage), async (err: BusinessError) => {
+      if (err) {
+        logger.error("Failed to put value of 'faultMessage'. code =" + err.code + ", message =" + err.message);
+        return;
+      }
+      logger.info('Succeeded in putting value of faultMessage.');
+      dataPreferencesManager.flush();
+    })
+  } catch (err) {
+    const code = (err as BusinessError).code;
+    const message = (err as BusinessError).message;
+    logger.error("Failed to put value of 'catch err'. code =" + err.code + ", message =" + err.message);
   }
+}
 
-  /**
-   * 获取数据异常信息
-   * @param faultMessage 异常信息集合
-   */
-  public static getFaultMessage(faultDataSource: FaultDataSource):void {
-    logger.info(`getFaultMessage start`);
-    try {
-      // TODO：知识点：通过dataPreferencesManager.get方法获取异常信息数据
-      const promise = dataPreferencesManager.get('faultMessage', []);
-      promise.then(async (data: dataPreferences.ValueType) => {
-        if (typeof data === 'string') {
-          const faultData: Array<string> = JSON.parse(data);
-          // 将异常数据添加到懒加载数据源中
-          faultData.forEach((item: string) => {
-            faultDataSource.pushData(item);
-          })
-          // 双向数据绑定懒加载数据源长度，更新数据源长度
-          AppStorage.setOrCreate('faultDataSourceLength', faultDataSource.totalCount())
-          logger.info('Succeeded in getting value of faultMessage.');
-        }
-      })
-    } catch (err) {
-      logger.error("Failed to get value of 'catch err'. code =" + err.code + ", message =" + err.message);
-    }
+/**
+ * 获取数据异常信息
+ * @param faultMessage 异常信息集合
+ */
+public static getFaultMessage(faultDataSource: FaultDataSource):void {
+  logger.info(`getFaultMessage start`);
+  try {
+    // TODO：知识点：通过dataPreferencesManager.get方法获取异常信息数据
+    const promise = dataPreferencesManager.get('faultMessage', []);
+    promise.then(async (data: dataPreferences.ValueType) => {
+      if (typeof data === 'string') {
+        const faultData: Array<string> = JSON.parse(data);
+        // 将异常数据添加到懒加载数据源中
+        faultData.forEach((item: string) => {
+          faultDataSource.pushData(item);
+        })
+        // 双向数据绑定懒加载数据源长度，更新数据源长度
+        AppStorage.setOrCreate('faultDataSourceLength', faultDataSource.totalCount())
+        logger.info('Succeeded in getting value of faultMessage.');
+      }
+    })
+  } catch (err) {
+    logger.error("Failed to get value of 'catch err'. code =" + err.code + ", message =" + err.message);
   }
+}
 ```
 
 ### 高性能知识点

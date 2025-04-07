@@ -39,7 +39,7 @@ export struct AdvertisingPageComponent {
     width: display.getDefaultDisplaySync().width,
     height: display.getDefaultDisplaySync().height
   };
-  @Link isShow: boolean
+  @Link isShow: boolean;
   private timer: number = 0;
 
   /**
@@ -62,14 +62,14 @@ export struct AdvertisingPageComponent {
       if (this.pageCountDown === 0) {
         this.changeFullScreen(false);
         clearInterval(this.timer);
-        this.isShow = false
+        this.isShow = false;
       }
     }, 1000)
   }
 
   aboutToAppear(): void {
     this.changeFullScreen(true);
-    this.timerInterval()
+    this.timerInterval();
   }
 
   build() {

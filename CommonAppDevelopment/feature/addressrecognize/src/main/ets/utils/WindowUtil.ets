@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { display, window } from '@kit.ArkUI'
+import { display, window } from '@kit.ArkUI';
 
 /**
  * 获取当前窗口
@@ -21,7 +21,7 @@ import { display, window } from '@kit.ArkUI'
  * @returns
  */
 export function getCurrentWindow(context: Context) {
-  return window.getLastWindow(context)
+  return window.getLastWindow(context);
 }
 
 /**

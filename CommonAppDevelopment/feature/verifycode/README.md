@@ -11,12 +11,12 @@
 
 **使用说明**
 
-1. 单击组件可弹出输入法
-2. 在进行验证码输入时，无法对中间单个数字进行更改，无法选中输入内容，无光标
+1. 单击组件可弹出输入法。
+2. 在进行验证码输入时，无法对中间单个数字进行更改，无法选中输入内容，无光标。
 
 ### 实现思路
 
-1. 因为要禁用复制、选中等功能，这里使用了Text组件，而不是TextInput
+1. 因为要禁用复制、选中等功能，这里使用了Text组件，而不是TextInput。
 
     ```typescript
     ForEach(this.codeIndexArray, (item: number, index: number) => {
@@ -25,12 +25,12 @@
     }, (item: number, index: number) => item.toString())
     ```
 
-1. 绑定输入法，并默认显示键盘
+2. 绑定输入法，并默认显示键盘。
     ```typescript
     this.inputController.attach(true, textConfig);
     ```
    
-1. 订阅输入法插入、删除事件，从而获取输入内容
+3. 订阅输入法插入、删除事件，从而获取输入内容。
      ```typescript
      this.inputController.on("insertText", (text: string) => {
        if (this.codeText.length >= this.verifyCodeLength) {
@@ -42,7 +42,7 @@
        this.codeText = this.codeText.substring(0, this.codeText.length - 1);
      })
      ```
-1. 由于这里使用的是Text组件，而非TextInput组件，因此需要每次点击目标的组件的时候都重新绑定，并设置键盘的显示，而不能直接使用showSoftKeyboard
+4. 由于这里使用的是Text组件，而非TextInput组件，因此需要每次点击目标的组件的时候都重新绑定，并设置键盘的显示，而不能直接使用showSoftKeyboard。
    ```typescript
    Flex(){
       //...
@@ -50,7 +50,7 @@
       this.attachAndListen();
    })
    ```
-1. 当组件失焦的时候解除监听
+5. 当组件失焦的时候解除监听。
    ```typescript
     off(): void {
       this.inputController.off("insertText");
@@ -83,7 +83,7 @@
 
 ### 模块依赖
 
-1. [routermodule](../routermodule)：模块动态导入使用
+1. [routermodule](../../common/routermodule)：模块动态导入使用
 2. [common/utils](../../common/utils)：使用日志功能
 
 ### 参考资料
