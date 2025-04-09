@@ -41,7 +41,7 @@ export function loading(msg: string | Resource): Promise<number> {
     maskColor: $r('app.color.addressrecognize_loading_mask_color'),
     autoCancel: false,
     builder: customDialogBuilder.bind(that, msg),
-  })
+  });
   return result;
 }
 

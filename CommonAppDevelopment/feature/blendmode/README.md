@@ -19,7 +19,7 @@
 
 1. 挂件Image组件绑定BlendMode属性，属性值初始化为BlendMode.NONE。源码参考[BlendModeView.ets](./src/main/ets/view/BlendModeView.ets)。
 ```typescript
- Image(this.currentUserPendant)
+Image(this.currentUserPendant)
   .width($r('app.integer.blend_mode_image_size'))
   .height($r('app.integer.blend_mode_image_size'))
   .borderRadius($r('app.integer.blend_mode_image_border_radius'))

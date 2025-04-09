@@ -10,27 +10,27 @@
 
 **使用说明**
 
-1. 点击Start Copy按钮开始复制
-2. 当复制进度达到100%之后，点击Preview按钮进行文件的预览，以验证文件复制的正确性
-3. 如果要反复验证本场景，请在复制完成之后，点击Reset按钮，重置进度，再进行后续验证
+1. 点击Start Copy按钮开始复制。
+2. 当复制进度达到100%之后，点击Preview按钮进行文件的预览，以验证文件复制的正确性。
+3. 如果要反复验证本场景，请在复制完成之后，点击Reset按钮，重置进度，再进行后续验证。
 
 ### 实现思路
 
-1. 根据rawfile文件名获取其所属hap包的RawFileDescriptor，其内部包含真正rawfile文件的长度、在hap包中的偏移量，hap包的fd
+1. 根据rawfile文件名获取其所属hap包的RawFileDescriptor，其内部包含真正rawfile文件的长度、在hap包中的偏移量，hap包的fd。
     ```typescript
     let data: resourceManager.RawFileDescriptor = this.context.resourceManager.getRawFdSync(this.fileName);
     ```
-1. 打开即将写入的目标文件
+2. 打开即将写入的目标文件
    ```typescript
    let targetPath: string = this.context.filesDir + "/" + this.fileName;
    let destFile: fs.File = fs.openSync(targetPath, fs.OpenMode.CREATE | fs.OpenMode.READ_WRITE);
    ```
-1. 创建buffer，用于读写文件内容
+3. 创建buffer，用于读写文件内容
    ```typescript
    let buffSize: number = BigFileCopyConstants.BUFF_SIZE;
    let buffer: ArrayBuffer = new ArrayBuffer(buffSize);
    ```
-1. 使用buffer进行文件内容的循环读写，只要实际读入buffer的内容长度不为0，就表示文件内容没有读取完毕，就将读到的内容写入目标文件。注意，这里使用了buffSize来控制想要读取内容的长度，因此需要注意在循环体内对其进行更新
+4. 使用buffer进行文件内容的循环读写，只要实际读入buffer的内容长度不为0，就表示文件内容没有读取完毕，就将读到的内容写入目标文件。注意，这里使用了buffSize来控制想要读取内容的长度，因此需要注意在循环体内对其进行更新
    ```typescript
     let off: number = 0; // 记录读取位置的偏移（相较于文件起始偏移）
     let len: number = 0; // 本次读取内容的实际长度
@@ -44,7 +44,7 @@
       }
     }
    ```
-1. 因为复制的是图片文件，复制完毕之后使用Image组件加载该图片进行显示，以验证复制过程的正确性
+5. 因为复制的是图片文件，复制完毕之后使用Image组件加载该图片进行显示，以验证复制过程的正确性
     ```typescript
     Image(BigFileCopyConstants.SANDBOX_PREFIX + this.targetFilePath)
     ```
@@ -65,7 +65,7 @@
 
 ### 模块依赖
 
-1. [路由模块](../routermodule)：供entry模块实现路由导航
+1. [路由模块](../../common/routermodule)：供entry模块实现路由导航
 
 ### 参考资料
 

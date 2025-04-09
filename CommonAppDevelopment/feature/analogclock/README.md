@@ -57,7 +57,7 @@ private init() {
     logger.error(`[error]error at hourSource.createPixelMap:${err.message}`);
   });
 
-  ...
+  // ...
 }
 ```
 

@@ -14,12 +14,12 @@
 
 ### 实现思路
 
-**1：使用backgroundBrightness和backgroundBlurStyleTabBar属性实现TabBar背景模糊效果**
+**1：使用backgroundBrightness和backgroundBlurStyleTabBar属性实现TabBar背景模糊效果。**
 
 在自定义的TabBar实现中，添加backgroundBrightness和backgroundBlurStyleTabBar属性，实现透明模糊效果。其中backgroundBrightness
 属性可以控制背景的亮度等效果，backgroundBlurStyleTabBar属性控制背景的透明度等效果(详细介绍参考[官方资料](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-universal-attributes-background-V5#backgroundblurstyle9))。
 
-**2：实现底部TabBar页签的沉浸式效果**
+**2：实现底部TabBar页签的沉浸式效果。**
 
 为了实现底部TabBar页签的沉浸式效果，需要在**所有**TabBar的嵌套路径中，添加expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
 的属性设置。

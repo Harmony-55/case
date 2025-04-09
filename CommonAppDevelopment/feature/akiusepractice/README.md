@@ -149,7 +149,7 @@
    AKI在ArkTS侧使用AKI的JSBind.bindFunction绑定JavaScript全局函数akiAccumulate。使用AKI调用C++全局函数AkiThreadsCallJs。源码参考[AkiView.ets](https://gitee.com/harmonyos-cases/cases/blob/master/CommonAppDevelopment/feature/akiusepractice/src/main/ets/view/AkiView.ets)。
 
    ```typescript
-   ...
+   // ...
    // 使用AKI的JSBind.bindFunction绑定JavaScript全局函数。
    libaki.JSBind.bindFunction("akiAccumulate", (values: number) => {
      // 对变量value做加10操作，刷新Text组件的value值。
@@ -158,7 +158,7 @@
    });
    // TODO：知识点：使用AKI调用C++全局函数AkiThreadsCallJs，并传入参数value。
    libaki.AkiThreadsCallJs(this.value);
-   ...
+   // ...
    ```
 
    NAPI的libuv在ArkTS侧调用C++全局函数UvWorkTest。源码参考[Index.ets](https://gitee.com/openharmony/applications_app_samples/blob/master/code/Performance/PerformanceLibrary/feature/nativeThreadsCallJS/src/main/ets/pages/Index.ets)。

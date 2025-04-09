@@ -196,7 +196,7 @@ export struct AnalogClockComponent {
         -this.clockRadius,
         -this.clockRadius,
         this.canvasSize,
-        this.canvasSize)
+        this.canvasSize);
     } else {
       logger.error('clockPixelMap is null!');
     }
@@ -277,4 +277,4 @@ class Logger {
   }
 }
 
-export let logger = new Logger('[CommonAppDevelopment]')
+export let logger = new Logger('[CommonAppDevelopment]');
