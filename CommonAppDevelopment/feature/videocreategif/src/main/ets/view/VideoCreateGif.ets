@@ -18,7 +18,7 @@ import { VideoInfo } from '../model/VideoInfo';
 import { promptAction } from '@kit.ArkUI';
 import { fileIo as fs } from '@kit.CoreFileKit';
 import resourceManager from '@ohos.resourceManager';
-import { DynamicsRouter } from 'routermodule';
+import { VideoPlayPage } from './VideoPlayPage';
 
 /**
  * 功能描述: 本示例介绍了如何截取视频的一段内容制作gif图片，使用FFmpeg命令对视频进行截取gif图
@@ -36,92 +36,110 @@ import { DynamicsRouter } from 'routermodule';
  */
 @Component
 export struct VideoCreateGifComponent {
-  popPage: (() => void) | undefined = undefined;
+  private bannerInfoArray: BannerInfo[] = [{ image: $r("app.media.video_create_gif_preview1"), title: "鹅鹅鹅" },
+    { image: $r("app.media.video_create_gif_preview2"), title: "曲项向天歌" },
+    { image: $r("app.media.video_create_gif_preview3"), title: "白毛浮绿水" },
+    { image: $r("app.media.video_create_gif_preview4"), title: "红掌拨清波" }];
+  private videoInfoArray: VideoInfo[] =
+    [{ image: $r("app.media.video_create_gif_preview6"), title: "本地视频截取gif", description: "视频文件已在沙箱" },
+      { image: $r("app.media.video_create_gif_preview5"), title: "在线视频截取gif", description: "视频边下载边播" },
+      { image: $r("app.media.video_create_gif_preview1"), title: "李白", description: "床前明月光" },
+      { image: $r("app.media.video_create_gif_preview2"), title: "杜甫", description: "好雨知时节" },
+      { image: $r("app.media.video_create_gif_preview3"), title: "白居易", description: "离离原上草" },
+      { image: $r("app.media.video_create_gif_preview4"), title: "王维", description: "空山新雨后" },
+      { image: $r("app.media.video_create_gif_preview1"), title: "孟浩然", description: "春眠不觉晓" },
+      { image: $r("app.media.video_create_gif_preview2"), title: "柳宗元", description: "千山鸟飞绝" },
+      { image: $r("app.media.video_create_gif_preview3"), title: "韩愈", description: "古之学者必有师" },
+      { image: $r("app.media.video_create_gif_preview4"), title: "苏轼", description: "水光潋滟晴方好" }];
+  @Provide('navPathStack') navPathStack: NavPathStack = new NavPathStack();
 
-  private bannerInfoArray: BannerInfo[] = [{image: $r("app.media.video_create_gif_preview1"), title: "鹅鹅鹅"},
-    {image: $r("app.media.video_create_gif_preview2"), title: "曲项向天歌"},
-    {image: $r("app.media.video_create_gif_preview3"), title: "白毛浮绿水"},
-    {image: $r("app.media.video_create_gif_preview4"), title: "红掌拨清波"}];
-
-  private videoInfoArray: VideoInfo[] = [{image: $r("app.media.video_create_gif_preview6"), title: "本地视频截取gif", description: "视频文件已在沙箱"},
-    {image: $r("app.media.video_create_gif_preview5"), title: "在线视频截取gif", description: "视频边下载边播"},
-    {image: $r("app.media.video_create_gif_preview1"), title: "李白", description: "床前明月光"},
-    {image: $r("app.media.video_create_gif_preview2"), title: "杜甫", description: "好雨知时节"},
-    {image: $r("app.media.video_create_gif_preview3"), title: "白居易", description: "离离原上草"},
-    {image: $r("app.media.video_create_gif_preview4"), title: "王维", description: "空山新雨后"},
-    {image: $r("app.media.video_create_gif_preview1"), title: "孟浩然", description: "春眠不觉晓"},
-    {image: $r("app.media.video_create_gif_preview2"), title: "柳宗元", description: "千山鸟飞绝"},
-    {image: $r("app.media.video_create_gif_preview3"), title: "韩愈", description: "古之学者必有师"},
-    {image: $r("app.media.video_create_gif_preview4"), title: "苏轼", description: "水光潋滟晴方好"}];
+  @Builder
+  buildMap(name: string, params?: ESObject) {
+    NavDestination() {
+      if (name === "VideoPlayPage") {
+        VideoPlayPage()
+      }
+    }
+    .hideTitleBar(true)
+  }
 
   build() {
-    Scroll() {
-      Column() {
-        Swiper() {
-          ForEach(this.bannerInfoArray, (value: BannerInfo) => {
-            this.createSwiperItem(value)
-          }, (value: BannerInfo) => value.title)
-        }
-        .loop(true)
-        .indicator(
-          Indicator.dot()
-            .right($r('app.integer.video_create_gif_video_home_left_and_right_padding'))
-            .itemWidth($r('app.integer.video_create_gif_banner_indicator_dot_width'))
-            .itemHeight($r('app.integer.video_create_gif_banner_indicator_dot_width'))
-            .selectedItemWidth($r('app.integer.video_create_gif_banner_indicator_dot_width'))
-            .selectedItemHeight($r('app.integer.video_create_gif_banner_indicator_dot_width'))
-            .color(Color.Gray)
-            .selectedColor(Color.White)
-        )
-        .width($r('app.string.video_create_gif_full_width'))
-        .height($r('app.integer.video_create_gif_banner_height'))
+    Navigation(this.navPathStack) {
+      Scroll() {
+        Column() {
+          Swiper() {
+            ForEach(this.bannerInfoArray, (value: BannerInfo) => {
+              this.createSwiperItem(value)
+            }, (value: BannerInfo) => value.title)
+          }
+          .loop(true)
+          .indicator(
+            Indicator.dot()
+              .right($r('app.integer.video_create_gif_video_home_left_and_right_padding'))
+              .itemWidth($r('app.integer.video_create_gif_banner_indicator_dot_width'))
+              .itemHeight($r('app.integer.video_create_gif_banner_indicator_dot_width'))
+              .selectedItemWidth($r('app.integer.video_create_gif_banner_indicator_dot_width'))
+              .selectedItemHeight($r('app.integer.video_create_gif_banner_indicator_dot_width'))
+              .color(Color.Gray)
+              .selectedColor(Color.White)
+          )
+          .width($r('app.string.video_create_gif_full_width'))
+          .height($r('app.integer.video_create_gif_banner_height'))
 
-        Text($r('app.string.video_create_gif_hot_teleplay'))
-          .fontSize($r('app.integer.video_create_gif_big_font_size'))
-          .fontColor(Color.Black)
-          .fontWeight(500)
-          .margin({
+          Text($r('app.string.video_create_gif_hot_teleplay'))
+            .fontSize($r('app.integer.video_create_gif_big_font_size'))
+            .fontColor(Color.Black)
+            .fontWeight(500)
+            .margin({
+              left: $r('app.integer.video_create_gif_video_home_left_and_right_padding'),
+              top: $r('app.integer.video_create_gif_video_home_hot_teleplay_top_margin'),
+              bottom: $r('app.integer.video_create_gif_video_home_hot_teleplay_bottom_margin')
+            })
+
+          Grid() {
+            ForEach(this.videoInfoArray, (item: VideoInfo, index: number) => {
+              GridItem() {
+                this.createVideoItem(item, index)
+              }
+            }, (item: VideoInfo) => item.title)
+          }
+          .columnsGap(6)
+          .rowsGap(8)
+          .columnsTemplate('1fr 1fr')
+          .width($r('app.string.video_create_gif_full_width'))
+          .padding({
             left: $r('app.integer.video_create_gif_video_home_left_and_right_padding'),
-            top: $r('app.integer.video_create_gif_video_home_hot_teleplay_top_margin'),
-            bottom: $r('app.integer.video_create_gif_video_home_hot_teleplay_bottom_margin')
+            right: $r('app.integer.video_create_gif_video_home_left_and_right_padding')
           })
-
-        Grid() {
-          ForEach(this.videoInfoArray, (item: VideoInfo, index: number) => {
-            GridItem() {
-              this.createVideoItem(item, index)
-            }
-          }, (item: VideoInfo) => item.title)
+          .alignItems(GridItemAlignment.STRETCH)
+          .scrollBar(BarState.Off)
         }
-        .columnsGap(6)
-        .rowsGap(8)
-        .columnsTemplate('1fr 1fr')
         .width($r('app.string.video_create_gif_full_width'))
-        .padding({
-          left: $r('app.integer.video_create_gif_video_home_left_and_right_padding'),
-          right: $r('app.integer.video_create_gif_video_home_left_and_right_padding')
-        })
-        .alignItems(GridItemAlignment.STRETCH)
-        .scrollBar(BarState.Off)
-      }
+        .alignItems(HorizontalAlign.Start)
+      }.height($r('app.string.video_create_gif_full_width'))
       .width($r('app.string.video_create_gif_full_width'))
-      .alignItems(HorizontalAlign.Start)
-    }.height($r('app.string.video_create_gif_full_width'))
-    .width($r('app.string.video_create_gif_full_width'))
-    .edgeEffect(EdgeEffect.Spring)
+      .edgeEffect(EdgeEffect.Spring)
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
+    }.navDestination(this.buildMap)
+    .hideBackButton(true)
+    .hideTitleBar(true)
     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
+    .mode(NavigationMode.Stack)
+
   }
 
   /**
    * 创建banner单项布局
    * @param bannerInfo
    */
-  @Builder createSwiperItem(bannerInfo: BannerInfo) {
+  @Builder
+  createSwiperItem(bannerInfo: BannerInfo) {
     Column() {
       Text(bannerInfo.title)
         .fontSize($r('app.integer.video_create_gif_big_font_size'))
         .fontColor(Color.White)
-    }.width($r('app.string.video_create_gif_full_width'))
+    }
+    .width($r('app.string.video_create_gif_full_width'))
     .height($r('app.string.video_create_gif_full_width'))
     .padding({
       left: $r('app.integer.video_create_gif_video_home_left_and_right_padding'),
@@ -143,7 +161,8 @@ export struct VideoCreateGifComponent {
    * @param videoInfo
    * @param index
    */
-  @Builder createVideoItem(videoInfo: VideoInfo, index: number) {
+  @Builder
+  createVideoItem(videoInfo: VideoInfo, index: number) {
     Column() {
       Image(videoInfo.image)
         .objectFit(ImageFit.Fill)
@@ -171,11 +190,14 @@ export struct VideoCreateGifComponent {
     .alignItems(HorizontalAlign.Start)
     .id(index === 0 ? "first_video" : (index === 1 ? "second_video" : "other_video"))
     .onClick(() => {
-      if (index === 0) {    // 名称为本地视频截取gif
+      if (index === 0) { // 名称为本地视频截取gif
         this.copyFile2Sandbox('flower.mp4');
-        DynamicsRouter.pushUri("videocreategif/VideoPlayPage", getContext(this).filesDir + "/flower.mp4");
-      } else if (index === 1) {   // 名称为在线视频截取gif
-        DynamicsRouter.pushUri("videocreategif/VideoPlayPage", "https://assets.mixkit.co/videos/4075/4075-720.mp4");
+        this.navPathStack.pushPath({ name: "VideoPlayPage", param: getContext(this).filesDir + "/flower.mp4" });
+      } else if (index === 1) { // 名称为在线视频截取gif
+        this.navPathStack.pushPath({
+          name: "VideoPlayPage",
+          param: "https://assets.mixkit.co/videos/4075/4075-720.mp4"
+        });
       } else {
         promptAction.showToast({
           message: $r('app.string.video_create_gif_toast_tips')
@@ -217,5 +239,4 @@ export struct VideoCreateGifComponent {
     getContext(this).resourceManager.closeRawFdSync(filename);
     fs.close(destFile.fd);
   }
-
 }

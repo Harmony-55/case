@@ -16,7 +16,7 @@
 import { media } from '@kit.MediaKit';
 import common from '@ohos.app.ability.common';
 import { BusinessError } from '@ohos.base';
-import { logger } from 'utils';
+import { logger } from '../utils/Logger';
 import CommonConstants from '../common/constants/CommonConstants';
 
 export class AVPlayerModel {

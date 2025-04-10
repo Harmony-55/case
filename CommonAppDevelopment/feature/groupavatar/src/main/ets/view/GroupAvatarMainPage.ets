@@ -18,7 +18,7 @@ import { BottomBarContent } from './components/BottomBarContent';
 import { SessionTabContent } from './components/SessionContent';
 import { SESSION_LIST } from '../datasource/DataSource';
 import { SessionData } from '../datasource/GroupAvatarModel';
-import { AppRouter } from 'routermodule/Index';
+import { GroupAvatarAddPage } from './GroupAvatarAddPage';
 
 /**
  * 案例首页
@@ -27,7 +27,7 @@ import { AppRouter } from 'routermodule/Index';
  * 群头像实现逻辑请见自定义组件CustomLoadingComponent
  *
  */
-@AppRouter({ name: 'groupavatar/GroupAvatarMainPage' })
+
 @Component
 export struct GroupAvatarMainPage {
   @State bottomTabIndex: number = 0;
@@ -35,6 +35,7 @@ export struct GroupAvatarMainPage {
   @State sessionGroup: SessionData[] = [];
   @StorageLink('avoidAreaTopToModule') avoidAreaTopToModule: number = 0;
   private controller: TabsController = new TabsController();
+  @Provide('navPathStack') navPathStack: NavPathStack = new NavPathStack();
 
   aboutToAppear(): void {
     // 页面加载时，重新获取数据，并反转数组，以实现倒序显示
@@ -52,39 +53,55 @@ export struct GroupAvatarMainPage {
     AppStorage.delete('sessionList');
   }
 
-  build() {
-    Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.End, justifyContent: FlexAlign.End }) {
-      Column() {
+  @Builder
+  buildMap(name: string, param?: ESObject) {
+    NavDestination() {
+      if (name === 'GroupAvatarAddPage') {
+        GroupAvatarAddPage();
       }
-      .width($r('app.string.group_avatar_full_size'))
-      .height(px2vp(this.avoidAreaTopToModule))
-      .backgroundColor($r('app.color.group_avatar_navigation'))
-
-      // 顶部导航栏
-      NavigationBarContent({
-        title: this.currentTitle,
-        isMenu: true,
-        isSearch: true
-      })
-
-      // Tab页面，仅实现会话列表页面，详情请见自定义组件SessionTabContent
-      Tabs({ barPosition: BarPosition.End, index: 0, controller: this.controller }) {
-        TabContent() {
-          SessionTabContent({ sessionGroup: this.sessionGroup })
-        }
-      }
-      .vertical(false)
-      .barHeight(0)
-      .width($r('app.string.group_avatar_full_size'))
-      .scrollable(false)
-
-      /**
-       * 底部Tab栏
-       */
-      BottomBarContent({ bottomTabIndex: $bottomTabIndex })
     }
-    .id('group_avatar_session_page')
-    .backgroundColor($r('app.color.group_avatar_white'))
-    .width($r('app.string.group_avatar_full_size')).height($r('app.string.group_avatar_full_size'))
+    .hideTitleBar(true)
+  }
+
+  build() {
+    Navigation(this.navPathStack) {
+      Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.End, justifyContent: FlexAlign.End }) {
+        Column() {
+        }
+        .width($r('app.string.group_avatar_full_size'))
+        .height(px2vp(this.avoidAreaTopToModule))
+        .backgroundColor($r('app.color.group_avatar_navigation'))
+
+        // 顶部导航栏
+        NavigationBarContent({
+          title: this.currentTitle,
+          isMenu: true,
+          isSearch: true
+        })
+
+        // Tab页面，仅实现会话列表页面，详情请见自定义组件SessionTabContent
+        Tabs({ barPosition: BarPosition.End, index: 0, controller: this.controller }) {
+          TabContent() {
+            SessionTabContent({ sessionGroup: this.sessionGroup })
+          }
+        }
+        .vertical(false)
+        .barHeight(0)
+        .width($r('app.string.group_avatar_full_size'))
+        .scrollable(false)
+
+        /**
+         * 底部Tab栏
+         */
+        BottomBarContent({ bottomTabIndex: $bottomTabIndex })
+      }
+      .id('group_avatar_session_page')
+      .backgroundColor($r('app.color.group_avatar_white'))
+      .width($r('app.string.group_avatar_full_size')).height($r('app.string.group_avatar_full_size'))
+    }
+    .hideBackButton(true)
+    .hideTitleBar(true)
+    .navDestination(this.buildMap)
+
   }
 }

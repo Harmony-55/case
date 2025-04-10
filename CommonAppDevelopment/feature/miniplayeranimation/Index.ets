@@ -13,4 +13,6 @@
  * limitations under the License.
  */
 
+export { MiniPlayerAnimation } from './src/main/ets/view/MiniPlayerAnimation';
+
 export * from './src/main/ets/generated/RouterBuilder';

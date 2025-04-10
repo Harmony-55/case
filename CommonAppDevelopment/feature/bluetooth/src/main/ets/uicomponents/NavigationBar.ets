@@ -14,7 +14,6 @@
  */
 
 import window from '@ohos.window';
-import { DynamicsRouter } from 'routermodule/Index';
 
 export interface Action {
   id: string;
@@ -28,6 +27,7 @@ export default struct NavigationBar {
   private showIndicator?: boolean = true;
   private darkMode?: boolean = false;
   private actions?: Array<Action>;
+  @Consume('navPathStack') navPathStack: NavPathStack;
 
   build() {
     Row() {
@@ -45,7 +45,7 @@ export default struct NavigationBar {
         .onClick(async () => {
           // 恢复竖屏页面
           await globalThis.setOrientation(window.Orientation.UNSPECIFIED);
-          DynamicsRouter.navPathStack.pop(true);
+          this.navPathStack.pop(true);
         });
       }
 

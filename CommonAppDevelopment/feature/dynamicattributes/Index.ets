@@ -12,4 +12,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+export { ShoppingCart } from './src/main/ets/view/ShoppingCart';
 export * from './src/main/ets/generated/RouterBuilder';

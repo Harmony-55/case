@@ -17,7 +17,7 @@ import { media } from '@kit.MediaKit';
 import { common } from '@kit.AbilityKit';
 import { resourceManager } from '@kit.LocalizationKit';
 import { audio } from '@kit.AudioKit';
-import { logger } from 'utils';
+import { logger } from '../common/util/Logger';
 import { BusinessError } from '@ohos.base';
 
 /**

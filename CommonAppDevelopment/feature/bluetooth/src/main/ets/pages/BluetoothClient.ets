@@ -22,7 +22,6 @@
 import abilityAccessCtrl, { Permissions } from '@ohos.abilityAccessCtrl';
 import common from '@ohos.app.ability.common';
 import window from '@ohos.window';
-import { AppRouter, DynamicsRouter } from 'routermodule';
 import bluetoothViewModel, { ConnectionState } from '../viewmodel/BluetoothClientModel';
 import BluetoothDevice from '../model/BluetoothDevice';
 import Log from '../utils/Log';
@@ -56,7 +55,6 @@ function reqPermissionsFromUser(permissions: Array<Permissions>, context: common
   })
 }
 
-@AppRouter({ name: "bluetooth/BluetoothClient" })
 @Component
 export struct BluetoothClient {
   @StorageLink('availableDevices') @Watch('onAvailableDevicesChange') availableDevices: Array<BluetoothDevice> =
@@ -172,6 +170,7 @@ export struct BluetoothClient {
 struct Item {
   @ObjectLink bluetoothDevice: BluetoothDevice;
   private index: number = 0;
+  @Consume('navPathStack') navPathStack: NavPathStack;
 
   getConnectionStateDescription(): ResourceStr {
     let description = $r('app.string.ble_btn_connect')
@@ -257,7 +256,7 @@ struct Item {
     .onClick(async () => {
       // 设备已连接的话，进入到数据通信展示的心率界面
       if (this.bluetoothDevice.connectionState === ConnectionState.STATE_CONNECTED) {
-        DynamicsRouter.pushUri('bluetooth/HeartRate');
+        this.navPathStack.pushPath({ name: 'HeartRate' });
       }
     })
   }

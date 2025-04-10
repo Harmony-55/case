@@ -13,18 +13,16 @@
  * limitations under the License.
  */
 
-import { display } from '@kit.ArkUI';
-import { Callback } from '@ohos.base';
-import { DynamicsRouter } from 'routermodule/Index';
 import { BreakpointConstants } from '../common/constants/BreakpointConstants';
 import CommonConstants from '../common/constants/CommonConstants';
-import CustomScanViewModel, { ScanResults } from '../viewmodel/CustomScanViewModel';
+import CustomScanViewModel from '../viewmodel/CustomScanViewModel';
 import { MaskLayer } from './MaskLayer';
 import { ScanLine } from './ScanLine';
 import { CodeLayout } from './CommonCodeLayout';
 import { ScanSize, XComponentSize } from '../model/ScanSize';
 import { PromptTone } from '../model/PromptTone';
 import { common } from '@kit.AbilityKit';
+import { emitter } from '@kit.BasicServicesKit';
 
 /**
  * 扫码控制组件
@@ -66,12 +64,12 @@ export default struct CustomScanCtrlComp {
               left: $r('app.integer.custom_scan_btn_scan_close_margin_left')
             })
             .padding($r('app.integer.custom_scan_btn_scan_close_padding'))
-            .clip(new Circle({
+            .clipShape(new Circle({
               width: CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE,
               height: CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE
             }))
             .onClick(() => {
-              DynamicsRouter.popAppRouter();
+              emitter.emit({ eventId: 100, priority: 0 }, {});
             })
           // 自定义图库按钮
           Image($r('app.media.custom_scan_picture'))

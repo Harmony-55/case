@@ -14,8 +14,7 @@
  */
 
 import CustomScanViewModel from '../viewmodel/CustomScanViewModel';
-import CommonConstants from '../common/constants/CommonConstants';
-import { logger } from 'utils';
+import { logger } from '../common/util/Logger';
 
 /**
  * 扫码相机流组件

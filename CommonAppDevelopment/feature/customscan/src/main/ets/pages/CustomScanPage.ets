@@ -13,9 +13,7 @@
  * limitations under the License.
  */
 
-import { display, uiObserver, UIObserver } from '@kit.ArkUI';
-import { Callback } from '@ohos.base';
-import { AppRouter } from 'routermodule/Index';
+import { uiObserver, UIObserver } from '@kit.ArkUI';
 import CustomScanViewModel, { ScanResults } from '../viewmodel/CustomScanViewModel';
 import CustomScanCameraComp from '../components/CustomScanCameraComp';
 import CustomScanCtrlComp from '../components/CustomScanCtrlComp';
@@ -29,7 +27,7 @@ import { DetectBarcodePage } from './DetectBarcodePage';
  * 1.用户授权相机后初始化页面内子组件
  * 2.进二维码扫描路由时监控折叠屏状态变化，实时重新初始化扫码服务和相机流尺寸
  */
-@AppRouter({ name: "customscan/CustomScanPage" })
+
 @Component
 export struct CustomScanPage {
   @Provide('subPageStack') subPageStack: NavPathStack = new NavPathStack();

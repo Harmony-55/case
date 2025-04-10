@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { logger } from "utils";
+import { logger } from "../common/util/Logger";
 
 export class FontSizeScale {
   public static getLimitFontSize(fontSizeScale: number, maxScale: number, res: Resource): number | string | Resource {

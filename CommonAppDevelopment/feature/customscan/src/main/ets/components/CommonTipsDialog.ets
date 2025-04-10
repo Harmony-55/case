@@ -16,7 +16,7 @@
 import { TipsDialog } from '@kit.ArkUI';
 import { common, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
-import { logger } from 'utils';
+import { logger } from '../common/util/Logger';
 
 /**
  * 权限引导弹窗

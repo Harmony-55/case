@@ -14,7 +14,7 @@
  */
 
 import { abilityAccessCtrl, bundleManager, common, Permissions } from '@kit.AbilityKit';
-import { logger } from 'utils/Index';
+import { logger } from '../common/util/Logger';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 export default class PermissionModel {

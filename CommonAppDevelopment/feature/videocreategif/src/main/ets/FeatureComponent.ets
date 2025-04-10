@@ -19,13 +19,7 @@ import { VideoCreateGifComponent } from "./view/VideoCreateGif";
 @Component
 export struct VideoCreateGifView {
 
-  popPage(): void {
-    DynamicsRouter.popAppRouter();
-  }
-
   build() {
-    VideoCreateGifComponent({
-      popPage: this.popPage
-    })
+    VideoCreateGifComponent()
   }
 }

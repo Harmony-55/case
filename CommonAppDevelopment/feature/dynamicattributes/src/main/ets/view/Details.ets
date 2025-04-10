@@ -14,18 +14,17 @@
  */
 import { BarModifier, ButtonModifier, CommodityText, ImageModifier, TextType } from '../common/AttributeModifier';
 import { BarType, BottomBar, CommonText } from '../common/CommonText';
-import { AppRouter } from 'routermodule/Index';
 import { promptAction } from '@kit.ArkUI';
 
 const COLUMN_SPACE = 20; // column间隙
 const TEXT_SIZE = 15; // 自定义组件中text大小
 
-@AppRouter({ name: "dynamicattributes/Details" })
 @Component
 export struct Details {
   // TODO：知识点：实例化自定义的样式类
   @State rowModifier: BarModifier = new BarModifier();
   @State imageModifier: ImageModifier = new ImageModifier($r('app.string.dynamicattributes_max_size'), $r('app.string.dynamicattributes_image_proportion'));
+  @Consume('navPathStack') navPathStack:NavPathStack
 
   build() {
     Stack({ alignContent: Alignment.Bottom }) {

@@ -20,7 +20,7 @@ import { GlobalContext } from '../common/util/GlobalUtil';
 import { XComponentSize } from '../model/ScanSize'
 import { ScanTitle } from './ScanTitle';
 import { scanBarcode } from '@kit.ScanKit';
-import { logger } from 'utils';
+import { logger } from '../common/util/Logger';
 import CommonConstants from '../common/constants/CommonConstants';
 import CustomScanViewModel, { ScanResults } from '../viewmodel/CustomScanViewModel';
 import { PromptTone } from '../model/PromptTone';

@@ -22,7 +22,6 @@ import GlobalProxyServer from '../model/GlobalProxyServer';
 import { GifCreateView } from '../components/GifCreateView';
 import { getTimeString } from '../util/TimeTools';
 import { logger } from '../util/Logger';
-import { AppRouter, DynamicsRouter } from 'routermodule';
 import { CustomLoadingDialog } from '../components/CustomLoadingDialog';
 
 const WINDOW_SYSTEM_BAR: Array<'status' | 'navigation'> = ['navigation', 'status'];
@@ -30,38 +29,33 @@ const WINDOW_SYSTEM_BAR: Array<'status' | 'navigation'> = ['navigation', 'status
 /**
  * 视频播放页面
  */
-@AppRouter({ name: "videocreategif/VideoPlayPage", hasParam: true})
 @Component
 export struct VideoPlayPage {
-
-  @State ratio: number = 1.0;                           // 视频宽高比
-  @State isPlaying: boolean = false;                    // 是否播放状态
-  @State currentTime: number = 0;                       // 当前播放时间
-  @State totalDuration: number = 0;                     // 视频总时长
+  @State ratio: number = 1.0; // 视频宽高比
+  @State isPlaying: boolean = false; // 是否播放状态
+  @State currentTime: number = 0; // 当前播放时间
+  @State totalDuration: number = 0; // 视频总时长
   @State isShowSelectGifTimeFrameView: boolean = false; // 是否显示选择gif时间段的组件
-  @State isShowGifCreateView: boolean = false;          // 是否显示创建gif的组件
-  @State videoPlayEvent: number = 0;                    // 启动视频播放事件
-
+  @State isShowGifCreateView: boolean = false; // 是否显示创建gif的组件
+  @State videoPlayEvent: number = 0; // 启动视频播放事件
   private xComponentController: XComponentController = new XComponentController();
   private surfaceId: string = '';
   private avPlayer?: media.AVPlayer;
-  private isCreate: boolean = false;        // 视频播放器是否被创建
-
-  private srcFilePath: string = '';     // 视频文件路径
-  private maxTime = 10;                 // 可截取视频的最大间隔，单位秒
-  private minTime = 5;                  // 可截取视频的最小间隔，单位秒
-  private startTime: number = 0;        // 可截取视频的起始时间，单位毫秒
-  private endTime: number = 0;          // 可截取视频的结束时间，单位毫秒
+  private isCreate: boolean = false; // 视频播放器是否被创建
+  private srcFilePath: string = ''; // 视频文件路径
+  private maxTime = 10; // 可截取视频的最大间隔，单位秒
+  private minTime = 5; // 可截取视频的最小间隔，单位秒
+  private startTime: number = 0; // 可截取视频的起始时间，单位毫秒
+  private endTime: number = 0; // 可截取视频的结束时间，单位毫秒
   private currentStartTime: number = 0; // 当前选中的起始时间，单位毫秒
-  private currentEndTime: number = 0;   // 当前选中的结束时间，单位毫秒
-  private videoWidth: number = 1;       // 视频的宽度
-  private videoHeight: number = 1;      // 视频的高度
-  private url: string = '';             // 视频url
-
-  private createGifStartTime: number = 0;    // 创建gif的视频开始时间，单位毫秒
-  private createGifEndTime: number = 0;      // 创建gif的视频结束时间，单位毫秒
-  private createGifSrc: string = '';         // 创建gif的视频文件路径
-
+  private currentEndTime: number = 0; // 当前选中的结束时间，单位毫秒
+  private videoWidth: number = 1; // 视频的宽度
+  private videoHeight: number = 1; // 视频的高度
+  private url: string = ''; // 视频url
+  private createGifStartTime: number = 0; // 创建gif的视频开始时间，单位毫秒
+  private createGifEndTime: number = 0; // 创建gif的视频结束时间，单位毫秒
+  private createGifSrc: string = ''; // 创建gif的视频文件路径
+  @Consume('navPathStack') navPathStack: NavPathStack;
   dialogController: CustomDialogController = new CustomDialogController({
     builder: CustomLoadingDialog({
       content: $r('app.string.video_create_gif_loading')
@@ -82,43 +76,43 @@ export struct VideoPlayPage {
           type: XComponentType.SURFACE,
           controller: this.xComponentController
         })
-        .onLoad(async () => {
-          this.surfaceId = this.xComponentController.getXComponentSurfaceId();
-          this.avPlayer = await media.createAVPlayer();
-          this.isCreate = true;
-          this.setAVPlayerCallback(this.avPlayer);
+          .onLoad(async () => {
+            this.surfaceId = this.xComponentController.getXComponentSurfaceId();
+            this.avPlayer = await media.createAVPlayer();
+            this.isCreate = true;
+            this.setAVPlayerCallback(this.avPlayer);
 
-          // 根据url的结构判断url是本地路径还是线上地址，线上地址会使用边缓存边播放的策略
-          if (this.url.startsWith(getContext().filesDir)) {
-            this.srcFilePath = this.url;
-            let file = await fs.open(this.url);
-            this.avPlayer.url = `fd://${file.fd}`;
-          } else {
-            let that = this;
+            // 根据url的结构判断url是本地路径还是线上地址，线上地址会使用边缓存边播放的策略
+            if (this.url.startsWith(getContext().filesDir)) {
+              this.srcFilePath = this.url;
+              let file = await fs.open(this.url);
+              this.avPlayer.url = `fd://${file.fd}`;
+            } else {
+              let that = this;
 
-            class MyCacheListener implements CacheListener {
-              onCacheAvailable(cacheFilePath: string, url: string, percentsAvailable: number): void {
-                AppStorage.setOrCreate('currentCachePercent', percentsAvailable);
-                if (!that.srcFilePath) {
-                  // 记录缓存文件的本地路径
-                  that.srcFilePath = cacheFilePath;
+              class MyCacheListener implements CacheListener {
+                onCacheAvailable(cacheFilePath: string, url: string, percentsAvailable: number): void {
+                  AppStorage.setOrCreate('currentCachePercent', percentsAvailable);
+                  if (!that.srcFilePath) {
+                    // 记录缓存文件的本地路径
+                    that.srcFilePath = cacheFilePath;
+                  }
                 }
               }
-            }
 
-            GlobalProxyServer?.getInstance()?.getServer()?.registerCacheListener(new MyCacheListener(), this.url);
+              GlobalProxyServer?.getInstance()?.getServer()?.registerCacheListener(new MyCacheListener(), this.url);
 
-            let proxyUrl: string | undefined =
-              await GlobalProxyServer?.getInstance()?.getServer()?.getProxyUrl(this.url);
-            if (proxyUrl.startsWith(getContext().cacheDir)) {
-              this.srcFilePath = proxyUrl;
-              const file = fs.openSync(this.srcFilePath, fs.OpenMode.READ_ONLY);
-              proxyUrl = `fd://${file.fd}`;
+              let proxyUrl: string | undefined =
+                await GlobalProxyServer?.getInstance()?.getServer()?.getProxyUrl(this.url);
+              if (proxyUrl.startsWith(getContext().cacheDir)) {
+                this.srcFilePath = proxyUrl;
+                const file = fs.openSync(this.srcFilePath, fs.OpenMode.READ_ONLY);
+                proxyUrl = `fd://${file.fd}`;
+              }
+              this.avPlayer.url = proxyUrl;
             }
-            this.avPlayer.url = proxyUrl;
-          }
-        })
-        .aspectRatio(this.ratio)
+          })
+          .aspectRatio(this.ratio)
       }
       .width($r('app.string.video_create_gif_full_width'))
       .height($r('app.string.video_create_gif_full_width'))
@@ -126,11 +120,11 @@ export struct VideoPlayPage {
       .alignItems(VerticalAlign.Center)
       .backgroundColor(Color.Black)
       .alignRules({
-        top: {anchor: "__container__", align: VerticalAlign.Top},
-        left: {anchor: "__container__", align: HorizontalAlign.Start}
+        top: { anchor: "__container__", align: VerticalAlign.Top },
+        left: { anchor: "__container__", align: HorizontalAlign.Start }
       })
       .id('video_x_component')
-      .enabled(this.isPlaying)   // 这里设置enabled是为了在自动化测试中判断视频是否可以播放。移除设置enabled对功能无影响。
+      .enabled(this.isPlaying) // 这里设置enabled是为了在自动化测试中判断视频是否可以播放。移除设置enabled对功能无影响。
 
       // 返回按钮
       Image($r("app.media.video_create_gif_back"))
@@ -149,14 +143,14 @@ export struct VideoPlayPage {
           left: $r('app.integer.video_create_gif_video_play_back_button_left_margin')
         })
         .onClick(() => {
-          DynamicsRouter.popAppRouter();
+          this.navPathStack.pop();
         })
         .id('video_play_back')
 
       Row() {
         // 播放按钮
         Image(this.isPlaying ? $r("app.media.video_create_gif_icon_play") :
-                  $r("app.media.video_create_gif_icon_pause"))
+        $r("app.media.video_create_gif_icon_pause"))
           .width($r('app.integer.video_create_gif_icon_play_width'))
           .height($r('app.integer.video_create_gif_icon_play_width'))
           .margin({
@@ -203,7 +197,8 @@ export struct VideoPlayPage {
         }
         .layoutWeight(1)
         .height($r('app.integer.video_create_gif_duration_row_height'))
-      }.alignRules({
+      }
+      .alignRules({
         bottom: { anchor: "__container__", align: VerticalAlign.Bottom },
         left: { anchor: "__container__", align: HorizontalAlign.Start }
       })
@@ -214,11 +209,12 @@ export struct VideoPlayPage {
       .padding({
         left: $r('app.integer.video_create_gif_video_play_time_bar_left_and_right_padding'),
         right: $r('app.integer.video_create_gif_video_play_time_bar_left_and_right_padding')
-      }).visibility(!this.isShowSelectGifTimeFrameView ? Visibility.Visible : Visibility.Hidden)
+      })
+      .visibility(!this.isShowSelectGifTimeFrameView ? Visibility.Visible : Visibility.Hidden)
 
       // 截取gif的按钮，当显示SelectGifTimeFrameView时该按钮隐藏
       if (!this.isShowSelectGifTimeFrameView) {
-        Button("gif", { type: ButtonType.Normal})
+        Button("gif", { type: ButtonType.Normal })
           .fontSize($r('app.integer.video_create_gif_middle_font_size'))
           .fontColor(Color.White)
           .backgroundColor($r('app.color.video_create_gif_button_background_color'))
@@ -299,8 +295,8 @@ export struct VideoPlayPage {
           .width($r('app.string.video_create_gif_full_width'))
           .height($r('app.string.video_create_gif_full_width'))
           .alignRules({
-            top: {anchor: "__container__", align: VerticalAlign.Top},
-            left: {anchor: "__container__", align: HorizontalAlign.Start}
+            top: { anchor: "__container__", align: VerticalAlign.Top },
+            left: { anchor: "__container__", align: HorizontalAlign.Start }
           })
       }
     }
@@ -311,7 +307,7 @@ export struct VideoPlayPage {
   aboutToAppear(): void {
     this.changeOrientation(true);
 
-    this.url = DynamicsRouter.navPathStack.getParamByName("videocreategif/VideoPlayPage")[0] as string;
+    this.url = this.navPathStack.getParamByName("VideoPlayPage")[0] as string;
 
     // 初始化代理服务器
     if (!this.url.startsWith(getContext().filesDir)) {
@@ -366,7 +362,7 @@ export struct VideoPlayPage {
     }
 
     let currentPrevTime = playTime;
-    if (this.currentTime ===  this.avPlayer!.duration) {
+    if (this.currentTime === this.avPlayer!.duration) {
       currentPrevTime = this.avPlayer!.duration - 5 * 1000;
       if (currentPrevTime < 0) {
         currentPrevTime = 0;
@@ -389,13 +385,13 @@ export struct VideoPlayPage {
    * @param avPlayer
    */
   setAVPlayerCallback(avPlayer: media.AVPlayer) {
-    avPlayer.on('videoSizeChange', (width: number, height:number) => {
+    avPlayer.on('videoSizeChange', (width: number, height: number) => {
       this.videoWidth = width;
       this.videoHeight = height;
       this.ratio = width * (1.0) / height;
     })
 
-    avPlayer.on('timeUpdate', (time:number) => {
+    avPlayer.on('timeUpdate', (time: number) => {
       this.currentTime = time;
     })
 
