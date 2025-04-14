@@ -12,34 +12,51 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { AppRouter, DynamicsRouter } from 'routermodule/Index';
+import { ReuseFramePage } from './ReuseFramePage';
+import { ReusePage } from './ReusePage';
 
-@AppRouter({ name: "highlyloadedcomponentrender/MainPage" })
 @Component
 export struct MainPage {
-  build() {
-    Column({space:30}) {
+  @Provide('navPathStack') navPathStack: NavPathStack = new NavPathStack();
 
-      Button('普通列表数据加载')
-        .width('90%')
-        .backgroundColor(Color.Blue)
-        .fontColor(Color.White)
-        .onClick(()=>{
-          DynamicsRouter.pushUri('highlyloadedcomponentrender/ReusePage');
-        })
-
-      Button('通过DisplaySync优化列表数据加载')
-        .width('90%')
-        .backgroundColor(Color.Blue)
-        .fontColor(Color.White)
-        .onClick(()=>{
-          DynamicsRouter.pushUri('highlyloadedcomponentrender/ReuseFramePage');
-        })
-
+  @Builder
+  buildMap(name: string, param?: ESObject) {
+    NavDestination(){
+      if(name==='normal'){
+        ReusePage()
+      }
+      if(name==='displaySync'){
+        ReuseFramePage()
+      }
     }
-    .alignItems(HorizontalAlign.Center)
-    .padding({
-      top: 20
-    })
+  }
+
+  build() {
+    Navigation(this.navPathStack) {
+      Column({ space: 30 }) {
+
+        Button('普通列表数据加载')
+          .width('90%')
+          .backgroundColor(Color.Blue)
+          .fontColor(Color.White)
+          .onClick(() => {
+            this.navPathStack.pushPath({name:'normal'});
+          })
+
+        Button('通过DisplaySync优化列表数据加载')
+          .width('90%')
+          .backgroundColor(Color.Blue)
+          .fontColor(Color.White)
+          .onClick(() => {
+            this.navPathStack.pushPath({name:'displaySync'})
+          })
+
+      }
+      .alignItems(HorizontalAlign.Center)
+      .padding({
+        top: 20
+      })
+    }.navDestination(this.buildMap)
+
   }
 }

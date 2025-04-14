@@ -17,7 +17,7 @@ import { avSession as AVSessionManager } from '@kit.AVSessionKit';
 import { promptAction } from '@kit.ArkUI';
 import { Context } from '@kit.AbilityKit';
 
-import { logger } from 'utils';
+import { logger } from '../utils/Logger';
 
 import CommonConstants from '../common/constants/CommonConstants';
 import { AVPlayerModel } from '../model/AVPlayerModel';

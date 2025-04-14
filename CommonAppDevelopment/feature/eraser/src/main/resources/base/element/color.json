@@ -19,6 +19,14 @@
     {
       "name": "eraser_top_button_disabled_color",
       "value": "#55FFFFFF"
+    },
+    {
+      "name": "ohos_id_color_background",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "ohos_id_color_foreground",
+      "value": "#000000"
     }
   ]
 }

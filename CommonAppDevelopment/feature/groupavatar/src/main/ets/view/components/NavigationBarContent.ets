@@ -12,7 +12,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { DynamicsRouter } from 'routermodule';
 
 /**
  * 顶部导航栏
@@ -22,6 +21,7 @@ export struct NavigationBarContent {
   @State title: ResourceStr = '';
   @State isMenu: boolean = true;
   @State isSearch: boolean = true;
+  @Consume('navPathStack') navPathStack: NavPathStack;
 
   // 菜单组件
   @Builder
@@ -32,7 +32,7 @@ export struct NavigationBarContent {
         content: $r('app.string.group_avatar_menu_title_session')
       })
         .onClick(() => {
-          DynamicsRouter.pushUri('groupavatar/GroupAvatarAddPage');
+          this.navPathStack.pushPath({ name: 'GroupAvatarAddPage' });
         })
       MenuItem({
         startIcon: $r("app.media.group_avatar_contacts_addcontact_filled"),
@@ -64,7 +64,7 @@ export struct NavigationBarContent {
           .width($r('app.integer.group_avatar_navigation_icon_size'))
           .height($r('app.integer.group_avatar_navigation_icon_size'))
           .onClick(() => {
-            DynamicsRouter.popAppRouter();
+            this.navPathStack.pop();
           })
       }.width($r('app.integer.group_avatar_navigation_icon_column_width'))
 

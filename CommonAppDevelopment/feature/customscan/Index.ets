@@ -13,4 +13,6 @@
  * limitations under the License.
  */
 
+export { CustomScanPage } from './src/main/ets/pages/CustomScanPage';
+
 export * from './src/main/ets/generated/RouterBuilder';

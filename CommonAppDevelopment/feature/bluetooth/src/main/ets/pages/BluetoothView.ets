@@ -13,29 +13,53 @@
  * limitations under the License.
  */
 
-import { AppRouter, DynamicsRouter } from 'routermodule';
+import { BluetoothAdvertiser } from './BluetoothAdvertiser';
+import { BluetoothClient } from './BluetoothClient';
+import { HeartRate } from './HeartRate';
 
-@AppRouter({ name: "bluetooth/BluetoothView" })
+
 @Component
 export struct BluetoothView {
-  build() {
-    Column() {
-      Button($r('app.string.ble_btn_client_page'))
-        .id('btn_ble_client')
-        .onClick((event: ClickEvent) => {
-          DynamicsRouter.pushUri('bluetooth/BluetoothClient');
-        })
-        .width('50%')
+  @Provide('navPathStack')navPathStack: NavPathStack = new NavPathStack();
 
-      Button($r('app.string.ble_btn_server_page'))
-        .id('btn_ble_server')
-        .onClick((event: ClickEvent) => {
-          DynamicsRouter.pushUri('bluetooth/BluetoothAdvertiser');
-        })
-        .width('50%')
+  @Builder
+  buildMap(name: string, params?: ESObject) {
+    NavDestination() {
+      if (name === 'BluetoothClient') {
+        BluetoothClient()
+      }
+      if (name === 'BluetoothAdvertiser') {
+        BluetoothAdvertiser()
+      }
+      if(name==='HeartRate'){
+        HeartRate()
+      }
     }
-    .height('100%')
-    .width('100%')
-    .justifyContent(FlexAlign.SpaceAround)
+  }
+
+  build() {
+    Navigation(this.navPathStack) {
+      Column() {
+        Button($r('app.string.ble_btn_client_page'))
+          .id('btn_ble_client')
+          .onClick((event: ClickEvent) => {
+            this.navPathStack.pushPath({ name: 'BluetoothClient' });
+          })
+          .width('50%')
+
+        Button($r('app.string.ble_btn_server_page'))
+          .id('btn_ble_server')
+          .onClick((event: ClickEvent) => {
+            this.navPathStack.pushPath({ name: 'BluetoothAdvertiser' });
+          })
+          .width('50%')
+      }
+      .height('100%')
+      .width('100%')
+      .justifyContent(FlexAlign.SpaceAround)
+    }
+    .navDestination(this.buildMap)
+    .hideBackButton(true)
+
   }
 }

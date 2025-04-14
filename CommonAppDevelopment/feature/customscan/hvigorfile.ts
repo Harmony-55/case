@@ -17,7 +17,7 @@ import { harTasks } from '@ohos/hvigor-ohos-plugin';
 import { PluginConfig, etsGeneratorPlugin } from '@app/ets-generator';
 
 const config: PluginConfig = {
-    scanFiles: ["src/main/ets/pages/CustomScanPage"],
+    scanFiles: ["src/main/ets/FeatureComponent"],
 }
 export default {
     system: harTasks,  /* Built-in plugin of Hvigor. It cannot be modified. */

@@ -34,14 +34,12 @@
  * 13.从缓存栈cacheStack中取出栈顶的pixelMap，重新放入历史记录栈pixelMapHistory中，刷新currentImageNode节点恢复上次撤销之前的状态。
  */
 
-import { AppRouter } from 'routermodule';
 import { componentSnapshot } from '@kit.ArkUI';
 import { Constants } from '../constants/Contants';
 import { drawing } from '@kit.ArkGraphics2D';
 import { image } from '@kit.ImageKit';
 import { MyImageRenderNode, MyNodeController, MyRenderNode } from '../model/RenderNodeModel';
 
-@AppRouter({ name: 'eraser/EraserMainPage' })
 @Component
 export struct EraserMainPage {
   @State isClear: boolean = false; // 标记是否选中橡皮擦
@@ -140,8 +138,7 @@ export struct EraserMainPage {
         ForEach(this.lineStrokeWidths, (strokeWidth: number) => {
           Circle({ width: px2vp(strokeWidth), height: px2vp(strokeWidth) })
             .fill(strokeWidth === this.currentLineStrokeWidth ? $r('app.color.eraser_selected_color') :
-            $r('app.color.eraser_unselected_color'))
-            // 为了避免线宽较小时无法点击，扩大触摸热区
+            $r('app.color.eraser_unselected_color'))// 为了避免线宽较小时无法点击，扩大触摸热区
             .responseRegion(this.getResponRegion(px2vp(strokeWidth), Constants.THRESHOLD))
             .onClick(() => {
               // 点击切换选中的线宽
@@ -182,35 +179,38 @@ export struct EraserMainPage {
           this.nodeContainerHeight = px2vp(event.contentHeight);
         }
       })
-    NodeContainer(this.myNodeController)
-      .width(this.nodeContainerWidth)
-      .height(this.nodeContainerHeight)
-      .alignRules({
-        top: { anchor: Constants.TOP_BUTTON_LINE_ID, align: VerticalAlign.Bottom },
-        middle: { anchor: Constants.CONTAINER_ID, align: HorizontalAlign.Center },
-        bottom: { anchor: Constants.BOTTOM_PEN_SHAPE_ID, align: VerticalAlign.Top }
-      })// TODO: 知识点：NodeContainer设置属性blendMode(BlendMode.SRC_OVER, BlendApplyType.OFFSCREEN)创建一个离屏画布，NodeContainer的子节点进行颜色混合时将基于该画布进行混合
-      .blendMode(BlendMode.SRC_OVER, BlendApplyType.OFFSCREEN)
-      .id(Constants.NODE_CONTAINER_ID)// TODO: 性能知识点: onTouch是系统高频回调函数，避免在函数中进行冗余或耗时操作，例如应该减少或避免在函数打印日志，会有较大的性能损耗。
-      .onTouch((event: TouchEvent) => {
-        this.onTouchEvent(event);
-      })
-      .onAppear(() => {
-        // NodeContainer组件挂载完成后初始化一个MyImageRenderNode节点添加到根节点上
-        if (this.currentImageNode === null) {
-          // 创建一个MyImageRenderNode对象
-          const newNode = new MyImageRenderNode();
-          // 定义newNode的大小和位置，位置从组件NodeContainer的左上角(0,0)坐标开始，大小为NodeContainer的宽高
-          newNode.frame = {
-            x: 0,
-            y: 0,
-            width: this.nodeContainerWidth,
-            height: this.nodeContainerHeight
-          };
-          this.currentImageNode = newNode;
-          this.myNodeController.addNode(this.currentImageNode);
-        }
-      })
+    if (this.nodeContainerWidth > 0 && this.nodeContainerHeight > 0) {
+      NodeContainer(this.myNodeController)
+        .width(this.nodeContainerWidth)
+        .height(this.nodeContainerHeight)
+        .alignRules({
+          top: { anchor: Constants.TOP_BUTTON_LINE_ID, align: VerticalAlign.Bottom },
+          middle: { anchor: Constants.CONTAINER_ID, align: HorizontalAlign.Center },
+          bottom: { anchor: Constants.BOTTOM_PEN_SHAPE_ID, align: VerticalAlign.Top }
+        })// TODO: 知识点：NodeContainer设置属性blendMode(BlendMode.SRC_OVER, BlendApplyType.OFFSCREEN)创建一个离屏画布，NodeContainer的子节点进行颜色混合时将基于该画布进行混合
+        .blendMode(BlendMode.SRC_OVER, BlendApplyType.OFFSCREEN)
+        .id(Constants.NODE_CONTAINER_ID)// TODO: 性能知识点: onTouch是系统高频回调函数，避免在函数中进行冗余或耗时操作，例如应该减少或避免在函数打印日志，会有较大的性能损耗。
+        .onTouch((event: TouchEvent) => {
+          this.onTouchEvent(event);
+        })
+        .onAppear(() => {
+          // NodeContainer组件挂载完成后初始化一个MyImageRenderNode节点添加到根节点上
+          if (this.currentImageNode === null) {
+            // 创建一个MyImageRenderNode对象
+            const newNode = new MyImageRenderNode();
+            // 定义newNode的大小和位置，位置从组件NodeContainer的左上角(0,0)坐标开始，大小为NodeContainer的宽高
+            newNode.frame = {
+              x: 0,
+              y: 0,
+              width: this.nodeContainerWidth,
+              height: this.nodeContainerHeight
+            };
+            this.currentImageNode = newNode;
+            this.myNodeController.addNode(this.currentImageNode);
+          }
+        })
+    }
+
   }
 
   build() {
@@ -265,7 +265,6 @@ export struct EraserMainPage {
     switch (event.type) {
       case TouchType.Down: {
         // 初次绘制时创建一个新的MyRenderNode对象，用于记录和绘制手指移动的路径，后续绘制时在已创建的currentNodeDraw中重新添加路径
-        let newNode: MyRenderNode;
         if (this.currentNodeDraw !== null) {
           this.currentNodeDraw.path.moveTo(positionX, positionY);
         } else {

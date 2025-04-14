@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import { logger } from "utils";
+import { logger } from "./Logger";
 
 export function funcDelayer(func: Function, time: number): void {
   let timerId = setTimeout(() => {

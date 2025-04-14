@@ -17,8 +17,7 @@ import { harTasks } from '@ohos/hvigor-ohos-plugin';
 import { PluginConfig, etsGeneratorPlugin } from '@app/ets-generator';
 
 const config: PluginConfig = {
-  scanFiles: ["src/main/ets/pages/BluetoothView", "src/main/ets/pages/HeartRate",
-    "src/main/ets/pages/BluetoothAdvertiser", "src/main/ets/pages/BluetoothClient"],
+  scanFiles: ["src/main/ets/FeatureComponent"],
 }
 
 export default {

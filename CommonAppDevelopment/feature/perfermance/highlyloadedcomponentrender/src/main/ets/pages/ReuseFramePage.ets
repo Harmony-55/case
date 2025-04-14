@@ -17,7 +17,6 @@ import { dateToLunar, getMonthDate } from './GetDate';
 import hiTraceMeter from '@ohos.hiTraceMeter';
 import { displaySync } from '@kit.ArkGraphics2D';
 import { Month, MonthDataSource } from './MonthDataSource';
-import { AppRouter } from 'routermodule/Index';
 
 const MONDAY = '一';
 const TUESDAY = '二';
@@ -34,7 +33,6 @@ const YEAR: string = '年';
  * 组件复用时，不是一次性放入整个月份的数据，而是将一个月的数据拆分成多份，然后通过DisplaySync的帧回调，每一帧处理一份数据，减少每帧绘制的组件数量，避免掉帧现象的发生
  */
 
-@AppRouter({ name: "highlyloadedcomponentrender/ReuseFramePage" })
 @Component
 export struct ReuseFramePage {
   @State contentData: MonthDataSource = new MonthDataSource(); // 列表数据

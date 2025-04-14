@@ -11,6 +11,14 @@
     {
       "name": "eraser_eraser_text",
       "value": "橡皮擦"
+    },
+    {
+      "name": "ohos_id_card_padding_start",
+      "value": "12"
+    },
+    {
+      "name": "ohos_id_text_size_body1",
+      "value": "14"
     }
   ]
 }

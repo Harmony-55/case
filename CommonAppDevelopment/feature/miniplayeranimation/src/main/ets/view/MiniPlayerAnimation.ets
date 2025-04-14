@@ -21,7 +21,6 @@ import display from '@ohos.display'; // 屏幕属性模块。本例用于获取�
 import window from '@ohos.window'; // 窗口模块。本例用于获取屏幕中顶部和底部非安全区域高度。
 import common from '@ohos.app.ability.common';
 import animator, { AnimatorResult } from '@ohos.animator'; // 动画模块
-import { AppRouter, DynamicsRouter } from 'routermodule/Index';
 import { emitter } from '@kit.BasicServicesKit';
 
 /**
@@ -46,7 +45,6 @@ import { emitter } from '@kit.BasicServicesKit';
 
 const context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
 
-@AppRouter({ name: "miniplayeranimation/MiniPlayerAnimation" })
 @Component
 export struct MiniPlayerAnimation {
   // 动画相关参数类
@@ -148,7 +146,7 @@ export struct MiniPlayerAnimation {
             this.animatorObject.play();
             this.animationData.isAnimating = true;
           } else {
-            DynamicsRouter.popAppRouter();
+            emitter.emit({ eventId: 100, priority: 0 }, {});
           }
         }
       }

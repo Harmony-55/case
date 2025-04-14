@@ -15,7 +15,8 @@
 import { SearchComponent } from 'searchcomponent/Index';
 import { DynamicsRouter, FoldableRouter, NavMode } from 'routermodule/Index';
 import { FunctionalScenes, SceneModuleInfo } from 'functionalscenes/Index';
-import { createNWeb, GlobalStateDialog, GlobalStateDialogManager } from 'utils/Index';
+import { createNWeb } from 'utils/Index';
+import { GlobalStateDialog, GlobalStateDialogManager } from 'shortvideo/Index';
 import { waterFlowData } from '../data/WaterFlowData';
 import { HelperView } from '../view/HelperView';
 import { HomePageSwiper } from '../view/HomePageSwiper';
@@ -31,35 +32,36 @@ const CANCEL_ROUTE_TITLE: string[] =
   ['mediafullscreen/MediaFullScreen', 'fitfordarkmode/FitForDarkMode',
     'foldablescreencases/MusicPlayerPage', 'pageflip/PageFlip',
     'secondfloorloadanimation/SecondFloorLoadAnimation', 'diggingholescreen/DiggingHoleScreen',
-    'dynamicattributes/ShoppingCart', 'dynamicattributes/Details',
-    'bottomdrawerslidecase/BottomDrawerSlideComponent', 'danmakuplayer/DanmakuVideoDemo',
+    'dynamicattributes/ShoppingCartComponent', 'dynamicattributes/Details',
+    'bottomdrawerslidecase/BottomDrawerSlideComponent', 'danmakuplayer/DanmakuVideoDemoComponent',
     'effectKit/MainPage', 'videoscreendirectionswitching/VideoScreenDirectionSwitching',
     'operaterdbintaskpool/OperateRDBInTaskPoolComponent', 'videolistautoplay/VideoListAutoplay',
     'imagecompression/ImageCompression', 'statusbaranimation/StatusBarAnimation',
-    'statusbaranimation/StatusBarAnimation', 'collapsemenu/ArticleWebComponent', 'groupavatar/GroupAvatarMainPage',
-    'groupavatar/GroupAvatarAddPage', 'immersive/ImmersiveView',
-    'containernestedslide/NewsDetailPageComponent', 'videocreategif/VideoPlayPage',
-    'multiplescreening/MultipleScreening', 'encapsulationdialog/DialogExample', 'videotrimmer/VideoDetail',
-    'videotrimmer/VideoUpload', 'clickanimation/ClickAnimationPage', 'shortvideo/ShortVideo', 'toolbox/ToolBoxComponent']; // 取消相关页面路由标题的路由信息
+    'statusbaranimation/StatusBarAnimation', 'collapsemenu/ArticleWebComponent', 'groupavatar/GroupAvatarMainPageComponent', 'immersive/ImmersiveView',
+    'containernestedslide/NewsDetailPageComponent', 'multiplescreening/MultipleScreening', 'encapsulationdialog/DialogExample', 'videotrimmer/VideoDetail',
+    'videotrimmer/VideoUpload', 'clickanimation/ClickAnimationPage', 'shortvideo/ShortVideoComponent',
+    'toolbox/ToolBoxComponent']; // 取消相关页面路由标题的路由信息
 
-const NO_NEED_PULL_UP_KEYBOARD: string[] = ['miniplayeranimation/MiniPlayerAnimation']; // 不需要拉起键盘，取消相关页面路由标题的路由信息
+const NO_NEED_PULL_UP_KEYBOARD: string[] =
+  ['miniplayeranimation/MiniPlayerAnimationComponent']; // 不需要拉起键盘，取消相关页面路由标题的路由信息
 
 export const FULL_SCREEN_ROUTE = ['foldablescreencases/MusicPlayerPage', 'mediafullscreen/MediaFullScreen',
-  'multimodaltransion/HalfModalWindow', 'customscan/CustomScanPage', 'videocache/VideoCacheView',
-  'videoscreendirectionswitching/VideoScreenDirectionSwitching', 'collapsemenu/ArticleWebComponent',
-  'bluetooth/HeartRate', 'videocreategif/VideoPlayPage', "sharebutton/MockSharePage"]; // 折叠屏展开时需要全屏的路由信息
+  'multimodaltransion/HalfModalWindow', 'customscan/CustomScanPageComponent', 'videocache/VideoCacheView',
+  'videoscreendirectionswitching/VideoScreenDirectionSwitching', 'collapsemenu/ArticleWebComponent', "sharebutton/MockSharePage",
+  "videocreategif/VideoCreateGifView"]; // 折叠屏展开时需要全屏的路由信息
 
-const FULL_SCREEN_COMPONENT: string[] = ['danmakuplayer/DanmakuVideoDemo', 'toolbox/ToolBoxComponent'];
+const FULL_SCREEN_COMPONENT: string[] = ['danmakuplayer/DanmakuVideoDemoComponent', 'toolbox/ToolBoxComponent'];
 
 const NEED_WINDOW_FULL_SCREEN: string[] =
-  ['pageflip/PageFlip', 'bottomdrawerslidecase/BottomDrawerSlideComponent', 'customscan/CustomScanPage',
+  ['pageflip/PageFlip', 'bottomdrawerslidecase/BottomDrawerSlideComponent', 'customscan/CustomScanPageComponent',
     'diggingholescreen/DiggingHoleScreen', 'effectKit/MainPage', 'immersive/ImmersiveView',
     'mediafullscreen/MediaFullScreen', 'secondfloorloadanimation/SecondFloorLoadAnimation',
     'statusbaranimation/StatusBarAnimation', 'videocreategif/VideoCreateGifView',
     'videoscreendirectionswitching/VideoScreenDirectionSwitching',
-    'miniplayeranimation/MiniPlayerAnimation', 'dynamicattributes/ShoppingCart','foldablescreencases/MusicPlayerPage',
+    'miniplayeranimation/MiniPlayerAnimationComponent', 'dynamicattributes/ShoppingCartComponent',
+    'foldablescreencases/MusicPlayerPage',
     'videotrimmer/VideoDetail', 'videotrimmer/VideoUpload', 'clickanimation/ClickAnimationPage',
-    'videoscreendirectionswitching/VideoScreenDirectionSwitching', 'shortvideo/ShortVideo']; // 需要设置窗口全屏的案例
+    'videoscreendirectionswitching/VideoScreenDirectionSwitching', 'shortvideo/ShortVideoComponent']; // 需要设置窗口全屏的案例
 
 const LAYOUT_WEIGHT: number = 1; // layoutWeight值
 let storage = LocalStorage.getShared(); // 从卡片处点击时获取的LocalStorage
@@ -97,16 +99,16 @@ struct EntryView {
   @StorageLink('currentBreakpoint') @Watch('onWindowSizeChange') currentBreakpoint: string = '';
   private readonly statusBarAnimation: string = 'statusbaranimation/StatusBarAnimation';
   private readonly pageFlipPage: string = 'pageflip/PageFlip';
-  private readonly miniPlayerAnimationPage: string = 'miniplayeranimation/MiniPlayerAnimation';
+  private readonly miniPlayerAnimationPage: string = 'miniplayeranimation/MiniPlayerAnimationComponent';
   private readonly bottomDrawerSlideCase: string = 'bottomdrawerslidecase/BottomDrawerSlideCase';
   private readonly loginPage: string = 'multimodaltransion/HalfModalWindow';
   private readonly sharePage: string = "sharebutton/MockSharePage";
-  private readonly navdestinationdialog: string = "navdestinationdialog/CommentDialog";
+  private readonly navdestinationdialog: string = "navdestinationdialog/NavDestinationDialogComponent";
   private readonly keyboardAvoid: string = 'keyboardavoid/KeyboardAvoidComponent';
   private readonly verifyCode: string = 'verifycode/VerifyCodeView';
   private readonly webPageSnapShot: string = 'webpagesnapshot/WebPageSnapshot';
   private readonly transitionAnimation: string = 'transitionanimation/TransitionAnimationComponent';
-  private readonly shortVideo: string = 'shortvideo/ShortVideo';
+  private readonly shortVideo: string = 'shortvideo/ShortVideoComponent';
   private screenW: number = px2vp(display.getDefaultDisplaySync().width);
   private readonly DEVICESIZE: number =
     600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
@@ -148,6 +150,13 @@ struct EntryView {
       if (params.data && params.data.navMode) {
         this.navMode = params.data.navMode;
       }
+    });
+    let backEvent: emitter.InnerEvent = {
+      eventId: 100
+    };
+    // 收到eventId为3的事件后执行回调函数
+    emitter.on(backEvent, (params) => {
+      DynamicsRouter.popAppRouter();
     });
     // 获取当前设备外部产品系列
     const marketNameInfo: string = deviceInfo.marketName;
@@ -378,8 +387,7 @@ struct EntryView {
       })
       .backgroundColor($r('app.color.main_background_color'))
       .hideTitleBar(true)
-    } else if (this.navdestinationdialog === name || this.sharePage === name) {
-      // navdestinationdialog需要设置成dialog
+    } else if (this.sharePage === name) {
       NavDestination() {
         // 根据模块名，获取WrappedBuilder对象，通过builder接口创建页面
         DynamicsRouter.getBuilder(name).builder(param);
@@ -462,6 +470,15 @@ struct EntryView {
           return true;
         } else if (name === this.transitionAnimation) {
           let innerEvent: emitter.InnerEvent = { eventId: 7 }
+          let eventData: emitter.EventData = {
+            data: {
+              "backPressed": true
+            }
+          }
+          emitter.emit(innerEvent, eventData);
+          return true;
+        } else if (this.navdestinationdialog === name) {
+          let innerEvent: emitter.InnerEvent = { eventId: 4 }
           let eventData: emitter.EventData = {
             data: {
               "backPressed": true

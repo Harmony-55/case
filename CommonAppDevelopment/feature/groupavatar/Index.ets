@@ -17,4 +17,8 @@ export { ImageCombination } from './src/main/ets/utils/ImageCombination';
 
 export { SnapShotModel } from './src/main/ets/model/SnapShotModel';
 
+export { GroupAvatarMainPage } from './src/main/ets/view/GroupAvatarMainPage';
+
+export { GroupAvatarAddPage } from './src/main/ets/view/GroupAvatarAddPage';
+
 export * from './src/main/ets/generated/RouterBuilder';

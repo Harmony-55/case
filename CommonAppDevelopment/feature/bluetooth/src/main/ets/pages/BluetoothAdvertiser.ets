@@ -26,7 +26,6 @@ import common from '@ohos.app.ability.common';
 import DurationConstants from '../constants/DurationConstants.ts';
 import Log from '../utils/Log';
 import MathUtils from '../utils/MathUtils';
-import { AppRouter } from 'routermodule';
 
 const TAG = '[Sample_AdvertiserBluetooth]';
 const MIN_HEART_RATE = 40; // 最小心率
@@ -55,7 +54,6 @@ function reqPermissionsFromUser(permissions: Array<Permissions>, context: common
   })
 }
 
-@AppRouter({ name: "bluetooth/BluetoothAdvertiser" })
 @Component
 export struct BluetoothAdvertiser {
   @StorageLink('deviceId') @Watch('onDeviceIdChange') deviceId: string = '';
