@@ -14,13 +14,11 @@
  */
 
 import { promptAction, window } from '@kit.ArkUI';
-import { AppRouter, DynamicsRouter } from 'routermodule/Index';
-import { TopTabContent } from '../model/DataModel';
-import { VIDEO_DATA, VideoBuilder } from '../model/DataModel';
+import { TopTabContent, VIDEO_DATA, VideoBuilder } from '../model/DataModel';
 import { VideoNew } from '../model/BasicDataSource';
 import { VideoComponent } from './VideoMask';
 import { VideoSwiper } from '../utils/VideoSwiper';
-import { GlobalStateDialogManager } from 'utils';
+import { GlobalStateDialogManager } from '../utils/GlobalStateDialog';
 import { emitter } from '@kit.BasicServicesKit';
 
 /**
@@ -68,7 +66,7 @@ import { emitter } from '@kit.BasicServicesKit';
  */
 
 
-@AppRouter({ name: "shortvideo/ShortVideo" })
+
 @Component
 export struct ShortVideo {
   @State statusHeight: number = 0; // 系统状态栏高度
@@ -95,7 +93,7 @@ export struct ShortVideo {
       } else {
         // 弹窗未打开时，退出当前页面
         //  TODO：需求：插件化时，需要将路由返回接口通过参数传入
-        DynamicsRouter.popAppRouter();
+        emitter.emit({ eventId: 100, priority: 0 }, {});
       }
     });
   }
@@ -222,6 +220,7 @@ export struct ShortVideo {
       .width('100%')
       .alignItems(VerticalAlign.Center)
       .justifyContent(FlexAlign.SpaceAround)
+
     }
     .width('100%')
     .height('100%')

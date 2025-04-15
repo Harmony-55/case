@@ -22,8 +22,7 @@ import {
   TextType
 } from '../common/AttributeModifier';
 import { BottomBar, ImageText } from '../common/CommonText';
-import { AppRouter, DynamicsRouter } from 'routermodule/Index';
-import { window } from '@kit.ArkUI';
+import { Details } from './Details';
 
 /*
  * 实现步骤：
@@ -35,10 +34,11 @@ import { window } from '@kit.ArkUI';
  * 2.使用方分别实现Image组件和Text组件的AttributeModifier接口实现类。
  * 3.使用方创建Image组件和Text组件的AttributeModifier接口实现类实例，并作为提供方自定义组件CustomImageText的入参传入。
  * */
-@AppRouter({ name: "dynamicattributes/ShoppingCart" })
+
 @Component
 export struct ShoppingCart {
   private data: MyDataSource = new MyDataSource();
+  @Provide('navPathStack') navPathStack: NavPathStack = new NavPathStack();
 
   aboutToAppear() {
     for (let i = 1; i <= 20; i++) {
@@ -46,43 +46,55 @@ export struct ShoppingCart {
     }
   }
 
-  build() {
-    Stack({ alignContent: Alignment.Bottom }) {
-      Column() {
-        Text($r('app.string.dynamicattributes_shopping_cart'))
-          .fontSize($r('app.float.dynamicattributes_float_20'))
-          .fontWeight(FontWeight.Bold)
-          .fontColor($r('sys.color.ohos_id_counter_title_font_color'))
-          .width($r('app.string.dynamicattributes_max_size'))
-          .height($r('app.float.dynamicattributes_float_50'))
-          .padding({ left: $r('app.float.dynamicattributes_float_20') })
-          .backgroundColor($r('sys.color.ohos_id_color_component_normal'))
-          .align(Alignment.Bottom)
-          .border({
-            width: { top: $r('app.float.dynamicattributes_float_1') },
-            color: { top: $r('sys.color.ohos_id_color_component_normal') },
-          })
-
-        List() {
-          // TODO：知识点：数据懒加载
-          LazyForEach(this.data, (item: string) => {
-            ListItem() {
-              ShoppingInfo({ item: item })
-            }
-          }, (item: string) => item)
-        }
-        .backgroundColor($r('sys.color.ohos_id_color_component_normal'))
-        .height($r('app.string.dynamicattributes_list_height'))
-        .padding({ bottom: $r('app.float.dynamicattributes_float_60') })
+  @Builder
+  buildMap(name: string, param?: ESObject) {
+    if (name === "detail") {
+      NavDestination() {
+        Details()
       }
-
-      BottomBar({
-        buttonModifier: new ButtonModifier(),
-        barModifier: new BarModifier(),
-        buttonName: $r('app.string.dynamicattributes_settlement')
-      })
     }
-    .height('100%')
+  }
+
+  build() {
+    Navigation(this.navPathStack) {
+      Stack({ alignContent: Alignment.Bottom }) {
+        Column() {
+          Text($r('app.string.dynamicattributes_shopping_cart'))
+            .fontSize($r('app.float.dynamicattributes_float_20'))
+            .fontWeight(FontWeight.Bold)
+            .fontColor($r('sys.color.ohos_id_counter_title_font_color'))
+            .width($r('app.string.dynamicattributes_max_size'))
+            .height($r('app.float.dynamicattributes_float_50'))
+            .padding({ left: $r('app.float.dynamicattributes_float_20') })
+            .backgroundColor($r('sys.color.ohos_id_color_component_normal'))
+            .align(Alignment.Bottom)
+            .border({
+              width: { top: $r('app.float.dynamicattributes_float_1') },
+              color: { top: $r('sys.color.ohos_id_color_component_normal') },
+            })
+
+          List() {
+            // TODO：知识点：数据懒加载
+            LazyForEach(this.data, (item: string) => {
+              ListItem() {
+                ShoppingInfo({ item: item })
+              }
+            }, (item: string) => item)
+          }
+          .backgroundColor($r('sys.color.ohos_id_color_component_normal'))
+          .height($r('app.string.dynamicattributes_list_height'))
+          .padding({ bottom: $r('app.float.dynamicattributes_float_60') })
+        }
+
+        BottomBar({
+          buttonModifier: new ButtonModifier(),
+          barModifier: new BarModifier(),
+          buttonName: $r('app.string.dynamicattributes_settlement')
+        })
+      }
+      .height('100%')
+    }.navDestination(this.buildMap)
+    .hideTitleBar(true)
   }
 }
 
@@ -95,6 +107,7 @@ struct ShoppingInfo {
   @State textThree: CommodityText = new CommodityText(TextType.TYPE_Three, 15);
   @State imageModifier: ImageModifier = new ImageModifier(100, 100);
   @State checkboxModifier: CheckboxModifier = new CheckboxModifier();
+  @Consume('navPathStack') navPathStack: NavPathStack
 
   build() {
     Column() {
@@ -132,7 +145,7 @@ struct ShoppingInfo {
       })
         .onClick(() => {
           // 动态路由跳转
-          DynamicsRouter.pushUri("dynamicattributes/Details");
+          this.navPathStack.pushPath({ name: "detail" })
         })
     }
     .padding($r('app.float.dynamicattributes_float_15'))

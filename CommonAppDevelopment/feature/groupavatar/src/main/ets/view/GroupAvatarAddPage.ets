@@ -17,8 +17,7 @@ import { NavigationBarContent } from './components/NavigationBarContent';
 import { PersonContent } from './components/PersonContent';
 import { image } from '@kit.ImageKit';
 import { PersonData, SessionData } from '../datasource/GroupAvatarModel';
-import { AppRouter, DynamicsRouter } from 'routermodule/Index';
-import { logger } from 'utils/src/main/ets/log/Logger';
+import { logger } from '../utils/Logger';
 import { PERSON_MSG } from '../datasource/DataSource';
 import { SnapShotModel } from '../model/SnapShotModel';
 
@@ -54,7 +53,6 @@ import { SnapShotModel } from '../model/SnapShotModel';
  *
  */
 
-@AppRouter({ name: 'groupavatar/GroupAvatarAddPage' })
 @Component
 export struct GroupAvatarAddPage {
   // 已选择的联系人群组
@@ -70,6 +68,7 @@ export struct GroupAvatarAddPage {
   // 个人信息
   personMsg: PersonData = PERSON_MSG;
   @StorageLink('avoidAreaTopToModule') avoidAreaTopToModule: number = 0;
+  @Consume('navPathStack') navPathStack: NavPathStack;
 
   build() {
     Stack() {
@@ -111,6 +110,7 @@ export struct GroupAvatarAddPage {
         .width($r('app.string.group_avatar_full_size'))
         .height(px2vp(this.avoidAreaTopToModule))
         .backgroundColor($r('app.color.group_avatar_navigation'))
+
         // 顶部导航栏
         NavigationBarContent({
           title: $r('app.string.group_avatar_add_page_title'),
@@ -189,7 +189,7 @@ export struct GroupAvatarAddPage {
                   // 关闭loading组件
                   this.isLoading = false;
                   // 返回会话首页
-                  DynamicsRouter.popAppRouter();
+                  this.navPathStack.pop();
                 } catch (error) {
                   if (error) {
                     logger.error(`the err is ${error.code},errMessage: ${error.message}`);

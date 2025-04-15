@@ -15,9 +15,7 @@
 
 import { dateToLunar, getMonthDate } from './GetDate';
 import hiTraceMeter from '@ohos.hiTraceMeter';
-import { displaySync } from '@kit.ArkGraphics2D';
 import { Month, MonthDataSource } from './MonthDataSource';
-import { AppRouter } from 'routermodule/Index';
 
 const MONDAY = '一';
 const TUESDAY = '二';
@@ -34,7 +32,6 @@ const YEAR: string = '年';
  * 通过组件复用，加载每个月份的数据，当数据量较多时，快速滑动到底部，会出现掉帧的情况。
  */
 
-@AppRouter({ name: "highlyloadedcomponentrender/ReusePage" })
 @Component
 export struct ReusePage {
   @State contentData: MonthDataSource = new MonthDataSource(); // 列表数据

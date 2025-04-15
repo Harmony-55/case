@@ -14,7 +14,7 @@
  */
 
 import { window } from '@kit.ArkUI';
-import { logger } from 'utils';
+import { logger } from '../common/util/Logger';
 
 /**
  * 窗口管理模型

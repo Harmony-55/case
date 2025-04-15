@@ -14,11 +14,11 @@
  */
 
 import { display, mediaquery } from '@kit.ArkUI';
-import { logger } from 'utils';
-import { DynamicsRouter } from 'routermodule/Index';
+import { logger } from '../utils/Logger';
 
 import CommonConstants from '../common/constants/CommonConstants';
 import { MusicPlayerViewModel } from '../viewmodel/MusicPlayViewModel';
+import { emitter } from '@kit.BasicServicesKit';
 
 /**
  * 播放器歌曲信息组件，包括歌名、歌手、歌曲封面、歌词
@@ -62,9 +62,9 @@ export struct MusicPlayerInfoComp {
   // 歌曲信息组件Flex布局方向
   @State curFlexDirection: FlexDirection = FlexDirection.Row;
   private screenW: number = px2vp(display.getDefaultDisplaySync().width);
-  private readonly DEVICESIZE: number = 600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
-  private callBack = async (curFoldStatus: display.FoldStatus) =>
-  {
+  private readonly DEVICESIZE: number =
+    600; // 依据Navigation的mode属性说明，如使用Auto，窗口宽度>=600vp时，采用Split模式显示；窗口宽度<600vp时，采用Stack模式显示。
+  private callBack = async (curFoldStatus: display.FoldStatus) => {
     // 同一个状态重复触发不做处理
     if (this.curFoldStatus === curFoldStatus) {
       return;
@@ -73,7 +73,6 @@ export struct MusicPlayerInfoComp {
     this.curFoldStatus = curFoldStatus;
     this.hideNavBar(this.curFoldStatus);
   }
-
 
   aboutToAppear(): void {
     // 初始化各组件样式
@@ -182,7 +181,7 @@ export struct MusicPlayerInfoComp {
         .width(CommonConstants.MUSIC_PLAYER_CTRL_BTN_SIZE_COMMON)
         .height(CommonConstants.MUSIC_PLAYER_CTRL_BTN_SIZE_COMMON)
         .onClick(() => {
-          DynamicsRouter.popAppRouter();
+          emitter.emit({ eventId: 100, priority: 0 }, {});
           this.navigationAnimation(false);
           if (display.isFoldable()) {
             display.off('foldStatusChange', this.callBack);

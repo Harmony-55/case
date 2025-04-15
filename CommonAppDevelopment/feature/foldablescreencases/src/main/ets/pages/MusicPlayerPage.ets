@@ -17,15 +17,13 @@ import { display, window } from '@kit.ArkUI';
 
 import CommonConstants from '../common/constants/CommonConstants';
 
-import { MusicModel } from '../model/MusicModel';
 import WindowModel from '../model/WindowModel';
 import { MusicPlayerViewModel } from '../viewmodel/MusicPlayViewModel';
 
 import { MusicPlayerCtrlComp } from '../components/MusicPlayerCtrlComp';
 import { MusicPlayerInfoComp } from '../components/MusicPlayerInfoComp';
 
-import { logger } from 'utils';
-import { AppRouter } from 'routermodule/Index';
+import { logger } from '../utils/Logger';
 
 /**
  * 音乐播放器页面
@@ -35,7 +33,6 @@ import { AppRouter } from 'routermodule/Index';
  * 3.折叠屏设备使用FolderStack容器组件实现，指定子组件在折叠屏悬停态，移到上屏的能力
  */
 
-@AppRouter({ name: "foldablescreencases/MusicPlayerPage" })
 @Component
 export struct MusicPlayerPage {
   // 窗口管理model

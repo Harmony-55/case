@@ -12,4 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+export { MusicPlayerPage } from './src/main/ets/pages/MusicPlayerPage';
+
 export * from './src/main/ets/generated/RouterBuilder';

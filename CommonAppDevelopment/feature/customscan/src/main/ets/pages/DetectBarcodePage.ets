@@ -1,6 +1,6 @@
 import { url } from '@kit.ArkTS';
 import { webview } from "@kit.ArkWeb";
-import { logger } from 'utils';
+import { logger } from '../common/util/Logger';
 import CommonConstants from '../common/constants/CommonConstants';
 import CustomScanViewModel from '../viewmodel/CustomScanViewModel';
 

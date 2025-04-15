@@ -51,6 +51,14 @@
     {
       "name": "shortvideo_upgrade_hot_width",
       "value": "66%"
+    },
+    {
+      "name": "ohos_global_state_dialog_sixty_percent",
+      "value": "60%"
+    },
+    {
+      "name": "ohos_global_state_dialog_hundred_percent",
+      "value": "100%"
     }
   ]
 }

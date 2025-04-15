@@ -15,7 +15,7 @@
 
 import { VideoBuilder } from '../model/DataModel';
 import { logger } from './Logger';
-import { GlobalStateDialogManager } from 'utils/Index';
+import { GlobalStateDialogManager } from '../utils/GlobalStateDialog';
 import { Constants } from '../constant/Contants';
 
 const TAG: string = 'VideoSection';

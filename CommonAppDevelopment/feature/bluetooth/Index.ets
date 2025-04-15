@@ -13,4 +13,6 @@
  * limitations under the License.
  */
 
+export { BluetoothView } from './src/main/ets/pages/BluetoothView';
+
 export * from './src/main/ets/generated/RouterBuilder';

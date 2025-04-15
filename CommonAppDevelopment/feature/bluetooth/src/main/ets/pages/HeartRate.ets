@@ -14,7 +14,6 @@
  */
 import display from '@ohos.display';
 import window from '@ohos.window';
-import { AppRouter, DynamicsRouter } from 'routermodule/Index';
 import bluetoothViewModel from '../viewmodel/BluetoothClientModel';
 import HeartRateGraph from '../uicomponents/HeartRateGraph';
 import Log from '../utils/Log';
@@ -30,7 +29,6 @@ const HEART_RATE_TOO_LOW = 50;
 const HEART_RATE_TOO_HIGH = 100;
 const HEIGHT_TOP_HELP = -64; // 隐藏顶部帮助栏
 
-@AppRouter({ name: "bluetooth/HeartRate" })
 @Component
 export struct HeartRate {
   @StorageLink('heartRate') @Watch('onHeartRate') heartRate: number = 0;
@@ -43,6 +41,8 @@ export struct HeartRate {
   @State heartRateAverage: number = 0;
   @State graphWidth: number = this.windowSize.width - vp2px(MARGIN_HORIZONTAL) * 2;
   @State graphHeight: number = this.windowSize.height - vp2px(HEIGHT_NAVIGATION_BAR) - vp2px(HEIGHT_TOP_ROW * 3);
+
+  @Consume('navPathStack') navPathStack: NavPathStack;
 
   /**
    * 心率变动事件
@@ -115,7 +115,7 @@ export struct HeartRate {
             bluetoothViewModel.disconnect();
             // 返回到主页竖屏显示
             await globalThis.setOrientation(window.Orientation.UNSPECIFIED);
-            DynamicsRouter.navPathStack.pop(true);
+            this.navPathStack.pop(true);
           }
         }]
       })

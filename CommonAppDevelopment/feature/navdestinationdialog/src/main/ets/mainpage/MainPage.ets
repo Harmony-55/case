@@ -13,10 +13,11 @@
  * limitations under the License.
  */
 
-import { DynamicsRouter, AppRouter } from 'routermodule/Index';
 import { showCaseOnly } from '../common/Utils';
 import Consts from '../common/Constants';
-import { logger } from 'utils/Index';
+import { logger } from '../utils/Logger';
+import { CommentDialog } from '../../../../Index';
+import { emitter } from '@kit.BasicServicesKit';
 
 /**
  * 实现思路：
@@ -27,14 +28,14 @@ import { logger } from 'utils/Index';
 
 const TAG: string = Consts.MAIN_PAGE_TAG;
 
-@AppRouter({ name: "navdestinationdialog/NavDestinationDialog" })
 @Component
 export struct NavDestinationDialog {
-  @LocalStorageLink('ndDialogHeight') ndDialogHeight: number = 0;
+  @State ndDialogHeight: number = 0;
   @LocalStorageLink('ndPageHeight') ndPageHeight: number = 0;
   @StorageProp('screenHeight') screenHeight: number = 0;
   @StorageProp('statusHeight') statusHeight: number = 0;
   @StorageProp('bottomHeight') bottomHeight: number = 0;
+  @Provide('navPathStack') navPathStack: NavPathStack = new NavPathStack();
 
   aboutToAppear() {
     // 计算窗口高度
@@ -42,14 +43,39 @@ export struct NavDestinationDialog {
     logger.debug(TAG, `window's height: ${this.ndPageHeight}vp`);
   }
 
+  @Builder
+  buildMap(name: string, param?: ESObject) {
+    NavDestination() {
+      CommentDialog({ndDialogHeight:this.ndDialogHeight})
+    }.mode(NavDestinationMode.DIALOG)
+    .hideTitleBar(true)
+    .onBackPressed(() => {
+      let innerEvent: emitter.InnerEvent = { eventId: 4 }
+      let eventData: emitter.EventData = {
+        data: {
+          "backPressed": true
+        }
+      }
+      emitter.emit(innerEvent, eventData);
+      return true;
+    })
+    .height('100%')
+  }
+
   build() {
-    Column() {
-      this.goodsItem()
+    Navigation(this.navPathStack) {
+      Column() {
+        this.goodsItem()
+      }
+      .width($r('app.string.navdialog_full_size'))
+      .height($r('app.string.navdialog_full_size'))
+      .backgroundColor(Color.Gray)
+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
     }
-    .width($r('app.string.navdialog_full_size'))
-    .height($r('app.string.navdialog_full_size'))
-    .backgroundColor(Color.Gray)
-    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
+    .navDestination(this.buildMap)
+    .hideTitleBar(true)
+    .hideBackButton(true)
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
   }
 
   @Builder
@@ -65,13 +91,12 @@ export struct NavDestinationDialog {
         animateTo({ duration: Consts.COMMENT_DIALOG_TRANS_DURATION, curve: Curve.Ease }, () => {
           this.ndDialogHeight = this.ndPageHeight * Consts.COMMENT_DIALOG_SCALE;
         })
-
-        DynamicsRouter.pushUri("navdestinationdialog/CommentDialog") // TODO: 新路由没有push方法
+        this.navPathStack.pushPath({ name: 'dialog' });
         logger.info(TAG, `open dialog`);
       })
     }
     .width($r('app.string.navdialog_full_size'))
-    .height(this.ndPageHeight - this.ndDialogHeight)
+    .height(this.ndPageHeight - this.ndDialogHeight + Consts.SHOP_BAR_HEIGHT)
     .justifyContent(FlexAlign.SpaceBetween)
   }
 
@@ -159,6 +184,6 @@ export struct NavDestinationDialog {
       right: $r('app.integer.navdialog_comment_padding')
     })
     .alignItems(VerticalAlign.Center)
-    .margin({ bottom: this.bottomHeight + 'px' })
+    .margin({ bottom: this.bottomHeight })
   }
 }

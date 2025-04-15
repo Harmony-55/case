@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 import { promptAction } from '@kit.ArkUI';
-import { GlobalStateDialogManager } from 'utils';
+import { GlobalStateDialogManager } from '../utils/GlobalStateDialog';
 import { CommentDataSource } from '../model/DataModel';
 import { CommentComponent } from './CommentView';
 

@@ -33,8 +33,6 @@ import { preloadSOByTaskPool } from 'nativerawfile/Index';
 
 import { DynamicsRouter } from 'routermodule/Index';
 
-import { GlobalContext } from 'danmakuflamemaster';
-
 const TAG = 'EntryAbility'
 // 资源异常枚举
 const RESOURCE_CONTROL: number = 7;
@@ -66,7 +64,6 @@ export default class EntryAbility extends UIAbility {
      * 此处在Ability的onCreate周期函数中使用TaskPool子线程预加载so库，加载完成后在nativerawfile模块中使用。
      */
     preloadSOByTaskPool();
-    GlobalContext.getContext().setValue("path", this.context.filesDir);
     // 全局设置为浅色模式
     let applicationContext = this.context.getApplicationContext();
     applicationContext.setColorMode(ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT);

@@ -203,6 +203,18 @@
     {
       "name": "shortvideo_comment_number_20",
       "value": 20
+    },
+    {
+      "name": "ohos_global_state_dialog_close_button_image_size",
+      "value": 20
+    },
+    {
+      "name": "ohos_global_state_dialog_close_button_margin_left",
+      "value": 300
+    },
+    {
+      "name": "ohos_global_state_dialog_number_10",
+      "value": 10
     }
   ]
 }

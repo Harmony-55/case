@@ -17,4 +17,8 @@ export { VideoSwiper } from './src/main/ets/utils/VideoSwiper';
 
 export { VideoBuilder } from './src/main/ets/model/DataModel';
 
+export { ShortVideo } from './src/main/ets/view/ShortVideo';
+
+export * from './src/main/ets/utils/GlobalStateDialog';
+
 export * from './src/main/ets/generated/RouterBuilder';

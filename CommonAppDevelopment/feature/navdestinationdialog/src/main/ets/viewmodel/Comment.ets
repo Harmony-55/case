@@ -20,7 +20,8 @@ import Consts from '../common/Constants';
 export struct Comment {
   @Link isGesture: boolean;
   @Link listScrollAble: boolean;
-  close: () => void = () => {};
+  close: () => void = () => {
+  };
   private data: CommentDataSource = new CommentDataSource([]);
   private scroller: Scroller = new Scroller();
   @StorageLink('bottomHeight') bottomHeight: number = 0; // 底部导航栏高度
@@ -78,7 +79,7 @@ export struct Comment {
         right: $r('app.integer.navdialog_comment_padding')
       })
       .edgeEffect(EdgeEffect.Spring)
-      .onScroll(() => {
+      .onDidScroll(() => {
         // TODO: 性能关注点： onScroll为系统高频回调，应避免冗余和耗时操作。
         const offsetY = this.scroller.currentOffset().yOffset;
         if (offsetY <= 0) {
@@ -101,10 +102,12 @@ export struct Comment {
         left: $r('app.integer.navdialog_comment_padding'),
         right: $r('app.integer.navdialog_comment_padding')
       })
+
     }
     .width($r('app.string.navdialog_full_size'))
     .height($r('app.string.navdialog_full_size'))
-    .padding({ bottom: this.bottomHeight + 'px' })
+    .padding({ bottom: this.bottomHeight })
+
   }
 
   @Builder

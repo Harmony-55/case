@@ -12,24 +12,24 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { AppRouter, DynamicsRouter } from 'routermodule/Index';
-import { logger } from 'utils/Index';
+import { logger } from '../utils/Logger';
 import { Comment } from './Comment';
 import Consts from '../common/Constants';
 import { emitter } from '@kit.BasicServicesKit';
 
 const TAG: string = Consts.DIALOG_PAGE_TAG;
 
-@AppRouter({ name: "navdestinationdialog/CommentDialog" })
 @Component
 export struct CommentDialog {
   @LocalStorageProp('ndPageHeight') ndPageHeight: number = 0;
-  @LocalStorageLink('ndDialogHeight') ndDialogHeight: number = 0;
+  @Link ndDialogHeight: number ;
   /** 初始（默认）的评论弹窗高度 */
   private initDialogHeight: number = 0;
   /** 是否允许手势滑动，当评论列表滑动时，不允许手势滑动 */
   @State isGesture: boolean = true;
   @State listScrollAble: boolean = true;
+
+  @Consume('navPathStack')navPathStack: NavPathStack
 
   aboutToAppear(): void {
     this.listenBackPress()
@@ -48,12 +48,7 @@ export struct CommentDialog {
     };
     // 收到eventId为4的事件后执行回调函数
     emitter.on(innerEvent, () => {
-      animateTo({
-        duration: Consts.COMMENT_DIALOG_CLOSE_DURATION,
-        curve: Curve.FastOutLinearIn,
-      }, () => {
-        this.ndDialogHeight = 0;
-      });
+      this.closeDialog();
     });
   }
 
@@ -147,7 +142,7 @@ export struct CommentDialog {
       duration: Consts.COMMENT_DIALOG_CLOSE_DURATION,
       curve: Curve.FastOutLinearIn,
       onFinish: () => {
-        DynamicsRouter.popAppRouter();
+        this.navPathStack.pop();
       } }, () => {
         this.ndDialogHeight = 0;
       });

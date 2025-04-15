@@ -18,7 +18,7 @@ import { customScan, detectBarcode, scanBarcode, scanCore } from '@kit.ScanKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
 
-import { logger } from 'utils';
+import { logger } from '../common/util/Logger';
 
 import CommonConstants from '../common/constants/CommonConstants';
 import PermissionModel from '../model/PermissionModel';
