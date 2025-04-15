@@ -208,7 +208,7 @@ export struct PublishMultimediaUpdates {
         })
         .id('Video')
       MenuItem({
-        startIcon: $r("app.media.camera"),
+        startIcon: $r("app.media.review"),
         content: $r('app.string.publish_multimedia_updates_review')
       })
         .onClick(() => {

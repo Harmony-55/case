@@ -97,7 +97,11 @@ export struct TextOverflowPageComponent {
     this.replyId = "";
     this.replyUser = "";
     // 滑动置顶
-    this.scroller.scrollToIndex(0, true, ScrollAlign.START);
+    if (!parentComment) {
+      this.scroller.scrollToIndex(0, true, ScrollAlign.START);
+    } else {
+      this.scroller.scrollToIndex(this.commentList.indexOf(parentComment), true, ScrollAlign.START)
+    }
     let newId = this.commentList.getData(0).id;
     let newId2 = uuid;
     emitter.emit({ eventId: 0, priority: 0 }, {
