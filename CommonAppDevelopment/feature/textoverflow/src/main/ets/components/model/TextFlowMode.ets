@@ -148,6 +148,10 @@ export class CommentData extends BasicDataSource {
     // 在数组头部添加数据
     this.notifyDataAdd(0);
   }
+
+  indexOf(data:CommentModel): number {
+    return this.comments.indexOf(data);
+  }
 }
 
 
