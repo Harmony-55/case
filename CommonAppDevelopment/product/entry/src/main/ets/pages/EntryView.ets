@@ -30,7 +30,7 @@ import { HashMap } from '@kit.ArkTS';
 
 const CANCEL_ROUTE_TITLE: string[] =
   ['mediafullscreen/MediaFullScreen', 'fitfordarkmode/FitForDarkMode',
-    'foldablescreencases/MusicPlayerPage', 'pageflip/PageFlip',
+    'foldablescreencases/MusicPlayerPageComponent', 'pageflip/PageFlip',
     'secondfloorloadanimation/SecondFloorLoadAnimation', 'diggingholescreen/DiggingHoleScreen',
     'dynamicattributes/ShoppingCartComponent', 'dynamicattributes/Details',
     'bottomdrawerslidecase/BottomDrawerSlideComponent', 'danmakuplayer/DanmakuVideoDemoComponent',
@@ -45,7 +45,7 @@ const CANCEL_ROUTE_TITLE: string[] =
 const NO_NEED_PULL_UP_KEYBOARD: string[] =
   ['miniplayeranimation/MiniPlayerAnimationComponent']; // 不需要拉起键盘，取消相关页面路由标题的路由信息
 
-export const FULL_SCREEN_ROUTE = ['foldablescreencases/MusicPlayerPage', 'mediafullscreen/MediaFullScreen',
+export const FULL_SCREEN_ROUTE = ['foldablescreencases/MusicPlayerPageComponent', 'mediafullscreen/MediaFullScreen',
   'multimodaltransion/HalfModalWindow', 'customscan/CustomScanPageComponent', 'videocache/VideoCacheView',
   'videoscreendirectionswitching/VideoScreenDirectionSwitching', 'collapsemenu/ArticleWebComponent', "sharebutton/MockSharePage",
   "videocreategif/VideoCreateGifView"]; // 折叠屏展开时需要全屏的路由信息
@@ -59,7 +59,7 @@ const NEED_WINDOW_FULL_SCREEN: string[] =
     'statusbaranimation/StatusBarAnimation', 'videocreategif/VideoCreateGifView',
     'videoscreendirectionswitching/VideoScreenDirectionSwitching',
     'miniplayeranimation/MiniPlayerAnimationComponent', 'dynamicattributes/ShoppingCartComponent',
-    'foldablescreencases/MusicPlayerPage',
+    'foldablescreencases/MusicPlayerPageComponent',
     'videotrimmer/VideoDetail', 'videotrimmer/VideoUpload', 'clickanimation/ClickAnimationPage',
     'videoscreendirectionswitching/VideoScreenDirectionSwitching', 'shortvideo/ShortVideoComponent']; // 需要设置窗口全屏的案例
 

@@ -152,7 +152,7 @@ export struct ImageTheftComponent {
       imageKnife.removeAllMemoryCache() // 清理全部缓存
       imageKnife.removeAllFileCache() // 清理全部缓存
       // TODO: 知识点：自定义RequestOption来获取image图片。
-      const request = new RequestOption();
+      const request: RequestOption = new RequestOption();
       // TODO: 知识点：使用addHeader添加请求头。
       request.addHeader('Referer', ref);
       request.skipMemoryCache(true)

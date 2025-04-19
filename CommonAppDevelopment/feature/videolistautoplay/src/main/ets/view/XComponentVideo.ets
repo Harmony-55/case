@@ -44,10 +44,10 @@ export struct XComponentVideo {
   private callbackErrorUpdate: (error: string) => void = (error: string) => { // 错误状态回调
   };
   controller: VideoController = new VideoController();
-  @State flag: boolean = false; // 视频是否进入准备状态
+  @State @Watch('onPlayFlageChange') flag: boolean = false; // 视频是否进入准备状态
   @State currentTime: number = 0; // 视频当前时间
-  @State imageChange: boolean = false; // 从图片切换成视频
-  @State startOrEnd: boolean = false; // 是否是列表第一个和最后一个
+  @State imageChangeToVideo: boolean = false; // 从图片切换成视频
+  // @State startOrEnd: boolean = false; // 是否是列表第一个和最后一个
   @State videoSrc: string = ''; // 当前播放视频路径
   @State @Watch('onChangePlay') isPlaying: boolean = false; // 是否播放状态
   @Link @Watch('onIndexChange') centerIndex: number; // List显示区域内中间子组件索引值
@@ -61,10 +61,8 @@ export struct XComponentVideo {
       this.newsList.pushData(news);
     })
     // 获取列表的长度
-    this.arrayLength = this.newsList.totalCount()
-    if (this.index === 0 || this.index === this.arrayLength) {
-      this.startOrEnd = true;
-    }
+    this.arrayLength = this.newsList.totalCount();
+
     // 设置播放状态
     this.setCompleteCallback(() => {
       logger.info('completed state called')
@@ -78,6 +76,12 @@ export struct XComponentVideo {
 
   aboutToDisappear() {
     this.release();
+  }
+
+  onPlayFlageChange() {
+    if (this.flag && this.centerIndex === this.index) {
+      this.imageChangeToVideo = true;
+    }
   }
 
   // 初始化AVPlayer
@@ -345,7 +349,7 @@ export struct XComponentVideo {
         })
       Image(news.newsImage)
         .borderRadius($r('app.integer.video_list_autoplay_component_video_component_border_radius'))
-        .visibility(this.startOrEnd || !this.flag || this.imageChange ?
+        .visibility(!this.flag || !this.imageChangeToVideo ?
         Visibility.Visible :
         Visibility.None)
         .zIndex(1)
@@ -377,10 +381,7 @@ export struct XComponentVideo {
           .onClick(() => {
             if (this.centerIndex === this.index) {
               this.isPlaying = !this.isPlaying;
-            }
-            if (this.index === FIRST_INDEX || this.index === this.arrayLength) {
-              this.imageChange = false;
-              this.startOrEnd = false;
+              this.imageChangeToVideo = true;
             }
           })
           .zIndex(2)
