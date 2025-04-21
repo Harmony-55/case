@@ -67,6 +67,9 @@ export struct NavigationBarChangeView {
             .height($r('app.integer.navigationbarchange_width_and_height_forty'))
             .width($r('app.integer.navigationbarchange_width_and_height_one_hundred_and_thirty'))
             .position({ y: $r('app.integer.navigationbarchange_positionY') })
+            .onClick(() => {
+              promptDialog()
+            })
 
           // "购物"功能区
           Text($r('app.string.navigationbarchange_text_shopping'))
@@ -83,7 +86,9 @@ export struct NavigationBarChangeView {
             .width($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
             .height($r('app.string.navigationbarchange_width_and_height_twenty_five_percent'))
             .borderRadius($r('app.integer.navigationbarchange_borderRadius_twelve'))
-
+            .onClick(() => {
+              promptDialog()
+            })
           // "娱乐"功能区
           Text($r('app.string.navigationbarchange_text_happy'))
             .fontColor(Color.Black)
@@ -99,7 +104,9 @@ export struct NavigationBarChangeView {
             .width($r('app.string.navigationbarchange_width_and_height_one_hundred_percent'))
             .height($r('app.string.navigationbarchange_width_and_height_twenty_five_percent'))
             .borderRadius($r('app.integer.navigationbarchange_borderRadius_twelve'))
-
+            .onClick(() => {
+              promptDialog()
+            })
           // "休闲"功能区
           Text($r('app.string.navigationbarchange_text_relaxation'))
             .fontColor(Color.Black)
@@ -116,7 +123,9 @@ export struct NavigationBarChangeView {
             .height($r('app.string.navigationbarchange_width_and_height_twenty_five_percent'))
             .borderRadius($r('app.integer.navigationbarchange_borderRadius_twelve'))
             .margin({ bottom: $r('app.integer.navigationbarchange_bottom_interval_five') })
-
+            .onClick(() => {
+              promptDialog()
+            })
         }
         .id('navigation_bar_change_content')
         .width($r('app.string.navigationbarchange_width_and_height_ninety_two_percent'))
@@ -128,7 +137,7 @@ export struct NavigationBarChangeView {
       .scrollBar(BarState.Off)
       .edgeEffect(EdgeEffect.None)
       // 高性能知识点：onScroll属于频繁回调接口，应该避免在内部进行冗余和耗时操作，例如避免打印日志
-      .onScroll(() => {
+      .onWillScroll(() => {
         // TODO 知识点：显隐变化效果，获取Scroll偏移量，计算透明度，实现效果
         this.scrollOffset = this.scroller.currentOffset().yOffset;
         if (this.scrollOffset <= this.opacityComputeRadix) {

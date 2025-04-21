@@ -46,6 +46,7 @@ export struct VideoListAutoplayComponent {
   @Provide isLoading: boolean = true; // 视频是否加载中
   @State centerIndex: number = -1; // List显示区域内中间子组件索引值
   @StorageLink('avoidAreaTopToModule') avoidAreaTopToModule: number = 0;
+  @State startOrEnd: boolean = true;
 
   aboutToAppear(): void {
     // 将视频是信息推入空数组
@@ -135,11 +136,44 @@ export struct VideoListAutoplayComponent {
           .backgroundColor($r('app.color.video_list_autoplay_lazy_foreach_list_page_list_item_background_color'))
           .borderRadius($r('app.integer.video_list_autoplay_lazy_foreach_list_page_list_item_border_radius'))
           .margin({ bottom: $r('app.integer.video_list_autoplay_lazy_foreach_list_page_list_item_margin_bottom') })
+          .onVisibleAreaChange([1], (isExpanding: boolean, currentRatio: number) => {
+
+            if (index === 0) {
+              if (currentRatio === 1) {
+                // 第一个item完全显示时，播放第一个视频。
+                this.startOrEnd = true;
+                this.centerIndex = 0;
+              } else {
+                // 进入页面或者List滑动到顶部时会触发onScrollIndex回调，此时返回的centerIndex是1。
+                // 此时滑动列表，不会再次触发onScrollIndex。
+                // 当第三个item滑动到中间才会触发并返回centerIndex=2，所以此处在第一个item不完全显示时手动设置为播放第二个视频。
+                this.startOrEnd = false;
+                this.centerIndex = 1;
+              }
+            }
+
+            if (index === this.newsList.totalCount() - 1) {
+              if (currentRatio === 1) {
+                // 最后一个item完全显示时，播放最后一个视频。
+                this.startOrEnd = true;
+                this.centerIndex = this.newsList.totalCount() - 1;
+              } else {
+                // List滑动到底部会触发onScrollIndex回调，此时返回的centerIndex是this.newsList.totalCount() - 2。
+                // 此时滑动列表，不会再次触发onScrollIndex。
+                // 当倒数第三个item滑动到中间才会触发并返回centerIndex=this.newsList.totalCount() - 3，所以此处在最后一个item不完全显示时手动设置为播放倒数第二个视频。
+                this.startOrEnd = false;
+                this.centerIndex = this.newsList.totalCount() - 2;
+              }
+            }
+
+          })
         }, (item: string) => item)
       }
       .cachedCount(CACHE_COUNT) // TODO：知识点：LazyForEach懒加载可以通过设置cachedCount来指定缓存数量，在设置cachedCount后，除屏幕内显示的ListItem组件外，还会预先将屏幕可视区外指定数量的列表项数据缓存。
       .onScrollIndex((firstIndex: number, lastIndex: number, centerIndex: number) => {
-        this.centerIndex = centerIndex; // 获取List显示区域内中间子组件索引值
+        if (!this.startOrEnd) {
+          this.centerIndex = centerIndex; // 获取List显示区域内中间子组件索引值
+        }
       })
       .listDirection(Axis.Vertical) // 排列方向
       .scrollBar(BarState.Off)
