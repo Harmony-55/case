@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Copyright (c) 2025 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -15,14 +15,13 @@
 
 import { BreakpointConstants } from '../common/constants/BreakpointConstants';
 import CommonConstants from '../common/constants/CommonConstants';
-import CustomScanViewModel from '../viewmodel/CustomScanViewModel';
+import CustomScanViewModel, { ScanResults } from '../viewmodel/CustomScanViewModel';
 import { MaskLayer } from './MaskLayer';
 import { ScanLine } from './ScanLine';
 import { CodeLayout } from './CommonCodeLayout';
 import { ScanSize, XComponentSize } from '../model/ScanSize';
 import { PromptTone } from '../model/PromptTone';
 import { common } from '@kit.AbilityKit';
-import { emitter } from '@kit.BasicServicesKit';
 
 /**
  * 扫码控制组件
@@ -43,7 +42,6 @@ export default struct CustomScanCtrlComp {
   aboutToAppear() {
     // 注册闪光灯状态回调
     this.customScanVM.regCameraLightUpdateListener((isOpen: boolean) => {
-      console.log('regCameraLightUpdateListener', isOpen);
       this.isCameraLightOpen = isOpen;
     })
   }
@@ -51,26 +49,7 @@ export default struct CustomScanCtrlComp {
   build() {
     Stack() {
       Column() {
-        Flex({ justifyContent: FlexAlign.SpaceBetween }) {
-          // 自定义退出按钮
-          Image($r('app.media.custom_scan_close'))
-            .width(CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE)
-            .height(CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE)
-            .fillColor(Color.White)
-            .backgroundColor(Color.Gray)
-            .alignSelf(ItemAlign.Start)
-            .margin({
-              top: $r('app.integer.custom_scan_btn_scan_close_margin_top'),
-              left: $r('app.integer.custom_scan_btn_scan_close_margin_left')
-            })
-            .padding($r('app.integer.custom_scan_btn_scan_close_padding'))
-            .clipShape(new Circle({
-              width: CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE,
-              height: CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE
-            }))
-            .onClick(() => {
-              emitter.emit({ eventId: 100, priority: 0 }, {});
-            })
+        Row() {
           // 自定义图库按钮
           Image($r('app.media.custom_scan_picture'))
             .width(CommonConstants.SCAN_CTRL_BTN_CLOSE_SIZE)
@@ -95,11 +74,11 @@ export default struct CustomScanCtrlComp {
               }
 
               // 二维码识别结果展示
-              this.subPageStack.pushPathByName(CommonConstants.SUB_PAGE_DETECT_BARCODE, {
-                detectResult: detectResult
-              } as ESObject, true);
+              this.subPageStack.pushPathByName(CommonConstants.SUB_PAGE_DETECT_BARCODE, detectResult, true);
             })
         }
+        .width('100%')
+        .direction(Direction.Rtl)
 
         Column() {
           this.ScanLineBuilder()
