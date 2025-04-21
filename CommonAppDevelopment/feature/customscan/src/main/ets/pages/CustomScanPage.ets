@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Copyright (c) 2025 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -27,9 +27,11 @@ import { DetectBarcodePage } from './DetectBarcodePage';
  * 1.用户授权相机后初始化页面内子组件
  * 2.进二维码扫描路由时监控折叠屏状态变化，实时重新初始化扫码服务和相机流尺寸
  */
-
 @Component
 export struct CustomScanPage {
+  // 应用前后台标记
+  @StorageProp('isBackground') @Watch('onBackgroundUpdate') isBackground: boolean = false;
+  // 自页面栈
   @Provide('subPageStack') subPageStack: NavPathStack = new NavPathStack();
   // 自定义扫码vm实例
   @Provide('customScanVM') customScanVM: CustomScanViewModel = CustomScanViewModel.getInstance();
@@ -73,7 +75,7 @@ export struct CustomScanPage {
     let uiObserver: UIObserver = this.getUIContext().getUIObserver();
     uiObserver.on('routerPageUpdate', this.listener);
 
-    this.onComponentShow()
+    this.onComponentShow();
   }
 
   /**
@@ -94,6 +96,22 @@ export struct CustomScanPage {
     // 取消监听
     let uiObserver: UIObserver = this.getUIContext().getUIObserver();
     uiObserver.off('routerPageUpdate', this.listener);
+  }
+
+  /**
+   * 应用前后台切换回调，进后台时需要释放扫码资源，进前台时需要重启扫码功能
+   * @returns {void}
+   */
+  onBackgroundUpdate(): void {
+    if (this.subPageStack.size() > 0) {
+      return;
+    }
+
+    if (this.isBackground) {
+      this.customScanVM.stopCustomScan();
+    } else {
+      this.customScanVM.restartCustomScan();
+    }
   }
 
   /**
@@ -118,7 +136,7 @@ export struct CustomScanPage {
       }
       .alignContent(Alignment.Center)
       .backgroundColor(Color.Black)
-      .expandSafeArea([SafeAreaType.SYSTEM],[SafeAreaEdge.BOTTOM])
+      .expandSafeArea([SafeAreaType.SYSTEM],[SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
     }
     .navDestination(this.pageMap)
     .mode(NavigationMode.Stack)

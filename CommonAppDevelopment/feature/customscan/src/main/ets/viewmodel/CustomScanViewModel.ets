@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Copyright (c) 2025 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -19,7 +19,6 @@ import { BusinessError } from '@kit.BasicServicesKit';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
 
 import { logger } from '../common/util/Logger';
-
 import CommonConstants from '../common/constants/CommonConstants';
 import PermissionModel from '../model/PermissionModel';
 import WindowModel from '../model/WindowModel';
@@ -65,7 +64,6 @@ export default class CustomScanViewModel {
   /**
    * 是否扫描成功
    */
-  // public isScanned: boolean = false;
   private isScannedRaw: boolean = false;
   get isScanned () {
     return this.isScannedRaw;
@@ -102,36 +100,36 @@ export default class CustomScanViewModel {
   /**
    * 当前屏幕折叠态（仅折叠屏设备下有效）
    */
-  curFoldStatus: display.FoldStatus = display.FoldStatus.FOLD_STATUS_UNKNOWN;
+  public curFoldStatus: display.FoldStatus = display.FoldStatus.FOLD_STATUS_UNKNOWN;
   /**
    * 相机流展示组件（XComponent）的surfaceId
    */
-  surfaceId: string = '';
+  public surfaceId: string = '';
   /**
    * 相机流展示组件（XComponent）的宽
    */
-  cameraCompWidth: number = 0;
+  public cameraCompWidth: number = 0;
   /**
    * 相机流展示组件（XComponent）的高
    */
-  cameraCompHeight: number = 0;
+  public cameraCompHeight: number = 0;
   /**
    * 相机流展示组件（XComponent）的水平偏移位置
    */
-  cameraCompOffsetX: number = 0;
+  public cameraCompOffsetX: number = 0;
   /**
    * 相机流展示组件（XComponent）的竖直偏移位置
    */
-  cameraCompOffsetY: number = 0;
+  public cameraCompOffsetY: number = 0;
   /**
    * 相机流展示组件内容尺寸修改回调函数
    */
-  cameraCompSizeUpdateCb: Function = (): void => {
+  public cameraCompSizeUpdateCb: Function = (): void => {
   };
   /**
    * 相机闪光灯状态更新回调函数
    */
-  cameraLightUpdateCb: Function = (): void => {
+  public cameraLightUpdateCb: Function = (): void => {
   };
 
   /**
@@ -244,7 +242,6 @@ export default class CustomScanViewModel {
     // 根据当前闪光灯状态，选择打开或关闭闪关灯
     try {
       let isCameraLightOpen: boolean = false;
-      console.log("getFlashLightStatus: ", customScan.getFlashLightStatus())
       if (customScan.getFlashLightStatus()) {
         customScan.closeFlashLight();
         isCameraLightOpen = false;
@@ -381,7 +378,10 @@ export default class CustomScanViewModel {
     // 根据窗口尺寸调整展示组件尺寸
     await this.updateCameraCompSize();
     // 调整相机surface尺寸
-    this.cameraCompSizeUpdateCb(this.cameraCompWidth, this.cameraCompHeight);
+    this.cameraCompSizeUpdateCb(this.cameraCompWidth,
+      this.cameraCompHeight,
+      this.cameraCompOffsetX,
+      this.cameraCompOffsetY);
     // 释放扫码资源
     await this.releaseCustomScan();
     // 初始化相机资源并启动
@@ -390,7 +390,7 @@ export default class CustomScanViewModel {
 
   /**
    * 扫码结果回调
-   * @param {Array<scanBarcode.ScanResult>} result 扫码结果数据
+   * @param {scanBarcode.ScanResult[]} result 扫码结果数据
    * @returns {void}
    */
   customScanCallback(result: scanBarcode.ScanResult[]): void {
@@ -433,7 +433,7 @@ export default class CustomScanViewModel {
     photoSelectOptions.maxSelectNumber = 1;
     const photoViewPicker = new photoAccessHelper.PhotoViewPicker();
     const photoSelectResult: photoAccessHelper.PhotoSelectResult = await photoViewPicker.select(photoSelectOptions);
-    const uris: Array<string> = photoSelectResult.photoUris;
+    const uris: string[] = photoSelectResult.photoUris;
     if (uris.length === 0) {
       return '';
     }
@@ -449,7 +449,7 @@ export default class CustomScanViewModel {
         enableAlbum: true,
       }
       // 调用图片识码接口
-      const decodeResult: Array<scanBarcode.ScanResult> = await detectBarcode.decode(inputImage, options);
+      const decodeResult: scanBarcode.ScanResult[] = await detectBarcode.decode(inputImage, options);
       if (decodeResult.length > 0) {
         retVal = decodeResult[0].originalValue;
       }
@@ -467,7 +467,7 @@ export default class CustomScanViewModel {
 @Observed
 export class ScanResults {
   public code: number;
-  public data: Array<scanBarcode.ScanResult>;
+  public data: scanBarcode.ScanResult[];
   public size: number;
   public uri: string;
 

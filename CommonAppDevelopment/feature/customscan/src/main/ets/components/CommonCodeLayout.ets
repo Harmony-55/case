@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Copyright (c) 2025 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -54,8 +54,8 @@ export struct CodeLayout {
     uri: ''
   }
   @Prop foldStatus: number = -1; // 折叠状态
-  @State multiCodeScanLocation: Array<Array<number>> = [];
-  @State multiCodeScanResult: Array<object> = [];// 多个二维码结果集
+  @State multiCodeScanLocation: number[][] = [];
+  @State multiCodeScanResult: scanBarcode.ScanResult[] = [];// 多个二维码结果集
   @State isMultiSelected: boolean = false;// 多二维码下是否已选择
   @State multiSelectedIndex: number = 0;// 多二维码下是否选择的index
   @State singleCodeX: number = 0;// 单个结果的位置
@@ -130,7 +130,7 @@ export struct CodeLayout {
    * 多个二维码的位置图片渲染
    */
   @Builder
-  MultiCodeLayout(arr: Array<number>, index: number) {
+  MultiCodeLayout(arr: number[], index: number) {
     Row() {
       Image($rawfile('scan_selected2.svg'))
         .width(40)
@@ -168,23 +168,6 @@ export struct CodeLayout {
     })
   }
 
-  @Builder
-  scanResultDialogBuilder(params: ESObject) {
-    Column() {
-      Text($r('app.string.custom_scan_tips_scan_result_title'))
-        .fontSize($r('app.integer.custom_scan_result_dialog_title_font_size'))
-        .fontWeight(FontWeight.Bold)
-      Text(params.msg)
-        .margin({ top: $r('app.integer.custom_scan_result_dialog_msg_margin_top') })
-      Button($r('app.string.custom_scan_text_btn_restart_scan'))
-        .onClick(() => {
-          params.restartCb();
-        })
-    }
-    .alignItems(HorizontalAlign.Center)
-    .padding($r('app.integer.custom_scan_result_dialog_padding'))
-  }
-
   build() {
     Stack() {
       // 如果只有一个结果，渲染单个位置
@@ -197,7 +180,7 @@ export struct CodeLayout {
         }).width('100%').height('100%')
 
         // 渲染多二维码位置结果
-        ForEach(this.multiCodeScanLocation, (item: Array<number>, index: number) => {
+        ForEach(this.multiCodeScanLocation, (item: number[], index: number) => {
           this.MultiCodeLayout(item, index)
         }, (item: number) => item.toString())
         // 点击某一个二维码后，展示选中图案
@@ -213,19 +196,19 @@ export struct CodeLayout {
   }
 
   // 计算水平或者竖直的偏移量
-  getOffset(coordinateAxis: string, location: Array<number>): number {
+  getOffset(coordinateAxis: string, location: number[]): number {
     if (coordinateAxis === 'x') {
       return this.setOffsetXByOrientation(location);
     }
     return this.setOffsetYByOrientation(location);
   }
 
-  setOffsetXByOrientation(location: Array<number>): number {
+  setOffsetXByOrientation(location: number[]): number {
     let offset: number = (location[0] + location[2]) / 2 + this.xComponentSize.offsetX;
     return offset;
   }
 
-  setOffsetYByOrientation(location: Array<number>): number {
+  setOffsetYByOrientation(location: number[]): number {
     let offset: number = (location[3] + location[1]) / 2 + this.xComponentSize.offsetY;
     return offset;
   }
@@ -261,7 +244,7 @@ export struct CodeLayout {
    * @param arr
    * @param index
    */
-  openMultiCode(arr: Array<number>, index: number): void {
+  openMultiCode(arr: number[], index: number): void {
     this.singleCodeX = this.getOffset('x', arr);
     this.singleCodeY = this.getOffset('y', arr);
     this.isMultiSelected = true;
@@ -358,8 +341,6 @@ export struct CodeLayout {
     // 码源信息
     const originalValue: string = scanResult.originalValue;
     // 二维码识别结果展示
-    this.subPageStack.pushPathByName(CommonConstants.SUB_PAGE_DETECT_BARCODE, {
-      detectResult: originalValue
-    } as ESObject, true);
+    this.subPageStack.pushPathByName(CommonConstants.SUB_PAGE_DETECT_BARCODE, originalValue, true);
   }
 }
