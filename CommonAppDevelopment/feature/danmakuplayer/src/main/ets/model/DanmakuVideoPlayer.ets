@@ -46,6 +46,7 @@ import { sourceData } from './DanmakuData';
 import { logger } from '../utils/Logger';
 import { Directions } from '../view/VideoView';
 import { Constants } from '../common/Constants';
+import { AVVolumePanel } from '@kit.AudioKit';
 
 let updateProgressTimer: number = 0;
 let changeWidth: number = 0;
@@ -69,7 +70,8 @@ let touchStartX: number = 0;
 let touchStartY: number = 0;
 
 // 当前视频中心图标显示状态，包括播放、暂停、加载和隐藏
-export enum CenterUiShowStatus { PLAY, PAUSE, LOADING };
+export enum CenterUiShowStatus { PLAY, PAUSE, LOADING }
+;
 
 @Component
 export struct DanmakuVideoPlayer {
@@ -84,7 +86,12 @@ export struct DanmakuVideoPlayer {
     fontColor: $r('sys.color.ohos_id_color_foreground_contrary'),
     fontSize: $r('app.string.danmaku_player_send_danmaku_fontsize'),
     selectedFontSize: $r('app.string.danmaku_player_send_danmaku_fontsize'),
-    buttonPadding: { top: $r('app.integer.danmaku_player_buttonPadding_flex'), right: $r('app.integer.danmaku_player_buttonPadding_horizontal'), bottom: $r('app.integer.danmaku_player_buttonPadding_flex'), left: $r('app.integer.danmaku_player_buttonPadding_horizontal') },
+    buttonPadding: {
+      top: $r('app.integer.danmaku_player_buttonPadding_flex'),
+      right: $r('app.integer.danmaku_player_buttonPadding_horizontal'),
+      bottom: $r('app.integer.danmaku_player_buttonPadding_flex'),
+      left: $r('app.integer.danmaku_player_buttonPadding_horizontal')
+    },
     backgroundBlurStyle: BlurStyle.BACKGROUND_THICK
   });
   @Provide currentTime: string = '00:00';
@@ -143,8 +150,11 @@ export struct DanmakuVideoPlayer {
   private cacheStufferAdapter: Proxy = new Pro();
   @State curRate: PlaybackSpeed = PlaybackSpeed.Speed_Forward_1_00_X;
   controller: VideoController = new VideoController();
-  private getDirection: ()=> number = () => { return 0};
-
+  private getDirection: () => number = () => {
+    return 0;
+  };
+  @State volume: number = 0;
+  @State screenHeight: number = 0;
 
   /*
    * TODO: 知识点：解析弹幕
@@ -304,18 +314,26 @@ export struct DanmakuVideoPlayer {
           Text($r('app.string.danmaku_player_height'))
             .fontColor(Color.White)
             .fontSize($r('app.string.danmaku_player_send_danmaku_fontsize'))
-            .margin({ left: $r('app.integer.danmaku_player_back_icon_margin_top'), top: $r('app.integer.danmaku_player_back_icon_margin_top') })
+            .margin({
+              left: $r('app.integer.danmaku_player_back_icon_margin_top'),
+              top: $r('app.integer.danmaku_player_back_icon_margin_top')
+            })
           SegmentButton({
             options: this.danmukuHeightCapsuleOptions,
-            selectedIndexes: this.danmukuHeightSelectedIndexes
+            selectedIndexes: this.danmukuHeightSelectedIndexes,
           })
-            .margin({ left: $r('app.integer.danmaku_player_back_icon_margin_top'), right: $r('app.integer.danmaku_player_back_icon_margin_top'), top: $r('app.integer.danmaku_player_back_icon_margin_top') })
+            .margin({
+              left: $r('app.integer.danmaku_player_back_icon_margin_top'),
+              right: $r('app.integer.danmaku_player_back_icon_margin_top'),
+              top: $r('app.integer.danmaku_player_back_icon_margin_top')
+            })
         }
         .justifyContent(FlexAlign.SpaceBetween)
       }
     }
     .width($r('app.string.danmaku_player_setting_popup_width'))
-    .height(this.getDirection() === 1 ? $r('app.string.danmaku_player_setting_popup_big_height') : $r('app.string.danmaku_player_setting_popup_little_height'))
+    .height(this.getDirection() === 1 ? $r('app.string.danmaku_player_setting_popup_big_height') :
+    $r('app.string.danmaku_player_setting_popup_little_height'))
   }
 
   /*
@@ -638,6 +656,20 @@ export struct DanmakuVideoPlayer {
 
       this.brightnessUI()
 
+      Column() {
+        AVVolumePanel({
+          volumeLevel: this.volume,
+          volumeParameter: {
+            position: {
+              x: 50,
+              y: 300
+            }
+          }
+        })
+      }
+      .width('50%')
+      .height('100%')
+
       DanmakuView({
         model: this.model
       })
@@ -735,6 +767,11 @@ export struct DanmakuVideoPlayer {
                   this.windowClass.setWindowBrightness(finalValue);
                 }
                 this.currentBrightness = brightness;
+              } else {
+                let curVolume = this.volume - vp2px(event.offsetY) / this.screenHeight;
+                curVolume = curVolume >= 15.0 ? 15.0 : curVolume;
+                curVolume = curVolume <= 0.0 ? 0.0 : curVolume;
+                this.volume = curVolume;
               }
               touchStartY = touchY;
             }
@@ -975,6 +1012,7 @@ export struct DanmakuVideoPlayer {
     this.currentBrightness =
       Number(settings.getValueSync(getContext(this), settings.display.SCREEN_BRIGHTNESS_STATUS,
         Constants.DEFAULT_BRIGHTNESS.toString()));
+    this.screenHeight = AppStorage.get('screenHeight') ?? 0;
     setTimeout(() => {
       this.danmakuInit();
     }, 0)
