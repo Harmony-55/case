@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Copyright (c) 2025 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -24,7 +24,7 @@ import { BusinessError } from '@ohos.base';
  * 扫码提示发声类
  */
 export class PromptTone {
-  avPlayer: media.AVPlayer | undefined = undefined;
+  public avPlayer: media.AVPlayer | undefined = undefined;
   private static instance: PromptTone | null = null;
   private audioRendererInfo: audio.AudioRendererInfo = {
     usage: audio.StreamUsage.STREAM_USAGE_NOTIFICATION,
