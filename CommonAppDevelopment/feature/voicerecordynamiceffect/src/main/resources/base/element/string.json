@@ -42,7 +42,7 @@
     },
     {
       "name": "voice_record_dynamic_effect_app_name",
-      "value": "需要权限"
+      "value": "申请麦克风权限，进行语音录制"
     },
     {
       "name": "voice_record_dynamic_effect_width_nine",
