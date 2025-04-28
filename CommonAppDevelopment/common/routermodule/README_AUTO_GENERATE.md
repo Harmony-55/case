@@ -406,7 +406,7 @@
 
 ### 参考资料
 
-[动态路由Sample](https://gitee.com/openharmony/applications_app_samples/tree/master/code/BasicFeature/ApplicationModels/DynamicRouter)
+[动态路由Sample](../../../test/performance/dynamicRouter/)
 
 ### FAQ
 
