@@ -18,7 +18,7 @@
 | 响应时延&nbsp;/&nbsp;完成时延                                                                                                                                                    |                          3                          | 展示用的自定义组件（数据从父组件中获取，无独立数据处理）使用@Builder替换           | 审视@Component标记的自定义组件，如果里面没有独立的生命周期处理逻辑，数据由父组件传递，建议@Builder替代。                                                           |            [代码示例](#展示用的自定义组件数据从父组件中获取无独立数据处理使用builder替换)            |
 | 响应时延&nbsp;/&nbsp;完成时延&nbsp;/&nbsp;帧率                                                                                                                                     |                          3                          | 删除无具体逻辑的生命周期，ArkUI的函数回调等，删除冗余堵塞日志打印           | 排查所有的aboutToAppear、aboutToDisappear等生命周期函数，排查ArkUI的回调函数，如果函数中无具体业务逻辑，例如只打印了日志，删除函数回调。                                        |             [代码示例](#删除无具体逻辑的生命周期arkui的函数回调等删除冗余堵塞日志打印)              |
 | 响应时延&nbsp;/&nbsp;完成时延                                                                                                                                                    |                          3                          | 删除未关联组件的状态变量装饰器           | 排查全局的状态变量装饰器，如果变量未关联组件，删除装饰器。             |                      [代码示例](#删除未关联组件的状态变量装饰器)                       |
-| 帧率                                                                                                                                                                       |                          2                          | 	crypto-js性能差           | 排查buffer.from关键字，加密建议使用原生的cryptoFramework，然后将buffer替换为base64helper，性能提升10倍以上， 且数据量越大越明显。             |                        [代码示例](#crypto-js性能差)                        |
+| 帧率                                                                                                                                                                       |                          2                          | 	crypto-js性能差           | 排查buffer.from关键字，加密建议使用原生的cryptoFramework，然后将buffer替换为base64helper，性能提升，且数据量越大越明显。 |                        [代码示例](#crypto-js性能差)                        |
 | 响应时延&nbsp;/&nbsp;完成时延                                                                                                                                                    |                          1                          | 	不建议使用Marquee组件           | 排查Marquee关键字，使用Text的跑马灯模式(TextOverflow.MARQUEE)替代。             |                       [代码示例](#不建议使用marquee组件)                       |
 | 完成时延                                                                                                                                                                     |                          1                          | 	不能使用函数作为ArkUI组件的属性和组件复用的自定义组件的入参           | 查看属性是否有xx()函数写法，确认函数/方法中是否有耗时操作，替换成变量。            |              [代码示例](#不能使用函数作为arkui组件的属性和组件复用的自定义组件的入参)              |
 | 完成时延                                                                                                                                                                     |                          1                          | 	不建议使用.linearGradient颜色渐变属性           | 排查linearGradient关键字，可以使用图片代替。            |                 [代码示例](#不建议使用lineargradient颜色渐变属性)                  |
@@ -27,7 +27,10 @@
 
 ## 性能优化规范
 
+>说明：本文中所有的性能收益都仅作参考，具体数据需开发者根据不同的工程项目进行测量对比。
+
 ### 不建议在aboutToAppear()、aboutToDisappear()等生命周期中执行耗时操作
+
 #### 类型
 响应时延/完成时延
 #### 解决方法
@@ -43,18 +46,19 @@ struct ViewA {
   // 反例：在aboutToAppear接口中执行耗时操作，阻塞页面绘制。
   aboutToAppear() {
     // 耗时操作
-    this.computeTask();
-    let context = context.resourceManager.getStringSync($r('app.string.startup_text'));
+    this.computeTask(); // 同步任务
+    let context = getContext(this) as Context;
+    this.text = context.resourceManager.getStringSync($r('app.string.startup_text'));
   }
 
   computeTask(): void {
     this.count = 0;
     while (this.count < LARGE_NUMBER) {
-    this.count++;
+      this.count++;
+    }
+    let context = getContext(this) as Context;
+    this.text = context.resourceManager.getStringSync($r('app.string.task_text'));
   }
-  let context = getContext(this) as Context;
-  this.text = context.resourceManager.getStringSync($r('app.string.task_text'));
-}
 }
 ```
 #### 正例
@@ -64,7 +68,7 @@ struct ViewA {
 struct ViewB {
   @State private text: string = "";
   private count: number = 0;
-  private readonly DELAYED_TIME: number = 2000; // 定时器设置延时2s
+  private readonly DELAYED_TIME: number = 100; // 定时器设置延时
 
   // 正例：在aboutToAppear接口中对耗时间的计算任务进行了异步处理。
   aboutToAppear() {
@@ -77,21 +81,27 @@ struct ViewB {
   computeTask(): void {
     this.count = 0;
     while (this.count < LARGE_NUMBER) {
-    this.count++;
+      this.count++;
+    }
+    let context = getContext(this) as Context;
+    this.text = context.resourceManager.getStringSync($r('app.string.task_text'));
   }
-  let context = getContext(this) as Context;
-  this.text = context.resourceManager.getStringSync($r('app.string.task_text'));
-}
 
-// 运算任务异步处理
-private computeTaskAsync(): void {
-  setTimeout(() => {
-  // 这里使用setTimeout来实现异步延迟运行
-  this.computeTask();
-  }, DELAYED_TIME)
-}
+  // 运算任务异步处理
+  private computeTaskAsync(): void {
+    setTimeout(() => {
+    // 这里使用setTimeout来实现异步延迟运行
+    this.computeTask();
+    }, DELAYED_TIME)
+  }
 }
 ```
+#### 性能收益
+
+|              | 在aboutToAppear执行耗时操作 | 将aboutToAppear中的耗时操作进行异步处理 |
+| ------------ | --------------------------- | --------------------------------------- |
+| **响应时延** | 1.5s                        | 27.2ms                                  |
+
 #### 高频程度&收益（5满分）
 5
 
@@ -102,39 +112,91 @@ private computeTaskAsync(): void {
 排查所有的回调函数(或者通过Trace查看)，尤其是ArkUI接口，网络回调函数，查看是否有耗时操作，是否使用了await操作，改为setTimeOut或者在TaskPool中执行。
 #### 反例
 ```typescript
-import http from '@ohos.net.http';
-
-async aboutToAppear() {
-  // ...
-  const b = await http.createHttp();
+@Entry
+@Component
+struct ViewA {
+    loadPicture(count: number): IconItemSource[] {
+    let iconItemSourceList: IconItemSource[] = [];
+      // 遍历添加6*count个IconItem的数据
+      for (let index = 0; index < count; index++) {
+        const numStart: number = index * 6;
+        // 此处循环使用6张图片资源
+        iconItemSourceList.push(new IconItemSource($r('app.media.bigphoto'), `item${numStart + 1}`));
+        iconItemSourceList.push(new IconItemSource($r('app.media.bigphoto'), `item${numStart + 2}`));
+        iconItemSourceList.push(new IconItemSource($r('app.media.bigphoto'), `item${numStart + 3}`));
+        iconItemSourceList.push(new IconItemSource($r('app.media.bigphoto'), `item${numStart + 4}`));
+        iconItemSourceList.push(new IconItemSource($r('app.media.bigphoto'), `item${numStart + 5}`));
+        iconItemSourceList.push(new IconItemSource($r('app.media.bigphoto'), `item${numStart + 6}`));
+      }
+      return iconItemSourceList;
+  }
+      build() {
+        Column() {
+          Text("点击加载资源")
+            .fontSize(50)
+            .fontWeight(FontWeight.Bold)
+            .onClick(() => {
+              // 反例：耗时任务,常规同步执行
+              this.loadPicture(100000)
+              promptAction.showToast({ message: "加载完成" })
+            })
+        }
+        .justifyContent(FlexAlign.Center)
+        .height('90%')
+        .width('100%')
+    }
 }
 ```
 #### 正例
 ```typescript
-aboutToAppear() {
-  // ...
-  // 在生命周期中，使用TaskPool加载和解析网络数据
-  this.requestByTaskPool();
-}
-
-@Concurrent
-getInfoFromHttp(): string[] {
-  // 从网络加载数据
-  return http.request();
-}
-
-requestByTaskPool(): void {
-  // 创建任务项
-  let task: taskpool.Task = new taskpool.Task(this.getInfoFromHttp);
-  try {
-  // 执行网络加载函数
-  taskpool.execute(task, taskpool.Priority.HIGH).then((res: string[]) => {
-});
-} catch (err) {
-  logger.error(TAG, "failed, " + (err as BusinessError).toString());
-}
+@Entry
+@Component
+struct ViewA {
+    loadPicture(count: number): IconItemSource[] {
+    let iconItemSourceList: IconItemSource[] = [];
+      // 遍历添加6*count个IconItem的数据
+      for (let index = 0; index < count; index++) {
+        const numStart: number = index * 6;
+        // 此处循环使用6张图片资源
+        iconItemSourceList.push(new IconItemSource($r('app.media.bigphoto'), `item${numStart + 1}`));
+        iconItemSourceList.push(new IconItemSource($r('app.media.bigphoto'), `item${numStart + 2}`));
+        iconItemSourceList.push(new IconItemSource($r('app.media.bigphoto'), `item${numStart + 3}`));
+        iconItemSourceList.push(new IconItemSource($r('app.media.bigphoto'), `item${numStart + 4}`));
+        iconItemSourceList.push(new IconItemSource($r('app.media.bigphoto'), `item${numStart + 5}`));
+        iconItemSourceList.push(new IconItemSource($r('app.media.bigphoto'), `item${numStart + 6}`));
+      }
+      return iconItemSourceList;
+  }
+      build() {
+        Column() {
+          Text("点击加载资源")
+            .fontSize(50)
+            .fontWeight(FontWeight.Bold)
+            .onClick(() => {
+              // 正例：耗时任务,TaskPool执行
+              let iconItemSourceList: IconItemSource[] = [];
+              // 创建Task
+              let lodePictureTask: taskpool.Task = new taskpool.Task(loadPicture, 100000);
+              // 执行Task，并返回结果
+              taskpool.execute(lodePictureTask).then((res: object) => {
+                iconItemSourceList = res as IconItemSource[];
+                iconItemSourceList = [];
+                // loadPicture方法的执行结果
+              })
+              promptAction.showToast({ message: "加载完成" })
+            })
+        }
+        .justifyContent(FlexAlign.Center)
+        .height('90%')
+        .width('100%')
+    }
 }
 ```
+#### 性能收益
+|              | 回调函数执行耗时操作 | 将回调函数中的耗时操作在TaskPool执行 |
+| ------------ | -------------------- | ------------------------------------ |
+| **响应时延** | 2s                   | 10.5ms                               |
+
 #### 高频程度&收益（5满分）
 5
 
@@ -145,108 +207,164 @@ requestByTaskPool(): void {
 排查使用LazyForEach的代码，确认是否有使用组件复用(@Reusable)+缓存列表项(cachedCount)。
 #### 反例
 ```typescript
+import { promptAction } from '@kit.ArkUI';
+import { Constants } from '../common/Constants';
+import { FriendMoment } from '../model/BasicDataSource';
+import { FriendMomentsData } from '../model/FriendMomentData';
+import { util } from '@kit.ArkTS';
+
+@Entry
+@Component
 struct GoodView {
+  private momentData: FriendMomentsData = new FriendMomentsData();
+  @State momentDataArray:Array<FriendMoment> = []
+  private readonly LIST_SPACE: number = 18;
+    
+  aboutToAppear(): void {
+    this.momentData.getFriendMomentFromRawFile();
+  }
+    
   build() {
-    Grid() {
-      // 未使用LazyForEach+组件复用+缓存列表项
-      ForEach(this.GoodDataOne, (item, index) => {
-        GridItem() {
-          Column() {
-            Image(item.img)
-              .height(item.hei)
-              .width('100%')
-              .objectFit(ImageFit.Fill)
-
-            Text(item.introduce)
-              .fontSize(14)
-              .padding({ left: 5, right: 5 })
-              .margin({ top: 5 })
-            Row() {
-              Row() {
-                Text('￥')
-                  .fontSize(10)
-                  .fontColor(Color.Red)
-                  .baselineOffset(-4)
-                Text(item.price)
-                  .fontSize(16)
-                  .fontColor(Color.Red)
-                Text(item.numb)
-                  .fontSize(10)
-                  .fontColor(Color.Gray)
-                  .baselineOffset(-4)
-                  .margin({ left: 5 })
-              }
-
-              Image($r('app.media.photo63'))
-                .width(20)
-                .height(10)
-                .margin({ bottom: -8 })
+     Column() {
+        List({ space: this.LIST_SPACE }) {
+          // 反例：使用LazyForEach但并未使用组件复用和缓存列表项
+          LazyForEach(this.momentData, (moment: FriendMoment) => {
+            ListItem() {
+              OneMoment({ moment: moment })// ReusId is used to control component reuse
+                .reuseId((moment.image !== '') ? 'withImage_id' : 'noImage_id')
             }
-            .width('100%')
-              .justifyContent(FlexAlign.SpaceBetween)
-              .padding({ left: 5, right: 5 })
-              .margin({ top: 15 })
-          }
-          .borderRadius(10)
-            .backgroundColor(Color.White)
-            .clip(true)
-            .width('100%')
-            .height(290)
+          }, (moment: FriendMoment) => moment.id)
         }
-      }, (item) => JSON.stringify(item))
+        .margin({ top: 8 })
+        .width(Constants.LAYOUT_MAX)
+        .height(Constants.LAYOUT_MAX)
+      }
+      .justifyContent(FlexAlign.Center)
+      .height('90%')
+      .width('100%')
+  }
+
+@Component
+export struct OneMoment {
+  @Prop moment: FriendMoment;
+
+  build() {
+    Column() {
+      Text(this.moment.text)
+        .width(Constants.LAYOUT_MAX)
+        .fontSize(18)
+        .fontWeight(500)
+        .lineHeight(24)
+        .opacity(0.6)
+
+      if (this.moment.image !== '') {
+        Flex({ wrap: FlexWrap.Wrap }) {
+          Image($r(this.moment.image))
+            .width(Constants.LAYOUT_MAX)
+            .height('27.5%')
+            .borderRadius(16)
+          Image($r(this.moment.image))
+            .width(Constants.LAYOUT_MAX)
+            .height('27.5%')
+            .borderRadius(16)
+            .margin({ top: 10 })
+        }
+        .width(Constants.LAYOUT_MAX)
+        .margin({ top: 14 })
+      }
     }
+    .justifyContent(FlexAlign.Start)
+    .margin({
+      left: 16,
+      right: 16
+    })
   }
 }
 ```
 #### 正例
 ```typescript
-// 组件复用
+import { promptAction } from '@kit.ArkUI';
+import { Constants } from '../common/Constants';
+import { FriendMoment } from '../model/BasicDataSource';
+import { FriendMomentsData } from '../model/FriendMomentData';
+import { util } from '@kit.ArkTS';
+
+@Entry
+@Component
+struct GoodView {
+  private momentData: FriendMomentsData = new FriendMomentsData();
+  @State momentDataArray:Array<FriendMoment> = []
+  private readonly LIST_SPACE: number = 18;
+    
+  aboutToAppear(): void {
+    this.momentData.getFriendMomentFromRawFile();
+  }
+    
+  build() {
+     Column() {
+        List({ space: this.LIST_SPACE }) {
+          // 正例：使用LazyForEach+组件复用+缓存列表项
+          LazyForEach(this.momentData, (moment: FriendMoment) => {
+            ListItem() {
+              OneMoment({ moment: moment })// ReusId is used to control component reuse
+                .reuseId((moment.image !== '') ? 'withImage_id' : 'noImage_id')
+            }
+          }, (moment: FriendMoment) => moment.id)
+        }
+         // 缓存列表项
+        .cachedCount(this.LIST_CACHE_COUNT)
+        .margin({ top: 8 })
+        .width(Constants.LAYOUT_MAX)
+        .height(Constants.LAYOUT_MAX)
+      }
+      .justifyContent(FlexAlign.Center)
+      .height('90%')
+      .width('100%')
+  }
+// 组件复用    
 @Reusable
 @Component
-struct GoodItems {
-  @State img: Resource = $r("app.media.photo61");
-  @State webImg?: string = '';
-  @State hei: number = 0;
-  @State introduce: string = '';
-  @State price: string = '';
-  @State numb: string = '';
-  @LocalStorageLink('storageSimpleProp') simpleVarName: string = '';
-  isOnclick: boolean = true;
-  index: number = 0;
-  controllerVideo: VideoController = new VideoController();
-
-  aboutToReuse(params)
-  {
-    this.webImg = params.webImg;
-    this.img = params.img;
-    this.hei = params.hei;
-    this.introduce = params.introduce;
-    this.price = params.price;
-    this.numb = params.numb;
-  }
+export struct OneMoment {
+  @Prop moment: FriendMoment;
 
   build() {
-    Grid(){
-      // 懒加载
-      LazyForEach(this.GoodDataOne, (item, index) => {
-        GridItem() {
-          GoodItems({
-            isOnclick:item.data.isOnclick,
-            img:item.data.img,
-            webImg:item.data.webImg,
-            hei:item.data.hei,
-            introduce:item.data.introduce,
-            price:item.data.price,
-            numb:item.data.numb,
-            index:index
-          })
-            .reuseId(this.CombineStr(item.type))
+    Column() {
+      Text(this.moment.text)
+        .width(Constants.LAYOUT_MAX)
+        .fontSize(18)
+        .fontWeight(500)
+        .lineHeight(24)
+        .opacity(0.6)
+
+      if (this.moment.image !== '') {
+        Flex({ wrap: FlexWrap.Wrap }) {
+          Image($r(this.moment.image))
+            .width(Constants.LAYOUT_MAX)
+            .height('27.5%')
+            .borderRadius(16)
+          Image($r(this.moment.image))
+            .width(Constants.LAYOUT_MAX)
+            .height('27.5%')
+            .borderRadius(16)
+            .margin({ top: 10 })
         }
-      }, (item) => JSON.stringify(item))
-    }.cachedCount(2) // 缓存列表项
+        .width(Constants.LAYOUT_MAX)
+        .margin({ top: 14 })
+      }
+    }
+    .justifyContent(FlexAlign.Start)
+    .margin({
+      left: 16,
+      right: 16
+    })
   }
 }
 ```
+#### 性能收益
+|          | 使用LazyForEach+未使用组件复用+未使用缓存列表项 | 使用LazyForEach+组件复用+缓存列表项 |
+| -------- | ---- | ------ |
+| **列表渲染时间** | 31.6ms | 23.4ms |
+
 #### 高频程度&收益（5满分）
 5
 
@@ -276,7 +394,7 @@ export default class EntryAbility extends UIAbility {
     // 在 Web 组件初始化之前，通过此接口加载 Web 引擎的动态库文件，以提高启动性能。
     setTimeout(() => {
       // 这里使用setTimeout来实现延迟运行
-      web_webview.WebviewController.initializeWebEngine()
+      webview.WebviewController.initializeWebEngine()
     }, 200)
     console.info("EntryAbility onCreate done");
   }
@@ -287,6 +405,12 @@ controller: webview.WebviewController = new webview.WebviewController();
 Web({ src: 'https://www.example.com', controller: this.controller })
 
 ```
+#### 性能收益
+（注意：开发者反例验证时需要将EntryAbility.ets文件中，onCreate里面的接口加载 Web 引擎的动态库文件注释。）
+|          | 未提前初始化引擎 | 提前初始化引擎 |
+| -------- | ---- | ------ |
+| **响应时延** | 116.5ms | 29.4ms |
+
 #### 高频程度&收益（5满分）
 5
 
@@ -298,7 +422,7 @@ Web({ src: 'https://www.example.com', controller: this.controller })
 onActionUpdate、animator的onFrame、组件复用场景下的aboutToReuse，不建议在里面打印trace和日志。
 #### 反例
 ```typescript
-import { hiTraceMeter } from '@kit.PerformanceAnalysisKit';
+import { hilog, hiTraceMeter } from '@kit.PerformanceAnalysisKit';
 
 @Component
 struct CounterOfOnDidScroll {
@@ -316,9 +440,11 @@ struct CounterOfOnDidScroll {
     .height('100%')
     .onDidScroll(() => {
       hiTraceMeter.startTrace("ScrollSlide", 1002);
+      hilog.info(0x0000, 'TAG', '%{public}s', this.message);
       // 业务逻辑
       // ...
-      // 在高频接口中不建议打印Trace和日志
+      // 反例：在高频接口中打印Trace和日志
+      hilog.info(0x0000, 'TAG', '%{public}s', this.message);
       hiTraceMeter.finishTrace("ScrollSlide", 1002);
     })
   }
@@ -345,12 +471,18 @@ struct PositiveOfOnDidScroll {
     .width('100%')
     .height('100%')
     .onDidScroll(() => {
+      // 正例：未在高频接口中打印Trace和日志
       // 业务逻辑
       // ...
     })
   }
 }
 ```
+#### 性能收益
+|          | 在高频接口中打印Trace和日志 | 未在高频接口中打印Trace和日志 |
+| -------- | ---- | ------ |
+| **响应时延** | 40ms | 8.1ms |
+
 #### 高频程度&收益（5满分）
 4
 
@@ -361,97 +493,120 @@ struct PositiveOfOnDidScroll {
 排查使用了@Reusable的自定义组件，查看build中给是否使用了if/else或ForEach等条件渲染语句，如果使用了，需要配合reuseId一起使用。
 #### 反例
 ```typescript
+@Entry
 @Component
-@Reusable
-export struct MockComplexSubBranch {
-  @State alignStyle: FlexAlign = FlexAlign.Center;
-
-  aboutToReuse(params: Record<string, number>): void { // 缓存复用组件，更新组件的状态变量
-    this.alignStyle = params.alignStyle;
+struct withoutReuseId {
+  private momentData: FriendMomentsData = new FriendMomentsData();
+  private readonly LIST_SPACE: number = 18;
+  aboutToAppear(): void {
+    this.momentData.getFriendMomentFromRawFile();
   }
 
   build() {
     Column() {
-      Column({ space: 5 }) {
-        Text('ComplexSubBranch not reusable')
-          .fontSize($r('app.integer.font_size_9'))
-          .fontColor($r('app.color.hint_txt_color'))
-          .width($r('app.string.layout_90_percent'))
+      List({ space: this.LIST_SPACE }) {
+        LazyForEach(this.momentData, (moment: FriendMoment) => {
+          ListItem() {
+            // 反例：未使用reuseId
+            OneMoment({ moment: moment })
+          }
+        }, (moment: FriendMoment) => moment.id)
       }
     }
   }
 }
 
-import { MockComplexSubBranch } from './MockComplexSubBranch';
-
+@Reusable
 @Component
-export struct WithoutReuseId {
-  @State isAlignStyleStart: boolean = true;
+export struct OneMoment {
+  @Prop moment: FriendMoment;
 
   build() {
     Column() {
-      Button("Change FlexAlign")
-        .onClick(() => {
-          this.isAlignStyleStart = !this.isAlignStyleStart;
-        })
-      Stack() {
-        if (this.isAlignStyleStart) {
-          MockComplexSubBranch({ alignStyle: FlexAlign.Start }); // 未使用reuseId
-        } else {
-          MockComplexSubBranch({ alignStyle: FlexAlign.End });
+      Text(this.moment.text)
+        ...
+        
+      if (this.moment.image !== '') {
+        Flex({ wrap: FlexWrap.Wrap }) {
+          Image($r(this.moment.image))
+            .width(Constants.LAYOUT_MAX)
+            .height('27.5%')
+            .borderRadius(16)
+          Image($r(this.moment.image))
+            .width(Constants.LAYOUT_MAX)
+            .height('27.5%')
+            .borderRadius(16)
+            .margin({ top: 10 })
         }
+        .width(Constants.LAYOUT_MAX)
+        .margin({ top: 14 })
       }
+      ...
     }
   }
 }
 ```
 #### 正例
 ```typescript
+@Entry
 @Component
-@Reusable
-// 添加Reusable装饰器，声明组件具备可复用的能力
-export struct MockComplexSubBranch {
-  @State alignStyle: FlexAlign = FlexAlign.Center;
-
-  aboutToReuse(params: Record<string, number>): void {
-    this.alignStyle = params.alignStyle;
+struct withoutReuseId {
+  private momentData: FriendMomentsData = new FriendMomentsData();
+  private readonly LIST_SPACE: number = 18;
+  aboutToAppear(): void {
+    this.momentData.getFriendMomentFromRawFile();
   }
 
   build() {
     Column() {
-      Column({ space: 5 }) {
-        Text('ComplexSubBranch reusable')
-          .fontSize($r('app.integer.font_size_9'))
-          .fontColor($r('app.color.hint_txt_color'))
-          .width($r('app.string.layout_90_percent'))
+      List({ space: this.LIST_SPACE }) {
+        LazyForEach(this.momentData, (moment: FriendMoment) => {
+          ListItem() {
+            OneMoment({ moment: moment })
+              // 正例：使用reuseId
+              .reuseId((moment.image !== '') ? 'withImage_id' : 'noImage_id')
+          }
+        }, (moment: FriendMoment) => moment.id)
       }
     }
   }
 }
 
-import { MockComplexReusableSubBranch } from './MockComplexReusableSubBranch';
-
+@Reusable
 @Component
-export struct WithReuseId {
-  @State isAlignStyleStart: boolean = true;
+export struct OneMoment {
+  @Prop moment: FriendMoment;
 
   build() {
     Column() {
-      Button("Change FlexAlign")
-        .onClick(() => {
-          this.isAlignStyleStart = !this.isAlignStyleStart;
-        })
-      Stack() {
-        if (this.isAlignStyleStart) {
-          MockComplexSubBranch({ alignStyle: FlexAlign.Start }).reuseId("MockComplexSubBranchStart"); // 使用reuseId标识
-        } else {
-          MockComplexSubBranch({ alignStyle: FlexAlign.End }).reuseId("MockComplexSubBranchEnd");
+      Text(this.moment.text)
+        ...
+        
+      if (this.moment.image !== '') {
+        Flex({ wrap: FlexWrap.Wrap }) {
+          Image($r(this.moment.image))
+            .width(Constants.LAYOUT_MAX)
+            .height('27.5%')
+            .borderRadius(16)
+          Image($r(this.moment.image))
+            .width(Constants.LAYOUT_MAX)
+            .height('27.5%')
+            .borderRadius(16)
+            .margin({ top: 10 })
         }
+        .width(Constants.LAYOUT_MAX)
+        .margin({ top: 14 })
       }
+      ...
     }
   }
 }
 ```
+#### 性能收益
+在一段匀速滑动过程中，加载五条数据，未使用reuseId需要新建五次相关组件，使用reuseId只需要新建一次。
+|              | 未使用reuseId | 使用reuseId |
+| ------------ | ---- | ------ |
+| **完成时延** | 254ms88μs   | 241ms911μs |
 
 #### 高频程度&收益（5满分）
 4
@@ -535,6 +690,11 @@ struct Parent2 {
   }
 }
 ```
+#### 性能收益
+|              | 使用@Prop装饰器 | 使用@ObjectLink装饰器 |
+| ------------ | ---- | ------ |
+| **完成时延** | 9.1ms   | 8.7ms |
+
 #### 高频程度&收益（5满分）
 4
 
@@ -553,6 +713,11 @@ this.context.resourceManager.getStringSync($r('app.string.test'));
 ```typescript
 this.context.resourceManager.getStringSync($r('app.string.test').id);
 ```
+#### 性能收益
+|              | 直接使用资源信息 | 未直接使用资源信息 |
+| ------------ | ---- | ------ |
+| **完成时延** | 12.1ms   | 9.7ms |
+
 #### 高频程度&收益（5满分）
 3
 
@@ -567,48 +732,88 @@ this.context.resourceManager.getStringSync($r('app.string.test').id);
 @Component
 struct CEMineButtomView {
   build() {
-    View();
+    Column() {
+       List({ space: 8 }) {
+         ForEach(this.users, (item: User) => {
+           ListItem() {
+             UserCard({ name: item.name, age: item.age, avatarImage: item.avatarImage })
+           }
+         }, (item: User) => item.id)
+       }.alignListItem(ListItemAlign.Center)
+     }.width('100%')
+      .height('100%')
   }
 }
 
+// 用户卡片自定义组件
 @Component
-export struct ViewA {
+struct UserCard {
+  @Prop avatarImage: ResourceStr;
+  @Prop name: string;
+  @Prop age: number;
+
   build() {
     Row() {
-      Text('- 到底了 -')
-        .fontSize(12)
-        .fontColor($r("app.color.color_1"))
-    }.justifyContent(FlexAlign.Center)
-     .width('100%')
-     .height(51)
-     .padding({ bottom: 21 })
+      Row() {
+        Image(this.avatarImage)
+          .size({ width: 50, height: 50 })
+          .borderRadius(25)
+          .margin(8)
+        Text(this.name)
+          .fontSize(30)
+      }
+
+      Text(`年龄：${this.age.toString()}`)
+        .fontSize(20)
+    }
+    ...
   }
 }
 ```
 #### 正例
 ```typescript
-@Builder
-function viewB() {
-  Row() {
-    Text('- 到底了 -').fontSize(12)
-      .fontColor($r("app.color.color_1"))
-  }
-  .justifyContent(FlexAlign.Center)
-    .width('100%')
-    .height(51)
-    .padding({ bottom: 21 })
-}
-
 @Entry
 @Component
 struct CEMineButtomView {
   build() {
-    Column(){
-      viewB()
-    }.width('100%')
+    Column() {
+       List({ space: 8 }) {
+         ForEach(this.users, (item: User) => {
+           ListItem() {
+             // 在build函数中使用@Builder函数  
+             UserCardBuilder(item.name,item.age,item.avatarImage)
+           }
+         }, (item: User) => item.id)
+       }.alignListItem(ListItemAlign.Center)
+     }.width('100%')
+      .height('100%')
   }
 }
+
+// 自定义@Builder函数组件
+@Builder
+function UserCardBuilder(name: string, age?: number, avatarImage?: ResourceStr) {
+  Row() {
+    Row(){
+      Image(avatarImage)
+        .size({width: 50, height: 50})
+        .borderRadius(25)
+        .margin(8)
+      Text(name)
+        .fontSize(30)
+    }
+    Text(`年龄：${age?.toString()}`)
+      .fontSize(20)
+  }
+  ...
+}
 ```
+#### 性能收益
+|              | 使用@Component | 使用@Builder |
+| ------------ | ---- | ------ |
+| **点击进入列表响应时延** | 410.1ms   | 394.9ms |
+| **滑动列表响应时延** | 26ms   | 24.3ms |
+
 #### 高频程度&收益（5满分）
 3
 
@@ -625,59 +830,66 @@ import promptAction from '@ohos.promptAction';
 @Entry
 @Component
 struct ViewA {
+@State message: string = 'Hello World';
   aboutToAppear(): void {
-    hilog.info('Index.ets aboutToAppear')  // 无具体业务逻辑的日志
-  }
-
-  aboutToDisappear(): void{
-    hilog.info('Index.ets aboutToDisappear') // 无具体业务逻辑的日志
-  }
-
-  /**
-   * 弹窗函数
-   */
-  showToast() {
-    promptAction.showToast({
-      message: $r('app.string.water_mark_toast_message')
-    })
+    // 业务逻辑
+    // ...
+    for (let index = 0; index < 17; index++) {
+      // 无具体业务逻辑的日志
+      hilog.info(0x0000, 'TAG', '%{public}s', this.message);
+    }
   }
 
   build() {
-    Column(){
-      Text('测试一下')
-        .onClick(() => {
-          this.showToast(); // 有业务逻辑的方法
-        })
+    Column() {
+      Scroll() {
+        Column() {
+          ForEach(this.arr, (item: number) => {
+            Text("ListItem" + item)
+              .width("100%")
+              .height(100)
+          }, (item: number) => item.toString())
+        }
+      }
+      ...
     }.width('100%')
+    .height('100%')
   }
 }
 ```
 #### 正例
 ```typescript
-import promptAction from '@ohos.promptAction';
-
 @Entry
 @Component
-struct ViewB {
-  /**
-   * 弹窗函数
-   */
-  showToast() {
-    promptAction.showToast({
-      message: $r('app.string.water_mark_toast_message')
-    })
+struct ViewA {
+  // 仅剩下业务逻辑
+  aboutToAppear(): void {
+    // 业务逻辑
+    // ...
   }
 
   build() {
-    Column(){
-      Text('测试一下')
-        .onClick(() => {
-          this.showToast(); // 有业务逻辑的方法
-        })
+    Column() {
+      Scroll() {
+        Column() {
+          ForEach(this.arr, (item: number) => {
+            Text("ListItem" + item)
+              .width("100%")
+              .height(100)
+          }, (item: number) => item.toString())
+        }
+      }
+      ...
     }.width('100%')
+    .height('100%')
   }
 }
 ```
+#### 性能收益
+|              | 在aboutToAppear中打印18次无具体业务逻辑的日志 | 在aboutToAppear删除所有日志 |
+| ------------ | ---- | ------ |
+| **响应时延** | 48.9ms   | 39.2ms |
+
 #### 高频程度&收益（5满分）
 3
 
@@ -691,49 +903,69 @@ struct ViewB {
 @Component
 struct ComponentA {
   @State message: string = 'Hello World';
-  @State textColor: string | Color = '#007DFF';
-  @State bgcolor: string | Color = '#ffffff'; // 变量bgcolor是没有关联组件的
-  @State selectColor: string | Color = '#007DFF'; // 变量selectColor是没有关联组件的
+  @State realState1: Array<number> = [4, 1, 3, 2]; // 使用状态变量装饰器，未关联组件
+  @State realStateColor: Color = Color.Yellow; // 使用状态变量装饰器，关联组件
 
   build() {
     Column(){
-      Text(this.message)
+      Button(this.message)
         .fontSize(50)
         .fontWeight(FontWeight.Bold)
         .fontColor(this.textColor)
+        .onClick(() => {
+            // 改变realState1不会触发UI视图更新
+            this.realState1.push(this.realState1[this.realState1.length-1] + 1);
+            // 改变realStateColor触发UI视图更新
+            this.realStateColor = this.realStateColor == Color.Yellow ? Color.Red : Color.Yellow;
+          })
     }
   }
+  .backgroundColor(this.realStateColor)
 }
 ```
 #### 正例
 ```typescript
 @Component
-struct ComponentB {
+struct ComponentA {
   @State message: string = 'Hello World';
-  @State textColor: string | Color = '#007DFF';
-  bgcolor: string | Color = '#ffffff'; // 变量bgcolor是有关联组件的
-  selectColor: string | Color = '#007DFF'; // 变量selectColor是有关联组件的
+  realState1: Array<number> = [4, 1, 3, 2]; // 未使用状态变量装饰器，未关联组件
+  @State realStateColor: Color = Color.Yellow; // 使用状态变量装饰器，关联组件
 
   build() {
     Column(){
-      Text(this.message)
+      Button(this.message)
         .fontSize(50)
         .fontWeight(FontWeight.Bold)
-        .fontColor(this.selectColor)
-        .backgroundColor(this.bgcolor)
+        .fontColor(this.textColor)
+        .onClick(() => {
+            // 改变realState1不会触发UI视图更新
+            this.realState1.push(this.realState1[this.realState1.length-1] + 1);
+            // 改变realStateColor触发UI视图更新
+            this.realStateColor = this.realStateColor == Color.Yellow ? Color.Red : Color.Yellow;
+          })
     }
   }
+  .backgroundColor(this.realStateColor)
 }
 ```
+#### 性能收益
+
+构造十个相关相关变量且都不关联组件。
+
+|          | 使用状态变量装饰器，未关联组件 | 未使用状态变量装饰器，未关联组件 |
+| :------- | :----------------------------- | :------------------------------- |
+| **耗时** | 6ms722μs                       | 42μs708ns                        |
+
 #### 高频程度&收益（5满分）
+
 2
 
 ### crypto-js性能差
 #### 类型
 帧率
 #### 解决方法
-排查buffer.from关键字，加密建议使用原生的cryptoFramework，然后将buffer替换为base64helper，性能提升10倍以上，
-且数据量越大越明显。
+排查buffer.from关键字，加密建议使用原生的cryptoFramework，然后将buffer替换为base64helper，性能提升，且数据量越大越明显。
+
 #### 反例
 ```typescript
 new Uint8Array(buffer.from(str,'base64').buffer);
@@ -743,7 +975,14 @@ new Uint8Array(buffer.from(str,'base64').buffer);
 let that = new util.Base64Helper();
 let result = that.decodeSync(str);
 ```
-#### 高频程度&收益（5满分）
+#### 性能收益
+
+|          | 使用buffer.from关键字 | 使用Base64Helper |
+| :------- | :-------------------- | :--------------- |
+| **耗时** | 85ms442μs             | 24ms144μs        |
+
+#### 频程度&收益（5满分）
+
 2
 
 ### 不建议使用Marquee组件
@@ -796,7 +1035,14 @@ struct ViewB {
   }
 }
 ```
+#### 性能收益
+
+|                    | 使用Marquee | 未使用Marquee |
+| :----------------- | :---------- | :------------ |
+| **整页面渲染耗时** | 12ms473μs   | 7ms986μs      |
+
 #### 高频程度&收益（5满分）
+
 1
 
 ### 不能使用函数作为ArkUI组件的属性和组件复用的自定义组件的入参
@@ -807,13 +1053,23 @@ struct ViewB {
 #### 反例
 ```typescript
 struct ViewA {
+    
+  // 真实场景的函数中可能存在未知的耗时操作逻辑，此处用循环函数模拟耗时操作
+  countAndReturn(): number {
+    let temp: number = 0;
+    for (let index = 0; index < 100000; index++) {
+      temp += index;
+    }
+    return temp;
+  }
+    
   build() {
     Column() {
       List() {
         LazyForEach(this.data, (item: string) => {
           ListItem() {
             // 此处sum参数是函数获取的，每次组件复用都会重复触发此函数的调用
-            ChildComponent({ desc: item, sum: this.count() })
+            ChildComponent({ desc: item, sum: this.countAndReturn() })
           }.width('100%').height(100)
         }, (item: string) => item)
       }
@@ -842,9 +1098,15 @@ struct ViewB {
     }
   }
 }
-
 ```
+#### 性能收益
+
+|                                | 使用函数            | 未使用函数          |
+| :----------------------------- | :------------------ | :------------------ |
+| **创建组件时长和构建组件时长** | 7μs291ns+599μs479ns | 5μs729ns+548μs958ns |
+
 #### 高频程度&收益（5满分）
+
 1
 
 ### 不建议使用.linearGradient颜色渐变属性
@@ -864,7 +1126,14 @@ Row()
 ```typescript
 Image($r('app.media.gradient_color'))
 ```
+#### 性能收益
+
+|              | 使用linearGradient | 未使用linearGradient |
+| :----------- | :----------------- | :------------------- |
+| **完成时延** | 31.8ms             | 28.3ms               |
+
 #### 高频程度&收益（5满分）
+
 1
 
 ### 不要在for/while循环中执行耗时操作
@@ -882,6 +1151,8 @@ struct ViewA {
     Column() {
       Button('点击打印日志').onClick(() => {
         for (let i = 0; i < 10; i++) {
+          // 逻辑操作
+            ...
           console.info(this.message);
         }
       })
@@ -898,16 +1169,23 @@ struct ViewB {
   build() {
     Column() {
       Button('点击打印日志').onClick(() => {
-        let logMessage: string = this.message;
         for (let i = 0; i < 10; i++) {
-          console.info(logMessage); // 状态变量需先赋值，再调用会优化性能
+          // 逻辑操作
+            ...
         }
       })
     }
   }
 }
 ```
+#### 性能收益
+
+|          | 在for中打印日志 | 未在for中打印日志 |
+| :------- | :-------------- | :---------------- |
+| **耗时** | 32ms614μs       | 120μs312ns        |
+
 #### 高频程度&收益（5满分）
+
 1
 
 ### 变量初值不建议设置为undefined，需进行默认初始化
@@ -924,7 +1202,14 @@ struct ViewB {
 ```typescript
 @State channels?: Channels[] = [];
 ```
+#### 性能收益
+
+|              | 设置为undefined | 未设置为undefined |
+| :----------- | :-------------- | :---------------- |
+| **完成时延** | 72.2ms          | 63.9ms            |
+
 #### 高频程度&收益（5满分）
+
 1
 
 
