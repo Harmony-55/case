@@ -28,34 +28,133 @@
 
 碰到此类问题，我们可以在生命周期aboutToAppear中，使用多线程并发、[高效并发编程](efficient-concurrent-programming.md)、[多线程能力场景化示例实践](multi_thread_capability.md)的方法执行第二个Tab页的网络数据访问解析、数据加载等耗时操作，既可以提前完成数据加载，也不会影响主线程UI绘制和渲染。
 
-使用TaskPool进行耗时操作的示例代码如下：
+反例：
 
-```typescript
-import taskpool from '@ohos.taskpool';
+```ts
+@Component
+export struct PageOneCounter {
+  @State private text: string = "";
+  pathStack: NavPathStack = new NavPathStack();
+  @State fontColor: string = '#182431';
+  @State selectedFontColor: string = '#007DFF';
+  @State currentIndex: number = 0;
+  @State selectedIndex: number = 0;
+  private controller: TabsController = new TabsController();
 
-aboutToAppear() {
-  // 在生命周期中，使用TaskPool加载和解析网络数据
-  this.requestByTaskPool();
-}
+  loadPicture(count: number): IconItemSource[] {
+    let iconItemSourceList: IconItemSource[] = [];
+    // 遍历添加6*count个IconItem的数据
+    for (let index = 0; index < count; index++) {
+      const numStart: number = index * 6;
+      // 此处循环使用6张图片资源
+      iconItemSourceList.push(new IconItemSource($r('app.media.bigphoto'), `item${numStart + 1}`));
+      iconItemSourceList.push(new IconItemSource($r('app.media.bigphoto'), `item${numStart + 2}`));
+      iconItemSourceList.push(new IconItemSource($r('app.media.bigphoto'), `item${numStart + 3}`));
+      iconItemSourceList.push(new IconItemSource($r('app.media.bigphoto'), `item${numStart + 4}`));
+      iconItemSourceList.push(new IconItemSource($r('app.media.bigphoto'), `item${numStart + 5}`));
+      iconItemSourceList.push(new IconItemSource($r('app.media.bigphoto'), `item${numStart + 6}`));
+    }
+    return iconItemSourceList;
+  }
+  
+  // ...
 
-@Concurrent
-getInfoFromHttp(): string[] {
-  // 从网络加载数据
-  return http.request();
-}
-
-requestByTaskPool(): void {
-  // 创建任务项
-  let task: taskpool.Task = new taskpool.Task(this.getInfoFromHttp);
-  try {
-    // 执行网络加载函数
-    taskpool.execute(task, taskpool.Priority.HIGH).then((res: string[]) => {
-  });
-  } catch (err) {
-    logger.error(TAG, "failed, " + (err as BusinessError).toString());
+  build() {
+    NavDestination() {
+      // ...
+      Column() {
+        Tabs({ barPosition: BarPosition.Start, index: this.currentIndex, controller: this.controller }) {
+          // TabContent
+          // ...
+        }
+		...
+        .onContentWillChange((currentIndex, comingIndex) => {
+          if (comingIndex == 1) {
+            // 耗时操作
+            this.loadPicture(100000); // 同步任务
+            let context = getContext(this) as Context;
+            this.text = context.resourceManager.getStringSync($r('app.string.startup_text'));
+          }
+          return true
+        })
+        ...
   }
 }
 ```
+
+正例：
+
+```typescript
+// 使用TaskPool进行耗时操作
+@Component
+export struct PageOnePositive {
+  @State private text: string = "";
+  pathStack: NavPathStack = new NavPathStack();
+  @State fontColor: string = '#182431';
+  @State selectedFontColor: string = '#007DFF';
+  @State currentIndex: number = 0;
+  @State selectedIndex: number = 0;
+  private controller: TabsController = new TabsController();
+
+  loadPicture(count: number): IconItemSource[] {
+    let iconItemSourceList: IconItemSource[] = [];
+    // 遍历添加6*count个IconItem的数据
+    for (let index = 0; index < count; index++) {
+      const numStart: number = index * 6;
+      // 此处循环使用6张图片资源
+      iconItemSourceList.push(new IconItemSource($r('app.media.bigphoto'), `item${numStart + 1}`));
+      iconItemSourceList.push(new IconItemSource($r('app.media.bigphoto'), `item${numStart + 2}`));
+      iconItemSourceList.push(new IconItemSource($r('app.media.bigphoto'), `item${numStart + 3}`));
+      iconItemSourceList.push(new IconItemSource($r('app.media.bigphoto'), `item${numStart + 4}`));
+      iconItemSourceList.push(new IconItemSource($r('app.media.bigphoto'), `item${numStart + 5}`));
+      iconItemSourceList.push(new IconItemSource($r('app.media.bigphoto'), `item${numStart + 6}`));
+    }
+    return iconItemSourceList;
+  }
+
+  requestByTaskPool(): void {
+    hiTraceMeter.startTrace("responseTime", 1002);
+    // 耗时任务,TaskPool执行
+    let iconItemSourceList: IconItemSource[] = [];
+    // // 创建Task
+    let lodePictureTask: taskpool.Task = new taskpool.Task(loadPicture, 100000);
+    // 执行Task，并返回结果
+    // 执行Task，并返回结果
+    taskpool.execute(lodePictureTask).then((res: object) => {
+      iconItemSourceList = res as IconItemSource[];
+      iconItemSourceList = [];
+      // loadPicture方法的执行结果
+    })
+    hiTraceMeter.finishTrace("responseTime", 1002);
+  }
+
+  // ...
+
+  build() {
+    NavDestination() {
+      // ...
+      Column() {
+        Tabs({ barPosition: BarPosition.Start, index: this.currentIndex, controller: this.controller }) {
+          // TabContent
+          // ...
+        }
+		...
+        .onContentWillChange((currentIndex, comingIndex) => {
+          if (comingIndex == 1) {
+            this.requestByTaskPool();
+            let context = getContext(this) as Context;
+            this.text = context.resourceManager.getStringSync($r('app.string.startup_text2'));
+          }
+          return true
+        })
+        ...
+}
+```
+
+| 示例 | 响应时延 |
+| :--: | :------: |
+| 反例 | 679.8ms  |
+| 正例 |  10.3ms  |
 
 其他多线程并发相关文章：
 
@@ -66,25 +165,94 @@ requestByTaskPool(): void {
 
 问题：在aboutToAppear生命周期函数中，运行了业务数据解析和处理等耗时操作，影响了上一页面点击跳转该页面的响应时延。
 
-可以把耗时操作的执行从同步执行改为异步或者延后执行，[提升应用冷启动速度](improve-application-cold-start-speed.md)，比如使用setTimeOut执行耗时操作，示例如下：
+可以把耗时操作的执行从同步执行改为异步或者延后执行，[提升应用冷启动速度](improve-application-cold-start-speed.md)，比如使用setTimeOut执行耗时操作。
 
-```typescript
-aboutToAppear() {
-  // 在生命周期中，使用异步处理数据，延时大小视情况确定
-  setTimeout(() => {
-    this.workoutResult();
-  }, 1000)
-}
+反例：
 
-workoutResult(): string[] {
-  // 处理需要展示的业务数据
-  let data: Data[] = [];
-  for(let i = 1; i < 100; i++) {
-    result += data[i];
+```ts
+const LARGE_NUMBER: number = 200000;
+
+@Component
+export struct PageTwoCounter {
+  @State private text: string = "";
+  pathStack: NavPathStack = new NavPathStack();
+  private count: number = 0;
+
+  aboutToAppear(): void {
+    // 1.1反例：在aboutToAppear()、aboutToDisappear()等生命周期中执行耗时操作
+    // 耗时操作
+    this.computeTask(); // 同步任务
+    let context = getContext(this) as Context;
+    this.text = context.resourceManager.getStringSync($r('app.string.startup_text3'));
   }
-  return result;
+
+  computeTask(): void {
+    hiTraceMeter.startTrace("responseTime", 1002);
+    this.count = 0;
+    while (this.count < LARGE_NUMBER) {
+      this.count++;
+      hilog.info(0x0000, 'count', '%{public}s', JSON.stringify(this.count));
+    }
+    hiTraceMeter.finishTrace("responseTime", 1002);
+  }
+
+  build() {
+    // 页面布局 
+    // ...
+  }
 }
 ```
+
+正例：
+
+```typescript
+const DELAYED_TIME: number = 100;
+const LARGE_NUMBER: number = 200000;
+
+@Component
+export struct PageTwoPositive {
+  @State message: string = 'Hello World';
+  @State private text: string = "";
+  pathStack: NavPathStack = new NavPathStack();
+  private count: number = 0;
+
+  aboutToAppear(): void {
+    // 1.2正例：在aboutToAppear接口中对耗时间的计算任务进行了异步处理。
+    // 耗时操作
+    this.computeTaskAsync(); // 异步任务
+    let context = getContext(this) as Context;
+    this.text = context.resourceManager.getStringSync($r('app.string.startup_text4'));
+  }
+
+  computeTask(): void {
+    hiTraceMeter.startTrace("responseTime", 1002);
+    this.count = 0;
+    while (this.count < LARGE_NUMBER) {
+      this.count++;
+      hilog.info(0x0000, 'count', '%{public}s', JSON.stringify(this.count));
+    }
+    hiTraceMeter.finishTrace("responseTime", 1002);
+  }
+
+  // 运算任务异步处理
+  private computeTaskAsync(): void {
+    setTimeout(() => {
+      // 这里使用setTimeout来实现异步延迟运行
+      this.computeTask();
+    }, DELAYED_TIME)
+  }
+
+  build() {
+    // 页面布局 
+    // ...
+  }
+}
+```
+
+| 示例 | 响应时延 |
+| :--: | :------: |
+| 反例 |   3.1s   |
+| 正例 |  11.3ms  |
 
 ### 使用预加载提升页面启动和响应速度
 
@@ -94,40 +262,202 @@ workoutResult(): string[] {
 
 当遇到Web页面加载慢的场景，可以使用Web组件的预连接、预加载、预渲染能力，使用[Web组件开发性能提升指导](performance-web-import.md)，在应用空闲时间提前进行Web引擎初始化和页面加载，提升下一页面的启动和响应速度。
 
-示例代码如下：
+反例：
 
 ```typescript
-import webview from '@ohos.web.webview';
+@Component
+export struct PageThreeCounter {
+  pathStack: NavPathStack = new NavPathStack();
 
-preload() {
-  // Web组件引擎初始化
-  webview.WebviewController.initializeWebEngine();
-  // 启动预连接，连接地址为即将打开的网址
-  webview.WebviewController.prepareForPageLoad('https://www.example.com', true, 2);
+  build() {
+    NavDestination() {
+      // ...
+      Column() {
+        Button('加载网页')
+          .onClick(()=>{
+            this.pathStack.pushDestination({ name: 'PageThreeWebComponent' })
+          })
+      }
+      .justifyContent(FlexAlign.Center)
+      .height('90%')
+      .width('100%')
+    }
+    ...
+  }
+}
+
+@Component
+export struct PageThreeWebComponent{
+  webviewController: webview.WebviewController = new webview.WebviewController();
+  build() {
+    NavDestination(){
+      Web({ src: Constants.SAMPLE_HTML, controller: this.webviewController })
+        .javaScriptAccess(true)
+        .verticalScrollBarAccess(true)
+        .onClick(() => {
+          showToast();
+        })
+    }
+    .hideTitleBar(true)
+
+  }
 }
 ```
 
-#### 使用cachedCount属性实现预加载
+正例：
 
-推荐在使用List、Swiper、Grid、WaterFlow等组件时，配合使用cachedCount属性实现预加载，详情指导在[WaterFlow高性能开发指导](waterflow_optimization.md)、[Swiper高性能开发指导](swiper_optimization.md)、[Grid高性能开发指导](grid_optimization.md)、[列表场景性能提升实践](list-perf-improvment.md)，示例代码如下所示：
+```ts
+@Component
+export struct PageThreePositive {
+  pathStack: NavPathStack = new NavPathStack();
 
-```typescript
-  private source: MyDataSource = new MyDataSource();
+  aboutToAppear(): void {
+    // Web组件引擎初始化
+    webview.WebviewController.initializeWebEngine();
+    // 启动预连接，连接地址为即将打开的网址
+    webview.WebviewController.prepareForPageLoad(Constants.SAMPLE_HTML, true, 2);
+  }
 
   build() {
-    List() {
-      LazyForEach(this.source, item => {
-        ListItem() {
-          Text("Hello" + item)
-            .fontSize(50)
-            .onAppear(() => {
-              console.info("appear:" + item);
-            })
-        }
-      })
-    }.cachedCount(3) // 扩大数值appear日志范围会变大
+    NavDestination() {
+      // ...
+      Column() {
+        Button('加载网页')
+          .onClick(()=>{
+            this.pathStack.pushDestination({ name: 'PageThreeWebComponent' })
+          })
+      }
+      .justifyContent(FlexAlign.Center)
+      .height('90%')
+      .width('100%')
+    }
+    ...
   }
+}
+
+@Component
+export struct PageThreeWebComponent{
+  webviewController: webview.WebviewController = new webview.WebviewController();
+  build() {
+    NavDestination(){
+      Web({ src: Constants.SAMPLE_HTML, controller: this.webviewController })
+        .javaScriptAccess(true)
+        .verticalScrollBarAccess(true)
+        .onClick(() => {
+          showToast();
+        })
+    }
+    .hideTitleBar(true)
+  }
+}
 ```
+
+| 示例 | 响应时延 |
+| :--: | :------: |
+| 反例 |  96.4ms  |
+| 正例 |  12.6ms  |
+
+#### 使用cachedCount属性实现预加载
+
+推荐在使用List、Swiper、Grid、WaterFlow等组件时，配合使用cachedCount属性实现预加载，详情指导在[WaterFlow高性能开发指导](waterflow_optimization.md)、[Swiper高性能开发指导](swiper_optimization.md)、[Grid高性能开发指导](grid_optimization.md)、[列表场景性能提升实践](list-perf-improvment.md)。
+
+反例：
+
+```typescript
+@Component
+export struct PageFourCounter {
+  @State message: string = 'Hello World';
+  private momentData: FriendMomentsData = new FriendMomentsData();
+  private readonly LIST_SPACE: number = 18;
+  pathStack: NavPathStack = new NavPathStack();
+
+  aboutToAppear(): void {
+    this.momentData.getFriendMomentFromRawFile();
+  }
+
+  build() {
+    NavDestination() {
+      // ...
+      Column() {
+        List({ space: this.LIST_SPACE }) {
+          LazyForEach(this.momentData, (moment: FriendMoment) => {
+            ListItem() {
+              OneMoment({ moment: moment })
+            }
+          }, (moment: FriendMoment) => moment.id)
+        }
+        .margin({ top: 8 })
+        .width(Constants.LAYOUT_MAX)
+        .height(Constants.LAYOUT_MAX)
+      }
+      ...
+  }
+}
+
+@Component
+export struct OneMoment {
+  @Prop moment: FriendMoment;
+
+  build() {
+    Column() {
+      // 子页面自定义布局
+  }
+}
+```
+
+正例：
+
+```typescript
+@Component
+export struct PageFourPositive {
+  @State message: string = 'Hello World';
+  private momentData: FriendMomentsData = new FriendMomentsData();
+  private readonly LIST_CACHE_COUNT: number = 5;
+  private readonly LIST_SPACE: number = 18;
+  pathStack: NavPathStack = new NavPathStack();
+
+  aboutToAppear(): void {
+    this.momentData.getFriendMomentFromRawFile();
+  }
+
+  build() {
+    NavDestination() {
+      // ...
+      Column() {
+        List({ space: this.LIST_SPACE }) {
+          LazyForEach(this.momentData, (moment: FriendMoment) => {
+            ListItem() {
+              OneMoment({ moment: moment })// ReusId is used to control component reuse
+                .reuseId((moment.image !== '') ? 'withImage_id' : 'noImage_id')
+            }
+          }, (moment: FriendMoment) => moment.id)
+        }
+        .cachedCount(this.LIST_CACHE_COUNT)
+        .margin({ top: 8 })
+        .width(Constants.LAYOUT_MAX)
+        .height(Constants.LAYOUT_MAX)
+      }
+      ...
+}
+
+@Reusable
+@Component
+export struct OneMoment {
+  @Prop moment: FriendMoment;
+
+  build() {
+    Column() {
+      // 子页面自定义布局
+  }
+}
+```
+
+| 示例 | 帧率     | 丢帧率 |
+| ---- | -------- | ------ |
+| 反例 | 115.5fps | 3.75%  |
+| 正例 | 119.4fps | 0.5%   |
+
+
 
 #### 使用条件渲染实现预加载
 
@@ -135,25 +465,94 @@ preload() {
 
 可以使用条件渲染的方式进行[合理选择条件渲染和显隐控制](proper-choice-between-if-and-visibility.md)，添加页面的简单骨架图作为默认展示页面，等数据加载完成后再显示最终的复杂布局，加快点击响应速度。
 
-示例代码如下：
+反例：
 
 ```typescript
-import skeletonComponent from "./skeletonComponent";
-import businessComponent from "./businessComponent";
+@Component
+export struct PageFiveCounter {
+  @State loadingCollectedStatus: LoadingStatus = LoadingStatus.OFF;
+  @State dataSource: LazyDataSource<Model> = new LazyDataSource();
+  pathStack: NavPathStack = new NavPathStack();
 
-@State isInitialized: boolean = false;
+  aboutToAppear() {
+    this.loadList();
+  }
 
-build() {
-  // 当数据未就位时展示骨架图，提升点击响应速度，减少页面渲染时间
-  if(!this.isInitialized) {
-    // 网络数据未获取前使用骨架图
-    skeletonComponent();
-  } else {
-    // 数据获取后再刷新显示内容
-    businessComponent();
+  // 加载网络数据
+  loadList() {
+    // ...
+  }
+
+  build() {
+    NavDestination() {
+      // ...
+      Column() {
+        // 加载列表
+        ListView({ listData: this.dataSource })
+      }
+      .justifyContent(FlexAlign.Center)
+      .height('90%')
+      .width('100%')
+    }
+    ...
   }
 }
 ```
+
+正例：
+
+```ts
+@Component
+export struct PageFivePositive {
+  @State loadingCollectedStatus: LoadingStatus = LoadingStatus.OFF;
+  @State dataSource: LazyDataSource<Model> = new LazyDataSource();
+  pathStack: NavPathStack = new NavPathStack();
+
+  aboutToAppear() {
+    this.loadList();
+  }
+
+  // 加载网络数据
+  loadList() {
+	// ...
+  }
+
+  build() {
+    NavDestination() {
+      // ...
+      Column() {
+        // TODO: 知识点：通过状态变量loadingCollectedStatus的变化，动态切换页面内容，显示骨架屏、正常内容、无数据或加载失败提示。
+        if (this.loadingCollectedStatus === LoadingStatus.LOADING) {
+          // 加载骨架屏
+          LoadingView()
+        } else if (this.loadingCollectedStatus === LoadingStatus.FAILED) {
+          // 网络请求失败
+          LoadingFailedView({
+            handleReload: () => {
+              this.loadList()
+            }
+          })
+        } else if (this.dataSource.totalCount() === 0) {
+          // 获取数据为空
+          NoneContentView()
+        } else {
+          // 加载列表
+          ListView({ listData: this.dataSource })
+        }
+      }
+      .justifyContent(FlexAlign.Center)
+      .height('90%')
+      .width('100%')
+    }
+    ...
+  }
+}
+```
+
+| 示例 | 响应时延 |
+| :--: | :------: |
+| 反例 |  46.6ms  |
+| 正例 |  41.9ms  |
 
 ### 使用缓存提升启动速度和滑动帧率
 
@@ -169,58 +568,169 @@ HarmonyOS应用框架提供了组件复用能力，可复用组件从组件树�
 * 动态布局更新：如果应用中的界面需要频繁地进行布局更新，例如根据用户的操作或数据变化动态改变视图结构和样式，重复创建和销毁视图可能导致频繁的布局计算，影响帧率。在这种情况下，使用组件复用可以避免不必要的视图创建和布局计算，提高性能。
 * 地图渲染：在地图渲染这种场景下，频繁创建和销毁数据项的视图可能导致性能问题。使用组件复用可以重用已创建的视图，只更新数据的内容，减少视图的创建和销毁，能有效提高性能。
 
-示例代码如下：
+反例：
 
 ```typescript
-// xxx.ets
-class MyDataSource implements IDataSource {
-  private dataArray: string[] = [];
-  private listener: DataChangeListener | undefined;
-  // ...
-}
-
-@Entry
 @Component
-struct MyComponent {
-  private data: MyDataSource = new MyDataSource();
+export struct PageSixCounter {
+  @State loadingCollectedStatus: LoadingStatus = LoadingStatus.OFF;
+  @State dataSource: LazyDataSource<Model> = new LazyDataSource();
+  pathStack: NavPathStack = new NavPathStack();
 
   aboutToAppear() {
-    for (let i = 0; i < 1000; i++) {
-      this.data.pushData(i.toString());
-    }
+    this.loadList();
+  }
+
+  // 加载网络数据
+  loadList() {
+    // ...
   }
 
   build() {
-    List({ space: 3 }) {
-      LazyForEach(this.data, (item: string) => {
-        ListItem() {
-          ReusableChildComponent({ item: item })
-        }
-      }, (item: string) => item)
+    NavDestination() {
+      // ...
+      Column() {
+        // 加载列表
+        ListView({ listData: this.dataSource })
+      }
+      .justifyContent(FlexAlign.Center)
+      .height('90%')
+      .width('100%')
     }
-    .width('100%')
-    .height('100%')
+	...
+  }
+}
+
+@Component
+export struct ListView {
+  @Link listData: LazyDataSource<Model>;
+  @State selectedId: number = -1; // 刚加载完成无选中状态
+
+  build() {
+    Column() {
+      List({ space: CommonConstants.SPACE_12 }) {
+        LazyForEach(this.listData, (item: Model) => {
+          ListItem() {
+            ItemView({ item: item, isSelected: this.selectedId === item.id })
+          }
+          .onClick(() => {
+            this.selectedId = item.id;
+            promptAction.showToast({ message: $r('app.string.ske_prompt_text') });
+          })
+        }, (item: Model) => item.id.toString())
+      }
+	  ...
+    }
+  }
+}
+    
+@Component
+export struct ItemView {
+  @Prop item: Model;
+  @Prop isSelected: boolean = false;
+
+  // ...
+
+  build() {
+    // TODO: 知识点：相对布局组件，用于复杂场景中元素对齐的布局，容器内子组件区分水平方向，垂直方向子组件可以将容器或者其他子组件设为锚点。
+    RelativeContainer() {
+      Row() {
+        Column() {
+          // 列表item布局
+        }
+      }
+    }
+    ...
+  }
+}
+```
+
+正例：
+
+```ts
+@Component
+export struct PageSixPositive {
+  @State loadingCollectedStatus: LoadingStatus = LoadingStatus.OFF;
+  @State dataSource: LazyDataSource<Model> = new LazyDataSource();
+  pathStack: NavPathStack = new NavPathStack();
+
+  aboutToAppear() {
+    this.loadList();
+  }
+
+  // 加载网络数据
+  loadList() {
+    // ...
+  }
+
+  build() {
+    NavDestination() {
+      // ...
+      Column() {
+        ReusableListView({ listData: this.dataSource })
+      }
+      .justifyContent(FlexAlign.Center)
+      .height('90%')
+      .width('100%')
+    }
+	...
+  }
+}
+    
+@Component
+export struct ReusableListView {
+  @Link listData: LazyDataSource<Model>;
+  @State selectedId: number = -1; // 刚加载完成无选中状态
+
+  build() {
+    Column() {
+      List({ space: CommonConstants.SPACE_12 }) {
+        LazyForEach(this.listData, (item: Model) => {
+          ListItem() {
+            ReusableItemView({ item: item, isSelected: this.selectedId === item.id })
+          }
+          .onClick(() => {
+            this.selectedId = item.id;
+            promptAction.showToast({ message: $r('app.string.ske_prompt_text') });
+          })
+        }, (item: Model) => item.id.toString())
+      }
+	  ...
+    }
   }
 }
 
 @Reusable
 @Component
-struct ReusableChildComponent {
-  @State item: string = '';
-  // 复用时触发的生命周期
-  aboutToReuse(params: ESObject) {
+export struct ReusableItemView {
+  @State item: Model | undefined = undefined;
+  @State isSelected: boolean = false;
+
+  aboutToReuse(params: ESObject): void {
     this.item = params.item;
+    this.isSelected = params.isSelected;
   }
+  
+  // ...
 
   build() {
-    Row() {
-      Text(this.item)
-        .fontSize(20)
-        .margin({ left: 10 })
-    }.margin({ left: 10, right: 10 })
+    // TODO: 知识点：相对布局组件，用于复杂场景中元素对齐的布局，容器内子组件区分水平方向，垂直方向子组件可以将容器或者其他子组件设为锚点。
+    RelativeContainer() {
+      Row() {
+        Column() {
+          // 列表item布局
+        }
+      }
+    }
+    ...
   }
 }
 ```
+
+| 示例 | 懒加载时BuildLazyItem平均时间 |
+| :--: | :---------------------------: |
+| 反例 |             3.5ms             |
+| 正例 |              2ms              |
 
 #### 使用renderGroup缓存提升属性动画性能
 
@@ -228,91 +738,197 @@ struct ReusableChildComponent {
 
 具体原理是在首次绘制组件时，若组件被标记为启用renderGroup状态，将对组件及其子组件进行离屏绘制，将绘制结果合并保存到缓存中。此后当需要重新绘制相同组件时，就会优先使用缓存而不必重新绘制了，从而降低绘制负载，进而加快响应速度。
 
-示例代码如下：
+反例：
 
 ```typescript
-// Index.ets
-import { IconItem } from './IconItem';
-
-// IconItem相关数据
-class IconItemSource {
-  image: string | Resource = ''
-  text: string | Resource = ''
-  // ...
-}
-
-@Entry
 @Component
-struct Index {
+export struct PageSevenCounter {
+  pathStack: NavPathStack = new NavPathStack();
   private iconItemSourceList: IconItemSource[] = [];
 
   aboutToAppear() {
-    // 遍历添加IconItem的数据
-    this.iconItemSourceList.push(
-      new IconItemSource($r('app.media.img1'), `label1`),
-      new IconItemSource($r('app.media.img2'), `label2`),
-      new IconItemSource($r('app.media.img3'), `label3`)
-    );
+    // 遍历添加60个IconItem的数据
   }
 
   build() {
-    Column() {
-      // IconItem放置在grid内
-      GridRow() {
-        ForEach(this.iconItemSourceList, (item: IconItemSource) => {
-          GridCol() {
-            IconItem({ image: item.image, text: item.text })
-              .transition(TransitionEffect.scale({ x: 0, y: 0 })
-                  .animation({ delay: 1000, duration: 1000 })
-                  .combine(TransitionEffect.rotate({ z: 1, angle: 180 })
-                  .animation({ duration: 1000 }))
-              )
-          }
-        })
-      }
-    }
+    NavDestination() {
+      // ...
+      Column() {
+        ...
+        // IconItem放置在grid内
+        GridRow({
+          // ...
+        }) {
+          ForEach(this.iconItemSourceList, (item: IconItemSource) => {
+            GridCol() {
+              IconItem({ renderGroupFlag: false, image: item.image, text: item.text })
+                .transition(
+                  TransitionEffect.scale({ x: 0.5, y: 0.5 })
+                    .animation({ duration: 3000, curve: Curve.FastOutSlowIn, iterations: -1 })
+                    .combine(TransitionEffect.rotate({ z: 1, angle: 360 })
+                      .animation({ duration: 3000, curve: Curve.Linear, iterations: -1 }))
+                )
+            }
+            ...
   }
 }
 
-// IconItem.ets
 @Component
 export struct IconItem {
-  build()  {
-    Flex()  {
-      Image(this.image)
-      Text(this.text)
-    }
-    // 在IconItem内开启renderGroup
-    .renderGroup(true)
+  renderGroupFlag: boolean = false;
+  image: string | Resource = '';
+  text: string | Resource = '';
+
+  build() {
+    Flex({
+      direction: FlexDirection.Column,
+      justifyContent: FlexAlign.Center,
+      alignContent: FlexAlign.Center
+    }) 
+    ...
+    //  在IconItem内调用renderGroup，true为开启，false为关闭
+    .renderGroup(this.renderGroupFlag)
   }
 }
 ```
+
+正例：
+
+```ts
+@Component
+export struct PageSevenPositive {
+  pathStack: NavPathStack = new NavPathStack();
+  private iconItemSourceList: IconItemSource[] = [];
+
+  aboutToAppear() {
+    // 遍历添加60个IconItem的数据
+  }
+
+  build() {
+    NavDestination() {
+      // ...
+      Column() {
+		// ...
+        // IconItem放置在grid内
+        GridRow({
+          // ...
+        }) {
+          ForEach(this.iconItemSourceList, (item: IconItemSource) => {
+            GridCol() {
+              IconItem({ renderGroupFlag: true, image: item.image, text: item.text })
+                .transition(
+                  TransitionEffect.scale({ x: 0.5, y: 0.5 })
+                    .animation({ duration: 3000, curve: Curve.FastOutSlowIn, iterations: -1 })
+                    .combine(TransitionEffect.rotate({ z: 1, angle: 360 })
+                      .animation({ duration: 3000, curve: Curve.Linear, iterations: -1 }))
+                )
+            }
+            ...
+  }
+}
+                  
+@Component
+export struct IconItem {
+  renderGroupFlag: boolean = false;
+  image: string | Resource = '';
+  text: string | Resource = '';
+
+  build() {
+    Flex({
+      direction: FlexDirection.Column,
+      justifyContent: FlexAlign.Center,
+      alignContent: FlexAlign.Center
+    }) 
+    ...
+    //  在IconItem内调用renderGroup，true为开启，false为关闭
+    .renderGroup(this.renderGroupFlag)
+  }
+}
+```
+
+| 示例 | 丢帧率 | CPU使用率 | GPU使用率 |
+| :--: | :----: | :-------: | :-------: |
+| 反例 | 52.3%  |  17.22%   |    55%    |
+| 正例 |   0%   |  10.86%   |    16%    |
+
+
 
 #### 使用显隐控制进行页面缓存
 
 控制元素显示与隐藏是一种常见的场景，使用Visibility.None、if条件判断等都能够实现该效果。其中if条件判断控制的是组件的创建、布局阶段，Visibility属性控制的是元素在布局阶段是否参与布局渲染。使用时如果使用的方式不当，将引起性能上的问题。
 如果会频繁响应显示与隐藏的交互效果，建议使用切换Visibility.None和Visibility.Visible来[合理控制元素显示与隐藏](proper-choice-between-if-and-visibility.md)，在组件无需展示的时候进行缓存，提高性能。
 
-示例代码如下：
+反例：
 
 ```typescript
-@State isVisible: boolean = true;
+@Component
+export struct PageEightCounter {
+  pathStack: NavPathStack = new NavPathStack();
+  @State isVisible: boolean = true;
+  private data: Resource[] = [];
 
-build() {
-  Column() {
-    Button("Switch visible and hidden").onClick(() => {
-        this.isVisible = !this.isVisible;
-    })
-    Stack() {
-      Scroll() {
-        Column() {
-          Image($r('app.media.icon'))
+  build() {
+    NavDestination() {
+      // ...
+      Column() {
+        Button('显隐切换')
+          .onClick(() => {
+            this.isVisible = !(this.isVisible);
+          })
+          .width('100%')
+        if (this.isVisible) { // 使用条件渲染切换，会频繁创建与销毁组件
+          Scroll() {
+            Column() {
+              ForEach(this.data, (item: Resource) => {
+                Image(item)
+              }, (item: number, index: number) => (item + index).toString())
+            }
+          }
         }
-      }.visibility(this.isVisible ? Visibility.Visible : Visibility.None) // 使用显隐控制切换，不会频繁创建与销毁组件
-    }  
-  }  
+      }
+      ...
+  }
 }
 ```
+
+正例：
+
+```ts
+@Component
+export struct PageEightPositive {
+  pathStack: NavPathStack = new NavPathStack();
+  @State isVisible: boolean = true;
+  private data: Resource[] = [];
+
+  build() {
+    NavDestination() {
+      // ...
+      Column() {
+        Button('显隐切换')
+          .onClick(() => {
+            this.isVisible = !(this.isVisible);
+          })
+          .width('100%')
+        Scroll() {
+          Column() {
+            ForEach(this.data, (item: Resource) => {
+              Image(item)
+            }, (item: number, index: number) => (item + index).toString())
+          }
+        }
+        .visibility(this.isVisible ? Visibility.Visible : Visibility.None)
+      }
+      ...
+  }
+}
+```
+
+| 示例 | 核心函数ForEach耗时 |
+| :--: | :-----------------: |
+| 反例 |         1s          |
+| 正例 |         2ms         |
+
+
 
 ## 第二板斧：尽量减少布局的嵌套层数
 
@@ -324,25 +940,72 @@ build() {
 
 #### 删除无用的Stack/Column/Row嵌套
 
-例如可能会在Row容器包含一个同样也是Row容器的子级。这种嵌套实际是多余的，并且会给布局层次结构造成不必要的开销。示例代码如下：
+例如可能会在Row容器包含一个同样也是Row容器的子级。这种嵌套实际是多余的，并且会给布局层次结构造成不必要的开销。
+
+反例：
 
 ```typescript
-// 反例
-Row() {
-  Row() {
-    Text()
-    Text()
-  }
-  Text()
-}
+@Component
+export struct PageNineCounter {
+  pathStack: NavPathStack = new NavPathStack();
+  private data: number[] = [];
 
-// 正例
-Row() {
-  Text()
-  Text()
-  Text()
+  build() {
+    NavDestination() {
+      // ...
+      Column() {
+        Column() {
+          Column() {
+            Row() {
+              Row() {
+                ForEach(this.data, (item: number) => {
+                  Text(item.toString())
+                })
+              }
+              ForEach(this.data, (item: number) => {
+                Text(item.toString())
+              })
+            }
+          }
+        }
+      }
+      ...
+  }
 }
 ```
+
+正例：
+
+```ts
+@Component
+export struct PageNinePositive {
+  pathStack: NavPathStack = new NavPathStack();
+  private data: number[] = [];
+
+  build() {
+    NavDestination() {
+      // ...
+      Column() {
+        Row() {
+          ForEach(this.data, (item: number) => {
+            Text(item.toString())
+          })
+          ForEach(this.data, (item: number) => {
+            Text(item.toString())
+          })
+        }
+      }
+ 	  ...
+  }
+}
+```
+
+| 示例 | ArkUI Inspector层数 |
+| :--: | :-----------------: |
+| 反例 |          6          |
+| 正例 |          3          |
+
+
 
 #### 删除build函数中最外层无用容器嵌套
 
@@ -351,22 +1014,30 @@ Row() {
 反例代码如下：
 
 ```typescript
-@Entry
 @Component
-struct ComponentA {
+struct SubComponent {
   build() {
     Column() {
-      ComponentB();
+      Text('这是子组件');
     }
   }
 }
 
 @Component
-struct ComponentB {
+export struct PageTenCounter {
+  pathStack: NavPathStack = new NavPathStack();
+
   build() {
-    Column() {
-      Text('');
+    NavDestination() {
+      // ...
+      Column() {
+        SubComponent()
+      }
+      .width('100%')
+      .height('100%')
+      .alignItems(HorizontalAlign.Center)
     }
+    ...
   }
 }
 ```
@@ -374,23 +1045,36 @@ struct ComponentB {
 正例代码如下：
 
 ```typescript
-@Entry
 @Component
-struct ComponentA {
+struct SubComponent {
   build() {
-    Column() {
-      ComponentB();
-    }
+    Text('这是子组件');
   }
 }
 
 @Component
-struct ComponentB {
+export struct PageTenPositive {
+  pathStack: NavPathStack = new NavPathStack();
+
   build() {
-    Text('');
+    NavDestination() {
+      // ...
+      Column() {
+        SubComponent()
+      }
+      .width('100%')
+      .height('100%')
+      .alignItems(HorizontalAlign.Center)
+    }
+    ...
   }
 }
 ```
+
+| 示例 | ArkUI Inspector层数 |
+| :--: | :-----------------: |
+| 反例 |          4          |
+| 正例 |          3          |
 
 ### 使用扁平化布局减少节点数
 
@@ -401,15 +1085,25 @@ struct ComponentB {
 反例代码如下：
 
 ```typescript
-@Entry
 @Component
-struct MyComponent {
+export struct PageElevenCounter {
+  pathStack: NavPathStack = new NavPathStack();
+
   build() {
-    Flex({ direction: FlexDirection.Column }) {
-      Flex().width(300).height(200).backgroundColor(Color.Pink)
-      Flex().width(300).height(200).backgroundColor(Color.Yellow)
-      Flex().width(300).height(200).backgroundColor(Color.Grey)
+    NavDestination() {
+      // ...
+      Column() {
+        Flex({ direction: FlexDirection.Column }) {
+          Flex().width(300).height(200).backgroundColor(Color.Pink)
+          Flex().width(300).height(200).backgroundColor(Color.Yellow)
+          Flex().width(300).height(200).backgroundColor(Color.Grey)
+        }
+      }
+      .width('100%')
+      .height('100%')
+      .alignItems(HorizontalAlign.Center)
     }
+    ...
   }
 }
 ```
@@ -417,18 +1111,35 @@ struct MyComponent {
 正例代码如下：
 
 ```typescript
-@Entry
 @Component
-struct MyComponent {
+export struct PageElevenPositive {
+  pathStack: NavPathStack = new NavPathStack();
+
   build() {
-    Column() {
-      Row().width(300).height(200).backgroundColor(Color.Pink)
-      Row().width(300).height(200).backgroundColor(Color.Yellow)
-      Row().width(300).height(200).backgroundColor(Color.Grey)
+    NavDestination() {
+      // ...
+      Column() {
+        Column() {
+          Row().width(300).height(200).backgroundColor(Color.Pink)
+          Row().width(300).height(200).backgroundColor(Color.Yellow)
+          Row().width(300).height(200).backgroundColor(Color.Grey)
+        }
+      }
+      .width('100%')
+      .height('100%')
+      .alignItems(HorizontalAlign.Center)
     }
+    ...
   }
 }
 ```
+
+| 示例 |           measure时间           |
+| :--: | :-----------------------------: |
+| 反例 | 227.6μs（Flex组件measure时间）  |
+| 正例 | 49.5μs（Column组件measure时间） |
+
+
 
 #### 使用Flex、List、Grid、RelativeContainer、绝对布局和自定义布局等构建复杂布局
 
@@ -442,60 +1153,77 @@ struct MyComponent {
 反例代码如下：
 
 ```typescript
-@Entry
 @Component
-struct AspectRatioExample12 {
-    @State children: Number[] = Array.from(Array<number>(900), (v, k) => k);
-
-    build() {
-      Scroll() {
-        Grid() {
-          ForEach(this.children, (item: Number[]) => {
-            GridItem() {
-              Stack() {  
-                Stack() {  
-                  Stack() {  
-                    Text(item.toString())  
-                  }.size({ width: "100%"})  
-                }.backgroundColor(Color.Yellow)  
-              }.backgroundColor(Color.Pink)  
-            }  
-          }, (item: string) => item)  
-        }  
-        .columnsTemplate('1fr 1fr 1fr 1fr')  
-        .columnsGap(0)  
-        .rowsGap(0)  
-        .size({ width: "100%", height: "100%" })  
-    }  
-  }  
+export struct PageTwelveCounter {
+  pathStack: NavPathStack = new NavPathStack();
+  @State children: Number[] = Array.from(Array<number>(900), (v, k) => k);
+  
+  build() {
+    NavDestination() {
+      // ...
+      Column() {
+        Scroll() {
+          Grid() {
+            ForEach(this.children, (item: Number[]) => {
+              GridItem() {
+                Stack() {
+                  Stack() {
+                    Stack() {
+                      Text(item.toString())
+                    }.size({ width: "100%"})
+                  }.backgroundColor(Color.Yellow)
+                }.backgroundColor(Color.Pink)
+              }
+            }, (item: string) => item)
+          }
+          .columnsTemplate('1fr 1fr 1fr 1fr')
+          .columnsGap(0)
+          .rowsGap(0)
+          .size({ width: "100%", height: "100%" })
+        }
+      }
+      ...
+  }
 }
 ```
 
 正例代码如下：
 
 ```typescript
-@Entry  
-@Component  
-struct AspectRatioExample11 {  
-  @State children: Number[] = Array.from(Array<number>(900), (v, k) => k);  
-
-  build() {  
-    Scroll() {  
-      Grid() {  
-        ForEach(this.children, (item: Number[]) => {  
-          GridItem() {  
-            Text(item.toString())  
-          }.backgroundColor(Color.Yellow)  
-        }, (item: string) => item)  
-      }  
-      .columnsTemplate('1fr 1fr 1fr 1fr')  
-      .columnsGap(0)  
-      .rowsGap(0)  
-      .size({ width: "100%", height: "100%" })  
-    }  
-  }  
+@Component
+export struct PageTwelvePositive {
+  pathStack: NavPathStack = new NavPathStack();
+  @State children: Number[] = Array.from(Array<number>(900), (v, k) => k);
+  
+  build() {
+    NavDestination() {
+      // ...
+      Column() {
+        Scroll() {
+          Grid() {
+            ForEach(this.children, (item: Number[]) => {
+              GridItem() {
+                Text(item.toString())
+              }.backgroundColor(Color.Yellow)
+            }, (item: string) => item)
+          }
+          .columnsTemplate('1fr 1fr 1fr 1fr')
+          .columnsGap(0)
+          .rowsGap(0)
+          .size({ width: "100%", height: "100%" })
+        }
+      }
+      ...
+  }
 }
 ```
+
+| 示例 | 响应时延 |
+| :--: | :------: |
+| 反例 | 424.2ms  |
+| 正例 | 233.2ms  |
+
+
 
 ## 第三板斧：合理管理状态变量
 
@@ -512,35 +1240,34 @@ struct AspectRatioExample11 {
 反例代码如下：
 
 ```typescript
-struct StackExample {
+@Component
+export struct PageThirteenCounter {
+  pathStack: NavPathStack = new NavPathStack();
   @State isVisible: boolean = true;
-  private data: number[] = [];
-
-  aboutToAppear() {
-    for (let i: number = 0; i < Constants.IMAGE_TOTAL_NUM; i++) {
-      this.data.push(i);
-    }
-  }
+  @State data: Number[] = Array.from(Array<number>(10), (v, k) => k);
 
   build() {
-    Column() {
-      Button('Switch Hidden and Show').onClick(() => {
-        this.isVisible = !this.isVisible;
-      })
+    NavDestination() {
+      // ...
+      Column() {
+        Button('Switch Hidden and Show').onClick(() => {
+          this.isVisible = !this.isVisible;
+        })
 
-      Stack() {
-        if (this.isVisible) {
-          Text('New Page').width(100).height(30).backgroundColor(0xd2cab3)
-        }
-      }.width(100) // 本案例以Stack容器为例，只指定了宽，会触发父容器组件重新布局计算，引起ForEach中文本测量。
+        Stack() {
+          if (this.isVisible) {
+            Text('New Page').width(100).height(30).backgroundColor(0xd2cab3)
+          }
+        }.width(100) // 本案例以Stack容器为例，只指定了宽，会触发父容器组件重新布局计算，引起ForEach中文本测量。
 
-      ForEach(this.data, (item: number) => { // 由于Stack容器没有同时指定宽高，会扩散影响到这一层，引起Text的测量更新。
-        Text(`Item value: ${item}`)
-          .fontSize($r('app.integer.font_size_20'))
-          .width($r('app.string.layout_100_percent'))
-          .textAlign(TextAlign.Center)
-      }, (item: number) => item.toString())
-    }
+        ForEach(this.data, (item: number) => { // 由于Stack容器没有同时指定宽高，会扩散影响到这一层，引起Text的测量更新。
+          Text(`Item value: ${item}`)
+            .fontSize(20)
+            .width('100%')
+            .textAlign(TextAlign.Center)
+        }, (item: number) => item.toString())
+      }
+      ...
   }
 }
 ```
@@ -548,37 +1275,43 @@ struct StackExample {
 正例代码如下：
 
 ```typescript
-struct StackExample2 {
+@Component
+export struct PageThirteenPositive {
+  pathStack: NavPathStack = new NavPathStack();
   @State isVisible: boolean = true;
-  private data: number[] = [];
-
-  aboutToAppear() {
-    for (let i: number = 0; i < Constants.IMAGE_TOTAL_NUM; i++) {
-      this.data.push(i);
-    }
-  }
+  @State data: Number[] = Array.from(Array<number>(10), (v, k) => k);
 
   build() {
-    Column() { // 父容器
-      Button('Switch Hidden and Show').onClick(() => {
-        this.isVisible = !this.isVisible;
-      })
+    NavDestination() {
+      // ...
+      Column() {
+        Button('Switch Hidden and Show').onClick(() => {
+          this.isVisible = !this.isVisible;
+        })
 
-      Stack() {
-        if (this.isVisible) {
-          Text('New Page').width(100).height(30).backgroundColor(0xd2cab3)
-        }
-      }.width(100).height(30) // 在指定宽高的Stack容器内，内部的Text组件变化只会在容器内部做布局和测量更新，不会影响到容器外ForEach中的Text组件。
-
-      ForEach(this.data, (item: number) => { // Stack容器指定了宽高，不会影响到这一层兄弟节点
-        Text(`Item value: ${item}`)
-          .fontSize($r('app.integer.font_size_20'))
-          .width($r('app.string.layout_100_percent'))
-          .textAlign(TextAlign.Center)
-      }, (item: number) => item.toString())
-    }
+        Stack() {
+          if (this.isVisible) {
+            Text('New Page').width(100).height(30).backgroundColor(0xd2cab3)
+          }
+        }.width(100).height(30) // 在指定宽高的Stack容器内，内部的Text组件变化只会在容器内部做布局和测量更新，不会影响到容器外ForEach中的Text组件。
+        ForEach(this.data, (item: number) => { // Stack容器指定了宽高，不会影响到这一层兄弟节点
+          Text(`Item value: ${item}`)
+            .fontSize(20)
+            .width('100%')
+            .textAlign(TextAlign.Center)
+        }, (item: number) => item.toString())
+      }
+	  ...
   }
+}
 ```
+反例代码中最外层Column会重新计算绘制，正例代码中只重新绘制了Stack。
+
+| 示例 | measure+layout |
+| :--: | :------------: |
+| 反例 |    813.5μs     |
+| 正例 |     88.5μs     |
+
 #### 减少不必要的参数层次传递
 
 @State+@Prop、@State+@Link、@State+@Observed+@ObjectLink三种方案的实现方式是逐级向下传递状态，当共享状态的组件间层级相差较大时，会出现状态层层传递的现象。对于没有使用该状态的中间组件而言，这是“额外的消耗”。因此，对于跨越多层的状态变量传递，使用@Provide+@Consume方案更为合理。
@@ -586,23 +1319,6 @@ struct StackExample2 {
 反例代码如下：
 
 ```typescript
-// 父组件
-@Component
-struct componentParent{
-  @State data: Data = {};
-
-  aboutToAppear() {
-    // 获取子组件数据
-    this.data = getData();
-  }
-
-  build() {
-    Column() {
-      componentSon({ data: this.data })
-    }
-  }
-}
-
 // 子组件
 @Component
 struct componentSon{
@@ -611,7 +1327,7 @@ struct componentSon{
 
   build() {
     Column() {
-      Text(data.text)
+      Text(this.data.text)
       componentGrandSon({ data: this.data })
     }
   }
@@ -624,8 +1340,29 @@ struct componentGrandSon{
 
   build() {
     Column() {
-      Text(data.text)
+      Text(this.data.text)
     }
+  }
+}
+
+@Component
+export struct PageFourteenCounter {
+  pathStack: NavPathStack = new NavPathStack();
+  @State data: Data = {
+    text: '需要传递的数据'
+  };
+
+  build() {
+    NavDestination() {
+      // ...
+      Column() {
+        componentSon({ data: this.data })
+      }
+      .width('100%')
+      .height('100%')
+      .alignItems(HorizontalAlign.Center)
+    }
+    ...
   }
 }
 ```
@@ -633,23 +1370,6 @@ struct componentGrandSon{
 正例代码如下：
 
 ```typescript
-// 父组件
-@Component
-struct componentParent{
-  @Provide('data') data: Data = {};
-
-  aboutToAppear() {
-    // 获取子组件数据
-    this.data = getData();
-  }
-
-  build() {
-    Column() {
-      componentSon({ data: this.data })
-    }
-  }
-}
-
 // 子组件
 @Component
 struct componentSon{
@@ -658,8 +1378,8 @@ struct componentSon{
 
   build() {
     Column() {
-      Text(data.text)
-      componentGrandSon({ data: this.data })
+      Text(this.data.text)
+      componentGrandSon()
     }
   }
 }
@@ -671,11 +1391,37 @@ struct componentGrandSon{
 
   build() {
     Column() {
-      Text(data.text)
+      Text(this.data.text)
     }
   }
 }
+
+@Component
+export struct PageFourteenPositive {
+  pathStack: NavPathStack = new NavPathStack();
+  @Provide('data') data: Data = {
+    text: '需要传递的数据'
+  };
+
+  build() {
+    NavDestination() {
+      // ...
+      Column() {
+        componentSon()
+      }
+      .width('100%')
+      .height('100%')
+      .alignItems(HorizontalAlign.Center)
+    }
+    ...
+  }
+}
 ```
+
+| 示例 | builder方法耗时 |
+| :--: | :-------------: |
+| 反例 |      1.1ms      |
+| 正例 |      547μs      |
 
 #### 避免滥用@Provide+@Consume
 
@@ -684,23 +1430,6 @@ struct componentGrandSon{
 反例代码如下：
 
 ```typescript
-// 父组件
-@Component
-struct componentParent{
-  @Provide("data") data: Data = {};
-
-  aboutToAppear() {
-    // 获取子组件数据
-    this.data = getData();
-  }
-
-  build() {
-    Column() {
-      componentSon()
-    }
-  }
-}
-
 // 子组件
 @Component
 struct componentSon{
@@ -709,8 +1438,29 @@ struct componentSon{
 
   build() {
     Column() {
-      Text(data.text)
+      Text(this.data.text)
     }
+  }
+}
+
+@Component
+export struct PageFifteenCounter {
+  pathStack: NavPathStack = new NavPathStack();
+  @Provide("data") data: Data = {
+    text: '需要传递的数据'
+  };
+
+  build() {
+    NavDestination() {
+      // ...
+      Column() {
+        componentSon()
+      }
+      .width('100%')
+      .height('100%')
+      .alignItems(HorizontalAlign.Center)
+    }
+    ...
   }
 }
 ```
@@ -718,36 +1468,45 @@ struct componentSon{
 正例代码如下：
 
 ```typescript
-// 父组件
+// 子组件
 @Component
-struct componentParent{
-  @State data:Data = {};
-
-  aboutToAppear() {
-    // 获取子组件数据
-    this.data = getData();
-  }
+struct componentSon {
+  // 获取传递参数
+  @Prop data: Data;
 
   build() {
     Column() {
-      componentSon({ data: this.data })
+      Text(this.data.text)
     }
   }
 }
 
-// 子组件
 @Component
-struct componentSon{
-  // 获取传递参数
-  @Prop data:Data;
+export struct PageFifteenPositive {
+  pathStack: NavPathStack = new NavPathStack();
+  @State data: Data = {
+    text: '需要传递的数据'
+  };
 
   build() {
-    Column() {
-      Text(data.text)
+    NavDestination() {
+      // ...
+      Column() {
+        componentSon({ data: this.data })
+      }
+      .width('100%')
+      .height('100%')
+      .alignItems(HorizontalAlign.Center)
     }
+    ...
   }
 }
 ```
+
+| 示例 | builder方法耗时 |
+| :--: | :-------------: |
+| 反例 |      973μs      |
+| 正例 |      572μs      |
 
 ### 精准控制状态变量关联组件数量
 
@@ -762,15 +1521,19 @@ struct componentSon{
 class Translate {
   translateX: number = 20;
 }
+
 @Component
 struct Title {
   @ObjectLink translateObj: Translate;
+
   build() {
     Row() {
-      Image($r('app.media.icon'))
+      Image($r('app.media.startIcon'))
         .translate({
           x: this.translateObj.translateX // this.translateObj.translateX used in two component both in Row
         })
+        .height(200)
+        .width(200)
       Text("Title")
         .translate({
           x: this.translateObj.translateX
@@ -778,32 +1541,40 @@ struct Title {
     }
   }
 }
-@Entry
+
 @Component
-struct Page {
+export struct PageSixteenCounter {
+  pathStack: NavPathStack = new NavPathStack();
   @State translateObj: Translate = new Translate();
+
   build() {
-    Column() {
-      Title({
-        translateObj: this.translateObj
-      })
-      Stack() {
-      }
-      .translate({
-        x:this.translateObj.translateX // this.translateObj.translateX used in two components both in Column
-      })
-      Button("move")
-        .translate({
-          x: this.translateObj.translateX
-        })
-        .onClick(() => {
-          animateTo({
-            duration: 50
-          }, () => {
-            this.translateObj.translateX = (this.translateObj.translateX + 50) % 150
+    NavDestination() {
+      // ...
+      Column() {
+        Column() {
+          Title({
+            translateObj: this.translateObj
           })
-        })
-    }
+          Stack() {
+          }
+          .translate({
+            x: this.translateObj.translateX // this.translateObj.translateX used in two components both in Column
+          })
+
+          Button("move")
+            .translate({
+              x: this.translateObj.translateX
+            })
+            .onClick(() => {
+              animateTo({
+                duration: 50
+              }, () => {
+                this.translateObj.translateX = (this.translateObj.translateX + 50) % 150
+              })
+            })
+        }
+      }
+      ...
   }
 }
 ```
@@ -819,35 +1590,51 @@ class Translate {
 struct Title {
   build() {
     Row() {
-      Image($r('app.media.icon'))
+      Image($r('app.media.startIcon'))
+        .height(200)
+        .width(200)
       Text("Title")
     }
   }
 }
-@Entry
+
 @Component
-struct Page1 {
+export struct PageSixteenPositive {
+  pathStack: NavPathStack = new NavPathStack();
   @State translateObj: Translate = new Translate();
+
   build() {
-    Column() {
-      Title()
-      Stack() {
-      }
-      Button("move")
-        .onClick(() => {
-          animateTo({
-            duration: 50
-          }, () => {
-            this.translateObj.translateX = (this.translateObj.translateX + 50) % 150
-          })
+    NavDestination() {
+      // ...
+      Column() {
+        Column() {
+          Title()
+          Stack() {
+          }
+          Button("move")
+            .onClick(() => {
+              animateTo({
+                duration: 50
+              }, () => {
+                this.translateObj.translateX = (this.translateObj.translateX + 50) % 150
+              })
+            })
+        }
+        .translate({ // the component in Column shares the same property translate
+          x: this.translateObj.translateX
         })
-    }
-    .translate({ // the component in Column shares the same property translate
-      x: this.translateObj.translateX
-    })
+      }
+      ...
   }
 }
 ```
+
+| 示例 | FlushDirtyNodeUpdate耗时 | CustomNodeUpdate次数 |
+| :--: | :----------------------: | :------------------: |
+| 反例 |         856.7μs          |          2           |
+| 正例 |          238μs           |          1           |
+
+
 
 #### 控制对象级状态变量成员数量
 
@@ -870,52 +1657,63 @@ class AnimationParams {
   scaleY: number = 1;
 }
 
-@Entry
 @Component
-struct Page {
+export struct PageSeventeenCounter {
+  pathStack: NavPathStack = new NavPathStack();
   @State animationParam: AnimationParams = new AnimationParams();
 
   build() {
-    Column() {
-      Row() {
-        Image($r('app.media.startIcon'))
-          .translate({
-            x: this.animationParam.translateX,
-            y: this.animationParam.translateY
-          })
-          .rotate({
-            x: this.animationParam.rotationX,
-            y: this.animationParam.translateY,
-            centerX: this.animationParam.centerX,
-            centerY: this.animationParam.centerY,
-            angle: this.animationParam.angle
-          })
-          .opacity(this.animationParam.alpha)
-          .scale({
-            x: this.animationParam.scaleX,
-            y: this.animationParam.scaleY,
-            centerX: this.animationParam.centerX,
-            centerY: this.animationParam.centerY
-          })
-          .animation({
-            duration: 3000
-          })
-      }
+    NavDestination() {
+      // ...
+      Column() {
+        Column() {
+          Row() {
+            Image($r('app.media.startIcon'))
+              .translate({
+                x: this.animationParam.translateX,
+                y: this.animationParam.translateY
+              })
+              .rotate({
+                x: this.animationParam.rotationX,
+                y: this.animationParam.translateY,
+                centerX: this.animationParam.centerX,
+                centerY: this.animationParam.centerY,
+                angle: this.animationParam.angle
+              })
+              .opacity(this.animationParam.alpha)
+              .scale({
+                x: this.animationParam.scaleX,
+                y: this.animationParam.scaleY,
+                centerX: this.animationParam.centerX,
+                centerY: this.animationParam.centerY
+              })
+              .animation({
+                duration: 3000
+              })
+              .height(200)
+              .width(200)
+          }
 
-      Button('点击播放动画')
-        .onClick(() => {
-          this.animationParam.translateX = 300;
-          this.animationParam.translateY = 200;
-          this.animationParam.rotationX = 90;
-          this.animationParam.rotationY = 90;
-          this.animationParam.centerX = 20;
-          this.animationParam.centerY = 20;
-          this.animationParam.angle = 270;
-          this.animationParam.alpha = 0.5;
-          this.animationParam.scaleX = 3;
-          this.animationParam.scaleY = 3;
-        })
+          Button('点击播放动画')
+            .onClick(() => {
+              this.animationParam.translateX = 300;
+              this.animationParam.translateY = 200;
+              this.animationParam.rotationX = 90;
+              this.animationParam.rotationY = 90;
+              this.animationParam.centerX = 20;
+              this.animationParam.centerY = 20;
+              this.animationParam.angle = 270;
+              this.animationParam.alpha = 0.5;
+              this.animationParam.scaleX = 3;
+              this.animationParam.scaleY = 3;
+            })
+        }
+      }
+      .width('100%')
+      .height('100%')
+      .alignItems(HorizontalAlign.Center)
     }
+    ...
   }
 }
 ```
@@ -951,63 +1749,82 @@ class ScaleAnimationParams {
   centerY: number = 0;
 }
 
-@Entry
+
 @Component
-struct Page {
+export struct PageSeventeenPositive {
+  pathStack: NavPathStack = new NavPathStack();
   @State rotationAnimation: RotationAnimationParams = new RotationAnimationParams();
   @State translateAnimation: TranslateAnimationParams = new TranslateAnimationParams();
   @State alphaAnimation: AlphaAnimationParams = new AlphaAnimationParams();
   @State scaleAnimation: ScaleAnimationParams = new ScaleAnimationParams();
 
   build() {
-    Column() {
-      Row() {
-        Image($r('app.media.startIcon'))
-          .translate({
-            x: this.translateAnimation.translateX,
-            y: this.translateAnimation.translateY
-          })
-          .rotate({
-            x: this.rotationAnimation.rotationX,
-            y: this.rotationAnimation.rotationY,
-            centerX: this.rotationAnimation.centerX,
-            centerY: this.rotationAnimation.centerY,
-            angle: this.rotationAnimation.angle
-          })
-          .opacity(this.alphaAnimation.alpha)
-          .scale({
-            x: this.scaleAnimation.scaleX,
-            y: this.scaleAnimation.scaleY,
-            centerX: this.scaleAnimation.centerX,
-            centerY: this.scaleAnimation.centerY
-          })
-          .animation({
-            duration: 3000
-          })
+    NavDestination() {
+      // ...
+      Column() {
+        Column() {
+          Row() {
+            Image($r('app.media.startIcon'))
+              .translate({
+                x: this.translateAnimation.translateX,
+                y: this.translateAnimation.translateY
+              })
+              .rotate({
+                x: this.rotationAnimation.rotationX,
+                y: this.rotationAnimation.rotationY,
+                centerX: this.rotationAnimation.centerX,
+                centerY: this.rotationAnimation.centerY,
+                angle: this.rotationAnimation.angle
+              })
+              .opacity(this.alphaAnimation.alpha)
+              .scale({
+                x: this.scaleAnimation.scaleX,
+                y: this.scaleAnimation.scaleY,
+                centerX: this.scaleAnimation.centerX,
+                centerY: this.scaleAnimation.centerY
+              })
+              .animation({
+                duration: 3000
+              })
+              .height(200)
+              .width(200)
+          }
+
+          Button('点击播放动画')
+            .onClick(() => {
+              this.rotationAnimation.rotationX = 90;
+              this.rotationAnimation.rotationY = 90;
+              this.rotationAnimation.centerX = 20;
+              this.rotationAnimation.centerY = 20;
+              this.rotationAnimation.angle = 270;
+
+              this.translateAnimation.translateX = 300;
+              this.translateAnimation.translateY = 200;
+
+              this.alphaAnimation.alpha = 0.5;
+
+              this.scaleAnimation.scaleX = 3;
+              this.scaleAnimation.scaleY = 3;
+              this.scaleAnimation.centerX = 20;
+              this.scaleAnimation.centerY = 20;
+            })
+        }
       }
-
-      Button('点击播放动画')
-        .onClick(() => {
-          this.rotationAnimation.rotationX = 90;
-          this.rotationAnimation.rotationY = 90;
-          this.rotationAnimation.centerX = 20;
-          this.rotationAnimation.centerY = 20;
-          this.rotationAnimation.angle = 270;
-
-          this.translateAnimation.translateX = 300;
-          this.translateAnimation.translateY = 200;
-
-          this.alphaAnimation.alpha = 0.5;
-
-          this.scaleAnimation.scaleX = 3;
-          this.scaleAnimation.scaleY = 3;
-          this.scaleAnimation.centerX = 20;
-          this.scaleAnimation.centerY = 20;
-        })
+      .width('100%')
+      .height('100%')
+      .alignItems(HorizontalAlign.Center)
     }
+    ...
   }
 }
 ```
+
+| 示例 | 响应时延 |
+| ---- | -------- |
+| 反例 | 32.8ms   |
+| 正例 | 17.7ms   |
+
+
 
 ### 避免不必要的创建和读取状态变量
 
@@ -1017,45 +1834,61 @@ struct Page {
 
 状态变量的管理有一定的开销，应在合理场景使用，普通的变量用状态变量标记可能会导致性能劣化
 
-反例1
+反例：
 ```typescript
 @Observed
 class Translate {
   translateX: number = 20;
 }
 
-@Entry
 @Component
-struct UnnecessaryState1 {
-  @State translateObj: Translate = new Translate(); // 变量translateObj没有关联任何UI组件，不应该定义为状态变量
-  @State buttonMsg: string = 'I am button'; // 变量buttonMsg没有关联任何UI组件，不应该定义为状态变量
+export struct PageEighteenCounter {
+  pathStack: NavPathStack = new NavPathStack();
+  @State realState1: Array<number> = [4, 1, 3, 2]; // 使用状态变量装饰器
+  @State realState2: Array<number> = [4, 1, 3, 2];
+  @State realState3: Array<number> = [4, 1, 3, 2];
+  @State realState4: Array<number> = [4, 1, 3, 2];
+  @State realState5: Array<number> = [4, 1, 3, 2];
+  @State realState6: Array<number> = [4, 1, 3, 2];
+  @State realState7: Array<number> = [4, 1, 3, 2];
+  @State realState8: Array<number> = [4, 1, 3, 2];
+  @State realState9: Array<number> = [4, 1, 3, 2];
+  @State realState10: Array<number> = [4, 1, 3, 2];
+  @State realStateColor: Color = Color.Yellow;
 
   build() {
-  }
-}
-```
-以上示例中变量translateObj、buttonMsg没有关联任何UI组件，不应该定义为状态变量，否则读写状态变量都会影响性能。
-
-反例2
-```typescript
-@Observed
-class Translate {
-  translateX: number = 20;
-}
-
-@Entry
-@Component
-struct UnnecessaryState2 {
-  @State buttonMsg: string = 'I am button';
-
-  build() {
-    Column() {
-      Button(this.buttonMsg) // 这里只是读取变量buttonMsg的值，没有任何写的操作
+    NavDestination() {
+      // ...
+      Column() {
+        Button("执行未关联组件的状态变量装饰器")
+          .fontSize(18)
+          .onClick(() => {
+            hiTraceMeter.startTrace('StateVariable', 1);
+            // 改变realState不会触发UI视图更新
+            this.realState1.push(this.realState1[this.realState1.length-1] + 1);
+            this.realState2.push(this.realState2[this.realState2.length-1] + 1);
+            this.realState3.push(this.realState3[this.realState3.length-1] + 1);
+            this.realState4.push(this.realState4[this.realState4.length-1] + 1);
+            this.realState5.push(this.realState5[this.realState5.length-1] + 1);
+            this.realState6.push(this.realState6[this.realState6.length-1] + 1);
+            this.realState7.push(this.realState7[this.realState7.length-1] + 1);
+            this.realState8.push(this.realState8[this.realState8.length-1] + 1);
+            this.realState9.push(this.realState9[this.realState9.length-1] + 1);
+            this.realState10.push(this.realState10[this.realState10.length-1] + 1);
+            hiTraceMeter.finishTrace('StateVariable', 1);
+            // 改变realStateColor触发UI视图更新
+            this.realStateColor = this.realStateColor == Color.Yellow ? Color.Red : Color.Yellow;
+          })
+      }
+      .width('100%')
+      .height('100%')
+      .alignItems(HorizontalAlign.Center)
     }
+    ...
   }
 }
 ```
-以上示例中变量buttonMsg仅有读取操作，没有修改过，没有修改过的状态变量不应该定义为状态变量，否则读状态变量会影响性能。
+以上示例中变量translateObj没有关联任何UI组件，不应该定义为状态变量，否则读写状态变量都会影响性能；变量buttonMsg仅有读取操作，没有修改过，不应该定义为状态变量，否则读状态变量也会影响性能。
 
 正例代码如下：
 ```typescript
@@ -1064,30 +1897,55 @@ class Translate {
   translateX: number = 20;
 }
 
-@Entry
 @Component
-struct NecessaryState {
-  @State translateObj: Translate = new Translate(); // 同时存在读写操作，并关联了Button组件，推荐使用状态变量
-  buttonMsg: string = 'I am button'; // 仅读取变量buttonMsg的值，没有任何写的操作，直接使用一般变量即可
+export struct PageEighteenPositive {
+  pathStack: NavPathStack = new NavPathStack();
+  realState1: Array<number> = [4, 1, 3, 2]; // 未使用状态变量装饰器
+  realState2: Array<number> = [4, 1, 3, 2];
+  realState3: Array<number> = [4, 1, 3, 2];
+  realState4: Array<number> = [4, 1, 3, 2];
+  realState5: Array<number> = [4, 1, 3, 2];
+  realState6: Array<number> = [4, 1, 3, 2];
+  realState7: Array<number> = [4, 1, 3, 2];
+  realState8: Array<number> = [4, 1, 3, 2];
+  realState9: Array<number> = [4, 1, 3, 2];
+  realState10: Array<number> = [4, 1, 3, 2];
+  @State realStateColor: Color = Color.Yellow;
 
   build() {
-    Column() {
-      Button(this.buttonMsg)
-        .onClick(() => {
-          animateTo(
-            {
-              duration: 50
-            }, () => {
-            this.translateObj.translateX = (this.translateObj.translateX + 50) % 150; // 点击时给变量translateObj重新赋值
+    NavDestination() {
+      // ...
+      Column() {
+        Button("删除未关联组件的状态变量装饰器")
+          .fontSize(18)
+          .onClick(() => {
+            hiTraceMeter.startTrace('StateVariable', 2);
+            // 改变realState不会触发UI视图更新
+            this.realState1.push(this.realState1[this.realState1.length-1] + 1);
+            this.realState2.push(this.realState2[this.realState2.length-1] + 1);
+            this.realState3.push(this.realState3[this.realState3.length-1] + 1);
+            this.realState4.push(this.realState4[this.realState4.length-1] + 1);
+            this.realState5.push(this.realState5[this.realState5.length-1] + 1);
+            this.realState6.push(this.realState6[this.realState6.length-1] + 1);
+            this.realState7.push(this.realState7[this.realState7.length-1] + 1);
+            this.realState8.push(this.realState8[this.realState8.length-1] + 1);
+            this.realState9.push(this.realState9[this.realState9.length-1] + 1);
+            this.realState10.push(this.realState10[this.realState10.length-1] + 1);
+            hiTraceMeter.finishTrace('StateVariable', 2);
+            // 改变realState2不会触发UI视图更新
+            this.realStateColor = this.realStateColor == Color.Yellow ? Color.Red : Color.Yellow;
           })
-        })
-    }.translate({
-      x:this.translateObj.translateX // 读取translateObj中的值
-    })
+      }
+      ...
   }
 }
 ```
 没有关联任何UI组件的状态变量和没有修改过的状态变量不应该定义为状态变量，直接使用一般变量即可，否则会影响性能。
+
+| 示例 |  耗时  |
+| :--: | :----: |
+| 反例 | 6.7ms  |
+| 正例 | 42.7μs |
 
 #### 避免在For/while等循环函数中重复读取状态变量
 
@@ -1096,24 +1954,25 @@ struct NecessaryState {
 反例代码如下：
 
 ```typescript
-import hiTraceMeter from '@ohos.hiTraceMeter';
-
-@Entry
 @Component
-struct Page {
+export struct PageNineteenCounter {
+  pathStack: NavPathStack = new NavPathStack();
   @State message: string = '';
 
   build() {
-    Column() {
-      Button('点击打印日志')
-        .onClick(() => {
-          hiTraceMeter.startTrace('print', 1);
-          for (let i = 0; i < 10; i++) {
-            console.info(this.message);
-          }
-          hiTraceMeter.finishTrace('print', 1);
-        })
-    }
+    NavDestination() {
+      // ...
+      Column() {
+        Button('点击打印日志')
+          .onClick(() => {
+            hiTraceMeter.startTrace('print', 1);
+            for (let i = 0; i < 10; i++) {
+              console.info(this.message);
+            }
+            hiTraceMeter.finishTrace('print', 1);
+          })
+      }
+      ...
   }
 }
 ```
@@ -1123,25 +1982,26 @@ struct Page {
 正例代码如下：
 
 ```typescript
-import hiTraceMeter from '@ohos.hiTraceMeter';
-
-@Entry
 @Component
-struct Page {
+export struct PageNineteenPositive {
+  pathStack: NavPathStack = new NavPathStack();
   @State message: string = '';
 
   build() {
-    Column() {
-      Button('点击打印日志')
-        .onClick(() => {
-          hiTraceMeter.startTrace('print', 1);
-          let logMessage: string = this.message;
-          for (let i = 0; i < 10; i++) {
-            console.info(logMessage);
-          }
-          hiTraceMeter.finishTrace('print', 1);
-        })
-    }
+    NavDestination() {
+      // ...
+      Column() {
+        Button('点击打印日志')
+          .onClick(() => {
+            hiTraceMeter.startTrace('print', 1);
+            let logMessage: string = this.message;
+            for (let i = 0; i < 10; i++) {
+              console.info(logMessage);
+            }
+            hiTraceMeter.finishTrace('print', 1);
+          })
+      }
+      ...
   }
 }
 ```
@@ -1149,6 +2009,13 @@ struct Page {
 ![](./figures/necessarystate.png)
 
 由此可见，使用普通变量代替状态变量在For/while循环中读取，可以减少耗时，因此在For/while循环中频繁读取变量时，可使用普通变量代替状态变量。
+
+| 示例 | 耗时  |
+| ---- | ----- |
+| 反例 | 8.2ms |
+| 正例 | 5.8ms |
+
+
 
 ## 第四板斧：合理使用系统接口，避免冗余操作
 
@@ -1160,125 +2027,135 @@ struct Page {
 
 #### 避免在系统高频回调用打印Trace
 
-Trace的打印是会额外消耗系统性能的，因此应该避免在这些系统高频回调接口中打印Trace，示例代码如下：
+Trace的打印是会额外消耗系统性能的，因此应该避免在这些系统高频回调接口中打印Trace。
+
+反例：
 
 ```typescript
-// 反例
-import { hiTraceMeter } from '@kit.PerformanceAnalysisKit';
-
 @Component
-struct NegativeOfOnDidScroll {
+export struct PageTwentyCounter {
+  pathStack: NavPathStack = new NavPathStack();
   private arr: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
   build() {
-    Scroll() {
-      ForEach(this.arr, (item: number) => {
-        Text("ListItem" + item)
-          .width("100%")
-          .height("100%")
-      }, (item: number) => item.toString())
-    }
-    .width('100%')
-    .height('100%')
-    .onDidScroll(() => {
-      hiTraceMeter.startTrace("ScrollSlide", 1002);
-      // 业务逻辑
+    NavDestination() {
       // ...
-      hiTraceMeter.finishTrace("ScrollSlide", 1002);
-    })
-  }
-}
-
-// 正例
-@Component
-struct PositiveOfOnDidScroll {
-private arr: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-
-build() {
-  Scroll() {
-    List() {
-      ForEach(this.arr, (item: number) => {
-        ListItem() {
-          Text("TextItem" + item)
-          }
-          .width("100%")
-          .height(100)
-        }, (item: number) => item.toString())
-    }
-    .divider({ strokeWidth: 3, color: Color.Gray })
-    }
-    .width('100%')
-    .height('100%')
-    .onDidScroll(() => {
-    // 业务逻辑
-    // ...
-    })
+      Column() {
+        Scroll() {
+          // ...
+        }
+        .width('100%')
+        .height('100%')
+        .onDidScroll(() => {
+          hiTraceMeter.startTrace("ScrollSlide", 1002);
+          // 业务逻辑
+          hiTraceMeter.finishTrace("ScrollSlide", 1002);
+        })
+      }
+      ...
   }
 }
 ```
+
+正例：
+
+```ts
+@Component
+export struct PageTwentyPositive {
+  pathStack: NavPathStack = new NavPathStack();
+  private arr: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+  build() {
+    NavDestination() {
+      // ...
+      Column() {
+        Scroll() {
+          // ...
+        }
+        .width('100%')
+        .height('100%')
+        .onDidScroll(() => {
+          // 业务逻辑
+
+        })
+      }
+      ...
+  }
+}
+```
+
+| 示例 | ScrollSlide标签平均耗时 | ScrollSlide标签触发次数 |
+| :--: | :---------------------: | :---------------------: |
+| 反例 |          9.7μs          |           635           |
+| 正例 |           NA            |           NA            |
 
 #### 避免在系统高频回调用打印日志
 
-日志的打印是会额外消耗系统性能的，特别是有些日志还读取了状态变量的信息，会加剧资源开销，因此应该避免在这些系统高频回调接口中打印日志，示例代码如下：
+日志的打印是会额外消耗系统性能的，特别是有些日志还读取了状态变量的信息，会加剧资源开销，因此应该避免在这些系统高频回调接口中打印日志。
+
+反例：
 
 ```typescript
-// 反例
-import { hilog } from '@kit.PerformanceAnalysisKit';
-
 @Component
-struct NegativeOfOnDidScroll {
+export struct PageTwentyOneCounter {
+  pathStack: NavPathStack = new NavPathStack();
   private arr: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
   build() {
-    Scroll() {
-      List() {
-        ForEach(this.arr, (item: number) => {
-          ListItem() {
-            Text("TextItem" + item)
-          }
-          .width("100%")
-          .height(100)
-        }, (item: number) => item.toString())
-      }
-      .divider({ strokeWidth: 3, color: Color.Gray })
-    }
-    .width('100%')
-    .height('100%')
-    .onDidScroll(() => {
-      hilog.info(1002, 'Scroll', 'TextItem');
-      // 业务逻辑
+    NavDestination() {
       // ...
-    })
-  }
-}
-
-// 正例
-@Component
-struct PositiveOfOnDidScroll {
-  private arr: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-
-  build() {
-    Scroll() {
-      List() {
-        ForEach(this.arr, (item: number) => {
-          ListItem() {
-            Text("TextItem" + item)
-          }
-          .width("100%")
-          .height(100)
-        }, (item: number) => item.toString())
+      Column() {
+        Scroll() {
+          // ...
+        }
+        .width('100%')
+        .height('100%')
+        .onDidScroll(() => {
+          hiTraceMeter.startTrace('print', 1);
+          hilog.info(1002, 'Scroll', 'TextItem');
+          hiTraceMeter.finishTrace('print', 1);
+          // 业务逻辑
+          // ...
+        })
       }
-      .divider({ strokeWidth: 3, color: Color.Gray })
-    }
-    .width('100%')
-    .height('100%')
-    .onDidScroll(() => {
-      // 业务逻辑
-      // ...
-    })
+      ...
   }
 }
 ```
+
+正例：
+
+```ts
+@Component
+export struct PageTwentyOnePositive {
+  pathStack: NavPathStack = new NavPathStack();
+  private arr: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+  build() {
+    NavDestination() {
+      // ...
+      Column() {
+        Scroll() {
+          // ...
+        }
+        .width('100%')
+        .height('100%')
+        .onDidScroll(() => {
+          // 业务逻辑
+          // ...
+        })
+      }
+      ...
+  }
+}
+```
+
+| 示例 | print标签平均耗时 | print标签触发次数 |
+| ---- | ----------------- | ----------------- |
+| 反例 | 52.4μs            | 1044              |
+| 正例 | 8.4μs             | 899               |
+
+上一个示例中已经说明打印Trace标签会有额外的系统消耗，此处正例添加Trace标签是为了方便进行数据比较。
 
 ### 删除冗余Trace和日志打印
 
@@ -1292,16 +2169,19 @@ Trace会比较消耗系统性能，建议在Release版本删除Trace打印。
 
 ```typescript
 @Component
-struct NegativeOfTrace {
+export struct PageTwentyTwoCounter {
+  pathStack: NavPathStack = new NavPathStack();
+  private arr: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
   aboutToAppear(): void {
-    hitrace.startTrace("HITRACE_TAG_APP", 1003);
+    hiTraceMeter.startTrace("HITRACE_TAG_APP", 1003);
     // 业务代码
     // ...
-    hitrace.finishTrace("HITRACE_TAG_APP", 1003);
+    hiTraceMeter.finishTrace("HITRACE_TAG_APP", 1003);
   }
+
   build() {
-    // 业务代码
-    // ...
+    // 页面布局
   }
 }
 ```
@@ -1310,17 +2190,20 @@ struct NegativeOfTrace {
 
 ```typescript
 @Component
-struct PositiveOfTrace {
-  aboutToAppear(): void {
-    // 业务代码
-    // ...
-  }
+export struct PageTwentyTwoPositive {
+  pathStack: NavPathStack = new NavPathStack();
+  private arr: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
   build() {
-    // 业务代码
-    // ...
+    // 页面布局
   }
 }
 ```
+
+| 示例 | 耗时 |
+| ---- | ---- |
+| 反例 | 9us  |
+| 正例 | NA   |
 
 #### 在Release版本中删除Debug日志
 
@@ -1330,19 +2213,20 @@ struct PositiveOfTrace {
 
 ```typescript
 @Component
-struct NegativeOfDebug {
+export struct PageTwentyThreeCounter {
+  pathStack: NavPathStack = new NavPathStack();
+  private arr: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
   @State string1: string = 'a';
   @State string2: string = 'b';
 
   aboutToAppear(): void {
+    hiTraceMeter.startTrace('print', 1);
     hilog.debug(1004, 'Debug', (this.string1 + this.string2));
-    // 业务代码
-    // ...
+    hiTraceMeter.finishTrace('print', 1);
   }
 
   build() {
-    // 业务代码
-    // ...
+    // 页面布局
   }
 }
 ```
@@ -1351,17 +2235,22 @@ struct NegativeOfDebug {
 
 ```typescript
 @Component
-struct PositiveOfDebug {
-  aboutToAppear(): void {
-    // 业务代码
-    // ...
-  }
+export struct PageTwentyThreePositive {
+  pathStack: NavPathStack = new NavPathStack();
+  private arr: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
   build() {
-    // 业务代码
-    // ...
+    // 页面布局
   }
 }
 ```
+
+| 示例 | 耗时   |
+| ---- | ------ |
+| 反例 | 34.6μs |
+| 正例 | NA     |
+
+
 
 ### 避免设置冗余系统回调监听
 
@@ -1371,19 +2260,23 @@ struct PositiveOfDebug {
 
 ```typescript
 @Component
-struct NegativeOfOnClick {
+export struct PageTwentyFourCounter {
+  pathStack: NavPathStack = new NavPathStack();
+
   build() {
-    Button('Click', { type: ButtonType.Normal, stateEffect: true })
-      .onClick(() => {
-        hitrace.startTrace("ButtonClick", 1004);
-        hilog.info(1004, 'Click', 'ButtonType.Normal');
-        hitrace.finishTrace("ButtonClick", 1004);
-        // 业务代码
-        // ...
-      })
-      .onAreaChange((oldValue: Area, newValue: Area) => {
-        // 无任何代码
-      })
+    NavDestination() {
+      // ...
+      Column() {
+        Button('Click', { type: ButtonType.Normal, stateEffect: true })
+          .onClick(() => {
+            // 业务代码
+            // ...
+          })
+          .onAreaChange((oldValue: Area, newValue: Area) => {
+            // 无任何代码
+          })
+      }
+      ...
   }
 }
 ```
@@ -1392,15 +2285,29 @@ struct NegativeOfOnClick {
 
 ```typescript
 @Component
-struct PositiveOfOnClick {
+export struct PageTwentyFourPositive {
+  pathStack: NavPathStack = new NavPathStack();
+
   build() {
-    Button('Click', { type: ButtonType.Normal, stateEffect: true })
-      .onClick(() => {
-        // 业务代码
-        // ...
-      })
+    NavDestination() {
+      // ...
+      Column() {
+        Button('Click', { type: ButtonType.Normal, stateEffect: true })
+          .onClick(() => {
+
+          })
+      }
+      ...
   }
+}
 ```
+
+| 示例 | 响应时延 | Button是否重新绘制 |
+| :--: | :------: | :----------------: |
+| 反例 |  33.6ms  |         是         |
+| 正例 |  18.6ms  |         否         |
+
+
 
 ## 使用性能工具分析和定位问题
 
@@ -1420,7 +2327,7 @@ struct PositiveOfOnClick {
 
 ### 使用常用trace使用指导协助定位性能问题
 
-本文旨在介绍[常用trace使用指导](common-trace-using-instructions.md)，解释它们的含义和用途，并阐述如何通过这些Trace来识别潜在的性能问题。同时，还将详细介绍Trace的工作原理，帮助开发者更好地理解这些Trace及如何实现性能数据的采集和分析。通过本文的阅读，开发者将对Trace有一个深入的了解，为应用程序性能优化提供有力支持。
+node_custom_component_reusable_pool本文旨在介绍[常用trace使用指导](common-trace-using-instructions.md)，解释它们的含义和用途，并阐述如何通过这些Trace来识别潜在的性能问题。同时，还将详细介绍Trace的工作原理，帮助开发者更好地理解这些Trace及如何实现性能数据的采集和分析。通过本文的阅读，开发者将对Trace有一个深入的了解，为应用程序性能优化提供有力支持。
 
 ## 性能文章总览
 
@@ -1434,6 +2341,7 @@ struct PositiveOfOnClick {
     - [避免开发过程中的冗余操作](avoiding-redundant-operations.md)
     - [使用AOT进行性能优化](performance-optimization-using-aot.md) 
     - [高负载场景下线程优先级设置防止关键线程被打断](qos-protect-critical-threads.md)
+    - [性能优化实操宝典](performance-optimization-practical-guidance.md)
   - 减少卡顿丢帧
     - [正确使用LazyForEach优化](lazyforeach_optimization.md)
     - [组件复用实践](component-recycle.md)
@@ -1456,7 +2364,10 @@ struct PositiveOfOnClick {
     - [合理使用系统接口](reasonable_using_system_interfaces.md)
     - [图像模糊动效优化：静态模糊与动态模糊的性能对比解析](fuzzy_scene_performance_optimization.md)
     - [复杂绘制场景下使用Native Drawing自绘制能力替代Canvas提升性能](native_drawing_substitute_canvas.md)
-    - [视频通话横竖屏切换黑屏优化](horizontal-vertical-black-screen-optimize)
+    - [视频通话横竖屏切换黑屏优化](horizontal-vertical-black-screen-optimize.md)
+    - [图片适配DMA开发实践](dma-memory-technology-optimization.md)
+    - [应用闪屏问题解决方案](screen_flicker_solution.md)
+    - [高效利用HWC的低功耗设计](utilize_hwc_effiently.md)
   - 提升应用启动和响应速度
     - [提升应用冷启动速度](improve-application-cold-start-speed.md)
     - [提升应用响应速度](improve-application-response.md)
@@ -1484,6 +2395,8 @@ struct PositiveOfOnClick {
     - [小程序场景性能优化开发指导](performance-optimization-miniapp.md)
     - [在线视频播放卡顿优化实践](online_video_playback_lags_practice.md)
     - [音画同步最佳实践](audio-video-synchronization.md)
+    - [使用ArkUI的FrameNode扩展实现动态布局类框架](imperative_dynamic_layouts.md)
+    - [延迟加载lazy-import使用指导](lazy-import-instructions.md)
   - 优化应用内存
     - [优化应用内存占用问题](optimize-application-memory.md)
   - 性能工具
@@ -1503,3 +2416,4 @@ struct PositiveOfOnClick {
     - [Web性能问题分析案例](web-analyse.md)
     - [时延类性能问题分析实践](delay_related_performance.md)
     - [跨线程序列化耗时点分析工具使用指导](cross-thread-serialization-time-consumption-analysis.md)
+    - [应用性能问题分析指导](application-performance-guide.md)
