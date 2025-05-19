@@ -187,7 +187,8 @@
           "videotrimmer",
           "encapsulationdialog",
           "smartfill",
-          "sharebutton"
+          "sharebutton",
+          "keymanager"
         ]
       }
     }

@@ -1,0 +1,16 @@
+{
+  "integer": [
+    {
+      "name": "key_manager_60",
+      "value": 60
+    },
+    {
+      "name": "key_manager_10",
+      "value": 10
+    },
+    {
+      "name": "key_manager_0",
+      "value": 0
+    }
+  ]
+}

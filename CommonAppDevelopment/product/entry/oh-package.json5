@@ -342,6 +342,8 @@
     // 智能填充案例
     "smartfill": "file:../../feature/smartfill",
     // 二维码分享案例
-    "sharebutton": "file:../../feature/sharebutton"
+    "sharebutton": "file:../../feature/sharebutton",
+    // 通用密钥管理
+    "keymanager": "file:../../feature/keymanager"
   }
 }
