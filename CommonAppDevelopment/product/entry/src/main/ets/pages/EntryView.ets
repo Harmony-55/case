@@ -37,8 +37,10 @@ const CANCEL_ROUTE_TITLE: string[] =
     'effectKit/MainPage', 'videoscreendirectionswitching/VideoScreenDirectionSwitching',
     'operaterdbintaskpool/OperateRDBInTaskPoolComponent', 'videolistautoplay/VideoListAutoplay',
     'imagecompression/ImageCompression', 'statusbaranimation/StatusBarAnimation',
-    'statusbaranimation/StatusBarAnimation', 'collapsemenu/ArticleWebComponent', 'groupavatar/GroupAvatarMainPageComponent', 'immersive/ImmersiveView',
-    'containernestedslide/NewsDetailPageComponent', 'multiplescreening/MultipleScreening', 'encapsulationdialog/DialogExample', 'videotrimmer/VideoDetail',
+    'statusbaranimation/StatusBarAnimation', 'collapsemenu/ArticleWebComponent',
+    'groupavatar/GroupAvatarMainPageComponent', 'immersive/ImmersiveView',
+    'containernestedslide/NewsDetailPageComponent', 'multiplescreening/MultipleScreening',
+    'encapsulationdialog/DialogExample', 'videotrimmer/VideoDetail',
     'videotrimmer/VideoUpload', 'clickanimation/ClickAnimationPage', 'shortvideo/ShortVideoComponent',
     'toolbox/ToolBoxComponent']; // 取消相关页面路由标题的路由信息
 
@@ -47,7 +49,8 @@ const NO_NEED_PULL_UP_KEYBOARD: string[] =
 
 export const FULL_SCREEN_ROUTE = ['foldablescreencases/MusicPlayerPageComponent', 'mediafullscreen/MediaFullScreen',
   'multimodaltransion/HalfModalWindow', 'customscan/CustomScanPageComponent', 'videocache/VideoCacheView',
-  'videoscreendirectionswitching/VideoScreenDirectionSwitching', 'collapsemenu/ArticleWebComponent', "sharebutton/MockSharePage",
+  'videoscreendirectionswitching/VideoScreenDirectionSwitching', 'collapsemenu/ArticleWebComponent',
+  "sharebutton/MockSharePage",
   "videocreategif/VideoCreateGifView"]; // 折叠屏展开时需要全屏的路由信息
 
 const FULL_SCREEN_COMPONENT: string[] = ['danmakuplayer/DanmakuVideoDemoComponent', 'toolbox/ToolBoxComponent'];
@@ -485,7 +488,7 @@ struct EntryView {
             }
           }
           emitter.emit(innerEvent, eventData);
-          return true;
+          return false;
         }
         DynamicsRouter.popAppRouter();
         return true;
