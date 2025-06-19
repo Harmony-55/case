@@ -19,7 +19,7 @@ export class FileItem {
   type: FileType = FileType.UN_KNOWN;
   icon: Resource = $r("app.media.encapsulation_dialog_png");
   size: string = (Math.random() * 10).toFixed(1) + 'MB';
-  time: string = Date.now().toString();
+  time: number = Date.now();
   isSelected: boolean = false;
 
   constructor(name: string, type?: FileType) {
