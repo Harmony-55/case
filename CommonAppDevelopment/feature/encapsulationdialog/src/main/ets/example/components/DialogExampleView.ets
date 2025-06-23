@@ -222,7 +222,6 @@ export struct DialogExampleView {
 @Component
 export struct FileItemComponent {
   @ObjectLink fileItem: FileItem;
-  @State formattedDate: string = '';
 
   aboutToAppear(): void {
     this.getTime();
@@ -233,7 +232,7 @@ export struct FileItemComponent {
     let year = date.getFullYear();
     let month = String(date.getMonth() + 1).padStart(2, '0'); // 月份是从0开始的
     let day = String(date.getDate()).padStart(2, '0');
-    this.formattedDate = `${year}.${month}.${day}`;
+    this.fileItem.formattedDate = `${year}.${month}.${day}`;
   }
 
   build() {
@@ -252,7 +251,7 @@ export struct FileItemComponent {
           .textAlign(TextAlign.Start)
           .id("file_name")
 
-        Text(this.formattedDate)
+        Text(this.fileItem.formattedDate)
           .fontSize($r('app.integer.encapsulation_dialog_integer_13'))
           .fontWeight(400)
           .fontColor($r('app.color.encapsulation_dialog_color_8A9095'))

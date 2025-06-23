@@ -182,7 +182,7 @@ export function fileInfoDialogBuilder(param: DialogBuilderParam) {
         .fontColor(Color.Black)
         .fontSize($r('app.integer.encapsulation_dialog_integer_16'))
         .margin({ top: $r('app.integer.encapsulation_dialog_integer_8') })
-      Text($r('app.string.encapsulation_dialog_file_update_time_', param.data.time))
+      Text($r('app.string.encapsulation_dialog_file_update_time_', param.data.formattedDate))
         .fontSize($r('app.integer.encapsulation_dialog_integer_14'))
         .fontColor($r('app.color.encapsulation_dialog_color_A6A6A6'))
         .margin({ top: $r('app.integer.encapsulation_dialog_integer_20') })
