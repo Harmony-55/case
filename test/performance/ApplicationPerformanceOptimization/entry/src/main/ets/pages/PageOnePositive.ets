@@ -57,7 +57,6 @@ export struct PageOnePositive {
     // // 创建Task
     let lodePictureTask: taskpool.Task = new taskpool.Task(loadPicture, 100000);
     // 执行Task，并返回结果
-    // 执行Task，并返回结果
     taskpool.execute(lodePictureTask).then((res: object) => {
       iconItemSourceList = res as IconItemSource[];
       iconItemSourceList = [];
