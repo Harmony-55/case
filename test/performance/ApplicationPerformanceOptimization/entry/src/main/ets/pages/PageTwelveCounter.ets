@@ -24,7 +24,7 @@ export function PageTwelveCounterBuilder() {
 @Component
 export struct PageTwelveCounter {
   pathStack: NavPathStack = new NavPathStack();
-  @State children: Number[] = Array.from(Array<number>(900), (v, k) => k);
+  @State children: number[] = Array.from(Array<number>(900), (v, k) => k);
 
   build() {
     NavDestination() {
@@ -34,7 +34,7 @@ export struct PageTwelveCounter {
       Column() {
         Scroll() {
           Grid() {
-            ForEach(this.children, (item: Number[]) => {
+            ForEach(this.children, (item: number) => {
               GridItem() {
                 Stack() {
                   Stack() {

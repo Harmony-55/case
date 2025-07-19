@@ -32,7 +32,7 @@ export struct PageTwoPositive {
   private count: number = 0;
 
   aboutToAppear(): void {
-    // 1.2正例：在aboutToAppear接口中对耗时间的计算任务进行了异步处理。
+    // 在aboutToAppear接口中对耗时间的计算任务进行了异步处理。
     // 耗时操作
     this.computeTaskAsync(); // 异步任务
     let context = getContext(this) as Context;
