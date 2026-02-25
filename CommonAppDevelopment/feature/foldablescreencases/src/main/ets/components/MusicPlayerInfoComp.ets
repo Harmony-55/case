@@ -212,6 +212,7 @@ export struct MusicPlayerInfoComp {
 
       this.lyricsInfoBuilder()
     }
+    .id('music_player_info_comp')
     .width('100%')
     .height(this.totalHeightPer)
     .animation(this.attrAniCfg)
