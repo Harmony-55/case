@@ -148,6 +148,7 @@ import nativeEmbedTest from './feature/NativeEmbed.test';
 import sideSlipInterceptTest from './feature/SideSlipIntercept.test';
 import transitionAnimationTest from './feature/TransitionAnimation.test';
 import customScanTest from './feature/CustomScan.test';
+import foldableScreenCasesTest from './feature/FoldableScreenCases.test';
 import dealStrideSolutionTest from './feature/DealStrideSolution.test';
 import videoTrimmerTest from './feature/VideoTrimmer.test';
 import shareButtonTest from './feature/ShareButton.test';
@@ -156,6 +157,8 @@ import shareButtonTest from './feature/ShareButton.test';
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  // 折叠屏音乐播放器案例
+  foldableScreenCasesTest();
   // 折叠屏扫描二维码方案
   customScanTest();
   // 视频下载保存及剪辑压缩上传(测试前需参照feature模块readme配置http服务器，并修改VideoTrimmer.test.ets文件中server_url的地址)
