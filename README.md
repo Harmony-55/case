@@ -104,6 +104,13 @@ HarmonyOS NEXT开源组件市场是一个独立的插件，需通过DevEco Studi
 <img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/functional_scenes.gif" width="200">
 
 **下面是详细的案例列表：**
+
+#### 181.通用密钥管理（2025/05/19更新）
+
+本示例介绍了如何使用AES和RSA进行数据加解密，并模拟了服务端和客户端的加解密通信流程。[详细说明文档](./CommonAppDevelopment/feature/keymanager/README.md)
+
+<img src="./CommonAppDevelopment/product/entry/src/main/resources/base/media/key_manager.gif" width="200">
+
 #### 180.分享二维码按钮案例（2025/01/22更新）
 
 本示例介绍如何在应用中，通过url自动生成二维码，并通过Share Kit的接口拉起系统分享。[详细说明文档](./CommonAppDevelopment/feature/sharebutton/README.md)

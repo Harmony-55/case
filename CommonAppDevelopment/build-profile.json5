@@ -762,6 +762,10 @@
     {
       "name": "sharebutton",
       "srcPath": "./feature/sharebutton"
+    },
+    {
+      "name": "keymanager",
+      "srcPath": "./feature/keymanager",
     }
   ]
 }

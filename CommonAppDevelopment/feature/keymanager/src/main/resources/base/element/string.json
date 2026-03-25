@@ -1,0 +1,12 @@
+{
+  "string": [
+    {
+      "name": "key_manager_percent_100",
+      "value": "100%"
+    },
+    {
+      "name": "key_manager_percent_80",
+      "value": "80%"
+    }
+  ]
+}
