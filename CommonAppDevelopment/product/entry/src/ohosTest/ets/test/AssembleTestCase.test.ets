@@ -105,6 +105,8 @@ import modalWindowTest from './feature/ModalWindow.test';
 import multiModalTransitionTest from './feature/MultiModalTransition.test';
 import navigationInterceptorTest from './feature/NavigationInterceptor.test';
 import addressRecognizeTest from './feature/AddressRecognize.test';
+import applicationExceptionTest from './feature/ApplicationException.test';
+import analogClockTest from './feature/AnalogClock.test';
 import containerNestedSlideTest from './feature/ContainerNestedSlide.test';
 import customCalendarPickerDialogTest from './feature/CustomCalendarPickerDialog.test';
 import editAddressTest from './feature/EditAddress.test';
@@ -157,6 +159,10 @@ import shareButtonTest from './feature/ShareButton.test';
  * 主要功能：引入添加feature中编写的测试用例
  */
 export default function assembleTestCase() {
+  // 模拟时钟案例
+  analogClockTest();
+  // 应用异常信息获取案例
+  applicationExceptionTest();
   // 折叠屏音乐播放器案例
   foldableScreenCasesTest();
   // 折叠屏扫描二维码方案
