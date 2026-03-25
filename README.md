@@ -19,17 +19,6 @@
 
 📣 亲爱的开发者，为了给广大开发者提供“更好用”、“更懂你”的性能工具体验，特别邀请您参加关于【DevEco Studio】性能工具的问卷调查，请您得空时帮忙填写反馈，谢谢！
 
-## [----------> 点此进入问卷 <----------](https://developer.huawei.com/consumer/cn/service/josp/agc/cqp/#/replyQuestionnaire?preview=false&questionnaireId=1617331536875495616&fromOper=true&needLogin=0)
-
-## [----------> 点此进入问卷 <----------](https://developer.huawei.com/consumer/cn/service/josp/agc/cqp/#/replyQuestionnaire?preview=false&questionnaireId=1617331536875495616&fromOper=true&needLogin=0)
-
-
-
-## [----------> 扫描二维码也可以： <----------](https://developer.huawei.com/consumer/cn/service/josp/agc/cqp/#/replyQuestionnaire?preview=false&questionnaireId=1617331536875495616&fromOper=true&needLogin=0)
-
-<div style="text-align: left;">
-<img src="./docs/performance/share_qr_code.png" width="200">
-</div>
 
 
 # HarmonyOS NEXT开源组件市场

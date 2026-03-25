@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Copyright (c) 2025 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -14,6 +14,7 @@
  */
 
 import CustomScanViewModel from '../viewmodel/CustomScanViewModel';
+import CommonConstants from '../common/constants/CommonConstants';
 import { logger } from '../common/util/Logger';
 
 /**
@@ -25,8 +26,6 @@ import { logger } from '../common/util/Logger';
  */
 @Component
 export default struct CustomScanCameraComp {
-  // 应用前后台标记
-  @StorageProp('isBackground') @Watch('onBackgroundUpdate') isBackground: boolean = false;
   // 自定义扫码vm实例
   @Consume('customScanVM') customScanVM: CustomScanViewModel;
   // 相机流展示组件控制器
@@ -36,8 +35,8 @@ export default struct CustomScanCameraComp {
     // 注册屏幕状态监听（仅折叠屏）
     this.customScanVM.regDisplayListener();
     // 注册XComp尺寸修改回调
-    this.customScanVM.regXCompSizeUpdateListener((width: number, height: number) => {
-      this.updateCameraSurfaceSize(width, height);
+    this.customScanVM.regXCompSizeUpdateListener((width: number, height: number, offsetX: number, offsetY: number) => {
+      this.updateCameraSurfaceSize(width, height, offsetX, offsetY);
     });
   }
 
@@ -62,27 +61,16 @@ export default struct CustomScanCameraComp {
           // TODO：知识点：customScan依赖XComponent组件的surfaceId，对图像进行扫描
           this.customScanVM.surfaceId = this.cameraSurfaceController.getXComponentSurfaceId();
           // TODO：知识点：初始化XComponent组件的surface流的尺寸
-          this.updateCameraSurfaceSize(this.customScanVM.cameraCompWidth, this.customScanVM.cameraCompHeight);
+          this.updateCameraSurfaceSize(this.customScanVM.cameraCompWidth, this.customScanVM.cameraCompHeight
+                                        , this.customScanVM.cameraCompOffsetX, this.customScanVM.cameraCompOffsetY);
           // TODO：知识点：XComponent加载完成后，启动相机进行扫码
           this.customScanVM.initCustomScan();
         })
         .clip(true)
-        .expandSafeArea([SafeAreaType.SYSTEM],[SafeAreaEdge.BOTTOM])
+        .expandSafeArea([SafeAreaType.SYSTEM],[SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
     }
     .height('100%')
     .width('100%')
-  }
-
-  /**
-   * 应用前后台切换回调，进后台时需要释放扫码资源，进前台时需要重启扫码功能
-   * @returns {void}
-   */
-  onBackgroundUpdate(): void {
-    if (this.isBackground) {
-      this.customScanVM.releaseCustomScan();
-    } else {
-      this.customScanVM.restartCustomScan();
-    }
   }
 
   /**
@@ -91,8 +79,10 @@ export default struct CustomScanCameraComp {
    * @param {number} height 新高度
    * @returns {void}
    */
-  updateCameraSurfaceSize(width: number, height: number): void {
+  updateCameraSurfaceSize(width: number, height: number, offsetX: number, offsetY: number): void {
     this.cameraSurfaceController.setXComponentSurfaceRect({
+      offsetX: vp2px(offsetX),
+      offsetY: vp2px(offsetY),
       surfaceWidth: vp2px(width),
       surfaceHeight: vp2px(height),
     })

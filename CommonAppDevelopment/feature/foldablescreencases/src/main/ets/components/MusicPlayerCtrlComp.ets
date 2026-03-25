@@ -19,7 +19,8 @@ import { MusicPlayerViewModel } from '../viewmodel/MusicPlayViewModel';
  * 时间显示builder函数参数接口
  */
 interface ShowTimeBuilderParam {
-  str: string
+  str: string,
+  id: string,
 }
 
 /**
@@ -29,7 +30,8 @@ interface CtrlBtnBuilderParam {
   imgSrc: Resource,
   btnSize: number,
   callback: Function,
-  needBackground?: boolean
+  needBackground?: boolean,
+  id: string,
 }
 
 @Component
@@ -48,6 +50,7 @@ export struct MusicPlayerCtrlComp {
   @Builder
   showTimeBuilder($$: ShowTimeBuilderParam) {
     Text($$.str)
+      .id($$.id)
       .fontSize($r('app.integer.foldable_screen_cases_font_size_music_time'))
       .fontColor(Color.White)
       .maxLines(CommonConstants.MUSIC_TIME_MAX_LINES)
@@ -65,6 +68,7 @@ export struct MusicPlayerCtrlComp {
         .fillColor(Color.White)
         .flexShrink(CommonConstants.MUSIC_CTRL_BTN_FLEX_SHRINK)
     }
+    .id($$.id)
     .onClick(() => {
       $$.callback();
     })
@@ -78,13 +82,14 @@ export struct MusicPlayerCtrlComp {
   build() {
     Column() {
       Flex({ justifyContent: FlexAlign.SpaceBetween, alignItems: ItemAlign.Center }) {
-        this.showTimeBuilder({ str: this.viewModel.curTimeStr })
+        this.showTimeBuilder({ str: this.viewModel.curTimeStr, id: 'current_time_text' })
         Slider({
           value: this.viewModel.curProgress,
           min: CommonConstants.MUSIC_SLIDER_MIN,
           max: CommonConstants.MUSIC_SLIDER_MAX,
           style: SliderStyle.InSet
         })
+          .id('music_progress_slider')
           .selectedColor(Color.Gray)
           .trackThickness($r('app.integer.foldable_screen_cases_music_progress_slider_trackthickness'))
           .onChange((value: number, mode: SliderChangeMode) => {
@@ -122,7 +127,7 @@ export struct MusicPlayerCtrlComp {
               this.viewModel.seek(toTime);
             }
           })
-        this.showTimeBuilder({ str: this.viewModel.totalTimeStr })
+        this.showTimeBuilder({ str: this.viewModel.totalTimeStr, id: 'total_time_text' })
       }
       .margin($r('app.integer.foldable_screen_cases_music_progress_margin'))
       .width($r('app.string.foldable_screen_cases_music_ctrl_width'))
@@ -134,16 +139,18 @@ export struct MusicPlayerCtrlComp {
           btnSize: CommonConstants.MUSIC_PLAYER_CTRL_BTN_SIZE_COMMON,
           callback: () => {
             this.viewModel.updateLoopMode();
-          }
-        });
+          },
+          id: 'btn_play_mode'
+        })
         // 切换到前一首歌曲按钮
         this.ctrlBtnBuilder({
           imgSrc: $r('app.media.foldable_screen_cases_play_last'),
           btnSize: CommonConstants.MUSIC_PLAYER_CTRL_BTN_SIZE_COMMON,
           callback: () => {
             this.viewModel.playPrevious();
-          }
-        });
+          },
+          id: 'btn_play_previous'
+        })
         // 播放、暂停按钮
         this.ctrlBtnBuilder({
           imgSrc: this.viewModel.curPlayerState === CommonConstants.AVPLAYER_STATE_PLAYING ?
@@ -159,16 +166,18 @@ export struct MusicPlayerCtrlComp {
               this.viewModel.resume();
             }
           },
-          needBackground: true
-        });
+          needBackground: true,
+          id: 'btn_play_pause'
+        })
         // 切换到后一首歌曲按钮
         this.ctrlBtnBuilder({
           imgSrc: $r('app.media.foldable_screen_cases_play_next'),
           btnSize: CommonConstants.MUSIC_PLAYER_CTRL_BTN_SIZE_COMMON,
           callback: () => {
             this.viewModel.playNext();
-          }
-        });
+          },
+          id: 'btn_play_next'
+        })
         // 其他功能菜单按钮
         this.ctrlBtnBuilder({
           imgSrc: $r('app.media.foldable_screen_cases_drawer'),
@@ -176,7 +185,8 @@ export struct MusicPlayerCtrlComp {
           callback: () => {
             this.viewModel.showTodoToast();
             // TODO：需求：其他功能菜单逻辑
-          }
+          },
+          id: 'btn_other'
         });
       }
       .margin({
